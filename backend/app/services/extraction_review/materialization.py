@@ -14,6 +14,7 @@ from app.models.relation import Relation
 from app.models.relation_revision import RelationRevision
 from app.models.relation_role_revision import RelationRoleRevision
 from app.models.staged_extraction import StagedExtraction
+from app.models.ui_category import UiCategory
 from app.utils.confidence import CONFIDENCE_FLOAT
 from app.utils.relation_context import build_relation_context_payload
 from app.utils.relation_direction import canonicalize_finding_polarity
@@ -106,6 +107,15 @@ async def resolve_entity_id(db: AsyncSession, slug: str) -> UUID | None:
     return None
 
 
+async def _ui_category_for(db: AsyncSession, category: str | None) -> UUID | None:
+    """Display category for an extracted category: disease -> diseases,
+    biological_mechanism -> biological-mechanisms; "other" has none."""
+    if not category or category == "other":
+        return None
+    slug = category.replace("_", "-") + "s"
+    return (await db.execute(select(UiCategory.id).where(UiCategory.slug == slug))).scalar_one_or_none()
+
+
 async def materialize_entity(
     db: AsyncSession,
     staged: StagedExtraction,
@@ -128,6 +138,8 @@ async def materialize_entity(
     db.add(entity)
     await db.flush()
 
+    ui_category_id = await _ui_category_for(db, entity_data.category)
+
     await create_new_revision(
         db=db,
         revision_class=EntityRevision,
@@ -135,6 +147,7 @@ async def materialize_entity(
         parent_id=entity.id,
         revision_data={
             "slug": entity_data.slug,
+            "ui_category_id": ui_category_id,
             "summary": {"en": entity_data.summary} if entity_data.summary else None,
             "status": status,
             "created_with_llm": staged.llm_model,

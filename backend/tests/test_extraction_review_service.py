@@ -1519,13 +1519,13 @@ async def test_auto_commit_eligible_extractions_no_eligible(review_service):
 
 
 @pytest.mark.asyncio
-async def test_auto_commit_eligible_extractions_materializes_pending(
+async def test_auto_commit_leaves_isolated_entities_pending(
     review_service, sample_source, high_confidence_entity, high_confidence_validation
 ):
-    """Eligible pending extractions should be auto-approved and materialized."""
+    """An eligible entity no relation needs is not materialized: entities are created on
+    demand by the relations that use them (see test_materialization_entity_resolution)."""
     from sqlalchemy import select
 
-    # Stage without materializing — high confidence stays PENDING with auto_commit_eligible=True
     staged, entity_id = await review_service.stage_extraction(
         extraction_type=ExtractionType.ENTITY,
         extraction_data=high_confidence_entity,
@@ -1539,17 +1539,12 @@ async def test_auto_commit_eligible_extractions_materializes_pending(
 
     response = await review_service.auto_commit_eligible_extractions()
 
-    assert response.auto_committed == 1
-
-    # Verify DB state: APPROVED and materialized
-    result = await review_service.db.execute(
-        select(StagedExtraction).where(StagedExtraction.id == staged.id)
-    )
-    updated = result.scalar_one()
-    assert updated.status == ExtractionStatus.APPROVED
-    assert updated.materialized_entity_id is not None
-    assert updated.reviewed_at is not None
-    assert updated.reviewed_at.tzinfo is None
+    assert response.auto_committed == 0
+    updated = (
+        await review_service.db.execute(select(StagedExtraction).where(StagedExtraction.id == staged.id))
+    ).scalar_one()
+    assert updated.status == ExtractionStatus.PENDING
+    assert updated.materialized_entity_id is None
 
 
 # === Test materialize_extraction Edge Cases ===

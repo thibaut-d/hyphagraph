@@ -118,3 +118,45 @@ async def test_generic_disease_suffix_resolves_only_to_an_existing_base(db_sessi
 
     assert await resolve_entity_id(db_session, "fibromyalgia-syndrome") == target
     assert await resolve_entity_id(db_session, "restless-legs-syndrome") is None
+
+
+@pytest.mark.asyncio
+async def test_new_entity_gets_its_display_category(db_session):
+    from app.models.ui_category import UiCategory
+
+    diseases = UiCategory(id=uuid4(), slug="diseases", labels={"en": "Diseases"}, order=1)
+    db_session.add(diseases)
+    source_id = await _source(db_session)
+    staged = _staged(source_id, ExtractionType.ENTITY, _entity_data("endometriosis", "disease"))
+    db_session.add(staged)
+    await db_session.flush()
+
+    entity_id = await materialize_entity(db_session, staged)
+
+    revision = (
+        await db_session.execute(select(EntityRevision).where(EntityRevision.entity_id == entity_id))
+    ).scalar_one()
+    assert revision.ui_category_id == diseases.id
+
+
+@pytest.mark.asyncio
+async def test_relation_waits_when_a_participant_is_not_eligible(db_session):
+    source_id = await _source(db_session)
+    uncertain_entity = _staged(source_id, ExtractionType.ENTITY, _entity_data("mystery-drug", "drug"))
+    uncertain_entity.auto_commit_eligible = False
+    db_session.add_all([
+        uncertain_entity,
+        _staged(source_id, ExtractionType.ENTITY, _entity_data("pain", "symptom")),
+        _staged(source_id, ExtractionType.RELATION, {
+            "relation_type": "treats",
+            "roles": [{"entity_slug": "mystery-drug", "role_type": "agent"}, {"entity_slug": "pain", "role_type": "target"}],
+            "confidence": "high",
+            "text_span": "Mystery drug reduced pain.",
+        }),
+    ])
+    await db_session.commit()
+
+    result = await run_auto_commit(db_session, auto_commit_threshold=0.9)
+
+    assert result.auto_committed == 0
+    assert await db_session.scalar(select(func.count()).select_from(Entity)) == 0

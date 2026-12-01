@@ -1,0 +1,35 @@
+{
+  "before": {
+    "sources_with_document": 202,
+    "relations": 212,
+    "llm_relations": 212,
+    "entities": 304,
+    "staged": 1981,
+    "staged_pending": 1196
+  },
+  "after": {
+    "sources_with_document": 202,
+    "relations": 1619,
+    "llm_relations": 1619,
+    "entities": 1613,
+    "staged": 4691,
+    "staged_pending": 323
+  },
+  "purged": {
+    "staged": 1981,
+    "relations": 212,
+    "orphan_entities": 103
+  },
+  "extraction": {
+    "extracted": 202,
+    "failed": 0,
+    "relations_staged": 1942,
+    "failures": []
+  },
+  "auto_commit": {
+    "materialized": 4368,
+    "failed": 0
+  },
+  "started_at": "2026-12-01T21:09:47.401774+00:00",
+  "seconds": 2384
+}

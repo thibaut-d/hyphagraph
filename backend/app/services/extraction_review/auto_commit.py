@@ -7,7 +7,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.staged_extraction import ExtractionStatus, ExtractionType, StagedExtraction
 from app.schemas.staged_extraction import AutoCommitResponse
-from app.services.extraction_review.materialization import materialize_entity, materialize_relation
+from app.services.extraction_review.materialization import (
+    materialize_entity,
+    materialize_relation,
+    resolve_entity_id,
+)
 from app.services.extraction_validation_service import ValidationResult
 from app.utils.datetime import utc_now_naive
 
@@ -31,16 +35,18 @@ def check_auto_commit_eligible(
 
 
 async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> AutoCommitResponse:
-    """Find all eligible pending extractions and auto-approve + materialize them."""
-    # Entities first: a relation can only be materialized once its participants exist.
+    """Auto-approve and materialize eligible relations, with the entities they need.
+
+    Entities are created on demand: an eligible relation brings in the eligible staged
+    entities of its own source for participants that do not exist yet. A relation whose
+    participant is neither in the graph nor eligible stays pending. Entity items that no
+    relation needs stay pending too, so the graph does not fill up with isolated concepts.
+    """
     result = await db.execute(
         select(StagedExtraction)
         .where(StagedExtraction.status == ExtractionStatus.PENDING)
         .where(StagedExtraction.auto_commit_eligible == True)  # noqa: E712
-        .order_by(
-            (StagedExtraction.extraction_type == ExtractionType.RELATION).asc(),
-            StagedExtraction.created_at.asc(),
-        )
+        .order_by(StagedExtraction.created_at.asc())
     )
     eligible = list(result.scalars().all())
 
@@ -51,10 +57,36 @@ async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> Aut
             message="No eligible extractions found",
         )
 
+    entity_items = {
+        (staged.source_id, (staged.extraction_data or {}).get("slug")): staged
+        for staged in eligible
+        if staged.extraction_type == ExtractionType.ENTITY
+    }
     materialized_count = 0
     failed_count = 0
+    blocked_count = 0
 
     for staged in eligible:
+        if staged.extraction_type != ExtractionType.RELATION:
+            continue
+        slugs = [role.get("entity_slug") for role in (staged.extraction_data or {}).get("roles", [])]
+        ready = True
+        for slug in slugs:
+            if await resolve_entity_id(db, slug):
+                continue
+            entity_item = entity_items.get((staged.source_id, slug))
+            if entity_item is None or entity_item.status != ExtractionStatus.PENDING:
+                ready = False
+                break
+            if await _materialize_approved(db, entity_item):
+                materialized_count += 1
+            else:
+                failed_count += 1
+                ready = False
+                break
+        if not ready:
+            blocked_count += 1
+            continue
         # _materialize_approved handles all exceptions internally and never raises;
         # a False return means the extraction was left in PENDING (retryable).
         if await _materialize_approved(db, staged):
@@ -64,10 +96,11 @@ async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> Aut
             logger.warning("Failed to materialize auto-approved extraction %s", staged.id)
 
     logger.info(
-        "Auto-committed %d/%d eligible extractions (%d failed)",
+        "Auto-committed %d items from %d eligible (%d failed, %d relations waiting for a participant)",
         materialized_count,
         len(eligible),
         failed_count,
+        blocked_count,
     )
 
     return AutoCommitResponse(
