@@ -35,5 +35,9 @@ dev.algiagraph.com {
 	}
 }
 
+www.dev.algiagraph.com {
+	redir https://dev.algiagraph.com{uri} permanent
+}
+
 # Other sites hosted on this server (one file per site, mounted read-only).
 import /etc/caddy/sites/*.caddy
