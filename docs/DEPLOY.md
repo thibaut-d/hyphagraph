@@ -21,6 +21,13 @@ The VPS runs **two HyphaGraph environments** behind one edge Caddy:
 
 The edge Caddy (`deploy/edge/docker-compose.edge.yml`, `deploy/caddy/Caddyfile.edge`) owns
 ports 80/443 and also serves the extra sites in `/srv/caddy-sites` (e.g. brindilo.com).
+After editing a `/srv/caddy-sites/*.caddy` file, reload it with `make edge-reload`.
+
+**Dev is password-protected** (HTTP basic auth on everything except `/api`): credentials in
+`/srv/hyphagraph-demo/dev-access.txt`, hash in `/srv/hyphagraph-demo/edge.env`. Never expose the
+Vite dev server without it: on 2026-12-01 an automated scanner used a Vite 5.4 remote-code-execution
+flaw through the public site to drop a web shell in `frontend/public` (removed; nothing was read or
+exfiltrated according to the Vite logs; evidence in `/srv/backups/incident-20261201/`).
 
 ### Day-to-day process
 
