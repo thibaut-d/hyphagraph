@@ -9,6 +9,50 @@ This document prioritizes your current need: **deploying the dev version on your
 
 ---
 
+## 0. Demo and dev on the OVH VPS (current setup)
+
+The VPS runs **two HyphaGraph environments** behind one edge Caddy:
+
+| | Demo — `algiagraph.com` | Dev — `dev.algiagraph.com` |
+|---|---|---|
+| Code | Frozen release built from a git commit (`docker-compose.demo.yml`) | `/srv/hyphagraph` working tree, live reload (`docker-compose.remote-dev.yml`) |
+| Database | **The real data.** Build the knowledge base here. | Own copy, refreshed on demand |
+| Audience | Public (CV, visitors) | You only (`noindex`) |
+
+The edge Caddy (`deploy/edge/docker-compose.edge.yml`, `deploy/caddy/Caddyfile.edge`) owns
+ports 80/443 and also serves the extra sites in `/srv/caddy-sites` (e.g. brindilo.com).
+
+### Day-to-day process
+
+1. Develop and test on **dev** (`dev.algiagraph.com`). Run `make dev-refresh-db` to work on a
+   fresh copy of the real data (e.g. before testing a migration).
+2. Commit. Only committed code can be published.
+3. `make demo-release` — publishes the current commit:
+   backs up the demo database, builds the images (the site stays up), restarts the demo
+   (migrations run at startup), smoke-tests `algiagraph.com`, and **rolls back automatically**
+   (code and database) if the new version is unhealthy. Refuses to run while an extraction job is
+   running on the demo (`FORCE=1` to override). Creates a local git tag `demo-YYYYMMDD-HHMMSS`.
+4. Something wrong after publishing? `make demo-rollback` puts the previous release back. If the
+   release migrated the database, it asks before restoring the pre-release backup (changes made
+   since that release are lost; a safety backup is taken first).
+
+Other commands: `make demo-status`, `make demo-logs`, `make demo-backup`, `make edge-reload`.
+
+### Backups
+
+- `scripts/backup-db.sh` writes verified `pg_dump -Fc` files to `/srv/backups/hyphagraph`
+  (outside the repository).
+- Daily at 03:17 UTC via the `ubuntu` crontab (14 kept), plus one before every release and
+  rollback (kept until deleted by hand).
+- Restore into a running database: `docker exec -i hyphagraph-demo-db-1 sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < FILE.dump`
+- Backups live on the same disk as the database: copy them off the server from time to time.
+
+### Files outside the repository
+
+- `/srv/hyphagraph-demo/.env` — demo secrets (copied once from `/srv/hyphagraph/.env`; edit there).
+- `/srv/hyphagraph-demo/releases/<tag>/` — the last releases (source archive + release info).
+- `/srv/hyphagraph-demo/state/{current,previous}` — which release is live.
+
 ## 1. Files added to simplify deployments
 
 ### Compose
@@ -60,7 +104,7 @@ DNS:
 
 ---
 
-## 3. Current setup: deploy DEV on the VPS
+## 3. Initial setup: deploy DEV on the VPS (historical; see section 0)
 
 ### 3.1 Clone the repository
 

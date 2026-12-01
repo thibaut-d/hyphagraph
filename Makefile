@@ -179,6 +179,44 @@ prod-check: ## Verify the production deployment is healthy
 		|| (echo "Web health check FAILED" && exit 1)
 
 ## -------------------------
+## Public demo (algiagraph.com) and dev (dev.algiagraph.com) — see docs/DEPLOY.md
+## -------------------------
+
+COMPOSE_EDGE = docker compose -f deploy/edge/docker-compose.edge.yml
+
+.PHONY: demo-release
+demo-release: ## Publish the current commit to algiagraph.com (backup + auto-rollback)
+	bash scripts/demo.sh release
+
+.PHONY: demo-rollback
+demo-rollback: ## Put the previous release back on algiagraph.com
+	bash scripts/demo.sh rollback
+
+.PHONY: demo-status
+demo-status: ## Show the running demo release and the last backups
+	bash scripts/demo.sh status
+
+.PHONY: demo-logs
+demo-logs: ## Follow the demo API logs
+	docker logs -f --tail 100 hyphagraph-demo-api-1
+
+.PHONY: demo-backup
+demo-backup: ## Back up the demo database now (/srv/backups/hyphagraph)
+	bash scripts/backup-db.sh manual
+
+.PHONY: dev-refresh-db
+dev-refresh-db: ## Copy the demo's real data into the dev database
+	bash scripts/demo.sh dev-refresh-db
+
+.PHONY: edge-up
+edge-up: ## Start the edge Caddy (ports 80/443, all sites)
+	$(COMPOSE_EDGE) up -d
+
+.PHONY: edge-reload
+edge-reload: ## Reload the edge Caddy after editing Caddyfile.edge or /srv/caddy-sites
+	docker exec hyphagraph-edge-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+
+## -------------------------
 ## Cleanup
 ## -------------------------
 

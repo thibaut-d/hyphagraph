@@ -1,0 +1,74 @@
+# Public demonstrator (algiagraph.com) — frozen release + real data (RD-5).
+#
+# Do not run by hand: use the release script, which builds the images from a git tag,
+# backs up the database and rolls back automatically if the new version is unhealthy.
+#   make demo-release    # publish the current commit
+#   make demo-rollback   # go back to the previous release
+#   make demo-status     # what is running, last backups
+#
+# Images are built locally as hyphagraph-demo-api:<tag> / hyphagraph-demo-web:<tag>.
+# Secrets come from /srv/hyphagraph-demo/.env (copied once from the dev .env; edit it there).
+# Traffic arrives through the edge Caddy (deploy/edge) on the "hyphagraph-edge" network.
+
+name: hyphagraph-demo
+
+services:
+  db:
+    image: postgres:16
+    env_file: ${DEMO_HOME:-/srv/hyphagraph-demo}/.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  api:
+    image: hyphagraph-demo-api:${DEMO_VERSION:?DEMO_VERSION is set by scripts/demo.sh}
+    command: >
+      sh -c "uv run alembic upgrade head &&
+             uv run python bootstrap_admin.py &&
+             exec uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --forwarded-allow-ips '*'"
+    env_file: ${DEMO_HOME:-/srv/hyphagraph-demo}/.env
+    environment:
+      ENV: production
+      FRONTEND_URL: https://algiagraph.com
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    networks:
+      default:
+      edge:
+        aliases: [demo-api]
+    restart: unless-stopped
+
+  web:
+    image: hyphagraph-demo-web:${DEMO_VERSION:?DEMO_VERSION is set by scripts/demo.sh}
+    depends_on:
+      - api
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      default:
+      edge:
+        aliases: [demo-web]
+    restart: unless-stopped
+
+networks:
+  edge:
+    name: hyphagraph-edge
+    external: true
+
+volumes:
+  postgres_data:

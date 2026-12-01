@@ -1,0 +1,39 @@
+# Edge Caddyfile (see deploy/edge/docker-compose.edge.yml).
+# Reload after any change: make edge-reload
+
+# Public demonstrator: frozen release + real data (docker-compose.demo.yml).
+algiagraph.com {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy demo-api:8000
+	}
+
+	handle {
+		reverse_proxy demo-web:80
+	}
+}
+
+www.algiagraph.com {
+	redir https://algiagraph.com{uri} permanent
+}
+
+# Development: live working tree (docker-compose.remote-dev.yml). Not for visitors.
+dev.algiagraph.com {
+	header X-Robots-Tag "noindex, nofollow"
+
+	handle /api/* {
+		reverse_proxy dev-api:8000
+	}
+
+	handle {
+		@html {
+			not path *.js *.css *.png *.svg *.ico *.woff2 *.woff *.ttf
+		}
+		header @html Cache-Control "no-store, no-cache, must-revalidate"
+		reverse_proxy dev-web:3000
+	}
+}
+
+# Other sites hosted on this server (one file per site, mounted read-only).
+import /etc/caddy/sites/*.caddy

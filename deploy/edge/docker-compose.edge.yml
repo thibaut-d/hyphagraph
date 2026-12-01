@@ -1,0 +1,47 @@
+# Edge reverse proxy for the VPS (RD-5).
+#
+# One Caddy owns ports 80/443 and routes:
+#   algiagraph.com      -> demo stack   (docker-compose.demo.yml, frozen release, real data)
+#   dev.algiagraph.com  -> dev stack    (docker-compose.remote-dev.yml, live working tree)
+#   /srv/caddy-sites/*  -> extra static sites (e.g. brindilo.com)
+#
+# It lives in its own compose project so demo releases and dev restarts never touch it.
+# Stacks reach each other through the external "hyphagraph-edge" network, using the
+# aliases demo-api / demo-web / dev-api / dev-web.
+#
+# Start:   make edge-up
+# Reload after editing deploy/caddy/Caddyfile.edge or /srv/caddy-sites/*.caddy:
+#          make edge-reload
+
+name: hyphagraph-edge
+
+services:
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ../caddy/Caddyfile.edge:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - /srv/caddy-sites:/etc/caddy/sites:ro
+      - /srv/brindilo:/srv/brindilo:ro
+    networks:
+      - edge
+    restart: unless-stopped
+
+networks:
+  edge:
+    name: hyphagraph-edge
+    external: true
+
+volumes:
+  # Reuse the certificates and config already issued to the former dev-stack Caddy.
+  caddy_data:
+    name: hyphagraph-dev_caddy_data
+    external: true
+  caddy_config:
+    name: hyphagraph-dev_caddy_config
+    external: true

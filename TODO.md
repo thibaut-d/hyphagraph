@@ -19,12 +19,17 @@ stay clean and working.
   `FAILED` with an explicit error message, then clean up these two. Done:
   `fail_orphaned_jobs` runs in `run_startup_tasks` (assumes one API process
   per database); both jobs are now `FAILED`.
-- [ ] RD-4 `frontend/src/components/source-detail/SourceEvidenceSection.tsx:83`
+- [x] RD-4 `frontend/src/components/source-detail/SourceEvidenceSection.tsx:83`
   — `tsc` error: i18n `TFunction` not assignable to the narrower
-  `(key, defaultValue?) => string` parameter. Fix: widen the parameter type.
-- [ ] RD-5 remote-dev serves the `/srv/hyphagraph` working tree live (bind
+  `(key, defaultValue?) => string` parameter. Fixed (2026-12-01) by typing the
+  parameter as i18next `TFunction`; the 10 type errors in frontend tests were
+  fixed at the same time, so `tsc --noEmit` is clean.
+- [x] RD-5 remote-dev serves the `/srv/hyphagraph` working tree live (bind
   mounts, vite dev server, `uvicorn --reload`); whatever branch is checked out
-  is what demo visitors see. Fix: decide on a demo branch/build policy.
+  is what demo visitors see. Fixed (2026-12-01): `algiagraph.com` runs a frozen
+  release with the real data (`docker-compose.demo.yml`, `make demo-release` /
+  `demo-rollback`), dev moves to `dev.algiagraph.com`, an edge Caddy fronts
+  both, and the database is backed up daily. See `docs/DEPLOY.md` section 0.
 
 ## Normalize Randomized Crossover Study Design Phrases
 

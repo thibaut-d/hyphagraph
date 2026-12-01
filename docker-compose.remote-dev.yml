@@ -1,22 +1,11 @@
-services:
-  caddy:
-    image: caddy:2
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./deploy/caddy/Caddyfile.dev:/etc/caddy/Caddyfile
-      - caddy_data:/data
-      - caddy_config:/config
-      - /srv/caddy-sites:/etc/caddy/sites:ro
-      - /srv/brindilo:/srv/brindilo:ro
-    depends_on:
-      api:
-        condition: service_healthy
-      web:
-        condition: service_started
-    restart: unless-stopped
+# Development stack (dev.algiagraph.com): serves the /srv/hyphagraph working tree live
+# (FastAPI --reload, Vite dev server). Visitors use the frozen demo stack instead
+# (docker-compose.demo.yml). Traffic arrives through the edge Caddy (deploy/edge).
+#
+# This stack has its own database. To copy the demo's real data into it:
+#   make dev-refresh-db
 
+services:
   db:
     image: postgres:16
     env_file:
@@ -41,6 +30,7 @@ services:
       - ./backend:/app
     environment:
       UV_LINK_MODE: copy
+      FRONTEND_URL: https://dev.algiagraph.com
     depends_on:
       db:
         condition: service_healthy
@@ -50,6 +40,10 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+    networks:
+      default:
+      edge:
+        aliases: [dev-api]
     restart: unless-stopped
 
   web:
@@ -59,15 +53,22 @@ services:
     env_file:
       - .env
     environment:
-      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: algiagraph.com
+      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: dev.algiagraph.com
     volumes:
       - ./frontend:/app
       - /app/node_modules
     depends_on:
       - api
+    networks:
+      default:
+      edge:
+        aliases: [dev-web]
     restart: unless-stopped
+
+networks:
+  edge:
+    name: hyphagraph-edge
+    external: true
 
 volumes:
   postgres_data:
-  caddy_data:
-  caddy_config:
