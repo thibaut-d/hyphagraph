@@ -7,7 +7,6 @@ from sqlalchemy.orm import selectinload
 from app.schemas.relation import RelationWrite, RelationRead
 from app.schemas.pagination import PaginatedResponse
 from app.repositories.relation_repo import RelationRepository
-from app.repositories.computed_relation_repo import ComputedRelationRepository
 from app.models.entity import Entity
 from app.models.entity_revision import EntityRevision
 from app.models.relation import Relation
@@ -102,12 +101,7 @@ class RelationService:
 
             await self.db.flush()  # Ensure roles are created
 
-            # 5. Invalidate inference cache for all affected entities
-            computed_repo = ComputedRelationRepository(self.db)
-            for entity_id in {role_data.entity_id for role_data in payload.roles}:
-                await computed_repo.delete_by_entity_id(entity_id)
-
-            # 6. Commit transaction
+            # 5. Commit transaction
             await self.db.commit()
 
             # 7. Refresh to get the roles relationship populated
@@ -265,17 +259,7 @@ class RelationService:
             # 3. Validate referenced entity IDs exist
             await self._validate_entity_ids(payload.roles)
 
-            # 4. Capture old entity IDs for cache invalidation before revision changes
-            old_revision = await get_current_revision(
-                db=self.db,
-                revision_class=RelationRevision,
-                parent_id_field='relation_id',
-                parent_id=relation.id,
-                load_relationships=['roles'],
-            )
-            old_entity_ids = {role.entity_id for role in old_revision.roles}
-
-            # 5. Create new revision with updated data
+            # 4. Create new revision with updated data
             revision_data = relation_revision_from_write(payload)
             if not user_id:
                 logger.warning("Updating relation revision without user attribution (user_id=None) for relation_id=%s", relation_id)
@@ -304,13 +288,7 @@ class RelationService:
 
             await self.db.flush()  # Ensure roles are created
 
-            # 5. Invalidate inference cache for old and new entity IDs
-            computed_repo = ComputedRelationRepository(self.db)
-            all_affected_entity_ids = old_entity_ids | {role_data.entity_id for role_data in payload.roles}
-            for entity_id in all_affected_entity_ids:
-                await computed_repo.delete_by_entity_id(entity_id)
-
-            # 6. Commit transaction
+            # 5. Commit transaction
             await self.db.commit()
 
             # 7. Refresh to get the roles relationship populated
@@ -344,24 +322,8 @@ class RelationService:
                     relation_id=str(relation_id)
                 )
 
-            # Capture entity IDs from ALL revisions before deleting — the cascade
-            # will remove all revisions, not just the current one.  An entity that
-            # appeared in a historical revision may still have stale ComputedRelations.
-            all_entity_ids_stmt = (
-                select(RelationRoleRevision.entity_id)
-                .join(RelationRevision, RelationRoleRevision.relation_revision_id == RelationRevision.id)
-                .where(RelationRevision.relation_id == relation.id)
-            )
-            all_entity_ids_result = await self.db.execute(all_entity_ids_stmt)
-            entity_ids_to_invalidate = {row[0] for row in all_entity_ids_result.all()}
-
             # Delete the relation (cascade should handle revisions and role revisions)
             await self.repo.delete(relation)
-
-            # Invalidate inference cache for all affected entities
-            computed_repo = ComputedRelationRepository(self.db)
-            for entity_id in entity_ids_to_invalidate:
-                await computed_repo.delete_by_entity_id(entity_id)
 
             await self.db.commit()
 

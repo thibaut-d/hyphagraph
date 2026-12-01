@@ -14,12 +14,10 @@ async def test_run_startup_tasks_skips_admin_bootstrap(db_session):
 
 
 @pytest.mark.asyncio
-async def test_run_bootstrap_tasks_bootstraps_admin_and_system_source(db_session):
-    with patch("app.startup.create_system_source", new_callable=AsyncMock) as mock_system_source, \
-         patch("app.startup.bootstrap_admin_user", new_callable=AsyncMock) as mock_bootstrap:
+async def test_run_bootstrap_tasks_bootstraps_admin(db_session):
+    with patch("app.startup.bootstrap_admin_user", new_callable=AsyncMock) as mock_bootstrap:
         await run_bootstrap_tasks(db_session)
 
-    mock_system_source.assert_awaited_once_with(db_session)
     mock_bootstrap.assert_awaited_once_with(db_session)
 
 

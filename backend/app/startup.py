@@ -5,7 +5,6 @@ Startup tasks run automatically when the app launches and must stay non-privileg
 Bootstrap tasks are explicit setup operations used for test resets or initial environment setup.
 """
 import logging
-from uuid import UUID, uuid4
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -13,8 +12,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.models.user import User
-from app.models.source import Source
-from app.models.source_revision import SourceRevision
 from app.services.long_running_job_service import fail_orphaned_jobs
 from app.services.user_service import UserService
 from app.schemas.auth import UserRegister
@@ -88,75 +85,6 @@ async def bootstrap_admin_user(db: AsyncSession) -> None:
         raise
 
 
-async def create_system_source(db: AsyncSession) -> None:
-    """
-    Create system source for computed relations if it doesn't exist.
-
-    The system source is used as the provenance for all computed inferences.
-    Its ID is stored in settings.SYSTEM_SOURCE_ID.
-
-    This function is idempotent - it's safe to call multiple times.
-
-    Args:
-        db: Database session
-    """
-    try:
-        # Check if system source already exists by ID or by title
-        if settings.SYSTEM_SOURCE_ID:
-            stmt = select(Source).where(Source.id == UUID(settings.SYSTEM_SOURCE_ID))
-            result = await db.execute(stmt)
-            existing = result.scalar_one_or_none()
-
-            if existing:
-                logger.info(f"System source already exists: {settings.SYSTEM_SOURCE_ID}")
-                return
-
-        # Also check by title to avoid duplicates
-        stmt = select(Source).join(SourceRevision).where(
-            SourceRevision.title == "HyphaGraph Inference Engine",
-            SourceRevision.is_current == True
-        )
-        result = await db.execute(stmt)
-        existing = result.scalar_one_or_none()
-
-        if existing:
-            logger.info(f"System source already exists (found by title): {existing.id}")
-            logger.info(f"Consider setting SYSTEM_SOURCE_ID={existing.id} in .env to avoid this check")
-            return
-
-        # Create system source
-        logger.info("Creating system source for computed inferences...")
-
-        source = Source(id=uuid4())
-        db.add(source)
-        await db.flush()
-
-        # Create source revision
-        revision = SourceRevision(
-            source_id=source.id,
-            kind="system",
-            title="HyphaGraph Inference Engine",
-            url="https://github.com/yourusername/hyphagraph",
-            year=2025,
-            origin="system",
-            trust_level=1.0,  # Maximum trust for system computations
-            is_current=True,
-        )
-        db.add(revision)
-        await db.commit()
-
-        logger.info(f"System source created: {source.id}")
-        logger.info(f"Set SYSTEM_SOURCE_ID={source.id} in your .env.test file to persist across restarts")
-
-        # Note: We can't update settings.SYSTEM_SOURCE_ID here as it's immutable
-        # The admin needs to add it to .env.test manually
-
-    except Exception as e:
-        logger.error(f"Failed to create system source: {e}")
-        await db.rollback()
-        raise
-
-
 async def run_startup_tasks(db: AsyncSession) -> None:
     """
     Run non-privileged automatic startup tasks.
@@ -165,7 +93,6 @@ async def run_startup_tasks(db: AsyncSession) -> None:
         db: Database session
     """
     logger.info("Running startup tasks...")
-    await create_system_source(db)
     await fail_orphaned_jobs(db)
     logger.info("Startup tasks completed")
 
@@ -181,6 +108,5 @@ async def run_bootstrap_tasks(db: AsyncSession) -> None:
         db: Database session
     """
     logger.info("Running bootstrap tasks...")
-    await create_system_source(db)
     await bootstrap_admin_user(db)
     logger.info("Bootstrap tasks completed")

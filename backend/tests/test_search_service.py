@@ -136,7 +136,7 @@ async def test_entities_with_terms(db_session, ui_category):
 
 
 @pytest.fixture
-async def test_sources(db_session, system_source):
+async def test_sources(db_session):
     """Create test sources for search."""
     db = db_session
     sources = []

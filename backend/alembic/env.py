@@ -25,7 +25,6 @@ from app.models.ui_category import UiCategory
 from app.models.entity_term import EntityTerm
 from app.models.attribute import Attribute
 from app.models.relation_role_revision import RelationRoleRevision
-from app.models.computed_relation import ComputedRelation
 from app.models.inference_cache import InferenceCache
 from app.models.refresh_token import RefreshToken
 from app.models.audit_log import AuditLog

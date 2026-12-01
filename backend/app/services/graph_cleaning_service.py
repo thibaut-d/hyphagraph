@@ -5,18 +5,15 @@ from typing import Any
 from uuid import UUID
 
 from fastapi import status
-from sqlalchemy import select, update
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.llm.base import LLMError, LLMProvider
-from app.mappers.relation_mapper import relation_to_read
 from app.models.graph_cleaning_decision import GraphCleaningDecision
 from app.models.relation import Relation
 from app.models.relation_revision import RelationRevision
-from app.models.relation_role_revision import RelationRoleRevision
 from app.models.source_revision import SourceRevision
-from app.repositories.computed_relation_repo import ComputedRelationRepository
 from app.schemas.relation import RelationWrite, RoleRevisionWrite
 from app.schemas.graph_cleaning import (
     DuplicateRelationCandidate,
@@ -212,11 +209,6 @@ class GraphCleaningService:
         if missing_ids:
             raise RelationNotFoundException(str(next(iter(missing_ids))))
 
-        affected_entity_ids = {
-            role.entity_id
-            for _, revision in rows
-            for role in revision.roles
-        }
         for relation, revision in rows:
             revision.notes = {
                 **(revision.notes or {}),
@@ -225,10 +217,6 @@ class GraphCleaningService:
                 ),
             }
             relation.is_rejected = True
-
-        computed_repo = ComputedRelationRepository(self.db)
-        for entity_id in affected_entity_ids:
-            await computed_repo.delete_by_entity_id(entity_id)
 
         result_payload = {
             "action": "mark_duplicate_relations",

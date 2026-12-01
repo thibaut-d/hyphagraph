@@ -84,7 +84,6 @@ from app.models.ui_category import UiCategory  # noqa: F401
 from app.models.entity_term import EntityTerm  # noqa: F401
 from app.models.attribute import Attribute  # noqa: F401
 from app.models.relation_role_revision import RelationRoleRevision  # noqa: F401
-from app.models.computed_relation import ComputedRelation  # noqa: F401
 from app.models.refresh_token import RefreshToken  # noqa: F401
 from app.models.audit_log import AuditLog  # noqa: F401
 from app.models.relation_type import RelationType  # noqa: F401

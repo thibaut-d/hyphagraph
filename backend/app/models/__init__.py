@@ -26,7 +26,6 @@ from app.models.relation_role_revision import RelationRoleRevision
 
 # Attributes and computed
 from app.models.attribute import Attribute
-from app.models.computed_relation import ComputedRelation
 from app.models.inference_cache import InferenceCache
 
 # LLM extraction review
@@ -48,7 +47,6 @@ __all__ = [
     "RelationRevision",
     "RelationRoleRevision",
     "Attribute",
-    "ComputedRelation",
     "InferenceCache",
     "StagedExtraction",
     "ExtractionStatus",
