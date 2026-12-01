@@ -54,3 +54,6 @@ dist-ssr/
 *.sw?
 # .vscode/
 nul
+
+# Extraction benchmark recordings (scripts/eval_extraction.py)
+backend/.eval/

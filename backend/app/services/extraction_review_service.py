@@ -31,6 +31,7 @@ from app.schemas.staged_extraction import (
     ReviewStats,
     MaterializationResult,
 )
+from app.services.extraction_canonicalizer import claim_key, claim_key_from_data
 from app.services.extraction_validation_service import ValidationResult, validate_relation_structure
 from app.services.extraction_review.auto_commit import check_auto_commit_eligible, run_auto_commit
 from app.services.extraction_review.materialization import (
@@ -202,8 +203,14 @@ class ExtractionReviewService:
         reconcile_staged_extractions to link the resulting IDs back.
         """
         staged_extractions = []
+        known_entities, known_claims = await self._already_staged_keys(source_id)
+        skipped = 0
 
         for entity, validation_result in entities:
+            if entity.slug in known_entities:
+                skipped += 1
+                continue
+            known_entities.add(entity.slug)
             staged, _ = await self.stage_extraction(
                 ExtractionType.ENTITY, entity, source_id, validation_result,
                 llm_model, llm_provider, auto_materialize=auto_materialize,
@@ -212,6 +219,11 @@ class ExtractionReviewService:
             staged_extractions.append(staged)
 
         for relation, validation_result in relations:
+            key = claim_key(relation)
+            if key in known_claims:
+                skipped += 1
+                continue
+            known_claims.add(key)
             staged, _ = await self.stage_extraction(
                 ExtractionType.RELATION, relation, source_id, validation_result,
                 llm_model, llm_provider, auto_materialize=auto_materialize,
@@ -220,10 +232,30 @@ class ExtractionReviewService:
             staged_extractions.append(staged)
 
         logger.info(
-            "Staged batch of %d extractions (%d entities, %d relations)",
-            len(staged_extractions), len(entities), len(relations),
+            "Staged batch of %d extractions (%d entities, %d relations; %d already staged for this source)",
+            len(staged_extractions), len(entities), len(relations), skipped,
         )
         return staged_extractions
+
+    async def _already_staged_keys(self, source_id: UUID) -> tuple[set[str], set[tuple]]:
+        """Entity slugs and relation claim keys already staged for this source (rejected
+        items excluded), so re-extracting a source never stages the same claim twice."""
+        result = await self.db.execute(
+            select(StagedExtraction.extraction_type, StagedExtraction.extraction_data).where(
+                StagedExtraction.source_id == source_id,
+                StagedExtraction.status != ExtractionStatus.REJECTED,
+            )
+        )
+        entity_slugs: set[str] = set()
+        claims: set[tuple] = set()
+        for extraction_type, data in result.all():
+            data = data or {}
+            if extraction_type == ExtractionType.ENTITY:
+                if data.get("slug"):
+                    entity_slugs.add(data["slug"])
+            else:
+                claims.add(claim_key_from_data(data))
+        return entity_slugs, claims
 
     # =========================================================================
     # Review Operations

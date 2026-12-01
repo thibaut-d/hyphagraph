@@ -31,6 +31,7 @@ from app.services.extraction_validation_service import (
     ValidationLevel,
     ValidationResult,
 )
+from app.services.extraction_canonicalizer import ExtractionCanonicalizer
 from app.services.extraction_semantic_normalizer import ExtractionSemanticNormalizer
 from app.utils.confidence_filter import filter_by_confidence
 
@@ -76,6 +77,7 @@ class BatchExtractionOrchestrator:
         self.chunk_overlap_chars = max(0, min(chunk_overlap_chars, self.max_chunk_chars // 2))
         self.max_chunks = max(1, max_chunks)
         self.semantic_normalizer = ExtractionSemanticNormalizer()
+        self.canonicalizer = ExtractionCanonicalizer()
         if db:
             from app.services.relation_type_service import RelationTypeService
             from app.services.entity_category_service import EntityCategoryService
@@ -161,6 +163,11 @@ class BatchExtractionOrchestrator:
         return entities, relations, entity_results, relation_results
 
     async def _call_llm_for_batch(self, text: str) -> BatchExtractionResponse:
+        # Consolidate the complete extraction (all chunks and gleaning passes) so the
+        # same claim is encoded one way and counted once.
+        return self.canonicalizer.finalize(await self._collect_batch_response(text), source_text=text)
+
+    async def _collect_batch_response(self, text: str) -> BatchExtractionResponse:
         chunks = self._split_text_for_extraction(text)
         if len(chunks) == 1:
             return await self._extract_single_batch_response(chunks[0])

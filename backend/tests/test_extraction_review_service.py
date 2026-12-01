@@ -1464,6 +1464,41 @@ async def test_stage_batch_with_entities_and_relations(
     assert ExtractionType.RELATION in types
 
 
+@pytest.mark.asyncio
+async def test_stage_batch_does_not_restage_known_claims(
+    review_service, sample_source, entity_slugs_in_db,
+    high_confidence_entity, high_confidence_validation, uncertain_validation
+):
+    """Re-extracting a source must not stage the same entity or claim a second time."""
+    from app.llm.schemas import ExtractedRelation, ExtractedRole
+
+    def relation(span):
+        return ExtractedRelation(
+            relation_type="treats",
+            roles=[
+                ExtractedRole(entity_slug="drug-agent", role_type="agent"),
+                ExtractedRole(entity_slug="pain-condition", role_type="target"),
+            ],
+            confidence="medium",
+            text_span=span,
+        )
+
+    batch = dict(source_id=sample_source.id, llm_model="claude-opus-5-5", llm_provider="anthropic")
+    first = await review_service.stage_batch(
+        entities=[(high_confidence_entity, high_confidence_validation)],
+        relations=[(relation("drug-agent treats pain-condition"), uncertain_validation)],
+        **batch,
+    )
+    second = await review_service.stage_batch(
+        entities=[(high_confidence_entity, high_confidence_validation)],
+        relations=[(relation("drug-agent relieved pain-condition"), uncertain_validation)],
+        **batch,
+    )
+
+    assert len(first) == 2
+    assert second == []
+
+
 # === Test auto_commit_eligible_extractions ===
 
 

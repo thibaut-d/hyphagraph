@@ -1,5 +1,4 @@
 import pytest
-from pydantic import ValidationError
 
 from app.api.document_extraction_dependencies import raise_internal_api_exception
 from app.llm.schemas import validate_batch_extraction
@@ -315,9 +314,10 @@ def test_validate_batch_extraction_normalizes_relation_type_aliases(
     assert result.relations[0].relation_type == expected_relation_type
 
 
-def test_validate_batch_extraction_rejects_causes_relation_without_agent():
-    with pytest.raises(ValidationError) as exc_info:
-        validate_batch_extraction(
+def test_validate_batch_extraction_drops_causes_relation_without_agent(caplog):
+    """An invalid relation is dropped on its own; the rest of the extraction survives."""
+    with caplog.at_level("WARNING"):
+        result = validate_batch_extraction(
             {
                 "entities": [
                     {
@@ -349,7 +349,9 @@ def test_validate_batch_extraction_rejects_causes_relation_without_agent():
             }
         )
 
-    assert "missing required core roles" in str(exc_info.value)
+    assert result.relations == []
+    assert [entity.slug for entity in result.entities] == ["nausea", "placebo"]
+    assert "missing required core roles" in caplog.text
 
 
 def test_validate_batch_extraction_drops_one_role_relation_before_validation():
@@ -732,33 +734,35 @@ def test_validate_batch_extraction_treats_null_like_strings_as_missing(null_like
 
 
 def test_validate_batch_extraction_still_rejects_real_invalid_enum_values():
-    """Only null-like strings are softened; genuinely wrong values must still fail."""
-    with pytest.raises(ValidationError):
-        validate_batch_extraction(
-            {
-                "entities": [
-                    {
-                        "slug": "baduanjin",
-                        "summary": "Baduanjin is a qigong exercise evaluated in the source.",
-                        "category": "treatment",
-                        "confidence": "high",
-                        "text_span": "Baduanjin",
+    """Only null-like strings are softened; a genuinely wrong value invalidates that relation."""
+    result = validate_batch_extraction(
+        {
+            "entities": [
+                {
+                    "slug": "baduanjin",
+                    "summary": "Baduanjin is a qigong exercise evaluated in the source.",
+                    "category": "treatment",
+                    "confidence": "high",
+                    "text_span": "Baduanjin",
+                },
+            ],
+            "relations": [
+                {
+                    "relation_type": "treats",
+                    "roles": [
+                        {"entity_slug": "baduanjin", "role_type": "agent"},
+                        {"entity_slug": "baduanjin", "role_type": "target"},
+                    ],
+                    "confidence": "medium",
+                    "text_span": "Baduanjin alleviates pain",
+                    "evidence_context": {
+                        "statement_kind": "finding",
+                        "finding_polarity": "definitely-yes",
                     },
-                ],
-                "relations": [
-                    {
-                        "relation_type": "treats",
-                        "roles": [
-                            {"entity_slug": "baduanjin", "role_type": "agent"},
-                            {"entity_slug": "baduanjin", "role_type": "target"},
-                        ],
-                        "confidence": "medium",
-                        "text_span": "Baduanjin alleviates pain",
-                        "evidence_context": {
-                            "statement_kind": "finding",
-                            "finding_polarity": "definitely-yes",
-                        },
-                    }
-                ],
-            }
-        )
+                }
+            ],
+        }
+    )
+
+    assert result.relations == []
+    assert [entity.slug for entity in result.entities] == ["baduanjin"]

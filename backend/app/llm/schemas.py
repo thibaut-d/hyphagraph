@@ -9,7 +9,7 @@ Defines structured schemas for:
 import logging
 import re
 from typing import Literal
-from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
+from pydantic import AliasChoices, BaseModel, Field, ValidationError, field_validator, model_validator
 
 logger = logging.getLogger(__name__)
 
@@ -752,11 +752,55 @@ def validate_batch_extraction(data: JsonObject) -> BatchExtractionResponse:
                         relation.get("relation_type"),
                     )
                     continue
+            if isinstance(relation, dict):
+                _promote_outcome_to_missing_target(relation)
+            # One invalid relation must not discard the whole extraction: validate each
+            # relation on its own and drop only the ones that cannot be repaired.
+            try:
+                ExtractedRelation.model_validate(relation)
+            except ValidationError as exc:
+                logger.warning(
+                    "Dropping invalid relation %r: %s",
+                    relation.get("relation_type") if isinstance(relation, dict) else relation,
+                    exc.errors()[0].get("msg") if exc.errors() else exc,
+                )
+                continue
             valid_relations.append(relation)
         data = dict(data)
         data["relations"] = valid_relations
 
+    if isinstance(data.get("entities"), list):
+        valid_entities: list[object] = []
+        for entity in data["entities"]:
+            try:
+                ExtractedEntity.model_validate(entity)
+            except ValidationError as exc:
+                logger.warning(
+                    "Dropping invalid entity %r: %s",
+                    entity.get("slug") if isinstance(entity, dict) else entity,
+                    exc.errors()[0].get("msg") if exc.errors() else exc,
+                )
+                continue
+            valid_entities.append(entity)
+        data = dict(data)
+        data["entities"] = valid_entities
+
     return BatchExtractionResponse.model_validate(data)
+
+
+def _promote_outcome_to_missing_target(relation: dict) -> None:
+    """A treats/prevents relation that names its endpoint as `outcome` but has no
+    `target` means the same thing: use the single outcome as the target."""
+    if relation.get("relation_type") not in {"treats", "prevents"}:
+        return
+    roles = relation.get("roles")
+    if not isinstance(roles, list) or any(
+        isinstance(r, dict) and r.get("role_type") == "target" for r in roles
+    ):
+        return
+    outcomes = [r for r in roles if isinstance(r, dict) and r.get("role_type") == "outcome"]
+    if len(outcomes) == 1:
+        outcomes[0]["role_type"] = "target"
 
 
 ExtractedRelation.model_rebuild()

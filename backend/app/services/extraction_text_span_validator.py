@@ -47,6 +47,15 @@ _SINGLE_MEMBER_ROLE_GROUP_LIMITS: dict[str, tuple[tuple[str, ...], ...]] = {
 }
 
 
+_UNICODE_SPACES_RE = re.compile(r"[\s\u00a0\u2000-\u200b\u202f\u205f\u3000]+")
+_UNICODE_DASHES_RE = re.compile(r"[\u2010-\u2015\u2212\ufe63\uff0d]")
+
+
+def _canonical_typography(text: str) -> str:
+    """Collapse every kind of space to one plain space and every dash/minus to '-'."""
+    return _UNICODE_SPACES_RE.sub(" ", _UNICODE_DASHES_RE.sub("-", text)).strip()
+
+
 @dataclass
 class ValidationResult:
     """
@@ -175,6 +184,7 @@ class TextSpanValidator:
                 relation,
                 exact_match,
                 entity_lookup or {},
+                source_text,
             )
             if grounding_result is not None:
                 return grounding_result
@@ -193,6 +203,7 @@ class TextSpanValidator:
                     relation,
                     fuzzy_match,
                     entity_lookup or {},
+                    source_text,
                 )
                 if grounding_result is not None:
                     return grounding_result
@@ -265,6 +276,7 @@ class TextSpanValidator:
         relation: ExtractedRelation,
         local_span: str,
         entity_lookup: dict[str, ExtractedEntity],
+        source_text: str | None = None,
     ) -> ValidationResult | None:
         if not entity_lookup:
             return None
@@ -273,6 +285,7 @@ class TextSpanValidator:
             relation,
             local_span,
             entity_lookup,
+            source_text,
         )
         if not ungrounded_flags:
             return None
@@ -335,15 +348,30 @@ class TextSpanValidator:
         relation: ExtractedRelation,
         local_span: str,
         entity_lookup: dict[str, ExtractedEntity],
+        source_text: str | None = None,
     ) -> list[str]:
+        """Core participants (the role groups the relation type requires) must be named in
+        the claim span itself. Contextual participants (population, comparator, the disease
+        in a treatment claim…) only need to appear somewhere in the source: an abstract
+        names the studied population once, not in every result sentence."""
         invalid_flags: list[str] = []
+        core_role_types = {
+            role_type
+            for role_group in get_missing_required_relation_roles(relation.relation_type, [])
+            for role_type in role_group
+        }
 
         for role in relation.roles:
             entity = entity_lookup.get(role.entity_slug)
             candidate_mentions = self._candidate_mentions_for_role(role, entity)
+            search_text = (
+                local_span
+                if role.role_type in core_role_types or not source_text
+                else source_text
+            )
 
             if any(
-                self._span_mentions_candidate(local_span, candidate)
+                self._span_mentions_candidate(search_text, candidate)
                 for candidate in candidate_mentions
                 if candidate
             ):
@@ -414,6 +442,14 @@ class TextSpanValidator:
         if span_lower in source_lower:
             idx = source_lower.index(span_lower)
             return source_text[idx : idx + len(text_span_clean)]
+
+        # Same characters, different typography: abstracts use thin / non-breaking spaces
+        # and typographic dashes that LLMs copy back as plain ones.
+        canonical_source = _canonical_typography(source_text).lower()
+        canonical_span = _canonical_typography(text_span_clean).lower()
+        if canonical_span and canonical_span in canonical_source:
+            idx = canonical_source.index(canonical_span)
+            return _canonical_typography(source_text)[idx : idx + len(canonical_span)]
 
         return None
 

@@ -411,6 +411,86 @@ class TestExtractionValidationService:
         assert "relation_role_not_grounded_locally" in results[0].flags
         assert "ungrounded_relation_role:control_group:placebo" in results[0].flags
 
+    async def test_span_matches_despite_thin_spaces_and_typographic_dashes(self):
+        """Abstracts use thin spaces and minus signs; LLMs copy them back as plain ones."""
+        service = ExtractionValidationService(validation_level="moderate")
+        source_text = "After 1\u2009year, duloxetine reduced pain (mean difference \u22121.56; p\u2009=\u20090.03)."
+        entities = [
+            ExtractedEntity(slug="duloxetine", category="drug", confidence="high", text_span="duloxetine"),
+            ExtractedEntity(slug="pain", category="symptom", confidence="high", text_span="pain"),
+        ]
+        relations = [
+            ExtractedRelation(
+                relation_type="treats",
+                roles=[
+                    {"entity_slug": "duloxetine", "role_type": "agent"},
+                    {"entity_slug": "pain", "role_type": "target"},
+                ],
+                confidence="high",
+                text_span="After 1 year, duloxetine reduced pain (mean difference -1.56; p = 0.03).",
+            ),
+        ]
+
+        _, results = await service.validate_relations(relations, source_text, entities=entities)
+
+        assert results[0].is_valid is True
+        assert "relation_text_span_not_found" not in results[0].flags
+
+    async def test_contextual_role_may_be_named_elsewhere_in_the_abstract(self):
+        """An abstract names the studied population once; result sentences do not repeat it."""
+        service = ExtractionValidationService(validation_level="moderate")
+        source_text = (
+            "We pooled randomized trials in adults with fibromyalgia. "
+            "Duloxetine reduced pain compared with placebo."
+        )
+        entities = [
+            ExtractedEntity(slug="duloxetine", category="drug", confidence="high", text_span="Duloxetine"),
+            ExtractedEntity(slug="pain", category="symptom", confidence="high", text_span="pain"),
+            ExtractedEntity(slug="fibromyalgia", category="disease", confidence="high", text_span="fibromyalgia"),
+        ]
+        relations = [
+            ExtractedRelation(
+                relation_type="treats",
+                roles=[
+                    {"entity_slug": "duloxetine", "role_type": "agent"},
+                    {"entity_slug": "pain", "role_type": "target"},
+                    {"entity_slug": "fibromyalgia", "role_type": "condition"},
+                ],
+                confidence="high",
+                text_span="Duloxetine reduced pain compared with placebo.",
+            ),
+        ]
+
+        _, results = await service.validate_relations(relations, source_text, entities=entities)
+
+        assert results[0].is_valid is True
+        assert results[0].flags == []
+
+    async def test_core_role_must_be_in_the_claim_span(self):
+        """The intervention and the outcome must be named by the claim itself."""
+        service = ExtractionValidationService(validation_level="moderate")
+        source_text = "Duloxetine was well tolerated. Treatment reduced pain compared with placebo."
+        entities = [
+            ExtractedEntity(slug="duloxetine", category="drug", confidence="high", text_span="Duloxetine"),
+            ExtractedEntity(slug="pain", category="symptom", confidence="high", text_span="pain"),
+        ]
+        relations = [
+            ExtractedRelation(
+                relation_type="treats",
+                roles=[
+                    {"entity_slug": "duloxetine", "role_type": "agent"},
+                    {"entity_slug": "pain", "role_type": "target"},
+                ],
+                confidence="high",
+                text_span="Treatment reduced pain compared with placebo.",
+            ),
+        ]
+
+        _, results = await service.validate_relations(relations, source_text, entities=entities)
+
+        assert results[0].is_valid is False
+        assert "ungrounded_relation_role:agent:duloxetine" in results[0].flags
+
     async def test_validate_relations_accepts_role_source_mentions_for_abbreviations(self):
         """Role-level source mentions should ground abbreviation-heavy local spans."""
         service = ExtractionValidationService(validation_level="moderate")

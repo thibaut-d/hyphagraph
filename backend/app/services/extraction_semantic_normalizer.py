@@ -378,6 +378,12 @@ class ExtractionSemanticNormalizer:
             normalized_roles,
             relation_type=normalized_relation_type,
         )
+        if normalized_relation_type != relation.relation_type and get_missing_required_relation_roles(
+            normalized_relation_type,
+            [role.role_type for role in normalized_roles],
+        ):
+            # An inferred type must never produce a relation its own schema rejects.
+            normalized_relation_type = relation.relation_type
 
         normalized_evidence_context = self._normalize_evidence_context(
             relation.evidence_context,
@@ -578,18 +584,15 @@ class ExtractionSemanticNormalizer:
             return roles
 
         has_target = any(role.role_type == "target" for role in roles)
-        outcome_roles = [role for role in roles if role.role_type == "outcome"]
-        if has_target or len(outcome_roles) != 1:
+        if has_target or not any(role.role_type == "outcome" for role in roles):
             return roles
 
-        promoted_role = outcome_roles[0].model_copy(update={"role_type": "target"})
-        normalized_roles: list[ExtractedRole] = []
-        for role in roles:
-            if role is outcome_roles[0]:
-                normalized_roles.append(promoted_role)
-            else:
-                normalized_roles.append(role)
-        return normalized_roles
+        # Several outcomes become several targets; the canonicalizer then splits the
+        # relation into one claim per target.
+        return [
+            role.model_copy(update={"role_type": "target"}) if role.role_type == "outcome" else role
+            for role in roles
+        ]
 
     def _normalize_evidence_context(
         self,
