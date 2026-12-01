@@ -38,6 +38,19 @@ _VAGUE_AGGREGATE_ENTITY_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+# Generic, time- or availability-anchored treatment buckets with no named treatment:
+# "current-pharmacological-treatments", "currently-available-fibromyalgia-drugs",
+# "current-ivdd-therapies". Real comparators ("usual-care", "conventional-physiotherapy")
+# do not match.
+_VAGUE_TREATMENT_BUCKET_PATTERN = re.compile(
+    r"^(?:(?:current|currently|available|existing|standard|conventional|traditional|established|contemporary)-)+"
+    r"(?:available-)?(?:(?:pharmacological|pharmacologic|drug|medical|therapeutic|analgesic|pain)-)*"
+    r"(?:treatments?|therap(?:y|ies)|drugs|medications|medicines|pharmacotherap(?:y|ies)|options|techniques"
+    r"|approaches|interventions|analgesics|agents|modalities)(?:-for-[a-z0-9-]+)?$"
+    r"|^(?:currently-)?available-[a-z0-9-]+-(?:drugs|treatments|therapies|medications|options)$"
+    r"|^current-[a-z0-9]+-(?:therapies|treatments|drugs|medications)$"
+)
+
 _NULL_EFFECT_PATTERN = re.compile(
     r"\b("
     r"did not significantly|"
@@ -418,6 +431,8 @@ class ExtractionSemanticNormalizer:
         *,
         entity_lookup: dict[str, ExtractedEntity],
     ) -> bool:
+        if _VAGUE_TREATMENT_BUCKET_PATTERN.match(role.entity_slug):
+            return True
         if self._is_vague_aggregate_text(role.entity_slug):
             return True
         if role.source_mention and self._is_vague_aggregate_text(role.source_mention):
@@ -427,6 +442,8 @@ class ExtractionSemanticNormalizer:
     def _is_vague_aggregate_entity(self, entity: ExtractedEntity | None) -> bool:
         if entity is None:
             return False
+        if _VAGUE_TREATMENT_BUCKET_PATTERN.match(entity.slug):
+            return True
         candidate = " ".join(
             value.strip().replace("_", " ").replace("-", " ")
             for value in (entity.slug, entity.text_span)
