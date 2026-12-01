@@ -16,6 +16,10 @@ depends_on = None
 
 
 def upgrade() -> None:
+    # This revision id is longer than Alembic's default VARCHAR(32) version column;
+    # widen it first, or Alembic fails recording the revision on a fresh database.
+    # (Databases created before this fix were widened by hand; this is a no-op there.)
+    op.execute("ALTER TABLE alembic_version ALTER COLUMN version_num TYPE VARCHAR(128)")
     op.execute(
         """
         INSERT INTO relation_types (
