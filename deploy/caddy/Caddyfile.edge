@@ -19,6 +19,10 @@ www.algiagraph.com {
 }
 
 # Development: live working tree (docker-compose.remote-dev.yml). Not for visitors.
+# The Vite dev server must never be reachable without a password: on 2026-12-01 a
+# remote-code-execution flaw in it was exploited through the public site. Everything
+# except /api (same code as the demo API, which sends its own Bearer header) is behind
+# HTTP basic auth; credentials in /srv/hyphagraph-demo/edge.env (see dev-access.txt).
 dev.algiagraph.com {
 	header X-Robots-Tag "noindex, nofollow"
 
@@ -27,6 +31,9 @@ dev.algiagraph.com {
 	}
 
 	handle {
+		basic_auth {
+			{$DEV_BASIC_AUTH_USER} {$DEV_BASIC_AUTH_HASH}
+		}
 		@html {
 			not path *.js *.css *.png *.svg *.ico *.woff2 *.woff *.ttf
 		}

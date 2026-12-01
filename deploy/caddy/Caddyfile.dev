@@ -1,4 +1,10 @@
 algiagraph.com {
+    # Incident 2026-12-01: block the Vite dev-server RCE vector (glob-option injection
+    # through virtual module ids). Stopgap until the demo/dev cutover (RD-5).
+    @vite_rce path /@id/__vite-browser-external* /@id/__x00__*
+    handle @vite_rce {
+        respond 404
+    }
     handle /api/* {
         reverse_proxy api:8000
     }

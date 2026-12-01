@@ -18,6 +18,8 @@ name: hyphagraph-edge
 services:
   caddy:
     image: caddy:2
+    # Basic-auth credentials for dev.algiagraph.com (not in git).
+    env_file: /srv/hyphagraph-demo/edge.env
     ports:
       - "80:80"
       - "443:443"
