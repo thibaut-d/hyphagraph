@@ -140,6 +140,7 @@ export const mockInference: InferenceDetailRead = {
       kind: "treats",
       participants: [{ role_type: "agent", entity_id: "entity-1", entity_slug: "paracetamol" }],
       comparators: [],
+      comparator_category: "unspecified" as const,
       score: 1,
       coverage: 0.8,
       confidence: 0.55,

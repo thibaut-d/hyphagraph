@@ -11,7 +11,7 @@ const { like, eachLike } = MatchersV3
 const PACT_DIR = path.resolve(__dirname, '../../../../../pacts')
 const ENTITY_ID = '123e4567-e89b-42d3-a456-426614174000'
 // Claim of the provider-state relation: treats(agent=ENTITY_ID, target=second entity).
-const CLAIM_ID = '64eaff519a6e15bb'
+const CLAIM_ID = '7de3e3cdbc95ed33'
 const SOURCE_ID = '223e4567-e89b-42d3-a456-426614174000'
 const RELATION_ID = '323e4567-e89b-42d3-a456-426614174000'
 

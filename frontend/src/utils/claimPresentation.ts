@@ -41,15 +41,19 @@ export function formatClaimStatement(claim: ClaimInference, t: Translate): strin
   return statement;
 }
 
-/** Comparators as a short phrase ("vs placebo, exercise"), or null. */
+/** What the claim is compared with: "vs placebo", "vs exercise, acupuncture", or
+ * "comparator not stated". The comparator type is part of the claim's identity. */
 export function formatClaimComparators(claim: ClaimInference, t: Translate): string | null {
-  if (!claim.comparators.length) {
-    return null;
+  if (claim.comparators.length) {
+    return t("claim.versus", {
+      defaultValue: "vs {{comparators}}",
+      comparators: claim.comparators.map((c) => c.entity_slug || c.entity_id).join(", "),
+    });
   }
-  return t("claim.versus", {
-    defaultValue: "vs {{comparators}}",
-    comparators: claim.comparators.map((c) => c.entity_slug || c.entity_id).join(", "),
-  });
+  if (claim.comparator_category === "unspecified") {
+    return t("claim.comparator_unspecified", { defaultValue: "comparator not stated" });
+  }
+  return null;
 }
 
 export function claimPath(entityRef: string, claimId: string): string {

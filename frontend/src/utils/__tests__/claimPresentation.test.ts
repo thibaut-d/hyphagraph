@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+
+import type { ClaimInference } from "../../types/inference";
+import { formatClaimComparators, formatClaimStatement } from "../claimPresentation";
+
+const t = (key: string, options?: Record<string, unknown>) => {
+  let text = String(options?.defaultValue ?? key);
+  Object.entries(options ?? {}).forEach(([k, v]) => {
+    text = text.replace(`{{${k}}}`, String(v));
+  });
+  return text;
+};
+
+function claim(overrides: Partial<ClaimInference>): ClaimInference {
+  return {
+    claim_id: "c",
+    kind: "treats",
+    participants: [
+      { role_type: "agent", entity_id: "1", entity_slug: "duloxetine" },
+      { role_type: "target", entity_id: "2", entity_slug: "pain" },
+      { role_type: "condition", entity_id: "3", entity_slug: "fibromyalgia" },
+    ],
+    comparators: [],
+    comparator_category: "unspecified",
+    score: 1,
+    coverage: 1,
+    confidence: 0.6,
+    disagreement: 0,
+    finding_count: 1,
+    context_count: 0,
+    source_count: 1,
+    supporting_count: 1,
+    contradicting_count: 0,
+    neutral_count: 0,
+    relation_ids: [],
+    ...overrides,
+  };
+}
+
+describe("claim presentation", () => {
+  it("reads as intervention, verb, outcome and disease context", () => {
+    expect(formatClaimStatement(claim({}), t)).toBe("duloxetine treats pain — in fibromyalgia");
+  });
+
+  it("names the comparators when there are some", () => {
+    const withPlacebo = claim({
+      comparator_category: "placebo",
+      comparators: [{ role_type: "control_group", entity_id: "4", entity_slug: "placebo" }],
+    });
+    expect(formatClaimComparators(withPlacebo, t)).toBe("vs placebo");
+  });
+
+  it("says when the comparator is not stated", () => {
+    expect(formatClaimComparators(claim({}), t)).toBe("comparator not stated");
+  });
+});

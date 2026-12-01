@@ -2,7 +2,10 @@
 Claim-level inference: the unit of aggregation is a claim, not an (entity, role) pair.
 
 A claim is "relation kind + the entities in the roles that kind requires + the
-disease context", e.g. treats(agent=ssris, target=pain, condition=fibromyalgia).
+disease context + the comparator type", e.g. treats(agent=ssris, target=pain,
+condition=fibromyalgia) vs placebo. Comparator types: placebo (inactive control),
+active (another treatment), unspecified: "better than placebo" and "no better than
+exercise" are different questions and are never averaged together.
 Every relation asserting the same claim, from any source, contributes to one score:
 
     contribution c = +1 supports, -1 contradicts, 0 neutral (null finding)
@@ -14,11 +17,12 @@ Every relation asserting the same claim, from any source, contributes to one sco
 
 Background, methodology and hypothesis statements stay attached to the claim as
 context but weigh 0: an introduction sentence is not evidence. The comparator
-(control_group) is reported but is not part of the key.
+entities (control_group) are reported; only their type is part of the key.
 """
 from __future__ import annotations
 
 import hashlib
+import re
 from collections import OrderedDict
 from dataclasses import dataclass
 from uuid import UUID
@@ -45,6 +49,26 @@ QUALIFIER_ROLES = {
     "population", "control_group", "study_group", "dosage", "duration", "frequency",
     "severity", "location", "effect_size",
 }
+
+
+# Inactive controls: comparing against them asks "does it work?", not "is it better than X?".
+_PLACEBO_LIKE_RE = re.compile(
+    r"(^|-)(placebo|sham|vehicle|dummy|no-treatment|no-intervention|untreated|wait-?list|waiting-list)(-|$)"
+)
+
+
+def comparator_category(relation: RelationRead) -> str:
+    """placebo (inactive control) | active (another treatment, incl. usual care) | unspecified."""
+    comparators = [
+        (role.entity_slug or "").lower()
+        for role in relation.roles or []
+        if role.role_type in COMPARATOR_ROLES
+    ]
+    if not comparators:
+        return "unspecified"
+    if all(_PLACEBO_LIKE_RE.search(slug) for slug in comparators):
+        return "placebo"
+    return "active"
 
 
 def key_role_types(kind: str | None, present_roles: set[str]) -> set[str]:
@@ -86,6 +110,7 @@ class Claim:
     participants: list[ClaimParticipant]
     comparators: list[ClaimParticipant]
     evidence: list[ClaimEvidence]
+    comparator_category: str = "unspecified"
 
     def source_votes(self) -> list[tuple[float, float]]:
         """(weight, contribution) votes, with repeated identical findings of one source
@@ -128,6 +153,7 @@ class Claim:
             kind=self.kind,
             participants=self.participants,
             comparators=self.comparators,
+            comparator_category=self.comparator_category,
             score=max(-1.0, min(1.0, score)) if score is not None else None,
             coverage=round(coverage, 4),
             confidence=compute_confidence(coverage),
@@ -155,7 +181,7 @@ def _claim_identity(relation: RelationRead) -> tuple[str, tuple] | None:
     )
     if not core:
         return None
-    identity = (relation.kind, tuple(core))
+    identity = (relation.kind, tuple(core), comparator_category(relation))
     digest = hashlib.sha1(repr(identity).encode()).hexdigest()[:16]
     return digest, identity
 
@@ -176,7 +202,9 @@ def group_claims(relations: list[RelationRead], source_trust: dict[UUID, float])
                 for r in sorted(relation.roles or [], key=lambda r: (r.role_type, str(r.entity_id)))
                 if r.role_type in keys
             ]
-            claim = claims[claim_id] = Claim(claim_id, relation.kind, participants, [], [])
+            claim = claims[claim_id] = Claim(
+                claim_id, relation.kind, participants, [], [], comparator_category(relation)
+            )
         for role in relation.roles or []:
             if role.role_type in COMPARATOR_ROLES and all(c.entity_id != role.entity_id for c in claim.comparators):
                 claim.comparators.append(

@@ -875,7 +875,8 @@
       "contraindicated": "est contre-indiqué dans",
       "affects_population": "touche",
       "other": "est lié à"
-    }
+    },
+    "comparator_unspecified": "comparateur non précisé"
   },
   "evidence": {
     "header_claim": "Preuves pour : {{claim}}"

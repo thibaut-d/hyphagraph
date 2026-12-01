@@ -120,16 +120,34 @@ def test_unknown_source_trust_uses_default():
     assert claim.coverage == pytest.approx(DEFAULT_SOURCE_TRUST)
 
 
-def test_comparator_is_reported_not_part_of_the_key():
+def test_active_comparators_are_one_claim_and_listed():
     claims = compute_claim_inferences(
         [
-            relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", PLACEBO)]),
             relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", EXERCISE)]),
+            relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", DEPRESSION)]),
         ],
         {},
     )
     assert len(claims) == 1
-    assert {c.entity_slug for c in claims[0].comparators} == {"placebo", "exercise"}
+    assert claims[0].comparator_category == "active"
+    assert {c.entity_slug for c in claims[0].comparators} == {"exercise", "depression"}
+
+
+def test_placebo_and_active_comparisons_are_different_claims():
+    """'better than placebo' and 'no better than exercise' must not average to 0.5."""
+    claims = compute_claim_inferences(
+        [
+            relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", PLACEBO)]),
+            relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", EXERCISE)],
+                     direction="neutral"),
+            relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM)]),
+        ],
+        {},
+    )
+    by_category = {c.comparator_category: c for c in claims}
+    assert set(by_category) == {"placebo", "active", "unspecified"}
+    assert by_category["placebo"].score == pytest.approx(1.0)
+    assert by_category["active"].score == pytest.approx(0.0)
 
 
 def test_claim_id_is_stable_across_calls():

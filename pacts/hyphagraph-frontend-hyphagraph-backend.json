@@ -3642,7 +3642,7 @@
       "type": "Synchronous/HTTP"
     },
     {
-      "description": "an explanation request for entity 123e4567-e89b-42d3-a456-426614174000 claim 64eaff519a6e15bb",
+      "description": "an explanation request for entity 123e4567-e89b-42d3-a456-426614174000 claim 7de3e3cdbc95ed33",
       "pending": false,
       "providerStates": [
         {
@@ -3651,13 +3651,13 @@
       ],
       "request": {
         "method": "GET",
-        "path": "/api/explain/claim/123e4567-e89b-42d3-a456-426614174000/64eaff519a6e15bb"
+        "path": "/api/explain/claim/123e4567-e89b-42d3-a456-426614174000/7de3e3cdbc95ed33"
       },
       "response": {
         "body": {
           "content": {
             "claim": {
-              "claim_id": "64eaff519a6e15bb",
+              "claim_id": "7de3e3cdbc95ed33",
               "finding_count": 1,
               "kind": "treats",
               "source_count": 1
@@ -3997,7 +3997,7 @@
           "content": {
             "claim_inferences": [
               {
-                "claim_id": "64eaff519a6e15bb",
+                "claim_id": "7de3e3cdbc95ed33",
                 "comparators": [],
                 "confidence": 0.47,
                 "context_count": 0,

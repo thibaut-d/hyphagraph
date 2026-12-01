@@ -25,6 +25,7 @@ class ClaimInference(Schema):
     kind: str
     participants: list[ClaimParticipant]
     comparators: list[ClaimParticipant] = []
+    comparator_category: str = "unspecified"  # placebo | active | unspecified (part of the claim key)
     score: Optional[float] = Field(None, ge=-1.0, le=1.0)
     coverage: float = 0.0  # Sum of finding weights
     confidence: float = 0.0  # 1 - exp(-coverage), in [0, 1)

@@ -42,6 +42,7 @@ function claim(
       { role_type: "target", entity_id: `${target}-id`, entity_slug: target },
     ],
     comparators: [],
+    comparator_category: "unspecified" as const,
     score: null,
     coverage: 1,
     confidence: 0,

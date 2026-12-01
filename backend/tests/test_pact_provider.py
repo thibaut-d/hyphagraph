@@ -220,7 +220,7 @@ async def _ensure_relation(db: AsyncSession) -> None:
     db.add(rev)
     await db.flush()
     # A real claim: treats(agent=KNOWN_ENTITY_ID, target=KNOWN_ENTITY_ID_2). Its claim id
-    # (64eaff519a6e15bb) is hard-coded in the consumer contract for /explain/claim.
+    # (7de3e3cdbc95ed33, comparator "unspecified") is hard-coded in the consumer contract for /explain/claim.
     db.add(
         RelationRoleRevision(
             relation_revision_id=rev.id,

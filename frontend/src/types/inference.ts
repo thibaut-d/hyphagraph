@@ -17,6 +17,7 @@ export interface ClaimInference {
   kind: string;
   participants: ClaimParticipant[];
   comparators: ClaimParticipant[];
+  comparator_category: "placebo" | "active" | "unspecified";  // part of the claim key
   score: number | null;  // [-1, 1]
   coverage: number;  // Sum of finding weights
   confidence: number;  // [0, 1)

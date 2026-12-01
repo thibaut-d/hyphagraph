@@ -134,6 +134,7 @@ describe("ClaimDetailView", () => {
       { role_type: "condition", entity_id: "entity-789", entity_slug: "osteoarthritis" },
     ],
     comparators: [{ role_type: "control_group", entity_id: "entity-000", entity_slug: "placebo" }],
+    comparator_category: "placebo" as const,
     score: 0.75,
     coverage: 1.5,
     confidence: 0.85,
