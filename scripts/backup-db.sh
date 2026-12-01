@@ -5,7 +5,7 @@
 #   label  free-form suffix for the file name (default: "daily")
 #
 # Environment:
-#   BACKUP_DB_CONTAINER  container to dump   (default: hyphagraph-demo-db-1, falls back to hyphagraph-dev-db-1)
+#   BACKUP_DB_CONTAINER  container to dump   (default: the database behind algiagraph.com)
 #   BACKUP_DIR           destination folder  (default: /srv/backups/hyphagraph)
 #   BACKUP_KEEP_DAILY    number of "daily" backups to keep (default: 14); other labels are never pruned
 #
@@ -16,14 +16,17 @@ label="${1:-daily}"
 backup_dir="${BACKUP_DIR:-/srv/backups/hyphagraph}"
 keep="${BACKUP_KEEP_DAILY:-14}"
 
+running() { docker inspect -f '{{.State.Running}}' "$1" 2>/dev/null | grep -q true; }
+
+# Default: the database behind the public site. Once the edge Caddy runs, algiagraph.com is
+# served by the demo stack; before that (legacy setup) it is the dev stack.
 container="${BACKUP_DB_CONTAINER:-}"
 if [[ -z "$container" ]]; then
-  for candidate in hyphagraph-demo-db-1 hyphagraph-dev-db-1; do
-    if docker inspect -f '{{.State.Running}}' "$candidate" 2>/dev/null | grep -q true; then
-      container="$candidate"
-      break
-    fi
-  done
+  if running hyphagraph-edge-caddy-1 && running hyphagraph-demo-db-1; then
+    container=hyphagraph-demo-db-1
+  elif running hyphagraph-dev-db-1; then
+    container=hyphagraph-dev-db-1
+  fi
 fi
 if [[ -z "$container" ]]; then
   echo "backup-db: no running HyphaGraph database container found" >&2

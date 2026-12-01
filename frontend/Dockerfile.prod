@@ -13,6 +13,9 @@ COPY . .
 # (Caddy reverse-proxies /api/* to the backend, so this is always a relative URL).
 ARG VITE_API_URL=/api
 ENV VITE_API_URL=$VITE_API_URL
+# Brand name shown in the UI (empty = default "HyphaGraph").
+ARG VITE_SITE_NAME=
+ENV VITE_SITE_NAME=$VITE_SITE_NAME
 
 RUN npm run build
 

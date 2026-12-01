@@ -24,24 +24,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        // One chunk for all dependencies. Splitting them (react / mui / router / rest)
+        // created circular imports between chunks, which crash the production bundle
+        // at startup ("Cannot access 'X' before initialization") with a blank page.
         manualChunks(id) {
-          if (!id.includes("node_modules")) {
-            return;
+          if (id.includes("node_modules")) {
+            return "vendor";
           }
-
-          if (id.includes("@mui")) {
-            return "mui";
-          }
-
-          if (id.includes("react-router")) {
-            return "router";
-          }
-
-          if (id.includes("react")) {
-            return "react-vendor";
-          }
-
-          return "vendor";
         },
       },
     },
