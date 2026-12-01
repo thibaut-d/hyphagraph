@@ -60,6 +60,35 @@ class TestSourceDocumentRevisionProvenance:
         assert new_revision.document_file_name == "study.pdf"
         assert new_revision.created_by_user_id == test_user.id
 
+    async def test_add_document_keeps_calculated_trust_level(self, db_session, test_user):
+        """The trust level computed at import must survive attaching the document."""
+        service = SourceService(db_session)
+        created = await service.create(
+            SourceWrite(
+                kind="study",
+                title="Imported meta-analysis",
+                url="https://pubmed.ncbi.nlm.nih.gov/1/",
+                calculated_trust_level=0.95,
+            )
+        )
+
+        await service.add_document_to_source(
+            source_id=created.id,
+            document_text="Abstract",
+            document_format="txt",
+            document_file_name="abstract.txt",
+            user_id=test_user.id,
+        )
+
+        current = (
+            await db_session.execute(
+                select(SourceRevision).where(
+                    SourceRevision.source_id == created.id, SourceRevision.is_current.is_(True)
+                )
+            )
+        ).scalar_one()
+        assert current.calculated_trust_level == 0.95
+
 
 @pytest.mark.asyncio
 class TestEntityMergeProvenance:

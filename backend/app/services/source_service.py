@@ -463,6 +463,7 @@ class SourceService:
                 "origin": current_revision.origin,
                 "url": current_revision.url,
                 "trust_level": current_revision.trust_level,
+                "calculated_trust_level": current_revision.calculated_trust_level,
                 "summary": current_revision.summary,
                 "source_metadata": current_revision.source_metadata,
                 "created_with_llm": current_revision.created_with_llm,
