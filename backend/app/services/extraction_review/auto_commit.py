@@ -32,10 +32,15 @@ def check_auto_commit_eligible(
 
 async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> AutoCommitResponse:
     """Find all eligible pending extractions and auto-approve + materialize them."""
+    # Entities first: a relation can only be materialized once its participants exist.
     result = await db.execute(
         select(StagedExtraction)
         .where(StagedExtraction.status == ExtractionStatus.PENDING)
         .where(StagedExtraction.auto_commit_eligible == True)  # noqa: E712
+        .order_by(
+            (StagedExtraction.extraction_type == ExtractionType.RELATION).asc(),
+            StagedExtraction.created_at.asc(),
+        )
     )
     eligible = list(result.scalars().all())
 

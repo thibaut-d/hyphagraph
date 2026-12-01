@@ -1,0 +1,120 @@
+"""Materializing extractions links to existing entities instead of duplicating them."""
+from uuid import uuid4
+
+import pytest
+from sqlalchemy import func, select
+
+from app.models.entity import Entity
+from app.models.entity_merge_record import EntityMergeRecord
+from app.models.entity_revision import EntityRevision
+from app.models.entity_term import EntityTerm
+from app.models.relation_role_revision import RelationRoleRevision
+from app.models.source import Source
+from app.models.source_revision import SourceRevision
+from app.models.staged_extraction import ExtractionStatus, ExtractionType, StagedExtraction
+from app.services.extraction_review.auto_commit import run_auto_commit
+from app.services.extraction_review.materialization import materialize_entity, resolve_entity_id
+
+
+async def _entity(db, slug, *, merged=False):
+    entity = Entity(id=uuid4(), is_merged=merged)
+    db.add(entity)
+    await db.flush()
+    db.add(EntityRevision(entity_id=entity.id, slug=slug, is_current=True))
+    await db.flush()
+    return entity.id
+
+
+async def _source(db):
+    source = Source(id=uuid4())
+    db.add(source)
+    await db.flush()
+    db.add(SourceRevision(source_id=source.id, kind="study", title="Study", url="https://x", is_current=True))
+    await db.flush()
+    return source.id
+
+
+def _staged(source_id, extraction_type, data):
+    return StagedExtraction(
+        id=uuid4(),
+        extraction_type=extraction_type,
+        status=ExtractionStatus.PENDING,
+        source_id=source_id,
+        extraction_data=data,
+        validation_score=1.0,
+        confidence_adjustment=1.0,
+        validation_flags=[],
+        auto_commit_eligible=True,
+        llm_model="claude-opus-5-5",
+    )
+
+
+def _entity_data(slug, category="disease"):
+    return {"slug": slug, "summary": None, "category": category, "confidence": "high", "text_span": slug}
+
+
+@pytest.mark.asyncio
+async def test_existing_slug_is_reused(db_session):
+    existing = await _entity(db_session, "fibromyalgia")
+    source_id = await _source(db_session)
+    staged = _staged(source_id, ExtractionType.ENTITY, _entity_data("fibromyalgia"))
+    db_session.add(staged)
+    await db_session.flush()
+
+    assert await materialize_entity(db_session, staged) == existing
+    count = await db_session.scalar(
+        select(func.count()).select_from(EntityRevision).where(EntityRevision.slug == "fibromyalgia")
+    )
+    assert count == 1
+
+
+@pytest.mark.asyncio
+async def test_merged_slug_resolves_to_merge_target(db_session):
+    old = await _entity(db_session, "fms", merged=True)
+    target = await _entity(db_session, "fibromyalgia")
+    db_session.add(EntityMergeRecord(source_entity_id=old, target_entity_id=target, source_slug="fms", target_slug="fibromyalgia"))
+    await db_session.flush()
+
+    assert await resolve_entity_id(db_session, "fms") == target
+
+
+@pytest.mark.asyncio
+async def test_exact_synonym_resolves(db_session):
+    target = await _entity(db_session, "selective-serotonin-reuptake-inhibitors")
+    db_session.add(EntityTerm(entity_id=target, term="SSRIs", language="en"))
+    await db_session.flush()
+
+    assert await resolve_entity_id(db_session, "ssris") == target
+    assert await resolve_entity_id(db_session, "unknown-thing") is None
+
+
+@pytest.mark.asyncio
+async def test_auto_commit_materializes_entities_before_relations(db_session):
+    source_id = await _source(db_session)
+    relation = _staged(source_id, ExtractionType.RELATION, {
+        "relation_type": "treats",
+        "roles": [{"entity_slug": "duloxetine", "role_type": "agent"}, {"entity_slug": "pain", "role_type": "target"}],
+        "confidence": "high",
+        "text_span": "Duloxetine reduced pain.",
+    })
+    db_session.add(relation)  # staged first, but must be materialized last
+    await db_session.flush()
+    db_session.add_all([
+        _staged(source_id, ExtractionType.ENTITY, _entity_data("duloxetine", "drug")),
+        _staged(source_id, ExtractionType.ENTITY, _entity_data("pain", "symptom")),
+    ])
+    await db_session.commit()
+
+    result = await run_auto_commit(db_session, auto_commit_threshold=0.9)
+
+    assert result.auto_committed == 3
+    roles = await db_session.scalar(select(func.count()).select_from(RelationRoleRevision))
+    assert roles == 2
+
+
+@pytest.mark.asyncio
+async def test_generic_disease_suffix_resolves_only_to_an_existing_base(db_session):
+    target = await _entity(db_session, "fibromyalgia")
+
+    assert await resolve_entity_id(db_session, "fibromyalgia-syndrome") == target
+    assert await resolve_entity_id(db_session, "restless-legs-syndrome") is None

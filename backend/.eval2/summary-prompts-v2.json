@@ -1,0 +1,29 @@
+{
+  "sources": 49,
+  "entities": 636,
+  "relations": 533,
+  "entities_eligible": 636,
+  "relations_eligible": 473,
+  "population_wrapper_entities": 26,
+  "relations_other": 19,
+  "relations_non_finding": 177,
+  "duplicate_claims": 24,
+  "population_roles": 142,
+  "multi_target_relations": 0,
+  "agent_pairs": 416,
+  "agent_pairs_inconsistent": 49,
+  "relation_admission_rate": 0.887,
+  "flags": {
+    "ungrounded_relation_role": 74,
+    "relation_role_not_grounded_locally": 59,
+    "relation_text_span_not_found": 1,
+    "high_confidence_degradation": 1
+  },
+  "sources_failed": 0,
+  "failures": {},
+  "usage_tokens": {
+    "claude-opus-5-5:input": 1114350,
+    "claude-opus-5-5:output": 418410
+  },
+  "seconds": 790
+}

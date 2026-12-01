@@ -2,12 +2,14 @@ import logging
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.llm.schemas import ExtractedEntity, ExtractedRelation
 from app.models.entity import Entity
+from app.models.entity_merge_record import EntityMergeRecord
 from app.models.entity_revision import EntityRevision
+from app.models.entity_term import EntityTerm
 from app.models.relation import Relation
 from app.models.relation_revision import RelationRevision
 from app.models.relation_role_revision import RelationRoleRevision
@@ -18,6 +20,8 @@ from app.utils.relation_direction import canonicalize_finding_polarity
 from app.utils.revision_helpers import create_new_revision
 
 logger = logging.getLogger(__name__)
+
+_GENERIC_DISEASE_SUFFIXES = ("-syndrome", "-disease", "-disorder")
 
 
 def _relation_scope(relation_data: ExtractedRelation) -> dict[str, object] | None:
@@ -50,6 +54,58 @@ def _relation_notes(relation_data: ExtractedRelation) -> dict[str, str] | None:
     return {"en": note_text}
 
 
+async def resolve_entity_id(db: AsyncSession, slug: str) -> UUID | None:
+    """Existing entity an extracted slug refers to, so extraction never duplicates the graph.
+
+    Order: an active entity whose current slug matches; the target of a merge whose source
+    had that slug (merged entities are not reused); an active entity with that exact term
+    (synonym, case-insensitive, hyphens read as spaces).
+    """
+    active = (Entity.is_merged == False, Entity.is_rejected == False)  # noqa: E712
+    entity_id = (
+        await db.execute(
+            select(EntityRevision.entity_id)
+            .join(Entity, Entity.id == EntityRevision.entity_id)
+            .where(EntityRevision.slug == slug, EntityRevision.is_current.is_(True), *active)
+            .order_by(Entity.created_at)
+            .limit(1)
+        )
+    ).scalar_one_or_none()
+    if entity_id:
+        return entity_id
+
+    merged_into = (
+        await db.execute(
+            select(EntityMergeRecord.target_entity_id)
+            .join(Entity, Entity.id == EntityMergeRecord.target_entity_id)
+            .where(EntityMergeRecord.source_slug == slug, *active)
+            .order_by(EntityMergeRecord.created_at.desc())
+            .limit(1)
+        )
+    ).scalar_one_or_none()
+    if merged_into:
+        return merged_into
+
+    term = slug.replace("-", " ").strip().lower()
+    by_term = (
+        await db.execute(
+            select(EntityTerm.entity_id)
+            .join(Entity, Entity.id == EntityTerm.entity_id)
+            .where(func.lower(EntityTerm.term) == term, *active)
+            .order_by(Entity.created_at)
+            .limit(1)
+        )
+    ).scalar_one_or_none()
+    if by_term:
+        return by_term
+
+    # "fibromyalgia-syndrome" is "fibromyalgia" when that entity already exists.
+    for suffix in _GENERIC_DISEASE_SUFFIXES:
+        if slug.endswith(suffix) and len(slug) > len(suffix):
+            return await resolve_entity_id(db, slug[: -len(suffix)])
+    return None
+
+
 async def materialize_entity(
     db: AsyncSession,
     staged: StagedExtraction,
@@ -60,6 +116,13 @@ async def materialize_entity(
     confirmed_at: datetime | None = None,
 ) -> UUID:
     entity_data = ExtractedEntity(**staged.extraction_data)
+
+    existing_id = await resolve_entity_id(db, entity_data.slug)
+    if existing_id:
+        logger.info(
+            "Staged entity %s (%s) linked to existing entity %s", staged.id, entity_data.slug, existing_id
+        )
+        return existing_id
 
     entity = Entity()
     db.add(entity)
@@ -126,15 +189,8 @@ async def materialize_relation(
     )
 
     for role_data in relation_data.roles:
-        entity_result = await db.execute(
-            select(EntityRevision)
-            .where(EntityRevision.slug == role_data.entity_slug)
-            .where(EntityRevision.is_current == True)  # noqa: E712
-            .limit(1)
-        )
-        entity_revision = entity_result.scalar_one_or_none()
-
-        if not entity_revision:
+        entity_id = await resolve_entity_id(db, role_data.entity_slug)
+        if not entity_id:
             raise ValueError(
                 f"Entity with slug '{role_data.entity_slug}' not found; "
                 f"cannot materialize relation {relation.id}"
@@ -143,7 +199,7 @@ async def materialize_relation(
         db.add(
             RelationRoleRevision(
                 relation_revision_id=revision.id,
-                entity_id=entity_revision.entity_id,
+                entity_id=entity_id,
                 role_type=role_data.role_type,
             )
         )

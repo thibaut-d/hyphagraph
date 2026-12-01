@@ -542,11 +542,16 @@ Extract:
    SEMANTIC ROLES — use ONLY these exact values (no others):
    Core roles:
    - agent: Entity performing action or causing effect (drug, treatment)
-   - target: Entity receiving action or being affected (disease, symptom)
+   - target: The measured outcome, symptom or effect the claim is about (pain, depression,
+     quality-of-life, hba1c). Use the disease itself as target only when the source states no
+     more specific outcome ("exercise improves fibromyalgia").
    - outcome: Result or effect produced (overall-survival, hba1c-reduction)
    - mechanism: Biological mechanism involved (gluconeogenesis-inhibition, cox-inhibition)
-   - population: Patient population or demographic group (adults, older-adults, women)
-   - condition: Clinical condition or qualifying context (refractory-disease, acute-phase)
+   - condition: The disease or health condition of the studied participants (fibromyalgia,
+     type-2-diabetes, refractory-disease). "Patients with X", "X patients", "individuals with X"
+     → condition: x (the disease entity), never a separate population entity.
+   - population: Demographic or non-disease qualifiers only (older-adults, women, children,
+     dogs, veterans). Never restate a disease as a population.
 
    Measurement roles:
    - biomarker: Diagnostic or prognostic marker (crp, hba1c)
@@ -570,20 +575,28 @@ Extract:
    - Do not add contextual roles that are not explicitly stated in the same source span.
    - Population applicability is safety-critical: if a finding, null finding, safety claim,
      efficacy claim, prevalence statement, or methodology statement is limited to a studied
-     population, include that population as a population role in the SAME relation.
+     population, include it in the SAME relation: the disease as a condition role, demographic
+     limits (age group, sex, species) as a population role.
    - Always preserve non-human or animal populations as explicit population roles when stated
      (for example dogs with osteoarthritis, mice, rats, or in-vitro cell lines). Do not write
      assertion_text that sounds applicable to humans when the source population is non-human.
    - For human studies, preserve enrollment-defining population limits such as age group, sex,
      pregnancy status, disease stage, comorbidity, genotype, severity, or refractory status as
-     population or condition roles when explicitly stated in the local span.
-   - If the population is stated in the same local claim span, do not put it only in notes or omit
-     it; make it a relation role. If it is only stated elsewhere in the document, include it only
-     when the local span directly refers to the same study participants or groups.
+     population or condition roles when explicitly stated.
+   - An abstract usually states the studied disease and population once (objective or methods),
+     not in every result sentence. Add them as condition / population roles to every result
+     relation about those participants, even when the result sentence does not repeat them.
+   - ONE CLAIM PER RELATION: a relation has exactly one target. When a sentence reports several
+     outcomes ("reduced pain and improved depression and quality of life"), emit one relation
+     per outcome, each with the same text_span, agent, condition and control_group.
 
    CRITICAL GUIDELINES FOR RELATION DIRECTION:
-   - treats: agent is the treatment/drug, target is the disease/symptom
-     Example: "metformin treats type-2-diabetes" (NOT "type-2-diabetes treats metformin")
+   - treats: agent is the treatment/drug, target is the outcome it improves (or the disease when
+     no specific outcome is stated), condition is the disease of the participants
+     Example: "duloxetine treats pain" with condition fibromyalgia and control_group placebo
+     (NOT "fibromyalgia treats duloxetine", NOT target fibromyalgia when pain is the outcome)
+     A symptom reduction by an intervention is treats, not decreases_risk (keep decreases_risk
+     for the risk, odds or incidence of an event).
    - causes: agent is the cause, target/outcome is the effect/outcome
      Example: "smoking causes lung-cancer" (NOT "lung-cancer causes smoking")
    - associated_with: target is the focal phenomenon and condition/population is the explicit non-causal associate
@@ -614,6 +627,11 @@ Extract:
    - extract only explicitly stated relations and preserve caveats in notes
    - first identify the local claim-bearing span; relation extraction should stay anchored to that span
    - relation text_span should usually be 1-3 sentences and should be sufficient on its own to justify the relation
+   - text_span is copied character for character from the source: one contiguous passage, no
+     paraphrase, no ellipsis, no reordering, never two non-adjacent sentences glued together
+   - text_span must contain the words naming the agent and the target. When the result sentence
+     refers to the intervention only indirectly ("between groups", "the treatment", "the
+     combination"), start text_span at the preceding sentence that names it (still contiguous)
    - every role entity_slug used in a relation MUST also appear in the entities array
    - never emit a one-role relation; a valid HyphaGraph relation must connect at least two
      explicit source-stated participants with valid roles
