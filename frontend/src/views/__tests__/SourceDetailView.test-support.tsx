@@ -36,7 +36,7 @@ vi.mock("react-i18next", () => ({
         }
         return Object.entries(interpolation).reduce(
           (result, [token, replacement]) =>
-            result.replaceAll(`{{${token}}}`, String(replacement)),
+            result.split(`{{${token}}}`).join(String(replacement)),
           value,
         );
       };

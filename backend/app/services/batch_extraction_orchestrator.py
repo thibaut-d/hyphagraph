@@ -11,6 +11,7 @@ import json
 import logging
 import re
 
+from app.llm.base import LLMProvider
 from app.llm.client import get_llm_provider
 from app.llm.prompts import (
     MEDICAL_KNOWLEDGE_SYSTEM_PROMPT,
@@ -41,6 +42,17 @@ class BatchExtractionOrchestrator:
     Orchestrates batch extraction of entities and source-grounded relations.
     """
 
+    @property
+    def llm(self) -> LLMProvider:
+        """LLM provider, resolved on first use so construction needs no API key."""
+        if self._llm is None:
+            self._llm = get_llm_provider()
+        return self._llm
+
+    @llm.setter
+    def llm(self, provider: LLMProvider) -> None:
+        self._llm = provider
+
     def __init__(
         self,
         temperature: float = 0.0,
@@ -53,7 +65,7 @@ class BatchExtractionOrchestrator:
         max_chunks: int = 6,
         db=None,
     ):
-        self.llm = get_llm_provider()
+        self._llm: LLMProvider | None = None
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.system_prompt = MEDICAL_KNOWLEDGE_SYSTEM_PROMPT

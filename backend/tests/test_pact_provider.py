@@ -27,6 +27,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from sqlalchemy.pool import StaticPool
 
 from app.api.document_extraction_dependencies import require_llm
+from app.api.document_extraction_routes import document as document_routes
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.main import app
@@ -42,6 +43,7 @@ from app.models.source_revision import SourceRevision
 from app.models.staged_extraction import StagedExtraction
 from app.models.ui_category import UiCategory
 from app.models.user import User
+from app.schemas.source import DocumentExtractionPreview
 
 PACT_DIR = Path(__file__).parent.parent.parent / "pacts"
 
@@ -83,7 +85,7 @@ async def pact_db():
 
 
 @pytest_asyncio.fixture
-async def pact_client(pact_db: AsyncSession):
+async def pact_client(pact_db: AsyncSession, monkeypatch: pytest.MonkeyPatch):
     """
     AsyncClient with DB override and a pre-created test user.
     The get_current_user dependency always returns this user so all
@@ -95,7 +97,8 @@ async def pact_client(pact_db: AsyncSession):
         hashed_password="hashed",
         is_active=True,
         is_verified=True,
-        is_superuser=False,
+        # The extraction review queue is superuser-only; the consumer calls it as an admin.
+        is_superuser=True,
         created_at=datetime.now(timezone.utc),
     )
     pact_db.add(test_user)
@@ -107,6 +110,22 @@ async def pact_client(pact_db: AsyncSession):
     app.dependency_overrides[get_db] = _get_db
     app.dependency_overrides[get_current_user] = lambda: test_user
     app.dependency_overrides[require_llm] = lambda: None  # LLM not needed for pact tests
+
+    async def _fake_extraction_preview(db, *, source_id, text):
+        # The contract covers the response shape, not LLM output: return an empty preview.
+        return DocumentExtractionPreview(
+            source_id=source_id,
+            entities=[],
+            relations=[],
+            entity_count=0,
+            relation_count=0,
+            link_suggestions=[],
+            needs_review_count=0,
+            auto_verified_count=0,
+            avg_validation_score=0.0,
+        )
+
+    monkeypatch.setattr(document_routes, "build_extraction_preview", _fake_extraction_preview)
 
     async with AsyncClient(
         transport=ASGITransport(app=app),
@@ -128,7 +147,14 @@ async def _ensure_entity(db: AsyncSession) -> None:
         return
     db.add(Entity(id=KNOWN_ENTITY_ID))
     await db.flush()
-    db.add(EntityRevision(entity_id=KNOWN_ENTITY_ID, slug="aspirin", is_current=True))
+    db.add(
+        EntityRevision(
+            entity_id=KNOWN_ENTITY_ID,
+            slug="aspirin",
+            summary={"en": "Pain reliever", "fr": "Antalgique"},
+            is_current=True,
+        )
+    )
     await db.commit()
 
 
@@ -137,7 +163,14 @@ async def _ensure_second_entity(db: AsyncSession) -> None:
         return
     db.add(Entity(id=KNOWN_ENTITY_ID_2))
     await db.flush()
-    db.add(EntityRevision(entity_id=KNOWN_ENTITY_ID_2, slug="fibromyalgia", is_current=True))
+    db.add(
+        EntityRevision(
+            entity_id=KNOWN_ENTITY_ID_2,
+            slug="fibromyalgia",
+            summary={"en": "Chronic pain condition"},
+            is_current=True,
+        )
+    )
     await db.commit()
 
 
@@ -151,8 +184,16 @@ async def _ensure_source(db: AsyncSession) -> None:
             source_id=KNOWN_SOURCE_ID,
             kind="study",
             title="Test Study",
+            authors=["Doe J", "Smith A"],
+            year=2024,
+            origin="Test Journal",
             url="https://example.com",
             trust_level=0.8,
+            summary={"en": "A test study"},
+            source_metadata={"doi": "10.1000/test"},
+            document_text="Aspirin treats headache in adults.",
+            document_format="txt",
+            document_file_name="study.txt",
             is_current=True,
         )
     )
@@ -171,6 +212,8 @@ async def _ensure_relation(db: AsyncSession) -> None:
         kind="treats",
         direction="positive",
         confidence=0.8,
+        scope={"population": "adults"},
+        notes={"en": "Aspirin treats headache in adults."},
         is_current=True,
     )
     db.add(rev)

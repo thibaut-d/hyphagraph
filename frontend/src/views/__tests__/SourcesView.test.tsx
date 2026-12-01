@@ -102,7 +102,7 @@ describe("SourcesView", () => {
     );
 
     await waitFor(() => {
-      expect(sourceApi.listSources.mock.calls.length).toBeGreaterThan(initialCallCount);
+      expect(vi.mocked(sourceApi.listSources).mock.calls.length).toBeGreaterThan(initialCallCount);
     });
 
     expect(sourceApi.listSources).toHaveBeenLastCalledWith(
@@ -136,7 +136,7 @@ describe("SourcesView", () => {
     );
 
     await waitFor(() => {
-      expect(sourceApi.listSources.mock.calls.length).toBeGreaterThan(initialCallCount);
+      expect(vi.mocked(sourceApi.listSources).mock.calls.length).toBeGreaterThan(initialCallCount);
     });
 
     expect(sourceApi.listSources).toHaveBeenLastCalledWith(
@@ -190,7 +190,8 @@ describe("SourcesView", () => {
       activeFilterCount: Object.keys(filters).length,
     }));
 
-    let resolveRefetch: ((value: Awaited<ReturnType<typeof sourceApi.listSources>>) => void) | null = null;
+    type RefetchResolver = (value: Awaited<ReturnType<typeof sourceApi.listSources>>) => void;
+    let resolveRefetch: RefetchResolver | null = null;
     vi.mocked(sourceApi.listSources).mockImplementation((params) => {
       if (params?.domain?.length) {
         return new Promise((resolve) => {
@@ -231,7 +232,8 @@ describe("SourcesView", () => {
     expect(screen.getByRole("progressbar")).toBeInTheDocument();
     expect(screen.queryByText("No sources match the current filters")).not.toBeInTheDocument();
 
-    resolveRefetch?.({
+    // TS narrows the closure-assigned variable to `null`; re-widen before calling.
+    (resolveRefetch as RefetchResolver | null)?.({
       items: [],
       total: 0,
       limit: 50,

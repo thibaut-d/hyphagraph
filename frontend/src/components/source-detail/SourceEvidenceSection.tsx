@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -44,7 +45,7 @@ function resolveLocalizedText(
 
 function buildEvidenceStatements(
   relations: RelationRead[],
-  t: (key: string, defaultValue?: string) => string,
+  t: TFunction,
   preferredLanguage: string,
 ) {
   const seen = new Set<string>();

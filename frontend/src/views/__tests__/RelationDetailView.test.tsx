@@ -152,7 +152,7 @@ describe("RelationDetailView", () => {
       authors: [],
       year: 2025,
       origin: null,
-      url: null,
+      url: "https://example.org/conflicting-study",
       trust_level: 0.4,
       summary: null,
       source_metadata: null,
@@ -186,7 +186,7 @@ describe("RelationDetailView", () => {
       expect(screen.getByText("Delete Relation")).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Delete" }).at(-1)!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Delete" }).slice(-1)[0]);
 
     await waitFor(() => {
       expect(relationsApi.deleteRelation).toHaveBeenCalledWith("rel-2");

@@ -6,6 +6,7 @@ from text using the LLM integration with built-in hallucination validation.
 """
 import logging
 
+from app.llm.base import LLMProvider
 from app.llm.client import get_llm_provider
 from app.utils.confidence_filter import filter_by_confidence
 from app.services.batch_extraction_orchestrator import BatchExtractionOrchestrator
@@ -48,6 +49,17 @@ class ExtractionService:
     Uses DYNAMIC prompts generated from database relation types.
     """
 
+    @property
+    def llm(self) -> LLMProvider:
+        """LLM provider, resolved on first use so construction needs no API key."""
+        if self._llm is None:
+            self._llm = get_llm_provider()
+        return self._llm
+
+    @llm.setter
+    def llm(self, provider: LLMProvider) -> None:
+        self._llm = provider
+
     def __init__(
         self,
         temperature: float = 0.0,
@@ -69,7 +81,7 @@ class ExtractionService:
             enable_validation: Whether to validate extractions against source text
             validation_level: Strictness of validation ("strict", "moderate", "lenient")
         """
-        self.llm = get_llm_provider()
+        self._llm: LLMProvider | None = None
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.system_prompt = MEDICAL_KNOWLEDGE_SYSTEM_PROMPT
