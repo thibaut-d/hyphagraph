@@ -63,14 +63,6 @@ Key fields:
 
 - `relation_revision_id`, `entity_id`, `role_type`, `weight`, `coverage`
 
-### ComputedRelation
-
-Cached, disposable, recomputable inference output.
-
-Key fields:
-
-- `relation_id`, `scope_hash`, `model_version`, `uncertainty`, `computed_at`
-
 ### UiCategory
 
 Display-oriented grouping for entities.
@@ -121,18 +113,12 @@ Rules:
 - no consensus is stored as authoritative fact
 - uncertainty must remain explicit
 
-## Scope hash
+## Inference outputs
 
-`ComputedRelation.scope_hash` is the deterministic identifier for an inference query scope.
-
-Requirements:
-
-1. build a canonical representation of the scoped entities and roles
-2. sort deterministically before hashing
-3. hash the canonical form
-4. use the result for cache lookup of equivalent scopes
-
-The exact implementation may evolve, but determinism for identical scopes is required.
+Claim inferences are not stored: they are computed on read from the current relations
+(see `docs/architecture/COMPUTED_RELATIONS.md`). Each claim has a deterministic `claim_id`
+(hash of the relation kind and the entities in its key roles), so identical claims get the
+same id across requests.
 
 ## Important constraints
 
