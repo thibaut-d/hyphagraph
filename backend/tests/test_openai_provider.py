@@ -67,3 +67,23 @@ async def test_generate_respects_explicit_token_param_override() -> None:
     kwargs = create_mock.await_args.kwargs
     assert kwargs["max_completion_tokens"] == 99
     assert "max_tokens" not in kwargs
+
+
+@pytest.mark.asyncio
+async def test_gpt6_models_get_completion_tokens_and_no_temperature() -> None:
+    provider, create_mock = _build_provider("gpt-6.2-sol")
+
+    await provider.generate("hello", max_tokens=321, temperature=0.3)
+
+    kwargs = create_mock.await_args.kwargs
+    assert kwargs["max_completion_tokens"] == 321
+    assert "temperature" not in kwargs  # GPT-6 only accepts the default temperature
+
+
+@pytest.mark.asyncio
+async def test_gpt5_models_keep_temperature() -> None:
+    provider, create_mock = _build_provider("gpt-5.4")
+
+    await provider.generate("hello", temperature=0.3)
+
+    assert create_mock.await_args.kwargs["temperature"] == 0.3

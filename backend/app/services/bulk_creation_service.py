@@ -16,6 +16,7 @@ from app.models.entity_revision import EntityRevision
 from app.models.relation import Relation
 from app.models.relation_revision import RelationRevision
 from app.models.relation_role_revision import RelationRoleRevision
+from app.llm.client import current_llm_provenance
 from app.llm.schemas import ExtractedEntity, ExtractedRelation
 from app.schemas.common_types import SlugEntityMap
 from app.schemas.entity import EntityPrefillDraft
@@ -23,7 +24,6 @@ from app.utils.revision_helpers import create_new_revision
 from app.utils.confidence import CONFIDENCE_FLOAT
 from app.utils.relation_context import build_relation_context_payload
 from app.utils.relation_direction import canonicalize_finding_polarity
-from app.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -123,7 +123,7 @@ class BulkCreationService:
                         "slug": slug,
                         "summary": summary,
                         "ui_category_id": ui_category_id,
-                        "created_with_llm": settings.OPENAI_MODEL,  # Track LLM provenance
+                        "created_with_llm": current_llm_provenance()[1],  # Track LLM provenance
                         "created_by_user_id": user_id,
                         # Extraction save is explicit human approval, so the
                         # resulting revision is authoritative immediately.
@@ -259,7 +259,7 @@ class BulkCreationService:
                         "confidence": CONFIDENCE_FLOAT.get(extracted.confidence, CONFIDENCE_FLOAT["low"]),
                         "scope": _build_relation_scope(extracted),
                         "notes": _build_relation_notes(extracted),
-                        "created_with_llm": settings.OPENAI_MODEL,
+                        "created_with_llm": current_llm_provenance()[1],
                         "created_by_user_id": user_id,
                         # Extraction save is explicit human approval, so the
                         # resulting revision is authoritative immediately.

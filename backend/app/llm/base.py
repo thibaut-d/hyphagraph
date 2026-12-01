@@ -17,6 +17,18 @@ class LLMError(Exception):
         self.finish_reason = finish_reason  # e.g. "length", "content_filter", "stop"
 
 
+class LLMProviderUnavailableError(LLMError):
+    """The provider cannot serve requests (bad key, no credits, outage).
+
+    A fallback provider may take over. ``permanent`` means it will not recover
+    on its own (revoked key, exhausted credits) and should be skipped from now on.
+    """
+
+    def __init__(self, message: str, permanent: bool = False):
+        super().__init__(message)
+        self.permanent = permanent
+
+
 @dataclass
 class LLMResponse:
     """
@@ -41,6 +53,9 @@ class LLMProvider(ABC):
     All LLM provider implementations (OpenAI, Anthropic, Google, etc.)
     must inherit from this class and implement the required methods.
     """
+
+    # Stored as provenance ("created_with_llm" provider) on extracted records.
+    provider_name: str = "unknown"
 
     @abstractmethod
     async def generate(

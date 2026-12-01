@@ -83,7 +83,7 @@ async def generate_entity_ai_synthesis(
     """
     if not is_llm_available():
         raise LLMServiceUnavailableException(
-            details="LLM service is not configured. Please set OPENAI_API_KEY."
+            details="LLM service is not configured. Please set ANTHROPIC_API_KEY or OPENAI_API_KEY."
         )
 
     entity = await entity_service.get_by_ref(entity_ref)

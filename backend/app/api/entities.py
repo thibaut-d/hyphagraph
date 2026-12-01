@@ -73,7 +73,7 @@ async def prefill_entity(
     """
     if not is_llm_available():
         raise LLMServiceUnavailableException(
-            details="LLM service is not configured. Please set OPENAI_API_KEY."
+            details="LLM service is not configured. Please set ANTHROPIC_API_KEY or OPENAI_API_KEY."
         )
     service = EntityPrefillService(db=db, llm_provider=get_prefill_llm_provider())
     return await service.generate_draft(payload.term, payload.user_language)
@@ -97,7 +97,7 @@ async def smart_suggest_entities(
     """
     if not is_llm_available():
         raise LLMServiceUnavailableException(
-            details="LLM service is not configured. Please set OPENAI_API_KEY."
+            details="LLM service is not configured. Please set ANTHROPIC_API_KEY or OPENAI_API_KEY."
         )
     service = EntitySuggestService(llm_provider=get_prefill_llm_provider())
     terms = await service.suggest_entity_terms(

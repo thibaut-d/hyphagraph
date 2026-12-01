@@ -7,89 +7,104 @@ throughout the application.
 import logging
 
 from app.config import settings
+from app.llm.anthropic_provider import AnthropicProvider
 from app.llm.base import LLMProvider
+from app.llm.fallback_provider import FallbackLLMProvider
 from app.llm.openai_provider import OpenAIProvider
 
 logger = logging.getLogger(__name__)
 
-# Singleton instances and the keys they were built with.
+# Singleton instances and the configuration they were built with.
 _llm_provider: LLMProvider | None = None
-_llm_provider_key: str | None = None
+_llm_provider_key: tuple | None = None
 
 _prefill_llm_provider: LLMProvider | None = None
-_prefill_llm_provider_key: str | None = None
+_prefill_llm_provider_key: tuple | None = None
+
+
+def _provider_order() -> list[str]:
+    """Provider preference: LLM_PROVIDER = "auto" (Claude first, then OpenAI),
+    "anthropic" or "openai" (that one first, the other as fallback)."""
+    preferred = (settings.LLM_PROVIDER or "auto").strip().lower()
+    if preferred == "openai":
+        return ["openai", "anthropic"]
+    return ["anthropic", "openai"]
+
+
+def _config_fingerprint(prefill: bool) -> tuple:
+    return (
+        settings.LLM_PROVIDER,
+        settings.ANTHROPIC_API_KEY,
+        settings.OPENAI_API_KEY,
+        settings.ANTHROPIC_PREFILL_MODEL if prefill else settings.ANTHROPIC_MODEL,
+        settings.ANTHROPIC_PREFILL_EFFORT if prefill else settings.ANTHROPIC_EFFORT,
+        settings.OPENAI_PREFILL_MODEL if prefill else settings.OPENAI_MODEL,
+    )
+
+
+def _build_provider(prefill: bool) -> LLMProvider:
+    providers: list[LLMProvider] = []
+    for name in _provider_order():
+        if name == "anthropic" and settings.ANTHROPIC_API_KEY:
+            providers.append(
+                AnthropicProvider(
+                    model=settings.ANTHROPIC_PREFILL_MODEL if prefill else settings.ANTHROPIC_MODEL,
+                    effort=settings.ANTHROPIC_PREFILL_EFFORT if prefill else settings.ANTHROPIC_EFFORT,
+                )
+            )
+        elif name == "openai" and settings.OPENAI_API_KEY:
+            providers.append(
+                OpenAIProvider(model=settings.OPENAI_PREFILL_MODEL if prefill else settings.OPENAI_MODEL)
+            )
+    if not providers:
+        raise RuntimeError(
+            "No LLM provider configured. Please set ANTHROPIC_API_KEY or OPENAI_API_KEY in .env"
+        )
+    logger.info(
+        "Initializing %sLLM provider chain: %s",
+        "prefill " if prefill else "",
+        " -> ".join(f"{p.provider_name}:{p.get_model_name()}" for p in providers),
+    )
+    return providers[0] if len(providers) == 1 else FallbackLLMProvider(providers)
 
 
 def get_llm_provider() -> LLMProvider:
     """
     Get the configured LLM provider instance.
 
-    Returns a singleton instance of the LLM provider based on configuration.
-    The singleton is automatically invalidated when OPENAI_API_KEY changes so
-    that a key rotation takes effect without a process restart.
-
-    Returns:
-        LLMProvider instance
+    Claude is preferred when ANTHROPIC_API_KEY is set, with OpenAI as automatic
+    fallback (rejected key, exhausted credits, outage). The singleton is rebuilt
+    when the keys or models change, so a key rotation takes effect without a
+    process restart.
 
     Raises:
         RuntimeError: If no LLM provider is configured
     """
     global _llm_provider, _llm_provider_key
 
-    current_key = settings.OPENAI_API_KEY
-
-    # Reinitialise if the key has been rotated since the singleton was created.
-    if _llm_provider is not None and _llm_provider_key != current_key:
-        logger.info("OPENAI_API_KEY changed — reinitialising LLM provider")
-        _llm_provider = None
-        _llm_provider_key = None
-
-    if _llm_provider is None:
-        if current_key:
-            logger.info("Initializing OpenAI LLM provider")
-            _llm_provider = OpenAIProvider()
-            _llm_provider_key = current_key
-        else:
-            raise RuntimeError(
-                "No LLM provider configured. Please set OPENAI_API_KEY in .env"
-            )
-
+    fingerprint = _config_fingerprint(prefill=False)
+    if _llm_provider is None or _llm_provider_key != fingerprint:
+        if _llm_provider is not None:
+            logger.info("LLM configuration changed — reinitialising LLM provider")
+        _llm_provider = _build_provider(prefill=False)
+        _llm_provider_key = fingerprint
     return _llm_provider
 
 
 def get_prefill_llm_provider() -> LLMProvider:
     """
-    Get the configured LLM provider for entity prefill and suggest tasks.
-
-    Uses OPENAI_PREFILL_MODEL (a lighter/faster model) instead of the main
-    extraction model. Singleton follows the same key-rotation semantics as
-    get_llm_provider().
-
-    Returns:
-        LLMProvider instance configured for the prefill model
-
-    Raises:
-        RuntimeError: If no LLM provider is configured
+    Get the LLM provider for entity prefill and suggest tasks (lighter models:
+    ANTHROPIC_PREFILL_MODEL / OPENAI_PREFILL_MODEL). Same fallback and rotation
+    semantics as get_llm_provider().
     """
     global _prefill_llm_provider, _prefill_llm_provider_key
 
-    current_key = settings.OPENAI_API_KEY
-
-    if _prefill_llm_provider is not None and _prefill_llm_provider_key != current_key:
-        logger.info("OPENAI_API_KEY changed — reinitialising prefill LLM provider")
-        _prefill_llm_provider = None
-        _prefill_llm_provider_key = None
-
-    if _prefill_llm_provider is None:
-        if current_key:
-            logger.info("Initializing OpenAI prefill LLM provider (model=%s)", settings.OPENAI_PREFILL_MODEL)
-            _prefill_llm_provider = OpenAIProvider(model=settings.OPENAI_PREFILL_MODEL)
-            _prefill_llm_provider_key = current_key
-        else:
-            raise RuntimeError(
-                "No LLM provider configured. Please set OPENAI_API_KEY in .env"
-            )
-
+    fingerprint = _config_fingerprint(prefill=True)
+    if _prefill_llm_provider is None or _prefill_llm_provider_key != fingerprint:
+        if _prefill_llm_provider is not None:
+            logger.info("LLM configuration changed — reinitialising prefill LLM provider")
+        _prefill_llm_provider = _build_provider(prefill=True)
+        _prefill_llm_provider_key = fingerprint
     return _prefill_llm_provider
 
 
@@ -113,6 +128,16 @@ def reset_prefill_llm_provider() -> None:
     global _prefill_llm_provider, _prefill_llm_provider_key
     _prefill_llm_provider = None
     _prefill_llm_provider_key = None
+
+
+def current_llm_provenance() -> tuple[str | None, str | None]:
+    """(provider name, model name) of the provider that currently serves extraction,
+    for provenance records. (None, None) when no provider is configured."""
+    try:
+        provider = get_llm_provider()
+    except RuntimeError:
+        return None, None
+    return provider.provider_name, provider.get_model_name()
 
 
 def is_llm_available() -> bool:

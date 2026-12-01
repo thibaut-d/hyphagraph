@@ -41,6 +41,8 @@ class OpenAIProvider(LLMProvider):
     Supports GPT-4, GPT-4 Turbo, GPT-3.5 Turbo, and other OpenAI models.
     """
 
+    provider_name = "openai"
+
     def __init__(
         self,
         api_key: str | None = None,
@@ -77,12 +79,12 @@ class OpenAIProvider(LLMProvider):
         """
         Return the token-limit parameter accepted by the configured model.
 
-        GPT-5 chat-completions models reject `max_tokens` and require
+        GPT-5 and later chat-completions models reject `max_tokens` and require
         `max_completion_tokens`. Keep the provider interface stable and translate
         here so upstream extraction code does not need model-specific branching.
         """
         normalized_model = (self.model or "").strip().lower()
-        return "max_completion_tokens" if normalized_model.startswith("gpt-5") else "max_tokens"
+        return "max_completion_tokens" if normalized_model.startswith(("gpt-5", "gpt-6")) else "max_tokens"
 
     async def generate(
         self,
@@ -130,10 +132,12 @@ class OpenAIProvider(LLMProvider):
             ):
                 request_kwargs[self._get_token_limit_param_name()] = max_tokens
 
+            # GPT-6 models only accept the default temperature.
+            if not (self.model or "").strip().lower().startswith("gpt-6"):
+                request_kwargs.setdefault("temperature", temp)
             response = await self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                temperature=temp,
                 **request_kwargs,
             )
 

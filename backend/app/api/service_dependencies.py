@@ -114,6 +114,6 @@ async def get_extraction_service(db: AsyncSession = Depends(get_db)) -> Extracti
     """
     if not is_llm_available():
         raise LLMServiceUnavailableException(
-            details="LLM service is not configured. Please set OPENAI_API_KEY environment variable."
+            details="LLM service is not configured. Please set ANTHROPIC_API_KEY or OPENAI_API_KEY."
         )
     return ExtractionService(db=db)

@@ -71,7 +71,7 @@ def raise_internal_api_exception(
 def require_llm() -> None:
     if not is_llm_available():
         raise LLMServiceUnavailableException(
-            details="LLM service is not configured. Please set OPENAI_API_KEY."
+            details="LLM service is not configured. Please set ANTHROPIC_API_KEY or OPENAI_API_KEY."
         )
 
 

@@ -15,9 +15,12 @@ from app.llm.openai_provider import OpenAIProvider
 
 @pytest.fixture(autouse=True)
 def _reset_singleton():
-    """Ensure the singleton is clean before and after every test."""
+    """Ensure the singleton is clean before and after every test, with only OpenAI
+    configured unless a test says otherwise (the environment may carry real keys)."""
     reset_llm_provider()
-    yield
+    with patch.object(llm_client.settings, "ANTHROPIC_API_KEY", None), \
+         patch.object(llm_client.settings, "LLM_PROVIDER", "auto"):
+        yield
     reset_llm_provider()
 
 
@@ -68,3 +71,57 @@ class TestResetLlmProvider:
         with patch.object(llm_client.settings, "OPENAI_API_KEY", "key-abc"):
             provider = get_llm_provider()
         assert provider is not None
+
+
+class TestProviderChain:
+    def test_claude_preferred_with_openai_fallback_when_both_keys_set(self):
+        from app.llm.anthropic_provider import AnthropicProvider
+        from app.llm.fallback_provider import FallbackLLMProvider
+
+        with patch.object(llm_client.settings, "ANTHROPIC_API_KEY", "sk-ant-test"), \
+             patch.object(llm_client.settings, "OPENAI_API_KEY", "key-abc"):
+            provider = get_llm_provider()
+        assert isinstance(provider, FallbackLLMProvider)
+        assert isinstance(provider.current, AnthropicProvider)
+        assert [p.provider_name for p in provider.providers] == ["anthropic", "openai"]
+        assert provider.provider_name == "anthropic"
+
+    def test_llm_provider_setting_can_put_openai_first(self):
+        with patch.object(llm_client.settings, "ANTHROPIC_API_KEY", "sk-ant-test"), \
+             patch.object(llm_client.settings, "OPENAI_API_KEY", "key-abc"), \
+             patch.object(llm_client.settings, "LLM_PROVIDER", "openai"):
+            provider = get_llm_provider()
+        assert [p.provider_name for p in provider.providers] == ["openai", "anthropic"]
+
+    def test_claude_only(self):
+        from app.llm.anthropic_provider import AnthropicProvider
+
+        with patch.object(llm_client.settings, "ANTHROPIC_API_KEY", "sk-ant-test"), \
+             patch.object(llm_client.settings, "OPENAI_API_KEY", None):
+            provider = get_llm_provider()
+        assert isinstance(provider, AnthropicProvider)
+
+    def test_prefill_uses_lighter_models(self):
+        from app.llm.client import get_prefill_llm_provider, reset_prefill_llm_provider
+
+        reset_prefill_llm_provider()
+        with patch.object(llm_client.settings, "ANTHROPIC_API_KEY", "sk-ant-test"), \
+             patch.object(llm_client.settings, "OPENAI_API_KEY", "key-abc"), \
+             patch.object(llm_client.settings, "ANTHROPIC_PREFILL_MODEL", "claude-haiku-5-5"):
+            provider = get_prefill_llm_provider()
+        reset_prefill_llm_provider()
+        assert provider.get_model_name() == "claude-haiku-5-5"
+
+    def test_provenance_reports_the_serving_provider(self):
+        from app.llm.client import current_llm_provenance
+
+        with patch.object(llm_client.settings, "ANTHROPIC_API_KEY", "sk-ant-test"), \
+             patch.object(llm_client.settings, "OPENAI_API_KEY", "key-abc"), \
+             patch.object(llm_client.settings, "ANTHROPIC_MODEL", "claude-opus-5-5"):
+            assert current_llm_provenance() == ("anthropic", "claude-opus-5-5")
+
+    def test_provenance_without_provider(self):
+        from app.llm.client import current_llm_provenance
+
+        with patch.object(llm_client.settings, "OPENAI_API_KEY", None):
+            assert current_llm_provenance() == (None, None)

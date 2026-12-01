@@ -81,7 +81,7 @@ async def critique_graph_cleaning_candidates(
     """Return advisory LLM critique for graph-cleaning candidates."""
     if not is_llm_available():
         raise LLMServiceUnavailableException(
-            details="LLM service is not configured. Please set OPENAI_API_KEY."
+            details="LLM service is not configured. Please set ANTHROPIC_API_KEY or OPENAI_API_KEY."
         )
     return await GraphCleaningService(db).critique_candidates(payload, get_llm_provider())
 

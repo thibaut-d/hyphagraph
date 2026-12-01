@@ -21,8 +21,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import settings
-from app.llm.client import get_llm_provider, get_prefill_llm_provider
+from app.llm.client import current_llm_provenance, get_llm_provider, get_prefill_llm_provider
 from app.llm.schemas import (
     ExtractedEntity,
     ExtractedRelation,
@@ -650,12 +649,13 @@ async def stage_review_batch(
         else extracted_batch.relation_results
     )
 
+    llm_provider_name, llm_model_name = current_llm_provenance()
     staged_items = await review_service.stage_batch(
         entities=list(zip(extracted_batch.entities, extracted_batch.entity_results)),
         relations=list(zip(extracted_batch.relations, relation_results)),
         source_id=source_id,
-        llm_model=settings.OPENAI_MODEL,
-        llm_provider=settings.LLM_PROVIDER,
+        llm_model=llm_model_name,
+        llm_provider=llm_provider_name,
         auto_materialize=False,
         commit=False,
     )

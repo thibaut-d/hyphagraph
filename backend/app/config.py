@@ -59,10 +59,17 @@ class Settings(BaseSettings):
     SYSTEM_SOURCE_ID: str | None = None  # UUID of system source (created on startup)
 
     # LLM Configuration
+    # Provider preference: "auto" = Claude when ANTHROPIC_API_KEY is set, OpenAI otherwise;
+    # "anthropic" / "openai" = that provider first. The other one is the automatic fallback.
+    LLM_PROVIDER: str = "auto"
+    ANTHROPIC_API_KEY: str | None = None  # Anthropic API key (Claude)
+    ANTHROPIC_MODEL: str = "claude-opus-5-5"  # Claude model for extraction and synthesis
+    ANTHROPIC_EFFORT: str = "high"  # low | medium | high | xhigh | max (thinking depth / cost)
+    ANTHROPIC_PREFILL_MODEL: str = "claude-haiku-5-5"  # Claude model for entity prefill/suggest (lighter tasks)
+    ANTHROPIC_PREFILL_EFFORT: str = "low"
     OPENAI_API_KEY: str | None = None  # OpenAI API key for ChatGPT
-    OPENAI_MODEL: str = "gpt-5.4"  # OpenAI model to use for extraction (gpt-5.4, gpt-4o, gpt-4o-mini)
-    OPENAI_PREFILL_MODEL: str = "gpt-5.4-nano"  # OpenAI model to use for entity prefill/suggest (lighter tasks)
-    LLM_PROVIDER: str = "openai"  # LLM provider identifier stored in provenance (e.g., "openai", "anthropic")
+    OPENAI_MODEL: str = "gpt-6.2-sol"  # OpenAI model to use for extraction
+    OPENAI_PREFILL_MODEL: str = "gpt-6.2-sol"  # OpenAI model to use for entity prefill/suggest (lighter tasks)
     OPENAI_TEMPERATURE: float = 0.3  # Temperature for LLM responses (0.0-1.0, lower = more deterministic)
 
     # Cookie settings (for httpOnly refresh token)

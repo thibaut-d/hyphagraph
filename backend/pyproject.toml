@@ -41,6 +41,7 @@ dependencies = [
 
     # --- LLM / AI ---
     "openai>=1.12",  # OpenAI API client
+    "anthropic>=1.0",  # Anthropic Claude API client (preferred provider)
 
     # --- Document Processing ---
     "pypdf>=3.17",  # PDF text extraction

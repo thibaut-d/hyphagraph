@@ -34,6 +34,7 @@ async def test_extraction_status_uses_provider_model_name() -> None:
 
     mock_provider = MagicMock()
     mock_provider.get_model_name.return_value = "gpt-4o"
+    mock_provider.provider_name = "openai"
 
     with patch("app.api.extraction.is_llm_available", return_value=True), \
          patch("app.api.extraction.get_llm_provider", return_value=mock_provider):
@@ -41,6 +42,7 @@ async def test_extraction_status_uses_provider_model_name() -> None:
 
     assert result.available is True
     assert result.model == "gpt-4o"
+    assert result.provider == "openai"
     mock_provider.get_model_name.assert_called_once()
 
 
