@@ -133,3 +133,19 @@ def test_claim_key_from_stored_json_matches_model():
     result = _finalize([_relation("treats", [("agent", "ssris"), ("target", "pain")])])
     relation = result.relations[0]
     assert claim_key_from_data(relation.model_dump(mode="json")) == claim_key(relation)
+
+
+def test_symptom_reduction_by_an_intervention_is_treats():
+    result = _finalize([
+        _relation("decreases_risk", [("agent", "ssris"), ("target", "pain")],
+                  span="SSRIs significantly reduced pain"),
+    ])
+    assert result.relations[0].relation_type == "treats"
+
+
+def test_risk_reduction_stays_decreases_risk():
+    result = _finalize([
+        _relation("decreases_risk", [("agent", "ssris"), ("target", "depression")],
+                  span="SSRIs lowered the risk of depression relapse"),
+    ])
+    assert result.relations[0].relation_type == "decreases_risk"

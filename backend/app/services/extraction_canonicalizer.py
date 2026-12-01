@@ -16,7 +16,9 @@ Rules (each one fixes a failure mode measured on real extractions):
 4. One claim per relation: a relation listing several members in a single-member role
    group (e.g. treats → target: pain, depression, quality-of-life) is split into one
    relation per member.
-5. De-duplication: relations with the same claim key (type, roles, statement kind,
+5. Symptom reduction: a decreases_risk claim by an intervention whose wording is not
+   about probability (risk, odds, incidence…) is a treats claim.
+6. De-duplication: relations with the same claim key (type, roles, statement kind,
    polarity) are merged; the first occurrence is kept.
 """
 from __future__ import annotations
@@ -29,6 +31,14 @@ from app.llm.schemas import (
     ExtractedEntity,
     ExtractedRelation,
     ExtractedRole,
+)
+
+# decreases_risk is about the probability of an event; a reduction of symptom severity
+# by an intervention is a treats claim.
+_RISK_WORDING_RE = re.compile(
+    r"\b(risk|odds|hazard|incidence|likelihood|likely|occurrence|onset|chance|probability|"
+    r"developing|develop|new cases|rate of)\b",
+    re.IGNORECASE,
 )
 
 _ACRONYM_RE = re.compile(r"([A-Za-z][A-Za-z' -]{2,80}?)\s*\(\s*([A-Z][A-Za-z]{1,7})s?\s*\)")
@@ -213,6 +223,13 @@ class ExtractionCanonicalizer:
             roles.append(role.model_copy(update={"entity_slug": slug, "role_type": role_type}))
 
         roles = self._drop_duplicate_roles(roles)
+        relation_type = self._symptom_reduction_is_treats(relation, roles)
+        if relation_type != relation.relation_type:
+            relation = relation.model_copy(update={"relation_type": relation_type})
+            roles = [
+                role.model_copy(update={"role_type": "target"}) if role.role_type == "outcome" else role
+                for role in roles
+            ]
         variants = self._split_single_member_groups(relation.relation_type, roles)
 
         canonical: list[ExtractedRelation] = []
@@ -222,6 +239,16 @@ class ExtractionCanonicalizer:
                 relation.model_copy(update={"roles": variant_roles, "scope": scope or relation.scope})
             )
         return canonical
+
+    def _symptom_reduction_is_treats(self, relation: ExtractedRelation, roles: list[ExtractedRole]) -> str:
+        if relation.relation_type != "decreases_risk":
+            return relation.relation_type
+        role_types = {role.role_type for role in roles}
+        if "agent" not in role_types or not role_types & {"target", "outcome"}:
+            return relation.relation_type
+        if _RISK_WORDING_RE.search(f"{relation.text_span} {relation.notes or ''}"):
+            return relation.relation_type
+        return "treats"
 
     def _drop_duplicate_roles(self, roles: list[ExtractedRole]) -> list[ExtractedRole]:
         seen: set[tuple[str, str]] = set()

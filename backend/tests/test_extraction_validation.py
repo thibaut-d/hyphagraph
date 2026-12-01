@@ -436,6 +436,39 @@ class TestExtractionValidationService:
         assert results[0].is_valid is True
         assert "relation_text_span_not_found" not in results[0].flags
 
+    async def _validate_between_groups(self, interventions):
+        service = ExtractionValidationService(validation_level="moderate")
+        source_text = (
+            "Adults were randomized to " + " or ".join(interventions) + " or placebo. "
+            "There was no significant difference in pain between groups."
+        )
+        entities = [
+            ExtractedEntity(slug=name, category="drug", confidence="high", text_span=name)
+            for name in interventions
+        ] + [ExtractedEntity(slug="pain", category="symptom", confidence="high", text_span="pain")]
+        relations = [
+            ExtractedRelation(
+                relation_type="treats",
+                roles=[
+                    {"entity_slug": interventions[0], "role_type": "agent"},
+                    {"entity_slug": "pain", "role_type": "target"},
+                ],
+                confidence="high",
+                text_span="There was no significant difference in pain between groups.",
+            ),
+        ]
+        _, results = await service.validate_relations(relations, source_text, entities=entities)
+        return results[0]
+
+    async def test_single_intervention_may_be_named_by_reference(self):
+        result = await self._validate_between_groups(["duloxetine"])
+        assert result.is_valid is True
+
+    async def test_reference_is_ambiguous_with_several_interventions(self):
+        result = await self._validate_between_groups(["duloxetine", "pregabalin"])
+        assert result.is_valid is False
+        assert "ungrounded_relation_role:agent:duloxetine" in result.flags
+
     async def test_contextual_role_may_be_named_elsewhere_in_the_abstract(self):
         """An abstract names the studied population once; result sentences do not repeat it."""
         service = ExtractionValidationService(validation_level="moderate")

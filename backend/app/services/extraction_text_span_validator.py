@@ -47,6 +47,14 @@ _SINGLE_MEMBER_ROLE_GROUP_LIMITS: dict[str, tuple[tuple[str, ...], ...]] = {
 }
 
 
+# Wording by which a result sentence refers to the intervention without naming it.
+_AGENT_REFERENCE_RE = re.compile(
+    r"\b(between (the )?groups|both groups|(the |this )?(intervention|treatment|experimental|active|"
+    r"study) (group|arm)s?|the intervention|the treatment|this treatment|this intervention|"
+    r"the combination|the therapy|this therapy|the program(me)?|the drug|the active drug)\b",
+    re.IGNORECASE,
+)
+
 _UNICODE_SPACES_RE = re.compile(r"[\s\u00a0\u2000-\u200b\u202f\u205f\u3000]+")
 _UNICODE_DASHES_RE = re.compile(r"[\u2010-\u2015\u2212\ufe63\uff0d]")
 
@@ -376,12 +384,34 @@ class TextSpanValidator:
                 if candidate
             ):
                 continue
+            if self._agent_named_by_reference(role, local_span, source_text, candidate_mentions, entity_lookup):
+                continue
 
             invalid_flags.append(
                 f"ungrounded_relation_role:{role.role_type}:{role.entity_slug}"
             )
 
         return invalid_flags
+
+    def _agent_named_by_reference(
+        self,
+        role: ExtractedRole,
+        local_span: str,
+        source_text: str | None,
+        candidate_mentions: list[str],
+        entity_lookup: dict[str, ExtractedEntity],
+    ) -> bool:
+        """Accept an intervention the claim refers to without naming it ("no difference
+        between groups"), only when that is unambiguous: the span uses such a reference,
+        the source names the intervention, and the source has a single intervention."""
+        if role.role_type != "agent" or not source_text:
+            return False
+        if not _AGENT_REFERENCE_RE.search(local_span):
+            return False
+        if not any(self._span_mentions_candidate(source_text, c) for c in candidate_mentions if c):
+            return False
+        interventions = [e for e in entity_lookup.values() if e.category in {"drug", "treatment"}]
+        return len(interventions) == 1
 
     def _candidate_mentions_for_role(
         self,
