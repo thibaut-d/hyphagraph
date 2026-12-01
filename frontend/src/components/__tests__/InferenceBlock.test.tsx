@@ -31,13 +31,26 @@ describe("InferenceBlock", () => {
   it("renders the evidence-reading guidance and labeled score semantics", () => {
     const mockInference = {
       entity_id: "entity-123",
-      role_inferences: [
+      claim_inferences: [
         {
-          role_type: "therapeutic_use",
+          claim_id: "claim-1",
+          kind: "treats",
+          participants: [
+            { role_type: "agent", entity_id: "drug-1", entity_slug: "aspirin" },
+            { role_type: "target", entity_id: "condition-1", entity_slug: "migraine" },
+          ],
+          comparators: [{ role_type: "control_group", entity_id: "placebo-1", entity_slug: "placebo" }],
           score: 0.62,
-          coverage: 4,
+          coverage: 2.4,
           confidence: 0.83,
           disagreement: 0.12,
+          finding_count: 4,
+          context_count: 1,
+          source_count: 3,
+          supporting_count: 3,
+          contradicting_count: 0,
+          neutral_count: 1,
+          relation_ids: ["rel-1"],
         },
       ],
       relations_by_kind: {
@@ -70,13 +83,18 @@ describe("InferenceBlock", () => {
 
     expect(screen.getByText("Computed Reading of the Evidence")).toBeInTheDocument();
     expect(
-      screen.getByText(/computed interpretation of the evidence base, not an unquestionable conclusion/i),
+      screen.getByText(/computed reading of the evidence, not an unquestionable conclusion/i),
     ).toBeInTheDocument();
-    expect(screen.getByText(/score shows whether evidence leans supportive or contradictory/i)).toBeInTheDocument();
+    expect(screen.getByText(/Introduction and method statements are shown but not counted/i)).toBeInTheDocument();
+    expect(screen.getByText(/the score \(from -1 to \+1\) shows whether the findings support/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "aspirin treats migraine" })).toBeInTheDocument();
+    expect(screen.getByText("vs placebo")).toBeInTheDocument();
     expect(screen.getByText("More contradicting evidence")).toBeInTheDocument();
     expect(screen.getByText("Mixed or limited signal")).toBeInTheDocument();
     expect(screen.getByText("More supporting evidence")).toBeInTheDocument();
-    expect(screen.getByText("4 relations reviewed")).toBeInTheDocument();
+    expect(screen.getByText("3 supporting · 1 null · 0 contradicting")).toBeInTheDocument();
+    expect(screen.getByText("3 source(s)")).toBeInTheDocument();
+    expect(screen.getByText("1 context statement(s), not counted")).toBeInTheDocument();
     expect(screen.getByText("83% confidence")).toBeInTheDocument();
     expect(screen.getByText("12% disagreement")).toBeInTheDocument();
   });
@@ -84,13 +102,26 @@ describe("InferenceBlock", () => {
   it("renders source evidence as readable relation statements with context and source links", () => {
     const mockInference = {
       entity_id: "entity-123",
-      role_inferences: [
+      claim_inferences: [
         {
-          role_type: "therapeutic_use",
-          score: 0.55,
-          coverage: 1,
-          confidence: 0.8,
-          disagreement: 0.05,
+          claim_id: "claim-2",
+          kind: "treats",
+          participants: [
+            { role_type: "agent", entity_id: "drug-1", entity_slug: "aspirin" },
+            { role_type: "target", entity_id: "condition-1", entity_slug: "migraine" },
+          ],
+          comparators: [{ role_type: "control_group", entity_id: "placebo-1", entity_slug: "placebo" }],
+          score: 0.62,
+          coverage: 2.4,
+          confidence: 0.83,
+          disagreement: 0.12,
+          finding_count: 4,
+          context_count: 1,
+          source_count: 3,
+          supporting_count: 3,
+          contradicting_count: 0,
+          neutral_count: 1,
+          relation_ids: ["rel-1"],
         },
       ],
       relations_by_kind: {
@@ -134,7 +165,7 @@ describe("InferenceBlock", () => {
     );
     expect(screen.getByRole("link", { name: /view detail/i })).toHaveAttribute(
       "href",
-      "/entities/entity-123/properties/therapeutic_use",
+      "/entities/entity-123/claims/claim-2",
     );
   });
 

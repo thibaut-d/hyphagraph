@@ -32,7 +32,7 @@ interface EvidenceTableSectionProps {
   entityId: string;
   entityLabel: string;
   language: string;
-  roleType?: string;
+  filtered?: boolean;
   relations: EnrichedRelation[];
   sortField: SortField;
   sortOrder: SortOrder;
@@ -91,7 +91,7 @@ export function EvidenceTableSection({
   entityId,
   entityLabel,
   language,
-  roleType,
+  filtered = false,
   relations,
   sortField,
   sortOrder,
@@ -107,8 +107,8 @@ export function EvidenceTableSection({
           {t("evidence.no_data.title", "No evidence found")}
         </Typography>
         <Typography variant="body2">
-          {roleType
-            ? t("evidence.no_data.filtered", "No evidence items found for this specific property type.")
+          {filtered
+            ? t("evidence.no_data.filtered", "No evidence items found for this claim.")
             : t(
                 "evidence.no_data.all",
                 "This entity has no associated relations yet. Add sources and relations to build the evidence base."

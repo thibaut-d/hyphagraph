@@ -30,7 +30,8 @@ describe('EvidenceTrace', () => {
       relation_direction: 'supports',
       relation_confidence: 0.9,
       relation_scope: null,
-      role_weight: 0.9,
+      statement_kind: 'finding',
+      evidence_weight: 0.72,
       contribution_percentage: 60.0,
     },
     {
@@ -46,7 +47,8 @@ describe('EvidenceTrace', () => {
       relation_direction: 'supports',
       relation_confidence: 0.85,
       relation_scope: { population: 'adults' },
-      role_weight: 0.85,
+      statement_kind: 'finding',
+      evidence_weight: 0.81,
       contribution_percentage: 40.0,
     },
   ];
@@ -116,6 +118,29 @@ describe('EvidenceTrace', () => {
     renderWithRouter(<EvidenceTrace sourceChain={[contradictingSource]} />);
 
     expect(screen.getByText('Contradicts')).toBeInTheDocument();
+  });
+
+  it('shows a null finding as no significant effect, not as a contradiction', () => {
+    const nullFinding: SourceContribution = { ...mockSourceChain[0], relation_direction: 'neutral' };
+
+    renderWithRouter(<EvidenceTrace sourceChain={[nullFinding]} />);
+
+    expect(screen.getByText('No significant effect')).toBeInTheDocument();
+    expect(screen.queryByText('Contradicts')).not.toBeInTheDocument();
+  });
+
+  it('marks context statements as not counted instead of a percentage', () => {
+    const background: SourceContribution = {
+      ...mockSourceChain[0],
+      statement_kind: 'background',
+      evidence_weight: 0,
+      contribution_percentage: 0,
+    };
+
+    renderWithRouter(<EvidenceTrace sourceChain={[background]} />);
+
+    expect(screen.getByText(/not counted/)).toBeInTheDocument();
+    expect(screen.queryByText('0.0%')).not.toBeInTheDocument();
   });
 
   it('renders clickable source links', () => {

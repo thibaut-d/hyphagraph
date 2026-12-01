@@ -17,7 +17,7 @@ export interface UseEvidenceRelationsResult {
 
 export function useEvidenceRelations(
   entityId: string | undefined,
-  roleType: string | undefined,
+  relationIds: Set<string> | null,
   inference: InferenceRead | null | undefined,
 ): UseEvidenceRelationsResult {
   const handlePageError = usePageErrorHandler();
@@ -44,12 +44,8 @@ export function useEvidenceRelations(
           });
         }
 
-        const filteredRelations = roleType
-          ? allRelations.filter((relation) =>
-              relation.roles.some(
-                (role) => role.entity_id === entityId && role.role_type === roleType,
-              ),
-            )
+        const filteredRelations = relationIds
+          ? allRelations.filter((relation) => relationIds.has(relation.id))
           : allRelations;
 
         if (isMounted) {
@@ -88,7 +84,7 @@ export function useEvidenceRelations(
     return () => {
       isMounted = false;
     };
-  }, [entityId, handlePageError, inference, roleType]);
+  }, [entityId, handlePageError, inference, relationIds]);
 
   return { relations, sourceLoadFailures };
 }

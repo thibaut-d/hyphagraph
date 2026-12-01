@@ -11,11 +11,12 @@ import {
   Typography,
 } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { claimPath } from "../../utils/claimPresentation";
 
 interface EvidenceHeaderSectionProps {
   entityId: string;
   entityLabel: string;
-  roleType?: string;
+  claim?: { id: string; label: string };
   relationCount: number;
   onBack: () => void;
 }
@@ -23,7 +24,7 @@ interface EvidenceHeaderSectionProps {
 export function EvidenceHeaderSection({
   entityId,
   entityLabel,
-  roleType,
+  claim,
   relationCount,
   onBack,
 }: EvidenceHeaderSectionProps) {
@@ -38,9 +39,9 @@ export function EvidenceHeaderSection({
         <Link component={RouterLink} to={`/entities/${entityId}`} underline="hover">
           {entityLabel}
         </Link>
-        {roleType && (
-          <Link component={RouterLink} to={`/entities/${entityId}/properties/${roleType}`} underline="hover">
-            {roleType}
+        {claim && (
+          <Link component={RouterLink} to={claimPath(entityId, claim.id)} underline="hover">
+            {claim.label}
           </Link>
         )}
         <Typography color="text.primary">{t("evidence.title", "Evidence")}</Typography>
@@ -60,8 +61,8 @@ export function EvidenceHeaderSection({
       <Paper sx={{ p: 3 }}>
         <Stack spacing={2}>
           <Typography variant="h4" component="h1">
-            {roleType
-              ? t("evidence.header_filtered", "Evidence for {{roleType}}", { roleType })
+            {claim
+              ? t("evidence.header_claim", { defaultValue: "Evidence for: {{claim}}", claim: claim.label })
               : t("evidence.header_all", "All Evidence")}
           </Typography>
           <Typography variant="h6" color="text.secondary">

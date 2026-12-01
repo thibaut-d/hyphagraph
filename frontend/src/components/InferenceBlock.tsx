@@ -14,7 +14,7 @@ import {
 import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
 import { useTranslation } from "react-i18next";
 
-import type { InferenceRead, RoleInference } from "../types/inference";
+import type { ClaimInference, InferenceRead } from "../types/inference";
 import type { RelationRead } from "../types/relation";
 import {
   formatDirectionLabel,
@@ -22,6 +22,7 @@ import {
   formatRelationContext,
   normalizeRelationDirection,
 } from "../utils/relationPresentation";
+import { claimPath, formatClaimComparators, formatClaimStatement } from "../utils/claimPresentation";
 
 function getScoreInterpretation(score: number | null): {
   key: "supports" | "contradicts" | "mixed" | "none";
@@ -147,39 +148,28 @@ function InferenceLegend() {
     <Alert severity="info" sx={{ mb: 2 }}>
       <Typography variant="body2">
         {t(
-          "inference.legend_text",
-          "Read these metrics together: score shows whether evidence leans supportive or contradictory, confidence shows how much evidence backs that reading, coverage counts how many relations were included, and disagreement highlights conflict between sources."
+          "claim.legend_text",
+          "Read these metrics together: the score (from -1 to +1) shows whether the findings support (+1), find no effect (0) or contradict (-1) the claim; confidence grows with the amount of reliable evidence; disagreement highlights findings that point in opposite directions."
         )}
       </Typography>
     </Alert>
   );
 }
 
-function RoleInferenceCard({
-  roleInference,
-  entityId,
-}: {
-  roleInference: RoleInference;
-  entityId: string;
-}) {
+function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: string }) {
   const { t } = useTranslation();
-  const { role_type, score, coverage, confidence, disagreement } = roleInference;
+  const { score, confidence, disagreement } = claim;
   const interpretation = getScoreInterpretation(score);
+  const comparators = formatClaimComparators(claim, t);
 
   const interpretationText = {
-    supports: t(
-      "inference.role_supports",
-      "The current evidence leans toward this role being supported for the entity."
-    ),
-    contradicts: t(
-      "inference.role_contradicts",
-      "The current evidence leans toward this role being contradicted for the entity."
-    ),
+    supports: t("claim.reading_supports", "The findings support this claim."),
+    contradicts: t("claim.reading_contradicts", "The findings contradict this claim."),
     mixed: t(
-      "inference.role_mixed",
-      "The current evidence is mixed, weak, or too balanced to support a strong reading."
+      "claim.reading_mixed",
+      "The findings are mixed, null or too balanced to support a strong reading."
     ),
-    none: t("inference.role_none", "No computed reading is available for this role yet."),
+    none: t("claim.reading_none", "No finding yet: only context statements mention this claim."),
   }[interpretation.key];
 
   return (
@@ -193,19 +183,19 @@ function RoleInferenceCard({
           mb={2}
         >
           <Box sx={{ flex: 1 }}>
-            <Typography variant="h6">
-              {t("inference.role_heading", {
-                defaultValue: "{{role}} role",
-                role: role_type,
-              })}
-            </Typography>
+            <Typography variant="h6">{formatClaimStatement(claim, t)}</Typography>
+            {comparators && (
+              <Typography variant="body2" color="text.secondary">
+                {comparators}
+              </Typography>
+            )}
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
               {interpretationText}
             </Typography>
           </Box>
           <Button
             component={RouterLink}
-            to={`/entities/${entityId}/properties/${role_type}`}
+            to={claimPath(entityRef, claim.claim_id)}
             size="small"
             startIcon={<HelpOutlineIcon />}
             variant="outlined"
@@ -216,19 +206,28 @@ function RoleInferenceCard({
 
         <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
           <Chip
-            label={t("inference.coverage_chip", {
-              defaultValue: "{{n}} relation{{suffix}} reviewed",
-              n: coverage.toFixed(0),
-              suffix: coverage === 1 ? "" : "s",
+            label={t("claim.findings_chip", {
+              defaultValue: "{{supporting}} supporting · {{neutral}} null · {{contradicting}} contradicting",
+              supporting: claim.supporting_count,
+              neutral: claim.neutral_count,
+              contradicting: claim.contradicting_count,
             })}
             size="small"
             variant="outlined"
           />
-          {score !== null && (
+          <Chip
+            label={t("claim.sources_chip", {
+              defaultValue: "{{count}} source(s)",
+              count: claim.source_count,
+            })}
+            size="small"
+            variant="outlined"
+          />
+          {claim.context_count > 0 && (
             <Chip
-              label={t("inference.score_chip", {
-                defaultValue: "Score {{value}}",
-                value: score.toFixed(2),
+              label={t("claim.context_chip", {
+                defaultValue: "{{count}} context statement(s), not counted",
+                count: claim.context_count,
               })}
               size="small"
               variant="outlined"
@@ -279,24 +278,24 @@ export function InferenceBlock({
 
   return (
     <Stack spacing={3}>
-      {inference.role_inferences && inference.role_inferences.length > 0 && (
+      {inference.claim_inferences && inference.claim_inferences.length > 0 && (
         <Box>
           <Typography variant="h5" gutterBottom>
             {t("inference.computed_reading_title", "Computed Reading of the Evidence")}
           </Typography>
           <Typography variant="body2" color="text.secondary" paragraph>
             {t(
-              "inference.computed_reading_description",
-              "This section summarizes how the current evidence reads for each role. It is a computed interpretation of the evidence base, not an unquestionable conclusion."
+              "claim.computed_reading_description",
+              "Each claim adds up the findings of every source that reports it, weighted by source reliability. Introduction and method statements are shown but not counted. It is a computed reading of the evidence, not an unquestionable conclusion."
             )}
           </Typography>
           <InferenceLegend />
           <Stack spacing={2}>
-            {inference.role_inferences.map((roleInf) => (
-              <RoleInferenceCard
-                key={roleInf.role_type}
-                roleInference={roleInf}
-                entityId={currentEntitySlug || inference.entity_id}
+            {inference.claim_inferences.map((claim) => (
+              <ClaimCard
+                key={claim.claim_id}
+                claim={claim}
+                entityRef={currentEntitySlug || inference.entity_id}
               />
             ))}
           </Stack>

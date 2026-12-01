@@ -3499,46 +3499,66 @@
       "type": "Synchronous/HTTP"
     },
     {
-      "description": "an explanation request for entity 123e4567-e89b-42d3-a456-426614174000 role drug",
+      "description": "an authenticated request to save extraction for source 223e4567-e89b-42d3-a456-426614174000",
       "pending": false,
       "providerStates": [
         {
-          "name": "entity with id 123e4567-e89b-42d3-a456-426614174000 has inferences"
+          "name": "source with id 223e4567-e89b-42d3-a456-426614174000 exists"
         }
       ],
       "request": {
-        "method": "GET",
-        "path": "/api/explain/inference/123e4567-e89b-42d3-a456-426614174000/drug"
+        "body": {
+          "content": {
+            "entities_to_create": [],
+            "entity_links": {},
+            "relations_to_create": []
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Authorization": [
+            "Bearer token"
+          ],
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/api/sources/223e4567-e89b-42d3-a456-426614174000/save-extraction"
       },
       "response": {
         "body": {
           "content": {
-            "confidence": 0.7,
-            "confidence_factors": [
-              {
-                "explanation": "High-quality sources",
-                "factor": "source_quality",
-                "value": 0.8
-              }
-            ],
-            "disagreement": 0,
-            "entity_id": "123e4567-e89b-42d3-a456-426614174000",
-            "role_type": "drug",
-            "score": 0.8,
-            "source_chain": [
-              {
-                "contribution_percentage": 100,
-                "relation_confidence": 0.8,
-                "relation_direction": "positive",
-                "relation_id": "323e4567-e89b-42d3-a456-426614174000",
-                "relation_kind": "treats",
-                "source_id": "223e4567-e89b-42d3-a456-426614174000",
-                "source_kind": "study",
-                "source_title": "Test Study",
-                "source_url": "https://example.com"
-              }
-            ],
-            "summary": "Strong evidence supporting this role."
+            "created_entity_ids": [],
+            "created_relation_ids": [],
+            "entities_created": 0,
+            "entities_linked": 0,
+            "relations_created": 0,
+            "skipped_relations": [],
+            "warnings": []
           },
           "contentType": "application/json",
           "encoded": false
@@ -3551,6 +3571,183 @@
         "matchingRules": {
           "body": {
             "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.created_entity_ids": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.created_relation_ids": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.entities_created": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.entities_linked": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.relations_created": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.skipped_relations": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.warnings": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          },
+          "status": {}
+        },
+        "status": 200
+      },
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "an explanation request for entity 123e4567-e89b-42d3-a456-426614174000 claim 64eaff519a6e15bb",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "entity with id 123e4567-e89b-42d3-a456-426614174000 has inferences"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/explain/claim/123e4567-e89b-42d3-a456-426614174000/64eaff519a6e15bb"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "claim": {
+              "claim_id": "64eaff519a6e15bb",
+              "finding_count": 1,
+              "kind": "treats",
+              "source_count": 1
+            },
+            "confidence": 0.7,
+            "confidence_factors": [
+              {
+                "explanation": "High-quality sources",
+                "factor": "source_quality",
+                "value": 0.8
+              }
+            ],
+            "disagreement": 0,
+            "entity_id": "123e4567-e89b-42d3-a456-426614174000",
+            "score": 0.8,
+            "source_chain": [
+              {
+                "contribution_percentage": 100,
+                "evidence_weight": 0.64,
+                "relation_confidence": 0.8,
+                "relation_direction": "supports",
+                "relation_id": "323e4567-e89b-42d3-a456-426614174000",
+                "relation_kind": "treats",
+                "source_id": "223e4567-e89b-42d3-a456-426614174000",
+                "source_kind": "study",
+                "source_title": "Test Study",
+                "source_url": "https://example.com",
+                "statement_kind": "finding"
+              }
+            ],
+            "summary": {
+              "claim_kind": "treats",
+              "confidence_level": "low",
+              "confidence_pct": 47,
+              "direction": "strong_positive",
+              "disagreement_level": "none",
+              "source_count": 1
+            }
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim.claim_id": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim.finding_count": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim.kind": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim.source_count": {
               "combine": "AND",
               "matchers": [
                 {
@@ -3615,14 +3812,6 @@
                 }
               ]
             },
-            "$.role_type": {
-              "combine": "AND",
-              "matchers": [
-                {
-                  "match": "type"
-                }
-              ]
-            },
             "$.score": {
               "combine": "AND",
               "matchers": [
@@ -3641,6 +3830,14 @@
               ]
             },
             "$.source_chain[*].contribution_percentage": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.source_chain[*].evidence_weight": {
               "combine": "AND",
               "matchers": [
                 {
@@ -3712,7 +3909,63 @@
                 }
               ]
             },
+            "$.source_chain[*].statement_kind": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
             "$.summary": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.summary.claim_kind": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.summary.confidence_level": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.summary.confidence_pct": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.summary.direction": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.summary.disagreement_level": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.summary.source_count": {
               "combine": "AND",
               "matchers": [
                 {
@@ -3742,17 +3995,35 @@
       "response": {
         "body": {
           "content": {
-            "entity_id": "123e4567-e89b-42d3-a456-426614174000",
-            "relations_by_kind": {},
-            "role_inferences": [
+            "claim_inferences": [
               {
-                "confidence": 0.7,
-                "coverage": 1,
+                "claim_id": "64eaff519a6e15bb",
+                "comparators": [],
+                "confidence": 0.47,
+                "context_count": 0,
+                "contradicting_count": 0,
+                "coverage": 0.64,
                 "disagreement": 0,
-                "role_type": "drug",
-                "score": 0.8
+                "finding_count": 1,
+                "kind": "treats",
+                "neutral_count": 0,
+                "participants": [
+                  {
+                    "entity_id": "123e4567-e89b-42d3-a456-426614174000",
+                    "entity_slug": "aspirin",
+                    "role_type": "agent"
+                  }
+                ],
+                "relation_ids": [
+                  "323e4567-e89b-42d3-a456-426614174000"
+                ],
+                "score": 0.8,
+                "source_count": 1,
+                "supporting_count": 1
               }
-            ]
+            ],
+            "entity_id": "123e4567-e89b-42d3-a456-426614174000",
+            "relations_by_kind": {}
           },
           "contentType": "application/json",
           "encoded": false
@@ -3772,6 +4043,169 @@
                 }
               ]
             },
+            "$.claim_inferences": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.claim_inferences[*].claim_id": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].comparators": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].confidence": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].context_count": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].contradicting_count": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].coverage": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].disagreement": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].finding_count": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].kind": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].neutral_count": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].participants": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.claim_inferences[*].participants[*].entity_id": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].participants[*].entity_slug": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].participants[*].role_type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].relation_ids": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.claim_inferences[*].relation_ids[*]": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].score": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].source_count": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.claim_inferences[*].supporting_count": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
             "$.entity_id": {
               "combine": "AND",
               "matchers": [
@@ -3781,55 +4215,6 @@
               ]
             },
             "$.relations_by_kind": {
-              "combine": "AND",
-              "matchers": [
-                {
-                  "match": "type"
-                }
-              ]
-            },
-            "$.role_inferences": {
-              "combine": "AND",
-              "matchers": [
-                {
-                  "match": "type",
-                  "min": 1
-                }
-              ]
-            },
-            "$.role_inferences[*].confidence": {
-              "combine": "AND",
-              "matchers": [
-                {
-                  "match": "type"
-                }
-              ]
-            },
-            "$.role_inferences[*].coverage": {
-              "combine": "AND",
-              "matchers": [
-                {
-                  "match": "type"
-                }
-              ]
-            },
-            "$.role_inferences[*].disagreement": {
-              "combine": "AND",
-              "matchers": [
-                {
-                  "match": "type"
-                }
-              ]
-            },
-            "$.role_inferences[*].role_type": {
-              "combine": "AND",
-              "matchers": [
-                {
-                  "match": "type"
-                }
-              ]
-            },
-            "$.role_inferences[*].score": {
               "combine": "AND",
               "matchers": [
                 {

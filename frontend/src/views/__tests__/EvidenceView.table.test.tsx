@@ -85,11 +85,13 @@ describe("EvidenceView table", () => {
     expect(screen.getByText("evidence.table.source_authority")).toBeInTheDocument();
   });
 
-  it("shows filtered headers and filtered relations when a role type is provided", async () => {
-    renderEvidenceView("/entities/entity-1/properties/patient/evidence");
+  it("shows the claim header and only the claim's relations when a claim is selected", async () => {
+    renderEvidenceView("/entities/entity-1/claims/claim-treats/evidence");
 
     await waitFor(() => {
-      expect(screen.getByText(/evidence.header_filtered/)).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { level: 1, name: "Evidence for: treats: paracetamol" }),
+      ).toBeInTheDocument();
       expect(screen.getAllByRole("row").length).toBe(2);
     });
 

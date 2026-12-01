@@ -1,28 +1,26 @@
-"""Explainability service for computed inferences."""
-
-from typing import Optional, List
+"""Explainability for claim inferences: why a claim has its score."""
+from typing import List, Optional
 from uuid import UUID
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.common_types import ScopeFilter
-from app.services.inference_service import InferenceService
-from app.services.source_service import SourceService
-from app.schemas.inference import InferenceRead, RoleInference
 from app.schemas.explanation import (
+    ConfidenceFactor,
+    ContradictionDetail,
     ExplanationRead,
     SourceContribution,
-    ConfidenceFactor,
     SummaryData,
 )
-from app.services.explanation_read_models import (
-    attach_contradiction_sources,
-    build_contradiction_detail,
-)
-from app.services.inference.evidence_views import RoleEvidenceRead
+from app.schemas.inference import ClaimInference
+from app.services.inference.claims import Claim, ClaimEvidence, statement_kind
+from app.services.inference_service import InferenceService
+from app.services.source_service import SourceService
 
 
 class ExplanationService:
-    """Service for generating detailed explanations of computed inferences."""
+    """Generates the explanation of one claim: summary, confidence factors,
+    contradictions and the chain of sources behind the score."""
 
     def __init__(
         self,
@@ -38,104 +36,38 @@ class ExplanationService:
             source_service=shared_source_service,
         )
 
-    async def explain_inference(
+    async def explain_claim(
         self,
         entity_id: UUID,
-        role_type: str,
+        claim_id: str,
         scope_filter: Optional[ScopeFilter] = None,
     ) -> ExplanationRead:
         """
-        Generate comprehensive explanation for a role inference.
-
-        Args:
-            entity_id: Entity to explain inference for
-            role_type: Role to explain (e.g., "drug", "condition")
-            scope_filter: Optional scope filter (same as inference API)
-
-        Returns:
-            Detailed explanation with source chain, confidence breakdown, contradictions
-
         Raises:
-            ValueError: If role_type not found in computed inference
+            ValueError: If the entity takes part in no claim with this id
         """
-        # 1. Compute inference (reuse existing service)
-        inference = await self.inference_service.infer_for_entity(
-            entity_id, scope_filter
-        )
+        claim = await self.inference_service.get_claim(entity_id, claim_id, scope_filter)
+        if claim is None:
+            raise ValueError(f"Claim '{claim_id}' not found for this entity")
 
-        # 2. Find the specific role inference
-        role_inference = self._find_role_inference(inference, role_type)
-        if not role_inference:
-            raise ValueError(
-                f"Role type '{role_type}' not found in computed inference"
-            )
-
-        role_evidence = await self.inference_service.list_role_evidence(
-            entity_id, scope_filter
-        )
-        contributing_evidence = role_evidence.get(role_type, [])
-
-        # 4. Build natural language summary
-        summary = self._generate_summary(
-            role_inference, contributing_evidence, role_type
-        )
-
-        # 5. Build confidence breakdown
-        confidence_factors = await self._build_confidence_breakdown(
-            role_inference, contributing_evidence
-        )
-
-        # 6. Identify contradictions
-        contradictions = build_contradiction_detail(
-            contributing_evidence, role_inference.disagreement
-        )
-
-        # 7. Build source chain
-        source_chain = await self._build_source_chain(
-            contributing_evidence
-        )
-        contradictions = attach_contradiction_sources(contradictions, source_chain)
-
+        inference = claim.to_inference()
+        source_chain = await self._build_source_chain(claim)
         return ExplanationRead(
             entity_id=entity_id,
-            role_type=role_type,
-            score=role_inference.score,
-            confidence=role_inference.confidence,
-            disagreement=role_inference.disagreement,
-            summary=summary,
-            confidence_factors=confidence_factors,
-            contradictions=contradictions,
+            claim=inference,
+            score=inference.score,
+            confidence=inference.confidence,
+            disagreement=inference.disagreement,
+            summary=self._summary(inference),
+            confidence_factors=self._confidence_factors(inference, claim.evidence),
+            contradictions=self._contradictions(inference, source_chain),
             source_chain=source_chain,
             scope_filter=scope_filter,
         )
 
-    def _find_role_inference(
-        self, inference: InferenceRead, role_type: str
-    ) -> Optional[RoleInference]:
-        """Find the specific role inference from computed results."""
-        for role_inf in inference.role_inferences:
-            if role_inf.role_type == role_type:
-                return role_inf
-        return None
-
-    def _generate_summary(
-        self,
-        role_inference: RoleInference,
-        contributing_evidence: List[RoleEvidenceRead],
-        role_type: str,
-    ) -> SummaryData:
-        """
-        Return structured summary data for the inference.
-
-        The frontend composes the natural-language prose using these keys with
-        i18n, avoiding hardcoded English strings in the API response.
-        """
-        num_sources = self._count_unique_sources(contributing_evidence)
-        score = role_inference.score
-        confidence = role_inference.confidence
-        disagreement = role_inference.disagreement
-
-        # Direction key
+    def _summary(self, inference: ClaimInference) -> SummaryData:
+        """Structured summary; the frontend composes the prose with i18n."""
+        score = inference.score
         if score is None:
             direction = "none"
         elif score > 0.5:
@@ -149,171 +81,124 @@ class ExplanationService:
         else:
             direction = "strong_negative"
 
-        # Confidence tier key
-        if confidence > 0.8:
+        if inference.confidence > 0.8:
             confidence_level = "high"
-        elif confidence > 0.5:
+        elif inference.confidence > 0.5:
             confidence_level = "moderate"
         else:
             confidence_level = "low"
 
-        # Disagreement tier key
-        if disagreement > 0.5:
+        if inference.disagreement > 0.5:
             disagreement_level = "significant"
-        elif disagreement > 0.2:
+        elif inference.disagreement > 0.2:
             disagreement_level = "some"
         else:
             disagreement_level = "none"
 
         return SummaryData(
-            source_count=num_sources,
+            source_count=inference.source_count,
             score=score,
             direction=direction,
             confidence_level=confidence_level,
-            confidence_pct=round(confidence * 100),
+            confidence_pct=round(inference.confidence * 100),
             disagreement_level=disagreement_level,
-            role_type=role_type,
+            claim_kind=inference.kind,
         )
 
-    async def _build_confidence_breakdown(
+    def _confidence_factors(
         self,
-        role_inference: RoleInference,
-        contributing_evidence: List[RoleEvidenceRead],
+        inference: ClaimInference,
+        evidence: List[ClaimEvidence],
     ) -> List[ConfidenceFactor]:
-        """
-        Build breakdown of confidence contributors.
-
-        Explains why confidence is X% based on:
-        - Coverage (number of sources)
-        - Trust levels
-        - Agreement vs disagreement
-        """
-        factors = []
-
-        # Coverage factor
-        coverage = role_inference.coverage
-        factors.append(
+        factors = [
             ConfidenceFactor(
                 factor="Coverage",
-                value=coverage,
+                value=inference.coverage,
                 explanation=(
-                    "Total information coverage from "
-                    f"{self._count_unique_sources(contributing_evidence)} unique sources"
+                    f"Sum of evidence weights of {inference.finding_count} findings from "
+                    f"{inference.source_count} sources (weight = source trust × relation confidence)"
                 ),
-            )
-        )
-
-        # Confidence calculation (exponential saturation)
-        # Formula: 1 - exp(-λ * coverage)
-        factors.append(
+            ),
             ConfidenceFactor(
                 factor="Confidence",
-                value=role_inference.confidence,
-                explanation=f"Confidence based on coverage (exponential saturation model)",
-            )
-        )
-
-        # Disagreement factor
-        if role_inference.disagreement > 0:
+                value=inference.confidence,
+                explanation="1 - exp(-coverage): grows with the amount of weighted evidence",
+            ),
+        ]
+        if inference.disagreement > 0:
             factors.append(
                 ConfidenceFactor(
                     factor="Disagreement",
-                    value=role_inference.disagreement,
-                    explanation=f"Measure of contradiction between sources (higher = more disagreement)",
+                    value=inference.disagreement,
+                    explanation="Share of the evidence that cancels out (0 = all findings agree)",
                 )
             )
-
-        # Trust levels (if available) - fetch from source objects
-        trust_levels = []
-        seen_source_ids: set[UUID] = set()
-        for evidence in contributing_evidence:
-            source_id = evidence.relation.source_id
-            if source_id in seen_source_ids:
-                continue
-            seen_source_ids.add(source_id)
-
-            source = await self.source_service.get(source_id)
-            if source and source.trust_level is not None:
-                trust_levels.append(source.trust_level)
-
-        if trust_levels:
-            avg_trust = sum(trust_levels) / len(trust_levels)
+        findings = [e for e in evidence if e.is_finding]
+        if findings:
+            trusts = {e.relation.source_id: e.source_trust for e in findings}
             factors.append(
                 ConfidenceFactor(
                     factor="Average Source Trust",
-                    value=avg_trust,
-                    explanation=f"Average trust level across {len(trust_levels)} unique rated sources",
+                    value=sum(trusts.values()) / len(trusts),
+                    explanation=f"Average trust level of the {len(trusts)} sources reporting findings",
                 )
             )
-
+        if inference.context_count:
+            factors.append(
+                ConfidenceFactor(
+                    factor="Context statements",
+                    value=float(inference.context_count),
+                    explanation="Background, methodology or hypothesis statements: shown, not counted",
+                )
+            )
         return factors
 
-    def _count_unique_sources(
+    def _contradictions(
         self,
-        contributing_evidence: List[RoleEvidenceRead],
-    ) -> int:
-        return len({evidence.relation.source_id for evidence in contributing_evidence})
+        inference: ClaimInference,
+        source_chain: List[SourceContribution],
+    ) -> Optional[ContradictionDetail]:
+        if inference.disagreement < 0.1:
+            return None
+        findings = [s for s in source_chain if s.statement_kind == "finding"]
+        return ContradictionDetail(
+            supporting_sources=[s for s in findings if s.relation_direction == "supports"],
+            contradicting_sources=[s for s in findings if s.relation_direction == "contradicts"],
+            disagreement_score=inference.disagreement,
+        )
 
-    async def _build_source_chain(
-        self,
-        contributing_evidence: List[RoleEvidenceRead],
-    ) -> List[SourceContribution]:
-        """
-        Build complete source chain with provenance.
-
-        For each contributing relation:
-        - Source metadata (title, authors, year, URL, trust)
-        - Relation details (kind, direction, confidence, scope)
-        - Role contribution weight
-        - Contribution percentage
-
-        Works with both:
-        - Regular source relations (use confidence + direction)
-        - Computed relations (use role.weight if available)
-
-        Returns:
-            List of SourceContribution objects sorted by contribution percentage
-        """
-        source_chain = []
-        total_weight = sum(evidence.contribution_weight for evidence in contributing_evidence)
-
-        # Build source contributions
-        for evidence in contributing_evidence:
+    async def _build_source_chain(self, claim: Claim) -> List[SourceContribution]:
+        """Every relation behind the claim with its source and its share of the score."""
+        weights = claim.effective_weights()
+        total_weight = sum(weights.values())
+        sources = {}
+        chain: List[SourceContribution] = []
+        for evidence in claim.evidence:
             relation = evidence.relation
-            # Fetch source metadata from database
-            source = await self.source_service.get(relation.source_id)
+            if relation.source_id not in sources:
+                sources[relation.source_id] = await self.source_service.get(relation.source_id)
+            source = sources[relation.source_id]
             if not source:
                 continue
-
-            # Calculate contribution percentage
-            contribution_pct = (
-                (evidence.contribution_weight / total_weight * 100) if total_weight > 0 else 0
-            )
-
-            source_chain.append(
+            chain.append(
                 SourceContribution(
-                    # Source metadata
                     source_id=source.id,
                     source_title=source.title or "Unknown",
                     source_authors=source.authors or [],
                     source_year=source.year,
                     source_kind=source.kind or "unknown",
-                    source_trust=source.trust_level,
+                    source_trust=evidence.source_trust,
                     source_url=source.url or "#",
-                    # Relation metadata
                     relation_id=relation.id,
                     relation_kind=relation.kind or "unknown",
-                    relation_direction=evidence.contribution_direction,
-                    relation_confidence=relation.confidence or 1.0,
+                    relation_direction=evidence.direction,
+                    relation_confidence=relation.confidence if relation.confidence is not None else 0.0,
                     relation_scope=relation.scope,
                     relation_notes=relation.notes,
-                    # Contribution analysis
-                    role_weight=evidence.role_weight,
-                    contribution_percentage=contribution_pct,
+                    statement_kind=statement_kind(relation),
+                    evidence_weight=weights[relation.id],
+                    contribution_percentage=(weights[relation.id] / total_weight * 100) if total_weight > 0 else 0.0,
                 )
             )
-
-        # Sort by contribution percentage (descending)
-        source_chain.sort(key=lambda x: x.contribution_percentage, reverse=True)
-
-        return source_chain
+        chain.sort(key=lambda s: (s.contribution_percentage, s.relation_confidence), reverse=True)
+        return chain

@@ -103,15 +103,7 @@ describe("DisagreementsView", () => {
         createMockRelation({ id: "rel-2", direction: "contradicts", confidence: 0.7 }),
       ],
     },
-    role_inferences: [
-      {
-        role_type: "therapeutic_use",
-        score: 0.5,
-        coverage: 10,
-        confidence: 0.8,
-        disagreement: 0.3,
-      },
-    ],
+    claim_inferences: [],
     stats: {
       total_relations: 2,
       unique_sources_count: 1,

@@ -1,7 +1,9 @@
 """Internal helpers for inference service decomposition."""
-from .evidence_views import RoleEvidenceRead, build_role_evidence_views
+from .claims import Claim, ClaimEvidence, compute_claim_inferences, group_claims
 
 __all__ = [
-    "RoleEvidenceRead",
-    "build_role_evidence_views",
+    "Claim",
+    "ClaimEvidence",
+    "compute_claim_inferences",
+    "group_claims",
 ]

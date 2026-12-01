@@ -119,7 +119,7 @@ export function EntityDetailView() {
 
   const sourcesArray = Object.values(sources);
   const hasInference =
-    Boolean(inference?.role_inferences?.length) ||
+    Boolean(inference?.claim_inferences?.length) ||
     Object.values(inference?.relations_by_kind ?? {}).some(
       (relations) => relations.length > 0,
     );

@@ -104,13 +104,22 @@ def _build_evidence_digest(
             "consensus_level": entity.consensus_level,
         },
         "stats": inference.stats.model_dump(mode="json"),
-        "role_inferences": [
-            role.model_dump(mode="json")
-            for role in sorted(
-                inference.role_inferences,
-                key=lambda item: (item.coverage, item.confidence),
-                reverse=True,
-            )[:12]
+        # Claims are already ordered by evidence weight (most supported first).
+        "claims": [
+            {
+                "claim": claim.kind,
+                "participants": {p.role_type: p.entity_slug for p in claim.participants},
+                "comparators": [c.entity_slug for c in claim.comparators],
+                "score": claim.score,
+                "confidence": round(claim.confidence, 3),
+                "disagreement": round(claim.disagreement, 3),
+                "findings": claim.finding_count,
+                "supporting": claim.supporting_count,
+                "contradicting": claim.contradicting_count,
+                "null_findings": claim.neutral_count,
+                "sources": claim.source_count,
+            }
+            for claim in inference.claim_inferences[:20]
         ],
         "relation_kind_summaries": [
             summary.model_dump(mode="json")

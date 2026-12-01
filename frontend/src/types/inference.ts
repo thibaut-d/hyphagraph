@@ -1,27 +1,39 @@
 import { RelationRead } from "./relation";
 import { SourceRead } from "./source";
 
-export interface EntityRoleInference {
-  entity_slug: string;  // The linked entity
-  semantic_role: string;  // Semantic role of this entity (agent, target, population, etc.)
-  score: number | null;  // Normalized inference score in [-1, 1]
-  coverage: number;  // Information coverage (number of relations with this entity+role)
-  confidence: number;  // Confidence in [0, 1)
-  disagreement: number;  // Contradiction measure in [0, 1]
+export interface ClaimParticipant {
+  role_type: string;
+  entity_id: string;
+  entity_slug?: string | null;
 }
 
-export interface RoleInference {
-  role_type: string;  // Semantic role (agent, target, drug, condition, etc.)
-  score: number | null;  // Aggregated score in [-1, 1]
-  coverage: number;  // Information coverage (number of relations)
-  confidence: number;  // Confidence in [0, 1)
-  disagreement: number;  // Contradiction measure in [0, 1]
+/**
+ * Aggregated evidence for one claim (relation kind + key participants) across sources.
+ * score: weighted mean of findings (+1 supports, 0 null finding, -1 contradicts),
+ * weight = source trust × relation confidence; context statements weigh 0.
+ */
+export interface ClaimInference {
+  claim_id: string;
+  kind: string;
+  participants: ClaimParticipant[];
+  comparators: ClaimParticipant[];
+  score: number | null;  // [-1, 1]
+  coverage: number;  // Sum of finding weights
+  confidence: number;  // [0, 1)
+  disagreement: number;  // [0, 1]
+  finding_count: number;
+  context_count: number;
+  source_count: number;
+  supporting_count: number;
+  contradicting_count: number;
+  neutral_count: number;
+  relation_ids: string[];
 }
 
 export interface InferenceRead {
   entity_id: string;
   relations_by_kind: Record<string, RelationRead[]>;
-  role_inferences?: RoleInference[];
+  claim_inferences?: ClaimInference[];
 }
 
 export interface EvidenceItemRead extends RelationRead {

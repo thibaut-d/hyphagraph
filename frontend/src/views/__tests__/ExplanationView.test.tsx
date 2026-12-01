@@ -20,20 +20,20 @@ vi.mock("react-i18next", () => ({
 }));
 
 describe("ExplanationView", () => {
-  it("redirects the legacy explain route to the canonical property detail route", async () => {
+  it("redirects the explain route to the canonical claim detail route", async () => {
     render(
-      <MemoryRouter initialEntries={["/explain/entity-123/therapeutic_use"]}>
+      <MemoryRouter initialEntries={["/explain/entity-123/claim-1"]}>
         <Routes>
-          <Route path="/explain/:entityId/:roleType" element={<ExplanationView />} />
+          <Route path="/explain/:entityId/:claimId" element={<ExplanationView />} />
           <Route
-            path="/entities/:id/properties/:roleType"
-            element={<div>Canonical property detail page</div>}
+            path="/entities/:id/claims/:claimId"
+            element={<div>Canonical claim detail page</div>}
           />
         </Routes>
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText("Canonical property detail page")).toBeInTheDocument();
+    expect(await screen.findByText("Canonical claim detail page")).toBeInTheDocument();
   });
 
   it("shows an error when required route params are missing", () => {

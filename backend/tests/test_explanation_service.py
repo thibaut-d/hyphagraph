@@ -1,5 +1,5 @@
 """
-Tests for ExplanationService._generate_summary.
+Tests for ExplanationService._summary (claim explanations).
 
 Covers:
 - All direction tiers (strong_positive / weak_positive / neutral /
@@ -11,50 +11,35 @@ Covers:
 import pytest
 
 from app.schemas.explanation import SummaryData
+from app.schemas.inference import ClaimInference
 from app.services.explanation_service import ExplanationService
-from app.schemas.inference import RoleInference
 
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _make_role_inference(
-    score: float | None,
-    confidence: float,
-    disagreement: float = 0.0,
-) -> RoleInference:
-    return RoleInference(
-        role_type="test_role",
-        score=score,
-        coverage=1.0,
-        confidence=confidence,
-        disagreement=disagreement,
-    )
-
-
 def _summarise(
     score: float | None,
     confidence: float,
     disagreement: float = 0.0,
     *,
-    role_type: str = "test_role",
+    kind: str = "treats",
     source_count: int = 3,
 ) -> SummaryData:
-    """Call ExplanationService._generate_summary with lightweight mocks."""
-    from unittest.mock import MagicMock
-    from uuid import uuid4
-
+    """Call ExplanationService._summary on a claim inference."""
     svc = ExplanationService.__new__(ExplanationService)
-    role_inf = _make_role_inference(score, confidence, disagreement)
-
-    evidence = []
-    for _ in range(source_count):
-        ev = MagicMock()
-        ev.relation.source_id = uuid4()
-        evidence.append(ev)
-
-    return svc._generate_summary(role_inf, evidence, role_type)
+    claim = ClaimInference(
+        claim_id="c1",
+        kind=kind,
+        participants=[],
+        score=score,
+        coverage=1.0,
+        confidence=confidence,
+        disagreement=disagreement,
+        source_count=source_count,
+    )
+    return svc._summary(claim)
 
 
 # ---------------------------------------------------------------------------
@@ -160,11 +145,11 @@ class TestDisagreementTiers:
 
 
 # ---------------------------------------------------------------------------
-# Source count and role_type pass-through
+# Source count and claim kind pass-through
 # ---------------------------------------------------------------------------
 
 class TestPassThrough:
-    def test_source_count_reflects_unique_evidence_items(self):
+    def test_source_count_passed_through(self):
         result = _summarise(score=0.5, confidence=0.9, source_count=7)
         assert result.source_count == 7
 
@@ -172,9 +157,9 @@ class TestPassThrough:
         result = _summarise(score=0.5, confidence=0.9, source_count=0)
         assert result.source_count == 0
 
-    def test_role_type_preserved(self):
-        result = _summarise(score=0.5, confidence=0.9, role_type="drug")
-        assert result.role_type == "drug"
+    def test_claim_kind_preserved(self):
+        result = _summarise(score=0.5, confidence=0.9, kind="causes")
+        assert result.claim_kind == "causes"
 
     def test_score_preserved_in_output(self):
         result = _summarise(score=0.42, confidence=0.9)

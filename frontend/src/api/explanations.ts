@@ -7,6 +7,7 @@
 
 import { apiFetch } from "./client";
 import { ScopeFilter } from "./inferences";
+import type { ClaimInference } from "../types/inference";
 import { appendOptionalJson, buildQueryString, createSearchParams } from "./queryString";
 
 
@@ -26,7 +27,8 @@ export interface SourceContribution {
   relation_scope?: ScopeFilter | null;
   relation_notes?: Record<string, string> | null;
 
-  role_weight?: number | null;
+  statement_kind: string;  // finding | background | methodology | hypothesis
+  evidence_weight: number;  // Weight in the claim score (0 for context statements)
   contribution_percentage: number;
 }
 
@@ -52,7 +54,7 @@ export interface SummaryData {
   confidence_level: "high" | "moderate" | "low";
   confidence_pct: number;
   disagreement_level: "significant" | "some" | "none";
-  role_type: string;
+  claim_kind: string;
 }
 
 /** Compose localised prose from a SummaryData value. */
@@ -64,7 +66,7 @@ export function formatExplanationSummary(
   const confidenceLevel = t(`explanation.summary_confidence_${summary.confidence_level}`);
   const intro = t("explanation.summary_intro", {
     count: summary.source_count,
-    role: summary.role_type,
+    kind: summary.claim_kind,
     direction,
     confidence_level: confidenceLevel,
     pct: summary.confidence_pct,
@@ -76,7 +78,7 @@ export function formatExplanationSummary(
 
 export interface ExplanationRead {
   entity_id: string;
-  role_type: string;
+  claim: ClaimInference;
   score: number | null;
   confidence: number;
   disagreement: number;
@@ -90,20 +92,20 @@ export interface ExplanationRead {
 
 
 /**
- * Fetch detailed explanation for a computed inference.
+ * Fetch the explanation of one claim the entity takes part in.
  *
- * @param entityId - Entity to explain inference for
- * @param roleType - Role to explain (e.g., "drug", "condition", "effect")
+ * @param entityId - Entity (id or slug) taking part in the claim
+ * @param claimId - Claim id from the entity's claim_inferences
  * @param scopeFilter - Optional scope filter (same format as inference API)
- * @returns Detailed explanation with source chain, confidence breakdown, and contradictions
+ * @returns Summary, confidence breakdown, contradictions and the claim's source chain
  */
 export function getExplanation(
   entityId: string,
-  roleType: string,
+  claimId: string,
   scopeFilter?: ScopeFilter
 ): Promise<ExplanationRead> {
   const params = createSearchParams((query) => {
     appendOptionalJson(query, "scope", scopeFilter);
   });
-  return apiFetch(`/explain/inference/${entityId}/${roleType}${buildQueryString(params)}`);
+  return apiFetch(`/explain/claim/${entityId}/${claimId}${buildQueryString(params)}`);
 }

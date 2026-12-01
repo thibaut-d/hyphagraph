@@ -9,8 +9,6 @@ import logging
 
 from fastapi import APIRouter, Depends
 
-logger = logging.getLogger(__name__)
-
 from app.api.inference_dependencies import (
     InferenceScopeQuery,
     get_explanation_service,
@@ -22,65 +20,52 @@ from app.services.entity_service import EntityService
 from app.services.explanation_service import ExplanationService
 from app.utils.errors import AppException, ErrorCode
 
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
 
-@router.get("/inference/{entity_ref}/{role_type}", response_model=ExplanationRead)
-async def explain_inference(
+@router.get("/claim/{entity_ref}/{claim_id}", response_model=ExplanationRead)
+async def explain_claim(
     entity_ref: str,
-    role_type: str,
+    claim_id: str,
     query: InferenceScopeQuery = Depends(get_inference_scope_query),
     entity_service: EntityService = Depends(get_entity_service),
     service: ExplanationService = Depends(get_explanation_service),
 ):
     """
-    Generate comprehensive explanation for a computed inference.
+    Explain why a claim (e.g. ssris treats pain in fibromyalgia) has its score.
 
-    Shows:
-    - Natural language summary of the inference
-    - Source chain (inference → relations → sources)
-    - Confidence breakdown (why confidence is X%)
-    - Contradiction details (which sources disagree)
-
-    This endpoint enables the ≤2 click traceability requirement:
-    1. User views inference on entity detail page
-    2. Clicks "Explain" button → this endpoint
-    3. Views source chain with clickable source links
+    Shows the summary, the confidence breakdown, the sources that disagree, and the
+    chain claim → relations → sources with each relation's share of the score.
+    Traceability in two clicks: entity page → "Explain" on a claim → source.
 
     Args:
-        entity_id: Entity to explain inference for
-        role_type: Role to explain (e.g., "drug", "condition", "effect")
-        scope: Optional JSON string of scope filter
-               Only relations matching ALL scope attributes will be included.
-
-    Returns:
-        Detailed explanation with full provenance chain
+        entity_ref: Entity (id or slug) taking part in the claim
+        claim_id: Claim id from the entity's claim_inferences
+        scope: Optional JSON scope filter (same as the inference API)
 
     Raises:
-        400: Invalid JSON in scope parameter
-        404: Role type not found in computed inference
-        500: Internal server error during inference computation
+        404: The entity takes part in no claim with this id
     """
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
+    context = {"entity_id": str(entity_id), "claim_id": claim_id}
     try:
-        return await service.explain_inference(entity_id, role_type, query.scope_filter)
+        return await service.explain_claim(entity_id, claim_id, query.scope_filter)
     except ValueError:
-        # Role type not found
         raise AppException(
             status_code=404,
             error_code=ErrorCode.NOT_FOUND,
-            message="Role type not found",
-            context={"entity_id": str(entity_id), "role_type": role_type}
+            message="Claim not found for this entity",
+            context=context,
         )
     except AppException:
         raise
     except Exception:
-        # Unexpected error
-        logger.exception("Failed to generate explanation for entity %s role %s", entity_id, role_type)
+        logger.exception("Failed to generate explanation for entity %s claim %s", entity_id, claim_id)
         raise AppException(
             status_code=500,
             error_code=ErrorCode.INTERNAL_SERVER_ERROR,
             message="Failed to generate explanation",
-            context={"entity_id": str(entity_id), "role_type": role_type}
+            context=context,
         )

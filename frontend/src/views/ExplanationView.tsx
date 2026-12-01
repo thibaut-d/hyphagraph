@@ -2,17 +2,17 @@ import { Alert } from "@mui/material";
 import { Navigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import { claimPath } from "../utils/claimPresentation";
+
 /**
- * Legacy route shim.
- *
- * `/explain/:entityId/:roleType` now redirects to the canonical
- * entity property-detail page under `/entities/:id/properties/:roleType`.
+ * Route shim: `/explain/:entityId/:claimId` redirects to the canonical claim page
+ * `/entities/:id/claims/:claimId`.
  */
 export function ExplanationView() {
-  const { entityId, roleType } = useParams<{ entityId: string; roleType: string }>();
+  const { entityId, claimId } = useParams<{ entityId: string; claimId: string }>();
   const { t } = useTranslation();
 
-  if (!entityId || !roleType) {
+  if (!entityId || !claimId) {
     return (
       <Alert severity="error">
         {t("common.error", "An error occurred")}
@@ -20,5 +20,5 @@ export function ExplanationView() {
     );
   }
 
-  return <Navigate to={`/entities/${entityId}/properties/${roleType}`} replace />;
+  return <Navigate to={claimPath(entityId, claimId)} replace />;
 }

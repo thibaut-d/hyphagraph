@@ -45,12 +45,12 @@ async def test_inference_endpoints_resolve_slug_ref():
     inference_service.infer_for_entity.return_value = InferenceRead(
         entity_id=entity_id,
         relations_by_kind={},
-        role_inferences=[],
+        claim_inferences=[],
     )
     inference_service.get_detail_for_entity.return_value = InferenceDetailRead(
         entity_id=entity_id,
         relations_by_kind={},
-        role_inferences=[],
+        claim_inferences=[],
         stats=InferenceStatsRead(
             total_relations=0,
             unique_sources_count=0,
@@ -104,7 +104,7 @@ async def test_ai_synthesis_endpoint_generates_only_on_post(monkeypatch):
     inference_service.get_detail_for_entity.return_value = InferenceDetailRead(
         entity_id=entity_id,
         relations_by_kind={},
-        role_inferences=[],
+        claim_inferences=[],
         stats=InferenceStatsRead(
             total_relations=2,
             unique_sources_count=1,

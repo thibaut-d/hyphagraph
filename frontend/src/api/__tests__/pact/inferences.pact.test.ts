@@ -10,6 +10,8 @@ const { like, eachLike } = MatchersV3
 
 const PACT_DIR = path.resolve(__dirname, '../../../../../pacts')
 const ENTITY_ID = '123e4567-e89b-42d3-a456-426614174000'
+// Claim of the provider-state relation: treats(agent=ENTITY_ID, target=second entity).
+const CLAIM_ID = '64eaff519a6e15bb'
 const SOURCE_ID = '223e4567-e89b-42d3-a456-426614174000'
 const RELATION_ID = '323e4567-e89b-42d3-a456-426614174000'
 
@@ -32,12 +34,26 @@ describe('Inferences API — consumer contract', () => {
           like({
             entity_id: like(ENTITY_ID),
             relations_by_kind: like({}),
-            role_inferences: eachLike({
-              role_type: like('drug'),
+            claim_inferences: eachLike({
+              claim_id: like(CLAIM_ID),
+              kind: like('treats'),
+              participants: eachLike({
+                role_type: like('agent'),
+                entity_id: like(ENTITY_ID),
+                entity_slug: like('aspirin'),
+              }),
+              comparators: like([]),
               score: like(0.8),
-              coverage: like(1),
-              confidence: like(0.7),
+              coverage: like(0.64),
+              confidence: like(0.47),
               disagreement: like(0.0),
+              finding_count: like(1),
+              context_count: like(0),
+              source_count: like(1),
+              supporting_count: like(1),
+              contradicting_count: like(0),
+              neutral_count: like(0),
+              relation_ids: eachLike(like(RELATION_ID)),
             }),
           })
         )

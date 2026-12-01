@@ -134,6 +134,25 @@ export const mockSources: SourceRead[] = [
 
 export const mockInference: InferenceDetailRead = {
   entity_id: "entity-1",
+  claim_inferences: [
+    {
+      claim_id: "claim-treats",
+      kind: "treats",
+      participants: [{ role_type: "agent", entity_id: "entity-1", entity_slug: "paracetamol" }],
+      comparators: [],
+      score: 1,
+      coverage: 0.8,
+      confidence: 0.55,
+      disagreement: 0,
+      finding_count: 1,
+      context_count: 0,
+      source_count: 1,
+      supporting_count: 1,
+      contradicting_count: 0,
+      neutral_count: 0,
+      relation_ids: ["rel-1"],
+    },
+  ],
   relations_by_kind: {
     treats: [mockRelations[0], mockRelations[2]],
     causes_side_effect: [mockRelations[1]],
@@ -178,7 +197,7 @@ export function renderEvidenceView(initialEntry = "/entities/entity-1/evidence")
     <MemoryRouter initialEntries={[initialEntry]}>
       <Routes>
         <Route path="/entities/:id/evidence" element={<EvidenceView />} />
-        <Route path="/entities/:id/properties/:roleType/evidence" element={<EvidenceView />} />
+        <Route path="/entities/:id/claims/:claimId/evidence" element={<EvidenceView />} />
       </Routes>
     </MemoryRouter>
   );

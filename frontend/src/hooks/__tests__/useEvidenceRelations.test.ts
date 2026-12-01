@@ -66,7 +66,7 @@ describe("useEvidenceRelations", () => {
       .mockRejectedValueOnce(new Error("source lookup failed"));
 
     const { result } = renderHook(() =>
-      useEvidenceRelations("entity-1", undefined, inference)
+      useEvidenceRelations("entity-1", null, inference)
     );
 
     await waitFor(() => {

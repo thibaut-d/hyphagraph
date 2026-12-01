@@ -80,11 +80,11 @@ describe("EvidenceView states", () => {
     });
   });
 
-  it("shows the filtered empty state when no relations match the role type", async () => {
+  it("shows the filtered empty state for an unknown claim", async () => {
     mockEvidenceEntityResolved(mockEntity);
     mockEvidenceInferenceResolved(mockInference);
 
-    renderEvidenceView("/entities/entity-1/properties/nonexistent/evidence");
+    renderEvidenceView("/entities/entity-1/claims/nonexistent/evidence");
 
     await waitFor(() => {
       expect(screen.getByText("evidence.no_data.filtered")).toBeInTheDocument();

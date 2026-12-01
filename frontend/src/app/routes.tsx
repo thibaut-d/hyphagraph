@@ -26,7 +26,8 @@ import ResetPasswordView from "../views/ResetPasswordView";
 import VerifyEmailView from "../views/VerifyEmailView";
 import ResendVerificationView from "../views/ResendVerificationView";
 import { ExplanationView } from "../views/ExplanationView";
-import { PropertyDetailView } from "../views/PropertyDetailView";
+import { ClaimDetailView } from "../views/ClaimDetailView";
+import { LegacyPropertyRedirect } from "../views/LegacyPropertyRedirect";
 import { SynthesisView } from "../views/SynthesisView";
 import { DisagreementsView } from "../views/DisagreementsView";
 import { EvidenceView } from "../views/EvidenceView";
@@ -56,9 +57,11 @@ export const router = createBrowserRouter([
       { path: "entities/:id/synthesis", element: <SynthesisView /> },
       { path: "entities/:id/disagreements", element: <DisagreementsView /> },
       { path: "entities/:id/evidence", element: <EvidenceView /> },
-      { path: "entities/:id/properties/:roleType", element: <PropertyDetailView /> },
-      { path: "entities/:id/properties/:roleType/evidence", element: <EvidenceView /> },
-      { path: "explain/:entityId/:roleType", element: <ExplanationView /> },
+      { path: "entities/:id/claims/:claimId", element: <ClaimDetailView /> },
+      { path: "entities/:id/claims/:claimId/evidence", element: <EvidenceView /> },
+      // Per-role "property" pages were replaced by claim pages: old links land on the entity.
+      { path: "entities/:id/properties/*", element: <LegacyPropertyRedirect /> },
+      { path: "explain/:entityId/:claimId", element: <ExplanationView /> },
 
       { path: "sources", element: <SourcesView /> },
       { path: "sources/new", element: <ProtectedRoute><CreateSourceView /></ProtectedRoute> },

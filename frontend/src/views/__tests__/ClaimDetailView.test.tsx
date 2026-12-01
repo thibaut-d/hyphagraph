@@ -1,13 +1,14 @@
 /**
- * Tests for PropertyDetailView component.
+ * Tests for ClaimDetailView component.
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
-import { PropertyDetailView } from "../PropertyDetailView";
+import { ClaimDetailView } from "../ClaimDetailView";
 import { NotificationProvider } from "../../notifications/NotificationContext";
 import type { ExplanationRead, SourceContribution } from "../../api/explanations";
 import type { EntityRead } from "../../types/entity";
+import type { ClaimInference } from "../../types/inference";
 import * as entitiesApi from "../../api/entities";
 import * as explanationsApi from "../../api/explanations";
 
@@ -50,7 +51,7 @@ vi.mock("react-router-dom", async () => {
   return {
     ...actual,
     useNavigate: () => mockNavigate,
-    useParams: () => ({ id: "entity-123", roleType: "therapeutic_use" }),
+    useParams: () => ({ id: "entity-123", claimId: "claim-1" }),
   };
 });
 
@@ -72,12 +73,12 @@ const renderWithProviders = () =>
   render(
     <NotificationProvider>
       <BrowserRouter>
-        <PropertyDetailView />
+        <ClaimDetailView />
       </BrowserRouter>
     </NotificationProvider>,
   );
 
-describe("PropertyDetailView", () => {
+describe("ClaimDetailView", () => {
   const mockEntity: EntityRead = {
     id: "entity-123",
     slug: "paracetamol",
@@ -101,7 +102,8 @@ describe("PropertyDetailView", () => {
       relation_direction: "supports",
       relation_confidence: 0.9,
       relation_scope: {},
-      role_weight: 0.8,
+      statement_kind: "finding",
+      evidence_weight: 0.77,
       contribution_percentage: 60,
     },
     {
@@ -117,14 +119,37 @@ describe("PropertyDetailView", () => {
       relation_direction: "supports",
       relation_confidence: 0.88,
       relation_scope: {},
-      role_weight: 0.85,
+      statement_kind: "finding",
+      evidence_weight: 0.81,
       contribution_percentage: 40,
     },
   ];
 
+  const mockClaim: ClaimInference = {
+    claim_id: "claim-1",
+    kind: "treats",
+    participants: [
+      { role_type: "agent", entity_id: "entity-123", entity_slug: "paracetamol" },
+      { role_type: "target", entity_id: "entity-456", entity_slug: "pain" },
+      { role_type: "condition", entity_id: "entity-789", entity_slug: "osteoarthritis" },
+    ],
+    comparators: [{ role_type: "control_group", entity_id: "entity-000", entity_slug: "placebo" }],
+    score: 0.75,
+    coverage: 1.5,
+    confidence: 0.85,
+    disagreement: 0.1,
+    finding_count: 2,
+    context_count: 1,
+    source_count: 2,
+    supporting_count: 2,
+    contradicting_count: 0,
+    neutral_count: 0,
+    relation_ids: ["rel-1", "rel-2"],
+  };
+
   const createMockExplanation = (overrides?: Partial<ExplanationRead>): ExplanationRead => ({
     entity_id: "entity-123",
-    role_type: "therapeutic_use",
+    claim: mockClaim,
     score: 0.75,
     confidence: 0.85,
     disagreement: 0.1,
@@ -135,7 +160,7 @@ describe("PropertyDetailView", () => {
       confidence_level: "high" as const,
       confidence_pct: 85,
       disagreement_level: "none" as const,
-      role_type: "therapeutic_use",
+      claim_kind: "treats",
     },
     confidence_factors: [],
     source_chain: mockSourceChain,
@@ -155,7 +180,7 @@ describe("PropertyDetailView", () => {
 
     renderWithProviders();
 
-    expect(screen.getByText("Loading property details...")).toBeInTheDocument();
+    expect(screen.getByText("Loading claim details...")).toBeInTheDocument();
   });
 
   it("shows error message when entity fetch fails", async () => {
@@ -181,7 +206,7 @@ describe("PropertyDetailView", () => {
           confidence_level: "high" as const,
           confidence_pct: 90,
           disagreement_level: "none" as const,
-          role_type: "therapeutic_use",
+          claim_kind: "treats",
         },
       }),
     );
@@ -195,10 +220,10 @@ describe("PropertyDetailView", () => {
     });
   });
 
-  it("shows strong consensus for high confidence without contradictions", async () => {
+  it("shows strong consensus for high confidence from several sources without contradictions", async () => {
     vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
     vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue(
-      createMockExplanation({ confidence: 0.85 }),
+      createMockExplanation({ confidence: 0.85, claim: { ...mockClaim, source_count: 3 } }),
     );
 
     renderWithProviders();
@@ -244,5 +269,49 @@ describe("PropertyDetailView", () => {
     await waitFor(() => {
       expect(screen.getByText("Known Limitations")).toBeInTheDocument();
     });
+  });
+
+  it("titles the page with the claim, its comparator and its evidence counts", async () => {
+    vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
+    vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue(createMockExplanation());
+
+    renderWithProviders();
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", { level: 1, name: "paracetamol treats pain — in osteoarthritis" }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("vs placebo · 2 finding(s) from 2 source(s)")).toBeInTheDocument();
+    });
+    expect(explanationsApi.getExplanation).toHaveBeenCalledWith("entity-123", "claim-1");
+  });
+
+  it("explains that context statements are not counted", async () => {
+    vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
+    vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue(createMockExplanation());
+
+    renderWithProviders();
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(
+          "1 statement(s) from introductions or methods are listed but not counted in the score.",
+        ),
+      ).toBeInTheDocument();
+    });
+  });
+
+  it("never calls a single source a consensus", async () => {
+    vi.spyOn(entitiesApi, "getEntity").mockResolvedValue(mockEntity);
+    vi.spyOn(explanationsApi, "getExplanation").mockResolvedValue(
+      createMockExplanation({ confidence: 0.85, claim: { ...mockClaim, source_count: 1 } }),
+    );
+
+    renderWithProviders();
+
+    await waitFor(() => {
+      expect(screen.getByText("Weak Evidence")).toBeInTheDocument();
+    });
+    expect(screen.queryByText("Strong Consensus")).not.toBeInTheDocument();
   });
 });

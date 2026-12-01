@@ -148,15 +148,7 @@ export function createMockInference(overrides?: Partial<InferenceDetailRead>): I
   return {
     entity_id: "entity-123",
     relations_by_kind: relationsByKind,
-    role_inferences: [
-      {
-        role_type: "therapeutic_use",
-        score: 0.8,
-        coverage: 10,
-        confidence: 0.85,
-        disagreement: 0.1,
-      },
-    ],
+    claim_inferences: [],
     stats: buildStats(relationsByKind),
     relation_kind_summaries: buildRelationKindSummaries(relationsByKind),
     evidence_items: [],

@@ -21,7 +21,7 @@ test.describe('Explanation Trace', () => {
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/test-role`);
-    await expect(page).toHaveURL(/\/explain\/[a-f0-9-]+\//);
+    await expect(page).toHaveURL(/\/entities\/[a-f0-9-]+\/claims\//);
   });
 
   test('should display explanation trace', async ({ page, cleanup, testLabel, testSlug }) => {
@@ -44,7 +44,7 @@ test.describe('Explanation Trace', () => {
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/subject`);
-    await expect(page).toHaveURL(/\/explain\/[a-f0-9-]+\//);
+    await expect(page).toHaveURL(/\/entities\/[a-f0-9-]+\/claims\//);
     await expect(
       page.locator('text=/Explanation|Evidence|Trace|Path|no data|not found/i').first()
     ).toBeVisible({ timeout: 5000 });
@@ -120,7 +120,7 @@ test.describe('Explanation Trace', () => {
 
     await page.goto(`/explain/${entityId}/subject`);
     await page.waitForLoadState('networkidle');
-    await expect(page).toHaveURL(/\/explain/);
+    await expect(page).toHaveURL(/\/claims\//);
 
     const backButton = page.getByRole('button', { name: /back/i }).or(
       page.getByRole('link', { name: /back|entity/i })
@@ -135,7 +135,7 @@ test.describe('Explanation Trace', () => {
     }
   });
 
-  test('should handle explanation for non-existent role', async ({ page, cleanup, testSlug }) => {
+  test('should handle explanation for a non-existent claim', async ({ page, cleanup, testSlug }) => {
     const entitySlug = testSlug('no-role');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);

@@ -23,7 +23,7 @@ describe('Explanations API Client', () => {
     it('should fetch explanation without scope filter', async () => {
       const mockResponse = {
         entity_id: '123e4567-e89b-12d3-a456-426614174000',
-        role_type: 'drug',
+        claim: { claim_id: 'drug', kind: 'treats' },
         score: 0.75,
         confidence: 0.85,
         disagreement: 0.1,
@@ -40,7 +40,7 @@ describe('Explanations API Client', () => {
       );
 
       expect(apiFetch).toHaveBeenCalledWith(
-        '/explain/inference/123e4567-e89b-12d3-a456-426614174000/drug'
+        '/explain/claim/123e4567-e89b-12d3-a456-426614174000/drug'
       );
       expect(result).toEqual(mockResponse);
     });
@@ -48,7 +48,7 @@ describe('Explanations API Client', () => {
     it('should fetch explanation with scope filter', async () => {
       const mockResponse = {
         entity_id: '123e4567-e89b-12d3-a456-426614174000',
-        role_type: 'drug',
+        claim: { claim_id: 'drug', kind: 'treats' },
         score: 0.75,
         confidence: 0.85,
         disagreement: 0.1,
@@ -67,7 +67,7 @@ describe('Explanations API Client', () => {
       );
 
       expect(apiFetch).toHaveBeenCalledWith(
-        '/explain/inference/123e4567-e89b-12d3-a456-426614174000/drug?scope=%7B%22population%22%3A%22adults%22%7D'
+        '/explain/claim/123e4567-e89b-12d3-a456-426614174000/drug?scope=%7B%22population%22%3A%22adults%22%7D'
       );
       expect(result).toEqual(mockResponse);
     });
@@ -75,7 +75,7 @@ describe('Explanations API Client', () => {
     it('should fetch explanation with complex scope filter', async () => {
       const mockResponse = {
         entity_id: '123e4567-e89b-12d3-a456-426614174000',
-        role_type: 'effect',
+        claim: { claim_id: 'effect', kind: 'treats' },
         score: 0.5,
         confidence: 0.7,
         disagreement: 0.2,
@@ -95,7 +95,7 @@ describe('Explanations API Client', () => {
 
       expect(apiFetch).toHaveBeenCalled();
       const url = (apiFetch as any).mock.calls[0][0];
-      expect(url).toContain('/explain/inference/123e4567-e89b-12d3-a456-426614174000/effect');
+      expect(url).toContain('/explain/claim/123e4567-e89b-12d3-a456-426614174000/effect');
       expect(url).toContain('scope=');
       expect(result).toEqual(mockResponse);
     });
@@ -103,7 +103,7 @@ describe('Explanations API Client', () => {
     it('should handle empty scope filter', async () => {
       const mockResponse = {
         entity_id: '123e4567-e89b-12d3-a456-426614174000',
-        role_type: 'drug',
+        claim: { claim_id: 'drug', kind: 'treats' },
         score: 0.75,
         confidence: 0.85,
         disagreement: 0.1,
@@ -122,7 +122,7 @@ describe('Explanations API Client', () => {
 
       // Empty scope filter should not add query params
       expect(apiFetch).toHaveBeenCalledWith(
-        '/explain/inference/123e4567-e89b-12d3-a456-426614174000/drug'
+        '/explain/claim/123e4567-e89b-12d3-a456-426614174000/drug'
       );
       expect(result).toEqual(mockResponse);
     });
@@ -147,7 +147,7 @@ describe('Explanations API Client', () => {
     it('should return complete explanation response structure', async () => {
       const mockResponse = {
         entity_id: '123e4567-e89b-12d3-a456-426614174000',
-        role_type: 'drug',
+        claim: { claim_id: 'drug', kind: 'treats' },
         score: 0.75,
         confidence: 0.85,
         disagreement: 0.15,
@@ -178,7 +178,8 @@ describe('Explanations API Client', () => {
             relation_direction: 'supports',
             relation_confidence: 0.9,
             relation_scope: null,
-            role_weight: 0.9,
+            statement_kind: 'finding',
+            evidence_weight: 0.9,
             contribution_percentage: 100.0,
           },
         ],
@@ -193,7 +194,7 @@ describe('Explanations API Client', () => {
       );
 
       expect(result).toHaveProperty('entity_id');
-      expect(result).toHaveProperty('role_type');
+      expect(result).toHaveProperty('claim');
       expect(result).toHaveProperty('score');
       expect(result).toHaveProperty('confidence');
       expect(result).toHaveProperty('disagreement');

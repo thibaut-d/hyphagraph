@@ -1,0 +1,190 @@
+"""Claim-level inference: the same claim from several sources adds up, nothing else does."""
+from datetime import datetime, timezone
+from uuid import uuid4
+
+import pytest
+
+from app.schemas.relation import RelationRead, RoleRevisionRead
+from app.services.inference.claims import (
+    DEFAULT_SOURCE_TRUST,
+    compute_claim_inferences,
+    group_claims,
+)
+
+SSRIS, PAIN, DEPRESSION, FM, PLACEBO, EXERCISE = (uuid4() for _ in range(6))
+SLUGS = {SSRIS: "ssris", PAIN: "pain", DEPRESSION: "depression", FM: "fibromyalgia",
+         PLACEBO: "placebo", EXERCISE: "exercise"}
+NOW = datetime.now(timezone.utc)
+
+
+def relation(kind, roles, *, direction="supports", confidence=0.8, source=None, statement="finding"):
+    relation_id = uuid4()
+    return RelationRead(
+        id=relation_id,
+        created_at=NOW,
+        updated_at=NOW,
+        source_id=source or uuid4(),
+        kind=kind,
+        direction=direction,
+        confidence=confidence,
+        evidence_context={"statement_kind": statement} if statement else None,
+        roles=[
+            RoleRevisionRead(
+                id=uuid4(), relation_revision_id=relation_id,
+                entity_id=entity_id, role_type=role_type, entity_slug=SLUGS[entity_id],
+            )
+            for role_type, entity_id in roles
+        ],
+    )
+
+
+def ssris_treat_pain(**kwargs):
+    return relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM)], **kwargs)
+
+
+def test_same_claim_from_several_sources_is_one_inference():
+    a, b = uuid4(), uuid4()
+    claims = compute_claim_inferences(
+        [ssris_treat_pain(source=a), ssris_treat_pain(source=b)], {a: 0.9, b: 0.9}
+    )
+    assert len(claims) == 1
+    claim = claims[0]
+    assert claim.kind == "treats"
+    assert {(p.role_type, p.entity_slug) for p in claim.participants} == {
+        ("agent", "ssris"), ("target", "pain"), ("condition", "fibromyalgia"),
+    }
+    assert claim.score == pytest.approx(1.0)
+    assert claim.source_count == 2
+    assert claim.coverage == pytest.approx(2 * 0.9 * 0.8)
+
+
+def test_different_outcomes_are_different_claims():
+    claims = compute_claim_inferences(
+        [ssris_treat_pain(), relation("treats", [("agent", SSRIS), ("target", DEPRESSION), ("condition", FM)])],
+        {},
+    )
+    assert len(claims) == 2
+
+
+def test_efficacy_and_adverse_effects_are_not_mixed():
+    claims = compute_claim_inferences(
+        [ssris_treat_pain(), relation("causes", [("agent", SSRIS), ("target", PAIN)])], {}
+    )
+    assert sorted(c.kind for c in claims) == ["causes", "treats"]
+
+
+def test_null_finding_pulls_the_score_towards_zero():
+    a, b = uuid4(), uuid4()
+    claim = compute_claim_inferences(
+        [ssris_treat_pain(source=a), ssris_treat_pain(source=b, direction="neutral")], {a: 0.8, b: 0.8}
+    )[0]
+    assert claim.score == pytest.approx(0.5)
+    assert claim.neutral_count == 1
+    assert claim.disagreement == pytest.approx(0.0)  # a null result does not contradict
+
+
+def test_contradiction_is_measured():
+    claim = compute_claim_inferences(
+        [ssris_treat_pain(), ssris_treat_pain(direction="contradicts")], {}
+    )[0]
+    assert claim.score == pytest.approx(0.0)
+    assert claim.disagreement == pytest.approx(1.0)
+    assert (claim.supporting_count, claim.contradicting_count) == (1, 1)
+
+
+def test_context_statements_are_listed_but_weigh_nothing():
+    claim = compute_claim_inferences(
+        [ssris_treat_pain(), ssris_treat_pain(direction="contradicts", statement="background")], {}
+    )[0]
+    assert claim.score == pytest.approx(1.0)
+    assert (claim.finding_count, claim.context_count) == (1, 1)
+    assert len(claim.relation_ids) == 2
+
+
+def test_relation_without_extraction_context_counts_as_finding():
+    claim = compute_claim_inferences([ssris_treat_pain(statement=None)], {})[0]
+    assert claim.finding_count == 1
+
+
+def test_trusted_sources_weigh_more():
+    strong, weak = uuid4(), uuid4()
+    claim = compute_claim_inferences(
+        [ssris_treat_pain(source=strong), ssris_treat_pain(source=weak, direction="contradicts")],
+        {strong: 1.0, weak: 0.4},
+    )[0]
+    assert claim.score == pytest.approx((1.0 - 0.4) / 1.4)
+
+
+def test_unknown_source_trust_uses_default():
+    claim = compute_claim_inferences([ssris_treat_pain(confidence=1.0)], {})[0]
+    assert claim.coverage == pytest.approx(DEFAULT_SOURCE_TRUST)
+
+
+def test_comparator_is_reported_not_part_of_the_key():
+    claims = compute_claim_inferences(
+        [
+            relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", PLACEBO)]),
+            relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", EXERCISE)]),
+        ],
+        {},
+    )
+    assert len(claims) == 1
+    assert {c.entity_slug for c in claims[0].comparators} == {"placebo", "exercise"}
+
+
+def test_claim_id_is_stable_across_calls():
+    first = group_claims([ssris_treat_pain()], {})[0].claim_id
+    second = group_claims([ssris_treat_pain()], {})[0].claim_id
+    assert first == second
+
+
+def test_claims_are_ordered_by_evidence_weight():
+    a, b = uuid4(), uuid4()
+    claims = compute_claim_inferences(
+        [
+            relation("treats", [("agent", SSRIS), ("target", DEPRESSION)], source=a),
+            ssris_treat_pain(source=a),
+            ssris_treat_pain(source=b),
+        ],
+        {},
+    )
+    assert claims[0].finding_count == 2
+
+
+def test_a_source_repeating_a_claim_votes_once():
+    """Results + conclusion of the same abstract must not double the weight."""
+    a, b = uuid4(), uuid4()
+    claim = compute_claim_inferences(
+        [
+            ssris_treat_pain(source=a),
+            ssris_treat_pain(source=a),
+            ssris_treat_pain(source=b, direction="contradicts"),
+        ],
+        {a: 0.8, b: 0.8},
+    )[0]
+    assert claim.score == pytest.approx(0.0)  # one vote each way
+    assert claim.coverage == pytest.approx(2 * 0.8 * 0.8)
+    assert claim.finding_count == 3
+    assert claim.source_count == 2
+
+
+def test_different_findings_of_one_source_keep_their_own_votes():
+    """Positive in one subgroup, negative in another: the contradiction stays visible."""
+    a = uuid4()
+    claim = compute_claim_inferences(
+        [ssris_treat_pain(source=a), ssris_treat_pain(source=a, direction="contradicts")], {a: 1.0}
+    )[0]
+    assert claim.score == pytest.approx(0.0)
+    assert claim.disagreement == pytest.approx(1.0)
+
+
+def test_effective_weights_share_a_vote_between_identical_findings():
+    a = uuid4()
+    first, second = ssris_treat_pain(source=a), ssris_treat_pain(source=a)
+    background = ssris_treat_pain(source=a, statement="background")
+    claim = group_claims([first, second, background], {a: 1.0})[0]
+    weights = claim.effective_weights()
+    assert weights[first.id] == pytest.approx(0.4)
+    assert weights[second.id] == pytest.approx(0.4)
+    assert weights[background.id] == 0.0
+    assert sum(weights.values()) == pytest.approx(claim.to_inference().coverage)

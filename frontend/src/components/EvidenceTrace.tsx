@@ -197,13 +197,17 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
                         {t("evidence_trace.direction.supports", "Supports")}
                       </Typography>
                     </>
-                  ) : (
+                  ) : source.relation_direction === "contradicts" ? (
                     <>
                       <CancelIcon fontSize="small" color="error" />
                       <Typography variant="body2" color="error.main">
                         {t("evidence_trace.direction.contradicts", "Contradicts")}
                       </Typography>
                     </>
+                  ) : (
+                    <Typography variant="body2" color="text.secondary">
+                      {t("evidence_trace.direction.neutral", "No significant effect")}
+                    </Typography>
                   )}
                 </Box>
               </TableCell>
@@ -215,9 +219,22 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
               </TableCell>
 
               <TableCell>
-                <Typography variant="body2" fontWeight={600}>
-                  {source.contribution_percentage.toFixed(1)}%
-                </Typography>
+                {source.statement_kind && source.statement_kind !== "finding" ? (
+                  <Chip
+                    label={t("evidence_trace.context_not_counted", {
+                      defaultValue: "Context ({{kind}}), not counted",
+                      kind: t(`evidence_trace.statement_kind.${source.statement_kind}`, {
+                        defaultValue: source.statement_kind,
+                      }),
+                    })}
+                    size="small"
+                    variant="outlined"
+                  />
+                ) : (
+                  <Typography variant="body2" fontWeight={600}>
+                    {source.contribution_percentage.toFixed(1)}%
+                  </Typography>
+                )}
               </TableCell>
 
               <TableCell>

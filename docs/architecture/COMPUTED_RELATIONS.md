@@ -1,187 +1,130 @@
-# Computed Relations — Inference Model
+# Computed Inferences — Claim Model
 
-This document describes how HyphaGraph computes **derived (computed) relations**
-from source relations.
+This document describes how HyphaGraph derives knowledge from documented relations.
 
-> Knowledge is not stored.  
+> Knowledge is not stored.
 > It is derived from documented relations.
 
-All formulas below are expressed in **explicit ASCII math** for full GitHub compatibility.
+Implementation: `backend/app/services/inference/claims.py` (aggregation) and
+`backend/app/services/inference/math.py` (primitives). All formulas are in ASCII math.
 
 ---
 
-## 1. Notation
+## 1. The unit of aggregation is a claim
 
-- E : an entity of interest
-- H(E) : set of source relations involving E
-- r : a role type (effect, outcome, mechanism, etc.)
+A **claim** is what a relation asserts, independently of how a source words it:
 
-For each relation h in H(E):
+```
+claim = relation kind + the entities in the roles that kind requires + disease context
+```
 
-- w_h >= 0 : global relation weight (source trust, study quality…)
-- R(h) : set of roles exposed by relation h
+Examples:
+
+- `treats(agent=ssris, target=pain, condition=fibromyalgia)`
+- `causes(agent=ssris, target=nausea)`
+- `associated_with(condition=fibromyalgia, target=depression)`
+
+Key roles per kind come from the relation-type role contract (`_REQUIRED_RELATION_ROLE_GROUPS`
+in `app/llm/schemas.py`) plus `condition`. Kinds without a contract use every role except pure
+qualifiers (population, control_group, study_group, dosage, duration, frequency, severity,
+location, effect_size).
+
+Consequences:
+
+- Every relation asserting the same claim, from any source, adds up in **one** score.
+- Different outcomes (pain vs depression), efficacy vs adverse effects (`treats` vs `causes`),
+  or different disease contexts are **different claims**: they are never mixed.
+- The comparator (`control_group`) is reported with the claim but is not part of its key.
+- The claim id is a stable hash of the key (`claim_id`, 16 hex chars).
+
+The extraction pipeline makes this possible by encoding the same claim the same way
+(`app/services/extraction_canonicalizer.py`): patient wrappers and abbreviations resolve to the
+disease entity, a disease given as population becomes `condition`, one claim per target,
+duplicates merged.
 
 ---
 
-## 2. Absence vs information
+## 2. What each relation contributes
 
-**Absence of a role is absence of information, not a zero value.**
+For a relation h asserting claim C:
 
-If a role does not appear in a relation, it does not contribute to inference.
+```
+c(h) = +1   if h supports the claim     (direction "supports")
+c(h) =  0   if h finds no effect        (direction "neutral": null finding)
+c(h) = -1   if h contradicts the claim  (direction "contradicts")
+
+w(h) = trust(source of h) × confidence(h)   if h is a finding
+w(h) = 0                                    otherwise (background, methodology, hypothesis)
+```
+
+- `trust(source)` is the curated `trust_level` when set, else the `calculated_trust_level`
+  computed at import from the study design and venue (`app/utils/source_quality.py`),
+  else 0.5.
+- `confidence(h)` is the relation confidence (0.5 when missing).
+- The statement kind comes from the relation's evidence context. Relations without one
+  (curated by hand) count as findings.
+- **Context statements are listed with the claim but weigh 0**: an introduction sentence is
+  not evidence.
 
 ---
 
-## 3. Relation-level model (inside a relation)
+## 3. Claim score, confidence, disagreement
 
-Each relation contributes one or more signed role-level scores.
+**Votes.** A source that states the same result twice (abstract results and conclusion)
+must not count twice: the findings of one source with the same contribution form a single
+vote v, weighing as the strongest of them. Different findings of one source (e.g. positive
+in adults, negative in children) keep separate votes, so a contradiction inside a study stays
+visible. In the explanation, each relation carries its vote's weight shared among the
+identical findings that form it.
 
-For each relation score c:
-
-- r(c) : role type
-- p(c) ∈ { -1, 0, +1 } : polarity  
-  +1 = supports  
-  -1 = contradicts  
-  0 = neutral / no effect
-- i(c) ∈ (0, 1] : intensity (strength of the relation statement)
-
-### Relation contribution
+Over the votes V(C) of claim C (each with weight w(v) and contribution c(v)):
 
 ```
-x(c) = p(c) × i(c)
+coverage(C)     = sum over v in V(C) of w(v)
+
+score(C)        = sum of w(v) × c(v)  /  coverage(C)        in [-1, 1]
+                  (undefined when coverage is 0: no finding yet)
+
+confidence(C)   = 1 - exp(-λ × coverage(C)),  λ = 1          in [0, 1)
+
+disagreement(C) = 1 - |sum of w(v) × c(v)|  /  sum of w(v) × |c(v)|   in [0, 1]
 ```
 
-x(c) ∈ [-1, 1]
+Reading:
+
+- score +1: every weighted finding supports the claim; 0: null findings or balanced
+  evidence; -1: every weighted finding contradicts it.
+- Null findings pull the score towards 0 but are not disagreement (they carry no direction).
+- disagreement 0: findings agree; 1: supporting and contradicting weights cancel exactly.
 
 ---
 
-## 4. Role contribution within a relation
+## 4. What the API returns
 
-For a relation h and role r:
+`GET /api/inferences/entity/{entity}` returns the entity's relations grouped by kind and
+`claim_inferences`: every claim the entity takes part in, ordered by coverage, with
+participants, comparators, score, confidence, disagreement, finding / context / source counts,
+supporting / null / contradicting counts and the ids of the relations behind it.
 
-```
-x(h, r) =
-  sum over relation scores c in h with role r of x(c)
-  ------------------------------------------------
-  sum over relation scores c in h with role r of |x(c)|
-```
+`GET /api/explain/claim/{entity}/{claim_id}` explains one claim: structured summary,
+confidence factors, contradictions (findings only) and the source chain, each relation with
+its statement kind, evidence weight and share of the score.
 
-Properties:
-- x(h, r) ∈ [-1, 1]
-- Internal contradictions are normalized
-- If no relation score exists for role r, x(h, r) is undefined
+Claims are computed on the fly from the entity's relations; nothing is cached or stored.
 
 ---
 
-## 5. Role exposure mask
+## 5. What is stored vs derived
 
-```
-m(h, r) = 1 if role r is exposed in relation h
-m(h, r) = 0 otherwise
-```
+Stored: documented relations (kind, direction, confidence, roles, scope, evidence context),
+sources (trust levels), provenance.
 
-This guarantees that non-exposed roles never influence inference.
-
----
-
-## 6. Evidence aggregation (per role)
-
-### Weighted evidence
-
-```
-Ev(E, r) = sum over h in H(E) of:
-           w_h × m(h, r) × x(h, r)
-```
-
-### Information coverage
-
-```
-Cov(E, r) = sum over h in H(E) of:
-            w_h × m(h, r)
-```
-
-Coverage measures **how much information exists**, not how positive it is.
+Derived on read: claims, scores, confidence, disagreement. Never stored: probabilities,
+truth, opaque scores.
 
 ---
 
-## 7. Normalized inference score
-
-For each entity–role pair:
-
-```
-s_hat(E, r) =
-  Ev(E, r) / Cov(E, r)    if Cov(E, r) > 0
-  undefined               otherwise
-```
-
-Properties:
-- s_hat(E, r) ∈ [-1, 1]
-- Comparable across roles
-- Stable under partial coverage
-- Independent of relation count
-
----
-
-## 8. Confidence and uncertainty
-
-Confidence is derived from coverage:
-
-```
-confidence(E, r) = 1 - exp( -λ × Cov(E, r) )
-```
-
-Where λ > 0 controls saturation speed.
-
-```
-uncertainty(E, r) = 1 - confidence(E, r)
-```
-
----
-
-## 9. Disagreement (contradiction measure)
-
-```
-Dis(E, r) =
-  1 - | sum_h w_h × m(h, r) × x(h, r) |
-      ---------------------------------
-      sum_h w_h × m(h, r) × |x(h, r)|
-```
-
-Interpretation:
-- 0 → full agreement
-- 1 → maximal contradiction
-
----
-
-## 10. Computed relation construction
-
-For a given inference scope:
-
-1. Create a new Relation with a system source
-2. Attach a ComputedRelation record
-3. For each role r:
-   - weight = s_hat(E, r)
-   - coverage = Cov(E, r)
-4. Record dependencies to source relations
-
----
-
-## 11. What is stored vs derived
-
-Stored:
-- role weights
-- coverage
-- uncertainty
-- provenance
-
-Not stored:
-- probabilities
-- truth
-- consensus
-- opaque scores
-
----
-
-## 12. Consensus Level Thresholds
+## 6. Consensus Level Thresholds
 
 The `get_entity_consensus_level` method in `derived_properties_service.py` classifies
 entities by the fraction of "contradicts" relations out of all directional relations:
@@ -201,8 +144,8 @@ lower the level for well-supported entities.
 
 ---
 
-## 13. Summary
+## 7. Summary
 
-A computed relation is a **hyper-edge whose roles carry normalized evidence
-scores**, derived from documented relations, weighted by provenance,
-and fully explainable.
+A claim inference is the weighted reading of every documented finding that asserts the same
+claim, derived from source relations, weighted by source reliability, and fully explainable
+down to each relation and source.

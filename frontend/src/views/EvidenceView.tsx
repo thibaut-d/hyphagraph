@@ -14,7 +14,7 @@
  * Navigation: PropertyDetailView -> "View All Related Evidence" -> This View
  */
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -33,6 +33,7 @@ import {
 import { useEntityInferenceDetail } from "../hooks/useEntityInferenceDetail";
 import { useEvidenceRelations } from "../hooks/useEvidenceRelations";
 import type { EvidenceItemRead } from "../types/inference";
+import { claimPath, formatClaimStatement } from "../utils/claimPresentation";
 
 function resolveRelationNotes(
   notes: string | Record<string, string> | null | undefined,
@@ -58,10 +59,10 @@ function resolveRelationNotes(
  * - Direction indicators (supports/contradicts/neutral)
  * - Confidence scores
  * - Associated sources with links
- * - Optional filtering by roleType
+ * - Optional filtering by claim (/entities/:id/claims/:claimId/evidence)
  */
 export function EvidenceView() {
-  const { id, roleType } = useParams<{ id: string; roleType?: string }>();
+  const { id, claimId } = useParams<{ id: string; claimId?: string }>();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const {
@@ -71,18 +72,22 @@ export function EvidenceView() {
   } = useEntityInferenceDetail(id, "Failed to load evidence");
   const entity = data?.entity ?? null;
   const inference = data?.inference ?? null;
+  const claim = claimId
+    ? inference?.claim_inferences?.find((item) => item.claim_id === claimId) ?? null
+    : null;
+  // An unknown claim id filters everything out rather than showing all evidence.
+  const relationIds = useMemo(
+    () => (claimId ? new Set(claim?.relation_ids ?? []) : null),
+    [claim, claimId],
+  );
   const { relations: fallbackRelations, sourceLoadFailures } = useEvidenceRelations(
     entity?.id,
-    roleType,
+    relationIds,
     inference?.evidence_items ? null : inference,
   );
   const relations = (inference?.evidence_items
     ? inference.evidence_items.filter((relation: EvidenceItemRead) =>
-        roleType
-          ? relation.roles.some(
-              (role) => role.entity_id === entity?.id && role.role_type === roleType,
-            )
-          : true,
+        relationIds ? relationIds.has(relation.id) : true,
       )
     : fallbackRelations);
 
@@ -152,11 +157,11 @@ export function EvidenceView() {
       <EvidenceHeaderSection
         entityId={entity.slug}
         entityLabel={entityLabel}
-        roleType={roleType}
+        claim={claim ? { id: claim.claim_id, label: formatClaimStatement(claim, t) } : undefined}
         relationCount={relations.length}
         onBack={() =>
-          roleType
-            ? navigate(`/entities/${entity.slug}/properties/${roleType}`)
+          claim
+            ? navigate(claimPath(entity.slug, claim.claim_id))
             : navigate(`/entities/${entity.slug}`)
         }
       />
@@ -165,7 +170,7 @@ export function EvidenceView() {
         entityId={entity.id}
         entityLabel={entityLabel}
         language={i18n.language}
-        roleType={roleType}
+        filtered={Boolean(claimId)}
         relations={sortedRelations}
         sortField={sortField}
         sortOrder={sortOrder}

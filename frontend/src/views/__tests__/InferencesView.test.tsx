@@ -1,3 +1,4 @@
+import type { ClaimInference } from "../../types/inference";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -24,6 +25,36 @@ function renderView() {
       <InferencesView />
     </MemoryRouter>,
   );
+}
+
+function claim(
+  claimId: string,
+  kind: string,
+  agent: string,
+  target: string,
+  overrides: Partial<ClaimInference>,
+): ClaimInference {
+  return {
+    claim_id: claimId,
+    kind,
+    participants: [
+      { role_type: "agent", entity_id: `${agent}-id`, entity_slug: agent },
+      { role_type: "target", entity_id: `${target}-id`, entity_slug: target },
+    ],
+    comparators: [],
+    score: null,
+    coverage: 1,
+    confidence: 0,
+    disagreement: 0,
+    finding_count: 0,
+    context_count: 0,
+    source_count: 1,
+    supporting_count: 0,
+    contradicting_count: 0,
+    neutral_count: 0,
+    relation_ids: [],
+    ...overrides,
+  };
 }
 
 describe("InferencesView", () => {
@@ -59,26 +90,14 @@ describe("InferencesView", () => {
     vi.mocked(inferencesApi.getInferenceForEntity)
       .mockResolvedValueOnce({
         entity_id: "entity-1",
-        role_inferences: [
-          {
-            role_type: "agent",
-            score: 0.7,
-            confidence: 0.9,
-            disagreement: 0.1,
-            coverage: 2,
-          },
+        claim_inferences: [
+          claim("claim-a", "treats", "aspirin", "pain", { score: 0.7, confidence: 0.9, disagreement: 0.1, finding_count: 2 }),
         ],
       } as any)
       .mockResolvedValueOnce({
         entity_id: "entity-2",
-        role_inferences: [
-          {
-            role_type: "target",
-            score: -0.6,
-            confidence: 0.75,
-            disagreement: 0.42,
-            coverage: 4,
-          },
+        claim_inferences: [
+          claim("claim-b", "causes", "ibuprofen", "nausea", { score: -0.6, confidence: 0.75, disagreement: 0.42, finding_count: 4 }),
         ],
       } as any);
 
@@ -86,48 +105,36 @@ describe("InferencesView", () => {
 
     expect(await screen.findByRole("heading", { name: "Inference Index" })).toBeInTheDocument();
     expect(screen.getAllByText("Score direction").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText("Evidence count")).toBeInTheDocument();
+    expect(screen.getByText("Findings")).toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByText("aspirin")).toBeInTheDocument();
       expect(screen.getByText("ibuprofen")).toBeInTheDocument();
-      expect(screen.getByText("agent")).toBeInTheDocument();
-      expect(screen.getByText("target")).toBeInTheDocument();
+      expect(screen.getByText("aspirin treats pain")).toBeInTheDocument();
+      expect(screen.getByText("ibuprofen causes nausea")).toBeInTheDocument();
     });
 
     expect(screen.getByText("Support-leaning")).toBeInTheDocument();
     expect(screen.getByText("Contradiction-leaning")).toBeInTheDocument();
     const detailLinks = screen.getAllByRole("link", { name: "View detail" });
-    expect(detailLinks[0]).toHaveAttribute("href", "/entities/aspirin/properties/agent");
-    expect(detailLinks[1]).toHaveAttribute("href", "/entities/ibuprofen/properties/target");
+    expect(detailLinks[0]).toHaveAttribute("href", "/entities/aspirin/claims/claim-a");
+    expect(detailLinks[1]).toHaveAttribute("href", "/entities/ibuprofen/claims/claim-b");
   });
 
-  it("filters the index by role and search term", async () => {
+  it("filters the index by relation type and search term", async () => {
     const user = userEvent.setup();
 
     vi.mocked(inferencesApi.getInferenceForEntity)
       .mockResolvedValueOnce({
         entity_id: "entity-1",
-        role_inferences: [
-          {
-            role_type: "agent",
-            score: 0.7,
-            confidence: 0.9,
-            disagreement: 0.1,
-            coverage: 2,
-          },
+        claim_inferences: [
+          claim("claim-a", "treats", "aspirin", "pain", { score: 0.7, confidence: 0.9, disagreement: 0.1, finding_count: 2 }),
         ],
       } as any)
       .mockResolvedValueOnce({
         entity_id: "entity-2",
-        role_inferences: [
-          {
-            role_type: "target",
-            score: -0.2,
-            confidence: 0.55,
-            disagreement: 0.15,
-            coverage: 1,
-          },
+        claim_inferences: [
+          claim("claim-b", "causes", "ibuprofen", "nausea", { score: -0.2, confidence: 0.55, disagreement: 0.15, finding_count: 1 }),
         ],
       } as any);
 
@@ -135,16 +142,16 @@ describe("InferencesView", () => {
 
     await screen.findByText("aspirin");
 
-    await user.type(screen.getByLabelText("Search entity or role"), "ibu");
+    await user.type(screen.getByLabelText("Search entity or claim"), "ibu");
 
     await waitFor(() => {
       expect(screen.getByText("ibuprofen")).toBeInTheDocument();
       expect(screen.queryByText("aspirin")).not.toBeInTheDocument();
     });
 
-    await user.clear(screen.getByLabelText("Search entity or role"));
-    await user.click(screen.getByLabelText("Role"));
-    await user.click(screen.getByRole("option", { name: "agent" }));
+    await user.clear(screen.getByLabelText("Search entity or claim"));
+    await user.click(screen.getByLabelText("Relation type"));
+    await user.click(screen.getByRole("option", { name: "treats" }));
 
     await waitFor(() => {
       expect(screen.getByText("aspirin")).toBeInTheDocument();
@@ -159,18 +166,12 @@ describe("InferencesView", () => {
       .mockRejectedValueOnce(new Error("boom"))
       .mockResolvedValueOnce({
         entity_id: "entity-2",
-        role_inferences: [],
+        claim_inferences: [],
       } as any)
       .mockResolvedValueOnce({
         entity_id: "entity-1",
-        role_inferences: [
-          {
-            role_type: "agent",
-            score: 0.7,
-            confidence: 0.9,
-            disagreement: 0.1,
-            coverage: 2,
-          },
+        claim_inferences: [
+          claim("claim-a", "treats", "aspirin", "pain", { score: 0.7, confidence: 0.9, disagreement: 0.1, finding_count: 2 }),
         ],
       } as any);
 
@@ -182,7 +183,7 @@ describe("InferencesView", () => {
     await user.click(screen.getByRole("button", { name: /retry/i }));
 
     await waitFor(() => {
-      expect(screen.getByText("agent")).toBeInTheDocument();
+      expect(screen.getByText("aspirin treats pain")).toBeInTheDocument();
     });
 
     expect(inferencesApi.getInferenceForEntity).toHaveBeenCalledTimes(3);

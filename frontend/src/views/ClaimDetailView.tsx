@@ -1,8 +1,8 @@
 /**
- * PropertyDetailView
+ * ClaimDetailView
  *
- * Dedicated view for a specific inferred property/role.
- * Uses the current explanation API contract.
+ * One claim (e.g. "ssris treats pain — in fibromyalgia"): its computed reading,
+ * limitations, contradictions and the chain of sources behind the score.
  */
 
 import { useEffect, useState } from "react";
@@ -32,14 +32,15 @@ import WarningIcon from "@mui/icons-material/Warning";
 import ErrorIcon from "@mui/icons-material/Error";
 
 import { getExplanation, ExplanationRead, formatExplanationSummary } from "../api/explanations";
+import { formatClaimComparators, formatClaimStatement } from "../utils/claimPresentation";
 import { getEntity } from "../api/entities";
 import type { EntityRead } from "../types/entity";
 import { EvidenceTrace } from "../components/EvidenceTrace";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { entityPath, entitySubpath } from "../utils/entityPath";
 
-export function PropertyDetailView() {
-  const { id, roleType } = useParams<{ id: string; roleType: string }>();
+export function ClaimDetailView() {
+  const { id, claimId } = useParams<{ id: string; claimId: string }>();
   const { t } = useTranslation();
   const handlePageError = usePageErrorHandler();
   const navigate = useNavigate();
@@ -49,9 +50,9 @@ export function PropertyDetailView() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    if (!id || !roleType) {
-      setError("Missing entity ID or role type");
-      handlePageError(new Error("Missing entity ID or role type"), "Missing entity ID or role type");
+    if (!id || !claimId) {
+      setError("Missing entity ID or claim ID");
+      handlePageError(new Error("Missing entity ID or claim ID"), "Missing entity ID or claim ID");
       setLoading(false);
       return;
     }
@@ -60,13 +61,13 @@ export function PropertyDetailView() {
     setError(null);
     getEntity(id)
       .then(async (entityData) => {
-        const explanationData = await getExplanation(entityData.id, roleType);
+        const explanationData = await getExplanation(entityData.id, claimId);
         setEntity(entityData);
         setExplanation(explanationData);
       })
       .catch((err) => {
-        console.error("Failed to load property details:", err);
-        const parsedError = handlePageError(err, "Failed to load property details");
+        console.error("Failed to load claim details:", err);
+        const parsedError = handlePageError(err, "Failed to load claim details");
         setEntity(null);
         setExplanation(null);
         setError(parsedError.userMessage);
@@ -74,24 +75,27 @@ export function PropertyDetailView() {
       .finally(() => {
         setLoading(false);
       });
-  }, [handlePageError, id, roleType]);
+  }, [handlePageError, id, claimId]);
 
   if (loading) {
     return (
       <Stack alignItems="center" mt={4}>
         <CircularProgress />
         <Typography variant="body2" color="text.secondary" mt={2}>
-          {t("property.loading", "Loading property details...")}
+          {t("claim.loading", "Loading claim details...")}
         </Typography>
       </Stack>
     );
   }
 
-  if (error || !explanation || !entity || !id || !roleType) {
+  if (error || !explanation || !entity || !id || !claimId) {
     return <Alert severity="error">{error || t("common.error", "An error occurred")}</Alert>;
   }
 
   const entityLabel = entity.slug;
+  const claim = explanation.claim;
+  const statement = formatClaimStatement(claim, t);
+  const comparators = formatClaimComparators(claim, t);
   const canonicalEntityPath = entityPath(entity);
 
   const contradictionDetail = explanation.contradictions;
@@ -100,8 +104,9 @@ export function PropertyDetailView() {
     ((contradictionDetail?.supporting_sources.length || 0) > 0 ||
       (contradictionDetail?.contradicting_sources.length || 0) > 0);
 
-  const isHighConfidence = explanation.confidence > 0.7;
-  const isMediumConfidence = explanation.confidence > 0.4;
+  // Consensus needs several independent sources: many findings from one study are not a consensus.
+  const isHighConfidence = explanation.confidence > 0.7 && claim.source_count >= 3;
+  const isMediumConfidence = explanation.confidence > 0.4 && claim.source_count >= 2;
 
   const consensusStatus = hasContradictions
     ? "disputed"
@@ -166,12 +171,22 @@ export function PropertyDetailView() {
     );
   }
 
-  if (explanation.source_chain.length < 3) {
+  if (claim.source_count < 3) {
     limitations.push(
       t(
         "property.limitation.sources_detail",
         "Limited source diversity ({{count}} source(s)).",
-        { count: explanation.source_chain.length },
+        { count: claim.source_count },
+      ),
+    );
+  }
+
+  if (claim.context_count > 0) {
+    limitations.push(
+      t(
+        "claim.limitation.context_statements",
+        "{{count}} statement(s) from introductions or methods are listed but not counted in the score.",
+        { count: claim.context_count },
       ),
     );
   }
@@ -185,7 +200,7 @@ export function PropertyDetailView() {
         <Link component={RouterLink} to={canonicalEntityPath} underline="hover">
           {entityLabel}
         </Link>
-        <Typography color="text.primary">{roleType}</Typography>
+        <Typography color="text.primary">{statement}</Typography>
       </Breadcrumbs>
 
       <Box>
@@ -202,10 +217,19 @@ export function PropertyDetailView() {
       <Paper sx={{ p: 3 }}>
         <Stack spacing={2}>
           <Typography variant="h4" component="h1">
-            {t("property.title", "Property: {{roleType}}", { roleType })}
+            {statement}
           </Typography>
           <Typography variant="subtitle1" color="text.secondary">
-            {t("property.subtitle", "For entity: {{entity}}", { entity: entityLabel })}
+            {[
+              comparators,
+              t("claim.evidence_counts", {
+                defaultValue: "{{findings}} finding(s) from {{sources}} source(s)",
+                findings: claim.finding_count,
+                sources: claim.source_count,
+              }),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </Typography>
 
           <Box sx={{ display: "flex", gap: 2, alignItems: "center", flexWrap: "wrap" }}>
@@ -334,7 +358,7 @@ export function PropertyDetailView() {
       </Box>
 
       <Box sx={{ display: "flex", justifyContent: "center" }}>
-        <Button variant="outlined" onClick={() => navigate(entitySubpath(entity, `properties/${roleType}/evidence`))}>
+        <Button variant="outlined" onClick={() => navigate(entitySubpath(entity, `claims/${claimId}/evidence`))}>
           {t("property.view_all_evidence", "View All Related Evidence")}
         </Button>
       </Box>

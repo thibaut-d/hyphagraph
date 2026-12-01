@@ -32,14 +32,15 @@ import { useInfiniteScroll } from "../hooks/useInfiniteScroll";
 import { listEntities } from "../api/entities";
 import { getInferenceForEntity } from "../api/inferences";
 import type { EntityRead } from "../types/entity";
-import type { RoleInference } from "../types/inference";
+import type { ClaimInference } from "../types/inference";
+import { claimPath, formatClaimStatement } from "../utils/claimPresentation";
 
 const PAGE_SIZE = 20;
 const INFERENCE_LOAD_ERROR = "Failed to load inferences";
 
 interface EntityWithInferences {
   entity: EntityRead;
-  roleInferences: RoleInference[];
+  claims: ClaimInference[];
   isLoading: boolean;
   error: string | null;
 }
@@ -47,7 +48,9 @@ interface EntityWithInferences {
 interface InferenceIndexRow {
   entityId: string;
   entitySlug: string;
-  roleType: string;
+  claimId: string;
+  kind: string;
+  statement: string;
   score: number | null;
   confidence: number;
   disagreement: number;
@@ -131,7 +134,7 @@ export default function InferencesView() {
   const [offset, setOffset] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const [isLoadingPage, setIsLoadingPage] = useState(false);
-  const [roleFilter, setRoleFilter] = useState("all");
+  const [kindFilter, setKindFilter] = useState("all");
   const [scoreDirectionFilter, setScoreDirectionFilter] = useState<ScoreDirectionFilter>("all");
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -149,7 +152,7 @@ export default function InferencesView() {
           item.entity.id === entity.id
             ? {
                 entity,
-                roleInferences: inference.role_inferences || [],
+                claims: inference.claim_inferences || [],
                 isLoading: false,
                 error: null,
               }
@@ -162,7 +165,7 @@ export default function InferencesView() {
           item.entity.id === entity.id
             ? {
                 entity,
-                roleInferences: [],
+                claims: [],
                 isLoading: false,
                 error: INFERENCE_LOAD_ERROR,
               }
@@ -187,7 +190,7 @@ export default function InferencesView() {
 
         const newItems: EntityWithInferences[] = response.items.map((entity) => ({
           entity,
-          roleInferences: [],
+          claims: [],
           isLoading: true,
           error: null,
         }));
@@ -224,22 +227,32 @@ export default function InferencesView() {
     onLoadMore: handleLoadMore,
   });
 
+  // A claim is listed under each of its entities: show it once, under the first one met.
   const rows = useMemo<InferenceIndexRow[]>(() => {
+    const seen = new Set<string>();
     return items.flatMap((item) =>
-      item.roleInferences.map((roleInference) => ({
-        entityId: item.entity.id,
-        entitySlug: item.entity.slug,
-        roleType: roleInference.role_type,
-        score: roleInference.score,
-        confidence: roleInference.confidence,
-        disagreement: roleInference.disagreement,
-        evidenceCount: roleInference.coverage,
-      })),
+      item.claims
+        .filter((claim) => {
+          if (seen.has(claim.claim_id)) return false;
+          seen.add(claim.claim_id);
+          return true;
+        })
+        .map((claim) => ({
+          entityId: item.entity.id,
+          entitySlug: item.entity.slug,
+          claimId: claim.claim_id,
+          kind: claim.kind,
+          statement: formatClaimStatement(claim, t),
+          score: claim.score,
+          confidence: claim.confidence,
+          disagreement: claim.disagreement,
+          evidenceCount: claim.finding_count,
+        })),
     );
-  }, [items]);
+  }, [items, t]);
 
-  const availableRoles = useMemo(
-    () => ["all", ...Array.from(new Set(rows.map((row) => row.roleType))).sort()],
+  const availableKinds = useMemo(
+    () => ["all", ...Array.from(new Set(rows.map((row) => row.kind))).sort()],
     [rows],
   );
 
@@ -247,17 +260,17 @@ export default function InferencesView() {
     const normalizedSearch = searchTerm.trim().toLowerCase();
 
     return rows.filter((row) => {
-      const matchesRole = roleFilter === "all" || row.roleType === roleFilter;
+      const matchesKind = kindFilter === "all" || row.kind === kindFilter;
       const matchesDirection =
         scoreDirectionFilter === "all" || getScoreDirection(row.score) === scoreDirectionFilter;
       const matchesSearch =
         normalizedSearch.length === 0 ||
         row.entitySlug.toLowerCase().includes(normalizedSearch) ||
-        row.roleType.toLowerCase().includes(normalizedSearch);
+        row.statement.toLowerCase().includes(normalizedSearch);
 
-      return matchesRole && matchesDirection && matchesSearch;
+      return matchesKind && matchesDirection && matchesSearch;
     });
-  }, [roleFilter, rows, scoreDirectionFilter, searchTerm]);
+  }, [kindFilter, rows, scoreDirectionFilter, searchTerm]);
 
   const errorItems = items.filter((item) => item.error);
   const loadingEntities = items.filter((item) => item.isLoading).length;
@@ -315,22 +328,22 @@ export default function InferencesView() {
             <Typography variant="h6">{t("inferences.filters", "Filters")}</Typography>
             <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
               <TextField
-                label={t("inferences.search", "Search entity or role")}
+                label={t("inferences.search_claim", "Search entity or claim")}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 fullWidth
               />
               <FormControl sx={{ minWidth: 220 }}>
                 <InputLabel id="role-filter-label">
-                  {t("inferences.role_filter", "Role")}
+                  {t("inferences.kind_filter", "Relation type")}
                 </InputLabel>
                 <Select
                   labelId="role-filter-label"
-                  value={roleFilter}
-                  label={t("inferences.role_filter", "Role")}
-                  onChange={(event) => setRoleFilter(event.target.value)}
+                  value={kindFilter}
+                  label={t("inferences.kind_filter", "Relation type")}
+                  onChange={(event) => setKindFilter(event.target.value)}
                 >
-                  {availableRoles.map((role) => (
+                  {availableKinds.map((role) => (
                     <MenuItem key={role} value={role}>
                       {role === "all" ? t("common.all", "All") : role}
                     </MenuItem>
@@ -397,24 +410,24 @@ export default function InferencesView() {
               <TableHead>
                 <TableRow>
                   <TableCell>{t("inferences.table.entity", "Entity")}</TableCell>
-                  <TableCell>{t("inferences.table.role", "Role")}</TableCell>
+                  <TableCell>{t("inferences.table.claim", "Claim")}</TableCell>
                   <TableCell>{t("inferences.table.direction", "Score direction")}</TableCell>
                   <TableCell>{t("inferences.table.score", "Score")}</TableCell>
                   <TableCell>{t("inferences.table.confidence", "Confidence")}</TableCell>
                   <TableCell>{t("inferences.table.disagreement", "Disagreement")}</TableCell>
-                  <TableCell>{t("inferences.table.evidence_count", "Evidence count")}</TableCell>
+                  <TableCell>{t("inferences.table.finding_count", "Findings")}</TableCell>
                   <TableCell align="right">{t("inferences.table.detail", "Detail")}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {filteredRows.map((row) => (
-                  <TableRow key={`${row.entityId}-${row.roleType}`} hover>
+                  <TableRow key={row.claimId} hover>
                     <TableCell>
                       <Button component={RouterLink} to={`/entities/${row.entitySlug}`} size="small">
                         {row.entitySlug}
                       </Button>
                     </TableCell>
-                    <TableCell>{row.roleType}</TableCell>
+                    <TableCell>{row.statement}</TableCell>
                     <TableCell>
                       <ScoreDirectionChip score={row.score} />
                     </TableCell>
@@ -431,7 +444,7 @@ export default function InferencesView() {
                     <TableCell align="right">
                       <Button
                         component={RouterLink}
-                        to={`/entities/${row.entitySlug}/properties/${row.roleType}`}
+                        to={claimPath(row.entitySlug, row.claimId)}
                         size="small"
                         startIcon={<HelpOutlineIcon />}
                         variant="outlined"

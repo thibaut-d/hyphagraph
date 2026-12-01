@@ -1,0 +1,225 @@
+"""
+Claim-level inference: the unit of aggregation is a claim, not an (entity, role) pair.
+
+A claim is "relation kind + the entities in the roles that kind requires + the
+disease context", e.g. treats(agent=ssris, target=pain, condition=fibromyalgia).
+Every relation asserting the same claim, from any source, contributes to one score:
+
+    contribution c = +1 supports, -1 contradicts, 0 neutral (null finding)
+    weight       w = source trust × relation confidence   (findings only)
+    repeated identical findings of one source count once (strongest weight)
+    score          = Σ w·c / Σ w        ∈ [-1, 1]   over source votes
+    confidence     = 1 - exp(-Σ w)
+    disagreement   = 1 - |Σ w·c| / Σ w·|c|
+
+Background, methodology and hypothesis statements stay attached to the claim as
+context but weigh 0: an introduction sentence is not evidence. The comparator
+(control_group) is reported but is not part of the key.
+"""
+from __future__ import annotations
+
+import hashlib
+from collections import OrderedDict
+from dataclasses import dataclass
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.llm.schemas import get_missing_required_relation_roles
+from app.models.source_revision import SourceRevision
+from app.schemas.inference import ClaimInference, ClaimParticipant
+from app.schemas.relation import RelationRead
+
+from .math import compute_confidence, compute_disagreement, normalize_direction
+
+DEFAULT_SOURCE_TRUST = 0.5
+DEFAULT_RELATION_CONFIDENCE = 0.5
+CONTEXT_KEY_ROLES = ("condition",)
+COMPARATOR_ROLES = ("control_group",)
+_CONTRIBUTION = {"supports": 1.0, "contradicts": -1.0, "neutral": 0.0}
+
+
+# Roles that qualify a claim without changing what is claimed.
+QUALIFIER_ROLES = {
+    "population", "control_group", "study_group", "dosage", "duration", "frequency",
+    "severity", "location", "effect_size",
+}
+
+
+def key_role_types(kind: str | None, present_roles: set[str]) -> set[str]:
+    """Roles that identify a claim: the role groups its kind requires + the disease
+    context. Kinds without a role contract (legacy or curated vocabularies) use every
+    role present except pure qualifiers."""
+    required = {
+        role_type
+        for role_group in get_missing_required_relation_roles(kind or "", [])
+        for role_type in role_group
+    }
+    if required:
+        return required | set(CONTEXT_KEY_ROLES)
+    return present_roles - QUALIFIER_ROLES
+
+
+def statement_kind(relation: RelationRead) -> str:
+    """Relations without an extraction context (curated by hand) count as findings."""
+    context = relation.evidence_context or {}
+    return context.get("statement_kind") or "finding"
+
+
+@dataclass(frozen=True)
+class ClaimEvidence:
+    """One relation's contribution to a claim."""
+
+    relation: RelationRead
+    source_trust: float
+    weight: float  # 0 for context statements
+    contribution: float  # +1 / 0 / -1
+    direction: str
+    is_finding: bool
+
+
+@dataclass
+class Claim:
+    claim_id: str
+    kind: str
+    participants: list[ClaimParticipant]
+    comparators: list[ClaimParticipant]
+    evidence: list[ClaimEvidence]
+
+    def source_votes(self) -> list[tuple[float, float]]:
+        """(weight, contribution) votes, with repeated identical findings of one source
+        merged.
+
+        A source that states the same result twice (abstract results + conclusion)
+        must not count twice: findings of one source with the same direction form one
+        vote, weighing as the strongest of them. Different findings of one source
+        (e.g. positive in adults, negative in children) keep their own votes, so a
+        contradiction inside a study stays visible."""
+        votes: dict[tuple[UUID, float], float] = {}
+        for evidence in self.evidence:
+            if not evidence.is_finding or evidence.weight <= 0:
+                continue
+            key = (evidence.relation.source_id, evidence.contribution)
+            votes[key] = max(votes.get(key, 0.0), evidence.weight)
+        return [(weight, contribution) for (_, contribution), weight in votes.items()]
+
+    def effective_weights(self) -> dict[UUID, float]:
+        """Weight each relation actually carries in the score: its vote's weight shared
+        among the identical findings that make the vote (0 for context statements)."""
+        members: dict[tuple[UUID, float], list[ClaimEvidence]] = {}
+        for evidence in self.evidence:
+            if evidence.is_finding and evidence.weight > 0:
+                members.setdefault((evidence.relation.source_id, evidence.contribution), []).append(evidence)
+        weights = {evidence.relation.id: 0.0 for evidence in self.evidence}
+        for items in members.values():
+            share = max(e.weight for e in items) / len(items)
+            for evidence in items:
+                weights[evidence.relation.id] = share
+        return weights
+
+    def to_inference(self) -> ClaimInference:
+        findings = [e for e in self.evidence if e.is_finding]
+        votes = self.source_votes()
+        coverage = sum(weight for weight, _ in votes)
+        score = sum(weight * vote for weight, vote in votes) / coverage if coverage > 0 else None
+        return ClaimInference(
+            claim_id=self.claim_id,
+            kind=self.kind,
+            participants=self.participants,
+            comparators=self.comparators,
+            score=max(-1.0, min(1.0, score)) if score is not None else None,
+            coverage=round(coverage, 4),
+            confidence=compute_confidence(coverage),
+            disagreement=compute_disagreement(votes),
+            finding_count=len(findings),
+            context_count=len(self.evidence) - len(findings),
+            source_count=len({e.relation.source_id for e in self.evidence}),
+            supporting_count=sum(e.direction == "supports" for e in findings),
+            contradicting_count=sum(e.direction == "contradicts" for e in findings),
+            neutral_count=sum(e.direction == "neutral" for e in findings),
+            relation_ids=[e.relation.id for e in self.evidence],
+        )
+
+
+def _key_roles(relation: RelationRead) -> set[str]:
+    return key_role_types(relation.kind, {role.role_type for role in relation.roles or []})
+
+
+def _claim_identity(relation: RelationRead) -> tuple[str, tuple] | None:
+    keys = _key_roles(relation)
+    core = sorted(
+        (role.role_type, str(role.entity_id))
+        for role in relation.roles or []
+        if role.role_type in keys
+    )
+    if not core:
+        return None
+    identity = (relation.kind, tuple(core))
+    digest = hashlib.sha1(repr(identity).encode()).hexdigest()[:16]
+    return digest, identity
+
+
+def group_claims(relations: list[RelationRead], source_trust: dict[UUID, float]) -> list[Claim]:
+    """Group relations by claim, in order of first appearance."""
+    claims: "OrderedDict[str, Claim]" = OrderedDict()
+    for relation in relations:
+        identity = _claim_identity(relation)
+        if identity is None:
+            continue
+        claim_id, _ = identity
+        keys = _key_roles(relation)
+        claim = claims.get(claim_id)
+        if claim is None:
+            participants = [
+                ClaimParticipant(role_type=r.role_type, entity_id=r.entity_id, entity_slug=r.entity_slug)
+                for r in sorted(relation.roles or [], key=lambda r: (r.role_type, str(r.entity_id)))
+                if r.role_type in keys
+            ]
+            claim = claims[claim_id] = Claim(claim_id, relation.kind, participants, [], [])
+        for role in relation.roles or []:
+            if role.role_type in COMPARATOR_ROLES and all(c.entity_id != role.entity_id for c in claim.comparators):
+                claim.comparators.append(
+                    ClaimParticipant(role_type=role.role_type, entity_id=role.entity_id, entity_slug=role.entity_slug)
+                )
+
+        direction = normalize_direction(relation.direction)
+        is_finding = statement_kind(relation) == "finding"
+        trust = source_trust.get(relation.source_id, DEFAULT_SOURCE_TRUST)
+        confidence = relation.confidence if relation.confidence is not None else DEFAULT_RELATION_CONFIDENCE
+        claim.evidence.append(
+            ClaimEvidence(
+                relation=relation,
+                source_trust=trust,
+                weight=trust * confidence if is_finding else 0.0,
+                contribution=_CONTRIBUTION[direction],
+                direction=direction,
+                is_finding=is_finding,
+            )
+        )
+    return list(claims.values())
+
+
+def compute_claim_inferences(relations: list[RelationRead], source_trust: dict[UUID, float]) -> list[ClaimInference]:
+    """Claim inferences ordered by evidence weight (most supported claims first)."""
+    inferences = [claim.to_inference() for claim in group_claims(relations, source_trust)]
+    return sorted(inferences, key=lambda c: (c.coverage, c.finding_count, c.source_count), reverse=True)
+
+
+async def load_source_trust(db: AsyncSession, source_ids: set[UUID]) -> dict[UUID, float]:
+    """Source trust: the curated trust level when set, else the one computed at import."""
+    if not source_ids:
+        return {}
+    rows = await db.execute(
+        select(
+            SourceRevision.source_id,
+            SourceRevision.trust_level,
+            SourceRevision.calculated_trust_level,
+        ).where(SourceRevision.source_id.in_(source_ids), SourceRevision.is_current.is_(True))
+    )
+    trust: dict[UUID, float] = {}
+    for source_id, curated, calculated in rows.all():
+        value = curated if curated is not None else calculated
+        if value is not None:
+            trust[source_id] = value
+    return trust

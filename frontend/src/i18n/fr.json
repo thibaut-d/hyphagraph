@@ -432,7 +432,13 @@
     "title": "Inférences calculées",
     "showing": "Affichage de {{count}} sur {{total}} entités avec inférences",
     "loading": "Chargement des entités...",
-    "noEntities": "Aucune entité trouvée. Créez des entités et des relations pour voir les inférences calculées."
+    "noEntities": "Aucune entité trouvée. Créez des entités et des relations pour voir les inférences calculées.",
+    "kind_filter": "Type de relation",
+    "search_claim": "Rechercher une entité ou une affirmation",
+    "table": {
+      "claim": "Affirmation",
+      "finding_count": "Résultats"
+    }
   },
   "explanation": {
     "title": "Explication de l'inférence",
@@ -443,7 +449,7 @@
     "disagreement": "Désaccord",
     "loading": "Génération de l'explication...",
     "summary_title": "Résumé",
-    "summary_intro": "D'après {{count}} source(s), ce rôle '{{role}}' montre {{direction}} avec une confiance {{confidence_level}} ({{pct}}%).",
+    "summary_intro": "D'après {{count}} source(s), cette affirmation ({{kind}}) montre {{direction}} avec une confiance {{confidence_level}} ({{pct}}%).",
     "summary_direction_strong_positive": "un effet positif fort",
     "summary_direction_weak_positive": "un effet positif faible",
     "summary_direction_neutral": "un effet neutre",
@@ -468,7 +474,7 @@
   "inference": {
     "computed": "Calculé",
     "computed_reading_title": "Lecture calculée des preuves",
-    "computed_reading_description": "Cette section résume la façon dont les preuves actuelles se lisent pour chaque rôle. Il s'agit d'une interprétation calculée de la base de preuves, pas d'une conclusion incontestable.",
+    "computed_reading_description": "Chaque affirmation additionne les résultats de toutes les sources qui la rapportent, pondérés par la fiabilité de la source. Les phrases d'introduction et de méthode sont affichées mais ne comptent pas. Il s'agit d'une lecture calculée des preuves, pas d'une conclusion incontestable.",
     "source_evidence_title": "Preuves issues des sources",
     "source_evidence_description": "Ces relations appuyées par des sources constituent les preuves sur lesquelles repose la lecture calculée. Utilisez-les pour examiner les énoncés exacts, leur direction et leur contexte."
   },
@@ -805,7 +811,14 @@
     },
     "direction": {
       "supports": "Soutient",
-      "contradicts": "Contredit"
+      "contradicts": "Contredit",
+      "neutral": "Pas d'effet significatif"
+    },
+    "context_not_counted": "Contexte ({{kind}}), non compté",
+    "statement_kind": {
+      "background": "introduction",
+      "methodology": "méthode",
+      "hypothesis": "hypothèse"
     }
   },
   "entity_smart_discover": {
@@ -828,5 +841,43 @@
     "done_failed": "{{count}} échec(s) : {{terms}}",
     "empty_list_warning": "La liste est vide. Ajoutez des termes pour continuer.",
     "back_button": "Retour"
+  },
+  "claim": {
+    "loading": "Chargement de l'affirmation...",
+    "in_condition": "dans : {{condition}}",
+    "versus": "vs {{comparators}}",
+    "evidence_counts": "{{findings}} résultat(s) issu(s) de {{sources}} source(s)",
+    "reading_supports": "Les résultats soutiennent cette affirmation.",
+    "reading_contradicts": "Les résultats contredisent cette affirmation.",
+    "reading_mixed": "Les résultats sont partagés, nuls ou trop équilibrés pour une lecture tranchée.",
+    "reading_none": "Aucun résultat : seules des phrases de contexte mentionnent cette affirmation.",
+    "findings_chip": "{{supporting}} pour · {{neutral}} sans effet · {{contradicting}} contre",
+    "sources_chip": "{{count}} source(s)",
+    "context_chip": "{{count}} phrase(s) de contexte, non comptée(s)",
+    "computed_reading_description": "Chaque affirmation additionne les résultats de toutes les sources qui la rapportent, pondérés par la fiabilité de la source. Les phrases d'introduction et de méthode sont affichées mais ne comptent pas. Il s'agit d'une lecture calculée des preuves, pas d'une conclusion incontestable.",
+    "legend_text": "Lisez ces indicateurs ensemble : le score (de -1 à +1) indique si les résultats soutiennent (+1), ne trouvent pas d'effet (0) ou contredisent (-1) l'affirmation ; la confiance augmente avec la quantité de preuves fiables ; le désaccord signale des résultats de sens opposés.",
+    "limitation": {
+      "context_statements": "{{count}} phrase(s) d'introduction ou de méthode sont listées mais non comptées dans le score."
+    },
+    "kind": {
+      "treats": "traite",
+      "causes": "cause",
+      "prevents": "prévient",
+      "increases_risk": "augmente le risque de",
+      "decreases_risk": "diminue le risque de",
+      "associated_with": "est associé à",
+      "prevalence_in": "prévalence dans",
+      "biomarker_for": "est un biomarqueur de",
+      "measures": "mesure",
+      "diagnoses": "diagnostique",
+      "predicts": "prédit",
+      "mechanism": "mécanisme",
+      "contraindicated": "est contre-indiqué dans",
+      "affects_population": "touche",
+      "other": "est lié à"
+    }
+  },
+  "evidence": {
+    "header_claim": "Preuves pour : {{claim}}"
   }
 }

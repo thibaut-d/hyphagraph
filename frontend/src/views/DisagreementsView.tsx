@@ -152,7 +152,7 @@ export function DisagreementsView() {
 
           <DisagreementsGroupsSection
             groups={disagreementGroups}
-            onViewExplanation={(roleType) => navigate(entitySubpath(entity, `properties/${roleType}`))}
+            onViewExplanation={() => navigate(entitySubpath(entity, "evidence"))}
           />
 
           <DisagreementsFooterSection

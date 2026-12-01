@@ -156,8 +156,8 @@ Accessible only from the main navigation:
 Accessible only through interactions within pages:
 
 - Entity detail → `/entities/:entityId`
-- Property detail → `/entities/:entityId/properties/:propertyId`
-- Evidence / hyperedges → `/properties/:propertyId/hyperedges`
+- Claim detail → `/entities/:entityId/claims/:claimId` (computed reading of one claim and its source chain)
+- Claim evidence → `/entities/:entityId/claims/:claimId/evidence`
 - Source detail → `/sources/:sourceId`
 
 ---

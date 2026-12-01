@@ -57,7 +57,7 @@ async def build_inference_detail_read(
     return InferenceDetailRead(
         entity_id=inference.entity_id,
         relations_by_kind=relations_by_kind,
-        role_inferences=inference.role_inferences,
+        claim_inferences=inference.claim_inferences,
         stats=_build_inference_stats(all_relations, relation_kind_summaries),
         relation_kind_summaries=relation_kind_summaries,
         evidence_items=evidence_items,

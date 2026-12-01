@@ -443,11 +443,15 @@ class TestScopeFiltering:
             scope_filter={"population": "adults"}
         )
 
-        # Assert - adults-only inference should have higher positive score
-        assert len(result_adults.role_inferences) > 0
-        drug_inference_adults = next(r for r in result_adults.role_inferences if r.role_type == "drug")
+        # Assert - one claim (gabapentin effect on fibromyalgia) in both cases
+        assert len(result_all.claim_inferences) == 1
+        assert len(result_adults.claim_inferences) == 1
+        claim_all = result_all.claim_inferences[0]
+        claim_adults = result_adults.claim_inferences[0]
 
-        # Score should be positive for adults scope
-        assert drug_inference_adults.score > 0
-        # Coverage should be lower (only 1 relation)
-        assert drug_inference_adults.coverage < result_all.role_inferences[0].coverage if result_all.role_inferences else True
+        # All populations: the two sources contradict each other
+        assert claim_all.score == pytest.approx(0.0)
+        assert claim_all.disagreement == pytest.approx(1.0)
+        # Adults only: clearly positive, with less evidence
+        assert claim_adults.score > 0
+        assert claim_adults.coverage < claim_all.coverage

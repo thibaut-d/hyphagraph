@@ -10,6 +10,7 @@ from typing import Optional, List
 from uuid import UUID
 
 from app.schemas.common_types import ScopeFilter
+from app.schemas.inference import ClaimInference
 
 
 class SourceContribution(BaseModel):
@@ -36,13 +37,17 @@ class SourceContribution(BaseModel):
     )
 
     # Contribution analysis
-    role_weight: Optional[float] = Field(
-        None,
-        description="Weight of this role within the relation (0-1)",
+    statement_kind: str = Field(
+        "finding",
+        description="finding | background | methodology | hypothesis (only findings count)",
+    )
+    evidence_weight: float = Field(
+        0.0,
+        description="Weight in the claim score: source trust × relation confidence (0 for context statements)",
     )
     contribution_percentage: float = Field(
         ...,
-        description="Percentage of total evidence this source contributes",
+        description="Percentage of the claim's total evidence weight this relation carries",
     )
 
     model_config = ConfigDict(from_attributes=True)
@@ -112,7 +117,7 @@ class SummaryData(BaseModel):
         ...,
         description="Contradiction tier key: 'significant' | 'some' | 'none'",
     )
-    role_type: str = Field(..., description="Role being explained")
+    claim_kind: str = Field(..., description="Relation kind of the explained claim")
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -122,7 +127,7 @@ class ExplanationRead(BaseModel):
 
     # Core inference data
     entity_id: UUID
-    role_type: str
+    claim: ClaimInference
     score: Optional[float] = Field(
         None,
         description="Normalized inference score in [-1, 1]",

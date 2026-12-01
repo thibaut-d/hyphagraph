@@ -220,7 +220,7 @@ export function SynthesisView() {
           <SynthesisRelationsSection
             summaries={relationKindSummaries}
             relationsByKind={relationsByKind}
-            onSelectKind={(kind) => navigate(entitySubpath(entity, `properties/${kind}`))}
+            onSelectKind={() => navigate(entitySubpath(entity, "evidence"))}
           />
 
           <SynthesisFooterSection

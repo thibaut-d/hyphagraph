@@ -202,6 +202,7 @@ async def _ensure_source(db: AsyncSession) -> None:
 
 async def _ensure_relation(db: AsyncSession) -> None:
     await _ensure_entity(db)
+    await _ensure_second_entity(db)
     await _ensure_source(db)
     if await db.get(Relation, KNOWN_RELATION_ID):
         return
@@ -218,11 +219,20 @@ async def _ensure_relation(db: AsyncSession) -> None:
     )
     db.add(rev)
     await db.flush()
+    # A real claim: treats(agent=KNOWN_ENTITY_ID, target=KNOWN_ENTITY_ID_2). Its claim id
+    # (64eaff519a6e15bb) is hard-coded in the consumer contract for /explain/claim.
     db.add(
         RelationRoleRevision(
             relation_revision_id=rev.id,
             entity_id=KNOWN_ENTITY_ID,
-            role_type="drug",
+            role_type="agent",
+        )
+    )
+    db.add(
+        RelationRoleRevision(
+            relation_revision_id=rev.id,
+            entity_id=KNOWN_ENTITY_ID_2,
+            role_type="target",
         )
     )
     await db.commit()
