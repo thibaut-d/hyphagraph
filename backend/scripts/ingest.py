@@ -3,6 +3,8 @@ Autonomous ingestion: PubMed search -> import -> extraction -> auto-commit -> na
 
     uv run python scripts/ingest.py                 # dry run: what would be imported
     uv run python scripts/ingest.py --apply         # one batch (default 8 new studies)
+    uv run python scripts/ingest.py --apply --batches 10 --budget 27 --per-topic 1 \
+        --concurrency 4 --max-cost 80               # waves until the spend cap or the guard
 
 Selection is rule-based, never a list to validate: one query per topic of
 ingestion/topics.json, restricted to systematic reviews and meta-analyses of the last
@@ -42,6 +44,37 @@ from app.utils.source_quality import infer_trust_level_from_pubmed_metadata  # n
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s", stream=sys.stderr)
 log = logging.getLogger("ingest")
+
+# Claude list prices per million tokens (input, cache read, output); Opus 5.5. Used for the
+# spend estimate only; light-model calls are counted at this rate too (conservative).
+PRICE_IN, PRICE_CACHED, PRICE_OUT = 4.0, 0.20, 20.0
+
+
+class SpendMeter(logging.Handler):
+    """Adds up the token counts the Anthropic provider logs for every call."""
+
+    def __init__(self):
+        super().__init__(level=logging.INFO)
+        self.calls = self.prompt = self.cached = self.output = 0
+
+    def emit(self, record):
+        if record.msg.startswith("Anthropic response") and len(record.args or ()) == 3:
+            prompt, cached, output = record.args
+            self.calls += 1
+            self.prompt += prompt
+            self.cached += cached
+            self.output += output
+
+    @property
+    def usd(self) -> float:
+        return ((self.prompt - self.cached) * PRICE_IN + self.cached * PRICE_CACHED + self.output * PRICE_OUT) / 1e6
+
+
+SPEND = SpendMeter()
+_provider_log = logging.getLogger("app.llm.anthropic_provider")
+_provider_log.setLevel(logging.INFO)
+_provider_log.addHandler(SPEND)
+_provider_log.propagate = False
 
 TOPICS_FILE = Path(__file__).resolve().parents[1] / "ingestion" / "topics.json"
 BREAKER_EXIT = 3
@@ -118,21 +151,30 @@ async def import_articles(db, fetcher: PubMedFetcher, chosen: list[tuple[dict, s
     return source_ids
 
 
-async def extract(source_ids: list[UUID]) -> dict:
+async def extract(source_ids: list[UUID], concurrency: int = 1) -> dict:
     results = {"extracted": 0, "failed": 0, "failures": []}
-    for source_id in source_ids:
-        try:
-            async with AsyncSessionLocal() as db:
-                text = (await db.execute(
-                    sql("SELECT document_text FROM source_revisions WHERE source_id = :id AND is_current"),
-                    {"id": source_id},
-                )).scalar()
-                await build_extraction_preview(db, source_id=source_id, text=text, commit=True)
-            results["extracted"] += 1
-        except Exception as exc:
-            results["failed"] += 1
-            results["failures"].append({"source_id": str(source_id), "error": f"{type(exc).__name__}: {exc}"[:200]})
+    semaphore = asyncio.Semaphore(concurrency)
+
+    async def one(source_id):
+        async with semaphore:
+            await _extract_one(source_id, results)
+
+    await asyncio.gather(*(one(source_id) for source_id in source_ids))
     return results
+
+
+async def _extract_one(source_id: UUID, results: dict) -> None:
+    try:
+        async with AsyncSessionLocal() as db:
+            text = (await db.execute(
+                sql("SELECT document_text FROM source_revisions WHERE source_id = :id AND is_current"),
+                {"id": source_id},
+            )).scalar()
+            await build_extraction_preview(db, source_id=source_id, text=text, commit=True)
+        results["extracted"] += 1
+    except Exception as exc:
+        results["failed"] += 1
+        results["failures"].append({"source_id": str(source_id), "error": f"{type(exc).__name__}: {exc}"[:200]})
 
 
 def breaker(report: dict) -> list[str]:
@@ -147,21 +189,40 @@ def breaker(report: dict) -> list[str]:
 
 
 async def main(args) -> int:
-    started = time.time()
-    fetcher = PubMedFetcher()
-    async with AsyncSessionLocal() as db:
-        chosen = await select_new_articles(db, fetcher, args.budget, args.per_topic)
-        backlog = [row[0] for row in (await db.execute(sql(BACKLOG))).all()][: args.budget]
     if not args.apply:
+        fetcher = PubMedFetcher()
+        async with AsyncSessionLocal() as db:
+            chosen = await select_new_articles(db, fetcher, args.budget, args.per_topic)
+            backlog = [row[0] for row in (await db.execute(sql(BACKLOG))).all()][: args.budget]
         for topic, pmid in chosen:
             print(f"  {topic['tag']:<11} PMID {pmid}")
         print(f"{len(chosen)} new studies would be imported; {len(backlog)} already imported studies await extraction.")
         return 0
 
+    for batch in range(1, args.batches + 1):
+        report = await run_batch(args)
+        report["batch"] = batch
+        report["spend_usd"] = round(SPEND.usd, 2)
+        print(json.dumps(report), flush=True)
+        if report["breaker"]:
+            return BREAKER_EXIT
+        if report["imported"] == 0:
+            break
+        if args.max_cost and SPEND.usd >= args.max_cost:
+            break
+    return 0
+
+
+async def run_batch(args) -> dict:
+    started = time.time()
+    fetcher = PubMedFetcher()
+    async with AsyncSessionLocal() as db:
+        chosen = await select_new_articles(db, fetcher, args.budget, args.per_topic)
+        backlog = [row[0] for row in (await db.execute(sql(BACKLOG))).all()][: args.budget]
     async with AsyncSessionLocal() as db:
         imported = await import_articles(db, fetcher, chosen)
     to_extract = list(dict.fromkeys(backlog + imported))
-    extraction = await extract(to_extract)
+    extraction = await extract(to_extract, args.concurrency)
     async with AsyncSessionLocal() as db:
         committed = await run_auto_commit(db, auto_commit_threshold=0.9)
     async with AsyncSessionLocal() as db:
@@ -185,10 +246,8 @@ async def main(args) -> int:
         "coverage": coverage,
         "seconds": round(time.time() - started),
     }
-    reasons = breaker(report)
-    report["breaker"] = reasons
-    print(json.dumps(report))
-    return BREAKER_EXIT if reasons else 0
+    report["breaker"] = breaker(report)
+    return report
 
 
 if __name__ == "__main__":
@@ -196,4 +255,7 @@ if __name__ == "__main__":
     parser.add_argument("--apply", action="store_true", help="really ingest (default: dry run)")
     parser.add_argument("--budget", type=int, default=8, help="new studies per batch (also caps the backlog)")
     parser.add_argument("--per-topic", type=int, default=2)
+    parser.add_argument("--concurrency", type=int, default=1, help="parallel extractions")
+    parser.add_argument("--batches", type=int, default=1, help="successive batches (waves)")
+    parser.add_argument("--max-cost", type=float, help="stop after the batch that crosses this spend (USD)")
     sys.exit(asyncio.run(main(parser.parse_args())))
