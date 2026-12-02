@@ -16,6 +16,7 @@ from app.models.relation_role_revision import RelationRoleRevision
 from app.models.staged_extraction import StagedExtraction
 from app.models.ui_category import UiCategory
 from app.utils.confidence import CONFIDENCE_FLOAT
+from app.utils.outcome_concepts import outcome_base_candidates
 from app.utils.relation_context import build_relation_context_payload
 from app.utils.relation_direction import canonicalize_finding_polarity
 from app.utils.revision_helpers import create_new_revision
@@ -104,6 +105,12 @@ async def resolve_entity_id(db: AsyncSession, slug: str) -> UUID | None:
     for suffix in _GENERIC_DISEASE_SUFFIXES:
         if slug.endswith(suffix) and len(slug) > len(suffix):
             return await resolve_entity_id(db, slug[: -len(suffix)])
+
+    # "pain-intensity" measures "pain" when that concept already exists.
+    for candidate in reversed(outcome_base_candidates(slug)):  # most general existing concept
+        entity_id = await resolve_entity_id(db, candidate)
+        if entity_id:
+            return entity_id
     return None
 
 

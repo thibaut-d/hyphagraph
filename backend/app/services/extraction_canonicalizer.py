@@ -18,7 +18,10 @@ Rules (each one fixes a failure mode measured on real extractions):
    relation per member.
 5. Symptom reduction: a decreases_risk claim by an intervention whose wording is not
    about probability (risk, odds, incidence…) is a treats claim.
-6. De-duplication: relations with the same claim key (type, roles, statement kind,
+6. Outcome concepts: an outcome measuring an extracted concept ("pain-intensity" when
+   "pain" is extracted) becomes that concept; the measured aspect is kept in
+   scope.outcome_measure.
+7. De-duplication: relations with the same claim key (type, roles, statement kind,
    polarity) are merged; the first occurrence is kept.
 """
 from __future__ import annotations
@@ -26,6 +29,7 @@ from __future__ import annotations
 import re
 from collections import OrderedDict
 
+from app.utils.outcome_concepts import outcome_base_candidates
 from app.llm.schemas import (
     BatchExtractionResponse,
     ExtractedEntity,
@@ -59,6 +63,8 @@ _QUALIFIER_TOKENS = {
     "overweight", "hospitalized", "outpatients", "inpatients", "comorbid", "refractory",
     "japanese", "chinese", "korean", "european", "american",
 }
+
+OUTCOME_ROLES = {"target", "outcome"}
 
 # Effect-like relation types whose core claim is (agent/condition → target).
 _DISEASE_CONTEXT_TYPES = {
@@ -212,6 +218,15 @@ class ExtractionCanonicalizer:
                     scope.setdefault("population", qualifiers[slug])
                 slug = aliases[slug]
             role_type = role.role_type
+            if role_type in OUTCOME_ROLES and slug not in aliases:
+                base = next((c for c in reversed(outcome_base_candidates(slug)) if c in known), None)
+                if base:
+                    measured = known.get(slug)
+                    scope.setdefault(
+                        "outcome_measure",
+                        (role.source_mention or (measured.text_span if measured else slug.replace("-", " "))).strip(),
+                    )
+                    slug = base
             entity = known.get(slug)
             if (
                 relation.relation_type in _DISEASE_CONTEXT_TYPES

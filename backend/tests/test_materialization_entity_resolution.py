@@ -160,3 +160,11 @@ async def test_relation_waits_when_a_participant_is_not_eligible(db_session):
 
     assert result.auto_committed == 0
     assert await db_session.scalar(select(func.count()).select_from(Entity)) == 0
+
+
+@pytest.mark.asyncio
+async def test_measured_outcome_resolves_to_existing_concept(db_session):
+    pain = await _entity(db_session, "pain")
+
+    assert await resolve_entity_id(db_session, "moderate-pain-relief") == pain
+    assert await resolve_entity_id(db_session, "pain-interference") is None

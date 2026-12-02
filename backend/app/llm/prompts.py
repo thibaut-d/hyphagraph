@@ -639,7 +639,7 @@ Extract:
    - source_mention must stay source-faithful; do not paraphrase or normalize it
    - include evidence_context for every relation
    - use scope for applicability qualifiers that are stated but do not deserve their own entity page;
-     valid scope keys: dosage, duration, route, frequency, comparator, condition, timeframe;
+     valid scope keys: dosage, duration, route, frequency, comparator, condition, timeframe, outcome_measure;
      only include a scope key when the source span states its value explicitly;
      do not use vague labels like "short-term", "long-term", "high dose", or "standard dose" as scope values
    - statement_kind should usually be "finding" for explicit study results and should only be "background", "hypothesis", or "methodology" when the text clearly frames it that way
@@ -682,6 +682,10 @@ Extract:
      omit the relation or keep the limitation in notes attached to a more specific extracted
      relation.
    - in therapeutic findings, a measured clinical outcome like overall survival, blood pressure, or quality of life should usually be the relation target even if the sentence also frames it as an endpoint or outcome
+   - the target is the outcome concept, not its measurement: "pain intensity", "pain scores",
+     "moderate pain relief" or "≥50% pain reduction" → target pain, with the measured aspect in
+     scope.outcome_measure (e.g. "moderate pain relief"); keep instrument names (FIQ, BPI) as
+     measured_by participants
    - evidence_strength assignment — use the strongest level warranted by the source, never inflate it:
      strong   → meta-analysis or systematic review with clear outcomes, or RCT with significant result
      moderate → non-randomized trial, cohort study, case-control study, or cross-sectional study
