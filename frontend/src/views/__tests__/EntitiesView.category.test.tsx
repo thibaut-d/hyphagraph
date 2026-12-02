@@ -4,7 +4,7 @@
  * persisted-filters hook; only the API and heavy children are mocked.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 
 import { EntitiesView } from "../EntitiesView";
@@ -48,7 +48,7 @@ function renderAt(path: string) {
 /** Categories passed to the most recent listEntities call. */
 function lastRequestedCategories() {
   const calls = vi.mocked(entityApi.listEntities).mock.calls;
-  return calls.at(-1)?.[0]?.ui_category_id;
+  return calls[calls.length - 1]?.[0]?.ui_category_id;
 }
 
 describe("EntitiesView category from the URL", () => {
@@ -100,5 +100,39 @@ describe("EntitiesView category from the URL", () => {
     const router = renderAt("/entities");
     await waitFor(() => expect(router.state.location.search).toBe("?ui_category_id=outcomes"));
     expect(lastRequestedCategories()).toEqual(["outcomes"]);
+  });
+});
+
+describe("EntitiesView sorting", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.clear();
+    vi.mocked(entityApi.listEntities).mockResolvedValue({ items: [], total: 0, limit: 50, offset: 0 });
+    vi.mocked(entityApi.getEntityFilterOptions).mockResolvedValue(filterOptions as never);
+  });
+
+  const lastSort = () => {
+    const calls = vi.mocked(entityApi.listEntities).mock.calls;
+    return calls[calls.length - 1]?.[0]?.sort;
+  };
+
+  it("lists the entities with the most relations first by default", async () => {
+    renderAt("/entities");
+    await waitFor(() => expect(lastSort()).toBe("relations"));
+  });
+
+  it("reloads with the chosen order and remembers it", async () => {
+    renderAt("/entities");
+    await waitFor(() => expect(lastSort()).toBe("relations"));
+    fireEvent.mouseDown(screen.getByRole("combobox", { name: "Sort by" }));
+    fireEvent.click(within(await screen.findByRole("listbox")).getByRole("option", { name: "Most recent" }));
+    await waitFor(() => expect(lastSort()).toBe("recent"));
+    expect(window.localStorage.getItem("entities-sort")).toBe("recent");
+  });
+
+  it("ignores an unknown stored order", async () => {
+    window.localStorage.setItem("entities-sort", "popularity");
+    renderAt("/entities");
+    await waitFor(() => expect(lastSort()).toBe("relations"));
   });
 });

@@ -154,6 +154,7 @@ export function createAppTheme(mode: PaletteMode): Theme {
           root: {
             borderRadius: radii.control,
             "& .MuiOutlinedInput-notchedOutline": { borderColor: t.inputBorder },
+            [COARSE_POINTER]: { minHeight: 44 },
           },
         },
       },

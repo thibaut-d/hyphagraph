@@ -14,7 +14,7 @@ from app.schemas.entity import (
     EntityRead,
 )
 from app.schemas.entity_merge import EntityMergeCandidate, EntityMergeResult
-from app.schemas.filters import EntityFilters, EntityFilterOptions
+from app.schemas.filters import EntityFilters, EntityFilterOptions, EntitySort
 from app.schemas.pagination import PaginatedResponse
 from app.services.entity_service import EntityService
 from app.services.entity_merge_service import EntityMergeService
@@ -115,6 +115,7 @@ async def list_entities(
     evidence_quality_min: Optional[float] = Query(None, description="Minimum evidence quality", ge=0.0, le=1.0),
     evidence_quality_max: Optional[float] = Query(None, description="Maximum evidence quality", ge=0.0, le=1.0),
     recency: Optional[List[str]] = Query(None, description="Filter by recency (recent/older/historical)"),
+    sort: EntitySort = Query("relations", description="Order: relations (most first, default), recent, name"),
     limit: int = Query(50, description="Maximum number of results", ge=1, le=100),
     offset: int = Query(0, description="Number of results to skip", ge=0),
     service: EntityService = Depends(get_entity_service),
@@ -146,6 +147,7 @@ async def list_entities(
         evidence_quality_min=evidence_quality_min,
         evidence_quality_max=evidence_quality_max,
         recency=recency,
+        sort=sort,
         limit=limit,
         offset=offset
     )

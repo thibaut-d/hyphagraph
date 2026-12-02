@@ -20,9 +20,13 @@ export interface SourceFilters {
   search?: string;
   domain?: string[];
   role?: string[];
+  /** Server-side order; default "usage" (most relations first). */
+  sort?: SourceSort;
   limit?: number;
   offset?: number;
 }
+
+export type SourceSort = "usage" | "recent" | "year" | "authority" | "title";
 
 export interface PaginatedResponse<T> {
   items: T[];
@@ -67,6 +71,7 @@ export function listSources(filters?: SourceFilters): Promise<PaginatedResponse<
     appendOptionalParam(query, "search", filters?.search);
     appendArrayParam(query, "domain", filters?.domain);
     appendArrayParam(query, "role", filters?.role);
+    appendOptionalParam(query, "sort", filters?.sort);
     appendOptionalNumber(query, "limit", filters?.limit);
     appendOptionalNumber(query, "offset", filters?.offset);
   });

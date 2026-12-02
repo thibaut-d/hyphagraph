@@ -54,7 +54,8 @@
     "no_data": "No data",
     "not_available": "N/A",
     "remove": "Remove",
-    "retry": "Try again"
+    "retry": "Try again",
+    "sort_by": "Sort by"
   },
   "scope_filter": {
     "title": "Scope Filter",
@@ -117,7 +118,12 @@
     "import": "Import",
     "export": "Export",
     "count_subtitle": "{{total}} entities in the graph",
-    "column_entity": "Entity"
+    "column_entity": "Entity",
+    "sort_relations": "Most relations",
+    "sort_recent": "Most recent",
+    "sort_name": "Name (A–Z)",
+    "column_relations": "Relations",
+    "relation_count": "{{count}} relations"
   },
   "import": {
     "page_title": "Import Entities",
@@ -263,7 +269,12 @@
     "column_source": "Source",
     "column_authority": "Authority",
     "column_usage": "Graph usage",
-    "authority_value": "{{value}}%"
+    "authority_value": "{{value}}%",
+    "sort_usage": "Most used in the graph",
+    "sort_recent": "Recently added",
+    "sort_year": "Publication year (newest)",
+    "sort_authority": "Authority (highest)",
+    "sort_title": "Title (A–Z)"
   },
   "source_metadata": {
     "section_bibliographic": "Bibliographic",

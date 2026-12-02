@@ -10,4 +10,6 @@ export interface EntityRead {
   status: "draft" | "confirmed";
   llm_review_status?: string | null;
   consensus_level?: string | null;
+  /** Current relations involving the entity (list endpoint only). */
+  relation_count?: number | null;
 }

@@ -55,6 +55,8 @@ class EntityRead(Schema):
 
     # Computed fields (populated by service on detail views; None in list views)
     consensus_level: Optional[str] = None
+    # Number of current confirmed relations involving the entity (list endpoint only)
+    relation_count: Optional[int] = None
 
 
 class EntityWithHistory(EntityRead):

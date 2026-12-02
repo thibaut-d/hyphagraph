@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { listEntities, EntityFilters, getEntityFilterOptions, EntityFilterOptions } from "../api/entities";
+import type { EntitySort } from "../api/entities";
 import { EntityRead } from "../types/entity";
 import { Link as RouterLink, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -39,8 +40,12 @@ import {
   LoadingState,
   PageHeader,
   SectionCard,
+  SortSelect,
   StatusBadge,
+  useStoredSort,
 } from "../components/ui";
+
+const ENTITY_SORTS: readonly EntitySort[] = ["relations", "recent", "name"];
 
 const PAGE_SIZE = 50;
 
@@ -65,6 +70,9 @@ export function EntitiesView() {
     clearAllFilters,
     activeFilterCount,
   } = usePersistedFilters('entities-filters');
+
+  // Default: the entities with the most relations, i.e. the best documented.
+  const [sort, setSort] = useStoredSort<EntitySort>('entities-sort', ENTITY_SORTS, 'relations');
 
   // The category in the URL (sidebar links, shared links) and the category
   // filter stay in step:
@@ -184,6 +192,7 @@ export function EntitiesView() {
     filters.evidence_quality_max,
     filters.recency,
     filters.status,
+    sort,
   ]);
 
   // Fetch entities with server-side filtering and pagination
@@ -197,6 +206,7 @@ export function EntitiesView() {
     const apiFilters: EntityFilters = {
       limit: PAGE_SIZE,
       offset: currentOffset,
+      sort,
     };
 
     if (debouncedSearch && typeof debouncedSearch === 'string') {
@@ -258,6 +268,7 @@ export function EntitiesView() {
     filters.evidence_quality_max,
     filters.recency,
     filters.status,
+    sort,
   ]);
 
   useEffect(() => {
@@ -333,6 +344,16 @@ export function EntitiesView() {
         }
         actions={
           <>
+            <SortSelect
+              id="entities-sort"
+              value={sort}
+              onChange={setSort}
+              options={[
+                { value: 'relations', label: t('entities.sort_relations', 'Most relations') },
+                { value: 'recent', label: t('entities.sort_recent', 'Most recent') },
+                { value: 'name', label: t('entities.sort_name', 'Name (A–Z)') },
+              ]}
+            />
             <Badge badgeContent={activeFilterCount} color="primary">
               <Button
                 variant="outlined"
@@ -343,24 +364,27 @@ export function EntitiesView() {
                 {t("filters.title", "Filters")}
               </Button>
             </Badge>
-            <ExportMenu exportType="entities" buttonText={t("entities.export", "Export")} size="small" />
-            <Button
-              component={RouterLink}
-              to="/entities/import"
-              variant="outlined"
-              startIcon={<UploadIcon />}
-              size="small"
-            >
-              {t("entities.import", "Import")}
-            </Button>
-            <Button
-              variant="outlined"
-              startIcon={<AutoAwesomeIcon />}
-              onClick={() => setSmartDiscoveryOpen(true)}
-              size="small"
-            >
-              {t("entity_smart_discover.button", "Smart Discover")}
-            </Button>
+            {/* Secondary tools: hidden on phones (reachable from the sidebar). */}
+            <Box sx={{ display: { xs: "none", sm: "contents" } }}>
+              <ExportMenu exportType="entities" buttonText={t("entities.export", "Export")} size="small" />
+              <Button
+                component={RouterLink}
+                to="/entities/import"
+                variant="outlined"
+                startIcon={<UploadIcon />}
+                size="small"
+              >
+                {t("entities.import", "Import")}
+              </Button>
+              <Button
+                variant="outlined"
+                startIcon={<AutoAwesomeIcon />}
+                onClick={() => setSmartDiscoveryOpen(true)}
+                size="small"
+              >
+                {t("entity_smart_discover.button", "Smart Discover")}
+              </Button>
+            </Box>
             <Button
               component={RouterLink}
               to="/entities/new"
@@ -452,8 +476,9 @@ export function EntitiesView() {
           <TableHead>
             <TableRow>
               <TableCell>{t("entities.column_entity", "Entity")}</TableCell>
-              <TableCell>{t("filters.entity_category", "Category")}</TableCell>
-              <TableCell>{t("filters.consensus_level", "Consensus Level")}</TableCell>
+              <TableCell sx={{ display: { xs: "none", sm: "table-cell" } }}>{t("filters.entity_category", "Category")}</TableCell>
+              <TableCell sx={{ display: { xs: "none", sm: "table-cell" } }}>{t("filters.consensus_level", "Consensus Level")}</TableCell>
+              <TableCell align="right" sx={{ display: { xs: "none", sm: "table-cell" } }}>{t("entities.column_relations", "Relations")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -462,7 +487,7 @@ export function EntitiesView() {
               const summary = e.summary?.[i18n.language.split("-")[0]] ?? e.summary?.en;
               return (
                 <TableRow key={e.id} hover>
-                  <TableCell sx={{ minWidth: 260 }}>
+                  <TableCell sx={{ minWidth: { xs: 0, sm: 260 } }}>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
                       <Link component={RouterLink} to={entityPath(e)} fontWeight={700}>
                         {e.slug}
@@ -481,19 +506,36 @@ export function EntitiesView() {
                         {summary}
                       </Typography>
                     )}
+                    {/* Phones: the other columns are hidden, their key facts shown here. */}
+                    <Box sx={{ display: { xs: "flex", sm: "none" }, gap: 1, alignItems: "center", flexWrap: "wrap", mt: 1 }}>
+                      {categoryLabel && (
+                        <Chip label={categoryLabel} size="small" color="primary" variant="outlined" />
+                      )}
+                      {e.relation_count != null && (
+                        <Typography variant="caption" color="text.secondary" fontWeight={500}>
+                          {t("entities.relation_count", "{{count}} relations", { count: e.relation_count })}
+                        </Typography>
+                      )}
+                    </Box>
                   </TableCell>
-                  <TableCell>
+                  <TableCell sx={{ display: { xs: "none", sm: "table-cell" } }}>
                     {categoryLabel && (
                       <Chip label={categoryLabel} size="small" color="primary" variant="outlined" />
                     )}
                   </TableCell>
-                  <TableCell>
+                  <TableCell sx={{ display: { xs: "none", sm: "table-cell" } }}>
                     {e.consensus_level && (
                       <StatusBadge
                         tone={consensusTone[e.consensus_level] ?? "pending"}
                         label={t(`filters.consensus_${e.consensus_level}`, e.consensus_level)}
                       />
                     )}
+                  </TableCell>
+                  <TableCell
+                    align="right"
+                    sx={{ display: { xs: "none", sm: "table-cell" }, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}
+                  >
+                    {e.relation_count ?? "—"}
                   </TableCell>
                 </TableRow>
               );

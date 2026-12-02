@@ -54,7 +54,8 @@
     "no_data": "Aucune donnée",
     "not_available": "N/D",
     "remove": "Retirer",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "sort_by": "Trier par"
   },
   "scope_filter": {
     "title": "Filtre de portée",
@@ -117,7 +118,12 @@
     "import": "Importer",
     "export": "Exporter",
     "count_subtitle": "{{total}} entités dans le graphe",
-    "column_entity": "Entité"
+    "column_entity": "Entité",
+    "sort_relations": "Les plus documentées",
+    "sort_recent": "Les plus récentes",
+    "sort_name": "Nom (A–Z)",
+    "column_relations": "Relations",
+    "relation_count": "{{count}} relations"
   },
   "import": {
     "page_title": "Importer des entités",
@@ -263,7 +269,12 @@
     "column_source": "Source",
     "column_authority": "Autorité",
     "column_usage": "Usage dans le graphe",
-    "authority_value": "{{value}} %"
+    "authority_value": "{{value}} %",
+    "sort_usage": "Les plus utilisées",
+    "sort_recent": "Ajoutées récemment",
+    "sort_year": "Année de publication (récentes)",
+    "sort_authority": "Autorité (la plus forte)",
+    "sort_title": "Titre (A–Z)"
   },
   "source_metadata": {
     "section_bibliographic": "Bibliographie",

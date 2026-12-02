@@ -25,9 +25,13 @@ export interface EntityFilters {
   evidence_quality_max?: number;
   recency?: string[];
   status?: string[];
+  /** Server-side order; default "relations" (most relations first). */
+  sort?: EntitySort;
   limit?: number;
   offset?: number;
 }
+
+export type EntitySort = "relations" | "recent" | "name";
 
 export interface UICategoryOption {
   id: string;
@@ -87,6 +91,7 @@ export function listEntities(filters?: EntityFilters): Promise<PaginatedResponse
     appendOptionalNumber(query, "evidence_quality_max", filters?.evidence_quality_max);
     appendArrayParam(query, "recency", filters?.recency);
     appendArrayParam(query, "status", filters?.status);
+    appendOptionalParam(query, "sort", filters?.sort);
     appendOptionalNumber(query, "limit", filters?.limit);
     appendOptionalNumber(query, "offset", filters?.offset);
   });

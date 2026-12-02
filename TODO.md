@@ -20,6 +20,18 @@ contain the attacker key (`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP5tzeQzmweqOAYb4
   change). Until then, never expose a Vite dev server without the edge Caddy and
   basic auth in front (dev.algiagraph.com already has both).
 
+## List sorting (2026-12-02)
+
+- [x] LST-1 `backend/app/services/entity_query_builder.py`, `source_service.py`:
+  entity and source lists were paginated without `ORDER BY`, so pages could
+  repeat or skip rows. Both now take a validated `sort` (entities: `relations`
+  default / `recent` / `name`; sources: `usage` default / `recent` / `year` /
+  `authority` / `title`) and always end the order with the id. Entities return
+  `relation_count`. Tests: `backend/tests/test_list_sorting.py`.
+- [x] LST-2 `frontend/src/views/EntitiesView.tsx`, `SourcesView.tsx`: "Sort by"
+  select (remembered per browser), Relations column; on phones one readable
+  column with the key figures under the name, secondary tools hidden.
+
 ## Chantiers dédiés
 
 - [ ] Refonte design sur le template Horizon UI — plan et suivi dans

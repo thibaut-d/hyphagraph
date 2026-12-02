@@ -4,7 +4,7 @@ Filter schemas for query parameters.
 These schemas define the structure of filter parameters for list endpoints.
 """
 
-from typing import Optional, List, Tuple
+from typing import Literal, Optional, List, Tuple
 from pydantic import BaseModel, Field
 
 
@@ -28,6 +28,10 @@ class PaginationParams(BaseModel):
     )
 
 
+EntitySort = Literal["relations", "recent", "name"]
+SourceSort = Literal["usage", "recent", "year", "authority", "title"]
+
+
 class EntityFilters(BaseModel):
     """
     Query parameters for filtering entities.
@@ -35,6 +39,13 @@ class EntityFilters(BaseModel):
     All parameters are optional. When provided, they filter the results.
     Multiple values in lists are combined with OR logic.
     """
+    sort: EntitySort = Field(
+        "relations",
+        description=(
+            "Order: 'relations' (most current relations first, the default), "
+            "'recent' (newest entities first) or 'name' (slug A-Z)."
+        ),
+    )
     ui_category_id: Optional[List[str]] = Field(
         None,
         description="Filter by UI category ID. Multiple values allowed (OR logic).",
@@ -110,6 +121,14 @@ class SourceFilters(BaseModel):
     All parameters are optional. When provided, they filter the results.
     Multiple values in lists are combined with OR logic.
     """
+    sort: SourceSort = Field(
+        "usage",
+        description=(
+            "Order: 'usage' (most relations in the graph first, the default), "
+            "'recent' (newest added first), 'year' (latest publication first), "
+            "'authority' (highest trust level first) or 'title' (A-Z)."
+        ),
+    )
     kind: Optional[List[str]] = Field(
         None,
         description="Filter by source kind (e.g., 'article', 'book'). Multiple values allowed (OR logic).",

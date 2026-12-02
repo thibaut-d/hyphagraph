@@ -320,4 +320,44 @@ class EntityQueryBuilder:
             query = self.add_recency_filter(query, filters)
             query = self.add_consensus_filter(query, filters)
 
-        return query
+        return self.add_relation_count_and_sort(query, filters.sort if filters else "relations")
+
+    def add_relation_count_and_sort(self, query: Select, sort: str) -> Select:
+        """
+        Add each entity's number of current relations as a third column and
+        order the results.
+
+        Every order ends with Entity.id so that pagination is deterministic
+        (without it PostgreSQL may return rows in any order between pages).
+
+        Args:
+            query: Query selecting (Entity, EntityRevision)
+            sort: 'relations' (most relations first), 'recent' or 'name'
+
+        Returns:
+            Query selecting (Entity, EntityRevision, relation_count), ordered
+        """
+        relation_counts = (
+            select(
+                RelationRoleRevision.entity_id.label("entity_id"),
+                func.count(distinct(Relation.id)).label("relation_count"),
+            )
+            .select_from(RelationRoleRevision)
+            .join(RelationRevision, RelationRoleRevision.relation_revision_id == RelationRevision.id)
+            .join(Relation, RelationRevision.relation_id == Relation.id)
+            .where(canonical_relation_predicate())
+            .group_by(RelationRoleRevision.entity_id)
+            .subquery()
+        )
+        relation_count = func.coalesce(relation_counts.c.relation_count, 0).label("relation_count")
+        query = query.add_columns(relation_count).join(
+            relation_counts, Entity.id == relation_counts.c.entity_id, isouter=True
+        )
+
+        if sort == "recent":
+            return query.order_by(Entity.created_at.desc(), Entity.id)
+        if sort == "name":
+            return query.order_by(EntityRevision.slug.asc(), Entity.id)
+        if sort == "relations":
+            return query.order_by(relation_count.desc(), EntityRevision.slug.asc(), Entity.id)
+        raise ValueError(f"Unknown entity sort: {sort}")

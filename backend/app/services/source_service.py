@@ -153,13 +153,27 @@ class SourceService:
             .where(SourceRevision.status == "confirmed")
         )
 
-        if not filters:
-            return query
+        if filters:
+            query = self._apply_basic_filters(query, filters)
+            query = self._apply_domain_filters(query, filters.domain)
+            query = self._apply_role_filters(query, filters.role, relation_stats)
+        return self._apply_sort(query, filters.sort if filters else "usage", relation_stats)
 
-        query = self._apply_basic_filters(query, filters)
-        query = self._apply_domain_filters(query, filters.domain)
-        query = self._apply_role_filters(query, filters.role, relation_stats)
-        return query
+    @staticmethod
+    def _apply_sort(query: Select, sort: str, relation_stats) -> Select:
+        """Order sources; every order ends with Source.id so pagination is deterministic."""
+        usage = func.coalesce(relation_stats.c.relation_count, 0)
+        if sort == "usage":
+            return query.order_by(usage.desc(), Source.created_at.desc(), Source.id)
+        if sort == "recent":
+            return query.order_by(Source.created_at.desc(), Source.id)
+        if sort == "year":
+            return query.order_by(SourceRevision.year.desc().nulls_last(), Source.id)
+        if sort == "authority":
+            return query.order_by(SourceRevision.trust_level.desc().nulls_last(), usage.desc(), Source.id)
+        if sort == "title":
+            return query.order_by(SourceRevision.title.asc(), Source.id)
+        raise ValueError(f"Unknown source sort: {sort}")
 
     def _apply_basic_filters(self, query: Select, filters: SourceFilters) -> Select:
         if filters.kind:

@@ -9,7 +9,7 @@ from app.api.service_dependencies import (
     get_source_service,
 )
 from app.schemas.source import SourceWrite, SourceRead, DocumentUploadResponse, SourceMetadataSuggestion
-from app.schemas.filters import SourceFilters, SourceFilterOptions
+from app.schemas.filters import SourceFilters, SourceFilterOptions, SourceSort
 from app.schemas.pagination import PaginatedResponse
 from app.services.metadata_extractors import MetadataExtractorFactory
 from app.services.source_service import SourceService
@@ -118,6 +118,7 @@ async def list_sources(
     search: Optional[str] = Query(None, description="Search in title, authors, or origin", max_length=100),
     domain: Optional[List[str]] = Query(None, description="Filter by medical domain/topic"),
     role: Optional[List[str]] = Query(None, description="Filter by role in graph (pillar/supporting/contradictory/single)"),
+    sort: SourceSort = Query("usage", description="Order: usage (most relations first, default), recent, year, authority, title"),
     limit: int = Query(50, description="Maximum number of results", ge=1, le=100),
     offset: int = Query(0, description="Number of results to skip", ge=0),
     service: SourceService = Depends(get_source_service),
@@ -150,6 +151,7 @@ async def list_sources(
         search=search,
         domain=domain,
         role=role,
+        sort=sort,
         limit=limit,
         offset=offset,
     )

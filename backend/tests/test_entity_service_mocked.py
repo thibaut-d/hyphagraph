@@ -142,7 +142,7 @@ class TestEntityServiceMocked:
 
         # Mock database execute for items query
         items_result = MagicMock()
-        items_result.all = MagicMock(return_value=[(sample_entity, sample_revision)])
+        items_result.all = MagicMock(return_value=[(sample_entity, sample_revision, 3)])
 
         # Mock db.execute to return different results for count and items queries
         mock_db.execute = AsyncMock(side_effect=[count_result, items_result])
@@ -164,6 +164,7 @@ class TestEntityServiceMocked:
         assert len(items) == 1
         assert total == 1
         assert items[0].slug == "aspirin"
+        assert items[0].relation_count == 3
 
     async def test_create_entity_rollback_on_error(self, mock_db, monkeypatch):
         """Test that create rolls back on error."""

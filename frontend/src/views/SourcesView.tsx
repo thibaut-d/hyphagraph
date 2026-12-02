@@ -23,6 +23,7 @@ import ClearAllIcon from "@mui/icons-material/ClearAll";
 import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
 
 import { listSources, SourceFilters, getSourceFilterOptions, SourceFilterOptions } from "../api/sources";
+import type { SourceSort } from "../api/sources";
 import { SourceRead } from "../types/source";
 import { FilterDrawer, FilterSection, CheckboxFilter, RangeFilter, SearchFilter } from "../components/filters";
 import { ScrollToTop } from "../components/ScrollToTop";
@@ -32,6 +33,8 @@ import {
   LoadingState,
   PageHeader,
   SectionCard,
+  SortSelect,
+  useStoredSort,
 } from "../components/ui";
 import { ExportMenu } from "../components/ExportMenu";
 import { useFilterDrawer } from "../hooks/useFilterDrawer";
@@ -39,6 +42,8 @@ import { useFilterOptionsCache } from "../hooks/useFilterOptionsCache";
 import { usePersistedFilters } from "../hooks/usePersistedFilters";
 import { useDebounce } from "../hooks/useDebounce";
 import { useInfiniteScroll } from "../hooks/useInfiniteScroll";
+
+const SOURCE_SORTS: readonly SourceSort[] = ["usage", "recent", "year", "authority", "title"];
 
 const PAGE_SIZE = 50;
 
@@ -61,6 +66,9 @@ export function SourcesView() {
     clearAllFilters,
     activeFilterCount,
   } = usePersistedFilters('sources-filters');
+
+  // Default: the sources used by the most relations in the graph.
+  const [sort, setSort] = useStoredSort<SourceSort>('sources-sort', SOURCE_SORTS, 'usage');
 
   // Filter drawer UI state
   const {
@@ -129,7 +137,7 @@ export function SourcesView() {
     setSources([]);
     setOffset(0);
     setHasMore(true);
-  }, [filters.kind, filters.year, filters.trust_level, filters.domain, filters.role, debouncedSearch]);
+  }, [filters.kind, filters.year, filters.trust_level, filters.domain, filters.role, debouncedSearch, sort]);
 
   // Fetch sources with server-side filtering and pagination
   const loadSources = useCallback(async (currentOffset: number) => {
@@ -138,6 +146,7 @@ export function SourcesView() {
     const apiFilters: SourceFilters = {
       limit: PAGE_SIZE,
       offset: currentOffset,
+      sort,
     };
 
     if (filters.kind && Array.isArray(filters.kind)) {
@@ -196,6 +205,7 @@ export function SourcesView() {
     filters.role,
     debouncedSearch,
     yearRange,
+    sort,
   ]);
 
   useEffect(() => {
@@ -311,6 +321,18 @@ export function SourcesView() {
         }
         actions={
           <>
+            <SortSelect
+              id="sources-sort"
+              value={sort}
+              onChange={setSort}
+              options={[
+                { value: "usage", label: t("sources.sort_usage", "Most used in the graph") },
+                { value: "recent", label: t("sources.sort_recent", "Recently added") },
+                { value: "year", label: t("sources.sort_year", "Publication year (newest)") },
+                { value: "authority", label: t("sources.sort_authority", "Authority (highest)") },
+                { value: "title", label: t("sources.sort_title", "Title (A–Z)") },
+              ]}
+            />
             <Badge badgeContent={activeFilterCount} color="primary">
               <Button
                 variant="outlined"
@@ -321,45 +343,48 @@ export function SourcesView() {
                 {t("filters.title", "Filters")}
               </Button>
             </Badge>
-            <ExportMenu exportType="sources" buttonText={t("export.sources", "Export Sources")} size="small" filterParams={sourceFilterParams} />
-            <ExportMenu exportType="relations" buttonText={t("export.relations", "Export Relations")} size="small" filterParams={sourceFilterParams} />
-            <Button
-              component={RouterLink}
-              to="/sources/smart-discovery"
-              variant="contained"
-              color="secondary"
-              startIcon={<SearchIcon />}
-              size="small"
-            >
-              {t("sources.smart_discovery", "Smart Discovery")}
-            </Button>
-            <Button
-              component={RouterLink}
-              to="/sources/import"
-              variant="outlined"
-              startIcon={<UploadFileIcon />}
-              size="small"
-            >
-              {t("source_import.toolbar_button", "Import")}
-            </Button>
-            <Button
-              component={RouterLink}
-              to="/sources/import-pubmed"
-              variant="outlined"
-              startIcon={<DownloadIcon />}
-              size="small"
-            >
-              {t("sources.import_pubmed", "Import from PubMed")}
-            </Button>
-            <Button
-              component={RouterLink}
-              to="/sources/bulk-extraction"
-              variant="outlined"
-              startIcon={<AutoFixHighIcon />}
-              size="small"
-            >
-              {t("sources.bulk_extraction", "Bulk Extract")}
-            </Button>
+            {/* Secondary tools: hidden on phones (reachable from the sidebar). */}
+            <Box sx={{ display: { xs: "none", sm: "contents" } }}>
+              <ExportMenu exportType="sources" buttonText={t("export.sources", "Export Sources")} size="small" filterParams={sourceFilterParams} />
+              <ExportMenu exportType="relations" buttonText={t("export.relations", "Export Relations")} size="small" filterParams={sourceFilterParams} />
+              <Button
+                component={RouterLink}
+                to="/sources/smart-discovery"
+                variant="contained"
+                color="secondary"
+                startIcon={<SearchIcon />}
+                size="small"
+              >
+                {t("sources.smart_discovery", "Smart Discovery")}
+              </Button>
+              <Button
+                component={RouterLink}
+                to="/sources/import"
+                variant="outlined"
+                startIcon={<UploadFileIcon />}
+                size="small"
+              >
+                {t("source_import.toolbar_button", "Import")}
+              </Button>
+              <Button
+                component={RouterLink}
+                to="/sources/import-pubmed"
+                variant="outlined"
+                startIcon={<DownloadIcon />}
+                size="small"
+              >
+                {t("sources.import_pubmed", "Import from PubMed")}
+              </Button>
+              <Button
+                component={RouterLink}
+                to="/sources/bulk-extraction"
+                variant="outlined"
+                startIcon={<AutoFixHighIcon />}
+                size="small"
+              >
+                {t("sources.bulk_extraction", "Bulk Extract")}
+              </Button>
+            </Box>
             <Button
               component={RouterLink}
               to="/sources/new"
@@ -451,27 +476,37 @@ export function SourcesView() {
           <TableHead>
             <TableRow>
               <TableCell>{t("sources.column_source", "Source")}</TableCell>
-              <TableCell align="right">{t("sources.column_authority", "Authority")}</TableCell>
-              <TableCell align="right">{t("sources.column_usage", "Graph usage")}</TableCell>
+              <TableCell align="right" sx={{ display: { xs: "none", sm: "table-cell" } }}>{t("sources.column_authority", "Authority")}</TableCell>
+              <TableCell align="right" sx={{ display: { xs: "none", sm: "table-cell" } }}>{t("sources.column_usage", "Graph usage")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {sources.map((s) => (
               <TableRow key={s.id} hover>
-                <TableCell sx={{ minWidth: 300 }}>
+                <TableCell sx={{ minWidth: { xs: 0, sm: 300 } }}>
                   <Link component={RouterLink} to={`/sources/${s.id}`} fontWeight={700}>
                     {s.title ?? s.id}
                   </Link>
                   <Typography variant="body2" color="text.secondary" fontWeight={400}>
-                    {[s.kind, s.year && `(${s.year})`].filter(Boolean).join(" ")}
+                    {[
+                      s.kind,
+                      s.year && `(${s.year})`,
+                    ].filter(Boolean).join(" ")}
+                    {/* Phones: usage and authority columns are hidden, shown inline. */}
+                    <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
+                      {" · "}
+                      {t("sources.graph_usage_chip", "Used {{count}}x", { count: s.graph_usage_count ?? 0 })}
+                      {s.trust_level != null &&
+                        ` · ${t("sources.column_authority", "Authority")} ${t("sources.authority_value", "{{value}}%", { value: Math.round(s.trust_level * 100) })}`}
+                    </Box>
                   </Typography>
                 </TableCell>
-                <TableCell align="right" sx={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+                <TableCell align="right" sx={{ display: { xs: "none", sm: "table-cell" }, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
                   {s.trust_level != null
                     ? t("sources.authority_value", "{{value}}%", { value: Math.round(s.trust_level * 100) })
                     : "—"}
                 </TableCell>
-                <TableCell align="right" sx={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+                <TableCell align="right" sx={{ display: { xs: "none", sm: "table-cell" }, whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
                   {t("sources.graph_usage_chip", "Used {{count}}x", { count: s.graph_usage_count ?? 0 })}
                 </TableCell>
               </TableRow>

@@ -180,8 +180,11 @@ class EntityService:
         result_rows = await self.db.execute(items_query)
         results = result_rows.all()
 
-        # Convert to EntityRead objects
-        items = [entity_to_read(entity, revision) for entity, revision in results]
+        # Convert to EntityRead objects, with the relation count used for sorting
+        items = [
+            entity_to_read(entity, revision).model_copy(update={"relation_count": int(relation_count)})
+            for entity, revision, relation_count in results
+        ]
 
         return items, total
 

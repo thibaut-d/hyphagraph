@@ -168,8 +168,8 @@ describe('EntitiesView', () => {
 
     await waitFor(() => {
       // Check that category chips are displayed
-      expect(screen.getByText('Drugs')).toBeInTheDocument();
-      expect(screen.getByText('Diseases')).toBeInTheDocument();
+      expect(screen.getAllByText('Drugs').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Diseases').length).toBeGreaterThan(0);
     });
   });
 
@@ -182,8 +182,10 @@ describe('EntitiesView', () => {
       const drugsChips = screen.getAllByText('Drugs');
       const diseasesChips = screen.getAllByText('Diseases');
 
-      expect(drugsChips).toHaveLength(1); // Only for 'aspirin'
-      expect(diseasesChips).toHaveLength(1); // Only for 'diabetes'
+      // Each category is rendered twice for one entity: in its column and in
+      // the phone-only line under the name (one of them is hidden by width).
+      expect(drugsChips).toHaveLength(2); // Only for 'aspirin'
+      expect(diseasesChips).toHaveLength(2); // Only for 'diabetes'
     });
   });
 
@@ -192,8 +194,8 @@ describe('EntitiesView', () => {
 
     // Should use English labels by default
     await waitFor(() => {
-      expect(screen.getByText('Drugs')).toBeInTheDocument();
-      expect(screen.getByText('Diseases')).toBeInTheDocument();
+      expect(screen.getAllByText('Drugs').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('Diseases').length).toBeGreaterThan(0);
     });
   });
 
