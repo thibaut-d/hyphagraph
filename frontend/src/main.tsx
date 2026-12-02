@@ -1,16 +1,13 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
 
+import "@fontsource/dm-sans/400.css";
+import "@fontsource/dm-sans/500.css";
+import "@fontsource/dm-sans/700.css";
 import "./i18n";
 
 import { App } from "./app/App";
-
-const theme = createTheme({
-  palette: {
-    mode: "light", // ou "dark"
-  },
-});
+import { AppThemeProvider } from "./theme";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
@@ -19,9 +16,8 @@ if (!rootElement) {
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
+    <AppThemeProvider>
       <App />
-    </ThemeProvider>
+    </AppThemeProvider>
   </React.StrictMode>
 );

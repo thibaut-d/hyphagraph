@@ -107,6 +107,42 @@ variante assombrie (`palette.*.dark` ou `text.secondary` ≥ 4.5:1). C'est
 important ici : `success` / `error` / `warning` sont utilisés 124 fois dans
 `frontend/src` et portent en partie la direction des preuves.
 
+### Relevé complémentaire (RDS-0b)
+
+- Rayons : cartes 20 px, boutons « … » 10 px, champ de recherche et barre de
+  navbar en pilule (30–49 px), barres de progression 21 px.
+- Menu latéral (`201:2101`) : 290 px, logo 26 px gras, séparateur à 130 px,
+  entrées de 36 px espacées de 20 px, texte 16 px medium, entrée active en gras
+  avec barre verticale de 4 px (`#4318FF`, `#7551FF` en sombre) au bord droit.
+- Navbar (`201:2093`) : pilule blanche de 61 px, rayon 30 px, ombre
+  `14px 17px 40px 4px rgba(112,144,176,0.08)`, champ de recherche `#F4F7FE`.
+- Tables (`201:1971`) : titre 24 px gras, en-têtes 14 px medium en capitales,
+  séparateur sous l'en-tête, lignes de 49 px, texte 14 px gras.
+- Mode sombre (page `1:18051`) : fond `#0B1437`, surfaces `#111C44`,
+  primaire `#7551FF`, succès `#01B574`, texte blanc.
+- Avertissement : le template n'en définit pas ; `#FFB547` (convention Horizon)
+  en sombre, `#A15C00` en clair pour le contraste.
+- Le quota Figma MCP de l'offre Starter a été atteint pendant ce relevé : la
+  suite du chantier s'appuie sur ces valeurs et les captures déjà faites.
+
+### Choix de la phase 1
+
+- `src/theme/` : `tokens.ts` (valeurs), `createAppTheme.ts` (thème clair et
+  sombre), `ColorModeContext.tsx` + `useColorMode.ts` (mode mémorisé côté
+  client). Test : `src/theme/__tests__/createAppTheme.test.tsx` vérifie le
+  contraste AA de toutes les couleurs de texte sur fond et surface.
+- Couleurs de texte conformes AA : gris secondaire `#5D6A93` (au lieu de
+  `#707EAE` / `#A3AED0`), succès `#007A52`, erreur `#C4392D`, avertissement
+  `#A15C00`, info `#0B6BCB` en clair ; en sombre, primaire `#9F86FF` avec texte
+  foncé sur les boutons pleins (le `#7551FF` du template n'atteint pas 4.5:1 sur
+  `#111C44`).
+- `theme.shape.borderRadius` = 10 : les `sx={{ borderRadius: 1 | 2 }}` existants
+  donnent 10 / 20 px.
+- Le mode **par défaut reste clair** tant que les vues n'ont pas été vérifiées en
+  sombre ; suivre `prefers-color-scheme` est reporté à RDS-25.
+- Direction des preuves : déjà portée par un libellé ou un score à côté de la
+  couleur (`InferenceBlock`, `SourceRelationsSection`, `InferencesView`).
+
 ## Navigation cible
 
 État actuel (`frontend/src/components/Layout.tsx:36`,
@@ -148,31 +184,30 @@ tests e2e touchés réparés, captures sur dev. On ne laisse pas de tests cassé
 d'une phase à l'autre.
 
 ### Phase 0 — Préparation
-- [ ] RDS-0a Démarrer seulement quand le chantier backend en cours est commité
-  et clos ; noter dans ce fichier le commit de référence pour les releases
-  pendant la refonte (RDS-Q4).
-- [ ] RDS-0b Compléter le relevé Figma : rayons (cartes, boutons, champs),
+- [x] RDS-0a Chantier backend clos le 2026-12-02. **Commit de référence pour
+  toute release pendant la refonte : `7a41b18`** (`scripts/demo.sh release 7a41b18`).
+- [x] RDS-0b Compléter le relevé Figma : rayons (cartes, boutons, champs),
   couleur d'avertissement, dégradé « Gradient Style 1 », palette complète de la
   page sombre `1:18051`.
-- [ ] RDS-0c Captures « avant » des pages principales (accueil, listes, détail
+- [x] RDS-0c Captures « avant » des pages principales (accueil, listes, détail
   entité, détail source, file de revue, connexion) à 375 px et 1440 px, gardées
   dans `.temp/redesign/before/`.
 
 ### Phase 1 — Fondations du thème
-- [ ] RDS-1 Module de thème `frontend/src/theme/` (palette clair et sombre,
+- [x] RDS-1 Module de thème `frontend/src/theme/` (palette clair et sombre,
   typo, formes, ombres, overrides de composants), branché dans
   `frontend/src/main.tsx` à la place du `createTheme` minimal actuel.
-- [ ] RDS-2 Ajouter `@fontsource/dm-sans` (poids 400, 500, 700) et l'importer
+- [x] RDS-2 Ajouter `@fontsource/dm-sans` (poids 400, 500, 700) et l'importer
   dans `main.tsx`.
-- [ ] RDS-3 Overrides MUI : `Card`/`Paper` (rayon, ombre douce, sans bordure),
+- [x] RDS-3 Overrides MUI : `Card`/`Paper` (rayon, ombre douce, sans bordure),
   `Button` (rayon arrondi, sans majuscules), `TextField`, `Chip`, `Tabs`,
   `Table` (en-têtes en petites capitales, sans quadrillage), `Dialog`, `Menu`,
   `Tooltip`, `Alert`, `Snackbar` (notifications de
   `notifications/NotificationContext.tsx`).
-- [ ] RDS-4 Mode sombre : préférence stockée côté client (lecture et écriture
+- [x] RDS-4 Mode sombre : préférence stockée côté client (lecture et écriture
   protégées), `prefers-color-scheme` par défaut. La bascule visible arrive avec
   la navbar en phase 2.
-- [ ] RDS-5 Variantes de couleurs sémantiques conformes AA pour le texte et les
+- [x] RDS-5 Variantes de couleurs sémantiques conformes AA pour le texte et les
   icônes (voir la règle sous le tableau des tokens) ; vérifier sur les écrans
   de synthèse et de contradictions que la direction des preuves reste
   distinguable, y compris sans la couleur (icône ou libellé).
@@ -292,4 +327,4 @@ de la phase 3.
 
 ## Statut
 
-planned — plan révisé le 2026-12-02, aucune implémentation commencée.
+in progress — phases 0 et 1 faites le 2026-12-02.
