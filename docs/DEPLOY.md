@@ -68,6 +68,21 @@ Other commands: `make demo-status`, `make demo-logs`, `make demo-backup`, `make 
   log, fix, then delete the file to resume.
 - Dry run (shows what would be imported): `docker exec -w /app hyphagraph-demo-api-1 uv run --offline python scripts/ingest.py`
 
+### Graph cleanup scripts
+
+Run in the API container (`docker exec -w /app <api> uv run --offline python scripts/<name>.py`),
+dry run by default, `--apply` after a backup. The LLM ones take `--plan FILE`: written on a first
+run, reviewed by hand, then applied as is (on dev first, then on the demo with the same plan; past
+plans are in `backend/cleanup-plans/`).
+
+- `clean_graph.py`: rejects review-methodology entities and bucket agents, deletes veterinary studies.
+- `classify_entities.py`: display category for uncategorised entities (light LLM).
+- `split_multi_agent.py`: one relation per agent when agents were tested separately (light LLM).
+- `merge_synonyms.py`: merges strict synonyms (light LLM proposes, main model verifies each pair).
+- `merge_number_duplicates.py`, `normalize_outcomes.py`: rule-based merges (number, hyphenation,
+  word order; measured outcomes to their concept).
+- `fill_display_names.py`: en/fr display names for entities lacking one.
+
 ### Files outside the repository
 
 - `/srv/hyphagraph-demo/.env` — demo secrets (copied once from `/srv/hyphagraph/.env`; edit there).

@@ -1,6 +1,7 @@
 """
 Merge entities that differ only by grammatical number ("adverse-event" / "adverse-events")
-or by hyphenation ("ba-duan-jin" / "baduanjin").
+or by hyphenation ("ba-duan-jin" / "baduanjin") or word order
+("chronic-nonspecific-low-back-pain" / "nonspecific-chronic-low-back-pain").
 
     uv run python scripts/merge_number_duplicates.py            # dry run: list the merges
     uv run python scripts/merge_number_duplicates.py --apply    # do them (back up the DB first!)
@@ -34,8 +35,12 @@ async def plan(db) -> list[tuple[str, object, str, object]]:
     unhyphenated: dict[str, list[str]] = {}
     for slug in rows:
         unhyphenated.setdefault(slug.replace("-", ""), []).append(slug)
+    reordered: dict[tuple[str, ...], list[str]] = {}
+    for slug in rows:
+        reordered.setdefault(tuple(sorted(slug.replace("non-", "non").split("-"))), []).append(slug)
     for slug, (entity_id, uses) in sorted(rows.items()):
         spelled = [s for s in unhyphenated[slug.replace("-", "")] if s != slug]
+        spelled += [s for s in reordered[tuple(sorted(slug.replace("non-", "non").split("-")))] if s != slug]
         for variant in number_variants(slug) + spelled:
             if variant not in rows or frozenset((slug, variant)) in seen:
                 continue

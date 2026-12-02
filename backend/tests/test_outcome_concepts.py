@@ -15,6 +15,7 @@ from app.utils.outcome_concepts import outcome_base_candidates
     ("quality-of-life", []),
     ("self-efficacy", []),
     ("pain-interference", []),  # a distinct construct, not a measure of pain
+    ("patient-global-improvement", []),  # only generic words would remain
 ])
 def test_candidates(slug, expected):
     assert outcome_base_candidates(slug) == expected

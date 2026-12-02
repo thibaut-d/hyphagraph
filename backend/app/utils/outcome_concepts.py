@@ -25,7 +25,7 @@ _NUMBER = re.compile(r"^\d+(?:percent|pct)?$")
 # Too generic to be the concept an outcome measures.
 _GENERIC_BASES = {
     "treatment", "therapy", "therapeutic", "clinical", "surgical", "patient", "patients", "health",
-    "global", "efficacy", "effect", "effects", "response", "symptom", "symptoms",
+    "global", "efficacy", "effect", "effects", "response", "symptom", "symptoms", "impression",
 }
 
 
@@ -48,6 +48,7 @@ def outcome_base_candidates(slug: str) -> list[str]:
         if not changed:
             break
         candidate = "-".join(tokens[start:end])
-        if candidate and candidate != slug and candidate not in candidates and candidate not in _GENERIC_BASES:
+        generic = all(token in _GENERIC_BASES for token in tokens[start:end])  # "patient-global"
+        if candidate and candidate != slug and candidate not in candidates and not generic:
             candidates.append(candidate)
     return candidates
