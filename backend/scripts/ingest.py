@@ -102,14 +102,16 @@ BATCH_OUTCOME = """
 """
 
 
-def load_topics() -> tuple[str, list[dict]]:
-    config = json.loads(TOPICS_FILE.read_text())
+def load_topics(path: Path | None = None) -> tuple[str, list[dict]]:
+    config = json.loads((path or TOPICS_FILE).read_text())
     return config["filters"], config["topics"]
 
 
-async def select_new_articles(db, fetcher: PubMedFetcher, budget: int, per_topic: int) -> list[tuple[dict, str]]:
+async def select_new_articles(
+    db, fetcher: PubMedFetcher, budget: int, per_topic: int, topics_file: Path | None = None
+) -> list[tuple[dict, str]]:
     """(topic, pmid) pairs: least-covered topics first, PubMed relevance inside a topic."""
-    filters, topics = load_topics()
+    filters, topics = load_topics(topics_file)
     coverage = dict((await db.execute(sql(COVERAGE))).all())
     known = {row[0] for row in (await db.execute(sql(KNOWN_PMIDS))).all()}
     chosen: list[tuple[dict, str]] = []
@@ -192,7 +194,7 @@ async def main(args) -> int:
     if not args.apply:
         fetcher = PubMedFetcher()
         async with AsyncSessionLocal() as db:
-            chosen = await select_new_articles(db, fetcher, args.budget, args.per_topic)
+            chosen = await select_new_articles(db, fetcher, args.budget, args.per_topic, args.topics)
             backlog = [row[0] for row in (await db.execute(sql(BACKLOG))).all()][: args.budget]
         for topic, pmid in chosen:
             print(f"  {topic['tag']:<11} PMID {pmid}")
@@ -217,7 +219,7 @@ async def run_batch(args) -> dict:
     started = time.time()
     fetcher = PubMedFetcher()
     async with AsyncSessionLocal() as db:
-        chosen = await select_new_articles(db, fetcher, args.budget, args.per_topic)
+        chosen = await select_new_articles(db, fetcher, args.budget, args.per_topic, args.topics)
         backlog = [row[0] for row in (await db.execute(sql(BACKLOG))).all()][: args.budget]
     async with AsyncSessionLocal() as db:
         imported = await import_articles(db, fetcher, chosen)
@@ -255,6 +257,7 @@ if __name__ == "__main__":
     parser.add_argument("--apply", action="store_true", help="really ingest (default: dry run)")
     parser.add_argument("--budget", type=int, default=8, help="new studies per batch (also caps the backlog)")
     parser.add_argument("--per-topic", type=int, default=2)
+    parser.add_argument("--topics", type=Path, help="topics file (default ingestion/topics.json)")
     parser.add_argument("--concurrency", type=int, default=1, help="parallel extractions")
     parser.add_argument("--batches", type=int, default=1, help="successive batches (waves)")
     parser.add_argument("--max-cost", type=float, help="stop after the batch that crosses this spend (USD)")

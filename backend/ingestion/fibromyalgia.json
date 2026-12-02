@@ -1,0 +1,23 @@
+{
+  "_doc": "Fibromyalgia / chronic widespread primary pain, in depth. Systematic reviews and meta-analyses since 2010 (Cochrane reviews of the main drugs predate 2016). Treatment topics deepen claims already in the graph so that several sources add up; mechanism and diagnosis topics cover the 'origin unknown' questions (guide part 4).",
+  "filters": "AND (systematic review[pt] OR meta-analysis[pt]) AND hasabstract AND humans[mh] AND english[la] AND (\"2010\"[dp] : \"3000\"[dp]) NOT protocol[ti]",
+  "topics": [
+    {"tag": "fm-snri", "query": "fibromyalgia[tiab] AND (duloxetine OR milnacipran OR venlafaxine OR SNRI)"},
+    {"tag": "fm-gabapentinoids", "query": "fibromyalgia[tiab] AND (pregabalin OR gabapentin OR mirogabalin)"},
+    {"tag": "fm-tricyclics", "query": "fibromyalgia[tiab] AND (amitriptyline OR cyclobenzaprine OR tricyclic)"},
+    {"tag": "fm-cannabinoids-ldn", "query": "fibromyalgia[tiab] AND (cannabinoids OR cannabis OR nabilone OR naltrexone)"},
+    {"tag": "fm-other-drugs", "query": "fibromyalgia[tiab] AND (opioids OR tramadol OR NSAID OR SSRI OR sodium oxybate OR memantine) AND (drug therapy OR pharmacological)"},
+    {"tag": "fm-exercise", "query": "fibromyalgia[tiab] AND (aerobic exercise OR resistance training OR strength training OR exercise therapy)"},
+    {"tag": "fm-aquatic-mindbody", "query": "fibromyalgia[tiab] AND (aquatic OR hydrotherapy OR balneotherapy OR tai chi OR qigong OR yoga OR baduanjin)"},
+    {"tag": "fm-psychological", "query": "fibromyalgia[tiab] AND (cognitive behavioral therapy OR mindfulness OR acceptance and commitment therapy OR psychological intervention OR patient education)"},
+    {"tag": "fm-neuromodulation", "query": "fibromyalgia[tiab] AND (transcranial magnetic stimulation OR transcranial direct current stimulation OR neuromodulation OR TENS)"},
+    {"tag": "fm-complementary", "query": "fibromyalgia[tiab] AND (acupuncture OR dry needling OR massage OR manual therapy OR hyperbaric oxygen OR dietary supplement OR vitamin D)"},
+    {"tag": "fm-small-fibers", "query": "fibromyalgia[tiab] AND (small fiber neuropathy OR intraepidermal nerve fiber density OR skin biopsy OR corneal confocal microscopy)"},
+    {"tag": "fm-central-imaging", "query": "fibromyalgia[tiab] AND (central sensitization OR neuroimaging OR functional MRI OR brain connectivity OR conditioned pain modulation)"},
+    {"tag": "fm-immune-inflammation", "query": "fibromyalgia[tiab] AND (cytokines OR inflammation OR autoimmunity OR autoantibodies OR neuroinflammation)"},
+    {"tag": "fm-autonomic-sleep", "query": "fibromyalgia[tiab] AND (autonomic dysfunction OR heart rate variability OR sleep OR polysomnography)"},
+    {"tag": "fm-genetics-microbiome", "query": "fibromyalgia[tiab] AND (genetic OR polymorphism OR microbiome OR microbiota OR metabolomics)"},
+    {"tag": "fm-diagnosis-criteria", "query": "(fibromyalgia[tiab] OR chronic widespread pain[tiab]) AND (diagnostic criteria OR classification OR prevalence OR misdiagnosis OR comorbidity)"},
+    {"tag": "fm-cwp-primary", "query": "(chronic widespread pain[tiab] OR chronic primary pain[tiab] OR nociplastic[tiab]) AND (risk factors OR prognosis OR treatment OR mechanisms)"}
+  ]
+}
