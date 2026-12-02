@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { listEntities, EntityFilters, getEntityFilterOptions, EntityFilterOptions } from "../api/entities";
 import { EntityRead } from "../types/entity";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useNotification } from "../notifications/NotificationContext";
 
@@ -65,6 +65,53 @@ export function EntitiesView() {
     clearAllFilters,
     activeFilterCount,
   } = usePersistedFilters('entities-filters');
+
+  // The category in the URL (sidebar links, shared links) and the category
+  // filter stay in step:
+  // - a URL category selects that one category;
+  // - leaving a category URL for the plain list clears the category filter;
+  // - changing the filter (drawer, chip) writes the URL back, or removes the
+  //   parameter when zero or several categories are selected.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlCategory = searchParams.get('ui_category_id');
+  const filterCategories = (filters.ui_category_id as string[] | undefined) ?? [];
+  const filterCategoryKey = filterCategories.join(',');
+  // Last URL value this view has reacted to or written itself.
+  const syncedUrlCategory = useRef<string | null>(null);
+  // URL category not yet reflected in the filter state.
+  const pendingUrlCategory = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (urlCategory === syncedUrlCategory.current) return;
+    syncedUrlCategory.current = urlCategory;
+    if (urlCategory) {
+      pendingUrlCategory.current = urlCategory;
+      setFilter('ui_category_id', [urlCategory]);
+    } else {
+      setFilter('ui_category_id', []);
+    }
+  }, [urlCategory, setFilter]);
+
+  useEffect(() => {
+    if (pendingUrlCategory.current) {
+      if (filterCategoryKey !== pendingUrlCategory.current) return;
+      pendingUrlCategory.current = null;
+    }
+    const single = filterCategories.length === 1 ? filterCategories[0] : null;
+    if (single === urlCategory) return;
+    syncedUrlCategory.current = single;
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        if (single) next.set('ui_category_id', single);
+        else next.delete('ui_category_id');
+        return next;
+      },
+      { replace: true },
+    );
+    // Runs when the selected categories change; the URL is read, not watched.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterCategoryKey]);
 
   // Filter drawer UI state
   const {
