@@ -14,21 +14,23 @@ modèle du template Horizon UI. Lien depuis `TODO.md`. Format : voir
 
   | Frame | Nœud | Ce qu'on y prend |
   |---|---|---|
-  | Main Dashboard | `201:1804` | layout global, sidebar `201:2101`, navbar, cartes KPI, cartes graphiques |
+  | Main Dashboard | `201:1804` | layout global, sidebar `201:2101`, navbar, cartes KPI |
   | Tables | `101:9569` | tables de données (listes entités, sources, relations, file de revue) |
-  | Profile | `101:9076` | pages compte / profil / paramètres |
+  | Profile | `101:9076` | pages profil / paramètres |
   | Sign In | `101:9004` | connexion, mot de passe oublié, vérification e-mail |
-  | Kanban | `101:9286` | piste éventuelle pour la file de revue |
-  | NFT Marketplace | `101:10012` | grille de cartes (piste pour la découverte de sources) |
+
+  Kanban (`101:9286`) et NFT Marketplace (`101:10012`) ne servent que de
+  référence de style pour les cartes : réorganiser la file de revue en kanban
+  changerait le flux et sort du périmètre.
 
 ## Objectif
 
 Remplacer l'apparence actuelle (thème MUI par défaut, barre de navigation
 horizontale bleue, `Container maxWidth="lg"`) par le langage visuel Horizon :
-sidebar fixe à gauche, navbar flottante avec fil d'Ariane et titre de page, fond
-gris bleuté, cartes blanches très arrondies à ombre douce, typographie DM Sans,
+sidebar fixe à gauche, navbar avec fil d'Ariane et titre de page, fond gris
+bleuté, cartes blanches très arrondies à ombre douce, typographie DM Sans,
 couleur primaire violet-bleu, mode sombre. La navigation est réorganisée pour
-exposer toutes les sections réelles de l'application.
+exposer les sections réelles de l'application.
 
 ## Décisions de cadrage
 
@@ -36,47 +38,85 @@ exposer toutes les sections réelles de l'application.
   Tailwind, pas en MUI. On reproduit le design via un thème MUI et quelques
   composants d'enveloppe ; on n'importe ni Chakra ni le code du template.
 - On reprend le **langage visuel**, pas le contenu du template : pas de
-  « NFT Marketplace », de carte bancaire, ni de bloc « Upgrade to PRO ».
-- Le **comportement est inchangé** : mêmes routes, mêmes appels API, mêmes
-  libellés i18n (hors nouvelles clés de menu). Une refonte, pas une refonte
-  fonctionnelle.
-- Travail sur dev (`dev.algiagraph.com`) uniquement ; la démo publique ne change
-  qu'au moment d'une release explicite (`make demo-release`).
+  « NFT Marketplace », de carte bancaire, ni de bloc « Upgrade to PRO ». Le
+  logo « HORIZON FREE » est remplacé par le nom du site (`config/site.ts`).
+- Le **comportement est inchangé** : mêmes routes (sauf `/notification-demo`,
+  supprimée), mêmes appels API, aucun changement backend.
+- **Les règles du produit priment sur le template** (`AGENTS.md`,
+  `docs/product/UX.md`) : les contradictions restent visibles, la direction des
+  preuves (soutient / contredit / hétérogène) reste lisible en clair comme en
+  sombre, rien n'est masqué sur mobile.
+- Travail visible sur dev (`dev.algiagraph.com`) uniquement ; la démo publique
+  ne change qu'au moment d'une release explicite.
+
+## Décisions prises (2026-12-02)
+
+- [x] RDS-Q1 Recherche : champ en pilule dans la navbar, page `/search`
+  conservée pour les résultats complets, pas d'entrée dans la sidebar.
+- [x] RDS-Q2 Contribuer : section détaillée et repliable, une entrée par outil,
+  visible seulement une fois connecté.
+- [x] RDS-Q3 `/notification-demo` : à supprimer (route et `NotificationDemoView`).
+- [x] RDS-Q4 Pas de branche dédiée. On attend la fin du chantier en cours
+  (ingestion / backend, modifications non commitées dans `backend/`), puis la
+  refonte prend la main sur dev et avance par commits sur `main`. Tant que la
+  refonte n'est pas finie, une release ne doit pas publier `HEAD` : soit pas de
+  release, soit `scripts/demo.sh release <ref>` avec le dernier commit
+  antérieur à la refonte (`a9930a1` ou suivant, à noter au démarrage).
+- [x] RDS-Q5 Police : paquet `@fontsource/dm-sans` autorisé.
+
+## Écarts avec le brief UX à résorber
+
+La refonte contredit `docs/product/UX.md` sur quatre points. Le brief doit être
+mis à jour **dans le même chantier** (RDS-27), sinon le code et la doc de
+référence divergent.
+
+| Brief actuel | Refonte |
+|---|---|
+| §2.3.3 desktop : barre de menu horizontale avec menus déroulants | sidebar verticale fixe |
+| §2.3.1 bascule mobile/desktop à 900 px (`md`) | sidebar permanente à partir de 1200 px (`lg`), tiroir en dessous : 290 px de sidebar laissent trop peu de place entre 900 et 1200 px |
+| §3.1 / §4.2 menu principal limité à Accueil, Entités, Sources, Compte ; §3.2 le reste accessible seulement depuis les pages | menu avec Relations, Inférences, section Contribuer, section Administration |
+| §5.1 « le drawer est strictement réservé aux filtres » | la sidebar de navigation n'est pas un drawer de filtres ; les `FilterDrawer` (6 usages, ancrés à droite par défaut) restent à droite pour ne pas entrer en conflit avec elle |
 
 ## Tokens relevés dans Figma (mode clair)
 
 Valeurs lues avec `get_variable_defs` sur les frames `201:1804` et `101:9569`.
+Contraste mesuré (WCAG) sur blanc / sur le fond `#F4F7FE`.
 
-| Rôle | Token Figma | Valeur |
-|---|---|---|
-| Primaire | Primary/Purple Blue/500 | `#4318FF` |
-| Fond de page | Secondary/Grey/300 | `#F4F7FE` |
-| Texte principal (navy) | Secondary/Grey/900 | `#2B3674` |
-| Texte secondaire | Secondary/Grey/600 | `#A3AED0` |
-| Texte tertiaire | Secondary/Grey/700 | `#707EAE` |
-| Placeholder | Secondary/Dark Grey/500 | `#8F9BBA` |
-| Bordures / séparateurs | Secondary/Grey/400 · 500 | `#E9EDF7` · `#E0E5F2` |
-| Fond léger | Secondary/Dark Grey/100 | `#EFF4FB` |
-| Succès | Secondary/Positive | `#05CD99` |
-| Erreur | Secondary/Negative | `#EE5D50` |
-| Surface | Primary White | `#FFFFFF` |
-| Ombre carte | Soft Shadow Style 1 | `0 18px 40px #7090B01F` |
-| Police | — | DM Sans 500 / 700, letter-spacing -2 % |
-| Échelle de texte | Display S / XS, Body M / S | 34/42, 24/32, 16/28, 14/24 |
+| Rôle | Token Figma | Valeur | Contraste |
+|---|---|---|---|
+| Primaire | Primary/Purple Blue/500 | `#4318FF` | 7.46 / 6.96 |
+| Fond de page | Secondary/Grey/300 | `#F4F7FE` | — |
+| Texte principal (navy) | Secondary/Grey/900 | `#2B3674` | 11.15 / 10.40 |
+| Texte tertiaire | Secondary/Grey/700 | `#707EAE` | 3.97 / 3.71 |
+| Placeholder | Secondary/Dark Grey/500 | `#8F9BBA` | 2.78 / 2.59 |
+| Texte secondaire | Secondary/Grey/600 | `#A3AED0` | **2.21** / 2.06 |
+| Bordures / séparateurs | Secondary/Grey/400 · 500 | `#E9EDF7` · `#E0E5F2` | — |
+| Fond léger | Secondary/Dark Grey/100 | `#EFF4FB` | — |
+| Succès | Secondary/Positive | `#05CD99` | **2.06** / 1.92 |
+| Erreur | Secondary/Negative | `#EE5D50` | 3.32 / 3.10 |
+| Surface | Primary White | `#FFFFFF` | — |
+| Ombre carte | Soft Shadow Style 1 | `0 18px 40px #7090B01F` | — |
+| Police | — | DM Sans 500 / 700, letter-spacing -2 % | — |
+| Échelle de texte | Display S / XS, Body M / S | 34/42, 24/32, 16/28, 14/24 | — |
 
-À extraire encore : rayon des cartes et des boutons, couleur d'avertissement,
-dégradé « Gradient Style 1 », palette complète du mode sombre (page `1:18051`).
+Le template échoue au seuil AA (4.5:1 pour le texte courant, 3:1 pour le gros
+texte et les icônes) sur le gris secondaire, le placeholder, le vert et le
+rouge. Règle retenue : ces teintes servent de fonds, de bordures et de
+décoration ; pour le texte et les icônes porteuses de sens, on utilise une
+variante assombrie (`palette.*.dark` ou `text.secondary` ≥ 4.5:1). C'est
+important ici : `success` / `error` / `warning` sont utilisés 124 fois dans
+`frontend/src` et portent en partie la direction des preuves.
 
 ## Navigation cible
 
 État actuel (`frontend/src/components/Layout.tsx:36`,
 `layout/DesktopNavigation.tsx`, `layout/MobileDrawer.tsx`) : barre horizontale
 avec Accueil, Entités (+ sous-menu catégories), Sources, Recherche, File de
-revue (superuser). Relations, Inférences et tous les outils de contribution
-(imports, découverte, extraction en masse) ne sont accessibles que par des liens
-internes ; Admin n'est atteint que via le menu profil ou Paramètres.
+revue (superuser). Relations, Inférences et les outils de contribution ne sont
+accessibles que par des liens internes ; Admin n'est atteint que via le menu
+profil ou Paramètres.
 
-Sidebar proposée (sections masquées selon les droits) :
+Sidebar (sections masquées selon les droits) :
 
 - **Explorer**
   - Accueil `/`
@@ -84,145 +124,172 @@ Sidebar proposée (sections masquées selon les droits) :
   - Sources `/sources`
   - Relations `/relations`
   - Inférences `/inferences`
-  - (pas d'entrée Recherche : elle vit dans la navbar, cf. RDS-Q1)
-- **Contribuer** (connecté)
+- **Contribuer** (connecté, repliable)
   - Ajouter une source `/sources/new`
   - Import PubMed `/sources/import-pubmed`
   - Découverte de sources `/sources/smart-discovery`
   - Extraction en masse `/sources/bulk-extraction`
-  - Imports (entités / sources) `/entities/import`, `/sources/import`
-  - Créer entité / relation `/entities/new`, `/relations/new`, `/relations/batch`
+  - Importer des sources `/sources/import`, des entités `/entities/import`
+  - Créer une entité `/entities/new`, une relation `/relations/new`,
+    des relations en lot `/relations/batch`
 - **Administration** (superuser)
   - File de revue `/review-queue`
-  - Administration `/admin` (nettoyage du graphe, fusion d'entités…)
-- **Pied de sidebar** : nom du site, version, lien « Signaler un bug ».
+  - Administration `/admin`
+- **Pied de sidebar** : « Signaler un bug ».
 
-Navbar (en haut de la zone de contenu, comme Horizon) : fil d'Ariane, titre de
-page, recherche globale, bascule clair/sombre, choix de langue, avatar avec menu
-profil (Profil, Mot de passe, Paramètres, Déconnexion). Le bouton « Signaler un
-bug » peut rester dans la navbar ou passer en pied de sidebar.
-
-Décisions (2026-12-02) :
-- [x] RDS-Q1 Recherche : champ en pilule dans la navbar, page `/search`
-  conservée pour les résultats complets, **pas d'entrée dans la sidebar**.
-- [x] RDS-Q2 Contribuer : section détaillée et repliable, une entrée par outil,
-  visible seulement une fois connecté.
-- [x] RDS-Q3 `/notification-demo` : à supprimer (route et `NotificationDemoView`).
+Navbar : fil d'Ariane, titre de page, recherche globale en pilule, bascule
+clair/sombre, choix de langue, avatar avec menu profil (Profil, Mot de passe,
+Paramètres, Déconnexion ; Admin y reste pour les superusers).
 
 ## Plan
 
+Chaque phase se termine par : `tsc --noEmit`, lint et tests unitaires verts,
+tests e2e touchés réparés, captures sur dev. On ne laisse pas de tests cassés
+d'une phase à l'autre.
+
+### Phase 0 — Préparation
+- [ ] RDS-0a Démarrer seulement quand le chantier backend en cours est commité
+  et clos ; noter dans ce fichier le commit de référence pour les releases
+  pendant la refonte (RDS-Q4).
+- [ ] RDS-0b Compléter le relevé Figma : rayons (cartes, boutons, champs),
+  couleur d'avertissement, dégradé « Gradient Style 1 », palette complète de la
+  page sombre `1:18051`.
+- [ ] RDS-0c Captures « avant » des pages principales (accueil, listes, détail
+  entité, détail source, file de revue, connexion) à 375 px et 1440 px, gardées
+  dans `.temp/redesign/before/`.
+
 ### Phase 1 — Fondations du thème
-- [ ] RDS-1 Extraire un module de thème `frontend/src/theme/` (palette, typo,
-  formes, ombres, overrides de composants) et le brancher dans
+- [ ] RDS-1 Module de thème `frontend/src/theme/` (palette clair et sombre,
+  typo, formes, ombres, overrides de composants), branché dans
   `frontend/src/main.tsx` à la place du `createTheme` minimal actuel.
-- [ ] RDS-2 Charger DM Sans (paquet `@fontsource/dm-sans`, pas de CDN, pour
-  rester utilisable hors ligne et sans fuite vers un tiers).
+- [ ] RDS-2 Ajouter `@fontsource/dm-sans` (poids 400, 500, 700) et l'importer
+  dans `main.tsx`.
 - [ ] RDS-3 Overrides MUI : `Card`/`Paper` (rayon, ombre douce, sans bordure),
-  `Button` (primaire plein, rayon arrondi, sans majuscules), `TextField`
-  (fond clair, bordure `#E0E5F2`), `Chip`, `Tabs`, `Table`
-  (en-têtes gris `#A3AED0` en petites capitales, lignes sans quadrillage),
-  `Dialog`, `Menu`, `Tooltip`, `Alert`.
-- [ ] RDS-4 Mode sombre : palette relevée sur la page `1:18051`, préférence
-  stockée côté client, respect de `prefers-color-scheme` par défaut.
-- [ ] RDS-5 Supprimer les couleurs codées en dur dans les `sx` des vues au profit
-  des tokens du thème (inventaire à faire avec `grep` sur `#`, `rgb(`,
-  `color: "…"` dans `frontend/src`).
+  `Button` (rayon arrondi, sans majuscules), `TextField`, `Chip`, `Tabs`,
+  `Table` (en-têtes en petites capitales, sans quadrillage), `Dialog`, `Menu`,
+  `Tooltip`, `Alert`, `Snackbar` (notifications de
+  `notifications/NotificationContext.tsx`).
+- [ ] RDS-4 Mode sombre : préférence stockée côté client (lecture et écriture
+  protégées), `prefers-color-scheme` par défaut. La bascule visible arrive avec
+  la navbar en phase 2.
+- [ ] RDS-5 Variantes de couleurs sémantiques conformes AA pour le texte et les
+  icônes (voir la règle sous le tableau des tokens) ; vérifier sur les écrans
+  de synthèse et de contradictions que la direction des preuves reste
+  distinguable, y compris sans la couleur (icône ou libellé).
 
 ### Phase 2 — Coquille et navigation
 - [ ] RDS-6 Nouveau `AppShell` : sidebar fixe 290 px (référence `201:2101`),
   contenu sur fond `#F4F7FE`, largeur fluide au lieu de
-  `Container maxWidth="lg"`.
-- [ ] RDS-7 Définir la navigation dans un seul fichier de config
-  (`frontend/src/config/navigation.ts`) consommé par la sidebar desktop et le
-  tiroir mobile ; supprimer la duplication actuelle entre `DesktopNavigation`
-  et `MobileDrawer`.
-- [ ] RDS-8 Sidebar : sections, état actif (texte primaire + barre verticale à
-  droite comme dans Horizon), sous-items des catégories d'entités, filtrage par
-  droits (`requiresAuth`, `requiresSuperuser`).
-- [ ] RDS-9 Navbar : fil d'Ariane généré depuis les routes, titre de page,
-  `GlobalSearch` restylé en pilule, bascule thème, `LanguageSwitch`,
-  `ProfileMenu`.
-- [ ] RDS-10 Mobile (< md) : sidebar en tiroir temporaire, navbar compacte,
-  recherche via `MobileSearchDialog` restylé.
+  `Container maxWidth="lg"`. Sidebar permanente à partir de `lg`.
+- [ ] RDS-7 Navigation décrite dans un seul fichier
+  (`frontend/src/config/navigation.ts`), consommé par la sidebar et le tiroir
+  mobile ; fin de la duplication entre `DesktopNavigation` et `MobileDrawer`.
+- [ ] RDS-8 Sidebar : sections, état actif (texte primaire + barre verticale),
+  sous-items des catégories d'entités, filtrage par droits, navigation au
+  clavier.
+- [ ] RDS-9 Navbar : fil d'Ariane, titre de page, `GlobalSearch` restylé,
+  bascule thème, `LanguageSwitch`, `ProfileMenu`. Le fil d'Ariane s'appuie sur
+  le `handle` des routes (`createBrowserRouter`, `app/routes.tsx`) ; pour les
+  pages de détail, la vue fournit le libellé (nom de l'entité ou de la source)
+  via un contexte de titre de page, sans requête supplémentaire.
+- [ ] RDS-10 Sous `lg` : sidebar en tiroir temporaire qui se ferme après
+  navigation, navbar compacte, recherche via `MobileSearchDialog` restylé.
 - [ ] RDS-10b Supprimer la route `/notification-demo` et
-  `frontend/src/views/NotificationDemoView.tsx` (RDS-Q3), avec leurs tests.
+  `frontend/src/views/NotificationDemoView.tsx`, avec leurs tests.
 - [ ] RDS-11 Nouvelles clés i18n de menu et de sections dans
   `frontend/src/i18n/en.json` et `fr.json`.
+- [ ] RDS-12 Réécrire `components/__tests__/Layout.test.tsx` et
+  `MobileDrawer.test.tsx` ; adapter `e2e/tests/navigation/navigation.spec.ts`,
+  `search/global.spec.ts`, `i18n/language-switch.spec.ts` et les autres specs
+  qui passent par la barre actuelle (`auth/token-refresh`,
+  `synthesis/viewing`, `disagreements/viewing`, `sources/export`,
+  `relations/export`), avec des sélecteurs par rôle ARIA.
 
 ### Phase 3 — Composants partagés
-- [ ] RDS-12 `PageHeader` (titre, sous-titre, actions) utilisé par toutes les
-  vues de liste et de détail.
-- [ ] RDS-13 `StatCard` (icône ronde + libellé gris + valeur navy) pour les
-  compteurs de l'accueil et de l'administration.
-- [ ] RDS-14 `DataTableCard` : table dans une carte avec titre, menu « … »,
-  filtres et pagination, d'après le frame Tables `101:9569`.
-- [ ] RDS-15 Badges de statut (approuvé / en attente / rejeté / erreur) sur le
-  modèle « Complex Table » : pastille d'icône colorée + libellé.
-- [ ] RDS-16 Restyler les blocs métier transverses : `InferenceBlock`,
+- [ ] RDS-13 `PageHeader` (titre, sous-titre, actions), qui alimente aussi le
+  titre de la navbar.
+- [ ] RDS-14 `StatCard` (icône ronde, libellé, valeur).
+- [ ] RDS-15 `DataTableCard` : table dans une carte avec titre, actions,
+  filtres et pagination (frame Tables `101:9569`), avec une variante dense pour
+  les vues de preuves.
+- [ ] RDS-16 Badges de statut (approuvé / en attente / rejeté / erreur) :
+  icône + libellé, jamais la couleur seule.
+- [ ] RDS-17 États communs : chargement (squelettes), vide, erreur.
+- [ ] RDS-18 Restyler les blocs métier transverses : `InferenceBlock`,
   `EvidenceTrace`, `ExtractionPreview`, `ExtractedRelationsList`, composants
-  `synthesis/`, `disagreements/`, `evidence/`.
+  `synthesis/`, `disagreements/`, `evidence/`, `filters/FilterDrawer`.
 
-### Phase 4 — Vues
-- [ ] RDS-17 Accueil (`HomeView`) façon tableau de bord : compteurs (sources,
-  entités, relations, inférences), dernières sources ingérées, accès rapides.
-  Données issues des endpoints existants uniquement.
-- [ ] RDS-18 Listes : `EntitiesView`, `SourcesView`, `RelationsView`,
-  `InferencesView`, `SearchView` sur `DataTableCard`.
-- [ ] RDS-19 Détails : `EntityDetailView`, `SourceDetailView`,
+### Phase 4 — Vues (36 vues, par lots)
+Pour chaque lot : remplacer les couleurs codées en dur des `sx` par les tokens
+du thème (8 fichiers en contiennent aujourd'hui) et passer sur les composants
+de la phase 3.
+- [ ] RDS-19 Accueil (`HomeView`) : compteurs entités, sources, relations à
+  partir du `total` des listes paginées existantes, dernières sources, accès
+  rapides. Pas de compteur d'inférences : elles sont calculées à la lecture et
+  aucun endpoint ne fournit de total.
+- [ ] RDS-20 Listes : `EntitiesView`, `SourcesView`, `RelationsView`,
+  `InferencesView`, `SearchView`.
+- [ ] RDS-21 Détails : `EntityDetailView`, `SourceDetailView`,
   `RelationDetailView`, `ClaimDetailView`, `SynthesisView`, `EvidenceView`,
-  `DisagreementsView`, `ExplanationView` en grille de cartes.
-- [ ] RDS-20 Formulaires : création / édition entité, source, relation, imports,
-  PubMed, découverte, extraction en masse.
-- [ ] RDS-21 Administration et `ReviewQueueView` (évaluer la vue Kanban
-  `101:9286` pour la file de revue, sans changer le flux).
-- [ ] RDS-22 Compte : `AccountView` (connexion, d'après Sign In `101:9004`),
-  mot de passe oublié / réinitialisation / vérification e-mail, `ProfileView`,
+  `DisagreementsView`, `ExplanationView`.
+- [ ] RDS-22 Formulaires : création / édition entité, source, relation,
+  imports, PubMed, découverte, extraction en masse.
+- [ ] RDS-23 `AdminView` et `ReviewQueueView` (même flux, nouveau style).
+- [ ] RDS-24 Compte : `AccountView` (d'après Sign In `101:9004`), mot de passe
+  oublié / réinitialisation / vérification e-mail, `ProfileView`,
   `SettingsView`, `ChangePasswordView`.
 
 ### Phase 5 — Finition et livraison
-- [ ] RDS-23 Mettre à jour les tests unitaires de navigation
-  (`frontend/src/components/__tests__`, `views/__tests__`) et les tests e2e qui
-  dépendent de la barre actuelle : `e2e/tests/navigation/navigation.spec.ts`,
-  `search/global.spec.ts`, `i18n/language-switch.spec.ts`,
-  `auth/token-refresh.spec.ts`, `synthesis/viewing.spec.ts`,
-  `disagreements/viewing.spec.ts`, `sources/export.spec.ts`,
-  `relations/export.spec.ts`.
-- [ ] RDS-24 Contrôle d'accessibilité : contrastes du gris `#A3AED0` sur blanc
-  (probablement sous 4.5:1 pour du texte courant ; le réserver aux libellés
-  secondaires ou l'assombrir), navigation clavier de la sidebar, focus visibles.
-- [ ] RDS-25 Captures avant / après des pages principales en clair et sombre,
-  desktop et mobile, sur dev.
-- [ ] RDS-26 Release vers algiagraph.com (sur go explicite).
+- [ ] RDS-25 Contrôle d'accessibilité : contrastes réels à l'écran en clair et
+  sombre, focus visibles, navigation clavier complète, cibles tactiles ≥ 44 px.
+- [ ] RDS-26 Captures « après » comparées à RDS-0c, en clair et sombre,
+  375 / 768 / 1440 px.
+- [ ] RDS-27 Mettre à jour `docs/product/UX.md` (écarts listés plus haut) et
+  `AGENTS.md`, dont la section « Local environment » décrit encore
+  `algiagraph.com` comme stack de dev.
+- [ ] RDS-28 Release de `HEAD` vers algiagraph.com, sur go explicite, une fois
+  les phases 1 à 5 terminées.
 
 ## Modules impactés
 
 - `frontend/src/main.tsx`, nouveau `frontend/src/theme/`
 - `frontend/src/components/Layout.tsx`, `components/layout/*`,
-  `components/ProfileMenu.tsx`, `components/GlobalSearch.tsx`
-- nouveau `frontend/src/config/navigation.ts`
-- `frontend/src/views/*` (38 vues), composants métier de `frontend/src/components/`
+  `components/ProfileMenu.tsx`, `components/GlobalSearch.tsx`,
+  `components/filters/FilterDrawer.tsx`
+- nouveau `frontend/src/config/navigation.ts`, `frontend/src/app/routes.tsx`
+- `frontend/src/views/*` (36 vues hors `LegacyPropertyRedirect` et
+  `NotificationDemoView`), composants métier de `frontend/src/components/`
 - `frontend/src/i18n/en.json`, `fr.json`
-- `frontend/package.json` (police)
+- `frontend/package.json` (`@fontsource/dm-sans`)
 - tests `frontend/src/**/__tests__`, `e2e/tests/**`
+- `docs/product/UX.md`, `AGENTS.md`
 
 ## Validation
 
 - `cd frontend && npx tsc --noEmit && npm run lint && npm test`
-- Suite e2e (`docker-compose.e2e.yml`, voir `docs/development/E2E_TESTING_GUIDE.md`)
-- Vérification visuelle sur `dev.algiagraph.com` à 375 px, 768 px et 1440 px,
-  en clair et en sombre.
+- Suite e2e (`docker-compose.e2e.yml`, voir
+  `docs/development/E2E_TESTING_GUIDE.md`) en fin de phase 2 et de phase 4.
+- Vérification visuelle sur dev.algiagraph.com à 375, 768 et 1440 px, en clair
+  et en sombre.
 
 ## Risques
 
-- Volume : 38 vues et de nombreux `sx` en ligne. Mitigation : poser thème et
-  coquille d'abord ; l'essentiel du gain visuel vient des overrides globaux,
-  les vues suivent ensuite par lots.
-- Tables denses : le style aéré d'Horizon réduit la densité, alors que les
-  vues de preuves sont riches en données. Prévoir une variante compacte.
-- Tests e2e cassés par le changement de navigation : adapter les sélecteurs
-  aux rôles ARIA (`navigation`, `link`) plutôt qu'à la structure.
-- Contraste du gris secondaire (voir RDS-24).
+- Release accidentelle d'un état intermédiaire : `demo.sh release` publie
+  `HEAD` par défaut ; pendant la refonte, toujours passer le commit de
+  référence (RDS-Q4).
+- Volume : 36 vues et de nombreux `sx` en ligne. Les overrides globaux de la
+  phase 1 apportent l'essentiel du changement visuel ; les vues suivent par
+  lots.
+- Lisibilité scientifique : le style aéré d'Horizon réduit la densité et ses
+  couleurs sémantiques sont trop pâles. Variante dense (RDS-15) et variantes AA
+  (RDS-5).
+- `InferencesView` charge l'inférence entité par entité
+  (`views/InferencesView.tsx:149`) ; la mettre dans le menu principal la rendra
+  plus visitée. À surveiller sur dev ; un correctif serait un chantier backend
+  séparé.
+- Tests e2e cassés par la nouvelle navigation : réparés dans la phase 2 même
+  (RDS-12), pas en fin de chantier.
 
 ## Statut
 
-planned — plan rédigé le 2026-12-02, aucune implémentation commencée.
+planned — plan révisé le 2026-12-02, aucune implémentation commencée.
