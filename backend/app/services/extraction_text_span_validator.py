@@ -64,6 +64,11 @@ def _canonical_typography(text: str) -> str:
     return _UNICODE_SPACES_RE.sub(" ", _UNICODE_DASHES_RE.sub("-", text)).strip()
 
 
+# Qualifiers outside the claim's identity: when the source never names them they are
+# dropped from the relation instead of rejecting it.
+DROPPABLE_QUALIFIER_ROLES = {"population"}
+
+
 @dataclass
 class ValidationResult:
     """
@@ -363,6 +368,7 @@ class TextSpanValidator:
         in a treatment claim…) only need to appear somewhere in the source: an abstract
         names the studied population once, not in every result sentence."""
         invalid_flags: list[str] = []
+        invented: list[ExtractedRole] = []
         core_role_types = {
             role_type
             for role_group in get_missing_required_relation_roles(relation.relation_type, [])
@@ -387,10 +393,17 @@ class TextSpanValidator:
             if self._agent_named_by_reference(role, local_span, source_text, candidate_mentions, entity_lookup):
                 continue
 
+            if role.role_type in DROPPABLE_QUALIFIER_ROLES and source_text:
+                invented.append(role)
+                continue
             invalid_flags.append(
                 f"ungrounded_relation_role:{role.role_type}:{role.entity_slug}"
             )
 
+        if invented:
+            # A population the source never names was invented by the model. It only
+            # qualifies the claim, so drop it and judge the claim on what the text supports.
+            relation.roles = [role for role in relation.roles if role not in invented]
         return invalid_flags
 
     def _agent_named_by_reference(

@@ -847,3 +847,58 @@ async def test_orchestrator_validation_flags_missing_relation_text_span():
 
     assert len(relations) == 1
     assert any("text_span_not_found" in flag for flag in relation_results[0].flags)
+
+
+def _entity(slug, category, span):
+    return ExtractedEntity(slug=slug, category=category, confidence="high", text_span=span)
+
+
+def test_invented_population_is_dropped_not_the_claim():
+    source = "We reviewed trials in IBS. Duloxetine reduced pain compared with placebo."
+    relation = ExtractedRelation(
+        relation_type="treats",
+        roles=[
+            {"entity_slug": "duloxetine", "role_type": "agent"},
+            {"entity_slug": "pain", "role_type": "target"},
+            {"entity_slug": "adults", "role_type": "population"},
+        ],
+        confidence="high",
+        text_span="Duloxetine reduced pain compared with placebo.",
+    )
+    lookup = {
+        "duloxetine": _entity("duloxetine", "drug", "Duloxetine"),
+        "pain": _entity("pain", "symptom", "pain"),
+        "adults": _entity("adults", "population", "adults"),
+    }
+
+    result = TextSpanValidator(validation_level="moderate").validate_relation(relation, source, entity_lookup=lookup)
+
+    assert result.is_valid is True
+    assert [r.role_type for r in relation.roles] == ["agent", "target"]
+
+
+def test_named_population_is_kept_and_ungrounded_condition_still_rejects():
+    source = "Adults with migraine were studied. Duloxetine reduced pain compared with placebo."
+    relation = ExtractedRelation(
+        relation_type="treats",
+        roles=[
+            {"entity_slug": "duloxetine", "role_type": "agent"},
+            {"entity_slug": "pain", "role_type": "target"},
+            {"entity_slug": "adults", "role_type": "population"},
+            {"entity_slug": "endometriosis", "role_type": "condition"},
+        ],
+        confidence="high",
+        text_span="Duloxetine reduced pain compared with placebo.",
+    )
+    lookup = {
+        "duloxetine": _entity("duloxetine", "drug", "Duloxetine"),
+        "pain": _entity("pain", "symptom", "pain"),
+        "adults": _entity("adults", "population", "Adults"),
+        "endometriosis": _entity("endometriosis", "disease", "endometriosis"),
+    }
+
+    result = TextSpanValidator(validation_level="moderate").validate_relation(relation, source, entity_lookup=lookup)
+
+    assert result.is_valid is False
+    assert "ungrounded_relation_role:condition:endometriosis" in result.flags
+    assert "population" in [r.role_type for r in relation.roles]
