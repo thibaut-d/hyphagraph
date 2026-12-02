@@ -10,7 +10,6 @@ import {
   TextField,
   Alert,
   Divider,
-  IconButton,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -28,6 +27,7 @@ import { updateProfile, deactivateAccount, deleteAccount } from "../api/auth";
 import { useAuthContext } from "../auth/AuthContext";
 import { useNotification } from "../notifications/NotificationContext";
 import { useAsyncAction } from "../hooks/useAsyncAction";
+import { PageHeader, SectionCard } from "../components/ui";
 
 export function SettingsView() {
   const { t } = useTranslation();
@@ -112,17 +112,22 @@ export function SettingsView() {
   };
 
   return (
-    <Paper sx={{ p: 4, maxWidth: 800, mx: "auto" }}>
+    <Box sx={{ maxWidth: 960 }}>
+      <PageHeader
+        title={t("settings.title", "Settings")}
+        actions={
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate("/profile")}
+            variant="outlined"
+            size="small"
+          >
+            {t("common.back", "Back")}
+          </Button>
+        }
+      />
+      <SectionCard>
       <Stack spacing={4}>
-        {/* Header with back button */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <IconButton onClick={() => navigate("/profile")} size="small">
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant="h5" sx={{ fontWeight: 600 }}>
-            {t("settings.title", "Settings")}
-          </Typography>
-        </Box>
 
         {/* Success message */}
         {success && <Alert severity="success">{success}</Alert>}
@@ -356,6 +361,7 @@ export function SettingsView() {
           </Button>
         </DialogActions>
       </Dialog>
-    </Paper>
+      </SectionCard>
+    </Box>
   );
 }

@@ -1,7 +1,6 @@
 import { Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Paper,
   Typography,
   Stack,
   Box,
@@ -9,13 +8,13 @@ import {
   Divider,
 } from "@mui/material";
 import {
-  Person as PersonIcon,
   VpnKey as VpnKeyIcon,
   Settings as SettingsIcon,
 } from "@mui/icons-material";
 
 import { useAuthContext } from "../auth/AuthContext";
 import { UserAvatar } from "../components/UserAvatar";
+import { PageHeader, SectionCard } from "../components/ui";
 
 export function ProfileView() {
   const { t } = useTranslation();
@@ -31,94 +30,69 @@ export function ProfileView() {
   }
 
   return (
-    <Paper sx={{ p: { xs: 2, sm: 4 }, maxWidth: 800, mx: "auto" }}>
+    <Box sx={{ maxWidth: 800 }}>
+      <PageHeader
+        title={t("profile.my_profile", "My Profile")}
+        subtitle={t("profile.signed_in", "Signed in")}
+      />
       <Stack spacing={3}>
-        {/* Header with avatar */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
-          <UserAvatar email={user.email} size={80} />
-          <Box>
-            <Typography variant="h4" sx={{ fontWeight: 600 }}>
-              {t("profile.my_profile", "My Profile")}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {t("profile.signed_in", "Signed in")}
-            </Typography>
-          </Box>
-        </Box>
+        <SectionCard>
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={3} alignItems={{ sm: "center" }}>
+            <UserAvatar email={user.email} size={80} />
+            <Stack spacing={2} sx={{ minWidth: 0 }}>
+              <Box>
+                <Typography variant="body2" color="text.secondary" fontWeight={500}>
+                  {t("profile.email_label", "Email address")}
+                </Typography>
+                <Typography variant="body1" fontWeight={700} sx={{ overflowWrap: "anywhere" }}>
+                  {user.email}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography variant="body2" color="text.secondary" fontWeight={500}>
+                  {t("profile.user_id", "User ID")}
+                </Typography>
+                <Typography variant="body2" sx={{ fontFamily: "monospace", overflowWrap: "anywhere" }}>
+                  {user.id}
+                </Typography>
+              </Box>
+            </Stack>
+          </Stack>
+        </SectionCard>
 
-        <Divider />
-
-        {/* User information */}
-        <Box>
-          <Typography
-            variant="subtitle2"
-            color="text.secondary"
-            sx={{ mb: 0.5 }}
-          >
-            {t("profile.email_label", "Email address")}
-          </Typography>
-          <Typography variant="body1" sx={{ fontWeight: 500 }}>
-            {user.email}
-          </Typography>
-        </Box>
-
-        <Box>
-          <Typography
-            variant="subtitle2"
-            color="text.secondary"
-            sx={{ mb: 0.5 }}
-          >
-            {t("profile.user_id", "User ID")}
-          </Typography>
-          <Typography variant="body2" sx={{ fontFamily: "monospace" }}>
-            {user.id}
-          </Typography>
-        </Box>
-
-        <Divider />
-
-        {/* Action buttons */}
-        <Stack spacing={2}>
-          <Typography variant="h6" sx={{ fontWeight: 600 }}>
-            {t("profile.account_actions", "Account Actions")}
-          </Typography>
-
-          <Button
-            variant="outlined"
-            startIcon={<VpnKeyIcon />}
-            onClick={() => navigate("/change-password")}
-            sx={{ justifyContent: "flex-start" }}
-          >
-            {t("profile.change_password", "Change Password")}
-          </Button>
-
-          <Button
-            variant="outlined"
-            startIcon={<SettingsIcon />}
-            onClick={() => navigate("/settings")}
-            sx={{ justifyContent: "flex-start" }}
-          >
-            {t("profile.settings", "Settings")}
-          </Button>
-        </Stack>
-
-        <Divider />
-
-        {/* Logout button */}
-        <Box sx={{ pt: 2 }}>
-          <Button
-            variant="outlined"
-            color="error"
-            onClick={() => {
-              logout();
-              navigate("/account");
-            }}
-            fullWidth
-          >
-            {t("profile.logout", "Logout")}
-          </Button>
-        </Box>
+        <SectionCard title={t("profile.account_actions", "Account Actions")}>
+          <Stack spacing={2}>
+            <Button
+              variant="outlined"
+              startIcon={<VpnKeyIcon />}
+              onClick={() => navigate("/change-password")}
+              sx={{ justifyContent: "flex-start" }}
+            >
+              {t("profile.change_password", "Change Password")}
+            </Button>
+            <Button
+              variant="outlined"
+              startIcon={<SettingsIcon />}
+              onClick={() => navigate("/settings")}
+              sx={{ justifyContent: "flex-start" }}
+            >
+              {t("profile.settings", "Settings")}
+            </Button>
+            <Divider />
+            <Button
+              variant="outlined"
+              color="error"
+              onClick={() => {
+                logout();
+                navigate("/account");
+              }}
+              fullWidth
+            >
+              {t("profile.logout", "Logout")}
+            </Button>
+          </Stack>
+        </SectionCard>
       </Stack>
-    </Paper>
+    </Box>
   );
 }

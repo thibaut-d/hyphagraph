@@ -6,3 +6,4 @@ export { StatusBadge } from "./StatusBadge";
 export { DirectionBadge } from "./DirectionBadge";
 export type { StatusTone } from "./StatusBadge";
 export { LoadingState, EmptyState, ErrorState } from "./states";
+export { AuthCard, LabelledField } from "./AuthCard";

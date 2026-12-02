@@ -359,9 +359,16 @@ de la phase 3.
   revue (plus aucun `text.disabled` dans `frontend/src`). Vérifié sur la pile
   e2e. Pendant ces captures, la pile e2e exposée publiquement a été exploitée :
   voir la section « Security » de `TODO.md` (corrigé : ports sur 127.0.0.1).
-- [ ] RDS-24 Compte : `AccountView` (d'après Sign In `101:9004`), mot de passe
+- [x] RDS-24 Compte : `AccountView` (d'après Sign In `101:9004`), mot de passe
   oublié / réinitialisation / vérification e-mail, `ProfileView`,
   `SettingsView`, `ChangePasswordView`.
+
+  Lot 5 fait le 2026-12-02 : nouvel `AuthCard` (carte centrée, titre `h1`,
+  champs à libellé au-dessus via `LabelledField`) pour la connexion et les
+  quatre pages mot de passe oublié / réinitialisation / vérification d'e-mail /
+  renvoi, qui étaient en HTML brut avec des couleurs codées en dur (illisibles
+  en mode sombre) ; `PageHeader` + cartes pour profil, paramètres, mot de passe.
+  La phase 4 est terminée.
 
 ### Phase 5 — Finition et livraison
 - [ ] RDS-25 Contrôle d'accessibilité : contrastes réels à l'écran en clair et
@@ -416,4 +423,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0 à 4 faites le 2026-12-02 (reste le lot « compte » et la phase 5).
+in progress — phases 0 à 4 faites le 2026-12-02 ; reste la phase 5.

@@ -13,6 +13,7 @@ import {
 import { login as apiLogin, register as apiRegister } from "../api/auth";
 import { useAuth } from "../auth/useAuth";
 import { useAsyncAction } from "../hooks/useAsyncAction";
+import { AuthCard } from "../components/ui";
 
 export function AccountView() {
   const { t } = useTranslation();
@@ -107,7 +108,7 @@ export function AccountView() {
   }
 
   return (
-    <Paper sx={{ p: 3 }}>
+    <AuthCard title={t("account.login", "Login")}>
       <Stack
         component="form"
         spacing={2}
@@ -121,10 +122,6 @@ export function AccountView() {
           void handleLogin();
         }}
       >
-        <Typography variant="h5">
-          {t("account.login", "Login")}
-        </Typography>
-
         <TextField
           label={t("account.email", "Email")}
           name="email"
@@ -224,6 +221,6 @@ export function AccountView() {
           {t("account.forgot_password", "Forgot password?")}
         </Link>
       </Stack>
-    </Paper>
+    </AuthCard>
   );
 }

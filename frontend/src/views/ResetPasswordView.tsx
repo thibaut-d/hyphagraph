@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link as RouterLink } from "react-router-dom";
+import { Alert, AlertTitle, Box, Button, Link, Stack } from "@mui/material";
+import { AuthCard, LabelledField } from "../components/ui";
 import { useTranslation } from "react-i18next";
 import { resetPassword } from "../api/auth";
 import { useNotification } from "../notifications/NotificationContext";
@@ -69,181 +71,75 @@ export default function ResetPasswordView() {
     }
   };
 
+  const backToLogin = (
+    <Link component={RouterLink} to="/account" underline="hover">
+      {t("reset_password.back_to_login")}
+    </Link>
+  );
+
   if (success) {
     return (
-      <div style={{ maxWidth: "400px", margin: "100px auto", padding: "20px" }}>
-        <div
-          style={{
-            background: "#f0fdf4",
-            border: "1px solid #22c55e",
-            borderRadius: "8px",
-            padding: "20px",
-            marginBottom: "20px",
-          }}
-        >
-          <h2 style={{ margin: "0 0 10px 0", color: "#15803d" }}>
-            {t("reset_password.success_title")}
-          </h2>
-          <p style={{ margin: 0, color: "#166534" }}>
-            {t("reset_password.success_message")}
-          </p>
-          <p
-            style={{
-              margin: "10px 0 0 0",
-              fontSize: "14px",
-              color: "#166534",
-            }}
-          >
-            {t("reset_password.success_redirect")}
-          </p>
-        </div>
-
-        <Link
-          to="/account"
-          style={{
-            display: "block",
-            textAlign: "center",
-            color: "#0ea5e9",
-            textDecoration: "none",
-          }}
-        >
-          {t("reset_password.go_to_login")}
-        </Link>
-      </div>
+      <AuthCard
+        title={t("reset_password.title")}
+        footer={
+          <Link component={RouterLink} to="/account" underline="hover">
+            {t("reset_password.go_to_login")}
+          </Link>
+        }
+      >
+        <Alert severity="success">
+          <AlertTitle>{t("reset_password.success_title")}</AlertTitle>
+          {t("reset_password.success_message")}
+          <Box sx={{ mt: 1 }}>{t("reset_password.success_redirect")}</Box>
+        </Alert>
+      </AuthCard>
     );
   }
 
   return (
-    <div style={{ maxWidth: "400px", margin: "100px auto", padding: "20px" }}>
-      <h1 style={{ marginBottom: "10px" }}>{t("reset_password.title")}</h1>
-      <p style={{ color: "#666", marginBottom: "30px" }}>
-        {t("reset_password.subtitle")}
-      </p>
-
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "20px" }}>
-          <label
-            style={{
-              display: "block",
-              marginBottom: "5px",
-              fontWeight: "500",
-            }}
-          >
-            {t("change_password.new_password")}
-          </label>
-          <input
-            type="password"
-            value={newPassword}
-            onChange={(e) => {
-              setNewPassword(e.target.value);
-              clearValidationMessage("newPassword");
-            }}
-            required
-            disabled={isRunning || !token}
-            placeholder={t("reset_password.new_password_placeholder")}
-            style={{
-              width: "100%",
-              padding: "10px",
-              fontSize: "16px",
-              border: `1px solid ${hasFieldError("newPassword") ? "#c00" : "#ddd"}`,
-              borderRadius: "4px",
-              boxSizing: "border-box",
-            }}
-          />
-          {getFieldError("newPassword") && (
-            <div style={{ marginTop: "5px", color: "#c00", fontSize: "14px" }}>
-              {getFieldError("newPassword")}
-            </div>
-          )}
-        </div>
-
-        <div style={{ marginBottom: "20px" }}>
-          <label
-            style={{
-              display: "block",
-              marginBottom: "5px",
-              fontWeight: "500",
-            }}
-          >
-            {t("change_password.confirm_password")}
-          </label>
-          <input
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => {
-              setConfirmPassword(e.target.value);
-              clearValidationMessage("confirmPassword");
-            }}
-            required
-            disabled={isRunning || !token}
-            placeholder={t("reset_password.confirm_password_placeholder")}
-            style={{
-              width: "100%",
-              padding: "10px",
-              fontSize: "16px",
-              border: `1px solid ${hasFieldError("confirmPassword") ? "#c00" : "#ddd"}`,
-              borderRadius: "4px",
-              boxSizing: "border-box",
-            }}
-          />
-          {getFieldError("confirmPassword") && (
-            <div style={{ marginTop: "5px", color: "#c00", fontSize: "14px" }}>
-              {getFieldError("confirmPassword")}
-            </div>
-          )}
-        </div>
-
-        {submitError && (
-          <div
-            style={{
-              background: "#fee",
-              border: "1px solid #fcc",
-              borderRadius: "4px",
-              padding: "10px",
-              marginBottom: "20px",
-              color: "#c00",
-            }}
-          >
-            {submitError}
-          </div>
-        )}
-
-        <button
-          type="submit"
+    <AuthCard
+      title={t("reset_password.title")}
+      subtitle={t("reset_password.subtitle")}
+      footer={backToLogin}
+    >
+      <Stack component="form" spacing={2.5} onSubmit={handleSubmit}>
+        <LabelledField
+          id="reset-password-new"
+          label={t("change_password.new_password")}
+          type="password"
+          value={newPassword}
+          onChange={(e) => {
+            setNewPassword(e.target.value);
+            clearValidationMessage("newPassword");
+          }}
+          required
           disabled={isRunning || !token}
-          style={{
-            width: "100%",
-            padding: "12px",
-            fontSize: "16px",
-            fontWeight: "600",
-            color: "white",
-            background: isRunning || !token ? "#ccc" : "#0ea5e9",
-            border: "none",
-            borderRadius: "4px",
-            cursor: isRunning || !token ? "not-allowed" : "pointer",
+          placeholder={t("reset_password.new_password_placeholder")}
+          error={hasFieldError("newPassword")}
+          helperText={getFieldError("newPassword")}
+        />
+        <LabelledField
+          id="reset-password-confirm"
+          label={t("change_password.confirm_password")}
+          type="password"
+          value={confirmPassword}
+          onChange={(e) => {
+            setConfirmPassword(e.target.value);
+            clearValidationMessage("confirmPassword");
           }}
-        >
-          {isRunning ? t("reset_password.resetting") : t("reset_password.submit")}
-        </button>
-      </form>
+          required
+          disabled={isRunning || !token}
+          placeholder={t("reset_password.confirm_password_placeholder")}
+          error={hasFieldError("confirmPassword")}
+          helperText={getFieldError("confirmPassword")}
+        />
 
-      <div
-        style={{
-          marginTop: "20px",
-          textAlign: "center",
-          fontSize: "14px",
-        }}
-      >
-        <Link
-          to="/account"
-          style={{
-            color: "#0ea5e9",
-            textDecoration: "none",
-          }}
-        >
-          {t("reset_password.back_to_login")}
-        </Link>
-      </div>
-    </div>
+        {submitError && <Alert severity="error">{submitError}</Alert>}
+
+        <Button type="submit" variant="contained" size="large" fullWidth disabled={isRunning || !token}>
+          {isRunning ? t("reset_password.resetting") : t("reset_password.submit")}
+        </Button>
+      </Stack>
+    </AuthCard>
   );
 }

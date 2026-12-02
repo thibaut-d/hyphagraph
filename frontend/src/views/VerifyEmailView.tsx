@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
+import { useNavigate, useSearchParams, Link as RouterLink } from "react-router-dom";
+import { Alert, Box, CircularProgress, Link, Stack } from "@mui/material";
+import { AuthCard } from "../components/ui";
 import { useTranslation } from "react-i18next";
 import { verifyEmail } from "../api/auth";
 import { parseError } from "../utils/errorHandler";
@@ -46,130 +48,51 @@ export default function VerifyEmailView() {
 
   if (loading) {
     return (
-      <div style={{ maxWidth: "400px", margin: "100px auto", padding: "20px" }}>
-        <div
-          style={{
-            background: "#f0f9ff",
-            border: "1px solid #0ea5e9",
-            borderRadius: "8px",
-            padding: "20px",
-            textAlign: "center",
-          }}
-        >
-          <h2 style={{ margin: "0 0 10px 0", color: "#0369a1" }}>
-            {t("verify_email.loading_title")}
-          </h2>
-          <p style={{ margin: 0, color: "#0c4a6e" }}>
-            {t("verify_email.loading_message")}
-          </p>
-        </div>
-      </div>
+      <AuthCard title={t("verify_email.loading_title")}>
+        <Alert severity="info" icon={<CircularProgress size={20} />}>
+          {t("verify_email.loading_message")}
+        </Alert>
+      </AuthCard>
     );
   }
 
   if (success) {
     return (
-      <div style={{ maxWidth: "400px", margin: "100px auto", padding: "20px" }}>
-        <div
-          style={{
-            background: "#f0fdf4",
-            border: "1px solid #22c55e",
-            borderRadius: "8px",
-            padding: "20px",
-            marginBottom: "20px",
-          }}
-        >
-          <h2 style={{ margin: "0 0 10px 0", color: "#15803d" }}>
-            {t("verify_email.success_title")}
-          </h2>
-          <p style={{ margin: 0, color: "#166534" }}>
-            {t("verify_email.success_message")}
-          </p>
-          <p
-            style={{
-              margin: "10px 0 0 0",
-              fontSize: "14px",
-              color: "#166534",
-            }}
-          >
-            {t("verify_email.success_hint")}
-          </p>
-          <p
-            style={{
-              margin: "10px 0 0 0",
-              fontSize: "14px",
-              color: "#166534",
-            }}
-          >
-            {t("verify_email.success_redirect")}
-          </p>
-        </div>
-
-        <Link
-          to="/account"
-          style={{
-            display: "block",
-            textAlign: "center",
-            color: "#0ea5e9",
-            textDecoration: "none",
-          }}
-        >
-          {t("verify_email.go_to_login")}
-        </Link>
-      </div>
+      <AuthCard
+        title={t("verify_email.success_title")}
+        footer={
+          <Link component={RouterLink} to="/account" underline="hover">
+            {t("verify_email.go_to_login")}
+          </Link>
+        }
+      >
+        <Alert severity="success">
+          {t("verify_email.success_message")}
+          <Box sx={{ mt: 1 }}>{t("verify_email.success_hint")}</Box>
+          <Box sx={{ mt: 1 }}>{t("verify_email.success_redirect")}</Box>
+        </Alert>
+      </AuthCard>
     );
   }
 
   return (
-    <div style={{ maxWidth: "400px", margin: "100px auto", padding: "20px" }}>
-      <div
-        style={{
-          background: "#fee",
-          border: "1px solid #fcc",
-          borderRadius: "8px",
-          padding: "20px",
-          marginBottom: "20px",
-        }}
-      >
-        <h2 style={{ margin: "0 0 10px 0", color: "#c00" }}>
-          {t("verify_email.error_title")}
-        </h2>
-        <p style={{ margin: 0, color: "#900" }}>{error}</p>
-        <p
-          style={{
-            margin: "10px 0 0 0",
-            fontSize: "14px",
-            color: "#900",
-          }}
-        >
-          {t("verify_email.error_hint")}
-        </p>
-      </div>
-
-      <div style={{ textAlign: "center" }}>
-        <Link
-          to="/resend-verification"
-          style={{
-            display: "inline-block",
-            marginBottom: "10px",
-            color: "#0ea5e9",
-            textDecoration: "none",
-            fontWeight: "500",
-          }}
-        >
-          {t("verify_email.resend_link")}
-        </Link>
-        <br />
-        <Link
-          to="/account"
-          style={{
-            color: "#0ea5e9",
-            textDecoration: "none",
-          }}
-        >
-          {t("verify_email.back_to_login")}
-        </Link>
-      </div>
-    </div>
+    <AuthCard
+      title={t("verify_email.error_title")}
+      footer={
+        <Stack spacing={1} alignItems="center">
+          <Link component={RouterLink} to="/resend-verification" underline="hover">
+            {t("verify_email.resend_link")}
+          </Link>
+          <Link component={RouterLink} to="/account" underline="hover">
+            {t("verify_email.back_to_login")}
+          </Link>
+        </Stack>
+      }
+    >
+      <Alert severity="error">
+        {error}
+        <Box sx={{ mt: 1 }}>{t("verify_email.error_hint")}</Box>
+      </Alert>
+    </AuthCard>
   );
 }

@@ -2,8 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Paper,
-  Typography,
   Stack,
   TextField,
   Button,
@@ -22,6 +20,7 @@ import { changePassword } from "../api/auth";
 import { useAuthContext } from "../auth/AuthContext";
 import { useAsyncAction } from "../hooks/useAsyncAction";
 import { useValidationMessage } from "../hooks/useValidationMessage";
+import { PageHeader, SectionCard } from "../components/ui";
 
 type ValidationField = "newPassword" | "confirmPassword";
 
@@ -102,24 +101,26 @@ export function ChangePasswordView() {
   };
 
   return (
-    <Paper sx={{ p: 4, maxWidth: 600, mx: "auto" }}>
-      <Stack spacing={3}>
-        {/* Header with back button */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <IconButton onClick={() => navigate("/profile")} size="small">
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant="h5" sx={{ fontWeight: 600 }}>
-            {t("change_password.title", "Change Password")}
-          </Typography>
-        </Box>
-
-        <Typography variant="body2" color="text.secondary">
-          {t(
+    <Box sx={{ maxWidth: 960 }}>
+      <PageHeader
+        title={t("change_password.title", "Change Password")}
+        subtitle={t(
             "change_password.description",
             "Enter your current password and choose a new password. Your new password must be at least 8 characters long."
           )}
-        </Typography>
+        actions={
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate("/profile")}
+            variant="outlined"
+            size="small"
+          >
+            {t("common.back", "Back")}
+          </Button>
+        }
+      />
+      <SectionCard>
+      <Stack spacing={3}>
 
         {/* Success message */}
         {success && (
@@ -239,6 +240,7 @@ export function ChangePasswordView() {
           </Stack>
         </form>
       </Stack>
-    </Paper>
+      </SectionCard>
+    </Box>
   );
 }
