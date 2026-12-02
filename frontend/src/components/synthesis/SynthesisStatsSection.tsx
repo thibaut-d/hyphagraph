@@ -1,11 +1,10 @@
 import { useTranslation } from "react-i18next";
-import {
-  Card,
-  CardContent,
-  Grid,
-  LinearProgress,
-  Typography,
-} from "@mui/material";
+import { Box, LinearProgress } from "@mui/material";
+import HubRoundedIcon from "@mui/icons-material/HubRounded";
+import LibraryBooksRoundedIcon from "@mui/icons-material/LibraryBooksRounded";
+import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
+import CategoryRoundedIcon from "@mui/icons-material/CategoryRounded";
+import { StatCard } from "../ui";
 
 interface SynthesisStatsSectionProps {
   totalRelations: number;
@@ -23,55 +22,41 @@ export function SynthesisStatsSection({
   const { t } = useTranslation();
 
   return (
-    <Grid container spacing={2}>
-      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-        <Card>
-          <CardContent>
-            <Typography color="text.secondary" gutterBottom variant="body2">
-              {t("synthesis.stats.relations", "Total Relations")}
-            </Typography>
-            <Typography variant="h4">{totalRelations}</Typography>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-        <Card>
-          <CardContent>
-            <Typography color="text.secondary" gutterBottom variant="body2">
-              {t("synthesis.stats.sources", "Unique Sources")}
-            </Typography>
-            <Typography variant="h4">{uniqueSourcesCount}</Typography>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-        <Card>
-          <CardContent>
-            <Typography color="text.secondary" gutterBottom variant="body2">
-              {t("synthesis.stats.confidence", "Avg. Confidence")}
-            </Typography>
-            <Typography variant="h4">{Math.round(averageConfidence * 100)}%</Typography>
-            <LinearProgress
-              variant="determinate"
-              value={averageConfidence * 100}
-              sx={{ mt: 1 }}
-            />
-          </CardContent>
-        </Card>
-      </Grid>
-
-      <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-        <Card>
-          <CardContent>
-            <Typography color="text.secondary" gutterBottom variant="body2">
-              {t("synthesis.stats.kinds", "Relation Types")}
-            </Typography>
-            <Typography variant="h4">{relationTypeCount}</Typography>
-          </CardContent>
-        </Card>
-      </Grid>
-    </Grid>
+    <Box
+      sx={{
+        display: "grid",
+        gap: 2,
+        gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+      }}
+    >
+      <StatCard
+        icon={HubRoundedIcon}
+        label={t("synthesis.stats.relations", "Total Relations")}
+        value={totalRelations}
+      />
+      <StatCard
+        icon={LibraryBooksRoundedIcon}
+        label={t("synthesis.stats.sources", "Unique Sources")}
+        value={uniqueSourcesCount}
+      />
+      <StatCard
+        icon={VerifiedRoundedIcon}
+        label={t("synthesis.stats.confidence", "Avg. Confidence")}
+        value={`${Math.round(averageConfidence * 100)}%`}
+        hint={
+          <LinearProgress
+            variant="determinate"
+            value={averageConfidence * 100}
+            aria-label={t("synthesis.stats.confidence", "Avg. Confidence")}
+            sx={{ mt: 1, height: 6, minWidth: 120 }}
+          />
+        }
+      />
+      <StatCard
+        icon={CategoryRoundedIcon}
+        label={t("synthesis.stats.kinds", "Relation Types")}
+        value={relationTypeCount}
+      />
+    </Box>
   );
 }

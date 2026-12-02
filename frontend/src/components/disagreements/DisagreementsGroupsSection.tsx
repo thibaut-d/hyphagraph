@@ -73,7 +73,7 @@ function EvidenceTable({
                 <TableRow>
                   <TableCell>{t("disagreements.table.relation", "Relation")}</TableCell>
                   <TableCell>{t("disagreements.table.context", "Context")}</TableCell>
-                  <TableCell>{t("disagreements.table.confidence", "Confidence")}</TableCell>
+                  <TableCell align="right" sx={{ whiteSpace: "nowrap" }}>{t("disagreements.table.confidence", "Confidence")}</TableCell>
                   <TableCell>{t("disagreements.table.source", "Source")}</TableCell>
                 </TableRow>
               </TableHead>
@@ -116,7 +116,7 @@ function EvidenceTable({
                           )}
                         </Stack>
                       </TableCell>
-                      <TableCell>
+                      <TableCell align="right" sx={{ fontVariantNumeric: "tabular-nums" }}>
                         {relation.confidence != null
                           ? `${Math.round(relation.confidence * 100)}%`
                           : "-"}
@@ -198,7 +198,7 @@ export function DisagreementsGroupsSection({
             </AccordionSummary>
             <AccordionDetails>
               <Grid container spacing={2}>
-                <Grid size={{ xs: 12, md: 6 }}>
+                <Grid size={{ xs: 12, xl: 6 }}>
                   <EvidenceTable
                     title={t("disagreements.supporting", {
                       defaultValue: "Supporting ({{count}})",
@@ -212,7 +212,7 @@ export function DisagreementsGroupsSection({
                   />
                 </Grid>
 
-                <Grid size={{ xs: 12, md: 6 }}>
+                <Grid size={{ xs: 12, xl: 6 }}>
                   <EvidenceTable
                     title={t("disagreements.contradicting", {
                       defaultValue: "Contradicting ({{count}})",

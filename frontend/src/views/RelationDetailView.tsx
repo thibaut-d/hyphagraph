@@ -31,29 +31,11 @@ import type { SourceRead } from "../types/source";
 import { useAsyncResource } from "../hooks/useAsyncResource";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { useNotification } from "../notifications/NotificationContext";
+import { DirectionBadge, PageHeader } from "../components/ui";
 
 interface RelationDetailData {
   relation: RelationRead;
   source: SourceRead | null;
-}
-
-function formatDirectionColor(direction: string | null | undefined) {
-  switch (direction) {
-    case "supports":
-      return "success";
-    case "contradicts":
-      return "error";
-    default:
-      return "default";
-  }
-}
-
-function formatDirectionLabel(direction: string | null | undefined, fallback: string) {
-  if (!direction) {
-    return fallback;
-  }
-
-  return direction.replace(/[_-]+/g, " ");
 }
 
 function formatNotes(notes: string | Record<string, string> | null | undefined) {
@@ -134,109 +116,108 @@ export function RelationDetailView() {
 
   return (
     <Stack spacing={3}>
-      <Breadcrumbs>
-        <Link component={RouterLink} to="/relations" underline="hover">
-          {t("relations.title", "Relations")}
-        </Link>
-        {source ? (
-          <Link component={RouterLink} to={`/sources/${source.id}`} underline="hover">
-            {source.title}
-          </Link>
-        ) : (
-          <Typography color="text.primary">
-            {relation.source_id}
-          </Typography>
-        )}
-        <Typography color="text.primary">
-          {relation.kind || t("relation.untitled", "Untitled relation")}
-        </Typography>
-      </Breadcrumbs>
-
-      <Box>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate(`/sources/${relation.source_id}`)}
-          variant="outlined"
-          size="small"
-        >
-          {t("common.back", "Back to source")}
-        </Button>
-      </Box>
-
-      <Paper sx={{ p: 3 }}>
-        <Stack spacing={2}>
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            justifyContent="space-between"
-            spacing={2}
-          >
-            <Box>
-              <Typography variant="h4" component="h1">
-                {relation.kind || t("relation.untitled", "Untitled relation")}
+      <PageHeader
+        overline={
+          <Breadcrumbs aria-label={t("relation.breadcrumb", "Relation breadcrumb")} sx={{ fontSize: "0.875rem" }}>
+            <Link component={RouterLink} to="/relations" underline="hover" color="inherit">
+              {t("relations.title", "Relations")}
+            </Link>
+            {source ? (
+              <Link
+                component={RouterLink}
+                to={`/sources/${source.id}`}
+                underline="hover"
+                color="inherit"
+                title={source.title ?? undefined}
+                sx={{ display: "inline-block", maxWidth: { xs: 160, md: 360 }, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", verticalAlign: "bottom" }}
+              >
+                {source.title}
+              </Link>
+            ) : (
+              <Typography fontSize="inherit" color="text.primary">
+                {relation.source_id}
               </Typography>
-              <Typography variant="subtitle1" sx={{ mt: 1 }}>
-                {participantSummary || t("relation.no_participants", "No linked participants")}
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                {t(
-                  "relation.detail_description",
-                  "Document-grounded relation with explicit roles, direction, and source traceability."
-                )}
-              </Typography>
-            </Box>
-
-            <Stack direction="row" spacing={1} flexWrap="wrap">
-              <Chip
-                label={formatDirectionLabel(
-                  relation.direction,
-                  t("relation.no_direction", "No direction"),
-                )}
-                color={formatDirectionColor(relation.direction)}
-                variant="outlined"
-              />
+            )}
+            <Typography fontSize="inherit" color="text.primary">
+              {relation.kind || t("relation.untitled", "Untitled relation")}
+            </Typography>
+          </Breadcrumbs>
+        }
+        title={relation.kind || t("relation.untitled", "Untitled relation")}
+        subtitle={
+          <Stack spacing={1} component="span" sx={{ display: "flex" }}>
+            <Typography component="span" variant="body1" color="text.primary" fontWeight={500}>
+              {participantSummary || t("relation.no_participants", "No linked participants")}
+            </Typography>
+            <span>
+              {t(
+                "relation.detail_description",
+                "Document-grounded relation with explicit roles, direction, and source traceability."
+              )}
+            </span>
+            <Box component="span" sx={{ display: "flex", gap: 2, flexWrap: "wrap", alignItems: "center" }}>
+              {relation.direction ? (
+                <DirectionBadge direction={relation.direction} />
+              ) : (
+                <span>{t("relation.no_direction", "No direction")}</span>
+              )}
               <Chip
                 label={`${t("relation.roles", "Roles")}: ${relation.roles.length}`}
                 variant="outlined"
+                size="small"
               />
               <Chip
                 label={`${t("relation.confidence", "Confidence")}: ${Math.round((relation.confidence ?? 0) * 100)}%`}
-                color={(relation.confidence ?? 0) >= 0.7 ? "success" : (relation.confidence ?? 0) >= 0.4 ? "warning" : "default"}
                 variant="outlined"
+                size="small"
               />
               <Chip
                 label={`${t("relation.status", "Status")}: ${relation.status}`}
                 variant="outlined"
+                size="small"
               />
-            </Stack>
+            </Box>
           </Stack>
-
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        }
+        actions={
+          <>
             <Button
-              component={RouterLink}
-              to={`/relations/${relation.id}/edit`}
-              startIcon={<EditIcon />}
-              variant="contained"
+              startIcon={<ArrowBackIcon />}
+              onClick={() => navigate(`/sources/${relation.source_id}`)}
+              variant="outlined"
+              size="small"
             >
-              {t("common.edit", "Edit")}
+              {t("common.back", "Back to source")}
             </Button>
             <Button
               component={RouterLink}
               to={`/sources/${relation.source_id}`}
               endIcon={<OpenInNewIcon />}
               variant="outlined"
+              size="small"
             >
               {t("relation.view_source", "View source")}
             </Button>
             <Button
+              component={RouterLink}
+              to={`/relations/${relation.id}/edit`}
+              startIcon={<EditIcon />}
+              variant="contained"
+              size="small"
+            >
+              {t("common.edit", "Edit")}
+            </Button>
+            <Button
               color="error"
               variant="outlined"
+              size="small"
               onClick={() => setDeleteDialogOpen(true)}
             >
               {t("common.delete", "Delete")}
             </Button>
-          </Stack>
-        </Stack>
-      </Paper>
+          </>
+        }
+      />
 
       <Paper sx={{ p: 3 }}>
         <Stack spacing={2}>

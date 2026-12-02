@@ -24,7 +24,7 @@ export function DirectionBadge({ direction }: { direction: string | null | undef
     <StatusBadge
       tone="pending"
       icon={RemoveCircleRoundedIcon}
-      label={direction === "neutral" ? t("evidence.neutral", "Neutral") : direction}
+      label={direction === "neutral" ? t("evidence.neutral", "Neutral") : direction.replace(/[_-]+/g, " ")}
     />
   );
 }

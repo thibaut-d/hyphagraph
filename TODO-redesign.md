@@ -295,6 +295,10 @@ Choix de la phase 3 :
   (passer à `StatCard` avec `hint`) ; en-tête « Confidence » coupé dans les
   tables des désaccords (`components/disagreements/`).
 
+- [ ] RDS-E3 (hors refonte) La fiche entité rend toutes les affirmations d'un
+  coup : ~430 000 px de haut pour fibromyalgia (970 claims), au point qu'une
+  capture d'écran Chromium sort blanche. Paginer ou replier `InferenceBlock`
+  par type de relation (`components/entity/InferenceSection.tsx`).
 - [ ] RDS-E2 (hors refonte) `GET /api/inferences/entity/{id}/detail` prend
   ~4,7 s sur dev pour fibromyalgia (970 claims, 1 315 preuves, mesuré le
   2026-12-02). À examiner côté backend ; l'interface l'affiche désormais comme
@@ -317,9 +321,16 @@ de la phase 3.
   passe `rows` / `entities` / `total` (le sous-titre affichait la variable
   brute) ; `PageHeader` laisse passer les actions sous le titre quand elles
   sont nombreuses (Sources en a 8).
-- [ ] RDS-21 Détails : `EntityDetailView`, `SourceDetailView`,
+- [x] RDS-21 Détails : `EntityDetailView`, `SourceDetailView`,
   `RelationDetailView`, `ClaimDetailView`, `SynthesisView`, `EvidenceView`,
   `DisagreementsView`, `ExplanationView`.
+  Lot 2 fait le 2026-12-02 : nouvel `EntityPageHeader` (fil d'Ariane, titre,
+  actions, onglets Vue d'ensemble / Synthèse / Désaccords / Preuves) sur la
+  fiche entité, la synthèse, les désaccords, les preuves et l'affirmation ;
+  en-têtes `PageHeader` pour source et relation ; compteurs de synthèse et de
+  désaccords en `StatCard` ; tables soutien / contradiction empilées sous
+  `xl` (elles débordaient côte à côte) ; fil d'Ariane tronqué pour les titres
+  de source longs. `ExplanationView` n'est qu'une redirection : rien à faire.
 - [ ] RDS-22 Formulaires : création / édition entité, source, relation,
   imports, PubMed, découverte, extraction en masse.
 - [ ] RDS-23 `AdminView` et `ReviewQueueView` (même flux, nouveau style).
@@ -380,4 +391,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0 à 3 et lot 1 de la phase 4 faits le 2026-12-02.
+in progress — phases 0 à 3 et lots 1–2 de la phase 4 faits le 2026-12-02.

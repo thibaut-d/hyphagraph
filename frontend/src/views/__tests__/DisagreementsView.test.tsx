@@ -5,7 +5,7 @@
  * scientific honesty principle, statistics, and navigation.
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render as rtlRender, screen, waitFor } from "@testing-library/react";
+import { render as rtlRender, screen, waitFor, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { DisagreementsView } from "../DisagreementsView";
@@ -200,9 +200,10 @@ describe("DisagreementsView", () => {
         expect(screen.queryByText("Analyzing contradictions...")).not.toBeInTheDocument();
       });
 
-      expect(screen.getByText("Entities")).toBeInTheDocument();
+      const breadcrumb = screen.getByRole("navigation", { name: "Entity breadcrumb" });
+      expect(within(breadcrumb).getByText("Entities")).toBeInTheDocument();
       expect(screen.getAllByText(/paracetamol/i).length).toBeGreaterThan(0);
-      expect(screen.getByText("Disagreements")).toBeInTheDocument();
+      expect(within(breadcrumb).getByText("Disagreements")).toBeInTheDocument();
     });
 
     it("displays scientific honesty warning", async () => {

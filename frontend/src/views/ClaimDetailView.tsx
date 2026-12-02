@@ -6,17 +6,14 @@
  */
 
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link as RouterLink } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Typography,
-  Paper,
   Stack,
   CircularProgress,
   Alert,
   Box,
-  Breadcrumbs,
-  Link,
   Card,
   CardContent,
   Chip,
@@ -38,6 +35,7 @@ import type { EntityRead } from "../types/entity";
 import { EvidenceTrace } from "../components/EvidenceTrace";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { entityPath, entitySubpath } from "../utils/entityPath";
+import { EntityPageHeader } from "../components/entity/EntityPageHeader";
 
 export function ClaimDetailView() {
   const { id, claimId } = useParams<{ id: string; claimId: string }>();
@@ -193,63 +191,54 @@ export function ClaimDetailView() {
 
   return (
     <Stack spacing={3}>
-      <Breadcrumbs>
-        <Link component={RouterLink} to="/entities" underline="hover">
-          {t("menu.entities", "Entities")}
-        </Link>
-        <Link component={RouterLink} to={canonicalEntityPath} underline="hover">
-          {entityLabel}
-        </Link>
-        <Typography color="text.primary">{statement}</Typography>
-      </Breadcrumbs>
-
-      <Box>
-        <Button
-          startIcon={<ArrowBackIcon />}
-          onClick={() => navigate(canonicalEntityPath)}
-          variant="outlined"
-          size="small"
-        >
-          {t("common.back", "Back to entity")}
-        </Button>
-      </Box>
-
-      <Paper sx={{ p: 3 }}>
-        <Stack spacing={2}>
-          <Typography variant="h4" component="h1">
-            {statement}
-          </Typography>
-          <Typography variant="subtitle1" color="text.secondary">
-            {[
-              comparators,
-              t("claim.evidence_counts", {
-                defaultValue: "{{findings}} finding(s) from {{sources}} source(s)",
-                findings: claim.finding_count,
-                sources: claim.source_count,
-              }),
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </Typography>
-
-          <Box sx={{ display: "flex", gap: 2, alignItems: "center", flexWrap: "wrap" }}>
-            <Chip icon={consensus.icon} label={consensus.label} color={consensus.color} size="medium" />
-            <Chip
-              label={t("property.confidence", "Confidence: {{value}}%", {
-                value: Math.round(explanation.confidence * 100),
-              })}
-              variant="outlined"
-            />
-            <Chip
-              label={t("property.disagreement", "Disagreement: {{value}}%", {
-                value: Math.round(explanation.disagreement * 100),
-              })}
-              variant="outlined"
-              color={explanation.disagreement > 0.3 ? "warning" : "default"}
-            />
-          </Box>
-        </Stack>
-      </Paper>
+      <EntityPageHeader
+        entityRef={entity.slug || entity.id}
+        entityLabel={entityLabel}
+        extraCrumbs={[{ label: statement }]}
+        title={statement}
+        subtitle={
+          <Stack spacing={1.5} component="span" sx={{ display: "flex" }}>
+            <span>
+              {[
+                comparators,
+                t("claim.evidence_counts", {
+                  defaultValue: "{{findings}} finding(s) from {{sources}} source(s)",
+                  findings: claim.finding_count,
+                  sources: claim.source_count,
+                }),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+            <Box component="span" sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
+              <Chip icon={consensus.icon} label={consensus.label} color={consensus.color} />
+              <Chip
+                label={t("property.confidence", "Confidence: {{value}}%", {
+                  value: Math.round(explanation.confidence * 100),
+                })}
+                variant="outlined"
+              />
+              <Chip
+                label={t("property.disagreement", "Disagreement: {{value}}%", {
+                  value: Math.round(explanation.disagreement * 100),
+                })}
+                variant="outlined"
+                color={explanation.disagreement > 0.3 ? "warning" : "default"}
+              />
+            </Box>
+          </Stack>
+        }
+        actions={
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate(canonicalEntityPath)}
+            variant="outlined"
+            size="small"
+          >
+            {t("common.back", "Back to entity")}
+          </Button>
+        }
+      />
 
       <Card>
         <CardContent>

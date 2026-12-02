@@ -1,27 +1,17 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
-import {
-  Paper,
-  Stack,
-  Box,
-  Breadcrumbs,
-  Button,
-  Chip,
-  Divider,
-  Link,
-  Typography,
-} from "@mui/material";
+import { Stack, Box, Button, Chip, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 import SearchIcon from "@mui/icons-material/Search";
-import AutoGraphIcon from "@mui/icons-material/AutoGraph";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import { EntityRead } from "../../types/entity";
 import { EntityTermsDisplay } from "../EntityTermsDisplay";
 import type { EntityTermRead } from "../../api/entityTerms";
 import { entitySubpath } from "../../utils/entityPath";
+import { SectionCard } from "../ui";
+import { EntityPageHeader } from "./EntityPageHeader";
 
 function normalizeUiLanguage(language: string): string {
   return language.split("-")[0] || "en";
@@ -75,90 +65,35 @@ export function EntityDetailHeader({
   );
 
   return (
-    <Paper sx={{ p: { xs: 2, sm: 3 } }}>
-      <Stack spacing={2}>
-        <Breadcrumbs>
-          <Link component={RouterLink} to="/entities" underline="hover" color="inherit">
-            {t("menu.entities", "Entities")}
-          </Link>
-          <Typography color="text.primary">{primaryLabel}</Typography>
-        </Breadcrumbs>
-
-        <Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
-            <Typography variant="h4" sx={{ fontSize: { xs: "1.75rem", sm: "2.125rem" } }}>
-              {primaryLabel}
-            </Typography>
-            {displayName && (
-              <Typography variant="body2" color="text.secondary" sx={{ alignSelf: "center" }}>
-                {entity.slug}
-              </Typography>
-            )}
-            {entity.status === "draft" && (
-              <Chip
-                label={t("entity.status_draft", "Draft")}
-                size="small"
-                color="warning"
-                variant="outlined"
-                sx={{ alignSelf: "center" }}
-              />
-            )}
-          </Box>
-          {summary && (
-            <Typography variant="subtitle2" color="text.secondary" sx={{ mt: 0.5 }}>
-              {summary}
-            </Typography>
-          )}
-          <Box sx={{ mt: 1.5 }}>
-            <EntityTermsDisplay entityId={entity.id} onTermsLoaded={handleTermsLoaded} />
-          </Box>
-        </Box>
-
-        <Divider />
-
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          justifyContent="space-between"
-          alignItems={{ xs: "flex-start", sm: "center" }}
-          spacing={1}
-        >
-          {/* Sub-view navigation */}
-          <Stack direction="row" spacing={1} flexWrap="wrap">
-            <Button
-              component={RouterLink}
-              to={entitySubpath(entity, "synthesis")}
-              variant="outlined"
-              startIcon={<AutoGraphIcon />}
-              size="small"
-            >
-              {t("entity.synthesis", "Synthesis")}
-            </Button>
-            <Button
-              component={RouterLink}
-              to={entitySubpath(entity, "disagreements")}
-              variant="outlined"
-              color="warning"
-              startIcon={<WarningAmberIcon />}
-              size="small"
-            >
-              {t("entity.disagreements", "Disagreements")}
-            </Button>
-          </Stack>
-
-          {/* Entity actions */}
-          <Stack
-            direction={{ xs: "column", sm: "row" }}
-            spacing={1}
-            sx={{ width: { xs: "100%", sm: "auto" } }}
-          >
+    <>
+      <EntityPageHeader
+        entityRef={entity.slug || entity.id}
+        entityLabel={primaryLabel}
+        activeTab="overview"
+        title={primaryLabel}
+        subtitle={
+          (displayName || entity.status === "draft") && (
+            <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+              {displayName && <span>{entity.slug}</span>}
+              {entity.status === "draft" && (
+                <Chip
+                  label={t("entity.status_draft", "Draft")}
+                  size="small"
+                  color="warning"
+                  variant="outlined"
+                />
+              )}
+            </Box>
+          )
+        }
+        actions={
+          <>
             <Button
               component={RouterLink}
               to={`/sources/smart-discovery?entity=${entity.slug}`}
               variant="outlined"
-              color="secondary"
               startIcon={<SearchIcon />}
               size="small"
-              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               {t("entity.discover_sources", "Discover Sources")}
             </Button>
@@ -168,7 +103,6 @@ export function EntityDetailHeader({
               variant="outlined"
               startIcon={<EditIcon />}
               size="small"
-              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               {t("common.edit", "Edit")}
             </Button>
@@ -178,7 +112,6 @@ export function EntityDetailHeader({
               variant="contained"
               startIcon={<AddIcon />}
               size="small"
-              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               {t("relation.create", "Create relation")}
             </Button>
@@ -188,13 +121,19 @@ export function EntityDetailHeader({
               color="error"
               startIcon={<DeleteIcon />}
               size="small"
-              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               {t("common.delete", "Delete")}
             </Button>
-          </Stack>
+          </>
+        }
+      />
+
+      <SectionCard>
+        <Stack spacing={2}>
+          {summary && <Typography variant="body1">{summary}</Typography>}
+          <EntityTermsDisplay entityId={entity.id} onTermsLoaded={handleTermsLoaded} />
         </Stack>
-      </Stack>
-    </Paper>
+      </SectionCard>
+    </>
   );
 }

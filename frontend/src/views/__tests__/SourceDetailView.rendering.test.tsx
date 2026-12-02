@@ -124,8 +124,11 @@ describe("SourceDetailView rendering", () => {
       renderSourceDetailView(mockSource.id);
 
       await waitFor(() => {
-        expect(screen.getAllByTitle(/edit/i).length).toBeGreaterThanOrEqual(3);
-        expect(screen.getAllByTitle(/delete/i).length).toBeGreaterThanOrEqual(3);
+        // Two per-relation icon buttons, plus labelled buttons in the page header
+        expect(screen.getAllByTitle(/edit/i).length).toBeGreaterThanOrEqual(2);
+        expect(screen.getAllByTitle(/delete/i).length).toBeGreaterThanOrEqual(2);
+        expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute("href", expect.stringMatching(/\/edit$/));
+        expect(screen.getByRole("button", { name: "Delete" })).toBeInTheDocument();
       });
 
       const effectGroup = await screen.findByRole("button", { name: /effect 1 1 neutral/i });

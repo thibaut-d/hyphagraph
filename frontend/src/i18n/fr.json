@@ -169,7 +169,11 @@
     "synthesis": "Synthèse",
     "disagreements": "Désaccords",
     "delete_confirm_title": "Supprimer l'entité",
-    "delete_confirm_message": "Êtes-vous sûr de vouloir supprimer cette entité ? Cette action ne peut pas être annulée."
+    "delete_confirm_message": "Êtes-vous sûr de vouloir supprimer cette entité ? Cette action ne peut pas être annulée.",
+    "tab_overview": "Vue d'ensemble",
+    "tab_evidence": "Preuves",
+    "tabs_label": "Vues de l'entité",
+    "breadcrumb": "Fil d'Ariane de l'entité"
   },
   "entity_ai_synthesis": {
     "title": "Synthèse IA",
@@ -266,7 +270,8 @@
     "section_assessment": "Évaluation qualité",
     "full_text_link": "Texte intégral",
     "trust_label": "Qualité source : {{pct}}%",
-    "trust_hint": "Score qualité algorithmique — influence la pondération des inférences"
+    "trust_hint": "Score qualité algorithmique — influence la pondération des inférences",
+    "breadcrumb": "Fil d'Ariane de la source"
   },
   "source": {
     "delete_confirm_title": "Supprimer la source",
@@ -336,7 +341,8 @@
   "relation": {
     "create": "Créer une relation",
     "delete_confirm_title": "Supprimer la relation",
-    "delete_confirm_message": "Êtes-vous sûr de vouloir supprimer cette relation ? Cette action ne peut pas être annulée."
+    "delete_confirm_message": "Êtes-vous sûr de vouloir supprimer cette relation ? Cette action ne peut pas être annulée.",
+    "breadcrumb": "Fil d'Ariane de la relation"
   },
   "relations": {
     "title": "Relations",

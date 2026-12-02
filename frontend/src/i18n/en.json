@@ -169,7 +169,11 @@
     "synthesis": "Synthesis",
     "disagreements": "Disagreements",
     "delete_confirm_title": "Delete Entity",
-    "delete_confirm_message": "Are you sure you want to delete this entity? This action cannot be undone."
+    "delete_confirm_message": "Are you sure you want to delete this entity? This action cannot be undone.",
+    "tab_overview": "Overview",
+    "tab_evidence": "Evidence",
+    "tabs_label": "Entity views",
+    "breadcrumb": "Entity breadcrumb"
   },
   "entity_ai_synthesis": {
     "title": "AI synthesis",
@@ -266,7 +270,8 @@
     "section_assessment": "Quality assessment",
     "full_text_link": "Full text",
     "trust_label": "Source quality: {{pct}}%",
-    "trust_hint": "Algorithmic quality score — affects inference weighting"
+    "trust_hint": "Algorithmic quality score — affects inference weighting",
+    "breadcrumb": "Source breadcrumb"
   },
   "source": {
     "delete_confirm_title": "Delete Source",
@@ -336,7 +341,8 @@
   "relation": {
     "create": "Create relation",
     "delete_confirm_title": "Delete Relation",
-    "delete_confirm_message": "Are you sure you want to delete this relation? This action cannot be undone."
+    "delete_confirm_message": "Are you sure you want to delete this relation? This action cannot be undone.",
+    "breadcrumb": "Relation breadcrumb"
   },
   "relations": {
     "title": "Relations",

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 
 import {
   createMockInference,
@@ -21,8 +21,9 @@ describe("SynthesisView overview", () => {
     await waitFor(() => {
       expect(screen.getByText("Evidence Synthesis")).toBeInTheDocument();
       expect(screen.getAllByText("paracetamol").length).toBeGreaterThan(0);
-      expect(screen.getByText("Entities")).toBeInTheDocument();
-      expect(screen.getByText("Synthesis")).toBeInTheDocument();
+      const breadcrumb = screen.getByRole("navigation", { name: "Entity breadcrumb" });
+      expect(within(breadcrumb).getByText("Entities")).toBeInTheDocument();
+      expect(within(breadcrumb).getByText("Synthesis")).toBeInTheDocument();
       expect(screen.getByText("Back to entity")).toBeInTheDocument();
     });
   });
