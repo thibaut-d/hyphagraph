@@ -24,6 +24,20 @@ import { findActiveNavItem, findSecondaryPage, visibleSections } from "../../con
 import type { UserRead } from "../../types/auth";
 import { floatingShadow } from "../../theme/tokens";
 
+/** Hidden on screen, still read by screen readers (px strings: in `sx`, 1 means 100%). */
+const visuallyHidden = {
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+  border: 0,
+  padding: 0,
+  margin: "-1px",
+} as const;
+
 interface NavbarProps {
   user: UserRead | null;
   onOpenMenu: () => void;
@@ -50,8 +64,10 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
   } else if (secondary) {
     crumbs.push({ label: t(secondary.labelKey, secondary.labelFallback), to: secondary.path });
   }
-  // Phones: only the current place, the section name would wrap.
-  const shownCrumbs = isPhone ? crumbs.slice(-1) : crumbs;
+  // Phones: the page carries its own title and in-page breadcrumb, and the
+  // navbar pill needs the width (44px touch targets), so the breadcrumb is
+  // kept for screen readers only.
+  const shownCrumbs = crumbs;
 
   const themeLabel =
     mode === "light"
@@ -86,7 +102,13 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
 
       <Breadcrumbs
         aria-label={t("nav.breadcrumb", "Breadcrumb")}
-        sx={{ flex: 1, minWidth: 0, fontSize: "0.875rem", color: "text.secondary" }}
+        sx={{
+          flex: 1,
+          minWidth: 0,
+          fontSize: "0.875rem",
+          color: "text.secondary",
+          ...(isPhone ? visuallyHidden : {}),
+        }}
       >
         {shownCrumbs.map((crumb, index) =>
           crumb.to && index < shownCrumbs.length - 1 ? (
@@ -107,13 +129,14 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
           ),
         )}
       </Breadcrumbs>
+      {isPhone && <Box sx={{ flex: 1 }} />}
 
       <Box
         sx={{
           display: "flex",
           alignItems: "center",
-          gap: { xs: 0.5, sm: 1 },
-          p: 1,
+          gap: { xs: 0, sm: 1 },
+          p: { xs: 0.5, sm: 1 },
           borderRadius: 30,
           bgcolor: "background.paper",
           boxShadow: mode === "light" ? floatingShadow : "none",

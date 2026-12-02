@@ -9,13 +9,15 @@ interface PageHeaderProps {
   overline?: ReactNode;
   /** Buttons aligned right on wide screens, stacked below on phones. */
   actions?: ReactNode;
+  /** Long titles (article titles, claim statements): smaller type. */
+  longTitle?: boolean;
 }
 
 /**
  * Page title block (Horizon UI "Main Dashboard" title: Display Small, navy).
  * Renders the page's single `h1`.
  */
-export function PageHeader({ title, subtitle, overline, actions }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, overline, actions, longTitle = false }: PageHeaderProps) {
   return (
     <Stack
       direction={{ xs: "column", md: "row" }}
@@ -33,7 +35,13 @@ export function PageHeader({ title, subtitle, overline, actions }: PageHeaderPro
         <Typography
           variant="h3"
           component="h1"
-          sx={{ fontSize: { xs: "1.75rem", sm: "2.125rem" }, overflowWrap: "anywhere" }}
+          sx={{
+            fontSize: longTitle
+              ? { xs: "1.375rem", sm: "1.625rem", md: "1.875rem" }
+              : { xs: "1.625rem", sm: "2.125rem" },
+            lineHeight: longTitle ? 1.25 : undefined,
+            overflowWrap: "anywhere",
+          }}
         >
           {title}
         </Typography>

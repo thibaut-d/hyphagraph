@@ -195,6 +195,7 @@ export function ClaimDetailView() {
         entityRef={entity.slug || entity.id}
         entityLabel={entityLabel}
         extraCrumbs={[{ label: statement }]}
+        longTitle
         title={statement}
         subtitle={
           <Stack spacing={1.5} component="span" sx={{ display: "flex" }}>

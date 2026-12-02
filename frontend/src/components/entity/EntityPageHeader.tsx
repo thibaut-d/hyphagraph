@@ -23,6 +23,8 @@ interface EntityPageHeaderProps {
   extraCrumbs?: Crumb[];
   /** Highlighted tab; none when the page is deeper (claim evidence). */
   activeTab?: EntityTab;
+  /** Long titles such as claim statements. */
+  longTitle?: boolean;
 }
 
 /**
@@ -38,6 +40,7 @@ export function EntityPageHeader({
   actions,
   extraCrumbs = [],
   activeTab,
+  longTitle = false,
 }: EntityPageHeaderProps) {
   const { t } = useTranslation();
   const location = useLocation();
@@ -74,6 +77,7 @@ export function EntityPageHeader({
           </Breadcrumbs>
         }
         title={title}
+        longTitle={longTitle}
         subtitle={subtitle}
         actions={actions}
       />

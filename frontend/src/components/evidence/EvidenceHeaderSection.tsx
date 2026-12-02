@@ -32,6 +32,7 @@ export function EvidenceHeaderSection({
       entityLabel={entityLabel}
       activeTab={claim ? undefined : "evidence"}
       extraCrumbs={extraCrumbs}
+      longTitle={Boolean(claim)}
       title={
         claim
           ? t("evidence.header_claim", { defaultValue: "Evidence for: {{claim}}", claim: claim.label })

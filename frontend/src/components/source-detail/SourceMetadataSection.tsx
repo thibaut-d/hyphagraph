@@ -53,6 +53,7 @@ export function SourceMetadataSection({
           </Breadcrumbs>
         }
         title={title}
+        longTitle
         subtitle={
           <Stack spacing={0.75} component="span" sx={{ display: "flex" }}>
             <Box component="span" sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
