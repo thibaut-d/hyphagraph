@@ -33,7 +33,7 @@ from sqlalchemy import text as sql
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.database import AsyncSessionLocal  # noqa: E402
+from app.database import AsyncSessionLocal, engine  # noqa: E402
 from app.llm.client import get_prefill_llm_provider  # noqa: E402
 from app.services.document_extraction_discovery import create_source_from_pubmed_article  # noqa: E402
 from app.services.document_extraction_processing import build_extraction_preview  # noqa: E402
@@ -261,4 +261,10 @@ if __name__ == "__main__":
     parser.add_argument("--concurrency", type=int, default=1, help="parallel extractions")
     parser.add_argument("--batches", type=int, default=1, help="successive batches (waves)")
     parser.add_argument("--max-cost", type=float, help="stop after the batch that crosses this spend (USD)")
-    sys.exit(asyncio.run(main(parser.parse_args())))
+    async def run(args) -> int:
+        try:
+            return await main(args)
+        finally:
+            await engine.dispose()  # open pooled connections otherwise keep the process alive
+
+    sys.exit(asyncio.run(run(parser.parse_args())))
