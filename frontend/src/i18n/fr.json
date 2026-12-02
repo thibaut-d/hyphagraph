@@ -52,7 +52,8 @@
     "back_to_entity": "Retour à l'entité",
     "no_data": "Aucune donnée",
     "not_available": "N/D",
-    "remove": "Retirer"
+    "remove": "Retirer",
+    "retry": "Réessayer"
   },
   "scope_filter": {
     "title": "Filtre de portée",
@@ -502,7 +503,8 @@
     "computed_reading_title": "Lecture calculée des preuves",
     "computed_reading_description": "Chaque affirmation additionne les résultats de toutes les sources qui la rapportent, pondérés par la fiabilité de la source. Les phrases d'introduction et de méthode sont affichées mais ne comptent pas. Il s'agit d'une lecture calculée des preuves, pas d'une conclusion incontestable.",
     "source_evidence_title": "Preuves issues des sources",
-    "source_evidence_description": "Ces relations appuyées par des sources constituent les preuves sur lesquelles repose la lecture calculée. Utilisez-les pour examiner les énoncés exacts, leur direction et leur contexte."
+    "source_evidence_description": "Ces relations appuyées par des sources constituent les preuves sur lesquelles repose la lecture calculée. Utilisez-les pour examiner les énoncés exacts, leur direction et leur contexte.",
+    "loading": "Chargement de la lecture calculée…"
   },
   "filters": {
     "title": "Filtres",

@@ -124,6 +124,8 @@ export function EntityDetailView() {
       (relations) => relations.length > 0,
     );
 
+  const inferenceStatus = inferenceError ? "failed" : inference ? "ready" : "loading";
+
   return (
     <Stack spacing={3}>
       {/* Header */}
@@ -134,6 +136,7 @@ export function EntityDetailView() {
         entity={entity}
         scopeFilter={scopeFilter}
         hasInference={hasInference}
+        inferenceLoading={inferenceStatus === "loading"}
       />
 
       {/* Inference */}
@@ -149,6 +152,7 @@ export function EntityDetailView() {
       )}
 
       <InferenceSection
+        inferenceStatus={inferenceStatus}
         entity={entity}
         inference={inference}
         filteredInference={filteredInference}

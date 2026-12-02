@@ -154,6 +154,7 @@ export function createAppTheme(mode: PaletteMode): Theme {
             color: t.textSecondary,
             fontWeight: 500,
             fontSize: "0.75rem",
+            lineHeight: 1.4,
             textTransform: "uppercase",
             letterSpacing: "0.04em",
           },

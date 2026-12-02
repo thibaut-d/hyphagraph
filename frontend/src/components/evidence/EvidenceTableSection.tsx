@@ -6,12 +6,9 @@ import {
   Chip,
   IconButton,
   Link,
-  Paper,
   Stack,
-  Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   TableSortLabel,
@@ -24,6 +21,7 @@ import HelpIcon from "@mui/icons-material/Help";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import type { EnrichedRelation } from "../../hooks/useEvidenceRelations";
+import { DataTableCard } from "../ui";
 
 export type SortField = "kind" | "direction" | "confidence" | "source" | "trust";
 export type SortOrder = "asc" | "desc";
@@ -119,8 +117,7 @@ export function EvidenceTableSection({
   }
 
   return (
-    <TableContainer component={Paper}>
-      <Table>
+    <DataTableCard dense aria-label={t("evidence.table.aria_label", "Evidence items")}>
         <TableHead>
           <TableRow>
             <TableCell>
@@ -138,10 +135,10 @@ export function EvidenceTableSection({
                 <strong>{t("evidence.table.confidence", "Confidence")}</strong>
               </TableSortLabel>
             </TableCell>
-            <TableCell>
+            <TableCell sx={{ minWidth: 200 }}>
               <strong>{t("evidence.table.roles", "Roles")}</strong>
             </TableCell>
-            <TableCell>
+            <TableCell sx={{ minWidth: 280 }}>
               <TableSortLabel active={sortField === "source"} direction={sortField === "source" ? sortOrder : "asc"} onClick={() => onSort("source")}>
                 <strong>{t("evidence.table.source", "Source")}</strong>
               </TableSortLabel>
@@ -254,7 +251,6 @@ export function EvidenceTableSection({
             );
           })}
         </TableBody>
-      </Table>
-    </TableContainer>
+    </DataTableCard>
   );
 }

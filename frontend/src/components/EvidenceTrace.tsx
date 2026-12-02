@@ -174,7 +174,7 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
                     "{source.relation_notes["en"] || Object.values(source.relation_notes)[0]}"
                   </Typography>
                 ) : (
-                  <Typography variant="body2" color="text.disabled">
+                  <Typography variant="body2" color="text.secondary">
                     {t("evidence_trace.no_statement", "—")}
                   </Typography>
                 )}

@@ -22,12 +22,15 @@ interface EntityAISynthesisBlockProps {
   entity: EntityRead;
   scopeFilter: ScopeFilter;
   hasInference: boolean;
+  /** True while the computed reading is still loading. */
+  inferenceLoading?: boolean;
 }
 
 export function EntityAISynthesisBlock({
   entity,
   scopeFilter,
   hasInference,
+  inferenceLoading = false,
 }: EntityAISynthesisBlockProps) {
   const { t, i18n } = useTranslation();
   const { showError } = useNotification();
@@ -111,7 +114,7 @@ export function EntityAISynthesisBlock({
           )}
         </Alert>
 
-        {!hasInference && (
+        {!hasInference && !inferenceLoading && (
           <Typography color="text.secondary">
             {t(
               "entity_ai_synthesis.no_inference",

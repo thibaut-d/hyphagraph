@@ -16,6 +16,7 @@ import { EntityRead } from "../../types/entity";
 import { InferenceRead } from "../../types/inference";
 import { ScopeFilter } from "../../api/inferences";
 import { InferenceBlock } from "../InferenceBlock";
+import { LoadingState } from "../ui";
 
 /**
  * Inference section for entity detail view.
@@ -44,6 +45,11 @@ export interface InferenceSectionProps {
   onClearScopeFilters: () => void;
   /** The scope filter panel component */
   scopeFilterPanel: React.ReactNode;
+  /**
+   * `loading` until the computed reading arrives; `failed` when it could not
+   * be loaded (the page shows the error), so neither passes for "no data".
+   */
+  inferenceStatus: "loading" | "failed" | "ready";
 }
 
 export function InferenceSection({
@@ -57,6 +63,7 @@ export function InferenceSection({
   onOpenEvidenceFilter,
   onClearScopeFilters,
   scopeFilterPanel,
+  inferenceStatus,
 }: InferenceSectionProps) {
   const { t } = useTranslation();
 
@@ -125,7 +132,12 @@ export function InferenceSection({
         {scopeFilterPanel}
 
         {/* Inference Display */}
-        {filteredInference ? (
+        {inferenceStatus === "loading" ? (
+          <LoadingState
+            variant="rows"
+            label={t("inference.loading", "Loading the computed reading…")}
+          />
+        ) : inferenceStatus === "failed" ? null : filteredInference ? (
           <InferenceBlock
             inference={filteredInference}
             currentEntitySlug={entity.slug}

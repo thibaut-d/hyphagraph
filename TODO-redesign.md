@@ -265,18 +265,40 @@ Choix de la phase 2 :
   l'assertion i18n (viser un libellé qui diffère entre EN et FR).
 
 ### Phase 3 — Composants partagés
-- [ ] RDS-13 `PageHeader` (titre, sous-titre, actions), qui alimente aussi le
-  titre de la navbar.
-- [ ] RDS-14 `StatCard` (icône ronde, libellé, valeur).
-- [ ] RDS-15 `DataTableCard` : table dans une carte avec titre, actions,
+- [x] RDS-13 `PageHeader` (titre `h1`, sous-titre, actions). Il n'alimente pas
+  la navbar : le titre reste dans la page (choix de la phase 2).
+- [x] RDS-14 `StatCard` (icône ronde, libellé, valeur).
+- [x] RDS-15 `DataTableCard` : table dans une carte avec titre, actions,
   filtres et pagination (frame Tables `101:9569`), avec une variante dense pour
   les vues de preuves.
-- [ ] RDS-16 Badges de statut (approuvé / en attente / rejeté / erreur) :
+- [x] RDS-16 Badges de statut (approuvé / en attente / rejeté / erreur) :
   icône + libellé, jamais la couleur seule.
-- [ ] RDS-17 États communs : chargement (squelettes), vide, erreur.
-- [ ] RDS-18 Restyler les blocs métier transverses : `InferenceBlock`,
+- [x] RDS-17 États communs : chargement (squelettes), vide, erreur.
+- [x] RDS-18 Restyler les blocs métier transverses : `InferenceBlock`,
   `EvidenceTrace`, `ExtractionPreview`, `ExtractedRelationsList`, composants
   `synthesis/`, `disagreements/`, `evidence/`, `filters/FilterDrawer`.
+
+Choix de la phase 3 :
+- Composants dans `frontend/src/components/ui/` : `PageHeader`, `StatCard`,
+  `SectionCard`, `DataTableCard` (avec `dense`), `StatusBadge` (icône +
+  libellé), `LoadingState` / `EmptyState` / `ErrorState`. Tests :
+  `components/ui/__tests__/ui.test.tsx`.
+- `ErrorState` a le rôle `alert` et affiche toujours le message : un échec de
+  chargement ne peut pas passer pour « aucune donnée ».
+- RDS-18 : le thème suffit pour la plupart des blocs métier. Corrections
+  ciblées : table des preuves dans `DataTableCard` dense avec colonnes Rôles et
+  Source élargies ; en-têtes de table à interligne serré ; `EvidenceTrace` sans
+  `text.disabled` ; **page entité : la lecture calculée affiche un état de
+  chargement au lieu de « No data » / « No computed relationships » pendant les
+  ~5 s de l'API d'inférence** (`InferenceSection`, `EntityAISynthesisBlock`).
+- Reste pour la phase 4 : `text.disabled` dans `ReviewQueueView.tsx:277–318`
+  (passer à `StatCard` avec `hint`) ; en-tête « Confidence » coupé dans les
+  tables des désaccords (`components/disagreements/`).
+
+- [ ] RDS-E2 (hors refonte) `GET /api/inferences/entity/{id}/detail` prend
+  ~4,7 s sur dev pour fibromyalgia (970 claims, 1 315 preuves, mesuré le
+  2026-12-02). À examiner côté backend ; l'interface l'affiche désormais comme
+  un chargement.
 
 ### Phase 4 — Vues (36 vues, par lots)
 Pour chaque lot : remplacer les couleurs codées en dur des `sx` par les tokens
@@ -351,4 +373,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0, 1 et 2 faites le 2026-12-02.
+in progress — phases 0 à 3 faites le 2026-12-02.

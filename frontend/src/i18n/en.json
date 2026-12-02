@@ -52,7 +52,8 @@
     "back_to_entity": "Back to Entity",
     "no_data": "No data",
     "not_available": "N/A",
-    "remove": "Remove"
+    "remove": "Remove",
+    "retry": "Try again"
   },
   "scope_filter": {
     "title": "Scope Filter",
@@ -502,7 +503,8 @@
     "computed_reading_title": "Computed Reading of the Evidence",
     "computed_reading_description": "Each claim adds up the findings of every source that reports it, weighted by source reliability. Introduction and method statements are shown but not counted. It is a computed reading of the evidence, not an unquestionable conclusion.",
     "source_evidence_title": "Source Evidence",
-    "source_evidence_description": "These source-backed relations are the evidence the computed reading is built from. Use them to inspect the exact relation statements, their direction, and their context."
+    "source_evidence_description": "These source-backed relations are the evidence the computed reading is built from. Use them to inspect the exact relation statements, their direction, and their context.",
+    "loading": "Loading the computed reading…"
   },
   "evidence_trace": {
     "empty": "No source evidence available.",

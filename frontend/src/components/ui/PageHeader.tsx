@@ -1,0 +1,55 @@
+import type { ReactNode } from "react";
+import { Box, Stack, Typography } from "@mui/material";
+
+interface PageHeaderProps {
+  title: ReactNode;
+  /** Small text under the title (slug, type, short description). */
+  subtitle?: ReactNode;
+  /** Content before the title, such as an in-page breadcrumb. */
+  overline?: ReactNode;
+  /** Buttons aligned right on wide screens, stacked below on phones. */
+  actions?: ReactNode;
+}
+
+/**
+ * Page title block (Horizon UI "Main Dashboard" title: Display Small, navy).
+ * Renders the page's single `h1`.
+ */
+export function PageHeader({ title, subtitle, overline, actions }: PageHeaderProps) {
+  return (
+    <Stack
+      direction={{ xs: "column", md: "row" }}
+      spacing={2}
+      justifyContent="space-between"
+      alignItems={{ xs: "stretch", md: "flex-end" }}
+      sx={{ mb: { xs: 2, md: 3 } }}
+    >
+      <Box sx={{ minWidth: 0 }}>
+        {overline && <Box sx={{ mb: 0.5, color: "text.secondary" }}>{overline}</Box>}
+        <Typography
+          variant="h3"
+          component="h1"
+          sx={{ fontSize: { xs: "1.75rem", sm: "2.125rem" }, overflowWrap: "anywhere" }}
+        >
+          {title}
+        </Typography>
+        {subtitle && (
+          <Typography variant="body2" color="text.secondary" component="div" sx={{ mt: 0.5 }}>
+            {subtitle}
+          </Typography>
+        )}
+      </Box>
+      {actions && (
+        <Stack
+          direction="row"
+          spacing={1}
+          useFlexGap
+          flexWrap="wrap"
+          sx={{ rowGap: 1, justifyContent: { xs: "flex-start", md: "flex-end" } }}
+        >
+          {actions}
+        </Stack>
+      )}
+    </Stack>
+  );
+}
