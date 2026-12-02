@@ -193,7 +193,8 @@
     "no_inference": "No computed relationships are available yet, so an AI synthesis cannot be generated.",
     "key_points": "Key points",
     "limitations": "Limitations",
-    "evidence_counts": "Generated from {{relations}} relation(s) across {{sources}} source(s)."
+    "evidence_counts": "Generated from {{relations}} relation(s) across {{sources}} source(s).",
+    "waiting_for_inference": "Loading the computed relationships this synthesis is built from. Generation becomes available when they are ready (this can take several seconds for well-documented entities)."
   },
   "create_entity": {
     "title": "Create Entity",
@@ -542,7 +543,11 @@
     "computed_reading_description": "Each claim adds up the findings of every source that reports it, weighted by source reliability. Introduction and method statements are shown but not counted. It is a computed reading of the evidence, not an unquestionable conclusion.",
     "source_evidence_title": "Source Evidence",
     "source_evidence_description": "These source-backed relations are the evidence the computed reading is built from. Use them to inspect the exact relation statements, their direction, and their context.",
-    "loading": "Loading the computed reading…"
+    "loading": "Loading the computed reading…",
+    "show_more": "Show {{count}} more ({{remaining}} not shown)",
+    "claims_summary": "{{total}} claims, of which {{flagged}} lean towards contradiction or are disputed (always listed first).",
+    "flagged_claims_title": "Contradicting or disputed claims",
+    "other_claims_title": "Other claims, by amount of evidence"
   },
   "evidence_trace": {
     "empty": "No source evidence available.",

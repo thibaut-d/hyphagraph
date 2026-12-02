@@ -300,7 +300,10 @@ Choix de la phase 3 :
   (passer à `StatCard` avec `hint`) ; en-tête « Confidence » coupé dans les
   tables des désaccords (`components/disagreements/`).
 
-- [ ] RDS-E3 (hors refonte) La fiche entité rend toutes les affirmations d'un
+- [x] RDS-E3 (corrigé le 2026-12-02 : affichage progressif dans
+  `InferenceBlock`, contradictions et affirmations disputées toujours listées
+  en premier ; sur prod le bouton de synthèse IA restait grisé ~10 s sur
+  ordinateur et bien plus sur téléphone). La fiche entité rend toutes les affirmations d'un
   coup : ~430 000 px de haut pour fibromyalgia (970 claims), au point qu'une
   capture d'écran Chromium sort blanche. Paginer ou replier `InferenceBlock`
   par type de relation (`components/entity/InferenceSection.tsx`).

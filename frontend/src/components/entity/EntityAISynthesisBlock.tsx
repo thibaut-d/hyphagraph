@@ -114,6 +114,18 @@ export function EntityAISynthesisBlock({
           )}
         </Alert>
 
+        {inferenceLoading && (
+          <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1.5, color: "text.secondary" }}>
+            <CircularProgress size={18} aria-hidden />
+            <Typography color="text.secondary">
+              {t(
+                "entity_ai_synthesis.waiting_for_inference",
+                "Loading the computed relationships this synthesis is built from. Generation becomes available when they are ready (this can take several seconds for well-documented entities)."
+              )}
+            </Typography>
+          </Box>
+        )}
+
         {!hasInference && !inferenceLoading && (
           <Typography color="text.secondary">
             {t(

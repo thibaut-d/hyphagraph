@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import {
   Alert,
@@ -263,6 +264,59 @@ function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: str
   );
 }
 
+/** Same thresholds as the claim reading above and the inference index. */
+const CONTRADICTION_SCORE = -0.3;
+const HIGH_DISAGREEMENT = 0.3;
+const CLAIM_PAGE = 25;
+const RELATION_PAGE = 10;
+
+/**
+ * Show the first items of a long list and reveal the rest on demand.
+ * Rendering every claim of a well-documented entity at once (970 for
+ * fibromyalgia) froze the page for ~10 s on a desktop and much longer on
+ * phones (TODO-redesign.md RDS-E3).
+ */
+function useProgressiveList<T>(items: T[], step: number) {
+  const [visible, setVisible] = useState(step);
+  return {
+    shown: items.slice(0, visible),
+    remaining: Math.max(items.length - visible, 0),
+    showMore: () => setVisible((current) => current + step),
+  };
+}
+
+function ShowMoreButton({ remaining, step, onClick }: { remaining: number; step: number; onClick: () => void }) {
+  const { t } = useTranslation();
+  if (remaining <= 0) return null;
+  return (
+    <Button variant="outlined" onClick={onClick} sx={{ alignSelf: "flex-start" }}>
+      {t("inference.show_more", "Show {{count}} more ({{remaining}} not shown)", {
+        count: Math.min(step, remaining),
+        remaining,
+      })}
+    </Button>
+  );
+}
+
+function RelationKindCard({ kind, relations }: { kind: string; relations: RelationRead[] }) {
+  const { shown, remaining, showMore } = useProgressiveList(relations, RELATION_PAGE);
+  return (
+    <Card variant="outlined">
+      <CardContent>
+        <Typography variant="h6">
+          {kind} <Typography component="span" color="text.secondary">({relations.length})</Typography>
+        </Typography>
+        <Stack spacing={1} mt={1}>
+          {shown.map((relation) => (
+            <RelationDisplay key={relation.id} relation={relation} kind={kind} />
+          ))}
+          <ShowMoreButton remaining={remaining} step={RELATION_PAGE} onClick={showMore} />
+        </Stack>
+      </CardContent>
+    </Card>
+  );
+}
+
 export function InferenceBlock({
   inference,
   currentEntitySlug,
@@ -271,10 +325,23 @@ export function InferenceBlock({
   currentEntitySlug?: string;
 }) {
   const { t } = useTranslation();
+  const claimInferences = inference?.claim_inferences;
+  const [flaggedClaims, otherClaims] = useMemo(() => {
+    const flagged: ClaimInference[] = [];
+    const other: ClaimInference[] = [];
+    for (const claim of claimInferences ?? []) {
+      const contradicts = claim.score !== null && claim.score <= CONTRADICTION_SCORE;
+      const disputed = claim.disagreement > HIGH_DISAGREEMENT;
+      (contradicts || disputed ? flagged : other).push(claim);
+    }
+    return [flagged, other];
+  }, [claimInferences]);
+  const claimList = useProgressiveList(otherClaims, CLAIM_PAGE);
 
   if (!inference) {
     return null;
   }
+  const entityRef = currentEntitySlug || inference.entity_id;
 
   return (
     <Stack spacing={3}>
@@ -290,14 +357,33 @@ export function InferenceBlock({
             )}
           </Typography>
           <InferenceLegend />
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            {t("inference.claims_summary", {
+              defaultValue:
+                "{{total}} claims, of which {{flagged}} lean towards contradiction or are disputed (always listed first).",
+              total: inference.claim_inferences.length,
+              flagged: flaggedClaims.length,
+            })}
+          </Typography>
           <Stack spacing={2}>
-            {inference.claim_inferences.map((claim) => (
-              <ClaimCard
-                key={claim.claim_id}
-                claim={claim}
-                entityRef={currentEntitySlug || inference.entity_id}
-              />
+            {/* Contradictions are never hidden behind "show more". */}
+            {flaggedClaims.length > 0 && (
+              <Typography variant="h6" component="h3">
+                {t("inference.flagged_claims_title", "Contradicting or disputed claims")}
+              </Typography>
+            )}
+            {flaggedClaims.map((claim) => (
+              <ClaimCard key={claim.claim_id} claim={claim} entityRef={entityRef} />
             ))}
+            {flaggedClaims.length > 0 && otherClaims.length > 0 && (
+              <Typography variant="h6" component="h3" sx={{ pt: 1 }}>
+                {t("inference.other_claims_title", "Other claims, by amount of evidence")}
+              </Typography>
+            )}
+            {claimList.shown.map((claim) => (
+              <ClaimCard key={claim.claim_id} claim={claim} entityRef={entityRef} />
+            ))}
+            <ShowMoreButton remaining={claimList.remaining} step={CLAIM_PAGE} onClick={claimList.showMore} />
           </Stack>
         </Box>
       )}
@@ -314,17 +400,7 @@ export function InferenceBlock({
         </Typography>
         <Stack spacing={2}>
           {Object.entries(inference.relations_by_kind).map(([kind, relations]) => (
-            <Card key={kind} variant="outlined">
-              <CardContent>
-                <Typography variant="h6">{kind}</Typography>
-
-                <Stack spacing={1} mt={1}>
-                  {relations.map((relation) => (
-                    <RelationDisplay key={relation.id} relation={relation} kind={kind} />
-                  ))}
-                </Stack>
-              </CardContent>
-            </Card>
+            <RelationKindCard key={kind} kind={kind} relations={relations} />
           ))}
         </Stack>
       </Box>

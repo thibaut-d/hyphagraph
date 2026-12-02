@@ -193,7 +193,8 @@
     "no_inference": "Aucune relation calculée n'est encore disponible ; aucune synthèse IA ne peut être générée.",
     "key_points": "Points clés",
     "limitations": "Limites",
-    "evidence_counts": "Générée à partir de {{relations}} relation(s) répartie(s) sur {{sources}} source(s)."
+    "evidence_counts": "Générée à partir de {{relations}} relation(s) répartie(s) sur {{sources}} source(s).",
+    "waiting_for_inference": "Chargement des relations calculées sur lesquelles repose la synthèse. La génération sera possible dès qu'elles seront prêtes (quelques secondes pour les entités très documentées)."
   },
   "create_entity": {
     "title": "Créer une entité",
@@ -542,7 +543,11 @@
     "computed_reading_description": "Chaque affirmation additionne les résultats de toutes les sources qui la rapportent, pondérés par la fiabilité de la source. Les phrases d'introduction et de méthode sont affichées mais ne comptent pas. Il s'agit d'une lecture calculée des preuves, pas d'une conclusion incontestable.",
     "source_evidence_title": "Preuves issues des sources",
     "source_evidence_description": "Ces relations appuyées par des sources constituent les preuves sur lesquelles repose la lecture calculée. Utilisez-les pour examiner les énoncés exacts, leur direction et leur contexte.",
-    "loading": "Chargement de la lecture calculée…"
+    "loading": "Chargement de la lecture calculée…",
+    "show_more": "Afficher {{count}} de plus ({{remaining}} non affichées)",
+    "claims_summary": "{{total}} affirmations, dont {{flagged}} penchent vers la contradiction ou sont disputées (toujours listées en premier).",
+    "flagged_claims_title": "Affirmations contredites ou disputées",
+    "other_claims_title": "Autres affirmations, par quantité de preuves"
   },
   "filters": {
     "title": "Filtres",
