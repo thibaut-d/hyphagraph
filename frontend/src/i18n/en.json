@@ -11,6 +11,32 @@
     "all_entities": "All Entities",
     "entities_by_category": "Filter by category"
   },
+  "nav": {
+    "section": {
+      "explore": "Explore",
+      "contribute": "Contribute",
+      "admin": "Administration"
+    },
+    "relations": "Relations",
+    "inferences": "Inferences",
+    "add_source": "Add a source",
+    "import_pubmed": "Import from PubMed",
+    "discover_sources": "Discover sources",
+    "bulk_extraction": "Bulk extraction",
+    "import_sources": "Import sources",
+    "import_entities": "Import entities",
+    "create_entity": "Create an entity",
+    "create_relation": "Create a relation",
+    "batch_relations": "Relations in bulk",
+    "admin": "Administration",
+    "profile": "Profile",
+    "settings": "Settings",
+    "change_password": "Change password",
+    "open_menu": "Open menu",
+    "breadcrumb": "Breadcrumb",
+    "dark_mode": "Switch to dark mode",
+    "light_mode": "Switch to light mode"
+  },
   "common": {
     "loading": "Loading…",
     "load_more": "Load More",

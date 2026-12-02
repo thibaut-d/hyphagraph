@@ -136,7 +136,6 @@ export function GlobalSearch() {
       renderInput={(params) => (
         <TextField
           {...params}
-          label={t("global_search.label", "Search")}
           placeholder={t("global_search.placeholder", "Entities, publications, evidence...")}
           size="small"
           onKeyDown={handleKeyDown}
@@ -161,17 +160,19 @@ export function GlobalSearch() {
             ),
           }}
           helperText={inputValue.length >= 3 ? t("global_search.press_enter", "Press Enter to search all results") : undefined}
+          FormHelperTextProps={{
+            sx: { position: "absolute", top: "100%", left: 12, mt: 0.5, whiteSpace: "nowrap" },
+          }}
           sx={{
-            minWidth: { xs: 200, sm: 300, md: 400 },
-            backgroundColor: "background.paper",
-            borderRadius: 1,
+            position: "relative",
+            width: { xs: "100%", md: 260, xl: 320 },
             "& .MuiOutlinedInput-root": {
-              "& fieldset": {
-                borderColor: "divider",
-              },
-              "&:hover fieldset": {
-                borderColor: "primary.main",
-              },
+              borderRadius: 49,
+              backgroundColor: "background.default",
+              fontSize: "0.875rem",
+              "& fieldset": { borderColor: "transparent" },
+              "&:hover fieldset": { borderColor: "divider" },
+              "&.Mui-focused fieldset": { borderColor: "primary.main" },
             },
           }}
         />

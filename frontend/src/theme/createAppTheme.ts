@@ -69,8 +69,6 @@ export function createAppTheme(mode: PaletteMode): Theme {
       // Display Extra-Small: 24/32
       h5: { fontSize: "1.5rem", fontWeight: 700, lineHeight: 32 / 24, letterSpacing: "-0.02em" },
       h6: { fontSize: "1.25rem", fontWeight: 700, lineHeight: 1.4, letterSpacing: "-0.02em" },
-      subtitle1: { fontWeight: 500 },
-      subtitle2: { fontWeight: 700 },
       // Body Medium: 16/28, Body Small: 14/24
       body1: { fontSize: "1rem", lineHeight: 1.6 },
       body2: { fontSize: "0.875rem", lineHeight: 24 / 14 },

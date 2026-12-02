@@ -1,0 +1,106 @@
+import { describe, expect, it, vi } from "vitest";
+import { render, screen, fireEvent, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+
+import { Sidebar } from "../Sidebar";
+import { siteDisplayName } from "../../../config/site";
+import type { UserRead } from "../../../types/auth";
+import type { UICategoryOption } from "../../../api/entities";
+
+const user = { id: "u1", email: "a@b.c", is_superuser: false } as UserRead;
+const admin = { ...user, is_superuser: true } as UserRead;
+const categories = [
+  { id: "drugs", label: { en: "Drugs", fr: "Médicaments" } },
+  { id: "outcomes", label: { en: "Outcomes", fr: "Critères" } },
+] as UICategoryOption[];
+
+function renderSidebar({
+  path = "/",
+  currentUser = null as UserRead | null,
+  cats = [] as UICategoryOption[],
+  onNavigate = vi.fn(),
+  onReportBug = vi.fn(),
+} = {}) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <Sidebar user={currentUser} categories={cats} onNavigate={onNavigate} onReportBug={onReportBug} />
+    </MemoryRouter>,
+  );
+  return { onNavigate, onReportBug };
+}
+
+const nav = () => screen.getByRole("navigation", { name: "Navigation" });
+
+describe("Sidebar", () => {
+  it("shows the site name linking home", () => {
+    renderSidebar();
+    expect(screen.getByRole("link", { name: siteDisplayName })).toHaveAttribute("href", "/");
+  });
+
+  it("lists the Explore entries for visitors, without search or contribution", () => {
+    renderSidebar();
+    const links = within(nav()).getAllByRole("link").map((link) => link.textContent);
+    expect(links).toEqual(["Home", "Entities", "Sources", "Relations", "Inferences"]);
+    expect(within(nav()).queryByText("Contribute")).not.toBeInTheDocument();
+    expect(within(nav()).queryByText("Review queue")).not.toBeInTheDocument();
+  });
+
+  it("shows a collapsed Contribute section to signed-in users and expands it", () => {
+    renderSidebar({ currentUser: user });
+    const toggle = within(nav()).getByRole("button", { name: "Contribute" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(within(nav()).getByRole("link", { name: "Import from PubMed" })).toHaveAttribute(
+      "href",
+      "/sources/import-pubmed",
+    );
+    expect(within(nav()).queryByText("Administration")).not.toBeInTheDocument();
+  });
+
+  it("opens Contribute when one of its pages is current", () => {
+    renderSidebar({ currentUser: user, path: "/sources/new" });
+    expect(within(nav()).getByRole("button", { name: "Contribute" })).toHaveAttribute("aria-expanded", "true");
+    expect(within(nav()).getByRole("link", { name: "Add a source" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav()).getByRole("link", { name: "Sources" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("shows Administration to superusers", () => {
+    renderSidebar({ currentUser: admin });
+    expect(within(nav()).getByRole("link", { name: "Review queue" })).toHaveAttribute("href", "/review-queue");
+    expect(within(nav()).getByRole("link", { name: "Administration" })).toHaveAttribute("href", "/admin");
+  });
+
+  it("marks the parent list active on a detail page", () => {
+    renderSidebar({ path: "/entities/fibromyalgia" });
+    expect(within(nav()).getByRole("link", { name: "Entities" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav()).getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("expands entity categories and links each one", () => {
+    renderSidebar({ cats: categories });
+    fireEvent.click(within(nav()).getByRole("button", { name: "Filter by category" }));
+    expect(within(nav()).getByRole("link", { name: "Drugs" })).toHaveAttribute(
+      "href",
+      "/entities?ui_category_id=drugs",
+    );
+  });
+
+  it("marks the current category instead of the whole list", () => {
+    renderSidebar({ cats: categories, path: "/entities?ui_category_id=outcomes" });
+    expect(within(nav()).getByRole("link", { name: "Outcomes" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav()).getByRole("link", { name: "Entities" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("reports navigation so the drawer can close", () => {
+    const { onNavigate } = renderSidebar();
+    fireEvent.click(within(nav()).getByRole("link", { name: "Sources" }));
+    expect(onNavigate).toHaveBeenCalled();
+  });
+
+  it("opens the bug report", () => {
+    const { onReportBug } = renderSidebar();
+    fireEvent.click(screen.getByRole("button", { name: "Report a bug" }));
+    expect(onReportBug).toHaveBeenCalled();
+  });
+});

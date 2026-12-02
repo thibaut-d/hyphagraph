@@ -37,7 +37,6 @@ import InferencesView from "../views/InferencesView";
 import { SmartSourceDiscoveryView } from "../views/SmartSourceDiscoveryView";
 import { AdminView } from "../views/AdminView";
 import { ReviewQueueView } from "../views/ReviewQueueView";
-import { NotificationDemoView } from "../views/NotificationDemoView";
 import { ImportEntitiesView } from "../views/ImportEntitiesView";
 import { ImportSourcesView } from "../views/ImportSourcesView";
 import { BatchCreateRelationsView } from "../views/BatchCreateRelationsView";
@@ -92,7 +91,6 @@ export const router = createBrowserRouter([
       { path: "relations/:id/edit", element: <ProtectedRoute><EditRelationView /></ProtectedRoute> },
 
       { path: "review-queue", element: <SuperuserRoute><ReviewQueueView /></SuperuserRoute> },
-      { path: "notification-demo", element: <NotificationDemoView /> },
     ],
   },
 ]);

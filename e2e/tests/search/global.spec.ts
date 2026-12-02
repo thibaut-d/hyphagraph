@@ -20,12 +20,13 @@ test.describe('Global Search', () => {
     await expect(searchInput).toBeVisible({ timeout: 10000 });
   });
 
-  test('should be accessible from the main navigation', async ({ page }) => {
+  test('should be reachable from the navbar search field', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    const searchNavLink = page.getByRole('link', { name: /search/i }).first();
-    await expect(searchNavLink).toBeVisible({ timeout: 5000 });
-    await searchNavLink.click();
+    const navbarSearch = page.getByRole('banner').getByRole('combobox', { name: /search/i });
+    await expect(navbarSearch).toBeVisible({ timeout: 5000 });
+    await navbarSearch.fill('pain');
+    await navbarSearch.press('Enter');
     await expect(page).toHaveURL(/\/search/);
   });
 

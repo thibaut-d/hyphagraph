@@ -1,0 +1,157 @@
+import { Link as RouterLink, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+  Box,
+  Breadcrumbs,
+  Button,
+  IconButton,
+  Link,
+  Tooltip,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
+import { alpha, useTheme } from "@mui/material/styles";
+import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
+import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
+import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
+import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
+
+import { GlobalSearch } from "../GlobalSearch";
+import { ProfileMenu } from "../ProfileMenu";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { useColorMode } from "../../theme";
+import { findActiveNavItem, findSecondaryPage, visibleSections } from "../../config/navigation";
+import type { UserRead } from "../../types/auth";
+import { floatingShadow } from "../../theme/tokens";
+
+interface NavbarProps {
+  user: UserRead | null;
+  onOpenMenu: () => void;
+  onOpenSearch: () => void;
+}
+
+/**
+ * Top bar of the content area: breadcrumb on the left, a floating pill with
+ * search, colour mode, language and account on the right (Horizon UI navbar).
+ * The page title itself stays in the page (its heading), not here.
+ */
+export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
+  const location = useLocation();
+  const { t } = useTranslation();
+  const { mode, toggleColorMode } = useColorMode();
+  const isPhone = useMediaQuery(useTheme().breakpoints.down("sm"));
+
+  const active = findActiveNavItem(location.pathname, visibleSections(user));
+  const secondary = active ? null : findSecondaryPage(location.pathname);
+  const crumbs: Array<{ label: string; to?: string }> = [];
+  if (active) {
+    crumbs.push({ label: t(active.section.labelKey, active.section.labelFallback) });
+    crumbs.push({ label: t(active.item.labelKey, active.item.labelFallback), to: active.item.path });
+  } else if (secondary) {
+    crumbs.push({ label: t(secondary.labelKey, secondary.labelFallback), to: secondary.path });
+  }
+  // Phones: only the current place, the section name would wrap.
+  const shownCrumbs = isPhone ? crumbs.slice(-1) : crumbs;
+
+  const themeLabel =
+    mode === "light"
+      ? t("nav.dark_mode", "Switch to dark mode")
+      : t("nav.light_mode", "Switch to light mode");
+
+  return (
+    <Box
+      component="header"
+      sx={(theme) => ({
+        position: "sticky",
+        top: 0,
+        zIndex: theme.zIndex.appBar,
+        display: "flex",
+        alignItems: "center",
+        gap: 2,
+        px: { xs: 2, sm: 3, lg: 0 },
+        py: { xs: 1.5, md: 2 },
+        backgroundColor: alpha(theme.palette.background.default, 0.72),
+        backdropFilter: "blur(16px)",
+      })}
+    >
+      <Tooltip title={t("nav.open_menu", "Open menu")}>
+        <IconButton
+          onClick={onOpenMenu}
+          aria-label={t("nav.open_menu", "Open menu")}
+          sx={{ display: { xs: "inline-flex", lg: "none" }, color: "text.primary" }}
+        >
+          <MenuRoundedIcon />
+        </IconButton>
+      </Tooltip>
+
+      <Breadcrumbs
+        aria-label={t("nav.breadcrumb", "Breadcrumb")}
+        sx={{ flex: 1, minWidth: 0, fontSize: "0.875rem", color: "text.secondary" }}
+      >
+        {shownCrumbs.map((crumb, index) =>
+          crumb.to && index < shownCrumbs.length - 1 ? (
+            <Link key={crumb.label} component={RouterLink} to={crumb.to} underline="hover" color="inherit">
+              {crumb.label}
+            </Link>
+          ) : (
+            <Typography
+              key={crumb.label}
+              component="span"
+              fontSize="inherit"
+              noWrap
+              color={index === shownCrumbs.length - 1 ? "text.primary" : "inherit"}
+              fontWeight={index === shownCrumbs.length - 1 ? 700 : 500}
+            >
+              {crumb.label}
+            </Typography>
+          ),
+        )}
+      </Breadcrumbs>
+
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: { xs: 0.5, sm: 1 },
+          p: 1,
+          borderRadius: 30,
+          bgcolor: "background.paper",
+          boxShadow: mode === "light" ? floatingShadow : "none",
+          flexShrink: 0,
+        }}
+      >
+        <Box sx={{ display: { xs: "none", md: "block" } }}>
+          <GlobalSearch />
+        </Box>
+        <Tooltip title={t("common.search", "Search")}>
+          <IconButton
+            onClick={onOpenSearch}
+            aria-label={t("common.search", "Search")}
+            size="small"
+            sx={{ display: { xs: "inline-flex", md: "none" }, color: "text.secondary" }}
+          >
+            <SearchRoundedIcon />
+          </IconButton>
+        </Tooltip>
+
+        <Tooltip title={themeLabel}>
+          <IconButton onClick={toggleColorMode} aria-label={themeLabel} size="small" sx={{ color: "text.secondary" }}>
+            {mode === "light" ? <DarkModeOutlinedIcon fontSize="small" /> : <LightModeOutlinedIcon fontSize="small" />}
+          </IconButton>
+        </Tooltip>
+
+        <Box sx={{ color: "text.secondary" }}>
+          <LanguageSwitch />
+        </Box>
+
+        {user ? (
+          <ProfileMenu size={36} />
+        ) : (
+          <Button component={RouterLink} to="/account" variant="contained" size="small" sx={{ borderRadius: 30 }}>
+            {t("auth.login", "Login")}
+          </Button>
+        )}
+      </Box>
+    </Box>
+  );
+}

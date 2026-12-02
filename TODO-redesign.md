@@ -213,32 +213,56 @@ d'une phase à l'autre.
   distinguable, y compris sans la couleur (icône ou libellé).
 
 ### Phase 2 — Coquille et navigation
-- [ ] RDS-6 Nouveau `AppShell` : sidebar fixe 290 px (référence `201:2101`),
+- [x] RDS-6 Nouveau `AppShell` : sidebar fixe 290 px (référence `201:2101`),
   contenu sur fond `#F4F7FE`, largeur fluide au lieu de
   `Container maxWidth="lg"`. Sidebar permanente à partir de `lg`.
-- [ ] RDS-7 Navigation décrite dans un seul fichier
+- [x] RDS-7 Navigation décrite dans un seul fichier
   (`frontend/src/config/navigation.ts`), consommé par la sidebar et le tiroir
   mobile ; fin de la duplication entre `DesktopNavigation` et `MobileDrawer`.
-- [ ] RDS-8 Sidebar : sections, état actif (texte primaire + barre verticale),
+- [x] RDS-8 Sidebar : sections, état actif (texte primaire + barre verticale),
   sous-items des catégories d'entités, filtrage par droits, navigation au
   clavier.
-- [ ] RDS-9 Navbar : fil d'Ariane, titre de page, `GlobalSearch` restylé,
+- [x] RDS-9 Navbar : fil d'Ariane, titre de page, `GlobalSearch` restylé,
   bascule thème, `LanguageSwitch`, `ProfileMenu`. Le fil d'Ariane s'appuie sur
   le `handle` des routes (`createBrowserRouter`, `app/routes.tsx`) ; pour les
   pages de détail, la vue fournit le libellé (nom de l'entité ou de la source)
   via un contexte de titre de page, sans requête supplémentaire.
-- [ ] RDS-10 Sous `lg` : sidebar en tiroir temporaire qui se ferme après
+- [x] RDS-10 Sous `lg` : sidebar en tiroir temporaire qui se ferme après
   navigation, navbar compacte, recherche via `MobileSearchDialog` restylé.
-- [ ] RDS-10b Supprimer la route `/notification-demo` et
+- [x] RDS-10b Supprimer la route `/notification-demo` et
   `frontend/src/views/NotificationDemoView.tsx`, avec leurs tests.
-- [ ] RDS-11 Nouvelles clés i18n de menu et de sections dans
+- [x] RDS-11 Nouvelles clés i18n de menu et de sections dans
   `frontend/src/i18n/en.json` et `fr.json`.
-- [ ] RDS-12 Réécrire `components/__tests__/Layout.test.tsx` et
+- [x] RDS-12 Réécrire `components/__tests__/Layout.test.tsx` et
   `MobileDrawer.test.tsx` ; adapter `e2e/tests/navigation/navigation.spec.ts`,
   `search/global.spec.ts`, `i18n/language-switch.spec.ts` et les autres specs
   qui passent par la barre actuelle (`auth/token-refresh`,
   `synthesis/viewing`, `disagreements/viewing`, `sources/export`,
   `relations/export`), avec des sélecteurs par rôle ARIA.
+
+Choix de la phase 2 :
+- Le titre de page reste dans la page (son `h…`) ; la navbar ne porte que le
+  fil d'Ariane (section / entrée active, ou page hors menu). Il est calculé
+  depuis `config/navigation.ts` (entrée la plus longue qui correspond), pas
+  depuis des `handle` de routes : aucune route n'a eu à changer.
+- Sur téléphone, le fil d'Ariane ne montre que la page courante.
+- `GlobalSearch` n'a plus de libellé flottant (pilule) ; son nom accessible
+  reste « Search the knowledge base ».
+- e2e : `navigation.spec.ts` et `search/global.spec.ts` adaptés (sidebar par
+  rôle `navigation` « Navigation », recherche depuis la navbar). Suites
+  navigation, search et i18n lancées sur la pile `docker-compose.e2e.yml` :
+  14 réussis, 5 échecs **identiques sur le commit d'avant la refonte
+  (`7a41b18`)**, donc préexistants (voir RDS-E1).
+
+- [ ] RDS-E1 Échecs e2e préexistants, hors refonte (constatés le 2026-12-02 sur
+  `7a41b18` et après la phase 2) :
+  `e2e/tests/search/global.spec.ts:15`, `:33`, `:53`, `:100` — après
+  `loginAsAdminViaAPI`, `/search` et `/entities/new` affichent la page de
+  connexion (`POST /api/auth/refresh` → 401) ; et
+  `e2e/tests/i18n/language-switch.spec.ts:59` attend que le titre « Sources »
+  change en français, alors que le mot est identique dans les deux langues.
+  À corriger : la session injectée par l'aide de test (ou le refresh), et
+  l'assertion i18n (viser un libellé qui diffère entre EN et FR).
 
 ### Phase 3 — Composants partagés
 - [ ] RDS-13 `PageHeader` (titre, sous-titre, actions), qui alimente aussi le
@@ -327,4 +351,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0 et 1 faites le 2026-12-02.
+in progress — phases 0, 1 et 2 faites le 2026-12-02.

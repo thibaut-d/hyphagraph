@@ -12,10 +12,11 @@ test.describe('Navigation', () => {
       await loginAsAdminViaAPI(page);
     });
 
-    test('should show persistent AppBar on every page', async ({ page }) => {
+    test('should show the navbar and sidebar on every page', async ({ page }) => {
       for (const path of ['/', '/entities', '/sources', '/search']) {
         await page.goto(path, { waitUntil: 'domcontentloaded' });
         await expect(page.getByRole('banner')).toBeVisible();
+        await expect(page.getByRole('navigation', { name: 'Navigation' })).toBeVisible();
         // Use exact match to avoid matching source/entity names containing "HyphaGraph"
         await expect(page.getByRole('link', { name: 'HyphaGraph', exact: true })).toBeVisible();
       }
@@ -29,8 +30,8 @@ test.describe('Navigation', () => {
 
     test('should contain links to Entities and Sources on desktop', async ({ page }) => {
       await page.goto('/');
-      // Desktop nav (md+): links are inline in the AppBar
-      const nav = page.getByRole('banner');
+      // Desktop (lg+): links are in the fixed sidebar
+      const nav = page.getByRole('navigation', { name: 'Navigation' });
       const entitiesLink = nav.getByRole('link', { name: /entities/i }).first();
       const sourcesLink = nav.getByRole('link', { name: /sources/i }).first();
       // On the default desktop viewport these must always be visible
@@ -46,7 +47,9 @@ test.describe('Navigation', () => {
     test('should show review queue link only when authenticated', async ({ page }) => {
       // Wait for networkidle so auth context has time to hydrate from localStorage
       await page.goto('/', { waitUntil: 'networkidle' });
-      const reviewLink = page.getByRole('link', { name: /review/i }).first();
+      const reviewLink = page
+        .getByRole('navigation', { name: 'Navigation' })
+        .getByRole('link', { name: /review queue/i });
       await expect(reviewLink).toBeVisible({ timeout: 10000 });
     });
   });
@@ -64,22 +67,22 @@ test.describe('Navigation', () => {
       await expect(page.getByRole('button', { name: /open menu/i })).toBeVisible();
     });
 
-    test('should open mobile drawer on hamburger click', async ({ page }) => {
+    test('should open the navigation drawer on hamburger click', async ({ page }) => {
       await page.goto('/');
       await page.getByRole('button', { name: /open menu/i }).click();
-      // MobileDrawer uses MuiDrawer-paper (no role="navigation" on the drawer element)
-      await expect(page.locator('.MuiDrawer-paper')).toBeVisible({ timeout: 3000 });
+      await expect(page.getByRole('navigation', { name: 'Navigation' })).toBeVisible({ timeout: 3000 });
     });
 
     test('should close drawer after navigating to a link', async ({ page }) => {
       await page.goto('/');
       await page.getByRole('button', { name: /open menu/i }).click();
-      await expect(page.locator('.MuiDrawer-paper')).toBeVisible({ timeout: 3000 });
-      // Click a nav link in the drawer
-      const entitiesLink = page.getByRole('link', { name: /entities/i }).first();
+      const drawerNav = page.getByRole('navigation', { name: 'Navigation' });
+      await expect(drawerNav).toBeVisible({ timeout: 3000 });
+      const entitiesLink = drawerNav.getByRole('link', { name: /entities/i }).first();
       await expect(entitiesLink).toBeVisible({ timeout: 10000 });
       await entitiesLink.click();
       await expect(page).toHaveURL(/\/entities/);
+      await expect(drawerNav).toBeHidden({ timeout: 3000 });
     });
   });
 
