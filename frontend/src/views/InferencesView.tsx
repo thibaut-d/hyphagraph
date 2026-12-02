@@ -6,17 +6,14 @@ import {
   Box,
   Button,
   Chip,
-  CircularProgress,
   FormControl,
   InputLabel,
+  Link,
   MenuItem,
-  Paper,
   Select,
   Stack,
-  Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   TextField,
@@ -28,6 +25,8 @@ import TrendingFlatIcon from "@mui/icons-material/TrendingFlat";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 
 import { ScrollToTop } from "../components/ScrollToTop";
+import { DataTableCard, EmptyState, LoadingState, PageHeader, SectionCard, StatCard } from "../components/ui";
+import TableRowsRoundedIcon from "@mui/icons-material/TableRowsRounded";
 import { useInfiniteScroll } from "../hooks/useInfiniteScroll";
 import { listEntities } from "../api/entities";
 import { getInferenceForEntity } from "../api/inferences";
@@ -280,22 +279,18 @@ export default function InferencesView() {
   const highDisagreementCount = rows.filter((row) => row.disagreement > 0.3).length;
 
   return (
-    <Box sx={{ maxWidth: 1400, mx: "auto", p: 3 }}>
+    <>
       <ScrollToTop />
 
-      <Stack spacing={3}>
-        <Paper sx={{ p: 3 }}>
-          <Stack spacing={2}>
-            <Typography variant="h4" component="h1">
-              {t("inferences.title", "Inference Index")}
-            </Typography>
-            <Typography variant="body1" color="text.secondary">
-              {t(
-                "inferences.description",
-                "Scan computed role-level readings across entities in one index. Each row shows the role, score direction, confidence, disagreement, and evidence count behind that reading."
-              )}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
+      <PageHeader
+        title={t("inferences.title", "Inference Index")}
+        subtitle={
+          <>
+            {t(
+              "inferences.description",
+              "Scan computed role-level readings across entities in one index. Each row shows the role, score direction, confidence, disagreement, and evidence count behind that reading."
+            )}
+            <Box component="span" sx={{ display: "block", mt: 0.5 }}>
               {total > 0
                 ? t("inferences.showing", {
                     defaultValue: "{{rows}} rows built from {{entities}} loaded entities out of {{total}} total entities.",
@@ -304,76 +299,99 @@ export default function InferencesView() {
                     total,
                   })
                 : t("inferences.loading", "Loading entity index...")}
-            </Typography>
-          </Stack>
-        </Paper>
-
-        <Paper sx={{ p: 3 }}>
-          <Stack spacing={2}>
-            <Typography variant="h6">{t("inferences.summary", "Index summary")}</Typography>
-            <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-              <Chip label={`Rows: ${rows.length}`} color="primary" />
-              <Chip label={`Support-leaning: ${supportLeaningCount}`} color="success" variant="outlined" />
-              <Chip label={`Contradiction-leaning: ${contradictionLeaningCount}`} color="error" variant="outlined" />
-              <Chip label={`Mixed: ${mixedCount}`} color="warning" variant="outlined" />
-              <Chip label={`High disagreement: ${highDisagreementCount}`} variant="outlined" />
-              <Chip label={`Entity load errors: ${errorItems.length}`} variant="outlined" />
-              <Chip label={`Loading entities: ${loadingEntities}`} variant="outlined" />
             </Box>
-          </Stack>
-        </Paper>
+          </>
+        }
+      />
 
-        <Paper sx={{ p: 3 }}>
-          <Stack spacing={2}>
-            <Typography variant="h6">{t("inferences.filters", "Filters")}</Typography>
-            <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
-              <TextField
-                label={t("inferences.search_claim", "Search entity or claim")}
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                fullWidth
-              />
-              <FormControl sx={{ minWidth: 220 }}>
-                <InputLabel id="role-filter-label">
-                  {t("inferences.kind_filter", "Relation type")}
-                </InputLabel>
-                <Select
-                  labelId="role-filter-label"
-                  value={kindFilter}
-                  label={t("inferences.kind_filter", "Relation type")}
-                  onChange={(event) => setKindFilter(event.target.value)}
-                >
-                  {availableKinds.map((role) => (
-                    <MenuItem key={role} value={role}>
-                      {role === "all" ? t("common.all", "All") : role}
+      <Stack spacing={3}>
+        <Box
+          component="section"
+          aria-label={t("inferences.summary", "Index summary")}
+          sx={{
+            display: "grid",
+            gap: 2,
+            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+          }}
+        >
+          <StatCard
+            icon={TableRowsRoundedIcon}
+            label={t("inferences.stat_rows", "Readings")}
+            value={rows.length}
+            hint={t("inferences.stat_loading", "{{loading}} entities loading, {{errors}} failed", {
+              loading: loadingEntities,
+              errors: errorItems.length,
+            })}
+          />
+          <StatCard
+            icon={TrendingUpIcon}
+            label={t("inferences.stat_supports", "Support-leaning readings")}
+            value={supportLeaningCount}
+          />
+          <StatCard
+            icon={TrendingDownIcon}
+            label={t("inferences.stat_contradicts", "Contradiction-leaning readings")}
+            value={contradictionLeaningCount}
+          />
+          <StatCard
+            icon={TrendingFlatIcon}
+            label={t("inferences.stat_mixed", "Mixed readings")}
+            value={mixedCount}
+            hint={t("inferences.stat_high_disagreement", "{{count}} with high disagreement", {
+              count: highDisagreementCount,
+            })}
+          />
+        </Box>
+
+        <SectionCard title={t("inferences.filters", "Filters")} titleComponent="h2">
+          <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
+            <TextField
+              label={t("inferences.search_claim", "Search entity or claim")}
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              fullWidth
+              size="small"
+            />
+            <FormControl sx={{ minWidth: 220 }} size="small">
+              <InputLabel id="role-filter-label">
+                {t("inferences.kind_filter", "Relation type")}
+              </InputLabel>
+              <Select
+                labelId="role-filter-label"
+                value={kindFilter}
+                label={t("inferences.kind_filter", "Relation type")}
+                onChange={(event) => setKindFilter(event.target.value)}
+              >
+                {availableKinds.map((role) => (
+                  <MenuItem key={role} value={role}>
+                    {role === "all" ? t("common.all", "All") : role}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl sx={{ minWidth: 220 }} size="small">
+              <InputLabel id="direction-filter-label">
+                {t("inferences.direction_filter", "Score direction")}
+              </InputLabel>
+              <Select
+                labelId="direction-filter-label"
+                value={scoreDirectionFilter}
+                label={t("inferences.direction_filter", "Score direction")}
+                onChange={(event) =>
+                  setScoreDirectionFilter(event.target.value as ScoreDirectionFilter)
+                }
+              >
+                {(["all", "supports", "mixed", "contradicts", "no_data"] as ScoreDirectionFilter[]).map(
+                  (direction) => (
+                    <MenuItem key={direction} value={direction}>
+                      {formatScoreDirectionLabel(direction)}
                     </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-              <FormControl sx={{ minWidth: 220 }}>
-                <InputLabel id="direction-filter-label">
-                  {t("inferences.direction_filter", "Score direction")}
-                </InputLabel>
-                <Select
-                  labelId="direction-filter-label"
-                  value={scoreDirectionFilter}
-                  label={t("inferences.direction_filter", "Score direction")}
-                  onChange={(event) =>
-                    setScoreDirectionFilter(event.target.value as ScoreDirectionFilter)
-                  }
-                >
-                  {(["all", "supports", "mixed", "contradicts", "no_data"] as ScoreDirectionFilter[]).map(
-                    (direction) => (
-                      <MenuItem key={direction} value={direction}>
-                        {formatScoreDirectionLabel(direction)}
-                      </MenuItem>
-                    ),
-                  )}
-                </Select>
-              </FormControl>
-            </Stack>
+                  ),
+                )}
+              </Select>
+            </FormControl>
           </Stack>
-        </Paper>
+        </SectionCard>
 
         {errorItems.length > 0 && (
           <Alert severity="warning">
@@ -398,84 +416,85 @@ export default function InferencesView() {
         )}
 
         {items.length === 0 && !isLoadingPage ? (
-          <Alert severity="info">
-            {t(
-              "inferences.noEntities",
-              "No entities found. Create entities and relations to see computed inferences."
-            )}
-          </Alert>
+          <SectionCard>
+            <EmptyState
+              title={t(
+                "inferences.noEntities",
+                "No entities found. Create entities and relations to see computed inferences."
+              )}
+            />
+          </SectionCard>
         ) : (
-          <TableContainer component={Paper} variant="outlined">
-            <Table size="small">
-              <TableHead>
-                <TableRow>
-                  <TableCell>{t("inferences.table.entity", "Entity")}</TableCell>
-                  <TableCell>{t("inferences.table.claim", "Claim")}</TableCell>
-                  <TableCell>{t("inferences.table.direction", "Score direction")}</TableCell>
-                  <TableCell>{t("inferences.table.score", "Score")}</TableCell>
-                  <TableCell>{t("inferences.table.confidence", "Confidence")}</TableCell>
-                  <TableCell>{t("inferences.table.disagreement", "Disagreement")}</TableCell>
-                  <TableCell>{t("inferences.table.finding_count", "Findings")}</TableCell>
-                  <TableCell align="right">{t("inferences.table.detail", "Detail")}</TableCell>
+          <DataTableCard dense aria-label={t("inferences.title", "Inference Index")}>
+            <TableHead>
+              <TableRow>
+                <TableCell>{t("inferences.table.entity", "Entity")}</TableCell>
+                <TableCell>{t("inferences.table.claim", "Claim")}</TableCell>
+                <TableCell>{t("inferences.table.direction", "Score direction")}</TableCell>
+                <TableCell>{t("inferences.table.score", "Score")}</TableCell>
+                <TableCell>{t("inferences.table.confidence", "Confidence")}</TableCell>
+                <TableCell>{t("inferences.table.disagreement", "Disagreement")}</TableCell>
+                <TableCell>{t("inferences.table.finding_count", "Findings")}</TableCell>
+                <TableCell align="right">{t("inferences.table.detail", "Detail")}</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {filteredRows.map((row) => (
+                <TableRow key={row.claimId} hover>
+                  <TableCell sx={{ minWidth: 160 }}>
+                    <Link component={RouterLink} to={`/entities/${row.entitySlug}`} fontWeight={700}>
+                      {row.entitySlug}
+                    </Link>
+                  </TableCell>
+                  <TableCell>{row.statement}</TableCell>
+                  <TableCell>
+                    <ScoreDirectionChip score={row.score} />
+                  </TableCell>
+                  <TableCell>
+                    {row.score === null ? t("common.not_available", "N/A") : row.score.toFixed(2)}
+                  </TableCell>
+                  <TableCell>
+                    <ConfidenceChip confidence={row.confidence} />
+                  </TableCell>
+                  <TableCell>
+                    <DisagreementChip disagreement={row.disagreement} />
+                  </TableCell>
+                  <TableCell>{row.evidenceCount}</TableCell>
+                  <TableCell align="right">
+                    <Button
+                      component={RouterLink}
+                      to={claimPath(row.entitySlug, row.claimId)}
+                      size="small"
+                      startIcon={<HelpOutlineIcon />}
+                      variant="outlined"
+                      sx={{ whiteSpace: "nowrap" }}
+                    >
+                      {t("inference.explain", "View detail")}
+                    </Button>
+                  </TableCell>
                 </TableRow>
-              </TableHead>
-              <TableBody>
-                {filteredRows.map((row) => (
-                  <TableRow key={row.claimId} hover>
-                    <TableCell>
-                      <Button component={RouterLink} to={`/entities/${row.entitySlug}`} size="small">
-                        {row.entitySlug}
-                      </Button>
-                    </TableCell>
-                    <TableCell>{row.statement}</TableCell>
-                    <TableCell>
-                      <ScoreDirectionChip score={row.score} />
-                    </TableCell>
-                    <TableCell>
-                      {row.score === null ? t("common.not_available", "N/A") : row.score.toFixed(2)}
-                    </TableCell>
-                    <TableCell>
-                      <ConfidenceChip confidence={row.confidence} />
-                    </TableCell>
-                    <TableCell>
-                      <DisagreementChip disagreement={row.disagreement} />
-                    </TableCell>
-                    <TableCell>{row.evidenceCount}</TableCell>
-                    <TableCell align="right">
-                      <Button
-                        component={RouterLink}
-                        to={claimPath(row.entitySlug, row.claimId)}
-                        size="small"
-                        startIcon={<HelpOutlineIcon />}
-                        variant="outlined"
-                      >
-                        {t("inference.explain", "View detail")}
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
+              ))}
 
-                {filteredRows.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={8}>
-                      <Alert severity="info">
-                        {t(
-                          "inferences.no_filtered_rows",
-                          "No inference rows match the current filters."
-                        )}
-                      </Alert>
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </TableContainer>
+              {filteredRows.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={8}>
+                    <Alert severity="info">
+                      {t(
+                        "inferences.no_filtered_rows",
+                        "No inference rows match the current filters."
+                      )}
+                    </Alert>
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </DataTableCard>
         )}
 
         {hasMore && (
           <Box ref={loadMoreRef} sx={{ display: "flex", justifyContent: "center" }}>
             {isLoadingPage ? (
-              <CircularProgress />
+              <LoadingState />
             ) : (
               <Button variant="outlined" onClick={handleLoadMore}>
                 {t("common.loadMore", "Load More")}
@@ -484,12 +503,8 @@ export default function InferencesView() {
           </Box>
         )}
 
-        {isLoadingPage && offset === 0 && (
-          <Box sx={{ display: "flex", justifyContent: "center" }}>
-            <CircularProgress />
-          </Box>
-        )}
+        {isLoadingPage && offset === 0 && <LoadingState />}
       </Stack>
-    </Box>
+    </>
   );
 }

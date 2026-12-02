@@ -32,7 +32,7 @@ export function LoadingState({ label, variant = "spinner", rows = 4 }: LoadingSt
 
   return (
     <Box role="status" aria-label={accessibleLabel} sx={{ display: "flex", justifyContent: "center", py: 6 }}>
-      <CircularProgress aria-hidden />
+      <CircularProgress />
     </Box>
   );
 }

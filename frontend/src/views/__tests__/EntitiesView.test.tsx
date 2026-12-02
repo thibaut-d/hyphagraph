@@ -246,9 +246,8 @@ describe('EntitiesView', () => {
       expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
     });
 
-    // List should be rendered but empty
-    const list = screen.getByRole('list');
-    expect(list).toBeInTheDocument();
-    expect(list.children).toHaveLength(0);
+    // An explicit empty state replaces the table
+    expect(screen.getByText('No entities')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 });

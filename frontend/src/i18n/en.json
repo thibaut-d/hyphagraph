@@ -106,13 +106,17 @@
     "match_score": "Match: {{pct}}%",
     "match_score_title": "Text match strength — not a confidence or quality indicator",
     "open_relation_detail": "Relation details",
-    "empty_state": "Enter a search term to find entities, publications, and evidence relations."
+    "empty_state": "Enter a search term to find entities, publications, and evidence relations.",
+    "results_title": "Results",
+    "empty_title": "Search the knowledge base"
   },
   "entities": {
     "title": "Entities",
     "create": "Create Entity",
     "import": "Import",
-    "export": "Export"
+    "export": "Export",
+    "count_subtitle": "{{total}} entities in the graph",
+    "column_entity": "Entity"
   },
   "import": {
     "page_title": "Import Entities",
@@ -249,7 +253,12 @@
     "trust": "Trust level",
     "untitled": "Untitled source",
     "view_entity": "View entity",
-    "create": "Create Source"
+    "create": "Create Source",
+    "count_subtitle": "{{total}} sources in the graph",
+    "column_source": "Source",
+    "column_authority": "Authority",
+    "column_usage": "Graph usage",
+    "authority_value": "{{value}}%"
   },
   "source_metadata": {
     "section_bibliographic": "Bibliographic",
@@ -340,7 +349,11 @@
     "create_explanation": "Use the form to add a single source-grounded relation, or upload a batch file to create multiple relations at once.",
     "view_by_source": "Relations are currently organized by source. To view relations, please visit the Sources page and select a source.",
     "no_global_list": "No global relations list available",
-    "explanation": "Relations in this system are tied to sources. Each relation must come from a specific source, ensuring traceability and trust."
+    "explanation": "Relations in this system are tied to sources. Each relation must come from a specific source, ensuring traceability and trust.",
+    "column_kind": "Relation",
+    "column_direction": "Direction",
+    "column_confidence": "Confidence",
+    "column_source": "Source"
   },
   "edit_relation": {
     "title": "Edit Relation",
@@ -457,7 +470,7 @@
   },
   "inferences": {
     "title": "Computed Inferences",
-    "showing": "Showing {{count}} of {{total}} entities with inferences",
+    "showing": "{{rows}} readings built from {{entities}} loaded entities out of {{total}}.",
     "loading": "Loading entities...",
     "noEntities": "No entities found. Create entities and relations to see computed inferences.",
     "kind_filter": "Relation type",
@@ -465,7 +478,13 @@
     "table": {
       "claim": "Claim",
       "finding_count": "Findings"
-    }
+    },
+    "stat_rows": "Readings",
+    "stat_loading": "{{loading}} entities loading, {{errors}} failed",
+    "stat_supports": "Support-leaning readings",
+    "stat_contradicts": "Contradiction-leaning readings",
+    "stat_mixed": "Mixed readings",
+    "stat_high_disagreement": "{{count}} with high disagreement"
   },
   "explanation": {
     "title": "Inference Explanation",
@@ -907,6 +926,7 @@
     "comparator_unspecified": "comparator not stated"
   },
   "evidence": {
-    "header_claim": "Evidence for: {{claim}}"
+    "header_claim": "Evidence for: {{claim}}",
+    "neutral": "Neutral"
   }
 }

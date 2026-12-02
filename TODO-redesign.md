@@ -308,8 +308,15 @@ de la phase 3.
   partir du `total` des listes paginées existantes, dernières sources, accès
   rapides. Pas de compteur d'inférences : elles sont calculées à la lecture et
   aucun endpoint ne fournit de total.
-- [ ] RDS-20 Listes : `EntitiesView`, `SourcesView`, `RelationsView`,
+- [x] RDS-20 Listes : `EntitiesView`, `SourcesView`, `RelationsView`,
   `InferencesView`, `SearchView`.
+  Lot 1 fait le 2026-12-02 : `PageHeader` + `DataTableCard` sur les cinq
+  listes, états vide / chargement / erreur communs, nouveau `DirectionBadge`
+  (soutient / contredit / neutre, icône + libellé). Corrigé au passage :
+  traduction `inferences.showing` qui attendait `{{count}}` alors que le code
+  passe `rows` / `entities` / `total` (le sous-titre affichait la variable
+  brute) ; `PageHeader` laisse passer les actions sous le titre quand elles
+  sont nombreuses (Sources en a 8).
 - [ ] RDS-21 Détails : `EntityDetailView`, `SourceDetailView`,
   `RelationDetailView`, `ClaimDetailView`, `SynthesisView`, `EvidenceView`,
   `DisagreementsView`, `ExplanationView`.
@@ -373,4 +380,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0 à 3 faites le 2026-12-02.
+in progress — phases 0 à 3 et lot 1 de la phase 4 faits le 2026-12-02.

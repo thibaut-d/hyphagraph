@@ -2,22 +2,26 @@ import { useCallback, useEffect, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Alert,
-  Box,
   Button,
-  Chip,
-  CircularProgress,
-  List,
-  ListItem,
-  ListItemText,
   Link,
-  Paper,
-  Stack,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
   Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 
 import { ExportMenu } from "../components/ExportMenu";
+import {
+  DataTableCard,
+  DirectionBadge,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  PageHeader,
+  SectionCard,
+} from "../components/ui";
 import { listRelations } from "../api/relations";
 import type { RelationRead } from "../types/relation";
 
@@ -48,27 +52,15 @@ export default function RelationsView() {
     void loadRelations();
   }, [loadRelations]);
 
-  return (
-    <Stack spacing={2}>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", sm: "center" },
-          flexDirection: { xs: "column", sm: "row" },
-          gap: 2,
-        }}
-      >
-        <Box>
-          <Typography variant="h4">{t("relations.title", "Relations")}</Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t(
-              "relations.description",
-              "Browse current document-grounded relations across sources."
-            )}
-          </Typography>
-        </Box>
-        <Stack direction="row" spacing={1} flexWrap="wrap">
+  const header = (
+    <PageHeader
+      title={t("relations.title", "Relations")}
+      subtitle={t(
+        "relations.description",
+        "Browse current document-grounded relations across sources."
+      )}
+      actions={
+        <>
           <ExportMenu exportType="relations" buttonText={t("export.relations", "Export Relations")} size="small" />
           <Button
             component={RouterLink}
@@ -79,64 +71,84 @@ export default function RelationsView() {
           >
             {t("relations.batch_create", "Batch Create")}
           </Button>
-        </Stack>
-      </Box>
+        </>
+      }
+    />
+  );
 
-      <Paper sx={{ p: { xs: 1, sm: 2 } }}>
-        {error && <Alert severity="error">{error}</Alert>}
-
-        {isLoading ? (
-          <Box sx={{ display: "flex", justifyContent: "center", p: 3 }}>
-            <CircularProgress />
-          </Box>
-        ) : relations.length === 0 ? (
-          <Typography color="text.secondary">
-            {t("relations.no_data", "No relations")}
+  let body;
+  if (isLoading) {
+    body = (
+      <SectionCard>
+        <LoadingState />
+      </SectionCard>
+    );
+  } else if (error) {
+    body = (
+      <SectionCard>
+        <ErrorState message={error} onRetry={() => void loadRelations()} />
+      </SectionCard>
+    );
+  } else if (relations.length === 0) {
+    body = (
+      <SectionCard>
+        <EmptyState title={t("relations.no_data", "No relations")} />
+      </SectionCard>
+    );
+  } else {
+    body = (
+      <DataTableCard
+        aria-label={t("relations.title", "Relations")}
+        footer={
+          <Typography variant="caption" color="text.secondary">
+            {t("relations.count", "Showing {{count}} of {{total}} relation(s)", {
+              count: relations.length,
+              total,
+            })}
           </Typography>
-        ) : (
-          <>
-            <List>
-              {relations.map((relation) => (
-                <ListItem key={relation.id}>
-                  <ListItemText
-                    primary={
-                      <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
-                        <Link component={RouterLink} to={`/relations/${relation.id}`}>
-                          {relation.kind || t("relation.untitled", "Untitled relation")}
-                        </Link>
-                        {relation.direction && (
-                          <Chip label={relation.direction} size="small" variant="outlined" />
-                        )}
-                        {relation.confidence != null && (
-                          <Chip
-                            label={t("relation.confidence_chip", "Confidence {{value}}%", {
-                              value: Math.round(relation.confidence * 100),
-                            })}
-                            size="small"
-                            variant="outlined"
-                          />
-                        )}
-                      </Box>
-                    }
-                    secondary={[
-                      relation.source_title || relation.source_id,
-                      relation.source_year ? `(${relation.source_year})` : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                  />
-                </ListItem>
-              ))}
-            </List>
-            <Typography variant="caption" color="text.secondary">
-              {t("relations.count", "Showing {{count}} of {{total}} relation(s)", {
-                count: relations.length,
-                total,
-              })}
-            </Typography>
-          </>
-        )}
-      </Paper>
-    </Stack>
+        }
+      >
+        <TableHead>
+          <TableRow>
+            <TableCell>{t("relations.column_kind", "Relation")}</TableCell>
+            <TableCell>{t("relations.column_direction", "Direction")}</TableCell>
+            <TableCell align="right">{t("relations.column_confidence", "Confidence")}</TableCell>
+            <TableCell>{t("relations.column_source", "Source")}</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {relations.map((relation) => (
+            <TableRow key={relation.id} hover>
+              <TableCell>
+                <Link component={RouterLink} to={`/relations/${relation.id}`} fontWeight={700}>
+                  {relation.kind || t("relation.untitled", "Untitled relation")}
+                </Link>
+              </TableCell>
+              <TableCell>
+                <DirectionBadge direction={relation.direction} />
+              </TableCell>
+              <TableCell align="right" sx={{ fontVariantNumeric: "tabular-nums" }}>
+                {relation.confidence != null ? `${Math.round(relation.confidence * 100)}%` : "—"}
+              </TableCell>
+              <TableCell sx={{ minWidth: 260 }}>
+                {[
+                  relation.source_title || relation.source_id,
+                  relation.source_year ? `(${relation.source_year})` : null,
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </DataTableCard>
+    );
+  }
+
+  return (
+    <>
+      {header}
+      {body}
+    </>
   );
 }

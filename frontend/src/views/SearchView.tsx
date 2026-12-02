@@ -3,20 +3,16 @@ import { useTranslation } from "react-i18next";
 import { Link as RouterLink, useSearchParams } from "react-router-dom";
 
 import {
-  Paper,
   TextField,
   Typography,
-  List,
-  ListItem,
   Link,
   Stack,
   Box,
   Chip,
-  CircularProgress,
+  Divider,
   Pagination,
   ToggleButtonGroup,
   ToggleButton,
-  Alert,
 } from "@mui/material";
 
 import {
@@ -27,6 +23,8 @@ import {
 } from "../api/search";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { entityPath } from "../utils/entityPath";
+import { EmptyState, ErrorState, LoadingState, PageHeader, SectionCard } from "../components/ui";
+import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 
 const RESULTS_PER_PAGE = 20;
 
@@ -158,72 +156,78 @@ export function SearchView() {
   const totalPages = Math.ceil(total / RESULTS_PER_PAGE);
 
   return (
-    <Paper sx={{ p: { xs: 2, sm: 3 } }}>
+    <>
+      <PageHeader
+        title={t("search.title", "Search")}
+        subtitle={t(
+          "search.helper_text",
+          "Search across entities, publications, and evidence relations. Match strength reflects text similarity, not confidence or study quality."
+        )}
+      />
+
       <Stack spacing={3}>
-        <Typography variant="h5" sx={{ fontSize: { xs: '1.25rem', sm: '1.5rem' } }}>
-          {t("search.title", "Search")}
-        </Typography>
+        <SectionCard>
+          <Stack spacing={2}>
+            {/* Search Input */}
+            <TextField
+              label={t("search.placeholder", "Search entities, sources, relations...")}
+              value={query}
+              onChange={handleQueryChange}
+              fullWidth
+              autoFocus
+            />
 
-        {/* Search Input */}
-        <TextField
-          label={t("search.placeholder", "Search entities, sources, relations...")}
-          value={query}
-          onChange={handleQueryChange}
-          fullWidth
-          autoFocus
-          helperText={t(
-            "search.helper_text",
-            "Search across entities, publications, and evidence relations. Match strength reflects text similarity, not confidence or study quality."
-          )}
-        />
+            {/* Type Filter */}
+            {query && (
+              <Box>
+                <Typography variant="subtitle2" gutterBottom>
+                  {t("search.filter_label", "Show results for:")}
+                </Typography>
+                <ToggleButtonGroup
+                  value={typeFilter}
+                  onChange={handleTypeFilterChange}
+                  aria-label={t("search.filter_aria", "Filter search results by kind")}
+                  size="small"
+                  sx={{
+                    flexWrap: 'wrap',
+                    '& .MuiToggleButton-root': {
+                      fontSize: { xs: '0.75rem', sm: '0.875rem' },
+                      py: { xs: 0.5, sm: 1 },
+                    }
+                  }}
+                >
+                  <ToggleButton value="entity" aria-label={t("search.filter_entities", "Entities")}>
+                    {t("search.filter_entities", "Entities")} ({entityCount})
+                  </ToggleButton>
+                  <ToggleButton value="source" aria-label={t("search.filter_sources", "Publications & documents")}>
+                    {t("search.filter_sources", "Publications & documents")} ({sourceCount})
+                  </ToggleButton>
+                  <ToggleButton value="relation" aria-label={t("search.filter_relations", "Evidence relations")}>
+                    {t("search.filter_relations", "Evidence relations")} ({relationCount})
+                  </ToggleButton>
+                </ToggleButtonGroup>
+              </Box>
+            )}
+          </Stack>
+        </SectionCard>
 
-        {/* Type Filter */}
-        {query && (
-          <Box>
-            <Typography variant="subtitle2" gutterBottom>
-              {t("search.filter_label", "Show results for:")}
-            </Typography>
-            <ToggleButtonGroup
-              value={typeFilter}
-              onChange={handleTypeFilterChange}
-              aria-label={t("search.filter_aria", "Filter search results by kind")}
-              size="small"
-              sx={{
-                flexWrap: 'wrap',
-                '& .MuiToggleButton-root': {
-                  fontSize: { xs: '0.75rem', sm: '0.875rem' },
-                  py: { xs: 0.5, sm: 1 },
-                }
-              }}
-            >
-              <ToggleButton value="entity" aria-label={t("search.filter_entities", "Entities")}>
-                {t("search.filter_entities", "Entities")} ({entityCount})
-              </ToggleButton>
-              <ToggleButton value="source" aria-label={t("search.filter_sources", "Publications & documents")}>
-                {t("search.filter_sources", "Publications & documents")} ({sourceCount})
-              </ToggleButton>
-              <ToggleButton value="relation" aria-label={t("search.filter_relations", "Evidence relations")}>
-                {t("search.filter_relations", "Evidence relations")} ({relationCount})
-              </ToggleButton>
-            </ToggleButtonGroup>
-          </Box>
-        )}
-
-        {/* Loading State */}
         {loading && (
-          <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
-            <CircularProgress />
-          </Box>
+          <SectionCard>
+            <LoadingState variant="rows" />
+          </SectionCard>
         )}
 
-        {/* Error State */}
         {error && !loading && (
-          <Alert severity="error">{error}</Alert>
+          <SectionCard>
+            <ErrorState message={error} />
+          </SectionCard>
         )}
 
-        {/* Results */}
-        {!loading && query && (
-          <>
+        {!loading && !error && query && results.length > 0 && (
+          <SectionCard
+            title={t("search.results_title", "Results")}
+            subtitle={
+              <>
             {/* Results Summary */}
             {total > 0 && (
               <Typography variant="body2" color="text.secondary">
@@ -242,84 +246,72 @@ export function SearchView() {
                 )}
               </Typography>
             )}
-
-            {/* Results List */}
-            <List>
-              {results.map((result) => {
-                return (
-                  <ListItem
-                    key={result.id}
-                    sx={{
-                      border: 1,
-                      borderColor: "divider",
-                      borderRadius: 1,
-                      mb: 1,
-                      "&:hover": {
-                        backgroundColor: "action.hover",
-                      },
-                    }}
+              </>
+            }
+          >
+            <Stack divider={<Divider flexItem />} spacing={2}>
+              {results.map((result) => (
+                <Box key={result.id}>
+              <Stack spacing={1} sx={{ width: "100%" }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+                  <Chip
+                    label={
+                      result.type === "entity"
+                        ? t("search.kind_entity", "Entity")
+                        : result.type === "source"
+                        ? t("search.kind_source", "Publication")
+                        : t("search.kind_relation", "Evidence relation")
+                    }
+                    size="small"
+                    color={
+                      result.type === "entity"
+                        ? "primary"
+                        : result.type === "source"
+                        ? "secondary"
+                        : "default"
+                    }
+                  />
+                  <Link
+                    component={RouterLink}
+                    to={getResultLink(result)}
+                    sx={{ fontWeight: "medium" }}
                   >
-                    <Stack spacing={1} sx={{ width: "100%" }}>
-                      <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
-                        <Chip
-                          label={
-                            result.type === "entity"
-                              ? t("search.kind_entity", "Entity")
-                              : result.type === "source"
-                              ? t("search.kind_source", "Publication")
-                              : t("search.kind_relation", "Evidence relation")
-                          }
-                          size="small"
-                          color={
-                            result.type === "entity"
-                              ? "primary"
-                              : result.type === "source"
-                              ? "secondary"
-                              : "default"
-                          }
-                        />
-                        <Link
-                          component={RouterLink}
-                          to={getResultLink(result)}
-                          sx={{ fontWeight: "medium" }}
-                        >
-                          {result.title}
-                        </Link>
-                        {result.type === "relation" && (
-                          <Link
-                            component={RouterLink}
-                            to={`/relations/${result.id}`}
-                            variant="body2"
-                            color="text.secondary"
-                            underline="hover"
-                          >
-                            {t("search.open_relation_detail", "Relation details")}
-                          </Link>
-                        )}
-                        {result.relevance_score !== undefined && (
-                          <Chip
-                            label={t("search.match_score", "Match strength: {{pct}}%", { pct: Math.round(result.relevance_score * 100) })}
-                            size="small"
-                            variant="outlined"
-                            title={t("search.match_score_title", "Text match strength — not a confidence or quality indicator")}
-                          />
-                        )}
-                      </Box>
-                      {getResultMetadata(result) && (
-                        <Typography variant="body2" color="text.secondary">
-                          {t("search.result_metadata", "Result details")}: {getResultMetadata(result)}
-                        </Typography>
-                      )}
-                      {result.snippet && (
-                        <Typography variant="body2" color="text.secondary">
-                          {t("search.match_reason", "Why it matched")}: {result.snippet}
-                        </Typography>
-                      )}
-                    </Stack>
-                  </ListItem>
-                );
-              })}
-            </List>
+                    {result.title}
+                  </Link>
+                  {result.type === "relation" && (
+                    <Link
+                      component={RouterLink}
+                      to={`/relations/${result.id}`}
+                      variant="body2"
+                      color="text.secondary"
+                      underline="hover"
+                    >
+                      {t("search.open_relation_detail", "Relation details")}
+                    </Link>
+                  )}
+                  {result.relevance_score !== undefined && (
+                    <Chip
+                      label={t("search.match_score", "Match strength: {{pct}}%", { pct: Math.round(result.relevance_score * 100) })}
+                      size="small"
+                      variant="outlined"
+                      title={t("search.match_score_title", "Text match strength — not a confidence or quality indicator")}
+                    />
+                  )}
+                </Box>
+                {getResultMetadata(result) && (
+                  <Typography variant="body2" color="text.secondary">
+                    {t("search.result_metadata", "Result details")}: {getResultMetadata(result)}
+                  </Typography>
+                )}
+                {result.snippet && (
+                  <Typography variant="body2" color="text.secondary">
+                    {t("search.match_reason", "Why it matched")}: {result.snippet}
+                  </Typography>
+                )}
+              </Stack>
+                </Box>
+              ))}
+            </Stack>
 
             {/* Pagination */}
             {totalPages > 1 && (
@@ -334,23 +326,27 @@ export function SearchView() {
                 />
               </Box>
             )}
-          </>
+          </SectionCard>
         )}
 
         {/* No Results */}
         {!loading && query && results.length === 0 && !error && (
-          <Typography color="text.secondary">
-            {t("search.no_results", "No results found")}
-          </Typography>
+          <SectionCard>
+            <EmptyState title={t("search.no_results", "No results found")} />
+          </SectionCard>
         )}
 
         {/* Empty State */}
         {!query && (
-          <Typography color="text.secondary">
-            {t("search.empty_state", "Enter a search term to find entities, publications, and evidence relations.")}
-          </Typography>
+          <SectionCard>
+            <EmptyState
+              icon={SearchRoundedIcon}
+              title={t("search.empty_title", "Search the knowledge base")}
+              description={t("search.empty_state", "Enter a search term to find entities, publications, and evidence relations.")}
+            />
+          </SectionCard>
         )}
       </Stack>
-    </Paper>
+    </>
   );
 }

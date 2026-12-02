@@ -3,18 +3,16 @@ import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
-  Paper,
   Typography,
-  List,
-  ListItem,
-  ListItemText,
   Link,
-  Stack,
   Box,
   Button,
   Badge,
   Chip,
-  CircularProgress,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import FilterListIcon from "@mui/icons-material/FilterList";
@@ -28,6 +26,13 @@ import { listSources, SourceFilters, getSourceFilterOptions, SourceFilterOptions
 import { SourceRead } from "../types/source";
 import { FilterDrawer, FilterSection, CheckboxFilter, RangeFilter, SearchFilter } from "../components/filters";
 import { ScrollToTop } from "../components/ScrollToTop";
+import {
+  DataTableCard,
+  EmptyState,
+  LoadingState,
+  PageHeader,
+  SectionCard,
+} from "../components/ui";
 import { ExportMenu } from "../components/ExportMenu";
 import { useFilterDrawer } from "../hooks/useFilterDrawer";
 import { useFilterOptionsCache } from "../hooks/useFilterOptionsCache";
@@ -296,99 +301,80 @@ export function SourcesView() {
   ]);
 
   return (
-    <Stack spacing={2}>
-      <Box sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: { xs: "flex-start", sm: "center" },
-        flexDirection: { xs: "column", sm: "row" },
-        gap: 2
-      }}>
-        <Typography variant="h4" sx={{ fontSize: { xs: '1.75rem', sm: '2.125rem' } }}>
-          {t("sources.title", "Sources")}
-        </Typography>
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          spacing={1.25}
-          sx={{ width: { xs: "100%", sm: "auto" } }}
-        >
-          <Box sx={{ pb: { xs: 0.5, md: 0 } }}>
-            <Typography variant="caption" color="text.secondary">
-              {t("sources.toolbar_refine", "Refine and export")}
-            </Typography>
-            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ rowGap: 1 }}>
-              <Badge badgeContent={activeFilterCount} color="primary">
-                <Button
-                  variant="outlined"
-                  startIcon={<FilterListIcon />}
-                  onClick={openDrawer}
-                  size="small"
-                >
-                  {t("filters.title", "Filters")}
-                </Button>
-              </Badge>
-              <ExportMenu exportType="sources" buttonText={t("export.sources", "Export Sources")} size="small" filterParams={sourceFilterParams} />
-              <ExportMenu exportType="relations" buttonText={t("export.relations", "Export Relations")} size="small" filterParams={sourceFilterParams} />
-            </Stack>
-          </Box>
-          <Box sx={{ pb: { xs: 0.5, md: 0 } }}>
-            <Typography variant="caption" color="text.secondary">
-              {t("sources.toolbar_add", "Discover or add")}
-            </Typography>
-            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ rowGap: 1 }}>
+    <>
+      <PageHeader
+        title={t("sources.title", "Sources")}
+        subtitle={
+          total > 0
+            ? t("sources.count_subtitle", "{{total}} sources in the graph", { total })
+            : undefined
+        }
+        actions={
+          <>
+            <Badge badgeContent={activeFilterCount} color="primary">
               <Button
-                component={RouterLink}
-                to="/sources/smart-discovery"
-                variant="contained"
-                color="secondary"
-                startIcon={<SearchIcon />}
-                size="small"
-              >
-                {t("sources.smart_discovery", "Smart Discovery")}
-              </Button>
-              <Button
-                component={RouterLink}
-                to="/sources/import"
                 variant="outlined"
-                startIcon={<UploadFileIcon />}
+                startIcon={<FilterListIcon />}
+                onClick={openDrawer}
                 size="small"
               >
-                {t("source_import.toolbar_button", "Import")}
+                {t("filters.title", "Filters")}
               </Button>
-              <Button
-                component={RouterLink}
-                to="/sources/import-pubmed"
-                variant="outlined"
-                startIcon={<DownloadIcon />}
-                size="small"
-              >
-                {t("sources.import_pubmed", "Import from PubMed")}
-              </Button>
-              <Button
-                component={RouterLink}
-                to="/sources/bulk-extraction"
-                variant="outlined"
-                startIcon={<AutoFixHighIcon />}
-                size="small"
-              >
-                {t("sources.bulk_extraction", "Bulk Extract")}
-              </Button>
-              <Button
-                component={RouterLink}
-                to="/sources/new"
-                variant="contained"
-                startIcon={<AddIcon />}
-                size="small"
-              >
-                {t("sources.create", "Create Source")}
-              </Button>
-            </Stack>
-          </Box>
-        </Stack>
-      </Box>
+            </Badge>
+            <ExportMenu exportType="sources" buttonText={t("export.sources", "Export Sources")} size="small" filterParams={sourceFilterParams} />
+            <ExportMenu exportType="relations" buttonText={t("export.relations", "Export Relations")} size="small" filterParams={sourceFilterParams} />
+            <Button
+              component={RouterLink}
+              to="/sources/smart-discovery"
+              variant="contained"
+              color="secondary"
+              startIcon={<SearchIcon />}
+              size="small"
+            >
+              {t("sources.smart_discovery", "Smart Discovery")}
+            </Button>
+            <Button
+              component={RouterLink}
+              to="/sources/import"
+              variant="outlined"
+              startIcon={<UploadFileIcon />}
+              size="small"
+            >
+              {t("source_import.toolbar_button", "Import")}
+            </Button>
+            <Button
+              component={RouterLink}
+              to="/sources/import-pubmed"
+              variant="outlined"
+              startIcon={<DownloadIcon />}
+              size="small"
+            >
+              {t("sources.import_pubmed", "Import from PubMed")}
+            </Button>
+            <Button
+              component={RouterLink}
+              to="/sources/bulk-extraction"
+              variant="outlined"
+              startIcon={<AutoFixHighIcon />}
+              size="small"
+            >
+              {t("sources.bulk_extraction", "Bulk Extract")}
+            </Button>
+            <Button
+              component={RouterLink}
+              to="/sources/new"
+              variant="contained"
+              startIcon={<AddIcon />}
+              size="small"
+            >
+              {t("sources.create", "Create Source")}
+            </Button>
+          </>
+        }
+      />
 
       {activeFilterChips.length > 0 && (
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center", mb: 2 }}>
           <Typography variant="caption" color="text.secondary" sx={{ mr: 0.5 }}>
             {t("filters.active_label", "Active filters:")}
           </Typography>
@@ -418,81 +404,81 @@ export function SourcesView() {
         </Box>
       )}
 
-      <Paper sx={{ p: { xs: 1, sm: 2 } }}>
-        {sources.length === 0 && isLoading ? (
-          <Box sx={{ display: 'flex', justifyContent: 'center', p: { xs: 2, sm: 3 } }}>
-            <CircularProgress />
-          </Box>
-        ) : (
-          <>
-            <List>
-              {sources.map((s) => (
-                <ListItem key={s.id}>
-                  <ListItemText
-                    primary={
-                      <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
-                        <Link component={RouterLink} to={`/sources/${s.id}`}>
-                          {s.title ?? s.id}
-                        </Link>
-                        {s.trust_level != null && (
-                          <Chip
-                            label={t("sources.authority_chip", "Authority {{value}}%", {
-                              value: Math.round(s.trust_level * 100),
-                            })}
-                            size="small"
-                            color={s.trust_level >= 0.75 ? "success" : "default"}
-                            variant="outlined"
-                          />
-                        )}
-                        <Chip
-                          label={t("sources.graph_usage_chip", "Used {{count}}x", {
-                            count: s.graph_usage_count ?? 0,
-                          })}
-                          size="small"
-                          variant="outlined"
-                        />
-                      </Box>
-                    }
-                    secondary={[
-                      s.kind,
-                      s.year && `(${s.year})`,
-                    ]
-                      .filter(Boolean)
-                      .join(" ")}
-                  />
-                </ListItem>
-              ))}
-            </List>
-
-            {/* Infinite scroll sentinel */}
-            <div ref={sentinelRef} style={{ height: '1px' }} />
-
-            {/* Loading indicator for pagination */}
-            {isLoading && sources.length > 0 && (
-              <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
-                <CircularProgress size={24} />
-              </Box>
-            )}
-
-            {/* Load more button fallback */}
-            {hasMore && !isLoading && sources.length > 0 && (
-              <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
-                <Button variant="outlined" onClick={handleLoadMore}>
-                  {t("common.load_more", "Load More")}
-                </Button>
-              </Box>
-            )}
-          </>
-        )}
-
-        {!isLoading && sources.length === 0 && (
-          <Typography color="text.secondary">
-            {activeFilterCount > 0
-              ? t("filters.no_results", "No sources match the current filters")
-              : t("sources.no_data", "No sources")}
-          </Typography>
-        )}
-      </Paper>
+      {sources.length === 0 ? (
+        <SectionCard>
+          {isLoading ? (
+            <LoadingState />
+          ) : (
+            <EmptyState
+              title={
+                activeFilterCount > 0
+                  ? t("filters.no_results", "No sources match the current filters")
+                  : t("sources.no_data", "No sources")
+              }
+              action={
+                activeFilterCount > 0 ? (
+                  <Button variant="outlined" onClick={clearAllFilters}>
+                    {t("filters.clear_all", "Clear all")}
+                  </Button>
+                ) : undefined
+              }
+            />
+          )}
+        </SectionCard>
+      ) : (
+        <DataTableCard
+          aria-label={t("sources.title", "Sources")}
+          footer={
+            <>
+              {/* Infinite scroll sentinel */}
+              <div ref={sentinelRef} style={{ height: "1px" }} />
+              {isLoading && <LoadingState label={t("common.loading", "Loading…")} />}
+              {hasMore && !isLoading && (
+                <Box sx={{ display: "flex", justifyContent: "center" }}>
+                  <Button variant="outlined" onClick={handleLoadMore}>
+                    {t("common.load_more", "Load More")}
+                  </Button>
+                </Box>
+              )}
+              {!hasMore && !isLoading && (
+                <Typography variant="caption" color="text.secondary">
+                  {t("filters.showing_filtered_results", "Showing {{current}} of {{total}} result(s)", { current: sources.length, total })}
+                </Typography>
+              )}
+            </>
+          }
+        >
+          <TableHead>
+            <TableRow>
+              <TableCell>{t("sources.column_source", "Source")}</TableCell>
+              <TableCell align="right">{t("sources.column_authority", "Authority")}</TableCell>
+              <TableCell align="right">{t("sources.column_usage", "Graph usage")}</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {sources.map((s) => (
+              <TableRow key={s.id} hover>
+                <TableCell sx={{ minWidth: 300 }}>
+                  <Link component={RouterLink} to={`/sources/${s.id}`} fontWeight={700}>
+                    {s.title ?? s.id}
+                  </Link>
+                  <Typography variant="body2" color="text.secondary" fontWeight={400}>
+                    {[s.kind, s.year && `(${s.year})`].filter(Boolean).join(" ")}
+                  </Typography>
+                </TableCell>
+                <TableCell align="right" sx={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+                  {s.trust_level != null
+                    ? t("sources.authority_value", "{{value}}%", { value: Math.round(s.trust_level * 100) })
+                    : "—"}
+                </TableCell>
+                <TableCell align="right" sx={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+                  {t("sources.graph_usage_chip", "Used {{count}}x", { count: s.graph_usage_count ?? 0 })}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </DataTableCard>
+      )}
 
       {/* Filter Drawer */}
       <FilterDrawer
@@ -567,6 +553,6 @@ export function SourcesView() {
 
       {/* Scroll to top button */}
       <ScrollToTop />
-    </Stack>
+    </>
   );
 }

@@ -106,13 +106,17 @@
     "match_score": "Correspondance : {{pct}}%",
     "match_score_title": "Force de correspondance textuelle — ne représente pas la confiance ou la qualité",
     "open_relation_detail": "Détails de la relation",
-    "empty_state": "Entrez un terme de recherche pour trouver des entités, publications et relations probantes."
+    "empty_state": "Entrez un terme de recherche pour trouver des entités, publications et relations probantes.",
+    "results_title": "Résultats",
+    "empty_title": "Rechercher dans la base de connaissances"
   },
   "entities": {
     "title": "Entités",
     "create": "Créer une entité",
     "import": "Importer",
-    "export": "Exporter"
+    "export": "Exporter",
+    "count_subtitle": "{{total}} entités dans le graphe",
+    "column_entity": "Entité"
   },
   "import": {
     "page_title": "Importer des entités",
@@ -249,7 +253,12 @@
     "trust": "Niveau de confiance",
     "untitled": "Source sans titre",
     "view_entity": "Voir l'entité",
-    "create": "Créer une source"
+    "create": "Créer une source",
+    "count_subtitle": "{{total}} sources dans le graphe",
+    "column_source": "Source",
+    "column_authority": "Autorité",
+    "column_usage": "Usage dans le graphe",
+    "authority_value": "{{value}} %"
   },
   "source_metadata": {
     "section_bibliographic": "Bibliographie",
@@ -340,7 +349,11 @@
     "create_explanation": "Utilisez le formulaire pour ajouter une relation unique ancrée dans une source, ou importez un fichier pour créer plusieurs relations en une fois.",
     "view_by_source": "Les relations sont actuellement organisées par source. Pour voir les relations, veuillez visiter la page Sources et sélectionner une source.",
     "no_global_list": "Aucune liste globale de relations disponible",
-    "explanation": "Les relations dans ce système sont liées aux sources. Chaque relation doit provenir d'une source spécifique, garantissant la traçabilité et la confiance."
+    "explanation": "Les relations dans ce système sont liées aux sources. Chaque relation doit provenir d'une source spécifique, garantissant la traçabilité et la confiance.",
+    "column_kind": "Relation",
+    "column_direction": "Direction",
+    "column_confidence": "Confiance",
+    "column_source": "Source"
   },
   "edit_relation": {
     "title": "Modifier la relation",
@@ -457,7 +470,7 @@
   },
   "inferences": {
     "title": "Inférences calculées",
-    "showing": "Affichage de {{count}} sur {{total}} entités avec inférences",
+    "showing": "{{rows}} lectures construites à partir de {{entities}} entités chargées sur {{total}}.",
     "loading": "Chargement des entités...",
     "noEntities": "Aucune entité trouvée. Créez des entités et des relations pour voir les inférences calculées.",
     "kind_filter": "Type de relation",
@@ -465,7 +478,13 @@
     "table": {
       "claim": "Affirmation",
       "finding_count": "Résultats"
-    }
+    },
+    "stat_rows": "Lectures",
+    "stat_loading": "{{loading}} entités en chargement, {{errors}} en échec",
+    "stat_supports": "Lectures plutôt favorables",
+    "stat_contradicts": "Lectures plutôt contradictoires",
+    "stat_mixed": "Lectures mitigées",
+    "stat_high_disagreement": "{{count}} avec fort désaccord"
   },
   "explanation": {
     "title": "Explication de l'inférence",
@@ -907,6 +926,7 @@
     "comparator_unspecified": "comparateur non précisé"
   },
   "evidence": {
-    "header_claim": "Preuves pour : {{claim}}"
+    "header_claim": "Preuves pour : {{claim}}",
+    "neutral": "Neutre"
   }
 }

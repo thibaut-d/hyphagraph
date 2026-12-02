@@ -7,17 +7,15 @@ import { useNotification } from "../notifications/NotificationContext";
 
 import {
   Typography,
-  List,
-  ListItem,
-  ListItemText,
   Link,
-  Paper,
   Box,
   Button,
-  Stack,
   Badge,
-  CircularProgress,
   Chip,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
@@ -35,6 +33,14 @@ import { usePersistedFilters } from "../hooks/usePersistedFilters";
 import { useDebounce } from "../hooks/useDebounce";
 import { useInfiniteScroll } from "../hooks/useInfiniteScroll";
 import { entityPath } from "../utils/entityPath";
+import {
+  DataTableCard,
+  EmptyState,
+  LoadingState,
+  PageHeader,
+  SectionCard,
+  StatusBadge,
+} from "../components/ui";
 
 const PAGE_SIZE = 50;
 
@@ -262,80 +268,68 @@ export function EntitiesView() {
     return chips;
   }, [filters, getCategoryLabel, consensusOptions, recencyOptions, setFilter, t]);
 
+  const consensusTone: Record<string, "success" | "warning" | "error"> = {
+    strong: "success",
+    moderate: "warning",
+    weak: "error",
+    disputed: "error",
+  };
+
   return (
-    <Stack spacing={2}>
-      <Box sx={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: { xs: "flex-start", sm: "center" },
-        flexDirection: { xs: "column", sm: "row" },
-        gap: 2
-      }}>
-        <Typography variant="h4" sx={{ fontSize: { xs: '1.75rem', sm: '2.125rem' } }}>
-          {t("entities.title", "Entities")}
-        </Typography>
-        <Stack
-          direction={{ xs: "column", md: "row" }}
-          spacing={1.25}
-          sx={{ width: { xs: "100%", sm: "auto" } }}
-        >
-          <Box>
-            <Typography variant="caption" color="text.secondary">
-              {t("entities.toolbar_refine", "Refine list")}
-            </Typography>
-            <Stack direction="row" spacing={1} flexWrap="wrap">
-              <Badge badgeContent={activeFilterCount} color="primary">
-                <Button
-                  variant="outlined"
-                  startIcon={<FilterListIcon />}
-                  onClick={openDrawer}
-                  size="small"
-                >
-                  {t("filters.title", "Filters")}
-                </Button>
-              </Badge>
-              <ExportMenu exportType="entities" buttonText={t("entities.export", "Export")} size="small" />
-            </Stack>
-          </Box>
-          <Box>
-            <Typography variant="caption" color="text.secondary">
-              {t("entities.toolbar_manage", "Add data")}
-            </Typography>
-            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-              <Button
-                component={RouterLink}
-                to="/entities/import"
-                variant="outlined"
-                startIcon={<UploadIcon />}
-                size="small"
-              >
-                {t("entities.import", "Import")}
-              </Button>
+    <>
+      <PageHeader
+        title={t("entities.title", "Entities")}
+        subtitle={
+          total > 0
+            ? t("entities.count_subtitle", "{{total}} entities in the graph", { total })
+            : undefined
+        }
+        actions={
+          <>
+            <Badge badgeContent={activeFilterCount} color="primary">
               <Button
                 variant="outlined"
-                startIcon={<AutoAwesomeIcon />}
-                onClick={() => setSmartDiscoveryOpen(true)}
+                startIcon={<FilterListIcon />}
+                onClick={openDrawer}
                 size="small"
               >
-                {t("entity_smart_discover.button", "Smart Discover")}
+                {t("filters.title", "Filters")}
               </Button>
-              <Button
-                component={RouterLink}
-                to="/entities/new"
-                variant="contained"
-                startIcon={<AddIcon />}
-                size="small"
-              >
-                {t("entities.create", "Create Entity")}
-              </Button>
-            </Stack>
-          </Box>
-        </Stack>
-      </Box>
+            </Badge>
+            <ExportMenu exportType="entities" buttonText={t("entities.export", "Export")} size="small" />
+            <Button
+              component={RouterLink}
+              to="/entities/import"
+              variant="outlined"
+              startIcon={<UploadIcon />}
+              size="small"
+            >
+              {t("entities.import", "Import")}
+            </Button>
+            <Button
+              variant="outlined"
+              startIcon={<AutoAwesomeIcon />}
+              onClick={() => setSmartDiscoveryOpen(true)}
+              size="small"
+            >
+              {t("entity_smart_discover.button", "Smart Discover")}
+            </Button>
+            <Button
+              component={RouterLink}
+              to="/entities/new"
+              variant="contained"
+              startIcon={<AddIcon />}
+              size="small"
+            >
+              {t("entities.create", "Create Entity")}
+            </Button>
+          </>
+        }
+      />
 
       {/* Active filter chips (AUD30E-M2) */}
       {activeFilterChips.length > 0 && (
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center" }}>
+        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, alignItems: "center", mb: 2 }}>
           <Typography variant="caption" color="text.secondary" sx={{ mr: 0.5 }}>
             {t("filters.active_label", "Active filters:")}
           </Typography>
@@ -364,95 +358,102 @@ export function EntitiesView() {
         </Box>
       )}
 
-      <Paper sx={{ p: { xs: 1, sm: 2 } }}>
-        {entities.length === 0 && isLoading ? (
-          <Box sx={{ display: 'flex', justifyContent: 'center', p: { xs: 2, sm: 3 } }}>
-            <CircularProgress />
-          </Box>
-        ) : (
-          <>
-            <List>
-              {entities.map((e) => {
-                const categoryLabel = getCategoryLabel(e.ui_category_id ?? undefined);
-                const consensusColor: Record<string, "success" | "warning" | "error" | "default"> = {
-                  strong: "success",
-                  moderate: "warning",
-                  weak: "error",
-                  disputed: "error",
-                };
-                return (
-                  <ListItem key={e.id}>
-                    <ListItemText
-                      primary={
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
-                          <Link component={RouterLink} to={entityPath(e)}>
-                            {e.slug}
-                          </Link>
-                          {categoryLabel && (
-                            <Chip
-                              label={categoryLabel}
-                              size="small"
-                              color="primary"
-                              variant="outlined"
-                            />
-                          )}
-                          {e.status === "draft" && (
-                            <Chip
-                              label={t("entity.status_draft", "Draft")}
-                              size="small"
-                              color="warning"
-                              variant="outlined"
-                            />
-                          )}
-                          {e.consensus_level && (
-                            <Chip
-                              label={t(`filters.consensus_${e.consensus_level}`, e.consensus_level)}
-                              size="small"
-                              color={consensusColor[e.consensus_level] ?? "default"}
-                              variant="outlined"
-                            />
-                          )}
-                        </Box>
-                      }
-                      secondary={
-                        e.summary?.[i18n.language.split("-")[0]] ??
-                        e.summary?.en
-                      }
-                    />
-                  </ListItem>
-                );
-              })}
-            </List>
-
-            {/* Infinite scroll sentinel */}
-            <div ref={sentinelRef} style={{ height: '1px' }} />
-
-            {/* Loading indicator for pagination */}
-            {isLoading && entities.length > 0 && (
-              <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
-                <CircularProgress size={24} />
-              </Box>
-            )}
-
-            {/* Load more button fallback */}
-            {hasMore && !isLoading && entities.length > 0 && (
-              <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
-                <Button variant="outlined" onClick={handleLoadMore}>
-                  {t("common.load_more", "Load More")}
-                </Button>
-              </Box>
-            )}
-          </>
-        )}
-
-        {!isLoading && entities.length === 0 && (
-          <Typography color="text.secondary" sx={{ p: 2 }}>
-            {activeFilterCount > 0
-              ? t("filters.no_results", "No entities match the current filters")
-              : t("entities.no_data", "No entities")}
-          </Typography>
-        )}
-      </Paper>
+      {entities.length === 0 ? (
+        <SectionCard>
+          {isLoading ? (
+            <LoadingState />
+          ) : (
+            <EmptyState
+              title={
+                activeFilterCount > 0
+                  ? t("filters.no_results", "No entities match the current filters")
+                  : t("entities.no_data", "No entities")
+              }
+              action={
+                activeFilterCount > 0 ? (
+                  <Button variant="outlined" onClick={clearAllFilters}>
+                    {t("filters.clear_all", "Clear all")}
+                  </Button>
+                ) : undefined
+              }
+            />
+          )}
+        </SectionCard>
+      ) : (
+        <DataTableCard
+          aria-label={t("entities.title", "Entities")}
+          footer={
+            <>
+              {/* Infinite scroll sentinel */}
+              <div ref={sentinelRef} style={{ height: "1px" }} />
+              {isLoading && <LoadingState label={t("common.loading", "Loading…")} />}
+              {hasMore && !isLoading && (
+                <Box sx={{ display: "flex", justifyContent: "center" }}>
+                  <Button variant="outlined" onClick={handleLoadMore}>
+                    {t("common.load_more", "Load More")}
+                  </Button>
+                </Box>
+              )}
+              {!hasMore && !isLoading && (
+                <Typography variant="caption" color="text.secondary">
+                  {t("filters.showing_filtered_results", "Showing {{current}} of {{total}} result(s)", { current: entities.length, total })}
+                </Typography>
+              )}
+            </>
+          }
+        >
+          <TableHead>
+            <TableRow>
+              <TableCell>{t("entities.column_entity", "Entity")}</TableCell>
+              <TableCell>{t("filters.entity_category", "Category")}</TableCell>
+              <TableCell>{t("filters.consensus_level", "Consensus Level")}</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {entities.map((e) => {
+              const categoryLabel = getCategoryLabel(e.ui_category_id ?? undefined);
+              const summary = e.summary?.[i18n.language.split("-")[0]] ?? e.summary?.en;
+              return (
+                <TableRow key={e.id} hover>
+                  <TableCell sx={{ minWidth: 260 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+                      <Link component={RouterLink} to={entityPath(e)} fontWeight={700}>
+                        {e.slug}
+                      </Link>
+                      {e.status === "draft" && (
+                        <Chip
+                          label={t("entity.status_draft", "Draft")}
+                          size="small"
+                          color="warning"
+                          variant="outlined"
+                        />
+                      )}
+                    </Box>
+                    {summary && (
+                      <Typography variant="body2" color="text.secondary" fontWeight={400}>
+                        {summary}
+                      </Typography>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {categoryLabel && (
+                      <Chip label={categoryLabel} size="small" color="primary" variant="outlined" />
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {e.consensus_level && (
+                      <StatusBadge
+                        tone={consensusTone[e.consensus_level] ?? "pending"}
+                        label={t(`filters.consensus_${e.consensus_level}`, e.consensus_level)}
+                      />
+                    )}
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </DataTableCard>
+      )}
 
       {/* Filter Drawer */}
       <FilterDrawer
@@ -550,6 +551,6 @@ export function EntitiesView() {
         onClose={() => setSmartDiscoveryOpen(false)}
         onCreated={() => loadEntities(0)}
       />
-    </Stack>
+    </>
   );
 }

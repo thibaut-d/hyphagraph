@@ -19,12 +19,16 @@ export function PageHeader({ title, subtitle, overline, actions }: PageHeaderPro
   return (
     <Stack
       direction={{ xs: "column", md: "row" }}
-      spacing={2}
+      useFlexGap
+      flexWrap="wrap"
+      columnGap={3}
+      rowGap={2}
       justifyContent="space-between"
       alignItems={{ xs: "stretch", md: "flex-end" }}
       sx={{ mb: { xs: 2, md: 3 } }}
     >
-      <Box sx={{ minWidth: 0 }}>
+      {/* The title keeps room for itself; actions wrap below when they do not fit. */}
+      <Box sx={{ minWidth: 0, flex: { md: "1 1 320px" } }}>
         {overline && <Box sx={{ mb: 0.5, color: "text.secondary" }}>{overline}</Box>}
         <Typography
           variant="h3"
@@ -45,7 +49,7 @@ export function PageHeader({ title, subtitle, overline, actions }: PageHeaderPro
           spacing={1}
           useFlexGap
           flexWrap="wrap"
-          sx={{ rowGap: 1, justifyContent: { xs: "flex-start", md: "flex-end" } }}
+          sx={{ rowGap: 1, flex: { md: "0 1 auto" }, justifyContent: { xs: "flex-start", md: "flex-end" } }}
         >
           {actions}
         </Stack>

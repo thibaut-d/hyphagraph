@@ -177,7 +177,7 @@ describe("SourcesView", () => {
       expect(screen.getByText("Trial A")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("Authority {{value}}%")).toBeInTheDocument();
+    expect(screen.getByText("{{value}}%")).toBeInTheDocument();
     expect(screen.getByText("Used {{count}}x")).toBeInTheDocument();
   });
 
