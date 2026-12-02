@@ -52,6 +52,8 @@ _VAGUE_TREATMENT_BUCKET_PATTERN = re.compile(
     # "nonpharmacologic-treatments", "other-interventions": a family of unrelated treatments
     r"|^(?:non-?pharmacologic(?:al)?|non-?drug|non-?medication|other|various|miscellaneous)-"
     r"(?:treatments?|therap(?:y|ies)|interventions?|approaches|options|modalities|strategies)$"
+    # a bare "intervention" / "treatment": the claim does not say which one
+    r"|^(?:the-)?(?:study-|active-)?(?:interventions?|treatments?|therap(?:y|ies))$"
 )
 
 _NULL_EFFECT_PATTERN = re.compile(

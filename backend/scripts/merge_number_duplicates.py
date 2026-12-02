@@ -1,5 +1,6 @@
 """
-Merge entities that differ only by grammatical number ("adverse-event" / "adverse-events").
+Merge entities that differ only by grammatical number ("adverse-event" / "adverse-events")
+or by hyphenation ("ba-duan-jin" / "baduanjin").
 
     uv run python scripts/merge_number_duplicates.py            # dry run: list the merges
     uv run python scripts/merge_number_duplicates.py --apply    # do them (back up the DB first!)
@@ -30,8 +31,12 @@ ACTIVE = """
 async def plan(db) -> list[tuple[str, object, str, object]]:
     rows = {slug: (entity_id, uses) for slug, entity_id, uses in (await db.execute(sql(ACTIVE))).all()}
     merges, seen = [], set()
+    unhyphenated: dict[str, list[str]] = {}
+    for slug in rows:
+        unhyphenated.setdefault(slug.replace("-", ""), []).append(slug)
     for slug, (entity_id, uses) in sorted(rows.items()):
-        for variant in number_variants(slug):
+        spelled = [s for s in unhyphenated[slug.replace("-", "")] if s != slug]
+        for variant in number_variants(slug) + spelled:
             if variant not in rows or frozenset((slug, variant)) in seen:
                 continue
             seen.add(frozenset((slug, variant)))

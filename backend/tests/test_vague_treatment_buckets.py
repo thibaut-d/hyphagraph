@@ -20,6 +20,8 @@ from app.services.extraction_semantic_normalizer import (
     "nonpharmacologic-treatments",
     "non-pharmacological-interventions",
     "other-therapies",
+    "intervention",
+    "treatment",
 ])
 def test_generic_buckets_match(slug):
     assert _VAGUE_TREATMENT_BUCKET_PATTERN.match(slug)

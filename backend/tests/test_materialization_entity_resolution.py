@@ -175,3 +175,10 @@ async def test_plural_slug_resolves_to_existing_singular(db_session):
     event = await _entity(db_session, "adverse-event")
 
     assert await resolve_entity_id(db_session, "adverse-events") == event
+
+
+@pytest.mark.asyncio
+async def test_hyphenation_variant_resolves(db_session):
+    baduanjin = await _entity(db_session, "baduanjin")
+
+    assert await resolve_entity_id(db_session, "ba-duan-jin") == baduanjin
