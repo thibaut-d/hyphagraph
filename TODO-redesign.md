@@ -404,7 +404,7 @@ de la phase 3.
   `lg`, menu à trois sections, tiroirs de filtres à droite, langage visuel) et
   `AGENTS.md` (piles démo / dev / local / e2e réelles, ports e2e en boucle
   locale).
-- [ ] RDS-28 Release de `HEAD` vers algiagraph.com, sur go explicite, une fois
+- [x] RDS-28 Release de `HEAD` vers algiagraph.com, sur go explicite, une fois
   les phases 1 à 5 terminées.
 
 ## Modules impactés
@@ -449,4 +449,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — tout est fait sauf RDS-28 (release, sur feu vert explicite).
+done — publié sur algiagraph.com le 2026-12-02 (release `demo-20261202-212333`, commit `b925292`). Retour arrière possible : `make demo-rollback`.
