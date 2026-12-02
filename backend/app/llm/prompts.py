@@ -589,6 +589,14 @@ Extract:
    - ONE CLAIM PER RELATION: a relation has exactly one target. When a sentence reports several
      outcomes ("reduced pain and improved depression and quality of life"), emit one relation
      per outcome, each with the same text_span, agent, condition and control_group.
+   - ONE AGENT PER RELATION unless the finding is about a combination: when a sentence lists
+     interventions that were each tested ("duloxetine and milnacipran reduced pain", "SNRIs,
+     pregabalin and exercise were effective"), emit one relation per intervention. Several agents
+     in the same relation mean a combination regimen given together ("X plus Y", "X combined
+     with Y", "adjunctive Y").
+   - Never extract the review's own methodology as entities or relations: risk-of-bias and
+     quality-appraisal tools (Cochrane RoB, JBI, SYRCLE, AMSTAR, Newcastle-Ottawa), evidence
+     grading (GRADE, OCEBM levels), reporting guidelines (PRISMA), search databases.
 
    CRITICAL GUIDELINES FOR RELATION DIRECTION:
    - treats: agent is the treatment/drug, target is the outcome it improves (or the disease when
@@ -974,6 +982,8 @@ _STATIC_ENTITY_CATEGORIES = """CRITICAL: category MUST be EXACTLY one of these v
    - biomarker: Measurable indicators (lab values, proteins, genes)
    - population: Patient groups, demographics (e.g., "adults over 65")
    - outcome: Clinical outcomes, endpoints (e.g., "mortality", "quality of life")
+   - anatomical_structure: Body parts: organs, tissues, brain regions, nerves, muscles, joints
+   - measurement_instrument: Questionnaires, scales, scores, tests or devices used to measure or diagnose (e.g., "SF-36", "Tampa Scale of Kinesiophobia")
    - other: Source-stated entities that do not fit any other category (comparator groups, study arms, etc.)
 
    IMPORTANT: Do NOT invent new category names. If an entity does not fit any listed category, use 'other'."""

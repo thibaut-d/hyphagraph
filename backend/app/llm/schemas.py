@@ -29,6 +29,8 @@ EntityCategory = Literal[
     "biomarker",
     "population",
     "outcome",
+    "anatomical_structure",
+    "measurement_instrument",
     "other"
 ]
 

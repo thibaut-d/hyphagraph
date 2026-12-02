@@ -50,10 +50,20 @@ _VAGUE_TREATMENT_BUCKET_PATTERN = re.compile(
     r"|^(?:currently-)?available-[a-z0-9-]+-(?:drugs|treatments|therapies|medications|options)$"
     r"|^current-[a-z0-9]+-(?:therapies|treatments|drugs|medications)$"
     # "nonpharmacologic-treatments", "other-interventions": a family of unrelated treatments
-    r"|^(?:non-?pharmacologic(?:al)?|non-?drug|non-?medication|other|various|miscellaneous)-"
-    r"(?:treatments?|therap(?:y|ies)|interventions?|approaches|options|modalities|strategies)$"
+    r"|^(?:non-?pharmacologic(?:al)?|non-?drug|non-?medication|other|various|miscellaneous)-(?:[a-z]+-)?"
+    r"(?:treatments?|therap(?:y|ies)|psychotherap(?:y|ies)|interventions?|approaches|options|modalities|strategies)$"
     # a bare "intervention" / "treatment": the claim does not say which one
     r"|^(?:the-)?(?:study-|active-)?(?:interventions?|treatments?|therap(?:y|ies))$"
+)
+
+# The review's own methodology (quality appraisal, evidence grading, reporting, search
+# databases) is not knowledge about pain: relations naming it are dropped.
+REVIEW_METHODOLOGY_PATTERN = re.compile(
+    r"(?:^|-)(?:cochrane-(?:risk-of-bias|rob|review-criteria|tool|collaboration-tool)|risk-of-bias"
+    r"|rob-?2|robins-?i|jbi|joanna-briggs|syrcle|amstar(?:-2)?|newcastle-ottawa|quadas(?:-2)?"
+    r"|ocebm|levels?-of-evidence|prisma|pedro-scale|downs-and-black|mmat|casp-checklist"
+    r"|medline|embase|pubmed|web-of-science|scopus|cinahl|psycinfo)(?:-|$)"
+    r"|^grade(?:-(?:approach|system|criteria|assessment|methodology|framework|certainty|quality|evidence|rating))*$"
 )
 
 _NULL_EFFECT_PATTERN = re.compile(
@@ -220,6 +230,8 @@ class ExtractionSemanticNormalizer:
             entity_slug_aliases[entity.slug] = normalized_entity.slug
             if self._is_vague_aggregate_entity(normalized_entity):
                 continue
+            if REVIEW_METHODOLOGY_PATTERN.search(normalized_entity.slug):
+                continue
             if normalized_entity.slug in seen_slugs:
                 continue
             normalized_entities.append(normalized_entity)
@@ -364,6 +376,8 @@ class ExtractionSemanticNormalizer:
             )
             for role in relation.roles
         ]
+        if any(REVIEW_METHODOLOGY_PATTERN.search(role.entity_slug) for role in normalized_roles):
+            return None
         normalized_roles = self._drop_vague_aggregate_roles(
             normalized_roles,
             entity_lookup=entity_lookup,

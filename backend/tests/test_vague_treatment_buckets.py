@@ -22,6 +22,8 @@ from app.services.extraction_semantic_normalizer import (
     "other-therapies",
     "intervention",
     "treatment",
+    "other-psychotherapy",
+    "non-pharmacologic-conservative-therapies",
 ])
 def test_generic_buckets_match(slug):
     assert _VAGUE_TREATMENT_BUCKET_PATTERN.match(slug)
@@ -37,6 +39,8 @@ def test_generic_buckets_match(slug):
     "pregabalin",
     "noninvasive-vagus-nerve-stimulation",
     "pain-neuroscience-education",
+    "cognitive-behavioral-therapy",
+    "aquatic-exercise-therapy",
 ])
 def test_real_treatments_and_comparators_do_not_match(slug):
     assert not _VAGUE_TREATMENT_BUCKET_PATTERN.match(slug)
