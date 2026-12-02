@@ -1,3 +1,8 @@
+## Chantiers dédiés
+
+- [ ] Refonte design sur le template Horizon UI — plan et suivi dans
+  [`TODO-redesign.md`](TODO-redesign.md).
+
 ## Remote-Dev Demonstrator Health Check (2026-09-27)
 
 `algiagraph.com` (remote-dev stack) doubles as the public demonstrator and must
