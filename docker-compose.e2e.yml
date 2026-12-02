@@ -10,8 +10,11 @@ services:
       POSTGRES_USER: hyphagraph_test
       POSTGRES_PASSWORD: hyphagraph_test_password
       POSTGRES_DB: hyphagraph_test
+    # Loopback only: the e2e stack runs a Vite dev server and test-only API
+    # routes (database reset). Published on 0.0.0.0, a scanner got remote code
+    # execution in the web container on 2026-12-02.
     ports:
-      - "5433:5432"  # Different port to avoid conflicts
+      - "127.0.0.1:5433:5432"  # Different port to avoid conflicts
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U hyphagraph_test -d hyphagraph_test"]
       interval: 5s
@@ -27,7 +30,7 @@ services:
     container_name: hyphagraph-e2e-api
     command: sh -c "uv run alembic upgrade head && uv run uvicorn app.main:app --host 0.0.0.0 --port 8000"
     ports:
-      - "8001:8000"  # Different port to avoid conflicts
+      - "127.0.0.1:8001:8000"  # Different port to avoid conflicts
     environment:
       # Override production settings for testing
       DATABASE_URL: postgresql+asyncpg://hyphagraph_test:hyphagraph_test_password@db:5432/hyphagraph_test
@@ -70,7 +73,7 @@ services:
       dockerfile: Dockerfile
     container_name: hyphagraph-e2e-web
     ports:
-      - "3001:3000"  # Different port to avoid conflicts
+      - "127.0.0.1:3001:3000"  # Different port to avoid conflicts
     environment:
       VITE_API_URL: http://localhost:8001/api
     depends_on:

@@ -1,3 +1,25 @@
+## Security: e2e stack exposed to the Internet (2026-12-02)
+
+While screenshotting the redesign, `docker-compose.e2e.yml` was started on the
+server with ports published on `0.0.0.0` (3001 Vite dev server, 8001 API with
+test-only routes such as `/api/test/reset-database`, 5433 Postgres). At 19:23 UTC
+a scanner exploited the Vite dev server (`import.meta.glob` option injection,
+Vite 5.4.21) and ran code as root inside `hyphagraph-e2e-web`: in-memory
+`/_sw_rpc` backdoor, attacker SSH key appended to the container's
+`authorized_keys`, harvest of `.env` / cloud / AI credentials. The harvest
+returned only `VITE_API_URL`. The container had no volumes and no Docker socket
+and was removed; `/home/ubuntu/.ssh/authorized_keys` on the host does not
+contain the attacker key (`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP5tzeQzmweqOAYb4as9E+qLHetux71IlzpWhlT3hHat`).
+
+- [x] SEC-1 `docker-compose.e2e.yml`: publish 5433 / 8001 / 3001 on `127.0.0.1` only.
+- [ ] SEC-2 Check as root that `/root/.ssh/authorized_keys` does not contain the
+  key above and that `/etc/sudoers.d/` has no new `99-*` file (not readable
+  without root from the session that found the incident).
+- [ ] SEC-3 Check whether a Vite release fixes the `import.meta.glob` option
+  injection and upgrade `frontend/package.json` (needs agreement: dependency
+  change). Until then, never expose a Vite dev server without the edge Caddy and
+  basic auth in front (dev.algiagraph.com already has both).
+
 ## Chantiers dédiés
 
 - [ ] Refonte design sur le template Horizon UI — plan et suivi dans
