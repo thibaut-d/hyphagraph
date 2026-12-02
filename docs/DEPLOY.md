@@ -54,6 +54,20 @@ Other commands: `make demo-status`, `make demo-logs`, `make demo-backup`, `make 
 - Restore into a running database: `docker exec -i hyphagraph-demo-db-1 sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < FILE.dump`
 - Backups live on the same disk as the database: copy them off the server from time to time.
 
+### Autonomous ingestion
+
+- `scripts/ingest-cron.sh` runs one batch of `backend/scripts/ingest.py` in the demo API
+  container: PubMed search per topic of `backend/ingestion/topics.json` (systematic reviews and
+  meta-analyses, last 10 years), import, extraction, auto-commit, display names. Least-covered
+  topics first; 8 new studies per batch by default (about 10 minutes, roughly $2 of LLM).
+- Cron line (`ubuntu` crontab): `41 4 * * * /srv/hyphagraph/scripts/ingest-cron.sh`
+- One JSON report per batch in `/srv/hyphagraph-ingest/ingest.log` (studies imported, relations
+  staged / admitted, topic coverage). Errors go to `ingest.err`.
+- Quality guard: if more than 30 % of extractions fail or fewer than 50 % of staged relations are
+  admitted, `/srv/hyphagraph-ingest/PAUSED` is created and later runs do nothing. Look at the
+  log, fix, then delete the file to resume.
+- Dry run (shows what would be imported): `docker exec -w /app hyphagraph-demo-api-1 uv run --offline python scripts/ingest.py`
+
 ### Files outside the repository
 
 - `/srv/hyphagraph-demo/.env` — demo secrets (copied once from `/srv/hyphagraph/.env`; edit there).

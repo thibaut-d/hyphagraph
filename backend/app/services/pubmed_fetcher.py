@@ -383,7 +383,8 @@ class PubMedFetcher:
         self,
         query: str,
         max_results: int = 20,
-        retstart: int = 0
+        retstart: int = 0,
+        sort: str | None = None,
     ) -> tuple[list[str], int]:
         """
         Search PubMed using esearch API.
@@ -392,6 +393,7 @@ class PubMedFetcher:
             query: PubMed search query (e.g., "cancer AND 2024[pdat]")
             max_results: Maximum number of PMIDs to return (default 20, max 10000)
             retstart: Starting index for pagination (default 0)
+            sort: PubMed sort order ("relevance", "pub_date"...); PubMed's default when None
 
         Returns:
             Tuple of (pmid_list, total_count)
@@ -411,7 +413,7 @@ class PubMedFetcher:
                 f"&retstart={retstart}"
                 f"&retmode=xml"
                 f"&usehistory=y"
-            )
+            ) + (f"&sort={sort}" if sort else "")
 
             # Make API request
             async with httpx.AsyncClient(

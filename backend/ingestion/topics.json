@@ -1,0 +1,33 @@
+{
+  "_doc": "One PubMed query per topic of the chronic-pain guide. scripts/ingest.py adds the evidence filters (systematic reviews / meta-analyses, last 10 years, abstract, humans) and serves the least-covered topics first.",
+  "filters": "AND (systematic review[pt] OR meta-analysis[pt]) AND hasabstract AND humans[mh] AND english[la] AND (\"2016\"[dp] : \"3000\"[dp]) NOT protocol[ti]",
+  "topics": [
+    {"tag": "guide-ch05", "query": "(descending pain modulation OR conditioned pain modulation OR endogenous analgesia)"},
+    {"tag": "guide-ch06", "query": "(neuroinflammation OR neuro-immune OR glia) AND (chronic pain OR persistent pain)"},
+    {"tag": "guide-ch07", "query": "(placebo analgesia OR nocebo OR expectation) AND pain"},
+    {"tag": "guide-ch08", "query": "(NMDA receptor OR TRPV1 OR sodium channel OR calcitonin gene-related peptide OR opioid receptor) AND pain AND (antagonist OR inhibitor OR agonist)"},
+    {"tag": "guide-ch12", "query": "(acute pain OR postoperative pain) AND (persistent OR chronification OR transition to chronic)"},
+    {"tag": "guide-ch14", "query": "(neuropathic pain OR nociplastic pain OR mixed pain) AND (classification OR mechanism OR screening tool)"},
+    {"tag": "guide-ch15", "query": "(central sensitization OR temporal summation OR allodynia OR hyperalgesia) AND chronic pain"},
+    {"tag": "guide-ch16", "query": "(sleep OR insomnia OR fatigue OR physical activity) AND chronic pain"},
+    {"tag": "guide-ch17", "query": "(sex differences OR older adults OR children OR adolescents OR pregnancy) AND chronic pain"},
+    {"tag": "guide-ch18", "query": "(pain assessment OR pain scale OR quantitative sensory testing) AND (validity OR reliability)"},
+    {"tag": "guide-ch20", "query": "(lumbar radiculopathy OR sciatica OR lumbar spinal stenosis OR cervical radiculopathy OR vertebral fracture OR sacroiliitis)"},
+    {"tag": "guide-ch21", "query": "(knee osteoarthritis OR hip osteoarthritis OR rheumatoid arthritis OR gout OR adhesive capsulitis OR calcific tendinopathy) AND pain"},
+    {"tag": "guide-ch22", "query": "(painful diabetic neuropathy OR postherpetic neuralgia OR carpal tunnel syndrome OR central post-stroke pain OR spinal cord injury pain OR vitamin B12 deficiency neuropathy)"},
+    {"tag": "guide-ch23", "query": "(chronic postsurgical pain OR post-thoracotomy pain OR post-herniorrhaphy pain OR phantom limb pain OR neuroma)"},
+    {"tag": "guide-ch24", "query": "(cancer pain OR bone metastases pain OR chemotherapy-induced peripheral neuropathy OR aromatase inhibitor arthralgia)"},
+    {"tag": "guide-ch25", "query": "(endometriosis OR adenomyosis OR primary dysmenorrhea OR chronic pancreatitis OR Crohn disease) AND pain"},
+    {"tag": "guide-ch26", "query": "(intermittent claudication OR peripheral artery disease OR stable angina OR venous leg ulcer OR hidradenitis suppurativa) AND pain"},
+    {"tag": "guide-ch27", "query": "(migraine OR tension-type headache OR medication overuse headache OR trigeminal neuralgia OR temporomandibular disorder OR dental pain)"},
+    {"tag": "guide-ch28", "query": "(chronic low back pain OR irritable bowel syndrome OR bladder pain syndrome OR interstitial cystitis OR complex regional pain syndrome)"},
+    {"tag": "guide-ch29", "query": "(analgesics OR NSAID OR opioids OR gabapentinoids OR antidepressants OR paracetamol) AND chronic pain"},
+    {"tag": "guide-ch30", "query": "(exercise therapy OR physiotherapy OR cognitive behavioral therapy OR acceptance and commitment therapy OR pain education OR multidisciplinary rehabilitation) AND chronic pain"},
+    {"tag": "guide-ch31", "query": "(nerve block OR epidural injection OR radiofrequency ablation OR spinal cord stimulation OR peripheral nerve stimulation) AND pain"},
+    {"tag": "guide-ch32", "query": "fibromyalgia AND (diagnostic criteria OR diagnosis OR classification)"},
+    {"tag": "guide-ch34", "query": "fibromyalgia AND (heterogeneity OR subgroups OR misdiagnosis OR comorbidity)"},
+    {"tag": "guide-ch35", "query": "fibromyalgia AND (small fiber neuropathy OR neuroinflammation OR autonomic OR microbiome OR genetics OR central sensitization)"},
+    {"tag": "guide-ch36", "query": "fibromyalgia AND (biomarker OR subtype OR stratification)"},
+    {"tag": "guide-ch37", "query": "fibromyalgia AND (treatment OR therapy OR exercise OR pharmacological)"}
+  ]
+}

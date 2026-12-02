@@ -269,6 +269,7 @@ async def create_source_from_pubmed_article(
     trust_level: float,
     discovery_query: str | None = None,
     source_service_factory: Callable[[AsyncSession], SourceService] = SourceService,
+    extra_metadata: dict | None = None,
 ) -> UUID:
     from datetime import datetime, timezone
     source_service = source_service_factory(db)
@@ -282,6 +283,8 @@ async def create_source_from_pubmed_article(
     }
     if discovery_query:
         metadata["discovery_query"] = discovery_query
+    if extra_metadata:
+        metadata.update(extra_metadata)
     source_data = SourceWrite(
         kind="study",
         title=article.title,
