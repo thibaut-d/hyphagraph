@@ -49,6 +49,9 @@ _VAGUE_TREATMENT_BUCKET_PATTERN = re.compile(
     r"|approaches|interventions|analgesics|agents|modalities)(?:-for-[a-z0-9-]+)?$"
     r"|^(?:currently-)?available-[a-z0-9-]+-(?:drugs|treatments|therapies|medications|options)$"
     r"|^current-[a-z0-9]+-(?:therapies|treatments|drugs|medications)$"
+    # "nonpharmacologic-treatments", "other-interventions": a family of unrelated treatments
+    r"|^(?:non-?pharmacologic(?:al)?|non-?drug|non-?medication|other|various|miscellaneous)-"
+    r"(?:treatments?|therap(?:y|ies)|interventions?|approaches|options|modalities|strategies)$"
 )
 
 _NULL_EFFECT_PATTERN = re.compile(
