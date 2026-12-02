@@ -103,7 +103,7 @@ export function HomeView() {
           color: "white",
           p: { xs: 3, sm: 4 },
           mb: 4,
-          borderRadius: 5,
+          borderRadius: "20px",
         }}
       >
         <Stack spacing={2}>

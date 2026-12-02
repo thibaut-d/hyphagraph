@@ -71,23 +71,30 @@ A valid plan must include: execution steps, verification steps, identified risks
 
 ## Local environment
 
-There are two independent Docker Compose stacks on this machine. They do not share
+Independent Docker Compose stacks run on this machine. They do not share
 databases or volumes.
 
 | Stack | Compose file | Container prefix | Database | Who accesses it |
 |-------|-------------|-----------------|----------|-----------------|
+| Demo (frozen release, real data) | `docker-compose.demo.yml` | `hyphagraph-demo-*` | `hyphagraph-demo-db-1` | Public, `algiagraph.com`, via the edge Caddy |
+| Remote dev (live tree) | `docker-compose.remote-dev.yml` | `hyphagraph-dev-*` | `hyphagraph-dev-db-1` | `dev.algiagraph.com`, behind HTTP basic auth on the edge Caddy |
 | Local dev | `docker-compose.local.yml` | `hyphagraph-*` | `hyphagraph-db-1` (localhost only) | Developer browser on the same machine |
-| Remote dev | `docker-compose.remote-dev.yml` | `hyphagraph-dev-*` | `hyphagraph-dev-db-1` | Mobile devices and external browsers via `algiagraph.com` (Caddy / HTTPS) |
+| E2E | `docker-compose.e2e.yml` | `hyphagraph-e2e-*` | `hyphagraph-e2e-db` | Test runs only; ports bound to `127.0.0.1` |
 
-When the user says "the app" or "the site" from a mobile device or external URL, they
-are hitting the **remote-dev** stack, not the local one.
+When the user says "the site", they usually mean `algiagraph.com` (demo); for
+development checks use `dev.algiagraph.com`. See `docs/DEPLOY.md` section 0.
+
+Never publish a Vite dev server, a test API or a test database on a public
+interface: keep `127.0.0.1:` in published ports and check `docker ps` after
+starting a stack. On 2026-12-02 the e2e stack's public Vite port was exploited
+within the hour (see `TODO.md`, "Security"). Stop the e2e stack when done.
 
 ### Wiping data
 
 To reset knowledge graph data while preserving user accounts:
 
 ```bash
-# Remote-dev stack (what mobile / algiagraph.com sees)
+# Remote-dev stack (dev.algiagraph.com)
 docker exec hyphagraph-dev-api-1 bash -c "cd /app && uv run python scripts/wipe_graph_data.py --yes"
 
 # Local stack (localhost only)

@@ -71,13 +71,28 @@ Core UX principles:
 
 ---
 
+### 2.1b Visual Language
+
+Based on the Horizon UI template (Figma community file, see `TODO-redesign.md`):
+DM Sans, violet primary, navy text, white cards with 20px radius and a soft
+shadow on a blue-grey page, light and dark modes. Tokens live in
+`frontend/src/theme/`; shared building blocks in `frontend/src/components/ui/`
+(`PageHeader`, `SectionCard`, `DataTableCard`, `StatCard`, `StatusBadge`,
+`DirectionBadge`, loading / empty / error states, `AuthCard`). Text colours
+must reach WCAG AA (4.5:1) in both modes; the template's pale greys and greens
+are used only for fills and borders. Evidence direction is never shown by
+colour alone (icon + label).
+
+---
+
 ### 2.2 Clear UI Responsibilities
 
 | UI Element | Responsibility |
 |----------|----------------|
-| Main menu | Global navigation |
+| Sidebar (main menu) | Global navigation |
+| Navbar | Location (breadcrumb), search, colour mode, language, account |
 | Pages | Context changes |
-| Drawer | Filters / point of view |
+| Filter drawer (right side) | Filters / point of view |
 | Cards / tables | Reading & decision |
 | Detail views | Evidence & audit |
 
@@ -93,12 +108,14 @@ The interface adapts to screen sizes using Material-UI breakpoints:
 
 - **Mobile** (xs/sm): 0-899px — Optimized for touch and narrow screens
 - **Desktop** (md+): 900px+ — Full feature display with mouse/keyboard
+- **Wide** (lg+): 1200px+ — the sidebar is permanently visible; below 1200px it
+  opens as a temporary drawer from the navbar menu button (290px of sidebar
+  leaves too little content width between 900 and 1200px)
 
 #### 2.3.2 Mobile Adaptations (xs/sm)
 
 **Navigation:**
-- Hamburger menu icon replaces horizontal navigation
-- Side drawer (280px) with vertical menu
+- Menu button in the navbar opens the sidebar as a temporary drawer (290px)
 - All main pages accessible via drawer
 - Language switcher integrated in drawer
 - User profile information in drawer footer
@@ -117,9 +134,10 @@ The interface adapts to screen sizes using Material-UI breakpoints:
 #### 2.3.3 Desktop Experience (md+)
 
 **Navigation:**
-- Horizontal menu bar with inline links
-- Dropdown menus for hierarchical navigation
-- Global search visible and expanded
+- Fixed sidebar on the left (from `lg`), sections Explore / Contribute /
+  Administration, entity categories as collapsible sub-entries
+- Navbar above the content: breadcrumb, global search field, colour mode,
+  language, account
 - All actions accessible without drawer
 
 **Layout:**
@@ -142,12 +160,16 @@ The responsive implementation must preserve:
 
 ### 3.1 Root Pages (Main Menu)
 
-Accessible only from the main navigation:
+Listed in the sidebar (`frontend/src/config/navigation.ts` is the single source):
 
-- **Home** → `/`
-- **Entities** → `/entities`
-- **Sources** → `/sources`
-- **Account** → `/account`
+- **Explore** (everyone): Home `/`, Entities `/entities` (+ UI categories),
+  Sources `/sources`, Relations `/relations`, Inferences `/inferences`
+- **Contribute** (signed in, collapsible): add a source, PubMed import, source
+  discovery, bulk extraction, imports, create entity / relation, relations in bulk
+- **Administration** (superusers): review queue, administration
+
+Search (`/search`) is reached from the navbar field; account pages from the
+navbar avatar or login button.
 
 ---
 
@@ -162,20 +184,16 @@ Accessible only through interactions within pages:
 
 ---
 
-## 4. Main Navigation (Top Navigation)
+## 4. Main Navigation (Sidebar and Navbar)
 
 ### 4.1 Objective
 Allow users to **switch global context at any time**.
 
 ### 4.2 Expected Content
-- Product name / logo (returns to Home)
-- Navigation links:
-  - Home
-  - Entities
-  - Sources
-  - Account
-- Global search entry
-- User / language access
+- Sidebar: product name (returns to Home), the sections of §3.1, "Report a bug"
+- Navbar: breadcrumb (section / page), global search entry, colour mode,
+  language, user menu or login
+- The page title stays in the page (its single `h1`), not in the navbar
 
 ### 4.3 Constraints
 - Always visible
@@ -183,15 +201,17 @@ Allow users to **switch global context at any time**.
 - No domain-specific logic
 - No hidden access to main pages
 
-> The designer is free to choose the visual form (tabs, buttons, typography), as long as these rules are respected.
+> The visual form follows the Horizon UI based design (`TODO-redesign.md`), as long as these rules are respected.
 
 ---
 
 ## 5. Drawer (Side Panel)
 
 ### 5.1 General Role
-The drawer is **strictly reserved for filters**.  
-It must **never be used for main navigation**.
+Filter drawers are **strictly reserved for filters** and open on the **right**.
+They must **never be used for main navigation**. (Below `lg`, the sidebar itself
+slides in from the left as a temporary drawer: that is the main navigation, not
+a filter drawer.)
 
 ---
 

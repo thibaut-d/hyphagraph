@@ -391,11 +391,19 @@ de la phase 3.
   contenu ». Dernières couleurs codées en dur retirées (inscription, puces de
   catégorie à texte calculé par `getContrastText`). Le mode suit désormais
   `prefers-color-scheme` quand l'utilisateur n'a rien choisi.
-- [ ] RDS-26 Captures « après » comparées à RDS-0c, en clair et sombre,
+- [x] RDS-26 Captures « après » comparées à RDS-0c, en clair et sombre,
   375 / 768 / 1440 px.
-- [ ] RDS-27 Mettre à jour `docs/product/UX.md` (écarts listés plus haut) et
+- [x] RDS-27 Mettre à jour `docs/product/UX.md` (écarts listés plus haut) et
   `AGENTS.md`, dont la section « Local environment » décrit encore
   `algiagraph.com` comme stack de dev.
+  RDS-26 fait : 48 captures « après » (8 pages × 375 / 768 / 1440 px × clair /
+  sombre) comparées aux 16 « avant » dans une page privée :
+  https://claude.ai/artifact/StUtJzAyYDWpkiXTuQkDY9 (fichiers dans
+  `.temp/redesign/before/` et `after/`, non versionnés).
+  RDS-27 fait : `docs/product/UX.md` (barre latérale + navbar, point de rupture
+  `lg`, menu à trois sections, tiroirs de filtres à droite, langage visuel) et
+  `AGENTS.md` (piles démo / dev / local / e2e réelles, ports e2e en boucle
+  locale).
 - [ ] RDS-28 Release de `HEAD` vers algiagraph.com, sur go explicite, une fois
   les phases 1 à 5 terminées.
 
@@ -441,4 +449,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0 à 4 et RDS-25 faits le 2026-12-02 ; restent RDS-26 à RDS-28.
+in progress — tout est fait sauf RDS-28 (release, sur feu vert explicite).
