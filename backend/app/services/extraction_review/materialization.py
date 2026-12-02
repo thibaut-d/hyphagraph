@@ -17,6 +17,7 @@ from app.models.staged_extraction import StagedExtraction
 from app.models.ui_category import UiCategory
 from app.utils.confidence import CONFIDENCE_FLOAT
 from app.utils.outcome_concepts import outcome_base_candidates
+from app.utils.slug_number import number_variants
 from app.utils.relation_context import build_relation_context_payload
 from app.utils.relation_direction import canonicalize_finding_polarity
 from app.utils.revision_helpers import create_new_revision
@@ -87,6 +88,20 @@ async def resolve_entity_id(db: AsyncSession, slug: str) -> UUID | None:
     ).scalar_one_or_none()
     if merged_into:
         return merged_into
+
+    # "adverse-events" is "adverse-event" when that entity already exists.
+    for variant in number_variants(slug):
+        entity_id = (
+            await db.execute(
+                select(EntityRevision.entity_id)
+                .join(Entity, Entity.id == EntityRevision.entity_id)
+                .where(EntityRevision.slug == variant, EntityRevision.is_current.is_(True), *active)
+                .order_by(Entity.created_at)
+                .limit(1)
+            )
+        ).scalar_one_or_none()
+        if entity_id:
+            return entity_id
 
     term = slug.replace("-", " ").strip().lower()
     by_term = (

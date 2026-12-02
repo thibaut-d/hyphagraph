@@ -168,3 +168,10 @@ async def test_measured_outcome_resolves_to_existing_concept(db_session):
 
     assert await resolve_entity_id(db_session, "moderate-pain-relief") == pain
     assert await resolve_entity_id(db_session, "pain-interference") is None
+
+
+@pytest.mark.asyncio
+async def test_plural_slug_resolves_to_existing_singular(db_session):
+    event = await _entity(db_session, "adverse-event")
+
+    assert await resolve_entity_id(db_session, "adverse-events") == event
