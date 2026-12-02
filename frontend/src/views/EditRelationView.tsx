@@ -5,7 +5,6 @@ import { useNotification } from "../notifications/NotificationContext";
 
 import {
   Typography,
-  Paper,
   Stack,
   TextField,
   Button,
@@ -24,6 +23,7 @@ import { listEntities } from "../api/entities";
 import { getRelation, updateRelation, RoleWrite } from "../api/relations";
 import { RelationRead } from "../types/relation";
 import { useAsyncAction } from "../hooks/useAsyncAction";
+import { PageHeader, SectionCard } from "../components/ui";
 
 type EntityOption = {
   id: string;
@@ -133,27 +133,26 @@ export function EditRelationView() {
   }
 
   return (
-    <Paper sx={{ p: 4, maxWidth: 900, mx: "auto" }}>
-      <Stack spacing={3}>
-        {/* Header with back button */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <IconButton
-            onClick={() => navigate(`/sources/${relation.source_id}`)}
-            size="small"
-          >
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant="h5" sx={{ fontWeight: 600 }}>
-            {t("edit_relation.title", "Edit Relation")}
-          </Typography>
-        </Box>
-
-        <Typography variant="body2" color="text.secondary">
-          {t(
+    <Box sx={{ maxWidth: 960 }}>
+      <PageHeader
+        title={t("edit_relation.title", "Edit Relation")}
+        subtitle={t(
             "edit_relation.description",
             "Update the relation details. Note that the source cannot be changed."
           )}
-        </Typography>
+        actions={
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate(`/sources/${relation.source_id}`)}
+            variant="outlined"
+            size="small"
+          >
+            {t("common.back", "Back")}
+          </Button>
+        }
+      />
+      <SectionCard>
+      <Stack spacing={3}>
 
         {/* Error message */}
         {error && <Alert severity="error">{error}</Alert>}
@@ -256,6 +255,7 @@ export function EditRelationView() {
           </Button>
         </Box>
       </Stack>
-    </Paper>
+      </SectionCard>
+    </Box>
   );
 }

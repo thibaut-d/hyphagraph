@@ -37,6 +37,7 @@ import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { listEntities } from "../api/entities";
 import { listSources } from "../api/sources";
 import { createRelation, type RoleWrite } from "../api/relations";
+import { PageHeader } from "../components/ui";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -342,17 +343,21 @@ export function BatchCreateRelationsView() {
   const canSubmit = drafts.length > 0 && !submitting;
 
   return (
-    <Box sx={{ p: 2 }}>
-      {/* Header */}
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
-        <Button component={RouterLink} to="/relations" size="small" startIcon={<ArrowBackIcon />}>
-          {t("relations.title")}
-        </Button>
-      </Stack>
-
-      <Typography variant="h5" id={headingId} sx={{ mb: 3 }}>
-        {t("batch_relations.page_title")}
-      </Typography>
+    <Box>
+      <PageHeader
+        title={<span id={headingId}>{t("batch_relations.page_title")}</span>}
+        actions={
+          <Button
+            component={RouterLink}
+            to="/relations"
+            variant="outlined"
+            size="small"
+            startIcon={<ArrowBackIcon />}
+          >
+            {t("relations.title")}
+          </Button>
+        }
+      />
 
       {metaError && (
         <Alert severity="error" sx={{ mb: 2 }}>

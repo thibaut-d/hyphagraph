@@ -7,7 +7,6 @@ import {
   TextField,
   Button,
   Box,
-  IconButton,
   Alert,
   MenuItem,
   Grid,
@@ -29,6 +28,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { useCreateSourceForm } from "../hooks/useCreateSourceForm";
 import { useFilterOptionsCache } from "../hooks/useFilterOptionsCache";
 import { getSourceFilterOptions, SourceFilterOptions } from "../api/sources";
+import { PageHeader, SectionCard } from "../components/ui";
 
 const SOURCE_KINDS = [
   "article",
@@ -115,17 +115,22 @@ export function CreateSourceView() {
     .map(([language]) => language);
 
   return (
-    <Paper sx={{ p: { xs: 2, sm: 3, md: 4 }, maxWidth: 900, mx: "auto" }}>
+    <Box sx={{ maxWidth: 960 }}>
+      <PageHeader
+        title={t("create_source.title", "Create Source")}
+        actions={
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate("/sources")}
+            variant="outlined"
+            size="small"
+          >
+            {t("common.back", "Back")}
+          </Button>
+        }
+      />
+      <SectionCard>
       <Stack spacing={3}>
-        {/* Header */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <IconButton onClick={() => navigate("/sources")} size="small">
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant="h5" sx={{ fontWeight: 600 }}>
-            {t("create_source.title", "Create Source")}
-          </Typography>
-        </Box>
 
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
           <Alert severity="info" icon={<AutoFixHighIcon />} sx={{ flex: 1 }}>
@@ -510,6 +515,7 @@ export function CreateSourceView() {
           </Stack>
         </form>
       </Stack>
-    </Paper>
+      </SectionCard>
+    </Box>
   );
 }

@@ -8,7 +8,6 @@ import {
   TextField,
   Button,
   Box,
-  IconButton,
   Alert,
   CircularProgress,
   Autocomplete,
@@ -27,6 +26,7 @@ import { useNotification } from "../notifications/NotificationContext";
 import { useAsyncAction } from "../hooks/useAsyncAction";
 import { entityPath } from "../utils/entityPath";
 import { slugifyInput } from "../utils/slug";
+import { PageHeader, SectionCard } from "../components/ui";
 
 type SummaryMap = Record<string, string>;
 
@@ -226,24 +226,26 @@ export function EditEntityView() {
   }
 
   return (
-    <Paper sx={{ p: 4, maxWidth: 900, mx: "auto" }}>
-      <Stack spacing={3}>
-        {/* Header with back button */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <IconButton onClick={() => navigate(entityPath(entity))} size="small">
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant="h5" sx={{ fontWeight: 600 }}>
-            {t("edit_entity.title", "Edit Entity")}
-          </Typography>
-        </Box>
-
-        <Typography variant="body2" color="text.secondary">
-          {t(
+    <Box sx={{ maxWidth: 960 }}>
+      <PageHeader
+        title={t("edit_entity.title", "Edit Entity")}
+        subtitle={t(
             "edit_entity.description",
             "Update the entity information. The slug is the unique identifier for this entity."
           )}
-        </Typography>
+        actions={
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate(entityPath(entity))}
+            variant="outlined"
+            size="small"
+          >
+            {t("common.back", "Back")}
+          </Button>
+        }
+      />
+      <SectionCard>
+      <Stack spacing={3}>
 
         {/* Error message */}
         {error && <Alert severity="error">{error}</Alert>}
@@ -407,6 +409,7 @@ export function EditEntityView() {
           </Stack>
         </form>
       </Stack>
-    </Paper>
+      </SectionCard>
+    </Box>
   );
 }

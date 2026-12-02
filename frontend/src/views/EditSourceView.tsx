@@ -3,12 +3,10 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Typography,
-  Paper,
   Stack,
   TextField,
   Button,
   Box,
-  IconButton,
   Alert,
   MenuItem,
   Grid,
@@ -22,6 +20,7 @@ import { invalidateSourceFilterCache } from "../utils/cacheUtils";
 import { useNotification } from "../notifications/NotificationContext";
 import { useAsyncAction } from "../hooks/useAsyncAction";
 import { useFilterOptionsCache } from "../hooks/useFilterOptionsCache";
+import { PageHeader, SectionCard } from "../components/ui";
 
 const SOURCE_KINDS = [
   "article",
@@ -147,24 +146,26 @@ export function EditSourceView() {
   }
 
   return (
-    <Paper sx={{ p: 4, maxWidth: 900, mx: "auto" }}>
-      <Stack spacing={3}>
-        {/* Header with back button */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <IconButton onClick={() => navigate(`/sources/${id}`)} size="small">
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant="h5" sx={{ fontWeight: 600 }}>
-            {t("edit_source.title", "Edit Source")}
-          </Typography>
-        </Box>
-
-        <Typography variant="body2" color="text.secondary">
-          {t(
+    <Box sx={{ maxWidth: 960 }}>
+      <PageHeader
+        title={t("edit_source.title", "Edit Source")}
+        subtitle={t(
             "edit_source.description",
             "Update the source information. Sources ground relations and evidence."
           )}
-        </Typography>
+        actions={
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate(`/sources/${id}`)}
+            variant="outlined"
+            size="small"
+          >
+            {t("common.back", "Back")}
+          </Button>
+        }
+      />
+      <SectionCard>
+      <Stack spacing={3}>
 
         {/* Error message */}
         {error && <Alert severity="error">{error}</Alert>}
@@ -318,6 +319,7 @@ export function EditSourceView() {
           </Stack>
         </form>
       </Stack>
-    </Paper>
+      </SectionCard>
+    </Box>
   );
 }

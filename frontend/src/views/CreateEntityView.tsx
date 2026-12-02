@@ -37,6 +37,7 @@ import { useValidationMessage } from "../hooks/useValidationMessage";
 import { useNotification } from "../notifications/NotificationContext";
 import { entityPath } from "../utils/entityPath";
 import { slugifyInput } from "../utils/slug";
+import { PageHeader, SectionCard } from "../components/ui";
 
 type ValidationField = "slug";
 type AliasDraft = {
@@ -409,24 +410,26 @@ export function CreateEntityView() {
     .map(([language]) => language);
 
   return (
-    <Paper sx={{ p: { xs: 2, sm: 4 }, maxWidth: 800, mx: "auto" }}>
-      <Stack spacing={3}>
-        {/* Header with back button */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <IconButton onClick={() => navigate("/entities")} size="small">
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography variant="h5" sx={{ fontWeight: 600 }}>
-            {t("create_entity.title", "Create Entity")}
-          </Typography>
-        </Box>
-
-        <Typography variant="body2" color="text.secondary">
-          {t(
+    <Box sx={{ maxWidth: 960 }}>
+      <PageHeader
+        title={t("create_entity.title", "Create Entity")}
+        subtitle={t(
             "create_entity.description",
             "Create a new entity in the knowledge graph. The slug is a unique identifier for this entity."
           )}
-        </Typography>
+        actions={
+          <Button
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate("/entities")}
+            variant="outlined"
+            size="small"
+          >
+            {t("common.back", "Back")}
+          </Button>
+        }
+      />
+      <SectionCard>
+      <Stack spacing={3}>
 
         {/* Error message */}
         {submitError && <Alert severity="error">{submitError}</Alert>}
@@ -908,6 +911,7 @@ export function CreateEntityView() {
           </Stack>
         </form>
       </Stack>
-    </Paper>
+      </SectionCard>
+    </Box>
   );
 }

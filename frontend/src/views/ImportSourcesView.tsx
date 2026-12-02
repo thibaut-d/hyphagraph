@@ -38,6 +38,7 @@ import {
   executeSourceImport,
   previewSourceImport,
 } from "../api/import";
+import { PageHeader } from "../components/ui";
 
 type Stage = "upload" | "preview" | "done";
 
@@ -344,23 +345,21 @@ export function ImportSourcesView() {
   const stepIndex = stage === "upload" ? 0 : stage === "preview" ? 1 : 2;
 
   return (
-    <Box sx={{ p: 2 }}>
-      {/* Header */}
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
-        <Button
-          component={RouterLink}
-          to="/sources"
-          size="small"
-          startIcon={<ArrowBackIcon />}
-          sx={{ minWidth: 0 }}
-        >
-          {t("sources.title")}
-        </Button>
-      </Stack>
-
-      <Typography variant="h5" sx={{ mb: 3 }}>
-        {t("source_import.page_title")}
-      </Typography>
+    <Box>
+      <PageHeader
+        title={t("source_import.page_title")}
+        actions={
+          <Button
+            component={RouterLink}
+            to="/sources"
+            variant="outlined"
+            size="small"
+            startIcon={<ArrowBackIcon />}
+          >
+            {t("sources.title")}
+          </Button>
+        }
+      />
 
       {/* Step indicator */}
       <Stack direction="row" spacing={1} sx={{ mb: 4 }}>

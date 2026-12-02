@@ -104,3 +104,22 @@ describe("Sidebar", () => {
     expect(onReportBug).toHaveBeenCalled();
   });
 });
+
+describe("Sidebar section state", () => {
+  it("expands Contribute when navigation reaches one of its pages", async () => {
+    const { createMemoryRouter, RouterProvider } = await import("react-router-dom");
+    const { act } = await import("@testing-library/react");
+    const router = createMemoryRouter(
+      [{ path: "*", element: <Sidebar user={user} categories={[]} onReportBug={vi.fn()} /> }],
+      { initialEntries: ["/"] },
+    );
+    render(<RouterProvider router={router} />);
+    const toggle = within(nav()).getByRole("button", { name: "Contribute" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+    await act(async () => {
+      await router.navigate("/sources/new");
+    });
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+  });
+});

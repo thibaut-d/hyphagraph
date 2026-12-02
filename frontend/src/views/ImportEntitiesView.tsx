@@ -37,6 +37,7 @@ import {
   executeEntityImport,
   previewEntityImport,
 } from "../api/import";
+import { PageHeader } from "../components/ui";
 
 type Stage = "upload" | "preview" | "done";
 type FormatType = "csv" | "json";
@@ -340,23 +341,21 @@ export function ImportEntitiesView() {
   const stepIndex = stage === "upload" ? 0 : stage === "preview" ? 1 : 2;
 
   return (
-    <Box sx={{ p: 2 }}>
-      {/* Header */}
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
-        <Button
-          component={RouterLink}
-          to="/entities"
-          size="small"
-          startIcon={<ArrowBackIcon />}
-          sx={{ minWidth: 0 }}
-        >
-          {t("entities.title")}
-        </Button>
-      </Stack>
-
-      <Typography variant="h5" sx={{ mb: 3 }}>
-        {t("import.page_title")}
-      </Typography>
+    <Box>
+      <PageHeader
+        title={t("import.page_title")}
+        actions={
+          <Button
+            component={RouterLink}
+            to="/entities"
+            variant="outlined"
+            size="small"
+            startIcon={<ArrowBackIcon />}
+          >
+            {t("entities.title")}
+          </Button>
+        }
+      />
 
       {/* Step indicator */}
       <Stack direction="row" spacing={1} sx={{ mb: 4 }}>

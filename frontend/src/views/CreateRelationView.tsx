@@ -7,7 +7,6 @@ import {
   Box,
   Chip,
   Typography,
-  Paper,
   Stack,
   TextField,
   Button,
@@ -24,6 +23,7 @@ import { listSources } from "../api/sources";
 import { createRelation, RoleWrite } from "../api/relations";
 import { useAsyncAction } from "../hooks/useAsyncAction";
 import { useValidationMessage } from "../hooks/useValidationMessage";
+import { PageHeader, SectionCard } from "../components/ui";
 
 type EntityOption = {
   id: string;
@@ -170,11 +170,10 @@ export function CreateRelationView() {
   }
 
   return (
-    <Paper sx={{ p: 3 }}>
+    <Box sx={{ maxWidth: 960 }}>
+      <PageHeader title={t("relation.create", "Create relation")} />
+      <SectionCard>
       <Stack spacing={3}>
-        <Typography variant="h5">
-          {t("relation.create", "Create relation")}
-        </Typography>
 
         <Alert severity="info">
           {t(
@@ -379,6 +378,7 @@ export function CreateRelationView() {
           {t("relation.submit", "Create")}
         </Button>
       </Stack>
-    </Paper>
+      </SectionCard>
+    </Box>
   );
 }

@@ -263,6 +263,11 @@ Choix de la phase 2 :
   change en français, alors que le mot est identique dans les deux langues.
   À corriger : la session injectée par l'aide de test (ou le refresh), et
   l'assertion i18n (viser un libellé qui diffère entre EN et FR).
+  Observé aussi à la main sur la pile e2e : après connexion, un rechargement
+  complet de page perd la session (`POST /api/auth/refresh` → 401 « Refresh
+  token cookie is missing »), alors que le cookie `refresh_token` est bien posé
+  (`HttpOnly; Path=/api/auth; SameSite=lax`, sans `Secure`). Piste : le front
+  sur `:3001` appelle l'API sur `:8001`.
 
 ### Phase 3 — Composants partagés
 - [x] RDS-13 `PageHeader` (titre `h1`, sous-titre, actions). Il n'alimente pas
@@ -331,8 +336,16 @@ de la phase 3.
   désaccords en `StatCard` ; tables soutien / contradiction empilées sous
   `xl` (elles débordaient côte à côte) ; fil d'Ariane tronqué pour les titres
   de source longs. `ExplanationView` n'est qu'une redirection : rien à faire.
-- [ ] RDS-22 Formulaires : création / édition entité, source, relation,
+- [x] RDS-22 Formulaires : création / édition entité, source, relation,
   imports, PubMed, découverte, extraction en masse.
+  Lot 3 fait le 2026-12-02 : `PageHeader` (titre, description, bouton retour
+  libellé au lieu d'une icône sans nom) sur les 12 vues de formulaire et
+  d'import ; formulaires dans une `SectionCard` de 960 px max, alignée à
+  gauche. Vérifié par captures sur la pile e2e connectée en admin. Corrigé :
+  la section Contribuer du menu restait repliée quand on arrivait sur une de
+  ses pages par navigation interne. Non traité (préexistant) :
+  `PubMedImportView` et `BulkSourceExtractionView` ne passent pas par i18n
+  (textes anglais en dur).
 - [ ] RDS-23 `AdminView` et `ReviewQueueView` (même flux, nouveau style).
 - [ ] RDS-24 Compte : `AccountView` (d'après Sign In `101:9004`), mot de passe
   oublié / réinitialisation / vérification e-mail, `ProfileView`,
@@ -391,4 +404,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0 à 3 et lots 1–2 de la phase 4 faits le 2026-12-02.
+in progress — phases 0 à 3 et lots 1–3 de la phase 4 faits le 2026-12-02.

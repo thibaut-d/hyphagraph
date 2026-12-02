@@ -1,6 +1,8 @@
-import { Alert, Box, IconButton, Paper, Typography } from "@mui/material";
+import { Alert, Box, Button } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AutoFixHighIcon from "@mui/icons-material/AutoFixHigh";
+import { PageHeader } from "../ui";
 
 interface SmartDiscoveryHeaderProps {
   title: string;
@@ -13,18 +15,20 @@ export function SmartDiscoveryHeader({
   description,
   onBack,
 }: SmartDiscoveryHeaderProps) {
+  const { t } = useTranslation();
   return (
-    <Paper sx={{ p: 3 }}>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 2 }}>
-        <IconButton onClick={onBack} size="small">
-          <ArrowBackIcon />
-        </IconButton>
-        <Typography variant="h4">{title}</Typography>
-      </Box>
-
+    <Box>
+      <PageHeader
+        title={title}
+        actions={
+          <Button startIcon={<ArrowBackIcon />} onClick={onBack} variant="outlined" size="small">
+            {t("common.back", "Back")}
+          </Button>
+        }
+      />
       <Alert severity="info" icon={<AutoFixHighIcon />}>
         {description}
       </Alert>
-    </Paper>
+    </Box>
   );
 }

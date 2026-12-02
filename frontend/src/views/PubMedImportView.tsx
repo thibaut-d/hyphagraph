@@ -26,6 +26,7 @@ import { bulkSearchPubMed, bulkImportPubMed } from "../api/pubmed";
 import type { PubMedSearchResult } from "../types/pubmed";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { PubMedResultsTable } from "../components/source/PubMedResultsTable";
+import { PageHeader } from "../components/ui";
 
 export function PubMedImportView() {
   const navigate = useNavigate();
@@ -166,16 +167,10 @@ export function PubMedImportView() {
 
   return (
     <Stack spacing={3}>
-      {/* Header */}
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="h4" gutterBottom>
-          Import from PubMed
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Search PubMed and bulk import articles as sources for knowledge
-          extraction.
-        </Typography>
-      </Paper>
+      <PageHeader
+        title="Import from PubMed"
+        subtitle="Search PubMed and bulk import articles as sources for knowledge extraction."
+      />
 
       {/* Search Form */}
       <Paper sx={{ p: 3 }}>

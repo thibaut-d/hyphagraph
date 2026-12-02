@@ -463,7 +463,7 @@ describe('CreateSourceView', () => {
     it('navigates to sources list when back button clicked', () => {
       renderWithProviders();
 
-      const backButton = screen.getByRole('button', { name: '' }); // ArrowBackIcon button
+      const backButton = screen.getByRole('button', { name: 'Back' });
       fireEvent.click(backButton);
 
       expect(mockNavigate).toHaveBeenCalledWith('/sources');

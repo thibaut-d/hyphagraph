@@ -20,6 +20,7 @@ import { startBulkSourceExtractionJob } from "../api/extraction";
 import { getLongRunningJob } from "../api/longRunningJobs";
 import type { BulkSourceExtractionResponse } from "../types/extraction";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
+import { PageHeader } from "../components/ui";
 
 export function BulkSourceExtractionView() {
   const handlePageError = usePageErrorHandler();
@@ -69,21 +70,21 @@ export function BulkSourceExtractionView() {
 
   return (
     <Stack spacing={3}>
-      <Box>
-        <Button component={RouterLink} to="/sources" startIcon={<ArrowBackIcon />} size="small">
-          Back to sources
-        </Button>
-      </Box>
-
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="h4" gutterBottom>
-          Bulk Extract Imported Studies
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          Search studies that are already in Sources, then run automatic entity and relation
-          extraction on matching studies that have not been extracted yet.
-        </Typography>
-      </Paper>
+      <PageHeader
+        title="Bulk Extract Imported Studies"
+        subtitle="Search studies that are already in Sources, then run automatic entity and relation extraction on matching studies that have not been extracted yet."
+        actions={
+          <Button
+            component={RouterLink}
+            to="/sources"
+            startIcon={<ArrowBackIcon />}
+            variant="outlined"
+            size="small"
+          >
+            Back to sources
+          </Button>
+        }
+      />
 
       <Paper sx={{ p: 3 }}>
         <Stack spacing={2}>

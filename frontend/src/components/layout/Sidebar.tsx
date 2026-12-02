@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -119,6 +119,16 @@ export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarPr
     contribute: active?.section.id !== "contribute",
     admin: false,
   });
+
+  // Opening a page of a collapsed section (link, search, back button) reveals it.
+  const activeSectionId = active?.section.id;
+  useEffect(() => {
+    if (activeSectionId) {
+      setCollapsed((current) =>
+        current[activeSectionId] ? { ...current, [activeSectionId]: false } : current,
+      );
+    }
+  }, [activeSectionId]);
 
   const renderItem = (section: NavSection, item: NavItem) => {
     const isActive = active?.item === item;
