@@ -9,13 +9,15 @@ interface StatCardProps {
   icon?: ComponentType<SvgIconProps>;
   /** Secondary line under the value (breakdown, explanation). */
   hint?: ReactNode;
+  /** Links or buttons on the right (create, view all). */
+  action?: ReactNode;
 }
 
 /**
  * Counter card (Horizon UI "Small_Earnings"): round icon, grey label, large
  * navy value.
  */
-export function StatCard({ label, value, icon: Icon, hint }: StatCardProps) {
+export function StatCard({ label, value, icon: Icon, hint, action }: StatCardProps) {
   return (
     <Card sx={{ height: "100%" }}>
       <Stack direction="row" spacing={2} alignItems="center" sx={{ p: 2.5 }}>
@@ -36,7 +38,7 @@ export function StatCard({ label, value, icon: Icon, hint }: StatCardProps) {
             <Icon />
           </Box>
         )}
-        <Box sx={{ minWidth: 0 }}>
+        <Box sx={{ minWidth: 0, flex: 1 }}>
           <Typography variant="body2" color="text.secondary" fontWeight={500}>
             {label}
           </Typography>
@@ -49,6 +51,11 @@ export function StatCard({ label, value, icon: Icon, hint }: StatCardProps) {
             </Typography>
           )}
         </Box>
+        {action && (
+          <Stack spacing={0.5} alignItems="flex-end" sx={{ flexShrink: 0 }}>
+            {action}
+          </Stack>
+        )}
       </Stack>
     </Card>
   );

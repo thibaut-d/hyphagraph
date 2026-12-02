@@ -162,7 +162,7 @@ export const EntityLinkingSuggestions: React.FC<EntityLinkingSuggestionsProps> =
                         size="small"
                         sx={{
                           bgcolor: categoryColors[entity.category],
-                          color: "white",
+                          color: (theme) => theme.palette.getContrastText(categoryColors[entity.category]),
                         }}
                       />
                     </TableCell>
@@ -271,7 +271,7 @@ export const EntityLinkingSuggestions: React.FC<EntityLinkingSuggestionsProps> =
                       size="small"
                       sx={{
                         bgcolor: categoryColors[entity.category],
-                        color: "white",
+                        color: (theme) => theme.palette.getContrastText(categoryColors[entity.category]),
                       }}
                     />
                     <Chip

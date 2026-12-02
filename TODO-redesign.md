@@ -320,10 +320,16 @@ Choix de la phase 3 :
 Pour chaque lot : remplacer les couleurs codées en dur des `sx` par les tokens
 du thème (8 fichiers en contiennent aujourd'hui) et passer sur les composants
 de la phase 3.
-- [ ] RDS-19 Accueil (`HomeView`) : compteurs entités, sources, relations à
+- [x] RDS-19 (fait en phase 5) Accueil (`HomeView`) : compteurs entités, sources, relations à
   partir du `total` des listes paginées existantes, dernières sources, accès
   rapides. Pas de compteur d'inférences : elles sont calculées à la lecture et
   aucun endpoint ne fournit de total.
+  Fait : bandeau sur le dégradé de marque (`brand` du thème, plus de
+  `#667eea`/`#764ba2`), `StatCard` entités / sources / relations avec actions
+  Créer / Tout voir, pastilles d'icône harmonisées. Le total des relations est
+  chargé à part et affiche « Total indisponible » s'il échoue. « Dernières
+  sources » non fait : l'ordre renvoyé par `listSources` n'est pas garanti
+  chronologique.
 - [x] RDS-20 Listes : `EntitiesView`, `SourcesView`, `RelationsView`,
   `InferencesView`, `SearchView`.
   Lot 1 fait le 2026-12-02 : `PageHeader` + `DataTableCard` sur les cinq
@@ -368,11 +374,23 @@ de la phase 3.
   quatre pages mot de passe oublié / réinitialisation / vérification d'e-mail /
   renvoi, qui étaient en HTML brut avec des couleurs codées en dur (illisibles
   en mode sombre) ; `PageHeader` + cartes pour profil, paramètres, mot de passe.
-  La phase 4 est terminée.
+  (Correction : l'accueil, RDS-19, avait été oublié ; repéré par l'audit de la
+  phase 5 et fait à ce moment-là.)
 
 ### Phase 5 — Finition et livraison
-- [ ] RDS-25 Contrôle d'accessibilité : contrastes réels à l'écran en clair et
+- [x] RDS-25 Contrôle d'accessibilité : contrastes réels à l'écran en clair et
   sombre, focus visibles, navigation clavier complète, cibles tactiles ≥ 44 px.
+  Fait le 2026-12-02. Audit axe-core 4.10 (WCAG 2 A/AA) sur 11 pages de dev,
+  en clair et en sombre : d'abord `list` (sections du menu), un indicateur de
+  chargement sans nom, et en sombre du texte blanc sur puces sémantiques
+  (3,3:1), un lien « Forgot password? » en `#1976d2`, des boutons blancs à
+  texte violet ; après corrections **22/22 pages sans violation**. Zones
+  tactiles : boutons et onglets à 44 px min. sur écran tactile
+  (`pointer: coarse`), 0 cible trop petite mesurée sur 3 pages à 375 px.
+  Clavier : contour de focus net (`Mui-focusVisible`), lien « Aller au
+  contenu ». Dernières couleurs codées en dur retirées (inscription, puces de
+  catégorie à texte calculé par `getContrastText`). Le mode suit désormais
+  `prefers-color-scheme` quand l'utilisateur n'a rien choisi.
 - [ ] RDS-26 Captures « après » comparées à RDS-0c, en clair et sombre,
   375 / 768 / 1440 px.
 - [ ] RDS-27 Mettre à jour `docs/product/UX.md` (écarts listés plus haut) et
@@ -423,4 +441,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0 à 4 faites le 2026-12-02 ; reste la phase 5.
+in progress — phases 0 à 4 et RDS-25 faits le 2026-12-02 ; restent RDS-26 à RDS-28.

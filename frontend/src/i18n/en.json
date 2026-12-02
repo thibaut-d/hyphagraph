@@ -35,7 +35,8 @@
     "open_menu": "Open menu",
     "breadcrumb": "Breadcrumb",
     "dark_mode": "Switch to dark mode",
-    "light_mode": "Switch to light mode"
+    "light_mode": "Switch to light mode",
+    "skip_to_content": "Skip to content"
   },
   "common": {
     "loading": "Loading…",
@@ -472,7 +473,8 @@
     "step3Title": "3. Trace evidence to its source",
     "step3Desc": "Open any inference explanation to see which publications contributed, their confidence weights, and the exact passage or relation each came from.",
     "step4Title": "4. Add or import new sources",
-    "step4Desc": "Extend coverage by adding publications via URL, PubMed ID, or bulk import. New sources trigger automatic relation extraction for review."
+    "step4Desc": "Extend coverage by adding publications via URL, PubMed ID, or bulk import. New sources trigger automatic relation extraction for review.",
+    "relations_unavailable": "Count unavailable"
   },
   "inferences": {
     "title": "Computed Inferences",

@@ -5,9 +5,11 @@ import { MemoryRouter } from "react-router-dom";
 import { HomeView } from "../HomeView";
 import * as entitiesApi from "../../api/entities";
 import * as sourcesApi from "../../api/sources";
+import * as relationsApi from "../../api/relations";
 
 vi.mock("../../api/entities");
 vi.mock("../../api/sources");
+vi.mock("../../api/relations");
 vi.mock("../../notifications/NotificationContext", () => ({
   useNotification: () => ({
     showError: vi.fn(),
@@ -41,6 +43,12 @@ function renderView() {
 
 describe("HomeView", () => {
   beforeEach(() => {
+    vi.mocked(relationsApi.listRelations).mockResolvedValue({
+      items: [],
+      total: 1234,
+      limit: 1,
+      offset: 0,
+    } as Awaited<ReturnType<typeof relationsApi.listRelations>>);
     vi.clearAllMocks();
     vi.mocked(entitiesApi.listEntities).mockResolvedValue({
       items: [],
@@ -82,5 +90,16 @@ describe("HomeView", () => {
         ),
       ).toBeInTheDocument();
     });
+  });
+
+  it("shows the relations total next to entities and sources", async () => {
+    renderView();
+    expect(await screen.findByText((1234).toLocaleString())).toBeInTheDocument();
+  });
+
+  it("says the relations count is unavailable when it cannot load", async () => {
+    vi.mocked(relationsApi.listRelations).mockRejectedValue(new Error("boom"));
+    renderView();
+    expect(await screen.findByText("Count unavailable")).toBeInTheDocument();
   });
 });

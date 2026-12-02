@@ -76,7 +76,44 @@ describe("AppThemeProvider", () => {
     expect(screen.getByRole("button")).toHaveTextContent("dark:dark");
   });
 
+  it("follows the system dark preference when nothing is stored", () => {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes("dark"),
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia;
+    try {
+      render(
+        <AppThemeProvider>
+          <ModeProbe />
+        </AppThemeProvider>,
+      );
+      expect(screen.getByRole("button")).toHaveTextContent("dark:dark");
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
   it("refuses to be used outside the provider", () => {
     expect(() => render(<ModeProbe />)).toThrow(/AppThemeProvider/);
+  });
+});
+
+describe("filled semantic colours", () => {
+  it.each(["light", "dark"] as const)("keep their text readable in %s mode", (mode) => {
+    const { palette } = createAppTheme(mode);
+    for (const key of ["primary", "success", "error", "warning", "info"] as const) {
+      const colour = palette[key];
+      expect(
+        getContrastRatio(colour.contrastText, colour.main),
+        `${key}: ${colour.contrastText} on ${colour.main}`,
+      ).toBeGreaterThanOrEqual(AA_TEXT);
+    }
   });
 });

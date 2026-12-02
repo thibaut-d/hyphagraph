@@ -111,3 +111,17 @@ describe("Layout", () => {
     expect(screen.getByRole("dialog", { name: "bug report" })).toBeInTheDocument();
   });
 });
+
+describe("Layout keyboard access", () => {
+  beforeEach(() => {
+    mockUseAuthContext.mockReturnValue({ user: null });
+    getEntityFilterOptions.mockResolvedValue({ ui_categories: [] });
+  });
+
+  it("offers a skip link to the main content", async () => {
+    await renderLayout();
+    const skip = screen.getByRole("link", { name: "Skip to content" });
+    expect(skip).toHaveAttribute("href", "#main-content");
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+  });
+});

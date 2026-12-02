@@ -3,6 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { listEntities } from "../api/entities";
 import { listSources } from "../api/sources";
+import { listRelations } from "../api/relations";
+import { StatCard } from "../components/ui";
+import { brand } from "../theme";
+import HubRoundedIcon from "@mui/icons-material/HubRounded";
 
 import {
   Typography,
@@ -32,70 +36,6 @@ interface Stats {
   sources: number;
   isLoading: boolean;
   error: string | null;
-}
-
-function StatCard({
-  title,
-  count,
-  icon,
-  color,
-  actionLabel,
-  onAction,
-  viewLabel,
-  onView,
-}: {
-  title: string;
-  count: number | null;
-  icon: React.ReactNode;
-  color: string;
-  actionLabel: string;
-  onAction: () => void;
-  viewLabel: string;
-  onView: () => void;
-}) {
-  return (
-    <Card variant="outlined" sx={{ height: "100%" }}>
-      <CardContent>
-        <Stack direction="row" spacing={2} alignItems="center" mb={2}>
-          <Box
-            sx={{
-              bgcolor: `${color}.light`,
-              color: `${color}.dark`,
-              p: 1.5,
-              borderRadius: 2,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            {icon}
-          </Box>
-          <Box flex={1}>
-            <Typography variant="body2" color="text.secondary">
-              {title}
-            </Typography>
-            <Typography variant="h4" fontWeight="bold">
-              {count !== null ? count.toLocaleString() : "—"}
-            </Typography>
-          </Box>
-        </Stack>
-      </CardContent>
-      <CardActions sx={{ justifyContent: "space-between", px: 2, pb: 2 }}>
-        <Button
-          size="small"
-          startIcon={<AddIcon />}
-          onClick={onAction}
-          variant="contained"
-          sx={{ bgcolor: color }}
-        >
-          {actionLabel}
-        </Button>
-        <Button size="small" endIcon={<ArrowForwardIcon />} onClick={onView}>
-          {viewLabel}
-        </Button>
-      </CardActions>
-    </Card>
-  );
 }
 
 export function HomeView() {
@@ -140,6 +80,14 @@ export function HomeView() {
     fetchStats();
   }, [emptyGraphMessage]);
 
+  // Relations total, loaded on its own: if it fails the card says so explicitly.
+  const [relationsTotal, setRelationsTotal] = useState<number | null | "error">(null);
+  useEffect(() => {
+    listRelations(1, 0)
+      .then((response) => setRelationsTotal(response.total))
+      .catch(() => setRelationsTotal("error"));
+  }, []);
+
   const isEmptyGraph =
     !stats.isLoading &&
     !stats.error &&
@@ -147,15 +95,15 @@ export function HomeView() {
     stats.sources === 0;
 
   return (
-    <Box sx={{ maxWidth: 1200, mx: "auto" }}>
+    <Box>
       {/* Hero Section */}
       <Paper
         sx={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: `linear-gradient(135deg, ${brand.primaryLight} 0%, ${brand.primary} 55%, ${brand.primaryDark} 100%)`,
           color: "white",
           p: { xs: 3, sm: 4 },
           mb: 4,
-          borderRadius: 2,
+          borderRadius: 5,
         }}
       >
         <Stack spacing={2}>
@@ -185,7 +133,13 @@ export function HomeView() {
             <Button
               variant="contained"
               color="inherit"
-              sx={{ color: "primary.main", bgcolor: "white", width: { xs: "100%", sm: "auto" } }}
+              sx={{
+                // Fixed colours: the banner is brand violet in both modes.
+                color: brand.primaryDark,
+                bgcolor: "#FFFFFF",
+                "&:hover": { bgcolor: "#EFF4FB" },
+                width: { xs: "100%", sm: "auto" },
+              }}
               onClick={() => navigate("/review-queue")}
             >
               {t("home.cta_review_evidence", "Review new evidence")}
@@ -234,32 +188,62 @@ export function HomeView() {
           <Typography variant="h6" color="text.secondary" mb={2}>
             {t("home.data_heading", "Data")}
           </Typography>
-          <Grid container spacing={3} mb={4}>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <StatCard
-                title={t("home.entities", "Entities")}
-                count={stats.entities}
-                icon={<StorageIcon fontSize="large" />}
-                color="primary"
-                actionLabel={t("home.createEntity", "Create")}
-                onAction={() => navigate("/entities/new")}
-                viewLabel={t("home.viewAll", "View All")}
-                onView={() => navigate("/entities")}
-              />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <StatCard
-                title={t("home.sources", "Sources")}
-                count={stats.sources}
-                icon={<SourceIcon fontSize="large" />}
-                color="success"
-                actionLabel={t("home.createSource", "Create")}
-                onAction={() => navigate("/sources/new")}
-                viewLabel={t("home.viewAll", "View All")}
-                onView={() => navigate("/sources")}
-              />
-            </Grid>
-          </Grid>
+          <Box
+            sx={{
+              display: "grid",
+              gap: 3,
+              mb: 4,
+              gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
+            }}
+          >
+            <StatCard
+              icon={StorageIcon}
+              label={t("home.entities", "Entities")}
+              value={stats.entities.toLocaleString()}
+              action={
+                <>
+                  <Button size="small" startIcon={<AddIcon />} onClick={() => navigate("/entities/new")}>
+                    {t("home.createEntity", "Create")}
+                  </Button>
+                  <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => navigate("/entities")}>
+                    {t("home.viewAll", "View All")}
+                  </Button>
+                </>
+              }
+            />
+            <StatCard
+              icon={SourceIcon}
+              label={t("home.sources", "Sources")}
+              value={stats.sources.toLocaleString()}
+              action={
+                <>
+                  <Button size="small" startIcon={<AddIcon />} onClick={() => navigate("/sources/new")}>
+                    {t("home.createSource", "Create")}
+                  </Button>
+                  <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => navigate("/sources")}>
+                    {t("home.viewAll", "View All")}
+                  </Button>
+                </>
+              }
+            />
+            <StatCard
+              icon={HubRoundedIcon}
+              label={t("home.relations", "Relations")}
+              value={
+                relationsTotal === null
+                  ? "…"
+                  : relationsTotal === "error"
+                    ? "—"
+                    : relationsTotal.toLocaleString()
+              }
+              hint={relationsTotal === "error" ? t("home.relations_unavailable", "Count unavailable") : undefined}
+              action={
+                <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => navigate("/relations")}>
+                  {t("home.viewAll", "View All")}
+                </Button>
+              }
+            />
+          </Box>
 
           {/* Analysis shortcuts */}
           <Typography variant="h6" color="text.secondary" mb={2}>
@@ -272,8 +256,8 @@ export function HomeView() {
                   <Stack direction="row" spacing={2} alignItems="flex-start">
                     <Box
                       sx={{
-                        bgcolor: "secondary.light",
-                        color: "secondary.dark",
+                        bgcolor: "background.default",
+                        color: "primary.main",
                         p: 1.5,
                         borderRadius: 2,
                         display: "flex",
@@ -314,8 +298,8 @@ export function HomeView() {
                   <Stack direction="row" spacing={2} alignItems="flex-start">
                     <Box
                       sx={{
-                        bgcolor: "warning.light",
-                        color: "warning.dark",
+                        bgcolor: "background.default",
+                        color: "primary.main",
                         p: 1.5,
                         borderRadius: 2,
                         display: "flex",
@@ -362,8 +346,8 @@ export function HomeView() {
                   <Stack direction="row" spacing={2} alignItems="flex-start">
                     <Box
                       sx={{
-                        bgcolor: "info.light",
-                        color: "info.dark",
+                        bgcolor: "background.default",
+                        color: "primary.main",
                         p: 1.5,
                         borderRadius: 2,
                         display: "flex",
@@ -400,8 +384,8 @@ export function HomeView() {
                   <Stack direction="row" spacing={2} alignItems="flex-start">
                     <Box
                       sx={{
-                        bgcolor: "error.light",
-                        color: "error.dark",
+                        bgcolor: "background.default",
+                        color: "primary.main",
                         p: 1.5,
                         borderRadius: 2,
                         display: "flex",

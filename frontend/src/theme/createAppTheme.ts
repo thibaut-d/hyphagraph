@@ -25,9 +25,13 @@ function buildShadows(mode: PaletteMode): Shadows {
   ] as Shadows;
 }
 
+/** Touch screens: WCAG 2.5.5 / UX brief §2.3.2 minimum 44px targets. */
+const COARSE_POINTER = "@media (pointer: coarse)";
+
 export function createAppTheme(mode: PaletteMode): Theme {
   const t = mode === "light" ? lightTokens : darkTokens;
   const primaryMain = mode === "light" ? brand.primary : brand.primaryOnDark;
+  const semanticContrastText = mode === "light" ? "#FFFFFF" : darkTokens.pageBackground;
 
   return createTheme({
     palette: {
@@ -42,10 +46,12 @@ export function createAppTheme(mode: PaletteMode): Theme {
         main: t.textPrimary,
         contrastText: mode === "light" ? "#FFFFFF" : darkTokens.pageBackground,
       },
-      success: { ...t.success },
-      error: { ...t.error },
-      warning: { ...t.warning },
-      info: { ...t.info },
+      // Filled chips and buttons: white on the AA-dark light-mode colours,
+      // navy on the brighter dark-mode colours (white would be ~2.7–3.3:1).
+      success: { ...t.success, contrastText: semanticContrastText },
+      error: { ...t.error, contrastText: semanticContrastText },
+      warning: { ...t.warning, contrastText: semanticContrastText },
+      info: { ...t.info, contrastText: semanticContrastText },
       background: {
         default: t.pageBackground,
         paper: t.surface,
@@ -114,9 +120,28 @@ export function createAppTheme(mode: PaletteMode): Theme {
       MuiButton: {
         defaultProps: { disableElevation: true },
         styleOverrides: {
-          root: { borderRadius: radii.control, paddingInline: 18 },
+          root: {
+            borderRadius: radii.control,
+            paddingInline: 18,
+            [COARSE_POINTER]: { minHeight: 44 },
+          },
           sizeSmall: { borderRadius: 12, paddingInline: 12 },
           outlined: { borderColor: t.inputBorder },
+        },
+      },
+      MuiButtonBase: {
+        styleOverrides: {
+          root: {
+            "&.Mui-focusVisible": {
+              outline: `2px solid ${primaryMain}`,
+              outlineOffset: 2,
+            },
+          },
+        },
+      },
+      MuiIconButton: {
+        styleOverrides: {
+          root: { [COARSE_POINTER]: { minWidth: 44, minHeight: 44 } },
         },
       },
       MuiToggleButton: {
@@ -144,7 +169,12 @@ export function createAppTheme(mode: PaletteMode): Theme {
       },
       MuiTab: {
         styleOverrides: {
-          root: { textTransform: "none", fontWeight: 700, fontSize: "0.9375rem" },
+          root: {
+            textTransform: "none",
+            fontWeight: 700,
+            fontSize: "0.9375rem",
+            [COARSE_POINTER]: { minHeight: 44 },
+          },
         },
       },
       MuiTableCell: {

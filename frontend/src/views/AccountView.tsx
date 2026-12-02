@@ -14,6 +14,7 @@ import { login as apiLogin, register as apiRegister } from "../api/auth";
 import { useAuth } from "../auth/useAuth";
 import { useAsyncAction } from "../hooks/useAsyncAction";
 import { AuthCard } from "../components/ui";
+import { Alert, AlertTitle, Box, Link as MuiLink } from "@mui/material";
 
 export function AccountView() {
   const { t } = useTranslation();
@@ -162,37 +163,18 @@ export function AccountView() {
         {error && <Typography color="error">{error}</Typography>}
 
         {registrationSuccess && (
-          <Paper
-            sx={{
-              p: 2,
-              backgroundColor: "#f0fdf4",
-              border: "1px solid #22c55e",
-            }}
-          >
-            <Typography
-              sx={{ fontWeight: "600", color: "#15803d", mb: 1 }}
-            >
-              {t("account.registration_success", "Registration Successful!")}
-            </Typography>
-            <Typography sx={{ fontSize: "14px", color: "#166534" }}>
-              {t(
-                "account.check_email",
-                "Please check your email for a verification link. You may need to verify your email before logging in."
-              )}
-            </Typography>
-            <Link
-              to="/resend-verification"
-              style={{
-                display: "inline-block",
-                marginTop: "8px",
-                fontSize: "14px",
-                color: "#0ea5e9",
-                textDecoration: "none",
-              }}
-            >
-              {t("account.resend_verification", "Resend verification email")}
-            </Link>
-          </Paper>
+          <Alert severity="success">
+            <AlertTitle>{t("account.registration_success", "Registration Successful!")}</AlertTitle>
+            {t(
+              "account.check_email",
+              "Please check your email for a verification link. You may need to verify your email before logging in."
+            )}
+            <Box sx={{ mt: 1 }}>
+              <MuiLink component={Link} to="/resend-verification" underline="hover" variant="body2">
+                {t("account.resend_verification", "Resend verification email")}
+              </MuiLink>
+            </Box>
+          </Alert>
         )}
 
         <Button type="submit" variant="contained" disabled={isRunning} data-action="login">
@@ -208,18 +190,15 @@ export function AccountView() {
           {t("account.register", "Register")}
         </Button>
 
-        <Link
+        <MuiLink
+          component={Link}
           to="/forgot-password"
-          style={{
-            textAlign: "center",
-            fontSize: "14px",
-            color: "#1976d2",
-            textDecoration: "none",
-            marginTop: "8px",
-          }}
+          underline="hover"
+          variant="body2"
+          sx={{ textAlign: "center", mt: 1 }}
         >
           {t("account.forgot_password", "Forgot password?")}
-        </Link>
+        </MuiLink>
       </Stack>
     </AuthCard>
   );

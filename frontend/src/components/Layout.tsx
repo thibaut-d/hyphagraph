@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Box, Drawer } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 import { Sidebar, SIDEBAR_WIDTH } from "./layout/Sidebar";
 import { Navbar } from "./layout/Navbar";
@@ -18,6 +19,7 @@ import type { UICategoryOption } from "../api/entities";
  */
 export function Layout() {
   const location = useLocation();
+  const { t } = useTranslation();
   const { user } = useAuthContext();
   const handlePageError = usePageErrorHandler();
 
@@ -64,6 +66,27 @@ export function Layout() {
 
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+      {/* First tab stop: jump past the navigation to the page content. */}
+      <Box
+        component="a"
+        href="#main-content"
+        sx={(theme) => ({
+          position: "absolute",
+          left: 16,
+          top: -100,
+          zIndex: theme.zIndex.tooltip,
+          px: 2,
+          py: 1,
+          borderRadius: 2,
+          bgcolor: "primary.main",
+          color: "primary.contrastText",
+          fontWeight: 700,
+          textDecoration: "none",
+          "&:focus": { top: 16 },
+        })}
+      >
+        {t("nav.skip_to_content", "Skip to content")}
+      </Box>
       {/* Large screens: fixed sidebar */}
       <Box
         sx={{
@@ -100,7 +123,10 @@ export function Layout() {
         />
         <Box
           component="main"
+          id="main-content"
+          tabIndex={-1}
           sx={{
+            outline: "none",
             px: { xs: 2, sm: 3, lg: 0 },
             pt: { xs: 1, md: 2 },
             pb: { xs: 4, md: 6 },

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { CssBaseline, ThemeProvider } from "@mui/material";
+import { CssBaseline, ThemeProvider, useMediaQuery } from "@mui/material";
 import type { PaletteMode } from "@mui/material";
 
 import { createAppTheme } from "./createAppTheme";
@@ -13,8 +13,8 @@ const STORAGE_KEY = "hyphagraph.colorMode";
  * Reads the stored preference. Storage can be unavailable (private mode,
  * blocked site data); the default mode then applies.
  *
- * The default is light until every view has been checked in dark mode
- * (TODO-redesign.md RDS-25); following `prefers-color-scheme` comes then.
+ * Without a stored choice the system preference (`prefers-color-scheme`)
+ * applies; dark mode was audited on every view (TODO-redesign.md RDS-25).
  */
 function readStoredMode(): PaletteMode | null {
   try {
@@ -34,8 +34,9 @@ function storeMode(mode: PaletteMode): void {
 }
 
 export function AppThemeProvider({ children }: { children: ReactNode }) {
+  const prefersDark = useMediaQuery("(prefers-color-scheme: dark)", { noSsr: true });
   const [storedMode, setStoredMode] = useState<PaletteMode | null>(readStoredMode);
-  const mode: PaletteMode = storedMode ?? "light";
+  const mode: PaletteMode = storedMode ?? (prefersDark ? "dark" : "light");
 
   const toggleColorMode = useCallback(() => {
     const next: PaletteMode = mode === "light" ? "dark" : "light";

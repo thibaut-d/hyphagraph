@@ -35,7 +35,8 @@
     "open_menu": "Ouvrir le menu",
     "breadcrumb": "Fil d'Ariane",
     "dark_mode": "Passer en mode sombre",
-    "light_mode": "Passer en mode clair"
+    "light_mode": "Passer en mode clair",
+    "skip_to_content": "Aller au contenu"
   },
   "common": {
     "loading": "Chargement…",
@@ -472,7 +473,8 @@
     "step3Title": "3. Retracer les preuves jusqu'à leur source",
     "step3Desc": "Ouvrez toute explication d'inférence pour voir quelles publications ont contribué, leurs poids de confiance et le passage ou la relation exact dont chacune provient.",
     "step4Title": "4. Ajouter ou importer de nouvelles sources",
-    "step4Desc": "Étendez la couverture en ajoutant des publications via URL, PubMed ID ou import en masse. Les nouvelles sources déclenchent une extraction automatique de relations pour révision."
+    "step4Desc": "Étendez la couverture en ajoutant des publications via URL, PubMed ID ou import en masse. Les nouvelles sources déclenchent une extraction automatique de relations pour révision.",
+    "relations_unavailable": "Total indisponible"
   },
   "inferences": {
     "title": "Inférences calculées",

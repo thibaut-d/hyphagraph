@@ -214,12 +214,10 @@ export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarPr
           const sectionLabel = t(section.labelKey, section.labelFallback);
           const listId = `nav-section-${section.id}`;
           return (
-            <List
-              key={section.id}
-              disablePadding
-              sx={{ mb: 1.5 }}
-              subheader={
+            // Heading + collapsible list: the list itself only holds <li> items.
+            <Box key={section.id} sx={{ mb: 1.5 }}>
                 <ListSubheader
+                  component="div"
                   disableSticky
                   sx={{
                     bgcolor: "transparent",
@@ -260,14 +258,12 @@ export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarPr
                     sectionLabel
                   )}
                 </ListSubheader>
-              }
-            >
               <Collapse in={!isCollapsed} timeout="auto">
-                <Box component="ul" id={listId} sx={{ m: 0, p: 0 }}>
+                <List disablePadding id={listId}>
                   {section.items.map((item) => renderItem(section, item))}
-                </Box>
+                </List>
               </Collapse>
-            </List>
+            </Box>
           );
         })}
       </Box>

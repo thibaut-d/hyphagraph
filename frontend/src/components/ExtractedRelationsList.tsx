@@ -331,7 +331,7 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
                           px: 1,
                           py: 0.5,
                           bgcolor: "primary.main",
-                          color: "white",
+                          color: "primary.contrastText",
                           borderRadius: 1,
                           maxWidth: "100%",
                         }}
