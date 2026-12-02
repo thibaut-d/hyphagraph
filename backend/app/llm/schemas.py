@@ -510,9 +510,12 @@ def _normalize_study_design(value: object) -> object:
     if "background" in v:
         return "background"
 
-    # Cannot map — return original value so Pydantic emits the validation
-    # error with the actual bad input rather than a silent None.
-    return value
+    if any(word in v for word in ("prospective", "retrospective", "longitudinal", "registry")):
+        return "cohort_study"
+
+    # Unrecognised design wording must not discard the relation it qualifies.
+    logger.info("Unrecognised study design %r recorded as unknown", value)
+    return "unknown"
 
 
 def _normalize_sample_size(value: object) -> object:
@@ -789,8 +792,8 @@ def validate_batch_extraction(data: JsonObject) -> BatchExtractionResponse:
 
 
 def _promote_outcome_to_missing_target(relation: dict) -> None:
-    """A treats/prevents relation that names its endpoint as `outcome` but has no
-    `target` means the same thing: use the single outcome as the target."""
+    """A treats/prevents relation without `target`: its single outcome, or else its single
+    condition, is what is treated or prevented."""
     if relation.get("relation_type") not in {"treats", "prevents"}:
         return
     roles = relation.get("roles")
@@ -801,6 +804,12 @@ def _promote_outcome_to_missing_target(relation: dict) -> None:
     outcomes = [r for r in roles if isinstance(r, dict) and r.get("role_type") == "outcome"]
     if len(outcomes) == 1:
         outcomes[0]["role_type"] = "target"
+        return
+    # "Duloxetine treats fibromyalgia" given with the disease as its only `condition`:
+    # the disease itself is what is treated.
+    conditions = [r for r in roles if isinstance(r, dict) and r.get("role_type") == "condition"]
+    if not outcomes and len(conditions) == 1:
+        conditions[0]["role_type"] = "target"
 
 
 ExtractedRelation.model_rebuild()

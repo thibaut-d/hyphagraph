@@ -766,3 +766,22 @@ def test_validate_batch_extraction_still_rejects_real_invalid_enum_values():
 
     assert result.relations == []
     assert [entity.slug for entity in result.entities] == ["baduanjin"]
+
+
+def test_unrecognised_study_design_is_recorded_as_unknown():
+    from app.llm.schemas import _normalize_study_design
+
+    assert _normalize_study_design("mendelian randomisation") == "unknown"
+    assert _normalize_study_design("prospective observational study") == "cohort_study"
+    assert _normalize_study_design("network meta-analysis") == "meta_analysis"
+
+
+def test_treats_with_only_a_condition_treats_that_condition():
+    from app.llm.schemas import _promote_outcome_to_missing_target
+
+    relation = {"relation_type": "treats", "roles": [
+        {"entity_slug": "duloxetine", "role_type": "agent"},
+        {"entity_slug": "fibromyalgia", "role_type": "condition"},
+    ]}
+    _promote_outcome_to_missing_target(relation)
+    assert relation["roles"][1]["role_type"] == "target"
