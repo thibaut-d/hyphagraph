@@ -4,14 +4,11 @@ import {
   Alert,
   Box,
   Button,
-  Card,
-  CardContent,
   CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-  Grid,
   List,
   ListItemButton,
   ListItemText,
@@ -47,6 +44,9 @@ import { useReviewQueue } from "../hooks/useReviewQueue";
 import { useSelection } from "../hooks/useSelection";
 import { useNotification } from "../notifications/NotificationContext";
 import type { ExtractedEntity, RelationType } from "../types/extraction";
+import { PageHeader, StatCard } from "../components/ui";
+import PendingActionsRoundedIcon from "@mui/icons-material/PendingActionsRounded";
+import SpeedRoundedIcon from "@mui/icons-material/SpeedRounded";
 
 const PAGE_SIZE = 20;
 
@@ -231,17 +231,20 @@ export function ReviewQueueView() {
   return (
     <Box>
       <Stack spacing={3}>
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          justifyContent="space-between"
-          alignItems={{ xs: "stretch", sm: "center" }}
-          spacing={2}
-        >
-          <Typography variant="h4">{t("menu.review_queue", "Review queue")}</Typography>
-          <Button startIcon={<RefreshIcon />} onClick={handleRefresh} disabled={isLoading}>
-            {t("review_queue.refresh", "Refresh queue")}
-          </Button>
-        </Stack>
+        <PageHeader
+          title={t("menu.review_queue", "Review queue")}
+          actions={
+            <Button
+              startIcon={<RefreshIcon />}
+              onClick={handleRefresh}
+              disabled={isLoading}
+              variant="outlined"
+              size="small"
+            >
+              {t("review_queue.refresh", "Refresh queue")}
+            </Button>
+          }
+        />
 
         <QueueIdentitySection
           title={stagedIdentityTitle}
@@ -260,68 +263,47 @@ export function ReviewQueueView() {
               )}
             </Typography>
             {stats && (
-              <Grid container spacing={2}>
-                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                  <Card>
-                    <CardContent>
-                      <Typography color="text.secondary" gutterBottom>
-                        {t("review_queue.pending_review")}
-                      </Typography>
-                      <Typography variant="h4">{stats.total_pending}</Typography>
-                      <Typography variant="body2" color="text.secondary">
-                        {t("review_queue.pending_breakdown", {
-                          entities: stats.pending_entities,
-                          relations: stats.pending_relations,
-                        })}
-                      </Typography>
-                      <Typography variant="caption" color="text.disabled">
-                        {t("review_queue.pending_review_hint")}
-                      </Typography>
-                    </CardContent>
-                  </Card>
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                  <Card>
-                    <CardContent>
-                      <Typography color="text.secondary" gutterBottom>
-                        {t("review_queue.auto_verified")}
-                      </Typography>
-                      <Typography variant="h4">{stats.total_auto_verified}</Typography>
-                      <Typography variant="caption" color="text.disabled">
-                        {t("review_queue.auto_verified_hint")}
-                      </Typography>
-                    </CardContent>
-                  </Card>
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                  <Card>
-                    <CardContent>
-                      <Typography color="text.secondary" gutterBottom>
-                        {t("review_queue.average_score")}
-                      </Typography>
-                      <Typography variant="h4">
-                        {(stats.avg_validation_score * 100).toFixed(0)}%
-                      </Typography>
-                      <Typography variant="caption" color="text.disabled">
-                        {t("review_queue.average_score_hint")}
-                      </Typography>
-                    </CardContent>
-                  </Card>
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                  <Card>
-                    <CardContent>
-                      <Typography color="text.secondary" gutterBottom>
-                        {t("review_queue.flagged")}
-                      </Typography>
-                      <Typography variant="h4">{stats.flagged_count}</Typography>
-                      <Typography variant="caption" color="text.disabled">
-                        {t("review_queue.flagged_hint")}
-                      </Typography>
-                    </CardContent>
-                  </Card>
-                </Grid>
-              </Grid>
+              <Box
+                sx={{
+                  display: "grid",
+                  gap: 2,
+                  gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+                }}
+              >
+                <StatCard
+                  icon={PendingActionsRoundedIcon}
+                  label={t("review_queue.pending_review")}
+                  value={stats.total_pending}
+                  hint={
+                    <>
+                      {t("review_queue.pending_breakdown", {
+                        entities: stats.pending_entities,
+                        relations: stats.pending_relations,
+                      })}
+                      <br />
+                      {t("review_queue.pending_review_hint")}
+                    </>
+                  }
+                />
+                <StatCard
+                  icon={CheckCircleIcon}
+                  label={t("review_queue.auto_verified")}
+                  value={stats.total_auto_verified}
+                  hint={t("review_queue.auto_verified_hint")}
+                />
+                <StatCard
+                  icon={SpeedRoundedIcon}
+                  label={t("review_queue.average_score")}
+                  value={`${(stats.avg_validation_score * 100).toFixed(0)}%`}
+                  hint={t("review_queue.average_score_hint")}
+                />
+                <StatCard
+                  icon={WarningIcon}
+                  label={t("review_queue.flagged")}
+                  value={stats.flagged_count}
+                  hint={t("review_queue.flagged_hint")}
+                />
+              </Box>
             )}
           </Stack>
         </Paper>

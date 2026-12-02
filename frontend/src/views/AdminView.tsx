@@ -23,9 +23,6 @@ import {
   TableRow,
   IconButton,
   Chip,
-  Grid,
-  Card,
-  CardContent,
   Alert,
   Tabs,
   Tab,
@@ -78,6 +75,7 @@ import {
   type CleaningTypeFilter,
   type EntityMergeCandidate,
 } from "../components/admin/GraphCleaningPanel";
+import { PageHeader, StatCard } from "../components/ui";
 
 interface UserStats {
   total_users: number;
@@ -1009,19 +1007,19 @@ export function AdminView() {
 
   return (
     <Stack spacing={3}>
-      {/* Header */}
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="h4">Administration Panel</Typography>
-        <Typography variant="body2" color="text.secondary">
-          User management and system administration
-        </Typography>
+      <Box>
+        <PageHeader
+          title="Administration Panel"
+          subtitle="User management and system administration"
+        />
         <Tabs
           value={activeTab}
           onChange={(_, v) => setActiveTab(v)}
           variant="scrollable"
           scrollButtons="auto"
           allowScrollButtonsMobile
-          sx={{ mt: 2 }}
+          aria-label="Administration sections"
+          sx={{ mt: -1, borderBottom: 1, borderColor: "divider" }}
         >
           <Tab icon={<PeopleIcon />} iconPosition="start" label="Users" />
           <Tab icon={<CategoryIcon />} iconPosition="start" label="UI Categories" />
@@ -1030,78 +1028,25 @@ export function AdminView() {
           <Tab icon={<LabelIcon />} iconPosition="start" label="Entity Categories" />
           <Tab icon={<CleaningServicesIcon />} iconPosition="start" label="Graph Cleaning" />
         </Tabs>
-      </Paper>
+      </Box>
 
       {/* ── Users tab ── */}
       {activeTab === 0 && <>
 
       {/* Statistics Cards */}
       {stats && (
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Card>
-              <CardContent>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <PeopleIcon color="primary" />
-                  <Box>
-                    <Typography variant="h4">{stats.total_users}</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Total Users
-                    </Typography>
-                  </Box>
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Card>
-              <CardContent>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <CheckCircleIcon color="success" />
-                  <Box>
-                    <Typography variant="h4">{stats.active_users}</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Active
-                    </Typography>
-                  </Box>
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Card>
-              <CardContent>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <VerifiedUserIcon color="secondary" />
-                  <Box>
-                    <Typography variant="h4">{stats.superusers}</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Superusers
-                    </Typography>
-                  </Box>
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-            <Card>
-              <CardContent>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                  <EmailIcon color="info" />
-                  <Box>
-                    <Typography variant="h4">{stats.verified_users}</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Verified
-                    </Typography>
-                  </Box>
-                </Box>
-              </CardContent>
-            </Card>
-          </Grid>
-        </Grid>
+        <Box
+          sx={{
+            display: "grid",
+            gap: 2,
+            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" },
+          }}
+        >
+          <StatCard icon={PeopleIcon} label="Total Users" value={stats.total_users} />
+          <StatCard icon={CheckCircleIcon} label="Active" value={stats.active_users} />
+          <StatCard icon={VerifiedUserIcon} label="Superusers" value={stats.superusers} />
+          <StatCard icon={EmailIcon} label="Verified" value={stats.verified_users} />
+        </Box>
       )}
 
       {/* Users Table */}

@@ -304,6 +304,13 @@ Choix de la phase 3 :
   coup : ~430 000 px de haut pour fibromyalgia (970 claims), au point qu'une
   capture d'écran Chromium sort blanche. Paginer ou replier `InferenceBlock`
   par type de relation (`components/entity/InferenceSection.tsx`).
+- [ ] RDS-E4 (hors refonte) Le jeu de données e2e de la file de revue
+  (`backend/app/api/test_helpers.py:148`) stocke `summary` sous forme
+  `{"en": ...}` alors que le schéma (`backend/app/llm/schemas.py:134`) et le type
+  frontend (`frontend/src/types/extraction.ts:28`) attendent une chaîne ; les
+  7 899 extractions réelles de dev sont des chaînes. Résultat : la file de revue
+  plante sur la pile e2e (« Objects are not valid as a React child »). Corriger
+  le jeu de données de test.
 - [ ] RDS-E2 (hors refonte) `GET /api/inferences/entity/{id}/detail` prend
   ~4,7 s sur dev pour fibromyalgia (970 claims, 1 315 preuves, mesuré le
   2026-12-02). À examiner côté backend ; l'interface l'affiche désormais comme
@@ -346,7 +353,12 @@ de la phase 3.
   ses pages par navigation interne. Non traité (préexistant) :
   `PubMedImportView` et `BulkSourceExtractionView` ne passent pas par i18n
   (textes anglais en dur).
-- [ ] RDS-23 `AdminView` et `ReviewQueueView` (même flux, nouveau style).
+- [x] RDS-23 `AdminView` et `ReviewQueueView` (même flux, nouveau style).
+  Lot 4 fait le 2026-12-02 : `PageHeader` + onglets soulignés pour
+  l'administration, compteurs en `StatCard` sur l'administration et la file de
+  revue (plus aucun `text.disabled` dans `frontend/src`). Vérifié sur la pile
+  e2e. Pendant ces captures, la pile e2e exposée publiquement a été exploitée :
+  voir la section « Security » de `TODO.md` (corrigé : ports sur 127.0.0.1).
 - [ ] RDS-24 Compte : `AccountView` (d'après Sign In `101:9004`), mot de passe
   oublié / réinitialisation / vérification e-mail, `ProfileView`,
   `SettingsView`, `ChangePasswordView`.
@@ -404,4 +416,4 @@ de la phase 3.
 
 ## Statut
 
-in progress — phases 0 à 3 et lots 1–3 de la phase 4 faits le 2026-12-02.
+in progress — phases 0 à 4 faites le 2026-12-02 (reste le lot « compte » et la phase 5).
