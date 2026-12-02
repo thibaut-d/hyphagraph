@@ -157,7 +157,7 @@ export function EvidenceView() {
       <EvidenceHeaderSection
         entityId={entity.slug}
         entityLabel={entityLabel}
-        claim={claim ? { id: claim.claim_id, label: formatClaimStatement(claim, t) } : undefined}
+        claim={claim ? { id: claim.claim_id, label: formatClaimStatement(claim, t, i18n?.language) } : undefined}
         relationCount={relations.length}
         onBack={() =>
           claim

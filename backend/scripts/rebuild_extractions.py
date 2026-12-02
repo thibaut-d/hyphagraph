@@ -11,7 +11,8 @@ What --apply does, in order:
      (build_extraction_preview: extraction -> consolidation -> validation -> staging);
   3. auto-commits the eligible items (same rule as the review queue: score >= 0.9, no flag);
   4. deletes LLM-created entities left without any relation, created before the rebuild
-     and not part of a recorded merge (hand-created entities are never deleted).
+     and not part of a recorded merge (hand-created entities are never deleted);
+  5. names entities lacking a display name (en, fr) with the light LLM.
 
 Costs LLM credits (about one extraction per source). Nothing is sent anywhere else.
 """
@@ -30,6 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.database import AsyncSessionLocal  # noqa: E402
 from app.services.document_extraction_processing import build_extraction_preview  # noqa: E402
+from app.llm.client import get_prefill_llm_provider  # noqa: E402
+from app.services.entity_display_name_service import fill_missing_display_names  # noqa: E402
 from app.services.extraction_review.auto_commit import run_auto_commit  # noqa: E402
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
@@ -120,6 +123,9 @@ async def main(args):
         await db.commit()
         after = await snapshot(db)
     print(f"Deleted {deleted_entities} orphan LLM entities.")
+    async with AsyncSessionLocal() as db:
+        named = await fill_missing_display_names(db, get_prefill_llm_provider())
+    print(f"Stored {named} display names.")
 
     report = {
         "before": before,

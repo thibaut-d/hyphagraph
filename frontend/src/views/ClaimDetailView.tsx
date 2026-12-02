@@ -41,7 +41,7 @@ import { entityPath, entitySubpath } from "../utils/entityPath";
 
 export function ClaimDetailView() {
   const { id, claimId } = useParams<{ id: string; claimId: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const handlePageError = usePageErrorHandler();
   const navigate = useNavigate();
 
@@ -94,8 +94,8 @@ export function ClaimDetailView() {
 
   const entityLabel = entity.slug;
   const claim = explanation.claim;
-  const statement = formatClaimStatement(claim, t);
-  const comparators = formatClaimComparators(claim, t);
+  const statement = formatClaimStatement(claim, t, i18n?.language);
+  const comparators = formatClaimComparators(claim, t, i18n?.language);
   const canonicalEntityPath = entityPath(entity);
 
   const contradictionDetail = explanation.contradictions;

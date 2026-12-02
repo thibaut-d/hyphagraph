@@ -6,10 +6,17 @@ const SUBJECT_ROLES = ["agent", "biomarker", "measured_by"];
 const OBJECT_ROLES = ["target", "outcome"];
 const CONTEXT_ROLES = ["condition"];
 
-function names(participants: ClaimParticipant[], roles: string[]): string {
+/** Name in the interface language, then English, then the slug. */
+export function participantName(p: ClaimParticipant, language?: string): string {
+  const names = p.display_names ?? {};
+  const base = language?.split("-")[0];
+  return (base && names[base]) || names.en || p.entity_slug || p.entity_id;
+}
+
+function names(participants: ClaimParticipant[], roles: string[], language?: string): string {
   return participants
     .filter((p) => roles.includes(p.role_type))
-    .map((p) => p.entity_slug || p.entity_id)
+    .map((p) => participantName(p, language))
     .join(", ");
 }
 
@@ -18,10 +25,10 @@ function humanize(value: string): string {
 }
 
 /** "ssris treats pain — in fibromyalgia" (localised verb and connector). */
-export function formatClaimStatement(claim: ClaimInference, t: Translate): string {
-  const subject = names(claim.participants, SUBJECT_ROLES);
-  const object = names(claim.participants, OBJECT_ROLES);
-  const condition = names(claim.participants, CONTEXT_ROLES);
+export function formatClaimStatement(claim: ClaimInference, t: Translate, language?: string): string {
+  const subject = names(claim.participants, SUBJECT_ROLES, language);
+  const object = names(claim.participants, OBJECT_ROLES, language);
+  const condition = names(claim.participants, CONTEXT_ROLES, language);
   const verb = t(`claim.kind.${claim.kind}`, { defaultValue: humanize(claim.kind) });
 
   let statement: string;
@@ -30,7 +37,7 @@ export function formatClaimStatement(claim: ClaimInference, t: Translate): strin
   } else {
     const others = claim.participants
       .filter((p) => !CONTEXT_ROLES.includes(p.role_type) || !object)
-      .map((p) => p.entity_slug || p.entity_id)
+      .map((p) => participantName(p, language))
       .join(", ");
     statement = `${verb}: ${others}`;
   }
@@ -43,11 +50,11 @@ export function formatClaimStatement(claim: ClaimInference, t: Translate): strin
 
 /** What the claim is compared with: "vs placebo", "vs exercise, acupuncture", or
  * "comparator not stated". The comparator type is part of the claim's identity. */
-export function formatClaimComparators(claim: ClaimInference, t: Translate): string | null {
+export function formatClaimComparators(claim: ClaimInference, t: Translate, language?: string): string | null {
   if (claim.comparators.length) {
     return t("claim.versus", {
       defaultValue: "vs {{comparators}}",
-      comparators: claim.comparators.map((c) => c.entity_slug || c.entity_id).join(", "),
+      comparators: claim.comparators.map((c) => participantName(c, language)).join(", "),
     });
   }
   if (claim.comparator_category === "unspecified") {

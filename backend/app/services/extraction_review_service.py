@@ -762,7 +762,24 @@ class ExtractionReviewService:
                 auto_committed=0,
                 message="Auto-commit is disabled",
             )
-        return await run_auto_commit(self.db, self.auto_commit_threshold)
+        result = await run_auto_commit(self.db, self.auto_commit_threshold)
+        if result.auto_committed:
+            await self._name_new_entities()
+        return result
+
+    async def _name_new_entities(self) -> None:
+        """Give newly created entities a display name per interface language. Best effort:
+        a missing LLM or a failure leaves the slug as the fallback name."""
+        from app.llm.client import get_prefill_llm_provider, is_llm_available
+        from app.services.entity_display_name_service import fill_missing_display_names
+
+        if not is_llm_available():
+            return
+        try:
+            await fill_missing_display_names(self.db, get_prefill_llm_provider())
+        except Exception:  # never fail the commit for a cosmetic name
+            logger.exception("Display-name fill failed")
+            await self.db.rollback()
 
     async def _mark_materialized_revision_confirmed(
         self,

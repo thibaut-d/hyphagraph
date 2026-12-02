@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { ClaimInference } from "../../types/inference";
-import { formatClaimComparators, formatClaimStatement } from "../claimPresentation";
+import { formatClaimComparators, formatClaimStatement, participantName } from "../claimPresentation";
 
 const t = (key: string, options?: Record<string, unknown>) => {
   let text = String(options?.defaultValue ?? key);
@@ -52,5 +52,15 @@ describe("claim presentation", () => {
 
   it("says when the comparator is not stated", () => {
     expect(formatClaimComparators(claim({}), t)).toBe("comparator not stated");
+  });
+});
+
+describe("participantName", () => {
+  const p = { role_type: "agent", entity_id: "id", entity_slug: "ssris", display_names: { en: "SSRIs", fr: "ISRS" } };
+
+  it("uses the interface language, then English, then the slug", () => {
+    expect(participantName(p, "fr-FR")).toBe("ISRS");
+    expect(participantName(p, "de")).toBe("SSRIs");
+    expect(participantName({ ...p, display_names: {} }, "fr")).toBe("ssris");
   });
 });

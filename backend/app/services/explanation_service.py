@@ -14,6 +14,7 @@ from app.schemas.explanation import (
 )
 from app.schemas.inference import ClaimInference
 from app.services.inference.claims import Claim, ClaimEvidence, statement_kind
+from app.services.inference.read_models import attach_display_names
 from app.services.inference_service import InferenceService
 from app.services.source_service import SourceService
 
@@ -51,6 +52,7 @@ class ExplanationService:
             raise ValueError(f"Claim '{claim_id}' not found for this entity")
 
         inference = claim.to_inference()
+        await attach_display_names(self.db, [inference])
         source_chain = await self._build_source_chain(claim)
         return ExplanationRead(
             entity_id=entity_id,

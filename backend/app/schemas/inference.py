@@ -12,6 +12,7 @@ class ClaimParticipant(Schema):
     role_type: str
     entity_id: UUID
     entity_slug: Optional[str] = None
+    display_names: dict[str, str] = {}  # language -> display name ("fr": "ISRS")
 
 
 class ClaimInference(Schema):

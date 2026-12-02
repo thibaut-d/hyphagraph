@@ -128,7 +128,7 @@ function DisagreementChip({ disagreement }: { disagreement: number }) {
 }
 
 export default function InferencesView() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [items, setItems] = useState<EntityWithInferences[]>([]);
   const [total, setTotal] = useState(0);
   const [offset, setOffset] = useState(0);
@@ -242,14 +242,14 @@ export default function InferencesView() {
           entitySlug: item.entity.slug,
           claimId: claim.claim_id,
           kind: claim.kind,
-          statement: formatClaimStatement(claim, t),
+          statement: formatClaimStatement(claim, t, i18n?.language),
           score: claim.score,
           confidence: claim.confidence,
           disagreement: claim.disagreement,
           evidenceCount: claim.finding_count,
         })),
     );
-  }, [items, t]);
+  }, [items, t, i18n?.language]);
 
   const availableKinds = useMemo(
     () => ["all", ...Array.from(new Set(rows.map((row) => row.kind))).sort()],

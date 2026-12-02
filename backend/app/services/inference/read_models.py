@@ -17,7 +17,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.mappers.relation_mapper import relation_to_read
 from app.models.entity_revision import EntityRevision
-from app.schemas.inference import InferenceRead
+from app.models.entity_term import EntityTerm
+from app.schemas.inference import ClaimInference, InferenceRead
 from app.schemas.relation import RelationRead
 
 from .claims import compute_claim_inferences, load_source_trust
@@ -77,6 +78,32 @@ def matches_scope(relation, scope_filter: ScopeFilter) -> bool:
     return True
 
 
+async def load_display_names(db: AsyncSession, entity_ids: set[UUID]) -> dict[UUID, dict[str, str]]:
+    """Display name per language for each entity (entity_terms marked is_display_name)."""
+    if not entity_ids:
+        return {}
+    rows = await db.execute(
+        select(EntityTerm.entity_id, EntityTerm.language, EntityTerm.term).where(
+            EntityTerm.entity_id.in_(entity_ids),
+            EntityTerm.is_display_name.is_(True),
+            EntityTerm.language.is_not(None),
+        )
+    )
+    names: dict[UUID, dict[str, str]] = {}
+    for entity_id, language, term in rows.all():
+        names.setdefault(entity_id, {})[language] = term
+    return names
+
+
+async def attach_display_names(db: AsyncSession, claims: list[ClaimInference]) -> list[ClaimInference]:
+    """Fill participants' and comparators' display_names in place."""
+    people = [p for claim in claims for p in (*claim.participants, *claim.comparators)]
+    names = await load_display_names(db, {p.entity_id for p in people})
+    for participant in people:
+        participant.display_names = names.get(participant.entity_id, {})
+    return claims
+
+
 async def relation_reads(db: AsyncSession, relations) -> list[RelationRead]:
     """RelationRead views of the current revisions, with entity slugs resolved."""
     current = []
@@ -115,5 +142,5 @@ async def build_inference_read(
     return InferenceRead(
         entity_id=entity_id,
         relations_by_kind=dict(grouped),
-        claim_inferences=compute_claim_inferences(reads, source_trust),
+        claim_inferences=await attach_display_names(db, compute_claim_inferences(reads, source_trust)),
     )

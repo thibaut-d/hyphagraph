@@ -5,6 +5,7 @@ export interface ClaimParticipant {
   role_type: string;
   entity_id: string;
   entity_slug?: string | null;
+  display_names?: Record<string, string>;  // language -> preferred name
 }
 
 /**
