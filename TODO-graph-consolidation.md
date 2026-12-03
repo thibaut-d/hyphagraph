@@ -70,7 +70,7 @@ Ce critère de nom est un **générateur de candidats**, pas une décision :
 ## Plan
 
 ### Phase 0 — Mesure et classification à blanc (lecture seule)
-- [ ] GC-0a Rafraîchir la base de dev depuis la démo (`make dev-refresh-db`).
+- [x] GC-0a Base de dev rafraîchie depuis la démo le 2026-12-03.
 - [x] GC-0b Générateur de candidats : modificateurs en tête, en fin **et** autour
   (`chronic-non-specific-low-back-pain` → `low-back-pain`), tête la plus longue,
   exclusion des conjonctions et prépositions (`children-and-…`). Résultat du
@@ -80,12 +80,41 @@ Ce critère de nom est un **générateur de candidats**, pas une décision :
   `disability`, `conditioned-pain-modulation` un mécanisme distinct de `pain`,
   `obstructive-sleep-apnea` une autre maladie que `sleep`, alors que
   `adults-aged-18-65` s'éclate en `adults` + tranche d'âge.
-- [ ] GC-0c Classification à blanc par le modèle léger (éclater / sous-type /
+- [x] GC-0c Classification à blanc par le modèle léger (éclater / sous-type /
   différent, + type de qualificatif), vérification par le modèle principal
   comme `merge_synonyms.py`. Rapport : effectifs par classe, échantillons,
   coût. Aucune écriture. Coût estimé : modèle léger pour 1 028 candidats par
   lots, modèle principal pour vérifier les propositions ; plafond de dépense
   dans le script (ordre de grandeur : quelques dollars, < 15 $).
+
+Résultats GC-0c (2026-12-03, `scripts/consolidate_compounds.py`, plan JSON hors
+dépôt, **2,13 $**, 55 appels, aucune écriture) sur 1 028 candidats :
+
+| Décision finale | Entités | Relations |
+|---|---|---|
+| Sous-type (lien « est un ») | 346 | 2 899 |
+| Qualificatif (éclatement) | 165 | 608 |
+| Inchangé (différent ou rejeté par la vérification) | 517 | 1 705 |
+
+Qualificatifs : outcome_measure 35, location 33, timeframe 28, population 23,
+severity 16, setting 15, route 10, dosage 4, frequency 1. La vérification a
+rejeté 81 propositions (`sham-acupuncture`, `prolonged-postoperative-opioid-use`,
+`cognitive-behavioural-therapy` → `behavioural-therapy`…).
+
+Échantillon aléatoire relu (25 + 25 + 15) : sous-types et « différents »
+justes à ~90 % (`low-dose-naltrexone` bien classé sous-type et non dose de
+naltrexone) ; éclatements justes pour population, voie, moment, mais
+**`abdominal-pain` → `pain` (location) ou `lumbar-facet-pain` → `pain`
+additionneraient en silence des douleurs distinctes**, car la portée n'entre
+pas dans l'identité d'une affirmation. Incohérence aussi entre
+`persistent-pain` (qualificatif) et `chronic-pain` (sous-type).
+
+- [ ] GC-0d Décision : les qualificatifs de sous-groupe (population, severity,
+  timeframe, location, route, dosage, setting, frequency) entrent dans
+  l'identité de l'affirmation et sont additionnés seulement dans la vue
+  parente avec détail (même mécanisme que les sous-types, phase 3) ; seul
+  `outcome_measure` reste additionné directement (comportement actuel de
+  `normalize_outcomes.py`).
 
 ### Phase 1 — Hiérarchie « est un »
 - [ ] GC-1 Table `entity_subsumptions` (enfant, parent, origine
@@ -139,4 +168,4 @@ Ce critère de nom est un **générateur de candidats**, pas une décision :
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-planned — approche décidée le 2026-12-03, rien d'implémenté.
+in progress — phase 0 faite le 2026-12-03 (classification à blanc), décision GC-0d en attente.
