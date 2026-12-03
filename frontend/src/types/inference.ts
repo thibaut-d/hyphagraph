@@ -142,6 +142,14 @@ export interface DomainClaim {
   contradicting_studies: number;
   neutral_studies: number;
   mixed_studies: number;
+  /** Review overlap: with an evidence synthesis, only the most recent one (the lead) and
+   * later primary studies vote; the other sources are set aside. */
+  counted_studies: number;
+  lead_source_id: string | null;
+  lead_design: string | null;
+  lead_year: number | null;
+  set_aside_agreeing: number;
+  set_aside_disagreeing: number;
   breakdown: ClaimBreakdownItem[];
   relation_ids: string[];
 }

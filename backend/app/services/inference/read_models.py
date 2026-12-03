@@ -21,7 +21,7 @@ from app.models.entity_term import EntityTerm
 from app.schemas.inference import ClaimInference, InferenceRead
 from app.schemas.relation import RelationRead
 
-from .claims import compute_claim_inferences, load_source_trust
+from .claims import compute_claim_inferences, load_source_designs, load_source_trust
 from .rollup import build_rollup_claims
 
 logger = logging.getLogger(__name__)
@@ -177,7 +177,8 @@ async def build_domain_read(db: AsyncSession, relations) -> "DomainReadingRead":
     links = await OutcomeDomainService(db).active_links(outcome_ids)
     source_trust = await load_source_trust(db, {r.source_id for r in reads})
     slugs = await resolve_entity_slugs(db, outcome_ids)
-    domains, composites = build_domain_reading(reads, links, source_trust, slugs)
+    designs = await load_source_designs(db, {r.source_id for r in reads})
+    domains, composites = build_domain_reading(reads, links, source_trust, slugs, designs)
     people = [p for c in domains for p in (*c.participants, *c.comparators, *c.breakdown)]
     names = await load_display_names(db, {p.entity_id for p in people})
     for person in people:

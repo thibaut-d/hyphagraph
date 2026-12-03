@@ -25,12 +25,12 @@ LINKS = {
 }
 
 
-def treats(target, *, source, direction="supports", placebo=False):
+def treats(target, *, source, direction="supports", placebo=False, design=None):
     rid = uuid4()
     roles = [("agent", DRUG), ("target", target), ("condition", FM)] + ([("control_group", PLACEBO)] if placebo else [])
     return RelationRead(
         id=rid, created_at=NOW, updated_at=NOW, source_id=source, kind="treats", direction=direction,
-        confidence=0.8, evidence_context={"statement_kind": "finding"},
+        confidence=0.8, evidence_context={"statement_kind": "finding", **({"study_design": design} if design else {})},
         roles=[RoleRevisionRead(id=uuid4(), relation_revision_id=rid, entity_id=e, role_type=r, entity_slug=SLUGS[e])
                for r, e in roles],
     )
@@ -82,3 +82,70 @@ def test_unlinked_outcome_or_other_kind_is_left_out():
     other = rel.model_copy(update={"kind": "causes", "id": uuid4()})
     domains, composites = read([treats(LBP, source=uuid4()), other])
     assert domains == [] and composites == []
+
+
+# --- review overlap: only the most recent evidence synthesis votes
+
+def test_most_recent_synthesis_leads_and_older_ones_are_set_aside():
+    old_ma, old_sr, new_ma, narrative = uuid4(), uuid4(), uuid4(), uuid4()
+    designs = {old_ma: ("meta_analysis", 2010), old_sr: ("systematic_review", 2013),
+               new_ma: ("meta_analysis", 2017), narrative: ("review", 2020)}
+    relations = [
+        treats(SQ, source=old_ma), treats(SQ, source=old_sr, direction="contradicts"),
+        treats(SQ, source=new_ma, direction="supports"), treats(SQ, source=narrative),
+    ]
+    sleep = build_domain_reading(relations, LINKS, {}, SLUGS, designs)[0][0]
+    assert sleep.source_count == 4 and sleep.counted_studies == 1
+    assert sleep.lead_source_id == new_ma and sleep.lead_year == 2017 and sleep.lead_design == "meta_analysis"
+    assert sleep.set_aside_agreeing == 2 and sleep.set_aside_disagreeing == 1
+    assert sleep.score == 1.0 and sleep.supporting_studies == 1
+
+
+def test_trial_after_the_lead_synthesis_still_votes():
+    ma, old_trial, new_trial = uuid4(), uuid4(), uuid4()
+    designs = {ma: ("meta_analysis", 2015), old_trial: ("trial", 2012), new_trial: ("trial", 2020)}
+    relations = [treats(SQ, source=ma), treats(SQ, source=old_trial),
+                 treats(SQ, source=new_trial, direction="contradicts")]
+    sleep = build_domain_reading(relations, LINKS, {}, SLUGS, designs)[0][0]
+    assert sleep.counted_studies == 2 and sleep.set_aside_agreeing == 1
+    assert sleep.supporting_studies == 1 and sleep.contradicting_studies == 1
+
+
+def test_without_synthesis_every_study_votes():
+    a, b = uuid4(), uuid4()
+    sleep = build_domain_reading([treats(SQ, source=a), treats(SQ, source=b)], LINKS, {}, SLUGS,
+                                 {a: ("trial", 2019), b: (None, 2020)})[0][0]
+    assert sleep.counted_studies == 2 and sleep.lead_source_id is None
+
+
+def test_design_from_publication_types():
+    from app.utils.study_design import design_from_publication_types as d
+    assert d(["Journal Article", "Meta-Analysis", "Systematic Review"]) == "meta_analysis"
+    assert d(["Systematic Review"]) == "systematic_review"
+    assert d(["Review"]) == "review"
+    assert d(["Randomized Controlled Trial"]) == "trial"
+    assert d(["Journal Article"]) == "other"
+    assert d([]) is None
+
+
+def test_withdrawn_review_never_leads_and_a_trial_reported_by_a_review_is_a_trial():
+    """Pregabalin vs placebo, pain (dev data 2026-12-03): a withdrawn 2017 Cochrane review
+    and a 2017 paediatric review reporting a single trial must not override the 2013 review."""
+    ma2013, withdrawn, paediatric = uuid4(), uuid4(), uuid4()
+    designs = {ma2013: ("meta_analysis", 2013), withdrawn: ("withdrawn", 2017),
+               paediatric: ("systematic_review", 2017)}
+    relations = [
+        treats(SQ, source=ma2013, design="systematic_review"),
+        treats(SQ, source=withdrawn, design="systematic_review"),
+        treats(SQ, source=paediatric, design="randomized_controlled_trial", direction="neutral"),
+    ]
+    sleep = build_domain_reading(relations, LINKS, {}, SLUGS, designs)[0][0]
+    assert sleep.lead_source_id == ma2013 and sleep.lead_year == 2013
+    assert sleep.counted_studies == 2 and sleep.set_aside_agreeing == 1
+    assert sleep.supporting_studies == 1 and sleep.neutral_studies == 1
+    assert d_withdrawn() == "withdrawn"
+
+
+def d_withdrawn():
+    from app.utils.study_design import design_from_publication_types
+    return design_from_publication_types(["Journal Article", "Systematic Review"], "WITHDRAWN: Anticonvulsants")

@@ -52,6 +52,21 @@ function others(participants: ClaimParticipant[], entityId: string, language: st
     .join(", ");
 }
 
+type Translate = ReturnType<typeof useTranslation>["t"];
+
+/** "3 studies", or with an evidence synthesis "meta-analysis (2017) · 5 earlier reviews
+ * agreeing, 1 disagreeing" (only the most recent synthesis votes, see backend domains.py). */
+export function evidenceSummary(claim: DomainClaim, t: Translate): string {
+  if (!claim.lead_source_id) return t("domain.studies", { count: claim.counted_studies || claim.source_count });
+  const design = claim.lead_design === "systematic_review" ? "systematic_review" : "meta_analysis";
+  const parts = [t(`domain.lead.${design}`, { year: claim.lead_year ?? "?" })];
+  const later = claim.counted_studies - 1;
+  if (later > 0) parts.push(t("domain.later_studies", { count: later }));
+  if (claim.set_aside_agreeing > 0) parts.push(t("domain.set_aside_agreeing", { count: claim.set_aside_agreeing }));
+  if (claim.set_aside_disagreeing > 0) parts.push(t("domain.set_aside_disagreeing", { count: claim.set_aside_disagreeing }));
+  return parts.join(" · ");
+}
+
 function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -76,7 +91,7 @@ function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }
         )}
         <Chip size="small" color={VERDICT_COLOR[verdict]} label={t(`domain.verdict.${verdict}`)} />
         <Typography variant="caption" color="text.secondary">
-          {t("domain.studies", { count: claim.source_count })}
+          {evidenceSummary(claim, t)}
           {claim.mixed_studies > 0 && ` · ${t("domain.mixed_studies", { count: claim.mixed_studies })}`}
         </Typography>
         <Button size="small" onClick={() => setOpen((v) => !v)} sx={{ minWidth: 0, px: 0.5 }}>

@@ -155,6 +155,14 @@ class DomainClaim(Schema):
     contradicting_studies: int = 0
     neutral_studies: int = 0
     mixed_studies: int = 0
+    # Review overlap: with an evidence synthesis, only the most recent one (the lead) and
+    # later primary studies vote; the other sources are set aside (agreeing or not).
+    counted_studies: int = 0
+    lead_source_id: Optional[UUID] = None
+    lead_design: Optional[str] = None
+    lead_year: Optional[int] = None
+    set_aside_agreeing: int = 0
+    set_aside_disagreeing: int = 0
     breakdown: list[ClaimBreakdownItem] = []  # one item per outcome (component aspect | instrument)
     relation_ids: list[UUID] = []
 

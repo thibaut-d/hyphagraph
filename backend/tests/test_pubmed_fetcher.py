@@ -62,3 +62,14 @@ async def test_pubmed_fetch_keeps_abstract_when_pmc_enrichment_is_empty():
         article = await fetcher.fetch_by_pmid("41003152")
 
     assert article.full_text == original_article.full_text
+
+
+def test_parse_keeps_publication_types():
+    from app.services.pubmed_fetcher import PubMedFetcher
+    xml = """<PubmedArticleSet><PubmedArticle><MedlineCitation><Article>
+      <ArticleTitle>Pregabalin for fibromyalgia</ArticleTitle>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType>
+      <PublicationType>Meta-Analysis</PublicationType></PublicationTypeList>
+    </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"""
+    article = PubMedFetcher()._parse_pubmed_xml(xml, "1")
+    assert article.publication_types == ["Journal Article", "Meta-Analysis"]

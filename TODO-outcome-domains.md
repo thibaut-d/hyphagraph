@@ -186,6 +186,25 @@ Pour un traitement A, une condition C et un domaine D :
 - Sauvegarde, mise en ligne, application du plan relu, mesure avant / après sur la
   fibromyalgie.
 
+### DOM-6 — Chevauchement des revues ✅ (choix du 2026-12-03 : « revue la plus récente »)
+- Mesure (production, 2026-12-03, PubMed) : sur 198 sources fibromyalgie, 154 revues
+  systématiques ou méta-analyses, 13 revues narratives, 12 essais, toutes enregistrées
+  « study ». Quand PubMed donne les références des revues (~la moitié), 46 paires de revues
+  d'un même constat sur 48 partagent des essais. « Prégabaline vs placebo, douleur,
+  6 études » = 6 méta-analyses (2010-2017) des mêmes essais pivots.
+- Type de source : `source_metadata.study_design` d'après les types de publication PubMed
+  (`app/utils/study_design.py`), à l'import et par `scripts/classify_source_designs.py`
+  (`--apply --run R`, `--refresh R`, `--undo R`). Retirées (« WITHDRAWN », rétractées) :
+  `withdrawn`, ne votent jamais.
+- Règle (`inference/domains.py`, `select_votes`) : si un constat a une revue systématique
+  ou méta-analyse, seule la plus récente vote (la « tête »), avec les études primaires
+  parues après elle ; les autres sources sont mises de côté et affichées comme
+  concordantes ou discordantes. Le type se lit d'abord au niveau du constat
+  (`evidence_context.study_design`) : une revue qui rapporte un seul essai compte comme un
+  essai (cas réel : revue pédiatrique 2017 sur un essai de 107 jeunes).
+- Limites : « la plus récente » n'est pas toujours la plus large ; la lecture générale
+  des constats (hors domaines) compte encore toutes les revues.
+
 ## Questions ouvertes (à trancher une par une, au fil des phases)
 
 - ~~Où afficher la lecture par domaine en premier~~ : fiche condition (2026-12-03).

@@ -6,6 +6,10 @@ or instrument is rewritten with the domain in place of the outcome, then grouped
 any claim (kind, agent, condition context, comparator category). Rules:
 - one study = one vote per domain claim: its findings in the domain, with distinct
   directions averaged (+1 and 0 -> 0.5; +1 and -1 -> 0, "mixed");
+- successive evidence syntheses (systematic reviews, meta-analyses) on one question pool
+  largely the same trials: when a claim has any, only the most recent one votes (the
+  lead), with primary studies published after it; older syntheses and narrative reviews
+  are set aside and reported as agreeing or disagreeing with the lead (select_votes);
 - comparator categories stay apart (part of the claim identity);
 - a subdomain (depression) is read in its top domain (emotional_function), shown in
   the breakdown;
@@ -16,12 +20,13 @@ from __future__ import annotations
 
 import hashlib
 import uuid
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 from uuid import UUID
 
 from app.schemas.inference import ClaimBreakdownItem, ClaimQualifier, CompositeClaim, DomainClaim
 from app.schemas.relation import RelationRead
 from app.services.outcome_domain_service import COUNTED, domain_path, load_grid
+from app.utils.study_design import finding_design, is_synthesis
 
 from .claims import Claim, group_claims
 from .math import compute_confidence, compute_disagreement
@@ -56,18 +61,74 @@ def _classify(relation: RelationRead, links: dict[UUID, list]):
     return None
 
 
-def study_votes(evidence) -> list[tuple[float, float, bool]]:
-    """(weight, contribution, mixed) per source: one vote per study."""
+def source_votes(evidence) -> dict[UUID, tuple[float, float, bool]]:
+    """source id -> (weight, contribution, mixed): one vote per study."""
     by_source: dict[UUID, tuple[float, set[float]]] = {}
     for e in evidence:
         if not e.is_finding or e.weight <= 0:
             continue
         weight, signs = by_source.get(e.relation.source_id, (0.0, set()))
         by_source[e.relation.source_id] = (max(weight, e.weight), signs | {e.contribution})
-    return [
-        (weight, sum(signs) / len(signs), len(signs) > 1)
-        for weight, signs in by_source.values()
-    ]
+    return {
+        source_id: (weight, sum(signs) / len(signs), len(signs) > 1)
+        for source_id, (weight, signs) in by_source.items()
+    }
+
+
+def study_votes(evidence) -> list[tuple[float, float, bool]]:
+    """(weight, contribution, mixed) per source: one vote per study."""
+    return list(source_votes(evidence).values())
+
+
+@dataclass
+class VoteSelection:
+    counted: dict[UUID, tuple[float, float, bool]]
+    lead: UUID | None = None          # the most recent synthesis, when there is one
+    agreeing: list[UUID] = field(default_factory=list)     # set aside, same direction as the lead
+    disagreeing: list[UUID] = field(default_factory=list)  # set aside, other direction
+
+
+def _sign(value: float) -> int:
+    return (value > 0) - (value < 0)
+
+
+def claim_designs(evidence, designs: dict[UUID, tuple[str | None, int | None]]) -> dict[UUID, tuple[str | None, int | None]]:
+    """The design each source has for this claim: its findings' own design when they all
+    say the same (a review reporting a single trial is a trial here), else the source's."""
+    by_source: dict[UUID, set] = {}
+    for e in evidence:
+        if e.is_finding:
+            by_source.setdefault(e.relation.source_id, set()).add(finding_design(e.relation.evidence_context))
+    result = {}
+    for source_id, found in by_source.items():
+        design, year = designs.get(source_id, (None, None))
+        if design != "withdrawn" and len(found) == 1 and None not in found:
+            design = "meta_analysis" if found == {"synthesis"} else "trial"
+        result[source_id] = (design, year)
+    return result
+
+
+def select_votes(votes: dict[UUID, tuple[float, float, bool]], designs: dict[UUID, tuple[str | None, int | None]]) -> VoteSelection:
+    """Without an evidence synthesis every study votes. With one, the most recent synthesis
+    (then the heaviest) votes, with primary studies published after it (it cannot include
+    them); older syntheses, narrative reviews and withdrawn sources are set aside."""
+    syntheses = [s for s in votes if is_synthesis(designs.get(s, (None, None))[0])]
+    if not syntheses:
+        return VoteSelection(counted={s: v for s, v in votes.items() if designs.get(s, (None, None))[0] != "withdrawn"})
+    lead = max(syntheses, key=lambda s: (designs[s][1] or 0, votes[s][0], str(s)))
+    lead_year = designs[lead][1] or 0
+    selection = VoteSelection(counted={lead: votes[lead]}, lead=lead)
+    for source_id, vote in votes.items():
+        if source_id == lead:
+            continue
+        design, year = designs.get(source_id, (None, None))
+        if design not in ("review", "withdrawn") and not is_synthesis(design) and year is not None and year > lead_year:
+            selection.counted[source_id] = vote
+        elif _sign(vote[1]) == _sign(votes[lead][1]):
+            selection.agreeing.append(source_id)
+        else:
+            selection.disagreeing.append(source_id)
+    return selection
 
 
 def build_domain_reading(
@@ -75,7 +136,10 @@ def build_domain_reading(
     links: dict[UUID, list],
     source_trust: dict[UUID, float],
     slugs: dict[UUID, str],
+    designs: dict[UUID, tuple[str | None, int | None]] | None = None,
 ) -> tuple[list[DomainClaim], list[CompositeClaim]]:
+    """designs: source id -> (study design, year), see app/utils/study_design.py."""
+    designs = designs or {}
     grid = load_grid()
     rewritten, originals, parts = [], {}, {}
     composite_relations, covers_of = [], {}
@@ -105,7 +169,7 @@ def build_domain_reading(
         group = [r for t, r in rewritten if t == top]
         for claim in group_claims(group, source_trust):
             claim.evidence = [replace(e, relation=originals[e.relation.id]) for e in claim.evidence]
-            domains.append(_domain_claim(top, grid[top].labels, claim, parts, slugs))
+            domains.append(_domain_claim(top, grid[top].labels, claim, parts, slugs, designs))
 
     composites = []
     for claim in group_claims(composite_relations, source_trust):
@@ -117,8 +181,11 @@ def build_domain_reading(
     return domains, composites
 
 
-def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict[UUID, str]) -> DomainClaim:
-    votes = study_votes(claim.evidence)
+def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict[UUID, str],
+                  designs: dict[UUID, tuple[str | None, int | None]]) -> DomainClaim:
+    designs = claim_designs(claim.evidence, designs)
+    selection = select_votes(source_votes(claim.evidence), designs)
+    votes = list(selection.counted.values())
     coverage = sum(w for w, _, _ in votes)
     score = sum(w * c for w, c, _ in votes) / coverage if coverage > 0 else None
     by_part: dict[tuple, list] = {}
@@ -155,6 +222,12 @@ def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict
         contradicting_studies=sum(1 for _, c, m in votes if not m and c < 0),
         neutral_studies=sum(1 for _, c, m in votes if not m and c == 0),
         mixed_studies=sum(1 for _, _, m in votes if m),
+        counted_studies=len(votes),
+        lead_source_id=selection.lead,
+        lead_design=designs.get(selection.lead, (None, None))[0] if selection.lead else None,
+        lead_year=designs.get(selection.lead, (None, None))[1] if selection.lead else None,
+        set_aside_agreeing=len(selection.agreeing),
+        set_aside_disagreeing=len(selection.disagreeing),
         breakdown=breakdown,
         relation_ids=[e.relation.id for e in claim.evidence],
     )

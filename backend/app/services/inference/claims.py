@@ -286,3 +286,17 @@ async def load_source_trust(db: AsyncSession, source_ids: set[UUID]) -> dict[UUI
         if value is not None:
             trust[source_id] = value
     return trust
+
+
+async def load_source_designs(db: AsyncSession, source_ids: set[UUID]) -> dict[UUID, tuple[str | None, int | None]]:
+    """Source study design (app/utils/study_design.py) and publication year."""
+    if not source_ids:
+        return {}
+    rows = await db.execute(
+        select(SourceRevision.source_id, SourceRevision.source_metadata, SourceRevision.year)
+        .where(SourceRevision.source_id.in_(source_ids), SourceRevision.is_current.is_(True))
+    )
+    return {
+        source_id: ((metadata or {}).get("study_design"), year)
+        for source_id, metadata, year in rows.all()
+    }

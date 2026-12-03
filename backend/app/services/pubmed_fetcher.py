@@ -10,7 +10,7 @@ import asyncio
 import logging
 import re
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from urllib.parse import parse_qs, urlparse
 
 import httpx
@@ -49,6 +49,7 @@ class PubMedArticle:
     doi: str | None
     url: str
     full_text: str  # Combined title + abstract for extraction
+    publication_types: list[str] = field(default_factory=list)  # PubMed PublicationTypeList
 
 
 class PubMedFetcher:
@@ -310,6 +311,11 @@ class PubMedFetcher:
                     doi = article_id.text
                     break
 
+            publication_types = [
+                elem.text for elem in article_elem.findall('.//PublicationTypeList/PublicationType')
+                if elem.text
+            ]
+
             # Build full text for extraction (title + abstract)
             full_text_parts = [title]
             if abstract:
@@ -328,7 +334,8 @@ class PubMedFetcher:
                 year=year,
                 doi=doi,
                 url=url,
-                full_text=full_text
+                full_text=full_text,
+                publication_types=publication_types,
             )
 
         except ET.ParseError:

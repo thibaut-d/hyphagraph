@@ -976,7 +976,7 @@
   },
   "domain": {
     "title": "Par domaine de critère",
-    "description": "Résultats regroupés selon ce qui a été mesuré (douleur, sommeil, fatigue…), d'après les domaines de référence OMERACT (fibromyalgie) et IMMPACT (douleur chronique). Chaque étude compte une fois par domaine ; les comparateurs restent séparés.",
+    "description": "Résultats regroupés selon ce qui a été mesuré (douleur, sommeil, fatigue…), d'après les domaines de référence OMERACT (fibromyalgie) et IMMPACT (douleur chronique). Chaque étude compte une fois par domaine ; les comparateurs restent séparés. Les revues successives portant largement sur les mêmes essais, seule la plus récente compte (avec les études parues après elle) : les autres sources sont indiquées comme concordantes ou discordantes, sans voter.",
     "verdict": {
       "beneficial": "Bénéfique",
       "unfavourable": "Défavorable",
@@ -986,6 +986,16 @@
     },
     "studies_one": "{{count}} étude",
     "studies_other": "{{count}} études",
+    "lead": {
+      "meta_analysis": "méta-analyse ({{year}})",
+      "systematic_review": "revue systématique ({{year}})"
+    },
+    "later_studies_one": "{{count}} étude postérieure",
+    "later_studies_other": "{{count}} études postérieures",
+    "set_aside_agreeing_one": "{{count}} autre source concordante",
+    "set_aside_agreeing_other": "{{count}} autres sources concordantes",
+    "set_aside_disagreeing_one": "{{count}} discordante",
+    "set_aside_disagreeing_other": "{{count}} discordantes",
     "mixed_studies_one": "{{count}} étude aux résultats mitigés",
     "mixed_studies_other": "{{count}} études aux résultats mitigés",
     "show_detail": "Détail",

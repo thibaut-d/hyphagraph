@@ -976,7 +976,7 @@
   },
   "domain": {
     "title": "By outcome domain",
-    "description": "Findings grouped by what was measured (pain, sleep, fatigue…), following the OMERACT fibromyalgia and IMMPACT chronic-pain core domains. Each study counts once per domain; comparators stay separate.",
+    "description": "Findings grouped by what was measured (pain, sleep, fatigue…), following the OMERACT fibromyalgia and IMMPACT chronic-pain core domains. Each study counts once per domain; comparators stay separate. Successive reviews largely pool the same trials, so only the most recent one counts (with studies published after it); the other sources are shown as agreeing or disagreeing, without a vote.",
     "verdict": {
       "beneficial": "Beneficial",
       "unfavourable": "Unfavourable",
@@ -986,6 +986,16 @@
     },
     "studies_one": "{{count}} study",
     "studies_other": "{{count}} studies",
+    "lead": {
+      "meta_analysis": "meta-analysis ({{year}})",
+      "systematic_review": "systematic review ({{year}})"
+    },
+    "later_studies_one": "{{count}} later study",
+    "later_studies_other": "{{count}} later studies",
+    "set_aside_agreeing_one": "{{count}} other source agreeing",
+    "set_aside_agreeing_other": "{{count}} other sources agreeing",
+    "set_aside_disagreeing_one": "{{count}} disagreeing",
+    "set_aside_disagreeing_other": "{{count}} disagreeing",
     "mixed_studies_one": "{{count}} study with mixed results",
     "mixed_studies_other": "{{count}} studies with mixed results",
     "show_detail": "Detail",

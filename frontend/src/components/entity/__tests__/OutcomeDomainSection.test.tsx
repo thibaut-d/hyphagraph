@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
-import { OutcomeDomainSection, verdictOf } from "../OutcomeDomainSection";
+import { evidenceSummary, OutcomeDomainSection, verdictOf } from "../OutcomeDomainSection";
 import * as api from "../../../api/inferences";
 import type { DomainClaim, DomainReadingRead } from "../../../types/inference";
 
@@ -24,6 +24,8 @@ function claim(key: string, agent: string, sources: number, extra: Partial<Domai
     comparators: [PLACEBO], comparator_category: "placebo", score: 0.8, coverage: sources, confidence: 0.5,
     disagreement: 0, finding_count: sources, source_count: sources, supporting_studies: sources,
     contradicting_studies: 0, neutral_studies: 0, mixed_studies: 0, relation_ids: [],
+    counted_studies: sources, lead_source_id: null, lead_design: null, lead_year: null,
+    set_aside_agreeing: 0, set_aside_disagreeing: 0,
     breakdown: [{ component: "aspect", entity_id: "sq", entity_slug: "sleep-quality", qualifiers: [], score: 1,
       finding_count: 1, source_count: 1, supporting_count: 1, contradicting_count: 0, neutral_count: 0 }],
     ...extra,
@@ -37,6 +39,20 @@ describe("verdictOf", () => {
     expect(verdictOf(0, true)).toBe("no_effect");
     expect(verdictOf(0.1, false)).toBe("uncertain");
     expect(verdictOf(null, false)).toBe("none");
+  });
+});
+
+describe("evidenceSummary", () => {
+  const t = ((k: string, o?: Record<string, unknown>) =>
+    (o && "count" in o ? `${k}:${o.count}` : o && "year" in o ? `${k}(${o.year})` : k)) as never;
+  it("counts studies when there is no evidence synthesis", () => {
+    expect(evidenceSummary(claim("pain", "a", 3), t)).toBe("domain.studies:3");
+  });
+  it("names the lead synthesis, later studies and the sources set aside", () => {
+    const c = claim("pain", "a", 6, { counted_studies: 2, lead_source_id: "s", lead_design: "meta_analysis",
+      lead_year: 2013, set_aside_agreeing: 3, set_aside_disagreeing: 1 });
+    expect(evidenceSummary(c, t)).toBe(
+      "domain.lead.meta_analysis(2013) · domain.later_studies:1 · domain.set_aside_agreeing:3 · domain.set_aside_disagreeing:1");
   });
 });
 
