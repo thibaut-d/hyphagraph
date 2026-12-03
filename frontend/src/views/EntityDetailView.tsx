@@ -10,6 +10,7 @@ import { EntityAISynthesisBlock } from "../components/entity/EntityAISynthesisBl
 import { ScopeFilterPanel } from "../components/entity/ScopeFilterPanel";
 import { InferenceSection } from "../components/entity/InferenceSection";
 import { EntityHierarchyLinks } from "../components/entity/EntityHierarchyLinks";
+import { OutcomeDomainSection } from "../components/entity/OutcomeDomainSection";
 
 import type { EntityMovedFrom } from "../types/entity";
 import { useEntityData } from "../hooks/useEntityData";
@@ -164,6 +165,9 @@ export function EntityDetailView() {
         hasInference={hasInference}
         inferenceLoading={inferenceStatus === "loading"}
       />
+
+      {/* Treatment findings by outcome domain (loads on its own, hidden when empty) */}
+      <OutcomeDomainSection entityId={entity.id} />
 
       {/* Inference */}
       {inferenceError && (

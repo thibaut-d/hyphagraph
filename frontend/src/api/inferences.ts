@@ -1,6 +1,7 @@
 import { apiFetch } from "./client";
 import {
   ClaimInference,
+  DomainReadingRead,
   EntityAISynthesisRead,
   EntityAISynthesisRequest,
   InferenceDetailRead,
@@ -34,6 +35,15 @@ export function getRollupClaimsForEntity(
     appendOptionalJson(query, "scope", scopeFilter);
   });
   return apiFetch(`/inferences/entity/${entityId}/rollups${buildQueryString(params)}`);
+}
+
+/** Treatment findings read by outcome domain (pain, sleep, fatigue...), one vote per
+ * study and domain; composites (FIQ, quality of life) apart. Load it after the main reading. */
+export function getDomainReadingForEntity(
+  entityId: string,
+  signal?: AbortSignal
+): Promise<DomainReadingRead> {
+  return apiFetch(`/inferences/entity/${entityId}/domains`, { signal });
 }
 
 export function getInferenceDetailForEntity(

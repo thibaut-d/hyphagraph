@@ -18,7 +18,7 @@ export interface ClaimQualifier {
 
 /** One part of a roll-up claim: the entity itself, one of its subtypes, or a subgroup. */
 export interface ClaimBreakdownItem {
-  component: "direct" | "subtype" | "subgroup";
+  component: "direct" | "subtype" | "subgroup" | "aspect" | "instrument";
   entity_id: string;
   entity_slug?: string | null;
   display_names?: Record<string, string>;
@@ -120,4 +120,39 @@ export interface EntityAISynthesisRead {
   source_count: number;
   generated_with_llm: string;
   token_usage: Record<string, number>;
+}
+
+/** Treatment findings on one outcome domain (pain, sleep...): one vote per study,
+ * a breakdown per outcome (component "aspect" | "instrument"). */
+export interface DomainClaim {
+  claim_id: string;
+  domain_key: string;
+  domain_labels: Record<string, string>;
+  kind: string;
+  participants: ClaimParticipant[];
+  comparators: ClaimParticipant[];
+  comparator_category: ClaimInference["comparator_category"];
+  score: number | null;
+  coverage: number;
+  confidence: number;
+  disagreement: number;
+  finding_count: number;
+  source_count: number;
+  supporting_studies: number;
+  contradicting_studies: number;
+  neutral_studies: number;
+  mixed_studies: number;
+  breakdown: ClaimBreakdownItem[];
+  relation_ids: string[];
+}
+
+/** A claim on a composite outcome (FIQ, quality of life), never counted in a domain. */
+export interface CompositeClaim {
+  claim: ClaimInference;
+  covers: string[];
+}
+
+export interface DomainReadingRead {
+  domains: DomainClaim[];
+  composites: CompositeClaim[];
 }

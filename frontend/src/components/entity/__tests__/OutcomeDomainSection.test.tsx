@@ -1,0 +1,73 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it, vi } from "vitest";
+
+import { OutcomeDomainSection, verdictOf } from "../OutcomeDomainSection";
+import * as api from "../../../api/inferences";
+import type { DomainClaim, DomainReadingRead } from "../../../types/inference";
+
+vi.mock("react-i18next", () => ({
+  initReactI18next: { type: "3rdParty", init: () => undefined },
+  useTranslation: () => ({
+    t: (k: string, o?: Record<string, unknown>) => (o && "count" in o ? `${k}:${o.count}` : k),
+    i18n: { language: "fr" },
+  }),
+}));
+
+const FM = { role_type: "condition", entity_id: "fm", entity_slug: "fibromyalgia", display_names: { fr: "Fibromyalgie" } };
+const PLACEBO = { role_type: "control_group", entity_id: "pl", entity_slug: "placebo", display_names: {} };
+
+function claim(key: string, agent: string, sources: number, extra: Partial<DomainClaim> = {}): DomainClaim {
+  return {
+    claim_id: `${key}-${agent}`, domain_key: key, domain_labels: { en: key, fr: `FR ${key}` }, kind: "treats",
+    participants: [{ role_type: "agent", entity_id: agent, entity_slug: agent, display_names: {} }, FM],
+    comparators: [PLACEBO], comparator_category: "placebo", score: 0.8, coverage: sources, confidence: 0.5,
+    disagreement: 0, finding_count: sources, source_count: sources, supporting_studies: sources,
+    contradicting_studies: 0, neutral_studies: 0, mixed_studies: 0, relation_ids: [],
+    breakdown: [{ component: "aspect", entity_id: "sq", entity_slug: "sleep-quality", qualifiers: [], score: 1,
+      finding_count: 1, source_count: 1, supporting_count: 1, contradicting_count: 0, neutral_count: 0 }],
+    ...extra,
+  };
+}
+
+describe("verdictOf", () => {
+  it("uses the ±0.3 thresholds and tells no effect from uncertain", () => {
+    expect(verdictOf(0.5, false)).toBe("beneficial");
+    expect(verdictOf(-0.4, false)).toBe("unfavourable");
+    expect(verdictOf(0, true)).toBe("no_effect");
+    expect(verdictOf(0.1, false)).toBe("uncertain");
+    expect(verdictOf(null, false)).toBe("none");
+  });
+});
+
+describe("OutcomeDomainSection", () => {
+  it("groups by domain in grid order, lists treatments with studies, shows the breakdown", async () => {
+    const reading: DomainReadingRead = {
+      domains: [claim("sleep", "pregabalin", 3), claim("pain", "duloxetine", 2), claim("pain", "pregabalin", 6)],
+      composites: [{ claim: { ...claim("x", "pregabalin", 2), participants: [
+        { role_type: "agent", entity_id: "pregabalin", entity_slug: "pregabalin", display_names: {} }, FM,
+        { role_type: "target", entity_id: "fiq", entity_slug: "fiq", display_names: {} }],
+        qualifiers: [], supporting_count: 2, contradicting_count: 0, neutral_count: 0, context_count: 0 } as never,
+        covers: ["pain", "sleep"] }],
+    };
+    vi.spyOn(api, "getDomainReadingForEntity").mockResolvedValue(reading);
+    render(<MemoryRouter><OutcomeDomainSection entityId="fm" /></MemoryRouter>);
+
+    const groups = await screen.findAllByTestId("domain-group");
+    expect(groups.map((g) => g.querySelector("h6")?.textContent)).toEqual(["FR pain", "FR sleep"]);
+    const painRows = groups[0].querySelectorAll("[data-testid=domain-row]");
+    expect(painRows[0].textContent).toContain("pregabalin");  // most studies first
+    expect(painRows[0].textContent).toContain("domain.studies:6");
+    expect(screen.getAllByText("pregabalin")[0].closest("a")).toHaveAttribute("href", "/entities/pregabalin");
+    fireEvent.click(screen.getAllByText("domain.show_detail")[0]);
+    expect(await screen.findByText(/sleep-quality/)).toBeInTheDocument();
+    expect(screen.getByTestId("domain-composites").textContent).toContain("fiq");
+  });
+
+  it("renders nothing when no finding is linked to a domain", async () => {
+    const spy = vi.spyOn(api, "getDomainReadingForEntity").mockResolvedValue({ domains: [], composites: [] });
+    const { container } = render(<MemoryRouter><OutcomeDomainSection entityId="fm" /></MemoryRouter>);
+    await vi.waitFor(() => expect(spy).toHaveBeenCalled());
+    expect(container).toBeEmptyDOMElement();
+  });
+});

@@ -61,7 +61,11 @@ export function formatClaimStatement(claim: ClaimInference, t: Translate, langua
 
 /** What the claim is compared with: "vs placebo", "vs exercise, acupuncture", or
  * "comparator not stated". The comparator type is part of the claim's identity. */
-export function formatClaimComparators(claim: ClaimInference, t: Translate, language?: string): string | null {
+export function formatClaimComparators(
+  claim: Pick<ClaimInference, "comparators" | "comparator_category">,
+  t: Translate,
+  language?: string,
+): string | null {
   if (claim.comparators.length) {
     return t("claim.versus", {
       defaultValue: "vs {{comparators}}",

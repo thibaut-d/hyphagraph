@@ -973,5 +973,47 @@
   "evidence": {
     "header_claim": "Evidence for: {{claim}}",
     "neutral": "Neutral"
+  },
+  "domain": {
+    "title": "By outcome domain",
+    "description": "Findings grouped by what was measured (pain, sleep, fatigue…), following the OMERACT fibromyalgia and IMMPACT chronic-pain core domains. Each study counts once per domain; comparators stay separate.",
+    "verdict": {
+      "beneficial": "Beneficial",
+      "unfavourable": "Unfavourable",
+      "uncertain": "Uncertain",
+      "no_effect": "No effect found",
+      "none": "No result"
+    },
+    "studies_one": "{{count}} study",
+    "studies_other": "{{count}} studies",
+    "mixed_studies_one": "{{count}} study with mixed results",
+    "mixed_studies_other": "{{count}} studies with mixed results",
+    "show_detail": "Detail",
+    "hide_detail": "Hide",
+    "part": {
+      "aspect": "aspect",
+      "instrument": "measure"
+    },
+    "part_counts": "{{studies}} stud. ({{supporting}} +, {{neutral}} =, {{contradicting}} −)",
+    "show_more_one": "Show {{count}} more",
+    "show_more_other": "Show {{count}} more",
+    "composites_title": "Overall impact (composite measures)",
+    "composites_description": "Measures covering several domains at once (FIQ, quality of life). Shown apart, never counted in the domains above.",
+    "covers": "covers {{domains}}",
+    "name": {
+      "pain": "pain",
+      "tenderness": "tenderness",
+      "fatigue": "fatigue",
+      "sleep": "sleep",
+      "physical_function": "physical function",
+      "emotional_function": "emotional functioning",
+      "depression": "depression",
+      "anxiety": "anxiety",
+      "cognition": "cognition",
+      "global_impression": "patient global impression",
+      "stiffness": "stiffness",
+      "adverse_events": "adverse events",
+      "disposition": "adherence and withdrawals"
+    }
   }
 }

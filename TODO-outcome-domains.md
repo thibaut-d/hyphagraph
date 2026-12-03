@@ -1,6 +1,6 @@
 # Lecture par domaine de critères de jugement
 
-Statut : DOM-0 à DOM-3 faits sur dev (2026-12-03) ; affichage (DOM-4) et production (DOM-5) à faire. Décision du 2026-12-03 : on s'appuie sur les domaines
+Statut : DOM-0 à DOM-4 faits sur dev (2026-12-03) ; production (DOM-5) à faire. Décision du 2026-12-03 : on s'appuie sur les domaines
 de référence OMERACT (fibromyalgie) et IMMPACT (douleur chronique), adaptés à nos données.
 
 ## Problème
@@ -165,8 +165,11 @@ Pour un traitement A, une condition C et un domaine D :
 - Tests : double comptage (une étude, deux aspects → une voix), aspects divergents, composite
   jamais compté, comparateurs séparés.
 
-### DOM-4 — Affichage
-- Sur la fiche d'un traitement et d'une condition : une section « Par domaine » (domaine,
+### DOM-4 — Affichage ✅ (fiche condition d'abord, choix du 2026-12-03)
+- Fait : `OutcomeDomainSection` sur la fiche entité (un bloc par domaine dans l'ordre de la
+  grille, 5 lignes puis « afficher les autres », détail dépliable par critère, bloc « impact
+  global » pour les composites). Les constats sans traitement sont masqués.
+- Prévu initialement : sur la fiche d'un traitement et d'une condition : une section « Par domaine » (domaine,
   verdict, nombre d'études, détail dépliable par aspect, ligne « impact global »).
 - Maquette à valider avant de coder.
 
@@ -176,8 +179,7 @@ Pour un traitement A, une condition C et un domaine D :
 
 ## Questions ouvertes (à trancher une par une, au fil des phases)
 
-- Où afficher la lecture par domaine en premier : fiche traitement, fiche condition, ou les
-  deux ?
+- ~~Où afficher la lecture par domaine en premier~~ : fiche condition (2026-12-03).
 - Effets indésirables : ils arrivent surtout en `increases_risk`, pas en `treats` ; les
   intégrer dès DOM-3 ou dans un second temps ?
 - `fibromyalgia` comme critère (« la prégabaline traite la fibromyalgie ») : composite

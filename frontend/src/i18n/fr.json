@@ -973,5 +973,47 @@
   "evidence": {
     "header_claim": "Preuves pour : {{claim}}",
     "neutral": "Neutre"
+  },
+  "domain": {
+    "title": "Par domaine de critère",
+    "description": "Résultats regroupés selon ce qui a été mesuré (douleur, sommeil, fatigue…), d'après les domaines de référence OMERACT (fibromyalgie) et IMMPACT (douleur chronique). Chaque étude compte une fois par domaine ; les comparateurs restent séparés.",
+    "verdict": {
+      "beneficial": "Bénéfique",
+      "unfavourable": "Défavorable",
+      "uncertain": "Incertain",
+      "no_effect": "Sans effet constaté",
+      "none": "Pas de résultat"
+    },
+    "studies_one": "{{count}} étude",
+    "studies_other": "{{count}} études",
+    "mixed_studies_one": "{{count}} étude aux résultats mitigés",
+    "mixed_studies_other": "{{count}} études aux résultats mitigés",
+    "show_detail": "Détail",
+    "hide_detail": "Masquer",
+    "part": {
+      "aspect": "aspect",
+      "instrument": "mesure"
+    },
+    "part_counts": "{{studies}} ét. ({{supporting}} +, {{neutral}} =, {{contradicting}} −)",
+    "show_more_one": "Afficher 1 autre",
+    "show_more_other": "Afficher les {{count}} autres",
+    "composites_title": "Impact global (mesures composites)",
+    "composites_description": "Mesures qui couvrent plusieurs domaines à la fois (FIQ, qualité de vie). Affichées à part, jamais comptées dans les domaines ci-dessus.",
+    "covers": "couvre : {{domains}}",
+    "name": {
+      "pain": "douleur",
+      "tenderness": "sensibilité à la pression",
+      "fatigue": "fatigue",
+      "sleep": "sommeil",
+      "physical_function": "fonction physique",
+      "emotional_function": "fonctionnement émotionnel",
+      "depression": "dépression",
+      "anxiety": "anxiété",
+      "cognition": "cognition",
+      "global_impression": "impression globale du patient",
+      "stiffness": "raideur",
+      "adverse_events": "effets indésirables",
+      "disposition": "adhésion et abandons"
+    }
   }
 }
