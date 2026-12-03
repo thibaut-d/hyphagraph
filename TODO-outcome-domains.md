@@ -217,6 +217,15 @@ Pour un traitement A, une condition C et un domaine D :
 - Erreur d'extraction repérée : « la tolérance du nabilone était faible » a été extrait en
   `treats tolerability supports`.
 
+### Corpus — essais récents (2026-12-03)
+- `backend/ingestion/fibromyalgia-trials.json` (essais randomisés depuis 2019, thèmes de
+  traitement). Premier lot : 30 essais, 6 fusions de synonymes relues, 23 nouveaux critères
+  rattachés (run `domains-2026-12-03b-prod`). Un caractère NUL dans un résumé a interrompu le
+  lot (corrigé dans la matérialisation, puis reprise de l'auto-validation).
+- Fibromyalgie : 362 → 419 constats par domaine, 9 → 15 avec plusieurs voix. Les essais
+  ajoutent surtout des traitements nouveaux (TNX-102 SL…) plutôt que des voix sur les
+  constats existants : pour renforcer ceux-ci, cibler les essais par traitement déjà présent.
+
 ## Questions ouvertes (à trancher une par une, au fil des phases)
 
 - ~~Où afficher la lecture par domaine en premier~~ : fiche condition (2026-12-03).

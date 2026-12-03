@@ -1,0 +1,517 @@
+{
+ "spend_usd": 0.0,
+ "entries": [
+  {
+   "slug": "relative-bioavailability",
+   "name": "relative bioavailability",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Pharmacokinetic measure",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "absorption-rate",
+   "name": "absorption rate",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Pharmacokinetic measure",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "central-sensitization",
+   "name": "Central sensitization",
+   "category": "biological-mechanisms",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Neurobiological mechanism",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "treatment-safety",
+   "name": "treatment safety",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "clinical-pain-severity",
+   "name": "Clinical pain severity",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "functional-status",
+   "name": "Functional status",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "muscular-fatigue",
+   "name": "Muscle fatigue",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "fatigue"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "pharmacokinetics",
+   "name": "pharmacokinetics",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Pharmacokinetic process",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pressure-pain-tolerance",
+   "name": "Pressure pain tolerance",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "instrument",
+   "domains": [
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "absorption-lag",
+   "name": "absorption lag time",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Pharmacokinetic measure",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cannabidiol",
+   "name": "Cannabidiol",
+   "category": "drugs",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Drug, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "do-work",
+   "name": "do work",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "emotional-symptoms",
+   "name": "Emotional symptoms",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "endurance-and-functional-capacity",
+   "name": "Endurance and functional capacity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "feel-good",
+   "name": "feel good",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "fibromyalgia-prognosis",
+   "name": "fibromyalgia prognosis",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Disease prognosis without a specified domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "functional-impairment",
+   "name": "Functional impairment",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "knee-pain",
+   "name": "knee pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "knee-pain-recovery-trajectories",
+   "name": "knee pain recovery trajectories",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "long-term-benefits",
+   "name": "long-term benefits",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Treatment benefits not specified",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "maximum-pain",
+   "name": "maximum pain",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "minimum-pain",
+   "name": "minimum pain",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "movement-velocity",
+   "name": "Movement velocity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "negative-emotional-symptoms",
+   "name": "negative emotional symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "next-day-sleepiness",
+   "name": "next-day sleepiness",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "number-needed-to-treat",
+   "name": "number needed to treat",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Treatment effect statistic without a specified outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-after-wake-up",
+   "name": "pain on waking",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "pain-conditions",
+   "name": "Pain conditions",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Group of conditions, not a symptom measure",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-tolerance",
+   "name": "Pain tolerance",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-variability",
+   "name": "pain variability",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "persistent-symptoms",
+   "name": "Persistent symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "The symptoms are not specified.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "physical-outcomes",
+   "name": "Physical outcomes",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Physical health outcomes are too broad to identify a specific domain.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "physical-power",
+   "name": "Muscle power",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "psychological-aspects",
+   "name": "psychological aspects",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "self-perceived-functional-capacity",
+   "name": "Self-perceived functional capacity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "slow-wave-sleep",
+   "name": "slow-wave sleep",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "symptom-impact",
+   "name": "symptom impact",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Neither the symptoms nor the areas they affect are specified.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "tetrahydrocannabinol",
+   "name": "Tetrahydrocannabinol",
+   "category": "drugs",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "A drug, not an outcome.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "treatment-cost",
+   "name": "treatment cost",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "An economic outcome outside the grid.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "treatment-reliability",
+   "name": "Treatment reliability",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "A treatment property with no specified patient outcome.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "vpcc-somatomotor-salience-functional-connectivity",
+   "name": "vPCC\u2013somatomotor/salience network functional connectivity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "A neuroimaging biomarker.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "wpi",
+   "name": "Widespread Pain Index",
+   "category": "measurement-instruments",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  }
+ ]
+}

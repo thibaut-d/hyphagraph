@@ -1,0 +1,29 @@
+{
+ "run": "domains-2026-12-03b-prod",
+ "applied": [
+  "treatment-safety",
+  "clinical-pain-severity",
+  "functional-status",
+  "muscular-fatigue",
+  "pressure-pain-tolerance",
+  "do-work",
+  "emotional-symptoms",
+  "endurance-and-functional-capacity",
+  "feel-good",
+  "functional-impairment",
+  "knee-pain",
+  "knee-pain-recovery-trajectories",
+  "maximum-pain",
+  "minimum-pain",
+  "movement-velocity",
+  "negative-emotional-symptoms",
+  "next-day-sleepiness",
+  "pain-after-wake-up",
+  "pain-variability",
+  "physical-power",
+  "self-perceived-functional-capacity",
+  "slow-wave-sleep",
+  "wpi"
+ ],
+ "refused": []
+}
