@@ -163,3 +163,24 @@ async def build_rollup_read(
     slugs = await resolve_entity_slugs(db, {entity_id, *descendants})
     rollups = build_rollup_claims([*reads, *extra], entity_id, descendants, source_trust, slugs)
     return await attach_display_names(db, rollups)
+
+
+async def build_domain_read(db: AsyncSession, relations) -> "DomainReadingRead":
+    """Treatment findings read by outcome domain (inference/domains.py)."""
+    from app.schemas.inference import DomainReadingRead
+    from app.services.outcome_domain_service import OutcomeDomainService
+
+    from .domains import OUTCOME_ROLE, build_domain_reading
+
+    reads = await relation_reads(db, relations)
+    outcome_ids = {r.entity_id for rel in reads for r in rel.roles or [] if r.role_type == OUTCOME_ROLE}
+    links = await OutcomeDomainService(db).active_links(outcome_ids)
+    source_trust = await load_source_trust(db, {r.source_id for r in reads})
+    slugs = await resolve_entity_slugs(db, outcome_ids)
+    domains, composites = build_domain_reading(reads, links, source_trust, slugs)
+    people = [p for c in domains for p in (*c.participants, *c.comparators, *c.breakdown)]
+    names = await load_display_names(db, {p.entity_id for p in people})
+    for person in people:
+        person.display_names = names.get(person.entity_id, {})
+    await attach_display_names(db, [c.claim for c in composites])
+    return DomainReadingRead(domains=domains, composites=composites)

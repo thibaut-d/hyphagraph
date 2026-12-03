@@ -1,0 +1,19 @@
+{
+  "_doc": "Outcome domain grid (TODO-outcome-domains.md, DOM-1). Domains from OMERACT 9 fibromyalgia (Mease et al. 2009, doi:10.3899/jrheum.090367) and IMMPACT chronic pain (Turk et al. 2003, doi:10.1016/j.pain.2003.08.001). An entity in outcome position is linked to a domain as 'aspect' or 'instrument' (counted in that domain) or, for a composite, 'covers' two or more domains (never counted in them). Subdomains name their parent; an entity linked to a subdomain counts in the parent too.",
+  "version": 1,
+  "domains": [
+    {"key": "pain", "labels": {"en": "Pain", "fr": "Douleur"}, "origin": ["OMERACT", "IMMPACT"]},
+    {"key": "tenderness", "labels": {"en": "Tenderness", "fr": "Sensibilité à la pression"}, "origin": ["OMERACT"]},
+    {"key": "fatigue", "labels": {"en": "Fatigue", "fr": "Fatigue"}, "origin": ["OMERACT"]},
+    {"key": "sleep", "labels": {"en": "Sleep", "fr": "Sommeil"}, "origin": ["OMERACT"]},
+    {"key": "physical_function", "labels": {"en": "Physical function", "fr": "Fonction physique"}, "origin": ["IMMPACT", "OMERACT"]},
+    {"key": "emotional_function", "labels": {"en": "Emotional functioning", "fr": "Fonctionnement émotionnel"}, "origin": ["IMMPACT"]},
+    {"key": "depression", "parent": "emotional_function", "labels": {"en": "Depression", "fr": "Dépression"}, "origin": ["OMERACT"]},
+    {"key": "anxiety", "parent": "emotional_function", "labels": {"en": "Anxiety", "fr": "Anxiété"}, "origin": ["OMERACT"]},
+    {"key": "cognition", "labels": {"en": "Cognition", "fr": "Cognition"}, "origin": ["OMERACT"]},
+    {"key": "global_impression", "labels": {"en": "Patient global impression", "fr": "Impression globale du patient"}, "origin": ["OMERACT", "IMMPACT"]},
+    {"key": "stiffness", "labels": {"en": "Stiffness", "fr": "Raideur"}, "origin": ["OMERACT"]},
+    {"key": "adverse_events", "labels": {"en": "Adverse events", "fr": "Effets indésirables"}, "origin": ["IMMPACT"]},
+    {"key": "disposition", "labels": {"en": "Adherence and withdrawals", "fr": "Adhésion et abandons"}, "origin": ["IMMPACT"]}
+  ]
+}

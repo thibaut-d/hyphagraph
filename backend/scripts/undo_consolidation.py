@@ -7,7 +7,8 @@ Undo an applied graph-consolidation run (TODO-graph-consolidation.md, phase 2).
 Splits are undone in reverse order (EntityDecompositionService.undo restores the moved
 roles, removes the qualifier written, reactivates the compound and its is-a links);
 the run's is-a links (origin "consolidation", reason "<run>: ...") are deactivated;
-the run's entity merges (synonym runs, "synonyms-<stamp>") are undone, latest first.
+the run's entity merges (synonym runs, "synonyms-<stamp>") are undone, latest first;
+the run's outcome domain links (classify_outcome_domains.py) are deactivated.
 Roles whose relation was revised since the split are left as they are and counted.
 """
 import argparse
@@ -26,6 +27,8 @@ from app.models.entity_subsumption import EntitySubsumption  # noqa: E402
 from app.services.entity_decomposition_service import DecompositionConflict, EntityDecompositionService  # noqa: E402
 from app.services.entity_merge_service import EntityMergeService, MergeUndoConflict  # noqa: E402
 from app.services.entity_subsumption_service import EntitySubsumptionService  # noqa: E402
+from app.services.outcome_domain_service import OutcomeDomainService  # noqa: E402
+from app.models.entity_outcome_domain import EntityOutcomeDomain  # noqa: E402
 
 
 def undo_order(records: list) -> list:
@@ -65,12 +68,21 @@ async def undo_run(db, run: str, *, confirm: bool) -> dict:
             .order_by(EntityMergeRecord.created_at.desc())
         )
     ).scalars().all()
+    domain_links = (
+        await db.execute(
+            select(EntityOutcomeDomain.id).where(
+                EntityOutcomeDomain.run_label == run, EntityOutcomeDomain.is_active.is_(True)
+            )
+        )
+    ).scalars().all()
     summary = {
-        "splits": len(records), "links": len(links), "merges": len(merges),
+        "splits": len(records), "links": len(links), "merges": len(merges), "domain_links": len(domain_links),
         "roles_restored": 0, "roles_skipped": 0, "refused": [],
     }
     if not confirm:
         return summary
+    await OutcomeDomainService(db).deactivate_run(run, reason=f"undo run {run}")
+    await db.commit()
     merge_service = EntityMergeService(db)
     for record in undo_order(merges):
         try:

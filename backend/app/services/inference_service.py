@@ -5,11 +5,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.repositories.relation_repo import RelationRepository
 from app.schemas.common_types import ScopeFilter
-from app.schemas.inference import ClaimInference, InferenceDetailRead, InferenceRead
+from app.schemas.inference import ClaimInference, DomainReadingRead, InferenceDetailRead, InferenceRead
 from app.services.inference.claims import Claim, group_claims, load_source_trust
 from app.services.inference.detail_views import build_inference_detail_read
 from app.services.entity_subsumption_service import EntitySubsumptionService
 from app.services.inference.read_models import (
+    build_domain_read,
     build_inference_read,
     build_rollup_read,
     matches_scope,
@@ -79,6 +80,15 @@ class InferenceService:
         relations = await self._list_filtered_relations(entity_id, scope_filter)
         descendants, descendant_relations = await self._descendant_relations(entity_id, scope_filter)
         return await build_rollup_read(self.db, entity_id, relations, descendants, descendant_relations)
+
+    async def domains_for_entity(
+        self,
+        entity_id: UUID,
+        scope_filter: Optional[ScopeFilter] = None,
+    ) -> "DomainReadingRead":
+        """The entity's treatment findings read by outcome domain (TODO-outcome-domains.md)."""
+        relations = await self._list_filtered_relations(entity_id, scope_filter)
+        return await build_domain_read(self.db, relations)
 
     async def get_detail_for_entity(
         self,

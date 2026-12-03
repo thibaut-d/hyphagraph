@@ -1,0 +1,6777 @@
+{
+ "spend_usd": 0.79,
+ "entries": [
+  {
+   "slug": "pain",
+   "name": "Pain",
+   "category": "outcomes",
+   "uses": 668,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "fibromyalgia",
+   "name": "Fibromyalgia",
+   "category": "diseases",
+   "uses": 145,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "quality-of-life",
+   "name": "Quality of life",
+   "category": "outcomes",
+   "uses": 102,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "disability",
+   "name": "disability",
+   "category": "outcomes",
+   "uses": 76,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "sleep-quality",
+   "name": "sleep quality",
+   "category": "outcomes",
+   "uses": 70,
+   "proposed": "aspect",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "depression",
+   "name": "Depression",
+   "category": "diseases",
+   "uses": 64,
+   "proposed": "aspect",
+   "domains": [
+    "depression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "function",
+   "name": "Function",
+   "category": "outcomes",
+   "uses": 58,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "fatigue",
+   "name": "Fatigue",
+   "category": "symptoms",
+   "uses": 57,
+   "proposed": "aspect",
+   "domains": [
+    "fatigue"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "chronic-pain",
+   "name": "Chronic pain",
+   "category": "symptoms",
+   "uses": 50,
+   "proposed": "none",
+   "domains": [],
+   "reason": "chronic pain is a condition, not a specific outcome facet",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "physical-function",
+   "name": "Physical function",
+   "category": "outcomes",
+   "uses": 43,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "anxiety",
+   "name": "Anxiety",
+   "category": "symptoms",
+   "uses": 29,
+   "proposed": "aspect",
+   "domains": [
+    "anxiety"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "health-related-quality-of-life",
+   "name": "Health-related quality of life",
+   "category": "outcomes",
+   "uses": 23,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "neuropathic-pain-conditions",
+   "name": "Neuropathic pain conditions",
+   "category": "diseases",
+   "uses": 23,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cancer-pain",
+   "name": "Cancer pain",
+   "category": "symptoms",
+   "uses": 22,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "postherpetic-neuralgia",
+   "name": "Postherpetic neuralgia",
+   "category": "diseases",
+   "uses": 22,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "postoperative-pain",
+   "name": "Postoperative pain",
+   "category": "diseases",
+   "uses": 20,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "sleep-disturbances",
+   "name": "Sleep disturbances",
+   "category": "symptoms",
+   "uses": 20,
+   "proposed": "aspect",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "opioid-use",
+   "name": "Opioid use",
+   "category": "outcomes",
+   "uses": 18,
+   "proposed": "none",
+   "domains": [],
+   "reason": "behaviour/exposure, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-low-back-pain",
+   "name": "Chronic low back pain",
+   "category": "diseases",
+   "uses": 17,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "fibromyalgia-symptoms",
+   "name": "Fibromyalgia symptoms",
+   "category": "symptoms",
+   "uses": 16,
+   "proposed": "covers",
+   "domains": [
+    "fatigue",
+    "pain",
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "covers",
+   "review": "set by review: composite of core fibromyalgia symptoms"
+  },
+  {
+   "slug": "sleep",
+   "name": "Sleep",
+   "category": "outcomes",
+   "uses": 16,
+   "proposed": "aspect",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "low-back-pain",
+   "name": "Low back pain",
+   "category": "diseases",
+   "uses": 15,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "treatment-outcomes",
+   "name": "treatment outcomes",
+   "category": "outcomes",
+   "uses": 15,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear outcome concept",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "functional-disability",
+   "name": "Functional disability",
+   "category": "outcomes",
+   "uses": 14,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "clinical-fractures",
+   "name": "Clinical fractures",
+   "category": "outcomes",
+   "uses": 13,
+   "proposed": "none",
+   "domains": [],
+   "reason": "clinical event, not mapped to grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "migraine",
+   "name": "Migraine",
+   "category": "diseases",
+   "uses": 13,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-postsurgical-pain",
+   "name": "Chronic postsurgical pain",
+   "category": "outcomes",
+   "uses": 12,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "endometriosis-diagnosis",
+   "name": "Endometriosis diagnosis",
+   "category": "outcomes",
+   "uses": 12,
+   "proposed": "none",
+   "domains": [],
+   "reason": "diagnostic process, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pressure-pain-threshold",
+   "name": "Pressure pain threshold",
+   "category": "outcomes",
+   "uses": 12,
+   "proposed": "instrument",
+   "domains": [
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "tolerability",
+   "name": "Tolerability",
+   "category": "outcomes",
+   "uses": 12,
+   "proposed": "instrument",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "distress",
+   "name": "Distress",
+   "category": "symptoms",
+   "uses": 11,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "functional-limitation",
+   "name": "Functional limitation",
+   "category": "symptoms",
+   "uses": 11,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "procedural-pain",
+   "name": "Procedural pain",
+   "category": "symptoms",
+   "uses": 11,
+   "proposed": "none",
+   "domains": [],
+   "reason": "procedure-related pain condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "range-of-motion",
+   "name": "Range of motion (ROM)",
+   "category": "outcomes",
+   "uses": 11,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "aspect",
+   "review": "set by review: mobility is physical function"
+  },
+  {
+   "slug": "balance",
+   "name": "Balance",
+   "category": "outcomes",
+   "uses": 10,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "fibromyalgia-impact-questionnaire",
+   "name": "Fibromyalgia Impact Questionnaire",
+   "category": "outcomes",
+   "uses": 10,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "fatigue",
+    "pain",
+    "physical_function",
+    "sleep",
+    "stiffness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "endometriosis",
+   "name": "Endometriosis",
+   "category": "diseases",
+   "uses": 9,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "facet-joint-syndrome",
+   "name": "Facet joint syndrome",
+   "category": "diseases",
+   "uses": 9,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hidradenitis-suppurativa",
+   "name": "Hidradenitis suppurativa (HS)",
+   "category": "diseases",
+   "uses": 9,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-catastrophising",
+   "name": "Pain catastrophising",
+   "category": "outcomes",
+   "uses": 9,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-reduction-30-percent",
+   "name": "30% pain reduction",
+   "category": "outcomes",
+   "uses": 9,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "pain-related-disability",
+   "name": "Pain-related disability",
+   "category": "outcomes",
+   "uses": 9,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "patient-global-impression-of-change",
+   "name": "Patient Global Impression of Change",
+   "category": "outcomes",
+   "uses": 9,
+   "proposed": "instrument",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "chronic-widespread-pain",
+   "name": "Chronic widespread pain",
+   "category": "symptoms",
+   "uses": 8,
+   "proposed": "none",
+   "domains": [],
+   "reason": "chronic pain condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "strength",
+   "name": "Strength",
+   "category": "outcomes",
+   "uses": 8,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "acute-postoperative-pain",
+   "name": "Acute postoperative pain",
+   "category": "symptoms",
+   "uses": 7,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pain condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-non-specific-low-back-pain",
+   "name": "Chronic non-specific low back pain (CNSLBP)",
+   "category": "diseases",
+   "uses": 7,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-shoulder-pain",
+   "name": "Chronic shoulder pain",
+   "category": "symptoms",
+   "uses": 7,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pain condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "nociceptive-pain",
+   "name": "Nociceptive pain",
+   "category": "symptoms",
+   "uses": 7,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pain mechanism/condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "responder-rate",
+   "name": "Responder rate",
+   "category": "outcomes",
+   "uses": 7,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear which domain the response threshold applies to",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "safety",
+   "name": "Safety",
+   "category": "outcomes",
+   "uses": 7,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "stiffness",
+   "name": "Stiffness",
+   "category": "symptoms",
+   "uses": 7,
+   "proposed": "aspect",
+   "domains": [
+    "stiffness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "acute-low-back-pain",
+   "name": "Acute low back pain",
+   "category": "diseases",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "conditioned-pain-modulation",
+   "name": "Conditioned pain modulation",
+   "category": "biomarkers",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker or mechanism",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "disease-impact",
+   "name": "disease impact",
+   "category": "outcomes",
+   "uses": 6,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "headache",
+   "name": "Headache",
+   "category": "symptoms",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "neck-pain",
+   "name": "Neck pain",
+   "category": "symptoms",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pain condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "painful-diabetic-neuropathy",
+   "name": "Painful diabetic neuropathy",
+   "category": "diseases",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "phantom-limb-pain",
+   "name": "Phantom limb pain",
+   "category": "diseases",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "postoperative-opioid-consumption",
+   "name": "Postoperative opioid consumption",
+   "category": "outcomes",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "behaviour/consumption measure, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "temporomandibular-disorder",
+   "name": "Temporomandibular disorder",
+   "category": "diseases",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "tender-points",
+   "name": "Number of tender points",
+   "category": "outcomes",
+   "uses": 6,
+   "proposed": "instrument",
+   "domains": [
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "vertebral-fractures",
+   "name": "Vertebral fractures",
+   "category": "outcomes",
+   "uses": 6,
+   "proposed": "none",
+   "domains": [],
+   "reason": "clinical event/condition, not a grid outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "body-weight",
+   "name": "Body weight",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "body weight is not a grid domain outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-migraine",
+   "name": "Chronic migraine",
+   "category": "diseases",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "depression-mood-disorders",
+   "name": "Depression/mood disorders",
+   "category": "diseases",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "global-ibs-symptoms",
+   "name": "Global IBS symptoms",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "IBS is a disease; global symptom status is not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "global-improvement",
+   "name": "Global improvement",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "instrument",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "health-status",
+   "name": "Health status",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "pain",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "hospital-length-of-stay",
+   "name": "Hospital length of stay",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "healthcare utilisation, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mental-health",
+   "name": "Mental health",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "pain-management",
+   "name": "Pain management",
+   "category": "treatments",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment approach, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-related-outcomes",
+   "name": "Pain-related outcomes",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "fatigue",
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-relief-at-least-50-percent",
+   "name": "Pain relief of at least 50%",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "physical-activity",
+   "name": "Physical activity",
+   "category": "treatments",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "behaviour, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psychosocial-factors",
+   "name": "Psychosocial factors",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "psychosocial factors are a broad determinant, unclear as an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "shoulder-pain",
+   "name": "Shoulder pain",
+   "category": "outcomes",
+   "uses": 5,
+   "proposed": "none",
+   "domains": [],
+   "reason": "body-site pain condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "anxiety-stress",
+   "name": "Anxiety/stress",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "anxiety"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "chronic-noncancer-pain",
+   "name": "Chronic noncancer pain",
+   "category": "diseases",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "clinical-success",
+   "name": "Clinical success",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "complex-regional-pain-syndrome",
+   "name": "Complex regional pain syndrome",
+   "category": "diseases",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cost-effectiveness",
+   "name": "Cost-effectiveness",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "cost measure, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cramp-susceptibility",
+   "name": "Cramp susceptibility",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological propensity, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "crying",
+   "name": "Crying",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "infant behaviour, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "depression-symptoms",
+   "name": "Depression symptoms",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "depression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "depressive-symptoms",
+   "name": "Depressive symptoms",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "depression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "disease-related-medical-costs",
+   "name": "Disease-related medical costs",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "cost, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "emotional-functioning",
+   "name": "Emotional functioning",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "emotional-health",
+   "name": "Emotional health",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "functional-capabilities",
+   "name": "Functional capabilities",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "hemoglobin-a1c",
+   "name": "Hemoglobin A1c",
+   "category": "biomarkers",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker of glycemia, not a pain-domain outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "irritable-bowel-syndrome",
+   "name": "Irritable bowel syndrome",
+   "category": "diseases",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "local-mechanical-hyperalgesia",
+   "name": "Local mechanical hyperalgesia",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "aspect",
+   "review": "set by review: mechanical hyperalgesia is tenderness"
+  },
+  {
+   "slug": "migraine-attack-frequency",
+   "name": "Monthly migraine attack frequency",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: migraine frequency is a condition-specific efficacy outcome, not pain intensity"
+  },
+  {
+   "slug": "mood",
+   "name": "Mood",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "muscle-pain",
+   "name": "Muscle pain",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "nociplastic-pain-conditions",
+   "name": "Nociplastic pain conditions",
+   "category": "diseases",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "opioid-induced-constipation",
+   "name": "Opioid-induced constipation (OIC)",
+   "category": "diseases",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "peripheral-neuropathy",
+   "name": "Peripheral neuropathy",
+   "category": "diseases",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "physical-quality-of-life",
+   "name": "Physical quality of life",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "aspect",
+   "review": "set by review: physical component of quality of life"
+  },
+  {
+   "slug": "postoperative-morphine-consumption",
+   "name": "Postoperative morphine consumption",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "analgesic consumption, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "satisfaction",
+   "name": "Satisfaction",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "six-minute-walk-test",
+   "name": "Six-minute walk test",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "sleep-problems",
+   "name": "Sleep problems",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "swelling",
+   "name": "Swelling",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physical sign not in grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "symptoms",
+   "name": "Symptoms",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "fatigue",
+    "pain",
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "symptom-severity",
+   "name": "Symptom severity",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "covers",
+   "domains": [
+    "fatigue",
+    "pain",
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "covers",
+   "review": "set by review: composite symptom severity"
+  },
+  {
+   "slug": "therapeutic-outcomes",
+   "name": "Therapeutic outcomes",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear treatment-related endpoint",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "vas-pain-score",
+   "name": "VAS pain score",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "well-being",
+   "name": "Well-being",
+   "category": "outcomes",
+   "uses": 4,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "global_impression",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "abdominal-bloating-or-distension",
+   "name": "Abdominal bloating or distension",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "gastrointestinal symptom outside grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "acute-ankle-sprain",
+   "name": "Acute ankle sprain",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "acute-pain",
+   "name": "Acute pain",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "aerobic-capacity",
+   "name": "Aerobic capacity",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological capacity outside grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "all-cause-mortality",
+   "name": "All-cause mortality",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "mortality not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "axial-spinal-pain",
+   "name": "Axial spinal pain",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "back-pain",
+   "name": "Back pain",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "bowel-habit",
+   "name": "Bowel habit",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "gastrointestinal outcome outside grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cardiorespiratory-fitness",
+   "name": "Cardiorespiratory fitness",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological capacity outside grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-idiopathic-neck-pain",
+   "name": "Chronic idiopathic neck pain (CINP)",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-pain-diseases",
+   "name": "Chronic pain diseases",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-prostatitis-chronic-pelvic-pain-syndrome",
+   "name": "Chronic prostatitis/chronic pelvic pain syndrome",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-whiplash-associated-disorders",
+   "name": "Chronic whiplash-associated disorders (CWAD)",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "common-peroneal-nerve-motor-conduction-velocity",
+   "name": "Common peroneal nerve motor conduction velocity",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "electrophysiological biomarker, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "common-peroneal-nerve-sensory-conduction-velocity",
+   "name": "Common peroneal nerve sensory conduction velocity",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "electrophysiological biomarker, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cost-savings",
+   "name": "Cost savings",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "cost, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ev-potency",
+   "name": "EV potency",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological property, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ev-specificity",
+   "name": "EV specificity",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological property, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ev-yield",
+   "name": "EV yield",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological property, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "facet-mediated-pain",
+   "name": "Facet-mediated pain",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pain source/symptom mechanism, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "fibromyalgia-impact",
+   "name": "Impact of fibromyalgia",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "fatigue",
+    "pain",
+    "physical_function",
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "frequency-of-joint-noise",
+   "name": "Frequency of joint noise",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "temporomandibular joint sign, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "functional-recovery",
+   "name": "functional recovery",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "covers",
+   "domains": [
+    "cognition",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "healthcare-expenditures",
+   "name": "Healthcare expenditures",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "cost, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hunner-lesions",
+   "name": "Hunner lesions",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease lesion, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "infant-breastfeeding",
+   "name": "Infant breastfeeding",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "infant behaviour, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "inflammation",
+   "name": "Inflammation",
+   "category": "biological-mechanisms",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological mechanism, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "inflammatory-diseases",
+   "name": "Inflammatory diseases",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "inguinal-hernia",
+   "name": "Inguinal hernia",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "intervertebral-disc-degeneration",
+   "name": "Intervertebral disc degeneration",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "knee-osteoarthritis",
+   "name": "Knee osteoarthritis (KOA)",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "lumbar-facet-mediated-low-back-pain",
+   "name": "Lumbar facet-mediated low back pain",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mechanical-allodynia",
+   "name": "Mechanical allodynia",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pain-related sensory sign, mechanism rather than grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "median-nerve-sensory-conduction-velocity",
+   "name": "Median nerve sensory conduction velocity",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "electrophysiological biomarker, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "menstrual-pain",
+   "name": "Menstrual pain",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom condition, not a grid domain (pain aspect not specified as outcome)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mental-quality-of-life",
+   "name": "Mental quality of life",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "quality of life dimension spanning multiple concepts, unclear mapping",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mindfulness",
+   "name": "Mindfulness",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "psychological trait/behaviour, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mood-disorders",
+   "name": "Mood disorders",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "multiple-sclerosis",
+   "name": "Multiple sclerosis",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "nausea",
+   "name": "Nausea",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom not in grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "nausea-vomiting",
+   "name": "Nausea and vomiting",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "neck-disability",
+   "name": "Neck disability",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "nerve-conduction-study",
+   "name": "Nerve conduction study",
+   "category": "measurement-instruments",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "diagnostic electrophysiology test, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "neurological-diseases",
+   "name": "Neurological diseases",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-interference",
+   "name": "Pain interference",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "pain-sensitivity",
+   "name": "pain sensitivity",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "mechanism/measure of pain processing, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pelvic-pain",
+   "name": "Pelvic pain",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "persistent-pain",
+   "name": "Persistent pain",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pain condition as such, not a specific outcome facet",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pgic-much-or-very-much-improved",
+   "name": "PGIC 'much' or 'very much' improved",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "instrument",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "pharmacy-costs",
+   "name": "Pharmacy costs",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "cost, not an outcome of the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pregabalin-usage",
+   "name": "Pregabalin usage",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication utilization behaviour, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psqi",
+   "name": "PSQI",
+   "category": "measurement-instruments",
+   "uses": 3,
+   "proposed": "instrument",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "pss",
+   "name": "PSS",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "stress measure not in grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "quality-of-recovery",
+   "name": "Quality of recovery",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "postoperative recovery composite outside grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "rheumatic-diseases",
+   "name": "Rheumatic diseases",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease group as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "rheumatoid-arthritis",
+   "name": "Rheumatoid arthritis",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "sciatica",
+   "name": "Sciatica",
+   "category": "diseases",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "vomiting",
+   "name": "Vomiting",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "adverse-effects",
+   "name": "Adverse effects",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "affective-problems",
+   "name": "Affective problems",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "analgesic-consumption",
+   "name": "Analgesic consumption",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication consumption behaviour, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "antidepressant-response",
+   "name": "Antidepressant response",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "depression"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "back-and-leg-pain",
+   "name": "Back and leg pain",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom condition, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "back-specific-functional-status",
+   "name": "Back-specific functional status",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "bad-symptoms",
+   "name": "BAD symptoms",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease symptoms outside grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "beck-depression-inventory",
+   "name": "Beck Depression Inventory",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "instrument",
+   "domains": [
+    "depression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "biopsychosocial-status",
+   "name": "Biopsychosocial status",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "broad composite status outside clear grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "blindness",
+   "name": "Blindness",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition as such, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "body-awareness",
+   "name": "body awareness",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "perceptual body awareness, unclear grid fit",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "bone-mineral-density",
+   "name": "Bone mineral density",
+   "category": "biomarkers",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "bpi-sf-interference-score",
+   "name": "BPI-SF interference score",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "instrument",
+   "review": "set by review: IMMPACT lists BPI interference under physical functioning"
+  },
+  {
+   "slug": "breast-cancer-treatment-related-side-effects",
+   "name": "Breast cancer treatment-related side effects",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment adverse effects condition, not a grid outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cardiovascular-mortality",
+   "name": "Cardiovascular mortality",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "mortality endpoint, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cardiovascular-outcomes",
+   "name": "Cardiovascular outcomes",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "broad clinical endpoint category, not a single grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cervical-radiculopathy",
+   "name": "Cervical and lumbar radiculopathy",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chemotherapy-induced-nausea-and-vomiting",
+   "name": "Chemotherapy-induced nausea and vomiting",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "adverse-effect symptom condition, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-conditions",
+   "name": "Chronic conditions",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "broad disease category, unclear",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-fatigue",
+   "name": "Chronic fatigue",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "fatigue"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "chronic-musculoskeletal-pain",
+   "name": "Chronic musculoskeletal pain",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "clinical-vertebral-fractures",
+   "name": "Clinical and radiographic vertebral fractures",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "clinical event outcome, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "control-and-powerlessness",
+   "name": "Control and powerlessness",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "cramp-frequency",
+   "name": "Cramp frequency",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom event count, not mapped to grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "diabetes",
+   "name": "Diabetes",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "diabetic-peripheral-neuropathy",
+   "name": "Diabetic peripheral neuropathy",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "emotional-well-being",
+   "name": "Emotional well-being",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "endometriosis-associated-symptoms",
+   "name": "Endometriosis-associated symptoms",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease-related symptom cluster, unclear",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "endometriosis-specific-hrqol",
+   "name": "Endometriosis-specific HRQoL",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "pain",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "epilepsy",
+   "name": "Epilepsy",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "esspri",
+   "name": "EULAR Sj\u00f6gren's Syndrome Patient-Reported Index (ESSPRI)",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "instrument",
+   "domains": [
+    "fatigue"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "exercise-induced-inspiratory-muscle-fatigue",
+   "name": "Exercise-induced inspiratory muscle fatigue",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological mechanism, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "exercise-program-adherence",
+   "name": "Adherence to exercise program",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "disposition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "exercise-technique",
+   "name": "Exercise technique",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "movement quality behaviour, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "eye-disease",
+   "name": "Eye disease",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "fiqr-symptoms",
+   "name": "FIQR symptoms",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "covers",
+   "domains": [
+    "cognition",
+    "emotional_function",
+    "fatigue",
+    "pain",
+    "physical_function",
+    "sleep",
+    "stiffness",
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "functional-impact",
+   "name": "Functional impact",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "functionality",
+   "name": "Functionality",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "functional-performance",
+   "name": "Functional performance",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "generalised-anxiety-disorder",
+   "name": "Generalised anxiety disorder",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "global-impression-of-recovery",
+   "name": "Global impression of recovery",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "health-anxiety",
+   "name": "Health anxiety",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "anxiety"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "healthcare-utilization",
+   "name": "Healthcare utilization",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "healthcare utilization is a service-use measure outside the outcome grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "heart-rate",
+   "name": "Heart rate",
+   "category": "biomarkers",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological biomarker, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hip-fracture",
+   "name": "Hip fracture",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hypertension",
+   "name": "Hypertension",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "inspiratory-muscle-activation-during-postural-control",
+   "name": "Inspiratory muscle activation during postural control",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological mechanism, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "inspiratory-muscle-endurance-time",
+   "name": "Inspiratory muscle endurance (IME) time",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological endurance measure, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "joint-pain",
+   "name": "Joint pain",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "kidney-failure",
+   "name": "Kidney failure",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "kinesiophobia",
+   "name": "kinesiophobia",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "psychological fear construct without a clear grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "lack-of-efficacy-withdrawal",
+   "name": "Withdrawal due to lack of efficacy",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "disposition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "limb-amputation",
+   "name": "Limb amputation",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "surgical or traumatic event, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "lumbar-facet-joint-syndrome",
+   "name": "Lumbar facet joint syndrome",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "maximal-inspiratory-pressure",
+   "name": "Maximal inspiratory pressure (MIP)",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "respiratory muscle strength biomarker, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mayo-elbow-performance-score",
+   "name": "Mayo Elbow Performance Score",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "median-nerve-motor-conduction-velocity",
+   "name": "Median nerve motor conduction velocity",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "electrophysiological biomarker, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mental-health-related-quality-of-life",
+   "name": "Mental health-related quality of life",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "migraine-related-disability",
+   "name": "Migraine-related disability",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "nerve-conduction-velocity",
+   "name": "Nerve conduction velocity",
+   "category": "biomarkers",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "electrophysiological biomarker, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "non-fatal-myocardial-infarction",
+   "name": "Non-fatal myocardial infarction",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "non-fatal-stroke",
+   "name": "Non-fatal stroke",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "oedema",
+   "name": "Oedema",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom outside the grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "opioid-refractory-cancer-pain",
+   "name": "Opioid-refractory cancer pain",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition (cancer pain), not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "oral-morphine-consumption",
+   "name": "Oral morphine consumption",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication consumption, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "osteoporotic-vertebral-fracture",
+   "name": "Osteoporotic vertebral fracture",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "oswestry-disability-index",
+   "name": "Oswestry Disability Index",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "other-clinical-fractures",
+   "name": "Other clinical fractures",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-acceptance",
+   "name": "Pain acceptance",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "psychological construct without a clear grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "painful-cramps",
+   "name": "Painful cramps",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "pain-on-movement",
+   "name": "Pain on movement",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "pain-self-efficacy",
+   "name": "Pain self-efficacy",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "psychological belief construct without a clear grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-syndromes",
+   "name": "Pain syndromes",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "participant-reported-treatment-success",
+   "name": "Participant-reported treatment success",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "pelvic-floor-dysfunction",
+   "name": "Pelvic floor dysfunction",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom/condition as such, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "penile-curvature",
+   "name": "Penile curvature",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "anatomical finding, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "perceptual-disorders",
+   "name": "Perceptual disorders",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "perioperative-opioid-dispensing",
+   "name": "Perioperative opioid dispensing",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment-utilisation behaviour, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "persistent-opioid-use",
+   "name": "Persistent opioid use",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication use behaviour, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "physical-fitness",
+   "name": "Physical fitness",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physical fitness attributes not mapped to a single grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "placebo-response",
+   "name": "placebo response",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "response phenomenon, not a single grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "postoperative-nausea-and-vomiting",
+   "name": "Postoperative nausea and vomiting (PONV)",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition as such, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "postoperative-pulmonary-complications",
+   "name": "Postoperative pulmonary complications (POPCs)",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "postoperative complication, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psoriatic-arthritis",
+   "name": "Psoriatic arthritis",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psychological-function",
+   "name": "Psychological function",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "qualitative-adherence",
+   "name": "Qualitative adherence",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "exercise execution quality, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "recovery",
+   "name": "Recovery",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "renal-outcomes",
+   "name": "Renal outcomes",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "clinical renal endpoints, outside grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "rotator-cuff-tendinopathy",
+   "name": "Rotator cuff tendinopathy",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "seizures",
+   "name": "Seizures",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "neurological event, condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "sensory-discrimination-performance",
+   "name": "Sensory discrimination performance",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "sensory test performance, outside grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "spasticity",
+   "name": "Spasticity",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom outside grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "stroke",
+   "name": "Stroke",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "successful-rotation-to-sublingual-buprenorphine",
+   "name": "Successful rotation to sublingual buprenorphine",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment transition milestone, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "systolic-blood-pressure",
+   "name": "Systolic blood pressure (SBP)",
+   "category": "biomarkers",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "tlf-shear-strain",
+   "name": "TLF shear strain (ShS)",
+   "category": "biomarkers",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "total-opioid-analgesic-dose",
+   "name": "Total opioid analgesic dose",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication amount, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "treatment-adherence",
+   "name": "Treatment adherence",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "disposition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "trigeminal-neuralgia",
+   "name": "Trigeminal neuralgia",
+   "category": "diseases",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "visual-analog-scale",
+   "name": "Visual analog scale",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "wound-healing",
+   "name": "Wound healing",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological process, outside grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "wounds",
+   "name": "Wounds",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition as such, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "acceptability",
+   "name": "Acceptability",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "disposition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "acromio-humeral-distance",
+   "name": "Acromio-humeral distance",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "imaging measure outside the outcome grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "adhd",
+   "name": "ADHD",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "alcohol-dependence",
+   "name": "Alcohol dependence",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "alcohol-use-disorder",
+   "name": "Alcohol use disorder (AUD)",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "algometric-assessment",
+   "name": "Algometric assessment",
+   "category": "measurement-instruments",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "allodynia",
+   "name": "Allodynia",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect",
+   "review": "set by review: evoked pain to non-painful stimuli belongs with tenderness / hyperalgesia"
+  },
+  {
+   "slug": "analgesia-requirement",
+   "name": "Analgesia requirement",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication need, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "analgesic-effects",
+   "name": "analgesic effects",
+   "category": "effects",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "analgesic-potency",
+   "name": "Analgesic potency",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "drug property, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "analgesic-use",
+   "name": "Analgesic use",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication use, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ankle-circumference",
+   "name": "Ankle circumference",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "swelling measure outside the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "anthropometry",
+   "name": "Anthropometry",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "body measurement outside the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "anxiety-depression",
+   "name": "Anxiety/depression",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect",
+   "review": "set by review: anxiety and depression together are emotional functioning, not a composite across domains"
+  },
+  {
+   "slug": "asthma",
+   "name": "Asthma",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "auditory-hyperresponsivity",
+   "name": "Auditory hyperresponsivity",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom outside the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "auditory-unpleasantness",
+   "name": "Unpleasantness to auditory stimuli",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "stimulus unpleasantness, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "blood-loss",
+   "name": "Blood loss",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "surgical outcome outside the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "body-dysmorphic-disorder",
+   "name": "Body dysmorphic disorder",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "body-image",
+   "name": "body image",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "body perception, not clearly a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "bowel-function-index",
+   "name": "Bowel Function Index",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "bowel function measure outside the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "breast-cancer",
+   "name": "Breast cancer",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "bullous-diabeticorum",
+   "name": "Bullous diabeticorum",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cannabinoid-bioavailability",
+   "name": "Cannabinoid bioavailability",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pharmacokinetic property, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cardiac-rehabilitation",
+   "name": "Cardiac and stroke rehabilitation",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "rehabilitation program, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cardiovascular-accident",
+   "name": "Cardiovascular accident",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "carpal-tunnel-syndrome",
+   "name": "Carpal tunnel syndrome",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "celiac-sprue",
+   "name": "Celiac sprue",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "central-neuropathic-pain",
+   "name": "Central neuropathic pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "pain condition as such, not a grid facet",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "central-sensitization-related-symptoms",
+   "name": "Central sensitization-related symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear composite of symptoms",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cervical-disability",
+   "name": "Cervical disability index",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "cervical-facet-joint-pain",
+   "name": "Cervical facet joint pain",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chemotherapy-induced-pain",
+   "name": "Chemotherapy-induced pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "chemotherapy-induced-peripheral-neuropathy",
+   "name": "Chemotherapy-induced peripheral neuropathy",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-axial-spinal-pain",
+   "name": "Chronic axial spinal pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "chronic-cervical-pain",
+   "name": "Chronic cervical pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "chronic-heart-failure",
+   "name": "Chronic heart failure",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-limb-threatening-ischemia",
+   "name": "Chronic limb-threatening ischemia",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-lower-leg-wounds",
+   "name": "Chronic lower-leg wounds",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-lumbar-facet-pain",
+   "name": "Chronic lumbar facet pain",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-neuropathic-pain",
+   "name": "chronic neuropathic pain",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-obstructive-pulmonary-disease",
+   "name": "Chronic obstructive pulmonary disease",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-venous-insufficiency",
+   "name": "Chronic venous insufficiency",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "chronic-wounds",
+   "name": "Chronic wounds",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "clinically-meaningful-improvement",
+   "name": "Clinically meaningful improvement",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear whether a threshold for a specific domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "clinical-symptoms",
+   "name": "Clinical symptoms",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear, nonspecific composite of symptoms",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cognitive-capacity",
+   "name": "Cognitive capacity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "cognition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "cognitive-difficulties",
+   "name": "cognitive difficulties",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "cognition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "cognitive-function",
+   "name": "Cognitive function",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "cognition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "cognitive-symptoms",
+   "name": "Cognitive symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "cognition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "conversion-to-episodic-migraine",
+   "name": "Conversion from chronic to episodic migraine",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment transition, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "convulsions",
+   "name": "Convulsions",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear, not a clear grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "core-strength",
+   "name": "Core strength",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "cosmesis",
+   "name": "Cosmesis",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "wound appearance, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "crohns-disease",
+   "name": "Crohn's disease",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cubital-tunnel-syndrome",
+   "name": "Cubital tunnel syndrome",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cycle-ergometer-test",
+   "name": "Cycle ergometer test",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "cytokine-levels",
+   "name": "Cytokine levels",
+   "category": "biomarkers",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "das-28",
+   "name": "Disease Activity Score 28 (DAS28)",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease activity index, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "death-related-anxiety",
+   "name": "Death-related anxiety",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "anxiety"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "decreased-corneal-sensitivity",
+   "name": "Decreased corneal sensitivity",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom of a specific condition; not a grid domain facet",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "deep-gluteal-syndrome",
+   "name": "Deep gluteal syndrome",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "degenerative-lumbar-facet-joint-syndrome",
+   "name": "Degenerative lumbar facet joint syndrome",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "degenerative-spondylolisthesis",
+   "name": "Degenerative spondylolisthesis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "dementia",
+   "name": "Dementia",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "device-related-complications",
+   "name": "Device-related complications",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "adverse safety event category, not a grid domain; unclear",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "diabetic-neuropathy",
+   "name": "Diabetic neuropathy",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "diabetic-peripheral-neuropathic-pain",
+   "name": "Diabetic peripheral neuropathic pain",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "diabetic-wounds",
+   "name": "Diabetic wounds",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "diagnostic-performance",
+   "name": "Diagnostic performance",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "diagnostic accuracy measure, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "diagnostic-sensitivity",
+   "name": "Diagnostic sensitivity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "diagnostic accuracy measure, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "diclofenac-intake",
+   "name": "Diclofenac intake",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication intake, behaviour rather than a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "difficult-to-treat-psoriatic-arthritis",
+   "name": "Difficult-to-treat psoriatic arthritis",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "disc-structure-and-function",
+   "name": "Disc structure or function",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "structural biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "disease-activity-index",
+   "name": "Disease activity index",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease activity index for inflammatory disease; unclear domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "disease-symptoms",
+   "name": "Disease symptoms",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear, non-specific disease symptoms",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "dpn-clinical-symptoms",
+   "name": "Clinical symptoms of DPN",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease symptom burden; unclear which single domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "dry-eye-disease-symptoms",
+   "name": "Dry eye disease symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease symptoms of dry eye disease; not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "dysmenorrhea",
+   "name": "Dysmenorrhea",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such (painful menstruation)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "dyspareunia",
+   "name": "Dyspareunia",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom of a condition, not a grid domain facet",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "dystonia",
+   "name": "Dystonia",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "effective-stimulation",
+   "name": "Effective stimulation",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "device/treatment parameter, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "efficacy",
+   "name": "Efficacy",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear, non-specific efficacy outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "efficacy-rate",
+   "name": "Efficacy rate",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear, non-specific response proportion",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "electrophysiological-parameters",
+   "name": "Electrophysiological parameters",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "emergency-visits",
+   "name": "Emergency visits",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "healthcare utilisation, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "employment-status",
+   "name": "Employment status",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "social outcome, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "endometriosis-recurrence",
+   "name": "Endometriosis recurrence",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease recurrence, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "endothelial-function",
+   "name": "Endothelial function",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "end-stage-hip-disease",
+   "name": "End-stage hip disease",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "episodic-migraine",
+   "name": "Episodic migraine",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "erythrocyte-sedimentation-rate",
+   "name": "Erythrocyte sedimentation rate",
+   "category": "biomarkers",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ev-bioactivity",
+   "name": "EV bioactivity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological activity of vesicles, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ev-cargo-composition",
+   "name": "Cargo composition",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "molecular content, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ev-protection",
+   "name": "EV protection",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological protection, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ev-retention",
+   "name": "EV retention",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "tissue persistence, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ev-sustained-release",
+   "name": "Sustained EV release",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "drug delivery mechanism, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "executive-function",
+   "name": "Executive function",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "cognition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "extension-deficit",
+   "name": "Extension deficit",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "fasciculations",
+   "name": "Fasciculations",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom not in grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "fibromyalgia-related-icd-10-codes",
+   "name": "ICD-10 codes for fibromyalgia",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "diagnostic codes, not an outcome measure",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "flexibility",
+   "name": "Flexibility",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "fluoroscopy-time",
+   "name": "Fluoroscopy time",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "procedural radiation exposure measure, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "functional-capacity",
+   "name": "Functional capacity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "functional-mobility",
+   "name": "Functional mobility",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "gait",
+   "name": "Gait",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "gastrointestinal-issues",
+   "name": "gastrointestinal issues",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "broad symptom term, not a single grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "general-fatigue",
+   "name": "General fatigue",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "fatigue"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "general-hrqol",
+   "name": "General HRQoL",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "fatigue",
+    "pain",
+    "physical_function",
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "global-impression",
+   "name": "Global impression",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "global-trunk-rom",
+   "name": "Global trunk ROM",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "glycemic-control",
+   "name": "Glycemic control",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "metabolic biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "grip-strength",
+   "name": "Grip strength",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "gulf-war-illness",
+   "name": "Gulf War illness",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hair-density",
+   "name": "Hair density",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "healing-time",
+   "name": "Healing time",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "heart-failure",
+   "name": "Heart failure",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "heart-failure-hospitalisation",
+   "name": "Hospitalisation for heart failure",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "clinical event, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hormonal-responses",
+   "name": "Hormonal responses",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker or mechanism",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hs-disease-severity",
+   "name": "HS disease severity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease severity of a condition, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hyperalgesia",
+   "name": "Hyperalgesia",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "hypertensive-ulcers",
+   "name": "Hypertensive ulcers",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (hypertensive ulcers)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "hypochondria",
+   "name": "Hypochondria",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (hypochondria)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "icer",
+   "name": "Incremental cost-effectiveness ratio (ICER)",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "cost-effectiveness economic measure, not a clinical outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "impact-on-daily-activities",
+   "name": "Impact on daily activities",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "improvement-percentage-scale",
+   "name": "Improvement percentage scale",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "inflammatory-bowel-conditions",
+   "name": "Inflammatory bowel conditions",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (inflammatory bowel conditions)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "inflammatory-bowel-disease",
+   "name": "Inflammatory bowel disease",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (inflammatory bowel disease)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "insomnia",
+   "name": "Insomnia",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "insulin-discontinuation",
+   "name": "Insulin discontinuation",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment behaviour/event, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "interstitial-cystitis-bladder-pain-syndrome",
+   "name": "Interstitial cystitis/bladder pain syndrome (IC/BPS)",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (interstitial cystitis/bladder pain syndrome)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "intractable-wounds",
+   "name": "Intractable wounds",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (intractable wounds)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "intraneural-edema",
+   "name": "Intraneural edema",
+   "category": "biomarkers",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker/imaging finding, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ito-test",
+   "name": "Ito test",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "juvenile-idiopathic-arthritis",
+   "name": "Juvenile idiopathic arthritis (JIA)",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (juvenile idiopathic arthritis)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "laboratory-acute-pain-outcomes",
+   "name": "Laboratory acute pain outcomes",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "laboratory-chronic-pain-outcomes",
+   "name": "Laboratory chronic pain outcomes",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "lateral-epicondylalgia",
+   "name": "Lateral epicondylalgia",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (lateral epicondylalgia)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "leg-ulcers",
+   "name": "Leg ulcers",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (leg ulcers)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "long-head-of-biceps-cross-sectional-area",
+   "name": "Long head of biceps cross-sectional area",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "imaging measure of tissue structure, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "long-head-of-biceps-diameter",
+   "name": "Long head of biceps diameter",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "imaging measure of tissue structure, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "low-grade-inflammation-related-pathologies",
+   "name": "Low-grade inflammation- and stress-related pathologies",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (low-grade inflammation-related pathologies)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "low-mood",
+   "name": "Low mood",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "depression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "lumbar-spinal-stenosis",
+   "name": "Lumbar spinal stenosis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (lumbar spinal stenosis)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "lumbar-spine-motor-function",
+   "name": "Lumbar spine motor function",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "lupus-nephritis",
+   "name": "Lupus nephritis (LN)",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (lupus nephritis)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "macrophagic-myofasciitis",
+   "name": "Macrophagic myofasciitis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease entity (macrophagic myofasciitis)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "maf",
+   "name": "Multidimensional Assessment of Fatigue (MAF)",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "fatigue"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "malondialdehyde",
+   "name": "Malondialdehyde (MDA)",
+   "category": "biomarkers",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker of oxidative stress",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "maternal-nipple-pain",
+   "name": "Maternal nipple pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom of a specific condition, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "maternal-outcomes",
+   "name": "Maternal and neonatal outcomes",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "maternal and neonatal health outcomes not mapped to the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "maximal-occlusion-pressure",
+   "name": "Maximal occlusion pressure",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "respiratory muscle pressure measure, outside the grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "medication-adherence",
+   "name": "Medication adherence",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "disposition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "medication-overuse",
+   "name": "Medication overuse",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease/behaviour (medication overuse)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "medication-stewardship",
+   "name": "Medication stewardship",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "intervention strategy, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "medication-use",
+   "name": "Medication use",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "behaviour (medication use), not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "meibomian-gland-abnormalities",
+   "name": "Meibomian gland abnormalities",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease (meibomian gland abnormalities)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "menstrual-migraine",
+   "name": "Menstrual migraine",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease (menstrual migraine)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "menstrual-symptoms",
+   "name": "Menstrual symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptoms outside the grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mental-fatigue",
+   "name": "Mental fatigue",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "fatigue"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "mental-state",
+   "name": "Mental state",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "methadone",
+   "name": "Methadone",
+   "category": "drugs",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "drug",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "methadone-efficacy",
+   "name": "Methadone efficacy",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear treatment effectiveness, not a specific domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "migraine-without-aura",
+   "name": "Migraine without aura (MwoA)",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease (migraine subtype)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "modified-oswestry-disability-score",
+   "name": "Modified Oswestry Disability score",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "mood-index",
+   "name": "Mood index",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "morbidity",
+   "name": "Morbidity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear burden of illness",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "mortality",
+   "name": "Mortality",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "death occurrence, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "movement",
+   "name": "Movement",
+   "category": "treatments",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment/behaviour, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "multidimensional-function",
+   "name": "Multidimensional function",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "muscle-activation",
+   "name": "Muscle activation",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "physiological mechanism (muscle electrical activity)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "muscle-strength",
+   "name": "Muscle strength",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "musculoskeletal-conditions",
+   "name": "Musculoskeletal conditions",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "musculoskeletal-disorders",
+   "name": "Other musculoskeletal disorders",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "musculoskeletal-pain",
+   "name": "Musculoskeletal pain",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease (musculoskeletal pain)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "myalgic-encephalomyelitis-chronic-fatigue-syndrome",
+   "name": "Myalgic encephalomyelitis/chronic fatigue syndrome",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease (ME/CFS)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "negative-mood",
+   "name": "Negative mood",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "neonatal-abstinence-syndrome",
+   "name": "Neonatal abstinence syndrome",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease (neonatal abstinence syndrome)",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "neonatal-outcomes",
+   "name": "Neonatal outcomes",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "neonatal health outcomes not mapped to the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "neuroinflammation",
+   "name": "Neuroinflammation",
+   "category": "biological-mechanisms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological mechanism",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "neuropathic-symptoms",
+   "name": "Neuropathic symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom cluster from nerve dysfunction, not a single grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "nih-cpsi-score",
+   "name": "NIH-CPSI score",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear composite of prostatitis symptoms, not mapped to a single domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "nociception",
+   "name": "Pronociceptive",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "neural mechanism, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "nonopioid-medication-use",
+   "name": "Nonopioid medication use",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication use behaviour, not an outcome of the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "nonsurgical-back-pain",
+   "name": "Nonsurgical back pain",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "npsi-score",
+   "name": "Neuropathic pain symptom inventory (NPSI) score",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "numeric-rating-scale",
+   "name": "Numeric Rating Scale (NRS)",
+   "category": "measurement-instruments",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "onabotulinumtoxina-response",
+   "name": "OnabotA response",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment response, unclear domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "operative-time",
+   "name": "Operative time",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "procedure duration, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "opioid-analgesia",
+   "name": "Opioid analgesia",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "opioid-dependence",
+   "name": "Opioid dependence",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "opioid-requirement",
+   "name": "Opioid requirement",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication use, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "opioid-sparing",
+   "name": "Opioid sparing",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication use, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "osteoarthritis",
+   "name": "Osteoarthritis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "osteoporosis",
+   "name": "Osteoporosis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ovarian-endometriosis",
+   "name": "Ovarian endometriosis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "overall-impact",
+   "name": "Overall impact",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pacu-length-of-stay",
+   "name": "PACU length of stay",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "duration of stay, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-chronification",
+   "name": "Pain chronification",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-free-walking-distance",
+   "name": "Pain-free walking distance",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "painful-peripheral-neuropathy",
+   "name": "Painful peripheral neuropathy",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "painful-physical-symptoms",
+   "name": "Painful physical symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "painful-spasms",
+   "name": "Painful spasms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom without a clear single domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-knowledge",
+   "name": "Patient knowledge of pain",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "patient knowledge, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-perception",
+   "name": "Pain perception",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "pain-prevalence",
+   "name": "Pain prevalence",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "pain-related-biomarkers",
+   "name": "Pain-related biomarker levels",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-related-fear-and-avoidance",
+   "name": "Pain-related fear and avoidance",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "pain-related-fear-and-cognition",
+   "name": "Pain-related fear and cognition",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "covers",
+   "domains": [
+    "cognition",
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-related-functioning",
+   "name": "Pain-related functioning",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-responder-rate",
+   "name": "Pain responder rate",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "pain-threshold",
+   "name": "Pain threshold",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-unpleasantness",
+   "name": "Pain unpleasantness",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "paraspinal-muscle-fat-distribution",
+   "name": "Paraspinal muscle/fat distribution",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "imaging/tissue composition measure, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "parkinsons-disease",
+   "name": "Parkinson's disease",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "partial-onset-seizures",
+   "name": "Partial onset seizures",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "patient-global",
+   "name": "Patient global impression",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "patient-global-improvement",
+   "name": "Patient global improvement",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "patient-reported-outcomes",
+   "name": "Patient-reported outcomes",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "generic term for outcome measures, not a single domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "patients-satisfaction-score",
+   "name": "Patient satisfaction score (PSS)",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment satisfaction, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pelvic-floor-muscle-dysfunction",
+   "name": "Pelvic floor muscle dysfunction",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "peripheral-arterial-disease",
+   "name": "Peripheral arterial disease",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "persistent-spinal-pain-syndrome",
+   "name": "Persistent spinal pain syndrome",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "phantom-limb-sensation",
+   "name": "Phantom limb sensation",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom not in grid domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "physical-activity-barriers-and-facilitators",
+   "name": "Barriers and facilitators to physical activity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "behavioural/psychosocial factors, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "physical-capacity",
+   "name": "Physical capacity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "physical-capacity-impairment",
+   "name": "Impaired physical capacity",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "physical-form",
+   "name": "Physical form",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "plank-test",
+   "name": "Plank test",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "plantar-fascia-thickness",
+   "name": "Plantar fascia thickness",
+   "category": "biomarkers",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "positive-effects",
+   "name": "Positive effects",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear outcome concept",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "post-hpv-vaccination-syndrome",
+   "name": "Post-HPV vaccination syndrome",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "postoperative-complications",
+   "name": "Postoperative complications",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "adverse clinical events; safety outcome not specific to grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "postoperative-myalgia",
+   "name": "Postoperative myalgia",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom/condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "poststroke-pain",
+   "name": "Poststroke pain",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "postural-sway",
+   "name": "Postural sway",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "pregnancy-associated-cramps",
+   "name": "Pregnancy-associated cramps",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom/condition as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "primary-dysmenorrhea",
+   "name": "Primary dysmenorrhea",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease as such",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "proinflammatory-mediators",
+   "name": "Proinflammatory mediators",
+   "category": "biomarkers",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "prothrombotic-mediators",
+   "name": "Prothrombotic mediators",
+   "category": "biomarkers",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psoriasis",
+   "name": "Psoriasis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psychological-disorders",
+   "name": "Psychological disorders",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease category, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psychological-flexibility",
+   "name": "Psychological flexibility",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "psychological capacity/mechanism, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psychological-impairment",
+   "name": "Psychological impairment",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "psychological-inflexibility",
+   "name": "Psychological inflexibility",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "psychological mechanism, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "psychological-issues",
+   "name": "psychological issues",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "psychomotor-impairment",
+   "name": "Psychomotor impairment",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "cognition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "quality-adjusted-life-years",
+   "name": "Quality-adjusted life years (QALYs)",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "economic/health-utility measure combining length and quality of life, not a grid domain instrument",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "radiation-dose",
+   "name": "Radiation dose",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "procedural dose measure, not a patient outcome in the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "radiation-exposure",
+   "name": "Radiation exposure",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "exposure, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "radiation-induced-brachial-plexopathy",
+   "name": "Radiation-induced brachial plexopathy",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "radiculopathy",
+   "name": "Radiculopathy",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "reduction-in-migraine-days",
+   "name": "Reduction in migraine days",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: migraine frequency is a condition-specific efficacy outcome, not pain intensity"
+  },
+  {
+   "slug": "reduction-in-symptomatic-medication-days",
+   "name": "Symptomatic medication days reduction",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "medication use measure, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "refractory-neuropathic-pain",
+   "name": "Refractory neuropathic pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom category (neuropathic pain), not a distinct outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "reoperation-rate",
+   "name": "Reoperation rate",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "procedural outcome, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "response-to-anti-cgrp-mabs",
+   "name": "Response to anti-CGRP mAbs",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment response, not a single grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "retention",
+   "name": "Retention",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "disposition"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "roland-morris-disability-questionnaire",
+   "name": "Roland-Morris Disability Questionnaire",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "role-functioning",
+   "name": "Role functioning",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "sacroiliac-joint-dysfunction",
+   "name": "Sacroiliac joint dysfunction",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "sartorius-score",
+   "name": "Sartorius score",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease severity score for hidradenitis suppurativa, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "schizophrenia",
+   "name": "Schizophrenia",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "self-efficacy",
+   "name": "Self-efficacy",
+   "category": "biological-mechanisms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "belief/mechanism, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "sensitization",
+   "name": "Sensitization",
+   "category": "biological-mechanisms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological mechanism, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "severity-of-joint-noise",
+   "name": "Severity of joint noise",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom of temporomandibular joint, not a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "sexual-pain",
+   "name": "Sexual pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "unchanged",
+   "review": "rejected: a pain named by site or setting is a condition (like chronic-pain, neck-pain), kept out of the pain domain so a domain reading never mixes conditions"
+  },
+  {
+   "slug": "sf-12-mental-component",
+   "name": "SF-12 mental component",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "sf-36",
+   "name": "SF-36",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "fatigue",
+    "global_impression",
+    "pain",
+    "physical_function",
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "simple-elbow-dislocation",
+   "name": "Simple elbow dislocation",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "somatoform-symptoms",
+   "name": "Somatoform symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "somatoform symptoms are a condition, not a single outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "spinal-stenosis",
+   "name": "Spinal stenosis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "spondyloarthritis",
+   "name": "Spondyloarthritis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "spontaneous-lumbar-pain",
+   "name": "Spontaneous lumbar pain",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "low back pain is a condition, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "stress",
+   "name": "Stress",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "stress is a psychological state or condition, not a clear outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "stress-related-pathologies",
+   "name": "Low-grade inflammation- and stress-related pathologies",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease-level condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "stress-urinary-incontinence",
+   "name": "Stress urinary incontinence",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "supraspinatus-echogenicity",
+   "name": "Supraspinatus echogenicity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "imaging biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "supraspinatus-thickness",
+   "name": "Supraspinatus thickness",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "imaging biomarker, not a grid outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "surgical-learning-curve",
+   "name": "Steeper learning curve for clinicians",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "clinician learning behaviour, not a patient outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "swollen-joint-count",
+   "name": "Swollen joint count (SJC)",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "joint count is a clinical sign outside the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "symptom-improvement",
+   "name": "Symptom improvement",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "global_impression"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "systematic-review-quality",
+   "name": "Quality",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "review methodology, not a patient outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "systemic-inflammation",
+   "name": "Systemic inflammation",
+   "category": "biological-mechanisms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biological mechanism",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "systemic-lupus-erythematosus",
+   "name": "Systemic lupus erythematosus",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "systemic-sclerosis",
+   "name": "Systemic sclerosis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "targeted-delivery",
+   "name": "Targeted delivery",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "delivery mechanism, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "tear-film-disturbances",
+   "name": "Tear film disturbances",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "tear-instability",
+   "name": "Tear instability",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "condition",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "temporal-summation",
+   "name": "Temporal summation",
+   "category": "biomarkers",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "experimental paradigm and biomarker",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "temporal-summation-of-pain",
+   "name": "Temporal summation of pain (TS)",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "tender-joint-count",
+   "name": "Tender joint count (TJC)",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "tension-type-headache",
+   "name": "Tension-type headache",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "time-to-first-analgesic-request",
+   "name": "Time to first analgesic request",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear measure of analgesic use",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "time-to-first-mobilization",
+   "name": "Time to first mobilization",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "unclear domain for time to mobilization",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "total-insulin-requirement",
+   "name": "Total insulin requirement",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "biomarker or treatment requirement outside the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "treatment-response",
+   "name": "treatment response",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "generic and unclear",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "trunk-extension",
+   "name": "Trunk extension",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "trunk-flexion",
+   "name": "Trunk flexion",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "type-2-diabetes",
+   "name": "Type 2 diabetes",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "ulcerative-colitis",
+   "name": "Ulcerative colitis",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "unhelpful-coping-strategies",
+   "name": "Unhelpful coping strategies",
+   "category": "biological-mechanisms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "behaviour/coping mechanism, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "urinary-symptoms",
+   "name": "Urinary symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "symptom cluster not mapped to a grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "venous-leg-ulcers",
+   "name": "Venous leg ulcers",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "vestibular-migraine",
+   "name": "Vestibular migraine",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "walking",
+   "name": "Walking",
+   "category": "treatments",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "treatment modality, not an outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "whiplash-associated-disorders",
+   "name": "Whiplash-associated disorders",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "disease, not an outcome domain",
+   "verified": null,
+   "final": "unchanged"
+  }
+ ]
+}

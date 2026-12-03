@@ -131,3 +131,41 @@ class EntityAISynthesisRead(Schema):
     source_count: int
     generated_with_llm: str
     token_usage: dict[str, int] = {}
+
+
+class DomainClaim(Schema):
+    """Treatment findings on one outcome domain (TODO-outcome-domains.md, DOM-3): every
+    outcome counted in the domain (aspect or instrument) is read together, one vote per
+    study. A study whose outcomes in the domain disagree casts a mixed vote (the mean of
+    its distinct directions) and is counted in mixed_studies."""
+    claim_id: str
+    domain_key: str
+    domain_labels: dict[str, str] = {}
+    kind: str
+    participants: list[ClaimParticipant]  # key roles except the outcome (agent, condition)
+    comparators: list[ClaimParticipant] = []
+    comparator_category: str = "unspecified"
+    score: Optional[float] = Field(None, ge=-1.0, le=1.0)
+    coverage: float = 0.0
+    confidence: float = 0.0
+    disagreement: float = 0.0
+    finding_count: int = 0
+    source_count: int = 0
+    supporting_studies: int = 0
+    contradicting_studies: int = 0
+    neutral_studies: int = 0
+    mixed_studies: int = 0
+    breakdown: list[ClaimBreakdownItem] = []  # one item per outcome (component aspect | instrument)
+    relation_ids: list[UUID] = []
+
+
+class CompositeClaim(Schema):
+    """A claim on a composite outcome (FIQ, quality of life): shown with the domains it
+    covers, never counted in them."""
+    claim: ClaimInference
+    covers: list[str]
+
+
+class DomainReadingRead(Schema):
+    domains: list[DomainClaim] = []
+    composites: list[CompositeClaim] = []

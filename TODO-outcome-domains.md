@@ -1,6 +1,6 @@
 # Lecture par domaine de critères de jugement
 
-Statut : plan, rien n'est codé. Décision du 2026-12-03 : on s'appuie sur les domaines
+Statut : DOM-0 à DOM-3 faits sur dev (2026-12-03) ; affichage (DOM-4) et production (DOM-5) à faire. Décision du 2026-12-03 : on s'appuie sur les domaines
 de référence OMERACT (fibromyalgie) et IMMPACT (douleur chronique), adaptés à nos données.
 
 ## Problème
@@ -122,12 +122,26 @@ Pour un traitement A, une condition C et un domaine D :
     solides qu'elles ne sont.
 
 ### DOM-1 — Grille et stockage
+- Fait : `backend/data/outcome_domains.json` (13 domaines dont 2 sous-domaines, sources
+  citées), table `entity_outcome_domains` (migration 035), `OutcomeDomainService` (une entité
+  compte dans un seul domaine ; un composite couvre ≥ 2 domaines et ne compte dans aucun ;
+  jamais les deux), annulation par lot dans `undo_consolidation.py`. Tests : 5.
+- Suite d'une fusion : les liens de l'entité fusionnée deviennent inertes ; la cible, si elle
+  n'est pas classée, l'est à la passe suivante (`--skip-plan`).
 - Fichier `backend/data/outcome_domains.json` : domaines, sous-domaines (émotionnel →
   dépression, anxiété ; effets indésirables → types), libellés en/fr, source.
 - Table `entity_outcome_domains` (entité, domaine, type de lien, origine, raison, run, actif /
   désactivé avec date et raison) : réversible comme les autres opérations de consolidation.
 
 ### DOM-2 — Classement des critères
+- Fait : `scripts/classify_outcome_domains.py`. Plan `backend/data/outcome-domains/domains-2026-12-03.json`
+  (577 critères, $0,79) : proposés 115 aspects, 46 instruments, 19 composites, 397 « aucun »
+  (surtout des maladies) ; après vérification et ma relecture (19 décisions notées
+  « review ») : 93 aspects, 36 instruments, 10 composites. Règle de relecture : une douleur
+  nommée par sa localisation ou son contexte (`chronic-cervical-pain`, `joint-pain`) est une
+  maladie, hors domaine, comme `chronic-pain` ou `neck-pain` ; sinon la lecture « douleur »
+  d'un traitement mélangerait des maladies. Appliqué sur dev (139 liens, run
+  `domains-2026-12-03-dev`).
 - Script en deux temps comme `consolidate_compounds.py` : modèle léger propose (domaine + type
   de lien ou « aucun »), modèle principal vérifie ; plan JSON relu par moi avant application ;
   `--skip-plan` pour les passes suivantes.
@@ -135,6 +149,17 @@ Pour un traitement A, une condition C et un domaine D :
   synonymes, lors d'une ingestion lancée à la demande.
 
 ### DOM-3 — Calcul et API
+- Fait : `app/services/inference/domains.py`, `GET /api/inferences/entity/{ref}/domains`
+  (`DomainReadingRead` : `domains` + `composites`). Tests : 6 (une étude deux aspects = une
+  voix ; aspects divergents = voix mitigée ; composite jamais compté ; comparateurs séparés ;
+  sous-domaine lu dans son domaine ; critère non classé exclu).
+- Dev, fibromyalgie : 329 lectures par domaine et 91 composites ; 2,7 s, 660 Ko. Prégabaline
+  contre placebo : douleur 6 études, sommeil 3 (`sleep-problems` + `sleep`), impression
+  globale 3 (trois critères jusque-là séparés), fatigue 3 (sans effet).
+- Choix : une étude dont les résultats divergent sur un même critère (deux doses) vote la
+  moyenne de ses directions et compte comme « mitigée » ; le score d'un domaine peut donc
+  différer de celui de la conclusion détaillée correspondante, qui compte une voix par
+  direction.
 - Calcul des lectures par domaine (règles ci-dessus) côté inférence, servi à part comme les
   roll-ups (`GET /api/inferences/entity/{ref}/domains`), chargé en arrière-plan.
 - Tests : double comptage (une étude, deux aspects → une voix), aspects divergents, composite
