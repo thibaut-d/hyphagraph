@@ -71,8 +71,8 @@ class InferenceRead(Schema):
     entity_id: UUID
     relations_by_kind: dict[str, list[RelationRead]]
     claim_inferences: list[ClaimInference] = []  # Aggregated evidence per claim
-    # The entity read together with its subtypes (is-a hierarchy) and subgroups
-    # (subgroup qualifiers on its role), summed with a per-part breakdown.
+    # The entity read together with its subtypes (is-a hierarchy) and subgroups, summed
+    # with a per-part breakdown. Served by GET /inferences/entity/{ref}/rollups (empty here).
     rollup_claims: list[ClaimInference] = []
 
 

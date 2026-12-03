@@ -114,7 +114,7 @@ Reading:
 
 ## 3b. Roll-up claims: subtypes and subgroups added up
 
-Reading an entity E also returns `rollup_claims` (`app/services/inference/rollup.py`): E read
+`GET /api/inferences/entity/{entity}/rollups` returns the roll-up claims of E (`app/services/inference/rollup.py`; served apart from the main reading because it reads every subtype's relations, and loaded by the entity page in the background): E read
 together with its subtypes (active `entity_subsumptions` descendants: `chronic-low-back-pain`
 under `low-back-pain`) and its subgroups (subgroup qualifiers on E's role: `pain` with location
 `abdominal`). A relation joins E's roll-up when, in a key role, a descendant stands where E would

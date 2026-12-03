@@ -312,8 +312,14 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
   affiche « “abdominal pain” est désormais rattaché à cette entité, avec un
   qualificatif : localisation : abdominal ». Tests : backend 2, frontend 1 ;
   vérifié sur dev.
-- [ ] GC-7 Performance des roll-ups (pain : 1,9 → 3,8 s, +1,5 Mo) : chargement
+- [x] GC-7 Performance des roll-ups (pain : 1,9 → 3,8 s, +1,5 Mo) : chargement
   à la demande ou pagination, avec RDS-E2.
+  Fait le 2026-12-03 : roll-ups servis à part
+  (`GET /api/inferences/entity/{ref}/rollups`), chargés en arrière-plan par
+  la fiche après la lecture principale (`useEntityInference`). Dev : pain
+  lecture principale 2,1 s (au lieu de 3,8 s), roll-ups 3,0 s en arrière-plan ;
+  fibromyalgia 2,8 s + 2,6 s ; low-back-pain 0,1 s + 0,6 s. Le coût de fond
+  de l'API (RDS-E2) reste à traiter.
 - [ ] GC-8 Reclassification périodique des nouveaux candidats
   (`--plan new.json --skip-plan backend/data/consolidation/*.json`, relecture,
   `--apply`) : à brancher dans l'ingestion autonome, sur feu vert (cron de
@@ -333,4 +339,4 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-done (phases 0 à 5) le 2026-12-03, en production ; suites GC-6 à GC-8 ouvertes.
+done (phases 0 à 5) le 2026-12-03, en production ; GC-6 et GC-7 faits (à publier), GC-8 en attente de feu vert.

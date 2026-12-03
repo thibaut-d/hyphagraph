@@ -128,14 +128,11 @@ async def build_inference_read(
     db: AsyncSession,
     entity_id: UUID,
     relations,
-    *,
-    descendants: set[UUID] | None = None,
-    descendant_relations=(),
 ) -> InferenceRead:
     """
-    Assemble the InferenceRead for an entity: its relations grouped by kind, the
-    claim-level inferences computed from them (see inference/claims.py), and the
-    roll-up claims over its subtypes and subgroups (inference/rollup.py).
+    Assemble the InferenceRead for an entity: its relations grouped by kind and the
+    claim-level inferences computed from them (see inference/claims.py). Roll-up claims
+    are served apart (build_rollup_read): they read every subtype's relations too.
     """
     reads = await relation_reads(db, relations)
     grouped: dict[str, list[RelationRead]] = defaultdict(list)
@@ -143,15 +140,26 @@ async def build_inference_read(
         if relation_read.kind:
             grouped[relation_read.kind].append(relation_read)
 
-    own_ids = {r.id for r in reads}
-    extra = [r for r in await relation_reads(db, descendant_relations) if r.id not in own_ids]
-    source_trust = await load_source_trust(db, {r.source_id for r in (*reads, *extra)})
-    descendants = descendants or set()
-    slugs = await resolve_entity_slugs(db, {entity_id, *descendants})
-    rollups = build_rollup_claims([*reads, *extra], entity_id, descendants, source_trust, slugs)
+    source_trust = await load_source_trust(db, {r.source_id for r in reads})
     return InferenceRead(
         entity_id=entity_id,
         relations_by_kind=dict(grouped),
         claim_inferences=await attach_display_names(db, compute_claim_inferences(reads, source_trust)),
-        rollup_claims=await attach_display_names(db, rollups),
     )
+
+
+async def build_rollup_read(
+    db: AsyncSession,
+    entity_id: UUID,
+    relations,
+    descendants: set[UUID],
+    descendant_relations,
+) -> list[ClaimInference]:
+    """Roll-up claims over the entity's subtypes and subgroups (inference/rollup.py)."""
+    reads = await relation_reads(db, relations)
+    own_ids = {r.id for r in reads}
+    extra = [r for r in await relation_reads(db, descendant_relations) if r.id not in own_ids]
+    source_trust = await load_source_trust(db, {r.source_id for r in (*reads, *extra)})
+    slugs = await resolve_entity_slugs(db, {entity_id, *descendants})
+    rollups = build_rollup_claims([*reads, *extra], entity_id, descendants, source_trust, slugs)
+    return await attach_display_names(db, rollups)

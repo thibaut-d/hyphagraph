@@ -9,6 +9,7 @@ from app.api.service_dependencies import get_entity_service
 from app.dependencies.auth import get_current_user
 from app.llm.client import get_llm_provider, is_llm_available
 from app.schemas.inference import (
+    ClaimInference,
     EntityAISynthesisRead,
     EntityAISynthesisRequest,
     InferenceDetailRead,
@@ -53,6 +54,20 @@ async def infer_entity(
     """
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
     return await service.infer_for_entity(entity_id, scope_filter=query.scope_filter)
+
+
+@router.get("/entity/{entity_ref}/rollups", response_model=list[ClaimInference])
+async def infer_entity_rollups(
+    entity_ref: str,
+    query: InferenceScopeQuery = Depends(get_inference_scope_query),
+    entity_service: EntityService = Depends(get_entity_service),
+    service: InferenceService = Depends(get_inference_service),
+):
+    """The entity read with its subtypes and subgroups (claims summed with a per-part
+    breakdown). Separate from /entity/{ref}: it reads every subtype's relations, so the
+    entity page loads it after the main reading."""
+    entity_id = await entity_service.resolve_ref_to_id(entity_ref)
+    return await service.rollups_for_entity(entity_id, scope_filter=query.scope_filter)
 
 
 @router.get("/entity/{entity_ref}/detail", response_model=InferenceDetailRead)

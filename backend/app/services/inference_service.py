@@ -5,11 +5,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.repositories.relation_repo import RelationRepository
 from app.schemas.common_types import ScopeFilter
-from app.schemas.inference import InferenceDetailRead, InferenceRead
+from app.schemas.inference import ClaimInference, InferenceDetailRead, InferenceRead
 from app.services.inference.claims import Claim, group_claims, load_source_trust
 from app.services.inference.detail_views import build_inference_detail_read
 from app.services.entity_subsumption_service import EntitySubsumptionService
-from app.services.inference.read_models import build_inference_read, matches_scope, relation_reads
+from app.services.inference.read_models import (
+    build_inference_read,
+    build_rollup_read,
+    matches_scope,
+    relation_reads,
+)
 from app.services.inference.rollup import group_rollup_claims
 from app.services.source_service import SourceService
 
@@ -62,10 +67,18 @@ class InferenceService:
                 (e.g. {"population": "adults"}).
         """
         relations = await self._list_filtered_relations(entity_id, scope_filter)
+        return await build_inference_read(self.db, entity_id, relations)
+
+    async def rollups_for_entity(
+        self,
+        entity_id: UUID,
+        scope_filter: Optional[ScopeFilter] = None,
+    ) -> list[ClaimInference]:
+        """The entity read with its subtypes and subgroups, each claim with its breakdown.
+        Served apart from infer_for_entity: it reads every subtype's relations."""
+        relations = await self._list_filtered_relations(entity_id, scope_filter)
         descendants, descendant_relations = await self._descendant_relations(entity_id, scope_filter)
-        return await build_inference_read(
-            self.db, entity_id, relations, descendants=descendants, descendant_relations=descendant_relations
-        )
+        return await build_rollup_read(self.db, entity_id, relations, descendants, descendant_relations)
 
     async def get_detail_for_entity(
         self,

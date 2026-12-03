@@ -7,6 +7,7 @@ import type { SourceRead } from "../../types/source";
 
 vi.mock("../../api/inferences", () => ({
   getInferenceForEntity: vi.fn(),
+  getRollupClaimsForEntity: vi.fn(() => Promise.resolve([])),
 }));
 
 vi.mock("../../api/sources", () => ({
@@ -24,7 +25,7 @@ vi.mock("../../notifications/NotificationContext", () => ({
   }),
 }));
 
-import { getInferenceForEntity } from "../../api/inferences";
+import { getInferenceForEntity, getRollupClaimsForEntity } from "../../api/inferences";
 import { getSource } from "../../api/sources";
 
 describe("useEntityInference", () => {
@@ -89,6 +90,19 @@ describe("useEntityInference", () => {
     expect(result.current.inference).toEqual(emptyInference);
     expect(result.current.sources).toEqual({});
     expect(result.current.error).toBeNull();
+  });
+
+  it("adds roll-up claims when they arrive after the main reading", async () => {
+    vi.mocked(getInferenceForEntity).mockResolvedValueOnce(emptyInference);
+    const rollup = { claim_id: "r1" } as unknown as NonNullable<InferenceRead["rollup_claims"]>[number];
+    vi.mocked(getRollupClaimsForEntity).mockResolvedValueOnce([rollup]);
+
+    const { result } = renderHook(() => useEntityInference("entity-1"));
+
+    await waitFor(() => {
+      expect(result.current.inference?.rollup_claims).toEqual([rollup]);
+    });
+    expect(getRollupClaimsForEntity).toHaveBeenCalledWith("entity-1", expect.anything());
   });
 
   it("clears stale inference data after a failed refetch", async () => {

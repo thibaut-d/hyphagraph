@@ -22,6 +22,7 @@ vi.mock('../../api/entities', () => ({
 
 vi.mock('../../api/inferences', () => ({
   getInferenceForEntity: vi.fn(),
+  getRollupClaimsForEntity: vi.fn(() => Promise.resolve([])),
   generateEntityAISynthesis: vi.fn(),
 }));
 

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { InferenceRead } from "../types/inference";
 import { SourceRead } from "../types/source";
-import { ScopeFilter, getInferenceForEntity } from "../api/inferences";
+import { ScopeFilter, getInferenceForEntity, getRollupClaimsForEntity } from "../api/inferences";
 import { getSource } from "../api/sources";
 import { ParsedAppError } from "../utils/errorHandler";
 import { usePageErrorHandler } from "./usePageErrorHandler";
@@ -61,6 +61,15 @@ export function useEntityInference(
       }
 
       setInference(inferenceRes);
+
+      // Subtypes and subgroups: optional, slower, loaded in the background.
+      getRollupClaimsForEntity(entityId, filter)
+        .then((rollups) => {
+          if (requestId === requestIdRef.current && rollups.length > 0) {
+            setInference((current) => (current ? { ...current, rollup_claims: rollups } : current));
+          }
+        })
+        .catch(() => undefined);
 
       // Extract unique source IDs from relations
       const sourceIds = new Set<string>();

@@ -99,8 +99,10 @@ async def test_service_reads_rollups_and_explains_them(db_session):
     service = InferenceService(db_session)
     read = await service.infer_for_entity(e["pain"].id)
     assert len(read.claim_inferences) == 2  # direct + abdominal subgroup, unchanged
-    assert len(read.rollup_claims) == 1
-    rollup = read.rollup_claims[0]
+    assert read.rollup_claims == []  # served apart
+    rollups = await service.rollups_for_entity(e["pain"].id)
+    assert len(rollups) == 1
+    rollup = rollups[0]
     assert sorted(b.component for b in rollup.breakdown) == ["direct", "subgroup", "subtype"]
     assert rollup.finding_count == 3
 
@@ -110,3 +112,35 @@ async def test_service_reads_rollups_and_explains_them(db_session):
     assert any(
         r.entity_id == e["chronic-pain"].id for ev in claim.evidence for r in ev.relation.roles
     )
+
+
+@pytest.mark.asyncio
+async def test_rollups_endpoint(db_session):
+    from httpx import ASGITransport, AsyncClient
+
+    from app.database import get_db
+    from app.main import app
+
+    entities = EntityService(db_session)
+    e = {s: await entities.create(EntityWrite(slug=s)) for s in ("duloxetine", "pain", "chronic-pain")}
+    src = await SourceService(db_session).create(SourceWrite(kind="study", title="T", url="https://example.com/t"))
+    await RelationService(db_session).create(RelationWrite(
+        source_id=src.id, kind="treats", direction="supports", confidence=0.8,
+        roles=[RoleRevisionWrite(entity_id=e["duloxetine"].id, role_type="agent"),
+               RoleRevisionWrite(entity_id=e["chronic-pain"].id, role_type="target")],
+    ))
+    await EntitySubsumptionService(db_session).add_link(e["chronic-pain"].id, e["pain"].id, origin="manual")
+    await db_session.commit()
+
+    async def _db():
+        yield db_session
+
+    app.dependency_overrides[get_db] = _db
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.get("/api/inferences/entity/pain/rollups")
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 200
+    [claim] = response.json()
+    assert [b["entity_slug"] for b in claim["breakdown"]] == ["chronic-pain"]

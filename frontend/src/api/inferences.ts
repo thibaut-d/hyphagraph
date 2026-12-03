@@ -1,5 +1,6 @@
 import { apiFetch } from "./client";
 import {
+  ClaimInference,
   EntityAISynthesisRead,
   EntityAISynthesisRequest,
   InferenceDetailRead,
@@ -21,6 +22,18 @@ export function getInferenceForEntity(
     appendOptionalJson(query, "scope", scopeFilter);
   });
   return apiFetch(`/inferences/entity/${entityId}${buildQueryString(params)}`);
+}
+
+/** Claims summed over the entity's subtypes and subgroups, with a per-part breakdown.
+ * Slower than the main reading (it reads every subtype's relations): load it after. */
+export function getRollupClaimsForEntity(
+  entityId: string,
+  scopeFilter?: ScopeFilter
+): Promise<ClaimInference[]> {
+  const params = createSearchParams((query) => {
+    appendOptionalJson(query, "scope", scopeFilter);
+  });
+  return apiFetch(`/inferences/entity/${entityId}/rollups${buildQueryString(params)}`);
 }
 
 export function getInferenceDetailForEntity(
