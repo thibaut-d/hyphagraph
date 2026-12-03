@@ -8,6 +8,14 @@ export interface ClaimParticipant {
   display_names?: Record<string, string>;  // language -> preferred name
 }
 
+/** Subgroup qualifier on a key participant, part of the claim key (a split compound
+ * entity: "abdominal-pain" -> target pain, location "abdominal"). */
+export interface ClaimQualifier {
+  role_type: string;
+  key: string;
+  value: string;
+}
+
 /**
  * Aggregated evidence for one claim (relation kind + key participants) across sources.
  * score: weighted mean of findings (+1 supports, 0 null finding, -1 contradicts),
@@ -19,6 +27,7 @@ export interface ClaimInference {
   participants: ClaimParticipant[];
   comparators: ClaimParticipant[];
   comparator_category: "placebo" | "active" | "unspecified";  // part of the claim key
+  qualifiers?: ClaimQualifier[];  // subgroup qualifiers, part of the claim key
   score: number | null;  // [-1, 1]
   coverage: number;  // Sum of finding weights
   confidence: number;  // [0, 1)

@@ -15,6 +15,14 @@ class ClaimParticipant(Schema):
     display_names: dict[str, str] = {}  # language -> display name ("fr": "ISRS")
 
 
+class ClaimQualifier(Schema):
+    """Subgroup qualifier that is part of a claim's identity (from a split compound
+    entity: "abdominal-pain" -> target pain, location "abdominal")."""
+    role_type: str
+    key: str  # timeframe | population | severity | setting | route | dosage | frequency | location
+    value: str
+
+
 class ClaimInference(Schema):
     """Aggregated evidence for one claim (relation kind + key participants), across sources.
 
@@ -27,6 +35,7 @@ class ClaimInference(Schema):
     participants: list[ClaimParticipant]
     comparators: list[ClaimParticipant] = []
     comparator_category: str = "unspecified"  # placebo | active | unspecified (part of the claim key)
+    qualifiers: list[ClaimQualifier] = []  # subgroup qualifiers, part of the claim key
     score: Optional[float] = Field(None, ge=-1.0, le=1.0)
     coverage: float = 0.0  # Sum of finding weights
     confidence: float = 0.0  # 1 - exp(-coverage), in [0, 1)

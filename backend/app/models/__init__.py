@@ -14,6 +14,7 @@ from app.models.audit_log import AuditLog
 from app.models.entity import Entity
 from app.models.entity_merge_record import EntityMergeRecord
 from app.models.entity_subsumption import EntitySubsumption
+from app.models.entity_decomposition import EntityDecomposition
 from app.models.entity_revision import EntityRevision
 from app.models.entity_term import EntityTerm
 from app.models.ui_category import UiCategory
@@ -40,6 +41,7 @@ __all__ = [
     "Entity",
     "EntityMergeRecord",
     "EntitySubsumption",
+    "EntityDecomposition",
     "EntityRevision",
     "EntityTerm",
     "UiCategory",

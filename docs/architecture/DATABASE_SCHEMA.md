@@ -50,6 +50,29 @@ Key fields:
   `deactivated_by_user_id`, `deactivation_reason`
 - check constraint: child differs from parent; unique active pair (partial index)
 
+
+### EntityDecomposition
+
+Reversible split of a compound entity into its head plus a qualifier on its relations
+(`abdominal-pain` → `pain`, scope `subgroup.<role>.location = "abdominal"`;
+`app/services/entity_decomposition_service.py`). The compound is marked merged, its
+current revision deactivated, its role rows moved onto the head and its is-a links
+repointed. Unlike a merge it creates no `EntityMergeRecord` and no term on the head, so
+extraction never resolves the compound's name to the head without the qualifier.
+`outcome_measure` qualifiers go to the plain `outcome_measure` scope key and never
+overwrite an existing value. A split that would lose information (head already in the
+same role, subgroup key already set) is refused as a whole. `scripts/undo_consolidation.py`
+undoes a run exactly.
+
+Key fields:
+
+- `source_entity_id`, `target_entity_id`, `source_slug`, `target_slug`,
+  `source_revision_id` (restored on undo), `qualifier_key`, `qualifier_value`
+- `moved_roles` (JSON: role row, relation revision, role type, scope key written),
+  `links_before` (JSON: is-a links touching the source before the split)
+- `run_label` (one consolidation run), `reason`, `created_by_user_id`, `created_at`,
+  `undone_at`, `undone_by_user_id`, `undo_note`
+
 ### Source
 
 Documentary source from which relations originate.

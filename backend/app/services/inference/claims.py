@@ -24,7 +24,7 @@ from __future__ import annotations
 import hashlib
 import re
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from uuid import UUID
 
 from sqlalchemy import select
@@ -32,7 +32,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.llm.schemas import get_missing_required_relation_roles
 from app.models.source_revision import SourceRevision
-from app.schemas.inference import ClaimInference, ClaimParticipant
+from app.schemas.inference import ClaimInference, ClaimParticipant, ClaimQualifier
 from app.schemas.relation import RelationRead
 
 from .math import compute_confidence, compute_disagreement, normalize_direction
@@ -49,6 +49,31 @@ QUALIFIER_ROLES = {
     "population", "control_group", "study_group", "dosage", "duration", "frequency",
     "severity", "location", "effect_size",
 }
+
+
+# Subgroup qualifiers written when a compound entity is split into its head
+# ("abdominal-pain" -> pain + location abdominal; TODO-graph-consolidation.md).
+# Stored as flat scope keys "subgroup.<role>.<qualifier>". On a key role they are part
+# of the claim identity, so split findings are never pooled silently with the head's;
+# readings of the head add them up with a breakdown. Free-text scope written at
+# extraction (timeframe "3 months", outcome_measure...) stays out of the identity.
+SUBGROUP_SCOPE_PREFIX = "subgroup."
+
+
+def subgroup_scope_key(role_type: str, qualifier: str) -> str:
+    return f"{SUBGROUP_SCOPE_PREFIX}{role_type}.{qualifier}"
+
+
+def subgroup_qualifiers(relation: RelationRead) -> list[tuple[str, str, str]]:
+    """(role, qualifier, value) triples from the relation's scope, normalised."""
+    out = []
+    for key, value in (relation.scope or {}).items():
+        if not key.startswith(SUBGROUP_SCOPE_PREFIX) or value in (None, ""):
+            continue
+        role_type, _, qualifier = key[len(SUBGROUP_SCOPE_PREFIX):].partition(".")
+        if role_type and qualifier:
+            out.append((role_type, qualifier, str(value).strip().lower()))
+    return sorted(out)
 
 
 # Inactive controls: comparing against them asks "does it work?", not "is it better than X?".
@@ -111,6 +136,7 @@ class Claim:
     comparators: list[ClaimParticipant]
     evidence: list[ClaimEvidence]
     comparator_category: str = "unspecified"
+    qualifiers: list[ClaimQualifier] = field(default_factory=list)
 
     def source_votes(self) -> list[tuple[float, float]]:
         """(weight, contribution) votes, with repeated identical findings of one source
@@ -154,6 +180,7 @@ class Claim:
             participants=self.participants,
             comparators=self.comparators,
             comparator_category=self.comparator_category,
+            qualifiers=self.qualifiers,
             score=max(-1.0, min(1.0, score)) if score is not None else None,
             coverage=round(coverage, 4),
             confidence=compute_confidence(coverage),
@@ -181,7 +208,10 @@ def _claim_identity(relation: RelationRead) -> tuple[str, tuple] | None:
     )
     if not core:
         return None
-    identity = (relation.kind, tuple(core), comparator_category(relation))
+    identity: tuple = (relation.kind, tuple(core), comparator_category(relation))
+    subgroups = tuple(q for q in subgroup_qualifiers(relation) if q[0] in keys)
+    if subgroups:  # appended only when present, so existing claim ids do not change
+        identity = identity + (subgroups,)
     digest = hashlib.sha1(repr(identity).encode()).hexdigest()[:16]
     return digest, identity
 
@@ -203,7 +233,12 @@ def group_claims(relations: list[RelationRead], source_trust: dict[UUID, float])
                 if r.role_type in keys
             ]
             claim = claims[claim_id] = Claim(
-                claim_id, relation.kind, participants, [], [], comparator_category(relation)
+                claim_id, relation.kind, participants, [], [], comparator_category(relation),
+                [
+                    ClaimQualifier(role_type=role, key=qualifier, value=value)
+                    for role, qualifier, value in subgroup_qualifiers(relation)
+                    if role in keys
+                ],
             )
         for role in relation.roles or []:
             if role.role_type in COMPARATOR_ROLES and all(c.entity_id != role.entity_id for c in claim.comparators):

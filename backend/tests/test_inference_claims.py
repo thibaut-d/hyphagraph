@@ -206,3 +206,47 @@ def test_effective_weights_share_a_vote_between_identical_findings():
     assert weights[second.id] == pytest.approx(0.4)
     assert weights[background.id] == 0.0
     assert sum(weights.values()) == pytest.approx(claim.to_inference().coverage)
+
+
+# --- subgroup qualifiers from split compound entities (TODO-graph-consolidation.md, GC-2d)
+
+def test_claim_id_without_subgroup_is_unchanged():
+    """Existing claims must keep their ids: the identity only grows when a subgroup is set."""
+    import hashlib
+
+    from app.services.inference.claims import comparator_category
+
+    rel = ssris_treat_pain()
+    rel.scope = {"timeframe": "3 months", "outcome_measure": "VAS"}  # free text: not part of the key
+    core = sorted((r.role_type, str(r.entity_id)) for r in rel.roles)
+    legacy = hashlib.sha1(repr((rel.kind, tuple(core), comparator_category(rel))).encode()).hexdigest()[:16]
+    claim = group_claims([rel], {})[0]
+    assert claim.claim_id == legacy
+    assert claim.qualifiers == []
+
+
+def test_subgroup_on_a_key_role_is_a_separate_claim():
+    plain = ssris_treat_pain()
+    abdominal = ssris_treat_pain()
+    abdominal.scope = {"subgroup.target.location": "Abdominal "}
+    claims = compute_claim_inferences([plain, abdominal], {})
+    assert len(claims) == 2
+    qualified = next(c for c in claims if c.qualifiers)
+    assert [(q.role_type, q.key, q.value) for q in qualified.qualifiers] == [("target", "location", "abdominal")]
+
+
+def test_same_subgroup_from_several_sources_adds_up():
+    a, b = uuid4(), uuid4()
+    first, second = ssris_treat_pain(source=a), ssris_treat_pain(source=b)
+    first.scope = {"subgroup.target.location": "abdominal"}
+    second.scope = {"subgroup.target.location": "ABDOMINAL"}
+    claims = compute_claim_inferences([first, second], {a: 0.9, b: 0.9})
+    assert len(claims) == 1 and claims[0].source_count == 2
+
+
+def test_subgroup_on_a_non_key_role_does_not_split_the_claim():
+    plain = ssris_treat_pain()
+    other = ssris_treat_pain()
+    other.scope = {"subgroup.population.severity": "severe"}  # population is a qualifier role
+    claims = compute_claim_inferences([plain, other], {})
+    assert len(claims) == 1 and claims[0].qualifiers == []

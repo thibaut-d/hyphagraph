@@ -947,7 +947,17 @@
       "affects_population": "affects",
       "other": "relates to"
     },
-    "comparator_unspecified": "comparator not stated"
+    "comparator_unspecified": "comparator not stated",
+    "qualifier": {
+      "timeframe": "timeframe",
+      "population": "population",
+      "severity": "severity",
+      "setting": "setting",
+      "route": "route",
+      "dosage": "dosage",
+      "frequency": "frequency",
+      "location": "location"
+    }
   },
   "evidence": {
     "header_claim": "Evidence for: {{claim}}",

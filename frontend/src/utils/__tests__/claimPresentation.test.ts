@@ -64,3 +64,17 @@ describe("participantName", () => {
     expect(participantName({ ...p, display_names: {} }, "fr")).toBe("ssris");
   });
 });
+
+describe("subgroup qualifiers", () => {
+  it("names the subgroup next to the participant it narrows", () => {
+    const statement = formatClaimStatement(
+      claim({ qualifiers: [{ role_type: "target", key: "location", value: "abdominal" }] }),
+      t,
+    );
+    expect(statement).toBe("duloxetine treats pain (location: abdominal) — in fibromyalgia");
+  });
+
+  it("leaves statements without qualifiers unchanged", () => {
+    expect(formatClaimStatement(claim({}), t)).toBe("duloxetine treats pain — in fibromyalgia");
+  });
+});

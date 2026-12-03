@@ -1,9 +1,16 @@
 """
 Classify compound entities (modifiers around another entity's slug) for the graph
-consolidation (TODO-graph-consolidation.md, phase 0). Changes nothing in the data.
+consolidation (TODO-graph-consolidation.md), then apply a reviewed plan.
 
-    uv run python scripts/consolidate_compounds.py --plan compounds.json   # classify, write the plan
+    uv run python scripts/consolidate_compounds.py --plan compounds.json   # classify only, write the plan
     uv run python scripts/consolidate_compounds.py --plan compounds.json --limit 60 --max-cost 2
+    uv run python scripts/consolidate_compounds.py --apply compounds.json --run compounds-2026-12-03
+    uv run python scripts/undo_consolidation.py --run compounds-2026-12-03   # undo that run
+
+--apply reads an existing plan (no model call): subtypes get an is-a link to their head
+(origin "consolidation"), qualifiers are split reversibly into head + qualifier
+(app/services/entity_decomposition_service.py). A split that would lose information
+(head already in the same role, qualifier already set) is refused and reported.
 
 Every candidate (app/services/compound_entities.py) gets one decision:
 - qualifier: the compound is its head plus a qualifier that belongs on the relation
@@ -30,6 +37,12 @@ from app.llm.base import LLMError  # noqa: E402
 from app.llm.client import get_llm_provider, get_prefill_llm_provider  # noqa: E402
 from app.llm.spend import SPEND  # noqa: E402
 from app.services.compound_entities import QUALIFIER_KEYS, find_compound_candidates  # noqa: E402
+from app.services.entity_decomposition_service import (  # noqa: E402
+    DecompositionConflict,
+    EntityDecompositionService,
+)
+from app.services.entity_subsumption_service import EntitySubsumptionService  # noqa: E402
+from app.utils.errors import EntityNotFoundException, ValidationException  # noqa: E402
 
 ENTITIES = """
     SELECT e.id, er.slug, coalesce(t.term, er.slug) AS name, coalesce(uc.slug, 'other') AS category
@@ -232,9 +245,78 @@ def report(entries) -> None:
     print(f"\nspend: ${SPEND.usd:.2f} over {SPEND.calls} calls")
 
 
+ACTIVE_IDS = """
+    SELECT er.slug, e.id FROM entities e
+    JOIN entity_revisions er ON er.entity_id = e.id AND er.is_current
+    WHERE NOT e.is_merged AND NOT e.is_rejected
+"""
+
+
+async def apply(args) -> None:
+    """Apply a reviewed plan: is-a links first, then splits (longest compound first, so
+    chronic-postsurgical-pain is split onto postsurgical-pain before that one is split)."""
+    entries = json.loads(args.apply.read_text())["entries"]
+    subtypes = [e for e in entries if e["final"] == "subtype"]
+    splits = sorted((e for e in entries if e["final"] == "qualifier"), key=lambda e: -len(e["slug"]))
+    if args.limit:
+        subtypes, splits = subtypes[: args.limit], splits[: args.limit]
+    outcome = Counter()
+    results = []
+    async with AsyncSessionLocal() as db:
+        ids = {slug: entity_id for slug, entity_id in (await db.execute(sql(ACTIVE_IDS))).all()}
+        hierarchy = EntitySubsumptionService(db)
+        for e in subtypes:
+            child, parent = ids.get(e["slug"]), ids.get(e["head"])
+            if not child or not parent:
+                status = "missing"
+            else:
+                try:
+                    await hierarchy.add_link(
+                        child, parent, origin="consolidation", reason=f"{args.run}: {e['modifiers']} + {e['head']}"
+                    )
+                    await db.commit()
+                    status = "linked"
+                except (ValidationException, EntityNotFoundException) as exc:
+                    await db.rollback()
+                    status = f"refused: {exc}"
+            outcome[f"subtype {status.split(':')[0]}"] += 1
+            results.append({"slug": e["slug"], "head": e["head"], "decision": "subtype", "status": status})
+
+        service = EntityDecompositionService(db)
+        for e in splits:
+            source, target = ids.get(e["slug"]), ids.get(e["head"])
+            if not source or not target:
+                status = "missing"
+            else:
+                try:
+                    record = await service.decompose(
+                        source, target, qualifier_key=e["qualifier_key"], qualifier_value=e["qualifier_value"],
+                        run_label=args.run, reason=f"{e['modifiers']} + {e['head']}",
+                    )
+                    await db.commit()
+                    status = f"split ({len(record.moved_roles)} roles)"
+                except DecompositionConflict as exc:
+                    await db.rollback()
+                    status = f"refused: {exc}"
+            outcome[f"qualifier {status.split(' ')[0].rstrip(':')}"] += 1
+            results.append({"slug": e["slug"], "head": e["head"], "decision": "qualifier",
+                            "qualifier": f"{e['qualifier_key']}={e['qualifier_value']}", "status": status})
+
+    print(f"Run '{args.run}': {dict(outcome)}")
+    for r in results:
+        if not r["status"].startswith(("linked", "split")):
+            print(f"  {r['slug']} -> {r['head']} ({r['decision']}): {r['status']}")
+    report_path = args.apply.with_suffix(f".{args.run}.applied.json")
+    report_path.write_text(json.dumps({"run": args.run, "outcome": outcome, "results": results}, indent=1))
+    print(f"Details written to {report_path}. Undo: scripts/undo_consolidation.py --run {args.run}")
+
+
 async def run(args) -> None:
     try:
-        await main(args)
+        if args.apply:
+            await apply(args)
+        else:
+            await main(args)
     finally:
         await engine.dispose()
 
@@ -242,8 +324,13 @@ async def run(args) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--plan", type=Path, help="write the classification plan (JSON) here")
-    parser.add_argument("--limit", type=int, help="classify only the N most used candidates")
+    parser.add_argument("--apply", type=Path, help="apply this existing plan (changes the data)")
+    parser.add_argument("--run", help="label of the applied run (needed with --apply, used to undo it)")
+    parser.add_argument("--limit", type=int, help="classify only the N most used candidates (with --apply: first N of each)")
     parser.add_argument("--batch", type=int, default=30)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--max-cost", type=float, default=15.0, help="stop when the estimated spend reaches this (USD)")
-    asyncio.run(run(parser.parse_args()))
+    arguments = parser.parse_args()
+    if arguments.apply and not arguments.run:
+        parser.error("--apply needs --run LABEL (it is how the run is undone)")
+    asyncio.run(run(arguments))

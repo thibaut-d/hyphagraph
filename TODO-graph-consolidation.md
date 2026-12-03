@@ -132,22 +132,75 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
   appliquée.
 
 ### Phase 2 — Décomposition réversible
-- [ ] GC-2a Enregistrement de décomposition : entité source, cible, qualificatif
+- [x] GC-2a Enregistrement de décomposition : entité source, cible, qualificatif
   écrit, **liste des rôles et relations touchés**, pour pouvoir annuler.
   Script d'annulation testé.
-- [ ] GC-2b `scripts/consolidate_compounds.py` (`--plan` relisible, `--apply`)
+  Fait le 2026-12-03 : table `entity_decompositions` (migration
+  `033_entity_decompositions`, aller-retour vérifié sur dev),
+  `EntityDecompositionService.decompose/undo`. Ce n'est **pas** une fusion :
+  ni `EntityMergeRecord` ni terme ajouté à la tête, sinon l'extraction
+  résoudrait « abdominal pain » vers `pain` en perdant le qualificatif.
+  Refus complet si information perdue (tête déjà dans le même rôle, clé déjà
+  posée). `outcome_measure` va dans la clé de portée simple (hors identité,
+  GC-0d) sans jamais écraser la valeur de l'extraction. Annulation :
+  `scripts/undo_consolidation.py --run <label>` (aperçu sans `--confirm`),
+  ordre par dépendances (chaînes `chronic-postsurgical-pain` →
+  `postsurgical-pain` → `pain`). Tests : `tests/test_entity_decomposition.py` (9).
+- [x] GC-2b `scripts/consolidate_compounds.py` (`--plan` relisible, `--apply`)
   appliquant classification → éclatement (fusion + qualificatif en portée) ou
   lien « est un ». Réutilise le service de fusion existant.
-- [ ] GC-2d Identité d'une affirmation (`app/services/inference/claims.py`,
+  Fait le 2026-12-03 : `--apply <plan> --run <label>` relit un plan existant
+  (aucun appel modèle) ; liens « est un » d'abord, puis éclatements du plus
+  long au plus court ; une transaction par entrée ; rapport
+  `<plan>.<label>.applied.json`.
+- [x] GC-2d Identité d'une affirmation (`app/services/inference/claims.py`,
   `_claim_identity`) : y ajouter les qualificatifs de sous-groupe de la portée
   (GC-0d), `outcome_measure` restant hors identité. À livrer **avant** tout
   éclatement en production, sinon les preuves éclatées seraient additionnées
   sans détail. Vérifier l'effet sur les affirmations existantes (les clés de
   portée `timeframe`, `population`, `route`, `dosage`… sont déjà présentes sur
   ~1 100 relations) et le documenter dans `COMPUTED_RELATIONS.md`.
-- [ ] GC-2c Application sur dev, mesures avant/après : nombre d'entités,
+  Fait le 2026-12-03. Constat : les clés de portée existantes sont du texte
+  libre (`timeframe` « 3 months », « end of treatment »…) ; les mettre dans
+  l'identité aurait fragmenté presque toutes les affirmations. Retenu : la
+  décomposition écrit une clé dédiée normalisée `subgroup.<rôle>.<clé>`
+  (portée plate, compatible `ScopeFilter`), et seule celle-ci entre dans
+  l'identité, uniquement sur un rôle clé ; ajoutée seulement si présente, donc
+  aucun identifiant existant ne change (aucune clé `subgroup.*` sur dev,
+  test qui recalcule l'ancien hachage). Exposé dans `ClaimInference.qualifiers`
+  et dans l'énoncé (« douleur (localisation : abdominal) »), i18n en/fr.
+  Tests : 4 backend, 2 frontend. Documenté dans `COMPUTED_RELATIONS.md` §1.
+- [x] GC-2c Application sur dev, mesures avant/après : nombre d'entités,
   part de composites, entités par famille, affirmations et preuves par
   affirmation, temps de l'API d'inférence.
+  Fait le 2026-12-03, run `compounds-2026-12-03` : 346 liens « est un »,
+  163 éclatements, 2 refus (`older-adults` : `adults` déjà en population ;
+  `joint-pain` : localisation déjà posée par `knee-joint-pain`).
+
+  | Mesure (dev) | Avant | Après |
+  |---|---|---|
+  | Entités actives | 2 892 | 2 729 |
+  | Candidats composites | 1 028 | 865 |
+  | Relations | 5 196 | 5 196 |
+  | Affirmations | 4 461 | 4 448 |
+  | Affirmations avec ≥ 2 preuves | 418 | 424 |
+  | Affirmations à qualificatif de sous-groupe | 0 | 263 |
+  | API inférence fibromyalgia / pain | 2,80 s / 1,97 s | 2,89 s / 1,95 s |
+
+  Le nombre d'affirmations bouge peu, c'est voulu (GC-0d) : les sous-groupes
+  restent des affirmations distinctes tant que la phase 3 ne les additionne
+  pas avec détail dans la lecture du parent. Annulation testée sur les
+  données réelles : retour exact à l'état initial (empreinte md5 des rôles,
+  portées et entités identique à la sauvegarde), puis réapplication.
+  Sauvegarde dev avant application dans le scratchpad de session.
+  Constats à traiter :
+  - quelques qualificatifs médiocres (`exercise-interventions` → `exercise`,
+    setting « exercise interventions » : c'était un synonyme) → revue de la
+    liste des 163 avant la production (GC-5) ;
+  - l'ancienne URL d'un composite éclaté (`/entities/abdominal-pain`) répond
+    404, comme déjà pour les fusions → redirection vers la tête (GC-3b) ;
+  - l'extraction peut recréer un composite éclaté (son slug est libre) → GC-4
+    doit lire `entity_decompositions` pour résoudre vers tête + qualificatif.
 
 ### Phase 3 — Inférence qui remonte les sous-types
 - [ ] GC-3 Lecture d'une entité : ses affirmations propres + des affirmations
@@ -184,4 +237,4 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-in progress — phases 0 et 1 faites le 2026-12-03 ; prochaine étape : phase 2 (GC-2d d'abord).
+in progress — phases 0, 1 et 2 faites le 2026-12-03 (appliquée sur dev seulement) ; prochaine étape : phase 3 (remontée avec détail).

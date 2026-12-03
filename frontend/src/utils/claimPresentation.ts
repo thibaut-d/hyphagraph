@@ -13,22 +13,33 @@ export function participantName(p: ClaimParticipant, language?: string): string 
   return (base && names[base]) || names.en || p.entity_slug || p.entity_id;
 }
 
-function names(participants: ClaimParticipant[], roles: string[], language?: string): string {
-  return participants
-    .filter((p) => roles.includes(p.role_type))
-    .map((p) => participantName(p, language))
-    .join(", ");
-}
-
 function humanize(value: string): string {
   return value.replace(/[_-]+/g, " ");
 }
 
+/** "pain (location: abdominal)" when the claim is about a subgroup of the participant. */
+function qualifiedName(claim: ClaimInference, p: ClaimParticipant, t: Translate, language?: string): string {
+  const name = participantName(p, language);
+  const qualifiers = (claim.qualifiers ?? []).filter((q) => q.role_type === p.role_type);
+  if (!qualifiers.length) return name;
+  const detail = qualifiers
+    .map((q) => `${t(`claim.qualifier.${q.key}`, { defaultValue: humanize(q.key) })}: ${q.value}`)
+    .join(", ");
+  return `${name} (${detail})`;
+}
+
+function names(claim: ClaimInference, roles: string[], t: Translate, language?: string): string {
+  return claim.participants
+    .filter((p) => roles.includes(p.role_type))
+    .map((p) => qualifiedName(claim, p, t, language))
+    .join(", ");
+}
+
 /** "ssris treats pain — in fibromyalgia" (localised verb and connector). */
 export function formatClaimStatement(claim: ClaimInference, t: Translate, language?: string): string {
-  const subject = names(claim.participants, SUBJECT_ROLES, language);
-  const object = names(claim.participants, OBJECT_ROLES, language);
-  const condition = names(claim.participants, CONTEXT_ROLES, language);
+  const subject = names(claim, SUBJECT_ROLES, t, language);
+  const object = names(claim, OBJECT_ROLES, t, language);
+  const condition = names(claim, CONTEXT_ROLES, t, language);
   const verb = t(`claim.kind.${claim.kind}`, { defaultValue: humanize(claim.kind) });
 
   let statement: string;
@@ -37,7 +48,7 @@ export function formatClaimStatement(claim: ClaimInference, t: Translate, langua
   } else {
     const others = claim.participants
       .filter((p) => !CONTEXT_ROLES.includes(p.role_type) || !object)
-      .map((p) => participantName(p, language))
+      .map((p) => qualifiedName(claim, p, t, language))
       .join(", ");
     statement = `${verb}: ${others}`;
   }

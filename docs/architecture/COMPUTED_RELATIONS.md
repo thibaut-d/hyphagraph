@@ -36,6 +36,19 @@ Consequences:
   or different disease contexts are **different claims**: they are never mixed.
 - The comparator (`control_group`) is reported with the claim but is not part of its key.
 - The claim id is a stable hash of the key (`claim_id`, 16 hex chars).
+- **Subgroup qualifiers** are part of the key. When graph consolidation splits a compound
+  entity into its head (`abdominal-pain` → `pain` + location `abdominal`,
+  `TODO-graph-consolidation.md`), it writes the qualifier as a flat scope key
+  `subgroup.<role>.<qualifier>` (e.g. `subgroup.target.location: "abdominal"`). On a key role
+  it is added to the claim key (value lower-cased and trimmed), so findings about the
+  subgroup are never pooled silently with findings about the head; readings of the head add
+  them up with a per-subgroup breakdown. On a non-key role (population…) it is ignored by
+  the key. The API returns them as `qualifiers` ({role_type, key, value}) and the statement
+  reads "duloxetine treats pain (location: abdominal)".
+- Free-text scope written at extraction (`timeframe` "3 months", `outcome_measure`, `route`…)
+  stays **out** of the key: its wording varies too much to identify a claim.
+- The key only grows when a subgroup qualifier is present: claims without one keep the id they
+  had before qualifiers existed.
 
 The extraction pipeline makes this possible by encoding the same claim the same way
 (`app/services/extraction_canonicalizer.py`): patient wrappers and abbreviations resolve to the
@@ -103,7 +116,7 @@ Reading:
 
 `GET /api/inferences/entity/{entity}` returns the entity's relations grouped by kind and
 `claim_inferences`: every claim the entity takes part in, ordered by coverage, with
-participants, comparators, score, confidence, disagreement, finding / context / source counts,
+participants, comparators, subgroup qualifiers, score, confidence, disagreement, finding / context / source counts,
 supporting / null / contradicting counts and the ids of the relations behind it.
 
 `GET /api/explain/claim/{entity}/{claim_id}` explains one claim: structured summary,
