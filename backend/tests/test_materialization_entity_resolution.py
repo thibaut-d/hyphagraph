@@ -182,3 +182,8 @@ async def test_hyphenation_variant_resolves(db_session):
     baduanjin = await _entity(db_session, "baduanjin")
 
     assert await resolve_entity_id(db_session, "ba-duan-jin") == baduanjin
+
+
+def test_nul_characters_are_dropped_before_materialization():
+    from app.services.extraction_review.materialization import _without_nul
+    assert _without_nul({"a": "x\x00y", "b": ["\x00z", 1], "c": None}) == {"a": "xy", "b": ["z", 1], "c": None}

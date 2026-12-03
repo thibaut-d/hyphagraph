@@ -58,6 +58,18 @@ def _relation_notes(relation_data: ExtractedRelation) -> dict[str, str] | None:
     return {"en": note_text}
 
 
+def _without_nul(value):
+    """Postgres text columns refuse NUL characters, which extraction output sometimes
+    carries over from the source text (staging keeps them: the json type accepts them)."""
+    if isinstance(value, str):
+        return value.replace("\x00", "")
+    if isinstance(value, dict):
+        return {k: _without_nul(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_without_nul(v) for v in value]
+    return value
+
+
 async def resolve_entity_id(db: AsyncSession, slug: str) -> UUID | None:
     """Existing entity an extracted slug refers to, so extraction never duplicates the graph.
 
@@ -174,7 +186,7 @@ async def materialize_entity(
     confirmed_by_user_id: UUID | None = None,
     confirmed_at: datetime | None = None,
 ) -> UUID:
-    entity_data = ExtractedEntity(**staged.extraction_data)
+    entity_data = ExtractedEntity(**_without_nul(staged.extraction_data))
 
     existing_id = await resolve_entity_or_compound(db, entity_data.slug)
     if existing_id:
@@ -221,7 +233,7 @@ async def materialize_relation(
     confirmed_by_user_id: UUID | None = None,
     confirmed_at: datetime | None = None,
 ) -> UUID:
-    relation_data = ExtractedRelation(**staged.extraction_data)
+    relation_data = ExtractedRelation(**_without_nul(staged.extraction_data))
 
     relation = Relation(source_id=staged.source_id)
     db.add(relation)
