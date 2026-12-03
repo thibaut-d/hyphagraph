@@ -1,6 +1,6 @@
 # Lecture par domaine de critères de jugement
 
-Statut : DOM-0 à DOM-4 faits sur dev (2026-12-03) ; production (DOM-5) à faire. Décision du 2026-12-03 : on s'appuie sur les domaines
+Statut : DOM-0 à DOM-5 faits (2026-12-03) : lecture par domaine en ligne sur algiagraph.com (release demo-20261203-204123, run `domains-2026-12-03-prod`). Décision du 2026-12-03 : on s'appuie sur les domaines
 de référence OMERACT (fibromyalgie) et IMMPACT (douleur chronique), adaptés à nos données.
 
 ## Problème
@@ -173,7 +173,16 @@ Pour un traitement A, une condition C et un domaine D :
   verdict, nombre d'études, détail dépliable par aspect, ligne « impact global »).
 - Maquette à valider avant de coder.
 
-### DOM-5 — Production
+### DOM-5 — Production ✅
+- Fait le 2026-12-03 : sauvegarde `hyphagraph-20261203T204306Z-pre-domains-2026-12-03.dump`,
+  release demo-20261203-204123 (migration 035), plan relu appliqué (139 liens, 0 refus, run
+  `domains-2026-12-03-prod`). Annulation : `undo_consolidation.py --run domains-2026-12-03-prod`.
+- Mesure fibromyalgie : avant, ~13 % des constats `treats` reposaient sur plus d'une source ;
+  après, 18 % des 329 constats par domaine (59) reposent sur plusieurs études, et 91 mesures
+  composites sont mises à part. Prégabaline vs placebo : douleur 6 études, sommeil 3,
+  impression globale 3, fatigue 3 (sans effet net).
+- À revoir : dans « Effets indésirables », « Bénéfique » se lit « moins d'effets
+  indésirables » ; libellé à clarifier avec la question `increases_risk` ci-dessous.
 - Sauvegarde, mise en ligne, application du plan relu, mesure avant / après sur la
   fibromyalgie.
 
