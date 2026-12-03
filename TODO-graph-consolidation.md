@@ -281,13 +281,36 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
   `sglt2-inhibitor-monotherapy` → monotherapy). Rejoué sur dev (run
   `compounds-2026-12-03-reviewed`) : 343 liens, 147 éclatements, 2 refus ;
   entités actives 2 745, affirmations 4 455, 243 à qualificatif.
-- [ ] GC-5 Sauvegarde, application du plan sur la base réelle, release — chaque
-  étape sur feu vert explicite. Ordre proposé : relire la liste des 163
-  éclatements (retirer les synonymes mal classés, ex. `exercise-interventions`)
-  → release du code (migrations 032 et 033) → sauvegarde → reclassification
-  incrémentale sur la base réelle (elle a reçu des sources depuis la copie
-  dev) → `--apply` → mesures → éventuellement tâche périodique
-  (classification incrémentale + application) dans l'ingestion autonome.
+- [x] GC-5 Sauvegarde, application du plan sur la base réelle, release — chaque
+  étape sur feu vert explicite.
+  Fait le 2026-12-03 (feux verts « Lance » puis « go ») : release
+  `demo-20261203-153520` (migrations 032/033, tables vides, site vérifié) ;
+  sauvegarde `/srv/backups/hyphagraph/hyphagraph-20261203T170028Z-pre-consolidation-2026-12-03.dump` ;
+  aucun candidat nouveau sur la base réelle (copie dev du jour), donc pas de
+  reclassification ; `--apply` du plan relu, run `compounds-2026-12-03-prod` :
+  343 liens, 147 éclatements, 2 refus — identique à dev.
+
+  | Mesure (production) | Avant | Après |
+  |---|---|---|
+  | Entités actives | 2 892 | 2 745 |
+  | Candidats composites | 1 028 | 881 |
+  | Affirmations | 4 461 | 4 455 |
+  | Affirmations avec ≥ 2 preuves | 418 | 422 |
+  | Affirmations à qualificatif | 0 | 243 |
+  | API fibromyalgia / pain | 3,35 s / 1,92 s | 3,15 s / 3,76 s |
+
+  Annulation si besoin : `scripts/undo_consolidation.py --run
+  compounds-2026-12-03-prod --confirm` dans le conteneur API de la démo.
+
+### Suites
+- [ ] GC-6 Redirection de l'URL d'un composé éclaté ou fusionné vers sa tête
+  (404 aujourd'hui).
+- [ ] GC-7 Performance des roll-ups (pain : 1,9 → 3,8 s, +1,5 Mo) : chargement
+  à la demande ou pagination, avec RDS-E2.
+- [ ] GC-8 Reclassification périodique des nouveaux candidats
+  (`--plan new.json --skip-plan backend/data/consolidation/*.json`, relecture,
+  `--apply`) : à brancher dans l'ingestion autonome, sur feu vert (cron de
+  production).
 
 ## Validation
 - Tests backend ciblés + suite inférence ; tests frontend des vues touchées.
@@ -303,4 +326,4 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-in progress — phases 0 à 4 faites le 2026-12-03 (données modifiées sur dev seulement) ; prochaine étape : phase 5 (production, sur feu vert explicite).
+done (phases 0 à 5) le 2026-12-03, en production ; suites GC-6 à GC-8 ouvertes.
