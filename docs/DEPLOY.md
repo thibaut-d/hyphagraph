@@ -60,7 +60,12 @@ Other commands: `make demo-status`, `make demo-logs`, `make demo-backup`, `make 
   container: PubMed search per topic of `backend/ingestion/topics.json` (systematic reviews and
   meta-analyses, last 10 years), import, extraction, auto-commit, display names. Least-covered
   topics first; 8 new studies per batch by default (about 10 minutes, roughly $2 of LLM).
-- Cron line (`ubuntu` crontab): `41 4 * * * /srv/hyphagraph/scripts/ingest-cron.sh`
+- Cron lines (`ubuntu` crontab), installed 2026-12-03: fibromyalgia topics on weekdays, the
+  general chronic-pain guide topics at weekends, each batch capped at $5:
+  `41 4 * * 1-5 /srv/hyphagraph/scripts/ingest-cron.sh --topics ingestion/fibromyalgia.json --per-topic 1 --max-cost 5`
+  and `41 4 * * 0,6 /srv/hyphagraph/scripts/ingest-cron.sh --max-cost 5`.
+  First unattended-style batch (2026-12-03, 8 fibromyalgia reviews): 69/69 relations admitted,
+  31 new entities, $1.71, 7 minutes.
 - One JSON report per batch in `/srv/hyphagraph-ingest/ingest.log` (studies imported, relations
   staged / admitted, topic coverage). Errors go to `ingest.err`.
 - Quality guard: if more than 30 % of extractions fail or fewer than 50 % of staged relations are
