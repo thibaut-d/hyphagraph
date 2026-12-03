@@ -13,11 +13,13 @@ from app.schemas.entity import (
     EntityWrite,
     EntityRead,
 )
+from app.schemas.entity_hierarchy import EntityHierarchyRead, HierarchyLinkRead
 from app.schemas.entity_merge import EntityMergeCandidate, EntityMergeResult
 from app.schemas.filters import EntityFilters, EntityFilterOptions, EntitySort
 from app.schemas.pagination import PaginatedResponse
 from app.services.entity_service import EntityService
 from app.services.entity_merge_service import EntityMergeService
+from app.services.entity_subsumption_service import EntitySubsumptionService
 from app.services.entity_prefill_service import EntityPrefillService
 from app.services.entity_suggest_service import EntitySuggestService
 from app.dependencies.auth import get_current_user, get_current_active_superuser
@@ -191,6 +193,25 @@ async def get_entity(
     service: EntityService = Depends(get_entity_service),
 ):
     return await service.get_by_ref(entity_ref)
+
+@router.get("/{entity_ref}/hierarchy", response_model=EntityHierarchyRead)
+async def get_entity_hierarchy(
+    entity_ref: str,
+    service: EntityService = Depends(get_entity_service),
+    db: AsyncSession = Depends(get_db),
+):
+    """Direct parents and children of an entity in the "is a kind of" hierarchy."""
+    entity = await service.get_by_ref(entity_ref)
+    hierarchy = EntitySubsumptionService(db)
+
+    def read(links):
+        return [HierarchyLinkRead(**link.__dict__) for link in links]
+
+    return EntityHierarchyRead(
+        entity_id=entity.id,
+        parents=read(await hierarchy.parents(entity.id)),
+        children=read(await hierarchy.children(entity.id)),
+    )
 
 @router.put("/{entity_id}", response_model=EntityRead)
 async def update_entity(

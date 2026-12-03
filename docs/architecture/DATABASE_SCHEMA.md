@@ -33,6 +33,23 @@ Key fields:
 
 - `entity_id`, `term`, `language`, `display_order`, `is_display_name`, `term_kind`
 
+### EntitySubsumption
+
+"Child is a kind of parent" link between two entities (`chronic-low-back-pain` is a
+`low-back-pain`). The child keeps its own relations; readings of the parent may add
+them up with a per-child breakdown (see `TODO-graph-consolidation.md`). The hierarchy
+is a directed acyclic graph: several parents are allowed, cycles are refused by
+`EntitySubsumptionService`. Links are never deleted, only deactivated with who, when
+and why; merging an entity moves its links onto the surviving entity (or retires
+them when they would become self-links, duplicates or cycles).
+
+Key fields:
+
+- `child_entity_id`, `parent_entity_id`, `origin` (`consolidation` | `manual`),
+  `reason`, `created_by_user_id`, `created_at`, `is_active`, `deactivated_at`,
+  `deactivated_by_user_id`, `deactivation_reason`
+- check constraint: child differs from parent; unique active pair (partial index)
+
 ### Source
 
 Documentary source from which relations originate.
@@ -128,6 +145,8 @@ same id across requests.
 - `trust_level`, `confidence`, and `uncertainty` are bounded numeric values
 - category slugs and user emails are unique
 - entity terms are unique per entity, term, and language
+- an entity is never a kind of itself, and at most one active link exists per
+  (child, parent)
 
 ## Design guardrails
 

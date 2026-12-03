@@ -117,11 +117,19 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
   `normalize_outcomes.py`).
 
 ### Phase 1 — Hiérarchie « est un »
-- [ ] GC-1 Table `entity_subsumptions` (enfant, parent, origine
+- [x] GC-1 Table `entity_subsumptions` (enfant, parent, origine
   règle/modèle, raison, auteur, date, actif) + migration Alembic ; refus des
   cycles et des auto-liens ; historique conservé (désactivation, pas
   suppression). Service + lecture API (parents/enfants dans la fiche entité).
   Tests. Mise à jour `docs/architecture/DATABASE_SCHEMA.md`.
+  Fait le 2026-12-03 : modèle `EntitySubsumption`, migration
+  `032_entity_subsumptions` (aller-retour vérifié sur dev), service
+  `EntitySubsumptionService` (DAG, plusieurs parents, cycles refusés,
+  désactivation historisée), report des liens dans `EntityMergeService` lors
+  d'une fusion, `GET /api/entities/{ref}/hierarchy`. Tests :
+  `tests/test_entity_subsumption.py` (12) ; suite backend complète verte
+  (1 002). Base de dev migrée, table vide tant que la phase 2 n'est pas
+  appliquée.
 
 ### Phase 2 — Décomposition réversible
 - [ ] GC-2a Enregistrement de décomposition : entité source, cible, qualificatif
@@ -176,4 +184,4 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-in progress — phase 0 faite et GC-0d décidé le 2026-12-03 ; prochaine étape : phase 1.
+in progress — phases 0 et 1 faites le 2026-12-03 ; prochaine étape : phase 2 (GC-2d d'abord).

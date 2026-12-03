@@ -28,7 +28,7 @@ from app.schemas.entity_merge import (
     EntityMergeResult,
     StagedEntityMergeCandidate,
 )
-
+from app.services.entity_subsumption_service import EntitySubsumptionService
 
 logger = logging.getLogger(__name__)
 
@@ -251,6 +251,11 @@ class EntityMergeService:
                 target_slug=target_revision.slug,
             )
             self.db.add(merge_record)
+
+            # Keep the is-a hierarchy on the surviving entity (TODO-graph-consolidation.md).
+            await EntitySubsumptionService(self.db).repoint_after_merge(
+                source_entity_id, target_entity_id, user_id=merged_by_user_id
+            )
 
             # Mark source entity as merged.
             # Set is_merged=True on the Entity row so list/search/export queries
