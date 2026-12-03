@@ -103,8 +103,23 @@ Pour un traitement A, une condition C et un domaine D :
 - 577 entités distinctes en position de critère dans les relations de traitement
   (2 822 rôles) ; les 300 plus fréquentes couvrent 90 % des rôles ; 307 n'apparaissent qu'une
   fois. Catégories : outcomes 304, diseases 146, symptoms 96, biomarkers 15, autres 16.
-- À mesurer : part des critères qui sont des conditions (`low-back-pain` en critère), part de
-  composites, et le gain attendu (conclusions à une étude qui rejoindraient un domaine).
+- Mesure du 2026-12-03 sur la fibromyalgie (classement approximatif par mots-clés, sans IA,
+  sur les 595 conclusions « traite » et leurs 98 critères) :
+  - répartition : douleur 138, composites (FIQ, `fibromyalgia`, symptômes…) 112, émotionnel 83,
+    sommeil 63, qualité de vie 63, fatigue 37, fonction physique 37, sensibilité 14, impression
+    globale 8, raideur 5, autres 4 ; 31 non classées (coûts, `responder-rate`, `safety`…) ;
+  - gain : sur 517 conclusions à une seule étude, **103 (20 %)** rejoindraient un domaine où
+    figure une autre conclusion du même traitement et du même comparateur ; les groupes à
+    ≥ 2 études passeraient de 78 conclusions à 90 groupes ;
+  - **plafond réel** : 146 sources seulement portent des relations de traitement sur la
+    fibromyalgie, et **95 des 146 traitements (65 %) ne sont étudiés que par une seule
+    source** ; 457 des 539 couples traitement–critère n'ont qu'une source. L'éclatement des
+    critères n'explique donc qu'une part des 87 % : le corpus est petit au regard du nombre
+    d'interventions.
+  - point de vigilance : nos sources sont des revues systématiques et méta-analyses ; deux
+    revues sur le même traitement reprennent souvent les mêmes essais. Additionner des revues
+    compte ces essais plusieurs fois. À traiter avant de présenter des sommes comme plus
+    solides qu'elles ne sont.
 
 ### DOM-1 — Grille et stockage
 - Fichier `backend/data/outcome_domains.json` : domaines, sous-domaines (émotionnel →
