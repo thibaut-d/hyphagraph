@@ -264,6 +264,13 @@ async def apply(args) -> None:
     entries = json.loads(args.apply.read_text())["entries"]
     subtypes = [e for e in entries if e["final"] == "subtype"]
     splits = sorted((e for e in entries if e["final"] == "qualifier"), key=lambda e: -len(e["slug"]))
+    if args.no_pooling:
+        # Unattended runs: pooling a measure into its concept (outcome_measure) was the main
+        # source of errors at review; leave those to a reviewed run.
+        deferred = [e for e in splits if e["qualifier_key"] == "outcome_measure"]
+        splits = [e for e in splits if e["qualifier_key"] != "outcome_measure"]
+        if deferred:
+            print(f"{len(deferred)} outcome_measure splits deferred (--no-pooling).")
     if args.limit:
         subtypes, splits = subtypes[: args.limit], splits[: args.limit]
     outcome = Counter()
@@ -333,6 +340,8 @@ if __name__ == "__main__":
     parser.add_argument("--skip-plan", type=Path, action="append", default=[],
                         help="earlier plan whose candidates are not classified again (repeatable): incremental runs")
     parser.add_argument("--apply", type=Path, help="apply this existing plan (changes the data)")
+    parser.add_argument("--no-pooling", action="store_true",
+                        help="with --apply: skip outcome_measure splits (unattended runs)")
     parser.add_argument("--run", help="label of the applied run (needed with --apply, used to undo it)")
     parser.add_argument("--limit", type=int, help="classify only the N most used candidates (with --apply: first N of each)")
     parser.add_argument("--batch", type=int, default=30)

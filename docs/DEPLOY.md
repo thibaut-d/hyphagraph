@@ -68,6 +68,21 @@ Other commands: `make demo-status`, `make demo-logs`, `make demo-backup`, `make 
   log, fix, then delete the file to resume.
 - Dry run (shows what would be imported): `docker exec -w /app hyphagraph-demo-api-1 uv run --offline python scripts/ingest.py`
 
+### Weekly graph consolidation
+
+- `scripts/consolidate-cron.sh` (TODO-graph-consolidation.md, GC-8) classifies the compound
+  entities no earlier plan has seen (`consolidate_compounds.py --skip-plan`, two models, spend
+  capped by `CONSOLIDATE_MAX_COST`, default $3) and applies the confirmed decisions: is-a links
+  and subgroup splits. `outcome_measure` poolings are never applied unattended
+  (`--no-pooling`); they stay proposals in the plan for a reviewed run.
+- Cron line (`ubuntu` crontab): `23 5 * * 0 /srv/hyphagraph/scripts/consolidate-cron.sh`
+  (Sundays). Nothing new to classify costs nothing.
+- Plans, outputs and one JSON line per run in `/srv/hyphagraph-ingest/consolidation/`
+  (`consolidation.log`; errors in `consolidation.err`). Paused while
+  `/srv/hyphagraph-ingest/consolidation/PAUSED` or the ingestion `PAUSED` flag exists.
+- Undo a run: `docker exec -w /app hyphagraph-demo-api-1 uv run --offline python
+  scripts/undo_consolidation.py --run <run label from the log> --confirm`.
+
 ### Graph cleanup scripts
 
 Run in the API container (`docker exec -w /app <api> uv run --offline python scripts/<name>.py`),

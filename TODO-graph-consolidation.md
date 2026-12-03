@@ -320,10 +320,17 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
   lecture principale 2,1 s (au lieu de 3,8 s), roll-ups 3,0 s en arrière-plan ;
   fibromyalgia 2,8 s + 2,6 s ; low-back-pain 0,1 s + 0,6 s. Le coût de fond
   de l'API (RDS-E2) reste à traiter.
-- [ ] GC-8 Reclassification périodique des nouveaux candidats
+- [x] GC-8 Reclassification périodique des nouveaux candidats
   (`--plan new.json --skip-plan backend/data/consolidation/*.json`, relecture,
   `--apply`) : à brancher dans l'ingestion autonome, sur feu vert (cron de
   production).
+  Fait le 2026-12-03 (feu vert « Ok pour les deux ») : `scripts/consolidate-cron.sh`,
+  hebdomadaire (dimanche 05:23 UTC), plafond $3, plans conservés dans
+  `/srv/hyphagraph-ingest/consolidation/` pour ne jamais reclasser un candidat ;
+  application sans les mises en commun `outcome_measure` (`--no-pooling`, principale
+  source d'erreurs à la relecture). Testé de bout en bout sur dev (composé
+  factice `postdischarge-nausea` → nausea + timeframe, $0,01, puis annulé et
+  retiré). Documenté dans `docs/DEPLOY.md`.
 
 ## Validation
 - Tests backend ciblés + suite inférence ; tests frontend des vues touchées.
@@ -339,4 +346,4 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-done (phases 0 à 5) le 2026-12-03, en production ; GC-6 et GC-7 faits (à publier), GC-8 en attente de feu vert.
+done (phases 0 à 5) le 2026-12-03, en production ; GC-6, GC-7 et GC-8 faits.
