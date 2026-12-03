@@ -60,9 +60,9 @@ variants, and split compounds; weekly consolidation only handles compounds.
 
 ## Chantiers dédiés
 
-- [ ] Refonte design sur le template Horizon UI — plan et suivi dans
+- [x] Refonte design sur le template Horizon UI — plan et suivi dans
   [`TODO-redesign.md`](TODO-redesign.md).
-- [ ] Consolidation du graphe (entités composites : éclatement en qualificatifs
+- [x] Consolidation du graphe (entités composites : éclatement en qualificatifs
   + hiérarchie « est un ») — plan et suivi dans
   [`TODO-graph-consolidation.md`](TODO-graph-consolidation.md).
 
