@@ -8,7 +8,9 @@ from app.schemas.common_types import ScopeFilter
 from app.schemas.inference import InferenceDetailRead, InferenceRead
 from app.services.inference.claims import Claim, group_claims, load_source_trust
 from app.services.inference.detail_views import build_inference_detail_read
+from app.services.entity_subsumption_service import EntitySubsumptionService
 from app.services.inference.read_models import build_inference_read, matches_scope, relation_reads
+from app.services.inference.rollup import group_rollup_claims
 from app.services.source_service import SourceService
 
 
@@ -34,7 +36,15 @@ class InferenceService:
         entity_id: UUID,
         scope_filter: Optional[ScopeFilter] = None,
     ):
-        relations = await self.repo.list_by_entity(entity_id)
+        return self._filter(await self.repo.list_by_entity(entity_id), scope_filter)
+
+    async def _descendant_relations(self, entity_id: UUID, scope_filter: Optional[ScopeFilter] = None):
+        """Subtypes of the entity (is-a hierarchy) and their relations, for roll-up claims."""
+        descendants = await EntitySubsumptionService(self.db).descendant_ids(entity_id)
+        return descendants, self._filter(await self.repo.list_by_entities(descendants), scope_filter)
+
+    @staticmethod
+    def _filter(relations, scope_filter: Optional[ScopeFilter]):
         if scope_filter:
             return [relation for relation in relations if matches_scope(relation, scope_filter)]
         return relations
@@ -52,7 +62,10 @@ class InferenceService:
                 (e.g. {"population": "adults"}).
         """
         relations = await self._list_filtered_relations(entity_id, scope_filter)
-        return await build_inference_read(self.db, entity_id, relations)
+        descendants, descendant_relations = await self._descendant_relations(entity_id, scope_filter)
+        return await build_inference_read(
+            self.db, entity_id, relations, descendants=descendants, descendant_relations=descendant_relations
+        )
 
     async def get_detail_for_entity(
         self,
@@ -71,8 +84,20 @@ class InferenceService:
         claim_id: str,
         scope_filter: Optional[ScopeFilter] = None,
     ) -> Claim | None:
-        """One claim of the entity with its per-relation evidence (for explanations)."""
+        """One claim of the entity with its per-relation evidence (for explanations):
+        one of its own claims, or one of its roll-up claims (subtypes and subgroups)."""
         relations = await self._list_filtered_relations(entity_id, scope_filter)
         reads = await relation_reads(self.db, relations)
         source_trust = await load_source_trust(self.db, {r.source_id for r in reads})
-        return next((c for c in group_claims(reads, source_trust) if c.claim_id == claim_id), None)
+        own = next((c for c in group_claims(reads, source_trust) if c.claim_id == claim_id), None)
+        if own is not None:
+            return own
+        descendants, descendant_relations = await self._descendant_relations(entity_id, scope_filter)
+        own_ids = {r.id for r in reads}
+        extra = [r for r in await relation_reads(self.db, descendant_relations) if r.id not in own_ids]
+        source_trust |= await load_source_trust(self.db, {r.source_id for r in extra})
+        return next(
+            (c for c, _ in group_rollup_claims([*reads, *extra], entity_id, descendants, source_trust)
+             if c.claim_id == claim_id),
+            None,
+        )

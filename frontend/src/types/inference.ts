@@ -16,6 +16,21 @@ export interface ClaimQualifier {
   value: string;
 }
 
+/** One part of a roll-up claim: the entity itself, one of its subtypes, or a subgroup. */
+export interface ClaimBreakdownItem {
+  component: "direct" | "subtype" | "subgroup";
+  entity_id: string;
+  entity_slug?: string | null;
+  display_names?: Record<string, string>;
+  qualifiers: ClaimQualifier[];
+  score: number | null;
+  finding_count: number;
+  source_count: number;
+  supporting_count: number;
+  contradicting_count: number;
+  neutral_count: number;
+}
+
 /**
  * Aggregated evidence for one claim (relation kind + key participants) across sources.
  * score: weighted mean of findings (+1 supports, 0 null finding, -1 contradicts),
@@ -39,12 +54,15 @@ export interface ClaimInference {
   contradicting_count: number;
   neutral_count: number;
   relation_ids: string[];
+  breakdown?: ClaimBreakdownItem[];  // roll-up claims only
 }
 
 export interface InferenceRead {
   entity_id: string;
   relations_by_kind: Record<string, RelationRead[]>;
   claim_inferences?: ClaimInference[];
+  /** The entity read with its subtypes and subgroups, summed with a per-part breakdown. */
+  rollup_claims?: ClaimInference[];
 }
 
 export interface EvidenceItemRead extends RelationRead {

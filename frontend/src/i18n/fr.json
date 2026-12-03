@@ -180,7 +180,10 @@
     "tab_overview": "Vue d'ensemble",
     "tab_evidence": "Preuves",
     "tabs_label": "Vues de l'entité",
-    "breadcrumb": "Fil d'Ariane de l'entité"
+    "breadcrumb": "Fil d'Ariane de l'entité",
+    "hierarchy_parents": "Sorte de :",
+    "hierarchy_children": "Sous-types :",
+    "hierarchy_more": "+{{count}} autres"
   },
   "entity_ai_synthesis": {
     "title": "Synthèse IA",
@@ -547,7 +550,9 @@
     "show_more": "Afficher {{count}} de plus ({{remaining}} non affichées)",
     "claims_summary": "{{total}} affirmations, dont {{flagged}} penchent vers la contradiction ou sont disputées (toujours listées en premier).",
     "flagged_claims_title": "Affirmations contredites ou disputées",
-    "other_claims_title": "Autres affirmations, par quantité de preuves"
+    "other_claims_title": "Autres affirmations, par quantité de preuves",
+    "rollup_title": "En incluant les sous-types et sous-groupes",
+    "rollup_description": "Ces affirmations additionnent les résultats sur cette entité et sur ses sous-types (par exemple la lombalgie chronique sous la lombalgie) ou sous-groupes (par exemple la douleur abdominale sous la douleur). Chaque partie garde ses propres comptes : un sous-type qui contredit les autres reste visible."
   },
   "filters": {
     "title": "Filtres",
@@ -957,7 +962,11 @@
       "dosage": "dose",
       "frequency": "fréquence",
       "location": "localisation"
-    }
+    },
+    "breakdown_title": "Additionne",
+    "part_direct": "{{name}} proprement dit",
+    "part_subtype": "{{name}} (sous-type)",
+    "part_subgroup": "{{name}}, {{detail}}"
   },
   "evidence": {
     "header_claim": "Preuves pour : {{claim}}",

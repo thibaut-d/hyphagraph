@@ -16,6 +16,7 @@ import type { InferenceRead } from '../../types/inference';
 // Mock the API modules
 vi.mock('../../api/entities', () => ({
   getEntity: vi.fn(),
+  getEntityHierarchy: vi.fn(() => Promise.resolve({ entity_id: 'x', parents: [], children: [] })),
   deleteEntity: vi.fn(),
 }));
 

@@ -112,6 +112,26 @@ Reading:
 
 ---
 
+## 3b. Roll-up claims: subtypes and subgroups added up
+
+Reading an entity E also returns `rollup_claims` (`app/services/inference/rollup.py`): E read
+together with its subtypes (active `entity_subsumptions` descendants: `chronic-low-back-pain`
+under `low-back-pain`) and its subgroups (subgroup qualifiers on E's role: `pain` with location
+`abdominal`). A relation joins E's roll-up when, in a key role, a descendant stands where E would
+(replaced by E, part "subtype"), or E carries subgroup qualifiers (dropped, part "subgroup"),
+or E stands plainly (part "direct"). The rewritten relations are grouped like any claim and
+scored with the same formula, so a source still votes once.
+
+Each roll-up claim lists its `breakdown`: one entry per part with its own score and
+supporting / null / contradicting counts, so a subtype that contradicts the others stays visible
+at the parent level. Roll-ups exist only where they add something: two parts or more, or a
+subtype part (a lone subgroup part is already one of E's own claims). They are returned apart
+from `claim_inferences`, which are unchanged, so no list counts a finding twice. Their ids are
+distinct from the direct claim's; `/api/explain/claim/{entity}/{claim_id}` explains them with
+the original relations (each still naming the subtype it was about).
+
+---
+
 ## 4. What the API returns
 
 `GET /api/inferences/entity/{entity}` returns the entity's relations grouped by kind and

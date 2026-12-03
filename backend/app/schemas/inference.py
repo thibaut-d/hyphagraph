@@ -23,6 +23,22 @@ class ClaimQualifier(Schema):
     value: str
 
 
+class ClaimBreakdownItem(Schema):
+    """One part of a roll-up claim: the read entity itself ("direct"), one of its
+    subtypes ("subtype", entity), or a subgroup of it ("subgroup", qualifiers)."""
+    component: str  # direct | subtype | subgroup
+    entity_id: UUID
+    entity_slug: Optional[str] = None
+    display_names: dict[str, str] = {}
+    qualifiers: list[ClaimQualifier] = []
+    score: Optional[float] = Field(None, ge=-1.0, le=1.0)
+    finding_count: int = 0
+    source_count: int = 0
+    supporting_count: int = 0
+    contradicting_count: int = 0
+    neutral_count: int = 0
+
+
 class ClaimInference(Schema):
     """Aggregated evidence for one claim (relation kind + key participants), across sources.
 
@@ -47,12 +63,17 @@ class ClaimInference(Schema):
     contradicting_count: int = 0
     neutral_count: int = 0
     relation_ids: list[UUID] = []
+    # Roll-up claims only (InferenceRead.rollup_claims): the parts added up, each with its own score.
+    breakdown: list[ClaimBreakdownItem] = []
 
 
 class InferenceRead(Schema):
     entity_id: UUID
     relations_by_kind: dict[str, list[RelationRead]]
     claim_inferences: list[ClaimInference] = []  # Aggregated evidence per claim
+    # The entity read together with its subtypes (is-a hierarchy) and subgroups
+    # (subgroup qualifiers on its role), summed with a per-part breakdown.
+    rollup_claims: list[ClaimInference] = []
 
 
 class EvidenceItemRead(RelationRead):

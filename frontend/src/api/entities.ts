@@ -166,3 +166,22 @@ export function smartSuggestEntities(
     }),
   });
 }
+
+export interface HierarchyLink {
+  link_id: string;
+  entity_id: string;
+  slug: string;
+  origin: "consolidation" | "manual";
+  reason?: string | null;
+}
+
+export interface EntityHierarchy {
+  entity_id: string;
+  parents: HierarchyLink[];
+  children: HierarchyLink[];
+}
+
+/** Direct "is a kind of" parents and subtypes of an entity. */
+export function getEntityHierarchy(id: string, signal?: AbortSignal): Promise<EntityHierarchy> {
+  return apiFetch(`/entities/${id}/hierarchy`, { signal });
+}

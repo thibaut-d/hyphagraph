@@ -23,7 +23,12 @@ import {
   formatRelationContext,
   normalizeRelationDirection,
 } from "../utils/relationPresentation";
-import { claimPath, formatClaimComparators, formatClaimStatement } from "../utils/claimPresentation";
+import {
+  claimPath,
+  formatBreakdownPart,
+  formatClaimComparators,
+  formatClaimStatement,
+} from "../utils/claimPresentation";
 
 function getScoreInterpretation(score: number | null): {
   key: "supports" | "contradicts" | "mixed" | "none";
@@ -157,6 +162,41 @@ function InferenceLegend() {
   );
 }
 
+/** Roll-up claims: each part with its own counts, so a subtype's contradictions stay visible. */
+function ClaimBreakdown({ claim }: { claim: ClaimInference }) {
+  const { t, i18n } = useTranslation();
+  if (!claim.breakdown?.length) return null;
+  return (
+    <Box sx={{ mt: 2 }}>
+      <Typography variant="subtitle2" gutterBottom>
+        {t("claim.breakdown_title", "Adds up")}
+      </Typography>
+      <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.5 }}>
+        {claim.breakdown.map((part) => (
+          <Typography component="li" variant="body2" key={`${part.component}-${part.entity_id}-${part.qualifiers.map((q) => q.value).join(",")}`}>
+            {part.component === "subtype" && part.entity_slug ? (
+              <Link component={RouterLink} to={`/entities/${part.entity_slug}`}>
+                {formatBreakdownPart(part, t, i18n?.language)}
+              </Link>
+            ) : (
+              formatBreakdownPart(part, t, i18n?.language)
+            )}
+            {" — "}
+            <Box component="span" sx={{ color: part.contradicting_count > 0 ? "warning.main" : "text.secondary" }}>
+              {t("claim.findings_chip", {
+                defaultValue: "{{supporting}} supporting · {{neutral}} null · {{contradicting}} contradicting",
+                supporting: part.supporting_count,
+                neutral: part.neutral_count,
+                contradicting: part.contradicting_count,
+              })}
+            </Box>
+          </Typography>
+        ))}
+      </Stack>
+    </Box>
+  );
+}
+
 function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: string }) {
   const { t, i18n } = useTranslation();
   const { score, confidence, disagreement } = claim;
@@ -259,6 +299,7 @@ function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: str
             <ScoreBar score={score} />
           </Box>
         )}
+        <ClaimBreakdown claim={claim} />
       </CardContent>
     </Card>
   );
@@ -337,6 +378,7 @@ export function InferenceBlock({
     return [flagged, other];
   }, [claimInferences]);
   const claimList = useProgressiveList(otherClaims, CLAIM_PAGE);
+  const rollupList = useProgressiveList(inference?.rollup_claims ?? [], CLAIM_PAGE);
 
   if (!inference) {
     return null;
@@ -384,6 +426,26 @@ export function InferenceBlock({
               <ClaimCard key={claim.claim_id} claim={claim} entityRef={entityRef} />
             ))}
             <ShowMoreButton remaining={claimList.remaining} step={CLAIM_PAGE} onClick={claimList.showMore} />
+          </Stack>
+        </Box>
+      )}
+
+      {rollupList.shown.length > 0 && (
+        <Box>
+          <Typography variant="h5" gutterBottom>
+            {t("inference.rollup_title", "Including subtypes and subgroups")}
+          </Typography>
+          <Typography variant="body2" color="text.secondary" paragraph>
+            {t(
+              "inference.rollup_description",
+              "These claims add up the findings about this entity and about its subtypes (for example chronic low back pain under low back pain) or subgroups (for example abdominal pain under pain). Each part keeps its own counts: a subtype that contradicts the others stays visible."
+            )}
+          </Typography>
+          <Stack spacing={2}>
+            {rollupList.shown.map((claim) => (
+              <ClaimCard key={claim.claim_id} claim={claim} entityRef={entityRef} />
+            ))}
+            <ShowMoreButton remaining={rollupList.remaining} step={CLAIM_PAGE} onClick={rollupList.showMore} />
           </Stack>
         </Box>
       )}

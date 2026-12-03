@@ -1,4 +1,4 @@
-import type { ClaimInference, ClaimParticipant } from "../types/inference";
+import type { ClaimBreakdownItem, ClaimInference, ClaimParticipant } from "../types/inference";
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
@@ -76,4 +76,19 @@ export function formatClaimComparators(claim: ClaimInference, t: Translate, lang
 
 export function claimPath(entityRef: string, claimId: string): string {
   return `/entities/${entityRef}/claims/${claimId}`;
+}
+
+/** "chronic-pain (subtype)", "pain — location: abdominal", "pain itself". */
+export function formatBreakdownPart(part: ClaimBreakdownItem, t: Translate, language?: string): string {
+  const name = participantName({ role_type: "", ...part }, language);
+  if (part.component === "direct") {
+    return t("claim.part_direct", { defaultValue: "{{name}} itself", name });
+  }
+  if (part.component === "subtype") {
+    return t("claim.part_subtype", { defaultValue: "{{name}} (subtype)", name });
+  }
+  const detail = part.qualifiers
+    .map((q) => `${t(`claim.qualifier.${q.key}`, { defaultValue: humanize(q.key) })}: ${q.value}`)
+    .join(", ");
+  return t("claim.part_subgroup", { defaultValue: "{{name}}, {{detail}}", name, detail });
 }

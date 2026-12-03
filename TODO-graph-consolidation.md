@@ -203,15 +203,34 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
     doit lire `entity_decompositions` pour résoudre vers tête + qualificatif.
 
 ### Phase 3 — Inférence qui remonte les sous-types
-- [ ] GC-3 Lecture d'une entité : ses affirmations propres + des affirmations
+- [x] GC-3 Lecture d'une entité : ses affirmations propres + des affirmations
   agrégées sur ses descendants **et sur ses qualificatifs de sous-groupe**
   (rôle clé remplacé par l'entité lue), **avec le détail par sous-type ou
   qualificatif** (score, nombre de preuves, contradictions). Les
   contradictions d'un sous-type restent visibles au niveau parent.
   `docs/architecture/COMPUTED_RELATIONS.md` mis à jour. Tests.
   Attention au temps de l'API (déjà ~4,7 s pour fibromyalgia, RDS-E2).
-- [ ] GC-3b Interface : « inclut N sous-types » sur la fiche, détail par
+- [x] GC-3b Interface : « inclut N sous-types » sur la fiche, détail par
   sous-type dans l'affirmation, liens parent/enfants.
+  Fait le 2026-12-03. Backend : `app/services/inference/rollup.py`,
+  `InferenceRead.rollup_claims` séparé de `claim_inferences` (inchangées,
+  aucune preuve comptée deux fois dans une liste), `breakdown` par partie
+  (direct / sous-type / sous-groupe) avec score et comptes propres ; roll-up
+  seulement s'il apporte quelque chose (≥ 2 parties ou un sous-type) ;
+  explication des roll-ups via `get_claim` avec les relations d'origine.
+  `RelationRepository.list_by_entities` (une requête pour tous les
+  descendants). Interface : section « En incluant les sous-types et
+  sous-groupes » avec détail par partie (liens vers les sous-types,
+  contradictions en couleur), liens « Sorte de / Sous-types » sous l'en-tête de
+  la fiche (`EntityHierarchyLinks`). Tests : backend 6
+  (`tests/test_inference_rollup.py`), frontend 4. Vérifié à l'écran sur dev
+  (low-back-pain : exercise-therapy → pain additionne CNSLBP 5 pour,
+  aiguë 4 nuls, chronique 1 pour).
+  Mesures dev : pain 92 descendants, 891 roll-ups, API ~3,2 s (2,0 s avant),
+  +1,5 Mo de réponse ; fibromyalgia 16 roll-ups, ~3,4 s (2,9 s). Coût à
+  traiter avec RDS-E2 (pagination ou chargement à la demande des roll-ups).
+  Reste : redirection de l'URL d'un composé éclaté vers sa tête (404 comme
+  pour les fusions).
 
 ### Phase 4 — Prévention à l'extraction
 - [ ] GC-4 Règle de prompt (entités atomiques, modificateurs en portée),
@@ -237,4 +256,4 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-in progress — phases 0, 1 et 2 faites le 2026-12-03 (appliquée sur dev seulement) ; prochaine étape : phase 3 (remontée avec détail).
+in progress — phases 0 à 3 faites le 2026-12-03 (données modifiées sur dev seulement) ; prochaine étape : phase 4 (prévention à l'extraction).

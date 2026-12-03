@@ -39,6 +39,29 @@ class RelationRepository:
         result = await self.db.execute(stmt)
         return list(result.scalars().all())
 
+    async def list_by_entities(self, entity_ids: set[UUID]) -> list[Relation]:
+        """Current confirmed relations involving any of these entities (one query pair)."""
+        if not entity_ids:
+            return []
+        stmt_ids = (
+            select(Relation.id)
+            .join(RelationRevision)
+            .join(RelationRoleRevision)
+            .where(RelationRevision.is_current == True)  # noqa: E712
+            .where(RelationRevision.status == "confirmed")
+            .where(RelationRoleRevision.entity_id.in_(entity_ids))
+            .where(Relation.is_rejected == False)  # noqa: E712
+        )
+        relation_ids = {row[0] for row in (await self.db.execute(stmt_ids)).all()}
+        if not relation_ids:
+            return []
+        stmt = (
+            select(Relation)
+            .where(Relation.id.in_(relation_ids))
+            .options(selectinload(Relation.revisions).selectinload(RelationRevision.roles))
+        )
+        return list((await self.db.execute(stmt)).scalars().unique().all())
+
     async def list_by_entity(self, entity_id: UUID) -> list[Relation]:
         """Find all relations involving an entity via RelationRoleRevision."""
         # Get relation IDs via RelationRoleRevision

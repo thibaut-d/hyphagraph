@@ -180,7 +180,10 @@
     "tab_overview": "Overview",
     "tab_evidence": "Evidence",
     "tabs_label": "Entity views",
-    "breadcrumb": "Entity breadcrumb"
+    "breadcrumb": "Entity breadcrumb",
+    "hierarchy_parents": "Kind of:",
+    "hierarchy_children": "Subtypes:",
+    "hierarchy_more": "+{{count}} more"
   },
   "entity_ai_synthesis": {
     "title": "AI synthesis",
@@ -547,7 +550,9 @@
     "show_more": "Show {{count}} more ({{remaining}} not shown)",
     "claims_summary": "{{total}} claims, of which {{flagged}} lean towards contradiction or are disputed (always listed first).",
     "flagged_claims_title": "Contradicting or disputed claims",
-    "other_claims_title": "Other claims, by amount of evidence"
+    "other_claims_title": "Other claims, by amount of evidence",
+    "rollup_title": "Including subtypes and subgroups",
+    "rollup_description": "These claims add up the findings about this entity and about its subtypes (for example chronic low back pain under low back pain) or subgroups (for example abdominal pain under pain). Each part keeps its own counts: a subtype that contradicts the others stays visible."
   },
   "evidence_trace": {
     "empty": "No source evidence available.",
@@ -957,7 +962,11 @@
       "dosage": "dosage",
       "frequency": "frequency",
       "location": "location"
-    }
+    },
+    "breakdown_title": "Adds up",
+    "part_direct": "{{name}} itself",
+    "part_subtype": "{{name}} (subtype)",
+    "part_subgroup": "{{name}}, {{detail}}"
   },
   "evidence": {
     "header_claim": "Evidence for: {{claim}}",

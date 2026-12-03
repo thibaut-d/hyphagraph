@@ -9,6 +9,7 @@ import { EntityDeleteDialog } from "../components/entity/EntityDeleteDialog";
 import { EntityAISynthesisBlock } from "../components/entity/EntityAISynthesisBlock";
 import { ScopeFilterPanel } from "../components/entity/ScopeFilterPanel";
 import { InferenceSection } from "../components/entity/InferenceSection";
+import { EntityHierarchyLinks } from "../components/entity/EntityHierarchyLinks";
 
 import { useEntityData } from "../hooks/useEntityData";
 import { useEntityInference } from "../hooks/useEntityInference";
@@ -130,6 +131,7 @@ export function EntityDetailView() {
     <Stack spacing={3}>
       {/* Header */}
       <EntityDetailHeader entity={entity} onDeleteClick={openDeleteDialog} />
+      <EntityHierarchyLinks entityId={entity.id} />
 
       {/* On-demand AI Synthesis */}
       <EntityAISynthesisBlock

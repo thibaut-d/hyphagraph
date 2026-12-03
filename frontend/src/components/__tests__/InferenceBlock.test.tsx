@@ -180,4 +180,35 @@ describe("InferenceBlock", () => {
 
     expect(screen.queryByText(/source evidence/i)).not.toBeInTheDocument();
   });
+  it("lists roll-up claims with their per-part breakdown", () => {
+    const claim = {
+      claim_id: "rollup-1",
+      kind: "treats",
+      participants: [
+        { role_type: "agent", entity_id: "d", entity_slug: "exercise-therapy" },
+        { role_type: "target", entity_id: "p", entity_slug: "low-back-pain" },
+      ],
+      comparators: [],
+      comparator_category: "unspecified" as const,
+      score: 0.4, coverage: 2, confidence: 0.8, disagreement: 0.3, finding_count: 3, context_count: 0,
+      source_count: 3, supporting_count: 2, contradicting_count: 1, neutral_count: 0, relation_ids: [],
+      breakdown: [
+        { component: "direct" as const, entity_id: "p", entity_slug: "low-back-pain", qualifiers: [], score: 1,
+          finding_count: 1, source_count: 1, supporting_count: 1, contradicting_count: 0, neutral_count: 0 },
+        { component: "subtype" as const, entity_id: "c", entity_slug: "acute-low-back-pain", qualifiers: [], score: -1,
+          finding_count: 1, source_count: 1, supporting_count: 0, contradicting_count: 1, neutral_count: 0 },
+      ],
+    };
+    render(
+      <BrowserRouter>
+        <InferenceBlock inference={{ entity_id: "p", claim_inferences: [], rollup_claims: [claim], relations_by_kind: {} }} />
+      </BrowserRouter>,
+    );
+    expect(screen.getByText("Including subtypes and subgroups")).toBeInTheDocument();
+    expect(screen.getByText(/low-back-pain itself/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "acute-low-back-pain (subtype)" })).toHaveAttribute(
+      "href", "/entities/acute-low-back-pain",
+    );
+    expect(screen.getByText("0 supporting · 0 null · 1 contradicting")).toBeInTheDocument();
+  });
 });

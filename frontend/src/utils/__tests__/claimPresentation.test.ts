@@ -78,3 +78,21 @@ describe("subgroup qualifiers", () => {
     expect(formatClaimStatement(claim({}), t)).toBe("duloxetine treats pain — in fibromyalgia");
   });
 });
+
+describe("roll-up breakdown parts", () => {
+  const base = {
+    entity_id: "2", entity_slug: "chronic-pain", qualifiers: [], score: 1, finding_count: 1, source_count: 1,
+    supporting_count: 1, contradicting_count: 0, neutral_count: 0,
+  };
+  it("names each kind of part", async () => {
+    const { formatBreakdownPart } = await import("../claimPresentation");
+    expect(formatBreakdownPart({ ...base, component: "subtype" }, t)).toBe("chronic-pain (subtype)");
+    expect(formatBreakdownPart({ ...base, component: "direct", entity_slug: "pain" }, t)).toBe("pain itself");
+    expect(
+      formatBreakdownPart(
+        { ...base, component: "subgroup", entity_slug: "pain", qualifiers: [{ role_type: "target", key: "location", value: "abdominal" }] },
+        t,
+      ),
+    ).toBe("pain, location: abdominal");
+  });
+});
