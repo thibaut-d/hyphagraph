@@ -38,7 +38,13 @@ variants, and split compounds; weekly consolidation only handles compounds.
   Dev dry runs over 363 entities: 15–22 merges, about 1 doubtful per run, $0.47–0.53.
 - [x] SYN-3 `ingest.py` runs it after auto-commit on the batch's new entities
   (run label `synonyms-<stamp>` in the batch report, `"synonyms"` key).
-- [ ] SYN-4 Production: release, then backfill the entities created since 2026-12-01.
+- [x] SYN-4 Production (2026-12-03, releases demo-20261203-183139 and -184144, backup
+  `hyphagraph-20261203T183236Z-pre-synonyms-2026-12-03.dump`): backfill of the 2,597 entities
+  created since 2026-12-01, runs `synonyms-backfill-2026-12-03` (77 merges, stopped by one
+  unreadable LLM answer, now skipped instead) and `-03b` (10 merges), $3.37. Reviewed by hand:
+  2 wrong merges undone (stress-related / inflammation-related pathologies; SNRI drug class /
+  reuptake-inhibition mechanism), so the verifier now also rejects drug vs mechanism and an
+  undone pair is never proposed again. Entities 2,776 -> 2,691.
 
 ## List sorting (2026-12-02)
 

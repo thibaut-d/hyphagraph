@@ -37,7 +37,7 @@ VERIFY_PROMPT = """Each line pairs two entities of a biomedical knowledge graph 
 Answer "same" only when both denote exactly the same concept, so that every finding about one is
 a finding about the other (abbreviation, spelling, synonym). Answer "different" when one is
 broader or narrower (a drug and its class, a gene and one of its variants, a measure and a low
-value of it), a different version, dose, route, formulation, enantiomer or combination, a
+value of it), a drug or drug class and its mechanism of action, a different version, dose, route, formulation, enantiomer or combination, a
 measure and one response category or threshold of it ("global impression" / "much improved"),
 or merely related.
 
