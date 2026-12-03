@@ -109,7 +109,7 @@ additionneraient en silence des douleurs distinctes**, car la portée n'entre
 pas dans l'identité d'une affirmation. Incohérence aussi entre
 `persistent-pain` (qualificatif) et `chronic-pain` (sous-type).
 
-- [ ] GC-0d Décision : les qualificatifs de sous-groupe (population, severity,
+- [x] GC-0d Décidé le 2026-12-03 (« somme avec détail ») : les qualificatifs de sous-groupe (population, severity,
   timeframe, location, route, dosage, setting, frequency) entrent dans
   l'identité de l'affirmation et sont additionnés seulement dans la vue
   parente avec détail (même mécanisme que les sous-types, phase 3) ; seul
@@ -130,14 +130,22 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - [ ] GC-2b `scripts/consolidate_compounds.py` (`--plan` relisible, `--apply`)
   appliquant classification → éclatement (fusion + qualificatif en portée) ou
   lien « est un ». Réutilise le service de fusion existant.
+- [ ] GC-2d Identité d'une affirmation (`app/services/inference/claims.py`,
+  `_claim_identity`) : y ajouter les qualificatifs de sous-groupe de la portée
+  (GC-0d), `outcome_measure` restant hors identité. À livrer **avant** tout
+  éclatement en production, sinon les preuves éclatées seraient additionnées
+  sans détail. Vérifier l'effet sur les affirmations existantes (les clés de
+  portée `timeframe`, `population`, `route`, `dosage`… sont déjà présentes sur
+  ~1 100 relations) et le documenter dans `COMPUTED_RELATIONS.md`.
 - [ ] GC-2c Application sur dev, mesures avant/après : nombre d'entités,
   part de composites, entités par famille, affirmations et preuves par
   affirmation, temps de l'API d'inférence.
 
 ### Phase 3 — Inférence qui remonte les sous-types
 - [ ] GC-3 Lecture d'une entité : ses affirmations propres + des affirmations
-  agrégées sur ses descendants (rôle clé remplacé par l'entité lue), **avec
-  le détail par sous-type** (score, nombre de preuves, contradictions). Les
+  agrégées sur ses descendants **et sur ses qualificatifs de sous-groupe**
+  (rôle clé remplacé par l'entité lue), **avec le détail par sous-type ou
+  qualificatif** (score, nombre de preuves, contradictions). Les
   contradictions d'un sous-type restent visibles au niveau parent.
   `docs/architecture/COMPUTED_RELATIONS.md` mis à jour. Tests.
   Attention au temps de l'API (déjà ~4,7 s pour fibromyalgia, RDS-E2).
@@ -168,4 +176,4 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-in progress — phase 0 faite le 2026-12-03 (classification à blanc), décision GC-0d en attente.
+in progress — phase 0 faite et GC-0d décidé le 2026-12-03 ; prochaine étape : phase 1.
