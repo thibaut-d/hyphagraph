@@ -138,6 +138,7 @@ class SynonymReport:
     merged: int = 0
     refused: list[str] = field(default_factory=list)
     skipped_llm: str | None = None
+    llm_errors: int = 0
 
     def as_dict(self) -> dict:
         return {
@@ -146,6 +147,7 @@ class SynonymReport:
             "merged": self.merged,
             "merges": [f"{a} -> {b}" for a, b in self.confirmed],
             "refused": self.refused,
+            **({"llm_errors": self.llm_errors} if self.llm_errors else {}),
             **({"skipped": self.skipped_llm} if self.skipped_llm else {}),
         }
 
@@ -183,6 +185,19 @@ async def load_entities(db: AsyncSession) -> list[EntityRow]:
             created_at=created, stems=stems(r.slug, name),
         ))
     return out
+
+
+async def undone_pairs(db: AsyncSession) -> set[frozenset]:
+    """Pairs whose merge was undone (a reviewed "no"): never proposed again."""
+    from app.models.entity_merge_record import EntityMergeRecord
+
+    rows = (
+        await db.execute(
+            select(EntityMergeRecord.source_entity_id, EntityMergeRecord.target_entity_id)
+            .where(EntityMergeRecord.undone_at.is_not(None))
+        )
+    ).all()
+    return {frozenset(row) for row in rows}
 
 
 async def propose(llm, items: list[tuple[EntityRow, list[EntityRow]]]) -> list[tuple[EntityRow, EntityRow]]:
@@ -229,15 +244,27 @@ async def resolve_new_synonyms(
     apply: bool = True,
     max_cost: float | None = None,
     chunk: int = 25,
+    after_slug: str | None = None,
 ) -> SynonymReport:
-    """Merge entities created since `since` into an existing strict synonym. Commits each merge."""
+    """Merge entities created since `since` into an existing strict synonym. Commits each merge.
+
+    A pair whose merge was undone is never proposed again. `after_slug` resumes an
+    interrupted run (entities are processed in slug order)."""
     from app.services.entity_merge_service import EntityMergeService
 
     report = SynonymReport()
     pool = await load_entities(db)
-    new_rows = sorted((r for r in pool if r.created_at >= since), key=lambda r: r.slug)
+    new_rows = sorted(
+        (r for r in pool if r.created_at >= since and (after_slug is None or r.slug > after_slug)),
+        key=lambda r: r.slug,
+    )
     report.checked = len(new_rows)
-    items = [(row, cands) for row in new_rows if (cands := candidates_for(row, pool))]
+    refused = await undone_pairs(db)
+    items = []
+    for row in new_rows:
+        cands = [c for c in candidates_for(row, pool) if frozenset((row.id, c.id)) not in refused]
+        if cands:
+            items.append((row, cands))
 
     confirmed: list[tuple[EntityRow, EntityRow]] = []
     for start in range(0, len(items), chunk):
@@ -248,9 +275,9 @@ async def resolve_new_synonyms(
             proposed = await propose(propose_llm, items[start:start + chunk])
             report.proposed += len(proposed)
             confirmed.extend(await verify(verify_llm, proposed))
-        except LLMError as exc:
-            report.skipped_llm = f"LLM error: {exc}"[:200]
-            break
+        except LLMError:  # one unreadable answer must not stop the run
+            report.llm_errors += 1
+            continue
 
     unique: dict[frozenset, tuple[EntityRow, EntityRow]] = {}
     for a, b in confirmed:  # two new synonyms may each propose the other

@@ -33,6 +33,7 @@ async def main(args) -> None:
             report = await resolve_new_synonyms(
                 db, since, run_label=label, propose_llm=get_prefill_llm_provider(),
                 verify_llm=get_llm_provider(), apply=args.apply, max_cost=args.max_cost,
+                after_slug=args.after_slug,
             )
     finally:
         await engine.dispose()
@@ -46,5 +47,6 @@ if __name__ == "__main__":
     parser.add_argument("--since", required=True, help="ISO date or timestamp (UTC when no zone)")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--run", help="run label recorded on the merges (default synonyms-<UTC stamp>)")
+    parser.add_argument("--after-slug", help="resume an interrupted run after this slug (slug order)")
     parser.add_argument("--max-cost", type=float, default=2.0, help="stop proposing once the spend reaches this (USD)")
     asyncio.run(main(parser.parse_args()))

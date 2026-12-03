@@ -119,3 +119,39 @@ async def test_unknown_pick_is_ignored(db_session):
         propose_llm=FakeLLM(lambda p: {"answers": {"N0": "made-up-slug"}}), verify_llm=verify,
     )
     assert report.proposed == 0 and report.merged == 0 and verify.prompts == []
+
+
+@pytest.mark.asyncio
+async def test_undone_pair_is_never_proposed_again_and_llm_error_skips_chunk(db_session):
+    from app.llm.base import LLMError
+    from app.services.entity_merge_service import EntityMergeService
+
+    service = EntityService(db_session)
+    old = await service.create(EntityWrite(slug="tear-film-disturbances"))
+    new = await service.create(EntityWrite(slug="tear-film-disruption"))
+    since = await _age(db_session, old)
+    merges = EntityMergeService(db_session)
+    await merges.merge_entities(new.id, old.id, run_label="syn-0")
+    record = (await db_session.execute(select(EntityMergeRecord))).scalar_one()
+    await merges.undo_merge(record.id)
+    await db_session.commit()
+
+    propose = FakeLLM(lambda p: {"answers": {"N0": "tear-film-disturbances"}})
+    report = await resolve_new_synonyms(
+        db_session, since, run_label="syn-1", propose_llm=propose,
+        verify_llm=FakeLLM(lambda p: {"answers": {"0": "same"}}),
+    )
+    assert report.merged == 0 and "tear-film-disturbances" not in "".join(propose.prompts)
+
+    def broken(prompt):
+        raise LLMError("unparseable")
+
+    other = await service.create(EntityWrite(slug="dry-eye-signs"))
+    await service.create(EntityWrite(slug="dry-eye-symptom"))
+    await db_session.commit()
+    report = await resolve_new_synonyms(
+        db_session, since, run_label="syn-2", propose_llm=FakeLLM(broken),
+        verify_llm=FakeLLM(lambda p: {"answers": {}}), chunk=1,
+    )
+    assert report.llm_errors >= 2 and report.merged == 0
+    assert not (await db_session.get(Entity, other.id)).is_merged
