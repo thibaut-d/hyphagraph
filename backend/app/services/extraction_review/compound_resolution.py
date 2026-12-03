@@ -66,7 +66,7 @@ async def _active_entity_by_slug(db: AsyncSession, slug: str) -> UUID | None:
     ).scalar_one_or_none()
 
 
-async def _resolve_decomposed(db: AsyncSession, slug: str) -> CompoundResolution | None:
+async def resolve_decomposed(db: AsyncSession, slug: str) -> CompoundResolution | None:
     qualifiers: list[tuple[str, str]] = []
     current = slug
     for _ in range(_MAX_CHAIN):
@@ -128,7 +128,7 @@ async def learned_modifiers(db: AsyncSession) -> dict[str, tuple[str, str]]:
 
 async def resolve_compound(db: AsyncSession, slug: str) -> CompoundResolution | None:
     """Head entity + qualifiers for a compound slug, or None (in doubt: no change)."""
-    resolution = await _resolve_decomposed(db, slug)
+    resolution = await resolve_decomposed(db, slug)
     if resolution:
         return resolution
     modifiers = await learned_modifiers(db)

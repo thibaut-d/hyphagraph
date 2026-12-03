@@ -33,6 +33,14 @@ class EntityRevisionRead(Schema):
     llm_review_status: Optional[str] = None
 
 
+class EntityMovedFrom(Schema):
+    """The slug that was asked for no longer names an entity: it was merged into this
+    one, or split into this one plus qualifiers (graph consolidation)."""
+    slug: str
+    reason: str  # merged | split
+    qualifiers: dict[str, str] = {}  # split only: {"location": "abdominal"}
+
+
 class EntityRead(Schema):
     """
     Schema for reading an entity with its current revision.
@@ -57,6 +65,8 @@ class EntityRead(Schema):
     consensus_level: Optional[str] = None
     # Number of current confirmed relations involving the entity (list endpoint only)
     relation_count: Optional[int] = None
+    # Set when the entity was reached through an old slug (GET /entities/{ref} only)
+    moved_from: Optional[EntityMovedFrom] = None
 
 
 class EntityWithHistory(EntityRead):

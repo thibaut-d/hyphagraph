@@ -183,7 +183,9 @@
     "breadcrumb": "Fil d'Ariane de l'entité",
     "hierarchy_parents": "Sorte de :",
     "hierarchy_children": "Sous-types :",
-    "hierarchy_more": "+{{count}} autres"
+    "hierarchy_more": "+{{count}} autres",
+    "moved_split": "« {{slug}} » est désormais rattaché à cette entité, avec un qualificatif sur ses résultats : {{qualifiers}}.",
+    "moved_merged": "« {{slug}} » a été fusionné dans cette entité."
   },
   "entity_ai_synthesis": {
     "title": "Synthèse IA",

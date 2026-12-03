@@ -215,6 +215,22 @@ describe('EntityDetailView', () => {
       });
     });
 
+    it('explains an old slug that was split and keeps the explanation across the redirect', async () => {
+      (getEntity as any).mockResolvedValue({
+        ...mockEntity,
+        moved_from: { slug: 'abdominal-pain', reason: 'split', qualifiers: { location: 'abdominal' } },
+      });
+      renderWithRouter('abdominal-pain');
+
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith('/entities/aspirin', {
+          replace: true,
+          state: { movedFrom: { slug: 'abdominal-pain', reason: 'split', qualifiers: { location: 'abdominal' } } },
+        });
+      });
+      expect(await screen.findByTestId('entity-moved-from')).toHaveTextContent(/qualifier on its findings/);
+    });
+
     it('shows edit button', async () => {
       renderWithRouter('123e4567-e89b-12d3-a456-426614174000');
 

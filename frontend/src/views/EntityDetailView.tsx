@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Alert, Typography, Stack, CircularProgress } from "@mui/material";
 
@@ -11,6 +11,7 @@ import { ScopeFilterPanel } from "../components/entity/ScopeFilterPanel";
 import { InferenceSection } from "../components/entity/InferenceSection";
 import { EntityHierarchyLinks } from "../components/entity/EntityHierarchyLinks";
 
+import type { EntityMovedFrom } from "../types/entity";
 import { useEntityData } from "../hooks/useEntityData";
 import { useEntityInference } from "../hooks/useEntityInference";
 import { useScopeFilter } from "../hooks/useScopeFilter";
@@ -60,11 +61,18 @@ export function EntityDetailView() {
     activeFilterCount: evidenceFilterCount,
   } = useFilterDrawer();
 
+  const location = useLocation();
+  const movedFrom = (location.state as { movedFrom?: EntityMovedFrom } | null)?.movedFrom ?? entity?.moved_from;
+
   useEffect(() => {
     if (id && entity?.slug && id !== entity.slug) {
-      navigate(`/entities/${entity.slug}`, { replace: true });
+      // Old slugs (merged or split entities) keep their explanation across the redirect.
+      navigate(`/entities/${entity.slug}`, {
+        replace: true,
+        state: entity.moved_from ? { movedFrom: entity.moved_from } : undefined,
+      });
     }
-  }, [entity?.slug, id, navigate]);
+  }, [entity?.slug, entity?.moved_from, id, navigate]);
 
   // Use inference filtering hook
   const { filteredInference, hiddenRelationsCount } = useInferenceFiltering(
@@ -131,6 +139,22 @@ export function EntityDetailView() {
     <Stack spacing={3}>
       {/* Header */}
       <EntityDetailHeader entity={entity} onDeleteClick={openDeleteDialog} />
+      {movedFrom && (
+        <Alert severity="info" data-testid="entity-moved-from">
+          {movedFrom.reason === "split"
+            ? t("entity.moved_split", {
+                defaultValue: "“{{slug}}” is now recorded as this entity with a qualifier on its findings: {{qualifiers}}.",
+                slug: movedFrom.slug.replace(/-/g, " "),
+                qualifiers: Object.entries(movedFrom.qualifiers)
+                  .map(([key, value]) => `${t(`claim.qualifier.${key}`, { defaultValue: key })}: ${value}`)
+                  .join(", "),
+              })
+            : t("entity.moved_merged", {
+                defaultValue: "“{{slug}}” was merged into this entity.",
+                slug: movedFrom.slug.replace(/-/g, " "),
+              })}
+        </Alert>
+      )}
       <EntityHierarchyLinks entityId={entity.id} />
 
       {/* On-demand AI Synthesis */}

@@ -123,6 +123,67 @@ class EntityService:
         except ValueError:
             return await self.get_by_slug(entity_ref)
 
+    async def get_by_ref_following_moves(self, entity_ref: str) -> EntityRead:
+        """get_by_ref, or, for a slug that was merged or split away, the entity it now
+        lives in, with moved_from set. Read-only: never use it for writes."""
+        try:
+            return await self.get_by_ref(entity_ref)
+        except EntityNotFoundException:
+            moved = await self._moved_slug(entity_ref)
+            if moved is None:
+                raise
+            entity_id, moved_from = moved
+            entity = await self.get(entity_id)
+            entity.moved_from = moved_from
+            return entity
+
+    async def _moved_slug(self, slug: str):
+        from app.models.entity_merge_record import EntityMergeRecord
+        from app.schemas.entity import EntityMovedFrom
+        from app.services.extraction_review.compound_resolution import resolve_decomposed
+
+        split = await resolve_decomposed(self.db, slug)
+        if split:
+            return split.entity_id, EntityMovedFrom(slug=slug, reason="split", qualifiers=dict(split.qualifiers))
+        record = (
+            await self.db.execute(
+                select(EntityMergeRecord)
+                .where(EntityMergeRecord.source_slug == slug)
+                .order_by(EntityMergeRecord.created_at.desc())
+                .limit(1)
+            )
+        ).scalar_one_or_none()
+        target = record.target_entity_id if record else None
+        for _ in range(5):  # the merge target may have been merged or split since
+            if target is None:
+                return None
+            entity = await self.db.get(Entity, target)
+            if entity and not entity.is_merged and not entity.is_rejected:
+                return target, EntityMovedFrom(slug=slug, reason="merged")
+            nxt = (
+                await self.db.execute(
+                    select(EntityMergeRecord.target_entity_id)
+                    .where(EntityMergeRecord.source_entity_id == target)
+                    .order_by(EntityMergeRecord.created_at.desc())
+                    .limit(1)
+                )
+            ).scalar_one_or_none()
+            if nxt is None:  # split rather than merged
+                from app.models.entity_decomposition import EntityDecomposition
+
+                source_slug = (
+                    await self.db.execute(
+                        select(EntityDecomposition.source_slug)
+                        .where(EntityDecomposition.source_entity_id == target, EntityDecomposition.undone_at.is_(None))
+                        .limit(1)
+                    )
+                ).scalar_one_or_none()
+                split = await resolve_decomposed(self.db, source_slug) if source_slug else None
+                if split:
+                    return split.entity_id, EntityMovedFrom(slug=slug, reason="split", qualifiers=dict(split.qualifiers))
+            target = nxt
+        return None
+
     async def resolve_ref_to_id(self, entity_ref: str) -> UUID:
         """Resolve a UUID string or current confirmed slug to an entity UUID."""
         entity = await self.get_by_ref(entity_ref)

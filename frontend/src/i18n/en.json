@@ -183,7 +183,9 @@
     "breadcrumb": "Entity breadcrumb",
     "hierarchy_parents": "Kind of:",
     "hierarchy_children": "Subtypes:",
-    "hierarchy_more": "+{{count}} more"
+    "hierarchy_more": "+{{count}} more",
+    "moved_split": "“{{slug}}” is now recorded as this entity with a qualifier on its findings: {{qualifiers}}.",
+    "moved_merged": "“{{slug}}” was merged into this entity."
   },
   "entity_ai_synthesis": {
     "title": "AI synthesis",

@@ -303,8 +303,15 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
   compounds-2026-12-03-prod --confirm` dans le conteneur API de la démo.
 
 ### Suites
-- [ ] GC-6 Redirection de l'URL d'un composé éclaté ou fusionné vers sa tête
+- [x] GC-6 Redirection de l'URL d'un composé éclaté ou fusionné vers sa tête
   (404 aujourd'hui).
+  Fait le 2026-12-03 : `GET /entities/{ref}` (lecture seule, jamais les
+  écritures) suit un slug éclaté (chaînes) ou fusionné (chaînes, y compris
+  cible éclatée ensuite) et renvoie l'entité avec `moved_from`
+  {slug, reason, qualifiers} ; la fiche redirige vers l'URL canonique et
+  affiche « “abdominal pain” est désormais rattaché à cette entité, avec un
+  qualificatif : localisation : abdominal ». Tests : backend 2, frontend 1 ;
+  vérifié sur dev.
 - [ ] GC-7 Performance des roll-ups (pain : 1,9 → 3,8 s, +1,5 Mo) : chargement
   à la demande ou pagination, avec RDS-E2.
 - [ ] GC-8 Reclassification périodique des nouveaux candidats

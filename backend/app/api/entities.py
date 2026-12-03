@@ -192,7 +192,8 @@ async def get_entity(
     entity_ref: str,
     service: EntityService = Depends(get_entity_service),
 ):
-    return await service.get_by_ref(entity_ref)
+    # Old slugs of merged or split entities lead to where the entity now lives.
+    return await service.get_by_ref_following_moves(entity_ref)
 
 @router.get("/{entity_ref}/hierarchy", response_model=EntityHierarchyRead)
 async def get_entity_hierarchy(
