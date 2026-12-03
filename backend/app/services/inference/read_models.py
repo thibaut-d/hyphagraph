@@ -173,7 +173,7 @@ async def build_domain_read(db: AsyncSession, relations) -> "DomainReadingRead":
     from .domains import OUTCOME_ROLE, build_domain_reading
 
     reads = await relation_reads(db, relations)
-    outcome_ids = {r.entity_id for rel in reads for r in rel.roles or [] if r.role_type == OUTCOME_ROLE}
+    outcome_ids = {r.entity_id for rel in reads for r in rel.roles or [] if r.role_type in (OUTCOME_ROLE, "outcome")}
     links = await OutcomeDomainService(db).active_links(outcome_ids)
     source_trust = await load_source_trust(db, {r.source_id for r in reads})
     slugs = await resolve_entity_slugs(db, outcome_ids)

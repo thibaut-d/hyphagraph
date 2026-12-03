@@ -25,7 +25,9 @@ const DOMAIN_ORDER = [
 ];
 const ROWS_SHOWN = 5;
 
-type Verdict = "beneficial" | "unfavourable" | "uncertain" | "no_effect" | "none";
+type Verdict = "beneficial" | "unfavourable" | "uncertain" | "no_effect" | "none"
+  | "harm_more" | "harm_no_excess" | "harm_no_difference";
+const HARMS = "adverse_events";
 
 /** Same thresholds as the claim score bar (InferenceBlock): ±0.3. "No effect" when every
  * vote found no difference. */
@@ -37,7 +39,20 @@ export function verdictOf(score: number | null, allNeutral: boolean): Verdict {
   return "uncertain";
 }
 
+/** Adverse events are read as harms (backend domains.py): a positive score means more harm;
+ * a negative one that an excess was looked for and not found (not "fewer harms"). */
+export function harmVerdictOf(score: number | null, allNeutral: boolean): Verdict {
+  const verdict = verdictOf(score, allNeutral);
+  if (verdict === "beneficial") return "harm_more";
+  if (verdict === "unfavourable") return "harm_no_excess";
+  if (verdict === "no_effect") return "harm_no_difference";
+  return verdict;
+}
+
 const VERDICT_COLOR: Record<Verdict, "success" | "error" | "warning" | "default"> = {
+  harm_more: "error",
+  harm_no_excess: "success",
+  harm_no_difference: "default",
   beneficial: "success",
   unfavourable: "error",
   uncertain: "warning",
@@ -70,7 +85,11 @@ export function evidenceSummary(claim: DomainClaim, t: Translate): string {
 function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
-  const verdict = verdictOf(claim.score, claim.neutral_studies === claim.source_count);
+  const allNeutral = claim.neutral_studies === (claim.counted_studies || claim.source_count);
+  const verdict = claim.domain_key === HARMS ? harmVerdictOf(claim.score, allNeutral) : verdictOf(claim.score, allNeutral);
+  const subgroup = (claim.qualifiers ?? [])
+    .map((q) => `${t(`claim.qualifier.${q.key}`, { defaultValue: q.key })}: ${q.value}`)
+    .join(", ");
   const subject = others(claim.participants, entityId, i18n.language)
     || claim.participants.map((p) => participantName(p, i18n.language)).join(", ");
   const subjectEntity = claim.participants.find((p) => p.entity_id !== entityId && p.role_type !== "condition");
@@ -88,6 +107,9 @@ function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }
         </Typography>
         {comparator && (
           <Typography variant="body2" color="text.secondary">{comparator}</Typography>
+        )}
+        {subgroup && (
+          <Typography variant="body2" color="text.secondary">({subgroup})</Typography>
         )}
         <Chip size="small" color={VERDICT_COLOR[verdict]} label={t(`domain.verdict.${verdict}`)} />
         <Typography variant="caption" color="text.secondary">

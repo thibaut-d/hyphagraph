@@ -8,10 +8,10 @@ from app.services.inference.domains import build_domain_reading
 
 NOW = datetime.now(timezone.utc)
 DRUG, FM, PLACEBO = uuid4(), uuid4(), uuid4()
-SQ, SD, SDUR, FIQ, DEP, LBP, PAIN = (uuid4() for _ in range(7))
+SQ, SD, SDUR, FIQ, DEP, LBP, PAIN, DIZZY, SAFETY, NURSE = (uuid4() for _ in range(10))
 SLUGS = {DRUG: "pregabalin", FM: "fibromyalgia", PLACEBO: "placebo", SQ: "sleep-quality",
          SD: "sleep-disturbances", SDUR: "sleep-duration", FIQ: "fiq", DEP: "depressive-symptoms",
-         LBP: "low-back-pain", PAIN: "pain"}
+         LBP: "low-back-pain", PAIN: "pain", DIZZY: "dizziness", SAFETY: "safety", NURSE: "nurse"}
 
 
 def link(domain, link_type="aspect"):
@@ -20,16 +20,16 @@ def link(domain, link_type="aspect"):
 
 LINKS = {
     SQ: [link("sleep")], SD: [link("sleep")], SDUR: [link("sleep")], PAIN: [link("pain")],
-    DEP: [link("depression")],
+    DEP: [link("depression")], SAFETY: [link("adverse_events")],
     FIQ: [link("pain", "covers"), link("fatigue", "covers"), link("sleep", "covers")],
 }
 
 
-def treats(target, *, source, direction="supports", placebo=False, design=None):
+def treats(target, *, source, direction="supports", placebo=False, design=None, kind="treats", agent=DRUG):
     rid = uuid4()
-    roles = [("agent", DRUG), ("target", target), ("condition", FM)] + ([("control_group", PLACEBO)] if placebo else [])
+    roles = [("agent", agent), ("target", target), ("condition", FM)] + ([("control_group", PLACEBO)] if placebo else [])
     return RelationRead(
-        id=rid, created_at=NOW, updated_at=NOW, source_id=source, kind="treats", direction=direction,
+        id=rid, created_at=NOW, updated_at=NOW, source_id=source, kind=kind, direction=direction,
         confidence=0.8, evidence_context={"statement_kind": "finding", **({"study_design": design} if design else {})},
         roles=[RoleRevisionRead(id=uuid4(), relation_revision_id=rid, entity_id=e, role_type=r, entity_slug=SLUGS[e])
                for r, e in roles],
@@ -79,7 +79,7 @@ def test_subdomain_reads_in_its_top_domain():
 
 def test_unlinked_outcome_or_other_kind_is_left_out():
     rel = treats(SQ, source=uuid4())
-    other = rel.model_copy(update={"kind": "causes", "id": uuid4()})
+    other = rel.model_copy(update={"kind": "associated_with", "id": uuid4()})
     domains, composites = read([treats(LBP, source=uuid4()), other])
     assert domains == [] and composites == []
 
@@ -149,3 +149,20 @@ def test_withdrawn_review_never_leads_and_a_trial_reported_by_a_review_is_a_tria
 def d_withdrawn():
     from app.utils.study_design import design_from_publication_types
     return design_from_publication_types(["Journal Article", "Systematic Review"], "WITHDRAWN: Anticonvulsants")
+
+
+def test_adverse_effects_of_a_treatment_are_read_as_harms():
+    a, b, c = uuid4(), uuid4(), uuid4()
+    relations = [
+        treats(SQ, source=a),                                        # makes DRUG a treatment here
+        treats(DIZZY, source=a, kind="increases_risk"),              # more dizziness: harm
+        treats(SAFETY, source=b),                                    # "safe": no excess harm
+        treats(DIZZY, source=c, kind="increases_risk", agent=NURSE),  # not a treatment of the reading
+        treats(DIZZY, source=c, kind="causes", agent=FM),             # the condition itself
+    ]
+    domains, _ = read(relations)
+    harms = next(d for d in domains if d.domain_key == "adverse_events")
+    assert harms.kind == "increases_risk" and harms.source_count == 2
+    assert harms.supporting_studies == 1 and harms.contradicting_studies == 1
+    assert {p.entity_slug: p.component for p in harms.breakdown} == {"dizziness": "harm", "safety": "aspect"}
+    assert all(d.participants[0].entity_id == DRUG for d in domains)

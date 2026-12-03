@@ -982,7 +982,10 @@
       "unfavourable": "Défavorable",
       "uncertain": "Incertain",
       "no_effect": "Sans effet constaté",
-      "none": "Pas de résultat"
+      "none": "Pas de résultat",
+      "harm_more": "Plus d'effets indésirables",
+      "harm_no_excess": "Pas d'excès d'effets indésirables",
+      "harm_no_difference": "Pas de différence"
     },
     "studies_one": "{{count}} étude",
     "studies_other": "{{count}} études",

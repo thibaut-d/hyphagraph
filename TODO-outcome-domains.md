@@ -181,8 +181,7 @@ Pour un traitement A, une condition C et un domaine D :
   après, 18 % des 329 constats par domaine (59) reposent sur plusieurs études, et 91 mesures
   composites sont mises à part. Prégabaline vs placebo : douleur 6 études, sommeil 3,
   impression globale 3, fatigue 3 (sans effet net).
-- À revoir : dans « Effets indésirables », « Bénéfique » se lit « moins d'effets
-  indésirables » ; libellé à clarifier avec la question `increases_risk` ci-dessous.
+- ~~Libellé « Bénéfique » dans « Effets indésirables »~~ : réglé par DOM-7.
 - Sauvegarde, mise en ligne, application du plan relu, mesure avant / après sur la
   fibromyalgie.
 
@@ -205,10 +204,22 @@ Pour un traitement A, une condition C et un domaine D :
 - Limites : « la plus récente » n'est pas toujours la plus large ; la lecture générale
   des constats (hors domaines) compte encore toutes les revues.
 
+### DOM-7 — Effets indésirables ✅ (2026-12-03)
+- Les effets indésirables arrivent surtout en `increases_risk` / `causes` (vertiges,
+  nausées, abandons pour effets indésirables), pas en `treats`. Le domaine
+  `adverse_events` les lit comme des nuisances : toute relation `increases_risk` / `causes`
+  dont l'agent est un traitement de la lecture (agent d'une relation `treats`, hors
+  conditions) y compte, quelle que soit sa cible ; un constat `treats` sur un critère
+  d'effets indésirables (« la tDCS est sûre ») compte avec sa direction inversée.
+- Affichage : « Plus d'effets indésirables » (score positif), « Pas d'excès d'effets
+  indésirables » (un excès a été cherché et non trouvé, ce qui n'est pas « moins »),
+  « Pas de différence ». Le sous-groupe s'affiche (« sévérité : serious »).
+- Erreur d'extraction repérée : « la tolérance du nabilone était faible » a été extrait en
+  `treats tolerability supports`.
+
 ## Questions ouvertes (à trancher une par une, au fil des phases)
 
 - ~~Où afficher la lecture par domaine en premier~~ : fiche condition (2026-12-03).
-- Effets indésirables : ils arrivent surtout en `increases_risk`, pas en `treats` ; les
-  intégrer dès DOM-3 ou dans un second temps ?
+- ~~Effets indésirables~~ : intégrés (DOM-7).
 - `fibromyalgia` comme critère (« la prégabaline traite la fibromyalgie ») : composite
   « impact global », ou lecture à part « efficacité globale » ?

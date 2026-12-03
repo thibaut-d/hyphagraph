@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
-import { evidenceSummary, OutcomeDomainSection, verdictOf } from "../OutcomeDomainSection";
+import { evidenceSummary, harmVerdictOf, OutcomeDomainSection, verdictOf } from "../OutcomeDomainSection";
 import * as api from "../../../api/inferences";
 import type { DomainClaim, DomainReadingRead } from "../../../types/inference";
 
@@ -39,6 +39,15 @@ describe("verdictOf", () => {
     expect(verdictOf(0, true)).toBe("no_effect");
     expect(verdictOf(0.1, false)).toBe("uncertain");
     expect(verdictOf(null, false)).toBe("none");
+  });
+});
+
+describe("harmVerdictOf", () => {
+  it("reads a positive score as more harm and a negative one as no excess", () => {
+    expect(harmVerdictOf(0.6, false)).toBe("harm_more");
+    expect(harmVerdictOf(-1, false)).toBe("harm_no_excess");
+    expect(harmVerdictOf(0, true)).toBe("harm_no_difference");
+    expect(harmVerdictOf(0.1, false)).toBe("uncertain");
   });
 });
 

@@ -143,6 +143,7 @@ class DomainClaim(Schema):
     domain_labels: dict[str, str] = {}
     kind: str
     participants: list[ClaimParticipant]  # key roles except the outcome (agent, condition)
+    qualifiers: list[ClaimQualifier] = []  # subgroup of the claim (adverse events: severity serious)
     comparators: list[ClaimParticipant] = []
     comparator_category: str = "unspecified"
     score: Optional[float] = Field(None, ge=-1.0, le=1.0)
@@ -163,7 +164,7 @@ class DomainClaim(Schema):
     lead_year: Optional[int] = None
     set_aside_agreeing: int = 0
     set_aside_disagreeing: int = 0
-    breakdown: list[ClaimBreakdownItem] = []  # one item per outcome (component aspect | instrument)
+    breakdown: list[ClaimBreakdownItem] = []  # one item per outcome (component aspect | instrument | harm)
     relation_ids: list[UUID] = []
 
 

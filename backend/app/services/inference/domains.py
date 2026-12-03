@@ -14,7 +14,12 @@ any claim (kind, agent, condition context, comparator category). Rules:
 - a subdomain (depression) is read in its top domain (emotional_function), shown in
   the breakdown;
 - composites (links of type "covers") are never counted: their own claims are listed
-  apart with the domains they cover.
+  apart with the domains they cover;
+- adverse events are read as harms: "increases_risk" / "causes" relations whose agent is
+  a treatment of the reading (an agent of one of its "treats" relations) count in the
+  adverse_events domain whatever their target (dizziness, nausea...), and "treats" findings
+  on an adverse-events outcome ("tDCS is safe") count with their direction flipped. The
+  claim kind is "increases_risk": a positive score means more harm.
 """
 from __future__ import annotations
 
@@ -33,6 +38,9 @@ from .math import compute_confidence, compute_disagreement
 
 _NAMESPACE = uuid.UUID("6f0c9a52-3d1e-4c55-9a8e-0b6d6c2f7e11")
 OUTCOME_ROLE = "target"
+HARMS = "adverse_events"
+HARM_KINDS = ("increases_risk", "causes")
+_FLIP = {"supports": "contradicts", "contradicts": "supports"}
 
 
 def domain_entity_id(key: str) -> UUID:
@@ -73,6 +81,18 @@ def source_votes(evidence) -> dict[UUID, tuple[float, float, bool]]:
         source_id: (weight, sum(signs) / len(signs), len(signs) > 1)
         for source_id, (weight, signs) in by_source.items()
     }
+
+
+def _harm(relation: RelationRead, treatments: set[UUID]):
+    """The harm role of an adverse-effect finding on a treatment of the reading, or None."""
+    if relation.kind not in HARM_KINDS:
+        return None
+    roles = relation.roles or []
+    agents = [r for r in roles if r.role_type == "agent"]
+    harms = [r for r in roles if r.role_type in (OUTCOME_ROLE, "outcome")]
+    if not agents or len(harms) != 1 or any(a.entity_id not in treatments for a in agents):
+        return None
+    return harms[0]
 
 
 def study_votes(evidence) -> list[tuple[float, float, bool]]:
@@ -143,8 +163,23 @@ def build_domain_reading(
     grid = load_grid()
     rewritten, originals, parts = [], {}, {}
     composite_relations, covers_of = [], {}
+    treats_roles = [r for rel in relations if rel.kind == "treats" for r in rel.roles or []]
+    conditions = {r.entity_id for r in treats_roles if r.role_type == "condition"}
+    treatments = {r.entity_id for r in treats_roles if r.role_type == "agent"} - conditions
     for relation in relations:
         if relation.id in originals:
+            continue
+        harm = _harm(relation, treatments)
+        if harm is not None:
+            originals[relation.id] = relation
+            parts[relation.id] = ("harm", harm.entity_id, HARMS)
+            roles = [
+                r.model_copy(update={"role_type": OUTCOME_ROLE, "entity_id": domain_entity_id(HARMS),
+                                     "entity_slug": f"domain:{HARMS}"})
+                if r is harm else r
+                for r in relation.roles
+            ]
+            rewritten.append((HARMS, relation.model_copy(update={"roles": roles, "kind": "increases_risk"})))
             continue
         found = _classify(relation, links)
         if found is None:
@@ -162,7 +197,10 @@ def build_domain_reading(
             if r is outcome else r
             for r in relation.roles
         ]
-        rewritten.append((top, relation.model_copy(update={"roles": roles})))
+        update = {"roles": roles}
+        if top == HARMS:  # "treats safety" = no excess harm
+            update |= {"kind": "increases_risk", "direction": _FLIP.get(relation.direction, relation.direction)}
+        rewritten.append((top, relation.model_copy(update=update)))
 
     domains: list[DomainClaim] = []
     for top in sorted({t for t, _ in rewritten}):
@@ -210,6 +248,7 @@ def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict
         domain_labels=labels,
         kind=claim.kind,
         participants=[p for p in claim.participants if p.role_type != OUTCOME_ROLE],
+        qualifiers=claim.qualifiers,
         comparators=claim.comparators,
         comparator_category=claim.comparator_category,
         score=max(-1.0, min(1.0, score)) if score is not None else None,

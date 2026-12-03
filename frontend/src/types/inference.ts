@@ -130,6 +130,8 @@ export interface DomainClaim {
   domain_labels: Record<string, string>;
   kind: string;
   participants: ClaimParticipant[];
+  /** Subgroup of the claim (adverse events: severity serious). */
+  qualifiers?: ClaimQualifier[];
   comparators: ClaimParticipant[];
   comparator_category: ClaimInference["comparator_category"];
   score: number | null;
