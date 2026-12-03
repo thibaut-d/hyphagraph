@@ -266,6 +266,21 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
     sur dev), puis `--apply`.
 
 ### Phase 5 — Production
+- [x] GC-5a Relecture du plan (faite par l'agent, l'utilisateur ne valide pas le
+  contenu) : 16 éclatements et 3 liens « est un » rejetés, motif dans le champ
+  `review` de `backend/data/consolidation/compounds-2026-12-03.json` (plan
+  relu, versionné pour la production et pour `--skip-plan`). Rejetés :
+  synonymes (`exercise-interventions`, `muscle-strength`…), concepts
+  distincts (`central-pain-processing`, `high-intensity-laser-therapy`,
+  `persistent-pain` ≈ `chronic-pain`), mesures qui ne doivent pas être
+  additionnées en silence (`sleep-quality`, `sleep-efficiency`,
+  `total-sleep-time`, `physical-function` vers « function »,
+  `mental-/physical-quality-of-life`, `sf-36-pcs`, `fiqr-symptoms`,
+  effets indésirables psychiatriques), faux « est un »
+  (`joint-targeted-steroid-injection` → steroid, `childhood-trauma` → trauma,
+  `sglt2-inhibitor-monotherapy` → monotherapy). Rejoué sur dev (run
+  `compounds-2026-12-03-reviewed`) : 343 liens, 147 éclatements, 2 refus ;
+  entités actives 2 745, affirmations 4 455, 243 à qualificatif.
 - [ ] GC-5 Sauvegarde, application du plan sur la base réelle, release — chaque
   étape sur feu vert explicite. Ordre proposé : relire la liste des 163
   éclatements (retirer les synonymes mal classés, ex. `exercise-interventions`)
