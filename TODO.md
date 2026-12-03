@@ -36,6 +36,9 @@ contain the attacker key (`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP5tzeQzmweqOAYb4
 
 - [ ] Refonte design sur le template Horizon UI — plan et suivi dans
   [`TODO-redesign.md`](TODO-redesign.md).
+- [ ] Consolidation du graphe (entités composites : éclatement en qualificatifs
+  + hiérarchie « est un ») — plan et suivi dans
+  [`TODO-graph-consolidation.md`](TODO-graph-consolidation.md).
 
 ## Remote-Dev Demonstrator Health Check (2026-09-27)
 

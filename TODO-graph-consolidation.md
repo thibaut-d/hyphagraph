@@ -1,0 +1,142 @@
+# Consolidation du graphe — entités composites
+
+Chantier lié depuis `TODO.md`. Format : `docs/PLANNING_GUIDE.md`. Cocher chaque
+item dès qu'il est fait.
+
+## Problème
+
+Des faits sont figés dans le nom des entités au lieu d'être assemblés dans les
+hyperarêtes : `chronic-low-back-pain`, `postoperative-opioid-consumption`,
+`aquatic-physical-therapy`, `serious-adverse-effects`… Le même fait existe alors
+sous plusieurs noms, les affirmations ne s'additionnent pas, et l'inférence
+(« la somme ») est fragmentée.
+
+Mesure du 2026-12-03 sur la base de production (lecture seule) :
+- 2 892 entités actives ; **729** ont un slug « modificateur(s) + slug d'une
+  autre entité existante », portant **3 991** relations.
+- Exemple de famille éclatée : `low-back-pain` (35 relations),
+  `chronic-low-back-pain` (183), `chronic-non-specific-low-back-pain` (80),
+  `acute-low-back-pain` (27) — quatre îlots sans lien.
+- Modificateurs les plus fréquents : chronic (26), acute, lumbar, peripheral,
+  postoperative, preoperative, physical (6–7 chacun), persistent, poor,
+  functional, severe, sham, all-cause…
+
+Ce critère de nom est un **générateur de candidats**, pas une décision :
+`type-2-diabetes`, `knee-osteoarthritis`, `phantom-limb-pain`,
+`cognitive-behavioural-therapy` sont des concepts établis, et
+`children-and-adolescents` sort du critère par accident.
+
+## Ce qui existe déjà (à réutiliser, pas à doubler)
+
+- `scripts/merge_synonyms.py` : synonymes stricts, proposition par le modèle
+  léger + vérification par le modèle principal, plan relisible `--plan`.
+- `scripts/normalize_outcomes.py` : `pain-intensity` → `pain`, l'aspect mesuré
+  écrit dans `scope.outcome_measure` de chaque relation, puis fusion.
+- `scripts/merge_number_duplicates.py`, `split_multi_agent.py`.
+- `ExtractionCanonicalizer._wrapper_aliases` : « patients with fibromyalgia » →
+  `fibromyalgia` à l'extraction, formulation gardée comme qualificatif.
+- Portée des relations (`relation_revisions.scope`) déjà utilisée : `timeframe`
+  (494), `duration` (190), `route` (189), `dosage` (104), `population` (85),
+  `outcome_measure` (893)… et filtre par portée sur la fiche entité.
+- Identité d'une affirmation (`app/services/inference/claims.py`,
+  `_claim_identity`) : type + entités des rôles clés + type de comparateur. **La
+  portée n'en fait pas partie.**
+- Aucune hiérarchie entre entités. Fusion non réversible
+  (`entity_merge_records` ne garde pas les rôles déplacés).
+
+## Décision (2026-12-03) : approche hybride
+
+- **Composition ad hoc** (le modificateur décrit la mesure, le moment
+  d'évaluation, le cadre, l'intensité, la voie… d'un même concept) →
+  **éclatement** : l'entité est fusionnée dans l'entité de base et le
+  modificateur devient un qualificatif typé dans la portée de chaque relation
+  concernée. Exemples : `postoperative-opioid-consumption` →
+  `opioid-consumption` + `timeframe: postoperative` ;
+  `aquatic-physical-therapy` → `physical-therapy` + `setting: aquatic`.
+- **Sous-type établi** (le modificateur définit un sous-groupe cliniquement
+  distinct : chronique/aigu, type 1/type 2, localisation anatomique d'une
+  maladie…) → **l'entité reste**, reliée à son parent par un lien « est un »
+  (`chronic-low-back-pain` → `low-back-pain` → `back-pain` → `pain`). La lecture
+  d'une entité additionne ses sous-types **tout en montrant le détail par
+  sous-type** : on ne mélange jamais aigu et chronique sans le dire.
+- **Concept différent** (le nom ressemble mais le sens n'est pas une
+  spécialisation) → rien.
+- **Prévention** : l'extraction produit des entités atomiques et range les
+  modificateurs dans la portée, sinon le nettoyage serait perpétuel.
+- Conforme à la politique d'ingestion autonome (option A) : décisions
+  automatiques à deux modèles ; **dans le doute, aucun changement** ; on mesure
+  le système, on ne relit pas le contenu à la main.
+
+## Plan
+
+### Phase 0 — Mesure et classification à blanc (lecture seule)
+- [ ] GC-0a Rafraîchir la base de dev depuis la démo (`make dev-refresh-db`).
+- [x] GC-0b Générateur de candidats : modificateurs en tête, en fin **et** autour
+  (`chronic-non-specific-low-back-pain` → `low-back-pain`), tête la plus longue,
+  exclusion des conjonctions et prépositions (`children-and-…`). Résultat du
+  2026-12-03 : **1 028 candidats, 5 202 relations, 342 familles** (préfixe 628,
+  suffixe 268, les deux 132). Les familles confirment qu'il faut classer :
+  `oswestry-disability-index` est un questionnaire et non un sous-type de
+  `disability`, `conditioned-pain-modulation` un mécanisme distinct de `pain`,
+  `obstructive-sleep-apnea` une autre maladie que `sleep`, alors que
+  `adults-aged-18-65` s'éclate en `adults` + tranche d'âge.
+- [ ] GC-0c Classification à blanc par le modèle léger (éclater / sous-type /
+  différent, + type de qualificatif), vérification par le modèle principal
+  comme `merge_synonyms.py`. Rapport : effectifs par classe, échantillons,
+  coût. Aucune écriture. Coût estimé : modèle léger pour 1 028 candidats par
+  lots, modèle principal pour vérifier les propositions ; plafond de dépense
+  dans le script (ordre de grandeur : quelques dollars, < 15 $).
+
+### Phase 1 — Hiérarchie « est un »
+- [ ] GC-1 Table `entity_subsumptions` (enfant, parent, origine
+  règle/modèle, raison, auteur, date, actif) + migration Alembic ; refus des
+  cycles et des auto-liens ; historique conservé (désactivation, pas
+  suppression). Service + lecture API (parents/enfants dans la fiche entité).
+  Tests. Mise à jour `docs/architecture/DATABASE_SCHEMA.md`.
+
+### Phase 2 — Décomposition réversible
+- [ ] GC-2a Enregistrement de décomposition : entité source, cible, qualificatif
+  écrit, **liste des rôles et relations touchés**, pour pouvoir annuler.
+  Script d'annulation testé.
+- [ ] GC-2b `scripts/consolidate_compounds.py` (`--plan` relisible, `--apply`)
+  appliquant classification → éclatement (fusion + qualificatif en portée) ou
+  lien « est un ». Réutilise le service de fusion existant.
+- [ ] GC-2c Application sur dev, mesures avant/après : nombre d'entités,
+  part de composites, entités par famille, affirmations et preuves par
+  affirmation, temps de l'API d'inférence.
+
+### Phase 3 — Inférence qui remonte les sous-types
+- [ ] GC-3 Lecture d'une entité : ses affirmations propres + des affirmations
+  agrégées sur ses descendants (rôle clé remplacé par l'entité lue), **avec
+  le détail par sous-type** (score, nombre de preuves, contradictions). Les
+  contradictions d'un sous-type restent visibles au niveau parent.
+  `docs/architecture/COMPUTED_RELATIONS.md` mis à jour. Tests.
+  Attention au temps de l'API (déjà ~4,7 s pour fibromyalgia, RDS-E2).
+- [ ] GC-3b Interface : « inclut N sous-types » sur la fiche, détail par
+  sous-type dans l'affirmation, liens parent/enfants.
+
+### Phase 4 — Prévention à l'extraction
+- [ ] GC-4 Règle de prompt (entités atomiques, modificateurs en portée),
+  généralisation de `_wrapper_aliases` aux modificateurs connus, résolution
+  vers l'entité de base existante ; évaluation avant/après avec
+  `scripts/eval_extraction.py`.
+
+### Phase 5 — Production
+- [ ] GC-5 Sauvegarde, application du plan sur la base réelle, release — chaque
+  étape sur feu vert explicite.
+
+## Validation
+- Tests backend ciblés + suite inférence ; tests frontend des vues touchées.
+- Mesures de GC-2c et de l'ingestion (taux d'admission, fragmentation) avant /
+  après ; temps de réponse de l'API d'inférence.
+
+## Risques
+- Mauvaise classification par le modèle (fusion de sous-groupes distincts) :
+  deux modèles, doute = rien, décompositions annulables (GC-2a).
+- Additionner des sous-groupes différents : évité par la hiérarchie +
+  détail par sous-type (GC-3), jamais par simple fusion.
+- Performance : la remontée ajoute des relations à une API déjà lente.
+- Coût LLM de la classification (estimé en GC-0c avant toute application).
+
+## Statut
+planned — approche décidée le 2026-12-03, rien d'implémenté.
