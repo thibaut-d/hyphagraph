@@ -6,7 +6,8 @@ Undo an applied graph-consolidation run (TODO-graph-consolidation.md, phase 2).
 
 Splits are undone in reverse order (EntityDecompositionService.undo restores the moved
 roles, removes the qualifier written, reactivates the compound and its is-a links);
-the run's is-a links (origin "consolidation", reason "<run>: ...") are deactivated.
+the run's is-a links (origin "consolidation", reason "<run>: ...") are deactivated;
+the run's entity merges (synonym runs, "synonyms-<stamp>") are undone, latest first.
 Roles whose relation was revised since the split are left as they are and counted.
 """
 import argparse
@@ -20,8 +21,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.database import AsyncSessionLocal, engine  # noqa: E402
 from app.models.entity_decomposition import EntityDecomposition  # noqa: E402
+from app.models.entity_merge_record import EntityMergeRecord  # noqa: E402
 from app.models.entity_subsumption import EntitySubsumption  # noqa: E402
 from app.services.entity_decomposition_service import DecompositionConflict, EntityDecompositionService  # noqa: E402
+from app.services.entity_merge_service import EntityMergeService, MergeUndoConflict  # noqa: E402
 from app.services.entity_subsumption_service import EntitySubsumptionService  # noqa: E402
 
 
@@ -55,9 +58,29 @@ async def undo_run(db, run: str, *, confirm: bool) -> dict:
             )
         )
     ).scalars().all()
-    summary = {"splits": len(records), "links": len(links), "roles_restored": 0, "roles_skipped": 0, "refused": []}
+    merges = (
+        await db.execute(
+            select(EntityMergeRecord)
+            .where(EntityMergeRecord.run_label == run, EntityMergeRecord.undone_at.is_(None))
+            .order_by(EntityMergeRecord.created_at.desc())
+        )
+    ).scalars().all()
+    summary = {
+        "splits": len(records), "links": len(links), "merges": len(merges),
+        "roles_restored": 0, "roles_skipped": 0, "refused": [],
+    }
     if not confirm:
         return summary
+    merge_service = EntityMergeService(db)
+    for record in undo_order(merges):
+        try:
+            result = await merge_service.undo_merge(record.id, note=f"undo run {run}")
+            await db.commit()
+            summary["roles_restored"] += result.roles_restored
+            summary["roles_skipped"] += result.roles_skipped
+        except MergeUndoConflict as exc:
+            await db.rollback()
+            summary["refused"].append(f"{record.source_slug}: {exc}")
     service = EntityDecompositionService(db)
     for record in undo_order(records):
         try:

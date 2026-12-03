@@ -66,6 +66,10 @@ Other commands: `make demo-status`, `make demo-logs`, `make demo-backup`, `make 
   and `41 4 * * 0,6 /srv/hyphagraph/scripts/ingest-cron.sh --max-cost 5`.
   First unattended-style batch (2026-12-03, 8 fibromyalgia reviews): 69/69 relations admitted,
   31 new entities, $1.71, 7 minutes.
+- After auto-commit each batch merges its new entities into existing strict synonyms
+  (`app/services/synonym_resolution.py`, light LLM proposes, main model confirms; a few cents).
+  The report's `synonyms.run` label undoes them:
+  `docker exec -w /app hyphagraph-demo-api-1 uv run --offline python scripts/undo_consolidation.py --run <label> --confirm`.
 - One JSON report per batch in `/srv/hyphagraph-ingest/ingest.log` (studies imported, relations
   staged / admitted, topic coverage). Errors go to `ingest.err`.
 - Quality guard: if more than 30 % of extractions fail or fewer than 50 % of staged relations are

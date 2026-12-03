@@ -20,6 +20,26 @@ contain the attacker key (`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP5tzeQzmweqOAYb4
   change). Until then, never expose a Vite dev server without the edge Caddy and
   basic auth in front (dev.algiagraph.com already has both).
 
+## Synonym resolution of new entities (2026-12-03)
+
+The first ingestion batch after the graph consolidation (8 fibromyalgia reviews) created
+31 entities, about 8 of them rewordings of existing ones (`autonomic-nervous-system-functioning`
+/ `-function`, `tear-film-disruption` / `tear-film-disturbances`, `intervention-duration` /
+`treatment-duration`). Extraction only links exact slugs, known terms, plural and hyphenation
+variants, and split compounds; weekly consolidation only handles compounds.
+
+- [x] SYN-1 Reversible merges: migration 034 keeps the undo data on `entity_merge_records`;
+  `EntityMergeService.undo_merge`; `scripts/undo_consolidation.py --run` also undoes merges.
+  Verified on dev: 17 merges applied then undone, role table hash identical.
+- [x] SYN-2 `app/services/synonym_resolution.py`: for each entity created since a time,
+  candidates by shared rare word stems (no LLM), light LLM picks a strict synonym, main model
+  verifies each pair (with summaries), confirmed pairs merged (most used / oldest kept).
+  `scripts/resolve_synonyms.py --since` for dry runs and backfills.
+  Dev dry runs over 363 entities: 15–22 merges, about 1 doubtful per run, $0.47–0.53.
+- [x] SYN-3 `ingest.py` runs it after auto-commit on the batch's new entities
+  (run label `synonyms-<stamp>` in the batch report, `"synonyms"` key).
+- [ ] SYN-4 Production: release, then backfill the entities created since 2026-12-01.
+
 ## List sorting (2026-12-02)
 
 - [x] LST-1 `backend/app/services/entity_query_builder.py`, `source_service.py`:

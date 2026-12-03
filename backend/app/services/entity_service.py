@@ -148,7 +148,7 @@ class EntityService:
         record = (
             await self.db.execute(
                 select(EntityMergeRecord)
-                .where(EntityMergeRecord.source_slug == slug)
+                .where(EntityMergeRecord.source_slug == slug, EntityMergeRecord.undone_at.is_(None))
                 .order_by(EntityMergeRecord.created_at.desc())
                 .limit(1)
             )
@@ -163,7 +163,7 @@ class EntityService:
             nxt = (
                 await self.db.execute(
                     select(EntityMergeRecord.target_entity_id)
-                    .where(EntityMergeRecord.source_entity_id == target)
+                    .where(EntityMergeRecord.source_entity_id == target, EntityMergeRecord.undone_at.is_(None))
                     .order_by(EntityMergeRecord.created_at.desc())
                     .limit(1)
                 )

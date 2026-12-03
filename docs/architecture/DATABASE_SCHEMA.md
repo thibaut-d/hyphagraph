@@ -64,6 +64,18 @@ overwrite an existing value. A split that would lose information (head already i
 same role, subgroup key already set) is refused as a whole. `scripts/undo_consolidation.py`
 undoes a run exactly.
 
+
+### EntityMergeRecord (undo data)
+
+Since migration 034 every merge (`EntityMergeService.merge_entities`) also records what is
+needed to undo it: `source_revision_id`, `moved_role_ids`, `removed_roles` (source role rows
+deleted because the target already held that role in the revision), `added_term_id`,
+`links_before` (is-a links repointed), `run_label`, `reason`, and `undone_at` /
+`undone_by_user_id` / `undo_note`. `EntityMergeService.undo_merge` restores them;
+`scripts/undo_consolidation.py --run <label>` undoes all merges of a run. Older records
+have these columns empty and cannot be undone. Undone records are ignored by extraction
+(`resolve_entity_id`) and by moved-slug redirects.
+
 Key fields:
 
 - `source_entity_id`, `target_entity_id`, `source_slug`, `target_slug`,

@@ -82,7 +82,7 @@ async def resolve_entity_id(db: AsyncSession, slug: str) -> UUID | None:
         await db.execute(
             select(EntityMergeRecord.target_entity_id)
             .join(Entity, Entity.id == EntityMergeRecord.target_entity_id)
-            .where(EntityMergeRecord.source_slug == slug, *active)
+            .where(EntityMergeRecord.source_slug == slug, EntityMergeRecord.undone_at.is_(None), *active)
             .order_by(EntityMergeRecord.created_at.desc())
             .limit(1)
         )

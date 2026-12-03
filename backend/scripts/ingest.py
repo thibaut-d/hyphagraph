@@ -1,5 +1,5 @@
 """
-Autonomous ingestion: PubMed search -> import -> extraction -> auto-commit -> names.
+Autonomous ingestion: PubMed search -> import -> extraction -> auto-commit -> synonym merges -> names.
 
     uv run python scripts/ingest.py                 # dry run: what would be imported
     uv run python scripts/ingest.py --apply         # one batch (default 8 new studies)
@@ -34,12 +34,13 @@ from sqlalchemy import text as sql
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.database import AsyncSessionLocal, engine  # noqa: E402
-from app.llm.client import get_prefill_llm_provider  # noqa: E402
+from app.llm.client import get_llm_provider, get_prefill_llm_provider  # noqa: E402
 from app.services.document_extraction_discovery import create_source_from_pubmed_article  # noqa: E402
 from app.services.document_extraction_processing import build_extraction_preview  # noqa: E402
 from app.services.entity_display_name_service import fill_missing_display_names  # noqa: E402
 from app.services.extraction_review.auto_commit import run_auto_commit  # noqa: E402
 from app.services.pubmed_fetcher import PubMedFetcher  # noqa: E402
+from app.services.synonym_resolution import resolve_new_synonyms  # noqa: E402
 from app.utils.source_quality import infer_trust_level_from_pubmed_metadata  # noqa: E402
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s", stream=sys.stderr)
@@ -186,6 +187,22 @@ async def main(args) -> int:
     return 0
 
 
+async def merge_new_synonyms(created_after: datetime) -> dict:
+    """Merge the batch's new entities into existing strict synonyms (reversible, see
+    app/services/synonym_resolution.py). A failure here never stops the batch."""
+    label = f"synonyms-{created_after:%Y%m%d-%H%M}"
+    try:
+        async with AsyncSessionLocal() as db:
+            report = await resolve_new_synonyms(
+                db, created_after, run_label=label,
+                propose_llm=get_prefill_llm_provider(), verify_llm=get_llm_provider(),
+            )
+        return {"run": label, **report.as_dict()}
+    except Exception as exc:
+        log.warning("Synonym resolution skipped: %s", exc)
+        return {"run": label, "error": f"{type(exc).__name__}: {exc}"[:200]}
+
+
 async def run_batch(args) -> dict:
     started = time.time()
     fetcher = PubMedFetcher()
@@ -196,8 +213,10 @@ async def run_batch(args) -> dict:
         imported = await import_articles(db, fetcher, chosen)
     to_extract = list(dict.fromkeys(backlog + imported))
     extraction = await extract(to_extract, args.concurrency)
+    created_after = datetime.now(timezone.utc)
     async with AsyncSessionLocal() as db:
         committed = await run_auto_commit(db, auto_commit_threshold=0.9)
+    synonyms = await merge_new_synonyms(created_after)
     async with AsyncSessionLocal() as db:
         try:
             named = await fill_missing_display_names(db, get_prefill_llm_provider())
@@ -215,6 +234,7 @@ async def run_batch(args) -> dict:
         "extraction": extraction,
         "auto_committed": committed.auto_committed,
         "outcome": {str(kind.value if hasattr(kind, "value") else kind).lower(): {"staged": s, "committed": c} for kind, s, c in rows},
+        "synonyms": synonyms,
         "display_names": named,
         "coverage": coverage,
         "seconds": round(time.time() - started),

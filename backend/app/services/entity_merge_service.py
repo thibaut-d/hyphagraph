@@ -9,6 +9,8 @@ Provides:
 import logging
 import re
 from collections import defaultdict
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import delete, select, update, func
@@ -17,6 +19,7 @@ from difflib import SequenceMatcher
 from app.models.entity import Entity
 from app.models.entity_merge_record import EntityMergeRecord
 from app.models.entity_revision import EntityRevision
+from app.models.entity_subsumption import EntitySubsumption
 from app.models.entity_term import EntityTerm
 from app.models.relation import Relation
 from app.models.relation_revision import RelationRevision
@@ -31,6 +34,16 @@ from app.schemas.entity_merge import (
 from app.services.entity_subsumption_service import EntitySubsumptionService
 
 logger = logging.getLogger(__name__)
+
+
+class MergeUndoConflict(Exception):
+    """The merge cannot be undone safely; nothing was changed."""
+
+
+@dataclass(frozen=True)
+class MergeUndoResult:
+    roles_restored: int
+    roles_skipped: int  # relation revised or role removed since the merge
 
 
 class EntityMergeService:
@@ -103,6 +116,9 @@ class EntityMergeService:
         target_entity_id: UUID,
         preserve_source_slug_as_term: bool = True,
         merged_by_user_id: UUID | None = None,
+        *,
+        run_label: str | None = None,
+        reason: str | None = None,
     ) -> EntityMergeResult:
         """
         Merge source entity into target entity.
@@ -119,6 +135,8 @@ class EntityMergeService:
 
         Returns:
             Statistics about the merge
+
+        Everything needed to undo it (undo_merge) is kept on the merge record.
         """
         # Guard: self-merge is invalid (DF-MRG-M1)
         if source_entity_id == target_entity_id:
@@ -129,6 +147,7 @@ class EntityMergeService:
         circular_stmt = select(EntityMergeRecord).where(
             EntityMergeRecord.source_entity_id.in_([source_entity_id, target_entity_id]),
             EntityMergeRecord.target_entity_id.in_([source_entity_id, target_entity_id]),
+            EntityMergeRecord.undone_at.is_(None),
         )
         circular_result = await self.db.execute(circular_stmt)
         if circular_result.scalar_one_or_none():
@@ -201,7 +220,22 @@ class EntityMergeService:
                 if target_role_id is not None:
                     duplicate_source_role_ids.append(role_row_id)
 
+            removed_roles = []
             if duplicate_source_role_ids:
+                for role in (
+                    await self.db.execute(
+                        select(RelationRoleRevision).where(RelationRoleRevision.id.in_(duplicate_source_role_ids))
+                    )
+                ).scalars():
+                    removed_roles.append({
+                        "id": str(role.id),
+                        "relation_revision_id": str(role.relation_revision_id),
+                        "role_type": role.role_type,
+                        "weight": role.weight,
+                        "coverage": role.coverage,
+                        "disagreement": role.disagreement,
+                        "confidence": role.confidence,
+                    })
                 await self.db.execute(
                     delete(RelationRoleRevision).where(
                         RelationRoleRevision.id.in_(duplicate_source_role_ids)
@@ -213,6 +247,17 @@ class EntityMergeService:
             current_revision_ids_stmt = (
                 select(RelationRevision.id).where(RelationRevision.is_current == True)  # noqa: E712
             )
+            moved_role_ids = [
+                str(role_id)
+                for role_id in (
+                    await self.db.execute(
+                        select(RelationRoleRevision.id).where(
+                            RelationRoleRevision.entity_id == source_entity_id,
+                            RelationRoleRevision.relation_revision_id.in_(current_revision_ids_stmt),
+                        )
+                    )
+                ).scalars()
+            ]
             await self.db.execute(
                 update(RelationRoleRevision)
                 .where(
@@ -223,6 +268,7 @@ class EntityMergeService:
             )
 
             # Add source slug as term to target entity
+            added_term_id = None
             if preserve_source_slug_as_term:
                 # Check if term already exists
                 stmt = select(EntityTerm).where(
@@ -240,8 +286,23 @@ class EntityMergeService:
                         display_order=None
                     )
                     self.db.add(term)
+                    await self.db.flush()
+                    added_term_id = term.id
 
                     logger.info(f"Added term '{source_revision.slug}' to entity '{target_revision.slug}'")
+
+            links_before = [
+                {"id": str(link.id), "child": str(link.child_entity_id), "parent": str(link.parent_entity_id)}
+                for link in (
+                    await self.db.execute(
+                        select(EntitySubsumption).where(
+                            EntitySubsumption.is_active.is_(True),
+                            (EntitySubsumption.child_entity_id == source_entity_id)
+                            | (EntitySubsumption.parent_entity_id == source_entity_id),
+                        )
+                    )
+                ).scalars()
+            ]
 
             merge_record = EntityMergeRecord(
                 source_entity_id=source_entity_id,
@@ -249,6 +310,13 @@ class EntityMergeService:
                 merged_by_user_id=merged_by_user_id,
                 source_slug=source_revision.slug,
                 target_slug=target_revision.slug,
+                source_revision_id=source_revision.id,
+                moved_role_ids=moved_role_ids,
+                removed_roles=removed_roles,
+                added_term_id=added_term_id,
+                links_before=links_before,
+                run_label=run_label,
+                reason=reason,
             )
             self.db.add(merge_record)
 
@@ -290,6 +358,81 @@ class EntityMergeService:
             term_added=preserve_source_slug_as_term,
             merge_recorded=True,
         )
+
+    async def undo_merge(
+        self, merge_record_id: UUID, *, note: str | None = None, user_id: UUID | None = None
+    ) -> MergeUndoResult:
+        """Put the merged entity back exactly where it was. Does not commit.
+
+        Roles whose relation was revised since (no longer current, or no longer on the
+        target) are left as they are and counted as skipped. Refused for merges recorded
+        before migration 034, when the target was merged or split since (undo that first),
+        or when the source slug was reused.
+        """
+        record = await self.db.get(EntityMergeRecord, merge_record_id)
+        if record is None or record.undone_at is not None:
+            raise MergeUndoConflict("no active merge with this id")
+        if record.source_revision_id is None or record.moved_role_ids is None:
+            raise MergeUndoConflict("merge recorded before undo data was kept (migration 034)")
+        target = await self.db.get(Entity, record.target_entity_id)
+        if target is None or target.is_merged:
+            raise MergeUndoConflict(f"target '{record.target_slug}' was merged or split since; undo that first")
+        slug_taken = (
+            await self.db.execute(
+                select(EntityRevision.id).where(
+                    EntityRevision.slug == record.source_slug, EntityRevision.is_current.is_(True)
+                )
+            )
+        ).first()
+        if slug_taken:
+            raise MergeUndoConflict(f"slug '{record.source_slug}' was reused by another entity since the merge")
+
+        restored = skipped = 0
+        for role_id in record.moved_role_ids:
+            role = await self.db.get(RelationRoleRevision, UUID(role_id))
+            revision = await self.db.get(RelationRevision, role.relation_revision_id) if role else None
+            if role is None or revision is None or not revision.is_current or role.entity_id != record.target_entity_id:
+                skipped += 1
+                continue
+            role.entity_id = record.source_entity_id
+            restored += 1
+        for removed in record.removed_roles or []:
+            revision = await self.db.get(RelationRevision, UUID(removed["relation_revision_id"]))
+            if revision is None or not revision.is_current or await self.db.get(RelationRoleRevision, UUID(removed["id"])):
+                skipped += 1
+                continue
+            self.db.add(RelationRoleRevision(
+                id=UUID(removed["id"]),
+                relation_revision_id=revision.id,
+                entity_id=record.source_entity_id,
+                role_type=removed["role_type"],
+                weight=removed.get("weight"),
+                coverage=removed.get("coverage"),
+                disagreement=removed.get("disagreement"),
+                confidence=removed.get("confidence"),
+            ))
+            restored += 1
+
+        if record.added_term_id:
+            await self.db.execute(delete(EntityTerm).where(EntityTerm.id == record.added_term_id))
+        for before in record.links_before or []:
+            link = await self.db.get(EntitySubsumption, UUID(before["id"]))
+            if link is None:
+                continue
+            link.child_entity_id = UUID(before["child"])
+            link.parent_entity_id = UUID(before["parent"])
+            link.is_active = True
+            link.deactivated_at = link.deactivated_by_user_id = link.deactivation_reason = None
+
+        await self.db.execute(update(Entity).where(Entity.id == record.source_entity_id).values(is_merged=False))
+        source_revision = await self.db.get(EntityRevision, record.source_revision_id)
+        source_revision.is_current = True
+
+        record.undone_at = datetime.now(timezone.utc)
+        record.undone_by_user_id = user_id
+        record.undo_note = note
+        await self.db.flush()
+        return MergeUndoResult(roles_restored=restored, roles_skipped=skipped)
 
     async def auto_merge_obvious_duplicates(
         self,
