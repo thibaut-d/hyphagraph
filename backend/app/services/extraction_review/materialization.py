@@ -17,6 +17,7 @@ from app.models.staged_extraction import StagedExtraction
 from app.models.ui_category import UiCategory
 from app.utils.confidence import CONFIDENCE_FLOAT
 from app.utils.outcome_concepts import outcome_base_candidates
+from app.services.extraction_review.compound_resolution import apply_qualifiers, resolve_compound
 from app.utils.slug_number import number_variants
 from app.utils.relation_context import build_relation_context_payload
 from app.utils.relation_direction import canonicalize_finding_polarity
@@ -146,6 +147,15 @@ async def resolve_entity_id(db: AsyncSession, slug: str) -> UUID | None:
     return None
 
 
+async def resolve_entity_or_compound(db: AsyncSession, slug: str) -> UUID | None:
+    """resolve_entity_id, then a compound split by graph consolidation (its head)."""
+    entity_id = await resolve_entity_id(db, slug)
+    if entity_id:
+        return entity_id
+    compound = await resolve_compound(db, slug)
+    return compound.entity_id if compound else None
+
+
 async def _ui_category_for(db: AsyncSession, category: str | None) -> UUID | None:
     """Display category for an extracted category: disease -> diseases,
     biological_mechanism -> biological-mechanisms; "other" has none."""
@@ -166,7 +176,7 @@ async def materialize_entity(
 ) -> UUID:
     entity_data = ExtractedEntity(**staged.extraction_data)
 
-    existing_id = await resolve_entity_id(db, entity_data.slug)
+    existing_id = await resolve_entity_or_compound(db, entity_data.slug)
     if existing_id:
         logger.info(
             "Staged entity %s (%s) linked to existing entity %s", staged.id, entity_data.slug, existing_id
@@ -240,13 +250,24 @@ async def materialize_relation(
         set_as_current=True,
     )
 
+    scope = dict(revision.scope or {})
+    placed: set[tuple[UUID, str]] = set()
     for role_data in relation_data.roles:
         entity_id = await resolve_entity_id(db, role_data.entity_slug)
+        compound = None if entity_id else await resolve_compound(db, role_data.entity_slug)
+        if compound:
+            entity_id = compound.entity_id
         if not entity_id:
             raise ValueError(
                 f"Entity with slug '{role_data.entity_slug}' not found; "
                 f"cannot materialize relation {relation.id}"
             )
+        if (entity_id, role_data.role_type) in placed:
+            continue  # "pain" and "abdominal-pain" in one role: keep one, add no qualifier
+        placed.add((entity_id, role_data.role_type))
+        if compound:
+            apply_qualifiers(scope, role_data.role_type, compound.qualifiers)
+            logger.info("Compound %s resolved to %s with %s", role_data.entity_slug, entity_id, compound.qualifiers)
 
         db.add(
             RelationRoleRevision(
@@ -256,6 +277,8 @@ async def materialize_relation(
             )
         )
 
+    if scope != (revision.scope or {}):
+        revision.scope = scope
     await db.flush()
     logger.info("Materialized relation %s from staged extraction %s", relation.id, staged.id)
     return relation.id

@@ -233,14 +233,46 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
   pour les fusions).
 
 ### Phase 4 — Prévention à l'extraction
-- [ ] GC-4 Règle de prompt (entités atomiques, modificateurs en portée),
+- [x] GC-4 Règle de prompt (entités atomiques, modificateurs en portée),
   généralisation de `_wrapper_aliases` aux modificateurs connus, résolution
   vers l'entité de base existante ; évaluation avant/après avec
   `scripts/eval_extraction.py`.
+  Fait le 2026-12-03, autrement que prévu :
+  - **Résolution à la matérialisation**
+    (`app/services/extraction_review/compound_resolution.py`) : un slug qui
+    n'existe pas et qui a été éclaté (`entity_decompositions`, chaînes
+    suivies) devient la tête + le qualificatif écrit en portée
+    (`subgroup.<rôle>.<clé>`, jamais d'écrasement) ; idem pour
+    `<modificateur>-<entité existante>` quand le modificateur a été éclaté
+    ≥ 2 fois avec la même clé et jamais gardé comme sous-type (hors
+    `outcome_measure`). Une entité existante gagne toujours. Tête et composé
+    dans le même rôle : un seul rôle, sans qualificatif. Branché dans
+    `materialize_entity`, `materialize_relation` et l'auto-commit. Tests :
+    `tests/test_extraction_compound_resolution.py` (5).
+  - Mesure gratuite sur les 4 070 slugs distincts extraits (dev) : 165 sont
+    désormais ramenés vers leur tête (160 par éclatement enregistré, 5 par
+    modificateur appris : `topical-lidocaine`, `serious-adverse-events`…)
+    au lieu de recréer le composé ; 260 (6 %) restent des formes composées
+    nouvelles, souvent légitimes (`complex-regional-pain-syndrome-i`,
+    `incremental-cost-effectiveness-ratio`).
+  - **Pas de règle de prompt** : écrire « pain + scope.location » en texte
+    libre ferait additionner en silence les sous-groupes (contraire à
+    GC-0d), et distinguer une circonstance d'un sous-type établi demande le
+    contexte du graphe que le modèle d'extraction n'a pas ; il aurait fallu
+    changer le schéma d'extraction et payer une évaluation pour un gain
+    incertain. Les composés nouveaux passent plutôt par une reclassification
+    périodique : `consolidate_compounds.py --plan new.json --skip-plan
+    <plans précédents>` ne classe que les candidats jamais vus (0 aujourd'hui
+    sur dev), puis `--apply`.
 
 ### Phase 5 — Production
 - [ ] GC-5 Sauvegarde, application du plan sur la base réelle, release — chaque
-  étape sur feu vert explicite.
+  étape sur feu vert explicite. Ordre proposé : relire la liste des 163
+  éclatements (retirer les synonymes mal classés, ex. `exercise-interventions`)
+  → release du code (migrations 032 et 033) → sauvegarde → reclassification
+  incrémentale sur la base réelle (elle a reçu des sources depuis la copie
+  dev) → `--apply` → mesures → éventuellement tâche périodique
+  (classification incrémentale + application) dans l'ingestion autonome.
 
 ## Validation
 - Tests backend ciblés + suite inférence ; tests frontend des vues touchées.
@@ -256,4 +288,4 @@ pas dans l'identité d'une affirmation. Incohérence aussi entre
 - Coût LLM de la classification (estimé en GC-0c avant toute application).
 
 ## Statut
-in progress — phases 0 à 3 faites le 2026-12-03 (données modifiées sur dev seulement) ; prochaine étape : phase 4 (prévention à l'extraction).
+in progress — phases 0 à 4 faites le 2026-12-03 (données modifiées sur dev seulement) ; prochaine étape : phase 5 (production, sur feu vert explicite).

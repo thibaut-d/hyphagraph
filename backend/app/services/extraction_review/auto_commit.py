@@ -10,7 +10,7 @@ from app.schemas.staged_extraction import AutoCommitResponse
 from app.services.extraction_review.materialization import (
     materialize_entity,
     materialize_relation,
-    resolve_entity_id,
+    resolve_entity_or_compound,
 )
 from app.services.extraction_validation_service import ValidationResult
 from app.utils.datetime import utc_now_naive
@@ -72,7 +72,7 @@ async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> Aut
         slugs = [role.get("entity_slug") for role in (staged.extraction_data or {}).get("roles", [])]
         ready = True
         for slug in slugs:
-            if await resolve_entity_id(db, slug):
+            if await resolve_entity_or_compound(db, slug):
                 continue
             entity_item = entity_items.get((staged.source_id, slug))
             if entity_item is None or entity_item.status != ExtractionStatus.PENDING:

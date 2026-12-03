@@ -4,6 +4,7 @@ consolidation (TODO-graph-consolidation.md), then apply a reviewed plan.
 
     uv run python scripts/consolidate_compounds.py --plan compounds.json   # classify only, write the plan
     uv run python scripts/consolidate_compounds.py --plan compounds.json --limit 60 --max-cost 2
+    uv run python scripts/consolidate_compounds.py --plan new.json --skip-plan compounds.json  # new candidates only
     uv run python scripts/consolidate_compounds.py --apply compounds.json --run compounds-2026-12-03
     uv run python scripts/undo_consolidation.py --run compounds-2026-12-03   # undo that run
 
@@ -175,6 +176,11 @@ async def main(args) -> None:
     candidates = find_compound_candidates(set(by_slug))
     uses = {row.slug: sum(roles.get(row.id, {}).values()) for row in rows}
     candidates.sort(key=lambda c: -uses[c.slug])  # most used first: they matter most
+    if args.skip_plan:
+        seen = {e["slug"] for plan in args.skip_plan for e in json.loads(plan.read_text())["entries"]}
+        before = len(candidates)
+        candidates = [c for c in candidates if c.slug not in seen]
+        print(f"{before - len(candidates)} candidates already classified in earlier plans, skipped.", flush=True)
     if args.limit:
         candidates = candidates[: args.limit]
     print(f"{len(rows)} active entities, {len(candidates)} compound candidates to classify.", flush=True)
@@ -324,6 +330,8 @@ async def run(args) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--plan", type=Path, help="write the classification plan (JSON) here")
+    parser.add_argument("--skip-plan", type=Path, action="append", default=[],
+                        help="earlier plan whose candidates are not classified again (repeatable): incremental runs")
     parser.add_argument("--apply", type=Path, help="apply this existing plan (changes the data)")
     parser.add_argument("--run", help="label of the applied run (needed with --apply, used to undo it)")
     parser.add_argument("--limit", type=int, help="classify only the N most used candidates (with --apply: first N of each)")
