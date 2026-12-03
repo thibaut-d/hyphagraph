@@ -104,6 +104,16 @@ def _set_sqlite_pragma(target, connection, **kw):
         connection.execute(sql_text("PRAGMA foreign_keys=ON"))
 
 
+@pytest_asyncio.fixture(autouse=True)
+async def _dispose_app_engine():
+    """Tests that call the app through its real get_db (endpoint tests with mocked
+    services) leave pooled aiosqlite connections on the app engine. Their worker threads
+    are not daemons, so pytest never exits after the summary: close them after each test."""
+    yield
+    from app.database import engine as app_engine
+    await app_engine.dispose()
+
+
 @pytest_asyncio.fixture
 async def db_session() -> AsyncSession:
     """

@@ -64,6 +64,9 @@ Other commands: `make demo-status`, `make demo-logs`, `make demo-backup`, `make 
   installed that day were removed). One batch on demand:
   `scripts/ingest-cron.sh --topics ingestion/fibromyalgia.json --per-topic 1 --max-cost 5`
   (fibromyalgia topics) or `scripts/ingest-cron.sh --max-cost 5` (chronic-pain guide topics).
+  `--topics ingestion/fibromyalgia-trials.json` takes fibromyalgia randomized trials since 2019
+  instead of reviews: in the domain reading only the most recent review votes, with the studies
+  published after it, so recent trials are what adds independent evidence.
   Batch of 2026-12-03 (8 fibromyalgia reviews): 69/69 relations admitted, 31 new entities,
   $1.71, 7 minutes.
 - After auto-commit each batch merges its new entities into existing strict synonyms

@@ -1,0 +1,46 @@
+{
+  "_doc": "Fibromyalgia randomized trials since 2019, treatment topics only. In the domain reading only the most recent systematic review votes, with primary studies published after it (TODO-outcome-domains.md, DOM-6): recent trials add independent votes, more reviews mostly do not.",
+  "filters": "AND randomized controlled trial[pt] AND hasabstract AND humans[mh] AND english[la] AND (\"2019\"[dp] : \"3000\"[dp]) NOT protocol[ti]",
+  "topics": [
+    {
+      "tag": "fmt-snri",
+      "query": "fibromyalgia[tiab] AND (duloxetine OR milnacipran OR venlafaxine OR SNRI)"
+    },
+    {
+      "tag": "fmt-gabapentinoids",
+      "query": "fibromyalgia[tiab] AND (pregabalin OR gabapentin OR mirogabalin)"
+    },
+    {
+      "tag": "fmt-tricyclics",
+      "query": "fibromyalgia[tiab] AND (amitriptyline OR cyclobenzaprine OR tricyclic)"
+    },
+    {
+      "tag": "fmt-cannabinoids-ldn",
+      "query": "fibromyalgia[tiab] AND (cannabinoids OR cannabis OR nabilone OR naltrexone)"
+    },
+    {
+      "tag": "fmt-other-drugs",
+      "query": "fibromyalgia[tiab] AND (opioids OR tramadol OR NSAID OR SSRI OR sodium oxybate OR memantine) AND (drug therapy OR pharmacological)"
+    },
+    {
+      "tag": "fmt-exercise",
+      "query": "fibromyalgia[tiab] AND (aerobic exercise OR resistance training OR strength training OR exercise therapy)"
+    },
+    {
+      "tag": "fmt-aquatic-mindbody",
+      "query": "fibromyalgia[tiab] AND (aquatic OR hydrotherapy OR balneotherapy OR tai chi OR qigong OR yoga OR baduanjin)"
+    },
+    {
+      "tag": "fmt-psychological",
+      "query": "fibromyalgia[tiab] AND (cognitive behavioral therapy OR mindfulness OR acceptance and commitment therapy OR psychological intervention OR patient education)"
+    },
+    {
+      "tag": "fmt-neuromodulation",
+      "query": "fibromyalgia[tiab] AND (transcranial magnetic stimulation OR transcranial direct current stimulation OR neuromodulation OR TENS)"
+    },
+    {
+      "tag": "fmt-complementary",
+      "query": "fibromyalgia[tiab] AND (acupuncture OR dry needling OR massage OR manual therapy OR hyperbaric oxygen OR dietary supplement OR vitamin D)"
+    }
+  ]
+}
