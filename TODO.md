@@ -65,6 +65,8 @@ variants, and split compounds; weekly consolidation only handles compounds.
 - [x] Consolidation du graphe (entités composites : éclatement en qualificatifs
   + hiérarchie « est un ») — plan et suivi dans
   [`TODO-graph-consolidation.md`](TODO-graph-consolidation.md).
+- [ ] Lecture par domaine de critères de jugement (OMERACT / IMMPACT) — plan et suivi dans
+  [`TODO-outcome-domains.md`](TODO-outcome-domains.md).
 
 ## Remote-Dev Demonstrator Health Check (2026-09-27)
 

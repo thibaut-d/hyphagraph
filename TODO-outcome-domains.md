@@ -1,0 +1,144 @@
+# Lecture par domaine de critères de jugement
+
+Statut : plan, rien n'est codé. Décision du 2026-12-03 : on s'appuie sur les domaines
+de référence OMERACT (fibromyalgie) et IMMPACT (douleur chronique), adaptés à nos données.
+
+## Problème
+
+Sur la fibromyalgie, 851 des 974 conclusions (87 %) reposent sur une seule étude. Le premier
+facteur est l'éclatement des critères de jugement : pour la prégabaline, `sleep`,
+`sleep-quality`, `sleep-problems` ; `global-improvement`, `patient-global-improvement`,
+`patient-global-impression-of-change` ; `quality-of-life`, `health-related-quality-of-life`.
+Ce ne sont pas des synonymes stricts (la fusion les refuse, à raison), mais ils relèvent
+d'un même domaine.
+
+On ne peut pas les additionner tels quels :
+1. **Niveaux différents** : domaine (sommeil), aspect (qualité du sommeil), instrument (PSQI),
+   seuil (PSQI amélioré de ≥ 3 points).
+2. **Composites** : le FIQ, « symptômes de la fibromyalgie », ou `fibromyalgia` employé comme
+   critère (77 conclusions) couvrent douleur, fatigue, sommeil et fonction à la fois. Les
+   ranger sous un seul domaine serait faux.
+3. **Double comptage** : les roll-ups actuels votent par relation ; une étude qui rapporte
+   « qualité du sommeil » et « troubles du sommeil » vote deux fois pour « sommeil ».
+4. **Aspects divergents** : la qualité du sommeil peut s'améliorer sans la durée ; une somme
+   masquerait le désaccord.
+5. **Ce qui ne se mélange pas** : comparateurs (placebo / actif / non précisé), seuils de
+   répondeurs et scores moyens.
+6. **Condition ou critère** : `pain` a 54 sous-types « est un » (`low-back-pain`…), qui sont
+   des conditions. La hiérarchie « est un » ne peut donc pas servir de grille de domaines :
+   « traite la lombalgie » n'est pas « améliore la douleur ».
+
+## Sources de référence (PubMed)
+
+- OMERACT 9, fibromyalgie (Mease et al., J Rheumatol 2009,
+  [10.3899/jrheum.090367](https://doi.org/10.3899/jrheum.090367)) : à mesurer dans tous les
+  essais : douleur, sensibilité (tenderness), fatigue, impression globale du patient, fonction
+  multidimensionnelle, troubles du sommeil ; dans certains essais : dyscognition, dépression ;
+  intérêt de recherche : raideur, anxiété, imagerie fonctionnelle, biomarqueurs du LCR.
+- IMMPACT, douleur chronique (Turk et al., Pain 2003,
+  [10.1016/j.pain.2003.08.001](https://doi.org/10.1016/j.pain.2003.08.001)) : douleur,
+  fonctionnement physique, fonctionnement émotionnel, évaluation de l'amélioration et
+  satisfaction du participant, symptômes et effets indésirables, disposition du participant
+  (adhésion, abandons). Instruments recommandés (Dworkin et al., J Pain 2008,
+  [10.1016/j.jpain.2007.09.005](https://doi.org/10.1016/j.jpain.2007.09.005)) : NRS 0–10,
+  BPI/MPI interférence, BDI/POMS, PGIC.
+
+## Grille de domaines proposée (DOM-1 la fige)
+
+| Domaine | Origine | Exemples d'aspects / instruments |
+|---|---|---|
+| Douleur | OMERACT, IMMPACT | intensité, soulagement ≥ 30/50 %, NRS, VAS |
+| Sensibilité à la pression | OMERACT | seuil de douleur à la pression, points sensibles, algométrie |
+| Fatigue | OMERACT | fatigue, vitalité, MFI |
+| Sommeil | OMERACT | qualité, troubles, PSQI, MOS-Sleep |
+| Fonction physique | IMMPACT (OMERACT : fonction) | capacité fonctionnelle, 6MWT, HAQ, interférence BPI |
+| Fonctionnement émotionnel | IMMPACT ; OMERACT : dépression (certains essais), anxiété (recherche) | sous-domaines dépression, anxiété ; BDI, HADS |
+| Cognition | OMERACT (certains essais) | dyscognition, attention, mémoire |
+| Impression globale du patient | OMERACT, IMMPACT | PGIC, PGI-I, satisfaction |
+| Raideur | OMERACT (recherche) | raideur matinale |
+| Effets indésirables | IMMPACT | événements indésirables, sous-domaines par type |
+| Disposition | IMMPACT | adhésion, abandons, abandons pour effets indésirables |
+| Qualité de vie | hors des deux listes ; très présent dans nos données | SF-36, EQ-5D (composite, voir plus bas) |
+
+« Impact multidimensionnel » (FIQ, FIQR, `fibromyalgia-symptoms`, `fibromyalgia` comme
+critère) n'est pas un domaine qu'on additionne : c'est un **composite** (voir le modèle).
+La qualité de vie est traitée de la même façon : composite qui couvre physique et mental
+(SF-36 PCS / MCS se rangent eux sous fonction physique / fonctionnement émotionnel).
+
+## Modèle
+
+Une couche à part, distincte de la hiérarchie « est un » (problème 6), qui ne s'applique
+qu'aux entités en **position de critère** (rôle `target` des relations de traitement) :
+
+- **Domaines** : liste fixe et versionnée (fichier de données dans le dépôt, avec la source de
+  chaque domaine), pas des entités du graphe libre.
+- **Rattachement d'une entité à un domaine**, avec un type de lien :
+  - `aspect` : l'entité est un aspect du domaine (qualité du sommeil → sommeil). Compte dans
+    le domaine.
+  - `instrument` : l'entité est un instrument ou un seuil d'un domaine (PSQI → sommeil ;
+    réduction de la douleur ≥ 30 % → douleur). Compte dans le domaine, détail affiché.
+  - `covers` : composite (FIQ couvre douleur, fatigue, sommeil, fonction). **Ne compte
+    jamais** dans ces domaines ; affiché dans une ligne « impact global » et rappelé dans le
+    détail de chaque domaine couvert.
+- Une entité sans rattachement sûr reste hors domaine (en cas de doute, pas de changement).
+
+## Règles de lecture d'un domaine
+
+Pour un traitement A, une condition C et un domaine D :
+1. On réunit les relations « A traite … » sur C dont le critère est rattaché à D par
+   `aspect` ou `instrument`.
+2. **Une étude = une voix** par (A, C, D, catégorie de comparateur) : si ses relations dans D
+   vont toutes dans le même sens, sa voix suit ce sens ; si elles divergent, sa voix est
+   « mitigée » et l'étude est signalée.
+3. Les **catégories de comparateur restent séparées** : un verdict contre placebo, un contre
+   traitement actif, un « non précisé ».
+4. Le **détail par aspect / instrument** est toujours affiché avec son propre score ; un
+   désaccord entre aspects est mis en évidence, pas moyenné.
+5. La lecture par domaine est présentée comme un regroupement, à côté des conclusions
+   détaillées, qui ne changent pas.
+
+## Plan
+
+### DOM-0 — Inventaire (lecture seule, gratuit)
+- 577 entités distinctes en position de critère dans les relations de traitement
+  (2 822 rôles) ; les 300 plus fréquentes couvrent 90 % des rôles ; 307 n'apparaissent qu'une
+  fois. Catégories : outcomes 304, diseases 146, symptoms 96, biomarkers 15, autres 16.
+- À mesurer : part des critères qui sont des conditions (`low-back-pain` en critère), part de
+  composites, et le gain attendu (conclusions à une étude qui rejoindraient un domaine).
+
+### DOM-1 — Grille et stockage
+- Fichier `backend/data/outcome_domains.json` : domaines, sous-domaines (émotionnel →
+  dépression, anxiété ; effets indésirables → types), libellés en/fr, source.
+- Table `entity_outcome_domains` (entité, domaine, type de lien, origine, raison, run, actif /
+  désactivé avec date et raison) : réversible comme les autres opérations de consolidation.
+
+### DOM-2 — Classement des critères
+- Script en deux temps comme `consolidate_compounds.py` : modèle léger propose (domaine + type
+  de lien ou « aucun »), modèle principal vérifie ; plan JSON relu par moi avant application ;
+  `--skip-plan` pour les passes suivantes.
+- Les nouvelles entités en position de critère seront classées au même moment que les
+  synonymes, lors d'une ingestion lancée à la demande.
+
+### DOM-3 — Calcul et API
+- Calcul des lectures par domaine (règles ci-dessus) côté inférence, servi à part comme les
+  roll-ups (`GET /api/inferences/entity/{ref}/domains`), chargé en arrière-plan.
+- Tests : double comptage (une étude, deux aspects → une voix), aspects divergents, composite
+  jamais compté, comparateurs séparés.
+
+### DOM-4 — Affichage
+- Sur la fiche d'un traitement et d'une condition : une section « Par domaine » (domaine,
+  verdict, nombre d'études, détail dépliable par aspect, ligne « impact global »).
+- Maquette à valider avant de coder.
+
+### DOM-5 — Production
+- Sauvegarde, mise en ligne, application du plan relu, mesure avant / après sur la
+  fibromyalgie.
+
+## Questions ouvertes (à trancher une par une, au fil des phases)
+
+- Où afficher la lecture par domaine en premier : fiche traitement, fiche condition, ou les
+  deux ?
+- Effets indésirables : ils arrivent surtout en `increases_risk`, pas en `treats` ; les
+  intégrer dès DOM-3 ou dans un second temps ?
+- `fibromyalgia` comme critère (« la prégabaline traite la fibromyalgie ») : composite
+  « impact global », ou lecture à part « efficacité globale » ?
