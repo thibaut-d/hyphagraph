@@ -176,7 +176,7 @@ Pour un traitement A, une condition C et un domaine D :
 ### DOM-5 — Production ✅
 - Fait le 2026-12-03 : sauvegarde `hyphagraph-20261203T204306Z-pre-domains-2026-12-03.dump`,
   release demo-20261203-204123 (migration 035), plan relu appliqué (139 liens, 0 refus, run
-  `domains-2026-12-03-prod`). Annulation : `undo_consolidation.py --run domains-2026-12-03-prod`.
+  `domains-2026-12-03-prod`). Annulation : `undo_consolidation.py --run domains-2026-12-03-prod --confirm`.
 - Mesure fibromyalgie : avant, ~13 % des constats `treats` reposaient sur plus d'une source ;
   après, 18 % des 329 constats par domaine (59) reposent sur plusieurs études, et 91 mesures
   composites sont mises à part. Prégabaline vs placebo : douleur 6 études, sommeil 3,
