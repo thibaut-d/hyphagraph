@@ -114,3 +114,14 @@ describe("review overlap", () => {
     expect(reviewOverlapSummary({ ...claim, contested: true }, t)).toMatch(/^domain\.contested · /);
   });
 });
+
+describe("formatQualifier", () => {
+  it("translates the key and known values, keeps unknown values as they are", async () => {
+    const { formatQualifier } = await import("../claimPresentation");
+    const t = ((k: string, o?: { defaultValue?: string }) =>
+      ({ "claim.qualifier.severity": "sévérité", "claim.qualifier_value.serious": "grave" } as Record<string, string>)[k]
+      ?? o?.defaultValue ?? k) as never;
+    expect(formatQualifier({ key: "severity", value: "serious" }, t)).toBe("sévérité: grave");
+    expect(formatQualifier({ key: "dose_level", value: "12.5 mg" }, t)).toBe("dose level: 12.5 mg");
+  });
+});

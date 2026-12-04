@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 
 import { getDomainReadingForEntity } from "../../api/inferences";
 import type { ClaimParticipant, CompositeClaim, DomainClaim, DomainReadingRead } from "../../types/inference";
-import { formatClaimComparators, participantName, reviewOverlapSummary } from "../../utils/claimPresentation";
+import { formatClaimComparators, formatQualifier, participantName, reviewOverlapSummary } from "../../utils/claimPresentation";
 
 /** Grid order (backend/data/outcome_domains.json): OMERACT core domains first. */
 const DOMAIN_ORDER = [
@@ -92,7 +92,7 @@ function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }
   const allNeutral = claim.neutral_studies === (claim.counted_studies || claim.source_count);
   const verdict = claim.domain_key === HARMS ? harmVerdictOf(claim.score, allNeutral) : verdictOf(claim.score, allNeutral);
   const subgroup = (claim.qualifiers ?? [])
-    .map((q) => `${t(`claim.qualifier.${q.key}`, { defaultValue: q.key })}: ${q.value}`)
+    .map((q) => formatQualifier(q, t as never))
     .join(", ");
   const subject = others(claim.participants, entityId, i18n.language) || t("domain.condition_not_stated");
   const subjectEntity = counterparts(claim.participants, entityId)[0];

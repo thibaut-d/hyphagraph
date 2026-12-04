@@ -970,7 +970,29 @@
     "part_direct": "{{name}} proprement dit",
     "part_subtype": "{{name}} (sous-type)",
     "part_subgroup": "{{name}}, {{detail}}",
-    "overlap_hint": "Les revues portent largement sur les mêmes essais : elles forment ensemble un seul vote, où chacune pèse selon ce qu'elle rapporte (nombre d'études, évaluation du risque de biais, GRADE, méta-analyse). Les études parues après la dernière revue votent à part ; les plus anciennes, couvertes par les revues, sont indiquées sans voter."
+    "overlap_hint": "Les revues portent largement sur les mêmes essais : elles forment ensemble un seul vote, où chacune pèse selon ce qu'elle rapporte (nombre d'études, évaluation du risque de biais, GRADE, méta-analyse). Les études parues après la dernière revue votent à part ; les plus anciennes, couvertes par les revues, sont indiquées sans voter.",
+    "qualifier_value": {
+      "serious": "grave",
+      "severe": "sévère",
+      "mild": "léger",
+      "poor": "médiocre",
+      "aquatic": "en milieu aquatique",
+      "land-based": "à sec",
+      "therapist-administered": "par un thérapeute",
+      "during treatment": "pendant le traitement",
+      "procedural": "pendant l'intervention",
+      "early postoperative": "postopératoire précoce",
+      "left": "gauche",
+      "lower-limb": "membre inférieur",
+      "lower urinary tract": "bas appareil urinaire",
+      "joint": "articulaire",
+      "myofascial": "myofascial",
+      "musculoskeletal, diffuse": "musculosquelettique diffus",
+      "premenopausal": "préménopausée",
+      "moderate": "modéré",
+      "right": "droite",
+      "upper-limb": "membre supérieur"
+    }
   },
   "evidence": {
     "header_claim": "Preuves pour : {{claim}}",

@@ -17,13 +17,20 @@ function humanize(value: string): string {
   return value.replace(/[_-]+/g, " ");
 }
 
+/** "sévérité : grave": the key and, for the common values, the value translated. */
+export function formatQualifier(q: { key: string; value: string }, t: Translate): string {
+  const key = t(`claim.qualifier.${q.key}`, { defaultValue: humanize(q.key) });
+  const value = /[.:]/.test(q.value) ? q.value : t(`claim.qualifier_value.${q.value}`, { defaultValue: q.value });
+  return `${key}: ${value}`;
+}
+
 /** "pain (location: abdominal)" when the claim is about a subgroup of the participant. */
 function qualifiedName(claim: ClaimInference, p: ClaimParticipant, t: Translate, language?: string): string {
   const name = participantName(p, language);
   const qualifiers = (claim.qualifiers ?? []).filter((q) => q.role_type === p.role_type);
   if (!qualifiers.length) return name;
   const detail = qualifiers
-    .map((q) => `${t(`claim.qualifier.${q.key}`, { defaultValue: humanize(q.key) })}: ${q.value}`)
+    .map((q) => formatQualifier(q, t))
     .join(", ");
   return `${name} (${detail})`;
 }
@@ -92,7 +99,7 @@ export function formatBreakdownPart(part: ClaimBreakdownItem, t: Translate, lang
     return t("claim.part_subtype", { defaultValue: "{{name}} (subtype)", name });
   }
   const detail = part.qualifiers
-    .map((q) => `${t(`claim.qualifier.${q.key}`, { defaultValue: humanize(q.key) })}: ${q.value}`)
+    .map((q) => formatQualifier(q, t))
     .join(", ");
   return t("claim.part_subgroup", { defaultValue: "{{name}}, {{detail}}", name, detail });
 }
