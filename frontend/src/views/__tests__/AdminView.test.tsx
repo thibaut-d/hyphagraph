@@ -17,6 +17,10 @@ function renderView() {
   );
 }
 
+// Role queries over the whole admin panel are slow in jsdom: these tests take 6-25 s alone
+// and passed a 30 s limit only on an idle machine (flaky under load, 2026-12-04).
+const HEAVY_TEST_TIMEOUT = 60_000;
+
 describe("AdminView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -256,7 +260,7 @@ describe("AdminView", () => {
     await waitFor(() => {
       expect(screen.queryByText("fibromyalgia-syndrome")).not.toBeInTheDocument();
     });
-  }, 30000);
+  }, HEAVY_TEST_TIMEOUT);
 
   it("keeps graph-cleaning action dialogs disabled until required fields are valid", async () => {
     renderView();
@@ -300,5 +304,5 @@ describe("AdminView", () => {
       target: { value: "Role matches the source statement." },
     });
     expect(roleSubmit).toBeEnabled();
-  });
+  }, HEAVY_TEST_TIMEOUT);
 });

@@ -98,6 +98,7 @@ class EntityQueryBuilder:
         clinical_effects_subquery = (
             select(distinct(RelationRoleRevision.entity_id))
             .join(RelationRevision, RelationRoleRevision.relation_revision_id == RelationRevision.id)
+            .join(Relation, Relation.id == RelationRevision.relation_id)
             .where(
                 and_(
                     canonical_relation_predicate(),

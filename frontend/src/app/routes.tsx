@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import { Layout } from "../components/Layout";
 import { ProtectedRoute } from "../components/ProtectedRoute";
 import { SuperuserRoute } from "../components/SuperuserRoute";
@@ -28,6 +28,7 @@ import ResendVerificationView from "../views/ResendVerificationView";
 import { ExplanationView } from "../views/ExplanationView";
 import { ClaimDetailView } from "../views/ClaimDetailView";
 import { LegacyPropertyRedirect } from "../views/LegacyPropertyRedirect";
+import { NotFoundView, RouteErrorView } from "../views/NotFoundView";
 import { SynthesisView } from "../views/SynthesisView";
 import { DisagreementsView } from "../views/DisagreementsView";
 import { EvidenceView } from "../views/EvidenceView";
@@ -45,6 +46,7 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
+    errorElement: <RouteErrorView />,
     children: [
       { index: true, element: <HomeView /> },
 
@@ -91,6 +93,11 @@ export const router = createBrowserRouter([
       { path: "relations/:id/edit", element: <ProtectedRoute><EditRelationView /></ProtectedRoute> },
 
       { path: "review-queue", element: <SuperuserRoute><ReviewQueueView /></SuperuserRoute> },
+
+      // Addresses people type by habit, then anything unknown.
+      { path: "login", element: <Navigate to="/account" replace /> },
+      { path: "register", element: <Navigate to="/account" replace /> },
+      { path: "*", element: <NotFoundView /> },
     ],
   },
 ]);

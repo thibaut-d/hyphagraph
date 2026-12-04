@@ -1052,5 +1052,14 @@
     "reviews_split": "{{agree}} concordantes, {{disagree}} discordantes",
     "earlier_studies_one": "{{count}} étude antérieure couverte par les revues",
     "earlier_studies_other": "{{count}} études antérieures couvertes par les revues"
+  },
+  "page_error": {
+    "not_found_title": "Page introuvable",
+    "not_found_text": "Cette adresse ne correspond à aucune page. Elle a peut-être changé, ou l'élément a été fusionné avec un autre.",
+    "home": "Accueil",
+    "search": "Rechercher",
+    "crash_title": "Cette page a rencontré une erreur",
+    "crash_text": "Un problème inattendu a empêché l'affichage. Réessayez, ou revenez à l'accueil.",
+    "reload": "Réessayer"
   }
 }

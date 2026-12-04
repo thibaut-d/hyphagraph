@@ -40,6 +40,19 @@ function createDeferred<T>() {
 describe("AuthProvider", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
+  });
+
+  it("does not try to restore a session after a sign-out or a failed restore", async () => {
+    vi.mocked(refreshAccessToken).mockRejectedValue(new Error("401"));
+    const first = render(<AuthProvider><AuthConsumer /></AuthProvider>);
+    await waitFor(() => expect(refreshAccessToken).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(localStorage.getItem("hyphagraph_session")).toBe("0"));
+    first.unmount();
+
+    render(<AuthProvider><AuthConsumer /></AuthProvider>);
+    expect(await screen.findByText("user:none")).toBeInTheDocument();
+    expect(refreshAccessToken).toHaveBeenCalledTimes(1);  // no second 401 on the next page load
   });
 
   it("syncs token changes without polling when the access token changes in the same tab", async () => {

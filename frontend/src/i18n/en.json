@@ -1030,5 +1030,14 @@
     "reviews_split": "{{agree}} agreeing, {{disagree}} disagreeing",
     "earlier_studies_one": "{{count}} earlier study covered by the reviews",
     "earlier_studies_other": "{{count}} earlier studies covered by the reviews"
+  },
+  "page_error": {
+    "not_found_title": "Page not found",
+    "not_found_text": "This address matches no page. It may have changed, or the item was merged into another one.",
+    "home": "Home",
+    "search": "Search",
+    "crash_title": "This page ran into an error",
+    "crash_text": "An unexpected problem prevented the display. Try again, or go back home.",
+    "reload": "Try again"
   }
 }

@@ -57,6 +57,7 @@ class DerivedPropertiesService:
         query = (
             select(distinct(RelationRevision.kind))
             .join(RelationRoleRevision, RelationRevision.id == RelationRoleRevision.relation_revision_id)
+            .join(Relation, Relation.id == RelationRevision.relation_id)
             .where(
                 and_(
                     canonical_relation_predicate(),
@@ -95,6 +96,7 @@ class DerivedPropertiesService:
                 func.count().label('count')
             )
             .join(RelationRoleRevision, RelationRevision.id == RelationRoleRevision.relation_revision_id)
+            .join(Relation, Relation.id == RelationRevision.relation_id)
             .where(
                 and_(
                     canonical_relation_predicate(),

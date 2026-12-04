@@ -1,4 +1,7 @@
-from fastapi import APIRouter, Depends
+import json
+
+from fastapi import APIRouter, Depends, Response
+from pydantic import TypeAdapter
 
 from app.api.inference_dependencies import (
     InferenceScopeQuery,
@@ -18,10 +21,30 @@ from app.schemas.inference import (
 )
 from app.services.entity_service import EntityService
 from app.services.entity_ai_synthesis_service import EntityAISynthesisService
+from app.services.inference.response_cache import READINGS, graph_stamp
 from app.services.inference_service import InferenceService
 from app.utils.errors import LLMServiceUnavailableException
 
 router = APIRouter()
+
+_ADAPTERS = {
+    "inference": TypeAdapter(InferenceRead),
+    "rollups": TypeAdapter(list[ClaimInference]),
+    "domains": TypeAdapter(DomainReadingRead),
+    "detail": TypeAdapter(InferenceDetailRead),
+}
+
+
+async def _reading(kind: str, entity_id, scope_filter, service: InferenceService, compute) -> Response:
+    """The serialized reading, from the cache while the graph is unchanged
+    (services/inference/response_cache.py)."""
+    key = (kind, str(entity_id), json.dumps(scope_filter, sort_keys=True, default=str))
+    stamp = await graph_stamp(service.db)
+    body = READINGS.get(key, stamp)
+    if body is None:
+        body = _ADAPTERS[kind].dump_json(await compute(), by_alias=True)
+        READINGS.put(key, stamp, body)
+    return Response(content=body, media_type="application/json")
 
 
 @router.get("/entity/{entity_ref}", response_model=InferenceRead)
@@ -54,7 +77,8 @@ async def infer_entity(
             → Only relations for adults with chronic pain
     """
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
-    return await service.infer_for_entity(entity_id, scope_filter=query.scope_filter)
+    return await _reading("inference", entity_id, query.scope_filter, service,
+                          lambda: service.infer_for_entity(entity_id, scope_filter=query.scope_filter))
 
 
 @router.get("/entity/{entity_ref}/rollups", response_model=list[ClaimInference])
@@ -68,7 +92,8 @@ async def infer_entity_rollups(
     breakdown). Separate from /entity/{ref}: it reads every subtype's relations, so the
     entity page loads it after the main reading."""
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
-    return await service.rollups_for_entity(entity_id, scope_filter=query.scope_filter)
+    return await _reading("rollups", entity_id, query.scope_filter, service,
+                          lambda: service.rollups_for_entity(entity_id, scope_filter=query.scope_filter))
 
 
 @router.get("/entity/{entity_ref}/domains", response_model=DomainReadingRead)
@@ -82,7 +107,8 @@ async def infer_entity_domains(
     study and domain, a breakdown per outcome, composites listed apart. Loaded after the
     main reading."""
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
-    return await service.domains_for_entity(entity_id, scope_filter=query.scope_filter)
+    return await _reading("domains", entity_id, query.scope_filter, service,
+                          lambda: service.domains_for_entity(entity_id, scope_filter=query.scope_filter))
 
 
 @router.get("/entity/{entity_ref}/detail", response_model=InferenceDetailRead)
@@ -94,7 +120,8 @@ async def infer_entity_detail(
 ):
     """Get a screen-oriented inference detail payload for evidence and synthesis views."""
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
-    return await service.get_detail_for_entity(entity_id, scope_filter=query.scope_filter)
+    return await _reading("detail", entity_id, query.scope_filter, service,
+                          lambda: service.get_detail_for_entity(entity_id, scope_filter=query.scope_filter))
 
 
 @router.post("/entity/{entity_ref}/ai-synthesis", response_model=EntityAISynthesisRead)

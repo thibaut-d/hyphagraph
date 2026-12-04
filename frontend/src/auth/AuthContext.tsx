@@ -13,7 +13,9 @@ import {
   AUTH_SESSION_EXPIRED_EVENT,
   AUTH_STATE_CHANGED_EVENT,
   clearStoredAuthTokens,
+  getSessionHint,
   getStoredAuthTokens,
+  setSessionHint,
   setStoredAuthTokens,
 } from "./authStorage";
 import type { UserRead } from "../types/auth";
@@ -105,6 +107,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     sessionRestoreStartedRef.current = true;
 
+    if (getSessionHint() === "0") {
+      // Signed out last time, and not signed in since: no refresh cookie to try.
+      sessionRestoreAttemptedRef.current = true;
+      setLoading(false);
+      return;
+    }
     const restoreVersion = ++sessionRestoreVersionRef.current;
     refreshAccessToken()
       .then(({ access_token }) => {
@@ -117,6 +125,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .catch(() => {
         if (restoreVersion !== sessionRestoreVersionRef.current) return;
         // No valid refresh cookie — user must log in.
+        setSessionHint(false);
         setLoading(false);
       })
       .finally(() => {
