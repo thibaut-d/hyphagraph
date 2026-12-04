@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 
-import { evidenceSummary, harmVerdictOf, OutcomeDomainSection, verdictOf } from "../OutcomeDomainSection";
+import { counterparts, evidenceSummary, harmVerdictOf, OutcomeDomainSection, verdictOf } from "../OutcomeDomainSection";
 import * as api from "../../../api/inferences";
 import type { DomainClaim, DomainReadingRead } from "../../../types/inference";
 
@@ -39,6 +39,14 @@ describe("verdictOf", () => {
     expect(verdictOf(0, true)).toBe("no_effect");
     expect(verdictOf(0.1, false)).toBe("uncertain");
     expect(verdictOf(null, false)).toBe("none");
+  });
+});
+
+describe("counterparts", () => {
+  it("names the treatment on a condition page and the condition on a treatment page", () => {
+    const participants = claim("pain", "pregabalin", 1).participants;
+    expect(counterparts(participants, "fm").map((p) => p.entity_id)).toEqual(["pregabalin"]);
+    expect(counterparts(participants, "pregabalin").map((p) => p.entity_id)).toEqual(["fm"]);
   });
 });
 

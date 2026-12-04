@@ -1031,6 +1031,7 @@
       "disposition": "adherence and withdrawals"
     },
     "contested": "Contested",
-    "contested_hint": "The most recent review contradicts several earlier sources: their mean position weighs as much as it does, so the verdict stays cautious."
+    "contested_hint": "The most recent review contradicts several earlier sources: their mean position weighs as much as it does, so the verdict stays cautious.",
+    "condition_not_stated": "Condition not stated"
   }
 }

@@ -1031,6 +1031,7 @@
       "disposition": "adhésion et abandons"
     },
     "contested": "Contesté",
-    "contested_hint": "La revue la plus récente contredit plusieurs sources antérieures : leur position moyenne pèse autant qu'elle, le verdict reste donc prudent."
+    "contested_hint": "La revue la plus récente contredit plusieurs sources antérieures : leur position moyenne pèse autant qu'elle, le verdict reste donc prudent.",
+    "condition_not_stated": "Maladie non précisée"
   }
 }

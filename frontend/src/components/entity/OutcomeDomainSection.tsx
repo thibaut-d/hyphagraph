@@ -60,11 +60,16 @@ const VERDICT_COLOR: Record<Verdict, "success" | "error" | "warning" | "default"
   none: "default",
 };
 
+/** Who the row is about, seen from the page: the treatment on a condition page, the
+ * condition on a treatment page (when the page entity is the agent). */
+export function counterparts(participants: ClaimParticipant[], entityId: string): ClaimParticipant[] {
+  const others = participants.filter((p) => p.entity_id !== entityId);
+  const treatments = others.filter((p) => p.role_type !== "condition");
+  return treatments.length ? treatments : others;
+}
+
 function others(participants: ClaimParticipant[], entityId: string, language: string): string {
-  return participants
-    .filter((p) => p.entity_id !== entityId && p.role_type !== "condition")
-    .map((p) => participantName(p, language))
-    .join(", ");
+  return counterparts(participants, entityId).map((p) => participantName(p, language)).join(", ");
 }
 
 type Translate = ReturnType<typeof useTranslation>["t"];
@@ -84,9 +89,8 @@ function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }
   const subgroup = (claim.qualifiers ?? [])
     .map((q) => `${t(`claim.qualifier.${q.key}`, { defaultValue: q.key })}: ${q.value}`)
     .join(", ");
-  const subject = others(claim.participants, entityId, i18n.language)
-    || claim.participants.map((p) => participantName(p, i18n.language)).join(", ");
-  const subjectEntity = claim.participants.find((p) => p.entity_id !== entityId && p.role_type !== "condition");
+  const subject = others(claim.participants, entityId, i18n.language) || t("domain.condition_not_stated");
+  const subjectEntity = counterparts(claim.participants, entityId)[0];
   const comparator = formatClaimComparators(claim, t, i18n.language);
 
   return (
@@ -167,7 +171,8 @@ function CompositeGroup({ composites, entityId }: { composites: CompositeClaim[]
       </Typography>
       <Stack spacing={1}>
         {shown.map(({ claim, covers }) => {
-          const subject = others(claim.participants.filter((p) => p.role_type !== "target"), entityId, i18n.language);
+          const subject = others(claim.participants.filter((p) => p.role_type !== "target"), entityId, i18n.language)
+            || t("domain.condition_not_stated");
           const outcome = claim.participants.filter((p) => p.role_type === "target")
             .map((p) => participantName(p, i18n.language)).join(", ");
           const verdict = verdictOf(claim.score, claim.finding_count > 0 && claim.neutral_count === claim.finding_count);
