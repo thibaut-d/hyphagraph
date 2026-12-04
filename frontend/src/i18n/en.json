@@ -935,7 +935,8 @@
     "computed_reading_description": "Each claim adds up the findings of every source that reports it, weighted by source reliability. Introduction and method statements are shown but not counted. It is a computed reading of the evidence, not an unquestionable conclusion.",
     "legend_text": "Read these metrics together: the score (from -1 to +1) shows whether the findings support (+1), find no effect (0) or contradict (-1) the claim; confidence grows with the amount of reliable evidence; disagreement highlights findings that point in opposite directions.",
     "limitation": {
-      "context_statements": "{{count}} statement(s) from introductions or methods are listed but not counted in the score."
+      "context_statements": "{{count}} statement(s) from introductions or methods are listed but not counted in the score.",
+      "review_overlap": "Overlapping reviews: only the most recent one counts ({{summary}})."
     },
     "kind": {
       "treats": "treats",
@@ -968,7 +969,8 @@
     "breakdown_title": "Adds up",
     "part_direct": "{{name}} itself",
     "part_subtype": "{{name}} (subtype)",
-    "part_subgroup": "{{name}}, {{detail}}"
+    "part_subgroup": "{{name}}, {{detail}}",
+    "overlap_hint": "Successive reviews largely pool the same trials: only the most recent one counts, with the studies published after it; the other sources are shown without a vote."
   },
   "evidence": {
     "header_claim": "Evidence for: {{claim}}",
@@ -1027,6 +1029,8 @@
       "stiffness": "stiffness",
       "adverse_events": "adverse events",
       "disposition": "adherence and withdrawals"
-    }
+    },
+    "contested": "Contested",
+    "contested_hint": "The most recent review contradicts several earlier sources: their mean position weighs as much as it does, so the verdict stays cautious."
   }
 }

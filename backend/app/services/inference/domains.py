@@ -25,16 +25,16 @@ from __future__ import annotations
 
 import hashlib
 import uuid
-from dataclasses import dataclass, field, replace
+from dataclasses import replace
 from uuid import UUID
 
 from app.schemas.inference import ClaimBreakdownItem, ClaimQualifier, CompositeClaim, DomainClaim
 from app.schemas.relation import RelationRead
 from app.services.outcome_domain_service import COUNTED, domain_path, load_grid
-from app.utils.study_design import finding_design, is_synthesis
 
 from .claims import Claim, group_claims
 from .math import compute_confidence, compute_disagreement
+from .review_overlap import claim_designs, select_votes, source_votes, study_votes  # noqa: F401
 
 _NAMESPACE = uuid.UUID("6f0c9a52-3d1e-4c55-9a8e-0b6d6c2f7e11")
 OUTCOME_ROLE = "target"
@@ -69,20 +69,6 @@ def _classify(relation: RelationRead, links: dict[UUID, list]):
     return None
 
 
-def source_votes(evidence) -> dict[UUID, tuple[float, float, bool]]:
-    """source id -> (weight, contribution, mixed): one vote per study."""
-    by_source: dict[UUID, tuple[float, set[float]]] = {}
-    for e in evidence:
-        if not e.is_finding or e.weight <= 0:
-            continue
-        weight, signs = by_source.get(e.relation.source_id, (0.0, set()))
-        by_source[e.relation.source_id] = (max(weight, e.weight), signs | {e.contribution})
-    return {
-        source_id: (weight, sum(signs) / len(signs), len(signs) > 1)
-        for source_id, (weight, signs) in by_source.items()
-    }
-
-
 def _harm(relation: RelationRead, treatments: set[UUID]):
     """The harm role of an adverse-effect finding on a treatment of the reading, or None."""
     if relation.kind not in HARM_KINDS:
@@ -93,62 +79,6 @@ def _harm(relation: RelationRead, treatments: set[UUID]):
     if not agents or len(harms) != 1 or any(a.entity_id not in treatments for a in agents):
         return None
     return harms[0]
-
-
-def study_votes(evidence) -> list[tuple[float, float, bool]]:
-    """(weight, contribution, mixed) per source: one vote per study."""
-    return list(source_votes(evidence).values())
-
-
-@dataclass
-class VoteSelection:
-    counted: dict[UUID, tuple[float, float, bool]]
-    lead: UUID | None = None          # the most recent synthesis, when there is one
-    agreeing: list[UUID] = field(default_factory=list)     # set aside, same direction as the lead
-    disagreeing: list[UUID] = field(default_factory=list)  # set aside, other direction
-
-
-def _sign(value: float) -> int:
-    return (value > 0) - (value < 0)
-
-
-def claim_designs(evidence, designs: dict[UUID, tuple[str | None, int | None]]) -> dict[UUID, tuple[str | None, int | None]]:
-    """The design each source has for this claim: its findings' own design when they all
-    say the same (a review reporting a single trial is a trial here), else the source's."""
-    by_source: dict[UUID, set] = {}
-    for e in evidence:
-        if e.is_finding:
-            by_source.setdefault(e.relation.source_id, set()).add(finding_design(e.relation.evidence_context))
-    result = {}
-    for source_id, found in by_source.items():
-        design, year = designs.get(source_id, (None, None))
-        if design != "withdrawn" and len(found) == 1 and None not in found:
-            design = "meta_analysis" if found == {"synthesis"} else "trial"
-        result[source_id] = (design, year)
-    return result
-
-
-def select_votes(votes: dict[UUID, tuple[float, float, bool]], designs: dict[UUID, tuple[str | None, int | None]]) -> VoteSelection:
-    """Without an evidence synthesis every study votes. With one, the most recent synthesis
-    (then the heaviest) votes, with primary studies published after it (it cannot include
-    them); older syntheses, narrative reviews and withdrawn sources are set aside."""
-    syntheses = [s for s in votes if is_synthesis(designs.get(s, (None, None))[0])]
-    if not syntheses:
-        return VoteSelection(counted={s: v for s, v in votes.items() if designs.get(s, (None, None))[0] != "withdrawn"})
-    lead = max(syntheses, key=lambda s: (designs[s][1] or 0, votes[s][0], str(s)))
-    lead_year = designs[lead][1] or 0
-    selection = VoteSelection(counted={lead: votes[lead]}, lead=lead)
-    for source_id, vote in votes.items():
-        if source_id == lead:
-            continue
-        design, year = designs.get(source_id, (None, None))
-        if design not in ("review", "withdrawn") and not is_synthesis(design) and year is not None and year > lead_year:
-            selection.counted[source_id] = vote
-        elif _sign(vote[1]) == _sign(votes[lead][1]):
-            selection.agreeing.append(source_id)
-        else:
-            selection.disagreeing.append(source_id)
-    return selection
 
 
 def build_domain_reading(
@@ -223,7 +153,8 @@ def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict
                   designs: dict[UUID, tuple[str | None, int | None]]) -> DomainClaim:
     designs = claim_designs(claim.evidence, designs)
     selection = select_votes(source_votes(claim.evidence), designs)
-    votes = list(selection.counted.values())
+    counted = list(selection.counted.values())
+    votes = selection.votes()
     coverage = sum(w for w, _, _ in votes)
     score = sum(w * c for w, c, _ in votes) / coverage if coverage > 0 else None
     by_part: dict[tuple, list] = {}
@@ -257,11 +188,12 @@ def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict
         disagreement=compute_disagreement([(w, c) for w, c, _ in votes]),
         finding_count=len(findings),
         source_count=len({e.relation.source_id for e in claim.evidence}),
-        supporting_studies=sum(1 for _, c, m in votes if not m and c > 0),
-        contradicting_studies=sum(1 for _, c, m in votes if not m and c < 0),
-        neutral_studies=sum(1 for _, c, m in votes if not m and c == 0),
-        mixed_studies=sum(1 for _, _, m in votes if m),
-        counted_studies=len(votes),
+        supporting_studies=sum(1 for _, c, m in counted if not m and c > 0),
+        contradicting_studies=sum(1 for _, c, m in counted if not m and c < 0),
+        neutral_studies=sum(1 for _, c, m in counted if not m and c == 0),
+        mixed_studies=sum(1 for _, _, m in counted if m),
+        counted_studies=len(counted),
+        contested=selection.contested,
         lead_source_id=selection.lead,
         lead_design=designs.get(selection.lead, (None, None))[0] if selection.lead else None,
         lead_year=designs.get(selection.lead, (None, None))[1] if selection.lead else None,

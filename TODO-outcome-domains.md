@@ -201,8 +201,15 @@ Pour un traitement A, une condition C et un domaine D :
   concordantes ou discordantes. Le type se lit d'abord au niveau du constat
   (`evidence_context.study_design`) : une revue qui rapporte un seul essai compte comme un
   essai (cas réel : revue pédiatrique 2017 sur un essai de 107 jeunes).
-- Limites : « la plus récente » n'est pas toujours la plus large ; la lecture générale
-  des constats (hors domaines) compte encore toutes les revues.
+- Étendue le 2026-12-04 à la lecture générale des constats, aux regroupements par
+  sous-types et aux explications (`inference/review_overlap.py`, partagé).
+- « Contesté » (choix du 2026-12-04) : si la revue de tête contredit au moins 2 sources
+  mises de côté, leur position moyenne reçoit une voix aussi lourde que la sienne ; le
+  verdict retombe vers l'incertain au lieu de basculer. Cas réel : Cochrane 2018
+  (« bénéfices contrebalancés par les effets indésirables ») contre les revues antérieures
+  favorables sur la duloxétine et le milnacipran. Mesure dev : 974 constats fibromyalgie,
+  705 avec une revue de tête, 6 changements de verdict (10 sans « contesté »).
+- Limite : « la plus récente » n'est pas toujours la plus large.
 
 ### DOM-7 — Effets indésirables ✅ (2026-12-03)
 - Les effets indésirables arrivent surtout en `increases_risk` / `causes` (vertiges,

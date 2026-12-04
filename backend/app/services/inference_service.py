@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.repositories.relation_repo import RelationRepository
 from app.schemas.common_types import ScopeFilter
 from app.schemas.inference import ClaimInference, DomainReadingRead, InferenceDetailRead, InferenceRead
-from app.services.inference.claims import Claim, group_claims, load_source_trust
+from app.services.inference.claims import Claim, group_claims, load_source_designs, load_source_trust
 from app.services.inference.detail_views import build_inference_detail_read
 from app.services.entity_subsumption_service import EntitySubsumptionService
 from app.services.inference.read_models import (
@@ -112,15 +112,17 @@ class InferenceService:
         relations = await self._list_filtered_relations(entity_id, scope_filter)
         reads = await relation_reads(self.db, relations)
         source_trust = await load_source_trust(self.db, {r.source_id for r in reads})
-        own = next((c for c in group_claims(reads, source_trust) if c.claim_id == claim_id), None)
+        designs = await load_source_designs(self.db, {r.source_id for r in reads})
+        own = next((c for c in group_claims(reads, source_trust, designs) if c.claim_id == claim_id), None)
         if own is not None:
             return own
         descendants, descendant_relations = await self._descendant_relations(entity_id, scope_filter)
         own_ids = {r.id for r in reads}
         extra = [r for r in await relation_reads(self.db, descendant_relations) if r.id not in own_ids]
         source_trust |= await load_source_trust(self.db, {r.source_id for r in extra})
+        designs |= await load_source_designs(self.db, {r.source_id for r in extra})
         return next(
-            (c for c, _ in group_rollup_claims([*reads, *extra], entity_id, descendants, source_trust)
+            (c for c, _ in group_rollup_claims([*reads, *extra], entity_id, descendants, source_trust, designs)
              if c.claim_id == claim_id),
             None,
         )

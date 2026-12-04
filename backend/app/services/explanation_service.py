@@ -145,6 +145,23 @@ class ExplanationService:
                     explanation=f"Average trust level of the {len(trusts)} sources reporting findings",
                 )
             )
+        if inference.lead_source_id:
+            set_aside = inference.set_aside_agreeing + inference.set_aside_disagreeing
+            factors.append(
+                ConfidenceFactor(
+                    factor="Review overlap",
+                    value=float(set_aside),
+                    explanation=(
+                        f"Successive reviews pool largely the same trials: only the most recent "
+                        f"({inference.lead_design or 'review'}, {inference.lead_year or 'year unknown'}) and "
+                        f"{inference.counted_studies - 1} later stud{'y' if inference.counted_studies == 2 else 'ies'} vote; "
+                        f"{set_aside} other source(s) set aside ({inference.set_aside_agreeing} agreeing, "
+                        f"{inference.set_aside_disagreeing} disagreeing)"
+                        + (". Contested: the most recent review contradicts several earlier sources, whose "
+                           "mean position weighs as much as it does" if inference.contested else "")
+                    ),
+                )
+            )
         if inference.context_count:
             factors.append(
                 ConfidenceFactor(

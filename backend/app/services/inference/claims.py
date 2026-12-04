@@ -137,6 +137,25 @@ class Claim:
     evidence: list[ClaimEvidence]
     comparator_category: str = "unspecified"
     qualifiers: list[ClaimQualifier] = field(default_factory=list)
+    # Study design and year per source (load_source_designs). When set, review overlap
+    # applies (review_overlap.py): only the most recent synthesis and later primary
+    # studies vote.
+    designs: dict | None = None
+
+    def selection(self):
+        """The sources that vote (review_overlap.VoteSelection), or None without designs."""
+        if self.designs is None:
+            return None
+        from .review_overlap import claim_designs, select_votes, source_votes
+
+        return select_votes(source_votes(self.evidence), claim_designs(self.evidence, self.designs))
+
+    def _set_aside(self) -> set[UUID]:
+        selection = self.selection()
+        if selection is None:
+            return set()
+        voting = {e.relation.source_id for e in self.evidence if e.is_finding and e.weight > 0}
+        return voting - set(selection.counted)
 
     def source_votes(self) -> list[tuple[float, float]]:
         """(weight, contribution) votes, with repeated identical findings of one source
@@ -148,19 +167,25 @@ class Claim:
         (e.g. positive in adults, negative in children) keep their own votes, so a
         contradiction inside a study stays visible."""
         votes: dict[tuple[UUID, float], float] = {}
+        set_aside = self._set_aside()
         for evidence in self.evidence:
-            if not evidence.is_finding or evidence.weight <= 0:
+            if not evidence.is_finding or evidence.weight <= 0 or evidence.relation.source_id in set_aside:
                 continue
             key = (evidence.relation.source_id, evidence.contribution)
             votes[key] = max(votes.get(key, 0.0), evidence.weight)
-        return [(weight, contribution) for (_, contribution), weight in votes.items()]
+        result = [(weight, contribution) for (_, contribution), weight in votes.items()]
+        selection = self.selection()
+        if selection is not None and selection.contest_vote is not None:
+            result.append(selection.contest_vote[:2])
+        return result
 
     def effective_weights(self) -> dict[UUID, float]:
         """Weight each relation actually carries in the score: its vote's weight shared
         among the identical findings that make the vote (0 for context statements)."""
         members: dict[tuple[UUID, float], list[ClaimEvidence]] = {}
+        set_aside = self._set_aside()
         for evidence in self.evidence:
-            if evidence.is_finding and evidence.weight > 0:
+            if evidence.is_finding and evidence.weight > 0 and evidence.relation.source_id not in set_aside:
                 members.setdefault((evidence.relation.source_id, evidence.contribution), []).append(evidence)
         weights = {evidence.relation.id: 0.0 for evidence in self.evidence}
         for items in members.values():
@@ -172,6 +197,13 @@ class Claim:
     def to_inference(self) -> ClaimInference:
         findings = [e for e in self.evidence if e.is_finding]
         votes = self.source_votes()
+        selection = self.selection()
+        lead = selection.lead if selection else None
+        lead_design, lead_year = (self.designs or {}).get(lead, (None, None)) if lead else (None, None)
+        if lead and selection:
+            from .review_overlap import claim_designs
+
+            lead_design = claim_designs(self.evidence, self.designs)[lead][0]
         coverage = sum(weight for weight, _ in votes)
         score = sum(weight * vote for weight, vote in votes) / coverage if coverage > 0 else None
         return ClaimInference(
@@ -192,6 +224,13 @@ class Claim:
             contradicting_count=sum(e.direction == "contradicts" for e in findings),
             neutral_count=sum(e.direction == "neutral" for e in findings),
             relation_ids=[e.relation.id for e in self.evidence],
+            counted_studies=len(selection.counted) if selection else 0,
+            lead_source_id=lead,
+            lead_design=lead_design,
+            lead_year=lead_year,
+            set_aside_agreeing=len(selection.agreeing) if selection else 0,
+            set_aside_disagreeing=len(selection.disagreeing) if selection else 0,
+            contested=bool(selection and selection.contested),
         )
 
 
@@ -216,8 +255,11 @@ def _claim_identity(relation: RelationRead) -> tuple[str, tuple] | None:
     return digest, identity
 
 
-def group_claims(relations: list[RelationRead], source_trust: dict[UUID, float]) -> list[Claim]:
-    """Group relations by claim, in order of first appearance."""
+def group_claims(
+    relations: list[RelationRead], source_trust: dict[UUID, float], designs: dict | None = None,
+) -> list[Claim]:
+    """Group relations by claim, in order of first appearance. designs (source id ->
+    (study design, year)) turns on the review-overlap rule."""
     claims: "OrderedDict[str, Claim]" = OrderedDict()
     for relation in relations:
         identity = _claim_identity(relation)
@@ -239,6 +281,7 @@ def group_claims(relations: list[RelationRead], source_trust: dict[UUID, float])
                     for role, qualifier, value in subgroup_qualifiers(relation)
                     if role in keys
                 ],
+                designs,
             )
         for role in relation.roles or []:
             if role.role_type in COMPARATOR_ROLES and all(c.entity_id != role.entity_id for c in claim.comparators):
@@ -263,9 +306,11 @@ def group_claims(relations: list[RelationRead], source_trust: dict[UUID, float])
     return list(claims.values())
 
 
-def compute_claim_inferences(relations: list[RelationRead], source_trust: dict[UUID, float]) -> list[ClaimInference]:
+def compute_claim_inferences(
+    relations: list[RelationRead], source_trust: dict[UUID, float], designs: dict | None = None,
+) -> list[ClaimInference]:
     """Claim inferences ordered by evidence weight (most supported claims first)."""
-    inferences = [claim.to_inference() for claim in group_claims(relations, source_trust)]
+    inferences = [claim.to_inference() for claim in group_claims(relations, source_trust, designs)]
     return sorted(inferences, key=lambda c: (c.coverage, c.finding_count, c.source_count), reverse=True)
 
 

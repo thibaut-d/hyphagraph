@@ -54,6 +54,16 @@ export interface ClaimInference {
   contradicting_count: number;
   neutral_count: number;
   relation_ids: string[];
+  /** Review overlap: with an evidence synthesis only the most recent one (the lead) and
+   * later primary studies vote. 0 when the rule was not applied. */
+  counted_studies?: number;
+  lead_source_id?: string | null;
+  lead_design?: string | null;
+  lead_year?: number | null;
+  set_aside_agreeing?: number;
+  set_aside_disagreeing?: number;
+  /** The lead contradicts 2+ sources set aside: their mean position weighs as much as it. */
+  contested?: boolean;
   breakdown?: ClaimBreakdownItem[];  // roll-up claims only
 }
 
@@ -152,6 +162,7 @@ export interface DomainClaim {
   lead_year: number | null;
   set_aside_agreeing: number;
   set_aside_disagreeing: number;
+  contested?: boolean;
   breakdown: ClaimBreakdownItem[];
   relation_ids: string[];
 }

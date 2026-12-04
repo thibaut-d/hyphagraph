@@ -63,6 +63,16 @@ class ClaimInference(Schema):
     contradicting_count: int = 0
     neutral_count: int = 0
     relation_ids: list[UUID] = []
+    # Review overlap (inference/review_overlap.py): with an evidence synthesis, only the
+    # most recent one (the lead) and later primary studies vote. counted_studies = 0 when
+    # the rule was not applied (no study designs loaded).
+    counted_studies: int = 0
+    lead_source_id: Optional[UUID] = None
+    lead_design: Optional[str] = None
+    lead_year: Optional[int] = None
+    set_aside_agreeing: int = 0
+    set_aside_disagreeing: int = 0
+    contested: bool = False  # the lead contradicts 2+ sources set aside (review_overlap.py)
     # Roll-up claims only (InferenceRead.rollup_claims): the parts added up, each with its own score.
     breakdown: list[ClaimBreakdownItem] = []
 
@@ -164,6 +174,7 @@ class DomainClaim(Schema):
     lead_year: Optional[int] = None
     set_aside_agreeing: int = 0
     set_aside_disagreeing: int = 0
+    contested: bool = False  # the lead contradicts 2+ sources set aside (review_overlap.py)
     breakdown: list[ClaimBreakdownItem] = []  # one item per outcome (component aspect | instrument | harm)
     relation_ids: list[UUID] = []
 

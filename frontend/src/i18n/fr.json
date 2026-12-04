@@ -935,7 +935,8 @@
     "computed_reading_description": "Chaque affirmation additionne les résultats de toutes les sources qui la rapportent, pondérés par la fiabilité de la source. Les phrases d'introduction et de méthode sont affichées mais ne comptent pas. Il s'agit d'une lecture calculée des preuves, pas d'une conclusion incontestable.",
     "legend_text": "Lisez ces indicateurs ensemble : le score (de -1 à +1) indique si les résultats soutiennent (+1), ne trouvent pas d'effet (0) ou contredisent (-1) l'affirmation ; la confiance augmente avec la quantité de preuves fiables ; le désaccord signale des résultats de sens opposés.",
     "limitation": {
-      "context_statements": "{{count}} phrase(s) d'introduction ou de méthode sont listées mais non comptées dans le score."
+      "context_statements": "{{count}} phrase(s) d'introduction ou de méthode sont listées mais non comptées dans le score.",
+      "review_overlap": "Revues qui se recoupent : seule la plus récente compte ({{summary}})."
     },
     "kind": {
       "treats": "traite",
@@ -968,7 +969,8 @@
     "breakdown_title": "Additionne",
     "part_direct": "{{name}} proprement dit",
     "part_subtype": "{{name}} (sous-type)",
-    "part_subgroup": "{{name}}, {{detail}}"
+    "part_subgroup": "{{name}}, {{detail}}",
+    "overlap_hint": "Les revues successives portent largement sur les mêmes essais : seule la plus récente compte, avec les études parues après elle ; les autres sources sont indiquées sans voter."
   },
   "evidence": {
     "header_claim": "Preuves pour : {{claim}}",
@@ -1027,6 +1029,8 @@
       "stiffness": "raideur",
       "adverse_events": "effets indésirables",
       "disposition": "adhésion et abandons"
-    }
+    },
+    "contested": "Contesté",
+    "contested_hint": "La revue la plus récente contredit plusieurs sources antérieures : leur position moyenne pèse autant qu'elle, le verdict reste donc prudent."
   }
 }

@@ -141,10 +141,11 @@ async def build_inference_read(
             grouped[relation_read.kind].append(relation_read)
 
     source_trust = await load_source_trust(db, {r.source_id for r in reads})
+    designs = await load_source_designs(db, {r.source_id for r in reads})
     return InferenceRead(
         entity_id=entity_id,
         relations_by_kind=dict(grouped),
-        claim_inferences=await attach_display_names(db, compute_claim_inferences(reads, source_trust)),
+        claim_inferences=await attach_display_names(db, compute_claim_inferences(reads, source_trust, designs)),
     )
 
 
@@ -160,8 +161,9 @@ async def build_rollup_read(
     own_ids = {r.id for r in reads}
     extra = [r for r in await relation_reads(db, descendant_relations) if r.id not in own_ids]
     source_trust = await load_source_trust(db, {r.source_id for r in (*reads, *extra)})
+    designs = await load_source_designs(db, {r.source_id for r in (*reads, *extra)})
     slugs = await resolve_entity_slugs(db, {entity_id, *descendants})
-    rollups = build_rollup_claims([*reads, *extra], entity_id, descendants, source_trust, slugs)
+    rollups = build_rollup_claims([*reads, *extra], entity_id, descendants, source_trust, slugs, designs)
     return await attach_display_names(db, rollups)
 
 

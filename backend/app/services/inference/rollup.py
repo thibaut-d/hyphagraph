@@ -63,6 +63,7 @@ def group_rollup_claims(
     entity_id: UUID,
     descendants: set[UUID],
     source_trust: dict[UUID, float],
+    designs: dict | None = None,
 ) -> list[tuple[Claim, dict[Component, list]]]:
     """Roll-up claims (with roll-up ids) and their parts. Evidence keeps the original
     relations, so explanations show what each source actually said."""
@@ -80,7 +81,7 @@ def group_rollup_claims(
         components[relation.id] = result[1]
 
     out = []
-    for claim in group_claims(rewritten, source_trust):
+    for claim in group_claims(rewritten, source_trust, designs):
         claim.evidence = [replace(e, relation=originals[e.relation.id]) for e in claim.evidence]
         parts: dict[Component, list] = {}
         for evidence in claim.evidence:
@@ -98,9 +99,10 @@ def build_rollup_claims(
     descendants: set[UUID],
     source_trust: dict[UUID, float],
     slugs: dict[UUID, str],
+    designs: dict | None = None,
 ) -> list[ClaimInference]:
     out = []
-    for claim, parts in group_rollup_claims(relations, entity_id, descendants, source_trust):
+    for claim, parts in group_rollup_claims(relations, entity_id, descendants, source_trust, designs):
         for participant in claim.participants:
             if participant.entity_id == entity_id:
                 participant.entity_slug = slugs.get(entity_id)
@@ -115,7 +117,8 @@ def build_rollup_claims(
 
 def _part(component: Component, evidence: list, claim: Claim, slugs: dict[UUID, str]) -> ClaimBreakdownItem:
     kind, part_entity, qualifiers = component
-    part = Claim(claim.claim_id, claim.kind, claim.participants, claim.comparators, evidence, claim.comparator_category)
+    part = Claim(claim.claim_id, claim.kind, claim.participants, claim.comparators, evidence, claim.comparator_category,
+                 designs=claim.designs)
     inference = part.to_inference()
     return ClaimBreakdownItem(
         component=kind,

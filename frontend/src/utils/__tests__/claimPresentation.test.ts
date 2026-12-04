@@ -96,3 +96,19 @@ describe("roll-up breakdown parts", () => {
     ).toBe("pain, location: abdominal");
   });
 });
+
+describe("review overlap", () => {
+  const t = ((k: string, o?: Record<string, unknown>) =>
+    (o && "count" in o ? `${k}:${o.count}` : o && "year" in o ? `${k}(${o.year})` : k)) as never;
+  it("summarises the lead synthesis and counts only voting sources", async () => {
+    const { reviewOverlapSummary, independentSourceCount } = await import("../claimPresentation");
+    const claim = { counted_studies: 2, lead_source_id: "s", lead_design: "systematic_review", lead_year: 2018,
+      set_aside_agreeing: 4, set_aside_disagreeing: 0, source_count: 6 };
+    expect(reviewOverlapSummary(claim, t)).toBe(
+      "domain.lead.systematic_review(2018) · domain.later_studies:1 · domain.set_aside_agreeing:4");
+    expect(independentSourceCount(claim)).toBe(2);
+    expect(reviewOverlapSummary({ ...claim, lead_source_id: null }, t)).toBeNull();
+    expect(independentSourceCount({ counted_studies: 0, source_count: 3 })).toBe(3);
+    expect(reviewOverlapSummary({ ...claim, contested: true }, t)).toMatch(/^domain\.contested · /);
+  });
+});

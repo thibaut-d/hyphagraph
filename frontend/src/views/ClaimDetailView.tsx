@@ -29,7 +29,12 @@ import WarningIcon from "@mui/icons-material/Warning";
 import ErrorIcon from "@mui/icons-material/Error";
 
 import { getExplanation, ExplanationRead, formatExplanationSummary } from "../api/explanations";
-import { formatClaimComparators, formatClaimStatement } from "../utils/claimPresentation";
+import {
+  formatClaimComparators,
+  formatClaimStatement,
+  independentSourceCount,
+  reviewOverlapSummary,
+} from "../utils/claimPresentation";
 import { getEntity } from "../api/entities";
 import type { EntityRead } from "../types/entity";
 import { EvidenceTrace } from "../components/EvidenceTrace";
@@ -103,8 +108,8 @@ export function ClaimDetailView() {
       (contradictionDetail?.contradicting_sources.length || 0) > 0);
 
   // Consensus needs several independent sources: many findings from one study are not a consensus.
-  const isHighConfidence = explanation.confidence > 0.7 && claim.source_count >= 3;
-  const isMediumConfidence = explanation.confidence > 0.4 && claim.source_count >= 2;
+  const isHighConfidence = explanation.confidence > 0.7 && independentSourceCount(claim) >= 3;
+  const isMediumConfidence = explanation.confidence > 0.4 && independentSourceCount(claim) >= 2;
 
   const consensusStatus = hasContradictions
     ? "disputed"
@@ -169,14 +174,19 @@ export function ClaimDetailView() {
     );
   }
 
-  if (claim.source_count < 3) {
+  if (independentSourceCount(claim) < 3) {
     limitations.push(
       t(
         "property.limitation.sources_detail",
         "Limited source diversity ({{count}} source(s)).",
-        { count: claim.source_count },
+        { count: independentSourceCount(claim) },
       ),
     );
+  }
+
+  const overlap = reviewOverlapSummary(claim, t);
+  if (overlap) {
+    limitations.push(t("claim.limitation.review_overlap", { summary: overlap }));
   }
 
   if (claim.context_count > 0) {

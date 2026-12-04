@@ -96,3 +96,25 @@ export function formatBreakdownPart(part: ClaimBreakdownItem, t: Translate, lang
     .join(", ");
   return t("claim.part_subgroup", { defaultValue: "{{name}}, {{detail}}", name, detail });
 }
+
+type OverlapFields = Pick<ClaimInference, "counted_studies" | "lead_source_id" | "lead_design" | "lead_year"
+  | "set_aside_agreeing" | "set_aside_disagreeing" | "contested">;
+
+/** "meta-analysis (2013) · 1 later study · 4 other sources agreeing", or null when the
+ * claim has no evidence synthesis (review overlap, backend inference/review_overlap.py). */
+export function reviewOverlapSummary(claim: OverlapFields, t: Translate): string | null {
+  if (!claim.lead_source_id) return null;
+  const design = claim.lead_design === "systematic_review" ? "systematic_review" : "meta_analysis";
+  const parts = [t(`domain.lead.${design}`, { year: claim.lead_year ?? "?" })];
+  const later = (claim.counted_studies ?? 1) - 1;
+  if (later > 0) parts.push(t("domain.later_studies", { count: later }));
+  if (claim.set_aside_agreeing) parts.push(t("domain.set_aside_agreeing", { count: claim.set_aside_agreeing }));
+  if (claim.set_aside_disagreeing) parts.push(t("domain.set_aside_disagreeing", { count: claim.set_aside_disagreeing }));
+  if (claim.contested) parts.unshift(t("domain.contested"));
+  return parts.join(" · ");
+}
+
+/** Sources that actually vote: fewer than source_count when reviews overlap. */
+export function independentSourceCount(claim: Pick<ClaimInference, "counted_studies" | "source_count">): number {
+  return claim.counted_studies || claim.source_count;
+}

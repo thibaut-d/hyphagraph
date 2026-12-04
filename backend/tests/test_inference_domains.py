@@ -141,7 +141,7 @@ def test_withdrawn_review_never_leads_and_a_trial_reported_by_a_review_is_a_tria
     ]
     sleep = build_domain_reading(relations, LINKS, {}, SLUGS, designs)[0][0]
     assert sleep.lead_source_id == ma2013 and sleep.lead_year == 2013
-    assert sleep.counted_studies == 2 and sleep.set_aside_agreeing == 1
+    assert sleep.counted_studies == 2 and sleep.set_aside_agreeing == 0  # withdrawn: not even set aside
     assert sleep.supporting_studies == 1 and sleep.neutral_studies == 1
     assert d_withdrawn() == "withdrawn"
 

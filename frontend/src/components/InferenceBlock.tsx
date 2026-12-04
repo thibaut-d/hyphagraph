@@ -28,6 +28,7 @@ import {
   formatBreakdownPart,
   formatClaimComparators,
   formatClaimStatement,
+  reviewOverlapSummary,
 } from "../utils/claimPresentation";
 
 function getScoreInterpretation(score: number | null): {
@@ -264,6 +265,16 @@ function ClaimCard({ claim, entityRef }: { claim: ClaimInference; entityRef: str
             size="small"
             variant="outlined"
           />
+          {reviewOverlapSummary(claim, t) && (
+            <Chip
+              label={reviewOverlapSummary(claim, t)}
+              title={t(claim.contested ? "domain.contested_hint" : "claim.overlap_hint")}
+              size="small"
+              color={claim.contested ? "warning" : "default"}
+              variant="outlined"
+              data-testid="claim-overlap-chip"
+            />
+          )}
           {claim.context_count > 0 && (
             <Chip
               label={t("claim.context_chip", {

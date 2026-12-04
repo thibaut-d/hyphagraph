@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 
 import { getDomainReadingForEntity } from "../../api/inferences";
 import type { ClaimParticipant, CompositeClaim, DomainClaim, DomainReadingRead } from "../../types/inference";
-import { formatClaimComparators, participantName } from "../../utils/claimPresentation";
+import { formatClaimComparators, participantName, reviewOverlapSummary } from "../../utils/claimPresentation";
 
 /** Grid order (backend/data/outcome_domains.json): OMERACT core domains first. */
 const DOMAIN_ORDER = [
@@ -72,14 +72,8 @@ type Translate = ReturnType<typeof useTranslation>["t"];
 /** "3 studies", or with an evidence synthesis "meta-analysis (2017) · 5 earlier reviews
  * agreeing, 1 disagreeing" (only the most recent synthesis votes, see backend domains.py). */
 export function evidenceSummary(claim: DomainClaim, t: Translate): string {
-  if (!claim.lead_source_id) return t("domain.studies", { count: claim.counted_studies || claim.source_count });
-  const design = claim.lead_design === "systematic_review" ? "systematic_review" : "meta_analysis";
-  const parts = [t(`domain.lead.${design}`, { year: claim.lead_year ?? "?" })];
-  const later = claim.counted_studies - 1;
-  if (later > 0) parts.push(t("domain.later_studies", { count: later }));
-  if (claim.set_aside_agreeing > 0) parts.push(t("domain.set_aside_agreeing", { count: claim.set_aside_agreeing }));
-  if (claim.set_aside_disagreeing > 0) parts.push(t("domain.set_aside_disagreeing", { count: claim.set_aside_disagreeing }));
-  return parts.join(" · ");
+  return reviewOverlapSummary(claim, t as never)
+    ?? t("domain.studies", { count: claim.counted_studies || claim.source_count });
 }
 
 function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }) {
