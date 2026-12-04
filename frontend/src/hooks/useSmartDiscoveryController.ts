@@ -152,6 +152,7 @@ export function useSmartDiscoveryController(): SmartDiscoveryController {
     setSearching(true);
     setSearchError(null);
     setResults([]);
+    setQueryUsed("");
     setSelectedPmids(new Set());
     setImportSuccess(null);
     setImportError(null);

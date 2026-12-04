@@ -12,6 +12,7 @@ import type { EntityTermRead } from "../../api/entityTerms";
 import { entitySubpath } from "../../utils/entityPath";
 import { SectionCard } from "../ui";
 import { EntityPageHeader } from "./EntityPageHeader";
+import { useAuthContext } from "../../auth/AuthContext";
 
 function normalizeUiLanguage(language: string): string {
   return language.split("-")[0] || "en";
@@ -49,6 +50,8 @@ export function EntityDetailHeader({
   onDeleteClick,
 }: EntityDetailHeaderProps) {
   const { t, i18n } = useTranslation();
+  // Every action below needs a signed-in user (the API refuses them otherwise).
+  const { user } = useAuthContext();
   const [displayName, setDisplayName] = useState<string | null>(null);
   const handleTermsLoaded = useCallback((terms: EntityTermRead[]) => {
     const currentLanguage = normalizeUiLanguage(i18n.language || "en");
@@ -87,44 +90,46 @@ export function EntityDetailHeader({
           )
         }
         actions={
-          <>
-            <Button
-              component={RouterLink}
-              to={`/sources/smart-discovery?entity=${entity.slug}`}
-              variant="outlined"
-              startIcon={<SearchIcon />}
-              size="small"
-            >
-              {t("entity.discover_sources", "Discover Sources")}
-            </Button>
-            <Button
-              component={RouterLink}
-              to={entitySubpath(entity, "edit")}
-              variant="outlined"
-              startIcon={<EditIcon />}
-              size="small"
-            >
-              {t("common.edit", "Edit")}
-            </Button>
-            <Button
-              component={RouterLink}
-              to={`/relations/new?entity_id=${entity.id}`}
-              variant="contained"
-              startIcon={<AddIcon />}
-              size="small"
-            >
-              {t("relation.create", "Create relation")}
-            </Button>
-            <Button
-              onClick={onDeleteClick}
-              variant="outlined"
-              color="error"
-              startIcon={<DeleteIcon />}
-              size="small"
-            >
-              {t("common.delete", "Delete")}
-            </Button>
-          </>
+          user && (
+            <>
+              <Button
+                component={RouterLink}
+                to={`/sources/smart-discovery?entity=${entity.slug}`}
+                variant="outlined"
+                startIcon={<SearchIcon />}
+                size="small"
+              >
+                {t("entity.discover_sources", "Discover Sources")}
+              </Button>
+              <Button
+                component={RouterLink}
+                to={entitySubpath(entity, "edit")}
+                variant="outlined"
+                startIcon={<EditIcon />}
+                size="small"
+              >
+                {t("common.edit", "Edit")}
+              </Button>
+              <Button
+                component={RouterLink}
+                to={`/relations/new?entity_id=${entity.id}`}
+                variant="contained"
+                startIcon={<AddIcon />}
+                size="small"
+              >
+                {t("relation.create", "Create relation")}
+              </Button>
+              <Button
+                onClick={onDeleteClick}
+                variant="outlined"
+                color="error"
+                startIcon={<DeleteIcon />}
+                size="small"
+              >
+                {t("common.delete", "Delete")}
+              </Button>
+            </>
+          )
         }
       />
 

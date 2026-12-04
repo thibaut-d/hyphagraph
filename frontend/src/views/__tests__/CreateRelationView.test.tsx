@@ -231,7 +231,7 @@ describe('CreateRelationView', () => {
 
       await waitFor(() => {
         expect(screen.getByLabelText(/entity/i)).toBeInTheDocument();
-        expect(screen.getByLabelText(/role/i)).toBeInTheDocument();
+        expect(screen.getByLabelText(/^role/i)).toBeInTheDocument();
       });
     });
 
@@ -330,11 +330,11 @@ describe('CreateRelationView', () => {
       });
 
       await waitFor(() => {
-        const roleTypeInput = screen.getByLabelText(/role/i);
+        const roleTypeInput = screen.getByLabelText(/^role/i);
         fireEvent.change(roleTypeInput, { target: { value: 'drug' } });
       });
 
-      const roleTypeField = screen.getByLabelText(/role/i) as HTMLInputElement;
+      const roleTypeField = screen.getByLabelText(/^role/i) as HTMLInputElement;
       expect(roleTypeField.value).toBe('drug');
     });
   });
@@ -391,7 +391,7 @@ describe('CreateRelationView', () => {
         fireEvent.click(screen.getByText('aspirin'));
       });
 
-      const firstRoleTypeInput = screen.getAllByLabelText(/role/i)[0];
+      const firstRoleTypeInput = screen.getAllByLabelText(/^role/i)[0];
       fireEvent.change(firstRoleTypeInput, { target: { value: 'drug' } });
 
       const secondEntitySelect = screen.getAllByLabelText(/entity/i)[1];
@@ -400,7 +400,7 @@ describe('CreateRelationView', () => {
         fireEvent.click(screen.getByText('headache'));
       });
 
-      const secondRoleTypeInput = screen.getAllByLabelText(/role/i)[1];
+      const secondRoleTypeInput = screen.getAllByLabelText(/^role/i)[1];
       fireEvent.change(secondRoleTypeInput, { target: { value: 'condition' } });
 
       // Submit
@@ -461,7 +461,7 @@ describe('CreateRelationView', () => {
         fireEvent.click(screen.getByText('aspirin'));
       });
 
-      const firstRoleTypeInput = screen.getAllByLabelText(/role/i)[0];
+      const firstRoleTypeInput = screen.getAllByLabelText(/^role/i)[0];
       fireEvent.change(firstRoleTypeInput, { target: { value: 'drug' } });
 
       const secondEntitySelect = screen.getAllByLabelText(/entity/i)[1];
@@ -470,7 +470,7 @@ describe('CreateRelationView', () => {
         fireEvent.click(screen.getByText('headache'));
       });
 
-      const secondRoleTypeInput = screen.getAllByLabelText(/role/i)[1];
+      const secondRoleTypeInput = screen.getAllByLabelText(/^role/i)[1];
       fireEvent.change(secondRoleTypeInput, { target: { value: 'condition' } });
 
       const submitButton = screen.getByRole('button', { name: /create/i });
@@ -513,7 +513,7 @@ describe('CreateRelationView', () => {
         fireEvent.click(screen.getByText('aspirin'));
       });
 
-      const firstRoleTypeInput = screen.getAllByLabelText(/role/i)[0];
+      const firstRoleTypeInput = screen.getAllByLabelText(/^role/i)[0];
       fireEvent.change(firstRoleTypeInput, { target: { value: 'drug' } });
 
       const secondEntitySelect = screen.getAllByLabelText(/entity/i)[1];
@@ -522,7 +522,7 @@ describe('CreateRelationView', () => {
         fireEvent.click(screen.getByText('headache'));
       });
 
-      const secondRoleTypeInput = screen.getAllByLabelText(/role/i)[1];
+      const secondRoleTypeInput = screen.getAllByLabelText(/^role/i)[1];
       fireEvent.change(secondRoleTypeInput, { target: { value: 'condition' } });
 
       const submitButton = screen.getByRole('button', { name: /create/i });
@@ -567,7 +567,7 @@ describe('CreateRelationView', () => {
         fireEvent.click(screen.getByText('aspirin'));
       });
 
-      const firstRoleTypeInput = screen.getAllByLabelText(/role/i)[0];
+      const firstRoleTypeInput = screen.getAllByLabelText(/^role/i)[0];
       fireEvent.change(firstRoleTypeInput, { target: { value: 'drug' } });
 
       const secondEntitySelect = screen.getAllByLabelText(/entity/i)[1];
@@ -576,7 +576,7 @@ describe('CreateRelationView', () => {
         fireEvent.click(screen.getByText('headache'));
       });
 
-      const secondRoleTypeInput = screen.getAllByLabelText(/role/i)[1];
+      const secondRoleTypeInput = screen.getAllByLabelText(/^role/i)[1];
       fireEvent.change(secondRoleTypeInput, { target: { value: 'condition' } });
 
       const submitButton = screen.getByRole('button', { name: /create/i });

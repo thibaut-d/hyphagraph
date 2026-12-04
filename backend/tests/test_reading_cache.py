@@ -56,3 +56,40 @@ async def test_reading_is_computed_once_per_graph_state(monkeypatch):
             assert service.infer_for_entity.await_count == 3
     finally:
         app.dependency_overrides.clear()
+
+
+@pytest.mark.asyncio
+async def test_claim_explanation_is_cached_like_readings(monkeypatch):
+    from app.api import explain
+    from app.api.inference_dependencies import get_explanation_service
+
+    entity_service = AsyncMock()
+    entity_service.resolve_ref_to_id.return_value = uuid4()
+    service = AsyncMock()
+    service.explain_claim.return_value = object()
+
+    class FakeAdapter:
+        def dump_json(self, value, by_alias=True):
+            return b'{"explained": true}'
+
+    async def fake_stamp(db):
+        return 3
+
+    monkeypatch.setattr(explain, "_EXPLANATION", FakeAdapter())
+    monkeypatch.setattr(explain, "graph_stamp", fake_stamp)
+    monkeypatch.setattr(explain, "READINGS", ReadingCache())
+    app.dependency_overrides[get_entity_service] = lambda: entity_service
+    app.dependency_overrides[get_explanation_service] = lambda: service
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            for _ in range(2):
+                response = await client.get("/api/explain/claim/fibromyalgia/claim-1")
+                assert response.status_code == 200 and response.json() == {"explained": True}
+            assert service.explain_claim.await_count == 1
+            await client.get("/api/explain/claim/fibromyalgia/claim-2")
+            assert service.explain_claim.await_count == 2  # another claim, another entry
+            service.explain_claim.side_effect = ValueError
+            missing = await client.get("/api/explain/claim/fibromyalgia/claim-3")
+            assert missing.status_code == 404
+    finally:
+        app.dependency_overrides.clear()

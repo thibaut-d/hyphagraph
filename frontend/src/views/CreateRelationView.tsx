@@ -242,7 +242,7 @@ export function CreateRelationView() {
         </Box>
 
         <TextField
-          label={t("relation.direction", "Direction")}
+          label={t("relation.direction_label", "Direction")}
           value={direction}
           onChange={(e) => setDirection(e.target.value)}
           fullWidth
@@ -333,7 +333,7 @@ export function CreateRelationView() {
             />
 
             <Box sx={{ display: "flex", justifyContent: { xs: "flex-end", sm: "center" }, alignItems: "flex-start", pt: { sm: 1 } }}>
-              <IconButton onClick={() => removeRole(index)} aria-label="Remove participant">
+              <IconButton onClick={() => removeRole(index)} aria-label={t("relation.remove_role", "Remove role")}>
                 <DeleteIcon />
               </IconButton>
             </Box>

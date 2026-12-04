@@ -18,6 +18,7 @@ import {
   setSessionHint,
   setStoredAuthTokens,
 } from "./authStorage";
+import { ErrorCode, ParsedAppError } from "../utils/errorHandler";
 import type { UserRead } from "../types/auth";
 
 type AuthContextValue = {
@@ -29,6 +30,16 @@ type AuthContextValue = {
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
+
+/** A failure that says nothing about the session: no answer, or a server error. */
+function isTransientFailure(error: unknown): boolean {
+  if (error instanceof DOMException && error.name === "AbortError") return true;
+  if (error instanceof ParsedAppError) {
+    if (error.code === ErrorCode.NETWORK_ERROR) return true;
+    return error.statusCode !== undefined && error.statusCode >= 500;
+  }
+  return false;
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   // Token lives in memory only — never in localStorage or sessionStorage.
@@ -122,10 +133,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setToken(access_token);
         // loading is cleared by the getMe() effect once user data arrives.
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (restoreVersion !== sessionRestoreVersionRef.current) return;
-        // No valid refresh cookie — user must log in.
-        setSessionHint(false);
+        // No valid refresh cookie — user must log in. A network failure (or the
+        // request cut short by a navigation) proves nothing: keep trying on the
+        // next page load.
+        if (!isTransientFailure(error)) setSessionHint(false);
         setLoading(false);
       })
       .finally(() => {
@@ -163,7 +176,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(userData);
         setLoading(false);
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (
           cancelled ||
           requestVersion !== requestVersionRef.current ||
@@ -173,8 +186,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         // Any failure to load user data leaves token+user in inconsistent
-        // state. Clear the session so consumers never see a non-null token
-        // with a null user.
+        // state, so drop them locally. Only an authentication refusal ends the
+        // session: a network failure (offline, or the request cut short by a
+        // page navigation right after login) must not revoke it, or the next
+        // page load would find the user signed out.
+        if (isTransientFailure(error)) {
+          setToken(null);
+          setUser(null);
+          setLoading(false);
+          return;
+        }
         logout();
       });
 

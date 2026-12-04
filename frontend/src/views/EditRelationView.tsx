@@ -172,7 +172,7 @@ export function EditRelationView() {
         />
 
         <TextField
-          label={t("relation.direction", "Direction")}
+          label={t("relation.direction_label", "Direction")}
           value={direction}
           onChange={(e) => setDirection(e.target.value)}
           disabled={saving}

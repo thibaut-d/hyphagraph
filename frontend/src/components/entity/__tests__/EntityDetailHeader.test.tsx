@@ -7,6 +7,11 @@ import { EntityDetailHeader } from "../EntityDetailHeader";
 import type { EntityTermRead } from "../../../api/entityTerms";
 
 const mockTerms: EntityTermRead[] = [];
+const mockAuth: { user: { id: string } | null } = { user: { id: "user-1" } };
+
+vi.mock("../../../auth/AuthContext", () => ({
+  useAuthContext: () => mockAuth,
+}));
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
@@ -132,5 +137,39 @@ describe("EntityDetailHeader", () => {
     );
 
     expect(screen.getByText("Pain reliever")).toBeInTheDocument();
+  });
+
+  it("hides edit, delete, create and discover actions from anonymous visitors", () => {
+    mockTerms.splice(0, mockTerms.length);
+    const entity = {
+      id: "entity-1",
+      slug: "paracetamol",
+      summary: null,
+      status: "confirmed" as const,
+      created_at: "2026-04-06T00:00:00Z",
+      updated_at: "2026-04-06T00:00:00Z",
+    };
+    const view = render(
+      <MemoryRouter>
+        <EntityDetailHeader entity={entity} onDeleteClick={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText("Edit")).toBeInTheDocument();
+    expect(screen.getByText("Delete")).toBeInTheDocument();
+    view.unmount();
+
+    mockAuth.user = null;
+    try {
+      render(
+        <MemoryRouter>
+          <EntityDetailHeader entity={entity} onDeleteClick={() => {}} />
+        </MemoryRouter>,
+      );
+      for (const label of ["Edit", "Delete", "Create relation", "Discover Sources"]) {
+        expect(screen.queryByText(label)).not.toBeInTheDocument();
+      }
+    } finally {
+      mockAuth.user = { id: "user-1" };
+    }
   });
 });

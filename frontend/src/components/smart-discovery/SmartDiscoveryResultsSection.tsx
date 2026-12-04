@@ -70,7 +70,14 @@ export function SmartDiscoveryResultsSection({
   const budgetedCount = Math.min(notImportedCount, maxResults);
 
   if (results.length === 0) {
-    return null;
+    // After a search (queryUsed is set), say that nothing matched instead of
+    // leaving the page unchanged.
+    return queryUsed ? (
+      <Alert severity="info" role="status">
+        {t("smart_discovery.no_results", "No source found for this search.")}{" "}
+        {t("smart_discovery.query_label")} <strong>{queryUsed}</strong>
+      </Alert>
+    ) : null;
   }
 
   return (

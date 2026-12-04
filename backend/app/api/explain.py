@@ -5,9 +5,11 @@ Provides detailed explanations of computed inferences,
 allowing users to trace inference scores back to source documents.
 """
 
+import json
 import logging
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
+from pydantic import TypeAdapter
 
 from app.api.inference_dependencies import (
     InferenceScopeQuery,
@@ -18,11 +20,14 @@ from app.api.service_dependencies import get_entity_service
 from app.schemas.explanation import ExplanationRead
 from app.services.entity_service import EntityService
 from app.services.explanation_service import ExplanationService
+from app.services.inference.response_cache import READINGS, graph_stamp
 from app.utils.errors import AppException, ErrorCode
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
+
+_EXPLANATION = TypeAdapter(ExplanationRead)
 
 
 @router.get("/claim/{entity_ref}/{claim_id}", response_model=ExplanationRead)
@@ -50,8 +55,15 @@ async def explain_claim(
     """
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
     context = {"entity_id": str(entity_id), "claim_id": claim_id}
+    # Same cache as the readings: an explanation depends only on the graph.
+    key = ("explain", str(entity_id), claim_id,
+           json.dumps(query.scope_filter, sort_keys=True, default=str))
+    stamp = await graph_stamp(service.db)
+    body = READINGS.get(key, stamp)
+    if body is not None:
+        return Response(content=body, media_type="application/json")
     try:
-        return await service.explain_claim(entity_id, claim_id, query.scope_filter)
+        explanation = await service.explain_claim(entity_id, claim_id, query.scope_filter)
     except ValueError:
         raise AppException(
             status_code=404,
@@ -69,3 +81,6 @@ async def explain_claim(
             message="Failed to generate explanation",
             context=context,
         )
+    body = _EXPLANATION.dump_json(explanation, by_alias=True)
+    READINGS.put(key, stamp, body)
+    return Response(content=body, media_type="application/json")

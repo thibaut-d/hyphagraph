@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AuthProvider, useAuthContext } from "./AuthContext";
 import { updateStoredAccessToken } from "./authStorage";
+import { ErrorCode, ParsedAppError } from "../utils/errorHandler";
 
 vi.mock("../api/auth", () => ({
   getMe: vi.fn(),
@@ -53,6 +54,36 @@ describe("AuthProvider", () => {
     render(<AuthProvider><AuthConsumer /></AuthProvider>);
     expect(await screen.findByText("user:none")).toBeInTheDocument();
     expect(refreshAccessToken).toHaveBeenCalledTimes(1);  // no second 401 on the next page load
+  });
+
+  it("keeps trying to restore the session after a network failure of the refresh", async () => {
+    vi.mocked(refreshAccessToken).mockRejectedValue(
+      new ParsedAppError({
+        code: ErrorCode.NETWORK_ERROR,
+        userMessage: "Network request failed",
+        developerMessage: "Failed to fetch",
+      }),
+    );
+    render(<AuthProvider><AuthConsumer /></AuthProvider>);
+    expect(await screen.findByText("user:none")).toBeInTheDocument();
+    await waitFor(() => expect(refreshAccessToken).toHaveBeenCalledTimes(1));
+    expect(localStorage.getItem("hyphagraph_session")).not.toBe("0");
+  });
+
+  it("keeps the session restorable when loading the profile fails on the network", async () => {
+    vi.mocked(refreshAccessToken).mockResolvedValue({ access_token: "token-1", token_type: "bearer" });
+    vi.mocked(getMe).mockRejectedValue(
+      new ParsedAppError({
+        code: ErrorCode.NETWORK_ERROR,
+        userMessage: "Network request failed",
+        developerMessage: "Failed to fetch",
+      }),
+    );
+    render(<AuthProvider><AuthConsumer /></AuthProvider>);
+    expect(await screen.findByText("user:none")).toBeInTheDocument();
+    await waitFor(() => expect(getMe).toHaveBeenCalled());
+    expect(logout).not.toHaveBeenCalled();  // the server session is not revoked
+    expect(localStorage.getItem("hyphagraph_session")).toBe("1");  // next load restores it
   });
 
   it("syncs token changes without polling when the access token changes in the same tab", async () => {

@@ -84,6 +84,18 @@ describe("ExtractionCard", () => {
     expect(screen.getByText("aspirin")).toBeInTheDocument();
   });
 
+  it("renders a per-language summary map as text instead of crashing", () => {
+    renderCard(
+      makeExtraction({
+        extraction_data: {
+          slug: "aspirin",
+          summary: { en: "A common painkiller" },
+        } as unknown as StagedExtractionRead["extraction_data"],
+      }),
+    );
+    expect(screen.getByText("A common painkiller")).toBeInTheDocument();
+  });
+
   it("renders extraction type chip", () => {
     renderCard(makeExtraction({ extraction_type: "entity" }));
     expect(screen.getByText("entity")).toBeInTheDocument();

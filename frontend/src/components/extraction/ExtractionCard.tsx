@@ -177,6 +177,21 @@ function getStatusIcon(status: string) {
   }
 }
 
+/**
+ * Extraction summaries are plain text from the model, but stored data can hold a
+ * per-language map ({en: "..."}) like entity summaries. Never hand an object to React.
+ */
+function summaryText(value: unknown, language = "en"): string {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "object") {
+    const map = value as Record<string, unknown>;
+    const pick = map[language.split("-")[0]] ?? map.en ?? Object.values(map).find((v) => typeof v === "string" && v.trim());
+    return typeof pick === "string" ? pick : "";
+  }
+  return String(value);
+}
+
 export function ExtractionCard({
   extraction,
   isSelected,
@@ -186,7 +201,7 @@ export function ExtractionCard({
   onMergeEntity,
   onChangeRelationType,
 }: ExtractionCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const noNotesLabel = t("extraction_card.no_notes");
   const textSpan = getExtractionTextSpan(extraction);
@@ -201,7 +216,7 @@ export function ExtractionCard({
     : [];
   const summary = (() => {
     switch (extraction.extraction_type) {
-      case "entity": return (extraction.extraction_data as ExtractedEntity).summary ?? "";
+      case "entity": return summaryText((extraction.extraction_data as ExtractedEntity).summary, i18n?.language);
       case "relation":
         return relationData?.notes?.trim() || t("extraction_card.relation_summary_help");
     }
