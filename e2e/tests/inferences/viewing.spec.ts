@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState, getAccessToken } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, getAccessToken, entityIdFromPage } from '../../fixtures/auth-helpers';
 
 test.describe('Inference Viewing', () => {
   test.beforeEach(async ({ page }) => {
@@ -26,20 +26,20 @@ test.describe('Inference Viewing', () => {
     const entity1Slug = testSlug('entity1');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entity1Slug);
-    await page.getByLabel(/summary \(english\)/i).fill('A person entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('A person entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entity1Id = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entity1Id = await entityIdFromPage(page);
     const entity1Url = page.url();
     cleanup.track('entity', entity1Id);
 
     const entity2Slug = testSlug('entity2');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entity2Slug);
-    await page.getByLabel(/summary \(english\)/i).fill('A company entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('A company entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entity2Id = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entity2Id = await entityIdFromPage(page);
     cleanup.track('entity', entity2Id);
 
     if (sourceId && entity1Id && entity2Id) {
@@ -84,7 +84,7 @@ test.describe('Inference Viewing', () => {
     await page.goto('/inferences');
     await page.waitForLoadState('networkidle');
 
-    const filterButton = page.getByRole('button', { name: /filter/i });
+    const filterButton = page.getByRole('button', { name: 'Filters', exact: true });
     if (await filterButton.isVisible({ timeout: 2000 })) {
       await filterButton.click();
     }
@@ -107,10 +107,10 @@ test.describe('Inference Viewing', () => {
     const entitySlug = testSlug('scored-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByLabel(/summary \(english\)/i).fill('Entity with scored inferences');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity with scored inferences');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     if (sourceId && entityId) {
@@ -142,10 +142,10 @@ test.describe('Inference Viewing', () => {
     const entitySlug = testSlug('inf-detail');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByLabel(/summary \(english\)/i).fill('Entity for inference details');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for inference details');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     await page.waitForLoadState('domcontentloaded');
     cleanup.track('entity', entityId);
 

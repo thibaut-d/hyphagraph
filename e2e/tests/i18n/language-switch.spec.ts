@@ -68,7 +68,9 @@ test.describe('Language Switch (i18n)', () => {
     await page.goto('/sources');
     await page.waitForLoadState('networkidle');
 
-    // Language should still be French — the Sources heading must not be the default English text
-    await expect(page.getByRole('heading', { name: 'Sources', exact: true })).not.toBeVisible({ timeout: 3000 });
+    // Language should still be French after a full page load ("Sources" reads the
+    // same in both languages, so check the stored choice and the switch button).
+    expect(await page.evaluate(() => localStorage.getItem('hyphagraph_lang'))).toBe('fr');
+    await expect(page.getByRole('button', { name: /^en$/i }).first()).toBeVisible({ timeout: 5000 });
   });
 });

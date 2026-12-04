@@ -15,11 +15,11 @@ test.describe('Source Filters', () => {
     await page.goto('/sources');
     await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
 
-    const filterButton = page.getByRole('button', { name: /filter/i });
+    const filterButton = page.getByRole('button', { name: 'Filters', exact: true });
     await expect(filterButton).toBeVisible({ timeout: 5000 });
     await filterButton.click();
 
-    const drawer = page.locator('[role="presentation"]').or(page.locator('.MuiDrawer-root')).first();
+    const drawer = page.locator('.MuiDrawer-paperAnchorRight');
     await expect(drawer).toBeVisible({ timeout: 3000 });
   });
 
@@ -27,7 +27,7 @@ test.describe('Source Filters', () => {
     await page.goto('/sources');
     await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
 
-    const filterButton = page.getByRole('button', { name: /filter/i });
+    const filterButton = page.getByRole('button', { name: 'Filters', exact: true });
     await expect(filterButton).toBeVisible({ timeout: 5000 });
     await filterButton.click();
 
@@ -39,7 +39,7 @@ test.describe('Source Filters', () => {
     await page.goto('/sources');
     await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
 
-    const filterButton = page.getByRole('button', { name: /filter/i });
+    const filterButton = page.getByRole('button', { name: 'Filters', exact: true });
     await expect(filterButton).toBeVisible({ timeout: 5000 });
     await filterButton.click();
 
@@ -52,7 +52,7 @@ test.describe('Source Filters', () => {
     await page.waitForLoadState('networkidle');
 
     await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /filter/i })).toBeVisible({ timeout: 5000 });
+    await expect(page.getByRole('button', { name: 'Filters', exact: true })).toBeVisible({ timeout: 5000 });
   });
 
   test('should update source list when filter is applied', async ({ page }) => {
@@ -60,7 +60,7 @@ test.describe('Source Filters', () => {
     await page.waitForLoadState('networkidle');
     await expect(page.getByRole('heading', { name: 'Sources' })).toBeVisible();
 
-    const filterButton = page.getByRole('button', { name: /filter/i });
+    const filterButton = page.getByRole('button', { name: 'Filters', exact: true });
     await expect(filterButton).toBeVisible({ timeout: 5000 });
     await filterButton.click();
 

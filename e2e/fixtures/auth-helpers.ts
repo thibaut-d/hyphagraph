@@ -50,10 +50,13 @@ export async function loginViaUI(
   // Wait a moment for any validation to complete
   await page.waitForTimeout(500);
 
-  // Click login button
+  // Click login button: a successful login leaves the login page (to the
+  // returnTo destination, or home).
   await loginButton.click();
+  await page.waitForURL((url) => !url.pathname.startsWith('/account'), { timeout: 20000 });
 
-  await waitForAuthenticatedIndicator(page, email);
+  // The account page then shows who is signed in.
+  await waitForAuthenticatedAccount(page, email);
 }
 
 /**
@@ -233,4 +236,21 @@ export async function registerViaAPI(
   }
 
   return response.json();
+}
+
+/**
+ * UUID of the entity whose page is open. Entity URLs carry the slug
+ * (/entities/<slug>/...), so resolve it through the API.
+ */
+export async function entityIdFromPage(page: Page): Promise<string> {
+  const API_URL = process.env.API_URL || 'http://localhost:8001';
+  const ref = new URL(page.url()).pathname.match(/\/entities\/([^/]+)/)?.[1];
+  if (!ref) {
+    throw new Error(`entityIdFromPage: not on an entity page (${page.url()})`);
+  }
+  const resp = await page.request.get(`${API_URL}/api/entities/${ref}`);
+  if (!resp.ok()) {
+    throw new Error(`entityIdFromPage: entity ${ref} not found (${resp.status()})`);
+  }
+  return (await resp.json()).id;
 }

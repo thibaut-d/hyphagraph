@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState, getAccessToken } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, getAccessToken, entityIdFromPage } from '../../fixtures/auth-helpers';
 
 test.describe('Entity CRUD Operations', () => {
   test.beforeEach(async ({ page }) => {
@@ -16,14 +16,14 @@ test.describe('Entity CRUD Operations', () => {
     await page.goto('/entities/new');
     await expect(page.getByRole('heading', { name: 'Create Entity' })).toBeVisible();
     await page.getByLabel(/slug/i).fill(entitySlug);
-    await page.getByLabel(/summary.*english/i).fill('This is a test entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('This is a test entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
 
     await expect(page).toHaveURL(/\/entities\/[a-f0-9-]+/, { timeout: 10000 });
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
-    await expect(page.locator(`text=${entitySlug}`)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: entitySlug })).toBeVisible();
   });
 
   test('should view entity list', async ({ page }) => {
@@ -36,14 +36,14 @@ test.describe('Entity CRUD Operations', () => {
 
     await page.goto('/entities/new');
     await page.getByLabel(/slug/i).fill(entitySlug);
-    await page.getByLabel(/summary.*english/i).fill('Entity for viewing');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for viewing');
     await page.getByRole('button', { name: /create|submit/i }).click();
 
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
-    await expect(page.locator(`text=${entitySlug}`)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: entitySlug })).toBeVisible();
     await expect(page.locator('text=Entity for viewing')).toBeVisible();
   });
 
@@ -53,23 +53,23 @@ test.describe('Entity CRUD Operations', () => {
 
     await page.goto('/entities/new');
     await page.getByLabel(/slug/i).fill(originalSlug);
-    await page.getByLabel(/summary.*english/i).fill('Original summary');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Original summary');
     await page.getByRole('button', { name: /create|submit/i }).click();
 
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('link', { name: /edit/i }).click({ timeout: 15000 });
-    await expect(page).toHaveURL(/\/entities\/[a-f0-9-]+\/edit/);
+    await expect(page).toHaveURL(/\/entities\/[^/]+\/edit/);
 
-    const summaryField = page.getByLabel(/summary.*english/i);
+    const summaryField = page.getByRole('textbox', { name: 'Summary', exact: true });
     await summaryField.clear();
     await summaryField.fill(updatedSummary);
     await page.getByRole('button', { name: /save|update/i }).click();
 
-    await page.waitForURL(/\/entities\/[a-f0-9-]+$/);
+    await page.waitForURL(/\/entities\/[^/]+$/);
     await expect(page.locator(`text=${updatedSummary}`)).toBeVisible();
   });
 
@@ -78,11 +78,11 @@ test.describe('Entity CRUD Operations', () => {
 
     await page.goto('/entities/new');
     await page.getByLabel(/slug/i).fill(entitySlug);
-    await page.getByLabel(/summary.*english/i).fill('Entity to be deleted');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity to be deleted');
     await page.getByRole('button', { name: /create|submit/i }).click();
 
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId); // Track even though test deletes it; 404 in cleanup is fine
 
     await page.waitForLoadState('domcontentloaded');
@@ -91,8 +91,9 @@ test.describe('Entity CRUD Operations', () => {
     await expect(deleteButton).toBeVisible();
     await deleteButton.click();
 
-    await expect(page.locator('[role="dialog"]')).toBeVisible({ timeout: 5000 });
-    await page.locator('[role="dialog"]').getByRole('button', { name: 'Delete' }).click();
+    const dialog = page.getByRole('dialog', { name: /delete/i });
+    await expect(dialog).toBeVisible({ timeout: 5000 });
+    await dialog.getByRole('button', { name: 'Delete' }).click();
 
     await page.waitForURL(/\/entities$/, { timeout: 10000 });
     await expect(page.getByRole('heading', { name: 'Entities' })).toBeVisible();
@@ -104,16 +105,16 @@ test.describe('Entity CRUD Operations', () => {
     // Create first entity
     await page.goto('/entities/new');
     await page.getByLabel(/slug/i).fill(duplicateSlug);
-    await page.getByLabel(/summary.*english/i).fill('First entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('First entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     // Try to create a duplicate — stays on form, no ID to track
     await page.goto('/entities/new');
     await page.getByLabel(/slug/i).fill(duplicateSlug);
-    await page.getByLabel(/summary.*english/i).fill('Duplicate entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Duplicate entity');
     await page.getByRole('button', { name: /create|submit/i}).click();
 
     await expect(page.getByRole('alert').first()).toBeVisible({ timeout: 5000 });
@@ -146,7 +147,7 @@ test.describe('Entity CRUD Operations', () => {
     }
 
     await page.goto('/entities');
-    const searchInput = page.getByPlaceholder(/search/i);
+    const searchInput = page.getByRole('combobox', { name: /search the knowledge base/i });
     await expect(searchInput).toBeVisible({ timeout: 5000 });
     await searchInput.fill(entity1);
 
@@ -163,20 +164,20 @@ test.describe('Entity CRUD Operations', () => {
 
     await page.goto('/entities/new');
     await page.getByLabel(/slug/i).fill(entitySlug);
-    await page.getByLabel(/summary.*english/i).fill('Navigation test entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Navigation test entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
 
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
-    await page.getByRole('link', { name: /back/i }).click();
+    await page.getByLabel('Entity breadcrumb').getByRole('link', { name: 'Entities' }).click();
     await expect(page).toHaveURL(/\/entities$/);
     await expect(page.getByRole('heading', { name: 'Entities' })).toBeVisible({ timeout: 10000 });
 
     await page.goto(`/entities/${entityId}`);
     await expect(page).toHaveURL(/\/entities\/[a-f0-9-]+/, { timeout: 10000 });
-    await expect(page.locator(`text=${entitySlug}`)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: entitySlug })).toBeVisible();
   });
 
   // E2E-G9 — Unknown ID 404 handling

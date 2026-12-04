@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, entityIdFromPage } from '../../fixtures/auth-helpers';
 
 test.describe('Entity Filters', () => {
   test.beforeEach(async ({ page }) => {
@@ -16,11 +16,11 @@ test.describe('Entity Filters', () => {
       await page.goto('/entities');
       await expect(page.getByRole('heading', { name: 'Entities' })).toBeVisible();
 
-      const filterButton = page.getByRole('button', { name: /filter/i });
+      const filterButton = page.getByRole('button', { name: 'Filters', exact: true });
       await expect(filterButton).toBeVisible({ timeout: 5000 });
       await filterButton.click();
 
-      const drawer = page.locator('[role="presentation"]').or(page.locator('.MuiDrawer-root')).first();
+      const drawer = page.locator('.MuiDrawer-paperAnchorRight');
       await expect(drawer).toBeVisible({ timeout: 3000 });
     });
 
@@ -28,7 +28,7 @@ test.describe('Entity Filters', () => {
       await page.goto('/entities');
       await expect(page.getByRole('heading', { name: 'Entities' })).toBeVisible();
 
-      const filterButton = page.getByRole('button', { name: /filter/i });
+      const filterButton = page.getByRole('button', { name: 'Filters', exact: true });
       await expect(filterButton).toBeVisible({ timeout: 5000 });
       await filterButton.click();
 
@@ -42,22 +42,22 @@ test.describe('Entity Filters', () => {
       await page.waitForLoadState('networkidle');
 
       await expect(page.getByRole('heading', { name: 'Entities' })).toBeVisible();
-      await expect(page.getByRole('button', { name: /filter/i })).toBeVisible({ timeout: 5000 });
+      await expect(page.getByRole('button', { name: 'Filters', exact: true })).toBeVisible({ timeout: 5000 });
     });
 
     test('should not alter computed scores when filtering', async ({ page, cleanup, testSlug }) => {
       const entitySlug = testSlug('filter-score-test');
       await page.goto('/entities/new');
       await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-      await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity for filter score test');
+      await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for filter score test');
       await page.getByRole('button', { name: /create|submit/i }).click();
       await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-      const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+      const entityId = await entityIdFromPage(page);
       cleanup.track('entity', entityId);
 
       await page.goto(`/entities/${entityId}`);
       await page.waitForLoadState('domcontentloaded');
-      await expect(page.locator(`text=${entitySlug}`)).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: entitySlug })).toBeVisible();
     });
   });
 
@@ -67,20 +67,18 @@ test.describe('Entity Filters', () => {
       const entitySlug = testSlug('evidence-filter');
       await page.goto('/entities/new');
       await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-      await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity for evidence filter test');
+      await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for evidence filter test');
       await page.getByRole('button', { name: /create|submit/i }).click();
       await page.waitForURL(/\/entities\/[a-f0-9-]+/);
       await page.waitForLoadState('domcontentloaded');
-      const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+      const entityId = await entityIdFromPage(page);
       cleanup.track('entity', entityId);
 
-      const filterButton = page.getByRole('button', { name: /filter/i }).first();
+      const filterButton = page.getByRole('button', { name: /filter evidence/i }).first();
       await expect(filterButton).toBeVisible({ timeout: 5000 });
       await filterButton.click();
 
-      const filterPanel = page.locator('[role="presentation"]')
-        .or(page.locator('text=/direction|study type|year|authority/i'))
-        .first();
+      const filterPanel = page.locator('.MuiDrawer-paperAnchorRight');
       await expect(filterPanel).toBeVisible({ timeout: 3000 });
     });
 
@@ -88,14 +86,14 @@ test.describe('Entity Filters', () => {
       const entitySlug = testSlug('filter-warn');
       await page.goto('/entities/new');
       await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-      await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity for filter warning test');
+      await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for filter warning test');
       await page.getByRole('button', { name: /create|submit/i }).click();
       await page.waitForURL(/\/entities\/[a-f0-9-]+/);
       await page.waitForLoadState('domcontentloaded');
-      const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+      const entityId = await entityIdFromPage(page);
       cleanup.track('entity', entityId);
 
-      await expect(page.locator(`text=${entitySlug}`)).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: entitySlug })).toBeVisible();
     });
   });
 });

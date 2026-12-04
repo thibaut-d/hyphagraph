@@ -40,13 +40,14 @@ test.describe('Token Refresh Flow', () => {
     await expect(page.getByRole('button', { name: /login/i })).toBeVisible({ timeout: 5000 });
   });
 
-  // G1b — refresh token rotation: old token rejected after rotation
-  test('should reject the original refresh token after it has been rotated', async ({ page }) => {
+  // G1b — refresh token rotation. A token that was just rotated stays usable for
+  // REFRESH_TOKEN_REUSE_GRACE_SECONDS (concurrent tabs, cookie races), but only
+  // while its rotation chain is alive: after logout it must be refused at once.
+  test('should reject a rotated refresh token once the session is logged out', async ({ page }) => {
     const API_URL = process.env.API_URL || 'http://localhost:8001';
     const adminEmail = process.env.ADMIN_EMAIL || ADMIN_USER.email;
     const adminPassword = process.env.ADMIN_PASSWORD || ADMIN_USER.password;
 
-    // Login to obtain a refresh token via the httpOnly cookie path
     const loginResp = await page.request.post(`${API_URL}/api/auth/login`, {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       form: { username: adminEmail, password: adminPassword },
@@ -54,8 +55,6 @@ test.describe('Token Refresh Flow', () => {
     if (!loginResp.ok()) {
       throw new Error(`Login failed (${loginResp.status()}) — check admin credentials`);
     }
-
-    // Extract the Set-Cookie refresh_token value from the login response
     const setCookieHeader = loginResp.headers()['set-cookie'] ?? '';
     const match = setCookieHeader.match(/refresh_token=([^;]+)/);
     if (!match) {
@@ -64,16 +63,22 @@ test.describe('Token Refresh Flow', () => {
     }
     const originalToken = match[1];
 
-    // First refresh — rotates the token, original becomes revoked
+    // First refresh rotates the token (the cookie jar now holds the successor).
     const firstResp = await page.request.post(`${API_URL}/api/auth/refresh`, {
       headers: { Cookie: `refresh_token=${originalToken}` },
     });
     expect(firstResp.ok()).toBe(true);
+    const { access_token } = await firstResp.json();
 
-    // Second refresh using the original (now-revoked) token must be rejected
-    const secondResp = await page.request.post(`${API_URL}/api/auth/refresh`, {
+    // Logout revokes the active successor, ending the rotation chain.
+    const logoutResp = await page.request.post(`${API_URL}/api/auth/logout`, {
+      headers: { Authorization: `Bearer ${access_token}` },
+    });
+    expect(logoutResp.ok()).toBe(true);
+
+    const reuseResp = await page.request.post(`${API_URL}/api/auth/refresh`, {
       headers: { Cookie: `refresh_token=${originalToken}` },
     });
-    expect([401, 403]).toContain(secondResp.status());
+    expect([401, 403]).toContain(reuseResp.status());
   });
 });

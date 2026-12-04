@@ -68,7 +68,9 @@ function makeTestSlug(testInfo: TestInfo, label: string): string {
   const testPart = sanitize(testInfo.title, 40);
   const labelPart = sanitize(label, 20);
   const ts = Date.now().toString().slice(-8);
-  return `e2e-${testPart}-${labelPart}-${ts}`;
+  // The app normalizes slugs (no repeated or trailing hyphens): do the same so
+  // tests can look for the slug they created.
+  return `e2e-${testPart}-${labelPart}-${ts}`.replace(/-{2,}/g, '-');
 }
 
 /** Fresh admin login — used in teardown after clearAuthState() clears cookies. */

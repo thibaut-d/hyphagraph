@@ -40,7 +40,7 @@ test.describe('LLM Extraction Review Queue', () => {
     // Either the empty state or extraction cards must be present — one must be visible.
     // Scope to <main> to avoid matching nav/sidebar list elements.
     const emptyState = page.locator('text=/no pending|queue.*empty|all.*reviewed/i').first();
-    const hasItems = page.locator('main').locator('[role="list"], [role="listitem"]').first();
+    const hasItems = page.locator('main').getByRole('checkbox').first();
 
     const emptyVisible = await emptyState.isVisible({ timeout: 5000 });
     const itemsVisible = await hasItems.isVisible({ timeout: 1000 });
@@ -105,7 +105,7 @@ test.describe('LLM Extraction Review Queue', () => {
     await page.waitForLoadState('domcontentloaded');
 
     await expect(page.getByRole('heading', { name: 'Review Queue' })).toBeVisible({ timeout: 10000 });
-    await expect(page.getByRole('button', { name: /select all/i })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('button', { name: /select all/i }).first()).toBeVisible({ timeout: 10000 });
   });
 
   // US-LLM-03 — Batch Approve / Reject
@@ -115,7 +115,7 @@ test.describe('LLM Extraction Review Queue', () => {
 
     await expect(page.getByRole('heading', { name: 'Review Queue' })).toBeVisible({ timeout: 10000 });
 
-    const selectAllButton = page.getByRole('button', { name: /select all/i });
+    const selectAllButton = page.getByRole('button', { name: /select all/i }).first();
     await expect(selectAllButton).toBeVisible({ timeout: 10000 });
     await selectAllButton.click();
 

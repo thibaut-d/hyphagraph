@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState, getAccessToken } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, getAccessToken, entityIdFromPage } from '../../fixtures/auth-helpers';
 
 test.describe('Relation Edit and Delete', () => {
   let sourceId: string;
@@ -24,20 +24,20 @@ test.describe('Relation Edit and Delete', () => {
     await page.goto('/entities/new');
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox', { name: 'Slug' }).fill(slug1);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity 1 for relation edit');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity 1 for relation edit');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    entity1Id = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    entity1Id = await entityIdFromPage(page);
     cleanup.track('entity', entity1Id);
 
     const slug2 = testSlug('e2');
     await page.goto('/entities/new');
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox', { name: 'Slug' }).fill(slug2);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity 2 for relation edit');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity 2 for relation edit');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    entity2Id = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    entity2Id = await entityIdFromPage(page);
     cleanup.track('entity', entity2Id);
 
     const API_URL = process.env.API_URL || 'http://localhost:8001';
@@ -135,7 +135,7 @@ test.describe('Relation Edit and Delete', () => {
     await expect(deleteButton).toBeVisible({ timeout: 10000 });
     await deleteButton.click();
 
-    const confirmButton = page.locator('[role="dialog"]').getByRole('button', { name: /delete|confirm/i });
+    const confirmButton = page.locator('.MuiDialog-root [role="dialog"]').getByRole('button', { name: /delete|confirm/i });
     await expect(confirmButton).toBeVisible({ timeout: 3000 });
     await confirmButton.click();
     await page.waitForLoadState('networkidle', { timeout: 5000 });

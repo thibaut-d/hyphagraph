@@ -23,7 +23,7 @@ test.describe('Source CRUD Operations', () => {
     const sourceId = page.url().match(/\/sources\/([a-f0-9-]+)/)?.[1] ?? '';
     cleanup.track('source', sourceId);
 
-    await expect(page.locator(`text=${sourceTitle}`)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: sourceTitle })).toBeVisible();
   });
 
   test('should view source list', async ({ page }) => {
@@ -43,7 +43,7 @@ test.describe('Source CRUD Operations', () => {
     const sourceId = page.url().match(/\/sources\/([a-f0-9-]+)/)?.[1] ?? '';
     cleanup.track('source', sourceId);
 
-    await expect(page.locator(`text=${sourceTitle}`)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: sourceTitle })).toBeVisible();
   });
 
   test('should edit a source', async ({ page, cleanup, testLabel, testSlug }) => {
@@ -68,7 +68,7 @@ test.describe('Source CRUD Operations', () => {
     await page.getByRole('button', { name: /save|update/i }).click();
 
     await page.waitForURL(/\/sources\/[a-f0-9-]+$/);
-    await expect(page.locator(`text=${updatedTitle}`)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: updatedTitle })).toBeVisible();
   });
 
   test('should delete a source', async ({ page, cleanup, testLabel, testSlug }) => {
@@ -85,7 +85,7 @@ test.describe('Source CRUD Operations', () => {
 
     await page.getByRole('button', { name: /delete/i }).click();
 
-    const dialog = page.locator('[role="dialog"]');
+    const dialog = page.locator('.MuiDialog-root [role="dialog"]');
     if (await dialog.isVisible({ timeout: 2000 })) {
       await dialog.getByRole('button', { name: /confirm|yes|delete/i }).click();
     }
@@ -127,6 +127,6 @@ test.describe('Source CRUD Operations', () => {
     await expect(searchInput).toBeVisible({ timeout: 5000 });
     await searchInput.fill(source1Title);
 
-    await expect(page.locator(`text=${source1Title}`)).toBeVisible();
+    await expect(page.getByText(source1Title).first()).toBeVisible();
   });
 });

@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState, getAccessToken } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, getAccessToken, entityIdFromPage } from '../../fixtures/auth-helpers';
 
 test.describe('Disagreements View', () => {
   test.beforeEach(async ({ page }) => {
@@ -16,10 +16,10 @@ test.describe('Disagreements View', () => {
     const entitySlug = testSlug('disagree-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity for disagreements test');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for disagreements test');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/entities/${entityId}/disagreements`);
@@ -35,10 +35,10 @@ test.describe('Disagreements View', () => {
     const entitySlug = testSlug('disagree-empty');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('No contradictions entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('No contradictions entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/entities/${entityId}/disagreements`);
@@ -53,52 +53,52 @@ test.describe('Disagreements View', () => {
     const entitySlug = testSlug('disagree-nav');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Disagreements nav entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Disagreements nav entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/entities/${entityId}`);
     await page.waitForLoadState('domcontentloaded');
 
-    const disagreementsLink = page.getByRole('link', { name: /disagree/i }).or(
+    const disagreementsLink = page.getByRole('tab', { name: /disagree/i }).or(page.getByRole('link', { name: /disagree/i })).or(
       page.getByRole('button', { name: /disagree/i })
     );
     await expect(disagreementsLink.first()).toBeVisible({ timeout: 10000 });
     await disagreementsLink.first().click();
-    await expect(page).toHaveURL(new RegExp(`/entities/${entityId}/disagreements`));
+    await expect(page).toHaveURL(/\/entities\/[^/]+\/disagreements/);
   });
 
   test('should provide a back navigation to entity detail', async ({ page, cleanup, testSlug }) => {
     const entitySlug = testSlug('disagree-back');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Disagreements back nav entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Disagreements back nav entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/entities/${entityId}/disagreements`);
     await page.waitForLoadState('domcontentloaded');
 
-    const backButton = page.getByRole('button', { name: /back/i }).or(
-      page.getByRole('link', { name: /back|entity/i })
+    const backButton = page.getByRole('tab', { name: /overview/i }).or(
+      page.getByRole('button', { name: /back/i })
     );
     await expect(backButton.first()).toBeVisible({ timeout: 10000 });
     await backButton.first().click();
-    await expect(page).toHaveURL(new RegExp(`/entities/${entityId}$`));
+    await expect(page).toHaveURL(/\/entities\/[^/]+$/);
   });
 
   test('should provide navigation to synthesis view', async ({ page, cleanup, testSlug }) => {
     const entitySlug = testSlug('disagree-synth');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Disagree to synth entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Disagree to synth entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/entities/${entityId}/disagreements`);
@@ -108,7 +108,7 @@ test.describe('Disagreements View', () => {
     const synthLink = page.locator(`a[href*="/synthesis"]`);
     await expect(synthLink.first()).toBeVisible({ timeout: 10000 });
     await synthLink.first().click();
-    await expect(page).toHaveURL(new RegExp(`/entities/${entityId}/synthesis`));
+    await expect(page).toHaveURL(/\/entities\/[^/]+\/synthesis/);
   });
 
   // G2 + G4 — contradiction visibility with seeded contradictory data
@@ -136,19 +136,19 @@ test.describe('Disagreements View', () => {
     const entitySlug = testSlug('contra-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity for contradiction test');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for contradiction test');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     const otherSlug = testSlug('contra-other');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(otherSlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Other entity for contradiction');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Other entity for contradiction');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const otherId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const otherId = await entityIdFromPage(page);
     cleanup.track('entity', otherId);
 
     const token = await getAccessToken(page);

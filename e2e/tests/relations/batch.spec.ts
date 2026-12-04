@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, entityIdFromPage } from '../../fixtures/auth-helpers';
 
 test.describe('Batch Relation Creation', () => {
   test.beforeEach(async ({ page }) => {
@@ -56,20 +56,20 @@ test.describe('Batch Relation Creation', () => {
     await page.goto('/entities/new');
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox', { name: 'Slug' }).fill(slug1);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity 1 for batch');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity 1 for batch');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entity1Id = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entity1Id = await entityIdFromPage(page);
     cleanup.track('entity', entity1Id);
 
     const slug2 = testSlug('e2');
     await page.goto('/entities/new');
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox', { name: 'Slug' }).fill(slug2);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity 2 for batch');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity 2 for batch');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entity2Id = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entity2Id = await entityIdFromPage(page);
     cleanup.track('entity', entity2Id);
 
     await page.goto('/relations/batch');

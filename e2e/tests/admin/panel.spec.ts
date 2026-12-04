@@ -74,7 +74,7 @@ test.describe('Admin Panel', () => {
     const editButton = page.locator('[title="Edit user"]').first();
     await expect(editButton).toBeVisible({ timeout: 10000 });
     await editButton.click();
-    await expect(page.locator('[role="dialog"]')).toBeVisible({ timeout: 3000 });
+    await expect(page.locator('.MuiDialog-root [role="dialog"]')).toBeVisible({ timeout: 3000 });
   });
 
   test('should restrict admin API to superusers only', async ({ page }) => {

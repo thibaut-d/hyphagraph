@@ -71,9 +71,10 @@ test.describe('Relation CRUD Operations', () => {
 
     await page.getByRole('button', { name: /create/i }).last().click();
 
-    // Form resets on success — relation created (no ID returned by UI, tracked via source/entity cleanup)
-    await expect(page).toHaveURL(/\/relations\/new/);
-    await expect(page.getByLabel(/relation kind|kind/i)).toHaveValue('');
+    // On success the new relation's page opens.
+    await expect(page).toHaveURL(/\/relations\/[a-f0-9-]{36}$/, { timeout: 10000 });
+    const relationId = page.url().match(/\/relations\/([a-f0-9-]{36})$/)?.[1] ?? '';
+    cleanup.track('relation', relationId);
   });
 
   test('should view relations list', async ({ page }) => {

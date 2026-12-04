@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState, getAccessToken } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, getAccessToken, entityIdFromPage } from '../../fixtures/auth-helpers';
 
 test.describe('Revision History', () => {
   test.beforeEach(async ({ page }) => {
@@ -18,10 +18,10 @@ test.describe('Revision History', () => {
     const entitySlug = testSlug('rev-entity');
     await page.goto('/entities/new');
     await page.getByLabel(/slug/i).fill(entitySlug);
-    await page.getByLabel(/summary.*english/i).fill('Original summary');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Original summary');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     const token = await getAccessToken(page);
@@ -35,13 +35,13 @@ test.describe('Revision History', () => {
     await page.goto(`/entities/${entityId}/edit`);
     await page.waitForLoadState('domcontentloaded');
 
-    const summaryField = page.getByLabel(/summary.*english/i);
+    const summaryField = page.getByRole('textbox', { name: 'Summary', exact: true });
     await expect(summaryField).toBeVisible({ timeout: 5000 });
     await summaryField.clear();
     await summaryField.fill('Revised summary for revision test');
 
     await page.getByRole('button', { name: /save|update/i }).click();
-    await page.waitForURL(/\/entities\/[a-f0-9-]+$/, { timeout: 10000 });
+    await page.waitForURL(/\/entities\/[^/]+$/, { timeout: 10000 });
     await page.waitForLoadState('networkidle', { timeout: 5000 });
 
     const afterResp = await page.request.get(`${API_URL}/api/entities/${entityId}`, {
@@ -71,20 +71,20 @@ test.describe('Revision History', () => {
     await page.goto('/entities/new');
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox', { name: 'Slug' }).fill(slug1);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity 1 for relation revision');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity 1 for relation revision');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entity1Id = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entity1Id = await entityIdFromPage(page);
     cleanup.track('entity', entity1Id);
 
     const slug2 = testSlug('rev-e2');
     await page.goto('/entities/new');
     await page.waitForLoadState('domcontentloaded');
     await page.getByRole('textbox', { name: 'Slug' }).fill(slug2);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity 2 for relation revision');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity 2 for relation revision');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entity2Id = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entity2Id = await entityIdFromPage(page);
     cleanup.track('entity', entity2Id);
 
     const token = await getAccessToken(page);

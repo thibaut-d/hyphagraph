@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, entityIdFromPage, getAccessToken } from '../../fixtures/auth-helpers';
 
 test.describe('Global Search', () => {
   test.beforeEach(async ({ page }) => {
@@ -16,7 +16,7 @@ test.describe('Global Search', () => {
     await page.goto('/search');
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL('/search');
-    const searchInput = page.getByRole('searchbox').or(page.getByPlaceholder(/search/i)).first();
+    const searchInput = page.getByLabel(/search entities, publications/i).first();
     await expect(searchInput).toBeVisible({ timeout: 10000 });
   });
 
@@ -34,16 +34,16 @@ test.describe('Global Search', () => {
     const entitySlug = testSlug('searchable-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Searchable entity for global search');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Searchable entity for global search');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto('/search');
     await page.waitForLoadState('networkidle');
 
-    const searchInput = page.getByRole('searchbox').or(page.getByPlaceholder(/search/i)).first();
+    const searchInput = page.getByLabel(/search entities, publications/i).first();
     await expect(searchInput).toBeVisible({ timeout: 5000 });
     await searchInput.fill(entitySlug);
 
@@ -54,16 +54,16 @@ test.describe('Global Search', () => {
     const entitySlug = testSlug('search-nav-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Search nav entity');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Search nav entity');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/[a-f0-9-]+/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto('/search');
     await page.waitForLoadState('networkidle');
 
-    const searchInput = page.getByRole('searchbox').or(page.getByPlaceholder(/search/i)).first();
+    const searchInput = page.getByLabel(/search entities, publications/i).first();
     await expect(searchInput).toBeVisible({ timeout: 5000 });
     await searchInput.fill(entitySlug);
 
@@ -97,15 +97,26 @@ test.describe('Global Search', () => {
     await expect(page.getByText(searchQuery).first()).toBeVisible({ timeout: 10000 });
   });
 
-  test('should show autocomplete results from the nav search bar', async ({ page }) => {
+  test('should show autocomplete results from the nav search bar', async ({ page, cleanup, testSlug }) => {
+    const API_URL = process.env.API_URL || 'http://localhost:8001';
+    const token = await getAccessToken(page);
+    const slug = testSlug('autocomplete');
+    const resp = await page.request.post(`${API_URL}/api/entities/`, {
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      data: { slug, summary: { en: 'Autocomplete target' } },
+    });
+    expect(resp.ok()).toBeTruthy();
+    cleanup.track('entity', (await resp.json()).id);
+
     await page.goto('/entities');
     await expect(page.getByRole('heading', { name: 'Entities' })).toBeVisible();
 
-    const searchInput = page.getByPlaceholder(/search/i).first();
+    const searchInput = page.getByRole('combobox', { name: /search the knowledge base/i });
     await expect(searchInput).toBeVisible({ timeout: 5000 });
-    // Use 'hypha' to match the always-present 'HyphaGraph Inference Engine' system source
-    await searchInput.fill('hypha');
+    await searchInput.fill(slug);
 
-    await expect(page.getByRole('listbox')).toBeVisible({ timeout: 5000 });
+    const listbox = page.getByRole('listbox');
+    await expect(listbox).toBeVisible({ timeout: 5000 });
+    await expect(listbox.getByRole('option', { name: new RegExp(slug) }).first()).toBeVisible();
   });
 });

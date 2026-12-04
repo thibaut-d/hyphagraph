@@ -1,5 +1,5 @@
 import { test, expect } from '../../fixtures/test-fixtures';
-import { loginAsAdminViaAPI, clearAuthState } from '../../fixtures/auth-helpers';
+import { loginAsAdminViaAPI, clearAuthState, entityIdFromPage } from '../../fixtures/auth-helpers';
 
 test.describe('Explanation Trace', () => {
   test.beforeEach(async ({ page }) => {
@@ -14,10 +14,10 @@ test.describe('Explanation Trace', () => {
     const entitySlug = testSlug('explain-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity for explanation test');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for explanation test');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/test-role`);
@@ -37,10 +37,10 @@ test.describe('Explanation Trace', () => {
     const entitySlug = testSlug('trace-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity with trace');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity with trace');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/subject`);
@@ -54,10 +54,10 @@ test.describe('Explanation Trace', () => {
     const entitySlug = testSlug('evidence-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity with evidence');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity with evidence');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/subject`);
@@ -71,10 +71,10 @@ test.describe('Explanation Trace', () => {
     const entitySlug = testSlug('expand-entity');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity for expand test');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for expand test');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/subject`);
@@ -95,10 +95,10 @@ test.describe('Explanation Trace', () => {
     const entitySlug = testSlug('score-explain');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity with scored explanation');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity with scored explanation');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/subject`);
@@ -112,18 +112,18 @@ test.describe('Explanation Trace', () => {
     const entitySlug = testSlug('nav-explain');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity for nav test');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity for nav test');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/subject`);
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/\/claims\//);
 
-    const backButton = page.getByRole('button', { name: /back/i }).or(
-      page.getByRole('link', { name: /back|entity/i })
+    const backButton = page.getByRole('tab', { name: /overview/i }).or(
+      page.getByRole('button', { name: /back/i })
     );
     if (await backButton.isVisible({ timeout: 2000 })) {
       await backButton.click();
@@ -139,10 +139,10 @@ test.describe('Explanation Trace', () => {
     const entitySlug = testSlug('no-role');
     await page.goto('/entities/new');
     await page.getByRole('textbox', { name: 'Slug' }).fill(entitySlug);
-    await page.getByRole('textbox', { name: /summary.*english/i }).fill('Entity without role');
+    await page.getByRole('textbox', { name: 'Summary', exact: true }).fill('Entity without role');
     await page.getByRole('button', { name: /create|submit/i }).click();
     await page.waitForURL(/\/entities\/([a-f0-9-]+)/);
-    const entityId = page.url().match(/\/entities\/([a-f0-9-]+)/)?.[1] ?? '';
+    const entityId = await entityIdFromPage(page);
     cleanup.track('entity', entityId);
 
     await page.goto(`/explain/${entityId}/non-existent-role`);

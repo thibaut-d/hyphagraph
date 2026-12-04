@@ -44,22 +44,16 @@ test.describe('Entity List Pagination', () => {
     await page.goto('/entities');
     await expect(page.getByRole('heading', { name: 'Entities' })).toBeVisible();
 
-    const rows = page.locator('main').getByRole('listitem');
+    const rows = page.locator('main tbody tr');
     await expect(rows.first()).toBeVisible({ timeout: 10000 });
 
-    // Scroll to the bottom — triggers IntersectionObserver-based infinite scroll
+    // Scroll to the bottom: the sentinel loads the next page (infinite scroll);
+    // the "Load More" button is only a fallback, so it may vanish while loading.
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-
     const loadMoreButton = page.getByRole('button', { name: /load more/i });
-    const buttonVisible = await loadMoreButton.isVisible({ timeout: 1000 }).catch(() => false);
-    if (buttonVisible) {
-      await loadMoreButton.click();
-    }
-
-    await page.waitForLoadState('networkidle');
+    await loadMoreButton.click({ timeout: 2000 }).catch(() => undefined);
 
     // Total entities shown must exceed PAGE_SIZE
-    const totalShown = await rows.count();
-    expect(totalShown).toBeGreaterThan(PAGE_SIZE);
+    await expect.poll(() => rows.count(), { timeout: 15000 }).toBeGreaterThan(PAGE_SIZE);
   });
 });

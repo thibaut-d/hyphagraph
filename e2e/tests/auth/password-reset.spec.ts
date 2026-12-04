@@ -33,7 +33,7 @@ test.describe('Password Reset Flow', () => {
 
     // Should show success message (increase timeout for backend delays)
     await expect(
-      page.getByRole('heading', { name: /check your email/i })
+      page.getByText(/check your email/i)
     ).toBeVisible({ timeout: 20000 });
   });
 
