@@ -12,6 +12,7 @@ from collections import defaultdict
 from typing import TypedDict
 from uuid import UUID
 
+from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -118,10 +119,16 @@ async def relation_reads(db: AsyncSession, relations) -> list[RelationRead]:
         entity_ids.update(role.entity_id for role in current_rev.roles or [])
 
     entity_slug_map = await resolve_entity_slugs(db, entity_ids)
-    return [
-        relation_to_read(relation, current_revision=current_rev, entity_slug_map=entity_slug_map)
-        for relation, current_rev in current
-    ]
+    reads = []
+    for relation, current_rev in current:
+        # One malformed relation must not take a whole reading down (prod 2026-12-04: an
+        # object stored at the top level of scope made the fibromyalgia readings answer
+        # 422); it is left out and logged, the single-relation endpoints still report it.
+        try:
+            reads.append(relation_to_read(relation, current_revision=current_rev, entity_slug_map=entity_slug_map))
+        except ValidationError as exc:
+            logger.error("Relation %s is malformed; left out of the reading: %s", relation.id, exc)
+    return reads
 
 
 async def build_inference_read(
