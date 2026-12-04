@@ -1,0 +1,25 @@
+{
+ "run": "domains-2026-12-04-prod",
+ "applied": [
+  "spontaneous-pain",
+  "electrical-pain",
+  "medication-tolerability",
+  "fibromyalgia-related-disability",
+  "psychophysical-well-being",
+  "adverse-events",
+  "affective-pain",
+  "analgesic-response",
+  "experimental-pain-sensitivity",
+  "local-pressure-pain-threshold",
+  "mental-defeat",
+  "non-specific-analgesia",
+  "number-of-awakenings-after-sleep-onset",
+  "other-polysomnographic-parameters",
+  "polysomnography-parameters",
+  "positive-affect",
+  "sleep-efficiency",
+  "subjective-sleep-quality",
+  "wake-after-sleep-onset"
+ ],
+ "refused": []
+}

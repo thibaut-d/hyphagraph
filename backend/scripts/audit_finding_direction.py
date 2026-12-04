@@ -19,7 +19,8 @@ For each one the main model answers:
   cause, an adverse factor: "lack of training is a barrier to diagnosis").
 
 Apply: a direction fix is a new relation revision (roles copied, the old revision kept,
-scope.direction_audit = {run, previous}); not_treatment rejects the relation
+evidence_context.direction_audit = {run, previous}: the top level of scope only holds
+scalar qualifiers, an object there breaks every read of the relation); not_treatment rejects the relation
 (relations.is_rejected, reversible). The applied report lists every change for --undo.
 """
 import argparse
@@ -53,7 +54,7 @@ CANDIDATES = f"""
     FROM relations r JOIN relation_revisions rr ON rr.relation_id = r.id AND rr.is_current
     WHERE NOT r.is_rejected AND rr.kind = 'treats' AND rr.direction = 'supports'
       AND coalesce(rr.scope->'evidence_context'->>'statement_kind', 'finding') = 'finding'
-      AND rr.scope->>'direction_audit' IS NULL
+      AND rr.scope->'evidence_context'->'direction_audit' IS NULL
       AND (rr.scope->'evidence_context'->>'assertion_text' ~* '{NEGATIVE}'
            OR rr.scope->'evidence_context'->>'assertion_text' ~* '{HARMS}')
     ORDER BY r.created_at
@@ -112,6 +113,25 @@ async def plan(path: Path, batch: int, max_cost: float) -> None:
     print(f"Plan written to {path}. Nothing changed in the data.")
 
 
+def audited_scope(scope: dict | None, verdict: str, run: str, reason: str | None) -> dict:
+    scope = json.loads(json.dumps(scope or {}))
+    context = scope.setdefault("evidence_context", {})
+    if "finding_polarity" in context:
+        context["finding_polarity"] = verdict
+    context["direction_audit"] = {"run": run, "previous": "supports", "reason": reason}
+    return scope
+
+
+def restored_scope(scope: dict | None) -> tuple[dict, str]:
+    scope = json.loads(json.dumps(scope or {}))
+    context = scope.get("evidence_context") or {}
+    audit = context.pop("direction_audit", None) or scope.pop("direction_audit", None) or {}
+    previous = audit.get("previous", "supports")
+    if "finding_polarity" in context:
+        context["finding_polarity"] = previous
+    return scope, previous
+
+
 async def _new_revision(db, revision: RelationRevision, direction: str, scope: dict) -> RelationRevision:
     roles = (await db.execute(
         select(RelationRoleRevision).where(RelationRoleRevision.relation_revision_id == revision.id)
@@ -150,11 +170,7 @@ async def apply(path: Path, run: str) -> None:
                 await db.execute(update(Relation).where(Relation.id == revision.relation_id).values(is_rejected=True))
                 changes.append({**entry, "action": "rejected"})
                 continue
-            scope = json.loads(json.dumps(revision.scope or {}))
-            context = scope.get("evidence_context")
-            if isinstance(context, dict) and "finding_polarity" in context:
-                context["finding_polarity"] = verdict
-            scope["direction_audit"] = {"run": run, "previous": "supports", "reason": entry.get("reason")}
+            scope = audited_scope(revision.scope, verdict, run, entry.get("reason"))
             new = await _new_revision(db, revision, verdict, scope)
             changes.append({**entry, "action": f"direction -> {verdict}", "new_revision_id": str(new.id)})
         await db.commit()
@@ -180,12 +196,8 @@ async def undo(path: Path) -> None:
                 if revision is None or str(revision.id) != change["new_revision_id"]:
                     print(f"skipped {change['relation_id']}: changed since the run")
                     continue
-                scope = json.loads(json.dumps(revision.scope or {}))
-                audit = scope.pop("direction_audit", {})
-                context = scope.get("evidence_context")
-                if isinstance(context, dict) and "finding_polarity" in context:
-                    context["finding_polarity"] = audit.get("previous", "supports")
-                await _new_revision(db, revision, audit.get("previous", "supports"), scope)
+                scope, previous = restored_scope(revision.scope)
+                await _new_revision(db, revision, previous, scope)
                 restored += 1
         await db.commit()
     print(f"{restored} changes undone (run {report['run']})")

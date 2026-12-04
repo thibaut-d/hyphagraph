@@ -1,0 +1,541 @@
+{
+ "spend_usd": 0.0,
+ "entries": [
+  {
+   "slug": "spontaneous-pain",
+   "name": "spontaneous pain",
+   "category": "symptoms",
+   "uses": 4,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "electrical-pain",
+   "name": "Electrically evoked pain",
+   "category": "symptoms",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "lagged-coherence-connectivity",
+   "name": "lagged coherence connectivity",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Neurophysiological connectivity measure",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "medication-tolerability",
+   "name": "medication tolerability",
+   "category": "outcomes",
+   "uses": 3,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "corticomotor-excitability",
+   "name": "corticomotor excitability",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Neurophysiological mechanism",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "dry-needling-efficacy",
+   "name": "Dry needling efficacy",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Treatment efficacy without a specified outcome",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "emotional-eating",
+   "name": "emotional eating",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Eating behavior",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "epidermal-neurite-density",
+   "name": "Epidermal neurite density",
+   "category": "biomarkers",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Histological biomarker",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "fibromyalgia-related-disability",
+   "name": "fibromyalgia-related disability",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "aspect",
+   "domains": [
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "psychophysical-well-being",
+   "name": "psychophysical well-being",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "covers",
+   "domains": [
+    "emotional_function",
+    "physical_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "covers"
+  },
+  {
+   "slug": "somatic-symptoms",
+   "name": "Somatic symptoms",
+   "category": "symptoms",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Bodily symptoms are not specified",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "uncontrolled-eating",
+   "name": "uncontrolled eating",
+   "category": "outcomes",
+   "uses": 2,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Eating behavior",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "adverse-events",
+   "name": "Adverse events",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "adverse_events"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "affective-pain",
+   "name": "affective component of pain",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "analgesic-response",
+   "name": "analgesic response",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "assessed-symptoms",
+   "name": "Symptoms assessed",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "The assessed symptoms are not specified",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cns-disorders",
+   "name": "Central nervous system disorders",
+   "category": "diseases",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Disease category",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "cortical-excitability",
+   "name": "Cortical excitability",
+   "category": "biological-mechanisms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Neurophysiological mechanism",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "difficulty-weaning",
+   "name": "Difficulty weaning",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "disposition"
+   ],
+   "reason": null,
+   "verified": "reject",
+   "final": "unchanged"
+  },
+  {
+   "slug": "disordered-eating-behavior",
+   "name": "disordered eating behavior",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Eating behavior",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "dry-mouth",
+   "name": "Dry mouth",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Symptom not identified as an adverse event",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "elevated-blood-pressure",
+   "name": "Elevated blood pressure",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Physiological finding not identified as an adverse event",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "experimental-pain-sensitivity",
+   "name": "experimental pain sensitivity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "fibromyalgia-associated-morbidity",
+   "name": "fibromyalgia-associated morbidity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Morbidity without specified outcome domains",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "food-craving",
+   "name": "food craving",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Food craving is outside the grid",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "functional-benefit",
+   "name": "Functional benefit",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Type of functioning is not specified",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "life-satisfaction",
+   "name": "life satisfaction",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Overall life appraisal, not a specific grid domain",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "local-pressure-pain-threshold",
+   "name": "local pressure pain threshold",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "tenderness"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "mental-defeat",
+   "name": "mental defeat",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "neural-connectivity",
+   "name": "neural connectivity",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Neurophysiological connectivity measure",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "non-specific-analgesia",
+   "name": "nonspecific analgesia",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "pain"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "number-of-awakenings-after-sleep-onset",
+   "name": "post-sleep-onset awakening count",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "other-polysomnographic-parameters",
+   "name": "other polysomnographic parameters",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "pain-flexibility",
+   "name": "pain flexibility",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Pain-related psychological flexibility does not map clearly to a single grid domain.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "pain-related-symptoms",
+   "name": "pain-related symptoms",
+   "category": "symptoms",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "The symptoms are unspecified and could span several domains.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "peripheral-factors-contributing-to-pain-related-disability",
+   "name": "peripheral contributors to pain-related disability",
+   "category": null,
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Contributing factors rather than a disability outcome.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "polysomnography-parameters",
+   "name": "polysomnographic parameters",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "positive-affect",
+   "name": "positive affect",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "emotional_function"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "sleep-efficiency",
+   "name": "Sleep efficiency",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  },
+  {
+   "slug": "social-function",
+   "name": "social functioning",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Social functioning is not a domain in this grid.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "steady-state-pharmacokinetic-properties",
+   "name": "steady-state pharmacokinetic properties",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Pharmacokinetic properties, not a clinical outcome in the grid.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "subjective-endpoints",
+   "name": "subjective endpoints",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "The subjective endpoints are not specified.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "subjective-sleep-quality",
+   "name": "subjective sleep quality",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "aspect",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "aspect"
+  },
+  {
+   "slug": "waist-size",
+   "name": "waist circumference",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "none",
+   "domains": [],
+   "reason": "Anthropometric measurement outside the grid.",
+   "verified": null,
+   "final": "unchanged"
+  },
+  {
+   "slug": "wake-after-sleep-onset",
+   "name": "wake after sleep onset",
+   "category": "outcomes",
+   "uses": 1,
+   "proposed": "instrument",
+   "domains": [
+    "sleep"
+   ],
+   "reason": null,
+   "verified": "confirm",
+   "final": "instrument"
+  }
+ ]
+}
