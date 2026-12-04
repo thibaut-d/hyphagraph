@@ -936,7 +936,7 @@
     "legend_text": "Read these metrics together: the score (from -1 to +1) shows whether the findings support (+1), find no effect (0) or contradict (-1) the claim; confidence grows with the amount of reliable evidence; disagreement highlights findings that point in opposite directions.",
     "limitation": {
       "context_statements": "{{count}} statement(s) from introductions or methods are listed but not counted in the score.",
-      "review_overlap": "Overlapping reviews: only the most recent one counts ({{summary}})."
+      "review_overlap": "Overlapping reviews: they are pooled into one vote, weighted by the method and size each reports ({{summary}})."
     },
     "kind": {
       "treats": "treats",
@@ -970,7 +970,7 @@
     "part_direct": "{{name}} itself",
     "part_subtype": "{{name}} (subtype)",
     "part_subgroup": "{{name}}, {{detail}}",
-    "overlap_hint": "Successive reviews largely pool the same trials: only the most recent one counts, with the studies published after it; the other sources are shown without a vote."
+    "overlap_hint": "Reviews largely pool the same trials: together they make one vote, where each weighs by what it reports (number of studies, risk-of-bias assessment, GRADE, meta-analysis). Studies published after the latest review vote on their own; earlier ones, covered by the reviews, are shown without a vote."
   },
   "evidence": {
     "header_claim": "Evidence for: {{claim}}",
@@ -991,16 +991,8 @@
     },
     "studies_one": "{{count}} study",
     "studies_other": "{{count}} studies",
-    "lead": {
-      "meta_analysis": "meta-analysis ({{year}})",
-      "systematic_review": "systematic review ({{year}})"
-    },
     "later_studies_one": "{{count}} later study",
     "later_studies_other": "{{count}} later studies",
-    "set_aside_agreeing_one": "{{count}} other source agreeing",
-    "set_aside_agreeing_other": "{{count}} other sources agreeing",
-    "set_aside_disagreeing_one": "{{count}} disagreeing",
-    "set_aside_disagreeing_other": "{{count}} disagreeing",
     "mixed_studies_one": "{{count}} study with mixed results",
     "mixed_studies_other": "{{count}} studies with mixed results",
     "show_detail": "Detail",
@@ -1030,8 +1022,13 @@
       "adverse_events": "adverse events",
       "disposition": "adherence and withdrawals"
     },
-    "contested": "Contested",
-    "contested_hint": "The most recent review contradicts several earlier sources: their mean position weighs as much as it does, so the verdict stays cautious.",
-    "condition_not_stated": "Condition not stated"
+    "contested": "Reviews diverge",
+    "contested_hint": "A large share of the reviews' weight points each way: the reviews' vote counts as mixed.",
+    "condition_not_stated": "Condition not stated",
+    "reviews_pooled_one": "{{count}} review",
+    "reviews_pooled_other": "{{count}} reviews pooled",
+    "reviews_split": "{{agree}} with the result, {{disagree}} against",
+    "earlier_studies_one": "{{count}} earlier study covered by the reviews",
+    "earlier_studies_other": "{{count}} earlier studies covered by the reviews"
   }
 }

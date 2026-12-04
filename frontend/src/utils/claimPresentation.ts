@@ -97,19 +97,24 @@ export function formatBreakdownPart(part: ClaimBreakdownItem, t: Translate, lang
   return t("claim.part_subgroup", { defaultValue: "{{name}}, {{detail}}", name, detail });
 }
 
-type OverlapFields = Pick<ClaimInference, "counted_studies" | "lead_source_id" | "lead_design" | "lead_year"
-  | "set_aside_agreeing" | "set_aside_disagreeing" | "contested">;
+type OverlapFields = Pick<ClaimInference, "counted_studies" | "lead_source_id" | "set_aside_agreeing"
+  | "set_aside_disagreeing" | "review_count" | "reviews_agreeing" | "reviews_disagreeing" | "contested">;
 
-/** "meta-analysis (2013) · 1 later study · 4 other sources agreeing", or null when the
- * claim has no evidence synthesis (review overlap, backend inference/review_overlap.py). */
+/** "4 reviews pooled (3 with the result, 1 against) · 1 later study · 5 earlier studies
+ * covered by the reviews", or null when the claim has no evidence synthesis (review overlap:
+ * the reviews make one weighted vote, backend inference/review_overlap.py). */
 export function reviewOverlapSummary(claim: OverlapFields, t: Translate): string | null {
   if (!claim.lead_source_id) return null;
-  const design = claim.lead_design === "systematic_review" ? "systematic_review" : "meta_analysis";
-  const parts = [t(`domain.lead.${design}`, { year: claim.lead_year ?? "?" })];
+  const reviews = claim.review_count ?? 1;
+  let pooled = t("domain.reviews_pooled", { count: reviews });
+  if (reviews > 1 && claim.reviews_disagreeing) {
+    pooled += ` (${t("domain.reviews_split", { agree: claim.reviews_agreeing ?? 0, disagree: claim.reviews_disagreeing })})`;
+  }
+  const parts = [pooled];
   const later = (claim.counted_studies ?? 1) - 1;
   if (later > 0) parts.push(t("domain.later_studies", { count: later }));
-  if (claim.set_aside_agreeing) parts.push(t("domain.set_aside_agreeing", { count: claim.set_aside_agreeing }));
-  if (claim.set_aside_disagreeing) parts.push(t("domain.set_aside_disagreeing", { count: claim.set_aside_disagreeing }));
+  const earlier = (claim.set_aside_agreeing ?? 0) + (claim.set_aside_disagreeing ?? 0);
+  if (earlier) parts.push(t("domain.earlier_studies", { count: earlier }));
   if (claim.contested) parts.unshift(t("domain.contested"));
   return parts.join(" · ");
 }

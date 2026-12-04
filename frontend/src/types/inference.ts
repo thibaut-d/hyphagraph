@@ -54,15 +54,20 @@ export interface ClaimInference {
   contradicting_count: number;
   neutral_count: number;
   relation_ids: string[];
-  /** Review overlap: with an evidence synthesis only the most recent one (the lead) and
-   * later primary studies vote. 0 when the rule was not applied. */
+  /** Review overlap: with an evidence synthesis the reviews make one weighted vote (lead =
+   * the heaviest review) and primary studies after the latest one vote on their own;
+   * counted_studies = number of votes, 0 when the rule was not applied; set_aside_* =
+   * earlier primary studies, covered by the reviews. */
   counted_studies?: number;
   lead_source_id?: string | null;
   lead_design?: string | null;
   lead_year?: number | null;
   set_aside_agreeing?: number;
+  review_count?: number;
+  reviews_agreeing?: number;
+  reviews_disagreeing?: number;
   set_aside_disagreeing?: number;
-  /** The lead contradicts 2+ sources set aside: their mean position weighs as much as it. */
+  /** The pooled reviews diverge (weight on both sides): their vote counts as mixed. */
   contested?: boolean;
   breakdown?: ClaimBreakdownItem[];  // roll-up claims only
 }
@@ -161,6 +166,9 @@ export interface DomainClaim {
   lead_design: string | null;
   lead_year: number | null;
   set_aside_agreeing: number;
+  review_count?: number;
+  reviews_agreeing?: number;
+  reviews_disagreeing?: number;
   set_aside_disagreeing: number;
   contested?: boolean;
   breakdown: ClaimBreakdownItem[];

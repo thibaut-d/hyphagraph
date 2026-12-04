@@ -210,6 +210,21 @@ Pour un traitement A, une condition C et un domaine D :
   favorables sur la duloxétine et le milnacipran. Mesure dev : 974 constats fibromyalgie,
   705 avec une revue de tête, 6 changements de verdict (10 sans « contesté »).
 - Limite : « la plus récente » n'est pas toujours la plus large.
+- **Remplacé le 2026-12-04 (choix : pondérer les revues plutôt qu'en choisir une)** : aucun
+  critère de choix (la plus récente, la plus large) ne garantit la qualité ni l'impartialité
+  d'une revue. Désormais toutes les revues d'un constat forment **un seul vote** (aussi
+  lourd qu'une source : pas de double comptage des mêmes essais), dont la position est la
+  moyenne des leurs, pondérée par ce que chacune rapporte dans son résumé
+  (`study_design.review_weight`) : méthode = 1 + 0,5 risque de biais évalué + 0,5 GRADE +
+  0,25 méta-analyse ; taille = 0,5 + log10(1 + nombre d'études)/2 bornée à [0,5 ; 1,5] ;
+  revue narrative (ou sans recherche systématique) 0,25 ; retirée 0. Les études primaires
+  parues après la dernière revue systématique votent à part ; les antérieures sont réputées
+  couvertes par les revues. « Les revues divergent » (remplace « contesté ») : au moins
+  2 revues et au moins 25 % de leur poids de chaque côté ; le vote des revues compte alors
+  comme mitigé. Critères lus par `scripts/extract_review_quality.py` (`--plan`,
+  `--apply --run R`, `--undo R`) dans `source_metadata.review_quality`. Limite : c'est la
+  qualité *annoncée* dans le résumé, pas une évaluation du texte intégral (conflits
+  d'intérêts, recouvrement réel des essais inclus : non lus).
 
 ### DOM-7 — Effets indésirables ✅ (2026-12-03)
 - Les effets indésirables arrivent surtout en `increases_risk` / `causes` (vertiges,

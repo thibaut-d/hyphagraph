@@ -19,16 +19,31 @@ def treats(source, direction="supports"):
     )
 
 
-def test_only_the_most_recent_synthesis_votes_in_the_claim_reading():
-    old, new, trial = uuid4(), uuid4(), uuid4()
-    designs = {old: ("meta_analysis", 2010), new: ("meta_analysis", 2018), trial: ("trial", 2021)}
-    relations = [treats(old, "contradicts"), treats(new), treats(trial)]
+def test_reviews_make_one_vote_and_later_trials_vote_alone():
+    old, new, trial, early = uuid4(), uuid4(), uuid4(), uuid4()
+    designs = {old: ("meta_analysis", 2010), new: ("meta_analysis", 2018), trial: ("trial", 2021),
+               early: ("trial", 2009)}
+    relations = [treats(old, "contradicts"), treats(new), treats(trial), treats(early)]
     claim = compute_claim_inferences(relations, {}, designs)[0]
-    assert claim.source_count == 3 and claim.counted_studies == 2
-    assert claim.lead_year == 2018 and claim.lead_design == "meta_analysis"
-    assert claim.set_aside_disagreeing == 1 and claim.score == 1.0
+    assert claim.source_count == 4 and claim.counted_studies == 2  # the reviews' vote + the 2021 trial
+    assert claim.review_count == 2 and claim.set_aside_agreeing + claim.set_aside_disagreeing == 1
+    assert claim.contested  # two equal reviews, one each way
+    assert claim.score == 0.5  # pool at 0 (equal weights) and the trial at +1
     weights = group_claims(relations, {}, designs)[0].effective_weights()
-    assert weights[relations[0].id] == 0 and weights[relations[1].id] > 0
+    assert weights[relations[0].id] == weights[relations[1].id] > 0  # the pool shared by weight
+    assert weights[relations[3].id] == 0  # earlier trial: covered by the reviews
+
+
+def test_better_reported_review_weighs_more():
+    """Choice of 2026-12-04: weigh the reviews by what they report, never pick one."""
+    small, large = uuid4(), uuid4()
+    designs = {small: ("systematic_review", 2019, {"n_studies": 3, "risk_of_bias": False, "grade": False}),
+               large: ("meta_analysis", 2015, {"n_studies": 40, "risk_of_bias": True, "grade": True,
+                                               "meta_analysis": True})}
+    claim = compute_claim_inferences([treats(small, "contradicts"), treats(large)], {}, designs)[0]
+    assert claim.lead_source_id == large and claim.lead_year == 2015
+    assert 0.3 < claim.score < 1 and not claim.contested  # large's 2.8 against small's 0.8 (< 25 %)
+    assert claim.reviews_agreeing == 1 and claim.reviews_disagreeing == 1
 
 
 def test_without_designs_every_source_votes_as_before():
@@ -44,19 +59,18 @@ def test_withdrawn_source_never_votes():
     assert claim.counted_studies == 1 and claim.score == 1.0
 
 
-def test_lead_contradicting_two_earlier_reviews_is_contested_not_flipped():
+def test_reviews_split_both_ways_are_divergent_and_count_as_mixed():
     """Cochrane 2018 (benefits outweighed by harms) against earlier positive reviews."""
-    a, b, c, lead = uuid4(), uuid4(), uuid4(), uuid4()
+    a, b, c, cochrane = uuid4(), uuid4(), uuid4(), uuid4()
     designs = {a: ("meta_analysis", 2011), b: ("meta_analysis", 2012), c: ("systematic_review", 2014),
-               lead: ("meta_analysis", 2018)}
-    relations = [treats(a), treats(b), treats(c), treats(lead, "contradicts")]
-    claim = compute_claim_inferences(relations, {}, designs)[0]
-    assert claim.contested and claim.set_aside_disagreeing == 3 and claim.counted_studies == 1
-    assert claim.score == 0.0  # lead -1 against the earlier reviews' +1, equal weight
+               cochrane: ("meta_analysis", 2018)}
+    claim = compute_claim_inferences([treats(a), treats(b), treats(c), treats(cochrane, "contradicts")], {}, designs)[0]
+    assert claim.contested and claim.review_count == 4 and claim.counted_studies == 1
+    assert claim.reviews_agreeing == 3 and claim.reviews_disagreeing == 1
+    assert claim.score > 0  # the pooled position leans to the three reviews, no single review decides
 
 
-def test_one_disagreeing_source_is_not_a_contest():
-    a, lead = uuid4(), uuid4()
-    claim = compute_claim_inferences([treats(a), treats(lead, "contradicts")], {},
-                                     {a: ("meta_analysis", 2011), lead: ("meta_analysis", 2018)})[0]
+def test_one_review_alone_is_not_divergent():
+    lead = uuid4()
+    claim = compute_claim_inferences([treats(lead, "contradicts")], {}, {lead: ("meta_analysis", 2018)})[0]
     assert not claim.contested and claim.score == -1.0

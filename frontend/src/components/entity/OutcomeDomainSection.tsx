@@ -81,6 +81,11 @@ export function evidenceSummary(claim: DomainClaim, t: Translate): string {
     ?? t("domain.studies", { count: claim.counted_studies || claim.source_count });
 }
 
+/** Mixed studies, not counting the reviews' vote (already announced as "reviews diverge"). */
+function mixedStudies(claim: DomainClaim): number {
+  return claim.mixed_studies - (claim.contested ? 1 : 0);
+}
+
 function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -112,7 +117,7 @@ function DomainRow({ claim, entityId }: { claim: DomainClaim; entityId: string }
         <Chip size="small" color={VERDICT_COLOR[verdict]} label={t(`domain.verdict.${verdict}`)} />
         <Typography variant="caption" color="text.secondary">
           {evidenceSummary(claim, t)}
-          {claim.mixed_studies > 0 && ` · ${t("domain.mixed_studies", { count: claim.mixed_studies })}`}
+          {mixedStudies(claim) > 0 && ` · ${t("domain.mixed_studies", { count: mixedStudies(claim) })}`}
         </Typography>
         <Button size="small" onClick={() => setOpen((v) => !v)} sx={{ minWidth: 0, px: 0.5 }}>
           {open ? t("domain.hide_detail") : t("domain.show_detail")}

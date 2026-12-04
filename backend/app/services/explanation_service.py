@@ -147,18 +147,18 @@ class ExplanationService:
             )
         if inference.lead_source_id:
             set_aside = inference.set_aside_agreeing + inference.set_aside_disagreeing
+            later = inference.counted_studies - 1
             factors.append(
                 ConfidenceFactor(
                     factor="Review overlap",
-                    value=float(set_aside),
+                    value=float(inference.review_count),
                     explanation=(
-                        f"Successive reviews pool largely the same trials: only the most recent "
-                        f"({inference.lead_design or 'review'}, {inference.lead_year or 'year unknown'}) and "
-                        f"{inference.counted_studies - 1} later stud{'y' if inference.counted_studies == 2 else 'ies'} vote; "
-                        f"{set_aside} other source(s) set aside ({inference.set_aside_agreeing} agreeing, "
-                        f"{inference.set_aside_disagreeing} disagreeing)"
-                        + (". Contested: the most recent review contradicts several earlier sources, whose "
-                           "mean position weighs as much as it does" if inference.contested else "")
+                        f"Reviews pool largely the same trials: the {inference.review_count} review(s) make one "
+                        f"vote, weighted by the method and size each reports ({inference.reviews_agreeing} on the "
+                        f"side of the pooled position, {inference.reviews_disagreeing} against); "
+                        f"{later} later stud{'y' if later == 1 else 'ies'} vote on their own; "
+                        f"{set_aside} earlier stud{'y' if set_aside == 1 else 'ies'} set aside as covered by the reviews"
+                        + (". The reviews diverge: the pooled vote counts as mixed" if inference.contested else "")
                     ),
                 )
             )

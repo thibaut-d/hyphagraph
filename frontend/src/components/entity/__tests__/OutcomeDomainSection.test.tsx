@@ -65,11 +65,12 @@ describe("evidenceSummary", () => {
   it("counts studies when there is no evidence synthesis", () => {
     expect(evidenceSummary(claim("pain", "a", 3), t)).toBe("domain.studies:3");
   });
-  it("names the lead synthesis, later studies and the sources set aside", () => {
-    const c = claim("pain", "a", 6, { counted_studies: 2, lead_source_id: "s", lead_design: "meta_analysis",
-      lead_year: 2013, set_aside_agreeing: 3, set_aside_disagreeing: 1 });
+  it("names the pooled reviews, later studies and earlier ones covered by the reviews", () => {
+    const c = claim("pain", "a", 9, { counted_studies: 2, lead_source_id: "s", lead_design: "meta_analysis",
+      lead_year: 2013, review_count: 4, reviews_agreeing: 4, reviews_disagreeing: 0,
+      set_aside_agreeing: 2, set_aside_disagreeing: 1 });
     expect(evidenceSummary(c, t)).toBe(
-      "domain.lead.meta_analysis(2013) · domain.later_studies:1 · domain.set_aside_agreeing:3 · domain.set_aside_disagreeing:1");
+      "domain.reviews_pooled:4 · domain.later_studies:1 · domain.earlier_studies:3");
   });
 });
 

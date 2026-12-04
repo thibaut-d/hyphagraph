@@ -63,16 +63,20 @@ class ClaimInference(Schema):
     contradicting_count: int = 0
     neutral_count: int = 0
     relation_ids: list[UUID] = []
-    # Review overlap (inference/review_overlap.py): with an evidence synthesis, only the
-    # most recent one (the lead) and later primary studies vote. counted_studies = 0 when
-    # the rule was not applied (no study designs loaded).
+    # Review overlap (inference/review_overlap.py): with an evidence synthesis, all reviews
+    # make one weighted vote and primary studies after the most recent one vote on their own;
+    # counted_studies = number of votes (0 when no study designs were loaded); lead = the
+    # heaviest review; set_aside_* = earlier primary studies, assumed covered by the reviews.
     counted_studies: int = 0
     lead_source_id: Optional[UUID] = None
     lead_design: Optional[str] = None
     lead_year: Optional[int] = None
     set_aside_agreeing: int = 0
     set_aside_disagreeing: int = 0
-    contested: bool = False  # the lead contradicts 2+ sources set aside (review_overlap.py)
+    review_count: int = 0          # reviews pooled into one weighted vote
+    reviews_agreeing: int = 0      # pooled reviews on the side of the pooled position
+    reviews_disagreeing: int = 0
+    contested: bool = False  # the pooled reviews diverge (review_overlap.py)
     # Roll-up claims only (InferenceRead.rollup_claims): the parts added up, each with its own score.
     breakdown: list[ClaimBreakdownItem] = []
 
@@ -174,7 +178,10 @@ class DomainClaim(Schema):
     lead_year: Optional[int] = None
     set_aside_agreeing: int = 0
     set_aside_disagreeing: int = 0
-    contested: bool = False  # the lead contradicts 2+ sources set aside (review_overlap.py)
+    review_count: int = 0          # reviews pooled into one weighted vote
+    reviews_agreeing: int = 0      # pooled reviews on the side of the pooled position
+    reviews_disagreeing: int = 0
+    contested: bool = False  # the pooled reviews diverge (review_overlap.py)
     breakdown: list[ClaimBreakdownItem] = []  # one item per outcome (component aspect | instrument | harm)
     relation_ids: list[UUID] = []
 

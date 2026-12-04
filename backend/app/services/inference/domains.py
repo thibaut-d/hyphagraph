@@ -34,7 +34,7 @@ from app.services.outcome_domain_service import COUNTED, domain_path, load_grid
 
 from .claims import Claim, group_claims
 from .math import compute_confidence, compute_disagreement
-from .review_overlap import claim_designs, select_votes, source_votes, study_votes  # noqa: F401
+from .review_overlap import claim_designs, design_of, select_votes, source_votes, study_votes, year_of  # noqa: F401
 
 _NAMESPACE = uuid.UUID("6f0c9a52-3d1e-4c55-9a8e-0b6d6c2f7e11")
 OUTCOME_ROLE = "target"
@@ -153,8 +153,8 @@ def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict
                   designs: dict[UUID, tuple[str | None, int | None]]) -> DomainClaim:
     designs = claim_designs(claim.evidence, designs)
     selection = select_votes(source_votes(claim.evidence), designs)
-    counted = list(selection.counted.values())
     votes = selection.votes()
+    counted = votes
     coverage = sum(w for w, _, _ in votes)
     score = sum(w * c for w, c, _ in votes) / coverage if coverage > 0 else None
     by_part: dict[tuple, list] = {}
@@ -195,8 +195,11 @@ def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict
         counted_studies=len(counted),
         contested=selection.contested,
         lead_source_id=selection.lead,
-        lead_design=designs.get(selection.lead, (None, None))[0] if selection.lead else None,
-        lead_year=designs.get(selection.lead, (None, None))[1] if selection.lead else None,
+        lead_design=design_of(designs, selection.lead) if selection.lead else None,
+        lead_year=year_of(designs, selection.lead) if selection.lead else None,
+        review_count=len(selection.reviews),
+        reviews_agreeing=len(selection.reviews_agreeing),
+        reviews_disagreeing=len(selection.reviews_disagreeing),
         set_aside_agreeing=len(selection.agreeing),
         set_aside_disagreeing=len(selection.disagreeing),
         breakdown=breakdown,

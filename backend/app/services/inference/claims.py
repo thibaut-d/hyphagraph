@@ -137,9 +137,9 @@ class Claim:
     evidence: list[ClaimEvidence]
     comparator_category: str = "unspecified"
     qualifiers: list[ClaimQualifier] = field(default_factory=list)
-    # Study design and year per source (load_source_designs). When set, review overlap
-    # applies (review_overlap.py): only the most recent synthesis and later primary
-    # studies vote.
+    # Study design, year and review quality per source (load_source_designs). When set,
+    # review overlap applies (review_overlap.py): the reviews are pooled into one weighted
+    # vote, primary studies after the most recent review vote on their own.
     designs: dict | None = None
 
     def selection(self):
@@ -175,8 +175,8 @@ class Claim:
             votes[key] = max(votes.get(key, 0.0), evidence.weight)
         result = [(weight, contribution) for (_, contribution), weight in votes.items()]
         selection = self.selection()
-        if selection is not None and selection.contest_vote is not None:
-            result.append(selection.contest_vote[:2])
+        if selection is not None and selection.pool_vote is not None:
+            result.append(selection.pool_vote[:2])
         return result
 
     def effective_weights(self) -> dict[UUID, float]:
@@ -192,6 +192,11 @@ class Claim:
             share = max(e.weight for e in items) / len(items)
             for evidence in items:
                 weights[evidence.relation.id] = share
+        selection = self.selection()
+        for source_id, share in (selection.review_shares() if selection else {}).items():
+            items = [e for e in self.evidence if e.is_finding and e.weight > 0 and e.relation.source_id == source_id]
+            for evidence in items:
+                weights[evidence.relation.id] = share / len(items)
         return weights
 
     def to_inference(self) -> ClaimInference:
@@ -199,11 +204,11 @@ class Claim:
         votes = self.source_votes()
         selection = self.selection()
         lead = selection.lead if selection else None
-        lead_design, lead_year = (self.designs or {}).get(lead, (None, None)) if lead else (None, None)
+        lead_design = lead_year = None
         if lead and selection:
             from .review_overlap import claim_designs
 
-            lead_design = claim_designs(self.evidence, self.designs)[lead][0]
+            lead_design, lead_year = claim_designs(self.evidence, self.designs)[lead][:2]
         coverage = sum(weight for weight, _ in votes)
         score = sum(weight * vote for weight, vote in votes) / coverage if coverage > 0 else None
         return ClaimInference(
@@ -224,7 +229,10 @@ class Claim:
             contradicting_count=sum(e.direction == "contradicts" for e in findings),
             neutral_count=sum(e.direction == "neutral" for e in findings),
             relation_ids=[e.relation.id for e in self.evidence],
-            counted_studies=len(selection.counted) if selection else 0,
+            counted_studies=len(selection.votes()) if selection else 0,
+            review_count=len(selection.reviews) if selection else 0,
+            reviews_agreeing=len(selection.reviews_agreeing) if selection else 0,
+            reviews_disagreeing=len(selection.reviews_disagreeing) if selection else 0,
             lead_source_id=lead,
             lead_design=lead_design,
             lead_year=lead_year,
@@ -333,8 +341,9 @@ async def load_source_trust(db: AsyncSession, source_ids: set[UUID]) -> dict[UUI
     return trust
 
 
-async def load_source_designs(db: AsyncSession, source_ids: set[UUID]) -> dict[UUID, tuple[str | None, int | None]]:
-    """Source study design (app/utils/study_design.py) and publication year."""
+async def load_source_designs(db: AsyncSession, source_ids: set[UUID]) -> dict[UUID, tuple]:
+    """Source study design (app/utils/study_design.py), publication year and review quality
+    (scripts/extract_review_quality.py, None when not read)."""
     if not source_ids:
         return {}
     rows = await db.execute(
@@ -342,6 +351,6 @@ async def load_source_designs(db: AsyncSession, source_ids: set[UUID]) -> dict[U
         .where(SourceRevision.source_id.in_(source_ids), SourceRevision.is_current.is_(True))
     )
     return {
-        source_id: ((metadata or {}).get("study_design"), year)
+        source_id: ((metadata or {}).get("study_design"), year, (metadata or {}).get("review_quality"))
         for source_id, metadata, year in rows.all()
     }
