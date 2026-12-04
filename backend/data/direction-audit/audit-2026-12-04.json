@@ -1,0 +1,2419 @@
+{
+ "spend_usd": 0.0,
+ "counts": {
+  "ok": 284,
+  "contradicts": 6,
+  "not_treatment": 8,
+  "neutral": 3
+ },
+ "entries": [
+  {
+   "relation_id": "40fb9deb-26e1-4edb-a831-d86abf25b2e6",
+   "revision_id": "3176bd3d-d715-4122-9727-88b271390879",
+   "roles": "agent=tai-chi, condition=low-back-pain, control_group=control, population=adults, target=pain",
+   "assertion": "Compared with control groups, Tai Chi was associated with reduced pain in low back pain in a meta-analysis of RCTs.",
+   "verdict": "ok",
+   "reason": "Tai Chi reduced pain versus controls."
+  },
+  {
+   "relation_id": "4871f1f5-4e0f-4404-9fcb-b03d5c46043a",
+   "revision_id": "5db1fcd2-6f10-487b-9c68-67864b2a3817",
+   "roles": "agent=exercise, condition=myalgic-encephalomyelitis-chronic-fatigue-syndrome, condition=fibromyalgia, target=pain",
+   "assertion": "The authors concluded aquatic and other low-impact exercises showed the greatest efficacy for reducing pain in patients with high pain sensitivity or poor tolerance to weight-bearing activities.",
+   "verdict": "ok",
+   "reason": "Aquatic and low-impact exercise reduced pain."
+  },
+  {
+   "relation_id": "7514b2ec-f27d-4989-9eaf-17c792c565e1",
+   "revision_id": "1dcf10d5-0a90-4717-8474-cbcc7f5bfc19",
+   "roles": "agent=low-impact-exercises, condition=myalgic-encephalomyelitis-chronic-fatigue-syndrome, condition=fibromyalgia, target=pain",
+   "assertion": "The authors concluded that aquatic and other low-impact exercises showed the greatest efficacy for reducing pain in ME/CFS and FM patients with high pain sensitivity or poor tolerance to weight-bearing activities.",
+   "verdict": "ok",
+   "reason": "Low-impact exercises reduced pain."
+  },
+  {
+   "relation_id": "bf851a4d-c930-48a9-aff1-45f603c05bcb",
+   "revision_id": "83a4d691-447b-4035-8f18-45b8e3845487",
+   "roles": "agent=selective-serotonin-reuptake-inhibitors, condition=fibromyalgia, control_group=placebo, population=adults, target=pain-reduction-30-percent",
+   "assertion": "In a pooled analysis of placebo-controlled trials in adults with fibromyalgia, slightly more patients on SSRIs than on placebo reported a 30% pain reduction (small 10% difference); evidence quality was very low.",
+   "verdict": "ok",
+   "reason": "More SSRI recipients achieved 30% pain reduction."
+  },
+  {
+   "relation_id": "6741d701-980e-4eb2-a915-6b5712cc8f48",
+   "revision_id": "5c6aa9ed-abfc-4cda-bf72-51d2599724b3",
+   "roles": "agent=selective-serotonin-reuptake-inhibitors, condition=fibromyalgia, control_group=placebo, population=adults, target=global-improvement",
+   "assertion": "More patients with fibromyalgia on SSRIs than on placebo reported being much or very much improved (29.8% vs 16.0%); evidence quality was very low.",
+   "verdict": "ok",
+   "reason": "More SSRI recipients reported global improvement."
+  },
+  {
+   "relation_id": "5f3237ae-660c-450f-8e79-009d0182f52a",
+   "revision_id": "11e846d4-f076-477f-8b4c-05c467038d46",
+   "roles": "agent=selective-serotonin-reuptake-inhibitors, condition=fibromyalgia, control_group=placebo, population=adults, target=depression",
+   "assertion": "SSRIs were superior to placebo in reducing depression in people with fibromyalgia; evidence quality was very low.",
+   "verdict": "ok",
+   "reason": "SSRIs reduced depression more than placebo."
+  },
+  {
+   "relation_id": "57718562-1660-48b2-a638-a636a0a2e624",
+   "revision_id": "35252228-74a6-4c1d-9f77-7d7f702f8a73",
+   "roles": "agent=snris, condition=fibromyalgia, target=sleep",
+   "assertion": "In FMS patients, the SNRI effect on sleep was statistically significant but not substantial in magnitude.",
+   "verdict": "ok",
+   "reason": "Sleep improved slightly but significantly with SNRIs."
+  },
+  {
+   "relation_id": "969858e0-4410-454a-b0f5-8055edb8f1c2",
+   "revision_id": "05f6e351-7ad2-43f2-a298-896a2741828c",
+   "roles": "agent=snris, condition=fibromyalgia, target=fatigue",
+   "assertion": "In FMS patients, the SNRI effect on fatigue was statistically significant but not substantial in magnitude.",
+   "verdict": "ok",
+   "reason": "Fatigue improved slightly but significantly with SNRIs."
+  },
+  {
+   "relation_id": "e10a4574-7a96-4823-b36d-974c9392a405",
+   "revision_id": "924f23f8-bb02-4482-94bd-9f85cd5a989a",
+   "roles": "agent=snris, condition=fibromyalgia, target=depression",
+   "assertion": "In FMS patients, the SNRI effect on depression was statistically significant but not substantial in magnitude.",
+   "verdict": "ok",
+   "reason": "Depression improved slightly but significantly with SNRIs."
+  },
+  {
+   "relation_id": "27532cc9-6424-4b53-9130-64d2f6dc1b93",
+   "revision_id": "c89a42e2-d910-4e52-a956-d97d214853ad",
+   "roles": "agent=snris, condition=fibromyalgia, target=health-related-quality-of-life",
+   "assertion": "In FMS patients, the SNRI effect on HRQOL was statistically significant but not substantial in magnitude.",
+   "verdict": "ok",
+   "reason": "Quality of life improved slightly but significantly."
+  },
+  {
+   "relation_id": "c00a4a94-a87a-467f-9701-27acdc11c141",
+   "revision_id": "25b22d2d-d266-46c8-8cf7-a21e4e1083d7",
+   "roles": "agent=selective-serotonin-reuptake-inhibitors, condition=fibromyalgia, target=sleep",
+   "assertion": "In FMS patients, the SSRI effect on sleep was statistically significant but not substantial in magnitude.",
+   "verdict": "ok",
+   "reason": "Sleep improved slightly but significantly with SSRIs."
+  },
+  {
+   "relation_id": "d1eca515-f349-40db-bbad-e54096a27a59",
+   "revision_id": "9e92e94d-2010-49b5-8fba-e21bd8efcf33",
+   "roles": "agent=milnacipran, condition=fibromyalgia, control_group=placebo, population=adults, target=responder-rate",
+   "assertion": "With a stricter responder definition and more conservative analysis, response rates were lower but a 10% difference between milnacipran and placebo was maintained, with an NNT of 11.",
+   "verdict": "ok",
+   "reason": "Responder rates favored milnacipran over placebo."
+  },
+  {
+   "relation_id": "f6bcf045-1146-4996-b537-f976fd25d831",
+   "revision_id": "1a3b3d93-7479-4771-bf36-929a59ff85d1",
+   "roles": "agent=duloxetine, condition=depression, control_group=selective-serotonin-reuptake-inhibitors, control_group=escitalopram, control_group=venlafaxine, target=acceptability",
+   "assertion": "Duloxetine was worse than some SSRIs (especially escitalopram) and newer antidepressants (like venlafaxine) in terms of acceptability.",
+   "verdict": "contradicts",
+   "reason": "Duloxetine was less acceptable than some comparators."
+  },
+  {
+   "relation_id": "a01eda87-4d21-4cd5-b475-53385edb7679",
+   "revision_id": "31c1367f-1572-445c-96a8-a953846b182a",
+   "roles": "agent=duloxetine, condition=depression, control_group=selective-serotonin-reuptake-inhibitors, control_group=escitalopram, control_group=venlafaxine, target=tolerability",
+   "assertion": "Duloxetine was worse than some SSRIs (especially escitalopram) and newer antidepressants (like venlafaxine) in terms of tolerability.",
+   "verdict": "contradicts",
+   "reason": "Duloxetine was less tolerable than some comparators."
+  },
+  {
+   "relation_id": "f957354a-ba97-405d-8180-9745ec7d16c8",
+   "revision_id": "0b751d45-9ac2-41f9-a94f-0955e56b8b41",
+   "roles": "agent=cannabinoids, condition=fibromyalgia, target=pain",
+   "assertion": "In a meta-analysis of studies in fibromyalgia, cannabinoids significantly reduced pain intensity from before to after treatment, with low-certainty (GRADE) evidence.",
+   "verdict": "ok",
+   "reason": "Pain intensity decreased significantly after cannabinoid treatment."
+  },
+  {
+   "relation_id": "cfa3e0a8-5766-467a-aa7b-af2c1824781e",
+   "revision_id": "6ab9257c-07d9-4801-87f7-edce553302a1",
+   "roles": "agent=glp-1, condition=type-2-diabetes, condition=advanced-chronic-kidney-disease, target=insulin-discontinuation",
+   "assertion": "Eight patients (16%) with type 2 diabetes and CKD 4 or greater discontinued insulin after starting semaglutide.",
+   "verdict": "ok",
+   "reason": "Eight patients discontinued insulin after starting semaglutide."
+  },
+  {
+   "relation_id": "97e0f146-09c1-4750-9885-29f866cb9239",
+   "revision_id": "a2ebf3d9-1e32-44e6-baaf-636ed75f8df4",
+   "roles": "agent=central-sensitization, population=hip-and-knee-arthroplasty-patients, target=pain-related-outcomes",
+   "assertion": "The review concludes that preoperative CS is a strong predictor of poor pain-related outcomes following hip and knee arthroplasty.",
+   "verdict": "not_treatment",
+   "reason": "Central sensitization predicts poor outcomes."
+  },
+  {
+   "relation_id": "975ea92e-9200-4561-99f3-376b7c0077af",
+   "revision_id": "18c0c5f8-6cbb-411e-b3d7-1457716fd05e",
+   "roles": "agent=irregular-bleeding, study_group=first-line-endometriosis-medications, target=treatment-adherence",
+   "assertion": "Irregular bleeding from first-line medications adversely impacts treatment adherence.",
+   "verdict": "not_treatment",
+   "reason": "Bleeding is a side effect reducing adherence."
+  },
+  {
+   "relation_id": "f4832724-8145-47f1-93c7-9b8d607474a3",
+   "revision_id": "2ea43f4e-0318-419d-a4e3-c0839dcd8bc0",
+   "roles": "agent=irregular-bleeding, study_group=first-line-endometriosis-medications, target=tolerability",
+   "assertion": "Irregular bleeding from first-line medications adversely impacts treatment tolerability.",
+   "verdict": "not_treatment",
+   "reason": "Bleeding is a side effect impairing tolerability."
+  },
+  {
+   "relation_id": "e8673a42-4c4a-4c7d-8729-f675c43bb413",
+   "revision_id": "047e031f-837f-42e1-b9fd-7b1a6259642e",
+   "roles": "agent=ver-01, condition=chronic-low-back-pain, control_group=opioids, measured_by=numeric-rating-scale, population=adults, target=pain",
+   "assertion": "Over 6 months of treatment, mean pain reduction was 2.50 NRS points with VER-01 versus 2.16 with opioids in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "VER-01 reduced pain more than opioids."
+  },
+  {
+   "relation_id": "cf3dc19a-7cbf-4868-bf36-4ec47533767b",
+   "revision_id": "cd800c2a-93ba-40ca-8f8a-0e39e1c92293",
+   "roles": "agent=ver-01, condition=chronic-low-back-pain, control_group=opioids, population=adults, target=sleep-quality",
+   "assertion": "Over 6 months of treatment, sleep improved by 2.52 points with VER-01 versus 2.07 with opioids in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "VER-01 improved sleep more than opioids."
+  },
+  {
+   "relation_id": "b2a05394-86c0-4b91-9f49-029ae9b69547",
+   "revision_id": "55200557-dd6e-4bab-9828-ce720b4c29ae",
+   "roles": "agent=ver-01, control_group=opioids, target=chronic-low-back-pain",
+   "assertion": "The authors conclude VER-01 was superior to opioids in treating chronic low back pain in efficacy and gastrointestinal tolerability.",
+   "verdict": "ok",
+   "reason": "VER-01 was more effective than opioids."
+  },
+  {
+   "relation_id": "374cbe58-fe2d-4410-bc10-f89195f7375c",
+   "revision_id": "06b2f620-b051-4de8-9fef-7fc56c40ef9d",
+   "roles": "agent=posterior-anterior-fluoroscopic-technique, condition=chronic-lumbar-facet-pain, control_group=oblique-fluoroscopic-technique, target=radiation-dose",
+   "assertion": "In a retrospective cohort of patients undergoing fluoroscopy-guided lumbar FMBBs, the AP technique was associated with significantly lower radiation doses (mean 66 mGy) than the oblique technique (mean 109 mGy).",
+   "verdict": "ok",
+   "reason": "Radiation dose was lower than with oblique."
+  },
+  {
+   "relation_id": "821cd45e-cb95-4d6a-8557-4f9cf8d28236",
+   "revision_id": "47f5153a-9f01-4c47-8181-97aa8d9788e9",
+   "roles": "agent=diclofenac-sodium, condition=pain, control_group=placebo, measured_by=visual-analog-scale, target=pain",
+   "assertion": "In patients after CRF denervation for lumbar facet pain, diclofenac sodium for 3 or 7 days gave lower VAS pain scores than placebo at 1 and 7 days after treatment.",
+   "verdict": "ok",
+   "reason": "Diclofenac yielded lower pain scores than placebo."
+  },
+  {
+   "relation_id": "9350a881-4c84-4770-9ada-ece497800958",
+   "revision_id": "be740e43-1e10-4da9-b431-10f2d3192967",
+   "roles": "agent=thermal-radiofrequency-ablation, condition=facet-joint-syndrome, condition=chronic-low-back-pain, control_group=corticosteroid-injections, target=pain",
+   "assertion": "Pooled analysis of three RCTs (146 patients) showed significantly greater pain reduction with thermal RFA than with corticosteroid injections at 3 months in facet-mediated chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Ablation reduced pain more than corticosteroid injections."
+  },
+  {
+   "relation_id": "05b29b49-f0ba-41ce-b5aa-aa4038fbd154",
+   "revision_id": "b6b13859-bd0e-4230-8972-043c90bae71b",
+   "roles": "agent=radiofrequency-neurotomy, condition=chronic-low-back-pain, target=vas-pain-score",
+   "assertion": "In patients with chronic low back pain, VAS scores on the third day after radiofrequency neurotomy (mean 1.48) decreased significantly compared with pre-treatment scores (mean 6.56).",
+   "verdict": "ok",
+   "reason": "VAS pain scores decreased significantly after neurotomy."
+  },
+  {
+   "relation_id": "29594fa8-3b72-4315-9ef1-375b0df20504",
+   "revision_id": "362a1361-01ac-4653-b754-ae8f15126146",
+   "roles": "agent=endoscopic-rhizotomy, condition=lumbar-facet-mediated-low-back-pain, target=pain",
+   "assertion": "In this systematic review, endoscopic rhizotomy showed significant and sustained pain score reductions in lumbar facet-mediated low back pain, with several studies reporting decreases of over 70 % maintained up to 24 months.",
+   "verdict": "ok",
+   "reason": "Rhizotomy produced significant, sustained pain reductions."
+  },
+  {
+   "relation_id": "62b54c86-abe6-4b8c-955d-b43a5bcb9807",
+   "revision_id": "3cccc73a-e812-4b93-af6c-763c7c8189ad",
+   "roles": "agent=radiofrequency-ablation, condition=lumbar-facet-joint-syndrome, target=low-back-pain",
+   "assertion": "Low back pain was significantly relieved shortly after percutaneous radiofrequency ablation.",
+   "verdict": "ok",
+   "reason": "Ablation significantly relieved low back pain."
+  },
+  {
+   "relation_id": "094c8fd4-9d69-4956-b3cc-77a567ccbeb8",
+   "revision_id": "c0fc63e7-16ac-4a30-a6cc-db6ccb16dbcc",
+   "roles": "agent=endoscopic-rhizotomy, condition=facet-joint-syndrome, location=lumbar-spine, target=vas-pain-score",
+   "assertion": "When spinal regions were analyzed separately, ER was associated with significantly lower VAS scores than RFA in the lumbar spine.",
+   "verdict": "ok",
+   "reason": "Rhizotomy yielded significantly lower lumbar VAS scores."
+  },
+  {
+   "relation_id": "9b08151e-b2f4-48c2-94f0-916f9eb5132a",
+   "revision_id": "09ef8308-eea6-4030-baea-907f7e21c0eb",
+   "roles": "agent=resistance-exercise, condition=fibromyalgia, target=strength",
+   "assertion": "Resistance-based exercise was associated with a large improvement in lower-limb muscle strength in patients with fibromyalgia.",
+   "verdict": "ok",
+   "reason": "Resistance exercise improved lower-limb strength."
+  },
+  {
+   "relation_id": "a2eb95bf-ff30-4ce7-9f4d-7ef63e5079fc",
+   "revision_id": "4587cece-15c0-4d6e-b6f6-d46eeea4be04",
+   "roles": "agent=exopulse-mollii-suit, condition=fibromyalgia, control_group=sham-stimulation, population=adults, target=fibromyalgia-impact-questionnaire",
+   "assertion": "In adults with fibromyalgia, FIQtotal scores significantly decreased from 66.06 ± 13.46 to 50.81 ± 23.22 after 2 weeks of active EXOPULSE Mollii Suit stimulation, whereas sham stimulation showed no significant effects.",
+   "verdict": "ok",
+   "reason": "Active stimulation significantly reduced FIQ scores."
+  },
+  {
+   "relation_id": "d396760f-0c5f-4d82-bd03-ea25572ec2f5",
+   "revision_id": "93f18f31-5966-4373-bf5a-a27053b6b455",
+   "roles": "agent=shooting-games, condition=chronic-low-back-pain, target=pain",
+   "assertion": "In a Bayesian network meta-analysis of patients with chronic low back pain, VR shooting games were significantly superior to all types of controls for pain intensity.",
+   "verdict": "ok",
+   "reason": "VR shooting games outperformed controls on pain."
+  },
+  {
+   "relation_id": "07bd170a-ff58-4474-8a69-46a1855973a7",
+   "revision_id": "a5613f88-1bd2-43ed-b61f-698f01dedf3c",
+   "roles": "agent=vr-based-equestrian-training, condition=chronic-low-back-pain, target=pain",
+   "assertion": "In a Bayesian network meta-analysis of patients with chronic low back pain, VR-based equestrian training was significantly superior to all types of controls for pain intensity.",
+   "verdict": "ok",
+   "reason": "Equestrian training outperformed controls on pain."
+  },
+  {
+   "relation_id": "1a583069-9d56-46b3-83ad-df0ea2cbe9f6",
+   "revision_id": "4d4e4c7b-f5a2-4f17-9cf0-941f74956a0a",
+   "roles": "agent=shooting-games, condition=chronic-low-back-pain, control_group=traditional-exercise, target=kinesiophobia",
+   "assertion": "VR shooting games significantly outperformed traditional exercise controls for kinesiophobia in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "VR shooting games reduced kinesiophobia more."
+  },
+  {
+   "relation_id": "b3dde9ac-5b02-4816-9bea-d92d5840873c",
+   "revision_id": "b9e78927-eb4d-4410-a4d1-0b3108510ff4",
+   "roles": "agent=pain-reprocessing-therapy, control_group=placebo, target=auditory-unpleasantness",
+   "assertion": "In CBP patients, PRT versus placebo reduced unpleasantness of low-intensity auditory stimulation.",
+   "verdict": "ok",
+   "reason": "Therapy reduced auditory unpleasantness versus placebo."
+  },
+  {
+   "relation_id": "8bcd04ce-01f9-4d40-a0f2-a9edda1aa04f",
+   "revision_id": "097e33f5-f77f-472d-86e6-f3119f91b825",
+   "roles": "agent=integrated-care-programs, condition=chronic-low-back-pain, target=cost-effectiveness",
+   "assertion": "Certain included studies indicated favorable cost-effectiveness for integrated care programs for chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Some studies reported favorable cost-effectiveness."
+  },
+  {
+   "relation_id": "17ce0d22-c276-4e80-843c-f0b2b10ac5cc",
+   "revision_id": "fcdd648b-b6c2-4462-9b6d-b9747438a438",
+   "roles": "agent=yoga, agent=education, target=pain",
+   "assertion": "In individuals with comorbid depressive symptoms and chronic low back pain, yoga with education improved pain versus usual care at mid-term follow-up, with very low certainty evidence.",
+   "verdict": "ok",
+   "reason": "Yoga with education improved pain."
+  },
+  {
+   "relation_id": "3a9f42a9-e1d3-4975-b162-fd3cac8524d8",
+   "revision_id": "ad22aa5b-9e02-40cf-8aa7-5ecd7888f7ea",
+   "roles": "agent=yoga, agent=education, condition=chronic-non-specific-low-back-pain, target=depressive-symptoms",
+   "assertion": "In individuals with comorbid depressive symptoms and chronic low back pain, yoga with education produced clinically relevant improvements in depressive symptoms versus usual care at mid-term follow-up, with very low certainty evidence.",
+   "verdict": "ok",
+   "reason": "Yoga with education improved depressive symptoms."
+  },
+  {
+   "relation_id": "7ea5d174-bc57-409f-9378-e042cbe46002",
+   "revision_id": "a7044ad8-bf67-49af-8572-9b3e04945cc3",
+   "roles": "agent=antidepressant-therapy, agent=pain-self-management, target=depressive-symptoms",
+   "assertion": "Antidepressant therapy with pain self-management moderately reduced depressive symptoms in individuals with comorbid depressive symptoms and chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Combined therapy moderately reduced depressive symptoms."
+  },
+  {
+   "relation_id": "f4d5dcc4-5884-4d8e-bef1-000f7ce56876",
+   "revision_id": "13d783bc-e58f-4bb2-9e93-6fdf9a07535d",
+   "roles": "agent=antidepressant-therapy, agent=pain-self-management, condition=depressive-symptoms, target=pain",
+   "assertion": "Antidepressant therapy with pain self-management moderately reduced pain in individuals with comorbid depressive symptoms and chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Combined therapy moderately reduced pain."
+  },
+  {
+   "relation_id": "c3046d21-5c0f-4d2d-b373-4efdb26e1c07",
+   "revision_id": "ae5ea938-7573-4172-96ba-4db7e68909a6",
+   "roles": "agent=high-intensity-training, condition=chronic-non-specific-low-back-pain, target=maximal-inspiratory-pressure",
+   "assertion": "Multimodal high-intensity training improved maximal inspiratory pressure in persons with chronic nonspecific low back pain.",
+   "verdict": "ok",
+   "reason": "High-intensity training improved maximal inspiratory pressure."
+  },
+  {
+   "relation_id": "c397a64c-7973-4302-9f48-95599b05d58d",
+   "revision_id": "8f1eba94-7c03-4e9d-8c34-446300890534",
+   "roles": "agent=moderate-intensity-training, condition=chronic-non-specific-low-back-pain, target=maximal-inspiratory-pressure",
+   "assertion": "Multimodal moderate-intensity training improved maximal inspiratory pressure in persons with chronic nonspecific low back pain.",
+   "verdict": "ok",
+   "reason": "Moderate-intensity training improved maximal inspiratory pressure."
+  },
+  {
+   "relation_id": "f17ed35a-e261-4ef3-aa3e-c14cf8b5fda8",
+   "revision_id": "27cacd82-6a56-4a53-924a-a46f5fa979c5",
+   "roles": "agent=high-intensity-training, condition=chronic-non-specific-low-back-pain, target=inspiratory-muscle-endurance-time",
+   "assertion": "Only multimodal high-intensity training enhanced inspiratory muscle endurance time in persons with chronic nonspecific low back pain.",
+   "verdict": "ok",
+   "reason": "High-intensity training increased inspiratory endurance time."
+  },
+  {
+   "relation_id": "bca0add3-fbb3-4783-8ec4-5a518fba0760",
+   "revision_id": "f76a0e25-b2e0-4468-a140-f09cf01046f8",
+   "roles": "agent=chiropractic-care, condition=nonspecific-low-back-pain, control_group=waitlist-control, target=tlf-shear-strain",
+   "assertion": "In participants with nonspecific low back pain, chiropractic care reduced thoracolumbar fascia shear strain compared with waitlist controls, whose strain increased.",
+   "verdict": "ok",
+   "reason": "Chiropractic care reduced shear strain versus waitlist."
+  },
+  {
+   "relation_id": "8b01f4d4-d598-4fd2-9fb5-2eb5fa853beb",
+   "revision_id": "73fd9744-8f04-48d6-bbb2-073efa558cd9",
+   "roles": "agent=chiropractic-care, condition=nonspecific-low-back-pain, target=disability",
+   "assertion": "Chiropractic care enhanced disability outcomes in participants with nonspecific low back pain.",
+   "verdict": "ok",
+   "reason": "Chiropractic care improved disability outcomes."
+  },
+  {
+   "relation_id": "21c60e69-c52a-4b87-9945-4faa8eea6d8e",
+   "revision_id": "8c4e79c8-d465-4700-9866-70a36b0855db",
+   "roles": "agent=smartphone-app, condition=chronic-low-back-pain, control_group=multidisciplinary-rehabilitation, target=six-minute-walk-test",
+   "assertion": "6-Minute Walk Test results differed in favor of the app group versus usual care at 6 months in people with chronic low back pain (P=.06).",
+   "verdict": "neutral",
+   "reason": "The walking-test difference was not statistically significant."
+  },
+  {
+   "relation_id": "d3e5200d-f4ff-41d5-8d56-f328a8896465",
+   "revision_id": "335378fb-8727-442a-9bc2-02879b6a0be7",
+   "roles": "agent=smartphone-app, condition=chronic-low-back-pain, control_group=multidisciplinary-rehabilitation, target=cycle-ergometer-test",
+   "assertion": "Cycle ergometer performance differed in favor of the app group versus usual care at 6 months in people with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Cycle ergometer performance favored the app."
+  },
+  {
+   "relation_id": "a0158b28-9e87-4c3a-bb53-e9e020974244",
+   "revision_id": "c5749760-5711-4dae-adc5-b6aab8bec4f2",
+   "roles": "agent=smartphone-app, condition=chronic-low-back-pain, control_group=multidisciplinary-rehabilitation, target=ito-test",
+   "assertion": "Ito test performance differed in favor of the app group versus usual care at 6 months in people with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Ito test performance favored the app."
+  },
+  {
+   "relation_id": "e7253fdc-3ed2-4766-a106-437d66e47b59",
+   "revision_id": "558f3e74-0286-4993-9267-23fb12c30add",
+   "roles": "agent=smartphone-app, condition=chronic-low-back-pain, control_group=multidisciplinary-rehabilitation, target=plank-test",
+   "assertion": "Plank test performance differed in favor of the app group versus usual care at 6 months in people with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Plank test performance favored the app."
+  },
+  {
+   "relation_id": "4762319a-0bc4-4502-9b2d-3128a0cb2c04",
+   "revision_id": "f717da4f-0f46-44ad-8574-f0f97f3237af",
+   "roles": "agent=smartphone-app, condition=chronic-low-back-pain, control_group=multidisciplinary-rehabilitation, target=qualitative-adherence",
+   "assertion": "Qualitative adherence (correctness of exercise execution) was higher in the app group than in the usual-care group at 6 months in people with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Exercise execution was more correct with the app."
+  },
+  {
+   "relation_id": "81a0a6bc-5277-4adb-a8a8-c9adcc86ea56",
+   "revision_id": "f625d8ad-144e-49cf-aaf5-64606456e00d",
+   "roles": "agent=hydrogel, condition=chronic-discogenic-low-back-pain, population=unresponsive-to-conservative-treatment, target=disability",
+   "assertion": "Disability improved significantly within the hydrogel group, whereas within-group improvement was not significant in the sham control group.",
+   "verdict": "ok",
+   "reason": "Disability improved significantly within the hydrogel group."
+  },
+  {
+   "relation_id": "295f4a7d-1c8e-4d53-8a1f-1e43057e06e7",
+   "revision_id": "1246afdd-dd28-4d5c-9dfb-2f3650fe2c37",
+   "roles": "agent=diclofenac, control_group=placebo, target=acute-low-back-pain",
+   "assertion": "In a systematic review and meta-analysis of placebo-controlled RCTs, REB analysis concluded solid evidence of efficacy for oral diclofenac in acute low back pain.",
+   "verdict": "ok",
+   "reason": "Solid evidence supported oral diclofenac efficacy."
+  },
+  {
+   "relation_id": "8b9b8743-5988-4d93-863c-3b11de9d4144",
+   "revision_id": "785dfcd1-528d-4553-876f-7b728745ae48",
+   "roles": "agent=diclofenac, condition=acute-low-back-pain, other=nsaids, target=pain",
+   "assertion": "Of the 6 NSAIDs studied, only diclofenac showed solid evidence of efficacy on pain intensity in acute low back pain.",
+   "verdict": "ok",
+   "reason": "Diclofenac showed solid evidence of pain relief."
+  },
+  {
+   "relation_id": "e4a03fd6-e1ec-4a7a-af52-25cb54aaf140",
+   "revision_id": "1de3d06b-1d68-470f-b1e8-d09ace29a19f",
+   "roles": "agent=ibuprofen, control_group=placebo, target=acute-low-back-pain",
+   "assertion": "For ibuprofen in acute low back pain without radiculalgia, REB analysis rated the results as conclusive but requiring confirmation.",
+   "verdict": "ok",
+   "reason": "Efficacy evidence was conclusive but requires confirmation."
+  },
+  {
+   "relation_id": "223027e5-b894-4390-93e3-95593604b835",
+   "revision_id": "bd1e4bea-5e78-4299-97ed-4ce8adac92b9",
+   "roles": "agent=naproxen, condition=radiculalgia, control_group=placebo, target=acute-low-back-pain",
+   "assertion": "For naproxen in acute low back pain with radiculalgia, REB analysis rated the results as conclusive but requiring confirmation.",
+   "verdict": "ok",
+   "reason": "Efficacy evidence was conclusive but requires confirmation."
+  },
+  {
+   "relation_id": "c465bb6d-6b62-497e-96fd-4e8edc40ee61",
+   "revision_id": "22bff804-2cee-4c44-8a61-bbeaf311ec6a",
+   "roles": "agent=slow-diaphragmatic-breathing, condition=chronic-noncancer-pain, population=adults, target=pain",
+   "assertion": "Two low risk-of-bias RCTs of daily slow diaphragmatic breathing for 15 min both showed statistically significant pain reduction of up to 37 %.",
+   "verdict": "ok",
+   "reason": "Both trials showed significant pain reductions."
+  },
+  {
+   "relation_id": "aef99100-b97e-496f-aa3b-149a0758740e",
+   "revision_id": "23694b1e-56f1-46b0-88eb-4870abc9587c",
+   "roles": "agent=digital-health-interventions, condition=chronic-conditions, target=physical-activity",
+   "assertion": "Digital health maintenance interventions after exercise therapy showed a beneficial effect on subjective physical activity in people with chronic conditions, with low certainty evidence.",
+   "verdict": "ok",
+   "reason": "Self-reported physical activity improved."
+  },
+  {
+   "relation_id": "1fccb2fb-1eb3-4b05-b2e3-6dd02a4ac3f9",
+   "revision_id": "54fec2be-5fcb-4209-a6a3-60d0d1889192",
+   "roles": "agent=mixed-maintenance-interventions, condition=chronic-conditions, target=physical-activity",
+   "assertion": "Mixed maintenance interventions showed beneficial effects on objective physical activity in people with chronic conditions, with low certainty evidence.",
+   "verdict": "ok",
+   "reason": "Objectively measured physical activity improved."
+  },
+  {
+   "relation_id": "a9623567-55c3-4bd0-aafe-7272f52f449f",
+   "revision_id": "e9aa0a7a-af15-4f87-a790-07e45298ea31",
+   "roles": "agent=mixed-maintenance-interventions, condition=chronic-conditions, target=physical-function",
+   "assertion": "Mixed maintenance interventions showed beneficial effects on objective physical function in people with chronic conditions, with low certainty evidence.",
+   "verdict": "ok",
+   "reason": "Objectively measured physical function improved."
+  },
+  {
+   "relation_id": "33919b55-abb8-47e9-9007-19303217340d",
+   "revision_id": "ffa9385e-e874-49c3-a2fa-af81cabe1577",
+   "roles": "agent=repetitive-transcranial-magnetic-stimulation, condition=chronic-low-back-pain, measured_by=central-sensitization-inventory, target=disability",
+   "assertion": "In a secondary analysis of an RCT in chronic low back pain, CSI scores significantly moderated the effect of rTMS on disability.",
+   "verdict": "neutral",
+   "reason": "Moderation alone does not establish disability improvement."
+  },
+  {
+   "relation_id": "82bb952c-cb33-411e-ad05-386a9b1da36b",
+   "revision_id": "7ed01ac8-a75b-4137-8948-b01b03413bba",
+   "roles": "agent=pain-neuroscience-education, condition=chronic-low-back-pain, condition=chronic-musculoskeletal-pain, condition=central-sensitization, population=adults-18-and-over, target=pain",
+   "assertion": "The systematic review concluded that PNE is effective in improving pain in adults with chronic low back pain, especially when associated with other therapeutic approaches.",
+   "verdict": "ok",
+   "reason": "The review found that education improved pain."
+  },
+  {
+   "relation_id": "cbaa9e35-b60b-402c-aedd-33ba071f757e",
+   "revision_id": "e6256408-5bc2-4cae-bca8-f4b5d08bd30f",
+   "roles": "agent=pain-neuroscience-education, condition=chronic-low-back-pain, condition=chronic-musculoskeletal-pain, condition=central-sensitization, population=adults-18-and-over, target=disability",
+   "assertion": "The systematic review concluded that PNE is effective in improving disability in adults with chronic low back pain, especially when associated with other therapeutic approaches.",
+   "verdict": "ok",
+   "reason": "The review found that education improved disability."
+  },
+  {
+   "relation_id": "69c1633b-1797-400e-a080-01de396830fd",
+   "revision_id": "005a9e71-cff9-42ed-8ad9-0684c5754296",
+   "roles": "agent=pain-neuroscience-education, condition=chronic-low-back-pain, condition=chronic-musculoskeletal-pain, condition=central-sensitization, population=adults-18-and-over, target=psychosocial-factors",
+   "assertion": "The systematic review concluded that PNE is effective in improving psychosocial factors in adults with chronic low back pain, especially when associated with other therapeutic approaches.",
+   "verdict": "ok",
+   "reason": "The review found improved psychosocial factors."
+  },
+  {
+   "relation_id": "bc689e2b-6d01-4130-890f-0602a9eb77d9",
+   "revision_id": "30b932da-9f05-4fd2-a1f1-bab874bc7bd9",
+   "roles": "agent=transcutaneous-electrical-nerve-stimulation, control_group=placebo, target=pain",
+   "assertion": "In a meta-analysis of RCTs in adults with pain, pain intensity was lower during or immediately after TENS than with placebo (moderate-certainty evidence).",
+   "verdict": "ok",
+   "reason": "Pain intensity was lower than with placebo."
+  },
+  {
+   "relation_id": "5ffdccbe-9b32-43d7-ac63-5f171a4fe9ed",
+   "revision_id": "5f8758cb-7255-43fe-985e-62e564a92e6d",
+   "roles": "agent=transcutaneous-electrical-nerve-stimulation, condition=acute-pain, condition=chronic-pain, control_group=placebo, target=pain",
+   "assertion": "The reduction in pain intensity with TENS compared with placebo was not modified by acute vs chronic pain or diagnosis.",
+   "verdict": "ok",
+   "reason": "Pain relief exceeded placebo regardless of diagnosis."
+  },
+  {
+   "relation_id": "598e9969-ae02-4a96-af0c-15b47dd3c386",
+   "revision_id": "358daab0-a790-4f97-b78c-5a7513069c14",
+   "roles": "agent=transcutaneous-electrical-nerve-stimulation, target=pain",
+   "assertion": "Pain intensity was lower during or immediately after TENS than with pharmacological and non-pharmacological standard-of-care treatments (low-certainty evidence).",
+   "verdict": "ok",
+   "reason": "Pain intensity was lower than with standard care."
+  },
+  {
+   "relation_id": "51d588b9-697d-4b85-a605-6c8bd774913e",
+   "revision_id": "37b3bc14-46aa-4029-9a77-6940290d1c0d",
+   "roles": "agent=cgrp-receptor-antagonists, condition=episodic-migraine, control_group=placebo, population=adults, target=pain",
+   "assertion": "CGRP receptor antagonists were significantly associated with pain reduction compared with placebo in adults with episodic migraine (low to high SOE).",
+   "verdict": "ok",
+   "reason": "Pain decreased significantly compared with placebo."
+  },
+  {
+   "relation_id": "2f752504-1d7f-40e8-9aba-6650c93f1253",
+   "revision_id": "18e7a11e-1d9a-4961-8095-e00c4c513fa1",
+   "roles": "agent=antiemetics, condition=episodic-migraine, control_group=placebo, population=adults, target=pain",
+   "assertion": "Antiemetics were significantly associated with pain reduction compared with placebo in adults with episodic migraine (low SOE).",
+   "verdict": "ok",
+   "reason": "Pain decreased significantly compared with placebo."
+  },
+  {
+   "relation_id": "e31b6b49-1f41-420e-bc6e-af91fa50d6f3",
+   "revision_id": "e0482577-e56d-4390-a1c9-224d6ed70618",
+   "roles": "agent=butorphanol, condition=episodic-migraine, control_group=placebo, population=adults, target=pain",
+   "assertion": "Butorphanol was significantly associated with pain reduction compared with placebo in adults with episodic migraine (low SOE).",
+   "verdict": "ok",
+   "reason": "Pain decreased significantly compared with placebo."
+  },
+  {
+   "relation_id": "b069e3d9-21e7-4a48-a90e-949faa65ce56",
+   "revision_id": "6897eacd-a84c-4b21-9123-9775ad550569",
+   "roles": "agent=tramadol, agent=paracetamol, condition=episodic-migraine, control_group=placebo, population=adults, target=pain",
+   "assertion": "Tramadol in combination with acetaminophen was significantly associated with pain reduction compared with placebo in adults with episodic migraine (low SOE).",
+   "verdict": "ok",
+   "reason": "The combination reduced pain versus placebo."
+  },
+  {
+   "relation_id": "b35573bd-c698-48ff-8942-56b77480ced5",
+   "revision_id": "c32d6a50-4ca9-438a-b23e-f32455f90662",
+   "roles": "agent=tms, condition=episodic-migraine, population=adults, target=pain",
+   "assertion": "Transcranial magnetic stimulation was significantly associated with improved pain in adults with episodic migraine (low SOE).",
+   "verdict": "ok",
+   "reason": "Stimulation was associated with significant pain improvement."
+  },
+  {
+   "relation_id": "718fec04-7295-49b9-9f1c-100a41dc9d81",
+   "revision_id": "93c46323-bb55-4efe-bc6a-9d56df398c08",
+   "roles": "agent=external-trigeminal-nerve-stimulation, condition=episodic-migraine, population=adults, target=pain",
+   "assertion": "External trigeminal nerve stimulation was significantly associated with improved pain in adults with episodic migraine (low SOE).",
+   "verdict": "ok",
+   "reason": "Stimulation was associated with significant pain improvement."
+  },
+  {
+   "relation_id": "07f1289e-4a94-44ad-a3e2-dfcc7fd35e05",
+   "revision_id": "da010cde-6ce7-42fc-b4b7-e2fb55e67b24",
+   "roles": "agent=exercise, condition=chronic-low-back-pain, control_group=control, population=adults, target=pain",
+   "assertion": "Compared with control, physical exercise types (except stretching) were effective for improving pain in adults aged 18-65 with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Non-stretching exercise improved pain versus control."
+  },
+  {
+   "relation_id": "f1bda9c5-0631-48ef-bd9e-29d36fa62eaa",
+   "revision_id": "6297f489-3a62-4f3e-9b16-b16e7c165957",
+   "roles": "agent=exercise, condition=chronic-low-back-pain, control_group=control, population=adults, target=disability",
+   "assertion": "Compared with control, physical exercise types (except the McKenzie method) were effective for improving disability in adults aged 18-65 with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Exercise improved disability, except the McKenzie method."
+  },
+  {
+   "relation_id": "9972f3fa-ec9a-482e-8cba-8955550f077c",
+   "revision_id": "fb4d0c30-652c-47a4-a578-1af451d50f0e",
+   "roles": "agent=stretching-exercise, condition=chronic-low-back-pain, control_group=control, population=adults, target=disability",
+   "assertion": "Stretching exercises were among the exercise types effective for improving disability compared with control in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Stretching improved disability compared with control."
+  },
+  {
+   "relation_id": "5c763df6-eb73-425e-8d26-e310419a4212",
+   "revision_id": "65ad7d13-2cdb-42e6-b278-d631c92e52da",
+   "roles": "agent=mckenzie-therapy, condition=chronic-low-back-pain, control_group=control, population=adults, target=pain",
+   "assertion": "The McKenzie method was among the exercise types effective for improving pain compared with control in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Reduced pain compared with control."
+  },
+  {
+   "relation_id": "64b96b5b-fead-4a9e-bc78-cd59ae9e0500",
+   "revision_id": "db2b1e3e-c355-4d69-87a9-51e5314cbded",
+   "roles": "agent=pilates, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "Pilates was among the most effective interventions for reducing pain in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Among the most effective for reducing pain."
+  },
+  {
+   "relation_id": "bbab206a-d5ed-4bdc-b7d4-ad7b78c59420",
+   "revision_id": "bc303405-2264-4a4b-8bdf-1403ae2ec9f1",
+   "roles": "agent=mind-body-exercise, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "Mind-body exercise was among the most effective interventions for reducing pain in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Among the most effective for reducing pain."
+  },
+  {
+   "relation_id": "8fcdf980-2baf-4738-85cb-3d5ada0156f0",
+   "revision_id": "dd67a682-19aa-4cc2-85e3-11cd8303e24d",
+   "roles": "agent=core-based-exercise, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "Core-based exercises were among the most effective interventions for reducing pain in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Among the most effective for reducing pain."
+  },
+  {
+   "relation_id": "f6c7f76b-52a1-419f-8f75-f9e0c37ac7f1",
+   "revision_id": "331ed738-80fa-46d7-833e-3acf61192071",
+   "roles": "agent=pilates, condition=chronic-low-back-pain, population=adults, target=disability",
+   "assertion": "Pilates was among the most effective interventions for reducing disability in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Among the most effective for reducing disability."
+  },
+  {
+   "relation_id": "47723699-5617-4b17-b28a-7d937ef4b016",
+   "revision_id": "7651029f-f077-4e99-ace4-593e68de802c",
+   "roles": "agent=strength-exercise, condition=chronic-low-back-pain, population=adults, target=disability",
+   "assertion": "Strength exercise was among the most effective interventions for reducing disability in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Among the most effective for reducing disability."
+  },
+  {
+   "relation_id": "5638e7f8-2d17-49b4-a500-37107f8d678a",
+   "revision_id": "cb085e0b-fa98-43bd-8801-b388c633f3ac",
+   "roles": "agent=core-based-exercise, condition=chronic-low-back-pain, population=adults, target=disability",
+   "assertion": "Core-based exercises were among the most effective interventions for reducing disability in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Among the most effective for reducing disability."
+  },
+  {
+   "relation_id": "fe212fed-c1ff-4b7f-8e1a-5da1ab64692b",
+   "revision_id": "c56cfcbb-b423-45e6-a2d0-39670c323793",
+   "roles": "agent=exercise, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "Most exercise interventions had benefits for managing pain in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Most exercise interventions helped manage pain."
+  },
+  {
+   "relation_id": "5571bbdc-e22e-4bd2-b8dc-a5ecc7618e84",
+   "revision_id": "b6bf76a1-0a54-45c0-9797-3ee070739950",
+   "roles": "agent=exercise, condition=chronic-low-back-pain, population=adults, target=disability",
+   "assertion": "Most exercise interventions had benefits for managing disability in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Most exercise interventions helped manage disability."
+  },
+  {
+   "relation_id": "5183c0a0-4e90-4955-b4da-7816dce3877f",
+   "revision_id": "944709bd-058f-4a31-8158-5b70adf34507",
+   "roles": "agent=strength-exercise, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "Among the most beneficial programs for pain in chronic low back pain were strength exercise programs with at least 1 to 2 sessions per week or sessions of less than 60 minutes.",
+   "verdict": "ok",
+   "reason": "Specified strength programs benefited pain."
+  },
+  {
+   "relation_id": "304ddd16-9fa3-48fe-b44d-5a6f76f3e07d",
+   "revision_id": "1c715af0-bd26-48b6-9ba0-04a7100176bb",
+   "roles": "agent=mind-body-exercise, condition=chronic-low-back-pain, population=adults, target=disability",
+   "assertion": "Among the most beneficial programs for disability in chronic low back pain were mind-body exercise sessions of less than 60 minutes.",
+   "verdict": "ok",
+   "reason": "Shorter sessions benefited disability."
+  },
+  {
+   "relation_id": "23c07b71-03d0-4a98-9d09-927311d9428b",
+   "revision_id": "5fd25082-393c-478c-920d-6eefaefbd21e",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, control_group=no-intervention, population=adults, target=pain",
+   "assertion": "In a systematic review of trials in adults with knee osteoarthritis, exercise had beneficial effects on pain compared with no intervention.",
+   "verdict": "ok",
+   "reason": "Reduced pain compared with no intervention."
+  },
+  {
+   "relation_id": "d763f13d-89a4-4abe-a958-6db72047afb4",
+   "revision_id": "e211b531-8b09-4a76-9383-eedce296e7a2",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, control_group=no-intervention, population=adults, target=strength",
+   "assertion": "In a systematic review of trials in adults with knee osteoarthritis, exercise had beneficial effects on strength compared with no intervention.",
+   "verdict": "ok",
+   "reason": "Improved strength compared with no intervention."
+  },
+  {
+   "relation_id": "2d4d0ab1-ea1c-4cd9-aa44-ecf5ab0ca05f",
+   "revision_id": "5fb9bc40-0831-4850-8a3c-bd86b81d4471",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=habitual-diet, target=global-ibs-symptoms",
+   "assertion": "In a network meta-analysis of RCTs in IBS, a low FODMAP diet ranked first versus habitual diet for failure to improve global IBS symptoms and was superior to all other interventions.",
+   "verdict": "ok",
+   "reason": "Best at reducing failure to improve symptoms."
+  },
+  {
+   "relation_id": "940cfe6d-67fa-4323-92e8-2d3f94919cfd",
+   "revision_id": "9ebd9988-3aa3-4bf4-a3ca-44382fc1a3c5",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, target=pain",
+   "assertion": "In a network meta-analysis in IBS, the low FODMAP diet ranked first for abdominal pain severity.",
+   "verdict": "ok",
+   "reason": "Ranked first for reducing abdominal pain."
+  },
+  {
+   "relation_id": "ba09d921-7aea-42f9-aaba-7b783737d55f",
+   "revision_id": "562f491c-0bdb-46c2-9092-1e0c1d2d8a7b",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, target=abdominal-bloating-or-distension",
+   "assertion": "In a network meta-analysis in IBS, the low FODMAP diet ranked first for abdominal bloating or distension severity.",
+   "verdict": "ok",
+   "reason": "Ranked first for reducing bloating or distension."
+  },
+  {
+   "relation_id": "53022ad2-3797-474d-8b98-96acfad18baf",
+   "revision_id": "f8bd17ae-a6d6-4f1d-a2d0-2d4aeb3af06a",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=bda-nice-diet, target=abdominal-bloating-or-distension",
+   "assertion": "In a network meta-analysis in IBS, a low FODMAP diet was superior to BDA/NICE dietary advice for abdominal bloating or distension.",
+   "verdict": "ok",
+   "reason": "Reduced bloating more than BDA/NICE advice."
+  },
+  {
+   "relation_id": "c947e004-49a6-4c61-9b88-ad914c12f4c7",
+   "revision_id": "2941a515-0a1d-43c4-ba03-4c0195304aaf",
+   "roles": "agent=exercise-therapy, condition=chronic-non-specific-low-back-pain, control_group=no-treatment, control_group=placebo, population=adults, target=pain",
+   "assertion": "Moderate-certainty evidence that exercise treatment is more effective than no treatment, usual care or placebo for pain at earliest follow-up in adults with chronic non-specific low back pain, a clinically important difference.",
+   "verdict": "ok",
+   "reason": "Produced clinically important pain improvement."
+  },
+  {
+   "relation_id": "b666cf0d-9934-4f79-90e2-fabc7974b57b",
+   "revision_id": "fcb99d71-521d-43e8-8e54-2d20a13d9b17",
+   "roles": "agent=exercise-therapy, condition=chronic-non-specific-low-back-pain, control_group=no-treatment, control_group=placebo, population=adults, target=functional-limitation",
+   "assertion": "Moderate-certainty evidence that exercise improved functional limitations versus no treatment, usual care or placebo in chronic non-specific low back pain, but the effect did not reach the minimal clinically important difference.",
+   "verdict": "ok",
+   "reason": "Improved function below the clinical importance threshold."
+  },
+  {
+   "relation_id": "e3e8b507-3d95-4e5d-9de4-197a1f6cf2c3",
+   "revision_id": "637cb9e7-daf5-414d-85aa-064beeea3ed8",
+   "roles": "agent=exercise-therapy, condition=chronic-non-specific-low-back-pain, control_group=conservative-treatment, population=adults, target=pain",
+   "assertion": "Exercise improved pain compared with all other investigated conservative treatments, but the effect did not meet the threshold for clinical importance.",
+   "verdict": "ok",
+   "reason": "Yielded a small comparative pain benefit."
+  },
+  {
+   "relation_id": "33d8306e-7612-4bcb-beeb-7837250474b3",
+   "revision_id": "cdc1367d-926f-4fd3-a1f0-c220698c93a9",
+   "roles": "agent=exercise-therapy, condition=chronic-non-specific-low-back-pain, control_group=conservative-treatment, population=adults, target=functional-limitation",
+   "assertion": "Exercise improved functional limitations compared with all other investigated conservative treatments, but the effect did not meet the threshold for clinical importance.",
+   "verdict": "ok",
+   "reason": "Yielded a small comparative functional benefit."
+  },
+  {
+   "relation_id": "5732d5e5-a2f2-47a2-80a7-29a1745fc0d2",
+   "revision_id": "a25ad79a-b38d-45eb-9d41-732dc26bd979",
+   "roles": "agent=exercise-therapy, condition=chronic-non-specific-low-back-pain, control_group=conservative-treatment, target=pain",
+   "assertion": "Low-certainty evidence that exercise improved pain compared with other conservative treatments; the effect was small and not clinically important.",
+   "verdict": "ok",
+   "reason": "Evidence suggests a small pain benefit."
+  },
+  {
+   "relation_id": "ea3fa787-bf20-46a0-a984-6e3b7ad09c6d",
+   "revision_id": "dc3b85a0-7f1a-4fd5-b3e2-ee485925346d",
+   "roles": "agent=exercise-therapy, condition=chronic-non-specific-low-back-pain, control_group=conservative-treatment, target=functional-limitation",
+   "assertion": "Moderate-certainty evidence that exercise improved functional limitations compared with other conservative treatments; the effect was small and not clinically important.",
+   "verdict": "ok",
+   "reason": "Evidence indicates a small functional benefit."
+  },
+  {
+   "relation_id": "594e76fe-b8a0-4447-8550-9c9be92849f9",
+   "revision_id": "dc9285c7-7fde-48e3-b7e6-568c7f640ead",
+   "roles": "agent=exercise-therapy, condition=chronic-non-specific-low-back-pain, control_group=no-treatment, control_group=placebo, control_group=treatment-as-usual, target=pain",
+   "assertion": "Authors conclude, from moderate-certainty evidence, that exercise is probably effective for pain in chronic low back pain compared to no treatment, usual care or placebo.",
+   "verdict": "ok",
+   "reason": "Probably reduced pain compared with controls."
+  },
+  {
+   "relation_id": "90c4c1b2-7034-4a68-aaad-74f710d5d132",
+   "revision_id": "7dc1de23-682d-4f7d-9b5d-42542d038f59",
+   "roles": "agent=exercise-therapy, condition=chronic-non-specific-low-back-pain, control_group=no-treatment, control_group=placebo, control_group=treatment-as-usual, target=functional-limitation",
+   "assertion": "Authors conclude that the treatment effect of exercise versus no treatment, usual care or placebo is small for functional limitations and does not meet the threshold for minimal clinically important difference.",
+   "verdict": "ok",
+   "reason": "Functional benefit fell below clinical importance."
+  },
+  {
+   "relation_id": "c77be6f6-aedc-453c-b383-6de1227fb583",
+   "revision_id": "328dc3ec-699a-4f7b-a8db-551c2efc6da7",
+   "roles": "agent=oxycodone-naloxone, condition=cancer, target=opioid-induced-constipation",
+   "assertion": "Naloxone in fixed combination with oxycodone effectively treats OIC in cancer patients, although not compared with standard laxatives.",
+   "verdict": "ok",
+   "reason": "Effectively treats opioid-induced constipation."
+  },
+  {
+   "relation_id": "31ab2a97-031d-4e0d-a001-93f8343df649",
+   "revision_id": "25fa0dc3-f326-456e-a9ff-2431ea057204",
+   "roles": "agent=naldemedine, condition=cancer, target=opioid-induced-constipation",
+   "assertion": "Naldemedine effectively treats OIC in cancer patients, although not compared with standard laxatives.",
+   "verdict": "ok",
+   "reason": "Effectively treats opioid-induced constipation."
+  },
+  {
+   "relation_id": "19da6121-652c-440d-8618-4b41cd06739e",
+   "revision_id": "b6d02ca5-9611-48a3-a194-db369aeebda0",
+   "roles": "agent=methylnaltrexone, condition=cancer, target=opioid-induced-constipation",
+   "assertion": "Methylnaltrexone effectively treats OIC in cancer patients, although not compared with standard laxatives.",
+   "verdict": "ok",
+   "reason": "Effectively treats opioid-induced constipation."
+  },
+  {
+   "relation_id": "2fc355cb-9116-413a-af4f-00d8432a3091",
+   "revision_id": "debc105e-8dec-4c72-bc5f-381fe5c021a1",
+   "roles": "agent=exercise-therapy, condition=chronic-low-back-pain, control_group=minimal-treatment, population=adults, target=pain",
+   "assertion": "Most exercise types were more effective than minimal treatment for pain in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Most exercise types reduced pain versus minimal treatment."
+  },
+  {
+   "relation_id": "cb7e1aef-7d4b-4b99-ab3a-cfbe88398638",
+   "revision_id": "68a0d3d8-8bc2-4a86-a833-cbcbeae1f235",
+   "roles": "agent=exercise-therapy, condition=chronic-low-back-pain, control_group=minimal-treatment, population=adults, target=functional-limitation",
+   "assertion": "Most exercise types were more effective than minimal treatment for functional limitation in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Most exercise types improved function versus minimal treatment."
+  },
+  {
+   "relation_id": "684e856a-6c96-488b-adf4-b86d0e0e0f91",
+   "revision_id": "0e8d7cc2-dc57-4a5f-92e4-edd5d0140cc6",
+   "roles": "agent=pilates, condition=chronic-low-back-pain, control_group=minimal-treatment, population=adults, target=pain",
+   "assertion": "Network meta-analysis results were compatible with moderate to clinically important effects of Pilates on pain compared with minimal treatment in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Evidence favored Pilates for pain."
+  },
+  {
+   "relation_id": "aa1b2f07-3902-4655-8b19-772819bd2b6d",
+   "revision_id": "a39957da-b530-4108-9d23-255c0994de5e",
+   "roles": "agent=pilates, condition=chronic-low-back-pain, control_group=minimal-treatment, population=adults, target=functional-limitation",
+   "assertion": "Network meta-analysis results were compatible with moderate to clinically important effects of Pilates on functional limitation compared with minimal treatment in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Evidence favored Pilates for functional limitation."
+  },
+  {
+   "relation_id": "2e2055ab-52d9-4a0e-af3e-14c0f1ac20c9",
+   "revision_id": "46b7ef88-039c-49dc-8066-672eef958616",
+   "roles": "agent=mckenzie-therapy, condition=chronic-low-back-pain, control_group=minimal-treatment, population=adults, target=pain",
+   "assertion": "Network meta-analysis results were compatible with moderate to clinically important effects of McKenzie therapy on pain compared with minimal treatment in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Evidence favored McKenzie therapy for pain."
+  },
+  {
+   "relation_id": "ff0b566f-9703-40fb-a7f6-a64fa582c56a",
+   "revision_id": "4d873e7e-d49a-46ca-8d6c-8fbf914dc2f1",
+   "roles": "agent=mckenzie-therapy, condition=chronic-low-back-pain, control_group=minimal-treatment, population=adults, target=functional-limitation",
+   "assertion": "Network meta-analysis results were compatible with moderate to clinically important effects of McKenzie therapy on functional limitation compared with minimal treatment in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Evidence favored McKenzie therapy for functional limitation."
+  },
+  {
+   "relation_id": "acb170c3-3554-406f-9b99-d736f71e8911",
+   "revision_id": "25f91932-8185-42ba-a068-1bdb18ee6892",
+   "roles": "agent=functional-recovery, condition=chronic-low-back-pain, control_group=minimal-treatment, population=adults, target=pain",
+   "assertion": "Network meta-analysis results were compatible with moderate to clinically important effects of functional restoration on pain (pain only) compared with minimal treatment in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Evidence favored functional restoration for pain."
+  },
+  {
+   "relation_id": "b5ea53ff-1258-4247-85c9-4dda671ff3ac",
+   "revision_id": "bf6346af-3e3d-4dc3-9ad6-fb05121556ba",
+   "roles": "agent=flexibility-exercises, condition=chronic-low-back-pain, control_group=minimal-treatment, population=adults, target=functional-limitation",
+   "assertion": "Network meta-analysis results were compatible with moderate to clinically important effects of flexibility exercises on functional limitation (function only) compared with minimal treatment in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Evidence favored flexibility exercises for functional limitation."
+  },
+  {
+   "relation_id": "3a5eec99-7332-4b36-94f0-5a61db180399",
+   "revision_id": "f57d46fa-5785-41f5-85f5-6549d7284196",
+   "roles": "agent=pilates, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "Pilates was more effective than other types of exercise treatment for reducing pain intensity in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Reduced pain more than other exercises."
+  },
+  {
+   "relation_id": "97bec002-e4fc-49fe-a6d9-3e240ed2861a",
+   "revision_id": "2cddc743-7175-42a3-b034-d13fd245b445",
+   "roles": "agent=pilates, condition=chronic-low-back-pain, population=adults, target=functional-limitation",
+   "assertion": "Pilates was more effective than other types of exercise treatment for reducing functional limitations in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Reduced functional limitations more than other exercises."
+  },
+  {
+   "relation_id": "de75d35e-0d9b-45da-90d1-d67c13af5990",
+   "revision_id": "50c477ac-62d9-4bab-852f-8dabcff9b371",
+   "roles": "agent=mckenzie-therapy, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "McKenzie therapy was more effective than other types of exercise treatment for reducing pain intensity in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Reduced pain more than other exercises."
+  },
+  {
+   "relation_id": "2b650a24-a982-4f4d-b693-97600136f4f7",
+   "revision_id": "efd084b6-7088-45a3-ae51-39f9174599c4",
+   "roles": "agent=mckenzie-therapy, condition=chronic-low-back-pain, population=adults, target=functional-limitation",
+   "assertion": "McKenzie therapy was more effective than other types of exercise treatment for reducing functional limitations in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Reduced functional limitations more than other exercises."
+  },
+  {
+   "relation_id": "f22e8629-38e3-444b-aec9-7f126261b015",
+   "revision_id": "d565eecb-579d-4826-b1bb-038d0ff49cb7",
+   "roles": "agent=functional-recovery, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "Functional restoration was more effective than other types of exercise treatment for reducing pain intensity in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Reduced pain more than other exercises."
+  },
+  {
+   "relation_id": "60a6b97e-70f6-4c95-86cd-918cb2d26276",
+   "revision_id": "449b52c3-69ca-4a8c-9e32-ee6d88168ef5",
+   "roles": "agent=functional-recovery, condition=chronic-low-back-pain, population=adults, target=functional-limitation",
+   "assertion": "The conclusion states functional restoration was more effective than other types of exercise treatment for reducing functional limitations in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Reduced functional limitations more than other exercises."
+  },
+  {
+   "relation_id": "d859126d-f199-4d9d-857f-5a415c6af593",
+   "revision_id": "614af68f-60ad-4aab-906c-3dbc76649ca6",
+   "roles": "agent=exercise-therapy, condition=chronic-fatigue, control_group=adaptive-pacing, population=adults, target=fatigue",
+   "assertion": "Exercise therapy may slightly reduce fatigue at end of treatment compared with adaptive pacing in adults with CFS (low-certainty evidence).",
+   "verdict": "ok",
+   "reason": "May slightly reduce fatigue versus adaptive pacing."
+  },
+  {
+   "relation_id": "abcaa4dc-31b3-4692-9347-11fe3f88cbbf",
+   "revision_id": "4b7bb14d-6d0a-4a1a-ba29-2154262f67d6",
+   "roles": "agent=low-level-laser-therapy, condition=musculoskeletal-disorders, control_group=high-intensity-laser-therapy, target=grip-strength",
+   "assertion": "Low-level laser therapy showed superiority over high intensity laser therapy in increasing grip strength.",
+   "verdict": "ok",
+   "reason": "Increased grip strength more than high-intensity laser therapy."
+  },
+  {
+   "relation_id": "bd3fdc1a-fe2c-42da-a9d3-b1f5ecb6eb00",
+   "revision_id": "a5159ecf-7d5d-473d-b859-d16980604db0",
+   "roles": "agent=high-intensity-laser-therapy, condition=musculoskeletal-disorders, control_group=low-level-laser-therapy, target=long-head-of-biceps-diameter",
+   "assertion": "Results were significant in favour of high intensity laser therapy over low-level laser therapy regarding long head of biceps diameter.",
+   "verdict": "ok",
+   "reason": "Biceps diameter results favored high-intensity laser therapy."
+  },
+  {
+   "relation_id": "87448cf2-fea3-44e3-b8a5-79d46a12b711",
+   "revision_id": "ea235888-d2e3-41ee-a236-8b7cb2b1a062",
+   "roles": "agent=lactobacillus-strains, condition=irritable-bowel-syndrome, control_group=placebo, population=adults, target=symptoms",
+   "assertion": "Low-certainty evidence supported a benefit of Lactobacillus strains on global symptoms in adults with IBS versus placebo.",
+   "verdict": "ok",
+   "reason": "Low-certainty evidence favored treatment for global symptoms."
+  },
+  {
+   "relation_id": "1a2f5765-750f-4e17-9ad1-b18f35694ad9",
+   "revision_id": "623fa650-f1ec-41e9-8aae-ad2f819badec",
+   "roles": "agent=lactobacillus-plantarum-299v, condition=irritable-bowel-syndrome, control_group=placebo, population=adults, target=symptoms",
+   "assertion": "Low-certainty evidence supported a benefit of Lactobacillus plantarum 299V on global symptoms in adults with IBS versus placebo.",
+   "verdict": "ok",
+   "reason": "Low-certainty evidence favored treatment for global symptoms."
+  },
+  {
+   "relation_id": "6a92edd4-ba2d-45ac-ad2c-1b2e56d7a5ff",
+   "revision_id": "f0b43410-9cff-43bc-9b13-708e437e3f7a",
+   "roles": "agent=saccharomyces-cerevisiae-i-3856, condition=irritable-bowel-syndrome, control_group=placebo, population=adults, target=pain",
+   "assertion": "Low-certainty evidence supported a benefit of Saccharomyces cerevisiae I-3856 on abdominal pain in adults with IBS versus placebo.",
+   "verdict": "ok",
+   "reason": "Low-certainty evidence favored treatment for abdominal pain."
+  },
+  {
+   "relation_id": "b025705e-64a6-4214-aa72-b7355064da86",
+   "revision_id": "0a6f7d28-f1b3-4f4f-8ad4-6b5721ec6f2b",
+   "roles": "agent=bifidobacterium-strains, condition=irritable-bowel-syndrome, control_group=placebo, population=adults, target=pain",
+   "assertion": "Low-certainty evidence supported a benefit of Bifidobacterium strains on abdominal pain in adults with IBS versus placebo.",
+   "verdict": "ok",
+   "reason": "Low-certainty evidence favored treatment for abdominal pain."
+  },
+  {
+   "relation_id": "2bdde180-bdc0-45c1-bcdd-5d6b4201e0dc",
+   "revision_id": "ee25a580-e988-47dc-b7b5-d8c5320cfbf2",
+   "roles": "agent=physical-therapy, condition=fibromyalgia, population=adults, target=quality-of-life",
+   "assertion": "An umbrella review found evidence of a positive effect of physiotherapy treatment on worse quality of life in adults with fibromyalgia.",
+   "verdict": "ok",
+   "reason": "Physiotherapy benefited impaired quality of life."
+  },
+  {
+   "relation_id": "5e05bcfe-3103-4363-9cd4-c2012b5bc005",
+   "revision_id": "abc104ee-469d-4199-8ccd-e7ecc74f3766",
+   "roles": "agent=pilates, population=adults, target=chronic-non-specific-low-back-pain",
+   "assertion": "Low quality evidence indicates Pilates is among the most effective treatments, depending on outcome, for adults with NSCLBP.",
+   "verdict": "ok",
+   "reason": "Pilates ranked among the most effective treatments."
+  },
+  {
+   "relation_id": "381c7c32-1505-4a86-b381-fd06ead44ae3",
+   "revision_id": "d4b94ed9-171a-4df9-9d0a-60c7af64ef06",
+   "roles": "agent=motor-control-exercise, population=adults, target=chronic-non-specific-low-back-pain",
+   "assertion": "Low quality evidence indicates stabilisation/motor control exercise is among the most effective treatments, depending on outcome, for adults with NSCLBP.",
+   "verdict": "ok",
+   "reason": "Motor control exercise ranked among the best."
+  },
+  {
+   "relation_id": "d20c1344-8633-4d60-8e82-6ccfb649d9b5",
+   "revision_id": "f66da1f6-d310-4eda-8ee8-9059ced10005",
+   "roles": "agent=exercise, population=adults, target=chronic-non-specific-low-back-pain",
+   "assertion": "Low quality evidence indicates resistance training is among the most effective treatments, depending on outcome, for adults with NSCLBP.",
+   "verdict": "ok",
+   "reason": "Resistance training ranked among the best treatments."
+  },
+  {
+   "relation_id": "523655d9-6c8f-4d95-87a5-6f4dcc888637",
+   "revision_id": "47710f07-e658-40ca-abb1-bba4839b42ec",
+   "roles": "agent=aerobic-exercise, population=adults, target=chronic-non-specific-low-back-pain",
+   "assertion": "Low quality evidence indicates aerobic exercise training is among the most effective treatments, depending on outcome, for adults with NSCLBP.",
+   "verdict": "ok",
+   "reason": "Aerobic exercise ranked among the best treatments."
+  },
+  {
+   "relation_id": "f5451989-7e6e-4921-bbc0-8f00efce7f0e",
+   "revision_id": "58211e17-e86d-4b20-86a4-08bca9cf0092",
+   "roles": "agent=direct-decompression-with-or-without-fusion, condition=lumbar-spinal-stenosis, control_group=multi-modal-non-operative-care, measured_by=oswestry-disability-index, population=adults, target=pain-related-disability",
+   "assertion": "At 24 months, Oswestry Disability Index differences significantly favoured direct decompression with or without fusion over multi-modal non-operative care in lumbar spinal stenosis (low-quality evidence).",
+   "verdict": "ok",
+   "reason": "Disability significantly favored decompression at 24 months."
+  },
+  {
+   "relation_id": "7fa221d8-4fbc-4be9-b385-eaa4f3a19471",
+   "revision_id": "ced55193-2675-436d-b346-42942d39c72c",
+   "roles": "agent=interspinous-spacer, condition=lumbar-spinal-stenosis, control_group=conservative-treatment, population=adults, target=symptom-severity",
+   "assertion": "A single study favoured the interspinous spacer over usual conservative treatment for symptom severity at six weeks, six months and one year (low-quality evidence).",
+   "verdict": "ok",
+   "reason": "Symptom severity favored the interspinous spacer."
+  },
+  {
+   "relation_id": "557d3bbb-fbfa-4a5c-bc8c-99dbb62a6d80",
+   "revision_id": "4c5426ea-f4b9-4e7b-8369-d2180ae00297",
+   "roles": "agent=interspinous-spacer, condition=lumbar-spinal-stenosis, control_group=conservative-treatment, population=adults, target=physical-function",
+   "assertion": "A single study favoured the interspinous spacer over usual conservative treatment for physical function at six weeks, six months and one year (low-quality evidence).",
+   "verdict": "ok",
+   "reason": "Physical function favored the interspinous spacer."
+  },
+  {
+   "relation_id": "ac0b14a9-3699-44d9-855b-796becf9a8b5",
+   "revision_id": "585b1b55-b84c-4543-af95-bc4da8ab1339",
+   "roles": "agent=anti-cgrp-mabs, condition=chronic-migraine, target=safety",
+   "assertion": "Anti-CGRP mAbs have a good safety profile.",
+   "verdict": "ok",
+   "reason": "The assertion reports a good safety profile."
+  },
+  {
+   "relation_id": "42bfbbc5-5268-42ee-a9b0-a0279c3e774c",
+   "revision_id": "e7b8ac2c-a518-46b1-bf01-e2cef9519bd1",
+   "roles": "agent=cgrp-receptor-antagonists, condition=chronic-migraine, target=safety",
+   "assertion": "Gepants have a good safety profile.",
+   "verdict": "ok",
+   "reason": "Gepants had a good safety profile."
+  },
+  {
+   "relation_id": "284e5774-7ec7-4c9e-9161-ba72974518f4",
+   "revision_id": "ef2cd8b8-9805-4ee2-877e-826f1f099250",
+   "roles": "agent=multimodal-shoulder-rehabilitation-programme, condition=subacromial-impingement-syndrome, control_group=no-intervention, population=athletes, target=pain",
+   "assertion": "A multicomponent rehabilitation programme showed a large effect size in reducing pain compared with no intervention in athletes with subacromial impingement syndrome (very low to moderate quality of evidence).",
+   "verdict": "ok",
+   "reason": "Rehabilitation substantially reduced pain versus no intervention."
+  },
+  {
+   "relation_id": "b5e47e4f-5f65-44c5-9d7c-eb360dbceb2e",
+   "revision_id": "3eddf0bf-9cc0-41d1-989e-2f357e652ca7",
+   "roles": "agent=multimodal-shoulder-rehabilitation-programme, condition=subacromial-impingement-syndrome, control_group=no-intervention, population=athletes, target=disability",
+   "assertion": "A multicomponent rehabilitation programme showed a large effect size in reducing disability compared with no intervention in athletes with subacromial impingement syndrome (very low to moderate quality of evidence).",
+   "verdict": "ok",
+   "reason": "Rehabilitation reduced disability compared with no intervention."
+  },
+  {
+   "relation_id": "b9e08fdc-0e93-4435-8317-3451e1cc5bf3",
+   "revision_id": "8848d915-7a71-49e8-a15d-287ce7b9aada",
+   "roles": "agent=strengthening-exercise, target=shoulder-pain",
+   "assertion": "Strengthening exercise alone was associated with a large reduction in shoulder pain in cohort studies without comparators (very low quality of evidence).",
+   "verdict": "ok",
+   "reason": "Strengthening was associated with substantial pain reduction."
+  },
+  {
+   "relation_id": "c91905a3-242a-4aa7-aed2-ad46d3582e31",
+   "revision_id": "8166caf1-ffcb-45d9-b943-926ec7a00b2c",
+   "roles": "agent=strengthening-exercise, agent=stretching-exercise, target=shoulder-pain",
+   "assertion": "Strengthening exercise combined with stretching exercises was associated with a large reduction in shoulder pain in cohort studies without comparators (very low quality of evidence).",
+   "verdict": "ok",
+   "reason": "Combined exercises were associated with less pain."
+  },
+  {
+   "relation_id": "71fc3ae8-463a-40e8-8e9b-5463da036bf3",
+   "revision_id": "2826d090-e014-4a26-971d-0aa19ed8a2df",
+   "roles": "agent=core-stability-exercise, condition=chronic-low-back-pain, population=adults, target=pain",
+   "assertion": "In adults with chronic nonspecific low back pain, core stability exercise was associated with a significant reduction in pain at 3 months in a meta-analysis.",
+   "verdict": "ok",
+   "reason": "Pain decreased significantly at three months."
+  },
+  {
+   "relation_id": "10406ecb-b695-4f76-9b86-355f6f66c5be",
+   "revision_id": "658f8812-dd02-4d8d-b596-c96d9eb5a919",
+   "roles": "agent=core-stability-exercise, condition=chronic-low-back-pain, control_group=general-exercise, population=adults, target=back-specific-functional-status",
+   "assertion": "Core stability exercise improved functional status versus general exercise at 3 months in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Function improved more than with general exercise."
+  },
+  {
+   "relation_id": "225643f2-6daa-4d38-988c-f952c95dbf9d",
+   "revision_id": "60bfff16-58d7-4bb0-887b-73b00e7825b6",
+   "roles": "agent=core-stability-exercise, condition=chronic-low-back-pain, control_group=general-exercise, population=adults, target=pain",
+   "assertion": "In the short term, core stability exercise was more effective than general exercise for decreasing pain in patients with low back pain.",
+   "verdict": "ok",
+   "reason": "Short-term pain reduction exceeded general exercise."
+  },
+  {
+   "relation_id": "5139d716-78ab-4f84-a67f-aa30c6b61b8f",
+   "revision_id": "89c986c4-c16c-453e-a6c7-4c067aa9a17f",
+   "roles": "agent=motor-control-exercise, condition=chronic-non-specific-low-back-pain, control_group=minimal-treatment, target=pain",
+   "assertion": "Low to moderate quality evidence indicates MCE improves pain compared with minimal intervention at short, intermediate and long-term follow-up, with medium effect sizes.",
+   "verdict": "ok",
+   "reason": "Pain improved more than with minimal intervention."
+  },
+  {
+   "relation_id": "590aa319-b701-42b6-b48e-d35fb9803e15",
+   "revision_id": "0e0b01c2-b175-46fc-be05-09c92ccad10c",
+   "roles": "agent=motor-control-exercise, condition=chronic-non-specific-low-back-pain, control_group=exercise, control_group=electrophysical-agents, target=pain",
+   "assertion": "Very low to low quality evidence suggests MCE is clinically more effective than exercise plus electrophysical agents for pain.",
+   "verdict": "ok",
+   "reason": "Pain outcomes favored motor control exercise."
+  },
+  {
+   "relation_id": "ec4d90a6-c030-4709-9216-7c55f6cda3fe",
+   "revision_id": "83809027-7244-4c37-8b12-ac5947306d8a",
+   "roles": "agent=motor-control-exercise, condition=chronic-non-specific-low-back-pain, control_group=exercise, control_group=electrophysical-agents, target=disability",
+   "assertion": "Very low to low quality evidence suggests MCE is clinically more effective than exercise plus electrophysical agents for disability.",
+   "verdict": "ok",
+   "reason": "Disability outcomes favored motor control exercise."
+  },
+  {
+   "relation_id": "4edb7db0-9e0f-45fb-88f5-184435af215a",
+   "revision_id": "946179f2-c694-4a97-9110-7d43bd0ac2d4",
+   "roles": "agent=motor-control-exercise, condition=chronic-non-specific-low-back-pain, control_group=exercise, control_group=electrophysical-agents, target=global-impression-of-recovery",
+   "assertion": "Very low to low quality evidence suggests MCE is clinically more effective than exercise plus electrophysical agents for global impression of recovery.",
+   "verdict": "ok",
+   "reason": "Global recovery ratings favored motor control exercise."
+  },
+  {
+   "relation_id": "eafea5ec-ae2c-4350-bfd2-872be781295c",
+   "revision_id": "1a755cf6-e741-438c-ab75-ceb98b244e1e",
+   "roles": "agent=motor-control-exercise, condition=chronic-non-specific-low-back-pain, control_group=exercise, control_group=electrophysical-agents, target=quality-of-life",
+   "assertion": "Very low to low quality evidence suggests MCE is clinically more effective than exercise plus electrophysical agents for quality of life.",
+   "verdict": "ok",
+   "reason": "Quality of life favored motor control exercise."
+  },
+  {
+   "relation_id": "5cf26804-10f2-4111-a6c9-2def623aaecf",
+   "revision_id": "5f110662-7122-48b1-8717-2deeebe81461",
+   "roles": "agent=motor-control-exercise, control_group=minimal-treatment, target=chronic-non-specific-low-back-pain",
+   "assertion": "Very low to moderate quality evidence indicates MCE has a clinically important effect compared with minimal intervention for chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Clinically important benefit over minimal intervention."
+  },
+  {
+   "relation_id": "40b1c7d0-db6d-463f-9933-304562e06750",
+   "revision_id": "c33b495e-db08-4550-a8ae-8e2648a4f20a",
+   "roles": "agent=raloxifene, target=vertebral-fractures",
+   "assertion": "Raloxifene for 36 months or more reduced radiographic vertebral fractures (low to moderate CoE).",
+   "verdict": "ok",
+   "reason": "Raloxifene reduced radiographic vertebral fractures."
+  },
+  {
+   "relation_id": "1f138299-5530-4403-881b-dc52008aa842",
+   "revision_id": "44d28531-ba07-40cb-968b-178b4cc00522",
+   "roles": "agent=bazedoxifene, target=vertebral-fractures",
+   "assertion": "Bazedoxifene for 36 months or more reduced radiographic vertebral fractures (low to moderate CoE).",
+   "verdict": "ok",
+   "reason": "Bazedoxifene reduced radiographic vertebral fractures."
+  },
+  {
+   "relation_id": "260b839b-90a1-4cb8-b70a-bbf3e68548f0",
+   "revision_id": "1fd1e8ac-5dd0-4205-a933-7d4a0a2111ab",
+   "roles": "agent=platelet-rich-plasma, condition=carpal-tunnel-syndrome, control_group=control-group, measured_by=visual-analog-scale, target=pain",
+   "assertion": "In patients with carpal tunnel syndrome, VAS pain scores at 3 and 6 months were significantly lower with US-guided PRP than in controls, with low or very low certainty of evidence.",
+   "verdict": "ok",
+   "reason": "PRP significantly lowered pain versus controls."
+  },
+  {
+   "relation_id": "3ec77b80-737f-4e6a-b792-37fc72ac9370",
+   "revision_id": "e3e8c766-878d-4955-8be5-6ebacae52475",
+   "roles": "agent=platelet-rich-plasma, condition=carpal-tunnel-syndrome, control_group=control-group, measured_by=boston-carpal-tunnel-questionnaire, target=symptom-severity",
+   "assertion": "In patients with carpal tunnel syndrome, BCTQ severity scores at 1, 3 and 6 months were significantly lower with US-guided PRP than in controls, with low or very low certainty of evidence.",
+   "verdict": "ok",
+   "reason": "Symptom severity scores were lower with PRP."
+  },
+  {
+   "relation_id": "57ea18f7-2f1a-4792-8614-e0391bf54d9b",
+   "revision_id": "9b8d9dcf-4e9b-45da-958f-0b0a87507894",
+   "roles": "agent=lidocaine, condition=breast-cancer, control_group=parenteral-analgesia, target=postoperative-pain",
+   "assertion": "Lidocaine infusion reduced postoperative pain at 1 h by a mean difference of -0.65 cm, a statistically significant but not clinically important difference (1.1 cm threshold).",
+   "verdict": "ok",
+   "reason": "Postoperative pain decreased significantly at one hour."
+  },
+  {
+   "relation_id": "6f6f6340-c452-4035-bec6-4238c7853b99",
+   "revision_id": "243e93d4-a20d-433a-a495-2495608cfd3b",
+   "roles": "agent=lidocaine, condition=breast-cancer, control_group=parenteral-analgesia, target=oral-morphine-consumption",
+   "assertion": "Lidocaine infusion reduced oral morphine consumption by 7.06 mg over the first 24 h only, a statistically significant but not clinically important difference (30 mg threshold).",
+   "verdict": "ok",
+   "reason": "First-day oral morphine use decreased significantly."
+  },
+  {
+   "relation_id": "1119958b-d7a3-48b1-8ce9-b8f8da740619",
+   "revision_id": "e5f45d55-b339-48c3-9726-d6064224d499",
+   "roles": "agent=phlebotonics, condition=chronic-venous-insufficiency, control_group=placebo, location=lower-legs, target=oedema",
+   "assertion": "Moderate-certainty evidence suggests phlebotonics probably reduce oedema slightly in the lower legs compared with placebo in CVI.",
+   "verdict": "ok",
+   "reason": "Phlebotonics probably slightly reduce lower-leg oedema."
+  },
+  {
+   "relation_id": "c88c04c2-ad33-4b4d-a6bf-76e1875b91ab",
+   "revision_id": "544020e9-4db4-42db-83b0-f1ac8e5af759",
+   "roles": "agent=onabotulinumtoxina, target=migraine",
+   "assertion": "BoNT-A is a low-cost option for treating various kinds of migraines.",
+   "verdict": "ok",
+   "reason": "Presented as a treatment for various migraines."
+  },
+  {
+   "relation_id": "82f0becb-a714-4e9f-836e-66687ff76a7a",
+   "revision_id": "76f4cd6b-96d3-44ff-9060-45299afc747a",
+   "roles": "agent=onabotulinumtoxina, target=episodic-migraine",
+   "assertion": "BoNT-A is described as a low-cost treatment option for episodic migraine.",
+   "verdict": "ok",
+   "reason": "Presented as an episodic migraine treatment."
+  },
+  {
+   "relation_id": "4a1ba1a6-e4e3-4c23-b7a7-077f07810127",
+   "revision_id": "2f860795-ea8c-403e-826c-5c480f95bf5e",
+   "roles": "agent=onabotulinumtoxina, target=migraine",
+   "assertion": "BoNT-A is described as a low-cost treatment option for unilateral migraine.",
+   "verdict": "ok",
+   "reason": "Presented as a unilateral migraine treatment."
+  },
+  {
+   "relation_id": "906a9599-facb-444f-a53c-91c0c1d071d7",
+   "revision_id": "267f5618-e90c-4645-8b0c-adb09dc571b0",
+   "roles": "agent=onabotulinumtoxina, target=chronic-migraine",
+   "assertion": "BoNT-A is described as a low-cost treatment option for chronic migraine.",
+   "verdict": "ok",
+   "reason": "Presented as a chronic migraine treatment."
+  },
+  {
+   "relation_id": "39966a29-ed1b-4aa7-84d2-e0cba5c251f8",
+   "revision_id": "4eca5d1b-81ac-4980-b5ba-edb22185d27b",
+   "roles": "agent=onabotulinumtoxina, target=vestibular-migraine",
+   "assertion": "BoNT-A is described as a low-cost treatment option for vestibular migraine.",
+   "verdict": "ok",
+   "reason": "Presented as a vestibular migraine treatment."
+  },
+  {
+   "relation_id": "3f1b261c-da6d-4a90-829a-3c23a06e84f3",
+   "revision_id": "0778ab6c-2829-4886-b500-c63bac605629",
+   "roles": "agent=mhealth, condition=chronic-low-back-pain, population=adults, target=quality-of-life",
+   "assertion": "A systematic review of RCTs found beneficial effects of mHealth systems on quality of life in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "mHealth improved quality of life."
+  },
+  {
+   "relation_id": "b8a139c7-4677-46a3-b97e-a2d500eb7679",
+   "revision_id": "8067ff13-3162-42a5-b2a3-92d8fdc4b3f7",
+   "roles": "agent=mhealth, condition=chronic-low-back-pain, population=adults, target=functional-disability",
+   "assertion": "A systematic review of RCTs found beneficial effects of mHealth systems in reducing functional disability in adults with chronic low back pain.",
+   "verdict": "ok",
+   "reason": "mHealth reduced functional disability."
+  },
+  {
+   "relation_id": "1e2397d7-8cbd-484f-8957-5527c592b3e0",
+   "revision_id": "c4125684-2851-48df-8ace-780fc7ab62f0",
+   "roles": "agent=mindfulness-meditation, condition=fibromyalgia, target=psqi",
+   "assertion": "Mindfulness meditation was associated with a lower PSQI score at short-term follow-up in fibromyalgia syndrome patients (very low-certainty evidence).",
+   "verdict": "ok",
+   "reason": "Short-term PSQI scores were lower."
+  },
+  {
+   "relation_id": "f8ccb3b9-0569-4ee0-a8c0-cc12c082546e",
+   "revision_id": "987786cf-f294-4d44-b317-d4e8d749b634",
+   "roles": "agent=mindfulness-meditation, condition=fibromyalgia, target=pss",
+   "assertion": "Mindfulness meditation was associated with decreased PSS scores at short-term follow-up in fibromyalgia syndrome patients (very low-certainty evidence).",
+   "verdict": "ok",
+   "reason": "Short-term PSS scores were lower."
+  },
+  {
+   "relation_id": "00515efb-2944-4d68-b968-318ef08a3f39",
+   "revision_id": "3303e444-bf70-4053-ba72-aedcb08d6e32",
+   "roles": "agent=mindfulness-meditation, condition=fibromyalgia, target=quality-of-life",
+   "assertion": "Very low to moderate certainty evidence indicates mindfulness meditation improves quality of life in patients with fibromyalgia syndrome in the short term.",
+   "verdict": "ok",
+   "reason": "Quality of life improved short term."
+  },
+  {
+   "relation_id": "8c2c0303-5fd0-41b3-9b5d-0afd9b3ace12",
+   "revision_id": "d95e68ba-f147-4707-833c-91f5b65de12d",
+   "roles": "agent=mindfulness-meditation, condition=fibromyalgia, target=stress",
+   "assertion": "Very low to moderate certainty evidence indicates mindfulness meditation relieves stress in patients with fibromyalgia syndrome in the short term.",
+   "verdict": "ok",
+   "reason": "Mindfulness relieved stress short term."
+  },
+  {
+   "relation_id": "abae91f4-1a7b-4086-bed9-d5a5fa01f229",
+   "revision_id": "6e68342b-3030-45f1-b7a6-edf4f7e28f2c",
+   "roles": "agent=mindfulness-meditation, condition=fibromyalgia, target=insomnia",
+   "assertion": "Very low to moderate certainty evidence indicates mindfulness meditation relieves insomnia in patients with fibromyalgia syndrome in the short term.",
+   "verdict": "ok",
+   "reason": "Mindfulness relieved insomnia short term."
+  },
+  {
+   "relation_id": "1542e759-d427-43e2-be80-44c0cadd3b05",
+   "revision_id": "2c370770-63f4-47a8-a5b4-482a11d6bc98",
+   "roles": "agent=mindfulness-meditation, condition=fibromyalgia, target=depression",
+   "assertion": "Very low to moderate certainty evidence indicates mindfulness meditation relieves depression in patients with fibromyalgia syndrome in the short term.",
+   "verdict": "ok",
+   "reason": "Mindfulness relieved depression short term."
+  },
+  {
+   "relation_id": "8d7b00e6-13c1-4306-beaa-b82b078b4fa6",
+   "revision_id": "670a817a-2be0-486c-bb63-e36c853e4313",
+   "roles": "agent=dexmedetomidine, condition=obesity, control_group=placebo-or-no-intervention, population=adult-surgical-patients, target=postoperative-opioid-consumption",
+   "assertion": "Dexmedetomidine significantly reduced postoperative opioid consumption versus placebo/no intervention or a comparator in adult surgical patients with obesity.",
+   "verdict": "ok",
+   "reason": "Dexmedetomidine significantly reduced postoperative opioid use."
+  },
+  {
+   "relation_id": "1b7b0a09-cb23-4306-ac2d-b9c58e005cc3",
+   "revision_id": "bcf40d3d-39b7-4c7a-bec9-037c951a54c9",
+   "roles": "agent=ketamine, condition=obesity, control_group=placebo-or-no-intervention, population=adult-surgical-patients, target=postoperative-opioid-consumption",
+   "assertion": "Ketamine significantly reduced postoperative opioid consumption versus placebo/no intervention or a comparator in adult surgical patients with obesity.",
+   "verdict": "ok",
+   "reason": "Ketamine significantly reduced postoperative opioid use."
+  },
+  {
+   "relation_id": "b48daa43-44ca-491d-a09e-0d8cebe418be",
+   "revision_id": "c408dc66-8fee-42f4-a649-26a02c665e1c",
+   "roles": "agent=lidocaine, condition=obesity, control_group=placebo-or-no-intervention, population=adult-surgical-patients, target=postoperative-opioid-consumption",
+   "assertion": "Lidocaine significantly reduced postoperative opioid consumption versus placebo/no intervention or a comparator in adult surgical patients with obesity.",
+   "verdict": "ok",
+   "reason": "Lidocaine significantly reduced postoperative opioid use."
+  },
+  {
+   "relation_id": "d6344034-3969-42fb-aa77-7ac3ece36bd2",
+   "revision_id": "85291d78-626a-46a3-b235-089c35b52ff9",
+   "roles": "agent=magnesium, condition=obesity, control_group=placebo-or-no-intervention, population=adult-surgical-patients, target=postoperative-opioid-consumption",
+   "assertion": "Magnesium significantly reduced postoperative opioid consumption versus placebo/no intervention or a comparator in adult surgical patients with obesity.",
+   "verdict": "ok",
+   "reason": "Magnesium significantly reduced postoperative opioid use."
+  },
+  {
+   "relation_id": "4c224e9d-dd1b-4b71-9b24-e57f2103f346",
+   "revision_id": "7f236eba-7338-4015-9070-8edb781ecac1",
+   "roles": "agent=gabapentin, condition=obesity, control_group=placebo-or-no-intervention, population=adult-surgical-patients, target=postoperative-opioid-consumption",
+   "assertion": "Gabapentin significantly reduced postoperative opioid consumption versus placebo/no intervention or a comparator in adult surgical patients with obesity.",
+   "verdict": "ok",
+   "reason": "Gabapentin significantly reduced postoperative opioid use."
+  },
+  {
+   "relation_id": "a4c2c516-25e0-44c5-be31-b6c2e68bdf6c",
+   "revision_id": "6d9417d4-3290-439a-8f3b-aab18bec8cd9",
+   "roles": "agent=neural-mobilization, condition=chronic-low-back-pain, measured_by=oswestry-disability-index, target=disability",
+   "assertion": "In chronic low back pain, disability measured by the Oswestry Disability Questionnaire improved following neural mobilization.",
+   "verdict": "ok",
+   "reason": "Oswestry disability improved after neural mobilization."
+  },
+  {
+   "relation_id": "1c35ef4f-0f7c-43bd-a558-0836c222186c",
+   "revision_id": "d7bf6908-7fc5-4e20-8d91-e84de7a8d81b",
+   "roles": "agent=neural-mobilization, condition=chronic-low-back-pain, target=pain",
+   "assertion": "In chronic low back pain, pain intensity improved following neural mobilization.",
+   "verdict": "ok",
+   "reason": "Pain intensity improved after neural mobilization."
+  },
+  {
+   "relation_id": "050ae5b2-2552-45e0-addb-4a54d3f94674",
+   "revision_id": "dcb64c6c-63ae-49f5-9f78-ee4d48d36042",
+   "roles": "agent=acupuncture, condition=cancer, population=palliative-care-patients, target=pain",
+   "assertion": "A systematic review of five randomised controlled trials (n=189) indicated a favourable effect of acupuncture on pain relief in palliative care for patients with cancer, though low-level evidence limits reliability.",
+   "verdict": "ok",
+   "reason": "Limited evidence suggests acupuncture relieved pain."
+  },
+  {
+   "relation_id": "4faa7d0e-e65a-4da0-9a31-ab08d24d12ff",
+   "revision_id": "c1779425-efac-4a37-829b-e75048b2ca57",
+   "roles": "agent=compression-bandages-or-stockings, condition=venous-leg-ulcers, target=wound-healing",
+   "assertion": "People with venous leg ulcers using compression bandages or stockings probably achieve complete wound healing more quickly than with no compression.",
+   "verdict": "ok",
+   "reason": "Compression probably speeds complete wound healing."
+  },
+  {
+   "relation_id": "c4078e9c-42b7-47a3-9519-bfbf8e0f40f8",
+   "revision_id": "b6618133-6138-4f07-bca4-6a24892472c7",
+   "roles": "agent=compression-bandages-or-stockings, condition=venous-leg-ulcers, target=pain",
+   "assertion": "Compression bandages or stockings probably reduce pain in people with venous leg ulcers compared with no compression.",
+   "verdict": "ok",
+   "reason": "Compression probably reduces pain."
+  },
+  {
+   "relation_id": "37920a4e-7159-4854-bcde-de026e5a9964",
+   "revision_id": "eea73667-d029-4a0a-8050-f95dc33d06a8",
+   "roles": "agent=cannabinoids, target=tolerability",
+   "assertion": "Cannabis based medicines, cannabis, and cannabinoids resulted in poor tolerability across various conditions (moderate certainty).",
+   "verdict": "contradicts",
+   "reason": "Cannabinoids were poorly tolerated."
+  },
+  {
+   "relation_id": "c8b2bc16-ae7c-43b2-9727-dd772e263f47",
+   "revision_id": "f2a60e0b-6fe5-40ba-8910-23ba752974c9",
+   "roles": "agent=cannabis-based-medicines, target=tolerability",
+   "assertion": "Cannabis based medicines, cannabis, and cannabinoids resulted in poor tolerability across various conditions (moderate certainty).",
+   "verdict": "contradicts",
+   "reason": "Cannabis-based medicines were poorly tolerated."
+  },
+  {
+   "relation_id": "519ed5cb-f96a-480b-bf1c-59738c7ab102",
+   "revision_id": "d89d7f04-5d15-4baf-9ac8-f94b9946e406",
+   "roles": "agent=cannabis, target=tolerability",
+   "assertion": "Cannabis based medicines, cannabis, and cannabinoids resulted in poor tolerability across various conditions (moderate certainty).",
+   "verdict": "contradicts",
+   "reason": "Cannabis was poorly tolerated."
+  },
+  {
+   "relation_id": "39279e1f-6b5b-420f-9910-4a4d5270bf9b",
+   "revision_id": "d59df4a7-3007-4f19-8155-265b6df25e9d",
+   "roles": "agent=cannabis-based-medicines, target=multiple-sclerosis",
+   "assertion": "The review concludes cannabis based medicines are effective in people with multiple sclerosis, but not without adverse events.",
+   "verdict": "ok",
+   "reason": "Effective in multiple sclerosis despite adverse events."
+  },
+  {
+   "relation_id": "aeb20faa-41e4-4c57-a1cf-ffb8b2a4a357",
+   "revision_id": "032da209-c739-46ec-b0b4-546862ddbdf1",
+   "roles": "agent=cannabis-based-medicines, target=chronic-pain",
+   "assertion": "The review concludes cannabis based medicines are effective in people with chronic pain, but not without adverse events.",
+   "verdict": "ok",
+   "reason": "Effective for chronic pain despite adverse events."
+  },
+  {
+   "relation_id": "d04c129e-c5de-4f22-82a0-0ca5398c37ea",
+   "revision_id": "c3a2c6fe-05d3-4e43-9f79-c83092c18ab8",
+   "roles": "agent=cannabis-based-medicines, target=inflammatory-bowel-disease",
+   "assertion": "The review concludes cannabis based medicines are effective in people with inflammatory bowel disease, but not without adverse events.",
+   "verdict": "ok",
+   "reason": "Effective despite adverse events."
+  },
+  {
+   "relation_id": "a5b0bab0-eb78-4f3c-9f38-95bfc249fe87",
+   "revision_id": "cf89a4bb-2a64-4d19-8e47-7738e71c0894",
+   "roles": "agent=starch-reduced-and-sucrose-reduced-diet, condition=irritable-bowel-syndrome, control_group=habitual-diet, target=global-ibs-symptoms",
+   "assertion": "In a network meta-analysis of RCTs in IBS, a starch-reduced and sucrose-reduced diet reduced the risk of global IBS symptoms not improving versus a habitual diet (two trials).",
+   "verdict": "ok",
+   "reason": "Global IBS symptoms improved more often."
+  },
+  {
+   "relation_id": "7aebfb23-257b-4322-a92c-783928a5f784",
+   "revision_id": "1c566a9b-46fd-4e2f-ae4c-8a3356b8cc78",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=habitual-diet, target=global-ibs-symptoms",
+   "assertion": "In a network meta-analysis of RCTs in IBS, a low FODMAP diet reduced the risk of global IBS symptoms not improving versus a habitual diet (24 trials).",
+   "verdict": "ok",
+   "reason": "Global IBS symptoms improved more often."
+  },
+  {
+   "relation_id": "6c58c417-e76c-4a5b-8141-4b36e2be3a80",
+   "revision_id": "162cca18-dfab-4865-9727-fe447e1ac241",
+   "roles": "agent=bda-nice-diet, condition=irritable-bowel-syndrome, control_group=habitual-diet, target=global-ibs-symptoms",
+   "assertion": "In a network meta-analysis of RCTs in IBS, a BDA/NICE diet reduced the risk of global IBS symptoms not improving versus a habitual diet (eight trials), with low or very low confidence.",
+   "verdict": "ok",
+   "reason": "Global IBS symptoms improved despite low confidence."
+  },
+  {
+   "relation_id": "0a95f566-ff82-49d9-8ba4-cc0cd725c983",
+   "revision_id": "a590f7e9-1148-454f-bcb1-11e5c8da800e",
+   "roles": "agent=starch-reduced-and-sucrose-reduced-diet, condition=irritable-bowel-syndrome, control_group=habitual-diet, target=pain",
+   "assertion": "In IBS, a starch-reduced and sucrose-reduced diet reduced the risk of abdominal pain not improving versus a habitual diet (two trials).",
+   "verdict": "ok",
+   "reason": "Abdominal pain improved more often."
+  },
+  {
+   "relation_id": "233daf79-9ea1-4111-87e2-737686d32cd9",
+   "revision_id": "b990716f-9aa2-49ec-97fa-b7612ae0596d",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=habitual-diet, target=pain",
+   "assertion": "In IBS, a low FODMAP diet reduced the risk of abdominal pain not improving versus a habitual diet (23 trials).",
+   "verdict": "ok",
+   "reason": "Abdominal pain improved more often."
+  },
+  {
+   "relation_id": "70aebcf8-d570-401b-bb2a-ee7bc023c07d",
+   "revision_id": "0ddfb272-fb5d-458b-914f-74dd47d8e119",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=habitual-diet, target=abdominal-bloating-or-distension",
+   "assertion": "In IBS, a low FODMAP diet was superior to a habitual diet for abdominal bloating or distension (23 trials).",
+   "verdict": "ok",
+   "reason": "Superior for abdominal bloating or distension."
+  },
+  {
+   "relation_id": "476ab6e8-4a95-4f0a-b7e5-ec31967b87e8",
+   "revision_id": "25113959-1138-4689-b261-5659ca2b6f7f",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=bda-nice-diet, target=bowel-habit",
+   "assertion": "In IBS, a low FODMAP diet was superior to a BDA/NICE diet for bowel habit.",
+   "verdict": "ok",
+   "reason": "Superior for bowel habit."
+  },
+  {
+   "relation_id": "80310d92-7270-46eb-b595-32967e3b634e",
+   "revision_id": "de6fd562-8acd-4e9b-82a0-a07a8c2456ea",
+   "roles": "agent=low-fodmap-diet, condition=fibromyalgia, target=pain",
+   "assertion": "In this systematic review of dietary interventions for fibromyalgia, significant improvements in reported pain were observed with low FODMAP diets.",
+   "verdict": "ok",
+   "reason": "Reported fibromyalgia pain improved significantly."
+  },
+  {
+   "relation_id": "099c444a-c678-4afe-bb69-10f576f3cc13",
+   "revision_id": "72b06afc-100f-4dea-b9f9-d1ee689d3c68",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, control_group=attention-control, control_group=placebo, target=pain",
+   "assertion": "In people with knee OA, low-certainty evidence indicates exercise may slightly improve pain immediately post-intervention compared with attention control/placebo (mean 8.70 points better on 0-100).",
+   "verdict": "ok",
+   "reason": "Exercise may slightly improve pain versus placebo."
+  },
+  {
+   "relation_id": "0104403b-b68a-4ef3-a59c-be07e50786a2",
+   "revision_id": "246f21a2-cad2-4202-b10a-e54bef3f525a",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, control_group=no-treatment, control_group=limited-education, target=pain",
+   "assertion": "Compared with no treatment/usual care/limited education, low-certainty evidence indicates exercise may improve pain immediately post-intervention in knee OA.",
+   "verdict": "ok",
+   "reason": "Exercise may improve pain immediately afterward."
+  },
+  {
+   "relation_id": "a3dc2cd2-f9af-40b7-a764-e4dbfacdbd35",
+   "revision_id": "68747683-1cd2-41de-9224-08de52ac79c5",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, control_group=no-treatment, control_group=limited-education, target=physical-function",
+   "assertion": "Compared with no treatment/usual care/limited education, exercise likely improves physical function in knee OA.",
+   "verdict": "ok",
+   "reason": "Exercise likely improves physical function."
+  },
+  {
+   "relation_id": "64385928-c069-4173-8fed-44835970fb37",
+   "revision_id": "c945a9d8-c177-4df6-b895-b132de352022",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, control_group=no-treatment, control_group=limited-education, target=quality-of-life",
+   "assertion": "Compared with no treatment/usual care/limited education, exercise likely results in a slight improvement in quality of life in knee OA.",
+   "verdict": "ok",
+   "reason": "Quality of life likely improves slightly."
+  },
+  {
+   "relation_id": "7dacabc8-8736-40e1-add4-e69abc9fb2a6",
+   "revision_id": "eb989c7d-a6de-4819-a2ce-bef868b10c34",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, target=pain",
+   "assertion": "Low- to moderate-certainty evidence indicates exercise probably improves pain in knee OA in the short term, though of uncertain clinical importance.",
+   "verdict": "ok",
+   "reason": "Exercise probably improves short-term pain."
+  },
+  {
+   "relation_id": "60e537e2-d6b6-4201-a898-6244d783cfe5",
+   "revision_id": "1f986be5-b7c2-469c-84d1-926d568c20c3",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, target=physical-function",
+   "assertion": "Low- to moderate-certainty evidence indicates exercise probably improves physical function in knee OA in the short term, though of uncertain clinical importance.",
+   "verdict": "ok",
+   "reason": "Exercise probably improves short-term physical function."
+  },
+  {
+   "relation_id": "896e4c19-bb45-44ef-8e51-f08828f3a4dd",
+   "revision_id": "f06ac64b-60a6-42a7-bec2-9b68c06ac9b9",
+   "roles": "agent=exercise, condition=knee-osteoarthritis, target=quality-of-life",
+   "assertion": "Low- to moderate-certainty evidence indicates exercise probably improves quality of life in knee OA in the short term, though of uncertain clinical importance.",
+   "verdict": "ok",
+   "reason": "Short-term quality of life probably improves."
+  },
+  {
+   "relation_id": "83e5b864-deda-4579-a384-8b28015c1e77",
+   "revision_id": "c71f1766-415a-40ab-9091-0183e2a0ded3",
+   "roles": "agent=expectation-interventions, control_group=no-expectation-intervention, target=pain",
+   "assertion": "In a study-level meta-analysis of placebo analgesia studies, expectation interventions had a moderate effect on pain intensity compared with no expectation intervention.",
+   "verdict": "ok",
+   "reason": "Expectation interventions had a moderate analgesic effect."
+  },
+  {
+   "relation_id": "7ec57013-55e7-4083-b927-1da813a8c1a7",
+   "revision_id": "d37377ce-f9c5-4066-b775-c66c98f0d0a0",
+   "roles": "agent=exercise-therapy, condition=chronic-low-back-pain, control_group=manual-therapy, population=adults, target=disability",
+   "assertion": "In long-term follow-up, meta-analysis showed a statistically significant but not clinically relevant difference favouring ET over MT for disability in people with CLBP aged 18-54 years.",
+   "verdict": "ok",
+   "reason": "Statistically significant difference favored exercise therapy."
+  },
+  {
+   "relation_id": "bb745eca-f32e-429e-9e20-9b502cd5e4de",
+   "revision_id": "b387b69b-1a28-46d5-b3ed-c2a16ffe1045",
+   "roles": "agent=acupuncture, condition=cervical-radiculopathy, population=adults, target=pain",
+   "assertion": "Very-low certainty evidence supports acupuncture for pain in the immediate to short-term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Evidence supports short-term pain relief."
+  },
+  {
+   "relation_id": "72ebe72a-683b-4eb3-8fb0-ee334e668fcf",
+   "revision_id": "70b9774c-baec-4448-9b14-77128a237685",
+   "roles": "agent=acupuncture, condition=cervical-radiculopathy, population=adults, target=disability",
+   "assertion": "Very-low certainty evidence supports acupuncture for disability in the immediate to short-term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Evidence supports short-term disability improvement."
+  },
+  {
+   "relation_id": "5d1616e0-3343-4516-8dc9-38fb72ed88d0",
+   "revision_id": "ce14357d-5ac9-45c8-99f4-3499d1116a69",
+   "roles": "agent=prednisolone, condition=cervical-radiculopathy, population=adults, target=pain",
+   "assertion": "Very-low certainty evidence supports prednisolone for pain in the immediate to short-term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Evidence supports short-term pain relief."
+  },
+  {
+   "relation_id": "296ec5d8-df97-48e9-ad1a-91ece856f3e0",
+   "revision_id": "fe4a24bf-d601-4358-888c-06cc73acd49d",
+   "roles": "agent=prednisolone, condition=cervical-radiculopathy, population=adults, target=disability",
+   "assertion": "Very-low certainty evidence supports prednisolone for disability in the immediate to short-term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Evidence supports short-term disability improvement."
+  },
+  {
+   "relation_id": "33302b93-e5ea-40d4-bb32-32f013f22b5a",
+   "revision_id": "bca570ec-f054-454f-9dbc-9c67cfecafc3",
+   "roles": "agent=cervical-manipulation, condition=cervical-radiculopathy, population=adults, target=pain",
+   "assertion": "Very-low certainty evidence supports cervical manipulation for pain in the immediate to short-term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Evidence supports short-term pain relief."
+  },
+  {
+   "relation_id": "f0059d15-f4fd-4cbb-9d7f-81b200cf5376",
+   "revision_id": "4a6bc4d5-99e3-4194-8a0e-acfdcd349827",
+   "roles": "agent=cervical-manipulation, condition=cervical-radiculopathy, population=adults, target=disability",
+   "assertion": "Very-low certainty evidence supports cervical manipulation for disability in the immediate to short-term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Evidence supports short-term disability improvement."
+  },
+  {
+   "relation_id": "c41572ac-0211-43ce-9fba-f118b305ccc6",
+   "revision_id": "60fec46d-5da7-49f1-bee6-e1a0000262c9",
+   "roles": "agent=low-level-laser-therapy, condition=cervical-radiculopathy, population=adults, target=pain",
+   "assertion": "Very-low certainty evidence supports low-level laser therapy for pain in the immediate to short-term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Evidence supports short-term pain relief."
+  },
+  {
+   "relation_id": "c974dbff-18f6-40fd-8e80-1c9af9827c66",
+   "revision_id": "7e2c9b05-41d6-444d-9208-d8243fb038a4",
+   "roles": "agent=low-level-laser-therapy, condition=cervical-radiculopathy, population=adults, target=disability",
+   "assertion": "Very-low certainty evidence supports low-level laser therapy for disability in the immediate to short-term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Evidence supports short-term disability improvement."
+  },
+  {
+   "relation_id": "6d6ddd8f-7ac1-4275-92fc-50cb09e01400",
+   "revision_id": "f44fff2b-927a-4e11-9d9e-a7710e72df95",
+   "roles": "agent=thoracic-manipulation, condition=cervical-radiculopathy, population=adults, target=range-of-motion",
+   "assertion": "Very-low certainty evidence supports thoracic manipulation for improvements in cervical range of motion in the immediate term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Cervical range of motion improved immediately."
+  },
+  {
+   "relation_id": "5caa3105-62d3-478f-b2ae-155bf9c69378",
+   "revision_id": "0c8deddc-739c-4727-8e79-a229de4a25ff",
+   "roles": "agent=low-level-laser-therapy, condition=cervical-radiculopathy, population=adults, target=range-of-motion",
+   "assertion": "Very-low certainty evidence supports low-level laser therapy for improvements in cervical range of motion in the immediate term in adults with cervical radiculopathy.",
+   "verdict": "ok",
+   "reason": "Cervical range of motion improved immediately."
+  },
+  {
+   "relation_id": "0be45473-2166-4bfd-a2c8-df4ef4c1d882",
+   "revision_id": "707a955c-54db-41fb-b901-587c6f1f4587",
+   "roles": "agent=mirror-therapy, control_group=virtual-reality-therapy, target=phantom-limb-pain",
+   "assertion": "The authors conclude that mirror therapy is efficacious in alleviating phantom limb pain and is not more effective than VR.",
+   "verdict": "ok",
+   "reason": "Relieves pain without outperforming virtual reality."
+  },
+  {
+   "relation_id": "f149fea4-4d10-4801-bd5b-1dfe482a187b",
+   "revision_id": "a3b40cc2-173f-4b63-9c29-6bb6f5fc11bc",
+   "roles": "agent=virtual-reality-therapy, control_group=mirror-therapy, target=phantom-limb-pain",
+   "assertion": "The authors conclude that virtual reality therapy is efficacious in alleviating phantom limb pain and is not more effective than mirror therapy.",
+   "verdict": "ok",
+   "reason": "Relieves pain without outperforming mirror therapy."
+  },
+  {
+   "relation_id": "da3bb5d3-9f8a-4986-98ba-27bdbd6fcc96",
+   "revision_id": "82d576e9-93cc-450c-a9e4-b7c349d423f8",
+   "roles": "agent=cognitive-functional-therapy, condition=chronic-non-specific-low-back-pain, target=disability",
+   "assertion": "Low to moderate certainty evidence indicated CFT was effective for disability at short, medium, and long term time points compared with alternate treatments including usual care in chronic nonspecific LBP.",
+   "verdict": "ok",
+   "reason": "Improved disability compared with alternate treatments."
+  },
+  {
+   "relation_id": "2c860d0a-302a-4484-969d-fa1c9cd45b88",
+   "revision_id": "ccace909-7754-4eb9-bffc-4d45ea19a98d",
+   "roles": "agent=cognitive-functional-therapy, condition=chronic-non-specific-low-back-pain, target=pain",
+   "assertion": "Low to moderate certainty evidence indicated CFT is effective for pain in the short and medium terms in chronic nonspecific LBP.",
+   "verdict": "ok",
+   "reason": "Improved short- and medium-term pain."
+  },
+  {
+   "relation_id": "31028ce4-d91d-4881-9bbb-466e06a1ae96",
+   "revision_id": "b6627589-a1ff-41b6-be73-9ec534694954",
+   "roles": "agent=diclofenac, condition=chronic-pain, control_group=placebo, population=adults, target=lack-of-efficacy-withdrawal",
+   "assertion": "In chronic pain conditions, lack-of-efficacy withdrawals were lower with topical diclofenac (6%) than placebo (9%).",
+   "verdict": "ok",
+   "reason": "Fewer withdrawals for inefficacy than placebo."
+  },
+  {
+   "relation_id": "9a6e5b4e-6059-4ce0-9539-49e5cfdd704f",
+   "revision_id": "e8f883a3-48e3-4222-9222-7cdceb96cd54",
+   "roles": "agent=salicylate-rubefacients, condition=chronic-pain, control_group=placebo, population=adults, target=lack-of-efficacy-withdrawal",
+   "assertion": "In chronic pain conditions, lack-of-efficacy withdrawals were lower with topical salicylate (2%) than placebo (7%), very low-quality evidence.",
+   "verdict": "ok",
+   "reason": "Fewer withdrawals for inefficacy than placebo."
+  },
+  {
+   "relation_id": "666d7500-19f6-4eef-8a41-e629ecffab43",
+   "revision_id": "433643e9-55a9-498e-a538-a8bd5daae8f3",
+   "roles": "agent=supine-sleeping-position, target=low-back-pain",
+   "assertion": "Across six observational studies, the supine sleeping position was associated with lower LBP prevalence.",
+   "verdict": "not_treatment",
+   "reason": "Observed sleeping position, not an administered intervention."
+  },
+  {
+   "relation_id": "1cce7f28-1f98-4a3b-8f8e-39c941859115",
+   "revision_id": "14459873-4411-4a81-b263-3d7403c08762",
+   "roles": "agent=laser-hair-removal, condition=hidradenitis-suppurativa, target=adverse-effects",
+   "assertion": "LHR for HS was associated with minimal adverse effects.",
+   "verdict": "ok",
+   "reason": "The intervention had minimal adverse effects."
+  },
+  {
+   "relation_id": "9df27e25-d5d6-450f-b3a2-514b6ff574b6",
+   "revision_id": "b144b1ca-60a5-405a-806a-cfac170802c8",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=control-diet, population=adults, target=irritable-bowel-syndrome",
+   "assertion": "In a meta-analysis of adult IBS studies, the low-FODMAP diet reduced IBS severity by a moderate-to-large extent compared with a control diet.",
+   "verdict": "ok",
+   "reason": "Reduced IBS severity versus control diet."
+  },
+  {
+   "relation_id": "aecbbd80-a78b-435d-bb19-4f03e3dac8e6",
+   "revision_id": "0b4c29ea-c30b-4662-9a01-fbacc0790f51",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=control-diet, population=adults, target=gastrointestinal-issues",
+   "assertion": "The low-FODMAP diet reduces GI symptoms in adult IBS subjects compared with control diets.",
+   "verdict": "ok",
+   "reason": "Reduced gastrointestinal symptoms versus control diets."
+  },
+  {
+   "relation_id": "21f157b9-fe3c-497f-9ece-692f4ac447da",
+   "revision_id": "b691695d-70e2-431f-996b-9dbd0f7a1873",
+   "roles": "agent=low-fodmap-diet, condition=irritable-bowel-syndrome, control_group=control-diet, population=adults, target=quality-of-life",
+   "assertion": "The low-FODMAP diet improves quality of life in adult IBS subjects compared with control diets.",
+   "verdict": "ok",
+   "reason": "Improved quality of life versus control diets."
+  },
+  {
+   "relation_id": "9675cb25-92ed-4152-83f9-dc0e0e18257d",
+   "revision_id": "617fd8c6-70ce-4b4a-a218-720fe9703a9d",
+   "roles": "agent=lack-of-health-care-professional-training, condition=endometriosis, target=endometriosis-diagnosis",
+   "assertion": "Lack of training for health care professionals was identified as a barrier to the diagnosis of endometriosis.",
+   "verdict": "not_treatment",
+   "reason": "Insufficient training is a diagnostic barrier."
+  },
+  {
+   "relation_id": "112bfd04-6cef-4f9f-87b4-c4c206c38a58",
+   "revision_id": "ec6f56d2-6bed-4d0b-afb8-a6dd47787d09",
+   "roles": "agent=poor-explanation-of-oral-contraceptive-pill-use, condition=endometriosis, target=endometriosis-diagnosis",
+   "assertion": "Poor explanation of oral contraceptive pill use in the diagnostic process was identified as a barrier to the diagnosis of endometriosis.",
+   "verdict": "not_treatment",
+   "reason": "Poor explanation is a diagnostic barrier."
+  },
+  {
+   "relation_id": "ac5babee-b990-477e-82dc-52901ce81e4c",
+   "revision_id": "107d0705-225f-443c-bdfc-8db0ca28898b",
+   "roles": "agent=lack-of-noninvasive-diagnostic-method, condition=endometriosis, target=endometriosis-diagnosis",
+   "assertion": "Lack of a noninvasive method of diagnosis was identified as a barrier to the diagnosis of endometriosis.",
+   "verdict": "not_treatment",
+   "reason": "Missing noninvasive methods hinder diagnosis."
+  },
+  {
+   "relation_id": "290e9638-52f4-4e29-ad3d-7a58414b7397",
+   "revision_id": "3c314f48-e1fb-46e0-8d34-773b012af53c",
+   "roles": "agent=cognitive-behavioural-therapy, condition=chronic-pain, control_group=treatment-as-usual, population=adults, target=disability",
+   "assertion": "CBT showed a small benefit over TAU for disability at treatment end in adults with chronic pain (low-quality evidence).",
+   "verdict": "ok",
+   "reason": "Disability improved slightly versus usual care."
+  },
+  {
+   "relation_id": "b167f257-79aa-45f0-b856-370112792e15",
+   "revision_id": "d2ca1126-bec0-495c-83bf-03628d2e566a",
+   "roles": "agent=acceptance-and-commitment-therapy, condition=chronic-pain, control_group=active-controls, population=adults, target=disability",
+   "assertion": "At follow-up, two studies showed a large benefit of ACT versus active control for reducing disability in adults with chronic pain (very low-quality evidence).",
+   "verdict": "ok",
+   "reason": "ACT reduced disability versus active controls."
+  },
+  {
+   "relation_id": "763b7ff8-1758-4aa2-9df8-4ca354d6216b",
+   "revision_id": "4c47a1db-c14c-4cea-8d05-8106152457ac",
+   "roles": "agent=cognitive-behavioural-therapy, condition=chronic-pain, population=adults, target=disability",
+   "assertion": "CBT has small or very small beneficial effects for reducing disability in chronic pain (low-quality evidence).",
+   "verdict": "ok",
+   "reason": "CBT produced small reductions in disability."
+  },
+  {
+   "relation_id": "facece46-ee31-48ae-97cd-04c8f26779e5",
+   "revision_id": "abbb815b-1bc7-4f61-b664-4706db107552",
+   "roles": "agent=acupuncture, condition=pain, control_group=sham-acupuncture, target=pain",
+   "assertion": "In a meta-analysis of RCTs, electroacupuncture was associated with lower pain scores 24 hours after thoracotomy than sham acupuncture (SMD -0.98).",
+   "verdict": "ok",
+   "reason": "Pain scores were lower than with sham."
+  },
+  {
+   "relation_id": "07d374ab-0343-4e96-835e-51cf90dc57ed",
+   "revision_id": "7496fe09-ab26-4db2-99da-6172b39ffb0c",
+   "roles": "agent=acupuncture, condition=pain, control_group=conventional-analgesia, target=pain",
+   "assertion": "In a meta-analysis of RCTs, electroacupuncture was associated with lower pain scores 24 hours after thoracotomy than conventional analgesia (SMD -0.94).",
+   "verdict": "ok",
+   "reason": "Pain was lower than with conventional analgesia."
+  },
+  {
+   "relation_id": "ee2b1521-20d1-496b-b54b-b977c2d4af2d",
+   "revision_id": "765f10d4-34a9-48d1-9369-8bfe32dada54",
+   "roles": "agent=acupuncture, condition=pain, control_group=sham-acupuncture, target=total-opioid-analgesic-dose",
+   "assertion": "In a meta-analysis of RCTs, electroacupuncture was associated with a lower total dose of opioid analgesics than sham acupuncture after thoracotomy (SMD -0.95).",
+   "verdict": "ok",
+   "reason": "Opioid dose was lower than with sham."
+  },
+  {
+   "relation_id": "92576606-052b-4567-98f2-001d00e5fb97",
+   "revision_id": "a420d60b-b62b-4835-b8f0-d690aeafd941",
+   "roles": "agent=acupuncture, condition=pain, control_group=conventional-analgesia, target=total-opioid-analgesic-dose",
+   "assertion": "In a meta-analysis of RCTs, electroacupuncture was associated with a lower total dose of opioid analgesics than conventional analgesia after thoracotomy (SMD -1.96).",
+   "verdict": "ok",
+   "reason": "Opioid dose decreased versus conventional analgesia."
+  },
+  {
+   "relation_id": "57db8711-e67a-4566-8b50-8ad9615ab360",
+   "revision_id": "a4fd9096-9001-4c70-bb51-59fb56770c3d",
+   "roles": "agent=physical-therapy, condition=primary-dysmenorrhea, control_group=no-intervention, control_group=placebo, target=pain",
+   "assertion": "In a meta-analysis of randomized controlled trials in primary dysmenorrhea, physiotherapy treatment showed benefits for pain relief compared with no intervention or placebo.",
+   "verdict": "ok",
+   "reason": "Physiotherapy relieved pain compared with controls."
+  },
+  {
+   "relation_id": "3ecb9bf4-5460-4f8c-8325-3c8ffe09a515",
+   "revision_id": "a8d1ceb1-66f0-4449-b4a3-d3c81e6ed86a",
+   "roles": "agent=mindfulness-meditation, condition=chronic-pain, control_group=all-types-of-controls, population=adults, target=pain",
+   "assertion": "Low-quality evidence from a meta-analysis of 30 RCTs showed that mindfulness meditation was associated with a small decrease in pain compared with all types of controls in adults with chronic pain.",
+   "verdict": "ok",
+   "reason": "Mindfulness slightly reduced pain versus controls."
+  },
+  {
+   "relation_id": "ab97dafe-4e51-4e57-9029-46d0f213ac65",
+   "revision_id": "829fae92-15e4-40f1-9806-d25405e9a38a",
+   "roles": "agent=peripheral-nerve-blocks, condition=hip-fracture, control_group=no-nerve-block-or-sham-block, population=adults-16-and-older, target=pain-on-movement",
+   "assertion": "Across 11 trials, PNBs reduced pain on movement within 30 minutes of block placement in adults with hip fracture compared with no block or sham block (high-certainty evidence).",
+   "verdict": "ok",
+   "reason": "Nerve blocks reduced pain on movement."
+  },
+  {
+   "relation_id": "9fd0cf89-c9b7-48b9-88e3-4e352042e0e2",
+   "revision_id": "151b9de0-5d06-440e-8724-070056483dd0",
+   "roles": "agent=ketamine, control_group=placebo, measured_by=visual-analog-scale, population=adults, target=acute-postoperative-pain",
+   "assertion": "Perioperative intravenous ketamine reduced pain at rest at 24 hours by 5/100 mm VAS versus placebo (19% lower from 26/100 mm).",
+   "verdict": "ok",
+   "reason": "Ketamine reduced resting pain versus placebo."
+  },
+  {
+   "relation_id": "bc53d58a-4f9f-4b8c-b1d7-91abf2a0ddd9",
+   "revision_id": "d9a3a7b6-8bf9-44d5-9ded-0dfbee145664",
+   "roles": "agent=ketamine, control_group=placebo, population=adults, target=acute-postoperative-pain",
+   "assertion": "Perioperative intravenous ketamine reduced pain during movement at 24 hours by 6/100 mm (14% lower from 42/100 mm).",
+   "verdict": "ok",
+   "reason": "Ketamine reduced movement pain versus placebo."
+  },
+  {
+   "relation_id": "90ff116d-2034-4865-8824-e85ad3272962",
+   "revision_id": "c5366719-1ba2-40e3-8e27-d33865ed52c2",
+   "roles": "agent=ketamine, control_group=placebo, population=adults, target=hyperalgesia",
+   "assertion": "Ketamine reduced the area of postoperative hyperalgesia by 7 cm² versus placebo, based on very low-quality evidence.",
+   "verdict": "ok",
+   "reason": "Ketamine reduced the area of hyperalgesia."
+  },
+  {
+   "relation_id": "120f4cd9-b593-4a11-b0d8-d23db2041f1b",
+   "revision_id": "0337039e-dcae-491d-beca-7f5190a45feb",
+   "roles": "agent=heat-therapy, condition=primary-dysmenorrhea, control_group=no-treatment, measured_by=visual-analog-scale, population=women, target=menstrual-pain",
+   "assertion": "One RCT in primary dysmenorrhea showed heat therapy reduced menstrual pain on VAS compared with no treatment.",
+   "verdict": "ok",
+   "reason": "Heat therapy reduced menstrual pain."
+  },
+  {
+   "relation_id": "d598f73f-1742-42f9-bae2-976817ef53b1",
+   "revision_id": "84c1f445-97de-498f-b6dc-39cb9261079e",
+   "roles": "agent=peppermint-oil, control_group=placebo, target=irritable-bowel-syndrome",
+   "assertion": "Peppermint oil was superior to placebo for treating IBS, though adverse events were more frequent and quality of evidence was very low.",
+   "verdict": "ok",
+   "reason": "Peppermint oil improved IBS despite adverse events."
+  },
+  {
+   "relation_id": "4a223316-452a-4c1e-8eab-230977a7cb85",
+   "revision_id": "978b483f-d511-426a-989a-a96cc1ea179b",
+   "roles": "agent=synthetic-thc-analogues, control_group=placebo, population=adults, target=cancer-pain",
+   "assertion": "Single-dose synthetic THC analogues were superior to placebo in reducing moderate-to-severe cancer pain over three to four and a half hours (low certainty).",
+   "verdict": "ok",
+   "reason": "THC analogues reduced cancer pain versus placebo."
+  },
+  {
+   "relation_id": "f0ec4a20-02dd-4f4c-98be-bb002073ef63",
+   "revision_id": "07170f52-b06e-45c9-a42a-d4c6de78e335",
+   "roles": "agent=multimodal-physiotherapy, condition=crps-i, control_group=attention-control, measured_by=impairment-level-sum-score, population=adults, target=disability",
+   "assertion": "In adults with CRPS I, multimodal physiotherapy showed a small improvement in disability at 12 months versus an attention control (very low-certainty evidence).",
+   "verdict": "ok",
+   "reason": "Physiotherapy slightly improved disability versus control."
+  },
+  {
+   "relation_id": "d0f6d418-0325-4bb6-91e5-24799515ae48",
+   "revision_id": "d02ddd72-ead5-4b73-82d8-b855bdbff928",
+   "roles": "agent=intercostal-nerve-block, control_group=systemic-analgesia, population=adults-undergoing-thoracic-surgery, target=postoperative-pain",
+   "assertion": "ICNB vs systemic analgesia was associated with lower static pain 0-6 hours after thoracic surgery in adults.",
+   "verdict": "ok",
+   "reason": "Nerve block lowered early postoperative pain."
+  },
+  {
+   "relation_id": "2911ff59-b30b-491e-8ccb-d24fa37c736f",
+   "revision_id": "4acc66a1-5060-4f61-9818-ad1e10012d06",
+   "roles": "agent=rtus-biofeedback, target=low-back-pain",
+   "assertion": "RTUS biofeedback has been demonstrated effective in the treatment of low back pain.",
+   "verdict": "ok",
+   "reason": "RTUS biofeedback effectively treated low back pain."
+  },
+  {
+   "relation_id": "c06ad928-0870-4dd6-8ca5-de5b77ccf1dd",
+   "revision_id": "d4553f0c-4f78-41e1-ae81-8f30f49e5a02",
+   "roles": "agent=cardiovascular-biofeedback, target=hypertension",
+   "assertion": "Cardiovascular biofeedback methods have been shown to be effective in treating hypertension, although no systematic review has yet been conducted.",
+   "verdict": "ok",
+   "reason": "Biofeedback was reported effective for hypertension."
+  },
+  {
+   "relation_id": "26318d85-8b81-4bcd-a2c0-10715dc421a9",
+   "revision_id": "367d3c38-12e8-4e40-9b87-cbb590924e66",
+   "roles": "agent=cardiovascular-biofeedback, target=heart-failure",
+   "assertion": "Cardiovascular biofeedback methods have been shown to be effective in treating heart failure, although no systematic review has yet been conducted.",
+   "verdict": "ok",
+   "reason": "Biofeedback was reported effective for heart failure."
+  },
+  {
+   "relation_id": "01d4544a-5808-4675-85fb-8cd17dd37cb1",
+   "revision_id": "922c5b63-8229-4ec8-9079-57421c540b3e",
+   "roles": "agent=cardiovascular-biofeedback, target=asthma",
+   "assertion": "Cardiovascular biofeedback methods have been shown to be effective in treating asthma, although no systematic review has yet been conducted.",
+   "verdict": "ok",
+   "reason": "Biofeedback was reported effective for asthma."
+  },
+  {
+   "relation_id": "3f72af13-d47a-4511-9516-3dce65654d8a",
+   "revision_id": "57d4273d-ead5-4ff4-b9d4-dc7012486bf7",
+   "roles": "agent=cardiovascular-biofeedback, target=fibromyalgia",
+   "assertion": "Cardiovascular biofeedback methods have been shown to be effective in treating fibromyalgia, although no systematic review has yet been conducted.",
+   "verdict": "ok",
+   "reason": "Biofeedback was reported effective for fibromyalgia."
+  },
+  {
+   "relation_id": "aa772dd0-f6e1-4534-af6f-f7fc7c4ef063",
+   "revision_id": "111e96a3-c8eb-4267-a346-e31729f17650",
+   "roles": "agent=cardiovascular-biofeedback, target=psychological-disorders",
+   "assertion": "Cardiovascular biofeedback methods have been shown to be effective in treating psychological disorders, although no systematic review has yet been conducted.",
+   "verdict": "ok",
+   "reason": "Biofeedback was reported effective for psychological disorders."
+  },
+  {
+   "relation_id": "c534a946-1413-46fe-a3bf-d228efdfbba5",
+   "revision_id": "0ce17b76-74c9-42e0-bd47-a9c5ff9b1601",
+   "roles": "agent=duloxetine, target=fibromyalgia",
+   "assertion": "Lower quality evidence suggests duloxetine is effective in fibromyalgia at doses similar to those used in diabetic peripheral neuropathy.",
+   "verdict": "ok",
+   "reason": "Evidence suggests duloxetine is effective for fibromyalgia."
+  },
+  {
+   "relation_id": "7286bbf6-198b-4efa-bee4-c96538da0b3d",
+   "revision_id": "22a81d15-c6b0-45d5-be06-c8e71519718a",
+   "roles": "agent=aerobic-exercise, condition=fibromyalgia, control_group=no-exercise-control, population=adults, target=pain",
+   "assertion": "In adults with fibromyalgia, aerobic exercise reduced pain intensity versus control (MD -11.06 on a 0-100 scale), based on low-quality evidence.",
+   "verdict": "ok",
+   "reason": "Aerobic exercise reduced pain intensity versus control."
+  },
+  {
+   "relation_id": "2362d833-31ed-4aa4-924e-39f953e8a0c8",
+   "revision_id": "e4fb53d7-c560-4957-aeab-376da6874576",
+   "roles": "agent=aerobic-exercise, condition=fibromyalgia, control_group=no-exercise-control, population=adults, target=stiffness",
+   "assertion": "In one study of adults with fibromyalgia, aerobic exercise reduced stiffness versus control (MD -7.96 on a 0-100 scale), based on low-quality evidence.",
+   "verdict": "ok",
+   "reason": "Reduced stiffness versus control."
+  },
+  {
+   "relation_id": "d45bba70-0d54-4b62-a353-3d410cd7d327",
+   "revision_id": "2940bab1-cffe-4933-8784-0c6e0fbdfbfb",
+   "roles": "agent=aerobic-exercise, condition=fibromyalgia, control_group=no-exercise-control, population=adults, target=physical-function",
+   "assertion": "In adults with fibromyalgia, aerobic exercise improved physical function versus control (MD -10.16 on a 0-100 scale), based on low-quality evidence.",
+   "verdict": "ok",
+   "reason": "Improved physical function versus control."
+  },
+  {
+   "relation_id": "6e39b1c9-d37f-4f7f-99d3-821c50176ff6",
+   "revision_id": "26691b6d-dd90-4911-834d-d5b96c0d2b3a",
+   "roles": "agent=nabilone, condition=fibromyalgia, control_group=placebo, population=adults, target=pain",
+   "assertion": "Very low quality evidence from one study indicated greater pain reduction with nabilone 1 mg/day than placebo in adults with fibromyalgia.",
+   "verdict": "ok",
+   "reason": "Reduced pain more than placebo."
+  },
+  {
+   "relation_id": "b10df6cd-adef-4c12-85d2-b70a7e9d9cc5",
+   "revision_id": "84682278-1686-46bb-bbd9-e03ed7fa44d1",
+   "roles": "agent=nabilone, condition=fibromyalgia, control_group=placebo, population=adults, target=health-related-quality-of-life",
+   "assertion": "Very low quality evidence from one study indicated greater reduction of HRQoL limitations with nabilone than placebo in adults with fibromyalgia.",
+   "verdict": "ok",
+   "reason": "Reduced quality-of-life limitations more than placebo."
+  },
+  {
+   "relation_id": "e92af8ba-fd60-4d7b-ad6e-7de7b36934f2",
+   "revision_id": "66195614-4800-419c-834e-ed5704e90130",
+   "roles": "agent=nabilone, condition=fibromyalgia, control_group=amitriptyline, population=adults, target=sleep",
+   "assertion": "Very low quality evidence indicated better effects of nabilone on sleep than amitriptyline in adults with fibromyalgia.",
+   "verdict": "ok",
+   "reason": "Improved sleep more than amitriptyline."
+  },
+  {
+   "relation_id": "31566828-f8e7-4785-96f1-b04201ed0997",
+   "revision_id": "1171bf69-bbc8-427b-a660-f7becb7afd10",
+   "roles": "agent=nabilone, condition=fibromyalgia, target=tolerability",
+   "assertion": "The authors concluded that the tolerability of nabilone was low in people with fibromyalgia.",
+   "verdict": "contradicts",
+   "reason": "Nabilone was poorly tolerated."
+  },
+  {
+   "relation_id": "1c5a8ed9-5401-4f05-bf47-4a5b2673a286",
+   "revision_id": "f815f773-9f0f-4ff8-92ea-7c4a024a430d",
+   "roles": "agent=mirtazapine, condition=chronic-pain, population=adults, target=mood",
+   "assertion": "Mirtazapine 30 mg had a moderate effect on mood in adults with chronic pain, based on low-certainty evidence from one study.",
+   "verdict": "ok",
+   "reason": "Reported a moderate benefit on mood."
+  },
+  {
+   "relation_id": "8e970e55-82bd-496f-8b9d-0e39f3aa8c48",
+   "revision_id": "64fb6726-8291-4ee1-bb31-aee585ed16ab",
+   "roles": "agent=self-myofascial-release, condition=fibromyalgia, control_group=no-treatment, target=pain",
+   "assertion": "The review found moderate evidence that self-myofascial release improves pain compared with no treatment in fibromyalgia syndrome patients.",
+   "verdict": "ok",
+   "reason": "Improved pain versus no treatment."
+  },
+  {
+   "relation_id": "8b0c3736-049b-4332-b7f7-a99d14a5545c",
+   "revision_id": "8a8e02f4-4030-474e-8eb5-c6699718bb66",
+   "roles": "agent=self-myofascial-release, condition=fibromyalgia, control_group=no-treatment, target=sleep",
+   "assertion": "The review found moderate evidence that self-myofascial release improves sleep subscales compared with no treatment in fibromyalgia syndrome patients.",
+   "verdict": "ok",
+   "reason": "Improved sleep subscales versus no treatment."
+  },
+  {
+   "relation_id": "8e532822-66b1-4897-9863-6bfee6aed2e8",
+   "revision_id": "29f676c0-d557-4c67-970e-a0e01a9bcb85",
+   "roles": "agent=self-myofascial-release, condition=fibromyalgia, control_group=no-treatment, target=quality-of-life",
+   "assertion": "The review found moderate evidence that self-myofascial release improves quality of life compared with no treatment in fibromyalgia syndrome patients.",
+   "verdict": "ok",
+   "reason": "Improved quality of life versus no treatment."
+  },
+  {
+   "relation_id": "d10c01bc-e8fa-4a41-b6eb-3f8cb0b276df",
+   "revision_id": "75157d45-69c9-48e6-a14c-bd3486159a05",
+   "roles": "agent=nortriptyline, condition=chronic-low-back-pain, target=pain",
+   "assertion": "Nortriptyline was reported to significantly reduce pain severity in chronic low back pain.",
+   "verdict": "ok",
+   "reason": "Significantly reduced pain severity."
+  },
+  {
+   "relation_id": "82c2630e-f53e-4d52-87e4-8669de5d5439",
+   "revision_id": "c929ebdb-f3db-4b2c-8dc9-69a4c7bdcd06",
+   "roles": "agent=pregabalin, target=fibromyalgia",
+   "assertion": "Pregabalin 450 mg per day is most likely effective in treating fibromyalgia, although adverse events are not negligible and further evidence is needed.",
+   "verdict": "ok",
+   "reason": "Likely effective for fibromyalgia despite adverse events."
+  },
+  {
+   "relation_id": "08256d69-c580-4930-82ba-56163a8827d1",
+   "revision_id": "2e8bd199-bd56-4041-8b49-5a0288512f26",
+   "roles": "agent=global-exercises, target=nociplastic-pain-conditions",
+   "assertion": "Low to moderate intensity global exercises performed for a long period of treatment should be performed in patients with nociplastic pain predominance.",
+   "verdict": "ok",
+   "reason": "Recommended as treatment for predominant nociplastic pain."
+  },
+  {
+   "relation_id": "478a3337-d197-4c8c-a88b-6a33a1a5710c",
+   "revision_id": "0f11ec2a-3d05-434c-a4e3-7e1e52e6ec34",
+   "roles": "agent=tai-chi, population=people-with-poor-fitness, target=balance",
+   "assertion": "Systematic reviews show excellent evidence that tai chi improves balance in those with poor fitness.",
+   "verdict": "ok",
+   "reason": "Improved balance in people with poor fitness."
+  },
+  {
+   "relation_id": "98e01c13-87da-4b70-beae-142de343861c",
+   "revision_id": "626656c8-7fe4-46e1-a7c0-08bb44dc1186",
+   "roles": "agent=tai-chi, population=people-with-poor-fitness, target=aerobic-capacity",
+   "assertion": "Systematic reviews show excellent evidence that tai chi improves aerobic capacity in those with poor fitness.",
+   "verdict": "ok",
+   "reason": "Improved aerobic capacity in poorly conditioned people."
+  },
+  {
+   "relation_id": "8981ba7a-4cba-40b7-93e2-5b05648316a5",
+   "revision_id": "18a2f080-41a6-4afe-8f3f-10e647b65279",
+   "roles": "agent=tai-chi, target=strength",
+   "assertion": "There is good evidence that tai chi increases strength in the lower limbs.",
+   "verdict": "ok",
+   "reason": "Increased lower-limb strength."
+  },
+  {
+   "relation_id": "53ab58ca-2cea-4516-b6da-664210c3a60e",
+   "revision_id": "84a58379-e816-4b4f-8956-14bc33b9a45f",
+   "roles": "agent=tramadol, condition=fibromyalgia, target=pain",
+   "assertion": "Tramadol as a single agent had a positive effect on pain in patients with fibromyalgia, based on low-quality evidence.",
+   "verdict": "ok",
+   "reason": "Tramadol alone improved pain."
+  },
+  {
+   "relation_id": "aed036d5-1e04-42ba-aace-811856c97721",
+   "revision_id": "a03847a0-2c07-47e6-a5ce-e7c6bc122c43",
+   "roles": "agent=tramadol, agent=antidepressants, condition=fibromyalgia, target=pain",
+   "assertion": "Tramadol combined with an antidepressant had a positive effect on pain in patients with fibromyalgia, based on low-quality evidence.",
+   "verdict": "ok",
+   "reason": "Tramadol plus an antidepressant improved pain."
+  },
+  {
+   "relation_id": "b7b8d4cf-97d0-4ee6-b123-3c94a2634a2c",
+   "revision_id": "fccd7c82-cf59-4a2e-a905-74dff1fd6f35",
+   "roles": "agent=tramadol, agent=analgesic-effects, condition=fibromyalgia, target=pain",
+   "assertion": "Tramadol combined with an analgesic had a positive effect on pain in patients with fibromyalgia, based on low-quality evidence.",
+   "verdict": "ok",
+   "reason": "Tramadol plus an analgesic improved pain."
+  },
+  {
+   "relation_id": "6e9de7ae-7660-4d9d-b7d2-ffa7f7159022",
+   "revision_id": "2e6aaafc-9eae-4a9d-8de7-300dedb8e02c",
+   "roles": "agent=mirtazapine, condition=fibromyalgia, control_group=placebo, population=adults, target=pain",
+   "assertion": "In adults with fibromyalgia, mirtazapine showed a clinically-relevant benefit over placebo for participant-reported pain relief of 30% or greater (low-quality evidence).",
+   "verdict": "ok",
+   "reason": "Clinically relevant pain relief versus placebo."
+  },
+  {
+   "relation_id": "42bab1ec-d300-48dc-8b08-60e2ea0e163c",
+   "revision_id": "f6e57641-6d02-4512-bb29-d06299f4be3c",
+   "roles": "agent=mirtazapine, condition=fibromyalgia, control_group=placebo, population=adults, target=sleep-disturbances",
+   "assertion": "In adults with fibromyalgia, mirtazapine showed a clinically-relevant benefit over placebo for participant-reported sleep problems (low-quality evidence).",
+   "verdict": "ok",
+   "reason": "Improved sleep problems versus placebo."
+  },
+  {
+   "relation_id": "433a20f6-73cb-48a0-8112-d546303c540b",
+   "revision_id": "dfb6e5eb-dc73-408c-9733-180e37b074b1",
+   "roles": "agent=low-intensity-cbt, condition=medically-unexplained-symptoms, population=adults, target=fatigue",
+   "assertion": "At end of treatment, low-intensity CBT showed a beneficial effect on fatigue compared with usual care in adults with medically unexplained symptoms.",
+   "verdict": "ok",
+   "reason": "Improved fatigue versus usual care."
+  },
+  {
+   "relation_id": "3f3de436-e0b0-414e-b8ed-38b859a25358",
+   "revision_id": "2bfcf3b1-c0f4-4239-81d1-ccd4bde81987",
+   "roles": "agent=low-comt-activity, condition=cancer-pain, target=opioid-analgesia",
+   "assertion": "Low COMT activity enhances opioid analgesia in some cancer pains.",
+   "verdict": "not_treatment",
+   "reason": "COMT activity is a modifier, not treatment."
+  },
+  {
+   "relation_id": "0ab5a34c-501f-4bd8-844d-16132afde8ed",
+   "revision_id": "e2ac2ae0-7104-4a61-ae4e-665d37b5774a",
+   "roles": "agent=vaginal-hysterectomy, control_group=laparoscopic-hysterectomy, control_group=abdominal-hysterectomy, population=women, target=perioperative-opioid-dispensing",
+   "assertion": "Women undergoing vaginal hysterectomy were dispensed significantly lower amounts of opioids than those undergoing laparoscopic or abdominal hysterectomy.",
+   "verdict": "ok",
+   "reason": "Less opioid dispensing than other surgical approaches."
+  },
+  {
+   "relation_id": "b35216d7-6133-4187-a869-5dd92e12ef79",
+   "revision_id": "b646fc62-4f2a-4812-8cd1-67771941caee",
+   "roles": "agent=gabapentin, condition=fibromyalgia, control_group=placebo, population=adults, target=pain",
+   "assertion": "In one 12-week trial in adults with fibromyalgia, 30% or greater pain reduction was achieved by 49% with gabapentin versus 31% with placebo (very low quality evidence).",
+   "verdict": "ok",
+   "reason": "More participants achieved meaningful pain reduction."
+  },
+  {
+   "relation_id": "0f530c48-1101-4f6f-a067-997e81151b2f",
+   "revision_id": "bce082ce-9a6b-4635-b97c-e0a3a38ed979",
+   "roles": "agent=gabapentin, control_group=placebo, target=patient-global-impression-of-change",
+   "assertion": "In one trial in adults with fibromyalgia, 91% with gabapentin versus 47% with placebo reported any category of 'better' on patient global impression of change (very low quality evidence).",
+   "verdict": "ok",
+   "reason": "More patients reported improvement than with placebo."
+  },
+  {
+   "relation_id": "8a040149-6421-4898-9cc6-72042e5e8ca3",
+   "revision_id": "2c146345-9909-4fc5-8d9c-09276c2081f7",
+   "roles": "agent=mindfulness-and-acceptance-based-interventions, condition=fibromyalgia, control_group=control, target=pain",
+   "assertion": "In a meta-analysis of trials in patients with fibromyalgia, mindfulness- and acceptance-based interventions showed a small to moderate effect on pain compared to controls at end of treatment, although the certainty of this effect is low.",
+   "verdict": "ok",
+   "reason": "Pain improved compared with controls."
+  },
+  {
+   "relation_id": "e1353261-834c-47d0-b7b1-e0d8fbb9795a",
+   "revision_id": "abca619f-f9de-436a-a015-76f7d5ad3512",
+   "roles": "agent=gabapentin, condition=scoliosis-surgery, control_group=placebo, population=children-and-adolescents, target=opioid-requirement",
+   "assertion": "One prophylactic gabapentin study in idiopathic scoliosis surgery reported significantly lower opioid requirement compared with placebo.",
+   "verdict": "ok",
+   "reason": "Opioid requirements were significantly lower than placebo."
+  },
+  {
+   "relation_id": "5a2ddc2a-c0cf-4fe4-95e9-4afe452bce08",
+   "revision_id": "4960db68-1f60-4341-b28a-4cfdd9a213c6",
+   "roles": "agent=low-dose-naltrexone, target=chronic-pain",
+   "assertion": "In this qualitative systematic review, low-dose naltrexone treatment was positively associated with symptom relief in patients experiencing chronic pain.",
+   "verdict": "ok",
+   "reason": "Treatment was associated with chronic pain relief."
+  },
+  {
+   "relation_id": "e4a8927f-0576-47f0-a219-68884571671d",
+   "revision_id": "c2f6b3d7-9e94-41b5-8820-530dbb1b3597",
+   "roles": "agent=low-dose-naltrexone, target=dystonia",
+   "assertion": "In this qualitative systematic review, low-dose naltrexone treatment was positively associated with symptom relief in patients experiencing dystonia.",
+   "verdict": "ok",
+   "reason": "Treatment was associated with dystonia symptom relief."
+  },
+  {
+   "relation_id": "7de75eee-90cd-479e-8479-eee2516d3e36",
+   "revision_id": "6f992e16-329e-4b15-834a-19c501927be9",
+   "roles": "agent=low-dose-naltrexone, target=sleep-disturbances",
+   "assertion": "In this qualitative systematic review, low-dose naltrexone treatment was positively associated with symptom relief in patients experiencing sleep disturbances.",
+   "verdict": "ok",
+   "reason": "Treatment was associated with relief of sleep disturbances."
+  },
+  {
+   "relation_id": "a2864a17-d16f-4038-b308-14565e63e8f9",
+   "revision_id": "f397b454-d76c-479a-ba6e-4b585bdedfad",
+   "roles": "agent=respiratory-muscle-training, condition=fibromyalgia, control_group=control, target=pain",
+   "assertion": "In individuals with fibromyalgia, RMT was superior to control at improving pain, though certainty of evidence was very low.",
+   "verdict": "ok",
+   "reason": "Training improved pain more than control."
+  },
+  {
+   "relation_id": "50e78d6b-8950-4a82-ab7e-8e6efdd66ad6",
+   "revision_id": "dec013d2-893d-458f-bd08-ea5351343090",
+   "roles": "agent=respiratory-muscle-training, condition=fibromyalgia, control_group=control, target=quality-of-life",
+   "assertion": "In individuals with fibromyalgia, RMT was superior to control at improving quality of life, though certainty of evidence was very low.",
+   "verdict": "ok",
+   "reason": "Training improved quality of life versus control."
+  },
+  {
+   "relation_id": "271dbd69-8618-405f-b69d-1a1fd3e2dc63",
+   "revision_id": "7c5a79c6-0a5c-4a21-8772-09c30b7ec19f",
+   "roles": "agent=respiratory-muscle-training, condition=fibromyalgia, control_group=control, target=fatigue",
+   "assertion": "In individuals with fibromyalgia, RMT was superior to control at improving fatigue, though certainty of evidence was very low.",
+   "verdict": "ok",
+   "reason": "Training improved fatigue more than control."
+  },
+  {
+   "relation_id": "8766d70e-2681-4308-9e6d-99292e7ff654",
+   "revision_id": "a0963478-e807-419e-b060-38faa8ef7f22",
+   "roles": "agent=respiratory-muscle-training, condition=fibromyalgia, control_group=control, target=anxiety",
+   "assertion": "In individuals with fibromyalgia, RMT was superior to control at improving anxiety, though certainty of evidence was very low.",
+   "verdict": "ok",
+   "reason": "Training improved anxiety more than control."
+  },
+  {
+   "relation_id": "247e4a48-e664-4976-8c66-f80233402697",
+   "revision_id": "a63f3b2d-6086-43c6-a684-51edc2a4f015",
+   "roles": "agent=respiratory-muscle-training, condition=fibromyalgia, control_group=control, target=sleep-quality",
+   "assertion": "In individuals with fibromyalgia, RMT was superior to control at improving sleep quality, though certainty of evidence was very low.",
+   "verdict": "ok",
+   "reason": "Training improved sleep quality more than control."
+  },
+  {
+   "relation_id": "afe23fa6-c618-44a4-adbb-83e2f9b52f76",
+   "revision_id": "7505d978-74b9-4285-816e-0eafed5a658a",
+   "roles": "agent=respiratory-muscle-training, condition=fibromyalgia, control_group=control, target=maximal-occlusion-pressure",
+   "assertion": "In individuals with fibromyalgia, RMT was superior to control at improving maximal occlusion pressure, though certainty of evidence was very low.",
+   "verdict": "ok",
+   "reason": "Maximal occlusion pressure improved versus control."
+  },
+  {
+   "relation_id": "b97aef74-210a-48e6-ac0b-e1e4fcf4ea46",
+   "revision_id": "d7a98598-317f-415f-9463-42809cc5b2ba",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=pain-catastrophising",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in pain catastrophizing after the intervention.",
+   "verdict": "ok",
+   "reason": "Pain catastrophizing improved significantly after exercise."
+  },
+  {
+   "relation_id": "9708b80e-6955-420a-907e-d0fee85c1963",
+   "revision_id": "eaac55ac-a17a-4206-943d-4f8c783a419e",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=anxiety",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in anxiety after the intervention.",
+   "verdict": "ok",
+   "reason": "Anxiety improved significantly after exercise."
+  },
+  {
+   "relation_id": "861171c6-574b-4dd0-91c2-2e80465921af",
+   "revision_id": "e05c5979-e9d3-4d6c-824b-de51bf5029b5",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=depression",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in depression after the intervention.",
+   "verdict": "ok",
+   "reason": "Depression improved significantly after exercise."
+  },
+  {
+   "relation_id": "8ce45135-66ee-42a1-99ee-5f6a014c72e5",
+   "revision_id": "bce9cbbb-9e5c-441d-bfbf-be16c00ab9d0",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=stress",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in stress after the intervention.",
+   "verdict": "ok",
+   "reason": "Stress improved significantly after exercise."
+  },
+  {
+   "relation_id": "399b71ca-093d-448a-9dae-e7d60c2a32d5",
+   "revision_id": "facea86d-6fdf-43b5-b7f7-7ceb328281d3",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=pain-acceptance",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in pain acceptance after the intervention.",
+   "verdict": "ok",
+   "reason": "Pain acceptance improved significantly after exercise."
+  },
+  {
+   "relation_id": "3f5aa0b1-f423-4eab-bad5-a2754afdd02c",
+   "revision_id": "f7316e86-ec80-4abf-b5dd-80ad22d62d83",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=pressure-pain-threshold",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in pressure pain threshold after the intervention.",
+   "verdict": "ok",
+   "reason": "Pressure pain threshold improved significantly after exercise."
+  },
+  {
+   "relation_id": "8ca5250a-422a-462b-9c44-4b434b2fa299",
+   "revision_id": "9a27da38-83e5-428b-bdf7-0ff5786a46f1",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=quality-of-life",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in quality of life after the intervention.",
+   "verdict": "ok",
+   "reason": "Quality of life improved significantly after exercise."
+  },
+  {
+   "relation_id": "f0df07bb-1667-476f-8f3d-b4a9d33a60d2",
+   "revision_id": "0c62a345-3277-400a-990d-7444615c5ac4",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=self-perceived-functional-capacity",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in self-perceived functional capacity after the intervention.",
+   "verdict": "ok",
+   "reason": "Self-perceived functional capacity improved significantly after exercise."
+  },
+  {
+   "relation_id": "9d225549-d881-47d9-943f-9165a8b97472",
+   "revision_id": "7c69104c-e889-4536-a479-2addfa17ca33",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=endurance-and-functional-capacity",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in endurance and functional capacity after the intervention.",
+   "verdict": "ok",
+   "reason": "Endurance and functional capacity improved significantly."
+  },
+  {
+   "relation_id": "9bc55b42-a701-40ae-8931-6d2c1a3cdd61",
+   "revision_id": "f3918ed8-a559-4ab4-a649-ad8eee4d31b9",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=physical-power",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in power after the intervention.",
+   "verdict": "ok",
+   "reason": "Physical power improved significantly after exercise."
+  },
+  {
+   "relation_id": "daa6d8bb-7af3-4461-95c9-fde51763bd39",
+   "revision_id": "f911ede4-f3a0-46eb-ad94-2f60c41bdb10",
+   "roles": "agent=low-intensity-physical-exercise-program, condition=fibromyalgia, population=women, target=movement-velocity",
+   "assertion": "Women with fibromyalgia in the eight-week low-intensity exercise group showed significant improvement in velocity after the intervention.",
+   "verdict": "ok",
+   "reason": "Movement velocity improved significantly after exercise."
+  },
+  {
+   "relation_id": "bf05cac2-a430-4cdd-aded-c8e1380248e5",
+   "revision_id": "97cfc532-a8d5-4068-be77-68f8e97249d3",
+   "roles": "agent=craniosacral-therapy, condition=fibromyalgia, population=poor-sleep-participants, target=pain",
+   "assertion": "The authors identify craniosacral therapy as a treatment option to reduce pain, in the context of a trial of participants with fibromyalgia syndrome and poor sleep.",
+   "verdict": "ok",
+   "reason": "Authors identify it as a pain-reducing option."
+  },
+  {
+   "relation_id": "fab0ba0d-82b0-4dfd-8a9d-4e788347e6dd",
+   "revision_id": "678de512-f32c-4f69-ab37-08298f2b5c2c",
+   "roles": "agent=bowen-therapy, condition=fibromyalgia, population=poor-sleep-participants, target=pain",
+   "assertion": "The authors identify Bowen therapy as a treatment option to reduce pain, in the context of a trial of participants with fibromyalgia syndrome and poor sleep.",
+   "verdict": "ok",
+   "reason": "Authors identify it as a pain-reducing option."
+  },
+  {
+   "relation_id": "794615f7-def9-4f70-9671-0f0ed4679aba",
+   "revision_id": "3e534dc7-f4f8-456c-9308-a0e2c98b9023",
+   "roles": "agent=ultrasound-guided-stellate-ganglion-block, agent=duloxetine, condition=treatment-resistant-fibromyalgia, population=adults, target=safety",
+   "assertion": "The trial conclusion characterized the safety profile of ultrasound-guided SGB added to stable duloxetine as acceptable in adults with treatment-resistant fibromyalgia.",
+   "verdict": "ok",
+   "reason": "reviewed: acceptable safety = supports"
+  }
+ ]
+}

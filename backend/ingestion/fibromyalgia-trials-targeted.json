@@ -1,0 +1,50 @@
+{
+  "_doc": "Fibromyalgia randomized trials since 2014 for treatments already in the graph whose most recent review is old (2011-2023) or absent: trials published after that review vote in the reading (TODO-outcome-domains.md, DOM-6), so they strengthen existing claims. Each topic starts the year after the treatment's most recent review in the graph (2026-12-04). Run on demand only.",
+  "filters": "AND randomized controlled trial[pt] AND hasabstract AND humans[mh] AND english[la] AND (\"2014\"[dp] : \"3000\"[dp]) NOT protocol[ti]",
+  "topics": [
+    {
+      "tag": "fmx-pregabalin",
+      "query": "fibromyalgia[tiab] AND pregabalin[tiab] AND (\"2014\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-duloxetine",
+      "query": "fibromyalgia[tiab] AND duloxetine[tiab] AND (\"2023\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-milnacipran",
+      "query": "fibromyalgia[tiab] AND milnacipran[tiab] AND (\"2019\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-ssri",
+      "query": "fibromyalgia[tiab] AND (SSRI OR fluoxetine OR paroxetine OR sertraline OR citalopram OR escitalopram) AND (\"2016\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-amitriptyline",
+      "query": "fibromyalgia[tiab] AND (amitriptyline OR cyclobenzaprine OR tricyclic) AND (\"2017\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-cannabinoids",
+      "query": "fibromyalgia[tiab] AND (cannabis OR cannabinoid OR nabilone OR cannabidiol OR THC) AND (\"2017\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-tdcs",
+      "query": "fibromyalgia[tiab] AND (tDCS OR transcranial direct current) AND (\"2024\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-rtms",
+      "query": "fibromyalgia[tiab] AND (rTMS OR transcranial magnetic stimulation) AND (\"2023\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-qigong",
+      "query": "fibromyalgia[tiab] AND (qigong OR Baduanjin OR Ba Duan Jin) AND (\"2014\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-hbot",
+      "query": "fibromyalgia[tiab] AND hyperbaric AND (\"2024\"[dp] : \"3000\"[dp])"
+    },
+    {
+      "tag": "fmx-dry-needling",
+      "query": "fibromyalgia[tiab] AND (dry needling OR acupuncture) AND (\"2023\"[dp] : \"3000\"[dp])"
+    }
+  ]
+}

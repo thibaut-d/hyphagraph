@@ -233,6 +233,18 @@ Pour un traitement A, une condition C et un domaine D :
   ajoutent surtout des traitements nouveaux (TNX-102 SL…) plutôt que des voix sur les
   constats existants : pour renforcer ceux-ci, cibler les essais par traitement déjà présent.
 
+### Qualité — sens des constats (2026-12-04)
+- `scripts/audit_finding_direction.py` : constats `treats` enregistrés « supports » dont la
+  phrase contient un indice négatif ou porte sur tolérance / sécurité / effets indésirables ;
+  le modèle principal vérifie (ok / contradicts / neutral / not_treatment), plan relu,
+  application par nouvelle révision (rôles copiés, `scope.direction_audit`) ou rejet
+  réversible, `--undo` depuis le rapport appliqué.
+- Production : 301 candidats, 16 corrections (`data/direction-audit/`, run
+  `direction-2026-12-04-prod`) : 6 sens inversés (nabilone, cannabinoïdes « faible
+  tolérance », duloxétine moins bien tolérée que les ISRS), 2 « sans différence », 8 rejetés
+  car pas des traitements (« manque de formation » comme frein au diagnostic, facteurs
+  prédictifs, association observationnelle). Un verdict du modèle corrigé à la relecture.
+
 ## Questions ouvertes (à trancher une par une, au fil des phases)
 
 - ~~Où afficher la lecture par domaine en premier~~ : fiche condition (2026-12-03).

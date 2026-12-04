@@ -1,0 +1,157 @@
+{
+ "run": "direction-2026-12-04-prod",
+ "changes": [
+  {
+   "relation_id": "f6bcf045-1146-4996-b537-f976fd25d831",
+   "revision_id": "1a3b3d93-7479-4771-bf36-929a59ff85d1",
+   "roles": "agent=duloxetine, condition=depression, control_group=selective-serotonin-reuptake-inhibitors, control_group=escitalopram, control_group=venlafaxine, target=acceptability",
+   "assertion": "Duloxetine was worse than some SSRIs (especially escitalopram) and newer antidepressants (like venlafaxine) in terms of acceptability.",
+   "verdict": "contradicts",
+   "reason": "Duloxetine was less acceptable than some comparators.",
+   "action": "direction -> contradicts",
+   "new_revision_id": "12437a25-d6a8-4f0a-821b-58ff62e2c88a"
+  },
+  {
+   "relation_id": "a01eda87-4d21-4cd5-b475-53385edb7679",
+   "revision_id": "31c1367f-1572-445c-96a8-a953846b182a",
+   "roles": "agent=duloxetine, condition=depression, control_group=selective-serotonin-reuptake-inhibitors, control_group=escitalopram, control_group=venlafaxine, target=tolerability",
+   "assertion": "Duloxetine was worse than some SSRIs (especially escitalopram) and newer antidepressants (like venlafaxine) in terms of tolerability.",
+   "verdict": "contradicts",
+   "reason": "Duloxetine was less tolerable than some comparators.",
+   "action": "direction -> contradicts",
+   "new_revision_id": "a7f37f4e-1b23-4dbf-99bb-ea24bb4cd96a"
+  },
+  {
+   "relation_id": "97e0f146-09c1-4750-9885-29f866cb9239",
+   "revision_id": "a2ebf3d9-1e32-44e6-baaf-636ed75f8df4",
+   "roles": "agent=central-sensitization, population=hip-and-knee-arthroplasty-patients, target=pain-related-outcomes",
+   "assertion": "The review concludes that preoperative CS is a strong predictor of poor pain-related outcomes following hip and knee arthroplasty.",
+   "verdict": "not_treatment",
+   "reason": "Central sensitization predicts poor outcomes.",
+   "action": "rejected"
+  },
+  {
+   "relation_id": "975ea92e-9200-4561-99f3-376b7c0077af",
+   "revision_id": "18c0c5f8-6cbb-411e-b3d7-1457716fd05e",
+   "roles": "agent=irregular-bleeding, study_group=first-line-endometriosis-medications, target=treatment-adherence",
+   "assertion": "Irregular bleeding from first-line medications adversely impacts treatment adherence.",
+   "verdict": "not_treatment",
+   "reason": "Bleeding is a side effect reducing adherence.",
+   "action": "rejected"
+  },
+  {
+   "relation_id": "f4832724-8145-47f1-93c7-9b8d607474a3",
+   "revision_id": "2ea43f4e-0318-419d-a4e3-c0839dcd8bc0",
+   "roles": "agent=irregular-bleeding, study_group=first-line-endometriosis-medications, target=tolerability",
+   "assertion": "Irregular bleeding from first-line medications adversely impacts treatment tolerability.",
+   "verdict": "not_treatment",
+   "reason": "Bleeding is a side effect impairing tolerability.",
+   "action": "rejected"
+  },
+  {
+   "relation_id": "21c60e69-c52a-4b87-9945-4faa8eea6d8e",
+   "revision_id": "8c4e79c8-d465-4700-9866-70a36b0855db",
+   "roles": "agent=smartphone-app, condition=chronic-low-back-pain, control_group=multidisciplinary-rehabilitation, target=six-minute-walk-test",
+   "assertion": "6-Minute Walk Test results differed in favor of the app group versus usual care at 6 months in people with chronic low back pain (P=.06).",
+   "verdict": "neutral",
+   "reason": "The walking-test difference was not statistically significant.",
+   "action": "direction -> neutral",
+   "new_revision_id": "18fd4685-535c-461a-8bf1-d515bfed0ffe"
+  },
+  {
+   "relation_id": "33919b55-abb8-47e9-9007-19303217340d",
+   "revision_id": "ffa9385e-e874-49c3-a2fa-af81cabe1577",
+   "roles": "agent=repetitive-transcranial-magnetic-stimulation, condition=chronic-low-back-pain, measured_by=central-sensitization-inventory, target=disability",
+   "assertion": "In a secondary analysis of an RCT in chronic low back pain, CSI scores significantly moderated the effect of rTMS on disability.",
+   "verdict": "neutral",
+   "reason": "Moderation alone does not establish disability improvement.",
+   "action": "direction -> neutral",
+   "new_revision_id": "f39a6762-17f5-459b-97ab-787773df593b"
+  },
+  {
+   "relation_id": "37920a4e-7159-4854-bcde-de026e5a9964",
+   "revision_id": "eea73667-d029-4a0a-8050-f95dc33d06a8",
+   "roles": "agent=cannabinoids, target=tolerability",
+   "assertion": "Cannabis based medicines, cannabis, and cannabinoids resulted in poor tolerability across various conditions (moderate certainty).",
+   "verdict": "contradicts",
+   "reason": "Cannabinoids were poorly tolerated.",
+   "action": "direction -> contradicts",
+   "new_revision_id": "67f65965-5cf8-4fa7-a2ce-04cc14243579"
+  },
+  {
+   "relation_id": "c8b2bc16-ae7c-43b2-9727-dd772e263f47",
+   "revision_id": "f2a60e0b-6fe5-40ba-8910-23ba752974c9",
+   "roles": "agent=cannabis-based-medicines, target=tolerability",
+   "assertion": "Cannabis based medicines, cannabis, and cannabinoids resulted in poor tolerability across various conditions (moderate certainty).",
+   "verdict": "contradicts",
+   "reason": "Cannabis-based medicines were poorly tolerated.",
+   "action": "direction -> contradicts",
+   "new_revision_id": "deba08c2-8281-4875-a565-b278fd076e59"
+  },
+  {
+   "relation_id": "519ed5cb-f96a-480b-bf1c-59738c7ab102",
+   "revision_id": "d89d7f04-5d15-4baf-9ac8-f94b9946e406",
+   "roles": "agent=cannabis, target=tolerability",
+   "assertion": "Cannabis based medicines, cannabis, and cannabinoids resulted in poor tolerability across various conditions (moderate certainty).",
+   "verdict": "contradicts",
+   "reason": "Cannabis was poorly tolerated.",
+   "action": "direction -> contradicts",
+   "new_revision_id": "d61bc392-18aa-497e-88ce-42e418092680"
+  },
+  {
+   "relation_id": "666d7500-19f6-4eef-8a41-e629ecffab43",
+   "revision_id": "433643e9-55a9-498e-a538-a8bd5daae8f3",
+   "roles": "agent=supine-sleeping-position, target=low-back-pain",
+   "assertion": "Across six observational studies, the supine sleeping position was associated with lower LBP prevalence.",
+   "verdict": "not_treatment",
+   "reason": "Observed sleeping position, not an administered intervention.",
+   "action": "rejected"
+  },
+  {
+   "relation_id": "9675cb25-92ed-4152-83f9-dc0e0e18257d",
+   "revision_id": "617fd8c6-70ce-4b4a-a218-720fe9703a9d",
+   "roles": "agent=lack-of-health-care-professional-training, condition=endometriosis, target=endometriosis-diagnosis",
+   "assertion": "Lack of training for health care professionals was identified as a barrier to the diagnosis of endometriosis.",
+   "verdict": "not_treatment",
+   "reason": "Insufficient training is a diagnostic barrier.",
+   "action": "rejected"
+  },
+  {
+   "relation_id": "112bfd04-6cef-4f9f-87b4-c4c206c38a58",
+   "revision_id": "ec6f56d2-6bed-4d0b-afb8-a6dd47787d09",
+   "roles": "agent=poor-explanation-of-oral-contraceptive-pill-use, condition=endometriosis, target=endometriosis-diagnosis",
+   "assertion": "Poor explanation of oral contraceptive pill use in the diagnostic process was identified as a barrier to the diagnosis of endometriosis.",
+   "verdict": "not_treatment",
+   "reason": "Poor explanation is a diagnostic barrier.",
+   "action": "rejected"
+  },
+  {
+   "relation_id": "ac5babee-b990-477e-82dc-52901ce81e4c",
+   "revision_id": "107d0705-225f-443c-bdfc-8db0ca28898b",
+   "roles": "agent=lack-of-noninvasive-diagnostic-method, condition=endometriosis, target=endometriosis-diagnosis",
+   "assertion": "Lack of a noninvasive method of diagnosis was identified as a barrier to the diagnosis of endometriosis.",
+   "verdict": "not_treatment",
+   "reason": "Missing noninvasive methods hinder diagnosis.",
+   "action": "rejected"
+  },
+  {
+   "relation_id": "31566828-f8e7-4785-96f1-b04201ed0997",
+   "revision_id": "1171bf69-bbc8-427b-a660-f7becb7afd10",
+   "roles": "agent=nabilone, condition=fibromyalgia, target=tolerability",
+   "assertion": "The authors concluded that the tolerability of nabilone was low in people with fibromyalgia.",
+   "verdict": "contradicts",
+   "reason": "Nabilone was poorly tolerated.",
+   "action": "direction -> contradicts",
+   "new_revision_id": "68882acf-6188-42a0-8574-708c35255b47"
+  },
+  {
+   "relation_id": "3f3de436-e0b0-414e-b8ed-38b859a25358",
+   "revision_id": "2bfcf3b1-c0f4-4239-81d1-ccd4bde81987",
+   "roles": "agent=low-comt-activity, condition=cancer-pain, target=opioid-analgesia",
+   "assertion": "Low COMT activity enhances opioid analgesia in some cancer pains.",
+   "verdict": "not_treatment",
+   "reason": "COMT activity is a modifier, not treatment.",
+   "action": "rejected"
+  }
+ ]
+}
