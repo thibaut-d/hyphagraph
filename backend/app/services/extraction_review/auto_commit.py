@@ -2,7 +2,7 @@
 
 import logging
 
-from sqlalchemy import select
+from sqlalchemy import inspect, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.staged_extraction import ExtractionStatus, ExtractionType, StagedExtraction
@@ -67,6 +67,9 @@ async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> Aut
     blocked_count = 0
 
     for staged in eligible:
+        # A failed item rolls the session back, which expires every loaded object; reload
+        # before reading attributes (a lazy load here would raise MissingGreenlet).
+        await _reload_if_expired(db, staged)
         if staged.extraction_type != ExtractionType.RELATION:
             continue
         slugs = [role.get("entity_slug") for role in (staged.extraction_data or {}).get("roles", [])]
@@ -75,6 +78,8 @@ async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> Aut
             if await resolve_entity_or_compound(db, slug):
                 continue
             entity_item = entity_items.get((staged.source_id, slug))
+            if entity_item is not None:
+                await _reload_if_expired(db, entity_item)
             if entity_item is None or entity_item.status != ExtractionStatus.PENDING:
                 ready = False
                 break
@@ -93,7 +98,7 @@ async def run_auto_commit(db: AsyncSession, auto_commit_threshold: float) -> Aut
             materialized_count += 1
         else:
             failed_count += 1
-            logger.warning("Failed to materialize auto-approved extraction %s", staged.id)
+            logger.warning("Failed to materialize auto-approved extraction %s", inspect(staged).identity)
 
     logger.info(
         "Auto-committed %d items from %d eligible (%d failed, %d relations waiting for a participant)",
@@ -118,6 +123,8 @@ async def _materialize_approved(db: AsyncSession, staged: StagedExtraction) -> b
     materialization failure leaves the extraction in PENDING (retryable) rather
     than stuck in APPROVED with no materialized ID.
     """
+    await _reload_if_expired(db, staged)
+    staged_id = staged.id
     try:
         staged.status = ExtractionStatus.APPROVED
         staged.auto_approved = True
@@ -137,6 +144,11 @@ async def _materialize_approved(db: AsyncSession, staged: StagedExtraction) -> b
         await db.rollback()
         return False
     except Exception as e:
-        logger.error("Materialization failed for extraction %s: %s", staged.id, e, exc_info=True)
+        logger.error("Materialization failed for extraction %s: %s", staged_id, e, exc_info=True)
         await db.rollback()
         return False
+
+
+async def _reload_if_expired(db: AsyncSession, staged: StagedExtraction) -> None:
+    if inspect(staged).expired_attributes:
+        await db.refresh(staged)

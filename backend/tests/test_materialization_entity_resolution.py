@@ -187,3 +187,31 @@ async def test_hyphenation_variant_resolves(db_session):
 def test_nul_characters_are_dropped_before_materialization():
     from app.services.extraction_review.materialization import _without_nul
     assert _without_nul({"a": "x\x00y", "b": ["\x00z", 1], "c": None}) == {"a": "xy", "b": ["z", 1], "c": None}
+
+
+@pytest.mark.asyncio
+async def test_a_failed_item_does_not_stop_the_batch(db_session):
+    """Prod 2026-12-04: entity slug "o3" failed validation; the rollback expired every loaded
+    item and the next attribute read crashed the whole batch (MissingGreenlet)."""
+    source_id = await _source(db_session)
+
+    def relation(agent, target):
+        return _staged(source_id, ExtractionType.RELATION, {
+            "relation_type": "treats",
+            "roles": [{"entity_slug": agent, "role_type": "agent"}, {"entity_slug": target, "role_type": "target"}],
+            "confidence": "high", "text_span": f"{agent} reduced {target}.",
+        })
+
+    db_session.add_all([relation("o3", "pain"), relation("duloxetine", "fatigue")])
+    await db_session.flush()
+    db_session.add_all([
+        _staged(source_id, ExtractionType.ENTITY, _entity_data("o3", "drug")),
+        _staged(source_id, ExtractionType.ENTITY, _entity_data("pain", "symptom")),
+        _staged(source_id, ExtractionType.ENTITY, _entity_data("duloxetine", "drug")),
+        _staged(source_id, ExtractionType.ENTITY, _entity_data("fatigue", "symptom")),
+    ])
+    await db_session.commit()
+
+    result = await run_auto_commit(db_session, auto_commit_threshold=0.9)
+
+    assert result.failed == 1 and result.auto_committed == 3  # duloxetine, fatigue, relation
