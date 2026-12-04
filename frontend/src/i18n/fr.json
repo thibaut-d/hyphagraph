@@ -1027,7 +1027,7 @@
     "condition_not_stated": "Maladie non précisée",
     "reviews_pooled_one": "{{count}} revue",
     "reviews_pooled_other": "{{count}} revues regroupées",
-    "reviews_split": "{{agree}} dans le sens du résultat, {{disagree}} contre",
+    "reviews_split": "{{agree}} concordantes, {{disagree}} discordantes",
     "earlier_studies_one": "{{count}} étude antérieure couverte par les revues",
     "earlier_studies_other": "{{count}} études antérieures couvertes par les revues"
   }

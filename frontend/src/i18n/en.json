@@ -1027,7 +1027,7 @@
     "condition_not_stated": "Condition not stated",
     "reviews_pooled_one": "{{count}} review",
     "reviews_pooled_other": "{{count}} reviews pooled",
-    "reviews_split": "{{agree}} with the result, {{disagree}} against",
+    "reviews_split": "{{agree}} agreeing, {{disagree}} disagreeing",
     "earlier_studies_one": "{{count}} earlier study covered by the reviews",
     "earlier_studies_other": "{{count}} earlier studies covered by the reviews"
   }

@@ -155,7 +155,7 @@ class ExplanationService:
                     explanation=(
                         f"Reviews pool largely the same trials: the {inference.review_count} review(s) make one "
                         f"vote, weighted by the method and size each reports ({inference.reviews_agreeing} on the "
-                        f"side of the pooled position, {inference.reviews_disagreeing} against); "
+                        f"side of the pooled position, {inference.reviews_disagreeing} neutral or against); "
                         f"{later} later stud{'y' if later == 1 else 'ies'} vote on their own; "
                         f"{set_aside} earlier stud{'y' if set_aside == 1 else 'ies'} set aside as covered by the reviews"
                         + (". The reviews diverge: the pooled vote counts as mixed" if inference.contested else "")
