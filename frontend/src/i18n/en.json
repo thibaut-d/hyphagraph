@@ -55,7 +55,17 @@
     "not_available": "N/A",
     "remove": "Remove",
     "retry": "Try again",
-    "sort_by": "Sort by"
+    "sort_by": "Sort by",
+    "close": "Close",
+    "submitting": "Submitting…",
+    "search": "Search",
+    "change_language": "Change Language",
+    "all": "All",
+    "confirmed": "Confirmed",
+    "draft": "Draft",
+    "loadMore": "Load More",
+    "created": "Created",
+    "updated": "Updated"
   },
   "scope_filter": {
     "title": "Scope Filter",
@@ -67,7 +77,12 @@
     "value_label": "Value",
     "value_placeholder": "e.g., adults",
     "add_button": "Add",
-    "help_text": "Filter inferences by scope attributes like population, condition, dosage, etc. Only relations matching all filter criteria will be included in the inference."
+    "help_text": "Filter inferences by scope attributes like population, condition, dosage, etc. Only relations matching all filter criteria will be included in the inference.",
+    "clear_all": "Clear all",
+    "dimension_label": "Scope dimension",
+    "dimension_placeholder": "Choose a common dimension",
+    "custom_dimension": "Custom dimension",
+    "common_dimensions": "Common dimensions"
   },
   "notifications": {
     "network_error": "Network error. Please check your connection.",
@@ -110,7 +125,10 @@
     "open_relation_detail": "Relation details",
     "empty_state": "Enter a search term to find entities, publications, and evidence relations.",
     "results_title": "Results",
-    "empty_title": "Search the knowledge base"
+    "empty_title": "Search the knowledge base",
+    "helper_text": "Search across entities, publications, and evidence relations. Match strength reflects text similarity, not confidence or study quality.",
+    "result_metadata": "Result details",
+    "match_reason": "Why it matched"
   },
   "entities": {
     "title": "Entities",
@@ -123,7 +141,8 @@
     "sort_recent": "Most recent",
     "sort_name": "Name (A–Z)",
     "column_relations": "Relations",
-    "relation_count": "{{count}} relations"
+    "relation_count": "{{count}} relations",
+    "no_data": "No entities"
   },
   "import": {
     "page_title": "Import Entities",
@@ -153,7 +172,13 @@
     "stat_invalid": "{{count}} invalid",
     "stat_created": "{{count}} created",
     "stat_skipped": "{{count}} skipped",
-    "stat_failed": "{{count}} failed"
+    "stat_failed": "{{count}} failed",
+    "fileTooLarge": "File must be under 10 MB",
+    "csv_example_label": "Example row:",
+    "csv_aliases_hint": "aliases: semicolon-separated \"term:lang\" pairs — e.g. ASA:en;AAS:fr;aspirin:",
+    "col_display_name": "Display Name",
+    "col_category": "Category",
+    "col_summary_en": "Summary (EN)"
   },
   "source_import": {
     "page_title": "Import Sources",
@@ -185,7 +210,10 @@
     "hierarchy_children": "Subtypes:",
     "hierarchy_more": "+{{count}} more",
     "moved_split": "“{{slug}}” is now recorded as this entity with a qualifier on its findings: {{qualifiers}}.",
-    "moved_merged": "“{{slug}}” was merged into this entity."
+    "moved_merged": "“{{slug}}” was merged into this entity.",
+    "status_draft": "Draft",
+    "discover_sources": "Discover Sources",
+    "status_confirmed": "Confirmed"
   },
   "entity_ai_synthesis": {
     "title": "AI synthesis",
@@ -260,7 +288,8 @@
     "error": "Failed to update entity",
     "terms_title": "Names and terms",
     "terms_description": "Manage display names, aliases, abbreviations, and brands for this entity.",
-    "actions_description": "Review the information above, then save your changes or cancel."
+    "actions_description": "Review the information above, then save your changes or cancel.",
+    "filter_options_error": "Failed to load entity category options"
   },
   "sources": {
     "title": "Sources",
@@ -280,7 +309,52 @@
     "sort_recent": "Recently added",
     "sort_year": "Publication year (newest)",
     "sort_authority": "Authority (highest)",
-    "sort_title": "Title (A–Z)"
+    "sort_title": "Title (A–Z)",
+    "extract_knowledge": "Knowledge Extraction",
+    "extraction_positioning": "Choose one next step for this source: reuse the existing URL, upload a document, or provide another URL for extraction. Review the evidence section above before materializing anything new.",
+    "ready_to_extract": "Ready to extract knowledge!",
+    "auto_extract_hint": "Use the source URL below to draft entities and relations for review.",
+    "no_url": "No URL available",
+    "upload_hint": "Upload a PDF or TXT file, or add a URL manually, to start extraction.",
+    "has_relations": "This source has {{count}} relations in the knowledge graph.",
+    "can_reextract": "You can extract again to add more knowledge.",
+    "save_success": "✓ Successfully saved to knowledge graph!",
+    "entities_created": "{{count}} entities created",
+    "entities_linked": "{{count}} entities linked",
+    "relations_created": "{{count}} relations created",
+    "skipped_relations_warning": "{{count}} staged relations could not be linked and were left pending for review.",
+    "unknown_relation": "Unknown relation",
+    "primary_extraction_action": "Primary action",
+    "auto_extracting": "Extracting knowledge...",
+    "auto_extract": "Auto-Extract Knowledge from URL",
+    "or_manual": "Alternative input methods",
+    "alternative_extraction_help": "Use these when the stored source URL is missing, incorrect, or not the best text source for extraction.",
+    "uploading": "Uploading...",
+    "upload_document": "Upload PDF/TXT",
+    "extract_from_url": "Custom URL",
+    "uploaded_file": "Uploaded: {{name}}",
+    "unknown_relation_kind": "Uncategorized",
+    "evidence_statements": "Source-backed statements",
+    "evidence_statements_description": "Read the document-grounded summary and recorded statements before curating new extractions.",
+    "no_evidence_statements": "No source-backed summary or statement excerpts are recorded yet. Review the linked relations below or extract new evidence.",
+    "document_summary": "Document summary",
+    "recorded_statements": "Recorded statements",
+    "open_statement_relation": "Open relation evidence",
+    "linked_relations_entities": "Linked relations and entities",
+    "relations_count": "relations",
+    "relation_summary": "Summary",
+    "filter_relations": "Filter relations",
+    "no_filtered_relations": "No relations match the current filter.",
+    "highlighted_relation_row": "Requested from evidence trace",
+    "highlighted_relation": "Highlighted evidence target: {{kind}}",
+    "verification_summary": "Verification summary",
+    "verification_summary_description": "{{title}} currently contributes {{relationsCount}} linked relation(s) and {{statementsCount}} recorded statement excerpt(s). Start with the evidence below before running or reviewing extraction actions.",
+    "quality": "Quality",
+    "verification_summary_empty": "This source does not yet expose any linked evidence in the graph. Use extraction only after reviewing whether a document summary or statement excerpt should be captured.",
+    "smart_discovery": "Smart Discovery",
+    "import_pubmed": "Import from PubMed",
+    "bulk_extraction": "Bulk Extract",
+    "graph_usage_chip": "Used {{count}}x"
   },
   "source_metadata": {
     "section_bibliographic": "Bibliographic",
@@ -289,7 +363,10 @@
     "full_text_link": "Full text",
     "trust_label": "Source quality: {{pct}}%",
     "trust_hint": "Algorithmic quality score — affects inference weighting",
-    "breadcrumb": "Source breadcrumb"
+    "breadcrumb": "Source breadcrumb",
+    "back_to_sources": "Back to sources",
+    "jump_to_evidence": "Jump to evidence",
+    "jump_to_extraction": "Jump to extraction"
   },
   "source": {
     "delete_confirm_title": "Delete Source",
@@ -347,7 +424,15 @@
     "quality_level_5": "0.30-0.49: Case Reports, Expert Opinion (GRADE: Low)",
     "quality_level_6": "<0.30: Anecdotal evidence",
     "summary_en_placeholder": "Brief description or abstract...",
-    "summary_fr_placeholder": "Résumé ou abstract..."
+    "summary_fr_placeholder": "Résumé ou abstract...",
+    "extract_error": "Failed to extract metadata from URL",
+    "url_placeholder": "https://pubmed.ncbi.nlm.nih.gov/12345678/",
+    "year_placeholder": "2024",
+    "authors_placeholder": "Smith J, Johnson A, Williams B",
+    "origin_placeholder": "Nature Medicine, Oxford University Press, etc.",
+    "summary_language": "Summary language",
+    "summary": "Summary",
+    "summary_placeholder": "Summary in {{language}}"
   },
   "edit_source": {
     "title": "Edit Source",
@@ -360,7 +445,57 @@
     "create": "Create relation",
     "delete_confirm_title": "Delete Relation",
     "delete_confirm_message": "Are you sure you want to delete this relation? This action cannot be undone.",
-    "breadcrumb": "Relation breadcrumb"
+    "breadcrumb": "Relation breadcrumb",
+    "direction": {
+      "positive": "Supports",
+      "negative": "Contradicts",
+      "neutral": "Neutral",
+      "mixed": "Mixed"
+    },
+    "no_direction": "No direction",
+    "status": "Status",
+    "kind": "Relation kind",
+    "confidence": "Confidence",
+    "roles": "Roles",
+    "entity": "Entity",
+    "role_type": "Role",
+    "add_role": "Add role",
+    "validation": {
+      "source_required": "Please select a source",
+      "kind_required": "Please enter a relation kind",
+      "roles_required": "Please add at least two roles (a relation requires at least two participating entities)",
+      "role_fields_required": "Each role must include both an entity and a role type"
+    },
+    "guidance": "Describe one source-backed statement. Pick the source, choose the relation pattern that best matches the evidence, then assign each participating entity a clear role.",
+    "source": "Source",
+    "source_help": "Select the publication or document that directly states this relation.",
+    "kind_help": "Use a short verb phrase that reflects the source wording. You can start from a preset and refine it.",
+    "direction_help": "Mark whether the source supports, contradicts, or leaves the relation uncertain.",
+    "confidence_help": "Capture how strongly the source presents this statement, from 0 to 1.",
+    "roles_help": "Add at least two participants. Use role labels like subject/object or domain-specific roles such as drug and condition so the evidence remains readable.",
+    "role_entity_help": "Choose the entity mentioned in the source",
+    "role_type_help": "Describe what this entity does in the statement",
+    "submit": "Create",
+    "untitled": "Untitled relation",
+    "no_participants": "No linked participants",
+    "detail_description": "Document-grounded relation with explicit roles, direction, and source traceability.",
+    "view_source": "View source",
+    "no_roles": "No roles were recorded for this relation.",
+    "weight": "Weight",
+    "coverage": "Coverage",
+    "disagreement": "Disagreement",
+    "source_context": "Source context",
+    "source_missing": "Source details are unavailable for this relation.",
+    "audit_details": "Audit details",
+    "llm_provenance": "LLM provenance",
+    "llm_model": "Model: {{value}}",
+    "llm_review_status": "Review: {{value}}",
+    "scope": "Scope",
+    "evidence_context": "Evidence context",
+    "id": "Relation ID",
+    "source_id": "Source ID",
+    "direction_label": "Direction",
+    "remove_role": "Remove role"
   },
   "relations": {
     "title": "Relations",
@@ -377,7 +512,11 @@
     "column_kind": "Relation",
     "column_direction": "Direction",
     "column_confidence": "Confidence",
-    "column_source": "Source"
+    "column_source": "Source",
+    "description": "Browse current document-grounded relations across sources.",
+    "batch_create": "Batch Create",
+    "no_data": "No relations",
+    "count": "Showing {{count}} of {{total}} relation(s)"
   },
   "edit_relation": {
     "title": "Edit Relation",
@@ -394,12 +533,26 @@
     "logout": "Logout",
     "email": "Email",
     "password": "Password",
-    "logged_as": "Logged in as"
+    "logged_as": "Logged in as",
+    "login_error": "Login failed",
+    "password_too_short": "Password must be at least 8 characters",
+    "password_mismatch": "Passwords do not match",
+    "register_error": "Registration failed",
+    "change_password": "Change Password",
+    "password_confirm": "Confirm Password",
+    "password_confirm_hint": "Only required for registration",
+    "registration_success": "Registration Successful!",
+    "check_email": "Please check your email for a verification link. You may need to verify your email before logging in.",
+    "resend_verification": "Resend verification email",
+    "forgot_password": "Forgot password?"
   },
   "auth": {
     "login": "Login",
     "logout": "Logout",
-    "register": "Register"
+    "register": "Register",
+    "forbidden_title": "403 Forbidden",
+    "forbidden_message": "You do not have permission to access this page.",
+    "return_home": "Return Home"
   },
   "global_search": {
     "label": "Search",
@@ -461,7 +614,10 @@
     "email_to_delete": "Account:",
     "delete_permanently": "Delete Permanently",
     "deleting": "Deleting...",
-    "delete_failed": "Failed to delete account"
+    "delete_failed": "Failed to delete account",
+    "categories_title": "UI Categories",
+    "categories_description": "Manage the UI category taxonomy used to organise entities in the navigation.",
+    "manage_categories": "Manage Categories"
   },
   "home": {
     "title": "{{brand}}",
@@ -491,7 +647,16 @@
     "step3Desc": "Open any inference explanation to see which publications contributed, their confidence weights, and the exact passage or relation each came from.",
     "step4Title": "4. Add or import new sources",
     "step4Desc": "Extend coverage by adding publications via URL, PubMed ID, or bulk import. New sources trigger automatic relation extraction for review.",
-    "relations_unavailable": "Count unavailable"
+    "relations_unavailable": "Count unavailable",
+    "empty_graph": "No data yet. Create entities and relationships to start building the graph.",
+    "cta_review_evidence": "Review new evidence",
+    "review_heading": "Next review steps",
+    "review_queue": "Review queue",
+    "review_queue_desc": "Triage newly extracted entities and relations before they change the visible graph.",
+    "open_review_queue": "Open review queue",
+    "inspect_disagreements": "Inspect disagreements",
+    "inspect_disagreements_desc": "Follow where sources diverge so contradiction stays visible instead of being averaged away.",
+    "open_disagreements": "Open disagreement views"
   },
   "inferences": {
     "title": "Computed Inferences",
@@ -502,14 +667,26 @@
     "search_claim": "Search entity or claim",
     "table": {
       "claim": "Claim",
-      "finding_count": "Findings"
+      "finding_count": "Findings",
+      "entity": "Entity",
+      "direction": "Score direction",
+      "score": "Score",
+      "confidence": "Confidence",
+      "disagreement": "Disagreement",
+      "detail": "Detail"
     },
     "stat_rows": "Readings",
     "stat_loading": "{{loading}} entities loading, {{errors}} failed",
     "stat_supports": "Support-leaning readings",
     "stat_contradicts": "Contradiction-leaning readings",
     "stat_mixed": "Mixed readings",
-    "stat_high_disagreement": "{{count}} with high disagreement"
+    "stat_high_disagreement": "{{count}} with high disagreement",
+    "description": "Scan computed role-level readings across entities in one index. Each row shows the role, score direction, confidence, disagreement, and evidence count behind that reading.",
+    "summary": "Index summary",
+    "filters": "Filters",
+    "direction_filter": "Score direction",
+    "partial_errors": "Some entities could not load inferences. Retry those entities from the list below.",
+    "no_filtered_rows": "No inference rows match the current filters."
   },
   "explanation": {
     "title": "Inference Explanation",
@@ -554,7 +731,16 @@
     "flagged_claims_title": "Contradicting or disputed claims",
     "other_claims_title": "Other claims, by amount of evidence",
     "rollup_title": "Including subtypes and subgroups",
-    "rollup_description": "These claims add up the findings about this entity and about its subtypes (for example chronic low back pain under low back pain) or subgroups (for example abdominal pain under pain). Each part keeps its own counts: a subtype that contradicts the others stays visible."
+    "rollup_description": "These claims add up the findings about this entity and about its subtypes (for example chronic low back pain under low back pain) or subgroups (for example abdominal pain under pain). Each part keeps its own counts: a subtype that contradicts the others stays visible.",
+    "no_score": "No computed score yet",
+    "score_negative": "More contradicting evidence",
+    "score_neutral": "Mixed or limited signal",
+    "score_positive": "More supporting evidence",
+    "open_source": "Open source evidence",
+    "explain": "View detail",
+    "evidence_confidence": "Evidence confidence: {{value}}%",
+    "confidence_chip": "{{value}}% confidence",
+    "disagreement_chip": "{{value}}% disagreement"
   },
   "evidence_trace": {
     "empty": "No source evidence available.",
@@ -618,7 +804,28 @@
     "relation_kind_mechanism": "Mechanism",
     "relation_kind_association": "Association",
     "relation_kind_supports": "Supports",
-    "relation_kind_contradicts": "Contradicts"
+    "relation_kind_contradicts": "Contradicts",
+    "evidence_direction": "Evidence Direction",
+    "publication_year": "Publication Year",
+    "minimum_authority": "Minimum Authority Score",
+    "evidence": "Filter Evidence",
+    "evidence_hidden_warning": "{{count}} relation(s) hidden by evidence filters. These are excluded from the view but do not affect computed scores.",
+    "chip_category": "Category: {{label}}",
+    "chip_consensus": "Consensus: {{label}}",
+    "chip_quality_min": "Quality ≥ {{val}}%",
+    "chip_quality_max": "Quality ≤ {{val}}%",
+    "chip_recency": "Recency: {{label}}",
+    "chip_status": "Status: {{val}}",
+    "active_label": "Active filters:",
+    "status": "Status",
+    "chip_search": "Search: \"{{value}}\"",
+    "chip_kind": "Type: {{label}}",
+    "chip_year_range": "Year: {{min}}-{{max}}",
+    "chip_trust_range": "Authority: {{min}}-{{max}}",
+    "chip_domain": "Domain: {{label}}",
+    "chip_role": "Role: {{label}}",
+    "domain": "Medical Domain",
+    "role_in_graph": "Role in Graph"
   },
   "reset_password": {
     "title": "Set New Password",
@@ -693,7 +900,9 @@
     "merge_no_candidates": "No similar existing entities were found.",
     "merge_linked_existing": "Staged entity linked to the existing entity",
     "merge_completed": "Entity merged",
-    "merge_saving": "Merging..."
+    "merge_saving": "Merging...",
+    "relation_type_updated": "Relation type updated",
+    "summary_description": "Use these signals to decide where to start: pending volume shows queue pressure, average score shows automated confidence, and flags highlight likely review risk."
   },
   "extraction_card": {
     "no_notes": "No notes",
@@ -721,7 +930,10 @@
     "status_approved": "Approved",
     "status_pending": "Pending review",
     "status_rejected": "Rejected",
-    "merge": "Merge"
+    "merge": "Merge",
+    "relation_type_label": "Type",
+    "proposed_type_tooltip": "Model proposed \\\"{{type}}\\\" — not in the controlled vocabulary. Reassign above or propose it as a new type.",
+    "proposed_type": "proposed: {{type}}"
   },
   "llm_drafts": {
     "tab_label": "LLM Drafts",
@@ -835,7 +1047,16 @@
     "ready_to_import": "✓ Ready to import {{count}} sources",
     "select_sources_hint": "Select sources to import",
     "import_button": "Import {{count}} Sources",
-    "importing": "Importing..."
+    "importing": "Importing...",
+    "title": "🔍 Smart Source Discovery",
+    "description": "Automatically discover high-quality scientific sources related to your entities. The system will search PubMed, arXiv, and other databases, score each source using OCEBM/GRADE standards, and pre-select the best ones for you.",
+    "step1": "Select Entities",
+    "step1_help": "Choose 1-10 entities to search for. The system will find sources that mention all selected entities.",
+    "select_entities": "Select entities (1-10)",
+    "entity_placeholder": "Start typing to search...",
+    "query_preview": "Query will search for:",
+    "entity_list_truncated": "Showing {{shown}} of {{total}} entities — type to search for more.",
+    "no_results": "No source found for this search."
   },
   "resend_verification": {
     "title": "Resend Verification Email",
@@ -974,7 +1195,32 @@
   },
   "evidence": {
     "header_claim": "Evidence for: {{claim}}",
-    "neutral": "Neutral"
+    "neutral": "Neutral",
+    "supports": "Supports",
+    "contradicts": "Contradicts",
+    "title": "Evidence",
+    "header_all": "All Evidence",
+    "description": "Complete audit trail of all evidence items (hyperedges) involving this entity. Each row represents a relation from a source document.",
+    "count": "{{count}} evidence items",
+    "no_data": {
+      "title": "No evidence found",
+      "filtered": "No evidence items found for this claim.",
+      "all": "This entity has no associated relations yet. Add sources and relations to build the evidence base."
+    },
+    "table": {
+      "aria_label": "Evidence items",
+      "relation": "Relation Statement / Kind",
+      "direction": "Direction",
+      "confidence": "Confidence",
+      "roles": "Roles",
+      "source": "Source",
+      "source_authority": "Source Authority",
+      "notes": "Notes",
+      "view_source": "View Source"
+    },
+    "loading": "Loading evidence...",
+    "partial_source_warning": "Some source details could not be loaded. The evidence rows are still shown, but some source metadata may be missing.",
+    "audit_note": "INFO: This view provides complete transparency into all evidence items. Every relation shown here contributes to the computed inferences you see elsewhere in the system."
   },
   "domain": {
     "title": "By outcome domain",
@@ -1039,5 +1285,146 @@
     "crash_title": "This page ran into an error",
     "crash_text": "An unexpected problem prevented the display. Try again, or go back home.",
     "reload": "Try again"
+  },
+  "bug_report": {
+    "captcha_load_error": "Could not load CAPTCHA. Please try again.",
+    "message_too_short": "Please describe the issue in at least 10 characters.",
+    "captcha_required": "Please answer the CAPTCHA.",
+    "submit_error": "Failed to submit report. Please try again.",
+    "title": "Report a Bug",
+    "success": "Thank you! Your report has been submitted.",
+    "message_label": "Describe the issue",
+    "loading_captcha": "Loading CAPTCHA…",
+    "submit": "Submit Report",
+    "tooltip": "Report a bug"
+  },
+  "admin": {
+    "panel": "Administration"
+  },
+  "synthesis": {
+    "quality": {
+      "title": "Evidence Quality Overview",
+      "high": "High Confidence: {{count}}",
+      "total": "Total: {{count}}",
+      "low": "Low Confidence: {{count}}",
+      "contradictions": "Contradictions: {{count}}"
+    },
+    "stats": {
+      "relations": "Total Relations",
+      "sources": "Unique Sources",
+      "confidence": "Avg. Confidence",
+      "kinds": "Relation Types"
+    },
+    "gaps": {
+      "title": "Knowledge Gaps Detected",
+      "description": "This entity has limited relation types. Consider adding more evidence or relations to improve knowledge coverage."
+    },
+    "view_disagreements": "View Disagreements ({{count}})",
+    "back_to_detail": "Back to Entity Detail",
+    "title": "Synthesis",
+    "header": "Evidence Synthesis",
+    "algorithmically_derived": "Algorithmically derived",
+    "description": "Computed overview of the evidence linked to this entity, including confidence, disagreement, and source-backed relation quality.",
+    "relations": {
+      "title": "Relations by Type",
+      "description": "Each section summarizes one relation type, shows a few representative evidence statements, and then links to the full property detail.",
+      "examples_description": "Representative evidence statements are shown below. Open the property detail for the full trace, filters, and explanation.",
+      "open_property": "Open property detail",
+      "contradictions": "{{count}} contradiction{{suffix}}",
+      "supporting": "{{count}} supporting",
+      "contradicting": "{{count}} contradicting",
+      "neutral": "{{count}} neutral or mixed",
+      "more_examples": "{{count}} more evidence item{{suffix}} available in the property detail."
+    },
+    "relation": {
+      "confidence": "Confidence: {{value}}%"
+    },
+    "loading": "Generating synthesis...",
+    "summary": {
+      "heading": "Current evidence reading",
+      "high_confidence": "High confidence",
+      "moderate_confidence": "Moderate confidence",
+      "low_confidence": "Low confidence",
+      "contradictions": "Contradictions present",
+      "statement": "Evidence from {{sources}} source(s) across {{relations}} relation(s) yields an average confidence of {{confidence}}%.",
+      "uncertainty_note": "Contradictions are preserved, not resolved. Inspect individual disagreements to understand competing evidence before drawing conclusions."
+    },
+    "no_data": {
+      "title": "No synthesized knowledge available",
+      "description": "This entity has no computed inferences yet. Add relations and sources to generate knowledge synthesis."
+    }
+  },
+  "disagreements": {
+    "stats": {
+      "types": "Conflicting Relation Types",
+      "total": "Total Contradictions"
+    },
+    "guidance": {
+      "title": "How to Interpret Disagreements",
+      "text": "• Contradictions are normal in science - they indicate evolving knowledge.\\n"
+    },
+    "view_synthesis": "View Full Synthesis",
+    "back_to_detail": "Back to Entity Detail",
+    "table": {
+      "relation": "Relation",
+      "context": "Context",
+      "confidence": "Confidence",
+      "source": "Source",
+      "no_context": "No extra context",
+      "view_source": "View Source"
+    },
+    "groups": {
+      "title": "Contradictions by Relation Type",
+      "description": "Each section shows supporting evidence versus contradicting evidence side by side, with the exact relation wording and context kept visible."
+    },
+    "no_supporting": "No supporting evidence",
+    "view_explanation": "View Property Detail",
+    "group": {
+      "supporting_count": "{{count}} supporting",
+      "contradicting_count": "{{count}} contradicting",
+      "confidence": "{{value}}% confidence"
+    },
+    "supporting": "Supporting ({{count}})",
+    "contradicting": "Contradicting ({{count}})",
+    "title": "Disagreements",
+    "header": "Contradictory Evidence",
+    "honesty_principle": "⚠️ Scientific Honesty: We never hide contradictions. All conflicting evidence is shown here to enable informed decision-making.",
+    "loading": "Analyzing contradictions...",
+    "no_data": {
+      "title": "No contradictory evidence is currently surfaced",
+      "description": "No conflicting evidence is currently shown for this entity. This may reflect agreement in the available sources, or simply limited coverage in the current evidence base."
+    }
+  },
+  "property": {
+    "consensus": {
+      "strong": "Strong Consensus",
+      "moderate": "Moderate Consensus",
+      "weak": "Weak Evidence",
+      "disputed": "Disputed / Contradictory"
+    },
+    "limitation": {
+      "confidence_detail": "Confidence is {{value}}%: interpret this conclusion with caution.",
+      "contradictions_detail": "Conflicting sources exist and increase uncertainty.",
+      "sources_detail": "Limited source diversity ({{count}} source(s))."
+    },
+    "confidence": "Confidence: {{value}}%",
+    "disagreement": "Disagreement: {{value}}%",
+    "conclusion": "Conclusion",
+    "score_label": "Computed Score",
+    "summary_disclaimer": "Generated summary. Use evidence below for auditability.",
+    "limitations": "Known Limitations",
+    "contradictions": "Contradictory Evidence",
+    "contradictions_warning": "Conflicting evidence is present and displayed explicitly.",
+    "supporting_sources": "Supporting: {{count}}",
+    "contradicting_sources": "Contradicting: {{count}}",
+    "disagreement_score": "Disagreement score: {{value}}",
+    "evidence": "Supporting Evidence",
+    "evidence_description": "Complete evidence chain supporting this conclusion.",
+    "no_evidence": "No evidence chain available",
+    "view_all_evidence": "View All Related Evidence"
+  },
+  "export": {
+    "relations": "Export Relations",
+    "sources": "Export Sources"
   }
 }

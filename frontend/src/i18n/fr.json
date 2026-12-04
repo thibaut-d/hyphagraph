@@ -55,7 +55,17 @@
     "not_available": "N/D",
     "remove": "Retirer",
     "retry": "Réessayer",
-    "sort_by": "Trier par"
+    "sort_by": "Trier par",
+    "close": "Fermer",
+    "submitting": "Envoi…",
+    "search": "Rechercher",
+    "change_language": "Changer de langue",
+    "all": "Tout",
+    "confirmed": "Confirmé",
+    "draft": "Brouillon",
+    "loadMore": "Charger plus",
+    "created": "Créé",
+    "updated": "Mis à jour"
   },
   "scope_filter": {
     "title": "Filtre de portée",
@@ -67,7 +77,12 @@
     "value_label": "Valeur",
     "value_placeholder": "ex. : adultes",
     "add_button": "Ajouter",
-    "help_text": "Filtrez les inférences par attributs de portée comme la population, la condition, la posologie, etc. Seules les relations correspondant à tous les critères seront incluses dans l'inférence."
+    "help_text": "Filtrez les inférences par attributs de portée comme la population, la condition, la posologie, etc. Seules les relations correspondant à tous les critères seront incluses dans l'inférence.",
+    "clear_all": "Tout effacer",
+    "dimension_label": "Critère de contexte",
+    "dimension_placeholder": "Choisir un critère courant",
+    "custom_dimension": "Critère personnalisé",
+    "common_dimensions": "Critères courants"
   },
   "notifications": {
     "network_error": "Erreur réseau. Vérifiez votre connexion.",
@@ -110,7 +125,10 @@
     "open_relation_detail": "Détails de la relation",
     "empty_state": "Entrez un terme de recherche pour trouver des entités, publications et relations probantes.",
     "results_title": "Résultats",
-    "empty_title": "Rechercher dans la base de connaissances"
+    "empty_title": "Rechercher dans la base de connaissances",
+    "helper_text": "Recherche dans les entités, les publications et les relations. La pertinence reflète la proximité du texte, pas la confiance ni la qualité des études.",
+    "result_metadata": "Détails du résultat",
+    "match_reason": "Pourquoi ce résultat"
   },
   "entities": {
     "title": "Entités",
@@ -123,7 +141,8 @@
     "sort_recent": "Les plus récentes",
     "sort_name": "Nom (A–Z)",
     "column_relations": "Relations",
-    "relation_count": "{{count}} relations"
+    "relation_count": "{{count}} relations",
+    "no_data": "Aucune entité"
   },
   "import": {
     "page_title": "Importer des entités",
@@ -153,7 +172,13 @@
     "stat_invalid": "{{count}} invalide(s)",
     "stat_created": "{{count}} créé(s)",
     "stat_skipped": "{{count}} ignoré(s)",
-    "stat_failed": "{{count}} échoué(s)"
+    "stat_failed": "{{count}} échoué(s)",
+    "fileTooLarge": "Le fichier doit faire moins de 10 Mo",
+    "csv_example_label": "Exemple de ligne :",
+    "csv_aliases_hint": "aliases : paires « terme:langue » séparées par des points-virgules — ex. ASA:en;AAS:fr;aspirine:",
+    "col_display_name": "Nom affiché",
+    "col_category": "Catégorie",
+    "col_summary_en": "Résumé (EN)"
   },
   "source_import": {
     "page_title": "Importer des sources",
@@ -185,7 +210,10 @@
     "hierarchy_children": "Sous-types :",
     "hierarchy_more": "+{{count}} autres",
     "moved_split": "« {{slug}} » est désormais rattaché à cette entité, avec un qualificatif sur ses résultats : {{qualifiers}}.",
-    "moved_merged": "« {{slug}} » a été fusionné dans cette entité."
+    "moved_merged": "« {{slug}} » a été fusionné dans cette entité.",
+    "status_draft": "Brouillon",
+    "discover_sources": "Trouver des sources",
+    "status_confirmed": "Confirmé"
   },
   "entity_ai_synthesis": {
     "title": "Synthèse IA",
@@ -260,7 +288,8 @@
     "error": "Échec de la mise à jour de l'entité",
     "terms_title": "Noms et termes",
     "terms_description": "Gérez les noms affichés, alias, abréviations et marques de cette entité.",
-    "actions_description": "Vérifiez les informations ci-dessus, puis enregistrez vos modifications ou annulez."
+    "actions_description": "Vérifiez les informations ci-dessus, puis enregistrez vos modifications ou annulez.",
+    "filter_options_error": "Impossible de charger les catégories d'entité"
   },
   "sources": {
     "title": "Sources",
@@ -280,7 +309,52 @@
     "sort_recent": "Ajoutées récemment",
     "sort_year": "Année de publication (récentes)",
     "sort_authority": "Autorité (la plus forte)",
-    "sort_title": "Titre (A–Z)"
+    "sort_title": "Titre (A–Z)",
+    "extract_knowledge": "Extraction des connaissances",
+    "extraction_positioning": "Choisissez l'étape suivante pour cette source : réutiliser l'URL existante, téléverser un document ou fournir une autre URL. Relisez d'abord les preuves ci-dessus avant d'enregistrer quoi que ce soit.",
+    "ready_to_extract": "Prêt pour l'extraction !",
+    "auto_extract_hint": "Utilisez l'URL de la source ci-dessous pour proposer des entités et des relations à relire.",
+    "no_url": "Aucune URL disponible",
+    "upload_hint": "Téléversez un fichier PDF ou TXT, ou ajoutez une URL, pour lancer l'extraction.",
+    "has_relations": "Cette source a {{count}} relation(s) dans le graphe.",
+    "can_reextract": "Vous pouvez relancer l'extraction pour ajouter des connaissances.",
+    "save_success": "✓ Enregistré dans le graphe !",
+    "entities_created": "{{count}} entité(s) créée(s)",
+    "entities_linked": "{{count}} entité(s) reliée(s)",
+    "relations_created": "{{count}} relation(s) créée(s)",
+    "skipped_relations_warning": "{{count}} relation(s) proposée(s) n'ont pas pu être reliées et restent en attente de relecture.",
+    "unknown_relation": "Relation inconnue",
+    "primary_extraction_action": "Action principale",
+    "auto_extracting": "Extraction en cours…",
+    "auto_extract": "Extraire automatiquement depuis l'URL",
+    "or_manual": "Autres moyens",
+    "alternative_extraction_help": "À utiliser quand l'URL enregistrée manque, est erronée ou n'est pas le meilleur texte pour l'extraction.",
+    "uploading": "Téléversement…",
+    "upload_document": "Téléverser un PDF/TXT",
+    "extract_from_url": "Autre URL",
+    "uploaded_file": "Téléversé : {{name}}",
+    "unknown_relation_kind": "Sans catégorie",
+    "evidence_statements": "Énoncés tirés de la source",
+    "evidence_statements_description": "Lisez le résumé du document et les énoncés enregistrés avant d'ajouter de nouvelles extractions.",
+    "no_evidence_statements": "Aucun résumé ni extrait d'énoncé n'est encore enregistré. Consultez les relations liées ci-dessous ou extrayez de nouvelles preuves.",
+    "document_summary": "Résumé du document",
+    "recorded_statements": "Énoncés enregistrés",
+    "open_statement_relation": "Ouvrir la relation",
+    "linked_relations_entities": "Relations et entités liées",
+    "relations_count": "relations",
+    "relation_summary": "Résumé",
+    "filter_relations": "Filtrer les relations",
+    "no_filtered_relations": "Aucune relation ne correspond au filtre.",
+    "highlighted_relation_row": "Demandée depuis la trace des preuves",
+    "highlighted_relation": "Élément de preuve mis en évidence : {{kind}}",
+    "verification_summary": "Résumé de vérification",
+    "verification_summary_description": "{{title}} apporte actuellement {{relationsCount}} relation(s) liée(s) et {{statementsCount}} extrait(s) d'énoncé. Commencez par les preuves ci-dessous avant de lancer ou de relire une extraction.",
+    "quality": "Qualité",
+    "verification_summary_empty": "Cette source n'apporte encore aucune preuve au graphe. Avant d'extraire, vérifiez s'il faut enregistrer un résumé ou un extrait d'énoncé.",
+    "smart_discovery": "Recherche de sources",
+    "import_pubmed": "Importer depuis PubMed",
+    "bulk_extraction": "Extraction en lot",
+    "graph_usage_chip": "Utilisée {{count}} fois"
   },
   "source_metadata": {
     "section_bibliographic": "Bibliographie",
@@ -289,7 +363,10 @@
     "full_text_link": "Texte intégral",
     "trust_label": "Qualité source : {{pct}}%",
     "trust_hint": "Score qualité algorithmique — influence la pondération des inférences",
-    "breadcrumb": "Fil d'Ariane de la source"
+    "breadcrumb": "Fil d'Ariane de la source",
+    "back_to_sources": "Retour aux sources",
+    "jump_to_evidence": "Aller aux preuves",
+    "jump_to_extraction": "Aller à l'extraction"
   },
   "source": {
     "delete_confirm_title": "Supprimer la source",
@@ -347,7 +424,15 @@
     "quality_level_5": "0,30-0,49 : Rapports de cas, opinion d'expert (GRADE : Faible)",
     "quality_level_6": "<0,30 : Preuves anecdotiques",
     "summary_en_placeholder": "Brève description ou résumé...",
-    "summary_fr_placeholder": "Résumé ou abstract..."
+    "summary_fr_placeholder": "Résumé ou abstract...",
+    "extract_error": "Impossible d'extraire les métadonnées de l'URL",
+    "url_placeholder": "https://pubmed.ncbi.nlm.nih.gov/12345678/",
+    "year_placeholder": "2024",
+    "authors_placeholder": "Dupont J, Martin A, Bernard B",
+    "origin_placeholder": "Nature Medicine, Presses universitaires, etc.",
+    "summary_language": "Langue du résumé",
+    "summary": "Résumé",
+    "summary_placeholder": "Résumé en {{language}}"
   },
   "edit_source": {
     "title": "Modifier la source",
@@ -360,7 +445,57 @@
     "create": "Créer une relation",
     "delete_confirm_title": "Supprimer la relation",
     "delete_confirm_message": "Êtes-vous sûr de vouloir supprimer cette relation ? Cette action ne peut pas être annulée.",
-    "breadcrumb": "Fil d'Ariane de la relation"
+    "breadcrumb": "Fil d'Ariane de la relation",
+    "direction": {
+      "positive": "Soutient",
+      "negative": "Contredit",
+      "neutral": "Neutre",
+      "mixed": "Mitigé"
+    },
+    "no_direction": "Sans sens",
+    "status": "Statut",
+    "kind": "Type de relation",
+    "confidence": "Confiance",
+    "roles": "Rôles",
+    "entity": "Entité",
+    "role_type": "Rôle",
+    "add_role": "Ajouter un rôle",
+    "validation": {
+      "source_required": "Veuillez choisir une source",
+      "kind_required": "Veuillez indiquer un type de relation",
+      "roles_required": "Ajoutez au moins deux rôles (une relation relie au moins deux entités)",
+      "role_fields_required": "Chaque rôle doit avoir une entité et un type de rôle"
+    },
+    "guidance": "Décrivez un énoncé appuyé sur une source. Choisissez la source, le type de relation qui correspond le mieux, puis attribuez un rôle clair à chaque entité.",
+    "source": "Source",
+    "source_help": "Choisissez la publication ou le document qui énonce directement cette relation.",
+    "kind_help": "Utilisez une courte expression verbale fidèle à la source. Vous pouvez partir d'un modèle et l'affiner.",
+    "direction_help": "Indiquez si la source soutient, contredit ou laisse la relation incertaine.",
+    "confidence_help": "Indiquez avec quelle force la source présente cet énoncé, de 0 à 1.",
+    "roles_help": "Ajoutez au moins deux participants, avec des rôles comme sujet/objet ou propres au domaine (médicament, condition) pour que la preuve reste lisible.",
+    "role_entity_help": "Choisissez l'entité mentionnée dans la source",
+    "role_type_help": "Décrivez le rôle de cette entité dans l'énoncé",
+    "submit": "Créer",
+    "untitled": "Relation sans titre",
+    "no_participants": "Aucun participant lié",
+    "detail_description": "Relation tirée d'un document, avec ses rôles, son sens et sa source.",
+    "view_source": "Voir la source",
+    "no_roles": "Aucun rôle n'a été enregistré pour cette relation.",
+    "weight": "Poids",
+    "coverage": "Couverture",
+    "disagreement": "Désaccord",
+    "source_context": "Contexte de la source",
+    "source_missing": "Les détails de la source ne sont pas disponibles pour cette relation.",
+    "audit_details": "Détails de traçabilité",
+    "llm_provenance": "Provenance (modèle de langage)",
+    "llm_model": "Modèle : {{value}}",
+    "llm_review_status": "Relecture : {{value}}",
+    "scope": "Contexte",
+    "evidence_context": "Contexte de la preuve",
+    "id": "Identifiant de la relation",
+    "source_id": "Identifiant de la source",
+    "direction_label": "Sens",
+    "remove_role": "Retirer le rôle"
   },
   "relations": {
     "title": "Relations",
@@ -377,7 +512,11 @@
     "column_kind": "Relation",
     "column_direction": "Direction",
     "column_confidence": "Confiance",
-    "column_source": "Source"
+    "column_source": "Source",
+    "description": "Parcourir les relations actuelles tirées des documents, toutes sources confondues.",
+    "batch_create": "Création en lot",
+    "no_data": "Aucune relation",
+    "count": "{{count}} relation(s) affichée(s) sur {{total}}"
   },
   "edit_relation": {
     "title": "Modifier la relation",
@@ -394,12 +533,26 @@
     "logout": "Déconnexion",
     "email": "Email",
     "password": "Mot de passe",
-    "logged_as": "Connecté en tant que"
+    "logged_as": "Connecté en tant que",
+    "login_error": "La connexion a échoué",
+    "password_too_short": "Le mot de passe doit comporter au moins 8 caractères",
+    "password_mismatch": "Les mots de passe ne correspondent pas",
+    "register_error": "L'inscription a échoué",
+    "change_password": "Changer le mot de passe",
+    "password_confirm": "Confirmer le mot de passe",
+    "password_confirm_hint": "Seulement pour l'inscription",
+    "registration_success": "Inscription réussie !",
+    "check_email": "Consultez votre boîte mail : un lien de vérification vous a été envoyé. Il faudra peut-être vérifier votre adresse avant de vous connecter.",
+    "resend_verification": "Renvoyer l'e-mail de vérification",
+    "forgot_password": "Mot de passe oublié ?"
   },
   "auth": {
     "login": "Connexion",
     "logout": "Déconnexion",
-    "register": "Créer un compte"
+    "register": "Créer un compte",
+    "forbidden_title": "403 — Accès refusé",
+    "forbidden_message": "Vous n'avez pas l'autorisation d'accéder à cette page.",
+    "return_home": "Retour à l'accueil"
   },
   "global_search": {
     "label": "Recherche",
@@ -461,7 +614,10 @@
     "email_to_delete": "Compte :",
     "delete_permanently": "Supprimer définitivement",
     "deleting": "Suppression...",
-    "delete_failed": "Échec de la suppression du compte"
+    "delete_failed": "Échec de la suppression du compte",
+    "categories_title": "Catégories d'affichage",
+    "categories_description": "Gérer les catégories qui organisent les entités dans la navigation.",
+    "manage_categories": "Gérer les catégories"
   },
   "home": {
     "title": "{{brand}}",
@@ -491,7 +647,16 @@
     "step3Desc": "Ouvrez toute explication d'inférence pour voir quelles publications ont contribué, leurs poids de confiance et le passage ou la relation exact dont chacune provient.",
     "step4Title": "4. Ajouter ou importer de nouvelles sources",
     "step4Desc": "Étendez la couverture en ajoutant des publications via URL, PubMed ID ou import en masse. Les nouvelles sources déclenchent une extraction automatique de relations pour révision.",
-    "relations_unavailable": "Total indisponible"
+    "relations_unavailable": "Total indisponible",
+    "empty_graph": "Pas encore de données. Créez des entités et des relations pour commencer le graphe.",
+    "cta_review_evidence": "Relire les nouvelles preuves",
+    "review_heading": "Prochaines relectures",
+    "review_queue": "File de relecture",
+    "review_queue_desc": "Trier les entités et relations nouvellement extraites avant qu'elles ne modifient le graphe visible.",
+    "open_review_queue": "Ouvrir la file de relecture",
+    "inspect_disagreements": "Examiner les désaccords",
+    "inspect_disagreements_desc": "Suivre les points où les sources divergent, pour que les contradictions restent visibles au lieu d'être moyennées.",
+    "open_disagreements": "Voir les désaccords"
   },
   "inferences": {
     "title": "Inférences calculées",
@@ -502,14 +667,26 @@
     "search_claim": "Rechercher une entité ou une affirmation",
     "table": {
       "claim": "Affirmation",
-      "finding_count": "Résultats"
+      "finding_count": "Résultats",
+      "entity": "Entité",
+      "direction": "Sens du score",
+      "score": "Score",
+      "confidence": "Confiance",
+      "disagreement": "Désaccord",
+      "detail": "Détail"
     },
     "stat_rows": "Lectures",
     "stat_loading": "{{loading}} entités en chargement, {{errors}} en échec",
     "stat_supports": "Lectures plutôt favorables",
     "stat_contradicts": "Lectures plutôt contradictoires",
     "stat_mixed": "Lectures mitigées",
-    "stat_high_disagreement": "{{count}} avec fort désaccord"
+    "stat_high_disagreement": "{{count}} avec fort désaccord",
+    "description": "Parcourez en un seul index les lectures calculées pour chaque entité. Chaque ligne indique l'affirmation, le sens du score, la confiance, le désaccord et le nombre de résultats derrière cette lecture.",
+    "summary": "Résumé de l'index",
+    "filters": "Filtres",
+    "direction_filter": "Sens du score",
+    "partial_errors": "Les lectures de certaines entités n'ont pas pu être chargées. Réessayez-les depuis la liste ci-dessous.",
+    "no_filtered_rows": "Aucune lecture ne correspond aux filtres."
   },
   "explanation": {
     "title": "Explication de l'inférence",
@@ -554,7 +731,16 @@
     "flagged_claims_title": "Affirmations contredites ou disputées",
     "other_claims_title": "Autres affirmations, par quantité de preuves",
     "rollup_title": "En incluant les sous-types et sous-groupes",
-    "rollup_description": "Ces affirmations additionnent les résultats sur cette entité et sur ses sous-types (par exemple la lombalgie chronique sous la lombalgie) ou sous-groupes (par exemple la douleur abdominale sous la douleur). Chaque partie garde ses propres comptes : un sous-type qui contredit les autres reste visible."
+    "rollup_description": "Ces affirmations additionnent les résultats sur cette entité et sur ses sous-types (par exemple la lombalgie chronique sous la lombalgie) ou sous-groupes (par exemple la douleur abdominale sous la douleur). Chaque partie garde ses propres comptes : un sous-type qui contredit les autres reste visible.",
+    "no_score": "Pas encore de score calculé",
+    "score_negative": "Plus de preuves contraires",
+    "score_neutral": "Signal mitigé ou limité",
+    "score_positive": "Plus de preuves favorables",
+    "open_source": "Ouvrir la source",
+    "explain": "Voir le détail",
+    "evidence_confidence": "Confiance dans les preuves : {{value}} %",
+    "confidence_chip": "{{value}} % de confiance",
+    "disagreement_chip": "{{value}} % de désaccord"
   },
   "filters": {
     "title": "Filtres",
@@ -593,7 +779,28 @@
     "relation_kind_mechanism": "Mécanisme",
     "relation_kind_association": "Association",
     "relation_kind_supports": "Soutient",
-    "relation_kind_contradicts": "Contredit"
+    "relation_kind_contradicts": "Contredit",
+    "evidence_direction": "Sens des preuves",
+    "publication_year": "Année de publication",
+    "minimum_authority": "Fiabilité minimale de la source",
+    "evidence": "Filtrer les preuves",
+    "evidence_hidden_warning": "{{count}} relation(s) masquée(s) par les filtres. Elles sont exclues de l'affichage mais pas des scores calculés.",
+    "chip_category": "Catégorie : {{label}}",
+    "chip_consensus": "Consensus : {{label}}",
+    "chip_quality_min": "Qualité ≥ {{val}} %",
+    "chip_quality_max": "Qualité ≤ {{val}} %",
+    "chip_recency": "Ancienneté : {{label}}",
+    "chip_status": "Statut : {{val}}",
+    "active_label": "Filtres actifs :",
+    "status": "Statut",
+    "chip_search": "Recherche : « {{value}} »",
+    "chip_kind": "Type : {{label}}",
+    "chip_year_range": "Année : {{min}}-{{max}}",
+    "chip_trust_range": "Fiabilité : {{min}}-{{max}}",
+    "chip_domain": "Domaine : {{label}}",
+    "chip_role": "Rôle : {{label}}",
+    "domain": "Domaine médical",
+    "role_in_graph": "Rôle dans le graphe"
   },
   "reset_password": {
     "title": "Définir un nouveau mot de passe",
@@ -668,7 +875,9 @@
     "merge_no_candidates": "Aucune entité existante similaire n'a été trouvée.",
     "merge_linked_existing": "Entité étagée liée à l'entité existante",
     "merge_completed": "Entité fusionnée",
-    "merge_saving": "Fusion..."
+    "merge_saving": "Fusion...",
+    "relation_type_updated": "Type de relation mis à jour",
+    "summary_description": "Ces indicateurs aident à choisir par où commencer : le volume en attente montre la charge, le score moyen la confiance automatique, et les alertes les risques probables."
   },
   "extraction_card": {
     "no_notes": "Aucune note",
@@ -696,7 +905,10 @@
     "status_approved": "Approuvé",
     "status_pending": "En attente de révision",
     "status_rejected": "Rejeté",
-    "merge": "Fusionner"
+    "merge": "Fusionner",
+    "relation_type_label": "Type",
+    "proposed_type_tooltip": "Le modèle a proposé « {{type}} », absent du vocabulaire contrôlé. Choisissez un autre type ci-dessus ou proposez-le comme nouveau type.",
+    "proposed_type": "proposé : {{type}}"
   },
   "llm_drafts": {
     "tab_label": "Brouillons IA",
@@ -810,7 +1022,16 @@
     "ready_to_import": "✓ Prêt à importer {{count}} source(s)",
     "select_sources_hint": "Sélectionnez des sources à importer",
     "import_button": "Importer {{count}} source(s)",
-    "importing": "Import en cours..."
+    "importing": "Import en cours...",
+    "title": "🔍 Recherche de sources",
+    "description": "Trouvez automatiquement des sources scientifiques de qualité liées à vos entités. Le système interroge PubMed, arXiv et d'autres bases, évalue chaque source selon les standards OCEBM/GRADE et présélectionne les meilleures.",
+    "step1": "Choisir les entités",
+    "step1_help": "Choisissez de 1 à 10 entités. Le système cherche des sources qui les mentionnent toutes.",
+    "select_entities": "Entités (1 à 10)",
+    "entity_placeholder": "Tapez pour rechercher…",
+    "query_preview": "La recherche portera sur :",
+    "entity_list_truncated": "{{shown}} entités affichées sur {{total}} — tapez pour en chercher d'autres.",
+    "no_results": "Aucune source trouvée pour cette recherche."
   },
   "resend_verification": {
     "title": "Renvoyer l'e-mail de vérification",
@@ -996,7 +1217,32 @@
   },
   "evidence": {
     "header_claim": "Preuves pour : {{claim}}",
-    "neutral": "Neutre"
+    "neutral": "Neutre",
+    "supports": "Soutient",
+    "contradicts": "Contredit",
+    "title": "Preuves",
+    "header_all": "Toutes les preuves",
+    "description": "Trace complète de tous les éléments de preuve qui concernent cette entité. Chaque ligne est une relation tirée d'un document source.",
+    "count": "{{count}} élément(s) de preuve",
+    "no_data": {
+      "title": "Aucune preuve trouvée",
+      "filtered": "Aucun élément de preuve pour cette affirmation.",
+      "all": "Cette entité n'a encore aucune relation. Ajoutez des sources et des relations pour constituer la base de preuves."
+    },
+    "table": {
+      "aria_label": "Éléments de preuve",
+      "relation": "Énoncé / type de relation",
+      "direction": "Sens",
+      "confidence": "Confiance",
+      "roles": "Rôles",
+      "source": "Source",
+      "source_authority": "Fiabilité de la source",
+      "notes": "Notes",
+      "view_source": "Voir la source"
+    },
+    "loading": "Chargement des preuves…",
+    "partial_source_warning": "Certains détails de source n'ont pas pu être chargés. Les preuves restent affichées, mais des métadonnées peuvent manquer.",
+    "audit_note": "INFO : cette vue montre tous les éléments de preuve en toute transparence. Chaque relation affichée ici contribue aux lectures calculées ailleurs sur le site."
   },
   "domain": {
     "title": "Par domaine de critère",
@@ -1061,5 +1307,146 @@
     "crash_title": "Cette page a rencontré une erreur",
     "crash_text": "Un problème inattendu a empêché l'affichage. Réessayez, ou revenez à l'accueil.",
     "reload": "Réessayer"
+  },
+  "bug_report": {
+    "captcha_load_error": "Impossible de charger le CAPTCHA. Veuillez réessayer.",
+    "message_too_short": "Décrivez le problème en au moins 10 caractères.",
+    "captcha_required": "Veuillez répondre au CAPTCHA.",
+    "submit_error": "L'envoi du signalement a échoué. Veuillez réessayer.",
+    "title": "Signaler un problème",
+    "success": "Merci ! Votre signalement a été envoyé.",
+    "message_label": "Décrivez le problème",
+    "loading_captcha": "Chargement du CAPTCHA…",
+    "submit": "Envoyer le signalement",
+    "tooltip": "Signaler un problème"
+  },
+  "admin": {
+    "panel": "Administration"
+  },
+  "synthesis": {
+    "quality": {
+      "title": "Qualité des preuves",
+      "high": "Confiance élevée : {{count}}",
+      "total": "Total : {{count}}",
+      "low": "Confiance faible : {{count}}",
+      "contradictions": "Contradictions : {{count}}"
+    },
+    "stats": {
+      "relations": "Relations",
+      "sources": "Sources distinctes",
+      "confidence": "Confiance moyenne",
+      "kinds": "Types de relation"
+    },
+    "gaps": {
+      "title": "Lacunes repérées",
+      "description": "Cette entité a peu de types de relation. Ajouter des preuves ou des relations améliorerait la couverture."
+    },
+    "view_disagreements": "Voir les désaccords ({{count}})",
+    "back_to_detail": "Retour à la fiche",
+    "title": "Synthèse",
+    "header": "Synthèse des preuves",
+    "algorithmically_derived": "Calculé automatiquement",
+    "description": "Vue calculée des preuves liées à cette entité : confiance, désaccords et qualité des relations appuyées sur des sources.",
+    "relations": {
+      "title": "Relations par type",
+      "description": "Chaque section résume un type de relation, montre quelques énoncés représentatifs, puis renvoie au détail complet.",
+      "examples_description": "Quelques énoncés représentatifs ci-dessous. Ouvrez le détail pour la traçabilité complète, les filtres et l'explication.",
+      "open_property": "Ouvrir le détail",
+      "contradictions": "{{count}} contradiction{{suffix}}",
+      "supporting": "{{count}} favorable(s)",
+      "contradicting": "{{count}} contraire(s)",
+      "neutral": "{{count}} neutre(s) ou mitigé(s)",
+      "more_examples": "{{count}} autre(s) élément(s) de preuve dans le détail."
+    },
+    "relation": {
+      "confidence": "Confiance : {{value}} %"
+    },
+    "loading": "Calcul de la synthèse…",
+    "summary": {
+      "heading": "Lecture actuelle des preuves",
+      "high_confidence": "Confiance élevée",
+      "moderate_confidence": "Confiance modérée",
+      "low_confidence": "Confiance faible",
+      "contradictions": "Contradictions présentes",
+      "statement": "Les preuves de {{sources}} source(s) réparties sur {{relations}} relation(s) donnent une confiance moyenne de {{confidence}} %.",
+      "uncertainty_note": "Les contradictions sont conservées, pas tranchées. Examinez les désaccords un par un avant de conclure."
+    },
+    "no_data": {
+      "title": "Pas de synthèse disponible",
+      "description": "Cette entité n'a pas encore de lecture calculée. Ajoutez des relations et des sources pour produire une synthèse."
+    }
+  },
+  "disagreements": {
+    "stats": {
+      "types": "Types de relation en conflit",
+      "total": "Contradictions"
+    },
+    "guidance": {
+      "title": "Comment lire les désaccords",
+      "text": "• Les contradictions sont normales en science : elles signalent un savoir qui évolue.\n• Regardez la qualité et la date des sources : des études récentes peuvent remplacer des plus anciennes.\n• Cherchez les différences de méthode : des protocoles différents peuvent mener à des conclusions différentes.\n• Consultez des spécialistes avant toute décision importante fondée sur des preuves contradictoires."
+    },
+    "view_synthesis": "Voir la synthèse complète",
+    "back_to_detail": "Retour à la fiche",
+    "table": {
+      "relation": "Relation",
+      "context": "Contexte",
+      "confidence": "Confiance",
+      "source": "Source",
+      "no_context": "Pas de contexte supplémentaire",
+      "view_source": "Voir la source"
+    },
+    "groups": {
+      "title": "Contradictions par type de relation",
+      "description": "Chaque section met côte à côte les preuves favorables et contraires, avec la formulation exacte et le contexte de chaque relation."
+    },
+    "no_supporting": "Aucune preuve favorable",
+    "view_explanation": "Voir le détail",
+    "group": {
+      "supporting_count": "{{count}} favorable(s)",
+      "contradicting_count": "{{count}} contraire(s)",
+      "confidence": "{{value}} % de confiance"
+    },
+    "supporting": "Favorables ({{count}})",
+    "contradicting": "Contraires ({{count}})",
+    "title": "Désaccords",
+    "header": "Preuves contradictoires",
+    "honesty_principle": "⚠️ Honnêteté scientifique : les contradictions ne sont jamais masquées. Toutes les preuves en conflit sont montrées ici pour permettre une décision éclairée.",
+    "loading": "Analyse des contradictions…",
+    "no_data": {
+      "title": "Aucune preuve contradictoire pour le moment",
+      "description": "Aucune preuve en conflit n'apparaît pour cette entité. Cela peut refléter un accord entre les sources disponibles, ou simplement une couverture encore limitée."
+    }
+  },
+  "property": {
+    "consensus": {
+      "strong": "Consensus fort",
+      "moderate": "Consensus modéré",
+      "weak": "Preuves faibles",
+      "disputed": "Contesté / contradictoire"
+    },
+    "limitation": {
+      "confidence_detail": "La confiance est de {{value}} % : interprétez cette conclusion avec prudence.",
+      "contradictions_detail": "Des sources se contredisent, ce qui augmente l'incertitude.",
+      "sources_detail": "Peu de sources différentes ({{count}})."
+    },
+    "confidence": "Confiance : {{value}} %",
+    "disagreement": "Désaccord : {{value}} %",
+    "conclusion": "Conclusion",
+    "score_label": "Score calculé",
+    "summary_disclaimer": "Résumé généré. Les preuves ci-dessous permettent de le vérifier.",
+    "limitations": "Limites connues",
+    "contradictions": "Preuves contradictoires",
+    "contradictions_warning": "Des preuves contradictoires existent et sont affichées explicitement.",
+    "supporting_sources": "Favorables : {{count}}",
+    "contradicting_sources": "Contraires : {{count}}",
+    "disagreement_score": "Score de désaccord : {{value}}",
+    "evidence": "Preuves à l'appui",
+    "evidence_description": "Chaîne complète des preuves qui appuient cette conclusion.",
+    "no_evidence": "Aucune chaîne de preuves disponible",
+    "view_all_evidence": "Voir toutes les preuves liées"
+  },
+  "export": {
+    "relations": "Exporter les relations",
+    "sources": "Exporter les sources"
   }
 }
