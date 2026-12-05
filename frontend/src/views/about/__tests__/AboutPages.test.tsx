@@ -8,6 +8,8 @@ import { AboutHowView } from "../AboutHowView";
 import { AboutReadingView } from "../AboutReadingView";
 import { AboutProjectView } from "../AboutProjectView";
 import { AboutPatientsView } from "../AboutPatientsView";
+import { AboutMethodsView } from "../AboutMethodsView";
+import { AboutHypergraphView } from "../AboutHypergraphView";
 import { getEntity } from "../../../api/entities";
 
 vi.mock("../../../api/entities", () => ({ getEntity: vi.fn() }));
@@ -24,6 +26,8 @@ function renderAt(path: string) {
           { path: "reading", element: <AboutReadingView /> },
           { path: "project", element: <AboutProjectView /> },
           { path: "patients", element: <AboutPatientsView /> },
+          { path: "methods", element: <AboutMethodsView /> },
+          { path: "hypergraph", element: <AboutHypergraphView /> },
         ],
       },
     ],
@@ -43,6 +47,14 @@ describe("About section frame", () => {
     const tabs = screen.getAllByRole("tab");
     expect(tabs.map((tab) => tab.textContent)).toEqual(["Why", "How it works", "Reading a page", "Scores", "Data", "The project", "For patients"]);
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("splits the pages into two chapters", () => {
+    renderAt("/about/methods");
+    expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["From RAG to hypergraph", "Understanding the hypergraph"]);
+    expect(screen.getByRole("link", { name: "The essentials" })).toHaveAttribute("href", "/about");
+    expect(screen.getByRole("link", { name: "Going further" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("href", "/about/hypergraph");
   });
 
   it("links each page to the next one", () => {
@@ -101,7 +113,7 @@ describe("About — reading a topic page", () => {
 describe("About — the project", () => {
   it("shows the seven workstreams in order and links to the code", () => {
     renderAt("/about/project");
-    const items = within(screen.getByRole("heading", { name: /seven workstreams/i }).parentElement!.parentElement!).getAllByRole("listitem");
+    const items = within(screen.getByRole("region", { name: /seven workstreams/i })).getAllByRole("listitem");
     expect(items).toHaveLength(7);
     expect(items[0]).toHaveTextContent("Choose a reference corpus");
     expect(screen.getByRole("link", { name: /see the code/i })).toHaveAttribute("href", "https://github.com/thibaut-d/hyphagraph");
@@ -126,6 +138,27 @@ describe("About — for patients", () => {
 
   it("is the last page: no next link", () => {
     renderAt("/about/patients");
+    expect(screen.queryByRole("link", { name: /next/i })).not.toBeInTheDocument();
+  });
+});
+
+describe("About — going further", () => {
+  it("compares the methods and cites the published figures", () => {
+    renderAt("/about/methods");
+    expect(screen.getByRole("heading", { level: 1, name: /three ways to retrieve/i })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /HyperGraphRAG 35.35/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Luo et al/ })).toHaveAttribute("href", expect.stringContaining("neurips.cc"));
+  });
+
+  it("explains the hypergraph with the engine's own formulas", () => {
+    renderAt("/about/hypergraph");
+    const table = screen.getByTestId("about-hyper-example");
+    expect(within(table).getAllByRole("row")).toHaveLength(5);
+    // A 0.72, B 0.60, C 0.455, D 0.30 → Σw 2.075, Σw·c 0.865, Σw·|c| 1.775
+    expect(screen.getByText("0.42")).toBeInTheDocument();
+    expect(screen.getByText("87%")).toBeInTheDocument();
+    expect(screen.getByText("51%")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "inference/claims.py" })[0]).toHaveAttribute("href", expect.stringContaining("/backend/app/services/inference/claims.py"));
     expect(screen.queryByRole("link", { name: /next/i })).not.toBeInTheDocument();
   });
 });

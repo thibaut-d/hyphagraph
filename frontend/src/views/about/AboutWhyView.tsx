@@ -131,7 +131,7 @@ export function AboutWhyView() {
               {t("about.why.trap_quote", "“Aquatic exercise relieves pain.”")}
             </Typography>
             <Typography sx={{ mt: 2, fontSize: 16 }}>
-              {t("about.why.trap_quote_note", "True at first sight. But the group exercising on land improved just as much.")}
+              {t("about.why.trap_quote_note", "True at first sight. But the group exercising on land improved too.")}
             </Typography>
           </Paper>
           <Paper sx={{ p: { xs: 2.5, md: 3.5 } }}>

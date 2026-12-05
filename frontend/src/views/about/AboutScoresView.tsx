@@ -8,6 +8,7 @@ import NotesRoundedIcon from "@mui/icons-material/NotesRounded";
 import { useTranslation } from "react-i18next";
 
 import { AboutTitle, SectionTitle } from "../../components/about/AboutBlocks";
+import { RealClaimExample } from "../../components/about/RealClaimExample";
 import { ScoreSimulator } from "../../components/about/ScoreSimulator";
 
 /** Source reliability by study design (create_source.quality_level_* scale). */
@@ -81,6 +82,8 @@ export function AboutScoresView() {
           </Box>
         </Box>
       </Box>
+
+      <RealClaimExample />
 
       <Box component="section" aria-labelledby="about-scores-weight">
         <SectionTitle id="about-scores-weight">{t("about.scores.weight_title", "The weight of a result")}</SectionTitle>
@@ -176,6 +179,7 @@ export function AboutScoresView() {
         </Typography>
         <Box component="ul" sx={{ mt: 2, mb: 0, pl: 2.5, display: "grid", gap: 1, fontSize: 17 }}>
           <li>{t("about.scores.not_effect", "Not a size of effect: +1 can mean three small trials pointing the same way.")}</li>
+          <li>{t("about.scores.not_within", "Not a difference between groups: an improvement inside one group is not proof that it beats the other.")}</li>
           <li>{t("about.scores.not_probability", "Not a probability, nor a statistical confidence interval.")}</li>
           <li>{t("about.scores.not_advice", "Not a treatment recommendation.")}</li>
         </Box>

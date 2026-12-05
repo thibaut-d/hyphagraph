@@ -65,6 +65,7 @@ export function AboutDataView() {
     { title: t("about.data.limit_coverage_title", "Coverage"), text: t("about.data.limit_coverage_text", "The base does not hold all the literature. Its coverage remains to be measured.") },
     { title: t("about.data.limit_extraction_title", "Extraction errors"), text: t("about.data.limit_extraction_text", "The AI can misread a comparator, a population or a direction.") },
     { title: t("about.data.limit_merge_title", "Wrong merges"), text: t("about.data.limit_merge_text", "Two close but distinct terms can be merged by mistake.") },
+    { title: t("about.data.limit_instrument_title", "Questionnaires that measure several things"), text: t("about.data.limit_instrument_text", "A score like the FIQ mixes pain, function and fatigue. It is read apart, never counted as a pain measure.") },
     { title: t("about.data.limit_rare_title", "Rare results"), text: t("about.data.limit_rare_text", "The AI synthesis text receives the main claims only and can leave out a rare result.") },
   ];
 
@@ -152,6 +153,24 @@ export function AboutDataView() {
           </Box>
           <Typography sx={{ fontSize: 17 }}>
             {t("about.data.words_text", "Synonyms are grouped into one entity, so their results add up. Each merge is recorded and can be undone.")}
+          </Typography>
+        </Paper>
+        <Paper sx={{ p: { xs: 2.5, md: 3.5 }, mt: 2, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "minmax(0,1.2fr) minmax(0,1fr)" }, gap: 3, alignItems: "center" }} data-testid="about-data-not-merged">
+          <Stack spacing={2} aria-hidden>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
+              <Chip label="Baduanjin" variant="outlined" sx={{ fontSize: 16 }} />
+              <Typography sx={{ fontSize: 30, fontWeight: 800, color: "error.main", lineHeight: 1 }}>≠</Typography>
+              <Chip label="Qigong" variant="outlined" sx={{ fontSize: 16 }} />
+              <Typography sx={{ color: "error.main", fontWeight: 700 }}>{t("about.data.not_synonym", "not a synonym")}</Typography>
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
+              <Chip label="Baduanjin" variant="outlined" sx={{ fontSize: 16 }} />
+              <Typography sx={{ color: "success.main", fontWeight: 700 }}>{t("about.data.is_a", "is a kind of")} →</Typography>
+              <Chip label="Qigong" variant="outlined" sx={{ fontSize: 16 }} />
+            </Box>
+          </Stack>
+          <Typography sx={{ fontSize: 17 }}>
+            {t("about.data.not_merged_text", "A practice and its family are not synonyms: merging them would be an error. They must stay two entities; the model can link them by “is a kind of”, so that a qigong reading includes Baduanjin without mixing them up.")}
           </Typography>
         </Paper>
       </Box>

@@ -1,6 +1,8 @@
-import { Box, Button, Chip, Paper, Stack, Typography, useTheme } from "@mui/material";
+import { Box, Button, Chip, Paper, Stack, Typography, alpha, useTheme } from "@mui/material";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import { useTranslation } from "react-i18next";
+import { Link as RouterLink } from "react-router-dom";
 
 import { siteDisplayName } from "../../config/site";
 import { AboutTitle, SectionTitle } from "../../components/about/AboutBlocks";
@@ -142,6 +144,18 @@ export function AboutProjectView() {
     { title: t("about.project.need_means_title", "Means"), text: t("about.project.need_means_text", "Access to articles, time to review, hosting and AI budget.") },
   ];
 
+  const conditions = [
+    { letter: "A", title: t("about.project.test_a_title", "Text passages"), text: t("about.project.test_a_text", "The AI receives excerpts of the articles.") },
+    { letter: "B", title: t("about.project.test_b_title", "Whole results"), text: t("about.project.test_b_text", "The AI receives the comparisons, with their roles and sources.") },
+    { letter: "C", title: t("about.project.test_c_title", "Results and computation"), text: t("about.project.test_c_text", "The AI also receives the weighted direction and the disagreement.") },
+  ];
+  const measures = [
+    t("about.project.measure_missed", "Trials missed"),
+    t("about.project.measure_comparator", "Wrong comparators"),
+    t("about.project.measure_unsourced", "Claims without a source"),
+    t("about.project.measure_time", "Sorting time"),
+  ];
+
   return (
     <Stack spacing={{ xs: 5, md: 7 }} data-testid="about-project">
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "minmax(0,5fr) minmax(0,6fr)" }, gap: { xs: 3, md: 5 }, alignItems: "center" }}>
@@ -168,6 +182,37 @@ export function AboutProjectView() {
             </Paper>
           ))}
         </Box>
+      </Box>
+
+      <Box component="section" aria-labelledby="about-project-test" data-testid="about-project-test">
+        <SectionTitle id="about-project-test">{t("about.project.test_title", "A first test, in practice")}</SectionTitle>
+        <Typography sx={{ color: "text.secondary", fontSize: 17, mb: 3 }}>
+          {t("about.project.test_lead", "The 16 trials of the Cochrane review by Bidonde et al. on aquatic exercise. The review is hidden; same question, same articles, same AI model, three conditions.")}
+        </Typography>
+        <Box component="ol" sx={{ listStyle: "none", p: 0, m: 0, display: "grid", gridTemplateColumns: { xs: "minmax(0,1fr)", md: "repeat(3, minmax(0,1fr))" }, gap: 3 }}>
+          {conditions.map((c) => (
+            <Paper component="li" key={c.letter} sx={{ p: 3, display: "flex", gap: 2, alignItems: "flex-start" }}>
+              <Box aria-hidden sx={{ flex: "none", width: 48, height: 48, borderRadius: "50%", bgcolor: "text.primary", color: "background.paper", display: "grid", placeItems: "center", fontSize: 22, fontWeight: 800 }}>
+                {c.letter}
+              </Box>
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant="h6" component="h3" sx={{ fontWeight: 800, lineHeight: 1.2 }}>
+                  {c.title}
+                </Typography>
+                <Typography sx={{ mt: 0.75, color: "text.secondary" }}>{c.text}</Typography>
+              </Box>
+            </Paper>
+          ))}
+        </Box>
+        <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1, mt: 2.5 }}>
+          <Typography sx={{ fontWeight: 700, mr: 1 }}>{t("about.project.test_measures", "A pain specialist and a methodologist count:")}</Typography>
+          {measures.map((m) => (
+            <Chip key={m} label={m} sx={{ fontWeight: 700, bgcolor: alpha(theme.palette.success.main, 0.15) }} />
+          ))}
+        </Box>
+        <Typography sx={{ mt: 3, fontSize: { xs: 21, md: 26 }, fontWeight: 800, letterSpacing: "-0.01em", maxWidth: "30em" }}>
+          {t("about.project.test_question", "On which research question would a first trial save you time?")}
+        </Typography>
       </Box>
 
       <Paper component="section" aria-labelledby="about-project-pilot" sx={{ p: { xs: 3, md: 4.5 }, bgcolor: "primary.main", color: "primary.contrastText" }}>
@@ -210,6 +255,20 @@ export function AboutProjectView() {
           ))}
         </Box>
       </Box>
+
+      <Paper sx={{ p: { xs: 3, md: 4 }, display: "flex", flexWrap: "wrap", gap: 2, alignItems: "center", justifyContent: "space-between", border: 2, borderColor: "primary.main" }}>
+        <Box sx={{ minWidth: 0, maxWidth: "40em" }}>
+          <Typography variant="h5" component="h2" sx={{ fontWeight: 800 }}>
+            {t("about.project.further_title", "Going further")}
+          </Typography>
+          <Typography sx={{ mt: 0.75, color: "text.secondary" }}>
+            {t("about.project.further_text", "How this approach compares with RAG and knowledge graphs, and how the hypergraph computes, rule by rule.")}
+          </Typography>
+        </Box>
+        <Button component={RouterLink} to="/about/methods" variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
+          {t("about.project.further_button", "Read the advanced chapter")}
+        </Button>
+      </Paper>
 
       <Paper sx={{ p: { xs: 3, md: 4 }, display: "flex", flexWrap: "wrap", gap: 2, alignItems: "center", justifyContent: "space-between" }}>
         <Box sx={{ minWidth: 0, maxWidth: "40em" }}>

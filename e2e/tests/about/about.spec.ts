@@ -47,11 +47,23 @@ test.describe('About section', () => {
     await expect(page.getByRole('heading', { level: 1, name: /chronic pain/i })).toBeVisible();
   });
 
+  test('the advanced chapter has its own tabs and reading order', async ({ page }) => {
+    await page.goto('/about/project', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('link', { name: 'Going further' }).click();
+    await expect(page).toHaveURL(/\/about\/methods$/);
+    await expect(page.getByRole('tab')).toHaveCount(2);
+    await expect(page.getByRole('img', { name: /HyperGraphRAG 35.35/ })).toBeVisible();
+    await page.getByRole('link', { name: /^next/i }).click();
+    await expect(page).toHaveURL(/\/about\/hypergraph$/);
+    await expect(page.getByTestId('about-hyper-example')).toBeVisible();
+    await expect(page.getByRole('link', { name: /^next/i })).toHaveCount(0);
+  });
+
   test.describe('on a phone', () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
     test('no page scrolls sideways', async ({ page }) => {
-      for (const { path } of PAGES) {
+      for (const path of [...PAGES.map((p) => p.path), '/about/methods', '/about/hypergraph']) {
         await page.goto(path, { waitUntil: 'domcontentloaded' });
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         await expectNoHorizontalScroll(page);

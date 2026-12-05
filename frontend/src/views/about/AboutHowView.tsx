@@ -1,13 +1,15 @@
 import type { ComponentType, ReactNode } from "react";
-import { Box, Paper, Stack, Typography, useTheme } from "@mui/material";
+import { Box, Link, Paper, Stack, Typography, useTheme } from "@mui/material";
 import type { SvgIconProps } from "@mui/material";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import FunctionsRoundedIcon from "@mui/icons-material/FunctionsRounded";
 import VisibilityRoundedIcon from "@mui/icons-material/VisibilityRounded";
 import { useTranslation } from "react-i18next";
+import { Link as RouterLink } from "react-router-dom";
 
 import { AboutTitle, RoleTable, SectionTitle } from "../../components/about/AboutBlocks";
 import { MarkedPassage } from "../../components/about/MarkedPassage";
+import { RetrievalCompare } from "../../components/about/RetrievalCompare";
 import { ComputeStepIcon, ExtractIcon, ImportIcon, ReadIcon } from "../../components/about/StepIcons";
 
 function StepNumber({ n }: { n: number }) {
@@ -163,6 +165,21 @@ export function AboutHowView() {
             </Typography>
           </Paper>
         </Box>
+      </Box>
+
+      {/* Why keep the result whole */}
+      <Box component="section" aria-labelledby="about-how-whole">
+        <SectionTitle id="about-how-whole">{t("about.how.whole_title", "A passage, a link, or the whole result")}</SectionTitle>
+        <Typography sx={{ color: "text.secondary", fontSize: 17, mb: 3 }}>
+          {t("about.how.whole_lead", "Asked about aquatic exercise, a system can find three different things.")}
+        </Typography>
+        <RetrievalCompare />
+        <Typography sx={{ mt: 2, color: "text.secondary" }}>
+          {t("about.how.whole_note", "A classic graph can store the same comparison through an intermediate node. The choice here is to record it whole from the start.")}{" "}
+          <Link component={RouterLink} to="/about/methods" sx={{ fontWeight: 700 }}>
+            {t("about.how.whole_more", "Compare the methods →")}
+          </Link>
+        </Typography>
       </Box>
 
       {/* Who does what */}

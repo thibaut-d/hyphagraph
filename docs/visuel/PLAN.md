@@ -15,6 +15,17 @@ Audience: researchers, clinicians, funders, curious patients. No technical jargo
 | 6 | `/about/project` | Le projet et la suite | HyphaGraph est le moteur, {site} son application à la douleur ; prochaine étape : un pilote. | Trois usages (revue, signaux faibles, hypothèses), liens code / contact |
 | 7 | `/about/patients` | Pour les patients | Le site aide à comprendre la recherche, pas à choisir un traitement. | Ce qu'on trouve, ce que le site ne fait pas, 3 étapes (chercher, comparer la population, en parler au médecin) |
 
+## Chapitre « Pour aller plus loin » (avancé)
+
+Deux chapitres sous /about, choisis par un sélecteur au-dessus des onglets : « L'essentiel » (pages 1–7) et « Pour aller plus loin ».
+
+| # | Route | Titre | Message | Contenu |
+|---|-------|-------|---------|---------|
+| A1 | `/about/methods` | Du RAG à l'hypergraphe | Passage, lien ou résultat complet : le choix décide de ce qu'on peut vérifier. | RAG, recherche par ressemblance (MedRAG), Web, GraphRAG, triplets / graphe de propriétés / nœud intermédiaire, hyperarête et chiffres HyperGraphRAG (tableau 2, Médecine, Overall : 27,90 / 17,60 / 35,35), protocole de test |
+| A2 | `/about/hypergraph` | Comprendre l'hypergraphe | Un résultat = une hyperarête ; un calcul = des règles écrites. | Modèle (sommets, hyperarêtes, rôles, sources, nature des énoncés), rôles requis par type, clé d'une affirmation et catégories de comparateur, vote (formules + exemple chiffré), revues groupées, sous-types / sous-groupes / domaines, traçabilité, limites ; chaque règle renvoie au code |
+
+Références externes vérifiées le 2026-12-05 (titres, DOI, chiffres). Le diaporama ChatGPT indiquait 39,27 pour HyperGraphRAG : faux, la valeur publiée est 35,35.
+
 Onglets courts (Pourquoi / Fonctionnement / Lire une fiche / Scores / Données / Le projet / Patients) pour tenir sans défilement sur un portable. Accès depuis l'accueil : bouton « Pourquoi {site} ? » et lien patients.
 
 ## Shared layout
