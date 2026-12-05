@@ -45,6 +45,8 @@ import { AboutLayout } from "../views/about/AboutLayout";
 import { AboutWhyView } from "../views/about/AboutWhyView";
 import { AboutHowView } from "../views/about/AboutHowView";
 import { AboutReadingView } from "../views/about/AboutReadingView";
+import { AboutScoresView } from "../views/about/AboutScoresView";
+import { AboutDataView } from "../views/about/AboutDataView";
 
 export const router = createBrowserRouter([
   {
@@ -84,6 +86,8 @@ export const router = createBrowserRouter([
           { index: true, element: <AboutWhyView /> },
           { path: "how-it-works", element: <AboutHowView /> },
           { path: "reading", element: <AboutReadingView /> },
+          { path: "scores", element: <AboutScoresView /> },
+          { path: "data", element: <AboutDataView /> },
         ],
       },
 

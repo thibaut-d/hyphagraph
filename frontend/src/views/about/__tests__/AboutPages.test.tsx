@@ -37,11 +37,11 @@ describe("About section frame", () => {
   it("lists the pages as tabs and selects the current one", () => {
     renderAt("/about/how-it-works");
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["Why {{site}}", "How it works", "Reading a topic page"]);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Why {{site}}", "How it works", "Reading a topic page", "Understanding a score", "Where the data come from"]);
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
   });
 
-  it("links each page to the next one, and the last page to none", () => {
+  it("links each page to the next one", () => {
     renderAt("/about");
     expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("href", "/about/how-it-works");
   });
@@ -84,7 +84,7 @@ describe("About — reading a topic page", () => {
         "/entities/fibromyalgia",
       ),
     );
-    expect(screen.queryByRole("link", { name: /next/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("href", "/about/scores");
   });
 
   it("hides the example when the topic is missing", async () => {
