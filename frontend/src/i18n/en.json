@@ -36,7 +36,8 @@
     "breadcrumb": "Breadcrumb",
     "dark_mode": "Switch to dark mode",
     "light_mode": "Switch to light mode",
-    "skip_to_content": "Skip to content"
+    "skip_to_content": "Skip to content",
+    "about": "About"
   },
   "common": {
     "loading": "Loading…",
@@ -1427,5 +1428,55 @@
   "export": {
     "relations": "Export Relations",
     "sources": "Export Sources"
+  },
+  "about": {
+    "toc_label": "About pages",
+    "next": "Next: {{title}}",
+    "pages": {
+      "why": "Why {{site}}"
+    },
+    "roles": {
+      "population": "Population",
+      "intervention": "Intervention",
+      "comparator": "Comparator",
+      "measure": "Measure",
+      "timing": "Timing",
+      "result": "result",
+      "source": "source article"
+    },
+    "why": {
+      "hero_alt": "Many publications as small rectangles. One of them is opened: its result stays linked to its population, intervention, comparator, measure and timing, and to the source article.",
+      "title": "Thousands of studies. Keep the conditions of every result.",
+      "lead": "{{site}} links what studies on chronic pain report, without separating a result from its population, its comparator and its source.",
+      "facts_title": "Many studies, few clear answers",
+      "fact1_value": "17,236",
+      "fact1_label": "articles on fibromyalgia indexed in PubMed",
+      "fact2_value": "1,095",
+      "fact2_label": "randomised trials, often small and all slightly different",
+      "fact3_value": "1 sentence",
+      "fact3_label": "is enough to lose what makes a result comparable",
+      "facts_source": "PubMed searches “fibromyalgia” and “fibromyalgia AND Randomized Controlled Trial[pt]”, 5 December 2026.",
+      "trap_title": "The trap: a result summed up in one sentence",
+      "trap_lead": "Same trial, two readings. Assis et al., 2006.",
+      "trap_quote": "“Aquatic exercise relieves pain.”",
+      "trap_quote_note": "True at first sight. But the group exercising on land improved just as much.",
+      "trap_card_title": "What the trial actually compared",
+      "trial_population": "60 sedentary women with fibromyalgia",
+      "trial_intervention": "Deep-water running",
+      "trial_comparator": "Walking or running on land",
+      "trial_measure": "Pain intensity",
+      "trial_timing": "15 weeks",
+      "trap_verdict": "Pain decreased in both groups. No advantage shown for water.",
+      "rules_title": "The intention, in three rules",
+      "rule1_title": "Conclusions are computed, not written",
+      "rule1_text": "Syntheses come from the extracted results, through explicit rules.",
+      "rule2_title": "Disagreements stay visible",
+      "rule2_text": "Contrary results are shown, not smoothed away.",
+      "rule3_title": "Every figure leads to the article",
+      "rule3_text": "From a synthesis to the result, then to the passage and the publication.",
+      "try_title": "See for yourself",
+      "try_entities": "Browse topics",
+      "try_inferences": "See computed claims"
+    }
   }
 }

@@ -36,7 +36,8 @@
     "breadcrumb": "Fil d'Ariane",
     "dark_mode": "Passer en mode sombre",
     "light_mode": "Passer en mode clair",
-    "skip_to_content": "Aller au contenu"
+    "skip_to_content": "Aller au contenu",
+    "about": "À propos"
   },
   "common": {
     "loading": "Chargement…",
@@ -1449,5 +1450,55 @@
   "export": {
     "relations": "Exporter les relations",
     "sources": "Exporter les sources"
+  },
+  "about": {
+    "toc_label": "Pages de la rubrique À propos",
+    "next": "Page suivante : {{title}}",
+    "pages": {
+      "why": "Pourquoi {{site}}"
+    },
+    "roles": {
+      "population": "Population",
+      "intervention": "Intervention",
+      "comparator": "Comparateur",
+      "measure": "Mesure",
+      "timing": "Échéance",
+      "result": "résultat",
+      "source": "article source"
+    },
+    "why": {
+      "hero_alt": "De nombreuses publications, figurées par de petits rectangles. L’une d’elles est ouverte : son résultat reste relié à sa population, son intervention, son comparateur, sa mesure et son échéance, ainsi qu’à l’article source.",
+      "title": "Des milliers d’études. Garder les conditions de chaque résultat.",
+      "lead": "{{site}} relie ce que disent les études sur la douleur chronique, sans séparer un résultat de sa population, de son comparateur et de sa source.",
+      "facts_title": "Beaucoup d’études, peu de réponses nettes",
+      "fact1_value": "17 236",
+      "fact1_label": "articles sur la fibromyalgie indexés dans PubMed",
+      "fact2_value": "1 095",
+      "fact2_label": "essais randomisés, souvent petits et tous un peu différents",
+      "fact3_value": "1 phrase",
+      "fact3_label": "suffit à faire disparaître ce qui rend un résultat comparable",
+      "facts_source": "Requêtes PubMed « fibromyalgia » et « fibromyalgia AND Randomized Controlled Trial[pt] », 5 décembre 2026.",
+      "trap_title": "Le piège : un résultat résumé en une phrase",
+      "trap_lead": "Même essai, deux lectures. Assis et coll., 2006.",
+      "trap_quote": "« L’exercice aquatique soulage la douleur. »",
+      "trap_quote_note": "Vrai en apparence. Mais le groupe qui s’entraînait à terre s’est amélioré autant.",
+      "trap_card_title": "Ce que l’essai a réellement comparé",
+      "trial_population": "60 femmes sédentaires avec fibromyalgie",
+      "trial_intervention": "Course en eau profonde",
+      "trial_comparator": "Marche ou course à terre",
+      "trial_measure": "Intensité de la douleur",
+      "trial_timing": "15 semaines",
+      "trap_verdict": "La douleur baisse dans les deux groupes. Pas d’avantage démontré pour l’eau.",
+      "rules_title": "L’intention, en trois règles",
+      "rule1_title": "On ne rédige pas les conclusions, on les calcule",
+      "rule1_text": "Les synthèses viennent des résultats extraits, avec des règles explicites.",
+      "rule2_title": "On garde les désaccords",
+      "rule2_text": "Les résultats contraires restent visibles au lieu d’être lissés.",
+      "rule3_title": "Chaque chiffre mène à l’article",
+      "rule3_text": "De la synthèse au résultat, puis au passage et à la publication.",
+      "try_title": "Voir par vous-même",
+      "try_entities": "Parcourir les sujets",
+      "try_inferences": "Voir les affirmations calculées"
+    }
   }
 }

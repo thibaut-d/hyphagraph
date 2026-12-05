@@ -16,6 +16,7 @@ import AddLinkRoundedIcon from "@mui/icons-material/AddLinkRounded";
 import PlaylistAddRoundedIcon from "@mui/icons-material/PlaylistAddRounded";
 import RateReviewRoundedIcon from "@mui/icons-material/RateReviewRounded";
 import AdminPanelSettingsRoundedIcon from "@mui/icons-material/AdminPanelSettingsRounded";
+import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
 
 import type { UserRead } from "../types/auth";
 
@@ -64,6 +65,7 @@ export const navigationSections: NavSection[] = [
       { labelKey: "menu.sources", labelFallback: "Sources", path: "/sources", icon: LibraryBooksRoundedIcon },
       { labelKey: "nav.relations", labelFallback: "Relations", path: "/relations", icon: HubRoundedIcon },
       { labelKey: "nav.inferences", labelFallback: "Inferences", path: "/inferences", icon: InsightsRoundedIcon },
+      { labelKey: "nav.about", labelFallback: "About", path: "/about", icon: InfoRoundedIcon },
     ],
   },
   {

@@ -41,6 +41,8 @@ import { ReviewQueueView } from "../views/ReviewQueueView";
 import { ImportEntitiesView } from "../views/ImportEntitiesView";
 import { ImportSourcesView } from "../views/ImportSourcesView";
 import { BatchCreateRelationsView } from "../views/BatchCreateRelationsView";
+import { AboutLayout } from "../views/about/AboutLayout";
+import { AboutWhyView } from "../views/about/AboutWhyView";
 
 export const router = createBrowserRouter([
   {
@@ -72,6 +74,12 @@ export const router = createBrowserRouter([
       { path: "sources/bulk-extraction", element: <ProtectedRoute><BulkSourceExtractionView /></ProtectedRoute> },
       { path: "sources/:id", element: <SourceDetailView /> },
       { path: "sources/:id/edit", element: <ProtectedRoute><EditSourceView /></ProtectedRoute> },
+
+      {
+        path: "about",
+        element: <AboutLayout />,
+        children: [{ index: true, element: <AboutWhyView /> }],
+      },
 
       { path: "search", element: <SearchView /> },
       { path: "inferences", element: <InferencesView /> },
