@@ -48,6 +48,7 @@ import { AboutReadingView } from "../views/about/AboutReadingView";
 import { AboutScoresView } from "../views/about/AboutScoresView";
 import { AboutDataView } from "../views/about/AboutDataView";
 import { AboutProjectView } from "../views/about/AboutProjectView";
+import { AboutPatientsView } from "../views/about/AboutPatientsView";
 
 export const router = createBrowserRouter([
   {
@@ -90,6 +91,7 @@ export const router = createBrowserRouter([
           { path: "scores", element: <AboutScoresView /> },
           { path: "data", element: <AboutDataView /> },
           { path: "project", element: <AboutProjectView /> },
+          { path: "patients", element: <AboutPatientsView /> },
         ],
       },
 

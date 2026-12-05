@@ -1,4 +1,4 @@
-import { Box, Button, Paper, Stack, Typography, alpha, useTheme } from "@mui/material";
+import { Box, Button, Link, Paper, Stack, Typography, alpha, useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
 
@@ -61,6 +61,9 @@ export function AboutWhyView() {
               site,
             })}
           </Typography>
+          <Link component={RouterLink} to="/about/patients" underline="hover" sx={{ display: "inline-block", mt: 2, fontWeight: 700, fontSize: 17 }}>
+            {t("about.patients.more", "In plain words, for patients →")}
+          </Link>
         </Box>
         <Paper sx={{ p: { xs: 1.5, md: 2.5 } }}>
           <ResultHyperedge />

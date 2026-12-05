@@ -657,7 +657,9 @@
     "open_review_queue": "Ouvrir la file de relecture",
     "inspect_disagreements": "Examiner les désaccords",
     "inspect_disagreements_desc": "Suivre les points où les sources divergent, pour que les contradictions restent visibles au lieu d'être moyennées.",
-    "open_disagreements": "Voir les désaccords"
+    "open_disagreements": "Voir les désaccords",
+    "cta_about": "Pourquoi {{brand}} ?",
+    "patients_link": "Vous vivez avec une douleur chronique ? Une présentation simple →"
   },
   "inferences": {
     "title": "Inférences calculées",
@@ -1455,12 +1457,13 @@
     "toc_label": "Pages de la rubrique À propos",
     "next": "Page suivante : {{title}}",
     "pages": {
-      "why": "Pourquoi {{site}}",
-      "how": "Comment ça marche",
+      "why": "Pourquoi",
+      "how": "Fonctionnement",
       "reading": "Lire une fiche",
-      "scores": "Comprendre un score",
-      "data": "D’où viennent les données",
-      "project": "Le projet et la suite"
+      "scores": "Scores",
+      "data": "Données",
+      "project": "Le projet",
+      "patients": "Patients"
     },
     "roles": {
       "population": "Population",
@@ -1685,6 +1688,32 @@
       "open_title": "Open source",
       "open_text": "Le code du moteur, ses règles et leurs tests sont publics.",
       "open_button": "Voir le code"
+    },
+    "patients": {
+      "title": "Vous vivez avec une douleur chronique ?",
+      "lead": "{{site}} rassemble ce que disent les études. Il aide à comprendre la recherche, pas à choisir un traitement.",
+      "find_title": "Ce que vous trouverez ici",
+      "find1_title": "Ce qui a été étudié",
+      "find1_text": "Des traitements, des exercices, des symptômes, et les articles qui en parlent.",
+      "find2_title": "Dans quelles conditions",
+      "find2_text": "Quels patients, comparés à quoi, pendant combien de temps.",
+      "find3_title": "Là où les études divergent",
+      "find3_text": "Les résultats qui vont en sens opposé sont montrés, pas cachés.",
+      "not_title": "Ce que ce site ne fait pas",
+      "not_diagnosis": "Il ne pose pas de diagnostic.",
+      "not_doctor": "Il ne remplace pas l’avis d’un médecin.",
+      "not_treatment": "Il ne dit pas quel traitement vous convient.",
+      "not_complete": "Il ne contient pas toutes les études, et il peut contenir des erreurs.",
+      "how_title": "Comment s’en servir",
+      "step1_title": "Cherchez votre sujet",
+      "step1_text": "Un traitement, un exercice, un symptôme : tapez-le dans la recherche.",
+      "step2_title": "Regardez qui a été étudié",
+      "step2_text": "Les participants vous ressemblent-ils ? Âge, sexe, ancienneté de la douleur.",
+      "step3_title": "Parlez-en à votre médecin",
+      "step3_text": "Notez votre question, ou partagez le lien de la page.",
+      "search_button": "Chercher un sujet",
+      "care": "Un doute, une douleur qui change ou s’aggrave ? Consultez un professionnel de santé.",
+      "more": "En mots simples, pour les patients →"
     }
   }
 }

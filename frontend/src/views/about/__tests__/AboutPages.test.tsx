@@ -7,6 +7,7 @@ import { AboutWhyView } from "../AboutWhyView";
 import { AboutHowView } from "../AboutHowView";
 import { AboutReadingView } from "../AboutReadingView";
 import { AboutProjectView } from "../AboutProjectView";
+import { AboutPatientsView } from "../AboutPatientsView";
 import { getEntity } from "../../../api/entities";
 
 vi.mock("../../../api/entities", () => ({ getEntity: vi.fn() }));
@@ -22,6 +23,7 @@ function renderAt(path: string) {
           { path: "how-it-works", element: <AboutHowView /> },
           { path: "reading", element: <AboutReadingView /> },
           { path: "project", element: <AboutProjectView /> },
+          { path: "patients", element: <AboutPatientsView /> },
         ],
       },
     ],
@@ -39,7 +41,7 @@ describe("About section frame", () => {
   it("lists the pages as tabs and selects the current one", () => {
     renderAt("/about/how-it-works");
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["Why {{site}}", "How it works", "Reading a topic page", "Understanding a score", "Where the data come from", "The project and what comes next"]);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Why", "How it works", "Reading a page", "Scores", "Data", "The project", "For patients"]);
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
   });
 
@@ -105,8 +107,25 @@ describe("About — the project", () => {
     expect(screen.getByRole("link", { name: /see the code/i })).toHaveAttribute("href", "https://github.com/thibaut-d/hyphagraph");
   });
 
-  it("is the last page: no next link", () => {
+  it("leads to the patients page", () => {
     renderAt("/about/project");
+    expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("href", "/about/patients");
+  });
+});
+
+describe("About — for patients", () => {
+  it("says what the site does not do, and points to a professional", () => {
+    renderAt("/about/patients");
+    expect(screen.getByRole("heading", { level: 1, name: /living with chronic pain/i })).toBeInTheDocument();
+    const notList = screen.getByRole("heading", { name: /does not do/i }).parentElement!;
+    expect(within(notList).getAllByRole("listitem")).toHaveLength(4);
+    expect(within(notList).getByText(/diagnosis/i)).toBeInTheDocument();
+    expect(screen.getByText(/see a health professional/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /search a topic/i })).toHaveAttribute("href", "/search");
+  });
+
+  it("is the last page: no next link", () => {
+    renderAt("/about/patients");
     expect(screen.queryByRole("link", { name: /next/i })).not.toBeInTheDocument();
   });
 });

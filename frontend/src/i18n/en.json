@@ -657,7 +657,9 @@
     "open_review_queue": "Open review queue",
     "inspect_disagreements": "Inspect disagreements",
     "inspect_disagreements_desc": "Follow where sources diverge so contradiction stays visible instead of being averaged away.",
-    "open_disagreements": "Open disagreement views"
+    "open_disagreements": "Open disagreement views",
+    "cta_about": "Why {{brand}}?",
+    "patients_link": "Living with chronic pain? A simple introduction →"
   },
   "inferences": {
     "title": "Computed Inferences",
@@ -1433,12 +1435,13 @@
     "toc_label": "About pages",
     "next": "Next: {{title}}",
     "pages": {
-      "why": "Why {{site}}",
+      "why": "Why",
       "how": "How it works",
-      "reading": "Reading a topic page",
-      "scores": "Understanding a score",
-      "data": "Where the data come from",
-      "project": "The project and what comes next"
+      "reading": "Reading a page",
+      "scores": "Scores",
+      "data": "Data",
+      "project": "The project",
+      "patients": "For patients"
     },
     "roles": {
       "population": "Population",
@@ -1663,6 +1666,32 @@
       "open_title": "Open source",
       "open_text": "The engine's code, its rules and their tests are public.",
       "open_button": "See the code"
+    },
+    "patients": {
+      "title": "Living with chronic pain?",
+      "lead": "{{site}} gathers what studies say. It can help you understand research, not choose a treatment.",
+      "find_title": "What you can find here",
+      "find1_title": "What has been studied",
+      "find1_text": "Treatments, exercises, symptoms, and the articles that report on them.",
+      "find2_title": "In which conditions",
+      "find2_text": "Which patients, compared with what, for how long.",
+      "find3_title": "Where studies disagree",
+      "find3_text": "Results that point in opposite directions are shown, not hidden.",
+      "not_title": "What this site does not do",
+      "not_diagnosis": "It does not make a diagnosis.",
+      "not_doctor": "It does not replace the advice of a doctor.",
+      "not_treatment": "It does not tell you which treatment suits you.",
+      "not_complete": "It does not hold every study, and it can contain errors.",
+      "how_title": "How to use it",
+      "step1_title": "Look up your topic",
+      "step1_text": "A treatment, an exercise, a symptom: type it in the search box.",
+      "step2_title": "Look at who was studied",
+      "step2_text": "Do the participants look like you? Age, sex, how long they had been in pain.",
+      "step3_title": "Talk about it with your doctor",
+      "step3_text": "Write down your question, or share the link of the page.",
+      "search_button": "Search a topic",
+      "care": "A doubt, a pain that changes or gets worse? See a health professional.",
+      "more": "In plain words, for patients →"
     }
   }
 }

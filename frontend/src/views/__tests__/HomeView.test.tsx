@@ -10,6 +10,8 @@ import * as relationsApi from "../../api/relations";
 vi.mock("../../api/entities");
 vi.mock("../../api/sources");
 vi.mock("../../api/relations");
+const authState = vi.hoisted(() => ({ user: null as null | { is_superuser: boolean } }));
+vi.mock("../../auth/AuthContext", () => ({ useAuthContext: () => ({ user: authState.user }) }));
 vi.mock("../../notifications/NotificationContext", () => ({
   useNotification: () => ({
     showError: vi.fn(),
@@ -101,5 +103,28 @@ describe("HomeView", () => {
     vi.mocked(relationsApi.listRelations).mockRejectedValue(new Error("boom"));
     renderView();
     expect(await screen.findByText("Count unavailable")).toBeInTheDocument();
+  });
+});
+
+describe("HomeView entry points", () => {
+  beforeEach(() => {
+    vi.mocked(relationsApi.listRelations).mockResolvedValue({ items: [], total: 0, limit: 1, offset: 0 } as never);
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({ items: [], total: 0, limit: 1, offset: 0 } as never);
+    vi.mocked(sourcesApi.listSources).mockResolvedValue({ items: [], total: 0, limit: 1, offset: 0 } as never);
+  });
+
+  it("points visitors to the About section and the patient page", () => {
+    authState.user = null;
+    renderView();
+    expect(screen.getByRole("button", { name: "home.cta_about" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /review new evidence/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /living with chronic pain/i })).toHaveAttribute("href", "/about/patients");
+  });
+
+  it("keeps the review queue as the first action for administrators", () => {
+    authState.user = { is_superuser: true };
+    renderView();
+    expect(screen.getByRole("button", { name: /review new evidence/i })).toBeInTheDocument();
+    authState.user = null;
   });
 });

@@ -318,7 +318,8 @@ Choix de la phase 3 :
   plante sur la pile e2e (« Objects are not valid as a React child »). Corriger
   le jeu de données de test.
 - [ ] RDS-E2 (atténué le 2026-12-05 : cache des lectures 12 h, 0,2 s une fois
-  chaud ; premier appel encore ~3,7 s en prod) `GET /api/inferences/entity/{id}/detail` prend
+  chaud ; premier appel encore ~3,7 s en prod ; depuis le 2026-12-05,
+  `scripts/warm-readings.sh` préchauffe aussi `/detail` pour 40 entités) `GET /api/inferences/entity/{id}/detail` prend
   ~4,7 s sur dev pour fibromyalgia (970 claims, 1 315 preuves, mesuré le
   2026-12-02). À examiner côté backend ; l'interface l'affiche désormais comme
   un chargement.

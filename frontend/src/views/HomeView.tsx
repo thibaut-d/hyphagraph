@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { listEntities } from "../api/entities";
 import { listSources } from "../api/sources";
@@ -20,6 +20,7 @@ import {
   CardActions,
   CircularProgress,
   Alert,
+  Link,
 } from "@mui/material";
 import StorageIcon from "@mui/icons-material/Storage";
 import SourceIcon from "@mui/icons-material/Source";
@@ -30,6 +31,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import RateReviewIcon from "@mui/icons-material/RateReview";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import { siteDisplayName } from "../config/site";
+import { useAuthContext } from "../auth/AuthContext";
 
 interface Stats {
   entities: number;
@@ -41,6 +43,7 @@ interface Stats {
 export function HomeView() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { user } = useAuthContext();
   const emptyGraphMessage = t(
     "home.empty_graph",
     "No data yet. Create entities and relationships to start building the graph.",
@@ -67,7 +70,7 @@ export function HomeView() {
           isLoading: false,
           error: null,
         });
-      } catch (error) {
+      } catch {
         setStats({
           entities: 0,
           sources: 0,
@@ -140,9 +143,11 @@ export function HomeView() {
                 "&:hover": { bgcolor: "#EFF4FB" },
                 width: { xs: "100%", sm: "auto" },
               }}
-              onClick={() => navigate("/review-queue")}
+              onClick={() => navigate(user?.is_superuser ? "/review-queue" : "/about")}
             >
-              {t("home.cta_review_evidence", "Review new evidence")}
+              {user?.is_superuser
+                ? t("home.cta_review_evidence", "Review new evidence")
+                : t("home.cta_about", { defaultValue: "Why {{brand}}?", brand: siteDisplayName })}
             </Button>
             <Button
               variant="outlined"
@@ -161,6 +166,13 @@ export function HomeView() {
               {t("home.cta_search", "Search the knowledge base")}
             </Button>
           </Stack>
+          <Link
+            component={RouterLink}
+            to="/about/patients"
+            sx={{ color: "white", fontWeight: 700, textDecorationColor: "rgba(255,255,255,0.6)", alignSelf: "flex-start" }}
+          >
+            {t("home.patients_link", "Living with chronic pain? A simple introduction →")}
+          </Link>
         </Stack>
       </Paper>
 

@@ -2,7 +2,7 @@
 # Fill the API's reading cache (services/inference/response_cache.py) after a release,
 # so the first visitors do not wait for readings to be computed (the /inferences index
 # needs ~20 s cold, ~3 s warm). Readings are computed one at a time, in the order a
-# visitor needs them: the first two pages of /inferences, then the entities' pages.
+# visitor needs them: the entities' summaries, then their detail, rollups and domains.
 #
 #   scripts/warm-readings.sh [base-url] [entity-count]     (default: https://algiagraph.com 40)
 #
@@ -19,7 +19,7 @@ ids=$(curl -fsS "$BASE/api/entities/?limit=$COUNT&offset=0" |
   echo "warm-readings: cannot list entities at $BASE" >&2; exit 1; }
 
 n=0
-for kind in "" /rollups /domains; do
+for kind in "" /detail /rollups /domains; do
   for id in $ids; do
     curl -fsS -o /dev/null --max-time 120 "$BASE/api/inferences/entity/$id$kind" && n=$((n + 1))
   done

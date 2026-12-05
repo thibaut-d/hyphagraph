@@ -13,6 +13,9 @@ Audience: researchers, clinicians, funders, curious patients. No technical jargo
 | 4 | `/about/scores` | Comprendre un score | Le score dit le sens des résultats, la confiance leur poids, le désaccord leur opposition. | Balance de votes pondérés, 3 jauges, « ce que le score n'est pas » |
 | 5 | `/about/data` | D'où viennent les données | Publications importées, extraction par IA, limites connues. | Compteurs en direct, entonnoir PubMed → corpus → relations, encadré limites |
 | 6 | `/about/project` | Le projet et la suite | HyphaGraph est le moteur, {site} son application à la douleur ; prochaine étape : un pilote. | Trois usages (revue, signaux faibles, hypothèses), liens code / contact |
+| 7 | `/about/patients` | Pour les patients | Le site aide à comprendre la recherche, pas à choisir un traitement. | Ce qu'on trouve, ce que le site ne fait pas, 3 étapes (chercher, comparer la population, en parler au médecin) |
+
+Onglets courts (Pourquoi / Fonctionnement / Lire une fiche / Scores / Données / Le projet / Patients) pour tenir sans défilement sur un portable. Accès depuis l'accueil : bouton « Pourquoi {site} ? » et lien patients.
 
 ## Shared layout
 
