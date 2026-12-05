@@ -145,7 +145,13 @@ async def seed_review_queue(db: AsyncSession = Depends(get_db)) -> ReviewQueueSe
                 extraction_type="entity",
                 status="pending",
                 source_id=source.id,
-                extraction_data={"slug": "aspirin", "summary": {"en": "A common painkiller"}},
+                extraction_data={
+                    "slug": "aspirin",
+                    "summary": "A common painkiller",
+                    "category": "drug",
+                    "confidence": "high",
+                    "text_span": "Aspirin is a common painkiller.",
+                },
                 validation_score=0.85,
                 materialized_entity_id=entity.id,
             ),
@@ -153,7 +159,16 @@ async def seed_review_queue(db: AsyncSession = Depends(get_db)) -> ReviewQueueSe
                 extraction_type="relation",
                 status="pending",
                 source_id=source.id,
-                extraction_data={"kind": "inhibits", "confidence": 0.9},
+                # Same shape as an LLM extraction (app/llm/schemas.py ExtractedRelation)
+                extraction_data={
+                    "relation_type": "treats",
+                    "roles": [
+                        {"entity_slug": "aspirin", "role_type": "agent"},
+                        {"entity_slug": "headache", "role_type": "target"},
+                    ],
+                    "confidence": "high",
+                    "text_span": "Aspirin relieves headache.",
+                },
                 validation_score=0.78,
             ),
         ]
