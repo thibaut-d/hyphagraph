@@ -15,7 +15,10 @@ change for other reasons (sign-ins, audit logs, extractions awaiting review) are
 out so they do not empty the cache. Without PostgreSQL (tests on SQLite) the stamp is
 None and nothing is cached.
 
-Per process, bounded in bytes (least recently used dropped first) and in age.
+Per process, bounded in bytes (least recently used dropped first) and in age. The age
+bound is only a safety net (the stamp already tracks every write): 30 min made the
+/inferences index cold again (~15 s) for the first visitor of each half hour, so it is
+12 h. scripts/warm-readings.sh fills the cache after a release.
 """
 from __future__ import annotations
 
@@ -53,7 +56,7 @@ async def graph_stamp(db: AsyncSession) -> int | None:
 
 
 class ReadingCache:
-    def __init__(self, max_bytes: int = 150_000_000, max_age: float = 1800.0):
+    def __init__(self, max_bytes: int = 150_000_000, max_age: float = 12 * 3600.0):
         self.max_bytes = max_bytes
         self.max_age = max_age
         self._items: OrderedDict[tuple, tuple[int, float, bytes]] = OrderedDict()
