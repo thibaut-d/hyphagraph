@@ -11,7 +11,7 @@ vi.mock("../../api/inferences", () => ({
 }));
 
 vi.mock("../../api/sources", () => ({
-  getSource: vi.fn(),
+  getSourcesBatch: vi.fn(),
 }));
 
 const showError = vi.fn();
@@ -26,7 +26,7 @@ vi.mock("../../notifications/NotificationContext", () => ({
 }));
 
 import { getInferenceForEntity, getRollupClaimsForEntity } from "../../api/inferences";
-import { getSource } from "../../api/sources";
+import { getSourcesBatch } from "../../api/sources";
 
 describe("useEntityInference", () => {
   const initialInference: InferenceRead = {
@@ -74,7 +74,7 @@ describe("useEntityInference", () => {
     vi.mocked(getInferenceForEntity)
       .mockResolvedValueOnce(initialInference)
       .mockResolvedValueOnce(emptyInference);
-    vi.mocked(getSource).mockResolvedValue(mockSource);
+    vi.mocked(getSourcesBatch).mockResolvedValue({ [mockSource.id]: mockSource });
 
     const { result } = renderHook(() => useEntityInference("entity-1"));
 
@@ -109,7 +109,7 @@ describe("useEntityInference", () => {
     vi.mocked(getInferenceForEntity)
       .mockResolvedValueOnce(initialInference)
       .mockRejectedValueOnce(new Error("Inference refresh failed"));
-    vi.mocked(getSource).mockResolvedValue(mockSource);
+    vi.mocked(getSourcesBatch).mockResolvedValue({ [mockSource.id]: mockSource });
 
     const { result } = renderHook(() => useEntityInference("entity-1"));
 
@@ -130,7 +130,7 @@ describe("useEntityInference", () => {
 
   it("surfaces degraded source loading when some source lookups fail", async () => {
     vi.mocked(getInferenceForEntity).mockResolvedValue(initialInference);
-    vi.mocked(getSource).mockRejectedValue(new Error("Source load failed"));
+    vi.mocked(getSourcesBatch).mockRejectedValue(new Error("Source load failed"));
 
     const { result } = renderHook(() => useEntityInference("entity-1"));
 

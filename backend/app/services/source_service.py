@@ -106,6 +106,23 @@ class SourceService:
 
         return source_to_read(source, current_revision)
 
+    async def get_many(self, source_ids) -> list[SourceRead]:
+        """Confirmed sources among source_ids, in one query (unknown ids are left out).
+
+        The entity page needs the details of every source behind its readings
+        (hundreds for fibromyalgia); one request per source made it slow.
+        """
+        if not source_ids:
+            return []
+        rows = await self.db.execute(
+            select(Source, SourceRevision)
+            .join(SourceRevision, Source.id == SourceRevision.source_id)
+            .where(SourceRevision.is_current == True)  # noqa: E712
+            .where(SourceRevision.status == "confirmed")
+            .where(Source.id.in_(list(source_ids)))
+        )
+        return [source_to_read(source, revision) for source, revision in rows.all()]
+
     async def list_all(self, filters: Optional[SourceFilters] = None) -> Tuple[list[SourceRead], int]:
         """
         List all sources with their current revisions, optionally filtered and paginated.

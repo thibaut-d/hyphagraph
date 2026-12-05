@@ -83,6 +83,26 @@ export function getSource(id: string): Promise<SourceRead> {
   return apiFetch(`/sources/${id}`);
 }
 
+const SOURCE_BATCH_SIZE = 1000;
+
+/**
+ * Details of several sources in as few requests as possible, keyed by id.
+ * Ids that are unknown (or not confirmed) are simply absent from the result.
+ */
+export async function getSourcesBatch(ids: Iterable<string>): Promise<Record<string, SourceRead>> {
+  const unique = Array.from(new Set(ids));
+  const byId: Record<string, SourceRead> = {};
+  for (let start = 0; start < unique.length; start += SOURCE_BATCH_SIZE) {
+    const chunk = unique.slice(start, start + SOURCE_BATCH_SIZE);
+    const sources = await apiFetch<SourceRead[]>("/sources/batch", {
+      method: "POST",
+      body: JSON.stringify({ ids: chunk }),
+    });
+    for (const source of sources) byId[source.id] = source;
+  }
+  return byId;
+}
+
 export function createSource(payload: SourceWrite): Promise<SourceRead> {
   return apiFetch("/sources/", {
     method: "POST",

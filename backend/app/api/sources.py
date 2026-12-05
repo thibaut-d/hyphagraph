@@ -16,7 +16,7 @@ from app.services.source_service import SourceService
 from app.services.document_service import DocumentService
 from app.dependencies.auth import get_current_user
 from app.utils.errors import AppException, ErrorCode
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 logger = logging.getLogger(__name__)
 
@@ -162,6 +162,19 @@ async def list_sources(
         limit=limit,
         offset=offset
     )
+
+class SourceBatchRequest(BaseModel):
+    ids: list[UUID] = Field(..., max_length=2000)
+
+
+@router.post("/batch", response_model=list[SourceRead])
+async def get_sources_batch(
+    payload: SourceBatchRequest,
+    service: SourceService = Depends(get_source_service),
+):
+    """Details of several sources at once; ids that are unknown or not confirmed are left out."""
+    return await service.get_many(set(payload.ids))
+
 
 @router.get("/{source_id}", response_model=SourceRead)
 async def get_source(

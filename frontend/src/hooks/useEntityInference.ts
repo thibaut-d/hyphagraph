@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { InferenceRead } from "../types/inference";
 import { SourceRead } from "../types/source";
 import { ScopeFilter, getInferenceForEntity, getRollupClaimsForEntity } from "../api/inferences";
-import { getSource } from "../api/sources";
+import { getSourcesBatch } from "../api/sources";
 import { ParsedAppError } from "../utils/errorHandler";
 import { usePageErrorHandler } from "./usePageErrorHandler";
 
@@ -82,23 +82,13 @@ export function useEntityInference(
       // Fetch all source data for filtering
       if (sourceIds.size > 0) {
         setLoadingSources(true);
-        const failedSourceIds: string[] = [];
-        const sourcePromises = Array.from(sourceIds).map(async (sourceId) => {
-          try {
-            return await getSource(sourceId);
-          } catch {
-            failedSourceIds.push(sourceId);
-            return null;
-          }
-        });
-
-        const sourcesArray = await Promise.all(sourcePromises);
-        const sourcesMap: Record<string, SourceRead> = {};
-        sourcesArray.forEach((source) => {
-          if (source) {
-            sourcesMap[source.id] = source;
-          }
-        });
+        let sourcesMap: Record<string, SourceRead> = {};
+        try {
+          sourcesMap = await getSourcesBatch(sourceIds);
+        } catch {
+          sourcesMap = {};
+        }
+        const failedSourceIds = Array.from(sourceIds).filter((id) => !sourcesMap[id]);
         if (requestId !== requestIdRef.current) {
           return;
         }

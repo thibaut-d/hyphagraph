@@ -5,7 +5,7 @@ import { useEvidenceRelations } from "../useEvidenceRelations";
 import type { InferenceRead } from "../../types/inference";
 
 vi.mock("../../api/sources", () => ({
-  getSource: vi.fn(),
+  getSourcesBatch: vi.fn(),
 }));
 
 const showError = vi.fn();
@@ -19,7 +19,7 @@ vi.mock("../../notifications/NotificationContext", () => ({
   }),
 }));
 
-import { getSource } from "../../api/sources";
+import { getSourcesBatch } from "../../api/sources";
 
 describe("useEvidenceRelations", () => {
   const inference: InferenceRead = {
@@ -57,13 +57,14 @@ describe("useEvidenceRelations", () => {
   });
 
   it("surfaces partial source enrichment failures without dropping relation rows", async () => {
-    vi.mocked(getSource)
-      .mockResolvedValueOnce({
+    // source-2 is missing from the batch answer (unknown or failed lookup).
+    vi.mocked(getSourcesBatch).mockResolvedValue({
+      "source-1": {
         id: "source-1",
         title: "Loaded source",
         created_at: "2025-01-01T00:00:00Z",
-      } as any)
-      .mockRejectedValueOnce(new Error("source lookup failed"));
+      } as any,
+    });
 
     const { result } = renderHook(() =>
       useEvidenceRelations("entity-1", null, inference)

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { getSource } from "../api/sources";
+import { getSourcesBatch } from "../api/sources";
 import type { InferenceRead } from "../types/inference";
 import type { RelationRead } from "../types/relation";
 import type { SourceRead } from "../types/source";
@@ -53,18 +53,21 @@ export function useEvidenceRelations(
           setSourceLoadFailures([]);
         }
 
+        let sourcesById: Record<string, SourceRead> = {};
+        try {
+          sourcesById = await getSourcesBatch(filteredRelations.map((relation) => relation.source_id));
+        } catch {
+          sourcesById = {};
+        }
         const failedSourceIds: string[] = [];
-        const enrichedRelations = await Promise.all(
-          filteredRelations.map(async (relation) => {
-            try {
-              const source = await getSource(relation.source_id);
-              return { ...relation, source };
-            } catch {
-              failedSourceIds.push(relation.source_id);
-              return relation;
-            }
-          }),
-        );
+        const enrichedRelations = filteredRelations.map((relation) => {
+          const source = sourcesById[relation.source_id];
+          if (!source) {
+            failedSourceIds.push(relation.source_id);
+            return relation;
+          }
+          return { ...relation, source };
+        });
 
         if (isMounted) {
           setRelations(enrichedRelations);
