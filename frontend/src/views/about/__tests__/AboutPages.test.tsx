@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,6 +6,7 @@ import { AboutLayout } from "../AboutLayout";
 import { AboutWhyView } from "../AboutWhyView";
 import { AboutHowView } from "../AboutHowView";
 import { AboutReadingView } from "../AboutReadingView";
+import { AboutProjectView } from "../AboutProjectView";
 import { getEntity } from "../../../api/entities";
 
 vi.mock("../../../api/entities", () => ({ getEntity: vi.fn() }));
@@ -20,6 +21,7 @@ function renderAt(path: string) {
           { index: true, element: <AboutWhyView /> },
           { path: "how-it-works", element: <AboutHowView /> },
           { path: "reading", element: <AboutReadingView /> },
+          { path: "project", element: <AboutProjectView /> },
         ],
       },
     ],
@@ -37,7 +39,7 @@ describe("About section frame", () => {
   it("lists the pages as tabs and selects the current one", () => {
     renderAt("/about/how-it-works");
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((tab) => tab.textContent)).toEqual(["Why {{site}}", "How it works", "Reading a topic page", "Understanding a score", "Where the data come from"]);
+    expect(tabs.map((tab) => tab.textContent)).toEqual(["Why {{site}}", "How it works", "Reading a topic page", "Understanding a score", "Where the data come from", "The project and what comes next"]);
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
   });
 
@@ -91,5 +93,20 @@ describe("About — reading a topic page", () => {
     renderAt("/about/reading");
     await waitFor(() => expect(getEntity).toHaveBeenCalled());
     expect(screen.queryByRole("link", { name: /fibromyalgia/i })).not.toBeInTheDocument();
+  });
+});
+
+describe("About — the project", () => {
+  it("shows the seven workstreams in order and links to the code", () => {
+    renderAt("/about/project");
+    const items = within(screen.getByRole("heading", { name: /seven workstreams/i }).parentElement!.parentElement!).getAllByRole("listitem");
+    expect(items).toHaveLength(7);
+    expect(items[0]).toHaveTextContent("Choose a reference corpus");
+    expect(screen.getByRole("link", { name: /see the code/i })).toHaveAttribute("href", "https://github.com/thibaut-d/hyphagraph");
+  });
+
+  it("is the last page: no next link", () => {
+    renderAt("/about/project");
+    expect(screen.queryByRole("link", { name: /next/i })).not.toBeInTheDocument();
   });
 });

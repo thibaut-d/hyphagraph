@@ -1437,7 +1437,8 @@
       "how": "How it works",
       "reading": "Reading a topic page",
       "scores": "Understanding a score",
-      "data": "Where the data come from"
+      "data": "Where the data come from",
+      "project": "The project and what comes next"
     },
     "roles": {
       "population": "Population",
@@ -1625,6 +1626,43 @@
       "limit_rare_title": "Rare results",
       "limit_rare_text": "The AI synthesis text receives the main claims only and can leave out a rare result.",
       "report": "Spotted an error? Use “Report a bug” at the bottom of the menu."
+    },
+    "project": {
+      "title": "HyphaGraph is the engine, {{site}} its first application.",
+      "lead": "An open-source prototype. Next step: a pilot with a research team, on one well-defined question.",
+      "engine_alt": "The HyphaGraph engine feeds {{site}}, its application to chronic pain, and could feed other fields later.",
+      "engine_live": "chronic pain · online",
+      "engine_other": "Other fields",
+      "engine_later": "later",
+      "uses_title": "Three uses for research",
+      "use_review_title": "Prepare a systematic review",
+      "use_review_text": "Find the trials of a published review, such as the Cochrane review on aquatic exercise (16 trials), and time the sorting.",
+      "use_signal_title": "Spot a weak signal",
+      "use_signal_text": "Bring together small independent studies that point the same way, with the ones that disagree.",
+      "use_path_title": "Explore a lead",
+      "use_path_text": "Follow sourced links between concepts to phrase a hypothesis to test. A lead is never presented as evidence.",
+      "pilot_title": "What a first pilot needs",
+      "need_science_title": "Scientific expertise",
+      "need_science_text": "A pain specialist and a methodologist set the criteria and review the results.",
+      "need_engineering_title": "Engineering",
+      "need_engineering_text": "Complete the corpus, link the publications of one trial, test how concepts are grouped.",
+      "need_means_title": "Means",
+      "need_means_text": "Access to articles, time to review, hosting and AI budget.",
+      "pilot_deliverable": "Deliverable: a verifiable list of candidate trials, the ones missed, and the sorting time saved.",
+      "roadmap_title": "Seven workstreams, in order",
+      "priority_1": "First pilot",
+      "priority_2": "Then",
+      "priority_3": "Once groupings are checked",
+      "step_corpus": "Choose a reference corpus",
+      "step_extraction": "Check the extracted results",
+      "step_vocabulary": "Bring concepts together",
+      "step_trials": "Count each trial once",
+      "step_meta": "Prepare meta-analysis data",
+      "step_signals": "Spot weak signals",
+      "step_paths": "Explore paths between concepts",
+      "open_title": "Open source",
+      "open_text": "The engine's code, its rules and their tests are public.",
+      "open_button": "See the code"
     }
   }
 }

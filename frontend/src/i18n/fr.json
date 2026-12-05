@@ -1459,7 +1459,8 @@
       "how": "Comment ça marche",
       "reading": "Lire une fiche",
       "scores": "Comprendre un score",
-      "data": "D’où viennent les données"
+      "data": "D’où viennent les données",
+      "project": "Le projet et la suite"
     },
     "roles": {
       "population": "Population",
@@ -1647,6 +1648,43 @@
       "limit_rare_title": "Résultats rares",
       "limit_rare_text": "Le texte de synthèse IA ne reçoit que les affirmations principales et peut omettre un résultat rare.",
       "report": "Une erreur ? Utilisez « Signaler un problème » en bas du menu."
+    },
+    "project": {
+      "title": "HyphaGraph est le moteur, {{site}} sa première application.",
+      "lead": "Un prototype open source. Prochaine étape : un pilote avec une équipe de recherche, sur une question bien délimitée.",
+      "engine_alt": "Le moteur HyphaGraph alimente {{site}}, son application aux douleurs chroniques, et pourra servir d’autres domaines plus tard.",
+      "engine_live": "douleur chronique · en ligne",
+      "engine_other": "Autres domaines",
+      "engine_later": "plus tard",
+      "uses_title": "Trois usages pour la recherche",
+      "use_review_title": "Préparer une revue systématique",
+      "use_review_text": "Retrouver les essais d’une revue publiée, comme la revue Cochrane sur l’exercice aquatique (16 essais), et chronométrer le tri.",
+      "use_signal_title": "Repérer un signal faible",
+      "use_signal_text": "Rapprocher de petites études indépendantes qui vont dans le même sens, avec celles qui divergent.",
+      "use_path_title": "Explorer une piste",
+      "use_path_text": "Suivre des liens sourcés entre concepts pour formuler une hypothèse à tester. Une piste n’est jamais présentée comme une preuve.",
+      "pilot_title": "Ce qu’un premier pilote demande",
+      "need_science_title": "Expertise scientifique",
+      "need_science_text": "Un spécialiste de la douleur et un méthodologiste fixent les critères et relisent les résultats.",
+      "need_engineering_title": "Ingénierie",
+      "need_engineering_text": "Compléter le corpus, relier les publications d’un même essai, tester le rapprochement des concepts.",
+      "need_means_title": "Moyens",
+      "need_means_text": "Accès aux articles, temps de relecture, hébergement et budget IA.",
+      "pilot_deliverable": "Livrable : une liste vérifiable des essais candidats, les oublis, et le temps de tri gagné.",
+      "roadmap_title": "Sept chantiers, dans l’ordre",
+      "priority_1": "Premier pilote",
+      "priority_2": "Ensuite",
+      "priority_3": "Une fois les regroupements vérifiés",
+      "step_corpus": "Choisir un corpus de référence",
+      "step_extraction": "Vérifier les résultats extraits",
+      "step_vocabulary": "Rapprocher les concepts",
+      "step_trials": "Compter chaque essai une seule fois",
+      "step_meta": "Préparer les données d’une méta-analyse",
+      "step_signals": "Repérer les signaux faibles",
+      "step_paths": "Explorer des chemins entre concepts",
+      "open_title": "Open source",
+      "open_text": "Le code du moteur, ses règles et leurs tests sont publics.",
+      "open_button": "Voir le code"
     }
   }
 }

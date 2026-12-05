@@ -15,6 +15,7 @@ export const ABOUT_PAGES: AboutPage[] = [
   { slug: "reading", labelKey: "about.pages.reading", labelFallback: "Reading a topic page" },
   { slug: "scores", labelKey: "about.pages.scores", labelFallback: "Understanding a score" },
   { slug: "data", labelKey: "about.pages.data", labelFallback: "Where the data come from" },
+  { slug: "project", labelKey: "about.pages.project", labelFallback: "The project and what comes next" },
 ];
 
 export function aboutPath(page: AboutPage): string {
