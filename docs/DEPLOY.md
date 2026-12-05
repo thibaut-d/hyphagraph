@@ -39,6 +39,9 @@ exfiltrated according to the Vite logs; evidence in `/srv/backups/incident-20261
    (migrations run at startup), smoke-tests `algiagraph.com`, and **rolls back automatically**
    (code and database) if the new version is unhealthy. Refuses to run while an extraction job is
    running on the demo (`FORCE=1` to override). Creates a local git tag `demo-YYYYMMDD-HHMMSS`.
+   Then warms the reading cache in the background (`scripts/warm-readings.sh`, ~30 s, log in
+   `$DEMO_HOME/state/warm-readings.log`) so the first visitors do not wait for readings to be
+   computed; run it by hand after a batch of graph changes, which empties the cache.
 4. Something wrong after publishing? `make demo-rollback` puts the previous release back. If the
    release migrated the database, it asks before restoring the pre-release backup (changes made
    since that release are lost; a safety backup is taken first).

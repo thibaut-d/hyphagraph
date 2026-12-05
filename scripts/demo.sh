@@ -80,6 +80,12 @@ prune_releases() {
   done
 }
 
+warm_readings() {  # fill the new API process's reading cache, in the background
+  mkdir -p "$DEMO_HOME/state"
+  nohup "$REPO/scripts/warm-readings.sh" "$DEMO_URL" > "$DEMO_HOME/state/warm-readings.log" 2>&1 &
+  log "Warming the reading cache in the background (log: $DEMO_HOME/state/warm-readings.log)"
+}
+
 cmd_release() {
   local ref="${1:-HEAD}" sha tag dir site_name previous running pre_rev backup
   cd "$REPO"
@@ -127,6 +133,7 @@ cmd_release() {
     git tag "$tag" "$sha" 2>/dev/null || true
     prune_releases
     log "Published: $DEMO_URL now runs $tag (${sha:0:8}). Git tag $tag created locally (push it with: git push origin $tag)."
+    warm_readings
     return 0
   fi
 
