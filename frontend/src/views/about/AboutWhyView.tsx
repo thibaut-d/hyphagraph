@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { Box, Button, Paper, Stack, Typography, alpha, useTheme } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
@@ -7,6 +6,7 @@ import { siteDisplayName } from "../../config/site";
 import { ResultHyperedge } from "../../components/about/ResultHyperedge";
 import { ComputeIcon, DisagreementIcon, TraceIcon } from "../../components/about/RuleIcons";
 import { RESULT_ROLES } from "../../components/about/roles";
+import { RoleTable, SectionTitle } from "../../components/about/AboutBlocks";
 
 /** Values of the Assis et al. (2006) trial, in the role order of RESULT_ROLES. */
 const TRIAL_VALUES: Record<(typeof RESULT_ROLES)[number]["id"], string> = {
@@ -16,14 +16,6 @@ const TRIAL_VALUES: Record<(typeof RESULT_ROLES)[number]["id"], string> = {
   measure: "Pain intensity",
   timing: "15 weeks",
 };
-
-function SectionTitle({ children }: { children: ReactNode }) {
-  return (
-    <Typography variant="h4" component="h2" sx={{ fontWeight: 800, letterSpacing: "-0.02em", mb: 1.5 }}>
-      {children}
-    </Typography>
-  );
-}
 
 /** "About" page 1: the state of things and the intention, before any technique. */
 export function AboutWhyView() {
@@ -143,29 +135,15 @@ export function AboutWhyView() {
             <Typography sx={{ fontWeight: 700, color: "text.secondary", fontSize: 15, mb: 1 }}>
               {t("about.why.trap_card_title", "What the trial actually compared")}
             </Typography>
-            <Box component="dl" sx={{ m: 0 }}>
-              {RESULT_ROLES.map((role) => (
-                <Box
-                  key={role.id}
-                  sx={{
-                    display: "grid",
-                    gridTemplateColumns: { xs: "minmax(0,1fr)", sm: "9.5em minmax(0,1fr)" },
-                    gap: { xs: 0.25, sm: 1.5 },
-                    py: 1.1,
-                    borderTop: 1,
-                    borderColor: "divider",
-                  }}
-                >
-                  <Box component="dt" sx={{ fontWeight: 700, display: "flex", alignItems: "center", gap: 1 }}>
-                    <Box component="span" aria-hidden sx={{ width: 12, height: 12, borderRadius: "50%", bgcolor: role.color, flex: "none" }} />
-                    {t(`about.roles.${role.id}`, role.fallback)}
-                  </Box>
-                  <Box component="dd" sx={{ m: 0 }}>
-                    {t(`about.why.trial_${role.id}`, TRIAL_VALUES[role.id])}
-                  </Box>
-                </Box>
-              ))}
-            </Box>
+            <RoleTable
+              values={{
+                population: t("about.why.trial_population", TRIAL_VALUES.population),
+                intervention: t("about.why.trial_intervention", TRIAL_VALUES.intervention),
+                comparator: t("about.why.trial_comparator", TRIAL_VALUES.comparator),
+                measure: t("about.why.trial_measure", TRIAL_VALUES.measure),
+                timing: t("about.why.trial_timing", TRIAL_VALUES.timing),
+              }}
+            />
             <Box sx={{ mt: 1.5, p: 1.5, borderRadius: 2, bgcolor: "success.main", color: "success.contrastText", fontWeight: 700 }}>
               {t("about.why.trap_verdict", "Pain decreased in both groups. No advantage shown for water.")}
             </Box>

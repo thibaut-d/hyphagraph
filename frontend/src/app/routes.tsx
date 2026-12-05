@@ -43,6 +43,8 @@ import { ImportSourcesView } from "../views/ImportSourcesView";
 import { BatchCreateRelationsView } from "../views/BatchCreateRelationsView";
 import { AboutLayout } from "../views/about/AboutLayout";
 import { AboutWhyView } from "../views/about/AboutWhyView";
+import { AboutHowView } from "../views/about/AboutHowView";
+import { AboutReadingView } from "../views/about/AboutReadingView";
 
 export const router = createBrowserRouter([
   {
@@ -78,7 +80,11 @@ export const router = createBrowserRouter([
       {
         path: "about",
         element: <AboutLayout />,
-        children: [{ index: true, element: <AboutWhyView /> }],
+        children: [
+          { index: true, element: <AboutWhyView /> },
+          { path: "how-it-works", element: <AboutHowView /> },
+          { path: "reading", element: <AboutReadingView /> },
+        ],
       },
 
       { path: "search", element: <SearchView /> },
