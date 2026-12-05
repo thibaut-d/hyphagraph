@@ -35,6 +35,9 @@ import type { ClaimInference } from "../types/inference";
 import { claimPath, formatClaimStatement } from "../utils/claimPresentation";
 
 const PAGE_SIZE = 20;
+// Rendering thousands of table rows (each with chips and a button) froze the page for
+// seconds, and again each time an entity's readings arrived: show them in steps.
+const ROW_STEP = 100;
 const INFERENCE_LOAD_ERROR = "Failed to load inferences";
 
 interface EntityWithInferences {
@@ -136,6 +139,7 @@ export default function InferencesView() {
   const [kindFilter, setKindFilter] = useState("all");
   const [scoreDirectionFilter, setScoreDirectionFilter] = useState<ScoreDirectionFilter>("all");
   const [searchTerm, setSearchTerm] = useState("");
+  const [visibleRowCount, setVisibleRowCount] = useState(ROW_STEP);
 
   const loadEntityInference = useCallback(async (entity: EntityRead) => {
     setItems((prev) =>
@@ -220,11 +224,6 @@ export default function InferencesView() {
     void loadPage(newOffset);
   };
 
-  const loadMoreRef = useInfiniteScroll({
-    hasMore: hasMore && !isLoadingPage,
-    isLoading: isLoadingPage,
-    onLoadMore: handleLoadMore,
-  });
 
   // A claim is listed under each of its entities: show it once, under the first one met.
   const rows = useMemo<InferenceIndexRow[]>(() => {
@@ -270,6 +269,21 @@ export default function InferencesView() {
       return matchesKind && matchesDirection && matchesSearch;
     });
   }, [kindFilter, rows, scoreDirectionFilter, searchTerm]);
+
+  useEffect(() => {
+    setVisibleRowCount(ROW_STEP);
+  }, [kindFilter, scoreDirectionFilter, searchTerm]);
+  const visibleRows = useMemo(
+    () => filteredRows.slice(0, visibleRowCount),
+    [filteredRows, visibleRowCount],
+  );
+  const hiddenRowCount = filteredRows.length - visibleRows.length;
+  // Load more entities only once every row already loaded is shown.
+  const loadMoreRef = useInfiniteScroll({
+    hasMore: hasMore && !isLoadingPage && hiddenRowCount === 0,
+    isLoading: isLoadingPage,
+    onLoadMore: handleLoadMore,
+  });
 
   const errorItems = items.filter((item) => item.error);
   const loadingEntities = items.filter((item) => item.isLoading).length;
@@ -439,7 +453,7 @@ export default function InferencesView() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {filteredRows.map((row) => (
+              {visibleRows.map((row) => (
                 <TableRow key={row.claimId} hover>
                   <TableCell sx={{ minWidth: 160 }}>
                     <Link component={RouterLink} to={`/entities/${row.entitySlug}`} fontWeight={700}>
@@ -491,7 +505,17 @@ export default function InferencesView() {
           </DataTableCard>
         )}
 
-        {hasMore && (
+        {hiddenRowCount > 0 && (
+          <Box sx={{ display: "flex", justifyContent: "center" }}>
+            <Button variant="outlined" onClick={() => setVisibleRowCount((count) => count + ROW_STEP * 5)}>
+              {t("inferences.show_more_rows", "Show more readings ({{count}} not shown)", {
+                count: hiddenRowCount,
+              })}
+            </Button>
+          </Box>
+        )}
+
+        {hasMore && hiddenRowCount === 0 && (
           <Box ref={loadMoreRef} sx={{ display: "flex", justifyContent: "center" }}>
             {isLoadingPage ? (
               <LoadingState />

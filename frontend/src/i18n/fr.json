@@ -686,7 +686,8 @@
     "filters": "Filtres",
     "direction_filter": "Sens du score",
     "partial_errors": "Les lectures de certaines entités n'ont pas pu être chargées. Réessayez-les depuis la liste ci-dessous.",
-    "no_filtered_rows": "Aucune lecture ne correspond aux filtres."
+    "no_filtered_rows": "Aucune lecture ne correspond aux filtres.",
+    "show_more_rows": "Afficher plus de lectures ({{count}} non affichées)"
   },
   "explanation": {
     "title": "Explication de l'inférence",

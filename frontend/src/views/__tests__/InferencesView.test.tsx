@@ -189,4 +189,22 @@ describe("InferencesView", () => {
 
     expect(inferencesApi.getInferenceForEntity).toHaveBeenCalledTimes(3);
   });
+
+  it("shows readings in steps of 100 rows", async () => {
+    const user = userEvent.setup();
+    const many = Array.from({ length: 150 }, (_, i) =>
+      claim(`claim-${i}`, "treats", "aspirin", `target-${i}`, { score: 0.5, confidence: 0.5 }),
+    );
+    vi.mocked(inferencesApi.getInferenceForEntity)
+      .mockResolvedValueOnce({ entity_id: "entity-1", claim_inferences: many } as any)
+      .mockResolvedValueOnce({ entity_id: "entity-2", claim_inferences: [] } as any);
+
+    renderView();
+
+    expect(await screen.findByText("aspirin treats target-99")).toBeInTheDocument();
+    expect(screen.queryByText("aspirin treats target-100")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /show more readings/i }));
+    expect(screen.getByText("aspirin treats target-149")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /show more readings/i })).not.toBeInTheDocument();
+  });
 });

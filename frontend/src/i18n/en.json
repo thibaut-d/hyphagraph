@@ -686,7 +686,8 @@
     "filters": "Filters",
     "direction_filter": "Score direction",
     "partial_errors": "Some entities could not load inferences. Retry those entities from the list below.",
-    "no_filtered_rows": "No inference rows match the current filters."
+    "no_filtered_rows": "No inference rows match the current filters.",
+    "show_more_rows": "Show more readings ({{count}} not shown)"
   },
   "explanation": {
     "title": "Inference Explanation",
