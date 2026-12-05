@@ -30,6 +30,7 @@ services:
       - caddy_config:/config
       - /srv/caddy-sites:/etc/caddy/sites:ro
       - /srv/brindilo:/srv/brindilo:ro
+      - /srv/seedwy:/srv/seedwy:ro
     networks:
       - edge
     restart: unless-stopped
