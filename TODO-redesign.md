@@ -254,7 +254,9 @@ Choix de la phase 2 :
   14 réussis, 5 échecs **identiques sur le commit d'avant la refonte
   (`7a41b18`)**, donc préexistants (voir RDS-E1).
 
-- [ ] RDS-E1 Échecs e2e préexistants, hors refonte (constatés le 2026-12-02 sur
+- [x] RDS-E1 (corrigé le 2026-12-04 : une requête /me ou refresh interrompue ne
+  déconnecte plus ; aides de test mises à jour ; suite e2e verte, 190 passés)
+  Échecs e2e préexistants, hors refonte (constatés le 2026-12-02 sur
   `7a41b18` et après la phase 2) :
   `e2e/tests/search/global.spec.ts:15`, `:33`, `:53`, `:100` — après
   `loginAsAdminViaAPI`, `/search` et `/entities/new` affichent la page de
@@ -307,14 +309,16 @@ Choix de la phase 3 :
   coup : ~430 000 px de haut pour fibromyalgia (970 claims), au point qu'une
   capture d'écran Chromium sort blanche. Paginer ou replier `InferenceBlock`
   par type de relation (`components/entity/InferenceSection.tsx`).
-- [ ] RDS-E4 (hors refonte) Le jeu de données e2e de la file de revue
+- [x] RDS-E4 (corrigé le 2026-12-04 : jeu de données aligné sur la forme réelle
+  des extractions, résumé en chaîne) Le jeu de données e2e de la file de revue
   (`backend/app/api/test_helpers.py:148`) stocke `summary` sous forme
   `{"en": ...}` alors que le schéma (`backend/app/llm/schemas.py:134`) et le type
   frontend (`frontend/src/types/extraction.ts:28`) attendent une chaîne ; les
   7 899 extractions réelles de dev sont des chaînes. Résultat : la file de revue
   plante sur la pile e2e (« Objects are not valid as a React child »). Corriger
   le jeu de données de test.
-- [ ] RDS-E2 (hors refonte) `GET /api/inferences/entity/{id}/detail` prend
+- [ ] RDS-E2 (atténué le 2026-12-05 : cache des lectures 12 h, 0,2 s une fois
+  chaud ; premier appel encore ~3,7 s en prod) `GET /api/inferences/entity/{id}/detail` prend
   ~4,7 s sur dev pour fibromyalgia (970 claims, 1 315 preuves, mesuré le
   2026-12-02). À examiner côté backend ; l'interface l'affiche désormais comme
   un chargement.
