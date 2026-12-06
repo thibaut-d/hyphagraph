@@ -97,6 +97,11 @@ export function RealClaimExample() {
                   {s.source_title}
                   {s.source_year ? ` (${s.source_year})` : ""}
                 </Typography>
+                {s.within_group && (
+                  <Typography sx={{ fontSize: 13, color: "warning.dark", fontWeight: 600 }}>
+                    {t("about.scores.example_within_tag", "change within one group · half weight")}
+                  </Typography>
+                )}
                 <Box sx={{ height: 10, borderRadius: 5, bgcolor: "action.hover", mt: 0.5 }}>
                   <Box sx={{ height: "100%", width: `${s.contribution_percentage}%`, borderRadius: 5, bgcolor: "success.main" }} />
                 </Box>
@@ -110,6 +115,11 @@ export function RealClaimExample() {
           <Typography sx={{ fontWeight: 700 }}>
             {t("about.scores.example_lesson", "+1 means every counted result points the same way. It does not say by how much pain goes down.")}
           </Typography>
+          {data.source_chain.some((s) => s.within_group) && (
+            <Typography sx={{ mt: 0.75 }}>
+              {t("about.scores.example_within", "Marked results describe a change inside the treated group, not a difference with the control: they count for half.")}
+            </Typography>
+          )}
           {claim.comparator_category === "unspecified" && (
             <Typography sx={{ mt: 0.75 }}>
               {t("about.scores.example_comparator", "The comparator is not stated: open the articles before reading it as better than another treatment.")}

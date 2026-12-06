@@ -66,10 +66,11 @@ export function formatClaimStatement(claim: ClaimInference, t: Translate, langua
   return statement;
 }
 
-/** What the claim is compared with: "vs placebo", "vs exercise, acupuncture", or
- * "comparator not stated". The comparator type is part of the claim's identity. */
+/** What the claim is compared with: "vs placebo", "vs exercise, acupuncture", the
+ * comparator as written in the article ("vs usual care"), or "comparator not stated".
+ * The comparator type is part of the claim's identity. */
 export function formatClaimComparators(
-  claim: Pick<ClaimInference, "comparators" | "comparator_category">,
+  claim: Pick<ClaimInference, "comparators" | "comparator_category" | "comparator_texts">,
   t: Translate,
   language?: string,
 ): string | null {
@@ -78,6 +79,9 @@ export function formatClaimComparators(
       defaultValue: "vs {{comparators}}",
       comparators: claim.comparators.map((c) => participantName(c, language)).join(", "),
     });
+  }
+  if (claim.comparator_texts?.length) {
+    return t("claim.versus", { defaultValue: "vs {{comparators}}", comparators: claim.comparator_texts.join("; ") });
   }
   if (claim.comparator_category === "unspecified") {
     return t("claim.comparator_unspecified", { defaultValue: "comparator not stated" });

@@ -42,6 +42,10 @@ export interface ClaimInference {
   participants: ClaimParticipant[];
   comparators: ClaimParticipant[];
   comparator_category: "placebo" | "active" | "unspecified";  // part of the claim key
+  /** Comparator written as free text when no entity was linked ("usual care"). */
+  comparator_texts?: string[];
+  /** Findings reporting a change inside one group (before/after): half weight. */
+  within_group_count?: number;
   qualifiers?: ClaimQualifier[];  // subgroup qualifiers, part of the claim key
   score: number | null;  // [-1, 1]
   coverage: number;  // Sum of finding weights
@@ -149,6 +153,7 @@ export interface DomainClaim {
   qualifiers?: ClaimQualifier[];
   comparators: ClaimParticipant[];
   comparator_category: ClaimInference["comparator_category"];
+  comparator_texts?: string[];
   score: number | null;
   coverage: number;
   confidence: number;

@@ -250,3 +250,85 @@ def test_subgroup_on_a_non_key_role_does_not_split_the_claim():
     other.scope = {"subgroup.population.severity": "severe"}  # population is a qualifier role
     claims = compute_claim_inferences([plain, other], {})
     assert len(claims) == 1 and claims[0].qualifiers == []
+
+
+# Free-text comparators and within-group findings (audit 2026-12-06).
+
+def _with(rel, *, scope=None, assertion=None):
+    update = {}
+    if scope is not None:
+        update["scope"] = scope
+    if assertion is not None:
+        update["evidence_context"] = {"statement_kind": "finding", "assertion_text": assertion}
+    return rel.model_copy(update=update)
+
+
+@pytest.mark.parametrize("text, category", [
+    ("usual care", "active"),
+    ("usual therapy control group", "active"),
+    ("placebo", "placebo"),
+    ("waiting list or no intervention", "placebo"),
+    ("usual care, waiting list, or placebo", "active"),
+    ("the control", "unspecified"),
+    ("other groups", "unspecified"),
+    ("control group", "unspecified"),
+])
+def test_free_text_comparator_sets_the_category(text, category):
+    from app.services.inference.claims import comparator_category
+
+    assert comparator_category(_with(ssris_treat_pain(), scope={"comparator": text})) == category
+
+
+def test_free_text_comparator_is_shown_and_splits_the_claim():
+    a, b = uuid4(), uuid4()
+    claims = compute_claim_inferences(
+        [_with(ssris_treat_pain(source=a), scope={"comparator": "usual care"}), ssris_treat_pain(source=b)], {}
+    )
+    by_category = {c.comparator_category: c for c in claims}
+    assert set(by_category) == {"active", "unspecified"}
+    assert by_category["active"].comparator_texts == ["usual care"]
+    assert by_category["unspecified"].comparator_texts == []
+
+
+def test_comparator_entity_wins_over_free_text():
+    from app.services.inference.claims import comparator_category, comparator_texts
+
+    rel = relation("treats", [("agent", SSRIS), ("target", PAIN), ("condition", FM), ("control_group", PLACEBO)])
+    rel = _with(rel, scope={"comparator": "usual care"})
+    assert comparator_category(rel) == "placebo"
+    assert comparator_texts(rel) == []
+
+
+def test_free_text_comparator_is_ignored_outside_treatment_kinds():
+    from app.services.inference.claims import comparator_category
+
+    rel = relation("associated_with", [("agent", SSRIS), ("target", PAIN), ("condition", FM)])
+    assert comparator_category(_with(rel, scope={"comparator": "healthy controls"})) == "unspecified"
+
+
+@pytest.mark.parametrize("text, within", [
+    ("In fibromyalgia patients, the Ba-Duan-Jin group showed significant improvement in pain after treatment.", True),
+    ("Improvement in pain extent persisted at week 8 in the Baduanjin group of adults with FMS.", True),
+    ("Participants showed a significant within-group reduction in pain severity.", True),
+    ("Pain decreased from baseline to week 12.", True),
+    ("Pain decreased from baseline more than with placebo.", False),
+    ("The exercise group improved more than the usual care group.", False),
+    ("Duloxetine reduced pain compared with placebo.", False),
+    ("Pain decreased in the treatment group and in the placebo group.", False),
+    ("Duloxetine reduced pain in adults with fibromyalgia.", False),
+])
+def test_within_group_findings_are_recognised(text, within):
+    from app.services.inference.claims import is_within_group
+
+    assert is_within_group(_with(ssris_treat_pain(), assertion=text)) is within
+
+
+def test_within_group_finding_counts_at_half_weight():
+    from app.services.inference.claims import WITHIN_GROUP_FACTOR
+
+    a, b = uuid4(), uuid4()
+    within = _with(ssris_treat_pain(source=a), assertion="The SSRI group showed significant improvement in pain.")
+    between = _with(ssris_treat_pain(source=b), assertion="SSRIs reduced pain compared with placebo.")
+    [claim] = compute_claim_inferences([within, between], {a: 1.0, b: 1.0})
+    assert claim.coverage == pytest.approx(0.8 + 0.8 * WITHIN_GROUP_FACTOR)
+    assert claim.within_group_count == 1

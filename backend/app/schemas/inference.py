@@ -51,6 +51,7 @@ class ClaimInference(Schema):
     participants: list[ClaimParticipant]
     comparators: list[ClaimParticipant] = []
     comparator_category: str = "unspecified"  # placebo | active | unspecified (part of the claim key)
+    comparator_texts: list[str] = []  # comparator written as free text when no entity was linked ("usual care")
     qualifiers: list[ClaimQualifier] = []  # subgroup qualifiers, part of the claim key
     score: Optional[float] = Field(None, ge=-1.0, le=1.0)
     coverage: float = 0.0  # Sum of finding weights
@@ -62,6 +63,7 @@ class ClaimInference(Schema):
     supporting_count: int = 0
     contradicting_count: int = 0
     neutral_count: int = 0
+    within_group_count: int = 0  # findings reporting a change inside one group (half weight)
     relation_ids: list[UUID] = []
     # Review overlap (inference/review_overlap.py): with an evidence synthesis, all reviews
     # make one weighted vote and primary studies after the most recent one vote on their own;
@@ -160,6 +162,7 @@ class DomainClaim(Schema):
     qualifiers: list[ClaimQualifier] = []  # subgroup of the claim (adverse events: severity serious)
     comparators: list[ClaimParticipant] = []
     comparator_category: str = "unspecified"
+    comparator_texts: list[str] = []
     score: Optional[float] = Field(None, ge=-1.0, le=1.0)
     coverage: float = 0.0
     confidence: float = 0.0

@@ -215,6 +215,7 @@ class ExplanationService:
                     relation_scope=relation.scope,
                     relation_notes=relation.notes,
                     statement_kind=statement_kind(relation),
+                    within_group=evidence.within_group,
                     evidence_weight=weights[relation.id],
                     contribution_percentage=(weights[relation.id] / total_weight * 100) if total_weight > 0 else 0.0,
                 )

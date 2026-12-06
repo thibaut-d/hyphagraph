@@ -41,6 +41,10 @@ class SourceContribution(BaseModel):
         "finding",
         description="finding | background | methodology | hypothesis (only findings count)",
     )
+    within_group: bool = Field(
+        False,
+        description="The finding reports a change inside one group (before/after), not a comparison: half weight",
+    )
     evidence_weight: float = Field(
         0.0,
         description="Weight in the claim score: source trust × relation confidence (0 for context statements)",

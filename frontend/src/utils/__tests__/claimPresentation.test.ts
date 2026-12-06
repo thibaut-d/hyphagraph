@@ -50,6 +50,12 @@ describe("claim presentation", () => {
     expect(formatClaimComparators(withPlacebo, t)).toBe("vs placebo");
   });
 
+  it("uses the comparator written in the article when no entity was linked", () => {
+    expect(
+      formatClaimComparators(claim({ comparator_category: "active", comparator_texts: ["usual care"] }), t),
+    ).toBe("vs usual care");
+  });
+
   it("says when the comparator is not stated", () => {
     expect(formatClaimComparators(claim({}), t)).toBe("comparator not stated");
   });

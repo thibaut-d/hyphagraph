@@ -29,7 +29,7 @@ vi.mock("../../../api/explanations", () => ({
       },
       source_chain: [
         { relation_id: "r1", source_title: "Trial one", source_year: 2019, contribution_percentage: 36.36 },
-        { relation_id: "r2", source_title: "Trial two", contribution_percentage: 63.64 },
+        { relation_id: "r2", source_title: "Trial two", contribution_percentage: 63.64, within_group: true },
       ],
     }),
 }));
@@ -62,6 +62,8 @@ describe("About — scores, real example", () => {
     expect(within(box).getByText("+1.00")).toBeInTheDocument();
     expect(within(box).getByText("36.4%")).toBeInTheDocument();
     expect(within(box).getByText(/comparator is not stated/i)).toBeInTheDocument();
+    expect(within(box).getByText(/change within one group/i)).toBeInTheDocument();
+    expect(within(box).getByText(/count for half/i)).toBeInTheDocument();
     expect(within(box).getByRole("link", { name: /detail of the computation/i })).toHaveAttribute("href", "/entities/fibromyalgia/claims/2dd1e07912acf6f3");
     example.available = false;
   });

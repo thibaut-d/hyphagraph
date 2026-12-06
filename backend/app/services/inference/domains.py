@@ -182,6 +182,7 @@ def _domain_claim(top: str, labels: dict, claim: Claim, parts: dict, slugs: dict
         qualifiers=claim.qualifiers,
         comparators=claim.comparators,
         comparator_category=claim.comparator_category,
+        comparator_texts=claim.comparator_texts,
         score=max(-1.0, min(1.0, score)) if score is not None else None,
         coverage=round(coverage, 4),
         confidence=compute_confidence(coverage),

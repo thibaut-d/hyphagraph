@@ -231,9 +231,25 @@ export function EvidenceTrace({ sourceChain }: EvidenceTraceProps) {
                     variant="outlined"
                   />
                 ) : (
-                  <Typography variant="body2" fontWeight={600}>
-                    {source.contribution_percentage.toFixed(1)}%
-                  </Typography>
+                  <>
+                    <Typography variant="body2" fontWeight={600}>
+                      {source.contribution_percentage.toFixed(1)}%
+                    </Typography>
+                    {source.within_group && (
+                      <Chip
+                        label={t("evidence_trace.within_group", "Change within one group, half weight")}
+                        title={t(
+                          "evidence_trace.within_group_hint",
+                          "The article reports a before/after change in this group, not a comparison with the control group.",
+                        )}
+                        size="small"
+                        color="warning"
+                        variant="outlined"
+                        sx={{ mt: 0.5 }}
+                        data-testid="within-group-chip"
+                      />
+                    )}
+                  </>
                 )}
               </TableCell>
 

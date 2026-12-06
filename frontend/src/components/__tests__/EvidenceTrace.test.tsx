@@ -143,6 +143,18 @@ describe('EvidenceTrace', () => {
     expect(screen.queryByText('0.0%')).not.toBeInTheDocument();
   });
 
+  it('flags a change within one group next to its share', () => {
+    renderWithRouter(<EvidenceTrace sourceChain={[{ ...mockSourceChain[0], within_group: true }]} />);
+
+    expect(screen.getByTestId('within-group-chip')).toHaveTextContent(/within one group/);
+  });
+
+  it('does not flag comparative findings', () => {
+    renderWithRouter(<EvidenceTrace sourceChain={mockSourceChain} />);
+
+    expect(screen.queryByTestId('within-group-chip')).not.toBeInTheDocument();
+  });
+
   it('renders clickable source links', () => {
     renderWithRouter(<EvidenceTrace sourceChain={mockSourceChain} />);
 

@@ -17,7 +17,13 @@ Every relation asserting the same claim, from any source, contributes to one sco
 
 Background, methodology and hypothesis statements stay attached to the claim as
 context but weigh 0: an introduction sentence is not evidence. The comparator
-entities (control_group) are reported; only their type is part of the key.
+entities (control_group) are reported; only their type is part of the key. When a
+treatment finding has no control_group entity, the comparator written as free text at
+extraction (scope "comparator", e.g. "usual care") sets the type instead.
+
+A finding that only reports a change inside one group ("the X group improved after
+treatment") does not compare X with its control: it counts at half weight
+(WITHIN_GROUP_FACTOR) and is flagged.
 """
 from __future__ import annotations
 
@@ -82,6 +88,48 @@ _PLACEBO_LIKE_RE = re.compile(
 )
 
 
+# Free-text comparators are read for treatment kinds only: "vs healthy controls" in an
+# association is a reference group, not another treatment.
+TEXT_COMPARATOR_KINDS = {"treats", "prevents", "decreases_risk"}
+_TEXT_SPLIT_RE = re.compile(r",|;|/|\bor\b|\band\b|\bvs\.?(?=\s)|\bversus\b", re.I)
+# Words that say "a control" without saying which: "the control", "other groups".
+_VAGUE_COMPARATOR_RE = re.compile(
+    r"^(the\s*)?((all|other|any)\s*)?(types?\s+of\s*)?"
+    r"(controls?|control\s+(groups?|arms?|conditions?)|groups?|arms?|alternatives|comparators?|interventions|treatments|others)?$",
+    re.I,
+)
+_CONTROL_SUFFIX_RE = re.compile(r"\s*\b(control\s+)?(groups?|arms?)$|\s*\bcontrols?$", re.I)
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _specific_comparator_parts(text: str) -> list[str]:
+    """Parts of a free-text comparator that name something ("usual care", "placebo"),
+    vague parts ("the control", "other groups") left out."""
+    parts = []
+    for part in _TEXT_SPLIT_RE.split(text):
+        bare = re.sub(r"\([^)]*\)", " ", part).strip(" .")
+        bare = _CONTROL_SUFFIX_RE.sub("", bare).strip(" .")
+        if bare and not _VAGUE_COMPARATOR_RE.match(bare):
+            parts.append(part.strip(" ."))
+    return parts
+
+
+def comparator_texts(relation: RelationRead) -> list[str]:
+    """The free-text comparator of a treatment finding without a control_group entity,
+    when it names something; [] otherwise."""
+    if relation.kind not in TEXT_COMPARATOR_KINDS:
+        return []
+    if any(role.role_type in COMPARATOR_ROLES for role in relation.roles or []):
+        return []
+    text = (relation.scope or {}).get("comparator")
+    if not isinstance(text, str) or not _specific_comparator_parts(text):
+        return []
+    return [text.strip()]
+
+
 def comparator_category(relation: RelationRead) -> str:
     """placebo (inactive control) | active (another treatment, incl. usual care) | unspecified."""
     comparators = [
@@ -89,6 +137,8 @@ def comparator_category(relation: RelationRead) -> str:
         for role in relation.roles or []
         if role.role_type in COMPARATOR_ROLES
     ]
+    if not comparators:
+        comparators = [_slug(p) for text in comparator_texts(relation) for p in _specific_comparator_parts(text)]
     if not comparators:
         return "unspecified"
     if all(_PLACEBO_LIKE_RE.search(slug) for slug in comparators):
@@ -110,6 +160,38 @@ def key_role_types(kind: str | None, present_roles: set[str]) -> set[str]:
     return present_roles - QUALIFIER_ROLES
 
 
+WITHIN_GROUP_FACTOR = 0.5
+_WITHIN_GROUP_RE = re.compile(
+    r"""\bwithin[- ](the\s+)?(each\s+|both\s+)?(group|arm)s?\b
+    |\bwithin\s+(the|each|both)\s+[\w-]+(\s+[\w-]+)?\s+(group|arm)s?\b
+    |\b(from|vs\.?|versus|compared\s+(with|to)|relative\s+to)\s+(the\s+)?(baseline|pre-?treatment|pre-?intervention|before)\b
+    |\b(group|arm)s?\s+(showed|improved|had|experienced|reported|demonstrated|exhibited|achieved)\b
+    |\bboth\s+(groups|arms)\b
+    |\bin\s+the\s+[\w-]+(\s+[\w-]+)?\s+(group|arm)\b
+    |\bpre-?(and-?)?post\b|\bbefore\s+and\s+after\b""",
+    re.I | re.X,
+)
+# Any sign of a comparison between groups keeps the finding comparative.
+_BETWEEN_GROUP_RE = re.compile(
+    r"""\bvs\.?\s+(?!baseline|before|pre)|\bversus\s+(?!baseline|before|pre)
+    |\bcompared\s+(with|to)\s+(?!(the\s+)?(baseline|before|pre))
+    |\brelative\s+to\s+(?!(the\s+)?(baseline|before|pre))
+    |\b(baseline|before)\s+and\s+(placebo|sham|control)
+    |\b(placebo|sham|control|usual[- ]care)\s+(group|arm)s?\b
+    |\bthan\b|\bbetween[- ]groups?\b|\bsuperior\b|\binferior\b|\bover\s+(placebo|sham|control|usual)
+    |\bgroup\s+difference|\bdifferences?\s+between\b|\bmore\b|\bfewer\b|\bgreater\b
+    |\bsignificantly\s+(less|better|lower|higher)\b|\bfavou?r(ed|ing|s)?\b""",
+    re.I | re.X,
+)
+
+
+def is_within_group(relation: RelationRead) -> bool:
+    """The finding reports a change inside one group (before/after), not a comparison
+    with the control: "the Ba-Duan-Jin group showed significant improvement in pain"."""
+    text = (relation.evidence_context or {}).get("assertion_text") or ""
+    return bool(_WITHIN_GROUP_RE.search(text)) and not _BETWEEN_GROUP_RE.search(text)
+
+
 def statement_kind(relation: RelationRead) -> str:
     """Relations without an extraction context (curated by hand) count as findings."""
     context = relation.evidence_context or {}
@@ -126,6 +208,7 @@ class ClaimEvidence:
     contribution: float  # +1 / 0 / -1
     direction: str
     is_finding: bool
+    within_group: bool = False  # change inside one group: half weight (WITHIN_GROUP_FACTOR)
 
 
 @dataclass
@@ -141,6 +224,7 @@ class Claim:
     # review overlap applies (review_overlap.py): the reviews are pooled into one weighted
     # vote, primary studies after the most recent review vote on their own.
     designs: dict | None = None
+    comparator_texts: list[str] = field(default_factory=list)  # free-text comparators (no entity)
 
     def selection(self):
         """The sources that vote (review_overlap.VoteSelection), or None without designs."""
@@ -217,6 +301,7 @@ class Claim:
             participants=self.participants,
             comparators=self.comparators,
             comparator_category=self.comparator_category,
+            comparator_texts=self.comparator_texts,
             qualifiers=self.qualifiers,
             score=max(-1.0, min(1.0, score)) if score is not None else None,
             coverage=round(coverage, 4),
@@ -228,6 +313,7 @@ class Claim:
             supporting_count=sum(e.direction == "supports" for e in findings),
             contradicting_count=sum(e.direction == "contradicts" for e in findings),
             neutral_count=sum(e.direction == "neutral" for e in findings),
+            within_group_count=sum(e.within_group for e in findings),
             relation_ids=[e.relation.id for e in self.evidence],
             counted_studies=len(selection.votes()) if selection else 0,
             review_count=len(selection.reviews) if selection else 0,
@@ -296,19 +382,25 @@ def group_claims(
                 claim.comparators.append(
                     ClaimParticipant(role_type=role.role_type, entity_id=role.entity_id, entity_slug=role.entity_slug)
                 )
+        for text in comparator_texts(relation):
+            if text.lower() not in (t.lower() for t in claim.comparator_texts):
+                claim.comparator_texts.append(text)
 
         direction = normalize_direction(relation.direction)
         is_finding = statement_kind(relation) == "finding"
         trust = source_trust.get(relation.source_id, DEFAULT_SOURCE_TRUST)
         confidence = relation.confidence if relation.confidence is not None else DEFAULT_RELATION_CONFIDENCE
+        within_group = is_finding and is_within_group(relation)
+        weight = trust * confidence * (WITHIN_GROUP_FACTOR if within_group else 1.0) if is_finding else 0.0
         claim.evidence.append(
             ClaimEvidence(
                 relation=relation,
                 source_trust=trust,
-                weight=trust * confidence if is_finding else 0.0,
+                weight=weight,
                 contribution=_CONTRIBUTION[direction],
                 direction=direction,
                 is_finding=is_finding,
+                within_group=within_group,
             )
         )
     return list(claims.values())

@@ -28,6 +28,7 @@ export interface SourceContribution {
   relation_notes?: Record<string, string> | null;
 
   statement_kind: string;  // finding | background | methodology | hypothesis
+  within_group?: boolean;  // change inside one group (before/after), not a comparison: half weight
   evidence_weight: number;  // Weight in the claim score (0 for context statements)
   contribution_percentage: number;
 }

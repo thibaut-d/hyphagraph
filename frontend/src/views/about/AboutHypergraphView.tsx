@@ -151,8 +151,8 @@ export function AboutHypergraphView() {
 
   const limits = [
     t("about.hyper.limit_effect", "The score is a weighted direction, not an effect size: it ignores how much the pain went down."),
-    t("about.hyper.limit_groups", "Extraction does not yet tell an improvement inside one group from a difference between groups."),
-    t("about.hyper.limit_comparator", "The comparator category is read from the names of the comparators (placebo, sham, waiting list…). A comparator missing from the abstract gives “not stated”."),
+    t("about.hyper.limit_groups", "A change inside one group is recognised from the wording of the finding (“the X group improved”): an unusual wording escapes the rule."),
+    t("about.hyper.limit_comparator", "The comparator category is read from the names of the comparators (placebo, sham, waiting list…), or from the comparator written in the article when no entity was linked. A comparator missing from the abstract gives “not stated”."),
     t("about.hyper.limit_qualifiers", "Population, dose and duration are not part of the claim key: different populations can share one claim. They stay listed in its detail."),
     t("about.hyper.limit_trials", "Several publications of one trial count as several sources until they are linked to the trial."),
     t("about.hyper.limit_trust", "Source trust comes from the study design, not from a risk-of-bias assessment of each trial."),
@@ -290,6 +290,7 @@ export function AboutHypergraphView() {
             <Box component="ul" sx={{ m: 0, mt: 1, pl: 2.5, display: "grid", gap: 0.75, color: "text.secondary" }}>
               <li>{t("about.hyper.vote_once", "One source, one vote per direction: a finding repeated in an article counts once, with its strongest weight.")}</li>
               <li>{t("about.hyper.vote_context", "Background, hypothesis and methodology statements stay attached, with w = 0.")}</li>
+              <li>{t("about.hyper.vote_within", "A change measured inside one group (before/after) is not a comparison with the control: w × 0.5.")}</li>
               <li>{t("about.hyper.vote_default", "Unknown trust or confidence: 0.5.")}</li>
               <li>{t("about.hyper.vote_neutral", "A neutral finding pulls the score towards 0 but adds no disagreement.")}</li>
               <li>{t("about.hyper.vote_saturation", "Confidence saturates: Σw = 1 gives 63%, 2 gives 86%, 3 gives 95%.")}</li>
