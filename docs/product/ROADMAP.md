@@ -90,9 +90,13 @@ Open actionable items are tracked in [`TODO.md`](../../TODO.md). As of 2026-12-0
 
 ---
 
+### Planned experiment · Evidence workbench
+
+The [workbench design](knowledge-workbench/README.md) adds a bounded, question-driven graph to the next prototype. It preserves text-first evidence access and PostgreSQL ownership. The [live plan](../../TODO.md#knowledge-workbench) tracks scope and progress. Existing behavior remains unchanged until implementation.
+
 ### Low Priority (Post-v1.0)
 
-- **Graph visualization** — Explicitly NOT MVP. Text-based traceability achieves the UX goal.
+- **Whole-graph visualization** — Broad network exploration remains deferred. The experiment above starts from one question and a small authorized selection.
 - **TypeDB integration** — Optional reasoning engine for advanced logic
 - **Advanced auth** — 2FA (TOTP), OAuth providers (Google, GitHub)
 - **Real-time collaboration** — WebSocket/SSE for live updates

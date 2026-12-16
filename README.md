@@ -205,6 +205,7 @@ docker compose -f docker-compose.prod.yml logs -f
 | [Hypergraph RAG Papers](docs/research/HYPERGRAPH_RAG_PAPERS.md) | Curated survey of hypergraph RAG, evidence-centric, and claim-centric systems relevant to HyphaGraph |
 | [UX Design Brief](docs/product/UX.md) | UX principles and design constraints |
 | [AI Agent Guide](AGENTS.md) | Canonical AI-agent entrypoint and workflow |
+| [Evidence workbench plan](docs/product/knowledge-workbench/README.md) | Proposed question-driven views, evidence policy, independent review and Neo4j export |
 | [Roadmap](docs/product/ROADMAP.md) | Project status and upcoming work |
 
 ---

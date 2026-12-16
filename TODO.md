@@ -20,6 +20,71 @@ contain the attacker key (`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP5tzeQzmweqOAYb4
   change). Until then, never expose a Vite dev server without the edge Caddy and
   basic auth in front (dev.algiagraph.com already has both).
 
+## Knowledge workbench
+
+### Objective
+
+Let an expert turn the same source passages into an independent draft, inspect four linked representations, compare drafts, and export a small faithful projection. Health is the first configured domain. Keep the engine reusable for AI, industrial processes and materials.
+
+[Specification](docs/product/knowledge-workbench/README.md) · [Codex handoff](docs/product/knowledge-workbench/CODEX.md) · [Sources](docs/product/knowledge-workbench/sources-and-decisions.md) · [Demo](docs/product/knowledge-workbench/walkthrough.md)
+
+### Impacted modules
+
+- Backend extraction, revision and role models, staging, inference, eligibility, authorization, projections and export. See the [module map](docs/product/knowledge-workbench/engineering.md).
+- Typed frontend client, contextual navigation, EN/FR evidence and disagreement views, review actions and export preview.
+- Backend fixtures, Vitest, contracts, isolated Playwright and a disposable Neo4j import test. The current planning change is documentation only.
+
+### Assumptions
+
+A four-week prototype window assumes one full-time engineer, isolated development, bounded public passages and early feedback. Treat this as a sequencing hypothesis. The first demonstration can use a labelled simulated manual graph. A real time or fidelity study requires independent readers. No assumed external schema, patient data or paid batch run. No runtime dependency changes without agreement.
+
+### Plan
+
+P0 covers the smallest end-to-end example. Dependencies are shown in parentheses. Keep the first two weeks demonstrable even if later scope needs to shrink. Acceptance IDs refer to the [model](docs/product/knowledge-workbench/model-and-evidence.md), [views](docs/product/knowledge-workbench/views-and-neo4j.md) and [review](docs/product/knowledge-workbench/review-and-evaluation.md) specs.
+
+**Week 1 · Lock meaning and provenance**
+
+- [ ] KW-01 · P0 · Characterize legacy claim identity, comparator categories, within-group weighting, mixed and duplicate votes, review pooling and ordinary extraction with focused backend tests. Record baseline and reconcile the category wording in the inference guide after verification. M10.
+- [ ] KW-02 · P0 (01) · Add typed, opt-in domain, anchor, assertion and guard contracts. Test R17–R19 plus AI, process and material fixtures. Keep existing unscoped contracts intact. M02, M03, M08.
+- [ ] KW-03 · P0 (02) · Design and test the isolated project, roles, manifest, coverage, draft revisions and freeze boundary. Prove additive migrations on an existing fixture, rollback on a disposable DB, denial across arms, and zero active-graph writes. M01, RQ01, RQ02.
+- [ ] KW-04 · P0 (03) · Add a workbench extraction path for recommendations, findings and screening. Preserve raw proposals, passage checks and failure states. Add transactional reservations, reported-usage status and repeat-safe replay before provider dispatch. M01, M02, RQ06.
+
+**Week 2 · Deliver a readable answer and compare it**
+
+- [ ] KW-05 · P0 (02,03) · Apply four versioned eligibility profiles before grouping, inference, derived outputs, caches and exports. Preserve effective weights, disagreements, explanations, study membership, withdrawal and invalidation. M04–M07, M09, M10.
+- [ ] KW-06 · P0 (03,05) · Import versioned H0 JSON and a frozen A0. Compare independent and assisted modes on six alignment outcomes and a separate coverage checklist. Enforce server-side authorization. RQ01–RQ04.
+- [ ] KW-07 · P0 (04,05) · Resolve one structured question, return one typed projection, display the bilingual card and pathway with anchored evidence in two actions. Demonstrate simulated replay without a provider. V01, V04–V06.
+
+**Week 3 · Explore and adjudicate**
+
+- [ ] KW-08 · P0 (07) · Render a bounded SVG hyperedge and compact choice graph with expansion, pin, collapse, refocus, accessible list and stable state across views. Verify rectangle membership and conflict visibility. V01–V06.
+- [ ] KW-09 · P0 (06,07) · Build the comparison overlay and checklist. Record H1 decisions, stale-write conflicts, reasons, reversal and unresolved items. Round-trip authorized JSON and readable CSV. RQ03–RQ05.
+- [ ] KW-10 · P0 (07,08) · Export the displayed compact selection and audit index. Import twice into isolated Neo4j Community and compare exact IDs, counts, branches and citations against the API. Reject corruption. V07, V08.
+
+**Week 4 · Verify and rehearse**
+
+- [ ] KW-11 · P0 (04,05,09) · Calibrate three passages under an approved spending cap, record actual costs and one true machine draft. Keep synthetic faults and manual examples separately labelled. Expand only if budget and verification allow. RQ06, RQ07.
+- [ ] KW-12 · P0 (08–11) · Exercise the full walkthrough on desktop and mobile, including a stale profile, shared omission, critical error, replay without a provider and preloaded export. Report measured observations and failed checks. Repeat legacy baselines. All 25 acceptance cases.
+
+**After the bounded pilot**
+
+- [ ] KW-13 · P1 (12) · Add saved questions and layouts, reusable filters, controlled larger projections and CSV mapping with a pilot interchange sample. Record loss and verify round trips.
+- [ ] KW-14 · P1 (12) · Expand instrument, scoring-rule and sequence descriptions, table and diagram extraction, complex manual alignments and optional eligible-only summaries. Keep the documentary boundary.
+- [ ] KW-15 · P1 (12) · Run the separate fidelity and matched-time protocols on fresh material with independent reviewers. Report raw units, denominator rules, ambiguity and critical residuals. RQ07.
+- [ ] KW-16 · P2 (13–15) · Define source refresh and expert governance at scale, measure performance, test a second real domain and assess external adapters against confirmed samples.
+
+### Validation
+
+The [handoff](docs/product/knowledge-workbench/CODEX.md) provides the initial commands and release-independent exit checks. Require zero critical auto-merges, zero primary-study leakage in the strict fixture, a retrievable source and decision for each retained item, and no existing-graph mutation. Record deviations explicitly. These are engineering checks on a controlled fixture.
+
+### Risks
+
+Silent scope merging, losing a negation, information leakage through prior views, duplicated trials, expert anchoring bias, unsupported synthesis, profile drift and unbounded cost. If the schedule slips, shrink the corpus and layout options first. Preserve provenance, honest unknowns, isolation and review history.
+
+### Status
+
+Planned on 2026-12-16 against `630bdfe0`. No implementation or clinical validation. Start with **KW-01**. Update this block and the checkboxes as evidence changes. Existing work below remains independent.
+
 ## Synonym resolution of new entities (2026-12-03)
 
 The first ingestion batch after the graph consolidation (8 fibromyalgia reviews) created

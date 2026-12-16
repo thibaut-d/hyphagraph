@@ -1,0 +1,44 @@
+# From a source to a product decision
+
+[Workbench overview](README.md) · [Engineering boundaries](engineering.md) · [Review protocol](review-and-evaluation.md)
+
+This is the evidence trail for the proposal. Each observation has a scope. The proposed behaviors and tests belong to HyphaGraph. The cited authors and organizations have neither specified this implementation nor validated it. The health example is a documentation exercise. Never process patient records or issue a personal care recommendation in the pilot.
+
+## Public observations and the design choices they inform
+
+| Reference | What can be established | Product decision and check |
+| --- | --- | --- |
+| S01 · [DoloClic public product description](https://www.fondation-analgesia.org/projets-recherche-douleur-france/outil-diagnostic-douleur-chronique-doloclic/) and [development sequence](https://www.fondation-analgesia.org/wp-content/uploads/2026/09/frise-doloclic-transparent-desktop.png) | A published example of questionnaire-based assessment, score interpretation, graphical reasoning, supported options and care pathways. Expert knowledge construction and professional evaluation are distinct phases. | Separate a preview for readers from the expert workbench. Represent instrument logic, show an argument, open its source and review an omission. See V01, V04, RQ01. |
+| S02 · [HAS chronic pain pathway, December 2024, p. 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6) and [p. 8](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=8) | A single passage describes a permitted referral with conditions, two destinations and a different accompanying document for each. The pathway also has a diagram. | Preserve modality, alternatives and document-to-branch bindings. Treat the two pages as anchors in one source. Check M01, M03, V01. |
+| S03 · [HAS adult fibromyalgia, 2025, p. 5](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=5), [p. 7](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=7), [R.6, p. 9](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=9) | Professional agreement applies throughout this guide. FIRST is a screening aid. The source distinguishes suspicion from confirmation and discusses negative or uncertain screens. | Test an explicit AE policy and a false confirmation introduced as a deliberate fault. A branch absent on both sides requires an independent checklist. Check M05, RQ03, RQ04. |
+| S04 · [Bidonde et al., 2017, PMID 28636204](https://pubmed.ncbi.nlm.nih.gov/28636204/) and [Cochrane Handbook, chapter 14](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14) | For aerobic exercise versus no exercise control at intervention end, the review reports moderate certainty for health-related quality of life and low for pain intensity. Certainty belongs to an outcome and comparison. | Keep these findings separate. A single publication-wide grade would misclassify at least one of them. Check M05, V05. |
+| S05 · [AMSTAR 2, Shea et al., 2017](https://doi.org/10.1136/bmj.j4008) and [Cochrane Handbook, chapter V](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-v) | Appraisal of review methods and overlap of included trials affect how evidence can be interpreted. | Record appraisal separately from grade. Do not equate independent publications with independent experiments. Check M04 and M06. |
+| S06 · [Cochrane Handbook, chapter 5, section 5.5](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05) | Independent extraction and reconciliation help detect disagreement. | Adapt the principle to a sealed manual version, machine version and independently adjudicated subset. This evaluation is a proposed adaptation. Check RQ01–RQ07. |
+| S07 · [Evaluation of set and network visualizations](https://www.repository.cam.ac.uk/items/d05d42bc-7dce-483b-9e86-b47c9099467e) | A contour can place a vertex in the wrong apparent set. | Limit simultaneous contours, test membership and switch to explicit role links when geometry is ambiguous. Check V03. |
+| S08 · [Neo4j intermediary nodes](https://neo4j.com/docs/getting-started/data-modeling/modeling-designs/) and [property types](https://neo4j.com/docs/cypher-manual/current/values-and-types/property-structural-constructed/) | A binary relationship cannot directly represent an arbitrary set of participants. Stored properties have type constraints. | Preserve complex logic using statement or choice nodes. Put detailed provenance in an indexed sidecar. Verify V07–V08 against the exact selection. |
+
+S01 is a public use case only. A reference to a closed AI system does not establish how its knowledge is authored. No private specification, data exchange agreement, preferred graph engine, partner integration or clinical endorsement is assumed. Require an actual sample, mapping, loss report and round trip before any compatibility claim.
+
+## Why these choices matter
+
+| Decision | Risk addressed | What would justify revisiting it |
+| --- | --- | --- |
+| Ask a question before expanding a graph | A full graph obscures the exact population or option being inspected. | Compare task completion, misread conditions and time from card versus pathway on identical questions. |
+| Keep rich assertions beneath a compact projection | Pairwise expansion can create unsupported connections. A direct edge can drop an exception. | Allow a new role-pair projection only with a counterexample test and a lossless audit path. |
+| Isolate machine drafts from authoring | Prior exposure biases a comparison and may seed errors into the shared terminology. | An explicitly assisted workflow is acceptable if independent metrics are disabled. |
+| Filter before calculation | A hidden trial can still influence a score, summary or export. | Eligibility can change by approved policy version. Every dependent result must be recomputed. |
+| Keep reviewer judgments separate from findings | Human approval is a curation decision. Counting it as new evidence would inflate agreement. | A separately published study enters through its own source and study identity. |
+| Put domain vocabulary in validated configuration | Hard-coded medical roles would force forks for benchmarks and experiments. | Add a core primitive only when it has a domain-independent meaning and regression tests in multiple domains. |
+| Keep PostgreSQL authoritative | An independent graph database would risk two competing interpretations of the same sources. | Benchmark a disposable read projection only after measuring a reproducible bottleneck. |
+
+## Three questions for the first demonstration
+
+1. **What options does the source describe?** Use S02 in the expert workspace. R17 contains the two choices, R18 belongs to the hospital specialty option and R19 links the request form to the nearby pain service. The identifiers are local examples. The source remains a single document.
+2. **How can the model be wrong while quoting the right page?** Mutate the S03 example to claim diagnostic confirmation. An anchor match can still succeed. The reviewer must see the altered predicate and reject the draft. Keep this synthetic fault separate from genuinely extracted examples.
+3. **What survives a stricter profile?** Show why the S03 recommendations are held under an A/B-only policy. Display the different certainty assessments in S04. Passing a certainty threshold alone does not grant eligibility. Use a separate labelled synthetic positive control for an approved item and a single-study negative control.
+
+## Verification before broadening the pilot
+
+Ask domain experts which question to start from, whether a card or a pathway is faster to verify, which omissions are critical, how to handle consensus statements and who signs off. Obtain one representative structured example before committing to an adapter. Confirm permitted source usage and update responsibilities. Maintain a ledger of unresolved decisions and changes in the [live plan](../../../TODO.md#knowledge-workbench).
+
+When preparing a real run, resolve canonical identifiers, version, date, exact page or section, source digest, extraction permission and current status. Retain the actual checked revision. Check for supersession or withdrawal on refresh. Never infer a missing grade or treat this reading list as an exhaustive review.
