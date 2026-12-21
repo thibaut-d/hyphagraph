@@ -130,9 +130,26 @@ def test_finalize_is_idempotent():
 
 
 def test_claim_key_from_stored_json_matches_model():
-    result = _finalize([_relation("treats", [("agent", "ssris"), ("target", "pain")])])
+    relation_data = _relation("treats", [("agent", "ssris"), ("target", "pain")])
+    relation_data["scope"] = {"timeframe": "12 weeks", "subgroup.target.location": "lumbar"}
+    result = _finalize([relation_data])
     relation = result.relations[0]
     assert claim_key_from_data(relation.model_dump(mode="json")) == claim_key(relation)
+
+
+def test_distinct_analyses_are_preserved_for_the_same_roles_and_polarity():
+    relation = _relation("treats", [("agent", "ssris"), ("target", "pain")])
+    baseline_scope = {"timeframe": "4 weeks", "comparator": "Placebo", "population": "adults"}
+    result = _finalize([
+        {**relation, "scope": baseline_scope},
+        {**relation, "scope": {**baseline_scope, "timeframe": "12 weeks"}},
+        {**relation, "scope": {**baseline_scope, "comparator": "usual care"}},
+        {**relation, "scope": {**baseline_scope, "population": "older adults"}},
+        {**relation, "scope": {
+            **baseline_scope, "comparator": " placebo ", "limitations": "Small sample",
+        }},
+    ])
+    assert len(result.relations) == 4
 
 
 def test_symptom_reduction_by_an_intervention_is_treats():

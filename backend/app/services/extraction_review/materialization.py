@@ -148,6 +148,9 @@ async def resolve_entity_id(db: AsyncSession, slug: str) -> UUID | None:
 
     # "fibromyalgia-syndrome" is "fibromyalgia" when that entity already exists.
     for suffix in _GENERIC_DISEASE_SUFFIXES:
+        # Substance use describes exposure. A use disorder is a distinct diagnosis.
+        if suffix == "-disorder" and slug.endswith("-use-disorder"):
+            continue
         if slug.endswith(suffix) and len(slug) > len(suffix):
             return await resolve_entity_id(db, slug[: -len(suffix)])
 

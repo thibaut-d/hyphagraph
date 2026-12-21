@@ -40,7 +40,7 @@ def design_from_publication_types(types: list[str] | None, title: str | None = N
     if not types:
         return None
     found = set(types)
-    if "Meta-Analysis" in found:
+    if found & {"Meta-Analysis", "Network Meta-Analysis"}:
         return "meta_analysis"
     if "Systematic Review" in found:
         return "systematic_review"

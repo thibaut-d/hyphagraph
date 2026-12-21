@@ -122,6 +122,8 @@ def test_without_synthesis_every_study_votes():
 def test_design_from_publication_types():
     from app.utils.study_design import design_from_publication_types as d
     assert d(["Journal Article", "Meta-Analysis", "Systematic Review"]) == "meta_analysis"
+    assert d(["Network Meta-Analysis", "Systematic Review"]) == "meta_analysis"
+    assert d(["Network Meta-Analysis", "Retracted Publication"]) == "withdrawn"
     assert d(["Systematic Review"]) == "systematic_review"
     assert d(["Review"]) == "review"
     assert d(["Randomized Controlled Trial"]) == "trial"

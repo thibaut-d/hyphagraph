@@ -257,7 +257,9 @@ class PubMedFetcher:
 
             # Extract title
             title_elem = article_elem.find('.//ArticleTitle')
-            title = title_elem.text if title_elem is not None and title_elem.text else "Untitled"
+            # Inline formatting (e.g. <i>, <sup>) splits text across XML nodes.
+            title = "".join(title_elem.itertext()).strip() if title_elem is not None else ""
+            title = title or "Untitled"
 
             # Extract abstract (may have multiple parts)
             abstract_parts = []
@@ -266,7 +268,7 @@ class PubMedFetcher:
                 for text_elem in abstract_elem.findall('.//AbstractText'):
                     # Get label if present (e.g., "BACKGROUND", "METHODS")
                     label = text_elem.get('Label')
-                    text = text_elem.text or ""
+                    text = "".join(text_elem.itertext()).strip()
 
                     # Only add non-empty text
                     if text:

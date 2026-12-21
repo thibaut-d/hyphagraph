@@ -22,10 +22,11 @@ Rules (each one fixes a failure mode measured on real extractions):
    "pain" is extracted) becomes that concept; the measured aspect is kept in
    scope.outcome_measure.
 7. De-duplication: relations with the same claim key (type, roles, statement kind,
-   polarity) are merged; the first occurrence is kept.
+   polarity, and applicability) are merged; the first occurrence is kept.
 """
 from __future__ import annotations
 
+import json
 import re
 from collections import OrderedDict
 
@@ -47,6 +48,9 @@ _RISK_WORDING_RE = re.compile(
 
 _ACRONYM_RE = re.compile(r"([A-Za-z][A-Za-z' -]{2,80}?)\s*\(\s*([A-Z][A-Za-z]{1,7})s?\s*\)")
 _NON_SLUG_RE = re.compile(r"[^a-z0-9]+")
+_CLAIM_SCOPE_FIELDS = frozenset({
+    "comparator", "condition", "dosage", "duration", "outcome_measure", "population", "timeframe",
+})
 
 # Tokens that only say "the people who have X".
 _WRAPPER_TOKENS = {
@@ -90,6 +94,19 @@ def _slugify(text: str) -> str:
     return _NON_SLUG_RE.sub("-", text.lower()).strip("-")
 
 
+def claim_scope_key(scope: dict | None) -> str:
+    """Keep distinct applicability qualifiers while ignoring evidence annotations."""
+    qualifiers = {}
+    for key, value in (scope or {}).items():
+        if key not in _CLAIM_SCOPE_FIELDS and not key.startswith("subgroup."):
+            continue
+        if isinstance(value, str):
+            value = " ".join(value.casefold().split())
+        if value is not None and value != "" and value != [] and value != {}:
+            qualifiers[key] = value
+    return json.dumps(qualifiers, sort_keys=True, ensure_ascii=False)
+
+
 def claim_key(relation: ExtractedRelation) -> tuple:
     """Identity of a claim inside one source: what is asserted, not how it is worded."""
     context = relation.evidence_context
@@ -98,6 +115,7 @@ def claim_key(relation: ExtractedRelation) -> tuple:
         tuple(sorted((role.role_type, role.entity_slug) for role in relation.roles)),
         context.statement_kind if context else None,
         context.finding_polarity if context else None,
+        claim_scope_key(relation.scope),
     )
 
 
@@ -109,6 +127,7 @@ def claim_key_from_data(data: dict) -> tuple:
         tuple(sorted((r.get("role_type"), r.get("entity_slug")) for r in data.get("roles") or [])),
         context.get("statement_kind"),
         context.get("finding_polarity"),
+        claim_scope_key(data.get("scope")),
     )
 
 

@@ -54,6 +54,19 @@ def _entity_data(slug, category="disease"):
 
 
 @pytest.mark.asyncio
+async def test_substance_use_disorder_is_not_exposure(db_session):
+    exposure = await _entity(db_session, "opioid-use")
+    slug = "opioid-use-disorder"
+    assert await resolve_entity_id(db_session, slug) is None
+    staged = _staged(await _source(db_session), ExtractionType.ENTITY, _entity_data(slug))
+    db_session.add(staged)
+    await db_session.flush()
+    diagnosis = await materialize_entity(db_session, staged)
+    assert diagnosis != exposure
+    assert await resolve_entity_id(db_session, slug) == diagnosis
+
+
+@pytest.mark.asyncio
 async def test_existing_slug_is_reused(db_session):
     existing = await _entity(db_session, "fibromyalgia")
     source_id = await _source(db_session)
