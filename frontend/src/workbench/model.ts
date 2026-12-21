@@ -164,6 +164,8 @@ export interface ReviewMap {
 }
 export interface Branch {
   term: Term;
+  /** A published criterion for display only. Never evaluated against a person. */
+  criterion?: Label;
   id: string;
   explanation?: { body: Label; citation: Label; url: string };
   detail?: { term: Term; id: string };
@@ -179,6 +181,7 @@ export interface Background {
   treatmentContext: Label;
   conclusion: Label;
   qualification: Label;
+  diagram?: { citation: Label; url: string };
   choiceTitle: Label;
 }
 // Only the listed findings can propose additional text. None can edit guidance.
@@ -490,7 +493,13 @@ export interface Brief {
   benefitId?: string;
   safety?: { body: Label; citation: Label; url: string };
   limit: Label;
-  guidance?: { source: Source; reference: string; entryLabel?: Label };
+  guidance?: {
+    source: Source;
+    reference: string;
+    entryLabel?: Label;
+    basis?: Source;
+    otherPosition?: DossierArticle['readings'][number];
+  };
   detail?: { title: Label; body: Label; citation: Label; url: string };
   related?: { key: string; label: Label; position: Label };
   checks: Label[];
@@ -506,6 +515,7 @@ export interface Question {
   summary: Label;
   definition: Label;
   background?: Background;
+  interpretation?: { basisId: string };
   limits: Label;
   missing: Label;
   conditions: Term[];

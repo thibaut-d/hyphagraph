@@ -16,6 +16,7 @@ import {
 } from './model';
 import { useCopy } from './useCopy';
 import { PathwayLead } from './PathwayLead';
+import { InterpretationCard } from './InterpretationCard';
 import { ReadingContext, SourceLink } from './ReadingContext';
 
 export interface ReadingProps {
@@ -36,9 +37,23 @@ export function Reading({
 }: ReadingProps & { updated: string; contextFirst?: boolean }) {
   const { t, lang } = useCopy();
   const path = s.reading === 'path' && !q.synthetic;
-  const branches = activeBranches(q, evidenceScope);
   const root = q.assertions[0];
-  const sources = new Map(eligible(q, evidenceScope).map((a) => [a.source.id, a.source.citation]));
+  if (s.reading === 'card' && q.interpretation) {
+    return (
+      <InterpretationCard
+        q={q}
+        interpretation={q.interpretation}
+        evidenceScope={evidenceScope}
+        inspect={inspect}
+      />
+    );
+  }
+  const branches = activeBranches(q, evidenceScope);
+  const sources = new Map<string, string>();
+  for (const { source } of eligible(q, evidenceScope)) {
+    // Additional locators in the same document must not replace its primary citation.
+    if (!sources.has(source.id)) sources.set(source.id, source.citation);
+  }
   return (
     <SectionCard>
       <Stack spacing={3}>
@@ -128,7 +143,7 @@ export function Reading({
             gap: { xs: 1.75, sm: 2 },
           }}
         >
-          {branches.map(({ term, id, detail, explanation }, i) => {
+          {branches.map(({ term, id, detail, explanation, criterion }, i) => {
             const assertion = evidenceFor(q, id);
             const open = detail && (!path || isExpanded(s, detail.id));
             return (
@@ -173,6 +188,7 @@ export function Reading({
                   <Typography variant="h6" component={q.background ? 'h3' : 'h2'}>
                     {t(term.name)}
                   </Typography>
+                  {criterion && <Typography lineHeight={1.5}>{t(criterion)}</Typography>}
                   {explanation && (
                     <Stack sx={{ flex: 1, justifyContent: 'space-between' }}>
                       <Typography lineHeight={1.65}>{t(explanation.body)}</Typography>
@@ -232,6 +248,7 @@ export function Reading({
           <Typography maxWidth="72ch" lineHeight={1.65}>
             {t(q.limits)}
           </Typography>
+          {q.background?.diagram && <SourceLink {...q.background.diagram} />}
           {(path || q.background) && <StatusBadge tone="warning" label={t(q.missing)} />}
         </Stack>
         <Divider />

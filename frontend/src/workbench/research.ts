@@ -1,4 +1,5 @@
 import { fibromyalgiaDossier } from './fibromyalgiaDossier';
+import { europeanAcupuncture } from './fibromyalgiaPerspectives';
 import type {
   Assertion,
   Estimate,
@@ -325,6 +326,7 @@ function finding(
 export function researchQuestions(
   policy: Record<'pending' | 'low' | 'overlap' | 'ungraded' | 'unreviewed', Policy>,
   fibromyalgia: (page: number, excerpt: string) => Source & { url: string },
+  professionalAgreement: Source,
 ): Question[] {
   return [
     {
@@ -597,6 +599,8 @@ export function researchQuestions(
         guidance: {
           entryLabel: 'homeAuthority',
           reference: 'R.106',
+          basis: professionalAgreement,
+          otherPosition: europeanAcupuncture,
           source: fibromyalgia(
             30,
             'il n’est pas possible de recommander l’acupuncture dans la fibromyalgie.',

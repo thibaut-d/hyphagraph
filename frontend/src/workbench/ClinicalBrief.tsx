@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import FolderOpen from '@mui/icons-material/FolderOpenRounded';
-import { TopicDossier } from './TopicDossier';
+import { ReadingSection, TopicDossier } from './TopicDossier';
 import {
   Box,
   Button,
@@ -23,7 +23,15 @@ import { ReportOverlap } from './ReportOverlap';
 import type { GuidanceRelease } from './reappraisal';
 import { RevisedGuidance } from './RevisedGuidance';
 
-export function DocumentLink({ source, reference }: { source: Source; reference?: string }) {
+export function DocumentLink({
+  source,
+  reference,
+  basis,
+}: {
+  source: Source;
+  reference?: string;
+  basis?: Source;
+}) {
   const { t } = useCopy();
   const pub = source.publication;
   const label =
@@ -37,7 +45,7 @@ export function DocumentLink({ source, reference }: { source: Source; reference?
     ) : (
       sourceLabel(source, t)
     );
-  return (
+  const citation = (
     <Link
       variant="body2"
       href={source.url}
@@ -57,6 +65,15 @@ export function DocumentLink({ source, reference }: { source: Source; reference?
       {label}
       <OpenInNew sx={{ fontSize: 16 }} />
     </Link>
+  );
+  if (!basis) return citation;
+  if (!basis.url || !basis.locator || basis.id !== source.id)
+    throw new Error('Unbound guideline basis for ' + source.id);
+  return (
+    <Stack gap={0.25}>
+      {citation}
+      <SourceLink citation={basis.locator} url={basis.url} />
+    </Stack>
   );
 }
 
@@ -279,6 +296,9 @@ export function ClinicalBrief({
             </Typography>
             <DocumentLink {...brief.guidance} />
             <Typography lineHeight={1.55}>{t(brief.scope)}</Typography>
+            {showSource && brief.guidance.otherPosition && (
+              <ReadingSection reading={brief.guidance.otherPosition} inline />
+            )}
           </Stack>
           <Divider />
           <Stack gap={1.25} data-brief-section="benefit">

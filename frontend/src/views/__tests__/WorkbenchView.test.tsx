@@ -859,6 +859,15 @@ describe('Workbench user paths', () => {
       screen.getByRole('link', { name: /France.*Haute Autorité.*2025.*R.106/ }),
     ).toHaveAttribute('href', expect.stringContaining('#page=30'));
     expect(screen.getByText(/insufficient evidence to recommend/)).toBeVisible();
+    expect(screen.getByRole('link', { name: /Professional agreement.*p. 5/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('#page=5'),
+    );
+    expect(screen.getByText(/EULAR gave a weak recommendation/)).toBeVisible();
+    expect(screen.getByRole('link', { name: /EULAR.*2017/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('209724'),
+    );
     expect(screen.getByText(/Pain relief remains uncertain/)).toBeVisible();
     expect(screen.queryByText(/Deare/)).toBeNull();
     expect(screen.queryByRole('tab')).toBeNull();
@@ -979,7 +988,7 @@ describe('Workbench user paths', () => {
       const assessment = panel.getByText(/usually performs the initial assessment/);
       const conclusion =
         mode === 'Practitioner'
-          ? panel.getByText(/^For refractory chronic pain/)
+          ? panel.getByText(/^According to HAS, if chronic pain/)
           : panel.getByText(/^The doctor may seek specialist advice/);
       expect(conclusion).toBeVisible();
       expect(
@@ -990,6 +999,11 @@ describe('Workbench user paths', () => {
           panel.getByText(/persists despite appropriate treatment in the community/),
         ).toBeVisible();
         expect(panel.queryByText(/Pour les douleurs rebelles/)).toBeNull();
+        expect(panel.getByText(/Internal ID R17/)).toBeVisible();
+        expect(panel.getByRole('link', { name: /Referral pathway.*p. 8/ })).toHaveAttribute(
+          'href',
+          expect.stringContaining('#page=8'),
+        );
       } else {
         expect(panel.getAllByRole('term').map((el) => el.textContent)).toEqual([
           'If',

@@ -38,6 +38,10 @@ const fibromyalgia = (page: number, excerpt: string): Source & { url: string } =
   excerpt,
   url: fibromyalgiaGuidelineUrl(page),
 });
+const professionalAgreement = {
+  ...fibromyalgia(5, 'reposent sur un accord professionnel (AE)'),
+  locator: 'professionalBasis',
+};
 const diagnosticStep = fibromyalgia(
   7,
   'Si FIRST négatif ou douteux : poursuivre la démarche diagnostique.',
@@ -150,6 +154,7 @@ const corpus: Corpus = {
         treatmentContext: 'priorTreatment',
         conclusion: 'specialistAdvice',
         qualification: 'adequacyLimit',
+        diagram: { citation: 'referralDiagram', url: pathwayPage(8) },
         choiceTitle: 'referralChoices',
       },
       limits: 'urgent',
@@ -202,6 +207,7 @@ const corpus: Corpus = {
       scope: 'fmScope',
       summary: 'screeningOnly',
       definition: 'firstDefinition',
+      interpretation: { basisId: 'F5' },
       limits: 'firstLimit',
       missing: 'missingResult',
       conditions: [
@@ -215,11 +221,13 @@ const corpus: Corpus = {
       branches: [
         {
           term: { role: 'caseA', name: 'positiveScreen' },
+          criterion: 'firstPositive',
           id: 'F6',
           detail: { term: { role: 'interpretation', name: 'suspicion' }, id: 'F6' },
         },
         {
           term: { role: 'caseB', name: 'uncertainScreen' },
+          criterion: 'firstNegative',
           id: 'F7',
           detail: { term: { role: 'interpretation', name: 'continue' }, id: 'F7' },
         },
@@ -230,7 +238,10 @@ const corpus: Corpus = {
           id: 'F6',
           kind: 'criterion',
           statement: 'screeningOnly',
-          source: fibromyalgia(9, 'une aide au dépistage de la fibromyalgie'),
+          source: {
+            ...fibromyalgia(9, 'une aide au dépistage de la fibromyalgie'),
+            locator: 'firstReference',
+          },
         },
         {
           ...screen,
@@ -244,7 +255,7 @@ const corpus: Corpus = {
           id: 'F5',
           kind: 'definition',
           statement: 'ae',
-          source: fibromyalgia(5, 'reposent sur un accord professionnel (AE)'),
+          source: professionalAgreement,
         },
       ],
     },
@@ -258,6 +269,7 @@ const corpus: Corpus = {
         ungraded: draft(hold('subgroupHeld')),
       },
       fibromyalgia,
+      professionalAgreement,
     ),
     {
       key: 'conflict',

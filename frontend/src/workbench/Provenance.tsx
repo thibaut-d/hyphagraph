@@ -125,7 +125,7 @@ export function SourceBanner({ q, compact = false }: { q: Question; compact?: bo
                 </Typography>
               )}
               <Link
-                href={inline ? s.url : s.url?.split('#')[0]}
+                href={multiple ? s.url?.split('#')[0] : s.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 sx={{ minHeight: 44, display: 'inline-flex', gap: 1, alignItems: 'center' }}

@@ -98,7 +98,13 @@ function distinctReadings(items: Reading[]) {
   return [...new Map(items.map((item) => [item.text, item])).values()];
 }
 
-function ReadingSection({ reading, inline = false }: { reading: Reading; inline?: boolean }) {
+export function ReadingSection({
+  reading,
+  inline = false,
+}: {
+  reading: Reading;
+  inline?: boolean;
+}) {
   const { t } = useCopy();
   const citation = (
     <Link

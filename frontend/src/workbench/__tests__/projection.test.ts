@@ -776,6 +776,7 @@ describe('Workbench simulation', () => {
     for (const q of questions) {
       const labels = [
         q.title,
+        ...q.branches.flatMap((b) => (b.criterion ? [b.criterion] : [])),
         q.scope,
         q.summary,
         q.definition,
@@ -794,6 +795,10 @@ describe('Workbench simulation', () => {
               q.brief.benefit,
               ...(q.brief.takeaway ? [q.brief.takeaway] : []),
               q.brief.limit,
+              ...(q.brief.guidance?.basis?.locator ? [q.brief.guidance.basis.locator] : []),
+              ...(q.brief.guidance?.otherPosition
+                ? [q.brief.guidance.otherPosition.heading, q.brief.guidance.otherPosition.text]
+                : []),
               ...q.brief.checks,
               ...(q.brief.safety ? [q.brief.safety.body, q.brief.safety.citation] : []),
               ...(q.brief.detail
@@ -811,6 +816,7 @@ describe('Workbench simulation', () => {
               q.background.treatmentContext,
               q.background.conclusion,
               q.background.qualification,
+              ...(q.background.diagram ? [q.background.diagram.citation] : []),
               q.background.choiceTitle,
               ...q.background.terms.flatMap((term) => [term.label, term.heading, term.body]),
             ]

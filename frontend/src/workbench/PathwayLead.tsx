@@ -43,7 +43,7 @@ export function PathwayLead({ q, background, path, inspect, contextFirst }: Path
         flexWrap="wrap"
       >
         <Typography variant="body2" color="primary" fontWeight={700} fontSize={{ xs: 13, sm: 14 }}>
-          {root.id} · {t(q.scope)}
+          {t(q.scope)} · {t('internalId', { id: root.id })}
         </Typography>
         <StatusBadge tone={root.review === 'draft' ? 'warning' : 'info'} label={t(root.review)} />
       </Stack>

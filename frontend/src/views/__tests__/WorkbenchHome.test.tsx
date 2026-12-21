@@ -63,6 +63,36 @@ describe('Workbench home journeys', () => {
     );
     expect(screen.queryByText(/AC2|AC9/)).toBeNull();
   });
+  it('keeps FIRST thresholds distinct from diagnosis and links the table, basis and next step', async () => {
+    await start();
+    await click(/What can the FIRST/);
+    await click('Read the card');
+    expect(await screen.findByText(/According to HAS, FIRST.*does not confirm/)).toBeVisible();
+    expect(screen.getByText(/At least 5 of 6 criteria/)).toBeVisible();
+    expect(screen.getByText(/Fewer than 5 of 6 criteria.*less likely/)).toBeVisible();
+    expect(screen.getByText(/may explain the symptoms or coexist/)).toBeVisible();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.getByRole('link', { name: /R.6 and Table 1/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('#page=9'),
+    );
+    expect(screen.getByRole('link', { name: /Professional agreement.*p. 5/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('#page=5'),
+    );
+    await click('View source · p. 9');
+    expect(within(await screen.findByRole('dialog')).getByRole('link')).toHaveAttribute(
+      'href',
+      expect.stringContaining('#page=9'),
+    );
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await click('View source · p. 7');
+    expect(within(await screen.findByRole('dialog')).getByRole('link')).toHaveAttribute(
+      'href',
+      expect.stringContaining('#page=7'),
+    );
+  });
   it('finds the biopsy limitation in place and keeps estimates behind a disclosure', async () => {
     const input = await start();
     fireEvent.change(input, { target: { value: 'biopsy fibromyalgia' } });

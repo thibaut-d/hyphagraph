@@ -722,6 +722,20 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
   - Acceptance. Check all six pairs and all sixteen evidence paths, distinct function measures, pain-only response rates, source navigation, retained scroll and focus, English and French, dark mode and representative mobile through desktop widths.
   - Risks. Assume a documentary French example for adults. Do not rank indirect comparisons or merge walking distance, reported function and disability. Preserve negative and inconclusive results, trial scope and safety. No backend or individual recommendations.
 
+### DES-92 · Check the three initial practitioner readings
+
+- [x] DES-92A · Audit acupuncture, specialist referral (internal ID R17) and FIRST in English and French against their original sources.
+  - Scope. Workbench fixtures, reader components, translations, focused tests and provenance notes only. Preserve the frozen review exercises, their known errors and the live graph.
+  - Plan. Read the primary guidance, figures, outcome reviews and their limitations. Revise scoped summaries, link the passage behind each distinction, then test the three mobile journeys and evidence links.
+  - Assumptions and risks. An internal key can resemble a guideline number. A single national text cannot imply worldwide consensus. A threshold can be mistaken for diagnosis and a mean difference for a recommendation. No patient scoring or new clinical approval.
+  - Acceptance. The collapsed reading identifies the issuer, country, scope and uncertainty. Separate conflicting guidance, outcome certainty and professional agreement. Preserve the correct source page for each statement in the card, inspection and research views. Check narrow, bilingual and dark layouts and the practitioner-to-source route.
+  - Validation. Checked the original HAS guidance, care pathway and figure, EULAR table 3 and three overlapping reviews. [Source scope and limitations](docs/product/knowledge-workbench/sources-and-decisions.md#des-92--practitioner-readings-and-source-boundaries). 47 selected tests passed across four files. Scoped TypeScript, Prettier, ESLint and diff checks passed. Verified 65 offline Chrome states across 320, 360, 390, 768 and 1280 px in French/light, French/dark and English/light. Checked the three return paths, source targets and four PDF pages with 17 external and 10 internal links.
+  - Limits. Documentary check of the three entry cards only. No clinical approval, systematic search for all possible guidance, patient input or live graph writes. Other medical previews remain under the DES-90 follow-up.
+- [x] UX-92-A (Major) `frontend/src/workbench/ClinicalBrief.tsx:265` The initial answer omits a conflicting European position and the basis of the French guidance. Show both dated sources before attributing benefit and harm estimates to their reviews.
+- [x] UX-92-B (Major) `frontend/src/workbench/PathwayLead.tsx:45` R17 could appear to be a national recommendation number. Identify the internal ID, distinguish referral from remote support and link the verified diagram.
+- [x] UX-92-C (Major) `frontend/src/workbench/fixtures.ts:217` FIRST lacks the published thresholds and could imply diagnostic certainty. Show both interpretations with clinical judgement and continued assessment in the same reading.
+- [x] UX-92-D (Major) `frontend/src/workbench/Reading.tsx:42` Last locator overwrites the first citation for a shared document. Preserve the lead citation, distinguish the professional agreement passage and keep the original page on single-document links.
+
 ### DES-91 · Simplify entry and return for four tasks
 
 - [x] DES-91 · Make the current question and next action visible from Home, then keep reading and editing separate.
@@ -739,7 +753,7 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
 
 ### Design consolidation before backend integration
 
-- [ ] DES-92 · Apply the DES-90 follow-up to legacy medical summaries. Start with acupuncture, referral and screening. Compare each claim with the relevant passage and its scope, review both languages, then flag any unsupported wording. Keep unapproved content visibly separate.
+- [x] DES-92 · Verify the initial acupuncture, referral and screening readings in both languages against the cited passages. See DES-92A above for findings and limits. The wider DES-90 follow-up remains open.
 - [ ] DES-93 · Evaluate the interface against a bounded, read-only sample of real source material. Include a conflicting finding, a missing passage and a shared study. Check whether each exception remains visible. No connection to the live graph in the prototype.
 - [ ] DES-94 · Repeat the four tasks with the existing ImageNet example. Check for clinical assumptions in navigation, evidence attribution and review.
 - [ ] DES-95 · Consolidate first-time user observations from DES-65F, DES-35H and UX-89-C. Report time, assistance, attribution mistakes and unresolved risks separately from automated checks.

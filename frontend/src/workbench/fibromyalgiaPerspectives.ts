@@ -27,9 +27,10 @@ function cdc(text: string): Reading {
 }
 
 // The acupuncture shortcut and the international guide share the exact same readings.
+export const europeanAcupuncture = eular('fmCompareEular');
 export const acupuncturePositions: Reading[] = [
   has(30, 'R.106', 'fmCompareHas'),
-  eular('fmCompareEular'),
+  europeanAcupuncture,
   {
     ...nice('1.2.5', 'fmNice'),
     note: 'fmNiceLimit',

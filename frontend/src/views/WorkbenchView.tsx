@@ -1038,6 +1038,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
         <>
           {canRead &&
             !q.background &&
+            !(practitioner && q.interpretation) &&
             !q.series &&
             !(
               q.comparison === 'byReview' &&
