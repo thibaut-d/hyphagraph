@@ -722,6 +722,29 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
   - Acceptance. Check all six pairs and all sixteen evidence paths, distinct function measures, pain-only response rates, source navigation, retained scroll and focus, English and French, dark mode and representative mobile through desktop widths.
   - Risks. Assume a documentary French example for adults. Do not rank indirect comparisons or merge walking distance, reported function and disability. Preserve negative and inconclusive results, trial scope and safety. No backend or individual recommendations.
 
+### DES-91 · Simplify entry and return for four tasks
+
+- [x] DES-91 · Make the current question and next action visible from Home, then keep reading and editing separate.
+  - Scope. QuestionHome, QuestionActions, EditorialWorkspace, EN/FR and WorkbenchHome tests. Existing session and fixture boundaries only.
+  - Plan. Measure the unfiltered first screen, follow four acupuncture paths, simplify the hierarchy, then repeat the same paths and inspect small screens.
+  - Assumptions and risks. An example order is editorial, never a clinical ranking. Do not lose urgent notices, question context, comparison independence, search hits or access to the full catalogue. Keyboard and mobile reading times still need human observation.
+  - Acceptance. The first question and its status fit on the first phone screen. All four destinations take two choices from Home. Current files precede unrelated simulations. Verify English, French, dark, light, keyboard, narrow phone, tablet and desktop.
+  - Validation. At 390 × 844, the first question moved from y=760 to y=375 CSS pixels. Its draft status ends at y=487. The first question and status fit at 320 px too. Twenty selected frontend tests passed across three files, plus scoped TypeScript, Prettier, ESLint, a keyboard check and 55 offline Chrome states at 320, 360, 390, 768 and 1280 px in French/light, French/dark and English/light. Verified all four destinations, exact query return, search beyond the preview, full catalogue expansion, scoped checklist resumption and no premature disclosure. Inspected the nine-page mobile walkthrough and checked its links.
+  - Limits. No measured clinician time, clinical approval, persistence across reloads or backend integration. Human evaluation remains DES-65F and UX-89-C.
+- [x] UX-91-A (Major) `frontend/src/workbench/QuestionHome.tsx:502` Two comparison controls and four shortcuts precede the first question. Show three questions first, keep the full catalogue one action away and retain direct matches for searches.
+- [x] UX-91-B (Minor) `frontend/src/workbench/QuestionActions.tsx:111` Narrow screens lose both editorial action descriptions. Keep the same explanations and touch targets at all widths.
+- [x] UX-91-C (Major) `frontend/src/workbench/EditorialWorkspace.tsx:684` A sample paper or empty queue introduction precedes the selected task. Show active work first and move unassigned examples below the selected question.
+- [x] UX-91-D (Minor) `frontend/src/workbench/EditorialWorkspace.tsx:743` On resuming a partial checklist, the same question appears again in a separate comparison card. Group both actions for the same file key without disclosing any findings. Keep a submitted handoff separate.
+- [x] UX-91-E (Minor) `frontend/src/views/__tests__/WorkbenchHome.test.tsx:1255` The notification rehearsal expects a global simulation button inside filtered results. Verify the retained query, clear it and then check the full existing notification workflow.
+
+### Design consolidation before backend integration
+
+- [ ] DES-92 · Apply the DES-90 follow-up to legacy medical summaries. Start with acupuncture, referral and screening. Compare each claim with the relevant passage and its scope, review both languages, then flag any unsupported wording. Keep unapproved content visibly separate.
+- [ ] DES-93 · Evaluate the interface against a bounded, read-only sample of real source material. Include a conflicting finding, a missing passage and a shared study. Check whether each exception remains visible. No connection to the live graph in the prototype.
+- [ ] DES-94 · Repeat the four tasks with the existing ImageNet example. Check for clinical assumptions in navigation, evidence attribution and review.
+- [ ] DES-95 · Consolidate first-time user observations from DES-65F, DES-35H and UX-89-C. Report time, assistance, attribution mistakes and unresolved risks separately from automated checks.
+- [ ] DES-96 · Reconcile reusable components and interface contracts, document remaining gaps and map a single end-to-end question to KW dependencies. Retain the technical backlog until each implementation is verified.
+
 ### DES-90 · Attribute clinical statements and preserve evidence scope
 
 - [x] DES-90 · State whose conclusion readers are seeing. Retain the clinical question, the limits of each claim and direct links to its best applicable sources.
