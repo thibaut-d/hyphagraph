@@ -1,4 +1,4 @@
-import { Button, Divider, Stack, Typography, useMediaQuery } from '@mui/material';
+import { Divider, Stack, Typography } from '@mui/material';
 import Edit from '@mui/icons-material/EditNoteRounded';
 import Check from '@mui/icons-material/FactCheckOutlined';
 import { SectionCard, StatusBadge } from '../components/ui';
@@ -65,7 +65,6 @@ export function QuestionActions({
   open: (action: HomeAction) => void;
 }) {
   const { t } = useCopy();
-  const compact = useMediaQuery('(max-width: 379px)');
   const outcomes = question.reviewMap?.groups.length;
   const source = finding && question.branches.find((item) => item.id === finding);
   const group =
@@ -111,36 +110,20 @@ export function QuestionActions({
         <Typography component="h2" fontWeight={700} fontSize={18}>
           {t('short_studio')}
         </Typography>
-        {compact ? (
-          <Stack direction="row" gap={1} pt={1}>
-            {(['contribute', 'review'] as const).map((lane) => (
-              <Button
-                key={lane}
-                fullWidth
-                variant="outlined"
-                sx={{ minHeight: 44, px: 1 }}
-                onClick={() => open(lane)}
-              >
-                {t('queue_' + lane)}
-              </Button>
-            ))}
-          </Stack>
-        ) : (
-          <Stack divider={<Divider />}>
-            <Task
-              title={t('queue_contribute')}
-              description={t('homeContribute')}
-              icon={<Edit />}
-              open={() => open('contribute')}
-            />
-            <Task
-              title={t('queue_review')}
-              description={t('homeReview')}
-              icon={<Check />}
-              open={() => open('review')}
-            />
-          </Stack>
-        )}
+        <Stack divider={<Divider />}>
+          <Task
+            title={t('queue_contribute')}
+            description={t('homeContribute')}
+            icon={<Edit />}
+            open={() => open('contribute')}
+          />
+          <Task
+            title={t('queue_review')}
+            description={t('homeReview')}
+            icon={<Check />}
+            open={() => open('review')}
+          />
+        </Stack>
       </SectionCard>
     </>
   );

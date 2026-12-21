@@ -629,6 +629,30 @@ export function EditorialWorkspace({
       </Stack>
     );
   }
+  const paper = incoming && (writing || incoming.lane === lane) && (
+    <SectionCard>
+      <Typography variant="body2" color="primary" fontWeight={700}>
+        {t(!incoming.lane ? 'rpIncoming' : writing ? 'srContribution' : 'deltaSimulation')}
+      </Typography>
+      {exerciseTask({
+        title: 'rpEntry',
+        description: incoming.description,
+        open: incoming.open,
+      })}
+    </SectionCard>
+  );
+  const hasWork = counts[lane] > 0;
+  // A partial checklist already owns the selected question. Keep independent
+  // comparison on that file unless a submitted handoff needs its own context.
+  const comparisonInFile = current.checked.length > 0 && !submitted.length;
+  const comparisonTask = !current.started && compare && (
+    <Task
+      title={t('reviewTab')}
+      description={t(current.question.draftReview ? 'queueScoped' : 'studioIntro')}
+      icon={<Compare />}
+      open={compare}
+    />
+  );
   return (
     <Stack gap={2.25}>
       {tabs}
@@ -638,127 +662,125 @@ export function EditorialWorkspace({
         aria-labelledby={'queue-' + lane}
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.15fr) minmax(0, 1fr)' },
+          gridTemplateColumns: {
+            xs: '1fr',
+            md: hasWork ? 'minmax(0, 1.15fr) minmax(0, 1fr)' : 'minmax(0, 1fr)',
+          },
+          maxWidth: hasWork ? undefined : 680,
           gap: 2.5,
           alignItems: 'start',
         }}
       >
-        <Stack gap={1.5} minWidth={0}>
-          <Typography component="h2" fontSize={20} fontWeight={700}>
-            {t(writing ? 'queueWork' : 'queueReview')}
-          </Typography>
-          {gap && stage && coverageLane(stage) === lane && (
-            <FileCard
-              label={t(
-                stage === 'reported'
-                  ? 'gapNew'
-                  : stage === 'changes'
-                    ? 'gapEdited'
-                    : stage === 'submitted'
-                      ? 'gapSubmitted'
-                      : 'gapApproved',
-              )}
-              title={t('gapQuestion')}
-              action={t(
-                stage === 'submitted'
-                  ? 'gapRead'
-                  : stage === 'approved'
-                    ? 'gapEdit'
-                    : gap.file.selected.length
-                      ? 'gapResume'
-                      : 'gapFind',
-              )}
-              open={gap.open}
-            >
-              <Typography color="text.secondary">
-                {t(
-                  stage === 'changes'
-                    ? 'gapReason'
-                    : stage === 'approved'
-                      ? 'gapNewLocation'
-                      : 'gapPending',
+        {hasWork && (
+          <Stack gap={1.5} minWidth={0}>
+            <Typography component="h2" fontSize={20} fontWeight={700}>
+              {t(writing ? 'queueWork' : 'queueReview')}
+            </Typography>
+            {gap && stage && coverageLane(stage) === lane && (
+              <FileCard
+                label={t(
+                  stage === 'reported'
+                    ? 'gapNew'
+                    : stage === 'changes'
+                      ? 'gapEdited'
+                      : stage === 'submitted'
+                        ? 'gapSubmitted'
+                        : 'gapApproved',
                 )}
-              </Typography>
-            </FileCard>
-          )}
-          {incoming && (writing || incoming.lane === lane) ? (
-            <SectionCard>
-              <Typography variant="body2" color="primary" fontWeight={700}>
-                {t(!incoming.lane ? 'rpIncoming' : writing ? 'srContribution' : 'deltaSimulation')}
-              </Typography>
-              {exerciseTask({
-                title: 'rpEntry',
-                description: incoming.description,
-                open: incoming.open,
-              })}
-            </SectionCard>
-          ) : (
-            !counts[lane] && (
-              <Typography color="text.secondary">{t('queueEmpty_' + lane)}</Typography>
-            )
-          )}
-          {exercises
-            .filter((task) => task.lane === lane)
-            .map((task) => (
-              <SectionCard key={task.title}>
-                <Typography variant="body2" color="primary" fontWeight={700}>
-                  {t(writing ? 'srContribution' : 'deltaSimulation')}
-                </Typography>
-                {exerciseTask(task)}
-              </SectionCard>
-            ))}
-          {writing ? (
-            graphs
-              .filter((file) => file.draft.question.trim())
-              .reverse()
-              .map(graphCard)
-          ) : (
-            <>
-              {contribution?.step && contribution.step !== 'approved' && (
-                <SectionCard>
-                  <Typography variant="body2" color="primary" fontWeight={700}>
-                    {t('deltaSimulation')}
-                  </Typography>
-                  {contributionTask}
-                  {contribution.holdReason && (
-                    <Typography
-                      sx={{
-                        borderLeft: 3,
-                        borderColor: 'warning.main',
-                        pl: 1.5,
-                        overflowWrap: 'anywhere',
-                      }}
-                    >
-                      {contribution.holdReason}
-                    </Typography>
+                title={t('gapQuestion')}
+                action={t(
+                  stage === 'submitted'
+                    ? 'gapRead'
+                    : stage === 'approved'
+                      ? 'gapEdit'
+                      : gap.file.selected.length
+                        ? 'gapResume'
+                        : 'gapFind',
+                )}
+                open={gap.open}
+              >
+                <Typography color="text.secondary">
+                  {t(
+                    stage === 'changes'
+                      ? 'gapReason'
+                      : stage === 'approved'
+                        ? 'gapNewLocation'
+                        : 'gapPending',
                   )}
-                </SectionCard>
-              )}
-              {[...submitted].reverse().map(graphCard)}
-              {files.map((file) => (
-                <ReviewDossier
-                  key={file.key}
-                  file={file}
-                  resume={(id) => resume(file, id)}
-                  extra={checks(file)}
-                />
-              ))}
-              {received && (
-                <SectionCard>
-                  <Typography color="primary" fontWeight={700} variant="body2">
-                    {t('queueNewPaper')}
+                </Typography>
+              </FileCard>
+            )}
+            {incoming?.lane === lane && paper}
+            {exercises
+              .filter((task) => task.lane === lane)
+              .map((task) => (
+                <SectionCard key={task.title}>
+                  <Typography variant="body2" color="primary" fontWeight={700}>
+                    {t(writing ? 'srContribution' : 'deltaSimulation')}
                   </Typography>
-                  {versionsTask}
+                  {exerciseTask(task)}
                 </SectionCard>
-              )}
-            </>
-          )}
-          {!!counts[lane] && (
+              ))}
+            {writing ? (
+              graphs
+                .filter((file) => file.draft.question.trim())
+                .reverse()
+                .map(graphCard)
+            ) : (
+              <>
+                {contribution?.step && contribution.step !== 'approved' && (
+                  <SectionCard>
+                    <Typography variant="body2" color="primary" fontWeight={700}>
+                      {t('deltaSimulation')}
+                    </Typography>
+                    {contributionTask}
+                    {contribution.holdReason && (
+                      <Typography
+                        sx={{
+                          borderLeft: 3,
+                          borderColor: 'warning.main',
+                          pl: 1.5,
+                          overflowWrap: 'anywhere',
+                        }}
+                      >
+                        {contribution.holdReason}
+                      </Typography>
+                    )}
+                  </SectionCard>
+                )}
+                {[...submitted].reverse().map(graphCard)}
+                {files.map((file) => (
+                  <ReviewDossier
+                    key={file.key}
+                    file={file}
+                    resume={(id) => resume(file, id)}
+                    extra={
+                      comparisonInFile && file.key === current.key && comparisonTask ? (
+                        <Stack gap={1} divider={<Divider />}>
+                          {checks(file)}
+                          {comparisonTask}
+                        </Stack>
+                      ) : (
+                        checks(file)
+                      )
+                    }
+                  />
+                ))}
+                {received && (
+                  <SectionCard>
+                    <Typography color="primary" fontWeight={700} variant="body2">
+                      {t('queueNewPaper')}
+                    </Typography>
+                    {versionsTask}
+                  </SectionCard>
+                )}
+              </>
+            )}
             <Typography color="text.secondary" variant="body2">
               {t('queueSession')}
             </Typography>
-          )}
-        </Stack>
+          </Stack>
+        )}
         <Stack gap={1.5} minWidth={0}>
           {!writing && submitted.length > 0 && !current.started && (compare || currentChecks) ? (
             <Box
@@ -794,7 +816,7 @@ export function EditorialWorkspace({
               {t('queueAnother')}
             </Button>
           ) : (
-            (writing || (!current.started && (compare || currentChecks))) && (
+            (writing || (!comparisonInFile && (comparisonTask || currentChecks))) && (
               <SectionCard>
                 <Typography color="text.secondary" variant="body2" mb={0.5}>
                   {t('queueCurrent')}
@@ -813,16 +835,7 @@ export function EditorialWorkspace({
                   ) : (
                     <>
                       {currentChecks}
-                      {compare && (
-                        <Task
-                          title={t('reviewTab')}
-                          description={t(
-                            current.question.draftReview ? 'queueScoped' : 'studioIntro',
-                          )}
-                          icon={<Compare />}
-                          open={compare}
-                        />
-                      )}
+                      {comparisonTask}
                     </>
                   )}
                 </Stack>
@@ -840,6 +853,7 @@ export function EditorialWorkspace({
               {t('authorNew')}
             </Button>
           )}
+          {incoming?.lane !== lane && paper}
           {((writing && example) ||
             (!writing &&
               ((!received && versions) ||
@@ -891,8 +905,9 @@ export function EditorialWorkspace({
               )}
             </Box>
           )}
-          {!counts[lane] && (
+          {!hasWork && (
             <Typography color="text.secondary" variant="body2">
+              {!writing && t('queuePrivate') + ' '}
               {t('queueSession')}
             </Typography>
           )}

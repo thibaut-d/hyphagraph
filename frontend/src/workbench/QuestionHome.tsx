@@ -1,4 +1,4 @@
-import { useContext, useRef, useState } from 'react';
+import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import Tune from '@mui/icons-material/TuneRounded';
 import { SubscriptionSettings } from './SubscriptionSettings';
 import { WeeklySummary } from './WeeklySummary';
@@ -18,6 +18,8 @@ import {
 import Clear from '@mui/icons-material/CloseRounded';
 import Search from '@mui/icons-material/SearchRounded';
 import Next from '@mui/icons-material/ChevronRightRounded';
+import More from '@mui/icons-material/ExpandMoreRounded';
+import Less from '@mui/icons-material/ExpandLessRounded';
 import Edit from '@mui/icons-material/EditNoteRounded';
 import Check from '@mui/icons-material/FactCheckOutlined';
 import type { Lane, QueueCounts } from './editorialFiles';
@@ -50,6 +52,8 @@ import type { GraphFile } from './graphSubmission';
 import { FollowedCards } from './FollowedCards';
 import type { Bulletin, FollowedCard } from './cardFollowing';
 import type { InboxControl } from './NotificationInbox';
+
+const PREVIEW_SIZE = 3;
 
 export function QuestionHome({
   lookup,
@@ -98,6 +102,7 @@ export function QuestionHome({
 }) {
   const { t, lang } = useCopy();
   const [settings, showSettings] = useState(false);
+  const [allQuestions, setAllQuestions] = useState(false);
   const plan = useDelivery(cards, subscriptions);
   const followed = plan.inbox;
   const time = subscriptions?.time;
@@ -114,6 +119,15 @@ export function QuestionHome({
   };
   const slots = useContext(PageSlots);
   const input = useRef<HTMLInputElement>(null);
+  const result = useRef<HTMLDivElement>(null);
+  const pickedQuestion = useRef(false);
+  useLayoutEffect(() => {
+    // A selected example replaces the button. Typing in search must keep focus.
+    if (!pickedQuestion.current) return;
+    pickedQuestion.current = false;
+    result.current?.focus({ preventScroll: true });
+    document.scrollingElement?.scrollTo?.(0, 0);
+  }, [query]);
   const { term, matches, exactId, focus } = questionSearch(corpus, query, t);
   const match = matches.length === 1 ? matches[0] : undefined;
   const file = useContext(CoverageContext)?.file;
@@ -167,6 +181,107 @@ export function QuestionHome({
     : matches
         .filter((item) => item.key !== preview?.question.key)
         .sort((a, b) => Number(!!b.suggestedSearch) - Number(!!a.suggestedSearch));
+  const canExpand = !term && questions.length > PREVIEW_SIZE;
+  const visibleQuestions =
+    canExpand && !allQuestions ? questions.slice(0, PREVIEW_SIZE) : questions;
+  const compareControls = !answers.length && canCompare && (
+    <Stack
+      direction="row"
+      gap={1}
+      alignItems="stretch"
+      sx={{
+        mt: 0.65,
+        mb: term ? -1.5 : 0,
+        '& .MuiButton-root': {
+          minHeight: 44,
+          px: 0.5,
+          lineHeight: 1.35,
+          textAlign: 'left',
+          fontSize: { xs: 14, sm: 15 },
+        },
+      }}
+    >
+      <Button aria-haspopup="dialog" startIcon={<Compare />} onClick={openComparison}>
+        {t(seed.ready ? 'cxCompareCount' : 'cxOpen', { n: seed.terms.length })}
+      </Button>
+      {collection?.comparison &&
+        !seed.unmatched.length &&
+        (!term ||
+          index?.terms.some((entry) => entry.destination && seed.terms.includes(entry.label))) && (
+          <Button
+            aria-haspopup="dialog"
+            startIcon={<Columns />}
+            onClick={() => openLookup('contrast')}
+          >
+            {t(collection.comparison.title)}
+          </Button>
+        )}
+    </Stack>
+  );
+  const questionList = questions.length > 0 && (
+    <Stack
+      gap={1}
+      component="section"
+      aria-labelledby="question-results"
+      sx={{ mt: term && results.length ? 1 : 0 }}
+    >
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        gap={1}
+        flexWrap="wrap"
+      >
+        <Typography component="h2" id="question-results" fontSize={18} fontWeight={700}>
+          {t(term ? 'homeResults' : 'homeQuestions')}
+        </Typography>
+        {canExpand && (
+          <Button
+            aria-expanded={allQuestions}
+            aria-controls="question-catalogue"
+            onClick={() => setAllQuestions(!allQuestions)}
+            endIcon={allQuestions ? <Less /> : <More />}
+            sx={{ minHeight: 44 }}
+          >
+            {t(allQuestions ? 'homeFewer' : 'homeAll', { count: questions.length })}
+          </Button>
+        )}
+      </Stack>
+      {!term && (
+        <Typography variant="body2" color="text.secondary" sx={{ mt: -0.75, mb: 0.5 }}>
+          {t('homeChoose')}
+        </Typography>
+      )}
+      <SectionCard>
+        <Stack id="question-catalogue" divider={<Divider />} sx={{ my: -1 }}>
+          {visibleQuestions.map((q) => {
+            const state = stateFor(q);
+            return (
+              <ListItemButton
+                key={q.key}
+                sx={{ gap: 1.25, px: 0, py: 1.7 }}
+                onClick={() => {
+                  pickedQuestion.current = true;
+                  setQuery(t(q.suggestedSearch ?? q.title));
+                }}
+              >
+                <Stack flex={1} gap={0.45}>
+                  <Typography color="primary" variant="body2" fontWeight={700}>
+                    {t(q.scope)}
+                  </Typography>
+                  <Typography fontWeight={700} lineHeight={1.35} sx={{ textWrap: 'balance' }}>
+                    {t(q.title)}
+                  </Typography>
+                  <CardStatus question={q} state={state} />
+                </Stack>
+                <Next fontSize="small" color="primary" />
+              </ListItemButton>
+            );
+          })}
+        </Stack>
+      </SectionCard>
+    </Stack>
+  );
   const brand = (
     <Typography
       fontWeight={800}
@@ -375,42 +490,7 @@ export function QuestionHome({
                 )}
               </Stack>
             )}
-            {!answers.length && canCompare && (
-              <Stack
-                direction="row"
-                gap={1}
-                alignItems="stretch"
-                sx={{
-                  mt: 0.65,
-                  mb: -1.5,
-                  '& .MuiButton-root': {
-                    minHeight: 44,
-                    px: 0.5,
-                    lineHeight: 1.35,
-                    textAlign: 'left',
-                    fontSize: { xs: 14, sm: 15 },
-                  },
-                }}
-              >
-                <Button aria-haspopup="dialog" startIcon={<Compare />} onClick={openComparison}>
-                  {t(seed.ready ? 'cxCompareCount' : 'cxOpen', { n: seed.terms.length })}
-                </Button>
-                {collection?.comparison &&
-                  !seed.unmatched.length &&
-                  (!term ||
-                    index?.terms.some(
-                      (entry) => entry.destination && seed.terms.includes(entry.label),
-                    )) && (
-                    <Button
-                      aria-haspopup="dialog"
-                      startIcon={<Columns />}
-                      onClick={() => openLookup('contrast')}
-                    >
-                      {t(collection.comparison.title)}
-                    </Button>
-                  )}
-              </Stack>
-            )}
+            {term && compareControls}
           </Box>
         )}
         {!!answers.length && (
@@ -498,7 +578,9 @@ export function QuestionHome({
           </Stack>
         )}
         {time === undefined && (
-          <Stack gap={1.75} aria-live="polite">
+          <Stack ref={result} tabIndex={-1} gap={1.75} aria-live="polite">
+            {!term && !match && !paper && questionList}
+            {!term && compareControls}
             {!!results.length && (
               <Stack component="section" aria-labelledby="dossier-results" gap={1}>
                 <Typography
@@ -565,46 +647,8 @@ export function QuestionHome({
                   />
                 </SectionCard>
               )
-            ) : questions.length ? (
-              <Stack
-                gap={1}
-                component="section"
-                aria-labelledby="question-results"
-                sx={{ mt: results.length ? 1 : 0 }}
-              >
-                <Typography component="h2" id="question-results" fontSize={18} fontWeight={700}>
-                  {t(term ? 'homeResults' : 'homeExamples')}
-                </Typography>
-                <SectionCard>
-                  <Stack divider={<Divider />} sx={{ my: -1 }}>
-                    {questions.map((q) => {
-                      const state = stateFor(q);
-                      return (
-                        <ListItemButton
-                          key={q.key}
-                          sx={{ gap: 1.25, px: 0, py: 1.7 }}
-                          onClick={() => setQuery(t(q.suggestedSearch ?? q.title))}
-                        >
-                          <Stack flex={1} gap={0.45}>
-                            <Typography color="primary" variant="body2" fontWeight={700}>
-                              {t(q.scope)}
-                            </Typography>
-                            <Typography
-                              fontWeight={700}
-                              lineHeight={1.35}
-                              sx={{ textWrap: 'balance' }}
-                            >
-                              {t(q.title)}
-                            </Typography>
-                            <CardStatus question={q} state={state} />
-                          </Stack>
-                          <Next fontSize="small" color="primary" />
-                        </ListItemButton>
-                      );
-                    })}
-                  </Stack>
-                </SectionCard>
-              </Stack>
+            ) : term && questions.length ? (
+              questionList
             ) : answers.length ? null : term && !results.length && canCompare ? (
               !seed.combined && <Typography color="text.secondary">{t('cxReady')}</Typography>
             ) : term && !results.length ? (

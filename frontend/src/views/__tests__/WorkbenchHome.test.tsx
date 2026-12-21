@@ -24,6 +24,45 @@ async function click(name: string | RegExp) {
 }
 
 describe('Workbench home journeys', () => {
+  it('previews three questions before shortcuts and searches the entire catalogue', async () => {
+    const field = await start();
+    const list = within(screen.getByRole('region', { name: 'Questions' }));
+    const first = list.getByRole('button', { name: /Can acupuncture/ });
+    const shortcut = screen.getByRole('button', { name: 'Compare conditions' });
+    expect(first.compareDocumentPosition(shortcut) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(list.getByText('No validated card')).toBeVisible();
+    expect(list.getAllByRole('button')).toHaveLength(4);
+    expect(list.queryByText(/Which model for batch/)).toBeNull();
+    await click('Show all (8)');
+    expect(list.getByText(/Which model for batch/)).toBeVisible();
+    expect(list.getByRole('button', { name: 'Show fewer' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    await click('Show fewer');
+    fireEvent.change(field, { target: { value: 'ImageNet' } });
+    expect(screen.getByRole('heading', { name: /Which model for batch/ })).toBeVisible();
+    await click('Clear search');
+    await click(/Can acupuncture/);
+    expect(screen.getByRole('button', { name: 'Contribute' })).toHaveAccessibleDescription(
+      'Build or update the graph',
+    );
+    expect(screen.getByRole('button', { name: 'Review' })).toHaveAccessibleDescription(
+      'Check the graph or the card wording',
+    );
+    await click('Contribute');
+    const actions = within(screen.getByRole('tabpanel')).getAllByRole('button');
+    expect(actions[0]).toHaveAccessibleName('Document this question');
+    expect(actions.some((item) => item.getAttribute('aria-label')?.includes('Jin et al.'))).toBe(
+      true,
+    );
+    await click('Home');
+    await click('Review');
+    expect(within(screen.getByRole('tabpanel')).getAllByRole('button')[0]).toHaveAccessibleName(
+      /Before approving.*0\/3/,
+    );
+    expect(screen.queryByText(/AC2|AC9/)).toBeNull();
+  });
   it('finds the biopsy limitation in place and keeps estimates behind a disclosure', async () => {
     const input = await start();
     fireEvent.change(input, { target: { value: 'biopsy fibromyalgia' } });
@@ -1213,6 +1252,9 @@ describe('Workbench home journeys', () => {
     await click('Follow');
     await click('Follow card');
     await click('Home');
+    expect(await screen.findByRole('textbox')).toHaveValue('Acupuncture');
+    expect(screen.queryByRole('button', { name: 'Simulate following 3 cards' })).toBeNull();
+    await click('Clear search');
     await click('Simulate following 3 cards');
     expect(await screen.findByText('Unread · 3')).toBeVisible();
     await click(/^Urgent alert .*FIRST questionnaire/);
@@ -1623,6 +1665,9 @@ describe('Workbench home journeys', () => {
     await click('Home');
     await click('Reviews · 1');
     expect(screen.getAllByText(/Before approving.*1\/3/)).toHaveLength(1);
+    expect(screen.getAllByText('Can acupuncture be recommended?')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Compare drafts' })).toBeVisible();
+    expect(screen.queryByText(/Authorize comparison|AC2|AC9/)).toBeNull();
     await click(/^Resume checklist/);
     const boxes = screen.getAllByRole('checkbox');
     expect(boxes[0]).toBeChecked();
