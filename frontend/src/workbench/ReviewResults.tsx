@@ -20,6 +20,7 @@ import { groupFor, reportUrl, selectFinding } from './reportSets';
 import { SourceBanner } from './Provenance';
 import { useCopy } from './useCopy';
 import { ReportOverlap } from './ReportOverlap';
+import { SourceInspection } from './SourceInspection';
 
 type Result = { branch: Branch; a: Assertion };
 type Actions = Pick<ReadingProps, 'inspect' | 'change'>;
@@ -215,7 +216,19 @@ export function ReviewResults({
             {t(!main && group ? group.note : q.definition)}
           </Typography>
         </Box>
-        {main && <ReportOverlap q={q} selection={selection} change={change} />}
+        {main &&
+          q.reviewMap?.sample &&
+          q.reviewMap.sample.pair.every((ref) =>
+            ordered.some(({ a }) => a.id === ref.assertion),
+          ) && (
+            <SourceInspection
+              q={q}
+              map={q.reviewMap}
+              sample={q.reviewMap.sample}
+              selection={selection}
+              change={change}
+            />
+          )}
         <Stack divider={<Divider />} sx={{ borderTop: 1, borderBottom: 1, borderColor: 'divider' }}>
           {ordered.map((row) => (
             <ResultRow
@@ -252,6 +265,9 @@ export function ReviewResults({
               <Typography mt={0.5} lineHeight={1.55}>
                 {t('overlapNote')}
               </Typography>
+              <Box mt={1.25}>
+                <ReportOverlap q={q} selection={selection} change={change} />
+              </Box>
               {q.reviewMap && (
                 <Button
                   sx={{ px: 0, minHeight: 44 }}

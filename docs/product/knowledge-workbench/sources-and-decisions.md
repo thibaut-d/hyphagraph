@@ -282,6 +282,19 @@ The combination view is scoped to fibromyalgia, pain and sleep. A pair of labels
 
 An individual effect, a comparison of alternatives and the incremental benefit of a combination are three separate claims. Retain the study arm, comparator, time point and outcome when linking to the evidence layer.
 
+## DES-93 · Frozen sample of acupuncture sources
+
+The reader inspects three source revisions from the 21 December 2026 pain corpus snapshot. The local input was `.temp/pain-ma/audit-moderators-live.jsonl`. No runtime access to this file, the source API or the live graph is required. The fixture stores short public excerpts and identifiers. The first two abstracts have no extracted relations in that snapshot. Their displayed numbers come from the existing manually checked analyses. The last record is an actual extraction. Its exclusion here is a prototype decision, independent of its stored status.
+
+| Scope | Passage check | Reading decision |
+| --- | --- | --- |
+| [Deare et al., 2013](https://pubmed.ncbi.nlm.nih.gov/23728665/) | [Analysis 2.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4105202/) compares pain with sham up to a month after treatment. | The interval includes zero. Lack of a clear difference does not establish equivalence. |
+| [Zhang et al., 2019](https://pubmed.ncbi.nlm.nih.gov/30787631/) | [Figure 3A](https://pmc.ncbi.nlm.nih.gov/articles/PMC6365227/#f3-jpr-12-527) compares pain change after treatment against sham. | The mean difference favours acupuncture, with substantial heterogeneity. Different units and follow-up periods rule out treating the two numbers as directly comparable estimates. |
+| [Assefi et al., 2005](https://pubmed.ncbi.nlm.nih.gov/15998750/) | The two pain rosters share four publications. The Assefi rows use 25 and 71 participants in Deare, 21 and 22 in Zhang. | Count each publication by PMID. Retain the selected review and both rows. Do not sum patient counts or assume the shared studies explain the divergence. |
+| [Valera-Calero et al., 2022](https://pubmed.ncbi.nlm.nih.gov/36011540/) | The abstract contains a general statement about acupuncture and dry needling. The local extract lacks the specific pain analysis for acupuncture up to three months. [Section 3.5.1, near figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC9408486/#ijerph-19-09904-f002) reports a non-significant result with p = 0.10 while the interval printed in that paragraph excludes zero. | Show the automated claim, the actual abstract fragment and the external check separately. Leave the discrepancy unresolved. Do not substitute a sign, infer inefficacy, count this as an independent confirmation or add it to the results, card or export. |
+
+To reproduce the sample check, match each PMID and source revision in `research.ts` to the snapshot. Require a literal match in the document text. For the held item, match the relation ID and assertion text, then check the excerpt against the linked proposal span. The source summaries can be inspected without access to internal data. The original source documents and the two pain rosters remain the references for independent verification. A future service must expose passage availability independently from the review state, comparison scope and eligibility of an assertion.
+
 ## DES-92 · Practitioner readings and source boundaries
 
 This check covers the initial English and French readings of three questions. It compares each statement with the cited passage. It does not evaluate every publication on a topic, approve clinical use, or turn the prototype's simulated decisions into official guidance.

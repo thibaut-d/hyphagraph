@@ -601,6 +601,64 @@ describe('Workbench user paths', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
   });
+  it('distinguishes a missing passage from a negative result and follows the shared paper', async () => {
+    await start();
+    click('Change question');
+    fireEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: /Can acupuncture/ }),
+    );
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(screen.queryByText(/Valera-Calero|Two reviews disagree/)).toBeNull();
+    click('Evidence · Researcher');
+    fireEvent.click(screen.getByRole('button', { name: /Zhang.*2019.*1.04/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Two reviews disagree.*4 shared papers/ }));
+    const inspection = () => within(screen.getByRole('dialog'));
+    expect(inspection().getByRole('link', { name: /Deare.*2.1/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('PMC4105202'),
+    );
+    expect(inspection().getByRole('link', { name: /Zhang.*3A/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('#f3-jpr-12-527'),
+    );
+    expect(inspection().getByText(/71 controls.*22/)).toBeVisible();
+    fireEvent.click(inspection().getByText('Read both excerpts'));
+    expect(inspection().getByText(/no extracted relations/)).toBeVisible();
+    expect(inspection().getByText(/significantly better than sham acupuncture/)).toHaveAttribute(
+      'lang',
+      'en',
+    );
+    click('Check the passage');
+    expect(
+      inspection().getByRole('heading', { name: 'Missing passage in the sample' }),
+    ).toBeVisible();
+    expect(inspection().getByText(/does not establish a lack of effect/)).toBeVisible();
+    expect(inspection().getByText(/acupuncture generally improved pain/)).toHaveAttribute(
+      'lang',
+      'en',
+    );
+    expect(inspection().getByRole('link', { name: /Abstract on PubMed/ })).toHaveAttribute(
+      'href',
+      'https://pubmed.ncbi.nlm.nih.gov/36011540/#abstract',
+    );
+    expect(inspection().getByRole('link', { name: /Section 3.5/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('PMC9408486/#ijerph-19-09904-f002'),
+    );
+    click('Back to the comparison');
+    expect(inspection().getByRole('button', { name: 'Check the passage' })).toHaveFocus();
+    click('Find Assefi (2005) in the graph');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(screen.getByRole('button', { name: /Change finding.*AC2.*Zhang/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: /Assefi.*Deare.*Zhang/ })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Results' }));
+    click('Filters');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Approved items only' }));
+    expect(screen.queryByText('Two reviews disagree')).toBeNull();
+  });
   it('checks publication overlap and preserves a paper across the two graph layers', async () => {
     await start();
     click('Change question');
@@ -732,6 +790,7 @@ describe('Workbench user paths', () => {
     };
     expect(picker()).toHaveTextContent('Pain intensity');
     await choose('Fatigue');
+    expect(screen.queryByText('Two reviews disagree')).toBeNull();
     expect(screen.getByRole('button', { name: 'Inspect evidence · AC4' })).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Inspect evidence · AC2' })).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: 'Hypergraph' }));

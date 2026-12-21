@@ -16,6 +16,44 @@ import fr from '../../i18n/workbench/fr.json';
 
 const text = (key: string) => en[key as keyof typeof en];
 describe('Workbench simulation', () => {
+  it('binds the source inspection to the two analyses without exporting the held extraction', async () => {
+    const corpus = await mockWorkbench.load();
+    const q = corpus.questions.find((item) => item.key === 'acupuncture')!;
+    const map = q.reviewMap!;
+    const sample = map.sample!;
+    expect(sample.pair.map((ref) => ref.assertion)).toEqual(map.analyses.map((a) => a.assertion));
+    for (const ref of sample.pair) {
+      expect(q.assertions.find((a) => a.id === ref.assertion)?.source.id).toBe(ref.sourceId);
+    }
+    const { shared } = reportCoverage(map.analyses);
+    expect(shared).toHaveLength(4);
+    expect(
+      shared
+        .find((item) => item.report.pmid === sample.shared.pmid)
+        ?.occurrences.map((o) => o.row.control),
+    ).toEqual([71, 22]);
+    expect(publications(q)).toHaveLength(3);
+    const selection = initialSelection(q);
+    const file = packageFor(
+      { q, corpus, selection, evidenceScope: 'allEvidence' },
+      'en',
+      text,
+      true,
+    );
+    const encoded = JSON.stringify(file);
+    for (const field of [
+      sample.held.pmid,
+      sample.held.revision,
+      sample.held.relation,
+      sample.held.assertion,
+      sample.held.excerpt,
+    ])
+      expect(encoded).not.toContain(field);
+    for (const k of [sample.held.gap, sample.held.check, sample.held.locator]) {
+      expect(text(k)).toBeTruthy();
+      expect(fr[k as keyof typeof fr]).toBeTruthy();
+    }
+  });
   it('keeps paired measurements scoped to the protocol without pooling or implicit approval', async () => {
     const corpus = await mockWorkbench.load();
     const q = corpus.questions.find((q) => q.key === 'image-classification')!;

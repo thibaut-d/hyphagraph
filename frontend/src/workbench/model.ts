@@ -141,7 +141,32 @@ export interface OutcomeGroup {
   note: Label;
   findings: string[];
 }
+// A read-only check on two existing analyses and one unincorporated extraction.
+// Only short, public abstract fragments are copied. The source keys identify the
+// checked revisions, never an additional vote in the graph.
+export interface SourceSample {
+  pair: [AbstractReading, AbstractReading];
+  shared: Report;
+  held: Report & {
+    revision: string;
+    relation: string;
+    excerpt: string;
+    assertion: string;
+    gap: Label;
+    check: Label;
+    locator: Label;
+    url: string;
+  };
+}
+interface AbstractReading {
+  assertion: string;
+  sourceId: string;
+  revision: string;
+  excerpt: string;
+}
+
 export interface ReviewMap {
+  sample?: SourceSample;
   groups: OutcomeGroup[];
   // Bibliographic membership without verified arm counts.
   bibliography: Partial<Record<string, Report[]>>;

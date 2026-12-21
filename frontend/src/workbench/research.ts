@@ -146,6 +146,37 @@ const harris2009 = report('19501658', 'Harris', 2009);
 const harte = report('24761170', 'Harte', 2013);
 const stival = report('25458024', 'Stival', 2014);
 const painReports: ReviewMap = {
+  // Public abstract fragments checked against the local 21 December snapshot.
+  // The missing subgroup is in the article, outside this abstract-only extract.
+  sample: {
+    pair: [
+      {
+        assertion: 'AC1',
+        sourceId: 'PMID-23728665',
+        revision: 'b2b31036-25e3-4238-ab66-e64108bd0f50',
+        excerpt: 'the effect of acupuncture does not differ from sham acupuncture in reducing pain',
+      },
+      {
+        assertion: 'AC2',
+        sourceId: 'PMID-30787631',
+        revision: '672d6384-0de0-4091-a7e7-50ed3461d8fd',
+        excerpt: 'acupuncture was significantly better than sham acupuncture for relieving pain',
+      },
+    ],
+    shared: assefi,
+    held: {
+      ...report('36011540', 'Valera-Calero', 2022),
+      revision: 'aabb6c5e-85d5-4ee2-a6d7-795b38bc4633',
+      relation: '189904ad-8a1d-4beb-b03e-f6f938146e77',
+      assertion:
+        'In a systematic review, acupuncture generally improved pain in patients with fibromyalgia.',
+      excerpt: 'In general, both interventions improved pain',
+      gap: 'sampleGap',
+      check: 'sampleCheck',
+      locator: 'sampleLocator',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9408486/#ijerph-19-09904-f002',
+    },
+  },
   // Deare 2.9, 2.7 and 2.2, Zhang 3C and 3D. No baseline arm counts transfer.
   bibliography: {
     AC4: [assefi, harris, martin],

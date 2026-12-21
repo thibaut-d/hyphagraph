@@ -722,6 +722,18 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
   - Acceptance. Check all six pairs and all sixteen evidence paths, distinct function measures, pain-only response rates, source navigation, retained scroll and focus, English and French, dark mode and representative mobile through desktop widths.
   - Risks. Assume a documentary French example for adults. Do not rank indirect comparisons or merge walking distance, reported function and disability. Preserve negative and inconclusive results, trial scope and safety. No backend or individual recommendations.
 
+### DES-93 · Test the reader against a frozen source sample
+
+- [x] DES-93A · Check whether the acupuncture reader distinguishes a divergent result, a shared study and an incomplete source passage.
+  - Scope. Three public abstracts from the existing local source snapshot, one linked extracted assertion, the original publications and the existing pain analysis rosters. Frontend fixtures and reader only.
+  - Plan. Verify the source revisions and limitations, link the two comparable readings to the existing results and isolate the incomplete third record. Inspect the mobile evidence route, shared report selection and return to the card.
+  - Risks and assumptions. An abstract can omit a result that exists in the article. An automatic check is not clinical approval. Bibliographic overlap is not patient overlap. An imprecise result cannot establish equivalence.
+  - Acceptance. The practitioner sees uncertainty without a new workflow. The researcher can inspect the original sources and distinguish missing local evidence from a negative finding. Preserve filters, graph selection, card counts and exports. Verify EN/FR, narrow and wide layouts, both themes, keyboard and targeted tests.
+  - Validation. Matched three abstract fragments, their revisions and one automated assertion against the frozen local extract. Verified the overlapping publication rows against both analyses. [Source scope and exception](docs/product/knowledge-workbench/sources-and-decisions.md#des-93--frozen-sample-of-acupuncture-sources). 40 selected tests passed across four files. Scoped TypeScript, Prettier, ESLint and diff checks passed. Verified 50 offline Chrome states at 320, 360, 390, 768 and 1280 px in French/light, French/dark and English/light. Checked keyboard focus, graph selection from both reviews, filters and export exclusion. Reviewed eight mobile PDF pages with 14 external and 27 internal links.
+  - Limits. One deliberately selected question, three abstract versions and one previously extracted relation. Both estimates and the publication rosters come from verified readings of the papers. Source coverage and extraction accuracy cannot be estimated from this sample. No new clinical validation or live corpus changes.
+- [x] UX-93-A (Major) `frontend/src/workbench/ReviewResults.tsx:218` The shared-publication action alone cannot explain why the apparent agreement is fragile. Show the difference in outcomes, distinguish the two measures and open the shared report in context.
+- [x] UX-93-B (Major) `frontend/src/workbench/research.ts:151` An abstract-level extraction can lose the intervention subgroup. Store this separate example outside the evidence set and show its actual fragment, the missing local context and the unresolved article discrepancy.
+
 ### DES-92 · Check the three initial practitioner readings
 
 - [x] DES-92A · Audit acupuncture, specialist referral (internal ID R17) and FIRST in English and French against their original sources.
@@ -754,7 +766,7 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
 ### Design consolidation before backend integration
 
 - [x] DES-92 · Verify the initial acupuncture, referral and screening readings in both languages against the cited passages. See DES-92A above for findings and limits. The wider DES-90 follow-up remains open.
-- [ ] DES-93 · Evaluate the interface against a bounded, read-only sample of real source material. Include a conflicting finding, a missing passage and a shared study. Check whether each exception remains visible. No connection to the live graph in the prototype.
+- [x] DES-93 · Evaluate the interface against a bounded, read-only sample of real source material. Include a conflicting finding, a missing passage and a shared study. Check whether each exception remains visible. No connection to the live graph in the prototype.
 - [ ] DES-94 · Repeat the four tasks with the existing ImageNet example. Check for clinical assumptions in navigation, evidence attribution and review.
 - [ ] DES-95 · Consolidate first-time user observations from DES-65F, DES-35H and UX-89-C. Report time, assistance, attribution mistakes and unresolved risks separately from automated checks.
 - [ ] DES-96 · Reconcile reusable components and interface contracts, document remaining gaps and map a single end-to-end question to KW dependencies. Retain the technical backlog until each implementation is verified.
