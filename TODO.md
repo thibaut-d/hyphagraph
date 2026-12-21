@@ -245,6 +245,8 @@ cost of model calls and approving unrelated pending work.
   from all saved source revisions. Re-ground each one in an exact passage
   and preserve provenance through a new revision or place it back in review.
   Link staged provenance where recoverable for all 46 unlinked relations.
+  The disposition of each of the 45 is recorded in
+  `.temp/pain-ma/audit-45-citations-decisions.csv`.
 - [ ] PAIN-MA-28 `.temp/pain-ma/audit-corpus-semantique.csv:2`
   Restore the confirmed omitted meta-analysis results and preserve their
   endpoint, timepoint, population and comparator. Recheck the quantitative
@@ -254,6 +256,16 @@ cost of model calls and approving unrelated pending work.
   For PMID 43194491, classify the neutral comparisons for serious adverse
   events and treatment discontinuation as safety outcomes with placebo
   rather than treatment effects on those outcomes.
+- [x] PAIN-MA-30 Completed case-by-case source review of the 45 ungrounded
+  citations identified in PAIN-MA-27. Confirmed all still active across seven
+  sources and recorded source passages and proposed scope, comparator,
+  safety-direction and relation-kind corrections. See
+  `.temp/pain-ma/audit-45-citations-rapport.md`.
+- [ ] PAIN-MA-31 `.temp/pain-ma/audit-45-resultats-complementaires.csv:2`
+  For PMID 39946383, represent the EHP-30 pain domain separately from pain
+  intensity, add the neutral social-support and self-image outcomes, and
+  reconcile the duplicated control-and-powerlessness and emotional-well-being
+  estimates against the published forest plots.
 
 ## Knowledge workbench
 
