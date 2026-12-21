@@ -29,6 +29,7 @@ import type { UserRead } from "../../types/auth";
 export const SIDEBAR_WIDTH = 290;
 
 interface SidebarProps {
+  pageNavigation?: React.ReactNode;
   user: UserRead | null;
   categories: UICategoryOption[];
   /** Called after any navigation (closes the temporary drawer). */
@@ -104,7 +105,7 @@ function NavLinkItem({
   );
 }
 
-export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarProps) {
+export function Sidebar({ user, categories, onNavigate, onReportBug, pageNavigation }: SidebarProps) {
   const location = useLocation();
   const { t, i18n } = useTranslation();
   const sections = visibleSections(user);
@@ -209,6 +210,13 @@ export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarPr
         aria-label={t("menu.navigation", "Navigation")}
         sx={{ flex: 1, overflowY: "auto", py: 2 }}
       >
+        {pageNavigation}
+        <Box component={pageNavigation ? "details" : "div"}>
+          {pageNavigation && (
+            <Box component="summary" sx={{ cursor: "pointer", px: 3.5, py: 2, color: "text.secondary", fontWeight: 700 }}>
+              {t("menu.navigation", "Navigation")} · {siteDisplayName}
+            </Box>
+          )}
         {sections.map((section) => {
           const isCollapsed = section.collapsible && collapsed[section.id];
           const sectionLabel = t(section.labelKey, section.labelFallback);
@@ -266,6 +274,7 @@ export function Sidebar({ user, categories, onNavigate, onReportBug }: SidebarPr
             </Box>
           );
         })}
+        </Box>
       </Box>
 
       <Divider />

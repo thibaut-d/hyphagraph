@@ -5,12 +5,14 @@ import { useTranslation } from "react-i18next";
 
 import { Sidebar, SIDEBAR_WIDTH } from "./layout/Sidebar";
 import { Navbar } from "./layout/Navbar";
+import { PageSlots } from "./layout/PageSlots";
 import { MobileSearchDialog } from "./layout/MobileSearchDialog";
 import { BugReportDialog } from "./BugReportDialog";
 import { useAuthContext } from "../auth/AuthContext";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { getEntityFilterOptions } from "../api/entities";
 import { siteDisplayName } from "../config/site";
+import { workbenchEnabled } from "../config/navigation";
 import type { UICategoryOption } from "../api/entities";
 
 /**
@@ -38,7 +40,11 @@ export function Layout() {
     document.title = siteDisplayName;
   }, []);
 
+  const inWorkbench = workbenchEnabled && (location.pathname === "/" || location.pathname === "/workbench");
+  const [navigation, setNavigation] = useState<HTMLDivElement | null>(null);
+  const [search, setSearch] = useState<HTMLDivElement | null>(null);
   useEffect(() => {
+    if (inWorkbench) return;
     getEntityFilterOptions()
       .then((options) => {
         if (options.ui_categories) {
@@ -48,15 +54,16 @@ export function Layout() {
       .catch((error) => {
         handlePageError(error, "Failed to fetch UI categories");
       });
-  }, []);
+  }, [inWorkbench, handlePageError]);
 
   useEffect(() => {
     setSearchOpen(false);
     setMenuOpen(false);
   }, [location.pathname]);
 
-  const sidebar = (
+  const sidebar = (desktop: boolean) => (
     <Sidebar
+      pageNavigation={inWorkbench && desktop ? <div ref={setNavigation} /> : undefined}
       user={user}
       categories={categories}
       onNavigate={closeMenu}
@@ -101,7 +108,7 @@ export function Layout() {
           borderColor: "divider",
         }}
       >
-        {sidebar}
+        {sidebar(true)}
       </Box>
 
       {/* Below lg: the same sidebar in a temporary drawer */}
@@ -114,11 +121,12 @@ export function Layout() {
           "& .MuiDrawer-paper": { width: SIDEBAR_WIDTH, maxWidth: "85vw" },
         }}
       >
-        {sidebar}
+        {sidebar(false)}
       </Drawer>
 
       <Box sx={{ ml: { lg: `${SIDEBAR_WIDTH}px` }, px: { lg: 4 }, minWidth: 0 }}>
         <Navbar
+          pageSearch={inWorkbench ? <div ref={setSearch} /> : undefined}
           user={user}
           onOpenMenu={() => setMenuOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
@@ -135,7 +143,11 @@ export function Layout() {
             maxWidth: 1440,
           }}
         >
-          <Outlet />
+          {inWorkbench ? (
+            <PageSlots.Provider value={{ navigation, search }}>
+              <Outlet />
+            </PageSlots.Provider>
+          ) : <Outlet />}
         </Box>
       </Box>
 

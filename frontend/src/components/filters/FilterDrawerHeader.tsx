@@ -4,6 +4,7 @@
 
 import { Box, Typography, IconButton, Badge } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
+import { useTranslation } from 'react-i18next';
 
 export interface FilterDrawerHeaderProps {
   /** Header title */
@@ -24,6 +25,7 @@ export function FilterDrawerHeader({
   activeFilterCount,
   onClose,
 }: FilterDrawerHeaderProps) {
+  const { t } = useTranslation();
   return (
     <Box
       sx={{
@@ -41,7 +43,7 @@ export function FilterDrawerHeader({
         </Typography>
       </Badge>
 
-      <IconButton onClick={onClose} size="small" edge="end">
+      <IconButton aria-label={t('common.close', 'Close')} onClick={onClose} size="small" edge="end">
         <CloseIcon />
       </IconButton>
     </Box>

@@ -1,5 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { Layout } from "../components/Layout";
+import { workbenchEnabled } from "../config/navigation";
+import { LoadingState } from "../components/ui";
 import { ProtectedRoute } from "../components/ProtectedRoute";
 import { SuperuserRoute } from "../components/SuperuserRoute";
 
@@ -58,7 +60,16 @@ export const router = createBrowserRouter([
     element: <Layout />,
     errorElement: <RouteErrorView />,
     children: [
-      { index: true, element: <HomeView /> },
+      workbenchEnabled ? {
+        index: true,
+        hydrateFallbackElement: <LoadingState />,
+        lazy: async () => ({ Component: (await import("../views/WorkbenchView")).WorkbenchHomeView }),
+      } : { index: true, element: <HomeView /> },
+      ...(workbenchEnabled ? [{
+        path: "workbench",
+        hydrateFallbackElement: <LoadingState />,
+        lazy: async () => ({ Component: (await import("../views/WorkbenchView")).WorkbenchView }),
+      }] : []),
 
       { path: "entities", element: <EntitiesView /> },
       { path: "entities/new", element: <ProtectedRoute><CreateEntityView /></ProtectedRoute> },

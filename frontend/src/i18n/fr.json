@@ -12,6 +12,7 @@
     "entities_by_category": "Filtrer par catégorie"
   },
   "nav": {
+    "workbench": "Base de connaissances",
     "section": {
       "explore": "Explorer",
       "contribute": "Contribuer",

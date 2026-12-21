@@ -13,6 +13,7 @@ import {
 import { alpha, useTheme } from "@mui/material/styles";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
+import LoginRoundedIcon from "@mui/icons-material/LoginRounded";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 
@@ -39,6 +40,7 @@ const visuallyHidden = {
 } as const;
 
 interface NavbarProps {
+  pageSearch?: React.ReactNode;
   user: UserRead | null;
   onOpenMenu: () => void;
   onOpenSearch: () => void;
@@ -49,7 +51,7 @@ interface NavbarProps {
  * search, colour mode, language and account on the right (Horizon UI navbar).
  * The page title itself stays in the page (its heading), not here.
  */
-export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
+export function Navbar({ user, onOpenMenu, onOpenSearch, pageSearch }: NavbarProps) {
   const location = useLocation();
   const { t } = useTranslation();
   const { mode, toggleColorMode } = useColorMode();
@@ -83,8 +85,9 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
         zIndex: theme.zIndex.appBar,
         display: "flex",
         alignItems: "center",
-        gap: 2,
+        gap: pageSearch ? { xs: 0.5, sm: 2 } : 2,
         px: { xs: 2, sm: 3, lg: 0 },
+        [theme.breakpoints.down(360)]: { gap: 0, px: 1 },
         py: { xs: 1.5, md: 2 },
         backgroundColor: alpha(theme.palette.background.default, 0.72),
         backdropFilter: "blur(16px)",
@@ -100,7 +103,7 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
         </IconButton>
       </Tooltip>
 
-      <Breadcrumbs
+      {pageSearch ? <Box sx={{ flex: 1, minWidth: 0 }}>{pageSearch}</Box> : <Breadcrumbs
         aria-label={t("nav.breadcrumb", "Breadcrumb")}
         sx={{
           flex: 1,
@@ -128,8 +131,8 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
             </Typography>
           ),
         )}
-      </Breadcrumbs>
-      {isPhone && <Box sx={{ flex: 1 }} />}
+      </Breadcrumbs>}
+      {!pageSearch && isPhone && <Box sx={{ flex: 1 }} />}
 
       <Box
         sx={{
@@ -143,10 +146,10 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
           flexShrink: 0,
         }}
       >
-        <Box sx={{ display: { xs: "none", md: "block" } }}>
+        {!pageSearch && <Box sx={{ display: { xs: "none", md: "block" } }}>
           <GlobalSearch />
-        </Box>
-        <Tooltip title={t("common.search", "Search")}>
+        </Box>}
+        {!pageSearch && <Tooltip title={t("common.search", "Search")}>
           <IconButton
             onClick={onOpenSearch}
             aria-label={t("common.search", "Search")}
@@ -155,7 +158,7 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
           >
             <SearchRoundedIcon />
           </IconButton>
-        </Tooltip>
+        </Tooltip>}
 
         <Tooltip title={themeLabel}>
           <IconButton onClick={toggleColorMode} aria-label={themeLabel} size="small" sx={{ color: "text.secondary" }}>
@@ -169,6 +172,12 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
 
         {user ? (
           <ProfileMenu size={36} />
+        ) : pageSearch && isPhone ? (
+          <Tooltip title={t("auth.login", "Login")}>
+            <IconButton component={RouterLink} to="/account" color="primary" aria-label={t("auth.login", "Login")}>
+              <LoginRoundedIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
         ) : (
           <Button component={RouterLink} to="/account" variant="contained" size="small" sx={{ borderRadius: 30 }}>
             {t("auth.login", "Login")}

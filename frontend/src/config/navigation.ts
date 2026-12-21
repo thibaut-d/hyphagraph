@@ -5,6 +5,7 @@ import CategoryRoundedIcon from "@mui/icons-material/CategoryRounded";
 import LibraryBooksRoundedIcon from "@mui/icons-material/LibraryBooksRounded";
 import HubRoundedIcon from "@mui/icons-material/HubRounded";
 import InsightsRoundedIcon from "@mui/icons-material/InsightsRounded";
+import AccountTreeRoundedIcon from "@mui/icons-material/AccountTreeRounded";
 import NoteAddRoundedIcon from "@mui/icons-material/NoteAddRounded";
 import CloudDownloadRoundedIcon from "@mui/icons-material/CloudDownloadRounded";
 import TravelExploreRoundedIcon from "@mui/icons-material/TravelExploreRounded";
@@ -42,6 +43,8 @@ export interface NavSection {
   items: NavItem[];
 }
 
+export const workbenchEnabled = import.meta.env.DEV && import.meta.env.MODE === "workbench";
+
 /**
  * Main navigation (sidebar on large screens, drawer below).
  * Single source for every navigation surface: see TODO-redesign.md RDS-7.
@@ -65,6 +68,9 @@ export const navigationSections: NavSection[] = [
       { labelKey: "menu.sources", labelFallback: "Sources", path: "/sources", icon: LibraryBooksRoundedIcon },
       { labelKey: "nav.relations", labelFallback: "Relations", path: "/relations", icon: HubRoundedIcon },
       { labelKey: "nav.inferences", labelFallback: "Inferences", path: "/inferences", icon: InsightsRoundedIcon },
+      ...(workbenchEnabled ? [
+        { labelKey: "nav.workbench", labelFallback: "Knowledge base", path: "/workbench", icon: AccountTreeRoundedIcon },
+      ] : []),
       { labelKey: "nav.about", labelFallback: "About", path: "/about", icon: InfoRoundedIcon },
     ],
   },
