@@ -236,6 +236,24 @@ cost of model calls and approving unrelated pending work.
   populations, timeframes, neutral findings and adverse events. Record the
   disposition of each result and whether a full text was checked. Review the
   147 pending proposals in `.temp/pain-ma/reprise-revue-tri.csv`.
+- [x] PAIN-MA-26 Audited all 2,895 selected sources and all 1,953 admitted
+  relations against the current graph. Replayed strict validation for the
+  1,907 linked proposals. Compared results manually for 12 sources and
+  documented confirmed issues. See `.temp/pain-ma/audit-corpus-rapport.md`.
+- [ ] PAIN-MA-27 `.temp/pain-ma/audit-corpus-citations-a-revoir.csv:2`
+  Forty-five admitted relations across seven sources give a citation absent
+  from all saved source revisions. Re-ground each one in an exact passage
+  and preserve provenance through a new revision or place it back in review.
+  Link staged provenance where recoverable for all 46 unlinked relations.
+- [ ] PAIN-MA-28 `.temp/pain-ma/audit-corpus-semantique.csv:2`
+  Restore the confirmed omitted meta-analysis results and preserve their
+  endpoint, timepoint, population and comparator. Recheck the quantitative
+  passages flagged in `.temp/pain-ma/audit-corpus-passages-a-verifier.csv`
+  as part of PAIN-MA-25.
+- [ ] PAIN-MA-29 `backend/ingestion/pain_meta_20261221/screening.csv:8`
+  For PMID 43194491, classify the neutral comparisons for serious adverse
+  events and treatment discontinuation as safety outcomes with placebo
+  rather than treatment effects on those outcomes.
 
 ## Knowledge workbench
 
