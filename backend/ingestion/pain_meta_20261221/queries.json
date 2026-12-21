@@ -1,0 +1,227 @@
+{
+  "fm": {
+    "label": "Fibromyalgie",
+    "broad": {
+      "at": "2026-12-21T00:23:22.714917+00:00",
+      "query": "(\"fibromyalgia\"[tiab] OR \"fibrositis\"[tiab] OR \"fibromyalgia syndrome\"[tiab] OR \"Fibromyalgia\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"Fibromyalgia\"[Title/Abstract] OR \"fibrositis\"[Title/Abstract] OR \"fibromyalgia syndrome\"[Title/Abstract] OR \"Fibromyalgia\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "583"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:10.875485+00:00",
+      "query": "(\"fibromyalgia\"[ti] OR \"fibrositis\"[ti] OR \"fibromyalgia syndrome\"[ti] OR \"Fibromyalgia\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"Fibromyalgia\"[Title] OR \"fibrositis\"[Title] OR \"fibromyalgia syndrome\"[Title] OR \"Fibromyalgia\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "400"
+    }
+  },
+  "endo": {
+    "label": "Endométriose",
+    "broad": {
+      "at": "2026-12-21T00:23:23.447969+00:00",
+      "query": "(\"endometriosis\"[tiab] OR \"endometrioma*\"[tiab] OR \"Endometriosis\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"Endometriosis\"[Title/Abstract] OR \"endometrioma*\"[Title/Abstract] OR \"Endometriosis\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "697"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:11.787126+00:00",
+      "query": "(\"endometriosis\"[ti] OR \"endometrioma*\"[ti] OR \"Endometriosis\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"Endometriosis\"[Title] OR \"endometrioma*\"[Title] OR \"Endometriosis\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "608"
+    }
+  },
+  "ibs": {
+    "label": "Syndrome de l’intestin irritable",
+    "broad": {
+      "at": "2026-12-21T00:23:24.195395+00:00",
+      "query": "(\"irritable bowel syndrome*\"[tiab] OR \"irritable colon\"[tiab] OR \"Irritable Bowel Syndrome\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"irritable bowel syndrome*\"[Title/Abstract] OR \"irritable colon\"[Title/Abstract] OR \"Irritable Bowel Syndrome\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "675"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:12.673856+00:00",
+      "query": "(\"irritable bowel syndrome*\"[ti] OR \"irritable colon\"[ti] OR \"Irritable Bowel Syndrome\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"irritable bowel syndrome*\"[Title] OR \"irritable colon\"[Title] OR \"Irritable Bowel Syndrome\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "556"
+    }
+  },
+  "bladder": {
+    "label": "Syndrome de la vessie douloureuse et douleurs pelviennes urologiques chroniques",
+    "broad": {
+      "at": "2026-12-21T00:23:25.045803+00:00",
+      "query": "(\"interstitial cystitis\"[tiab] OR \"painful bladder syndrome*\"[tiab] OR \"bladder pain syndrome*\"[tiab] OR \"urologic chronic pelvic pain\"[tiab] OR \"chronic prostatitis chronic pelvic pain syndrome\"[tiab] OR \"CP/CPPS\"[tiab] OR \"Cystitis, Interstitial\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"interstitial cystitis\"[Title/Abstract] OR \"painful bladder syndrome*\"[Title/Abstract] OR \"bladder pain syndrome*\"[Title/Abstract] OR \"urologic chronic pelvic pain\"[Title/Abstract] OR \"chronic prostatitis chronic pelvic pain syndrome\"[Title/Abstract] OR \"CP/CPPS\"[Title/Abstract] OR \"cystitis, interstitial\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "124"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:13.384197+00:00",
+      "query": "(\"interstitial cystitis\"[ti] OR \"painful bladder syndrome*\"[ti] OR \"bladder pain syndrome*\"[ti] OR \"urologic chronic pelvic pain\"[ti] OR \"chronic prostatitis chronic pelvic pain syndrome\"[ti] OR \"CP/CPPS\"[ti] OR \"Cystitis, Interstitial\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"interstitial cystitis\"[Title] OR \"painful bladder syndrome*\"[Title] OR \"bladder pain syndrome*\"[Title] OR \"urologic chronic pelvic pain\"[Title] OR \"chronic prostatitis chronic pelvic pain syndrome\"[Title] OR \"CP/CPPS\"[Title] OR \"cystitis, interstitial\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "99"
+    }
+  },
+  "vulvo": {
+    "label": "Vulvodynie",
+    "broad": {
+      "at": "2026-12-21T00:23:25.748133+00:00",
+      "query": "(\"vulvodynia\"[tiab] OR \"vestibulodynia\"[tiab] OR \"vulvar vestibulitis\"[tiab] OR \"Vulvodynia\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"Vulvodynia\"[Title/Abstract] OR \"vestibulodynia\"[Title/Abstract] OR \"vulvar vestibulitis\"[Title/Abstract] OR \"Vulvodynia\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "18"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:14.227644+00:00",
+      "query": "(\"vulvodynia\"[ti] OR \"vestibulodynia\"[ti] OR \"vulvar vestibulitis\"[ti] OR \"Vulvodynia\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"Vulvodynia\"[Title] OR \"vestibulodynia\"[Title] OR \"vulvar vestibulitis\"[Title] OR \"Vulvodynia\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "8"
+    }
+  },
+  "tmd": {
+    "label": "Troubles temporo-mandibulaires",
+    "broad": {
+      "at": "2026-12-21T00:23:26.516496+00:00",
+      "query": "(\"temporomandibular disorder*\"[tiab] OR \"temporomandibular joint disorder*\"[tiab] OR \"temporomandibular pain\"[tiab] OR \"temporomandibular dysfunction*\"[tiab] OR \"temporomandibular joint dysfunction*\"[tiab] OR \"temporomandibular myalgia\"[tiab] OR \"Temporomandibular Joint Disorders\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"temporomandibular disorder*\"[Title/Abstract] OR \"temporomandibular joint disorder*\"[Title/Abstract] OR \"temporomandibular pain\"[Title/Abstract] OR \"temporomandibular dysfunction*\"[Title/Abstract] OR \"temporomandibular joint dysfunction*\"[Title/Abstract] OR \"temporomandibular myalgia\"[Title/Abstract] OR \"Temporomandibular Joint Disorders\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "431"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:14.957595+00:00",
+      "query": "(\"temporomandibular disorder*\"[ti] OR \"temporomandibular joint disorder*\"[ti] OR \"temporomandibular pain\"[ti] OR \"temporomandibular dysfunction*\"[ti] OR \"temporomandibular joint dysfunction*\"[ti] OR \"temporomandibular myalgia\"[ti] OR \"Temporomandibular Joint Disorders\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"temporomandibular disorder*\"[Title] OR \"temporomandibular joint disorder*\"[Title] OR \"temporomandibular pain\"[Title] OR \"temporomandibular dysfunction*\"[Title] OR \"temporomandibular joint dysfunction*\"[Title] OR \"temporomandibular myalgia\"[Title] OR \"Temporomandibular Joint Disorders\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "364"
+    }
+  },
+  "mecfs": {
+    "label": "Encéphalomyélite myalgique / syndrome de fatigue chronique",
+    "broad": {
+      "at": "2026-12-21T00:23:27.211058+00:00",
+      "query": "(\"myalgic encephalomyelitis\"[tiab] OR \"chronic fatigue syndrome*\"[tiab] OR \"ME/CFS\"[tiab] OR \"CFS/ME\"[tiab] OR \"Fatigue Syndrome, Chronic\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"myalgic encephalomyelitis\"[Title/Abstract] OR \"chronic fatigue syndrome*\"[Title/Abstract] OR \"ME/CFS\"[Title/Abstract] OR \"CFS/ME\"[Title/Abstract] OR \"fatigue syndrome, chronic\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "132"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:15.838946+00:00",
+      "query": "(\"myalgic encephalomyelitis\"[ti] OR \"chronic fatigue syndrome*\"[ti] OR \"ME/CFS\"[ti] OR \"CFS/ME\"[ti] OR \"Fatigue Syndrome, Chronic\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"myalgic encephalomyelitis\"[Title] OR \"chronic fatigue syndrome*\"[Title] OR \"ME/CFS\"[Title] OR \"CFS/ME\"[Title] OR \"fatigue syndrome, chronic\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "94"
+    }
+  },
+  "cm": {
+    "label": "Migraine chronique",
+    "broad": {
+      "at": "2026-12-21T00:23:27.901472+00:00",
+      "query": "(\"chronic migraine*\"[tiab] OR \"transformed migraine*\"[tiab]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"chronic migraine*\"[Title/Abstract] OR \"transformed migraine*\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "117"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:16.508292+00:00",
+      "query": "(\"chronic migraine*\"[ti] OR \"transformed migraine*\"[ti]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"chronic migraine*\"[Title] OR \"transformed migraine*\"[Title]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "43"
+    }
+  },
+  "ctth": {
+    "label": "Céphalée de tension chronique",
+    "broad": {
+      "at": "2026-12-21T00:23:28.770002+00:00",
+      "query": "(\"chronic tension type headache*\"[tiab] OR \"chronic tension headache*\"[tiab] OR \"CTTH\"[tiab]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"chronic tension type headache*\"[Title/Abstract] OR \"chronic tension headache*\"[Title/Abstract] OR \"CTTH\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "18"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:17.372208+00:00",
+      "query": "(\"chronic tension type headache*\"[ti] OR \"chronic tension headache*\"[ti] OR \"CTTH\"[ti]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"chronic tension type headache*\"[Title] OR \"chronic tension headache*\"[Title] OR \"CTTH\"[Title]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "4"
+    }
+  },
+  "clbp": {
+    "label": "Lombalgie chronique",
+    "broad": {
+      "at": "2026-12-21T00:23:29.666821+00:00",
+      "query": "(\"chronic low back pain\"[tiab] OR \"chronic lower back pain\"[tiab] OR \"chronic nonspecific low back pain\"[tiab] OR \"chronic non specific low back pain\"[tiab] OR \"persistent low back pain\"[tiab] OR \"chronic lumbar pain\"[tiab] OR \"CLBP\"[tiab]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"chronic low back pain\"[Title/Abstract] OR \"chronic lower back pain\"[Title/Abstract] OR \"chronic nonspecific low back pain\"[Title/Abstract] OR \"chronic non specific low back pain\"[Title/Abstract] OR \"persistent low back pain\"[Title/Abstract] OR \"chronic lumbar pain\"[Title/Abstract] OR \"CLBP\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "551"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:18.083275+00:00",
+      "query": "(\"chronic low back pain\"[ti] OR \"chronic lower back pain\"[ti] OR \"chronic nonspecific low back pain\"[ti] OR \"chronic non specific low back pain\"[ti] OR \"persistent low back pain\"[ti] OR \"chronic lumbar pain\"[ti] OR \"CLBP\"[ti]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"chronic low back pain\"[Title] OR \"chronic lower back pain\"[Title] OR \"chronic nonspecific low back pain\"[Title] OR \"chronic non specific low back pain\"[Title] OR \"persistent low back pain\"[Title] OR \"chronic lumbar pain\"[Title] OR \"CLBP\"[Title]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "380"
+    }
+  },
+  "axspa": {
+    "label": "Spondyloarthrite axiale",
+    "broad": {
+      "at": "2026-12-21T00:24:15.786077+00:00",
+      "query": "(\"axial spondyloarthrit*\"[tiab] OR \"ankylosing spondylitis\"[tiab] OR \"axial spondyloarthropath*\"[tiab] OR \"axSpA\"[tiab] OR \"nr-axSpA\"[tiab] OR \"Spondylitis, Ankylosing\"[mh:noexp] OR \"Axial Spondyloarthritis\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"axial spondyloarthrit*\"[Title/Abstract] OR \"ankylosing spondylitis\"[Title/Abstract] OR \"axial spondyloarthropath*\"[Title/Abstract] OR \"axSpA\"[Title/Abstract] OR \"nr-axSpA\"[Title/Abstract] OR \"spondylitis, ankylosing\"[MeSH Terms:noexp] OR \"Axial Spondyloarthritis\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "563"
+    },
+    "main": {
+      "at": "2026-12-21T00:24:14.307565+00:00",
+      "query": "(\"axial spondyloarthrit*\"[ti] OR \"ankylosing spondylitis\"[ti] OR \"axial spondyloarthropath*\"[ti] OR \"axSpA\"[ti] OR \"nr-axSpA\"[ti] OR \"Spondylitis, Ankylosing\"[majr:noexp] OR \"Axial Spondyloarthritis\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"axial spondyloarthrit*\"[Title] OR \"ankylosing spondylitis\"[Title] OR \"axial spondyloarthropath*\"[Title] OR \"axSpA\"[Title] OR \"nr-axSpA\"[Title] OR \"spondylitis, ankylosing\"[MeSH Major Topic:noexp] OR \"Axial Spondyloarthritis\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "430"
+    }
+  },
+  "sfn": {
+    "label": "Neuropathie des petites fibres",
+    "broad": {
+      "at": "2026-12-21T00:24:16.474324+00:00",
+      "query": "(\"small fiber neuropath*\"[tiab] OR \"small fibre neuropath*\"[tiab] OR \"small fiber polyneuropath*\"[tiab] OR \"small fibre polyneuropath*\"[tiab] OR \"small fiber pathology\"[tiab] OR \"small fibre pathology\"[tiab] OR \"small fibre impairment\"[tiab] OR \"small fiber impairment\"[tiab] OR \"small fibre dysfunction\"[tiab] OR \"small fiber dysfunction\"[tiab] OR \"Small Fiber Neuropathy\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"small fiber neuropath*\"[Title/Abstract] OR \"small fibre neuropath*\"[Title/Abstract] OR \"small fiber polyneuropath*\"[Title/Abstract] OR \"small fibre polyneuropath*\"[Title/Abstract] OR \"small fiber pathology\"[Title/Abstract] OR \"small fibre pathology\"[Title/Abstract] OR \"small fibre impairment\"[Title/Abstract] OR \"small fiber impairment\"[Title/Abstract] OR \"small fibre dysfunction\"[Title/Abstract] OR \"small fiber dysfunction\"[Title/Abstract] OR \"Small Fiber Neuropathy\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "11"
+    },
+    "main": {
+      "at": "2026-12-21T00:24:15.004333+00:00",
+      "query": "(\"small fiber neuropath*\"[ti] OR \"small fibre neuropath*\"[ti] OR \"small fiber polyneuropath*\"[ti] OR \"small fibre polyneuropath*\"[ti] OR \"small fiber pathology\"[ti] OR \"small fibre pathology\"[ti] OR \"small fibre impairment\"[ti] OR \"small fiber impairment\"[ti] OR \"small fibre dysfunction\"[ti] OR \"small fiber dysfunction\"[ti] OR \"Small Fiber Neuropathy\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"small fiber neuropath*\"[Title] OR \"small fibre neuropath*\"[Title] OR \"small fiber polyneuropath*\"[Title] OR \"small fibre polyneuropath*\"[Title] OR \"small fiber pathology\"[Title] OR \"small fibre pathology\"[Title] OR \"small fibre impairment\"[Title] OR \"small fiber impairment\"[Title] OR \"small fibre dysfunction\"[Title] OR \"small fiber dysfunction\"[Title] OR \"Small Fiber Neuropathy\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "3"
+    }
+  },
+  "crps": {
+    "label": "Syndrome douloureux régional complexe",
+    "broad": {
+      "at": "2026-12-21T00:23:31.922593+00:00",
+      "query": "(\"complex regional pain syndrome*\"[tiab] OR \"reflex sympathetic dystroph*\"[tiab] OR \"algodystroph*\"[tiab] OR \"causalgia\"[tiab] OR \"CRPS\"[tiab] OR \"Complex Regional Pain Syndromes\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"complex regional pain syndrome*\"[Title/Abstract] OR \"reflex sympathetic dystroph*\"[Title/Abstract] OR \"algodystroph*\"[Title/Abstract] OR \"causalgia\"[Title/Abstract] OR \"CRPS\"[Title/Abstract] OR \"Complex Regional Pain Syndromes\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "117"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:20.396000+00:00",
+      "query": "(\"complex regional pain syndrome*\"[ti] OR \"reflex sympathetic dystroph*\"[ti] OR \"algodystroph*\"[ti] OR \"causalgia\"[ti] OR \"CRPS\"[ti] OR \"Complex Regional Pain Syndromes\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"complex regional pain syndrome*\"[Title] OR \"reflex sympathetic dystroph*\"[Title] OR \"algodystroph*\"[Title] OR \"causalgia\"[Title] OR \"CRPS\"[Title] OR \"Complex Regional Pain Syndromes\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "56"
+    }
+  },
+  "heds": {
+    "label": "Syndrome d’Ehlers-Danlos hypermobile et troubles du spectre de l’hypermobilité",
+    "broad": {
+      "at": "2026-12-21T00:23:32.605161+00:00",
+      "query": "(\"hypermobile Ehlers Danlos\"[tiab] OR \"Ehlers Danlos syndrome hypermobility\"[tiab] OR \"hypermobility spectrum disorder*\"[tiab] OR \"joint hypermobility syndrome*\"[tiab] OR \"hypermobility type Ehlers Danlos\"[tiab] OR \"hEDS\"[tiab]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"hypermobile Ehlers Danlos\"[Title/Abstract] OR \"Ehlers Danlos syndrome hypermobility\"[Title/Abstract] OR \"hypermobility spectrum disorder*\"[Title/Abstract] OR \"joint hypermobility syndrome*\"[Title/Abstract] OR \"hypermobility type Ehlers Danlos\"[Title/Abstract] OR \"hEDS\"[Title/Abstract]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "13"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:21.235746+00:00",
+      "query": "(\"hypermobile Ehlers Danlos\"[ti] OR \"Ehlers Danlos syndrome hypermobility\"[ti] OR \"hypermobility spectrum disorder*\"[ti] OR \"joint hypermobility syndrome*\"[ti] OR \"hypermobility type Ehlers Danlos\"[ti] OR \"hEDS\"[ti]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"hypermobile Ehlers Danlos\"[Title] OR \"Ehlers Danlos syndrome hypermobility\"[Title] OR \"hypermobility spectrum disorder*\"[Title] OR \"joint hypermobility syndrome*\"[Title] OR \"hypermobility type Ehlers Danlos\"[Title] OR \"hEDS\"[Title]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "8"
+    }
+  },
+  "adeno": {
+    "label": "Adénomyose",
+    "broad": {
+      "at": "2026-12-21T00:23:33.438759+00:00",
+      "query": "(\"adenomyosis\"[tiab] OR \"adenomyoma*\"[tiab] OR \"Adenomyosis\"[mh:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"Adenomyosis\"[Title/Abstract] OR \"adenomyoma*\"[Title/Abstract] OR \"Adenomyosis\"[MeSH Terms:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "114"
+    },
+    "main": {
+      "at": "2026-12-21T00:23:21.975833+00:00",
+      "query": "(\"adenomyosis\"[ti] OR \"adenomyoma*\"[ti] OR \"Adenomyosis\"[majr:noexp]) AND (meta-analysis[pt] OR \"meta-analysis\"[ti] OR \"meta-analyses\"[ti] OR metaanalysis[ti])",
+      "querytranslation": "(\"Adenomyosis\"[Title] OR \"adenomyoma*\"[Title] OR \"Adenomyosis\"[MeSH Major Topic:noexp]) AND (\"meta-analysis\"[Publication Type] OR \"meta-analysis\"[Title] OR \"meta-analyses\"[Title] OR \"metaanalysis\"[Title])",
+      "count": "93"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+slug	category	mention
+abobotulinumtoxina	drug	abobotulinumtoxinA
+alosetron	drug	alosetron
+anorectal-physiology-testing	measurement_instrument	anorectal physiology testing
+bed-rest	treatment	bed rest
+bile-acid-sequestrants	drug	bile acid sequestrants
+botulinum-toxin	drug	botulinum/neurotoxin
+carbamazepine	drug	carbamazépine
+celiac-disease	disease	celiac disease
+chloride-channel-activators	drug	chloride channel activators
+chronic-cluster-headache	disease	chronic cluster headache
+clonazepam	drug	clonazépam
+colonoscopy	measurement_instrument	colonoscopy
+cryotherapy	treatment	cryothérapie
+desensitization	treatment	desensitization
+eye-movement-desensitization-and-reprocessing	treatment	EMDR
+fecal-microbiota-transplantation	treatment	fecal transplant
+fibromyalgia-education	treatment	information personnalisées
+fibromyalgia-rapid-screening-tool	measurement_instrument	Fibromyalgia Rapid Screening Tool
+guanylate-cyclase-agonists	drug	guanylate cyclase activators
+gut-directed-psychotherapy	treatment	gut-directed psychotherapies
+homeopathy	treatment	homéopathie
+hypnosis	treatment	hypnose
+l-carnitine	drug	L-carnitine
+lamotrigine	drug	lamotrigine
+medication-tolerability	outcome	tolérance
+mesotherapy	treatment	mésothérapie
+mixed-opioid-agonists-antagonists	drug	mixed opioid agonists/antagonists
+monoamine-oxidase-inhibitors	drug	IMAO
+peppermint	treatment	peppermint
+rifaximin	drug	rifaximin
+soluble-fiber	treatment	soluble, but not insoluble, fiber
+topiramate	drug	topiramate
+transcranial-magnetic-stimulation	treatment	Transcranial magnetic stimulation
+treatment-decision-making	other	coconstruction d’un projet de soins
+verapamil	drug	verapamil
+vulvodynia	disease	vulvodynia
+benzodiazepines	drug	benzodiazepines
+biofeedback	treatment	biofeedback
+bladder-training	treatment	bladder training
+chronic-multisymptom-illness	disease	CMI
+eluxadoline	drug	eluxadoline
+emotion-focused-therapy	treatment	emotion-focused therapy
+linaclotide	drug	linaclotide
+lubiprostone	drug	lubiprostone
+occlusal-splints	treatment	occlusal splints
+opioid-tapering	treatment	opioid tapering
+pelvic-floor-muscle-training	treatment	pelvic floor strengthening exercises
+plecanatide	drug	plecanatide
+psychodynamic-therapy	treatment	psychodynamic therapies
+substance-use-disorder	disease	substance use disorder
+treatment-safety	outcome	benefits and harms
+urine-drug-testing	measurement_instrument	urine drug testing
+antipsychotics	drug	antipsychotic drugs
+biopsychosocial-therapeutic-approach	treatment	Multicomponent biopsychosocial care
+citalopram	drug	citalopram
+cognitive-therapy	treatment	Cognitive therapy
+devils-claw	treatment	Devil’s claw
+dn4	measurement_instrument	DN4
+fentanyl	drug	fentanyl
+ginger	treatment	Ginger
+herbal-compress	treatment	Topical combination herbal compress
+herbal-patch	treatment	Topical combination herbal transdermal diffusional patch
+hospital-anxiety-and-depression-scale	measurement_instrument	Hospital Anxiety and Depression scale
+interferential-therapy	treatment	interferential therapy
+lumbar-supports	treatment	Lumbar braces, belts and/or supports
+marshall-questionnaire	measurement_instrument	QUESTIONNAIRE MARSHALL
+methocarbamol	drug	methocarbamol
+mobility-assistive-products	treatment	Mobility assistive products
+naloxone	drug	naloxone
+nefopam	drug	nefopam
+nociplastic-pain	symptom	douleurs nociplastiques
+non-pharmacological-weight-loss	treatment	non- pharmacological weight loss
+occupational-therapy	treatment	occupation- based interventions
+operant-therapy	treatment	Operant therapy
+opioid-risk-tool	measurement_instrument	Opioid Risk Tool
+opioid-use-disorder	disease	opioid use disorder
+pain-impact-on-daily-activities	outcome	day-to-day activities
+pain-questionnaires	measurement_instrument	questionnaire concis de la douleur
+pharmacological-weight-loss	treatment	pharmacological weight loss
+prescription-opioid-misuse-index	measurement_instrument	Prescription Opioid Misuse Index
+psychological-stress	symptom	distressing
+respondent-therapy	treatment	Respondent therapy
+sertraline	drug	sertraline
+topical-brazilian-arnica	treatment	Topical Brazilian arnica
+topical-cayenne-pepper	treatment	Topical Cayenne pepper
+topical-white-lily	treatment	Topical white lily
+traction	treatment	Traction
+turmeric	treatment	turmeric
+white-willow	treatment	White willow
+z-drugs	drug	z-drugs
