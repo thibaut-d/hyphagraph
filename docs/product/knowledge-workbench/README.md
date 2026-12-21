@@ -1,14 +1,14 @@
 # Evidence workbench
 
-**Design and delivery plan · 16 December 2026 · Implementation pending**
+**Design and delivery plan · 16 December 2026 · [Local interactive UX prototype](design.md) · Technical implementation pending**
 
 [Start a Codex session](CODEX.md) · [Live backlog](../../../TODO.md#knowledge-workbench) · [Sources and decisions](sources-and-decisions.md) · [Visual walkthrough](walkthrough.md)
 
 A reader asks which referral options a guide describes. They see the conditions, two alternatives and the paperwork attached to each one. An expert can trace each branch to the page, compare it with a separately authored account, reject an error and take the reviewed selection into Neo4j. Every step preserves the distinction between an extracted draft, a calculated result and an expert's decision.
 
-![A simulated French expert preview showing two referral options, a distinct document for each and the source page.](figures/card.png)
+![An early French design study showing two referral options, a distinct document for each and the source page.](figures/card.png)
 
-*Design example with simulated data. The example is an expert preview. The grading policy may keep this same material out of a practitioner view.*
+*This early design study predates the [two reading modes](design.md#two-readings-of-one-question). Anyone can open the same question in Practitioner or Researcher mode. Switching requires no account and never validates a draft.*
 
 ## The problem to solve
 
@@ -22,7 +22,7 @@ Build a reusable workbench that produces a **source-linked draft, a checklist an
 | --- | --- | --- |
 | Understand the decisions | [Sources and decisions](sources-and-decisions.md) | Source locators, scope, inferences, alternatives and open questions |
 | See the experience | [Walkthrough](walkthrough.md) | Five simulated screens, a pathway and an eight-minute scenario |
-| Define admissible knowledge | [Model and evidence](model-and-evidence.md) | Typed assertions, semantic scope, profiles, provenance, safeguards and M01–M10 |
+| Define admissible knowledge | [Model and evidence](model-and-evidence.md) | Typed assertions, semantic scope, evidence filters, provenance, safeguards and M01–M10 |
 | Build the interactive views | [Views and Neo4j](views-and-neo4j.md) | Navigation, accessibility, projection, export contract and V01–V08 |
 | Design the comparison | [Review and evaluation](review-and-evaluation.md) | H0, A0, H1 and R, alignment, coverage, cost, measurements and RQ01–RQ07 |
 | Plan code changes | [Engineering boundaries](engineering.md) | Existing code, proposed operations, persistence and regression risks |

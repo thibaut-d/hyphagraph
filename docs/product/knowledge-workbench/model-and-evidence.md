@@ -12,7 +12,7 @@ Add an opt-in extraction contract for workbench projects. Use the existing Postg
 
 ## Shared contract and domain configuration
 
-A versioned domain configuration declares concept vocabulary, approved aliases, predicates, required and optional roles, cardinality, compatible units, scope dimensions, allowed comparisons and display labels. Load it as validated data. Give every identifier a namespace. A separate versioned profile decides what a reader can use. Neither a domain nor a profile grants access.
+A versioned domain configuration declares concept vocabulary, approved aliases, predicates, required and optional roles, cardinality, compatible units, scope dimensions, allowed comparisons and display labels. Load it as validated data. Give every identifier a namespace. A versioned evidence policy controls admission to an output. Reading mode only changes presentation. No mode or filter grants access.
 
 | Record | Required semantics |
 | --- | --- |
@@ -32,7 +32,7 @@ This schematic fragment paraphrases [HAS, December 2024, page 6](https://www.has
 ```json
 {
   "snapshot_id": "demo-referral",
-  "profile_id": "expert",
+  "evidence_scope": "allEvidence",
   "assertions": [
     {
       "assertion_id": "R17",
@@ -83,28 +83,39 @@ R19 binds the form to the local service. Replacing R17 requires explicit revalid
 1. **Check coverage.** Record each expected page as processed, missing, unreadable, truncated or awaiting visual inspection. Preserve incomplete runs. Block a complete status if selected content is unresolved. A page with text may still contain an unread diagram.
 2. **Stage and verify.** An LLM may extract candidate assertions and later render an eligible synthesis. Preserve raw output, model identifier, prompt digest and retrievable template, parameters, attempts and usage. Check anchors deterministically. Approximate matches, missing spans and unsupported types require review. Even an exact quote needs semantic verification before approval.
 3. **Normalize.** Preserve original terms and values alongside approved mappings. Convert only compatible units using recorded conversions. Derive a scope key from canonical roles, predicate, comparator identity, outcome, population, protocol, exposure, horizon, unit and domain-specific conditions. Record unexplained scope differences as unresolved. Keep opposite finding directions comparable within the same scope. Include modality, polarity, guard structure, exceptions and choice bindings in the identity of a rule.
-4. **Select.** Enforce project rights, revision status and the requested profile on each assertion and its dependencies **before** aggregation, graph traversal, synthesis, counts, caching or export. Return include, exclude or hold with a reason and rule version. A missing essential exception blocks its dependent action and flags an incomplete path. Keep audit details within the reader's permissions.
+4. **Select.** Enforce project rights, revision status and the requested evidence scope on each assertion and its dependencies **before** aggregation, graph traversal, synthesis, counts, caching or export. Return include, exclude or hold with a reason and rule version. A missing essential exception blocks its dependent action and flags an incomplete path. Keep audit details within the reader's permissions.
 5. **Compute.** Partition eligible findings by compatible scope before calling the existing [claim aggregation](../../../backend/app/services/inference/claims.py#L335) and [review selection](../../../backend/app/services/inference/review_overlap.py#L116). Supply snapshot-specific metadata. Use a scoped result ID so two scopes sharing a legacy claim ID stay distinct. Keep a single implementation of the scoring math. Other assertion kinds never vote on effects.
 6. **Expose the calculation.** Record candidate and excluded IDs, distinct sources, study groups, duplicate decisions, contributions, effective weights, denominator, disagreements and rule versions. Distinguish no eligible evidence, a neutral finding, contradictory findings and a lone source. An aggregate cannot create a recommendation. Every generated sentence must resolve to retained assertion revisions or remain unpublished.
 
 ## Proposed health policy for discussion
 
-| Profile | Selection |
-| --- | --- |
-| `research` | Allow traceable primary results, including isolated studies. Keep unverified candidates clearly marked and out of validated results. |
-| `expert` | Show guides, syntheses, draft interpretations and unresolved flags. Isolated findings remain in research. Provide authorized exclusion reasons. |
-| `practitioner` | Preview only. Require current, context-matched, medically approved guidance. Pilot allowlist for discussion includes HAS A and B. Hold C, ungraded and professional agreement (AE) by default. Allow an explicitly authorized, labelled AE exception without changing its grade. |
-| `institutional` | Pin approved revisions, policy and issuer allowlists to a committee decision. Apply the practitioner safeguards and any narrower institutional rules. No automatic promotion on re-extraction. |
+Any visitor can read the same question in Practitioner or Researcher mode. Neither declares a profession. In Practitioner, prioritize validated guidance and its conditions. Keep documentary previews visibly separate from approval. In Researcher, show the detailed findings and unresolved disagreements. The optional evidence filter affects the analysis, comparison and export independently of the visitor's identity.
 
-In strict profiles, admit a synthesis as supporting evidence only when linked to eligible guidance, methodologically reviewed, based on multiple independent studies for that outcome, and assessed at moderate or high certainty under the proposed GRADE policy. Hold missing assessments. Exclude individual findings even when quoted inside a review, published later or assigned high internal trust. A withdrawal blocks use. A critical unresolved conflict blocks the affected strict branch and remains visible to authorized reviewers.
+| Evidence scope | Selection |
+| --- | --- |
+| `allEvidence` | Allow traceable sources, including single studies, reviews, guidance and unresolved findings. Mark drafts visibly. Preserve contrary evidence. |
+| `approvedOnly` | Require current, context-matched, medically approved guidance. The pilot allowlist for discussion includes HAS A and B. Hold C, ungraded and professional agreement (AE) by default. Allow an authorized, labelled AE exception without changing its grade. |
+
+Institutional adoption can separately bind an exact revision, issuer and policy to a committee decision. Re-extraction never inherits adoption. In the approved scope, admit a synthesis as supporting evidence only when linked to eligible guidance, methodologically reviewed, based on multiple independent studies for that outcome, and assessed at moderate or high certainty under the proposed GRADE policy. Hold missing assessments. Exclude individual findings even when quoted inside a review, published later or assigned high internal trust. A withdrawal blocks use. A critical unresolved conflict blocks the affected strict branch and remains visible to authorized reviewers.
 
 Keep issuer grade, [outcome-specific certainty](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14), [review methods](https://doi.org/10.1136/bmj.j4008), internal trust, extraction fidelity and approval separate. Never convert between them automatically. For example, the [HAS fibromyalgia guide, page 5](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=5) uses professional agreement throughout. A strict A/B-only preview should explain why it is empty.
+
+### Medical attribution and source priority
+
+Apply this editorial rule to every medical preview, search answer, card, graph caption, comparison and notification in either reading mode. It is a health-domain policy. It never grants approval or changes the evidence filter.
+
+1. Match the precise claim first. Check population, indication, intervention or test, comparator, outcome, timing, jurisdiction, version, supersession and withdrawal. A society's general report on a test cannot supply a disease-specific diagnostic criterion. Silence in a guideline gives no direction for or against.
+2. Within scope, lead with current applicable official or professional recommendations for practice, then rigorously assessed systematic reviews and meta-analyses, then individual studies. Identify consensus, narrative reviews, criteria, task force reports and patient information by their actual role. A prestigious issuer alone confers no recommendation status. Preserve the issuer's grade and conditions separately from evidence certainty for each outcome.
+3. Attribute strong wording to an explicit applicable recommendation, retaining its original force. A strong descriptive synthesis requires sufficient high-quality, direct, consistent meta-analytic evidence with independent underlying studies and documented reviewer judgment. Check overlap, bias, precision and contrary results. No count of papers triggers consensus. Only guidance can be quoted as a recommendation. For limited evidence, name the authors and design in the sentence, bound the result to that study and state the uncertainty. Omit unsupported claims.
+4. Give one or two directly linked sources in the short answer, each adjacent to the statement it supports. Include issuer and jurisdiction where applicable, type, year and precise locator when available. Put additional results, methods, limitations and links one action away. Keep any material disagreement or restriction visible immediately. If two slots cannot represent it fairly, state the unresolved issue and link to the comparison. Never display a settled conclusion by suppressing dissent.
+
+See [source examples](sources-and-decisions.md#des-90--scope-and-attribution-of-clinical-sources) and [medical review](review-and-evaluation.md#medical-wording-review).
 
 ## Independence and replay
 
 Deduplicate repeated reports of the same study and outcome before counting replications. Preserve conflicting reports. Within one comparable claim, retain one weighted vote per source and direction under the shared engine. Track known study membership across reviews following [Cochrane's overlap discussion](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-v). Count shared trials once. Flag unknown membership. In strict views hold unresolved overlap from joint pooling. A pooled review vote does not establish independent replication.
 
-Cache by access scope, snapshot, selected revisions, domain, profile and policy versions, question, rule versions and decision state. On correction, withdrawal or policy change invalidate dependent current outputs, including summaries and exports. Preserve historical snapshots under access control with a superseded warning. Replay calculations from frozen inputs without a model call. Store model output for inspection because regeneration can differ.
+Cache by access scope, snapshot, selected revisions, domain, evidence scope and policy versions, question, rule versions and decision state. On correction, withdrawal or policy change invalidate dependent current outputs, including summaries and exports. Preserve historical snapshots under access control with a superseded warning. Replay calculations from frozen inputs without a model call. Store model output for inspection because regeneration can differ.
 
 ## Controlled inputs for the first tests
 
@@ -115,7 +126,7 @@ Use the following synthetic pairs as examples of M08. All fields outside the nam
 | AI model A, exact match, test split, dataset D revision 1 versus D revision 2 | Two different scopes even when the displayed dataset name is identical. |
 | Process P at a fixed feed rate, yield in percent versus cost in EUR per unit | Two outcomes and independent comparisons. Neither supplies a vote for the other. |
 | Material M tested under protocol X at 20 °C, 293.15 K and 200 °C | With a verified conversion, the first two temperatures can share a scope. The third cannot. Without a trusted mapping, keep the comparison unresolved. |
-| Research-only fixture, two repeated supporting rows from study A with weights 0.8 and 0.6, one opposing row from B with weight 0.4 | With no review pool and no within-group penalty, retain two votes. The weighted score is (0.8 − 0.4) / (0.8 + 0.4) = 1/3. Show both sources, all three records and the duplicate decision. A strict profile has no admissible evidence here. |
+| Conflicting evidence fixture, two repeated supporting rows from study A with weights 0.8 and 0.6, one opposing row from B with weight 0.4 | With no review pool and no within-group penalty, retain two votes. The weighted score is (0.8 − 0.4) / (0.8 + 0.4) = 1/3. Show both sources, all three records and the duplicate decision. The approved scope has no admissible evidence here. |
 
 ## Acceptance examples
 
@@ -129,5 +140,5 @@ Use the following synthetic pairs as examples of M08. All fields outside the nam
 | M06 | Duplicate reports and overlapping reviews do not inflate independent counts. Disagreement and uncertain overlap remain inspectable. |
 | M07 | Withdrawing an exception blocks its dependent rule. Historical replay retains original weights and reasons with a warning. |
 | M08 | Same model on two benchmark versions, same material at 20 °C and 200 °C, and same process measured by yield versus cost produce separate scopes using configuration alone. |
-| M09 | A changed access role or profile cannot load the prior cached projection. An empty selection makes no claim about effectiveness. |
+| M09 | A changed access role or evidence scope cannot load the prior cached projection. An empty selection makes no claim about effectiveness. |
 | M10 | Replay returns the same scoped IDs and calculations without a model call. Existing unscoped results and historical IDs remain unchanged on a fixed corpus. |

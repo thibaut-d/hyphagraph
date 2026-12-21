@@ -1,10 +1,12 @@
 # Walking through one question
 
+For the implemented, simulated local route, see [Try it locally](design.md#try-it-locally). The figures below are the original studies. The preloaded database, real extraction, cost ledger and independent evaluation remain future technical work.
+
 [Overview](README.md) · [Interaction contract](views-and-neo4j.md) · [Source index](sources-and-decisions.md)
 
 All five pictures are French-language design studies using simulated data. They are references for the interactions. They do not represent a medical evaluation, a measured extraction result or the deployed application. Reuse the current design system and localize the final screens.
 
-Start with **“Quelles orientations vers le niveau 2 ?”** Use the same frozen passage from [HAS, December 2024, page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6) throughout. The live example should clearly distinguish the source document, real extracted content, deliberate test mutations and the simulated H0. Keep the original untouched.
+Start with **“Quand demander un avis spécialisé ?”** in the chronic pain pathway. The original figures use the earlier question about level 2. First check whether the reader can describe who coordinates care, what specialist support adds and who continues follow-up. The [care levels on pages 2–3](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=2) provide context. Use the same frozen referral passage from [HAS, December 2024, page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6) throughout. The live example should clearly distinguish the source document, real extracted content, deliberate test mutations and the simulated H0. Keep the original untouched.
 
 ## 1. Read the card
 
@@ -13,6 +15,8 @@ Start with **“Quelles orientations vers le niveau 2 ?”** Use the same frozen
 Can a reader identify both possibilities, the condition and the source without understanding a graph? Introduce a change from “may” to “must” in a separate negative fixture. Verify that a reviewer can see the difference even with an exact passage match.
 
 ## 2. Follow the reasoning
+
+Switch from Practitioner to Researcher on the same question to open the pathway. Anyone can change reading modes without registration. The reference figures predate this navigation.
 
 ```mermaid
 flowchart TD
@@ -32,7 +36,7 @@ The unresolved state is a property of the document viewer. It makes no claim abo
 
 ![R17 includes a condition, context and two alternative destinations. R18 is related but lies outside the contour.](figures/envelope.png)
 
-Select R17, then expand R18. The letter belongs to a second assertion. The specialty service is shared. The actor is expressed in the caption here and remains available as a role. Long labels, a second contour and narrow screens must not create spurious membership. Use the role list whenever a faithful contour cannot be drawn.
+The original illustration isolates R17. In the interactive study start with both documents expanded. Select R18. The hospital service stays inside both R17 and R18, while the letter belongs only to R18. Select R19 and check the same pattern for the local service and its form. Fold either attachment and check that its service remains in R17. Open the selected source. Long labels and narrow screens must not create spurious membership. Use the role list whenever a faithful contour cannot be drawn.
 
 ## 4. Take the compact projection elsewhere
 
@@ -50,7 +54,7 @@ In this simulation H0 contains the local service. A0 also includes the specialty
 
 ![An independent checklist shows a partial branch, an injected false confirmation, a shared gap and one agreement.](figures/checklist.png)
 
-The negative or uncertain FIRST branch is missing on both sides of this simulation. Only the independent checklist reveals it. Another row contains a deliberately incorrect diagnostic confirmation. Reject it and preserve the decision. Change profile to show the professional-agreement exclusion and distinguish “no eligible evidence” from a negative outcome.
+The negative or uncertain FIRST branch is missing on both sides of this simulation. Only the independent checklist reveals it. Another row contains a deliberately incorrect diagnostic confirmation. Reject it and preserve the decision. In Researcher mode, enable **Approved items only** to show the professional-agreement exclusion and distinguish “no eligible evidence” from a negative outcome.
 
 ## Eight-minute review script
 

@@ -4,7 +4,12 @@
 
 The planning branch originated at `630bdfe0`. It includes design documents and mockups only. It can be read from any agent session with repository access. Use the branch containing these files, or a descendant after integration. Check the actual working tree and the live task status before changing anything. A screenshot is a design reference, never evidence of implementation.
 
-## Prompt to use when implementation is requested
+## Design phase takes precedence
+
+Follow [the current UX study](design.md) and the DES entries in TODO.md first.
+The prompt below applies only to a separate, authorized technical phase.
+
+## Prompt to use when technical implementation is requested
 
 ```text
 Work in thibaut-d/hyphagraph on the evidence workbench. I authorize one

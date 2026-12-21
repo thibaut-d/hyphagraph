@@ -36,26 +36,54 @@ A recommendation carries its issuer and modality. R17 reads “may refer · one 
 
 Switching tabs preserves selection, focus and open evidence. A correction in [review](review-and-evaluation.md) appends an H1 revision with a reason. H0 and A0 stay frozen. Dragging, filtering or pinning only changes presentation or selection. Flag a stale view and offer an explicit refresh when its source or review revision changes. Preserve the prior snapshot for authorized audit.
 
-Use React, existing theme components, typed clients and native SVG. Render one contour by default and at most two during comparison. Test member rectangles for full enclosure and non-members for disjointness after layout, resize and translation. When a contour is ambiguous, display an explicit relation node with labeled role links and explain the change. [Empirical work on set visualization](https://www.repository.cam.ac.uk/items/d05d42bc-7dce-483b-9e86-b47c9099467e) documents misleading membership.
+Use React, existing theme components, typed clients and native SVG. Default to one contour except for a [shared two-option pathway](design.md#shared-participants-in-a-two-option-pathway). In that layout the parent and up to two visible attachments can be drawn together. The parent intersects each child only at its own option. The two children must remain disjoint. Limit comparison to two contours. Test member rectangles for full enclosure and non-members for disjointness after layout, resize and translation. When a contour is ambiguous, display explicit roles in a list or as labeled links and explain the change. [Empirical work on set visualization](https://www.repository.cam.ac.uk/items/d05d42bc-7dce-483b-9e86-b47c9099467e) documents misleading membership.
 
 Every action must work from a keyboard and from the equivalent hierarchical list, including export and evidence navigation. Restore focus after collapse. On narrow screens default to the list, use 44 px touch targets, reserve the right drawer for filters and avoid hover-only details. Test English and French, both themes, and labels independent of color. Distinguish loading, partial data, failures, no eligible evidence and a hidden selection.
 
 **P1.** Save and reopen named work graphs with access checks, restore layouts across sessions and expand export scope to selected entities or a full authorized reference set. Preview counts and boundaries first.
 
+### Outcome branches in the local prototype
+
+The acupuncture Summary is a compact tree over a multigraph. Expand an outcome to read the individual result links and inspect the original passage or hyperrelation. A shared document count is a count of distinct reviews for that branch. Bibliographic overlap never supplies an extra vote. An explicit scope change keeps the comparison context and all parallel estimates for that branch. The JSON and Cypher previews use the same node and link IDs. See [the coverage rules](engineering.md#multiple-outcomes-in-a-shared-comparison). A local download does not demonstrate import into Neo4j.
+
 ## Projection contract
 
-The backend resolves a typed view request. Its inputs include `snapshot_id`, `profile_id`, policy and rule versions, normalized question, output locale, filters, focus and expanded or pinned IDs. Derive `projection_id` from canonicalized semantic inputs, effective visibility scope and the selected revision IDs. Exclude tab, zoom and coordinates. Check current access on every read and export. Discard out-of-order responses.
+The backend resolves a typed view request. Its inputs include `snapshot_id`, `evidence_scope`, policy and rule versions, normalized question, output locale, filters, focus and expanded or pinned IDs. Derive `projection_id` from canonicalized semantic inputs, effective visibility scope and the selected revision IDs. Exclude reading mode, tab, zoom and coordinates. All readers can move between Practitioner and Researcher without signing in or losing focus. Check current access on every read and export. Discard out-of-order responses.
 
 Return one selection with stable node and relationship IDs, assertion references, role groups, scope, ordered continuations, eligibility explanations and the server-computed compact graph. The client lays out the response. The exporter consumes the same compact graph. If an expired projection cannot be recovered exactly, request a refresh.
 
-1. Apply eligibility and dependency rules before computing agreement. Changing a profile invalidates derived results. Folding a branch never changes an agreement score or hides a conflict warning on a retained claim.
+1. Apply eligibility and dependency rules before computing agreement. Changing the evidence filter invalidates derived results. Folding a branch never changes an agreement score or hides a conflict warning on a retained claim.
 2. Use compatible evidence groups from the [model](model-and-evidence.md). Keep comparator, outcome, population, protocol, units and time window distinctions. Two materials tested at different temperatures must stay separate. Preserve neutral, opposing, unknown and insufficient evidence separately.
 3. Project a direct link only when the domain permits that role pair and the caption preserves meaning. Encode indispensable logic with an explicit choice or statement node and role links, following [Neo4j intermediary modeling](https://neo4j.com/docs/getting-started/data-modeling/modeling-designs/). Never infer links among every participant pair. Keep nested detail in the audit record.
 4. Include essential qualifications in the selected graph. If a hidden exception changes a claim, withhold the dependent claim and show the reason. Count omitted optional branches. An export must never silently broaden scope.
 
 ## Portable Neo4j package
 
-The export preview states the question, profile, snapshot, language, counts, omissions and review status. Keep simulated provenance visible in the package. Target a pinned, documented Neo4j Community version in an isolated test database. PostgreSQL remains authoritative. No runtime graph database, APOC or new application dependency is required.
+### Design study differences
+
+The [local study](design.md) previews the active selection and downloads standalone Cypher or JSON. It uses fixed Cypher map keys and escaped string data from controlled fixtures. The compact view retains required branches together. Optional detail checkboxes immediately change the displayed selection. Pins prevent hiding a selected detail. A hidden detail can share an assertion with a retained node, so its node ID belongs in the omission list while the reference remains intact. The UI offers an ordered list first below 900 px. The inspector uses a dialog to reserve the right drawer for filters.
+
+The future importer must distinguish a folded node from an excluded assertion, preserve AND on incoming prerequisites and OR on outgoing choices, and verify exact endpoints as well as counts. It must carry all source IDs on a grouped statement and preserve per-finding directions. A single issuer never supplies multiple votes by appearing on multiple links. Current files are examples for visual inspection. V07 and V08 remain open.
+
+### Predict the local file contents
+
+The [export preview](design.md#inspect-a-portable-selection--des-35) uses one in-memory projection. The selected outcome and optional details update that projection and the visible graph together. Each revision has its own locator even when several share a publication. Article counts refer to distinct documentary sources. Links to the primary studies listed within a review do not add graph nodes or votes.
+
+| Contents | Cypher | JSON | JSON with evidence index |
+| --- | --- | --- | --- |
+| Nodes, relationships, exact endpoints, citations and reference IDs | Yes | Yes | Yes |
+| Manifest, omission IDs and reference index with assertion locators | No | Yes | Yes |
+| Assertion records, eligibility reasons, methods, extraction reliability, available weights and trial mappings | No | No | Yes |
+| Simulated review log | No | No | Optional and initially off |
+| Reviewer names, comments, edited text, original drafts and proposed brief | No | No | No |
+
+The JSON manifest distinguishes `other_findings` from `folded_details`. A folded detail may still have a retained assertion as in F6. An omitted outcome is absent from the relationships, references and audit, even when a selected finding cites the same publication. A duplicate such as T2 remains identifiable at zero weight in the evidence index.
+
+In the acupuncture follow-up branch the two context links and two distinct outcome links connect four nodes. Only AC7 and AC8 contribute to the two publication records. Seven omitted IDs remain in the JSON manifest. French national guidance and the private clinical draft remain outside this scientific projection. In the complete selection there are nine nodes, eleven relationships and three documentary sources. Neither projection pools or converts estimates.
+
+### Target technical package
+
+The export preview states the question, evidence scope, snapshot, language, counts, omissions and review status. Keep simulated provenance visible in the package. Target a pinned, documented Neo4j Community version in an isolated test database. PostgreSQL remains authoritative. No runtime graph database, APOC or new application dependency is required.
 
 | ZIP member | Contract |
 | --- | --- |
@@ -79,6 +107,12 @@ MATCH (a:HGNode {projection_id: $projection_id, id: $focus_id})
 RETURN a, r, b, r.caption, r.source_ids, r.audit_ref
 ```
 
+## Comparing measurements under different protocols
+
+The [image benchmark](sources-and-decisions.md#image-classification-benchmark) shares one selection across the two reading modes. On the compact graph, the two ordered model nodes point to the selected metric. Each outgoing edge describes one protocol and identifies its source, values, units and direction of preference. A model pair can have opposite rankings on different hardware. No edge declares a universal winner.
+
+The time comparison has five nodes, four links and one publication. Changing the focus from B1 to B2 leaves this projection unchanged. Selecting accuracy instead gives seven nodes, six links and four documents. Its shared links reference B4 through B7. Every result edge references just its own observation. B4 is cited from prior work. B6 and B7 are separate files from one registry. Preserve missing batch sizes and model versions as absent fields. The JSON manifest lists the out-of-scope observations. Neither format includes any reader-supplied rate or estimated bill.
+
 ## Acceptance cases
 
 | Case | Observable result |
@@ -88,6 +122,6 @@ RETURN a, r, b, r.caption, r.source_ids, r.audit_ref
 | V03 | Overlap, long labels and resize preserve membership or trigger the labeled relation node. |
 | V04 | Keyboard and mobile readers can reach the source in two actions and return without losing context. |
 | V05 | Distinct contexts stay separate. A conflicting finding remains visible. Approval creates no new scientific vote. |
-| V06 | A stricter profile removes ineligible contributions across UI, history navigation, cache and export. Stale responses cannot restore them. |
+| V06 | A stricter evidence filter removes ineligible contributions across UI, history navigation, cache and export. Stale responses cannot restore them. |
 | V07 | Unzip and import twice. IDs, counts, conditions, captions and source links match the compact view. A changed projection leaves the first intact. |
 | V08 | Reject a corrupt checksum, orphan endpoint or unauthorized projection. A source containing quotes, accents or line breaks round-trips safely. |

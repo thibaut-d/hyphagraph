@@ -20,7 +20,864 @@ contain the attacker key (`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP5tzeQzmweqOAYb4
   change). Until then, never expose a Vite dev server without the edge Caddy and
   basic auth in front (dev.algiagraph.com already has both).
 
+## Primary chronic pain guidance · 21 December 2026
+
+Objective. Index adult French HAS and US guidance as traceable statements in
+the reference graph. Use the existing source, revision and relation services
+from a scoped import in `backend/scripts/` and a register in `backend/ingestion/`.
+Assume the main primary pain families. Distinguish broader populations, society
+guidance and regulatory opinions. No deployment, schema or scoring changes.
+
+- [x] PAIN-G-1 Check original documents, locators, scope and duplicate sources.
+- [x] PAIN-G-2 Validate the import on dev, apply to the reference graph and verify
+  source links, current roles, passage matches, zero finding weight and a no-op rerun.
+
+[Register and scope](docs/research/DOULEURS_CHRONIQUES.md). Dev rollback verified.
+Reference batch `pain-guidance-2026-12` added 14 sources and reused PMID 35536143.
+Read back 233 relations across 15 sources via the public API, with 514 roles,
+233 matched passages, attributed revisions and no study votes. Fresh downloads
+reproduced the bundle. No additions on replay. 56 targeted tests passed.
+Automated indexing only. See the register for the limits of the selected texts.
+
+- [x] PAIN-G-3 Extend the register with federal US guidance. Check issuer,
+  population, recommendation strength and exact passages. Keep patient information
+  separate from clinical guidelines and preserve the original 233 entries.
+- [x] PAIN-G-4 Test the register, rehearse with rollback on both databases,
+  apply the additions to the reference graph, verify public readback and replay,
+  and update the French catalogue.
+
+[Federal US index](docs/research/DOULEURS_CHRONIQUES_US.md). Added 80 statements
+from eight federal documents, including 44 clinical guideline entries, 33 patient
+information entries and three FDA safety instructions. Public API verification
+preserved all previous IDs and digests. Cumulative totals are 313 relations,
+23 sources, 760 roles and 313 exact matches, including 109 federal entries.
+Fresh downloads reproduced the bundle, replay added nothing, and all 59 targeted
+tests passed. The original automated review limitations still apply.
+
+- [x] PAIN-G-5 Verify the eight international chronic pain references, select adult
+  recommendations and map exact passages, source grades, populations and targets.
+- [x] PAIN-G-6 Extend the register and test safe incremental inclusion of missing
+  passages. Preserve prior source versions, all 313 relations and review decisions.
+- [x] PAIN-G-7 Rehearse on dev and reference with rollback, apply once to the
+  reference graph, verify live IDs, roles, anchors, zero votes and a no-op replay.
+  Update the linked French catalogue. No deployment or scoring changes.
+- [x] PAIN-G-8 Preserve the distinction between opioid use and opioid use disorder
+  during entity matching. Revise only the two new affected roles and retest.
+
+[International selection](docs/research/DOULEURS_CHRONIQUES_TRANSVERSALES.md).
+250 additions from eight references, ten new source records and a CDC revision.
+Public readback verified 563 current relations from 33 documents, 1,393 roles
+and 563 matched spans. All 313 earlier IDs and digests were preserved. CDC 12
+and HHS p. 46 1C received role revisions linking the diagnosis, with prior
+revisions preserved. Replaying added nothing. 91 targeted tests passed.
+Fresh downloads plus the HHS transcript reproduced the bundle. The HHS host
+returned HTTP 403 to direct downloads, so the 22 selected passages were read
+from the indexed official PDF. The register explains how to restore the
+verified transcript. No deployment, no human clinical validation.
+
+## Chronic pain meta-analyses · 21 December 2026
+
+Objective and scope. Check the reference graph against PubMed for overlapping
+chronic pain syndromes and commonly missed causes. Use `backend/ingestion/`,
+the existing source and extraction services and a separate dev check. Leave
+the workbench prototype, schema, scoring and historical decisions untouched.
+
+Assume all years and languages. Keep a wider screening set separate from
+indexed, relevant meta-analyses. Preserve overlapping topics, original
+identifiers, abstracts, provenance, null results and conflicting claims.
+Risks include false matches, retractions, double counting, incomplete abstracts,
+cost of model calls and approving unrelated pending work.
+
+- [x] PAIN-MA-1 [Search and screening register](backend/ingestion/pain_meta_20261221/README.md).
+  Verified all 30 queries and 3,973 unique PubMed records. Matched 2,895 selected
+  records to 2,895 distinct sources, including one DOI alias. Of these, 2,415
+  carry a PubMed meta-analysis type and 480 are title-based candidates.
+- [x] PAIN-MA-2 Dev rollback check and scoped import on algiagraph.com. Added
+  2,744 documents, preserved 151 existing sources and restored 32 truncated
+  abstracts by revision. Verified backup `hyphagraph-20261221T003231Z-pre-pain-ma.dump`.
+  Corrected inline XML text handling and network review classification locally.
+  No application deployment. No paid calls.
+- [x] PAIN-MA-3 Initial extraction across 15 topics. Verified 81 new relations
+  from 37 sources by exact passage, source ID, roles, direction and API readback.
+  73 supporting, 7 neutral including one uncertain and 1 contradictory. Automatic
+  checks only. The 17 previously eligible pending relations were untouched.
+  87 focused tests passed. Local report and per-PMID queues in `.temp/pain-ma/`.
+- [ ] PAIN-MA-4 `backend/ingestion/pain_meta_20261221/screening.csv:2` Complete
+  eligibility review for the 480 candidates and the records outside selection,
+  especially 719 secondary matches. Check full texts for unresolved cases and
+  cross-check other databases before claiming comprehensive coverage.
+- [ ] PAIN-MA-5 `backend/scripts/ingest.py:218` Only 184 selected sources have
+  current relations (1,429 relations). Screen the 2,710 with no staged relation
+  before extraction. Process by source ID and restrict admission to the new
+  staged IDs. Reconcile residual and partial extractions, including the 147
+  pending relations. PMID 22739992 already has five pending and none admitted.
+  Check overlaps such as 27849389 and 23284879 before reusing trial results.
+- [ ] PAIN-MA-6 `backend/app/llm/spend.py:13` Only Anthropic usage is metered.
+  Before a paid bulk run, confirm the spending limit and account for every
+  enabled provider, including retries, or use a provider-side hard limit.
+- [x] PAIN-MA-7 Sol Medium subscription pilot on 10 previously unprocessed
+  PubMed abstracts (2,834 words). Previewed in a rolled-back transaction and
+  admitted 31 relations on algiagraph.com, including 4 neutral or uncertain.
+  Verified all 31 source passages and spot-checked direction and source via
+  the public API. The PAIN-MA-5 snapshot now has 2,701 sources without an
+  admitted relation after this lot. No separately billed API calls. The
+  account reported 36% weekly usage before and after the lot in the same
+  turn, so exact consumption and projected throughput remain unmeasured.
+  PMID and relation IDs are in `.temp/pain-ma/sol-pilot-relations.csv`.
+- [x] PAIN-MA-8 Sol Medium lot of 30 abstracts (6,401 words). In the
+  reference graph, 36 relations across 25 sources passed automated checks.
+  Seven relations remain pending across five sources. Verified every source
+  passage and read back a relation through the public API. The shared weekly
+  meter read 36% before, 37% after drafting and 37% after verification.
+  No separate API charge. The integer meter has no Sol-only breakdown.
+  Source and extraction IDs are in `.temp/pain-ma/sol-large-relations.csv`.
+- [x] PAIN-MA-9 Sol Medium lot of 50 abstracts. Staged 54 relations from
+  48 sources (12,259 words). Admitted 49 across 44 sources, including 11
+  neutral or uncertain, and left five pending. Verified all exact source
+  passages and read back a neutral relation through the public API.
+  PMID 28493226 reports guideline and review material. PMID 39993259 has
+  a pooled point estimate outside its printed confidence interval. Neither
+  produced relations in this lot. The shared meter stayed at 37% before
+  drafting, after drafting and after verification. No separately billed
+  API calls. Register in `.temp/pain-ma/sol-50-relations.csv`.
+- [x] PAIN-MA-10 Screened 500 eligible PubMed abstracts with no staged or
+  admitted relation (148,878 words). Sol Medium and conservative rules
+  proposed 94 relations for 87 sources. Previewed in a rolled-back transaction,
+  then admitted 29 relations for 28 sources. Seven relations are neutral.
+  Verified all 94 exact passages and read back three relations through the
+  public API. The shared meter read 37% before and 38% after extraction and
+  verification. No separately billed API calls. The selection and relation
+  registers are in `.temp/pain-ma/sol-500-queue.csv` and
+  `.temp/pain-ma/sol-500-relations.csv`.
+- [ ] PAIN-MA-11 Resolve the 65 pending relations from PAIN-MA-10 and read the
+  413 abstracts with no staged relation more thoroughly. Of these, 390 had
+  no sufficiently clear proposal during the rule-based pass, and 23 require
+  more specific roles, full text or review-version reconciliation. These
+  states do not establish an absence of evidence.
+- [x] PAIN-MA-12 Screened 2,535 sources in five lots of 500 and one of 35.
+  Staged 60 verified proposals across 57 sources and admitted 55 on 53 sources.
+  Five proposals remain pending. The other abstracts require further reading,
+  design confirmation or reconciliation of review versions. In particular,
+  four reviews explicitly reported no pooling.
+- [x] PAIN-MA-13 Reviewed and recorded decisions for all 78 proposals across
+  69 sources initially in review. Admitted 10 unchanged proposals and nine
+  corrected replacements. Closed 12 incorrectly attributed proposals and
+  superseded nine originals. 47 proposals remain pending.
+- [ ] PAIN-MA-14 The first pass has left 2,532 corpus sources without an
+  admitted relation, including 43 with pending proposals. Continue source
+  reading and resolve the remaining ambiguities. Use
+  `.temp/pain-ma/sol-remaining-register.csv` for current per-source state and
+  `.temp/pain-ma/sol-remaining-relations.csv` for exact passage and review
+  checks. The public API readback and database verification confirmed 74
+  new graph relations across 72 sources. The shared weekly meter read
+  41% before the run and 42% after the first pass, admission and review.
+  No separately billed API calls.
+- [x] PAIN-MA-15 Sol Medium follow-up. Corrected and replaced 36 pending
+  proposals, preserving original records and marking them superseded. Added
+  25 relations from 21 additional publications. Verified 61 exact passages,
+  including 16 neutral results, and read back four relations through the
+  public API. The shared weekly meter moved from 43% to 44% with no separate
+  API charges. Register and relation IDs are in
+  `.temp/pain-ma/sol-followup-register.csv` and
+  `.temp/pain-ma/sol-followup-relations.csv`.
+- [ ] PAIN-MA-16 After PAIN-MA-24, 2,306 selected sources still lack an
+  admitted relation. Continue reading the source queue and reconcile
+  overlapping review versions and estimates requiring full text.
+- [x] PAIN-MA-17 Admitted and verified 51 relations from 50 sources with Sol
+  Medium, including five corrections to earlier proposals and one correction
+  during this run. Preserved the six superseded proposals in the review
+  history, checked exact source passages and read back three relations through
+  the public API. The shared weekly meter moved from 44% to 45% without a
+  separate API charge. See `.temp/pain-ma/sol-next-register.csv` and
+  `.temp/pain-ma/sol-next-relations.csv`.
+- [x] PAIN-MA-18 Screened 500 sources with Sol Medium and admitted 53 exact
+  passages from 52 sources. Reviewed all 11 existing proposals, admitting
+  seven replacements and rejecting two duplicates and one unsupported
+  between-group contrast. Retained one proposal in review. Verified exact
+  source passages for all 60 admissions and read back four relations through
+  the public API. The shared weekly meter displayed 46% throughout the checks.
+  See `.temp/pain-ma/sol-500-second-outcome.csv`,
+  `.temp/pain-ma/sol-500-second-register.csv` and
+  `.temp/pain-ma/sol-500-second-final.csv`.
+- [ ] PAIN-MA-19 Resolve the remaining pelvic-pain proposal for PMID 39862640.
+  The journal lists the pelvic-pain plot as Figure 1. Its public preview
+  did not expose the plot values. Obtain the plot or a correction and check
+  whether the reported p-value tests heterogeneity before admitting the contrast.
+- [x] PAIN-MA-20 Screened 500 further sources with Sol Medium and admitted
+  66 relations from 66 sources. Checked the exact passage for every
+  admission and read four relations through the public API. The weekly
+  Codex meter moved from 46% to 47%. See
+  `.temp/pain-ma/sol-500-third-outcome.csv`,
+  `.temp/pain-ma/sol-500-third-register.csv` and
+  `.temp/pain-ma/sol-500-third-final.csv`.
+- [x] PAIN-MA-21 Added 32 exact, distinct results from 19 sources that
+  already had a relation in PAIN-MA-20. The 500-source lot now has 98
+  admitted relations. See `.temp/pain-ma/sol-500-third-multi-register.csv`
+  and `.temp/pain-ma/sol-500-third-multi-final.csv`.
+- [ ] PAIN-MA-22 Continue the multi-outcome pass for the rest of the
+  500-source lot. Verify distinct results, comparators and populations
+  against their evidence passages, including neutral findings and harms.
+  Covered within the corpus-wide review in PAIN-MA-25.
+- [x] PAIN-MA-23 `backend/app/services/extraction_canonicalizer.py:97`
+  Same-role findings with the same polarity were deduplicated across distinct
+  populations, comparators and timeframes. Include applicability qualifiers
+  in the claim identity used by both extraction and staging. All 40 targeted
+  tests passed. The application code change has not been deployed.
+- [x] PAIN-MA-24 Reconciled all 2,895 selected sources with current graph
+  revisions and all staged proposals. At baseline 2,308 had no admitted
+  relation, 375 had one, and 147 proposals across 55 sources were pending.
+  Admitted 35 additional relations across the first 10 rechecked sources
+  with Sol Medium and verified their passages and scopes. See
+  `.temp/pain-ma/reprise-corpus-suivi.csv` and
+  `.temp/pain-ma/reprise-01-verifie.csv`.
+- [ ] PAIN-MA-25 `backend/ingestion/pain_meta_20261221/screening.csv:2`
+  The presence of a relation does not establish extraction completeness.
+  Recheck all selected sources for distinct results, including comparators,
+  populations, timeframes, neutral findings and adverse events. Record the
+  disposition of each result and whether a full text was checked. Review the
+  147 pending proposals in `.temp/pain-ma/reprise-revue-tri.csv`.
+
 ## Knowledge workbench
+
+### Design-first phase · 16 December 2026
+
+Validate a documentary experience in a local React prototype before starting KW.
+Branch `codex/evidence-workbench-ux` from `1811416`. See the [UX plan and verification record](docs/product/knowledge-workbench/design.md).
+Scope is the local shell entry, views, typed fixtures, i18n and focused tests.
+No live corpus, database, model, authentication changes or deployment. Test one
+selection from card to original passage, compare frozen examples, then check
+the exact export at phone, tablet and desktop widths. Watch for incorrect
+membership, lost exceptions, leaked drafts and confusion between validation
+and evidence. A simulated interaction cannot close a KW task.
+
+- [x] DES-01 Inspect Horizon, existing screens, scientific sources and figures.
+- [x] DES-02 Define the information architecture, journeys and failure states.
+- [x] DES-03 Establish shared controls and typed simulation contracts.
+- [x] DES-04 Explore a question and its domain card.
+- [x] DES-05 Follow a documented pathway.
+- [x] DES-06 Inspect one hyperrelation and its participants.
+- [x] DES-07 Switch to the compact consensus projection.
+- [x] DES-08 Explain profile changes, exclusions and held assertions.
+- [x] DES-09 Compare frozen drafts and revise H1.
+- [x] DES-10 Inspect derivation, sources and decisions.
+- [x] DES-11 Preview and download the selected projection for Neo4j.
+- [x] DES-12 Review responsive behavior, accessibility and continuity.
+- [x] DES-13 Review the prototype and specify backend integration.
+
+### Design audit · local prototype
+
+The [verification record](docs/product/knowledge-workbench/design.md#design-verification-record) covers 113 targeted tests and 60 viewport, theme, language and view captures. Local review artifacts are in `.temp/workbench/` with the audit in `.temp/workbench_ux_report.md`.
+
+- [x] DES-A1 · Minor · `frontend/src/components/filters/FilterDrawerHeader.tsx:46` The close icon lacked an accessible name. Added the translated close label.
+- [x] DES-A2 · Major · `frontend/src/views/WorkbenchView.tsx:188` Peer views were hidden on phones. Used compact translated tabs and verified all four at 375 px.
+- [x] DES-A3 · Major · `frontend/src/workbench/Graphs.tsx:257` The diagram clipped associated documents on tablet. Defaulted to the ordered role list below md, kept a diagram toggle and enlarged touch targets at line 188.
+- [x] DES-A4 · Minor · `frontend/src/workbench/Review.tsx:245` The H1 heading broke across lines. Reserved space for it and tightened the first column.
+- [x] DES-A5 · Major · `frontend/src/views/WorkbenchView.tsx:330` Saving a layout left focus on a disabled button. Returned focus to the input and verified keyboard dismissal.
+
+### Reading prerequisites · 16 December 2026
+
+- [x] DES-14 · Major · `frontend/src/workbench/Reading.tsx:203` (original) placed definitions after the branches and assumed readers understood the care levels. Added `frontend/src/workbench/ReadingContext.tsx:32`, introduced prior care and limits before the choice, and linked the roles of the two services to the source.
+
+Assume a reader arriving directly on a question without local vocabulary. Verify the French source, add a reusable introductory section to the typed fixture and EN/FR reading views, then check mobile and desktop. Keep the question searchable and the same context reachable from the graphs. Test reading order, source anchors, profile restrictions, branch pairing and export identity. Avoid inferring a mandatory escalation, inventing treatment thresholds, or treating background text as an additional scientific vote. No backend changes.
+
+Nine focused tests passed. Checked reading order, keyboard disclosure, the strict profile, source links and the existing export and review walkthrough in Chrome. Refreshed the gallery. The next user check is whether a new reader can explain the levels without needing the original guide.
+
+### International readers and meta-analyses · 17 December 2026
+
+- [x] DES-15 · Major · `frontend/src/views/WorkbenchView.tsx:111` A reader changing languages could mistake French guidance for a local rule. Added issuer, jurisdiction, document type, original language, date and source count at entry, in inspection and in the exported record.
+- [x] DES-16 · Major · `frontend/src/workbench/Reading.tsx:67` A decision pathway could not adequately compare published estimates. Added comparison views for differing outcomes, comparators and reviews, with traceable uncertainty and overlap.
+- [x] DES-A6 · Major · `frontend/src/workbench/PublishedResults.tsx:100` The positive tick split its digits on narrow screens. Kept all axis labels on one line and rechecked the 390 px capture.
+- [x] DES-A7 · Minor · `frontend/src/workbench/Provenance.tsx:78` Citation metadata repeated the issuer and split the document count. Separated publication identity from count and language and removed redundant details in the expanded panel.
+- [x] DES-A8 · Minor · `frontend/src/views/WorkbenchView.tsx:144` With navigation history the review control wrapped onto its own row. Omitted redundant icons on phones when Back is present.
+- [x] DES-A9 · Major · `frontend/src/views/WorkbenchView.tsx:359` A search for C1 also returned AC1. Resolved exact assertion IDs before substring matches. The prior walkthrough and new regression test for both IDs passed.
+
+Assume a reader unfamiliar with the issuing institution or effect measures. Verify publications and locators, extend typed fixtures, then implement the EN/FR header, results, graphs, audit and export using the local development route. Check source identities across translations, comparison units and denominators, null-crossing intervals, strict filters, graph switching and JSON/Cypher. Inspect real renders at phone and desktop widths. Avoid transferring a national care pathway abroad, presenting literature as guidance, treating shared trials as independent or combining incompatible results. No backend or inference changes.
+
+Checked thirteen targeted tests, TypeScript, lint and the new case walkthrough in Chrome at 375, 390, 768, 1280 and 1440 px. See the [source checks](docs/product/knowledge-workbench/sources-and-decisions.md#international-provenance-and-comparison-cases--17-december-2026). Reviewed historical examples only. No live pooling, automatic overlap detection, clinical sign-off or import.
+
+### Clinical reading and scientific review · 17 December 2026
+
+- [x] DES-17 · Major · `frontend/src/workbench/PublishedResults.tsx:144` opened a methodology question before explaining applicability or expected benefit. Added a physician-facing draft with explicit scope, authority, uncertainty and direct document links for each literature case.
+- [x] DES-18 · Major · `frontend/src/views/WorkbenchView.tsx:183` exposed analyst controls at the same level as the answer. Opened scientific review on request, preserved graph context and tested the distinction between preview, evidence access and approval.
+- [x] DES-A10 · Major · `frontend/src/views/WorkbenchView.tsx:112` Opening the analysis scrolled past the publication list. Scroll to the sources while keeping keyboard focus on Results. Verified the banner remains visible across five widths.
+- [x] DES-A11 · Minor · `frontend/src/workbench/PublishedResults.tsx:159` An isolated question mark wrapped onto its own line on mobile. Shortened the French heading and balanced the text. Rechecked at 390 px.
+- [x] DES-A12 · Minor · `frontend/src/views/WorkbenchView.tsx:299` The withheld brief still listed study-level explanations inline. Kept them in the profile drawer. Verified both states at 390 and 1440 px.
+
+Assume experts need to preview the eventual reading before validation. Check the original guidance and trial summaries, document the two levels, implement the fixtures and navigation, then verify both languages, narrow screens, keyboard access, strict profiles, source anchors and unchanged research exports. Risks include inventing an indication, confusing uncertainty with no effect, treating a review as a guideline or disclosing an unapproved summary. Keep the existing backend, projection and release gates unchanged.
+
+Fifteen focused tests passed. Checked Chrome at 375, 390, 768, 1280 and 1440 px across French and English, light and dark. Rechecked the restricted view and its reasons in French. Exercised keyboard navigation, the exercise disclosure, source anchors, the review checklist, the original H0 walkthrough and JSON export. Reviewed the [source boundaries](docs/product/knowledge-workbench/sources-and-decisions.md#authority-and-benefit-in-the-clinical-brief). No clinical approval or publication.
+
+### Two ways to read the same question · 17 December 2026
+
+- [x] DES-19 · Major · `frontend/src/views/WorkbenchView.tsx:227` A four-option evidence filter looked like an account role and blocked a change in reading depth. Added Practitioner and Researcher on every question without registration, preserved context and separated validation from access.
+- [x] DES-20 · Major · `frontend/src/workbench/model.ts:1` User labels doubled as eligibility rules. Separated the approved-only evidence filter from reading mode, including reasons, saved selections and exports.
+
+Assume the practitioner reading is the entry point. Align the design and policy contract, implement the switch and filter, then test the anonymous reading paths in both languages and both themes, including phone layouts. Check that the selected question, graph and review notes survive the round trip, that unpublished examples cannot become approved by switching, and that no filter can expose a blind comparison or inflate an export. Keep the backend unchanged.
+
+Seventeen tests passed, with targeted lint and TypeScript checks. Verified both readings anonymously in Chrome, a pinned graph round trip, comparison safeguards and evidence scope in the JSON export. Reviewed the French and English interfaces across five viewport widths. The example material remains unvalidated. C1 is a fictional positive control. See [the reading contract](docs/product/knowledge-workbench/design.md#two-readings-of-one-question).
+
+### R17 on mobile · 17 December 2026
+
+- [x] DES-21 · Major · `frontend/src/views/WorkbenchView.tsx:131` The stacked header, full citation and introduction pushed R17 past the first viewport. Shortened the header and led with the conditional recommendation and prior care in Practitioner.
+- [x] DES-22 · Major · `frontend/src/workbench/Reading.tsx:42` Researcher repeated the card before revealing the reasoning. Placed the logical conditions, permitted action and original excerpt together, preserving both branches and their respective documents.
+- [x] DES-23 · Minor · `frontend/src/components/layout/Navbar.tsx:86` The French sign-in control overflowed the 320 px viewport. Reduced horizontal spacing below 360 px while retaining the controls and their touch targets.
+
+Assume the same unvalidated question and one French pathway in both readings. Recheck the HAS passage, revise the design, implement the localized readings, and verify ordering, filters, source links, mobile screenshots, keyboard access and graph continuity. Keep context and exceptions available. Avoid turning a permission into an instruction or the definition of chronic pain into a mandatory waiting period. No change to backend or scoring.
+
+All 27 focused tests passed, including navbar and workbench checks. Targeted ESLint and TypeScript checks passed. Verified both readings at 320, 375, 390, 412, 768 and 1440 px in Chrome, covering both languages and themes. At 390 × 844 the last prerequisite note ends at 735 px and the original quote ends at 761 px. No horizontal overflow. A 320 × 700 screen requires vertical scrolling. Rechecked keyboard inspection, menus, source links, retained graph pins, scoped exports and review. R17 remains an unvalidated example. See [the reading decisions](docs/product/knowledge-workbench/design.md#reading-prerequisites).
+
+### Shared participants in the R17 hypergraph · 17 December 2026
+
+- [x] DES-24 · Major · `frontend/src/workbench/Graphs.tsx:65` A single contour left related documents floating outside the selected relation. Added simultaneous contours with one tile per participant. Each shared service stays still while selection changes.
+
+Assume the two documented branches and existing projection remain authoritative for this example. Define the layout and selection contract, implement it locally in the frontend, then test the memberships, focus, folding, pins, keyboard use and evidence navigation. Inspect phone and desktop screenshots in both languages and themes. Guard against the wrong document entering an intersection, a hidden assertion resurfacing and color-only distinctions. Preserve the ordered alternative for other layouts. No change to eligibility, inference or export.
+
+Verified all six participants against the rendered SVG paths at 320, 375, 390, 412, 768 and 1440 px in Chrome. Checked English and French, light and dark themes, keyboard and touch selection, pinned branches, folding, zoom, source inspection and projection exports. The two services each belong to two sets. The form only belongs to R19 and the letter only to R18. The general layout for other topologies remains unchanged. See [the layout contract](docs/product/knowledge-workbench/design.md#shared-participants-in-a-two-option-pathway).
+
+### Acupuncture readings · 17 December 2026
+
+- [x] DES-25 · Major · `frontend/src/workbench/ClinicalBrief.tsx:78` The short answer omitted a usable magnitude, comparator and adverse-event context. Led with the French guidance, attributed the observed mean difference and its uncertainty, and linked safety information and an alternative.
+- [x] DES-26 · Major · `frontend/src/workbench/PublishedResults.tsx:158` The two-review introduction delayed the actual estimates. Compared three published analyses, linked two primary trials, and carried the conflicting study counts through inspection and export.
+
+Assume a curated adult fibromyalgia example and the French R.106 question. Verify the publications, separate national guidance from findings, extend the typed fixtures and adapt both readings. Check the original locators, clinical versus statistical interpretation, trial overlap, unlike units, filters, graphs and exports. Inspect phone screenshots, English and French, both themes, tablet and desktop. Preserve draft status and do not infer an individual benefit, a protocol, a new pooled result or a change to the HAS position.
+
+The 22 workbench tests passed, with targeted lint and TypeScript checks. Chrome checks covered 320, 375, 390, 412, 768 and 1440 px, French and English, light and dark. Reviewed the phone captures and verified the R.106 link, AC3 inspection, primary study disclosure, both graphs, mode switching and the approved-only filter. No horizontal overflow. The three results fit at 375 × 812 and 390 × 844. At 320 × 700 the page scrolls vertically. Fixture snapshot `Pain-17A` leaves older local selections under their original key. The selected publications and overlap checks are illustrative, with no independent clinical validation. See [the design](docs/product/knowledge-workbench/design.md#acupuncture-on-a-phone) and [the source checks](docs/product/knowledge-workbench/sources-and-decisions.md#authority-and-benefit-in-the-clinical-brief).
+
+### Shared publications in the pain analyses · 17 December 2026
+
+- [x] DES-27 · Major · `frontend/src/workbench/Graphs.tsx:281` The phone list hid the overlap behind the research findings. Mapped two documented analysis sets, displayed their common publications once, and kept the overview separate.
+- [x] DES-28 · Major · `frontend/src/workbench/ReviewResults.tsx:211` A free-text overlap warning could not identify which arms contributed to each estimate. Added inspection of primary reports, both analysis rows and the source bindings in exports.
+
+Assume the comparison applies to the two named pain analyses only. Verify each report, arm count and locator, then connect a bilingual mobile diagram and list to the existing results and audit. Test the set memberships, touch and keyboard paths, retained selection, filters and exports. Check the actual shapes, long names and wrapping in Chrome across phone, tablet and desktop sizes and both themes. Publication identity cannot establish participant independence. Keep the 2024 review separate and preserve its unresolved count. No backend, eligibility or clinical change.
+
+Verified 11 distinct publications and four matches by PMID. All 24 targeted tests, lint and TypeScript checks passed. Chrome checked the two SVG regions against each button at six zoom levels across 320, 375, 390, 412, 768 and 1440 px, including both themes and languages. Adjusted the lateral inset after the Martin tile touched the outline on a zoomed tablet. Rechecked list navigation, arm counts, source links, keyboard focus, filters, review switching and the six-node, five-edge export preview. The [mapping](docs/product/knowledge-workbench/sources-and-decisions.md#matching-publications-in-two-pain-analyses) is limited to the two specified analyses. Snapshot `Pain-17B` keeps previous browser selections separate.
+
+### Moving between findings and sources · 17 December 2026
+
+- [x] DES-29 · Major · `frontend/src/workbench/Graphs.tsx:283` The review map replaced the scientific relation on entry and a paper appeared among the participants. Added a Relations and Sources switch with a shared finding, explicit roles and optional linked sources outside the contour.
+- [x] DES-30 · Major · `frontend/src/workbench/ReportDiagram.tsx:199` The full map ignored the active result and selected reports had no route back to their findings. Scoped the sets, preserved compatible selections and added an explicit return path.
+
+Assume the same curated adult fibromyalgia fixture. Design the selection contract, update the local provider and bilingual graph views, then test forward and reverse navigation, eligibility, saved focus and source inspection. Check both SVG memberships and mobile screenshots in Chrome, including keyboard use, small screens and zoom. Guard against treating an author as a medical participant, transferring reports to the overview, or carrying unrelated selections into another result. No new clinical claims, backend or projection changes.
+
+All 26 targeted tests, ESLint and TypeScript passed. Chrome checked the AC2 → Assefi → AC2 → AC1 path, report and role selection, keyboard focus, graph history, local save and reopen with a pin, filters and unchanged summary export. Checked 81 points per button against the contours at six zoom levels across 320, 375, 390, 412, 768 and 1440 px, including EN/FR and both themes. Kept the selected role visible on both layers, balanced the shared label and prevented the ID from wrapping at 320 px. Only the two mapped analyses support report membership. See the [design and limits](docs/product/knowledge-workbench/design.md#from-a-finding-to-its-sources-and-back).
+
+### Multi-outcome synthesis · 18 December 2026
+
+- [x] DES-31 · Major · `frontend/src/workbench/projection.ts:28` The acupuncture summary connected a single outcome to review titles. The new tree compares six outcome branches, opens individual evidence and keeps the selected graph and exported scope identical.
+
+Assume the same adult fibromyalgia question and curated historical corpus. Check the original analyses and record outcome, comparator, unit, follow-up, uncertainty and coverage before defining the mobile journey. Extend the typed fixture and local projection, connect the bilingual summary to the graph, evidence and export, then test these paths and inspect Chrome captures across phones, tablet, desktop and themes. Protect against double counting, transferring pain report membership to other outcomes, treating a missing result as no effect, or promoting a draft. No backend, live import, clinical sign-off or publication.
+
+Verified [nine findings](docs/product/knowledge-workbench/sources-and-decisions.md#additional-outcome-readings) in snapshot Pain-18A. Preserved the two conflicting trial counts on AC3 and the inconsistent coverage and certainty on AC9. Corrected an export selection error and retested both downloaded formats (9 nodes, 11 edges, 3 reviews overall and 4 nodes, 4 edges, 2 reviews for later pain). All 28 focused tests, TypeScript and targeted lint passed. Checked Chrome on six widths, EN/FR and both themes, including keyboard, approved-only scope, stored focus and the two different degrees of trial coverage. See [design and limits](docs/product/knowledge-workbench/design.md#from-outcomes-to-individual-results--des-31). No clinical review or live import.
+
+### Explaining an outcome · 18 December 2026
+
+- [x] DES-32 · Major · `frontend/src/workbench/OutcomeTree.tsx:289` Grouped wording lacked an explanation of its scope and limits. Open a branch and its explanation to inspect the contributions, rules, reasons for omission and uncertainty. Show all three AC9 sections without picking a study count.
+
+Assume the same curated Pain-18A snapshot. Verify the source passages, specify the explanation and return path, derive the trace from the selected branch and expose it in the bilingual researcher view. Test grouping, eligibility, shared references, disputed counts, keyboard focus, mobile layouts and return to the same selection. Guard against treating editorial wording as a calculation, silently resolving conflicting counts or widening the export. No new clinical recommendations or backend changes.
+
+All 30 targeted tests passed. TypeScript, targeted lint and the focused view test passed after explicitly typing the keyboard tab as a button. Checked all six branches in Chrome at 320, 375, 390, 412, 768 and 1440 px, EN/FR and both themes. Rechecked keyboard focus on phone and desktop. Inspecting an outside result preserves the branch and its isolated export. Verified downloaded JSON and Cypher include all three AC9 observations only in the full selection. [Design and limits](docs/product/knowledge-workbench/design.md#explaining-a-draft-outcome--des-32) apply to this demonstration only. No human validation.
+
+### Independent readings of acupuncture · 18 December 2026
+
+- [x] DES-33 · Major · `frontend/src/views/WorkbenchView.tsx:401` Opening comparison from acupuncture previously showed the introductory exercise. Bind the review and reveal to the active question. Separate the six pair categories from R-only coverage, inspect evidence and edit H1 without changing the source graph.
+
+Assume frozen simulated readings of the existing nine Pain-18A acupuncture findings. Define the entry, reveal and return paths, supply typed alignment examples, then connect the bilingual list, table, comparison graph, sources and H1 actions. Verify blind inspection, per-case authorization, restricted scope, reference-only omissions, recorded decisions, unchanged inputs and return to the same selection. Test desktop, tablet and phone in Chrome with both languages and themes. Guard against treating simulated errors as clinical statements, leaking answers, counting the reference as a third vote or modifying the existing walkthrough. No backend, performance claims or publication.
+
+All 32 targeted tests, ESLint and TypeScript passed. Chrome checked the full path at 320, 375, 390, 412, 768 and 1440 px, both languages and both themes. Rechecked desktop wrapping, decision labels and keyboard focus when a resolved row disappears at 390, 1024 and 1440 px. Reran three focused tests and type and lint checks after those adjustments. The [comparison exercise](docs/product/knowledge-workbench/review-and-evaluation.md#acupuncture-comparison-exercise) uses published estimates with simulated readings. Authorization is a local interaction only. No human validation or change to the practitioner brief.
+
+### Practitioner brief impact preview · 18 December 2026
+
+- [x] DES-34 · Major · `frontend/src/workbench/DecisionEditor.tsx:152` Reviewers could not see the effect of a decision on the practitioner brief. Preview an explicit addition, its sources and its reversal in a separate working copy. Preserve the ordinary brief and the national guidance.
+
+Assume the same frozen Pain-18A acupuncture comparison. The current practitioner brief is an unapproved demonstration and there is no approved version to substitute. Define explicit editorial bindings and revision semantics, connect the shared decision editor to the existing brief and evidence inspector, then exercise the bilingual preview before and after recording. Check safety, sleep and follow-up, rejection, deferral, undo, missing bindings, cumulative changes, filtering and the original R17 path. Inspect mobile, tablet and desktop in Chrome. Guard against accidental authorisation, altered HAS wording, lost edits and changes to evidence or exports. No backend, deployment or new dependencies.
+
+All 35 targeted tests, ESLint and TypeScript passed. Verified the [preview and its limits](docs/product/knowledge-workbench/design.md#preview-a-practitioner-brief-during-review--des-34) in Chrome at 320, 375, 390, 412, 768 and 1440 px, EN/FR and both themes. Rechecked three focused tests, types and lint after improving the scroll position, tab alignment and return to the recommendation. AC9, AC5 and AC8 use explicit bindings. The ordinary reading stays unchanged. No clinical approval, publication, persistent history or automatic interpretation of the reviewer's wording.
+
+### Portable selection and audit preview · 18 December 2026
+
+- [x] DES-35 · Major · `frontend/src/workbench/Export.tsx:180` The flat export list obscured which evidence and decisions would travel. Provide selection, evidence and file previews with an explicit optional decision index. Keep graph identity independent of private edits.
+
+Assume the local frozen projection, existing eligibility and a simulated review. Design the selection, proof and file views first. Bind their counts and audit references to the same projection, scope any optional decision log to the selected assertion revisions, then test downloaded JSON and Cypher against the compact graph. Exercise the isolated and complete acupuncture graph, folded details, repeated references, optional audit, session decisions and undo. Check mobile, tablet, desktop, EN/FR and both themes. Main risks are disclosing private edits, changing scope silently, counting primary references twice and confusing decisions with validation. No backend, deployment or new dependencies. Human observation and live import remain separate.
+
+All 37 targeted tests, ESLint, TypeScript and whitespace checks passed. Verified the [file contract](docs/product/knowledge-workbench/views-and-neo4j.md#predict-the-local-file-contents) in Chrome at 320, 375, 390, 412, 768 and 1440 px, EN/FR and both themes. Checked keyboard focus on phone and desktop. The follow-up script and JSON agree on all four nodes and four relationship IDs and endpoints. The optional JSON adds exactly the AC8 review event. No free text, clinical draft, AC9 event or reviewer name was included. No live import or human validation.
+
+- [ ] DES-35H · `docs/product/knowledge-workbench/design.md:165` Observe a reviewer predicting the export contents before downloading. Record any mismatch and time to the original passage with the [reviewer exercise](docs/product/knowledge-workbench/design.md#reviewer-exercise). Live imports remain KW work.
+
+### Benchmarking outside healthcare · 18 December 2026
+
+- [x] DES-36 · `frontend/src/workbench/MeasurementView.tsx:353` Exercise the same reading and evidence model on an AI benchmarking question. Replace clinical assumptions with paired measurements and explicit protocols.
+
+Assume a versioned documentary comparison of two image classifiers. Verify original tables and pinned result rows, design the question and its two readings, add typed measurements, then carry the same focus into graphs, evidence and file previews. Check protocol changes, missing metadata, opposite rankings, unit direction, calculated cost assumptions, filters and scoped downloads. Test narrow, tablet and desktop layouts in English and French and run workbench regression checks. Guard against treating copied results as independent experiments, batch timing as individual latency, a price scenario as a measurement or benchmark results as clinical estimates. Local fixtures only. Keep the existing backend tasks open.
+
+The [ImageNet question](docs/product/knowledge-workbench/design.md#compare-two-image-classifiers--des-36) uses eight paired observations from [two papers and two pinned files](docs/product/knowledge-workbench/sources-and-decisions.md#image-classification-benchmark). All 40 workbench tests passed. Rechecked five targeted tests, Prettier, ESLint and TypeScript after the table and accessibility changes. Chrome covered 320, 375, 390, 412, 768 and 1440 px, English and French, both themes, the B2 → B4 → B5 path, evidence inspection, invalid prices and actual JSON and Cypher downloads. The accuracy export has seven nodes, six links and four documents. The throughput script excludes the assumed rate, estimated price and unreported batch. No local inference, independent replication, human approval or live Neo4j import.
+
+### Manual construction from a question · 18 December 2026
+
+- [x] DES-37 · `frontend/src/workbench/ManualWorkspace.tsx:127` Build a first source-backed graph by hand from the question picker. Keep author input isolated from prepared answers and validation.
+
+Assume a local, simulated author and one documented relation at a time. Design the entry point, passage choice, structured input and resulting graph first. Add typed draft and revision state, connect the bilingual mobile editor and test the full journey. Verify blank and invalid input, exact source and locator, optional conditions, correction history, multiple claims, pause and resume, and separation from clinical and machine readings. Check mobile, tablet and desktop in both themes and languages. Guard against losing modality, turning a source into a participant, leaking suggestions and implying independent validation. No backend or published changes.
+
+Verified the [manual journey](docs/product/knowledge-workbench/design.md#trying-the-manual-exercise) in Chrome at 320, 375, 390, 412, 768 and 1440 px, EN/FR and both themes. All 44 workbench tests passed. After adding direct blank entry, ran the five manual tests including the new entry test, TypeScript, targeted ESLint and direct Chrome checks on phone, tablet and desktop. Confirmed the source locator, correction history, second link, resumption and JSON contents. The prototype retains drafts only in page memory. It does not certify independence, verify custom passages or import downloaded JSON.
+
+### Grow a manual graph · 18 December 2026
+
+- [x] DES-38 · `frontend/src/workbench/ManualNetwork.tsx:63` Extend the existing manual statement into a documented choice with two separate follow-up links.
+
+Assume the same local author, existing draft and French care pathway. Design the first extension and two branch attachments, then add draft-local concept identities, an explicit alternative, a navigable overview and matching JSON. Test deliberate reuse, identical labels, amendments, source selection, protected branch identity and exact attachment membership. Check the real mobile path, keyboard controls, EN/FR, light and dark modes, tablet and desktop. Main risks are merging names, implying a joint requirement, swapping supporting documents and showing a prepared answer. No server, publishing, inference or validation changes.
+
+Verified the [two branches](docs/product/knowledge-workbench/design.md#trying-the-two-branches) in Chrome at 320, 375, 390, 412, 768 and 1440 px, FR/EN and both themes. The 26 workbench logic tests and three targeted manual journeys passed. Confirmed one publication, two passages, four statements and six concepts in the downloaded JSON, including after correction. Checked keyboard activation, accessible dialog names, mixed sources, independent same-name concepts, history and resume. Both branch documents fit the 390 × 844 overview. Smaller screens scroll. The draft remains local and unreviewed. Two options are supported per choice and shared concepts are read-only. Reusing an existing target or importing a saved graph remains outside this prototype.
+
+### Compare several manual readings · 18 December 2026
+
+- [x] DES-39 · `frontend/src/workbench/ManualReadings.tsx:74` Build a manual acupuncture graph with multiple publications and explicit, inspectable disagreements.
+
+Assume the existing local author, fixed publication tray and a blank question. Plan the parallel statements and pair comparison in the [design notes](docs/product/knowledge-workbench/design.md#comparing-manual-readings). Reuse bibliographic identities, extend the typed manual draft, add source reuse and a bilingual comparison editor, and project the same statements and authored differences into the diagram and file. Check original passages, deliberate identity reuse, mixed results, mismatched contexts, revision invalidation, export and resumption. Exercise the mobile path in Chrome, both languages and themes, plus a wide layout and the previous R17 journey. Guard against treating uncertainty as no effect, clinical relevance as statistical significance, repeated reviews as votes or a human annotation as validation. Frontend only.
+
+Verified the [two manual examples](docs/product/knowledge-workbench/design.md#trying-the-acupuncture-example) with 29 logic tests and three manual view tests. Chrome exercised the three-publication flow at 320, 375, 390, 412, 768 and 1440 px, in both languages and themes. Checked the 8 versus 9 trial-count discrepancy and the previous R17 journey at 390 px. Inspected both JSON downloads, the original source URLs, selection, pair-specific stale status, keyboard activation and resume. The author supplies the judgment and rationale. The count remains unresolved and the prototype does not evaluate clinical eligibility or certify the draft.
+
+### Suggest manual comparisons · 18 December 2026
+
+- [x] DES-40 · `frontend/src/workbench/manualMatching.ts:47` Help researchers find parallel findings worth inspecting and understand why others need context.
+
+Assume a local draft with explicitly shared concepts. Design the structured context, review list and return path first. Add typed author input, one deterministic comparison rule, bilingual UI and a reproducible snapshot in the manual download. Test missing values, differences in population, comparator, timing, measurement, question and direction, counts, review and correction. Exercise the acupuncture and R17 flows on a phone and check a wide layout. Guard against coincidental label matches, converting units, turning uncertainty into opposition, silently copying context and invalidating unrelated assessments. No server, publishing or production inference changes.
+
+Verified the [comparison suggestions](docs/product/knowledge-workbench/design.md#suggested-comparisons-in-a-manual-draft) with 33 logic tests, three manual view tests, targeted ESLint and TypeScript. Ran Chrome at 320, 375, 390, 768 and 1440 px across French and English, light and dark. Checked the three publications, both page anchors for the count discrepancy, draft downloads, keyboard entry, the review list after editing and the earlier R17 flow. Widened the field column on narrow phones. The review order is reproducible from entered fields. Interpretation, applicability, overlap and the unresolved count remain human review tasks.
+
+### From three manual readings to a practitioner preview · 18 December 2026
+
+- [x] DES-41 · `frontend/src/workbench/manualConsensus.ts:5` Build an inspectable consensus graph and practitioner preview for the manual acupuncture example.
+
+Assume the local three-passage exercise, a documented human divergence and an optional French guidance layer. Design the journey before coding. Project current revisions and assessments, keep different outcomes and questions separate, and bind the example to the existing publication records. Extend the manual workspace, question picker, EN/FR and targeted tests. Check graph membership, source overlap, stale and incomplete reviews, the independent HAS reference, two-way navigation and the unchanged original card. Exercise both entry paths, inspect phone screenshots, check tablet, desktop and the existing manual flow. Guard against counting a review twice, presenting a vote as consensus, assigning a recommendation to the studies, or publishing an unreviewed decision. Frontend only.
+
+Verified the [consensus journey](docs/product/knowledge-workbench/design.md#trying-the-consensus-journey) with 37 logic and five targeted view tests, ESLint and TypeScript. Tested manual entry and guided replay at 390 px, plus Chrome checks at 320, 375, 412, 768 and 1440 px across French and English and both themes. Inspected shared reports, author provenance, evidence-only and French previews, both source paths, stale assessment handling and selection on return. The practitioner wording is a bounded example. New interpretations require separate review. No clinical publication or backend work.
+
+### Second reading of the practitioner preview · 19 December 2026
+
+- [x] DES-42 · `frontend/src/workbench/cardDecisions.ts:31` Let a second researcher review the acupuncture draft one conclusion at a time.
+
+Assume a local role simulation in the existing manual consensus journey. Design a short path between the card, statement, source and history. Add scoped decisions, author corrections and renewed review to the manual draft, keeping published findings and institutional text intact. Test evidence checks, mixed decisions, supersession, stale sources, language and guidance changes, return navigation and the unchanged original card. Exercise the French phone flow in Chrome and inspect other sizes and English dark mode. Guard against self-approval, laundering unreviewed wording into the card, exposing private reasons in exports, and suggesting a real sign-off. No publishing or production services.
+
+Verified the [second reading](docs/product/knowledge-workbench/design.md#trying-the-second-reading) with 41 logic tests and six targeted view tests, ESLint and TypeScript. Repeated the five review tests after linking historical references. Exercised 320, 375, 390, 412, 768 and 1440 px in Chrome across both languages and themes. Checked mixed decisions, the original and revised preview, linked passages, complete review without validation, history from the graph, scope changes, reopening and a download free of review notes. Both actors are simulated in one page. No backend changes.
+
+### Versioned practitioner card · 19 December 2026
+
+- [x] DES-43 · `frontend/src/workbench/cardVersions.ts:85` Keep a simulated validated edition available while a new meta-analysis triggers a review.
+
+Assume a separate fictional French publication history for the existing acupuncture example. Reuse the same three readings and R.106. A deliberate local receipt of Jin et al. (2026) stands in for monitoring. Plan the reading and review paths, pin a baseline, flag the matching claim, compare wording, review against the source, then require a separate explicit switch. Extend WorkbenchView, the consensus journey, typed fixtures, EN/FR and focused tests. Check that the ordinary card and manual drafts never change. Exercise duplicate arrival, deferral, review gates, language, archive, sources, reopening the dialog, six screen widths, themes, keyboard and phone screenshots. Guard against incompatible comparators, unit conversion, counting overlapping trials, a false claim of clinical validation and premature replacement. Frontend only.
+
+Verified the [version exercise](docs/product/knowledge-workbench/design.md#trying-the-version-exercise) with 44 logic and seven targeted view tests, ESLint and TypeScript. Replayed both entry paths in Chrome. Across 320, 375, 390, 412, 768 and 1440 px, both languages and both themes, the practitioner content was pixel-identical before receipt, during revision and after approval. Minor differences in the mode switch edges were isolated from the card. Checked source counts, the 2024 disclosure, deferral, confirmation, the archived edition and return to the manual draft. This is a local example using a real paper and fictional approval history.
+
+### Follow a paper through dependent content · 19 December 2026
+
+- [x] DES-44 · `frontend/src/workbench/cardImpact.ts:30` Trace the impact of a new source across cards and reasoning steps while preserving the edition in use.
+
+Assume the DES-43 version exercise and a bounded, simulated set of editorial dependencies. Inspect the actual Jin pain and fatigue results. Model two linked cards and two steps, show all paths to a shared step and explain the boundaries at original guidance. Extend the researcher view, EN/FR, the version session and targeted tests. Verify duplicate paths, scope boundaries, reasoned triage, reopened dependencies, navigation, independent edition switching, source links, mobile screenshots, keyboard, tablet and desktop. Avoid interpreting shared topics as automatic revisions or giving an institutional recommendation to the prototype. Frontend only.
+
+Verified the [impact graph](docs/product/knowledge-workbench/design.md#trying-the-impact-graph) with 48 logic and three focused view tests, ESLint and TypeScript. Exercised the diagram and list, three exclusions, two routes to a shared step, source inspection, review history, reopening and navigation in Chrome at 320, 375, 390, 412, 768 and 1440 px, across EN/FR and both themes. Rechecked narrow layouts after removing chevrons below 360 px. Practitioner card captures matched byte for byte before receipt and after a revision request at 390 px in French and 412 px in English. Only the pain edition can be activated. The two selected findings and their editorial dependencies are a local exercise with no monitoring, clinical approval or publication.
+
+### Navigation by task · 19 December 2026
+
+- [x] DES-45 · `frontend/src/views/WorkbenchView.tsx` Separate reading, evidence exploration and editorial work. Remove authoring from question search and editorial decisions from the researcher reading.
+
+Assume two freely switchable readings, one independent editorial workspace and no account or permission changes. Audit the question picker, shell, comparison, checks, version dialog and return paths. Replace competing searches with one corpus search on the prototype route. Reuse the sidebar on desktop and a persistent task bar on smaller screens. Expose relevant editorial actions, drafts and separate simulations in the workspace. Check the three paths, source access, preservation of analysis, draft resume, blind comparison, edition preview, translations, keyboard, small screens and unchanged app navigation outside the prototype. Guard against losing context or conflating preview, approval and publication. Keep the existing technical backlog intact.
+
+Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation-by-task) with 11 focused workbench tests, 42 layout and navigation tests, TypeScript, Prettier and ESLint. Exercised six widths from 320 to 1440 px, keyboard, touch, EN/FR and both themes in Chrome. Rechecked the active question, hypergraph, workspace, draft resume and edition preview after adjusting the phone header. Drafts are local, the version exercise is separate from the ordinary card, and destination selection grants no permissions. The prototype still needs observation with representative users.
+
+### Mobile entry from home · 19 December 2026
+
+- [x] DES-46 · `frontend/src/views/WorkbenchView.tsx` Start the local prototype on a question search. Follow acupuncture from home to a practitioner card, research evidence and independent editorial work.
+  - Plan: reuse the local corpus and question matching, expose three task links for the same result and keep the question and drafts on return. Leave the regular home page and direct workbench entry intact.
+  - Verify: focused UI tests, type and lint checks, touch navigation and screenshots in both languages and themes. Check narrow widths, desktop, browser Back, no results and no server queries.
+  - Risks: exposing a prepared answer to an independent reader, losing an in-progress draft or confusing a task choice with a permission. Assume a single in-memory demonstration session.
+  - Verified [home journeys](docs/product/knowledge-workbench/design.md#from-home-to-a-question) with four focused tests, TypeScript, ESLint and Chrome at 320, 375, 390, 768 and 1440 px, in English and French and both themes. Replayed search, browser Back, card citation, study inspection, hypergraph, manual entry and a separate simulated comparison. Checked the direct workbench route. The home page only replaces the index in local workbench mode. The practitioner card is still a draft.
+
+### Returning to editorial work · 19 December 2026
+
+- [x] DES-47 · `frontend/src/workbench/EditorialWorkspace.tsx` Separate contribution and review. Surface actual in-session work on the local home page and resume a specific dossier from its queue.
+  - Plan: split tasks by intent, derive progress from the draft and revision log, remember the review scope and pending item, and make the return path explicit. Keep both readings and all technical backlog items intact.
+  - Acceptance: with acupuncture, leave a partially documented graph and an independent comparison, return via Home, reopen the correct source or finding, and retain the evidence selection. Never disclose a sealed comparison or count a deferred decision as resolved.
+  - Verify with focused tests and Chrome screenshots, including empty queues, narrow phones, desktop, EN/FR and both themes. Assume local memory only. Keep the exercise, personal drafts and published guidance distinct.
+  - Verified [workspace return paths](docs/product/knowledge-workbench/design.md#returning-to-the-workspace) in Chrome at 320, 390, 768 and 1440 px, with keyboard, touch, both themes and EN/FR. Restored a Deare draft and its first recorded relationship. Kept the comparison sealed until reveal, recorded the AC9 decision, then reopened the AC2 comparison from Home. TypeScript, Prettier and targeted ESLint passed. Thirteen focused tests passed together. The preview test exceeded 180 seconds in that run and passed in isolation with a longer timeout. No backend assignment or persistence.
+
+### Submit, correct and review the same graph · 19 December 2026
+
+- [x] DES-48 · `frontend/src/workbench/EditorialWorkspace.tsx` Connect the two local queues with a versioned handoff for a documented graph. Keep the independent human/machine exercise separate.
+  - Plan: hold submissions on one stable dossier, snapshot each submitted graph, return an actionable request to the corresponding relation, compare the resubmission, verify the sources and record a scoped decision. Show both participants the outcome and history.
+  - Assumptions: one in-memory demonstration, two simulated participants. No real notifications, server writes, role assignment, publication or clinical approval.
+  - Verify with state transition tests, regression checks and Chrome touch screenshots. Check empty, duplicate, stale and unchanged submissions, multiple relations, request targeting, preservation of original evidence, switching queues, English/French, narrow and wide screens. Guard against overwriting a reviewed snapshot or validating an unexamined relationship.
+  - Result: the reviewer requested a comparator and time frame on M1 of the Deare example. The contributor corrected M1, the reviewer verified the passage and approved submission 2, and both participants could reopen the decision. Chrome at 320, 390, 768 and 1440 px, English and French, light and dark. All five graph transition tests passed with Vitest in a standalone Node environment. The browser run reopened both queues and the original source snapshot without API calls.
+  - [x] DES-48-REG · `frontend/src/views/__tests__/WorkbenchHome.test.tsx:25` The Vitest fork timed out before collection. Reran the Home and WorkbenchView regressions during DES-50 with the shared jsdom configuration and one worker. All seven selected cases passed, including both queues, manual entry and preservation of the active reading.
+
+- [x] DES-49 · `frontend/src/workbench/EditorialWorkspace.tsx` Carry an approved graph through practitioner writing and editorial sign-off within the same local dossier.
+  - Plan: bind a private draft to the approved graph submission, preview the exact practitioner wording, submit a copy, inspect its evidence, allow a reasoned return or approval and reopen the signed text. Preserve the regular reading and the independent version exercise.
+  - Scope: two switchable tasks in one session, one card per graph, manual text, no public activation or real accounts. Keep study findings distinct from recommendations and prevent stale or draft text from reaching the reviewer.
+  - Verify with isolated transition tests and Chrome at phone, tablet and desktop widths. Exercise closure and resume, hidden draft, evidence links, checks, revision history, final reading, English/French, light/dark, and the unchanged practitioner page.
+  - Result: 17 isolated Vitest tests passed across editorialCard, graphSubmission, cardDecisions and cardVersions. Chrome replayed both queues from graph entry to signed wording at 320, 390, 768 and 1440 px, including a return for revision in French and English. Compared the practitioner page text before and after the exercise. TypeScript and ESLint checked the affected modules. See DES-48-REG for the shared React suite.
+
+- [x] DES-50 · `frontend/src/workbench/publication.ts` Publish a signed practitioner card in the local reading, process a new pain review, revalidate the graph and wording and replace the card without losing the previous edition.
+  - Plan: bind graph dossiers to the originating question and language, freeze numbered releases, surface the Jin paper, compare controls, require new scientific and editorial decisions, preview the diff and retain a read-only archive.
+  - Scope: reviewer publication in a single tab only. No deployment, server mutation, scheduled surveillance or clinical guidance. Do not mix independent dossiers, languages, pending evidence or the separate version exercise.
+  - Verify publication guards, source identity, unchanged reading throughout review, replacement and archive with focused Vitest, TypeScript, lint and responsive Chrome in EN/FR and both themes. Save local captures under .temp/.
+  - Result: 21 isolated state tests and seven selected React tests passed. ESLint and targeted TypeScript checks passed on 13 files. Chrome replayed the full workflow at 320, 390, 768 and 1440 px in French and English across light and dark themes with no API calls. The two 390 px captures of the initial reading before and during revision were identical. The text was still unchanged after editorial approval. Verified Jin's methods and result in edition 2 and the Deare-only archive after replacement. Local walkthrough in `.temp/workbench/HyphaGraph-publication-mobile.pdf`.
+
+- [x] DES-51 · `frontend/src/workbench/PublicationDialog.tsx` Notify practitioners of a disputed benefit and withhold the reading during temporary suspension.
+  - Plan: bind human notices to a published edition, surface them on Home and Card, expose the source and chronology, then recheck the graph and wording before restoring access through explicit replacement.
+  - Assumptions and risks: local reviewer simulation only. Use Zhang (2019) and Araya-Quintanilla (2024) in chronological order. Distinguish a clinical importance dispute from harm or a real institutional alert. Prevent silent fallback to earlier advice or accidental restoration across navigation.
+  - Verify with transition tests, browser checks from search to replacement, no exposed suspended answer, scope isolation, EN/FR light and dark screenshots at phone, tablet and desktop sizes and targeted TypeScript and lint.
+  - Result: 25 state tests and eight selected React tests passed. TypeScript, Prettier and ESLint passed on 17 files. Chrome completed the exercise at 320, 390, 768 and 1440 px in French and English across both themes. No backend requests. The suspended 390 px reading was identical before and after editorial sign-off. Explicit publication restored the card and preserved both prior decisions. Local walkthrough in `.temp/workbench/HyphaGraph-alertes-suspension-mobile.pdf`.
+
+- [x] DES-52 · `frontend/src/workbench/FollowedCards.tsx` Let a practitioner follow a question and find later notices on Home without repeating a search.
+  - Plan: bind a local follow and a read marker to a question and language. Project the latest public status from each current edition. Show urgent updates first, navigate to the active card, let readers mark a notice read or stop following.
+  - Assumptions and risks: explicit opt-in in the current tab. No email, push, external service, inference from visits or production persistence. Avoid duplicate alerts, obsolete messages, suspended text and confusion between reading and clearing a suspension.
+  - Verify the full lifecycle, quiet drafts, language and question isolation, resubscription, direct navigation, EN/FR light and dark Chrome captures, targeted Vitest, TypeScript and lint.
+  - Result: 28 state tests and nine selected React regressions passed. TypeScript and ESLint checked nine files. Chrome completed the full journey at 320, 390, 768 and 1440 px, across both languages and themes without API requests. Verified R17 and acupuncture together on a 390 px screen, suspension after acknowledgement, no duplicate suggestion, fresh notice on replacement and removal after unfollowing. Local walkthrough in `.temp/workbench/HyphaGraph-suivi-des-fiches-mobile.pdf`.
+
+- [x] DES-53 · `frontend/src/workbench/RetractionDialog.tsx` Trace a retracted document through outcome-specific findings to dependent practitioner cards.
+  - Plan: open an isolated acupuncture exercise in Review. Record a fictitious notice, compare the graph snapshots, inspect retained and excluded passages, then make explicit editorial decisions and read their consequences from Home.
+  - Assumptions and risks: local exercise only, scoped by language. Preserve original evidence and contradictory results. No real paper is retracted. Do not equate loss of support with harm, count a shared descendant twice or silently apply a decision to another card.
+  - Verify branch and source identity, converging paths, before/after isolation, pending and signed readings, accessible mobile interaction, EN/FR light and dark layouts, targeted Vitest, TypeScript and lint.
+  - Result: 33 state tests and ten selected React tests passed. TypeScript, Prettier and ESLint checked ten files. Chrome completed the exercise at 320, 390, 768 and 1440 px in French and English across both themes. Verified the retained review link, historical view, pending answers, signed notices and read-only re-entry from Home without API requests. The local walkthrough is in `.temp/workbench/HyphaGraph-retractation-mobile.pdf`.
+
+- [x] DES-54 · `frontend/src/workbench/RecoveryReview.tsx` Rebuild an evidence link after retraction and review each suspended card before restoring access.
+  - Plan: inspect the six-month fatigue row in Vas et al. (2016). Attach this passage only, compare graph snapshots, separate approval from publication for fatigue and the dependent summary, then show local practitioner updates and history.
+  - Assumptions and risks: newly identified evidence in the exercise, no new trial or real-world publication. A secondary outcome cannot restore the old wording. Keep SIM-A excluded. A still-suspended required input blocks the summary. Prevent draft leakage, stale notices and duplicate actions.
+  - Verify with dependency transition tests and the Home journey, en/fr resource parity, phone, tablet and desktop Chrome captures, TypeScript and lint.
+  - Result: 38 state tests and 11 selected React tests passed. TypeScript, Prettier and ESLint checked 11 files. Chrome completed the retraction, recovery and practitioner notification flow at 320, 390, 768 and 1440 px across French and English and both themes, with no API calls. Verified the retained pain warning, unpublished trace protection, separate card releases and the unread count changing from two to one to zero. See `.temp/workbench/HyphaGraph-reactivation-mobile.pdf`.
+
+- [x] DES-55 · `frontend/src/workbench/ReportOverlap.tsx` Reveal repeated use of primary papers across comparable review analyses and explain the consequences for a practitioner.
+  - Plan: check three pain analysis rosters, align by publication identifier, add an interactive incidence matrix and row inspection, then connect it to the existing results, source and relation diagrams and practitioner reading.
+  - Assumptions and risks: local curated rows. Distinct papers need not mean independent trials. Keep the 2024 overview and secondary outcomes out of the roster, preserve counts by arm and show the extra analysis only for overlap. Do not pool, vote or alter the evidence scope.
+  - Verify set arithmetic, unequal arms, pair subsets, filtering, return to a selected article and preserved graph scope. Test EN/FR light and dark, phone, tablet and desktop in Chrome plus targeted tests, TypeScript and lint.
+  - Result: 27 rows, 13 papers, 10 shared, four present in all three analyses and three with differing arm counts. Replayed all three pairs, source links, inspection-only records, selection across both graph layers and return to the same paper. Passed 22 projection tests and six targeted view scenarios across runs, targeted type checks, lint and Chrome at 320, 390, 768 and 1440 px in French and English across both themes. No backend requests or changes to effect estimates.
+- [x] DES-55a · `frontend/src/i18n/workbench/fr.json:752` and `en.json:752` The Assefi note previously named the second control group. Corrected both notes and the ledger to CG3 against Zhang Table 1. Verified the rendered explanation and source links.
+
+- [x] DES-56 · `frontend/src/workbench/ReviewContribution.tsx` Trace what a newly indexed pain meta-analysis adds to the scoped consensus before a reviewer signs off the practitioner wording.
+  - Plan: compare the incoming figure to the union of both pain rosters, link the two additional papers and the overview, expose the same evidence in the consensus and review queue, then record separate graph and card decisions.
+  - Scope and risks: simulated late indexing of Zheng and Zhou (2022). A new identifier in this scope need not be an independent trial. Preserve the 2024 overview, discrepancies, HAS wording, reader version and exports. Keep reviewer decisions local.
+  - Verify the reference set, per-paper results, repeat and omitted papers, group discrepancies, deferral and approval gates, return via Home, source links, EN/FR light and dark Chrome layouts, targeted Vitest, type and lint checks.
+  - Result: 32 model and projection tests and two targeted Home paths passed. Checked types and lint for touched modules. Replayed inspection, hold, queue recovery, contextual sign-off, separate wording approval and the read-only consensus in Chrome at 320, 390, 768 and 1440 px across FR/EN and both themes. Fixed wrapping of the positive scale endpoint and showed the hold reason in the queue. No live publication, inference or backend changes.
+
+- [x] DES-57 · `frontend/src/workbench/ScopeRevisionDialog.tsx` Request a scoped consensus branch and a linked practitioner card change after indexing the Li 2025 trial.
+  - Plan: bind the specific outcomes, comparison, population and passages. Preview changes in the consensus and practitioner wording. Carry one reasoned request with two targets through the contributor and reviewer queues, preserving snapshot and history.
+  - Assumptions and risks: local exercise using published results. Distinguish the primary cold endpoint from secondary pain, avoid double counting crossover periods, preserve existing disagreements and keep the French guidance and current reading unchanged.
+  - Verify targeted state and renderer tests, source links, partial submissions, role handoff, separate approvals, EN and FR at phone, tablet and desktop widths in light and dark Chrome, types and lint.
+  - Result: 35 focused state tests and two rendered Home journeys passed. Targeted type checking and lint passed. Chrome at 320, 390, 768 and 1440 px covered FR/EN and both themes, edited instructions, source access, resuming from Home, approval history and unchanged reading. The proposal is fixed to this trial, with an editable note. Local session only, no publishing or backend work.
+
+- [x] DES-58 · `frontend/src/workbench/RecommendationReview.tsx` Reassess the pain consensus and a simulated local recommendation in a 2019–2024 replay.
+  - Plan: bind Araya-Quintanilla's early and overall pain estimates, compare against earlier sources without pooling, review the graph, then decide separately whether to reopen local wording. Keep the decision and draft in the existing queues.
+  - Assumptions and risks: the historical card and its decisions are fictional. Avoid assigning the overall GRADE rating to the early analysis, silently summing overlapping trials, treating a non-significant result as no effect, or attributing a local recommendation to the French HAS in 2025.
+  - Verify source links, unchanged reader state, deferral, reviewer decision and contributor handoff with focused tests, type checking, lint and responsive Chrome screenshots.
+  - Result: 39 state and three rendered Home tests passed, including the two adjacent guided reviews. Targeted type checking and lint passed. Chrome at 320/390/768/1440 px covered FR/EN, dark/light, report links, deferral, reopen from Home, separate decisions, contributor edits, history and unchanged reading. Fixed historical simulation only. No live publication, backend or inference changes.
+
+- [x] DES-59 · `frontend/src/workbench/RevisedGuidance.tsx` Publish the approved historical exercise locally and explain the changed recommendation to readers.
+  - Plan: publish the signed wording with a separate reader-facing note. Connect to existing follows and search, show the current answer before the archived wording and offer direct evidence access.
+  - Risks and assumptions: local exercise, no external messages. Protect private review notes, source and language boundaries, independent published dossiers and suspensions. Keep the 2025 French guidance distinct from the simulated change.
+  - Verify publication guards, read and unread states, unfollowed access, reader traceability, role transitions and targeted regressions. Inspect FR and EN in Chrome at 320, 390, 768 and 1440 px, plus lint and types.
+  - Result: 53 state tests and four rendered Home journeys passed. Targeted type checking and lint passed. Chrome verified confirmation, publication, follower Home, read state, comparison, primary citation, numerical results and unfollowed search across all four widths. Local, single-session change only, no external notification.
+
+- [x] DES-60 · `frontend/src/workbench/NotificationInbox.tsx` Triage updates across followed practitioner cards.
+  - Separate an active editorial hold, a recommendation change and a routine clarification. Keep the hold visible after reading. Allow bulk acknowledgement only for routine changes.
+  - Verify priority, filtering, return to the inbox, language and exercise isolation with targeted tests and mobile captures. No remote delivery.
+  - Verified 56 state tests, all 11 Home journeys and a final five-journey regression run. Fixed reviewer previews consuming practitioner alerts. Targeted type checking and lint passed. The Chrome exercise covered FR light and dark plus EN dark across 320, 390, 768 and 1440 px. No external delivery or persistent subscriptions.
+
+- [x] DES-61 · `frontend/src/workbench/SubscriptionSettings.tsx` Personalize topic subscriptions and weekly delivery.
+  - Combine direct and topic follows by card and language. Preview overlap. Allow immediate delivery or a chosen weekday at 08:00 local time. Bypass batching for active holds and cautions.
+  - Verify routing, read receipts, local calendar boundaries, preservation of direct follows and independent publication priority. Walk the simulated week in Chrome at phone, tablet and desktop widths. No external delivery.
+  - Passed 62 state tests and 12 rendered Home journeys, targeted type checks and lint. Chrome verified FR light and dark plus EN dark across 320, 390, 768 and 1440 px. Fixed narrow-screen overflow and retained summary order after reading. Settings and clock are session-local. No push, email or backend scheduling.
+
+- [x] DES-62 · `frontend/src/workbench/ReassessmentPlan.tsx` Organize one contributor handoff for a new paper used by several cards.
+  - Start with the bound Jin meta-analysis in Contribute. Trace pain, fatigue and the downstream summary. Keep unmatched cards and institutional guidance out. Review methods once and preserve separate outcome questions, evidence and deferrals.
+  - Verify one dossier across both queues, session resume, review progress, contradictory passages, current edition protection and mobile rendering in both languages and themes. No backend changes.
+  - Passed 70 state tests, 13 rendered Home journeys, targeted type checks and lint. Chrome verified FR light and dark plus EN dark across 320, 390, 768 and 1440 px, including a deferred question and the shared findings in Versions. The handoff is simulated in memory for one publication. Reloading clears it. No monitoring, external delivery or publication.
+
+### DES-63 · Mobile navigation audit from Home
+
+- [x] DES-63 · Inspect four paths from Home to acupuncture and back, including an empty review queue and a simulated handoff. Compare current screens with design alternatives before changing the navigation.
+  - Scope covers WorkbenchView, QuestionHome, WorkbenchNavigation, practitioner and evidence reading, EditorialWorkspace and their local fixtures. Treat personas as tasks available to everyone.
+  - Plan to trace the code, exercise the current frontend on a phone viewport, capture the same question at key steps, then compare alternatives and record each finding with severity, line number and an acceptance check.
+  - Verify first-screen visibility, route and action counts, context on return, source access, simulation labels and queue consistency. Keep audit artifacts in `.temp/`. This is a structured walkthrough, with no user-study or clinical validation claims.
+  - Risks include mistaking exercises for assigned work, leaking a draft, hiding contradictory evidence and losing the current question. Proposals stay separate from the running interface.
+
+  - Verified 27 states per phone size, plus tablet and desktop walkthroughs. All 14 Home journeys passed with type checks, formatting and lint. See `.temp/des63_navigation_report.md` and the local comparison at `.temp/workbench/HyphaGraph-DES63.html`. The subsequent DES-64 pass resolved DES-63B through H.
+
+- [x] DES-63A · Major · `frontend/src/views/WorkbenchView.tsx:138` Home still showed the workspace after a reload and the first return. Scoped the history marker to the mounted Home entry. Passed stale router state and real refresh checks at both phone widths.
+
+- [x] DES-63B · Major · `frontend/src/views/WorkbenchView.tsx:308` and `frontend/src/workbench/EditorialWorkspace.tsx:626` The reviewer badge counts a saved checklist while My reviews omits it. Progress appears under Selected question next to the unrelated draft comparison. Derive count and rows from the same typed list. Resume the current checklist at the next unchecked point with question and scope intact. One checked item must produce one visible 1/3 task without opening a comparison or recording an approval.
+- [x] DES-63C · Major · `frontend/src/workbench/ReviewResults.tsx:83` and `frontend/src/views/WorkbenchView.tsx:1037` Opening the Zhang passage via its icon leaves AC1 Deare selected in the hypergraph. Opening the row instead selects AC2, but the row collapses on return. Use one assertion selection for the label, passage and graph controls. On returning to Results, show the selected row in context. Test both AC2 paths, keeping the review layer and outcome.
+- [x] DES-63D · Major · `frontend/src/workbench/QuestionHome.tsx:291` and `frontend/src/workbench/ClinicalBrief.tsx:231` Home offers a practitioner recommendation before disclosing that no approved HyphaGraph edition exists. Display editorial status before opening. If only a draft exists, foreground the institutional source with country and reference. Keep an explicit draft preview separate. Check draft, published, caution and suspension states without showing suspended text.
+- [x] DES-63E · Major · `frontend/src/workbench/ReviewResults.tsx:158` and `frontend/src/workbench/ReviewResults.tsx:210` The initial Results tab silently narrows nine findings to three pain findings. The five other outcomes have no direct selector in this view. Expose an outcome picker shared across Results, Hypergraph and Synthesis. Check that the unfiltered acupuncture example lists six outcomes, Fatigue selects AC4 and the chosen scope, uncertainty and overlap remain visible.
+- [x] DES-63F · Major · `frontend/src/workbench/QuestionHome.tsx:40` and `frontend/src/views/WorkbenchView.tsx:533` Open workspace defaults to Contribute and later reopens the most recent tab without naming it. At 320 px the last action also extends below the fold. Provide separate Contribute and Review actions within one workspace group on the question result. Keep both reading paths accessible to everyone. Verify entry in two taps from a suggested question even after switching lanes, with no role enrollment or early exposure of a machine answer.
+- [x] DES-63G · Major · `frontend/src/views/WorkbenchView.tsx:305` and `frontend/src/workbench/EditorialWorkspace.tsx:571` After the contributor sends Jin, the only Home shortcut is Reviews. Contribute still displays the submitted dossier for tracking. Give the shared dossier a tracking link distinct from the pending action. Keep one review assignment and zero contributor actions. Verify direct tracking and deferred returns with no duplicate checks or access to independent reviewer drafts.
+- [x] DES-63H · Minor · `frontend/src/workbench/ReassessmentPlan.tsx:99` and `frontend/src/workbench/ReassessmentPlan.tsx:143` Resume preparing the dossier opens the article again. Two extra taps are required to reach the saved questions. Retain a session cursor keyed to the dossier, edition and language. Open edited questions directly and keep the article and impact reachable via Back. Test closing after an edit, resuming from Home and rejecting stale cursors.
+
+### DES-64 · Simplify task entry and resumption
+
+- [x] DES-64 · Implement the seven remaining DES-63 findings in the local frontend. Start with Home and keep Card, Evidence and Workspace as shared destinations.
+  - Scope covers QuestionHome, WorkbenchView, EditorialWorkspace, review checks, ReassessmentPlan, ReviewResults, selection, matching EN/FR strings and targeted tests. No backend changes, releases or external services.
+  - Offer two explicit workspace tasks, surface the current editorial state and original institutional source, then link submitted tracking and restore editing. Use a single checklist projection and keep the selected assertion and outcome consistent across evidence views.
+  - Validate the four Home paths, wrong-lane return, draft and active notices, AC2 passage and graph continuity, AC4 selection, checklist resume and Jin handoff. Inspect mobile captures at 320 and 390 px, tablet and desktop in both languages and themes. Run targeted Vitest, type and lint checks.
+  - Guard against disclosure before independent review, ambiguous authority, stale context, double counting and inaccessible controls. The prototype is session-local and assumes a single user switching tasks.
+  - Implemented direct task routing, source and edition status, shared outcome and assertion selection, scoped checklist resumption, separate tracking and session-local return to edited Jin questions. See [DES-64](docs/product/knowledge-workbench/design.md#des-64--four-ways-into-one-question).
+  - Verified 26 browser states at each of 320, 390, 768 and 1440 px in Chrome, with five more publication and notice states on both phones. Checked FR light/dark, EN dark, touch, scroll restoration, direct AC2 lookup, both graph layers and no API calls. Captures in `.temp/workbench/HyphaGraph-DES64-mobile.pdf`.
+  - Passed 80 unit checks, 16 Home journeys and nine selected workbench journeys across targeted runs, plus scoped TypeScript, Prettier and ESLint. This is a local walkthrough. User performance and clinical use have not been evaluated.
+
+### DES-65 · Rehearse four unassisted mobile tasks
+
+- [x] DES-65 · Rehearse finding and resuming four acupuncture tasks from Home. Prepare an independent mobile test without adding a product feature.
+  - Scope covers QuestionHome, questionSearch, WorkbenchView, evidence and workspace entry points, focused tests and the local evaluation materials. Assume no knowledge of internal IDs or previous sessions.
+  - First exercise the visible interface with realistic queries, a return from evidence, a contribution and an interrupted checklist. Record reproducible issues, correct navigation blockers and repeat the same tasks. Provide neutral French task prompts and a separate observer protocol.
+  - Check phone widths, tablet, desktop, EN/FR, light/dark, keyboard and touch, data isolation, provenance and blind review. Keep all test work local.
+  - Automated walkthroughs can verify reachable states, never independent comprehension or completion rates. Avoid coaching, cross-task state leakage and collection of identifying or clinical data.
+  - Verified 33 unit checks, 17 Home journeys, six selected workbench journeys, scoped TypeScript, Prettier, ESLint and translation key parity. Replayed 15 queries across four widths, tested keyboard recovery and checked four offline tasks at three widths. No network calls from the offline test. See `.temp/des65_mobile_report.md`, `.temp/workbench/HyphaGraph-DES65.html` and `.temp/workbench/HyphaGraph-DES65-mobile.pdf`.
+
+- [x] DES-65A · Major · `frontend/src/workbench/questionSearch.ts:37` A literal substring search missed topic pairs, punctuation variants and author/year queries. Match normalized word prefixes across topic fields and one citation at a time. Preserve exact IDs and reject cross-publication combinations. Verified Zhang 2019, Zhang 2024, R 106, AC2, C1 and both topic orders.
+- [x] DES-65B · Major · `frontend/src/views/WorkbenchView.tsx:437` and `frontend/src/workbench/QuestionHome.tsx:96` An incoming paper was reachable only through a known topic. Use the same typed assessment and entry handler from search and the contributor lane. Verified Jin 2026, linked cards, handoff and tracking without adding a fourth review to the current reading.
+- [x] DES-65C · Minor · `frontend/src/workbench/QuestionActions.tsx:107` and `frontend/src/workbench/Task.tsx:20` The evidence link lost the matched source or outcome. Name and open the matching finding and associate the visible description with its control. Verified Zhang and Fatigue with touch and accessible description checks.
+- [x] DES-65D · Minor · `frontend/src/workbench/QuestionHome.tsx:384` Empty results offered no recovery beyond clearing the field manually. Add search guidance and a keyboard-accessible return to examples. Verified a deliberate miss and a mismatched citation.
+- [x] DES-65E · Minor · `frontend/src/workbench/EditorialWorkspace.tsx:777` and `frontend/src/workbench/ReviewResults.tsx:63` The initial checklist was close to the fixed navigation at 320 px and auto-scrolling clipped the demo label at 390 px. Put the checklist before comparison and use a lower scroll margin matching the phone navigation. Verified focus, return and row bounds.
+
+- [ ] DES-65F · Human evaluation · Use the [observer protocol](docs/product/knowledge-workbench/review-and-evaluation.md#des-65--mobile-comprehension-pilot) with first-time participants. Record their interpretations and assistance separately from automated checks. No independent observations have been collected yet.
+
+### DES-66 · From one intervention to a condition dossier
+
+- [x] DES-66 · `frontend/src/workbench/ClinicalBrief.tsx:307` The acupuncture brief offered a single alternative. Link the condition dossier at the top and alongside the exercise shortcut.
+  - Decision. Keep the short answer, open an optional adult fibromyalgia dossier, then let the reader follow an individual problem to primary sources. No expertise setting.
+  - Surfaces. `frontend/src/workbench/{ClinicalBrief,TopicDossier,fibromyalgiaDossier,model,research,fixtures,Task}`, workbench EN/FR, Home tests and [design](docs/product/knowledge-workbench/design.md#des-66--one-question-several-reading-depths).
+  - Acceptance. Both ends of the brief open the same dossier. Preserve the exercise link, reading position, draft state and source scope. Show the population, comparator and time horizon. Distinguish guidelines, trial observations and editorial interpretation.
+  - Verification. Five focused Home and Workbench tests passed. Checked all four entries and return paths in offline Chrome at 320 (dark), 390, 768 and 1280 px in French and 360 px in English. Verified scroll restoration, focus on the original list item, Escape and the exercise route. No horizontal overflow observed. Scoped TypeScript and formatting checks passed.
+  - Limits. Curated reading sample on the unvalidated acupuncture brief only. No dossier in editorial previews or release simulations. No new graph claims, clinical sign-off or evidence pipeline changes.
+
+### DES-67 · Compare options within a situation
+
+- [x] DES-67 · `frontend/src/workbench/fibromyalgiaDossier.ts:31` Persistent pain opened a single intervention. Show several contexts and compare any two options.
+  - Validation. Two targeted Home tests passed. A temporary local runner extended the Vitest fork startup deadlines for this run after startup timed out before test collection. The project configuration and dependencies are unchanged. Scoped type and formatting checks passed. Offline Chrome exercised all five details, three pairs, replacement, clearing, source links, focus and scroll restoration at 320 (dark), 390, 768 and 1280 px in French and 360 px in English. No horizontal overflow observed.
+  - Decision. A situation is a reading aid. It does not select treatment or score a person. Keep separate outcomes, time horizons, uncertainty and feasibility visible together.
+  - Surfaces. `frontend/src/workbench/{model,fibromyalgiaDossier,TopicDossier,OptionComparison}`, locale files, Home tests, design notes and source index.
+  - Acceptance. All five options are individually readable. Compare any pair without horizontal scrolling. Retain the selected pair and scroll position when returning from sources. Explicitly flag the absence of a direct comparison. Check mobile, tablet and desktop for clipping, focus and source fidelity.
+  - Limits. Curated examples, no sign-off, safety screening, personalised recommendations or new graph data.
+
+### DES-68 · Compare maintenance medicines
+
+- [x] DES-68 · Open a medicine comparison from the fibromyalgia dossier and the persistent pain reading. Preserve both ways back.
+  - Validation. Two targeted Home tests passed with local startup and test timeouts extended. Checked five drug readings, three comparisons, source navigation, retained pairs and both entry points in Chrome. Verified 320 px dark, 390, 768 and 1280 px in French and 360 px in English. Fixed accessible checkbox labels and sticky header spacing. Scoped formatting and TypeScript checks passed.
+  - Decision. Keep second-line prerequisites and the 2025 French authorisation context visible. Separate reported harms, precautions and placebo comparisons. Avoid rankings, dosing advice and prediction for a patient.
+  - Surfaces. `frontend/src/workbench/{model,fibromyalgiaDossier,fibromyalgiaMedicines,fibromyalgiaSources,TopicDossier,OptionComparison}`, EN/FR, Home tests, design notes and source index.
+  - Acceptance. All five drugs can be opened individually and paired. Identify limited evidence explicitly. Show the difference between HAS preference and trial evidence. Check focus, return position, mobile readability and access to primary references.
+  - Limits. Five examples, selected safety issues and historical evidence. No interaction checker, prescribing, clinical approval or backend integration.
+
+### DES-69 · Compare options for a sleep goal
+
+- [x] DES-69 · Enter through the adult fibromyalgia dossier, check prerequisites and compare any two of four approaches on sleep quality.
+  - Validation. Three targeted Home tests passed with extended local startup and test timeouts. Scoped Prettier, TypeScript and ESLint passed. Verified four source readings and two mixed pairs in offline Chrome. Checked focus, expanded assessment, selection and scroll restoration at 390 px, narrow dark mode at 320 px, English at 360 px and French at 768 and 1280 px. Reviewed mobile screenshots and checked the 15-page PDF.
+  - Decision. Retain the assessment, separate non-drug and drug options, and distinguish reported sleep quality from analgesia and sedation. Assume a French documentary context and a non-exhaustive shortlist.
+  - Surfaces. `frontend/src/workbench/{model,fibromyalgiaDossier,fibromyalgiaSleep,fibromyalgiaMedicines,TopicDossier,OptionComparison}`, EN/FR, Home tests, design notes and source index.
+  - Acceptance. Check both mixed pairs, source links, safety, return focus and retained selection. Verify mobile, tablet and desktop in Chrome, both languages, dark mode and targeted regression tests.
+  - Risks. Indirect comparisons do not support ranking. Keep French guidance separate from trial estimates and avoid implying an indication for insomnia. No individual prescribing or clinical validation.
+
+### DES-70 · Compare approaches to fatigue
+
+- [x] DES-70 · Add a fatigue goal alongside pain and sleep in the adult fibromyalgia dossier. Check possible contributors first, then compare two approaches and review recovery after activity.
+  - Validation. Three targeted Home tests passed with extended local startup and test timeouts. Scoped Prettier, TypeScript and ESLint passed. Checked all six pairs and four readings in offline Chrome at 390 px. Tested two mixed pairs, assessment state, scroll, selection and focus restoration at 320 px in dark mode, 360 px in English, 768 and 1280 px in French. Reviewed the screenshots and verified 16 mobile PDF pages.
+  - Decision. Reuse the shared two-column comparison, product safety and bilingual navigation. Use a curated French example. Keep the treatment target distinct from evidence of reduced fatigue.
+  - Surfaces. `frontend/src/workbench/{fibromyalgiaDossier,fibromyalgiaFatigue,fibromyalgiaSleep,fibromyalgiaMedicines}`, EN/FR, Home tests, design notes and source index.
+  - Acceptance. Check both mixed pairs, all four readings, return navigation, selection, and absence of pain or sleep response estimates. Verify a French mobile capture set, English, dark mode and larger layouts, then run scoped checks.
+  - Risks. A group estimate may not apply to a single drug. Sleepiness can complicate interpretation. Avoid rankings, automatic exercise progression or an indication for isolated fatigue. No patient-specific advice or backend changes.
+
+### DES-71 · Compare treatments across four outcomes
+
+- [x] DES-71 · Compare any pair from four fibromyalgia approaches across pain, sleep, fatigue and function in one mobile view.
+  - Validation. Five targeted Home tests passed with extended local startup and test timeouts. Scoped Prettier, TypeScript and ESLint passed. Verified all six pairs, all sixteen evidence links, switching one treatment, practice information, return focus and position in offline Chrome. Checked French 390, 320 dark, 768 and 1280 px plus English 360 px. All four goals fit at 390 px. Small phones can scroll vertically with pinned headers. Verified keyboard access and a 16-page PDF.
+  - Decision. Reuse the dossier and picker. Keep one column per treatment, link each result to its own evidence, and preserve the pair on return. Separate practice and safety from effects.
+  - Surfaces. `frontend/src/workbench/{model,TopicDossier,OptionComparison,fibromyalgiaDossier,fibromyalgiaComparison}`, EN/FR, Home tests, design notes and source index.
+  - Acceptance. Check all six pairs and all sixteen evidence paths, distinct function measures, pain-only response rates, source navigation, retained scroll and focus, English and French, dark mode and representative mobile through desktop widths.
+  - Risks. Assume a documentary French example for adults. Do not rank indirect comparisons or merge walking distance, reported function and disability. Preserve negative and inconclusive results, trial scope and safety. No backend or individual recommendations.
+
+### DES-90 · Attribute clinical statements and preserve evidence scope
+
+- [x] DES-90 · State whose conclusion readers are seeing. Retain the clinical question, the limits of each claim and direct links to its best applicable sources.
+  - Scope. Medical reading policy, Home, Tests, Overlap, mechanism map, small fibre dossier and comparison evidence contracts. EN/FR, frontend only.
+  - Plan. Check issuing bodies and study designs. Separate general test guidance from the fibromyalgia review and illustrative data. Reuse explicitly attributed notes, test ordering, render and inspect the mobile route.
+  - Assumptions and risks. An authoritative general source cannot establish a disease-specific recommendation. Overlapping syntheses are not independent votes. Never infer consensus, approval or recommendation strength from source counts.
+  - Acceptance. At most two sources on a short answer, each linked to its own statement, with additional sources in one disclosure. Preserve limitations and contradictory evidence at first reading. Check tests, source order, mobile layout and dossier navigation.
+  - Validation. 43 selected tests passed across seven files. Scoped types, lint and formatting passed. Inspected offline Chrome at 320, 360, 390, 768 and 1280 px across 85 states, including EN, FR, light, dark, keyboard return and order of evidence. Checked the five-page mobile PDF with 14 external and 20 internal links.
+  - Limits. Manually curated examples. No systematic review, medical approval, automatic ranking or backend changes.
+- [ ] DES-90 follow-up · Check remaining legacy medical previews against the [attribution policy](docs/product/knowledge-workbench/model-and-evidence.md#medical-attribution-and-source-priority) before clinical review. Record the matching passage, source priority and scope for each claim, and revise or withhold unsupported summaries in both languages.
+
+### DES-89 · Shorten the route to a sourced answer
+
+- [x] DES-89 · Give a time-pressed reader the answer and its limit in place. Keep the same evidence available to anyone who wants to investigate.
+  - Scope. Home search, existing comparison tabs, dossier links, typed domain fixture, localized copy and targeted frontend tests. No patient data, backend or dependency changes.
+  - Assumptions and risks. Elapsed reading time needs user testing. Use viewport visibility and actions as proxies. Preserve study populations, uncertainty, contrary findings, exact source links and selected comparisons.
+  - Plan. Reuse the cited pair interpretation on Home, Tests and Overlap. Put study methods and estimates in a local disclosure. Move the concept map into the dossier. Check conditional visibility and return behavior.
+  - Acceptance. The skin biopsy example requires no navigation after a matching query or two taps via Compare conditions and Tests. Show the limit and citation in the first phone viewport. Test both languages, narrow screens, keyboard and browser Back, scoped typing and lint.
+  - Validation. 37 targeted tests passed across seven files, scoped TypeScript (17 files), ESLint, Prettier and whitespace checks passed. Verified 15 browser states at 320 (FR dark), 360 (EN), 390 (FR), 768 and 1280 px in offline Chrome. Checked first-viewport citations and disclosures, comparison pair, keyboard, Back and folded graph return. Reviewed the five-page mobile PDF with 20 internal and 10 external links.
+  - Limits. One authored search example with explicit phrases. A browser viewport does not simulate the phone keyboard. No clinician timing or comprehension study and no clinical approval. See [DES-89 design](docs/product/knowledge-workbench/design.md#des-89--a-short-path-for-a-bounded-question).
+
+### DES-88 · Mobile reading review
+
+- [x] UX-88-A (Major) `frontend/src/workbench/TopicComparisonDialog.tsx:374` and `frontend/src/workbench/TopicRelationsDialog.tsx:48`. A generic action under three conditions leads to seven choices about fibromyalgia. Move the map to optional exploration in the fibromyalgia dossier. Keep the existing comparison tabs and answer the biopsy question in Tests without a map detour. Resolved in DES-89 for the prototype.
+- [x] UX-88-B (Major) `frontend/src/workbench/TopicComparisonDialog.tsx:115` and `frontend/src/workbench/fibromyalgiaMechanisms.ts:120`. Overlap leads with one study count and hides the distinction between a biopsy finding and a diagnosis. Reuse the cited distinction from the same pair in both contexts. Keep study methods, estimates and uncertainty together behind a descriptive disclosure. Check on a phone that a reader can explain the limitation without opening a study, then identify the source in one tap. The route test at `frontend/src/views/__tests__/WorkbenchHome.test.tsx:27` only verifies navigation and content presence. Resolved in DES-89 for the prototype.
+
+- [ ] UX-89-C `frontend/src/workbench/ComparisonAnswer.tsx:36`. Human reading speed and comprehension remain unmeasured. Observe a practitioner looking up this question on a real phone with its keyboard. Check whether they can restate the limitation, locate the source and find the scope of each study. Record time and errors with and without the short path before expanding coverage.
+
+### DES-88 · Distinguish a clinical syndrome, pain descriptors, mechanisms and findings
+
+- [x] DES-88 · Open a focused map from the condition comparison. Inspect pain types, central sensitization, skin biopsy evidence and the unresolved central–peripheral relationship.
+  - Scope. Domain fixtures, comparison navigation, shared citations, localized map, reading details and targeted frontend tests. No patient information, new dependencies or backend changes.
+  - Plan. Verify definitions and study scope, design the map and reversible navigation, implement explicit authored links and inspect real mobile screenshots and the offline reader.
+  - Risks and assumptions. A clinical description cannot identify an individual mechanism. Distinguish clinical inference from measurement, biopsy frequencies from diagnoses, and associations from causal direction.
+  - Acceptance. All links have evidence, the two distinct endpoints remain separate, related readings and return preserve the selected comparison and graph, keyboard and touch work in both languages and both themes from phone to desktop.
+  - Validation. 35 targeted tests passed across seven files. Scoped TypeScript, Prettier, ESLint and whitespace checks passed. Inspected offline Chrome at 320 (FR dark), 360 (EN), 390 (FR), 768 and 1280 px. Verified all seven readings, related links, subject-dependent visibility, browser Back, keyboard focus, comparison tab and folded graph return. Checked 11 PDF pages, 48 internal destinations and 25 external link annotations.
+  - Limits. Curated examples use real sources and simulated navigation. No clinical review, diagnostic scoring, patient data or live service. The offline PDF covers selected paths. See [DES-88 design](docs/product/knowledge-workbench/design.md#des-88--a-map-of-pain-concepts).
+
+### DES-87 · Compare conditions and understand coexistence
+
+- [x] DES-87 · Compare fibromyalgia, small fibre neuropathy and Sjögren’s disease from Home and the observation graph, then narrow to a pair or inspect a source.
+  - Scope. Workbench reader, domain fixtures, question navigation, localized copy and targeted frontend tests. No patient inputs, backend, dependencies or changes to the evidence matrix.
+  - Plan. Check the original studies and institutional guidance, model signs, investigations, same-study comparisons and co-occurrence separately, connect dossiers, then inspect mobile renders and test round trips.
+  - Risks and assumptions. A common symptom, an isolated test, eligibility, classification criteria and a diagnosis are different evidence. Conditional counts must retain their denominator, time order and population. No ranking or inference from pairs to a triple.
+  - Acceptance. All three pairs and the combined view have grounded explanations. Verify denominators and links, selection and return via touch, keyboard and browser navigation, English and French, dark and light, narrow phone to desktop.
+  - Validation. 30 comparison and navigation tests plus four treatment regressions passed. Scoped TypeScript, Prettier, ESLint and whitespace checks passed. Offline Chrome covered 16 states each at 320 (dark), 360 (English), 390, 768 and 1280 px. Reviewed 18 rendered PDF pages and checked 102 internal and 32 external annotations.
+  - Recovery. A filename collision overwrote the untracked treatment comparison module. Reconstructed it from the DES-86 offline bundle. The entire serialized treatment fixture matches DES-86 exactly (33,518 characters, seven interventions and four objectives). Original source comments and local names could not be verified. Condition comparison now lives in a separate module.
+  - Limits. Three curated profiles and three pairs. Only one direct two-group contrast, no ranked differential or estimated triple frequency. [Evidence notes](docs/product/knowledge-workbench/sources-and-decisions.md#des-87--distinguishing-three-conditions-and-reading-pair-reports).
+
+### DES-86 · Explore observations and gaps in a combined search
+
+- [x] DES-86 · Add a mobile graph of observations for the same query, with reversible topic exploration, publication inspection and dossier access.
+  - Scope. ConceptSearchDialog, conceptSearch, the typed excerpt index, localized copy, study details and targeted frontend tests. Keep the existing matrix and authored comparisons. No backend or dependency changes.
+  - Plan. Verify counts, model each study group and its reported measures, render a bounded graph with separate branches, keep missing specificity visible and preserve the search across view switches. Inspect screenshots and test the offline reader.
+  - Assumptions and risks. Four indexed studies. Co-mention, comparison arms and a common topic cannot establish a relationship or an underlying mechanism. Never merge study groups or generalize an eligibility condition.
+  - Acceptance. Check exact and broader measures, missing links, topic changes, evidence inspection and return, keyboard access, two to six terms, localized layouts from phone to desktop and both themes.
+  - Validation. 25 targeted tests passed across five files. Scoped TypeScript, Prettier, ESLint and whitespace checks passed. Exercised 22 states in offline Chrome at 320 (dark), 360 (English), 390, 768 and 1280 px. Checked folds, touch, keyboard, eligibility alone, active study and dossier return. Inspected 22 mobile PDF pages and verified 114 internal and 16 external annotations.
+  - Limits. Curated excerpt data and group descriptions for four papers. Two groups per topic at most in the sample. No new clinical inference, mechanistic link or search service. [Evidence notes](docs/product/knowledge-workbench/sources-and-decisions.md#des-86--observation-branches).
+
+### DES-85 · Compare several concepts without combining unrelated observations
+
+- [x] DES-85 · Start from fibromyalgia, burning in the extremities, fatigue and dry eyes on Home. Compare four publications, see gaps and explore documented links.
+  - Scope. Local search, QuestionHome, dossier fixtures, localized concept selection, evidence matrix, cross-study comparisons, provenance, EN/FR and targeted tests. Frontend only.
+  - Plan. Verify excerpts, model study scope and partial matches, implement a reversible selection and preserve it across study, dossier and search navigation. Inspect mobile captures before accepting.
+  - Assumptions and risks. Curated excerpt index for six concepts. A paper may contain separate measures, incomparable groups or results at a less precise anatomical level. A shared concept gives no individual diagnostic probability or causal link.
+  - Acceptance. Test partial and complete coverage, unsupported combinations, aliases and unrecognized terms, keyboard access, direct publication links, preserved selection, French and English, light and dark, phone to desktop.
+  - Validation. 21 targeted tests passed across five files. Scoped TypeScript, Prettier, ESLint and whitespace checks passed. Offline Chrome at 320 (dark), 360 (English), 390, 768 and 1280 px. Tested two, four and six terms, unresolved input, keyboard, touch, source URLs and return from both dossiers. Inspected 13 rendered PDF pages and verified 63 internal and eight external link annotations.
+  - Limits. Six localized terms, four curated publications and two manually documented comparisons. No live search, diagnostic prediction, joined patient data or automatically inferred relationships. [Source scope](docs/product/knowledge-workbench/sources-and-decisions.md#des-85--four-studies-and-their-limits).
+
+### DES-84 · Reach the dossier directly from Home
+
+- [x] DES-84 · Offer one search field and four starting points for the fibromyalgia dossier, a shared symptom, a studied intervention and a question about associated conditions.
+  - Scope. QuestionHome, WorkbenchView, questionSearch, dossier metadata, TopicDossier, GuideIndex, GuideMap, fibromyalgia fixtures, EN/FR, search and Home tests, design and source notes.
+  - Plan. Use the existing question search and the active dossier. Route typed results and shortcuts to the same views, retain the query and return focus. Verify mobile layout and compatibility with direct reporting and existing source searches.
+  - Assumptions and risks. Local editorial vocabulary only. Keep clinical scope on intervention results. Symptom examples cannot imply a diagnosis or ranking. Prevent suggested questions from turning unassessed topics into links.
+  - Acceptance. Test the four routes, accents and aliases, unmatched terms, Back and keyboard, article provenance, the active projection and search by ID, publication and existing questions. Inspect French and English, light and dark, phone to desktop.
+  - Validation. 19 targeted tests passed across four files. Reran both affected journeys after adjusting the symptom subtitle. Scoped TypeScript, Prettier, ESLint and whitespace checks passed. Offline Chrome at 320 (dark), 360 (English), 390, 768 and 1280 px. Tested keyboard, touch, browser Back, result focus, grouped links, the report handoff and retrieval after local application. Inspected 13 rendered PDF pages and verified 57 internal and 27 external link annotations.
+  - Limits. Curated EN/FR terms, prefix matching and local fixtures only. No unrestricted question answering, diagnostic predictions or live search service. [Source scope](docs/product/knowledge-workbench/sources-and-decisions.md#des-84--starting-from-a-symptom-or-intervention).
+
+### DES-83 · Follow a reported gap through appraisal and back to the reader
+
+- [x] DES-83 · Connect a practitioner report about coeliac disease to the existing contributor and reviewer queues, then return to the enriched neuropathy dossier.
+  - Scope. Workspace, editorial queue, guide coverage, dossier entry, typed case and projection, EN/FR, Home and workflow tests, product notes. Local frontend only.
+  - Plan. Verify the publications, design a single report with a source locator, select direct evidence from a local library, review the proposed association and separately apply it to the demonstration. Reopen the article with the original sources and limits.
+  - Assumptions and risks. Simulation in one mounted workspace. No transmission, identity checks, patient information, automatic clinical validation or live literature search. Preserve the denominator and keep broader neuropathy evidence outside the small fibre estimate.
+  - Acceptance. Check deduplication, queue handoffs, changes requested, resubmission, explicit editorial application, frozen evidence, reciprocal navigation and residual gaps. Test FR/EN, mobile to desktop, keyboard and source links.
+  - Validation. 15 targeted tests in WorkbenchHome, readingPaths and coverageFile. Scoped TypeScript, ESLint, Prettier and whitespace checks. Offline Chrome at 320 (dark), 360 (English), 390, 768 and 1280 px. Tested a return for verification, application with two sources, a single-source draft, keyboard controls, direct and indirect entry, reciprocal links, history, saved map and reset. Reviewed 19 mobile PDF pages and checked link destinations.
+  - Limits. One fixed report, three preselected publications and one possible relation type. No external send, persistence of the report, real identity controls, exhaustive search or clinical approval. [Evidence and limits](docs/product/knowledge-workbench/sources-and-decisions.md#des-83--appraising-the-coeliac-disease-report).
+
+### DES-82 · Separate scientific uncertainty from gaps in the dossier
+
+- [x] DES-82 · Help practitioners distinguish documented possible causes, disputed associations, hypotheses and topics missing from a curated map.
+  - Scope. GuideConnections, coverage disclosure, typed network and small fibre neuropathy fixtures, EN/FR, Home and path tests, design and source notes. Frontend only.
+  - Plan. Verify study populations and endpoints. Group existing and new traversable links by their stated relation. Keep the scope of the editorial review in a separate source-backed disclosure. Preserve path context and original citations.
+  - Assumptions and risks. An illustrative corpus cannot measure completeness. A study without an associated condition is different from an unreviewed topic. Never infer causation, a diagnosis or a testing recommendation.
+  - Acceptance. Check both directions, conflicting study results, hypothesis limits, document anchors and saved paths. Verify that missing topics cannot form edges. Inspect mobile through desktop, keyboard access, FR/EN, light and dark.
+  - Validation. Twelve targeted Vitest cases passed (seven Home journeys and five reading path tests, extended local worker timeouts). Scoped TypeScript, Prettier, ESLint and whitespace checks passed. Verified offline Chrome at FR 390, 320 (dark), 768 and 1280 px and EN 360 px, including touch, keyboard, focus, scroll and map replay. Reviewed 12 French PDF views with 76 internal links and 27 source annotations. [Sources and limits](docs/product/knowledge-workbench/sources-and-decisions.md#des-82--evidence-limits-and-editorial-coverage). Manual sample without clinical validation.
+
+### DES-81 · Resume documentary exploration
+
+- [x] DES-81 · Let a reader retrace a route, keep selected branches and reopen the corresponding subgraph.
+  - Scope. TopicDossier, GuideConnections, exploration state and UI, workbench EN/FR, Home tests and product design. Frontend fixtures only.
+  - Plan. Separate the active route and recent branches from the deliberately saved map. Reconstruct each route against current guide links. Reuse the same articles, evidence, group controls and back navigation.
+  - Assumptions and risks. The directory uses curated guides. Keep only selected route identifiers in this tab, never patient information or clinical conclusions. Reading order cannot supply a missing scientific relationship.
+  - Acceptance. Check branching, two paths to one treatment, return focus and scroll, reload, removal, invalid or blocked storage, original citations, keyboard access and mobile through desktop in both languages and themes.
+  - Validation. Ten targeted Vitest tests passed (six Home journeys and four path tests, extended local worker timeouts). Scoped TypeScript, ESLint, Prettier and whitespace checks passed. Verified offline Chrome navigation, restoration after reload, stale path removal, FR to EN switching and keyboard focus at representative widths from 320 to 1280 px. Reviewed 17 French mobile PDF pages with 108 internal links and 33 source links. [Design and limits](docs/product/knowledge-workbench/design.md#des-81--returning-to-an-exploration).
+
+### DES-80 · Follow evidence links in both directions
+
+- [x] DES-80 · Refocus the differential map on small fibre neuropathy, distinguish possible causes, associated diseases and studied treatments, and follow a link back to its source.
+  - Scope. Typed guide relations, fibromyalgia and neuropathy fixtures, DossierPane navigation, EN/FR, Home tests and product references. No backend, prescribing workflow or patient inputs.
+  - Decision. Define each connection once, with explicit wording in each direction. Keep the symptom selection, active topic, reading position and focus. Revisit an earlier node without accumulating a loop.
+  - Risk. A shared feature need not imply a diagnosis or cause. Keep eligibility of studied populations, uncertainty, trial outcomes and guidance separate. Use a limited, manually curated sample.
+  - Validation. Five focused Home journeys and scoped TypeScript, Prettier, ESLint and whitespace checks passed. Exercised every link in offline Chrome with touch, keyboard and desktop navigation. Checked FR 390, 320 (dark), 768 and 1280 px and EN 360 px. Verified 13 mobile PDF views, 40 external source annotations and internal links. [Clinical scope and evidence](docs/product/knowledge-workbench/sources-and-decisions.md#des-80--bidirectional-small-fibre-neuropathy-links). Editorial sample without clinical validation.
+
+### DES-79 · Map shared features in the diagnostic review
+
+- [x] DES-79 · Compare fibromyalgia with overlapping or coexisting conditions by a shared feature. Keep the existing practitioner dossier and source inspection.
+  - Scope. Extend the typed guide, GuideIndex, fibromyalgia readings, EN/FR and WorkbenchHome tests. No production service, treatment workflow or patient record.
+  - Decision. A small labelled tree shows parallel branches. Switch between clinical patterns and documented investigations without losing the shared feature. Every branch opens the underlying sources.
+  - Risk. An unranked, partial set of examples could imply exclusion, diagnostic likelihood or routine testing. Explicitly separate population, testing context, recommendation strength, test accuracy and study design.
+  - Validation. Four targeted Home journeys, scoped TypeScript, Prettier, ESLint and whitespace checks passed. Offline Chrome exercised FR at 320 (dark), 390, 768 and 1280 px and EN at 360 px. Verified all seven branches, both tabs, the reassessment article, keyboard navigation, scroll restoration and source targets. Reviewed 15 mobile captures and 27 external PDF annotations. This is a limited, medically unvalidated sample with no patient-specific interpretation.
+
+### DES-78 · Compare international guidance and revisit the diagnosis
+
+- [x] DES-78 · Compare six questions across dated international sources and consult three diagnostic topics independently from the practitioner dossier.
+  - Decision. Filter by agreement or differences and isolate US approval. Keep the two original acupuncture access paths on shared evidence. Preserve the French treatment guide and comparison tools.
+  - Scope. GuideIndex, TopicDossier, typed dossier and source fixtures, EN/FR and WorkbenchHome tests. See [DES-78](docs/product/knowledge-workbench/design.md#des-78--compare-positions-by-question).
+  - Risk. Scope differences, missing positions, approval and conflicting findings can be misread as blanket treatment advice. Keep source type, date and uncertainties visible. Clinical criteria allow other diagnoses. No individual evaluation or treatment rule.
+  - Validation. Four targeted Home journeys passed with extended local timeouts. Scoped Prettier, TypeScript, ESLint and whitespace checks passed. Exercised mobile taps, keyboard access, restored filter, scroll and focus in offline Chrome. Inspected FR at 390, 320 (dark), 768 and 1280 px and EN at 360 px. Verified 15 linked mobile captures and 34 external source annotations. The prototype is a selected editorial draft without clinical validation or live updates.
+
+### DES-77 · Consult the French HAS treatment strategy
+
+- [x] DES-77 · Open all three treatment lines and the conditions for adding an intervention directly from the adult fibromyalgia dossier.
+  - Validation. Three focused Home journeys passed with extended local timeouts. Scoped Prettier, TypeScript and ESLint passed. Verified direct access to every line including third-line first, the source diagram, recommendation page targets, comparison return, restored focus and keyboard operation. Reviewed the revised French layout at 390, 320 (dark), 768 and 1280 px and English at 360 px in offline Chrome. Captured six French mobile views. The standalone reader starts in the dossier. No clinical validation, treatment eligibility engine or individual data.
+  - Decision. A single overview exposes the conditions before any tap. Each line opens independently with a link to the original scheme and page-specific supporting recommendations. Keep the prototype status separate from the French publisher. No teaching case, intake, calculated eligibility or treatment plan.
+  - Scope. Workbench dossier model and view, fibromyalgia guide fixture, EN/FR, Home tests and product notes. Reuse the local comparison and publication links.
+  - Risk. A sequence of steps could imply a mandatory medication trial. Distinguish shared reassessment from technique-specific opinions and preserve complementary non-drug options.
+  - Validation plan. Check the original HAS scheme and detailed text. Exercise direct third-line entry, returns with focus, page links and comparison access. Inspect the mobile render, French and English, dark mode and keyboard navigation. Run focused Home and scoped frontend checks.
+
+### DES-76 · Return to a reference dossier
+
+- [x] DES-76 · Remove the teaching exercise from the practitioner experience. Keep direct access to evidence by outcome, available comparisons and documented conditions for use.
+  - Validation. Two focused Home tests passed with extended local timeouts. Scoped Prettier, TypeScript and ESLint passed. Verified direct comparison, source links, joint study status and return focus in offline Chrome. Checked French at 390, 320 (dark) and 768 px, English at 360 px and keyboard navigation. Removed consultation scripts from the comparison notes and used outcome labels instead of intake prompts. The prototype uses an isolated documentary corpus and has no clinical approval.
+  - Decision. A knowledge base answers a question about interventions and sources. Do not model a visit, a fictional person, an assessment workflow or an individual care plan. Keep published timing and evaluation criteria attached to their sources.
+  - Scope. Remove the DES-75 pane, fixture, model and translations from the frontend. Check existing dossier, comparison, Home tests and documentation. No production service changes.
+  - Validation plan. Exercise dossier entry, pain and sleep priorities, comparison, combination research, source access and back navigation in the browser. Run scoped frontend checks and Home tests. Check mobile layouts in both languages.
+  - Risk. Preserve the existing evidence and unrelated workspace changes. Retain the rejected design rationale in the decision record.
+
+### DES-75 · Follow pain and sleep over time (retired by DES-76)
+
+- [x] DES-75 · Let practitioners explore initial choices, changes over time and the next discussion in a fictional fibromyalgia case.
+  - Validation. Three focused Home journeys passed with extended local test timeouts. Scoped Prettier, TypeScript and ESLint passed. In offline Chrome, checked all five fictional courses, two starting plans, changing the next discussion, source links, keyboard access and return focus from both the overview and comparison. Reviewed French at 390, 320 (dark), 768 and 1280 px and English at 360 px. Shortened the first and last steps after reviewing mobile captures, added the shared baseline at entry and verified the revised screens. Captured a 13-page French walkthrough. These checks cover the prototype, without clinical or end-user validation.
+  - Decision. Reuse the dossier and the pain/sleep overview. Separate first-line choices from the comparison pair. Use fixed scenarios, a six-week example review and a subsequent checkpoint, with independent measures, prerequisites and source links. Do not prescribe, score patients, infer treatment response or collect health data.
+  - Surfaces. `frontend/src/workbench/{model,TopicDossier,StrategyPane,fibromyalgiaDossier,fibromyalgiaStrategy}`, EN/FR, Home tests, design notes and source index.
+  - Acceptance. Check alternative choices, mixed responses, tolerance and missing information, changing plans, provenance, source return and preserved comparison. Check mobile, narrow dark, English and desktop layouts and keyboard use. Run focused Home tests and scoped frontend checks. Capture the walkthrough.
+  - Risk. Dates and observed changes are fictional. Keep separate the French guidance, outcome studies and illustrative course. Avoid inferring joint efficacy or automatic treatment escalation.
+
+### DES-74 · Distinguish tested combinations from separate findings
+
+- [x] DES-74 · Open combination evidence from pain and sleep priorities or a selected pair and return without losing work.
+  - Validation. Three focused Home journeys passed across runs with extended local startup and test timeouts. Fixed a detached keyboard return target and reran the affected journey. Scoped Prettier, TypeScript and ESLint passed. In offline Chrome, verified both direct records, the separate sources, an unmatched pair, treatment changes and return focus from the comparison and overview. Checked French at 390, 320 (dark), 768 and 1280 px and English at 360 px. Captured a 12-page mobile walkthrough.
+  - Decision. Keep comparisons of individual effects separate from evidence on a combined protocol. Use two directly studied examples and one explicitly indirect example. Match an exact unordered pair within the dossier. Never infer efficacy, compatibility or a recommendation from two separate results.
+  - Surfaces. `frontend/src/workbench/{model,TopicDossier,CombinationList,fibromyalgiaComparison,fibromyalgiaCombinations}`, EN/FR, Home tests, design notes and source index.
+  - Acceptance. Check direct study vs separate reports, unknown selection and reversed order, comparators and adverse effects, links, focus and retained choices. Test French mobile, narrow dark, English and desktop, run focused frontend checks and capture the journey.
+  - Risk. Findings depend on protocol, comparator, endpoint and timing. Missing coverage in this prototype says nothing about the whole literature. No backend changes or personalised therapy.
+
+### DES-73 · Several priorities before picking a treatment pair
+
+- [x] DES-73 · Let practitioners add or remove priorities, see separate evidence for each, and keep the pair and source context.
+  - Validation. Three targeted Home journeys passed with extended local startup and test timeouts. Scoped Prettier, TypeScript and ESLint passed. In offline Chrome, checked all eleven multi-goal subsets, per-outcome links, preserving a selected exception, priority order, returning to one goal, keyboard navigation and scroll restoration. Checked French at 390, 320 (dark), 768 and 1280 px and English at 360 px. Captured a 16-page mobile walkthrough.
+  - Decision. Keep single-goal navigation. Group examples by explicit editorial evidence tags across the seven records. Expose all other results, including uncertainty, without scoring or inferring simultaneous response.
+  - Surfaces. `frontend/src/workbench/{model,fibromyalgiaComparison,TopicDossier,OptionComparison,PriorityOptions}`, EN/FR, Home tests, design notes and source index.
+  - Acceptance. Check pain with sleep, another combination, all four priorities, undoing a choice, source return focus, preserving treatments and comparison row order. Run focused tests and scoped checks. Inspect mobile, dark, English and desktop layouts and capture the journey.
+  - Risk. Separate trial results do not imply joint response. Keep French prerequisites and medication cautions visible. Editorial tags are local demonstration data, without backend or clinical approval.
+
+### DES-72 · Explore interventions by goal before comparing
+
+- [x] DES-72 · Turn the multi-outcome picker into a goal-first overview, retaining all single-goal readings and direct comparison.
+  - Validation. Four targeted Home journeys passed with extended local startup and test timeouts. Rechecked both multi-goal journeys after adjusting the follow-up. Scoped Prettier, TypeScript and ESLint passed. In offline Chrome, checked all 28 outcome links, 21 pairs, goal changes, focus, scroll return and keyboard access. Tested French at 390, 320 (dark), 768 and 1280 px and English at 360 px. All four initial examples fit at 390 × 844. Narrow screens allow vertical scrolling. Captured a 17-page mobile walkthrough.
+  - Decision. Keep one dossier entry. Use four goal controls, four initial examples per goal, explicit access to the other three, traceable summaries and a retained pair. Move the chosen goal to the first row.
+  - Surfaces. `frontend/src/workbench/{model,TopicDossier,OptionComparison,fibromyalgiaComparison,fibromyalgiaAdditionalEvidence}`, EN/FR, Home tests, design notes and source index.
+  - Acceptance. Check sleep-specific examples, all four goals, seven interventions and their evidence, comparison and return, changing goals without losing a selection, keyboard and narrow screens, French and English. Run scoped frontend checks and capture the mobile journey.
+  - Risks. Treat initial examples as editorial navigation in a French adult dossier. Show uncertainty and gaps explicitly. Do not rank, recommend for a patient, transfer results between therapies or change backend behavior.
+
+### Technical backlog · deferred until design review
 
 ### Objective
 
@@ -32,7 +889,7 @@ Let an expert turn the same source passages into an independent draft, inspect f
 
 - Backend extraction, revision and role models, staging, inference, eligibility, authorization, projections and export. See the [module map](docs/product/knowledge-workbench/engineering.md).
 - Typed frontend client, contextual navigation, EN/FR evidence and disagreement views, review actions and export preview.
-- Backend fixtures, Vitest, contracts, isolated Playwright and a disposable Neo4j import test. The current planning change is documentation only.
+- Backend fixtures, Vitest, contracts, isolated Playwright and a disposable Neo4j import test. The design prototype does not satisfy these engineering checks.
 
 ### Assumptions
 
@@ -51,7 +908,7 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
 
 **Week 2 · Deliver a readable answer and compare it**
 
-- [ ] KW-05 · P0 (02,03) · Apply four versioned eligibility profiles before grouping, inference, derived outputs, caches and exports. Preserve effective weights, disagreements, explanations, study membership, withdrawal and invalidation. M04–M07, M09, M10.
+- [ ] KW-05 · P0 (02,03) · Apply versioned eligibility rules independently of the two reading modes before grouping, inference, derived outputs, caches and exports. Preserve effective weights, disagreements, explanations, study membership, withdrawal and invalidation. M04–M07, M09, M10.
 - [ ] KW-06 · P0 (03,05) · Import versioned H0 JSON and a frozen A0. Compare independent and assisted modes on six alignment outcomes and a separate coverage checklist. Enforce server-side authorization. RQ01–RQ04.
 - [ ] KW-07 · P0 (04,05) · Resolve one structured question, return one typed projection, display the bilingual card and pathway with anchored evidence in two actions. Demonstrate simulated replay without a provider. V01, V04–V06.
 
@@ -64,7 +921,7 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
 **Week 4 · Verify and rehearse**
 
 - [ ] KW-11 · P0 (04,05,09) · Calibrate three passages under an approved spending cap, record actual costs and one true machine draft. Keep synthetic faults and manual examples separately labelled. Expand only if budget and verification allow. RQ06, RQ07.
-- [ ] KW-12 · P0 (08–11) · Exercise the full walkthrough on desktop and mobile, including a stale profile, shared omission, critical error, replay without a provider and preloaded export. Report measured observations and failed checks. Repeat legacy baselines. All 25 acceptance cases.
+- [ ] KW-12 · P0 (08–11) · Exercise the full walkthrough on desktop and mobile, including a stale eligibility policy, shared omission, critical error, replay without a provider and preloaded export. Report measured observations and failed checks. Repeat legacy baselines. All 25 acceptance cases.
 
 **After the bounded pilot**
 
@@ -83,7 +940,7 @@ Silent scope merging, losing a negation, information leakage through prior views
 
 ### Status
 
-Planned on 2026-12-16 against `630bdfe0`. No implementation or clinical validation. Start with **KW-01**. Update this block and the checkboxes as evidence changes. Existing work below remains independent.
+16 December 2026 · DES-01–13 cover the local prototype only. Next, observe practitioners and experts using the walkthrough. No human acceptance or clinical validation yet. KW-01 remains the first later technical task. Existing work below remains independent.
 
 ## Synonym resolution of new entities (2026-12-03)
 

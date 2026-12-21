@@ -16,13 +16,71 @@
 | [Evaluation signatures](https://github.com/thibaut-d/hyphagraph/blob/630bdfe0faf55d2c28dd11db6fb29d3f1cf218bd/backend/app/services/extraction_evaluation.py#L549-L566) accept additional roles. Existing [imports](https://github.com/thibaut-d/hyphagraph/blob/630bdfe0faf55d2c28dd11db6fb29d3f1cf218bd/backend/app/api/import_routes.py) and [exports](https://github.com/thibaut-d/hyphagraph/blob/630bdfe0faf55d2c28dd11db6fb29d3f1cf218bd/backend/app/services/export_service.py#L265-L313) serve general data exchange. | Require scope and logical fidelity in comparisons, including extra exceptions. Use a typed archive for replay. Reuse validation and file delivery patterns, with a separate compact projection exporter. | A role superset with an added mandatory condition fails exact matching. Check V07 and RQ05 independently. |
 | [Provider usage](https://github.com/thibaut-d/hyphagraph/blob/630bdfe0faf55d2c28dd11db6fb29d3f1cf218bd/backend/app/llm/openai_provider.py#L147-L167) can expose zero counters when provider data is absent. [Reading cache](../../../backend/app/services/inference/response_cache.py) supports keyed results. | Expose whether usage was reported. Persist pending charges in a transactional ledger. Include scope, reader visibility and policy in cache identity. | Simultaneous final calls, a provider timeout and a project role change cannot cause overspend or reveal an unauthorized result. |
 
+## Attributed clinical summaries (DES-90)
+
+The prototype requires a source kind on each `ComparisonSource`. A `ComparisonPair` has an optional contextual statement and a required summary, each with its own source. `ComparisonAnswer` presents them in editorial order and exposes the detailed findings separately. `DossierArticle.summarySources` can link one or two references beside a summary. Reuse shared references across entry points. Never infer authority from a URL, order, study count or model output.
+
+For integration, bind each statement to reviewed, versioned passages with an explicit role, scope, issuer, jurisdiction and review decision. Preserve source-specific grades, outcome certainty, disagreements and shared study identifiers through projection. A version change must invalidate affected review decisions before reuse. The [medical editorial rules](model-and-evidence.md#medical-attribution-and-source-priority) belong in the configured domain policy. The frontend fixtures implement display only.
+
+## A short reading path (DES-89)
+
+This supersedes the DES-88 entry point. Keep the optional map in the dossier directory. Reloading a comparison or changing its selection must never add a finding from an unrelated pair. A comparison pair carries a cited summary and study notes. A pair with a highlighted interpretation can additionally appear under Tests and in matching Home results. The density, clinical definition and interpretation reuse the objects from the detailed reading. Keep a distinct source for each claim. Preserve methods and denominators with the numbers even in an expanded mobile view.
+
+Search uses the current locale and explicit phrases in the domain pack. It normalizes accents, punctuation and word order and requires the whole set of words. Do not ignore extra qualifiers. A unique answer opens a comparison scoped to its two topics. The unfiltered entry still opens all three. No additional reader mode, session role or live evidence provider is required in the prototype.
+
+When a service supplies this result, bind its display to the current reviewed revision and suppression state. Only use the direct answer for the matching scope. Keep links to each source and expose unresolved conflicts at first reading. A timed usability check must record reading accuracy and time to locate the source separately.
+
+## Reading a map of related concepts (DES-88)
+
+A comparison optionally supplies a `TopicRelations` map. Show it when the selected topics include its subject on the patterns or tests tab. A map contains a subject, qualified branches, two related perspectives and an unresolved question. Each reading owns its explanatory copy, cited observations and explicit links. Keep clinical language and study selection in the domain fixture. The comparison and map share citation rendering and references. Reject missing or ambiguous reading keys.
+
+Keep the comparison mounted beneath the map. The lookup path extends `contrast/relations` with an optional reading key and retains the `compare/` prefix when entered through the observation graph. Replace the detail entry when following a related reading so one Back returns to the map. Restore keyboard focus to the last concept, then preserve the comparison tab, selected pair and prior graph state.
+
+For a service implementation, use stable concept and assertion identifiers independent of label keys. Attach source version, evidence locator, population, method, measured endpoint, uncertainty and review state to each assertion. Model the direction of a relationship only when the evidence supports it. A navigational link carries no causal meaning. Keep competing interpretations independently addressable.
+
+## Reading comparisons across topics (DES-87)
+
+Keep the comparison scope independent from the search and graph. The route can start on Home or inside the graph and can open a dossier without discarding the comparison. A typed two-condition Home search starts with that pair. The graph action and the default Home action open the full set. The current domain pack covers three conditions. Do not list these as competing diagnoses, derive an individual probability or infer a triple from pair reports.
+
+The source of each note travels with its language and link. Keep clinical guidance, research classification and descriptive samples distinct. Only display percentages for explicitly matched study arms with denominators, outcomes and measurement precision taken from the same observation records as the graph. The remaining studies are contextual readings outside the original four-column excerpt index. A future service needs versioned, independently reviewable excerpts including the definition of each case, the recruitment direction, any comparator, time order and the unit of analysis. A criterion count, a comparison and a chronology are separate assertions.
+
+## Group-specific observations in combined search (DES-86)
+
+Only authored group observations can become leaves. Store the source revision, exact population, joint eligibility terms, denominator, measured outcome, any broader measure and its count together. A study-level hit can concern eligibility alone. Identical terminology in two groups is insufficient to draw an observation between them. The arms of a comparison are independent branches. The same group under two required subjects retains one identity and count. The current reader renders at most two branches per topic in the sample. A service-backed reader will need a bounded subset and explicit access to further groups.
+
+Resolve the graph against the matrix selection. Keep the current topic if it contains that study, then prefer a requested topic in the study, then use index order. Show an explicit empty state if no eligible observation matches the selected publication. An authored reason for switching topics is meaningful only in the scope of its study. A future service must supply durable study, group and observation revision identifiers in place of in-memory references, enforce visibility at every step and verify the excerpt and publication status before returning counts. Number and wording in this design fixture require independent editorial review.
+
+## Comparing indexed excerpts (DES-85)
+
+Keep search and scientific assertions separate. For each publication revision, store the exact excerpt and locator, population, reported concepts, broader measures and explicit limits. An unindexed item is unknown within that excerpt. Only a reported measure counts toward complete coverage. A matching column is a publication-level result. Claims of joint occurrence would require a separately sourced analysis of that intersection in the same participants.
+
+Use explicit aliases per language and expose any unresolved term. Preserve the editorial order of publications. Initially select the study with the most exact matches. Break ties by the number of broader matches, then by editorial order. This is a navigation choice independent of evidence quality. Cross-study links require an authored common topic and one other selected term on each side. Never turn a shared topic into a new association or recommendation. A future index must recheck visibility, document revision and withdrawal status before resolving either side.
+
+## Home search and dossier destinations (DES-84)
+
+Keep search separate from inference. An editorial term can point to a directory, a symptom comparison within a guide or an article with a selected relation group. It supplies no assertion, probability, treatment ranking or review status. Keep a single corpus of readings, link labels and citations. Resolve every candidate against the visible revision before listing it. A reference-only mention is never enough to expose a traversable link.
+
+In the prototype, labels and alias lists are localized. Search is deterministic prefix matching across the words of a single entry. It folds accents and ligatures. The question and publication search retains its existing single-record constraint and exact assertion identifiers take precedence. No free-form interpretation, live indexing or automatic expansion of the domain vocabulary is implied.
+
+A future index should use stable destination IDs, locale, explicit aliases, scope and revision. Recheck permissions and projection membership when opening a result. Invalidate outdated destinations on revision or withdrawal. Keep the query in the mounted workspace and store only a destination key in navigation history. Return from the workshop to the results without reopening the previous modal.
+
+## Reviewing a reported gap (DES-83)
+
+The prototype tracks one case in memory. Keep the report, proposed association, review decision and editorial application distinct. A future service should deduplicate open reports by dossier revision, question and scope. Preserve the reader's route independently of that key. Queue membership follows the latest case event, with one active owner at a time. An approval awaiting application still belongs in the review queue.
+
+Freeze each submission with source revision IDs, passage locators, eligibility reasons, denominators, proposed wording and relation type. Record actor, time, return reason and checks on each transition. Verify roles server-side and require fresh review if the proposal, evidence or target revision changes. Applying a reviewed revision should atomically update reciprocal links and residual coverage. When several links have different source sets, attribute evidence per link. Keep an unassessed topic out of traversable paths. See [the appraisal example](sources-and-decisions.md#des-83--appraising-the-coeliac-disease-report).
+
+## Reading a coverage gap (DES-82)
+
+Return coverage metadata separately from resolved relations. Bind a comparison to a guide revision, reference document revision, locator and editorial scope. A mention with no appraisal in that scope may link to the document but cannot create a scientific assertion, a traversable edge, a negative vote, or a recommendation. Suppression by a profile, retrieval failure and no match within the chosen scope need distinct states. An out-of-date comparison must be flagged for review before it is shown as current. On replay, preserve the directional label for a disputed association or hypothesis, including on the reverse link. The frontend sample declares this metadata manually.
+
 ## Storage and service responsibilities
 
 Use the existing FastAPI → Pydantic → service → repository pattern. Keep PostgreSQL as the only durable system of record. First prove a pure transformation on simulated fixtures. Then decide which records can reference existing immutable revisions and which need new persistence.
 
 | Logical boundary | Minimum invariant |
 | --- | --- |
-| Project, membership, domain version, profile version | Authorize against current membership on every operation. Domain vocabulary and eligibility policy have independent immutable versions. |
+| Project, membership, domain version, evidence scope and policy version | Authorize against current membership on every operation. Domain vocabulary and eligibility policy have independent immutable versions. |
 | Corpus manifest, source revision, anchor | Bind offsets to a particular representation and digest. Pin source metadata used by inference. Never resolve a historical reference through “latest”. |
 | Run, attempt and reservation | Separate a stable extraction key from individual attempts. Enforce one active dispatch per key. A timeout after dispatch requires reconciliation before resending. |
 | Draft assertion, revision, role, group, dependency | Require membership in the same project and valid referenced revisions. Keep original IDs on imports. Reject cross-snapshot references unless explicit lineage permits them. Preserve typed nested expressions. |
@@ -39,15 +97,204 @@ Names describe intent, not existing endpoints. Choose exact route names after in
 | --- | --- | --- |
 | Prepare corpus | Revision references, page spans, domain version, authorized text scope | Manifest, coverage states and validation messages. No completeness flag with gaps. |
 | Stage input | Manifest, arm, origin, import or bounded extraction specification, idempotency key | Preview, typed assertions, unresolved terms, anchors, attempts, spend and reject reasons. No cross-arm inputs. |
-| Freeze and compare | Expected working revision, immutable pair, dictionary and profile versions | Hashes, eligible units, excluded counts, semantic outcomes and justification differences. Deny early reveal. |
-| Resolve view | Snapshot, typed question, profile, focus, expansion and selected IDs | A single projection used by every representation. Return omissions, reasons and an explicit empty state. |
+| Freeze and compare | Expected working revision, immutable pair, dictionary and policy versions, evidence scope | Hashes, eligible units, excluded counts, semantic outcomes and justification differences. Deny early reveal. |
+| Resolve view | Snapshot, typed question, evidence scope, focus, expansion and selected IDs | A single projection used by every representation. Return omissions, reasons and an explicit empty state. |
 | Inspect evidence | Projection and assertion revision IDs | Permitted passages, source metadata, calculation, contributions and history. Recheck access after revocation. |
 | Record review | Working copy, expected revision, alignment, disposition, reason and verified anchors | New revision and append-only event. Return a conflict for a stale editor. No silent overwrite. |
 | Export | Projection ID or authorized review archive ID and exact format | Immutable package and checksums. Reject stale or mismatched selections. An audit archive has broader permissions than a compact export. |
 
-Use the [existing error envelope](../../development/CODE_GUIDE.md). Display one actionable error per failure. Revalidate exports on download. Scrub provider secrets and sensitive raw traces. Version caches by effective permissions. Change of role, withdrawal or profile must evict current dependent content, including browser history restoration. Previously downloaded files cannot be recalled. Include the snapshot date and a way to check currency.
+Use the [existing error envelope](../../development/CODE_GUIDE.md). Display one actionable error per failure. Revalidate exports on download. Scrub provider secrets and sensitive raw traces. Version caches by effective permissions. Change of role, withdrawal or evidence scope must evict current dependent content, including browser history restoration. Previously downloaded files cannot be recalled. Include the snapshot date and a way to check currency.
 
 ## First slice and rollout
+
+### Transition from the local design study
+
+The [development prototype](design.md) supplies an entire public fixture in one browser process. This makes its reveal control a demonstration only. Never pass private or blinded content through that provider. Before wiring a real project, keep the current KW sequence and require these boundaries.
+
+1. Characterize existing inference first in the later technical phase. Keep legacy IDs and scoring untouched. Treat the displayed formula, grades and eligibility decisions as fixture examples. Remove them with the mock provider.
+2. Introduce project-scoped operations through the existing typed client. Return separate authorized responses for H0 authoring, A0, R and H1. Reveal only after freeze and authorization. A role change must discard in-memory state, saved selections and responses in flight. Assign immutable source revisions, normalized offsets, digests and evidence permissions on the server.
+3. Replace the static array with a resolved projection per question and evidence scope. Send compact IDs, participants, ordered guards, mandatory dependencies, inclusion reasons and a stable focus mapping. Do not assume the first assertion owns every branch. A partially eligible scope needs a new, eligible summary and graph. The client must never reuse the previous summary. Keep local folding and zoom separate from eligibility.
+4. Load evidence by projection and revision. Record H1 as a new authorized revision with an expected predecessor, verified anchors and an idempotency key. A conflict requires a fresh comparison. Rebuild dependent projections on correction or withdrawal. Client-local H1 text cannot confer approval.
+5. Hand the exact selection to the server exporter. Verify topology, actor, policy, revision and locale before delivery. Re-run the negative controls, cross-arm access tests and double-import checks in the existing plan. Use non-medical configuration controls before generalizing the health examples.
+
+### Publication identity and quantitative evidence
+
+Preserve the publication, revision and original language separately from the interface locale, excerpt and translated interpretation. Model issuing authority, applicable jurisdiction(s) and population separately. An explicit unknown cannot mean worldwide applicability. The prototype covers France for guidance and no assigned policy jurisdiction for research. The research byline is a display string. Use structured authorship, publisher and version identifiers for integration.
+
+Use outcome-specific records for measure, comparator, horizon, direction of scale, uncertainty type and confidence level, evidence certainty, sample, study identifiers and heterogeneity. Store published results separately from any platform calculation. The examples cover mean differences only, with a zero null and lower scores favourable. Do not generalize this display to ratios, reversed scales or different populations. Require explicit evidence for overlap, including primary study IDs, arm and outcome membership, and unknown coverage. Context edges can carry multiple audit references. Keep distinct result edges and count documents independently of their locators. A partial response must not reuse an unrestricted cross-source summary. The local study withholds incomplete comparisons.
+
+Allow one publication to report conflicting values for the same measure. For AC3, keep the narrative and table counts with separate locators on the same assertion, show a discrepancy in both reading and audit, and omit the resolved count from JSON and Cypher. Never average conflicting counts or create extra source votes. Keep an unrecorded I² distinct from zero. A future resolution should cite the correction or adjudication while retaining the two reported values.
+
+### Publication overlap and provenance
+
+DES-56 compares one incoming analysis to the union of the previously mapped lists for the same outcome. In the local exercise the candidate metadata includes its reported estimate, the overview that assessed it, the two additional rows and their exact table locators. The candidate is inspectable from the read-only consensus. Only the editorial queue can create a decision. A reviewer can defer with a reason, document context after inspecting both additional papers, then separately approve unchanged practitioner text. Preserve both the candidate and the pre-existing disagreement. The panel plots reported intervals on one shared scale without deriving a replacement estimate.
+
+For a service implementation, pin the graph revision, publication and analysis IDs, comparison membership, localization, and exact card text to each sign-off. Check actor authorization, completeness and snapshot freshness server-side. Invalidate affected checks when their source or control mapping changes. Authorize publication separately. The prototype uses an isolated snapshot and an in-session event log with a simulated reviewer.
+
+The three-column check accepts complete, manually reconciled lists for specific pain analyses. Each entry pairs a curated paper identifier with its intervention and control counts in that analysis. The current fixture uses one identifier per paper across all lists. Reject empty lists, repeated columns and duplicate keys within a column. Count one appearance per paper per selected analysis. Show papers present in at least two columns, in every column, or with different group sizes. Recompute the counts when the set of columns changes. An inspection-only list adds no assertion, vote, recommendation, export edge or review decision.
+
+For a service implementation, resolve PMID and DOI aliases before comparing stable paper IDs. Use separate analysis IDs even if two figures share a URL. Require explicit evidence for links between papers, trial registrations, cohorts, arms, outcomes and time points. Record provenance for each match and make unresolved identity visible. A repeated article is an audit signal. Neither the repeated appearance count nor the number of distinct articles is a weight or an estimate of independent trials.
+
+The two-set fixture links each row to a specific result, analysis locator and publication identifier. Reconcile arm counts against that result only. Preserve the difference between study, report, arm and participant identity. A production contract needs versioned mappings, review of ambiguous matches and an explicit coverage flag for partial lists. The interface must distinguish a missing mapping from confirmed absence before offering a comparison.
+
+Use the finding ID as the shared focus of Relations and Sources. A role belongs to the assertion. A primary report belongs to a documented analysis row and can occur in multiple analyses. Keep provenance links outside the scientific contour. In the scoped view, intersect each secondary analysis with the focused set before drawing its outline. Retain the report ID only while a matching row exists. Selecting a shared report preserves the active finding. Selecting a unique report in the comparison opens its owning finding. The overview has no mapped trial rows.
+
+Local history and saved views carry the active layer, finding, selected role term, report PMID, comparison scope, pins and zoom. The prototype uses distinct term keys for its five roles. For repeated terms in a larger corpus, use a stable participation ID with a role binding and validate all references against the authorized snapshot when restoring state.
+
+For the local summary, attach report URLs and the analysis locator to each mapped finding edge. A JSON audit also carries the analysed arm counts by PMID where verified. The overview edge carries the table locator and the IDs of the two reviews shown here. Its own primary reports remain unmapped. The report map is an inspection layer and selecting a report does not change admissibility, votes or the export selection.
+
+### Multiple outcomes in a shared comparison
+
+The acupuncture projection in Pain-18A has two inputs (intervention and comparator), one comparison node scoped to the population and condition, and six outcome branches. Two role links lead to the comparison. Nine independently addressable result links point from it to outcome nodes. Parallel edges keep their assertion IDs even where both endpoints coincide. One outcome may appear again for a different follow-up window. Only displayed findings contribute audit references or source IDs to the nodes. An isolated branch retains both inputs and its own findings. Folding only controls detail. Use a new snapshot when membership changes.
+
+The report viewer uses three coverage levels. AC1 and AC2 include per-arm analysis rows. AC4–AC8 carry bibliographic references only, identified separately in JSON and Cypher. Never reuse sample sizes, arm notes or primary result excerpts from another analysis. AC3 and AC9 have no assigned primary list. Only show links between findings in the selected outcome group. Use a null value of one for risk ratios. The conflicting AC9 counts and certainty statements require inspection and cannot supply a resolved study count. The French guideline is contextual and stays outside the projection.
+
+### Explaining a grouped result
+
+The local provider binds a translated headline and rationale to the complete, ordered member IDs of each outcome group. The trace is read-only. In the acupuncture fixture the population, intervention and control are fixed. Within that question, an estimate of the same outcome in another branch has a different or mixed time window. Other estimates address different outcomes. Account for all nine exactly once. A scope explanation may inspect a different result but never appends that result to the exported selection. If the evidence filter leaves only part of the comparison, suppress the draft and show the existing eligibility view.
+
+For a future provider, return revision-bound editorial wording with the contributing assertion revisions, policy and comparison rule versions, eligibility decisions, scope mismatches and review state. Bind the rationale to that exact snapshot. Require explicit comparison keys and mismatch reasons for population, intervention, comparator, outcome, unit and time before extending this beyond a single fixed question. Recheck the text whenever the membership, evidence or scope changes. Keep unknown coverage separate from a known absence of shared reports.
+
+For conflicting counts, carry the text, table and optional plot as separate located observations. On AC9, the relationship carries the conflicting certainty labels plus the plot URL, number of rows and number without an estimable risk ratio. Do not supply a canonical study count or treat those rows as a verified map of participants. The summary text is still a local reading aid. It is not a new inference or approval record.
+
+### Question-specific draft comparison
+
+The optional `draftReview` on a fixture question names a single frozen case. Resolve the supplied items against that question's assertion IDs and source revisions. Reuse the estimate, comparator, time and publication from those assertions. The six alignment outcomes and the separate coverage checklist are supplied test inputs. Apply eligibility to both sides before computing visible counts. Filters, decisions and returning to a graph never change those inputs.
+
+The prototype holds reveals in memory under snapshot, policy, evidence scope and case. This only tests navigation. The client already has the fixtures. KW-06 must separately authorize each artifact and omit forbidden fields, totals, labels and search results from the response. Persist H1 events under the run and alignment revision with immutable actor, locator, time, verification, reason, previous value and supersession. An approval would require an independent action on that precise revision. The local demonstration has no such action.
+
+### Reading and approval boundaries
+
+The local clinical brief is an editorial preview. Reading modes are free navigation on the same accessible question. Never store a profession or require registration to switch. Bind the projection to the effective evidence scope independently from presentation. A mode switch preserves the selected analysis and does not change admissibility, roles or publication status. Bind each applicability statement to a specific guideline revision and locator when one is available. Bind each benefit statement to the corresponding findings, comparator, population, outcome and follow-up. For this demonstration, the two rounded differences use the underlying negative pain estimates on 100-point scales. Keep their original signs and precision in the analysis and export. A contextual guideline has no vote in this projection and its presence cannot prove that the authority considered the displayed reviews.
+
+The acupuncture brief binds the displayed magnitude and certainty to AC3. The original signed estimate compares pain intensity against sham treatment across mixed follow-up times. Keep the clinical importance threshold attributed to the authors. The safety context and the two primary trial examples link to AC2 and its references. Preserve the independence of the national guidance. The three estimates share source material and remain separate in the graph and export. The new fixture snapshot separates these results and saved selections from the earlier two-review example.
+
+The pre-review checklist is temporary UI state scoped by snapshot, evidence scope and question. It has no effect on evidence, H1 decisions, eligibility or exports. A future service must separately authorize the versioned content available to the reader. Record the approved graph revision, evidence scope, target audience, jurisdiction, exact brief and language, reviewer, decision, time and rationale. Check those bindings again on a source, policy or graph revision. Never infer approval from reading a passage or completing a checklist.
+
+### Previewing the effect of a review
+
+The local projection joins the original brief to explicitly mapped findings in the active question. Use only eligible findings under the effective scope. Required context such as AC7 for AC8 must also be eligible. The same transition prepares the unsaved preview and the optional before and after text recorded on the H1 revision. Preserve each text's language. Replace only the selected entry for a pending decision. Retain the other entries in the proposed brief. Never infer a recommendation from an H1 edit.
+
+For a connected implementation, bind each proposal to its exact source and context revisions, question, target section, baseline brief revision, evidence scope, locale, policy and comparison run. Require independent permission for clinical review and a separate approval event for that edition. Reject stale bindings and require review again when a dependency changes. A new approved edition requires its own revision and explicit publication. The graph selection export must never include private proposals or review history implicitly.
+
+### Optional decision index
+
+The export dialog prepares its three panes from the same package as the download. Select events only after the comparison is revealed for that case and evidence scope. Intersect with the selected assertion IDs, resolve their audit references and pass only the explicitly listed fields to JSON. Never serialize the working revisions directly. In this example, `audit.review_log` has kind `simulated_working_copy`. Each entry records `audit_ref`, `revision`, `action`, `at` and `passage_checked`. Include `supersedes` only if a previous entry on that same reference is present. H1 numbers are local session identifiers. Gaps do not imply missing scientific results. The permission to attach the log resets on scope, format or evidence-index changes and on reopening. Approval status and graph identity never depend on that choice.
+
+The local projection uses globally distinct assertion IDs within one fixture. A connected implementation must bind decisions to a specific immutable assertion revision, run, snapshot, policy, authorized selection and permitted recipients. Recheck these bindings at download. Use an authorized comparison archive for complete decision provenance. The optional redacted log cannot reconstruct edits or prove authorization.
+
+### Paired observations across domains
+
+The [image benchmark](sources-and-decisions.md#image-classification-benchmark) needs a result type separate from a clinical effect estimate. Keep ordered system identities, metric, preferred direction, unit, protocol ID, dataset and paired numeric values on one versioned observation. Distinguish a measurement reported by the authors from a score they cite and a row from a benchmark registry. Version, split, resolution, hardware, batch and preprocessing are optional. Missing fields must remain unknown. Preserve table coordinates and column order through normalization. A production adapter must validate both system bindings, metric identity, unique protocol IDs and numeric ranges before exposing a series.
+
+The prototype requires the full series to pass the active filter. Project two model roles into one metric node and keep a separate result edge per protocol. The active row is a navigation choice. Changing the metric changes projection membership and the omission list. Retain the same observation IDs in the source view and in evidence links. Never infer independent replication from the number of files. A rate entered by a reader is a private scenario, outside the knowledge graph. Clinical grades and trial counts have no meaning in this export. Require a question-specific frozen comparison before enabling review for a new domain.
+
+### Manual draft boundaries
+
+The [manual exercise](design.md#trying-the-manual-exercise) receives a fixed set of source passages and optional source glossaries. Passages are independent of candidate rankings, question search results and review decisions. The direct entry suppresses the prepared reading. It is an interface demonstration. The local bundle contains examples, so it cannot establish a blinded evaluation.
+
+Keep the author's question, subject, predicate, object, prerequisite and exception distinct from the original text. Require an identifiable reference, locator and quotation. An optional author-supplied URL must use HTTPS and contain no credentials. The app does not fetch it or verify the quotation. A correction appends a numbered revision with actor, timestamp and its own source. Preserve separate statements even when the endpoints are spelled identically. The JSON download includes only the latest local revision of each statement, its source and the unreviewed status. It cannot serve as a frozen H0 import or audit archive.
+
+For a connected version, resolve the source revision and passage offsets before verification, store typed concept IDs selected by the author, distinguish modality from the verb and make logical scope explicit. Require a deliberate author decision to reuse a concept. Never collapse matching strings, merge disagreements or infer that a changed source justifies earlier wording. Retain all revisions under the authorized project identity. Only the server can enforce the [independence and freeze rules](review-and-evaluation.md).
+
+### Manual graph identity and choice
+
+The [manual graph](design.md#grow-a-manual-graph--des-38) uses draft-local concept IDs. Each statement revision stores the IDs of its subject, object and optional alternative alongside their wording. An explicit starting-point selection reuses a subject ID. New targets always receive fresh IDs. This yields one or more rooted trees, including independent entries with equal labels. The overview and JSON both use the same current revision per statement and the same endpoint map. A changed, unshared endpoint receives a new ID. Shared endpoints are read-only and the recording function rejects attempts to change or remove them. A predicate or condition correction preserves existing connections.
+
+The download distinguishes `single` from `any_of`. The latter represents two possible targets of one documented statement with shared qualifiers. It does not choose a route, assert exclusivity or imply that both apply. Each follow-up statement starts at one specific target and records its own passage. A document ID can have multiple passage IDs. The source tray groups by document ID and preserves the selected excerpt on each revision. Two excerpts from one document count as one publication.
+
+Before supporting multiple incoming connections, design explicit target reuse, handle cycles in traversal, and preview affected statements when changing a shared concept. Persist document version and passage coordinates separately from the concept identities. A source change must never reassign downstream evidence.
+
+### Parallel manual evidence
+
+The [comparison editor](design.md#comparing-manual-readings) supports a bounded exception to the fresh-target rule. A new source for a single-target statement explicitly reuses the ordered subject and object IDs from the current revision. It cannot change either endpoint or add an OR. The effect of collapsing parallel statements for traversal is still a forest. Draw the shared object and all of its descendants only once. The general relationship command keeps its original semantics.
+
+The source tray reuses the bibliographic records from the research example. The author sees excerpts and locations without prepared findings, numerical transformations, verdicts or grades. Multiple statements referring to the same publication do not establish independent replication. Different source IDs alone do not establish independence either.
+
+Only the author classifies two parallel statements. Require a distinct, ordered pair of statement IDs, the version of each statement, a classification, a nonblank reason, the local actor and a timestamp. Preserve the journal in page memory. A later correction to either statement invalidates the current assessment for that pair, even when the words look similar. Do not copy the previous decision into a new assessment. Keep the latest assessment per pair in the draft export, with a stale flag and the exact versions assessed. No comparison implies an empty list. A future adapter must bind the assessment to immutable revisions and enforce permissions and concurrent edit checks.
+
+### Context matching in the manual prototype
+
+The [review list](design.md#suggested-comparisons-in-a-manual-draft) and draft download share one rule, `manual-context-01`. It operates within one local draft. Enumerate the current statement revisions once per ordered subject and outcome ID pair, with the smaller statement ID first. Require at least one author-supplied context in the pair. Ignore alternatives. Leave unstructured drafts on the existing manual comparison path. The intervention and outcome are the two explicit endpoints. Neither a shared label nor a source identifier establishes this relationship.
+
+Compare population, comparator, result kind, time and unit. Compare the direction for two effect measurements, or the reported integer for two counts. Retain the difference between uncertainty and opposite directions. Normalize text to NFC with trimmed and collapsed whitespace. Preserve unit case. Compare other text without case and normalize leading zeroes on integer counts. Never interpret prose, infer missing values, merge concepts, convert scales or assume that two time windows coincide.
+
+1. Different populations, comparators or result kinds go into the separate group. Keep unknown fields visible even if a known mismatch takes precedence.
+2. Any missing required comparison field makes the remaining pairs incomplete. Two blanks do not establish equality.
+3. Keep time and unit differences visible for qualitative review. Flag direct numerical comparison as unsafe. Matching fields describe entered metadata only.
+4. Put stale human assessments first. Then prioritize contrasting findings, followed by other findings, preferring matching units and timing within either group. Incomplete and separate pairs follow, with previously assessed pairs last. Break ties by statement IDs.
+
+Retain pair IDs, versions, field names, missing values, differences, same-library-document marker, result contrast, review state and rule ID in `matching`. Author decisions remain in `comparisons`. This small local ranking does not establish a conflict, independence, evidence quality or relevance to a person. Free-text conditions, exceptions, protocols and overlap still require source inspection. Before wider use provide controlled identifiers, typed time windows, explicit applicability and indexed retrieval with the same test cases.
+
+### Manual consensus and local practitioner preview
+
+The [consensus journey](design.md#from-a-manual-comparison-to-a-practitioner-preview) starts from a selected manual statement and the current revisions sharing its ordered endpoints. Group by result kind. A common population and comparator appear only when supplied and matching across readings. Preserve every original passage and keep a pair assessment bound to its revisions. This projection provides navigation and a reading of the evidence. It does not pool studies, count sources as votes or feed production inference.
+
+The local acupuncture case links three specific passage IDs to the two pain analyses and the overview already in the corpus. Reuse the report intersection, original estimates, review-specific certainty and guidance record. The pain estimate in the card is the overview's published difference. Do not average it with the earlier estimates. The discrepancy between reported counts remains visible in the source detail. Do not assign a resolved count.
+
+The guided replay uses the manual editor's recording functions and explicitly identifies example entries in the draft and history. New edits are local author revisions. The unreviewed preview uses bounded bilingual wording. It requires the complete mapped group, the scoped fields and supported readings of the example, and a current assessment of the two measurements. Never rewrite a different judgment to fit the example. Unmatched text, contexts and extra parallel readings can be inspected without generating the clinical card. The prototype does not interpret prose. A future adapter should replace the bilingual example checks with reviewed concept, measure, passage and interpretation IDs and an explicit, versioned eligibility decision.
+
+The institutional layer is opt-in. Show the jurisdiction, issuer, year, page and reference outside the research count. The choice lives with the draft during the session. It cannot change a scientific assessment, add assertions to the manual download or modify the original practitioner view. A production workflow would require independent clinical review of all inputs and wording before any publication.
+
+### Practitioner editions and revision candidates
+
+The [version exercise](design.md#revising-a-card-while-preserving-the-edition-in-use) pins the example graph, its evidence context and the wording of a simulated French edition in page memory. It retains separate state for each language. Review events are append-only for that session. An arrival starts one candidate whose additional source and wording are excluded from the reader until a distinct activation event. A matching topic alone cannot authorize pooling or a wording change. The new text is prewritten for one comparator and unit mismatch. The ordinary card, earlier drafts and their exports never inherit this state.
+
+For integration, bind each edition to immutable source and assertion revisions, text, policy, locale, jurisdiction and a predecessor. Require idempotent arrivals keyed by source revision, exact dependencies for affected sections, authorization for each transition and a recorded justification for approval. Record separate review and effective dates. Atomically update the active reference only if the expected predecessor and approved evidence set still match. Any intervening edit requires renewed review. Historical links must resolve against the edition's own evidence manifest. The exercise simulates receipt and both editorial roles. There is no live watch, publication service or patient-level action.
+
+### Task navigation and ownership
+
+The local workbench route supplies optional navigation and search slots in the shared shell. The same controls move between the sidebar and the bottom bar. The shell on other routes keeps its original search and navigation. The question picker only searches the local corpus. It must never submit a local query to a production search endpoint.
+
+The active reading lives on the selection. The separate editorial workspace retains the reading beneath it. Keep comparison authorizations scoped to the review case and evidence policy. Offer comparison only where a case is bound. Copy only the title when documenting a selected question. Opening a blank graph must not seed a prepared answer. Store decision history, drafts and exercise editions independently of the displayed task. Entering the workspace cannot imply an account role or approval. These states remain local to the page and do not support shared links to private work.
+
+### Publication impact and editorial dependencies
+
+The version exercise adds a bounded impact projection in `cardImpact.ts`. Match population, intervention and outcome to a passage for inspection. Different comparators and units still require separate interpretations. Follow explicit reuse edges from those passages to reasoning steps. Group destinations by identity and keep every contributing path. Shared entities alone cannot create a dependency. Original institutional documents stay outside the editable projection.
+
+Keep the card edition journal separate from reasoned assessments of dependent passages. A revision request completes triage only. A changed input reopens the need for review of a dependent step and leaves its earlier reason readable. The local demo uses per-input event counts in an append-only session. Viewing the new publication in the graph cannot satisfy the approval check on the comparison screen.
+
+For integration, bind reuse to immutable passage and edition revisions. Resolve affected destinations on the server, deduplicate notifications by publication revision and destination, retain all paths and stop at already visited nodes. Compare exact input revisions when accepting a decision. Record actor, reason, time and the changed inputs. Protect the active edition with a separate authorized switch. Do not treat unresolved references, a newer study or a neighboring card's approval as authority to replace content.
+
+### Retraction and dependency scope
+
+The [retraction exercise](design.md#following-a-retraction-through-knowledge-dependencies) models a confirmed publisher notice against a document. The dependency projection retains original passage references and excludes the document from current counts for every linked finding. Multiple passages from one document count once per finding. Different papers may reuse trials. These counts establish neither trial independence nor an effect estimate. Each card in this exercise requires all of its inputs. Keep both paths to a shared descendant and create a single review item per affected edition.
+
+For integration, bind the scope to the verified notice and exact affected revisions. Distinguish full retraction from a correction concerning specific passages. Reject cycles and unresolved identifiers. Recompute affected outputs from retained inputs under the recorded policy. Model required versus optional inputs explicitly before extending this rule to other cards. Gate previous answers across search, cached readings, saved graphs and exports while blocking dependencies are unresolved. Preserve an audit view of excluded inputs. Deduplicate deliveries, invalidate stale sign-offs and require a new authorization for restoration. The exercise only affects the three fixture cards in the current language.
+
+### New evidence following a withdrawal
+
+The [recovery exercise](design.md#repairing-an-evidence-link-after-a-withdrawal) adds a passage to an uncovered finding. The original source stays excluded. Keep the report identifier separate from the passage identifier and the endpoint, comparison, analysis population, unit and time horizon. A newly indexed passage in an existing report can change the evidence without introducing a new independent study.
+
+Render the research projection from the current evidence and the reader trace from the edition's own evidence. A public suspension still points to the evidence available when it was issued. A new approved draft stays private until explicit publication. Check each required upstream edition at approval and again at publication. A suspended dependency blocks publication of the summary even if every finding has retained evidence. The example allows publication of a limited synthesis while an input carries a warning. Make that policy explicit per domain.
+
+The exercise uses one fixed replacement row and fixed alternative wording. For a service, pin both to immutable revisions, compare expected inputs on every decision, reject duplicate transitions and commit edition, provenance and notification atomically. Read state belongs to a recipient and a published edition. Never use an editorial preview to acknowledge a practitioner update.
+
+### Practitioner notification semantics
+
+The local multi-card exercise is available from the bottom of Home. It isolates the example subscriptions and restores the previous list on exit. Published dossiers take priority over exercise events. The FIRST hold is a fictional check of local wording. The R17 update concerns the glossary only and leaves the underlying assertion review status unchanged. The acupuncture event reuses the historical publication flow.
+
+For integration, require an explicit public impact classification and event identity tied to destination, language and edition. A subscription starts with the current event seen. Track read receipts per recipient and event, including for a new notice on an unchanged edition. Scope any bulk acknowledgement to the exact routine event IDs displayed. Keep unclassified releases out of that action. A reviewer preview must never record a reader receipt.
+
+Resolve active holds from authoritative publication state independently of delivery, filtering and read receipts. A hold remains visible until an authorized replacement closes it. Preserve all events for audit even though the prototype inbox projects only the latest public status per card. No delivery preferences or external channels are implemented here.
+
+### Topic membership and delivery windows
+
+The subscription exercise uses domain-supplied topic keys on questions. Combine direct follows and all matching topics for the current language. Retain the reasons and one receipt per destination. Removing any one reason preserves the others. Applying a subscription starts with the existing public event seen. A prior suspension still appears as active.
+
+The prototype compares publication times with the next chosen weekday at 08:00 in the browser's local calendar. The boundary is exclusive for new arrivals. An event at 08:00 belongs to the following week. A new weekday takes effect from the time of the change for queued items. Previously delivered updates remain in the inbox. Suspensions, cautions and resolution notices bypass scheduling. A digest shows the latest eligible event on each card in a fixed order independent of the read state. A newer public event can replace an older one in this local projection.
+
+The Home exercise replays two ordinary publications followed by a fictional editorial hold at 10:00. It filters these through the actual subscription set, keeps a separate clock and receipts, and leaves published dossiers in control. Ending the exercise restores the prior session. There is no background delivery.
+
+For service integration, persist the recipient's time zone, language, subscription reasons, effective dates, and immutable issue membership. Use stable topic identifiers independent of translated names. Deduplicate deliveries by recipient, destination, language and event. Recheck active holds before delivery and on opening the card. Delivery and reading need separate receipts. Store schedule revisions to support auditing across time-zone and daylight-saving transitions.
+
+### Shared review of one incoming publication
+
+The local contributor exercise uses the version intake, the matched outcomes of the impact graph and the existing card dependency topology. It projects two paths to one summary. It keeps the simulated retraction and the source passages for the new article separate. A single assignment can include both outcome questions. Each send preserves the instructions and explicit reasons for deferral. Method and outcome findings are separate journal entries. A resumed assignment retains earlier checks on the same snapshot. The synthesis waits for both outcomes. The version decision remains a separate action.
+
+For service integration, deduplicate concurrent assignments by canonical publication revision, dossier language, evidence snapshot and edition. Retain all passage and figure identifiers. Scope method findings to the reviewed methods and outcome findings to the specific outcome, comparator, population and time window. A new input must invalidate the affected findings and dependent decisions. Retain prior findings with reviewer identity and timestamps for audit. Record assignments and their queue transitions atomically. Never infer a practitioner release from the presence of review notes.
+
+### Technical rollout after design review
 
 Start with the R17–R19 JSON fragment and a supplied synthetic screen predicate. Check behavior using a deterministic, offline fixture before any paid run. The same service path must later consume validated provider output. Simulated content is clearly labelled at all times. A fixed return value in a React component cannot satisfy an acceptance case.
 
