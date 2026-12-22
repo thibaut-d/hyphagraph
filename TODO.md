@@ -88,6 +88,9 @@ identifiers, abstracts, provenance, null results and conflicting claims.
 Risks include false matches, retractions, double counting, incomplete abstracts,
 cost of model calls and approving unrelated pending work.
 
+Agents continuing PAIN-MA-25 can claim a batch in
+[Parallel extraction assignments](#parallel-extraction-assignments).
+
 - [x] PAIN-MA-1 [Search and screening register](backend/ingestion/pain_meta_20261221/README.md).
   Verified all 30 queries and 3,973 unique PubMed records. Matched 2,895 selected
   records to 2,895 distinct sources, including one DOI alias. Of these, 2,415
@@ -180,7 +183,7 @@ cost of model calls and approving unrelated pending work.
   API charges. Register and relation IDs are in
   `.temp/pain-ma/sol-followup-register.csv` and
   `.temp/pain-ma/sol-followup-relations.csv`.
-- [ ] PAIN-MA-16 After PAIN-MA-24, 2,306 selected sources still lack an
+- [ ] PAIN-MA-16 After PAIN-MA-34, 2,305 selected sources still lack an
   admitted relation. Continue reading the source queue and reconcile
   overlapping review versions and estimates requiring full text.
 - [x] PAIN-MA-17 Admitted and verified 51 relations from 50 sources with Sol
@@ -235,18 +238,63 @@ cost of model calls and approving unrelated pending work.
   Recheck all selected sources for distinct results, including comparators,
   populations, timeframes, neutral findings and adverse events. Record the
   disposition of each result and whether a full text was checked. Review the
-  147 pending proposals in `.temp/pain-ma/reprise-revue-tri.csv`.
+  remaining three pending geographic proposals in PAIN-MA-38 and prioritize the 2,224
+  selected sources with zero admitted relations by full-text availability.
+  The baseline queue is in `.temp/pain-ma/reprise-revue-tri.csv`. The
+  2026-12-22 review admitted 42 exact-evidence relations from five sources,
+  archived 38 superseded proposals and four coarser rTMS relations, and
+  documented three deferrals pending the geographic IBS results table. The
+  post-commit register is `.temp/pain-ma/revue-file01-verifie.csv`.
+  The second 2026-12-22 review resolved 29 proposals across six sources,
+  admitted 54 relations, archived four prior versions and verified 2,028
+  admitted relations corpus-wide. See `.temp/pain-ma/revue-file02-verifie.csv`.
+  The third 2026-12-22 review assessed all 79 remaining proposals across
+  44 sources. It replaced 63 proposals, rejected 13, and kept three pending.
+  It admitted 110 relations, archived 15 prior relations and verified a
+  total of 2,123 admitted relations. See
+  `.temp/pain-ma/revue-file03-verifie.csv` and
+  `.temp/pain-ma/revue-file03-historique.csv`.
+  The figure review admitted 66 verified numerical results, superseded 26
+  prior qualitative relations and verified 2,163 active relations in the corpus.
+  See `.temp/pain-ma/revue-file04-verifie.csv`.
+  The first coverage batch admitted 75 relations from 10 previously uncovered
+  sources, including primary and sensitivity results and distinct comparators.
+  The post-commit check verified 2,238 active relations in the corpus. See
+  `.temp/pain-ma/revue-file05-verifie.csv`.
+  The second coverage batch admitted 79 relations from 10 previously
+  uncovered sources and verified 2,317 active relations. The register
+  `.temp/pain-ma/revue-file06-verifie.csv` records estimates and source
+  revisions. Remaining results from these sources are tracked in PAIN-MA-42
+  through PAIN-MA-45 and the corpus-wide review.
+  The third coverage batch admitted 72 relations from 10 previously
+  uncovered sources and verified 2,389 active relations. The register
+  `.temp/pain-ma/revue-file07-verifie.csv` records estimates and source
+  revisions. Remaining results are tracked in PAIN-MA-46 through PAIN-MA-51
+  and the corpus-wide review.
+  The fourth coverage batch admitted 100 relations from 10 previously
+  uncovered sources and verified 2,489 active relations. The register
+  `.temp/pain-ma/revue-file08-verifie.csv` records estimates and source
+  revisions. Remaining results are tracked in PAIN-MA-52 through PAIN-MA-58
+  and the corpus-wide review.
+  The fifth coverage batch admitted 110 relations from 10 previously
+  uncovered sources and verified 2,599 active relations. The register
+  `.temp/pain-ma/revue-file09-verifie.csv` records estimates, scope and
+  source revisions. Remaining results are tracked in PAIN-MA-59 through
+  PAIN-MA-65 and the corpus-wide review.
+  The sixth coverage batch admitted 67 relations from 10 previously
+  uncovered sources and verified 2,666 active relations. The register
+  `.temp/pain-ma/revue-file10-verifie.csv` records estimates, scope and
+  source revisions. Remaining results are tracked in PAIN-MA-66 through
+  PAIN-MA-69 and the corpus-wide review.
 - [x] PAIN-MA-26 Audited all 2,895 selected sources and all 1,953 admitted
   relations against the current graph. Replayed strict validation for the
   1,907 linked proposals. Compared results manually for 12 sources and
   documented confirmed issues. See `.temp/pain-ma/audit-corpus-rapport.md`.
-- [ ] PAIN-MA-27 `.temp/pain-ma/audit-corpus-citations-a-revoir.csv:2`
-  Forty-five admitted relations across seven sources give a citation absent
-  from all saved source revisions. Re-ground each one in an exact passage
-  and preserve provenance through a new revision or place it back in review.
-  Link staged provenance where recoverable for all 46 unlinked relations.
-  The disposition of each of the 45 is recorded in
-  `.temp/pain-ma/audit-45-citations-decisions.csv`.
+- [x] PAIN-MA-27 `.temp/pain-ma/audit-corpus-citations-a-revoir.csv:2`
+  All 45 original relations with a citation absent from the source revisions
+  were superseded by evidence-backed relations while preserving their
+  historical records. The remaining admitted relation without a linked
+  proposal has an exact quotation and is tracked in PAIN-MA-35.
 - [ ] PAIN-MA-28 `.temp/pain-ma/audit-corpus-semantique.csv:2`
   Restore the confirmed omitted meta-analysis results and preserve their
   endpoint, timepoint, population and comparator. Recheck the quantitative
@@ -261,11 +309,509 @@ cost of model calls and approving unrelated pending work.
   sources and recorded source passages and proposed scope, comparator,
   safety-direction and relation-kind corrections. See
   `.temp/pain-ma/audit-45-citations-rapport.md`.
-- [ ] PAIN-MA-31 `.temp/pain-ma/audit-45-resultats-complementaires.csv:2`
+- [x] PAIN-MA-31 `.temp/pain-ma/audit-45-resultats-complementaires.csv:2`
   For PMID 39946383, represent the EHP-30 pain domain separately from pain
   intensity, add the neutral social-support and self-image outcomes, and
   reconcile the duplicated control-and-powerlessness and emotional-well-being
   estimates against the published forest plots.
+- [x] PAIN-MA-32 Admitted 22 evidence-backed relations from nine audited
+  sources. Marked eight superseded relations as duplicates without deleting
+  their records, including five cases from PAIN-MA-27. Added the attributed
+  CC BY 4.0 results excerpt for PMID 39946383 in a new source revision.
+  Verified every new passage and four results through the public API.
+  The corpus has 1,967 admitted relations, 2,305 sources without one, and
+  147 pending proposals. See `.temp/pain-ma/audit-suite-verifie.csv`,
+  `.temp/pain-ma/audit-suite-historique.csv` and
+  `.temp/pain-ma/audit-suite-suivi-corpus.csv`.
+- [x] PAIN-MA-33 Replaced 55 redundant or misclassified relations from
+  four sources with 25 verified relations and preserved the old records.
+  For the two Cochrane editions, kept pooled estimates, statistical effects
+  and clinical interpretation distinct, and recorded that the editions
+  share trials. Reclassified four study-level meta-regressions from the
+  attributed open-access text in PMID 40747709 and consolidated the overall
+  indirect active-treatment comparison in PMID 21199320. This addressed 29
+  of the original citation issues. The graph has 1,937 admitted relations
+  and 147 pending proposals. See `.temp/pain-ma/audit-snri-verifie.csv`,
+  `.temp/pain-ma/audit-moderators-verifie.csv` and
+  `.temp/pain-ma/audit-corrections-suivi-corpus.csv`.
+- [x] PAIN-MA-34 Completed the remaining 11 ungrounded-citation corrections
+  across three sources. Admitted 24 verified replacements or additions
+  and archived 22 prior relations. Resolved one additional staged proposal
+  as a contextual statement with an exact passage. Across the 1,940 admitted
+  relations, 1,829 quotations are literal matches and 111 match after
+  whitespace and Unicode normalization. See
+  `.temp/pain-ma/audit-dernieres-verifie.csv`,
+  `.temp/pain-ma/audit-dernieres-historique.csv` and
+  `.temp/pain-ma/audit-citations-cloture-corpus.csv`.
+- [x] PAIN-MA-35 `.temp/pain-ma/audit-corpus-validation-stricte.csv`
+  The remaining unlinked admitted relation, PMID 29489029
+  `6f49a890-405f-461e-888e-43ac2cde3d56`, attributed a pooled
+  benefit–harm conclusion to one drug. The replacement explicitly applies
+  to the duloxetine or milnacipran trial arms and links to the source passage.
+- [ ] PAIN-MA-36 `backend/ingestion/pain_meta_20261221/screening.csv:423`
+  PMID 41702296 now has the estimates and intervals for all 24 usual-care
+  comparisons and all 14 other statistically significant network contrasts in
+  Figures 4–6, including Education versus Flexibility Exercise. Reconcile the
+  remaining nonsignificant contrasts against the league tables and verify the
+  direct pairwise estimates and comparators in Appendices 10–11. Keep network
+  estimates, direct pairwise estimates and SUCRA rankings distinguishable.
+- [x] PAIN-MA-37 `backend/ingestion/pain_meta_20261221/screening.csv:2010`
+  Integrated all 28 numerical FIQ estimates from Figure 3 of PMID 34813518,
+  including the nonsignificant flexibility and mind–body subgroups. The
+  laser estimate retains the published interval limit rounded to −0.00 and
+  remains uncertain.
+- [ ] PAIN-MA-38 `backend/ingestion/pain_meta_20261221/screening.csv:764`
+  The abstract for PMID 40359286 names Japan, the United Kingdom and China
+  but supplies no estimates or denominators by country. Obtain the article's
+  geographic results table and verify the estimates and Rome criteria before
+  admitting the three remaining staged proposals.
+- [ ] PAIN-MA-39 `backend/ingestion/pain_meta_20261221/screening.csv:902`
+  PMID 39862640 lists P values next to confidence intervals spanning zero
+  for pelvic pain and dyspareunia. The extracted relations preserve the
+  intervals and the reported nonsignificant pooled effects. Check the original
+  forest plots to identify the tests those P values came from.
+- [ ] PAIN-MA-40 `backend/ingestion/pain_meta_20261221/screening.csv:175`
+  PMID 42498214 gives postoperative hormonal-suppression reoperation rates
+  of 4.40% versus 11.23% in the abstract and 4.57% versus 7.53% alongside
+  Figure 3. Both pairs are recorded with their locators. Reconcile the
+  included study sets or report versions against Figure 3 and the supplement
+  before using one set of rates as the definitive estimate.
+- [ ] PAIN-MA-41 `backend/ingestion/pain_meta_20261221/screening.csv:51`
+  PMID 42997859 implies a quality-of-life benefit versus habitual diet in
+  the abstract conclusion, but the full Results give quality-of-life
+  estimates only versus traditional dietary advice and non-NICE active
+  diets. Verify whether the habitual-diet comparison was analysed before
+  extracting it.
+- [ ] PAIN-MA-42 `backend/ingestion/pain_meta_20261221/screening.csv:23`
+  PMID 43111221 leaves the acupuncture comparators for the SDS and SAS
+  effects ambiguous in the abstract. Read the network league tables and
+  extract each intervention, comparator and scale only when independently
+  identified. The BDI-II estimate versus placebo has already been checked.
+- [ ] PAIN-MA-43 `backend/ingestion/pain_meta_20261221/screening.csv:26`
+  PMID 43105063 has regimen-level ASAS40 and ASDAS-LDA estimates still to
+  extract. Check the supplementary effect table and Figure 4 for each
+  regimen's comparator, interval and study support.
+- [ ] PAIN-MA-44 `backend/ingestion/pain_meta_20261221/screening.csv:86`
+  PMID 42851751 has additional drug-by-outcome estimates in the BMJ
+  supplements. Extract the remaining physical health, mental health and
+  sleep findings by instrument, and complete the drug-level pain and safety
+  comparisons with their certainty ratings and importance thresholds.
+- [ ] PAIN-MA-45 `backend/ingestion/pain_meta_20261221/screening.csv:63`
+  PMID 42930579 reports an exploratory study-level difference between
+  myogenous and mixed TMD in short-term pain. Check the stratified effect
+  intervals and retain the ecological scope and classification sensitivity.
+- [ ] PAIN-MA-46 `backend/ingestion/pain_meta_20261221/screening.csv:56`
+  PMID 42982894 includes chronic-only, component-level and follow-up
+  comparisons beyond the immediate effects already extracted. Verify the
+  distinct estimates and subgroup populations against Supplemental Data
+  20 and 24, and check adverse-event reporting in Supplemental Data 21.
+- [ ] PAIN-MA-47 `backend/ingestion/pain_meta_20261221/screening.csv:116`
+  PMID 42715899 includes post-hoc cohorts and RCTs. Check the source cohorts
+  contributing to each forest plot for shared participants, then extract
+  the prespecified dose and time strata with their study counts and
+  check Appendix 5 for exact safety intervals.
+- [ ] PAIN-MA-48 `backend/ingestion/pain_meta_20261221/screening.csv:124`
+  PMID 42688083 labels the standalone pain synthesis as single-session in
+  the abstract, although Table 1 lists repeat-session protocols among the
+  included studies. Keep the pooled finding scoped to standalone treatment,
+  verify the session-specific comparisons, and extract the eligible
+  psychological and tolerability findings from the narrative tables.
+- [ ] PAIN-MA-49 `backend/ingestion/pain_meta_20261221/screening.csv:78`
+  The abstract of PMID 42896655 gives pooled proportions and a functional
+  score without confidence intervals. Check the published forest plots to
+  add outcome-specific study counts, intervals and follow-up.
+- [ ] PAIN-MA-50 `backend/ingestion/pain_meta_20261221/screening.csv:52`
+  PMID 42997287 pooled three perioperative comparisons. Assess the
+  separately reported outcomes in the narrative synthesis, checking cohort
+  overlap and follow-up before extracting study-level comparisons.
+- [ ] PAIN-MA-51 `backend/ingestion/pain_meta_20261221/screening.csv:82`
+  The abstract of PMID 42877511 mentions improved quality of life without
+  identifying its instrument or effect estimate. Verify the trial data in
+  the supplementary material before extracting a quality-of-life relation,
+  and check the regimen-specific subgroup estimates and comparators.
+- [ ] PAIN-MA-52 `backend/ingestion/pain_meta_20261221/screening.csv:30`
+  PMID 43086498 reports slightly different implantation RRs in the main
+  results and ranking section. Figure 4 also repeats the same numerical
+  estimates in the clinical pregnancy and live birth prose. Reconcile
+  these against Figures 3 and 4 and Tables S3–S7 before extracting the
+  unverified subtype live-birth estimate and remaining network contrasts.
+- [ ] PAIN-MA-53 `backend/ingestion/pain_meta_20261221/screening.csv:69`
+  PMID 42906371 has single-study adjusted reproductive results for MUSA
+  features and separate feature counts in the recurrent pregnancy loss
+  cohort. Check the original studies and enter those with the corresponding
+  populations and denominators alongside the pooled results.
+- [ ] PAIN-MA-54 `backend/ingestion/pain_meta_20261221/screening.csv:28`
+  The abstract of PMID 43103602 identifies the sham comparator by the
+  SATS node only. Verify its procedural definition and the additional
+  sham-node contrasts in the full network tables.
+- [ ] PAIN-MA-55 `backend/ingestion/pain_meta_20261221/screening.csv:79`
+  The abstract of PMID 42892341 lists outcome improvements for combined
+  exercise regimens without identifying the exact contrasts. Check the
+  network tables for comparators, intervals and standalone interventions.
+- [ ] PAIN-MA-56 `backend/ingestion/pain_meta_20261221/screening.csv:91`
+  PMID 42830120 reports neutral perioperative results and phenotype
+  subgroups without all effect intervals in the abstract. Verify the
+  forest plots and the study-level handling of voiding dysfunction and
+  surgical drainage.
+- [ ] PAIN-MA-57 `backend/ingestion/pain_meta_20261221/screening.csv:99`
+  The abstract of PMID 42785965 reports modelled exercise doses with
+  overlapping uncertainty. Check dose-level estimates and adverse-event
+  denominators across timeframes before extracting them.
+- [ ] PAIN-MA-58 `backend/ingestion/pain_meta_20261221/screening.csv:108`
+  PMID 42759302 states network-wide neutral outcomes but only reports
+  selected significant estimates in the abstract. Read the league tables
+  to recover exact modality-level contrasts, certainty and scale units.
+- [ ] PAIN-MA-59 `backend/ingestion/pain_meta_20261221/screening.csv:172`
+  PMID 42513306 reports pooled odds ratios of 2.46 and 2.74 in different
+  sections. Reconcile this discrepancy and the different prevalence
+  estimates shown in the abstract and study quality analysis before
+  presenting a single population-level estimate.
+- [ ] PAIN-MA-60 `backend/ingestion/pain_meta_20261221/screening.csv:174`
+  PMID 42506083 describes a pooled malondialdehyde result in the abstract
+  but cites one controlled study in the main results. Verify the number
+  of contributing comparisons and exact salivary biomarker estimates
+  from the forest plots and study tables.
+- [ ] PAIN-MA-61 `backend/ingestion/pain_meta_20261221/screening.csv:179`
+  PMID 42492835 reports a signal only for the four-year threshold in the
+  non-radiographic subgroup. Extract the remaining subgroup interactions
+  and treatment-specific flare estimates from the full tables.
+- [ ] PAIN-MA-62 `backend/ingestion/pain_meta_20261221/screening.csv:184`
+  The abstract of PMID 42478178 reports exercise modality rankings
+  without the pairwise estimates. Recover the league-table contrasts and
+  remaining subgroup-specific intervals before interpreting a ranking.
+- [ ] PAIN-MA-63 `backend/ingestion/pain_meta_20261221/screening.csv:191`
+  PMID 42463214 gives incompatible bounds for the facet-disability
+  comparison against steroid injections in Table 2 and the results text.
+  Verify the forest plot and original trial. Reconcile the abstract's
+  clinical importance statement with the point estimates in Tables 2,
+  3 and 5, and extract the remaining standard-care and safety contrasts.
+- [ ] PAIN-MA-64 `backend/ingestion/pain_meta_20261221/screening.csv:192`
+  PMID 42462840 reports aggregate comparator groups in the abstract.
+  Check follow-up boundaries, exact kinesiophobia estimates and
+  comparator-specific contrasts in the figures and annexes.
+- [ ] PAIN-MA-65 `backend/ingestion/pain_meta_20261221/screening.csv:207`
+  PMID 42398934 assigns different certainty ratings to physical quality
+  of life in the prose and Table 3. Reconcile the ratings and review
+  remaining league-table entries and exploratory AI-assisted cohorts.
+- [ ] PAIN-MA-66 `backend/ingestion/pain_meta_20261221/screening.csv:209`
+  PMID 42389825 pools several constructs and narrates psychological
+  correlations across differently coded instruments. Verify the directions
+  and effect estimates in the underlying studies before attaching signed
+  findings for anxiety, depression or alexithymia.
+- [ ] PAIN-MA-67 `backend/ingestion/pain_meta_20261221/screening.csv:197`
+  The abstract of PMID 42432371 does not distinguish incident vertebral
+  fractures from prevalent fractures in the pooled estimates. Check the
+  forest plots and study eligibility for each outcome and the direct or
+  indirect basis of the TNF versus IL-17 comparison.
+- [ ] PAIN-MA-68 `backend/ingestion/pain_meta_20261221/screening.csv:176`
+  PMID 42497406 combines comparative and noncomparative studies and the
+  abstract reports group summaries. Verify denominators and distinct
+  pooled comparisons before deriving adjusted or relative effects.
+- [ ] PAIN-MA-69 `backend/ingestion/pain_meta_20261221/screening.csv:97`
+  PMID 42790835 reports pooled symptom severity by intervention class
+  but omits comparator-specific and quality-of-life estimates in the
+  abstract. Review the full results before extracting those outcomes.
+- [x] PAIN-MA-78 `.temp/pain-ma/PAIN-MA-70/disposition.csv:2` About 40
+  PAIN-MA-70 results were deferred because the text, tables, figures or
+  supplements disagree. Cases include the PLR and MPV plots in 42380851,
+  study counts in 42368760 and an AMH estimate outside its interval in 42333302.
+  Other cases are the heart-failure direction in 42322096, the dyspareunia
+  interval in 42308873, MD 6.47 versus 6.45 in 42200541, and the AFC league table
+  versus Figure 4 in 42164538. Obtain errata or authoritative values before admission.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done | Claimed: 2026-12-22T21:02:03Z | Done: 2026-12-22T22:30Z
+  - Reviewed all 365 deferrals from PAIN-MA-70 and PAIN-MA-72 to PAIN-MA-77. PubMed lists
+    no erratum, retraction or comment for any of the 66 sources (2026-12-22). Four
+    Claude sub-agents triaged the deferrals under fixed rules: R1 admits a rounding-only
+    difference, R2 admits an estimate printed identically everywhere when only metadata
+    differs. Quotes were checked as exact substrings, and Claude Code rechecked
+    every admission. Outcome: 23 admitted, 17 closed with no result and 325 kept
+    deferred (PAIN-MA-91). The 23 relations passed a clean strict preview, were
+    committed under the ingestion lock and read back (14 supporting, 9 neutral),
+    labelled `Claude Code (Opus 5.5) deferral review` with provider `anthropic`.
+    Registers: `.temp/pain-ma/deferrals/decisions.csv` and `.temp/pain-ma/deferrals/verifie.csv`.
+- [ ] PAIN-MA-79 `.temp/pain-ma/PAIN-MA-70/verifie.csv:2` PAIN-MA-70 admitted
+  36 single-cohort estimates from the 42322096 supplementary workbook. It
+  also admitted 91 network league-table comparisons for 42164538, including a
+  low-risk-of-bias sensitivity table. A further 90 narrative relations for 42308873 split
+  one sentence by citation number. Check whether the inference engine double counts
+  primary cohorts and indirect comparisons. Archive or reweight them via the
+  graph-cleaning review if it does.
+  Batches PAIN-MA-72 to PAIN-MA-77 average 556 relations per batch, against
+  67 to 110 before PAIN-MA-70. A few sources dominate: 40454897 has 487,
+  41640843 has 498, 42374337 has 288, 42620831 has 248 and 36593515 has 197.
+  They add 213, 141 and 72 network league-table rows in batches 72, 75 and 76.
+  Check per-source weighting in inference before admitting further batches of this size.
+- [ ] PAIN-MA-80 `backend/app/services/extraction_review/materialization.py:165`
+  `resolve_entity_or_compound` attaches new slugs to an existing entity or to the
+  head of a compound that consolidation has split. Qualifiers that distinguish
+  concepts are lost. In PAIN-MA-70 to PAIN-MA-77: `electroacupuncture` ->
+  `acupuncture` (32), `serious-adverse-events` -> `adverse-events` (19),
+  `aquatic-` and `land-based-aerobic-exercise` -> `aerobic-exercise`,
+  `resistance-training` -> `exercise` (24), `pain-intensity` -> `pain` (412),
+  `abdominal-pain` -> `pain` (47), `major-depression` -> `depression` and
+  `analgesic` -> `analgesic-effects`. Relation scope keeps the detail, but the role links
+  to a broader entity, which merges distinct interventions and outcomes. Fix: keep a
+  distinct entity when the compound modifier changes the clinical meaning, or carry it
+  as a role qualifier. Then re-link the affected roles through a reversible merge undo.
+  Rows are in the `entity_resolution` column of each `verifie.csv`.
+- [x] PAIN-MA-81 `.temp/pain-ma/PAIN-MA-72/disposition.csv:2` Batches
+  PAIN-MA-72 to PAIN-MA-77 deferred results in 57 of 60 sources. Most of them involve
+  disagreements between text, tables, figures and supplements, or undefined abbreviations.
+  The 15 abstract-only sources have no full-text check. Resolve each deferral from its
+  `disposition.csv`, plus `PAIN-MA-76/deferred-after-preview.csv`.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done | Claimed: 2026-12-22T21:02:03Z | Done: 2026-12-22T22:30Z
+  - Reviewed all 365 deferrals from PAIN-MA-70 and PAIN-MA-72 to PAIN-MA-77. PubMed lists
+    no erratum, retraction or comment for any of the 66 sources (2026-12-22). Four
+    Claude sub-agents triaged the deferrals under fixed rules: R1 admits a rounding-only
+    difference, R2 admits an estimate printed identically everywhere when only metadata
+    differs. Quotes were checked as exact substrings, and Claude Code rechecked
+    every admission. Outcome: 23 admitted, 17 closed with no result and 325 kept
+    deferred (PAIN-MA-91). The 23 relations passed a clean strict preview, were
+    committed under the ingestion lock and read back (14 supporting, 9 neutral),
+    labelled `Claude Code (Opus 5.5) deferral review` with provider `anthropic`.
+    Registers: `.temp/pain-ma/deferrals/decisions.csv` and `.temp/pain-ma/deferrals/verifie.csv`.
+
+- [ ] PAIN-MA-71-A `backend/ingestion/pain_meta_20261221/screening.csv:218`
+  PMID 42367289 reports sonication energy in joules in the full text but
+  appends a percentage sign in the abstract. Verify units and the remaining
+  intraoperative and adverse-event comparisons against the figures and annexes.
+- [ ] PAIN-MA-71-B `backend/ingestion/pain_meta_20261221/screening.csv:558`
+  PMID 41206447 reports some confidence intervals outside 0–100%. Retain
+  the published intervals as flagged estimates. Verify denominators and
+  methods in the forest plots, and extract the distinct Table 6 subgroups
+  and separately reported embolization cohort.
+- [ ] PAIN-MA-71-C `.temp/pain-ma/PAIN-MA-71/disposition.csv:2`
+  Check the five abstract-only sources for exact effect sizes and
+  follow-up by outcome. The same register records remaining full-text
+  checks, including treatment timepoints and trial-level outcomes.
+- [x] PAIN-MA-90 `.temp/pain-ma/PAIN-MA-75/verifie.csv:2` PMID 42609299 reports
+  conflicting contrasts. The Results text cites values that Supplementary League Table
+  S5.1 places in other cells: it attributes Moxibustion+Cupping vs CT MD −1.05 (−2.07, −0.03)
+  to the AA column, while the CT row prints −0.92 (−1.65, −0.19). The same pattern appears
+  for VAS and CRP. PAIN-MA-75 admitted 180 relations from this source: 141 from League
+  Tables S5.1 to S5.5 and 38 from the Results text. Decide whether to archive the
+  contested relations through the graph-cleaning review, keeping a visible
+  contradiction note, or to query the authors. See D125 to D219 in
+  `.temp/pain-ma/deferrals/decisions.csv`.
+  - Owner: Claude Code (Opus 5.5) | Status: done | Claimed: 2026-12-22T21:2xZ (approx.) | Done: 2026-12-22T21:33Z | Decision (user): archive with a visible note.
+  - All 180 active relations of the source were archived under the ingestion lock, after a
+    rolled-back preview and a demo backup
+    (`/srv/backups/hyphagraph/hyphagraph-20261222T213034Z-pre-pain-ma-90-archive.dump`).
+    Each one has `is_rejected` set and keeps its evidence and history. The current revision
+    notes carry a `graph_cleaning` note giving the reason; the public API returns it on the
+    relation detail. The same note is appended to the 180 staged extractions.
+    `/api/relations/by-source/400096ed-…` now lists 0. To restore, clear `is_rejected` once
+    the authors or an erratum settle the orientation. Script:
+    `.temp/pain-ma/deferrals/archive-42609299.py`; log: `archive-42609299-commit.log`.
+- [ ] PAIN-MA-91 `.temp/pain-ma/deferrals/decisions.csv:2` 325 deferred results remain
+  unresolved. They involve real disagreements between text, tables, figures and
+  supplements, impossible values, or material not available locally. Query the
+  authors or journals for the main sources (42609299, 42404251, 42359248,
+  42222640, 42164538) and check PubMed for errata again before re-review.
+
+### Parallel extraction assignments
+
+The last verified snapshot (`2026-12-22`, after PAIN-MA-90) contains 2,895
+selected sources, 6,408 active relations, 2,165 sources with zero admitted
+relations (42609299 is archived), and three geographic proposals awaiting evidence
+under PAIN-MA-38. The snapshot is `.temp/pain-ma/deferrals/corpus-after-archive.jsonl`.
+All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
+
+**Claim a task before starting.** Read the shared copy of this TODO. On the
+task you take, replace `Owner: unassigned` with
+`Owner: <agent or chat name> | Status: in progress | Claimed: <ISO date/time>`.
+For an existing PAIN-MA follow-up without an owner line, add that line
+directly below the item. Publish the claim to the shared copy and re-read it
+before preparing the batch. Agents in separate checkouts use the same
+shared TODO for claims. If a task or any of its canonical source IDs is
+already claimed, pick another task. Record any PMID substitutions on the
+same item before extraction.
+
+**Review and verify.** Use Sol Medium and record the displayed weekly
+Codex quota before and after the batch. The meter is shared across the
+account. Keep scratch files under `.temp/pain-ma/<task ID>/`. Check the
+full text and supplements when accessible, and label abstract-only evidence.
+Record each distinct result with its source revision, exact evidence passage
+or attributed table entry, population, outcome, comparator, timeframe,
+estimate and uncertainty when reported. Preserve neutral results, harms,
+and disagreements between sources. Record the disposition per PMID and
+the exact reason for any deferral.
+
+**Integrate the claimed batch.** Use the existing staging and strict
+validation workflow. Run a rollback preview, then serialize writes to the
+shared demo using the existing ingestion lock. Under the lock, recheck
+current revisions, source eligibility, and duplicate claims. Limit
+admission to this batch's staged IDs. Read back the committed relations
+and check roles, evidence, scope, and counts for the batch. Refresh
+corpus-wide totals from a live read to account for other batches.
+
+**Update the task before handing it back.** Keep the owner on the item and
+record the reviewed and deferred PMIDs, admitted relation count, verification
+register path, and quota readings. Mark it `[x]` after its scoped work and
+readback are complete, with unresolved findings linked as separate PAIN-MA
+items. If blocked, record the blocker and which PMIDs remain. Keep
+PAIN-MA-25 open while the corpus-wide review continues.
+
+- [x] PAIN-MA-70 Review 10 endometriosis sources covering diagnosis,
+  associated conditions, and symptom management.
+  - Owner: Claude Code (Opus 5.5) driving Codex Sol Medium | Status: done | Claimed: 2026-12-22T18:58:34Z | Done: 2026-12-22T19:30Z
+  - PMIDs: 42380851, 42368760, 42357874, 42333302, 42323960, 42322096,
+    42308873, 42200541, 42189210, 42164538. All 10 were reviewed, with no substitutions.
+  - Codex GPT-6.2 Sol Medium drafted 391 relations from 19:00 to 19:21 UTC.
+    The weekly Codex meter read 56% before and 57% after. The meter is shared with
+    other sessions, so the batch's own consumption is not isolated.
+    Seven sources were read in full text with supplements. 42357874, 42323960 and
+    42189210 are abstract-only and labelled as such in their notes.
+  - Admitted all 391 relations on the demo under the ingestion lock after a
+    rolled-back strict preview: 391 admitted, 0 pending, 0 archived. The 176 supporting,
+    168 neutral and 47 uncertain results were preserved. Seven
+    sources received a new revision with attributed full-text findings.
+    Readback confirmed proposals, auto-verified relations, roles, scope, polarity
+    and estimates. Synonym resolution remapped six roles to existing entities;
+    see the `entity_resolution` column.
+    The live corpus has 3,057 active relations, 2,234 uncovered sources and three pending proposals.
+  - Register: `.temp/pain-ma/PAIN-MA-70/verifie.csv`. Deferrals:
+    `.temp/pain-ma/PAIN-MA-70/disposition.csv` (PAIN-MA-78). The scope follow-up
+    is PAIN-MA-79.
+- [x] PAIN-MA-71 Review 10 adenomyosis sources covering treatment,
+  reproductive outcomes, and associated conditions.
+  - Owner: Codex (this chat, Sol Medium) | Status: complete | Claimed: 2026-12-22T19:26:15Z
+  - Weekly Codex quota: 57% before and 57% after (shared account meter).
+  - PMIDs: 42600685, 42367289, 42030756, 41987792, 41826089, 41813372,
+    41491769, 41375589, 41327644, 41206447.
+  - Verified 173 admitted relations across all ten PMIDs, including 42 neutral
+    and 40 uncertain findings. Five full texts were checked. No new pending proposals.
+  - Register: `.temp/pain-ma/PAIN-MA-71/verified.csv`. Source-by-source review
+    and deferrals: `.temp/pain-ma/PAIN-MA-71/disposition.csv` (PAIN-MA-71-A to PAIN-MA-71-C).
+- [x] PAIN-MA-72 Review 10 fibromyalgia sources covering interventions,
+  sleep, and associated findings.
+  - Owner: Claude Code (Opus 5.5) driving Codex Sol Medium | Status: done | Claimed: 2026-12-22T19:52:12Z | Done: 2026-12-22T20:50Z
+  - PMIDs: 42620831, 41625751, 41457418, 41318845, 41086106, 40998936,
+    40822360, 40454897, 40337423, 40272395.
+  - Codex GPT-6.2 Sol Medium drafted six batches (72-77) in parallel from 19:53 to 20:22 UTC.
+    The shared weekly Codex meter read 57% before and 59% after.
+    Abstract-only: 41457418, 41318845. Other sources: full text and accessible supplements.
+  - Admitted 866 relations (453 neutral, 214 uncertain, 171 supports, 26 contradicts, 2 mixed) under the ingestion lock after a clean strict
+    preview, without any archive. Readback verified the proposals, auto-verified
+    relations, roles, scope, polarity and estimates. Synonym resolution is recorded per
+    row (PAIN-MA-80).
+  - Register: `.temp/pain-ma/PAIN-MA-72/verifie.csv`. Deferrals by PMID:
+    `.temp/pain-ma/PAIN-MA-72/disposition.csv` (PAIN-MA-81).
+- [x] PAIN-MA-73 Review 10 irritable bowel syndrome sources covering
+  pharmacologic, dietary, and behavioral interventions.
+  - Owner: Claude Code (Opus 5.5) driving Codex Sol Medium | Status: done | Claimed: 2026-12-22T19:52:12Z | Done: 2026-12-22T20:50Z
+  - PMIDs: 42934540, 42638824, 42572206, 42470701, 42362221, 42166786,
+    42160924, 42038325, 41952894, 41948519.
+  - Codex GPT-6.2 Sol Medium drafted six batches (72-77) in parallel from 19:53 to 20:22 UTC.
+    The shared weekly Codex meter read 57% before and 59% after.
+    Abstract-only: 42362221, 42160924. Other sources: full text and accessible supplements.
+  - Admitted 472 relations (224 supports, 125 uncertain, 122 neutral, 1 contradicts) under the ingestion lock after a clean strict
+    preview, without any archive. Readback verified the proposals, auto-verified
+    relations, roles, scope, polarity and estimates. Synonym resolution is recorded per
+    row (PAIN-MA-80).
+  - Register: `.temp/pain-ma/PAIN-MA-73/verifie.csv`. Deferrals by PMID:
+    `.temp/pain-ma/PAIN-MA-73/disposition.csv` (PAIN-MA-81).
+- [x] PAIN-MA-74 Review 10 temporomandibular disorder sources covering
+  diagnostic assessment and interventions.
+  - Owner: Claude Code (Opus 5.5) driving Codex Sol Medium | Status: done | Claimed: 2026-12-22T19:52:12Z | Done: 2026-12-22T20:50Z
+  - PMIDs: 42627224, 42380702, 42374337, 42365270, 42362085, 42332459,
+    42306021, 42302358, 42220288, 42114934.
+  - Codex GPT-6.2 Sol Medium drafted six batches (72-77) in parallel from 19:53 to 20:22 UTC.
+    The shared weekly Codex meter read 57% before and 59% after.
+    Abstract-only: 42627224, 42380702, 42362085, 42302358. Other sources: full text and accessible supplements.
+  - Admitted 584 relations (349 neutral, 171 supports, 63 uncertain, 1 contradicts) under the ingestion lock after a clean strict
+    preview, without any archive. Readback verified the proposals, auto-verified
+    relations, roles, scope, polarity and estimates. Synonym resolution is recorded per
+    row (PAIN-MA-80).
+  - Register: `.temp/pain-ma/PAIN-MA-74/verifie.csv`. Deferrals by PMID:
+    `.temp/pain-ma/PAIN-MA-74/disposition.csv` (PAIN-MA-81).
+- [x] PAIN-MA-75 Review 10 axial spondyloarthritis sources covering
+  disease activity, treatment, and assessment.
+  - Owner: Claude Code (Opus 5.5) driving Codex Sol Medium | Status: done | Claimed: 2026-12-22T19:52:12Z | Done: 2026-12-22T20:50Z
+  - PMIDs: 42609299, 42485861, 41971360, 41918741, 41833337, 41797767,
+    41672949, 41640843, 41621467, 41607836.
+  - Codex GPT-6.2 Sol Medium drafted six batches (72-77) in parallel from 19:53 to 20:22 UTC.
+    The shared weekly Codex meter read 57% before and 59% after.
+    Abstract-only: 41833337, 41672949. Other sources: full text and accessible supplements.
+  - Admitted 801 relations (502 neutral, 195 supports, 103 uncertain, 1 contradicts) under the ingestion lock after a clean strict
+    preview, without any archive. Readback verified the proposals, auto-verified
+    relations, roles, scope, polarity and estimates. Synonym resolution is recorded per
+    row (PAIN-MA-80).
+  - Register: `.temp/pain-ma/PAIN-MA-75/verifie.csv`. Deferrals by PMID:
+    `.temp/pain-ma/PAIN-MA-75/disposition.csv` (PAIN-MA-81).
+- [x] PAIN-MA-76 Review 10 chronic low back pain sources covering
+  conservative interventions and follow-up outcomes.
+  - Owner: Claude Code (Opus 5.5) driving Codex Sol Medium | Status: done | Claimed: 2026-12-22T19:52:12Z | Done: 2026-12-22T20:50Z
+  - PMIDs: 42676082, 42662494, 42404251, 42363558, 42359248, 42355985,
+    42354622, 42222640, 42137906, 42113237.
+  - Codex GPT-6.2 Sol Medium drafted six batches (72-77) in parallel from 19:53 to 20:22 UTC.
+    The shared weekly Codex meter read 57% before and 59% after.
+    Abstract-only: 42676082. Other sources: full text and accessible supplements.
+  - Codex drafted 336. The strict preview held 13 agents that were anchored only by a
+    two-letter abbreviation. Corrected eight anchors in 42662494 to `electroacupuncture`.
+    Deferred five from 42355985 on the grounds that the abbreviations were undefined. That was
+    wrong: the stored abstract does not define them, but the full text does (SM = spinal lumbar
+    manipulation). The five were admitted in PAIN-MA-81 (D361 to D365).
+  - Admitted 331 relations (160 neutral, 125 supports, 40 uncertain, 4 contradicts, 2 mixed) under the ingestion lock after a clean strict
+    preview, without any archive. Readback verified the proposals, auto-verified
+    relations, roles, scope, polarity and estimates. Synonym resolution is recorded per
+    row (PAIN-MA-80).
+  - Register: `.temp/pain-ma/PAIN-MA-76/verifie.csv`. Deferrals by PMID:
+    `.temp/pain-ma/PAIN-MA-76/disposition.csv` (PAIN-MA-81).
+- [x] PAIN-MA-77 Review 10 complex regional pain syndrome sources covering
+  interventions, sensory testing, and associated findings.
+  - Owner: Claude Code (Opus 5.5) driving Codex Sol Medium | Status: done | Claimed: 2026-12-22T19:52:12Z | Done: 2026-12-22T20:50Z
+  - PMIDs: 42214577, 41996544, 39447383, 38805523, 37930043, 37693027,
+    37209231, 36650605, 36593515, 36375180.
+  - Codex GPT-6.2 Sol Medium drafted six batches (72-77) in parallel from 19:53 to 20:22 UTC.
+    The shared weekly Codex meter read 57% before and 59% after.
+    Abstract-only: 42214577, 41996544, 39447383, 37209231. Other sources: full text and accessible supplements.
+  - Admitted 281 relations (214 supports, 56 neutral, 11 uncertain) under the ingestion lock after a clean strict
+    preview, without any archive. Readback verified the proposals, auto-verified
+    relations, roles, scope, polarity and estimates. Synonym resolution is recorded per
+    row (PAIN-MA-80).
+  - Register: `.temp/pain-ma/PAIN-MA-77/verifie.csv`. Deferrals by PMID:
+    `.temp/pain-ma/PAIN-MA-77/disposition.csv` (PAIN-MA-81).
+
+**Next batches (prepared 2026-12-22 by Claude Code).** These batches select uncovered sources
+from `.temp/pain-ma/batch-tools/corpus-after-77.jsonl`, with no relation, no proposal and no
+mention elsewhere in this TODO. Sources with a PMC full text come first (924 of the 2,149
+candidates), most recent first. See `.temp/pain-ma/batch-tools/new-batches.json`. Settle PAIN-MA-79
+(per-source volume, league tables, single-cohort rows) and PAIN-MA-80 (synonym resolution) before
+admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
+- [ ] PAIN-MA-82 Review 10 endometriosis sources covering endometrioma and fertility treatment, hormonal and herbal therapy, environmental exposures, sleep and HPV.
+  - Owner: unassigned
+  - PMIDs: 43042747, 42746927, 42388459, 42210952, 42158187, 42151285,
+    42056713, 42043164, 41993993, 41754818.
+- [ ] PAIN-MA-83 Review 10 irritable bowel syndrome sources covering brain imaging, H. pylori, markers, exercise, probiotics, CBT delivery and amitriptyline.
+  - Owner: unassigned
+  - PMIDs: 43009475, 42147584, 41884124, 41793943, 41756281, 41736418,
+    41682832, 41597541, 41505702, 41496023.
+- [ ] PAIN-MA-84 Review 10 axial spondyloarthritis sources covering genetics and biomarkers, TNF response, acupuncture, exercise, bDMARD tapering, sex differences and uveitis.
+  - Owner: unassigned
+  - PMIDs: 42305533, 42112340, 41826342, 41602985, 41321953, 41235077,
+    41107884, 41001393, 40720479, 40621455.
+- [ ] PAIN-MA-85 Review 10 temporomandibular disorder sources covering muscle properties, drugs, arthrocentesis, injections, splints, self-management and prognosis.
+  - Owner: unassigned
+  - PMIDs: 42174574, 42058481, 42046845, 42016156, 42010612, 41924677,
+    41858088, 41816993, 41760141, 41648698.
+- [ ] PAIN-MA-86 Review 10 chronic low back pain sources covering assistive devices, core training, yoga, Tai Chi, aquatic exercise, brain stimulation and mood.
+  - Owner: unassigned
+  - PMIDs: 42680183, 42089060, 42088229, 42058410, 41971670, 41896883,
+    41804330, 41757298, 41704683, 41625548.
+- [ ] PAIN-MA-87 Review 10 fibromyalgia sources covering physiotherapy, exercise adherence, balneotherapy, CBT and ACT, complementary medicine, sleep apnea and caregivers.
+  - Owner: unassigned
+  - PMIDs: 39457724, 39346498, 39100274, 39008110, 38860694, 38831795,
+    38344332, 38268732, 37538942, 37410542.
+- [ ] PAIN-MA-88 Review 10 bladder pain and chronic prostatitis sources covering intravesical therapies, PRP, stem cells, shock waves, acupuncture and drugs.
+  - Owner: unassigned
+  - PMIDs: 42928807, 42294361, 41940881, 41858811, 41682952, 41403738,
+    41302342, 40693196, 40303921, 38658949.
+- [ ] PAIN-MA-89 Review 10 ME/CFS sources covering CBT, exercise, traditional Chinese therapies, NK-cell cytotoxicity, depression and fatigue severity.
+  - Owner: unassigned
+  - PMIDs: 42219745, 41994440, 41467182, 41356241, 41244870, 40904577,
+    39981187, 39483457, 38831460, 38228869.
 
 ## Knowledge workbench
 
@@ -1058,6 +1604,7 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
   - [Synthetic checks](backend/tests/test_workbench_policy.py) cover M04–M07, M09 and M10. Strict selection removes individual findings before scores and compact export, distinguishes outcome certainty and preserves authorized grade exceptions. Three reports yield two opposing votes and a score of 1/3. Withdrawal blocks dependent branches and stale exports. Replaying a superseded round preserves scoped IDs, decisions and weights. Revocation denies even warm reads. 342 targeted pytest checks passed, including legacy inference, extraction, auth, cache, review and export. Ruff and mypy passed on all 11 touched Python files.
   - [Two PostgreSQL 16 checks](backend/tests/test_workbench_postgres.py) passed on disposable databases. Concurrent reviewer sessions produced one paired round. Populated 037 → 038 → 037 preserved frozen editions and the ledger. Graph write guards remained in place through rollback to 035 and re-upgrade. Supplied study identity, method assessments and authority decisions remain trusted pilot inputs. No clinical validation, live routes, provider calls, file packaging or deployment. Next eligible task is KW-06.
 - [ ] KW-06 · P0 (03,05) · Import versioned H0 JSON and a frozen A0. Compare independent and assisted modes on six alignment outcomes and a separate coverage checklist. Enforce server-side authorization. RQ01–RQ04.
+  - Plan at `1ebeb87` · Reuse the KW-03 import, freeze and disclosure guards and KW-05 eligibility. Verify RQ01–RQ04 with simulated H0/A0 and a separately released checklist, including ambiguity, versioned reimport, early disclosure and revoked access. Then resolve one bilingual R17 projection (KW-07), exercise bounded graph navigation (KW-08), review history (KW-09) and isolated interchange (KW-10). Verify each boundary with targeted regressions. Avoid cross-arm leaks, inflated agreement and stale exports. No live data or paid calls.
 - [ ] KW-07 · P0 (04,05) · Resolve one structured question, return one typed projection, display the bilingual card and pathway with anchored evidence in two actions. Demonstrate simulated replay without a provider. V01, V04–V06.
 
 **Week 3 · Explore and adjudicate**
