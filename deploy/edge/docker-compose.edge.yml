@@ -32,13 +32,19 @@ services:
       - /srv/brindilo:/srv/brindilo:ro
       - /srv/seedwy:/srv/seedwy:ro
     networks:
-      - edge
+      edge: {}
+      # Second network, for Caddy alone: "edge" is IPv4 only, so Docker would relay IPv6
+      # visitors from its own gateway address and every one of them would look the same.
+      entree:
+        gw_priority: 1
     restart: unless-stopped
 
 networks:
   edge:
     name: hyphagraph-edge
     external: true
+  entree:
+    enable_ipv6: true
 
 volumes:
   # Reuse the certificates and config already issued to the former dev-stack Caddy.
