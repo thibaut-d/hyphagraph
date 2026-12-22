@@ -153,7 +153,21 @@ The service serializes changes with a project row lock. Document bytes, trusted 
 and permissions are separate concerns. Embedded text and original creator fields are
 submitted evidence. The authenticated actor and time record who actually submitted it.
 
-Downgrade removes **all** workbench history and leaves the graph tables intact.
+[Migration 037](../../backend/alembic/versions/037_workbench_extraction.py) adds
+three append-only records for worker extraction. Each attempt belongs to one project.
+
+| Table | Ownership and identity |
+| --- | --- |
+| `work_attempts` | Unique project, request key and attempt number. Stores the exact request, rate snapshot, worker, retry reason and maximum reserved amount before dispatch. |
+| `work_receipts` | At most one per attempt. Stores the original UTF-8 response bytes when received, validation outcome and optional reported token counts. |
+| `work_charges` | At most one per receipt. Stores billed tokens, amount, provider or confirmation reference and settling actor. |
+
+Use the charge when present, otherwise the full reservation, including for attempts
+without a receipt. Integer amounts are in billionths of a US dollar. Rolling back 037
+discards the extraction ledger, including unresolved reservations, and retains 036
+projects and editions. Never resume paid work against a discarded ledger.
+
+Downgrading through 036 removes **all** workbench history and leaves the graph tables intact.
 Rehearse downgrade on a disposable database only. Disabling access requires no downgrade.
 
 ## Revision model

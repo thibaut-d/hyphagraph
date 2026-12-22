@@ -112,6 +112,31 @@ fresh databases. One receives all migrations and the other receives a populated
 035 fixture, write guards on the graph tables, upgrade, concurrent operations,
 downgrade and re-upgrade. Destroy the temporary cluster after the run.
 
+### KW-04 extraction and replay
+
+[WorkbenchExtraction](../../../backend/app/services/workbench_extraction.py) is an
+opt-in service for the A0 worker. The host supplies authenticated identity, trusted
+[settings](../../../backend/app/schemas/workbench_extraction.py) and a single-call
+adapter. No HTTP endpoint, job, live adapter or browser integration is enabled.
+
+1. Build the [prompt](../../../backend/app/services/workbench_proposals.py) from the question, vocabulary, selected anchors and assertion schema. Project, arm, manifest digest, segmentation, prompt and generation parameters identify reusable work. A price change alone cannot trigger a new call. A matching request returns the latest attempt even if pending. Replay by attempt ID reads the stored result under current access rules.
+2. Lock the project, check the A0 freeze and reserve the maximum cost in the [ledger](../../architecture/DATABASE_SCHEMA.md#isolated-workbench-records). Commit before calling the adapter. Rates are thousandths of USD per million tokens, numerically equal to billionths of USD per token. Multiply each token limit by its own rate and sum. One budget cent equals 10,000,000 such units.
+3. Preserve the raw response. Verify typed proposals against the manifest and require exact selected text in citation order. A bad row holds the entire batch with zero-based row diagnostics where available. Tables and diagrams need separate inspection. Matching text cannot establish semantic accuracy, page coverage or clinical validity. The worker must separately save and complete a submission before freezing it. Nothing is promoted or scored.
+4. Save the outcome and reported usage even if access was revoked during generation. Check access again before returning content. Missing usage keeps the full reservation. A reported zero settles to zero. A coordinator may settle an unpriced receipt once with confirmed usage and a billing reference. A retry requires the latest settled unsuccessful attempt ID, a reason and a fresh reservation. Cancellation or process loss before receipt leaves a pending reservation with no automatic resend or release.
+
+Before enabling a provider, verify the tokenizer, transport overhead, enforced input
+and output caps, exact tariff, disabled internal retries and trustworthy usage reporting.
+The local prompt byte check alone cannot guarantee a provider's billed token count.
+If reported usage exceeds either limit, hold the output and record the full charge.
+This detects an adapter failure only after dispatch.
+Calibrate on representative passages including visual evidence and define recovery for
+interrupted dispatches. Do not interpret synthetic tests as extraction accuracy or
+real cost measurements.
+
+Run `python -m pytest -q tests/test_workbench_extraction.py` for offline cases. The
+disposable PostgreSQL suite above also upgrades a populated 036 project, races identical
+and distinct requests, checks immutable receipts and rolls back 037 before 036.
+
 ## Proposed typed operations
 
 See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.

@@ -53,7 +53,13 @@ class Run:
         )
 
 
-async def prepare(sessions: async_sessionmaker[AsyncSession], domain: Domain, draft: Draft) -> Run:
+async def prepare(
+    sessions: async_sessionmaker[AsyncSession],
+    domain: Domain,
+    draft: Draft,
+    *,
+    budget_cents: int = 0,
+) -> Run:
     users = [uuid4() for _ in range(5)]
     async with sessions.begin() as db:
         db.add_all(
@@ -74,7 +80,7 @@ async def prepare(sessions: async_sessionmaker[AsyncSession], domain: Domain, dr
         policy_version="pilot.2",
         evidence_scope="sim:allEvidence",
         scoring_unit="assertion",
-        spending_limit_cents=0,
+        spending_limit_cents=budget_cents,
         documents=draft.documents,
         anchors=draft.anchors,
         pages=(

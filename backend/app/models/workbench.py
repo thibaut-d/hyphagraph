@@ -5,6 +5,7 @@ from uuid import UUID
 
 from sqlalchemy import (
     JSON,
+    BigInteger,
     Boolean,
     CheckConstraint,
     DateTime,
@@ -107,3 +108,41 @@ class WorkEvent(Base, UUIDMixin, Authored):
     action: Mapped[str]
     allowed: Mapped[bool] = mapped_column(Boolean)
     subject_id: Mapped[UUID | None]
+
+
+class WorkAttempt(Base, UUIDMixin, Authored):
+    """Committed before dispatch. Unsettled attempts consume their full reservation."""
+
+    __tablename__ = "work_attempts"
+    __table_args__ = (
+        UniqueConstraint("project_id", "request_key", "number"),
+        CheckConstraint("number > 0 AND reserved_nano >= 0"),
+    )
+
+    project_id: Mapped[UUID] = mapped_column(ForeignKey("work_projects.id"))
+    request_key: Mapped[str]
+    number: Mapped[int]
+    retry_reason: Mapped[str | None]
+    request: Mapped[dict[str, object]] = mapped_column(JSON)
+    reserved_nano: Mapped[int] = mapped_column(BigInteger)
+
+
+class WorkReceipt(Base, TimestampMixin):
+    __tablename__ = "work_receipts"
+
+    attempt_id: Mapped[UUID] = mapped_column(ForeignKey("work_attempts.id"), primary_key=True)
+    raw: Mapped[bytes | None]
+    result: Mapped[dict[str, object]] = mapped_column(JSON)
+    reported: Mapped[dict[str, object] | None] = mapped_column(JSON)
+
+
+class WorkCharge(Base, Authored):
+    __tablename__ = "work_charges"
+    __table_args__ = (CheckConstraint("cost_nano >= 0"),)
+
+    attempt_id: Mapped[UUID] = mapped_column(
+        ForeignKey("work_receipts.attempt_id"), primary_key=True
+    )
+    cost_nano: Mapped[int] = mapped_column(BigInteger)
+    usage: Mapped[dict[str, object]] = mapped_column(JSON)
+    reference: Mapped[str]

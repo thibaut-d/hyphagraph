@@ -5,6 +5,7 @@ the run. No migrations use the ordinary application connection.
 """
 
 import asyncio
+import json
 import os
 import subprocess
 import sys
@@ -15,21 +16,25 @@ import asyncpg
 import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.schemas.workbench import Draft
 from app.schemas.workbench_domain import Domain
+from app.schemas.workbench_extraction import AttemptResult
 from app.services.inference.response_cache import GRAPH_TABLES
+from app.services.workbench_extraction import BudgetExceeded
 from app.services.workbench_project import Conflict
 from tests.test_workbench_contracts import health_domain as health_domain
 from tests.test_workbench_contracts import referral_draft as referral_draft
+from tests.test_workbench_extraction import SECOND, SETTINGS, Simulated, proposals, worker
 from tests.test_workbench_project import prepare
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("KW03_TEST_PORT"), reason="disposable PostgreSQL only"
 )
 BASE = "035_entity_outcome_domains"
-HEAD = "036_workbench_projects"
+PROJECTS = "036_workbench_projects"
+HEAD = "037_workbench_extraction"
 
 
 def migrate(url: str, action: str, revision: str) -> None:
@@ -62,6 +67,30 @@ async def graph(db: asyncpg.Connection) -> dict[str, str]:
         )
         for table in GRAPH_TABLES
     }
+
+
+async def check_dispatch(
+    sessions: async_sessionmaker[AsyncSession], health: Domain, referral: Draft
+) -> None:
+    for settings in ((SETTINGS, SECOND), (SETTINGS, SETTINGS)):
+        run = await prepare(sessions, health, referral, budget_cents=18)
+        service = worker(run)
+        provider = Simulated(json.dumps(proposals(referral)), usage=None)
+        results = await asyncio.gather(
+            *(service.extract(run.project, cfg, provider) for cfg in settings),
+            return_exceptions=True,
+        )
+        expected_denials = int(settings[0] != settings[1])
+        assert sum(isinstance(r, BudgetExceeded) for r in results) == expected_denials
+        attempts = [r for r in results if isinstance(r, AttemptResult)]
+        assert len(attempts) == 2 - expected_denials
+        [attempt_id] = provider.calls
+        assert all(r.attempt_id == attempt_id for r in attempts)
+        saved = await service.replay(run.project, attempt_id)
+        assert saved.outcome and saved.outcome.status == "draft"
+        assert saved.cost_nano is None and saved.usage is None
+        assert await service.extract(run.project, saved.request.settings, provider) == saved
+        assert provider.calls == [attempt_id]
 
 
 async def test_empty_upgrade() -> None:
@@ -97,7 +126,7 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
                 f"CREATE TRIGGER forbid_write BEFORE INSERT OR UPDATE OR DELETE OR TRUNCATE "
                 f'ON "{table}" FOR EACH STATEMENT EXECUTE FUNCTION deny_graph_write()'
             )
-        migrate(url, "upgrade", HEAD)
+        migrate(url, "upgrade", PROJECTS)
         assert await graph(db) == before
         run = await prepare(async_sessionmaker(engine, expire_on_commit=False), health, referral)
         p = run.project
@@ -107,6 +136,12 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
         )
         assert sum(isinstance(r, Conflict) for r in results) == 1
         assert (await run.author.read(p, "H0")).number == 1
+        await engine.dispose()
+        migrate(url, "upgrade", HEAD)
+        await check_dispatch(async_sessionmaker(engine, expire_on_commit=False), health, referral)
+        with pytest.raises(DBAPIError, match="immutable workbench history"):
+            async with engine.begin() as conn:
+                await conn.execute(text("DELETE FROM work_receipts"))
         await run.worker.save(p, "A0", run.payload(machine=True), expected=0)
         await run.worker.read(p, "A0")
         with pytest.raises(PermissionError):
@@ -121,6 +156,10 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
             async with engine.begin() as conn:
                 await conn.execute(text("UPDATE work_editions SET digest = 'tampered'"))
         assert await graph(db) == before
+        await engine.dispose()
+        migrate(url, "downgrade", PROJECTS)
+        assert await db.fetchval("SELECT to_regclass('work_attempts')") is None
+        assert (await run.reviewer.reveal(p)).manual.freeze == seals[0]
         await engine.dispose()
         migrate(url, "downgrade", BASE)
         assert await db.fetchval("SELECT version_num FROM alembic_version") == BASE

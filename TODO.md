@@ -1046,7 +1046,10 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
   - 22 December 2026 · Started at `c232398` on `codex/evidence-workbench-ux`. Added [migration 036 and storage](docs/architecture/DATABASE_SCHEMA.md#isolated-workbench-records), [contracts and service](docs/product/knowledge-workbench/engineering.md#kw-03-project-boundary). One fixed role per account per run, shared immutable inputs, scoped edition history, independent H0/A0/R, audited double freeze and irreversible disclosure flag. No API, live graph integration or provider calls.
   - [Service tests](backend/tests/test_workbench_project.py) cover M01, RQ01 and RQ02 at this boundary. Incomplete coverage blocks sealing. Invalid submissions roll back, unchanged imports retain IDs and stale writes fail. Opposite-arm reads after an authorized read and reveals after revocation fail. 165 targeted pytest checks passed across workbench, legacy replay, auth, cache, inference, export and extraction review.
   - [Two PostgreSQL 16 checks](backend/tests/test_workbench_postgres.py) passed on disposable databases. Blank upgrade and seeded 035 → 036 → 035 → 036 preserved all 16 graph tables under write guards. Concurrent saves yielded one winner and concurrent freezes the same seal. No deployment. Original file authenticity, actual independent authorship, external routes and downstream permissions remain unverified.
-- [ ] KW-04 · P0 (03) · Add a workbench extraction path for recommendations, findings and screening. Preserve raw proposals, passage checks and failure states. Add transactional reservations, reported-usage status and repeat-safe replay before provider dispatch. M01, M02, RQ06.
+- [x] KW-04 · P0 (03) · Add a workbench extraction path for recommendations, findings and screening. Preserve raw proposals, passage checks and failure states. Add transactional reservations, reported-usage status and repeat-safe replay before provider dispatch. M01, M02, RQ06.
+  - 22 December 2026 · Started at `6fab9b7` on `codex/evidence-workbench-ux`. Added [migration 037 and the ledger](docs/architecture/DATABASE_SCHEMA.md#isolated-workbench-records), [extraction contracts, prompt validation and dispatch](docs/product/knowledge-workbench/engineering.md#kw-04-extraction-and-replay). The A0 worker receives a proposal for separate submission. No routes, paid calls, automatic freeze or changes to legacy extraction.
+  - [Offline tests](backend/tests/test_workbench_extraction.py) cover M01, M02 and RQ06. Synthetic R17–R19 retain modality and option bindings. Missing kinds, altered quotes and table citations hold the batch. Exact passages alone cannot establish page coverage. Unknown usage stays reserved until settlement. Explicit retries require a reason and a fresh reservation. Revocation prevents reading the response. 226 targeted pytest checks passed across workbench, extraction, auth, cache, inference, review and export.
+  - [Two PostgreSQL 16 checks](backend/tests/test_workbench_postgres.py) passed on disposable databases. Concurrent duplicate requests dispatched once and distinct requests respected the shared cap. Empty upgrade and populated 035 → 036 → 037 → 036 → 035 → 037 preserved the guarded active graph. Real provider limits, cost calibration, interrupted dispatch recovery and extraction accuracy remain unverified. Next eligible task is KW-05.
 
 **Week 2 · Deliver a readable answer and compare it**
 
@@ -1082,7 +1085,7 @@ Silent scope merging, losing a negation, information leakage through prior views
 
 ### Status
 
-22 December 2026 · KW-03 establishes isolated persistence and freeze checks. KW-04 is next for workbench extraction, evidence checks and spend reservations. The browser remains a simulation without human acceptance or clinical validation. Existing work below remains independent.
+22 December 2026 · KW-04 adds offline extraction and spend controls. KW-05 is next for evidence eligibility before aggregation. The browser remains a simulation without human acceptance or clinical validation. Existing work below remains independent.
 
 ## Synonym resolution of new entities (2026-12-03)
 
