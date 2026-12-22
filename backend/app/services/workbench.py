@@ -12,9 +12,11 @@ from typing import get_args
 from pydantic import TypeAdapter
 
 from app.schemas.workbench import (
+    Anchor,
     Assertion,
     Category,
     Condition,
+    Document,
     Draft,
     Finding,
     Group,
@@ -73,14 +75,14 @@ class Checked:
         return None
 
 
-def _check_sources(draft: Draft) -> None:
-    unique((d.revision_id for d in draft.documents), "document revision")
-    unique((a.id for a in draft.anchors), "anchor")
-    documents = {d.revision_id: d for d in draft.documents}
-    for document in draft.documents:
+def check_anchors(records: tuple[Document, ...], anchors: tuple[Anchor, ...]) -> None:
+    unique((d.revision_id for d in records), "document revision")
+    unique((a.id for a in anchors), "anchor")
+    documents = {d.revision_id: d for d in records}
+    for document in records:
         if sha256(document.normalized_text.encode("utf-8")).hexdigest() != document.text_digest:
             raise ValueError(f"text digest mismatch for {document.revision_id}")
-    for anchor in draft.anchors:
+    for anchor in anchors:
         doc = documents.get(anchor.document_revision_id)
         if (
             doc is None
@@ -92,6 +94,10 @@ def _check_sources(draft: Draft) -> None:
         loc = anchor.location
         if isinstance(loc, Passage) and doc.normalized_text[loc.start : loc.end] != loc.excerpt:
             raise ValueError(f"passage mismatch for {anchor.id}")
+
+
+def _check_sources(draft: Draft) -> None:
+    check_anchors(draft.documents, draft.anchors)
     anchors = {a.id for a in draft.anchors}
     for item in draft.assertions:
         if not anchors.issuperset(item.anchor_ids):

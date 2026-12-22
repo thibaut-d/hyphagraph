@@ -1,0 +1,109 @@
+"""Isolated project storage. Nothing here points at a live graph record."""
+
+from datetime import datetime
+from uuid import UUID
+
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    UniqueConstraint,
+)
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.models.base import Base, TimestampMixin, UUIDMixin
+
+
+class Authored(TimestampMixin):
+    actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+
+
+class WorkProject(Base, UUIDMixin, Authored):
+    __tablename__ = "work_projects"
+
+    manifest: Mapped[dict[str, object]] = mapped_column(JSON)
+    digest: Mapped[str]
+
+
+class WorkMember(Base):
+    __tablename__ = "work_members"
+    __table_args__ = (
+        CheckConstraint("role IN ('coordinator','author','worker','reviewer','reference')"),
+    )
+
+    project_id: Mapped[UUID] = mapped_column(ForeignKey("work_projects.id"), primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    role: Mapped[str]
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ArmKey:
+    project_id: Mapped[UUID] = mapped_column(ForeignKey("work_projects.id"), primary_key=True)
+    arm: Mapped[str] = mapped_column(primary_key=True)
+
+
+class WorkEdition(Base, ArmKey, Authored):
+    __tablename__ = "work_editions"
+    __table_args__ = (
+        CheckConstraint("arm IN ('H0','A0','R')"),
+        CheckConstraint("number > 0"),
+        UniqueConstraint("project_id", "arm", "external_id"),
+    )
+
+    number: Mapped[int] = mapped_column(primary_key=True)
+    external_id: Mapped[str]
+    payload: Mapped[dict[str, object]] = mapped_column(JSON)
+    digest: Mapped[str]
+
+
+class WorkRevision(Base, ArmKey):
+    """First occurrence of an immutable assertion revision in the arm's editions."""
+
+    __tablename__ = "work_revisions"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["project_id", "arm", "number"],
+            ["work_editions.project_id", "work_editions.arm", "work_editions.number"],
+        ),
+        ForeignKeyConstraint(
+            ["project_id", "arm", "parent_id"],
+            ["work_revisions.project_id", "work_revisions.arm", "work_revisions.revision_id"],
+        ),
+        Index("ix_work_lineage", "project_id", "arm", "assertion_id", "number"),
+    )
+
+    revision_id: Mapped[str] = mapped_column(primary_key=True)
+    assertion_id: Mapped[str]
+    parent_id: Mapped[str | None]
+    number: Mapped[int]
+    digest: Mapped[str]
+
+
+class WorkFreeze(Base, ArmKey, Authored):
+    __tablename__ = "work_freezes"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["project_id", "arm", "number"],
+            ["work_editions.project_id", "work_editions.arm", "work_editions.number"],
+        ),
+    )
+
+    snapshot_id: Mapped[UUID] = mapped_column(unique=True)
+    number: Mapped[int]
+    digest: Mapped[str]
+
+
+class WorkEvent(Base, UUIDMixin, Authored):
+    __tablename__ = "work_events"
+    __table_args__ = (Index("ix_work_events_project", "project_id", "action"),)
+
+    project_id: Mapped[UUID] = mapped_column(ForeignKey("work_projects.id"))
+    action: Mapped[str]
+    allowed: Mapped[bool] = mapped_column(Boolean)
+    subject_id: Mapped[UUID | None]

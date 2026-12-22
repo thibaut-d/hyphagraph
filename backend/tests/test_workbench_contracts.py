@@ -82,8 +82,8 @@ def vocabulary(*names: str) -> list[Payload]:
     return [{"id": name, "label": name.split(":")[-1]} for name in names]
 
 
-@pytest.fixture
-def health() -> Domain:
+@pytest.fixture(name="health")
+def health_domain() -> Domain:
     return Domain.model_validate(
         {
             "id": "domain:health",
@@ -122,8 +122,8 @@ def health() -> Domain:
     )
 
 
-@pytest.fixture
-def referral(health: Domain) -> Draft:
+@pytest.fixture(name="referral")
+def referral_draft(health: Domain) -> Draft:
     root = {
         **revision("R17", A, B),
         "kind": "recommendation",

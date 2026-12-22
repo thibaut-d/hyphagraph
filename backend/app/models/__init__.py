@@ -10,6 +10,9 @@ from app.models.user import User
 from app.models.refresh_token import RefreshToken
 from app.models.audit_log import AuditLog
 
+# Register isolated workbench tables with SQLAlchemy and Alembic.
+from app.models import workbench as workbench
+
 # Core data models
 from app.models.entity import Entity
 from app.models.entity_merge_record import EntityMergeRecord

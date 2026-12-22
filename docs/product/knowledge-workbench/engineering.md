@@ -89,6 +89,29 @@ Use the existing FastAPI → Pydantic → service → repository pattern. Keep P
 
 Use additive migrations, indexes for project plus revision lookup, scoped unique keys for imports and reservations, and foreign keys for dependencies. Prove upgrade on an existing fixture and rollback on a disposable database. Do not backfill unknown legacy semantics as approved. Keep the feature opt-in and disabled on existing installations. Disabling it must preserve data and restore the existing route behavior.
 
+### KW-03 project boundary
+
+The [storage model](../../architecture/DATABASE_SCHEMA.md#isolated-workbench-records),
+[submission schema](../../../backend/app/schemas/workbench_project.py) and
+[service](../../../backend/app/services/workbench_project.py) are opt-in. No endpoint,
+UI provider or job dispatch is registered. Hand the service a session factory and the
+authenticated actor ID on the server. Never accept the acting identity from an import.
+
+- Create a project with an agreed common manifest, a trusted domain, and distinct assignees. Keep private reference answers out of the manifest. Changing inputs or roles starts another project. The coordinator can revoke membership or irreversibly mark an early disclosure as assisted.
+- Each author, worker or reference reader can access only their own H0, A0 or R arm. A reviewer can reveal H0 and A0 together only after both freezes on an independent run. R stays sealed from that pair. The service bypasses shared caches and logs denied requests on existing projects and successful reveals. It offers no cross-arm counts or search.
+- Save a full JSON `Submission` with `draft.project_id` set to `project:<UUID>`. Supply the expected edition number separately, starting at zero. The arm-local `draft.snapshot_id` is the external import ID. Exact replay returns its original edition. Changed content needs a new import ID and changed assertions need fresh revision IDs pointing to their latest predecessors. Server freeze IDs are separate.
+- Omissions, incomplete pages, unchecked visuals, unresolved anchors and held dimensions prevent freezing. Save corrections as new editions. The same pinned selection must accompany each edition. A freeze attests to recorded coverage and integrity. The software cannot establish whether a person inspected a visual, whether an author worked independently outside the service or whether a source is clinically valid.
+- A full copy per edition and serialized per-project transactions keep this first implementation auditable. Measure large-corpus costs before exposing it. Generated H1, alignment, reference adjudication, evidence policy, real extraction and publication are separate tasks.
+
+Run `python -m pytest -q tests/test_workbench_project.py` from `backend/` with isolated
+test settings. For [PostgreSQL checks](../../../backend/tests/test_workbench_postgres.py)
+provide `KW03_TEST_PORT` and `KW03_TEST_PASSWORD` in the process environment for a
+disposable loopback PostgreSQL cluster with a temporary postgres administrator and
+run `python -m pytest -q tests/test_workbench_postgres.py`. The latter creates two
+fresh databases. One receives all migrations and the other receives a populated
+035 fixture, write guards on the graph tables, upgrade, concurrent operations,
+downgrade and re-upgrade. Destroy the temporary cluster after the run.
+
 ## Proposed typed operations
 
 See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.

@@ -131,6 +131,31 @@ Key fields:
 
 - `id`, `email`, `hashed_password`, `is_active`, `is_superuser`, `created_at`
 
+### Isolated workbench records
+
+[Migration 036](../../backend/alembic/versions/036_workbench_projects.py) introduces six
+tables outside the active graph. The only external references are to users. The
+[project service](../../backend/app/services/workbench_project.py) checks current
+membership in a fresh transaction before reading or writing any arm.
+
+| Table | Ownership and identity |
+| --- | --- |
+| `work_projects` | One immutable run per UUID. The manifest embeds a versioned domain, selected document representations, anchors, page and visual checklist, input versions and spending limit. |
+| `work_members` | One role per project and account. A revocation timestamp disables access. |
+| `work_editions` | Append a full typed submission under project, arm and sequence number. External import IDs are unique within each arm. |
+| `work_revisions` | First appearance and digest of each imported assertion revision, linked to its edition and predecessor in the same project and arm. |
+| `work_freezes` | One server snapshot UUID per project and arm, bound to an immutable edition and the manifest through a digest. |
+| `work_events` | Access denials, reveal outcomes, revocations and disclosure reports. |
+
+PostgreSQL triggers protect history against row updates and deletes while allowing
+account deletion to clear actor references. Project membership remains revocable.
+The service serializes changes with a project row lock. Document bytes, trusted identity
+and permissions are separate concerns. Embedded text and original creator fields are
+submitted evidence. The authenticated actor and time record who actually submitted it.
+
+Downgrade removes **all** workbench history and leaves the graph tables intact.
+Rehearse downgrade on a disposable database only. Disabling access requires no downgrade.
+
 ## Revision model
 
 Mutable domain objects use a base-table plus revision-table pattern.
