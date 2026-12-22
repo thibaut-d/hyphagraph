@@ -1,6 +1,6 @@
 # Representing assertions and selecting evidence
 
-[Workbench overview](README.md) · Proposed design, documentation only
+[Workbench overview](README.md) · [Opt-in draft contracts](#checking-a-draft-offline) · Later integration remains proposed
 
 A guide can describe an option without claiming that it improves an outcome. A study can measure an improvement without recommending an action. Preserve both meanings and make the distinction testable before displaying a single combined graph.
 
@@ -29,6 +29,20 @@ A versioned domain configuration declares concept vocabulary, approved aliases, 
 Use a discriminated union in the server contract. Findings carry subject, intervention or exposure, comparator, outcome, direction, time, units and applicable protocol. Definitions and criteria describe meaning and scope. Recommendations and restrictions retain actor, action, modality, polarity, prerequisites and exceptions. Rules, alternatives and ordered steps can reference other assertions. Instrument and score specifications retain version, inputs, thresholds, boundary operators, missing-input handling, interpretation limits and source permissions. The pilot documents these rules without evaluating individual cases.
 
 Represent guards as typed trees with `all_of`, `any_of`, `not` and typed leaves. Keep ordered steps ordered. Preserve explicit exclusivity only when the text establishes it. Distinguish unknown, absent from the source, explicitly false and inapplicable. Unknown cannot satisfy a prerequisite. Validate references, choice membership, units and cycles. Flag ambiguous loops for review and bound traversal.
+
+### Checking a draft offline
+
+KW-02 adds a separate [domain configuration](../../../backend/app/schemas/workbench_domain.py),
+[draft schema](../../../backend/app/schemas/workbench.py) and [validation service](../../../backend/app/services/workbench.py).
+They have no route, provider, database writer or link to ordinary inference.
+
+1. Supply a trusted `Domain` selected by ID and immutable version. A predicate declares an assertion kind, allowed participants and cardinalities. Define the subject, intervention or exposure and population as roles where applicable. Configure every comparison dimension needed for that question, including comparator identity, timing and protocol. Use canonical IDs for guards, destinations and outcomes. Only participant and category values accept configured aliases. Display labels never determine equality.
+2. Run `parse_proposal` on each simulated extraction record. A missing or unsupported kind returns a `Hold`. Invalid fields on a known kind raise a validation error. Retain the input and the reason outside the accepted draft. A parsed assertion still needs reference checks.
+3. Validate a `Draft` with one selected revision per assertion. Call `check_draft(draft, domain)` before comparing anything. It checks document and representation bindings, the SHA-256 digest of normalized UTF-8 text, exact half-open Unicode character offsets and the supplied excerpt. Table and diagram locators are structural only. Original file integrity, page attribution, access, predecessor history and human review require separate verification.
+4. References and option bindings resolve within this selection. A predicate can require a branch for every associated step. Cycles, unknown dependencies and guard or dependency depths above 32 stop comparison for review. Unknown, unstated, explicitly false and inapplicable conditions remain distinct. No code evaluates a person's circumstances.
+5. Compare checked records with `semantic_changes`. It names changed fields such as `modality`, `choices.operator` and `applies_to.option_ids`. Reordering alternatives or conjuncts preserves meaning. Reordering steps changes it. Opposite directions remain visible within one finding scope. This local comparison assumes shared IDs and performs no alignment across independently authored graphs.
+
+Only a resolved finding exposes a `finding_scope`. Keep the original quantities alongside the scope. A trusted alternate unit needs a referenced affine conversion to its canonical unit. An unresolved dimension or unverified conversion blocks comparison. A scope identifies comparable inputs only. Eligibility, overlap checks and scoring remain separate. Do not use this key for authorization, caching or storage.
 
 ### Three linked assertions
 

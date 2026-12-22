@@ -87,7 +87,15 @@ KW-13–16 cover later extensions. No local notification, publication, assignmen
 
 ## Replay locally
 
-From `frontend/` with the repository's existing development dependencies, run the focused check.
+From `backend/` with the [isolated test environment](CODEX.md#kw-01-exit-criteria), run the [draft checks](../../../backend/tests/test_workbench_contracts.py).
+
+```sh
+uv run pytest -q tests/test_workbench_contracts.py
+```
+
+The Python checks mirror the local R17–R19 roles, conditions and branch bindings using namespaced IDs and synthetic English passages. Their offsets and digests belong to the simulation. The [HAS source on page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6) describes the two destinations and corresponding documents. The three IDs are local to the example. Neither fixture claims complete coverage of the page.
+
+From `frontend/` with the repository's existing development dependencies, run the independent reader check.
 
 ```sh
 npm test -- src/workbench/__tests__/referralContract.test.ts
