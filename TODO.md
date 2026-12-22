@@ -730,13 +730,20 @@ Agents continuing PAIN-MA-25 can claim a batch in
       register and `verifie.csv` in the same folder.
   - The AMH league table holds both orientations of some pairs (A vs B and B vs A). That
     double counting belongs to PAIN-MA-79's weighting question.
+- [ ] PAIN-MA-95 `backend/app/services/extraction_review/materialization.py` The demo has no
+  `abdominal-pain` entity, so every `abdominal-pain` role resolves to the generic `pain` entity
+  through the outcome base candidates. PAIN-MA-83 alone sent 28 roles there, and 107 current
+  relations on `pain` mention abdominal pain in their scope. Abdominal pain is the core symptom
+  of IBS, so the reading for IBS mixes it with any pain. Create `abdominal-pain` as a subtype of
+  `pain` and re-link the roles drafted with that slug, as PAIN-MA-80 did with
+  `.temp/pain-ma/PAIN-MA-80/subtypes.py`.
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-94) contains 2,895
-selected sources, 6,516 active relations, 2,155 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-83) contains 2,895
+selected sources, 6,702 active relations, 2,145 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-94/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-83/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -918,8 +925,25 @@ admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
     `.temp/pain-ma/PAIN-MA-82/disposition.csv`; register `verifie.csv`.
   - PMIDs: 43042747, 42746927, 42388459, 42210952, 42158187, 42151285,
     42056713, 42043164, 41993993, 41754818.
-- [ ] PAIN-MA-83 Review 10 irritable bowel syndrome sources covering brain imaging, H. pylori, markers, exercise, probiotics, CBT delivery and amitriptyline.
-  - Owner: unassigned
+- [x] PAIN-MA-83 Review 10 irritable bowel syndrome sources covering brain imaging, H. pylori, markers, exercise, probiotics, CBT delivery and amitriptyline.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-22T23:10:51Z | Done: 2026-12-22T23:29:35Z
+  - Codex quota not applicable. Three Claude sub-agents drafted under
+    `.temp/pain-ma/PAIN-MA-83/BRIEF.md`, which now carries the encoding rules learned in
+    PAIN-MA-82 to 94; they used about 606k tokens. Full text was read for all 10 sources
+    (41736418 from the publisher PDF).
+  - Claude Code review:
+    - 4 within-group changes from baseline (41496023, no control arm) set to uncertain.
+    - 7 exercise results (41756281) set to uncertain: significant with fixed effects, not
+      with random effects.
+    - 3 imaging null results about analysis paradigms (43009475) dropped.
+    - Every quote checked against its source; strict local validation holds 0.
+  - Admitted 186 of 186 after a clean rolled-back preview, under the ingestion lock, with a demo
+    backup first (`hyphagraph-20261222T232456Z-pre-pain-ma-83.dump`). Read back 186: 78
+    supporting, 82 neutral, 17 uncertain, 9 contradicting. Labelled
+    `Claude Code (Opus 5.5 sub-agents, pain-ma-83)`, provider `anthropic`.
+  - Many deferrals record text, table and figure disagreements, in particular 41756281 (signs,
+    P values and SUCRA contradict each other), 41793943 and 41884124. See
+    `.temp/pain-ma/PAIN-MA-83/disposition.csv`; register `verifie.csv`.
   - PMIDs: 43009475, 42147584, 41884124, 41793943, 41756281, 41736418,
     41682832, 41597541, 41505702, 41496023.
 - [ ] PAIN-MA-84 Review 10 axial spondyloarthritis sources covering genetics and biomarkers, TNF response, acupuncture, exercise, bDMARD tapering, sex differences and uveitis.
