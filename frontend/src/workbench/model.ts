@@ -466,6 +466,7 @@ export type ConceptReading = {
 };
 
 export type TopicRelations = {
+  teaser: Label;
   title: Label;
   action: Label;
   overview: Label;
@@ -495,6 +496,7 @@ export interface TopicComparison {
 }
 
 export interface TopicDossier {
+  directoryLabel?: Label;
   comparison?: TopicComparison;
   conceptIndex?: ConceptIndex;
   access?: DossierAccess[];
@@ -530,6 +532,7 @@ export interface Brief {
   checks: Label[];
 }
 export interface Question {
+  catalogueGroup?: Label;
   key: string;
   /** Optional short query for a featured example on the local home page. */
   suggestedSearch?: Label;

@@ -35,7 +35,7 @@ describe('Workbench user paths', () => {
     for (const mode of ['Card · Practitioner', 'Evidence · Researcher']) {
       click(mode);
       expect(screen.queryByRole('button', { name: 'Compare drafts' })).toBeNull();
-      expect(screen.queryByText(/Before approving/)).toBeNull();
+      expect(screen.queryByText(/Check card wording/)).toBeNull();
     }
     fireEvent.click(screen.getByRole('tab', { name: 'Hypergraph' }));
     click('Workspace');
@@ -750,7 +750,7 @@ describe('Workbench user paths', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Approved items only' }));
     expect(screen.queryByText('4 shared reports')).toBeNull();
   });
-  it('keeps Zhang selected from the passage icon and result row through the graph and back', async () => {
+  it('keeps Zhang selected from the passage shortcut and result row through the graph and back', async () => {
     await start();
     click('Change question');
     fireEvent.click(
@@ -761,19 +761,32 @@ describe('Workbench user paths', () => {
     const row = () => screen.getByRole('button', { name: /Zhang.*2019.*1.04/ });
     const results = () => fireEvent.click(screen.getByRole('tab', { name: 'Results' }));
     const selected = () => screen.getByRole('button', { name: /Change finding.*AC2.*Zhang/ });
-    click('Inspect evidence · AC2');
+    click('Read passage · AC2');
     expect(screen.getByRole('dialog')).toHaveAccessibleName(/AC2/);
     click('Close');
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     fireEvent.click(screen.getByRole('tab', { name: 'Hypergraph' }));
     expect(selected()).toBeVisible();
     click('Sources');
+    expect(screen.getByRole('heading', { name: /AC2 · Zhang/ })).toBeVisible();
     results();
     expect(row()).toHaveAttribute('aria-expanded', 'true');
     fireEvent.click(row());
     expect(row()).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(screen.getByRole('button', { name: /Deare.*2013.*0.14/ }));
     fireEvent.click(row());
+    const paper = screen.getByRole('link', { name: 'Read publication' });
+    expect(paper).toHaveAttribute('target', '_blank');
+    click('Read passage · AC2');
+    const audit = within(screen.getByRole('dialog'));
+    expect(audit.getByText('Original excerpt')).toBeVisible();
+    expect(audit.getByRole('link', { name: 'Original document' })).toHaveAttribute(
+      'href',
+      paper.getAttribute('href'),
+    );
+    click('Close');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(row()).toHaveAttribute('aria-expanded', 'true');
     click('Hypergraph →');
     expect(selected()).toBeVisible();
     expect(screen.getByRole('button', { name: 'Sources' })).toHaveAttribute('aria-pressed', 'true');
@@ -799,8 +812,8 @@ describe('Workbench user paths', () => {
     expect(picker()).toHaveTextContent('Pain intensity');
     await choose('Fatigue');
     expect(screen.queryByText('Deare and Zhang disagree')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Inspect evidence · AC4' })).toBeVisible();
-    expect(screen.queryByRole('button', { name: 'Inspect evidence · AC2' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Read passage · AC4' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Read passage · AC2' })).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: 'Hypergraph' }));
     expect(picker()).toHaveTextContent('Fatigue');
     expect(screen.getByRole('button', { name: /Change finding.*AC4/ })).toBeVisible();
@@ -941,28 +954,28 @@ describe('Workbench user paths', () => {
     click('Scientific analysis');
     expect(screen.getByText('Why do the results differ?')).toBeVisible();
     expect(screen.getByText(/Deluze/)).toBeVisible();
-    expect(screen.queryByText(/Before approving/)).toBeNull();
+    expect(screen.queryByText(/Check card wording/)).toBeNull();
     click('Workspace');
     fireEvent.click(screen.getByRole('tab', { name: /^Review/ }));
-    fireEvent.click(screen.getByText(/Before approving/));
+    fireEvent.click(screen.getByText(/Check card wording/));
     for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box);
     click('Evidence · Researcher');
     fireEvent.click(screen.getByRole('tab', { name: 'Hypergraph' }));
     fireEvent.click(screen.getByRole('tab', { name: 'Results' }));
     click('Workspace');
-    expect(screen.getByText(/Before approving.*3\/3/)).toBeVisible();
+    expect(screen.getByText(/Check card wording.*3\/3/)).toBeVisible();
     click('Evidence · Researcher');
     click('Card · Practitioner');
     expect(screen.getByText(/Summary not validated by HyphaGraph/)).toBeVisible();
     expect(screen.getByText(/Pain relief remains uncertain/)).toBeVisible();
     click('Evidence · Researcher');
     click('Workspace');
-    expect(screen.getByText(/Before approving.*3\/3/)).toBeVisible();
+    expect(screen.getByText(/Check card wording.*3\/3/)).toBeVisible();
     click('Evidence · Researcher');
     click('Filters');
     fireEvent.click(screen.getByRole('checkbox', { name: 'Approved items only' }));
     expect(screen.getByText('No eligible evidence')).toBeInTheDocument();
-    expect(screen.queryByText(/Before approving/)).toBeNull();
+    expect(screen.queryByText(/Check card wording/)).toBeNull();
     fireEvent.keyDown(screen.getByRole('checkbox', { name: 'Approved items only' }), {
       key: 'Escape',
     });

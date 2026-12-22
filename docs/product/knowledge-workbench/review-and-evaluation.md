@@ -36,6 +36,21 @@ Record the task, language, viewport, starting state and whether this was the fir
 
 Save only consented, non-identifying observations. Use no patient details. The local wrapper holds voluntary text and self-reported task status in memory and offers a local text download. It records no clickstream. Refresh clears responses. The application can open public sources via explicit links. Compare the same task and starting state after a correction. Record actionable findings in [TODO.md](../../../TODO.md#des-65--rehearse-four-unassisted-mobile-tasks).
 
+## DES-95T · Mobile follow-up
+
+Seven separate agent contexts used the [same screen-only procedure](#procedure) in French at 390 × 844. Four started on the first revision, two repeated browsing and source tracing after wording and layout changes, and one tried the final catalogue. They could act only on their current screenshot. The goals explicitly asked about attribution, submission or the two graph layers. These sessions cannot establish spontaneous interest, reading speed, medical accuracy or human comprehension.
+
+| Goal | Observed route | What the agent reported |
+| --- | --- | --- |
+| Resume a wording check after Home | In 10 gestures opened the draft benefit, marked one check, went Home and reopened it from the personal shortcut. | Identified the two remaining checks and understood that nothing had been submitted or approved. No committee or recipient was visible. |
+| Coordinate Jin | Searched by author, submitted once, inspected personal work and the dossier history in 11 gestures. | Distinguished the request from the untouched checklist. The role description left it unclear whether any work had started. The revised queue reports the presence or absence of recorded findings. |
+| Browse without typing | All three opened the question catalogue first. The first reached both study measures in 8 gestures. The next used the mechanisms teaser and finished in 7. The last scrolled down, came back to the Health shortcut and finished in 7. | Each distinguished the two measures. The teaser specifically mentioning biopsy helped with the next choice. The last agent noticed the shortcut and still chose to scan the questions first. No time saving can be inferred. |
+| Trace Zhang after treatment | One entered through acupuncture and returned to the expanded AC2 result in 15 gestures. A second searched by author and returned in 12. Both opened the passage, displayed the source link in Relations, switched to Sources and reopened the same passage. | Both distinguished the passage from the article link. The first hesitated over a document icon and an adjacent review. The second hesitated over the reference frame control. Neither saw the surrounding publication. The two starting routes differ. |
+
+The browser checks additionally combined a partial personal checklist and a submitted dossier in a single session. They verified that Home has one review, the personal work stays separate, and reopening it preserves the first check. The dossier shortcut and the directory reach the same article. The author and identifier accompany the selected interpretation below the source graph. The original article was outside this offline test.
+
+The [work log](../../../TODO.md#des-95t--separate-tasks-domains-and-source-actions) records implementation and verification. Keep DES-95 open for independent human observations.
+
 ## DES-95S · Simulated first encounters
 
 On 2026-12-22, in the absence of first-time participants, we used **eight isolated agent sessions** on the DES-94 reader at `d291bc7`. Four new sessions tried the revised screens. These are exploratory observations of software agents only. No person participated. The [human pilot](#des-65--mobile-comprehension-pilot) stays open. Do not combine the counts below with participant records, usability scores, reading times or evidence of clinical understanding.

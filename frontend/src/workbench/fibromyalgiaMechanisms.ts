@@ -52,6 +52,7 @@ export function fibromyalgiaMechanisms(
   return {
     title: 'pmxTitle',
     action: 'pmxAction',
+    teaser: 'pmxTeaser',
     overview: 'pmxOverview',
     subject: {
       title: 'dxFm',

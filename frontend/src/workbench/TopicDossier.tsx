@@ -663,6 +663,14 @@ function DossierPane({
               {t('topicList')}
             </Typography>
             <Stack divider={<Divider />}>
+              {openMap && dossier.comparison?.relations && (
+                <Task
+                  icon={<MapIcon />}
+                  title={t(dossier.comparison.relations.action)}
+                  description={t(dossier.comparison.relations.teaser)}
+                  open={openMap}
+                />
+              )}
               {dossier.entries.map((item) => (
                 <Task
                   key={item.situation}
@@ -676,16 +684,6 @@ function DossierPane({
               ))}
             </Stack>
             <Divider />
-            {openMap && dossier.comparison?.relations && (
-              <Button
-                aria-haspopup="dialog"
-                startIcon={<MapIcon />}
-                onClick={openMap}
-                sx={{ mt: 1, minHeight: 44, px: 0.25, textAlign: 'left' }}
-              >
-                {t(dossier.comparison.relations.action)}
-              </Button>
-            )}
             <Typography variant="body2" mt={2.5} color="text.secondary">
               {t('topicScope')}
             </Typography>

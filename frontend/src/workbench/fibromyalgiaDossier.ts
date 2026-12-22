@@ -127,6 +127,7 @@ const painOptions: DossierOption[] = [
 ];
 
 export const fibromyalgiaDossier: TopicDossier = {
+  directoryLabel: 'homeMedicalDirectory',
   title: 'fmTitle',
   access: fibromyalgiaAccess,
   conceptIndex: fibromyalgiaIndex,

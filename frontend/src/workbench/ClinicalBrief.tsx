@@ -497,6 +497,9 @@ export function BriefChecks({
       <Typography fontWeight={700} aria-live="polite">
         {t('checkBrief')} · {checked.length}/{brief.checks.length}
       </Typography>
+      <Typography variant="body2" color="text.secondary">
+        {t('checkScratch')}
+      </Typography>
       {guidance && (
         <Box sx={{ borderLeft: 3, borderColor: 'divider', pl: 2 }}>
           <Typography lang={guidance.source.language}>“{guidance.source.excerpt}”</Typography>
@@ -536,9 +539,6 @@ export function BriefChecks({
           label={t(key)}
         />
       ))}
-      <Typography variant="body2" color="text.secondary">
-        {t('checkScratch')}
-      </Typography>
     </Stack>
   );
 }

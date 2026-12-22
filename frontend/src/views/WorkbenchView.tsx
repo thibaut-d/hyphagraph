@@ -255,6 +255,9 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
   const [lane, setLane] = useState<Lane>('contribute');
   const [transcriptions, setTranscriptions] = useState<Transcriptions>({});
   const [files, setFiles] = useState<ReviewFile[]>([]);
+  const [checklistKey, setChecklistKey] = useState<string>();
+  const checklists = files.filter((file) => file.checked.length);
+  const comparisons = files.filter((file) => file.started);
   const [resumeId, setResumeId] = useState<string>();
   const views = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLDivElement>(null);
@@ -340,7 +343,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
       Number(gapLane === 'contribute'),
     review:
       submitted.length +
-      files.length +
+      comparisons.length +
       Number(received) +
       Number(coordinated?.lane === 'review') +
       Number(activeContribution) +
@@ -361,6 +364,10 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
       setAnalysisScope(file.scope);
       push([]);
     }
+  }
+  function openChecklist(file?: ReviewFile) {
+    if (file) scopeChecklist(file);
+    setChecklistKey(file?.key);
   }
   function openReview(file: ReviewFile, id?: string) {
     scopeChecklist(file);
@@ -390,6 +397,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
     show('manual');
   }
   function navigate(destination: Destination) {
+    setChecklistKey(undefined);
     toggleReview(false);
     setStudio(destination === 'studio');
     if (destination !== 'studio') changeMode(destination);
@@ -477,7 +485,9 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
               ? 'rpResume'
               : coordinated.next
                 ? lane === 'review'
-                  ? 'rpReview'
+                  ? coordinated.next === 'methods'
+                    ? 'rpReview'
+                    : 'rpReviewStarted'
                   : 'rpFollow'
                 : 'rpDraft',
         lane: coordinated?.lane,
@@ -515,6 +525,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
       sample?.bulletins,
     );
     const enterFromHome = (question: Question, destination: HomeAction, focus?: string) => {
+      setChecklistKey(undefined);
       if (destination === 'practitioner' && readingFile(graphs, question.key, lang)) {
         const item = followed.find((card) => card.question.key === question.key);
         if (item?.unread) setFollows((previous) => markRead(previous, item));
@@ -638,6 +649,11 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
           setQuery={setQuery}
           counts={counts}
           openQueue={(nextLane) => enterFromHome(q, nextLane)}
+          checklists={checklists}
+          resumeChecklist={(file) => {
+            enterFromHome(file.question, 'review');
+            openChecklist(file);
+          }}
           enter={enterFromHome}
           incoming={
             incoming && {
@@ -1016,9 +1032,11 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
           }}
           write={write}
           current={current}
-          files={files}
+          comparisons={comparisons}
+          checklists={checklists}
           resume={openReview}
-          scopeChecklist={scopeChecklist}
+          checklistKey={checklistKey}
+          openChecklist={openChecklist}
           compare={comparable ? () => openReview(current) : undefined}
           check={(file, label) =>
             updateFile(file, { checked: changeMembership(file.checked, label) })

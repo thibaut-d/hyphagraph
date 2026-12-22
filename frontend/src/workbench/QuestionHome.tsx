@@ -22,7 +22,8 @@ import More from '@mui/icons-material/ExpandMoreRounded';
 import Less from '@mui/icons-material/ExpandLessRounded';
 import Edit from '@mui/icons-material/EditNoteRounded';
 import Check from '@mui/icons-material/FactCheckOutlined';
-import type { Lane, QueueCounts } from './editorialFiles';
+import Directory from '@mui/icons-material/FolderOutlined';
+import { checklistProgress, type Lane, type QueueCounts, type ReviewFile } from './editorialFiles';
 import { PageSlots } from '../components/layout/PageSlots';
 import { SectionCard } from '../components/ui';
 import { siteDisplayName } from '../config/site';
@@ -77,6 +78,8 @@ export function QuestionHome({
   enter,
   counts,
   openQueue,
+  checklists,
+  resumeChecklist,
   incoming,
   submission,
 }: {
@@ -101,6 +104,8 @@ export function QuestionHome({
   incoming?: { source: Source; description: string; open: () => void };
   submission?: { ready: boolean; track: () => void };
   counts: QueueCounts;
+  checklists: ReviewFile[];
+  resumeChecklist: (file: ReviewFile) => void;
   openQueue: (lane: Lane) => void;
 }) {
   const { t, lang } = useCopy();
@@ -123,6 +128,7 @@ export function QuestionHome({
   const slots = useContext(PageSlots);
   const input = useRef<HTMLInputElement>(null);
   const result = useRef<HTMLDivElement>(null);
+  const directory = useRef<HTMLDivElement>(null);
   const pickedQuestion = useRef(false);
   useLayoutEffect(() => {
     // A selected example replaces the button. Typing in search must keep focus.
@@ -203,6 +209,29 @@ export function QuestionHome({
   const canExpand = !term && questions.length > PREVIEW_SIZE;
   const visibleQuestions =
     canExpand && !allQuestions ? questions.slice(0, PREVIEW_SIZE) : questions;
+  const groups = new Map<string, Question[]>();
+  for (const question of visibleQuestions) {
+    const group =
+      canExpand && allQuestions ? (question.catalogueGroup ?? 'homeOtherQuestions') : '';
+    const entries = groups.get(group) ?? [];
+    entries.push(question);
+    groups.set(group, entries);
+  }
+  const browse = !term && results.length > 0 && (
+    <Button
+      variant="outlined"
+      startIcon={<Directory />}
+      endIcon={<More />}
+      aria-controls="dossier-results"
+      sx={{ minHeight: 44, alignSelf: 'start' }}
+      onClick={() => {
+        directory.current?.focus({ preventScroll: true });
+        directory.current?.scrollIntoView?.({ block: 'start' });
+      }}
+    >
+      {t(collection?.directoryLabel ?? 'lookupExamples')}
+    </Button>
+  );
   const compareControls = !answers.length && canCompare && (
     <Stack
       direction="row"
@@ -266,39 +295,70 @@ export function QuestionHome({
           </Button>
         )}
       </Stack>
-      {!term && (
-        <Typography variant="body2" color="text.secondary" sx={{ mt: -0.75, mb: 0.5 }}>
-          {t('homeChoose')}
-        </Typography>
-      )}
-      <SectionCard>
-        <Stack id="question-catalogue" divider={<Divider />} sx={{ my: -1 }}>
-          {visibleQuestions.map((q) => {
-            const state = stateFor(q);
-            return (
-              <ListItemButton
-                key={q.key}
-                sx={{ gap: 1.25, px: 0, py: 1.7 }}
-                onClick={() => {
-                  pickedQuestion.current = true;
-                  setQuery(t(q.suggestedSearch ?? q.title));
-                }}
+      <Stack id="question-catalogue" gap={1.5}>
+        {Array.from(groups, ([group, entries]) => (
+          <Stack key={group} gap={0.75}>
+            {group && (
+              <Stack
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+                flexWrap="wrap"
+                gap={0.75}
               >
-                <Stack flex={1} gap={0.45}>
-                  <Typography color="primary" variant="body2" fontWeight={700}>
-                    {t(q.scope)}
-                  </Typography>
-                  <Typography fontWeight={700} lineHeight={1.35} sx={{ textWrap: 'balance' }}>
-                    {t(q.title)}
-                  </Typography>
-                  <CardStatus question={q} state={state} />
-                </Stack>
-                <Next fontSize="small" color="primary" />
-              </ListItemButton>
-            );
-          })}
-        </Stack>
-      </SectionCard>
+                <Typography component="h3" color="text.secondary" fontWeight={700}>
+                  {t(group)}
+                </Typography>
+                {results
+                  .filter(
+                    ({ original, item }) =>
+                      item.target.kind === 'directory' &&
+                      entries.some((q) => q.dossier === original),
+                  )
+                  .map(({ original, id }) => (
+                    <Button
+                      key={id}
+                      startIcon={<Directory />}
+                      aria-haspopup="dialog"
+                      onClick={() => openLookup(id)}
+                      sx={{ minHeight: 44 }}
+                    >
+                      {t(original.shortcut)}
+                    </Button>
+                  ))}
+              </Stack>
+            )}
+            <SectionCard>
+              <Stack divider={<Divider />} sx={{ my: -1 }}>
+                {entries.map((q) => {
+                  const state = stateFor(q);
+                  return (
+                    <ListItemButton
+                      key={q.key}
+                      sx={{ gap: 1.25, px: 0, py: 1.7 }}
+                      onClick={() => {
+                        pickedQuestion.current = true;
+                        setQuery(t(q.suggestedSearch ?? q.title));
+                      }}
+                    >
+                      <Stack flex={1} gap={0.45}>
+                        <Typography color="primary" variant="body2" fontWeight={700}>
+                          {t(q.scope)}
+                        </Typography>
+                        <Typography fontWeight={700} lineHeight={1.35} sx={{ textWrap: 'balance' }}>
+                          {t(q.title)}
+                        </Typography>
+                        <CardStatus question={q} state={state} />
+                      </Stack>
+                      <Next fontSize="small" color="primary" />
+                    </ListItemButton>
+                  );
+                })}
+              </Stack>
+            </SectionCard>
+          </Stack>
+        ))}
+      </Stack>
     </Stack>
   );
   const brand = (
@@ -596,6 +656,32 @@ export function QuestionHome({
             </Stack>
           </Stack>
         )}
+        {time === undefined &&
+          checklists.map((item) => {
+            const progress = checklistProgress(item);
+            if (!progress) return null;
+            return (
+              <ListItemButton
+                key={item.key}
+                onClick={() => resumeChecklist(item)}
+                sx={{ bgcolor: 'background.paper', borderRadius: 2, py: 1.5, gap: 1 }}
+              >
+                <Stack gap={0.25} flex={1}>
+                  <Typography color="primary" fontWeight={700} variant="body2">
+                    {t(progress.next ? 'queueResumeChecks' : 'queueReadChecks')} · {progress.count}/
+                    {progress.total}
+                  </Typography>
+                  <Typography fontWeight={700} lineHeight={1.35} sx={{ textWrap: 'balance' }}>
+                    {t(item.question.title)}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {t(item.scope)}
+                  </Typography>
+                </Stack>
+                <Next color="primary" fontSize="small" />
+              </ListItemButton>
+            );
+          })}
         {time === undefined && (
           <Stack ref={result} tabIndex={-1} gap={1.75} aria-live="polite">
             {pending.length > 1 ? (
@@ -611,17 +697,25 @@ export function QuestionHome({
             ) : (
               pending
             )}
+            {browse}
             {!term && !match && !paper && questionList}
             {!term && compareControls}
             {!!results.length && (
-              <Stack component="section" aria-labelledby="dossier-results" gap={1}>
+              <Stack
+                ref={directory}
+                tabIndex={-1}
+                component="section"
+                aria-labelledby="dossier-results"
+                gap={1}
+                sx={{ scrollMarginTop: 88 }}
+              >
                 <Typography
                   component={term && !match ? 'h1' : 'h2'}
                   id="dossier-results"
                   fontSize={18}
                   fontWeight={700}
                 >
-                  {t(term ? 'lookupMatches' : 'lookupExamples')}
+                  {t(term ? 'lookupMatches' : (collection?.directoryLabel ?? 'lookupExamples'))}
                 </Typography>
                 <SectionCard>
                   <Stack divider={<Divider />} sx={{ my: -1 }}>

@@ -87,7 +87,27 @@ describe('Workbench home journeys', () => {
     expect(list.getByText('No validated card')).toBeVisible();
     expect(list.getAllByRole('button')).toHaveLength(4);
     expect(list.queryByText(/Which model for batch/)).toBeNull();
-    await click('Show all (8)');
+    await click('Conditions, symptoms and treatments');
+    expect(
+      screen.getByRole('region', { name: 'Conditions, symptoms and treatments' }),
+    ).toHaveFocus();
+    await click('All 8 questions');
+    expect(list.getAllByRole('heading', { level: 3 }).map((node) => node.textContent)).toEqual([
+      'Health',
+      'Artificial intelligence',
+      'Fictional examples',
+    ]);
+    expect(list.getAllByRole('button')).toHaveLength(10);
+    const dossier = list.getByRole('button', { name: 'Fibromyalgia dossier' });
+    dossier.focus();
+    fireEvent.click(dossier);
+    const topic = within(screen.getByRole('dialog'));
+    expect(
+      topic.getByRole('button', { name: 'Explore pain mechanisms' }),
+    ).toHaveAccessibleDescription(/Skin biopsy, small fibres/);
+    await click('Back to search');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(list.getByRole('button', { name: 'Fibromyalgia dossier' })).toHaveFocus();
     expect(list.getByText(/Which model for batch/)).toBeVisible();
     expect(list.getByRole('button', { name: 'Show fewer' })).toHaveAttribute(
       'aria-expanded',
@@ -113,7 +133,7 @@ describe('Workbench home journeys', () => {
     await click('Home');
     await click('Review');
     expect(within(screen.getByRole('tabpanel')).getAllByRole('button')[0]).toHaveAccessibleName(
-      /Before approving.*0\/3/,
+      /Check card wording.*0\/3/,
     );
     expect(screen.queryByText(/AC2|AC9/)).toBeNull();
   });
@@ -1287,6 +1307,9 @@ describe('Workbench home journeys', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(screen.getAllByRole('button', { name: entry })).toHaveLength(1);
     expect(screen.getByRole('tab', { name: 'Review · 1' })).toBeVisible();
+    const privateWork = screen.getByText('Personal work').closest('details');
+    expect(privateWork).not.toHaveAttribute('open');
+    expect(screen.getByText(/Sent to the reviewer.*No findings recorded/)).toBeVisible();
     await click(entry);
     tap('Check methods');
     fireEvent.change(panel().getByRole('textbox'), {
@@ -1304,6 +1327,7 @@ describe('Workbench home journeys', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     await click('Home');
     await click('Reviews · 1');
+    expect(screen.getByText(/Methods checked.*Outcome review pending/)).toBeVisible();
     await click(entry);
     expect(panel().queryByRole('button', { name: 'Check methods' })).toBeNull();
     expect(panel().getByText('Methods already checked')).toBeVisible();
@@ -1751,7 +1775,7 @@ describe('Workbench home journeys', () => {
     expect(screen.getByText('6 outcomes · 3 reviews')).toBeVisible();
     await click('Review');
     expect(screen.getByRole('tab', { name: 'Review' })).toHaveAttribute('aria-selected', 'true');
-    await click(/^Before approving.*0\/3/);
+    await click(/^Check card wording.*0\/3/);
     await click('Read the benefit on the card');
     expect(screen.getByText(/Pain relief remains uncertain/)).toBeVisible();
     expect(screen.getByText(/Checking a box does not submit/)).toBeVisible();
@@ -1764,16 +1788,20 @@ describe('Workbench home journeys', () => {
       'true',
     );
     await click('Home');
-    await click('Reviews · 1');
-    expect(screen.getAllByText(/Before approving.*1\/3/)).toHaveLength(1);
-    expect(screen.getAllByText('Can acupuncture be recommended?')).toHaveLength(1);
-    expect(screen.getByRole('button', { name: 'Compare drafts' })).toBeVisible();
-    expect(screen.queryByText(/Authorize comparison|AC2|AC9/)).toBeNull();
-    await click(/^Resume checklist/);
+    expect(screen.queryByRole('button', { name: /^Reviews ·/ })).toBeNull();
+    await click(/^Resume my checklist .*1\/3.*acupuncture/);
+    expect(screen.getByText(/Check card wording.*1\/3/)).toBeVisible();
     const boxes = screen.getAllByRole('checkbox');
     expect(boxes[0]).toBeChecked();
     expect(boxes[1]).toHaveFocus();
     expect(screen.queryByText(/Authorize comparison|AC2|AC9/)).toBeNull();
+    await click('My reviews');
+    expect(screen.getAllByText('Can acupuncture be recommended?')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Compare drafts' })).toBeVisible();
+    await click(/^Resume my checklist/);
+    fireEvent.click(screen.getAllByRole('checkbox')[0]);
+    await click('Home');
+    expect(screen.queryByRole('button', { name: /^Resume my checklist|^Reviews ·/ })).toBeNull();
   });
 
   it('opens the exact finding from Home when searching by ID after another outcome', async () => {

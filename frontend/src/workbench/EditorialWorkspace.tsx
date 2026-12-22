@@ -1,4 +1,4 @@
-import { useContext, useState, type ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { CoverageContext } from './coverageSession';
 import { coverageLane } from './coverageFile';
 import { Box, Button, Divider, Stack, Tab, Tabs, Typography } from '@mui/material';
@@ -356,36 +356,26 @@ function GraphDossier({
               ? t('handoffScope')
               : t('queueDraft', { count: round.links.length }) +
                 ' · ' +
-                t(reviewer ? 'handoffContributor' : 'handoffReviewer')}
+                t(returned ? 'handoffCorrectionOwner' : 'handoffDecisionOwner')}
         </Typography>
       </Stack>
     </FileCard>
   );
 }
 
-function ReviewDossier({
-  file,
-  resume,
-  extra,
-}: {
-  file: ReviewFile;
-  resume: (id?: string) => void;
-  extra?: ReactNode;
-}) {
+function ReviewDossier({ file, resume }: { file: ReviewFile; resume: (id?: string) => void }) {
   const { t } = useCopy();
   const summary = reviewProgress(file);
   const next = summary?.next;
   const last = file.events[file.events.length - 1];
-  const title =
-    file.started && !file.question.draftReview ? t('queueIntro') : t(file.question.title);
-  const stage = !file.started ? 'queueChecks' : file.revealed ? 'queueComparison' : 'queueReading';
+  const title = !file.question.draftReview ? t('queueIntro') : t(file.question.title);
+  const stage = file.revealed ? 'queueComparison' : 'queueReading';
   return (
     <FileCard
       label={t(stage) + ' · ' + t(file.scope)}
       title={title}
       action={next ? t('queueNextFinding', { id: next.item.id }) : t('queueResume')}
-      open={file.started ? () => resume(next?.item.id) : undefined}
-      extra={extra}
+      open={() => resume(next?.item.id)}
     >
       {summary ? (
         <Stack gap={0.75}>
@@ -408,11 +398,7 @@ function ReviewDossier({
           )}
         </Stack>
       ) : (
-        file.started && (
-          <Typography variant="body2">
-            {t(file.revealed ? 'studioIntro' : 'queueHidden')}
-          </Typography>
-        )
+        <Typography variant="body2">{t(file.revealed ? 'studioIntro' : 'queueHidden')}</Typography>
       )}
     </FileCard>
   );
@@ -432,11 +418,13 @@ export function EditorialWorkspace({
   noticeExample,
   retraction,
   write,
-  files,
+  comparisons,
+  checklists,
   current,
   compare,
   resume,
-  scopeChecklist,
+  checklistKey,
+  openChecklist,
   check,
   canCheck,
   example,
@@ -461,11 +449,13 @@ export function EditorialWorkspace({
   noticeExample?: () => void;
   retraction?: () => void;
   write: (start: 'current' | 'blank' | number) => void;
-  files: ReviewFile[];
+  comparisons: ReviewFile[];
+  checklists: ReviewFile[];
   current: ReviewFile;
   compare?: () => void;
   resume: (file: ReviewFile, id?: string) => void;
-  scopeChecklist: (file: ReviewFile) => void;
+  checklistKey?: string;
+  openChecklist: (file?: ReviewFile) => void;
   check: (file: ReviewFile, label: string) => void;
   canCheck: boolean;
   example?: () => void;
@@ -506,7 +496,6 @@ export function EditorialWorkspace({
       )}
     </Stack>
   );
-  const [checklistKey, setChecklistKey] = useState<string>();
   const openChecks = !writing && checklistKey === current.key && checklistProgress(current);
   const checks = (file: ReviewFile) => {
     const progress = checklistProgress(file);
@@ -531,10 +520,7 @@ export function EditorialWorkspace({
           endIcon={<Arrow />}
           aria-label={action + ' · ' + t(file.question.title) + ' · ' + t(file.scope)}
           sx={{ minHeight: 46, alignSelf: { sm: 'start' } }}
-          onClick={() => {
-            scopeChecklist(file);
-            setChecklistKey(file.key);
-          }}
+          onClick={() => openChecklist(file)}
         >
           {action}
         </Button>
@@ -549,7 +535,7 @@ export function EditorialWorkspace({
       open={versions}
     />
   );
-  const currentChecks = canCheck && !current.started && !current.checked.length && checks(current);
+  const currentChecks = canCheck && !current.checked.length && checks(current);
   const exerciseTask = ({ title, description, open }: (typeof exercises)[number]) => (
     <Task key={title} title={t(title)} description={t(description)} icon={<Tree />} open={open} />
   );
@@ -571,7 +557,7 @@ export function EditorialWorkspace({
     <Tabs
       value={lane}
       onChange={(_, value: Lane) => {
-        setChecklistKey(undefined);
+        openChecklist();
         setLane(value);
       }}
       variant="fullWidth"
@@ -608,7 +594,7 @@ export function EditorialWorkspace({
         >
           <Button
             startIcon={<Back />}
-            onClick={() => setChecklistKey(undefined)}
+            onClick={() => openChecklist()}
             sx={{ alignSelf: 'start', minHeight: 44 }}
           >
             {t('queueBack')}
@@ -648,16 +634,60 @@ export function EditorialWorkspace({
     </SectionCard>
   );
   const hasWork = counts[lane] > 0;
-  // A partial checklist already owns the selected question. Keep independent
-  // comparison on that file unless a submitted handoff needs its own context.
-  const comparisonInFile = current.checked.length > 0 && !submitted.length;
+  const hasRequests = !writing && counts.review > comparisons.length;
   const comparisonTask = !current.started && compare && (
     <Task
       title={t('reviewTab')}
-      description={t(current.question.draftReview ? 'queueScoped' : 'studioIntro')}
+      description={t(
+        hasRequests
+          ? 'handoffIndependent'
+          : current.question.draftReview
+            ? 'queueScoped'
+            : 'studioIntro',
+      )}
       icon={<Compare />}
       open={compare}
     />
+  );
+  const questionTasks = (writing || checklists.length > 0 || currentChecks || comparisonTask) && (
+    <Stack gap={1.5}>
+      {!writing &&
+        checklists.map((file) => (
+          <FileCard
+            key={file.key}
+            title={t(file.question.title)}
+            label={t('queueChecks') + ' · ' + t(file.scope)}
+          >
+            {checks(file)}
+            {file.key === current.key && comparisonTask}
+          </FileCard>
+        ))}
+      {(writing || (!current.checked.length && (currentChecks || comparisonTask))) && (
+        <SectionCard>
+          <Typography color="text.secondary" variant="body2" mb={0.5}>
+            {t(!writing && currentChecks ? 'queueChecks' : 'queueCurrent')}
+          </Typography>
+          <Typography fontWeight={700} fontSize={18} lineHeight={1.35}>
+            {t(current.question.title)}
+          </Typography>
+          <Stack mt={1.5} divider={<Divider />} sx={{ borderTop: 1, borderColor: 'divider' }}>
+            {writing ? (
+              <Task
+                title={t('studioDocument')}
+                description={t('studioFromQuestion')}
+                icon={<Tree />}
+                open={() => write('current')}
+              />
+            ) : (
+              <>
+                {currentChecks}
+                {comparisonTask}
+              </>
+            )}
+          </Stack>
+        </SectionCard>
+      )}
+    </Stack>
   );
   return (
     <Stack gap={2.25}>
@@ -758,22 +788,8 @@ export function EditorialWorkspace({
                   </SectionCard>
                 )}
                 {[...submitted].reverse().map(graphCard)}
-                {files.map((file) => (
-                  <ReviewDossier
-                    key={file.key}
-                    file={file}
-                    resume={(id) => resume(file, id)}
-                    extra={
-                      comparisonInFile && file.key === current.key && comparisonTask ? (
-                        <Stack gap={1} divider={<Divider />}>
-                          {checks(file)}
-                          {comparisonTask}
-                        </Stack>
-                      ) : (
-                        checks(file)
-                      )
-                    }
-                  />
+                {comparisons.map((file) => (
+                  <ReviewDossier key={file.key} file={file} resume={(id) => resume(file, id)} />
                 ))}
                 {received && (
                   <SectionCard>
@@ -791,7 +807,7 @@ export function EditorialWorkspace({
           </Stack>
         )}
         <Stack gap={1.5} minWidth={0}>
-          {!writing && submitted.length > 0 && !current.started && (compare || currentChecks) ? (
+          {hasRequests && questionTasks ? (
             <Box
               component="details"
               sx={{
@@ -804,16 +820,7 @@ export function EditorialWorkspace({
               }}
             >
               <summary>{t('handoffOther')}</summary>
-              <Typography fontWeight={700}>{t(current.question.title)}</Typography>
-              {compare && (
-                <Task
-                  title={t('reviewTab')}
-                  description={t('handoffIndependent')}
-                  icon={<Compare />}
-                  open={compare}
-                />
-              )}
-              {currentChecks}
+              {questionTasks}
             </Box>
           ) : existingTitle ? (
             <Button
@@ -825,31 +832,7 @@ export function EditorialWorkspace({
               {t('queueAnother')}
             </Button>
           ) : (
-            (writing || (!comparisonInFile && (comparisonTask || currentChecks))) && (
-              <SectionCard>
-                <Typography color="text.secondary" variant="body2" mb={0.5}>
-                  {t('queueCurrent')}
-                </Typography>
-                <Typography fontWeight={700} fontSize={18} lineHeight={1.35}>
-                  {t(current.question.title)}
-                </Typography>
-                <Stack mt={1.5} divider={<Divider />} sx={{ borderTop: 1, borderColor: 'divider' }}>
-                  {writing ? (
-                    <Task
-                      title={t('studioDocument')}
-                      description={t('studioFromQuestion')}
-                      icon={<Tree />}
-                      open={() => write('current')}
-                    />
-                  ) : (
-                    <>
-                      {currentChecks}
-                      {comparisonTask}
-                    </>
-                  )}
-                </Stack>
-              </SectionCard>
-            )
+            questionTasks
           )}
           {!writing && !measurementTask && !compare && !canCheck && (
             <Typography>{t('queueNoReview')}</Typography>

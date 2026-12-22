@@ -135,6 +135,7 @@ const corpus: Corpus = {
   questions: [
     {
       key: 'referral',
+      catalogueGroup: 'homeHealth',
       notificationTitle: 'nfReferral',
       title: 'qReferral',
       scope: 'painScope',
@@ -201,6 +202,7 @@ const corpus: Corpus = {
     },
     {
       key: 'screening',
+      catalogueGroup: 'homeHealth',
       notificationTitle: 'nfFirst',
       subscriptionTopics: ['fibromyalgia'],
       title: 'qScreen',
@@ -259,7 +261,7 @@ const corpus: Corpus = {
         },
       ],
     },
-    classifierQuestion,
+    { ...classifierQuestion, catalogueGroup: 'homeAI' },
     ...researchQuestions(
       {
         pending: draft(hold('noGuidance')),
@@ -270,9 +272,10 @@ const corpus: Corpus = {
       },
       fibromyalgia,
       professionalAgreement,
-    ),
+    ).map((q) => ({ ...q, catalogueGroup: 'homeHealth' })),
     {
       key: 'conflict',
+      catalogueGroup: 'homeDemonstrations',
       title: 'qConflict',
       scope: 'trialScope',
       summary: 'conflictSummary',
@@ -297,6 +300,7 @@ const corpus: Corpus = {
     },
     {
       key: 'control',
+      catalogueGroup: 'homeDemonstrations',
       title: 'qControl',
       scope: 'testScope',
       summary: 'controlSummary',

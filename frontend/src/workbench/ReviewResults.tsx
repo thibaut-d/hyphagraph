@@ -1,16 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import {
-  Box,
-  Button,
-  ButtonBase,
-  Divider,
-  IconButton,
-  Link,
-  Stack,
-  Tooltip,
-  Typography,
-} from '@mui/material';
+import { Box, Button, ButtonBase, Divider, Link, Stack, Typography } from '@mui/material';
 import Article from '@mui/icons-material/ArticleOutlined';
+import Launch from '@mui/icons-material/OpenInNewRounded';
 import ExpandMore from '@mui/icons-material/ExpandMoreRounded';
 import { SectionCard, StatusBadge } from '../components/ui';
 import { type Assertion, type Branch } from './model';
@@ -35,7 +26,7 @@ function ResultRow({
 }: Result & Actions & Pick<ReadingProps, 'q' | 'selection'>) {
   const { t } = useCopy();
   const id = useId();
-  const row = useRef<HTMLButtonElement>(null);
+  const row = useRef<HTMLDivElement>(null);
   const selected = selection.focus === a.id;
   const open = selected && !!selection.resultOpen;
   const select = (resultOpen: boolean) =>
@@ -44,12 +35,18 @@ function ResultRow({
     if (open) row.current?.scrollIntoView?.({ block: 'nearest' });
   }, [open]);
   const e = a.estimate!;
-  const sourceAction = t('readSource') + ' · ' + a.id;
+  const sourceAction = t('readPassage') + ' · ' + a.id;
   return (
     <Box>
-      <Box position="relative">
+      <Box
+        ref={row}
+        position="relative"
+        sx={{
+          scrollMarginBlockStart: '96px',
+          scrollMarginBlockEnd: 'calc(86px + env(safe-area-inset-bottom))',
+        }}
+      >
         <ButtonBase
-          ref={row}
           aria-current={selected ? 'true' : undefined}
           aria-expanded={open}
           aria-controls={id}
@@ -60,8 +57,6 @@ function ResultRow({
             minHeight: 44,
             display: 'block',
             textAlign: 'left',
-            scrollMarginBlockStart: '96px',
-            scrollMarginBlockEnd: 'calc(74px + env(safe-area-inset-bottom))',
             py: 1.5,
             borderRadius: 1,
             '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main' },
@@ -72,7 +67,6 @@ function ResultRow({
             direction="row"
             alignItems="center"
             gap={0.5}
-            pr={5.5}
             justifyContent="space-between"
           >
             <Typography
@@ -95,23 +89,52 @@ function ResultRow({
             variant="body2"
             color="text.secondary"
             mt={0.5}
+            pr={open ? 0 : 11}
           >
             {t('certaintyShort')} · {t(a.certainty)}
           </Typography>
         </ButtonBase>
-        <Tooltip title={sourceAction}>
-          <IconButton
+        <Stack
+          direction="row"
+          flexWrap="wrap"
+          alignItems="center"
+          gap={1}
+          sx={open ? { mb: 1.5 } : undefined}
+        >
+          <Button
             aria-label={sourceAction}
-            color="primary"
+            variant={open ? 'outlined' : 'text'}
             onClick={() => {
-              select(true);
+              if (!open) select(true);
               inspect(a.id);
             }}
-            sx={{ position: 'absolute', right: 0, top: 2, minWidth: 44, minHeight: 44 }}
+            sx={{
+              gap: 0.75,
+              minHeight: 44,
+              ...(!open && { position: 'absolute', right: 0, bottom: 1, px: 0.5 }),
+            }}
           >
-            <Article fontSize="small" />
-          </IconButton>
-        </Tooltip>
+            {open && <Article fontSize="small" />}
+            {t(open ? 'readPassage' : 'passageShort')}
+          </Button>
+          {open && (
+            <Link
+              href={a.source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                display: 'inline-flex',
+                gap: 0.5,
+                alignItems: 'center',
+                minHeight: 44,
+                fontWeight: 700,
+              }}
+              variant="body2"
+            >
+              {t('openPaper')} <Launch sx={{ fontSize: 16 }} />
+            </Link>
+          )}
+        </Stack>
       </Box>
       <Box id={id} hidden={!open}>
         <Stack gap={1.25} sx={{ bgcolor: 'background.default', p: 2, borderRadius: 1.5, mb: 2 }}>
@@ -135,16 +158,7 @@ function ResultRow({
             </Typography>
           )}
           <Typography variant="body2">{t(a.source.locator!)}</Typography>
-          <Stack direction="row" flexWrap="wrap" alignItems="center" columnGap={2}>
-            <Link
-              href={a.source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontWeight: 700 }}
-              variant="body2"
-            >
-              {t('openPaper')}
-            </Link>
+          <Stack alignItems="start">
             <Button
               size="small"
               sx={{ minHeight: 44 }}

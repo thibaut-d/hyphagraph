@@ -279,7 +279,11 @@ export function ReviewGraph(props: Props) {
         </Stack>
         {sources ? <ReportDiagram {...graphProps} /> : <FindingDiagram {...graphProps} />}
         {group === map.groups[0] && <ReportOverlap q={q} selection={s} change={change} />}
+        <Divider />
         <Stack gap={1} pt={0.75}>
+          <Typography component="h3" fontWeight={700}>
+            {s.focus} · {label(s.focus)}
+          </Typography>
           <StatusBadge tone="warning" label={t(finding.review)} />
           <Typography>{t(finding.statement)}</Typography>
           <Sample estimate={estimate} />

@@ -722,6 +722,17 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
   - Acceptance. Check all six pairs and all sixteen evidence paths, distinct function measures, pain-only response rates, source navigation, retained scroll and focus, English and French, dark mode and representative mobile through desktop widths.
   - Risks. Assume a documentary French example for adults. Do not rank indirect comparisons or merge walking distance, reported function and disability. Preserve negative and inconclusive results, trial scope and safety. No backend or individual recommendations.
 
+### DES-95T · Separate tasks, domains and source actions
+
+- [x] DES-95T · Resolve UX-95-F through H in the existing bilingual prototype.
+  - Plan. Separate personal checklists from requests for a decision, shorten browsing from Home and label the passage action in the open result. Rehearse interrupted and submitted tasks separately.
+  - Assumptions and risks. Session state is local. Preserve question scope, visible assignments, access to the full catalogue and the selected finding across graph layers. Do not infer identity or approval.
+  - Verification. Targeted UI tests, static checks, rendered phone and desktop layouts in both languages and fresh screen-only agent sessions. Keep simulated observations separate from DES-95.
+  - Surfaces. `frontend/src/views/WorkbenchView.tsx`, Home and Workbench journey tests, `frontend/src/workbench/{EditorialWorkspace,ClinicalBrief,QuestionHome,ReviewResults,ReviewGraph,TopicDossier,model,fixtures,fibromyalgiaDossier,fibromyalgiaMechanisms}`, both workbench locales and [design notes](docs/product/knowledge-workbench/design.md#des-95t--separate-tasks-domains-and-source-actions).
+  - Acceptance. Checking one item alone adds no review. With a transmitted dossier there is exactly one review plus a direct personal resume action. A reader can reach the same dossier from the topic directory or Health and return to the expanded AC2 row after both graph layers.
+  - Results. 42 targeted tests passed on the final files. Scoped TypeScript, ESLint, Prettier and diff checks passed. Verified 21 states in offline Chrome at each of 320 px dark, 390, 768 and 1280 px in French and 360 px in English. Reviewed screenshots and the linked 13-page mobile PDF.
+  - Limits. [Seven simulated sessions](docs/product/knowledge-workbench/review-and-evaluation.md#des-95t--mobile-follow-up). No human or clinical validation, real assignment, external article visit, persistence or backend change.
+
 ### DES-95S · Simulated first encounters
 
 - [x] DES-95S · Run an exploratory mobile walkthrough with separate, task-limited software agents while first-time participants are unavailable.
@@ -736,9 +747,9 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
 - [x] UX-95-C · Major · `frontend/src/workbench/ReassessmentPlan.tsx:295` and `ClinicalBrief.tsx:512`. The current editions and the wording under review were unclear at the point of action. Explain the destination before submission, expose the source-linked benefit without leaving the checklist and clarify the personal scope of checks.
 - [x] UX-95-D · Major · `frontend/src/workbench/Export.tsx:85`, `ExportSelection.tsx:29` and `frontend/src/i18n/workbench/en.json:1725`. The entry suggested only Neo4j. JSON omission IDs and decision sharing were not predicted reliably. Name both formats, list the omitted IDs in the file preview, make the journal state explicit and reveal version details in the viewport.
 - [x] UX-95-E · Minor · `frontend/src/views/__tests__/WorkbenchView.test.tsx:409`. The preview test still expected the former English HAS phrasing. Verify the current attributed wording in both preview and reader.
-- [ ] UX-95-F · Major · `frontend/src/workbench/EditorialWorkspace.tsx:831`. The personal checklist still competes with the assigned dossier. Separate the personal task from submitted work in the existing queue, show who can decide when that information exists and retest after interruption. Never invent an assignee or submission.
-- [ ] UX-95-G · Minor · `frontend/src/workbench/QuestionHome.tsx:240`. Expanding questions interleaves specialties and examples before the dossier directory. Test a shorter route to the current domain without hiding the rest of the catalogue.
-- [ ] UX-95-H · Minor · `frontend/src/workbench/ReviewResults.tsx:47`. A reader hesitated between the passage icon and the article link. Test an explicit passage label within the expanded row and check the path back to both graph layers.
+- [x] UX-95-F · Major · `frontend/src/workbench/EditorialWorkspace.tsx:831`. The personal checklist still competes with the assigned dossier. Separate the personal task from submitted work in the existing queue, show who can decide when that information exists and retest after interruption. Never invent an assignee or submission. DES-95T. Personal checks resume directly and stay outside counts. Submitted work identifies the next role or recorded step when known.
+- [x] UX-95-G · Minor · `frontend/src/workbench/QuestionHome.tsx:240`. Expanding questions interleaves specialties and examples before the dossier directory. Test a shorter route to the current domain without hiding the rest of the catalogue. DES-95T. Home now groups the full catalogue, jumps to the topic directory and provides a direct dossier link in Health.
+- [x] UX-95-H · Minor · `frontend/src/workbench/ReviewResults.tsx:47`. A reader hesitated between the passage icon and the article link. Test an explicit passage label within the expanded row and check the path back to both graph layers. DES-95T. Named the passage on both row states and kept the publication external. The graph summary names the selected author again.
 
 ### DES-94 · Four tasks beyond healthcare
 
