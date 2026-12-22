@@ -38,7 +38,12 @@ class BudgetExceeded(Conflict):
 
 
 def cost_nano(tariff: Tariff, usage: Usage) -> int:
-    return tariff.input_rate * usage.input_tokens + tariff.output_rate * usage.output_tokens
+    cached = usage.cached_input_tokens
+    return (
+        tariff.input_rate * (usage.input_tokens - cached)
+        + (tariff.cached_input_rate or tariff.input_rate) * cached
+        + tariff.output_rate * usage.output_tokens
+    )
 
 
 def _key(project_id: UUID, request: Request) -> str:

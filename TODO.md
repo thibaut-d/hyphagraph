@@ -1794,7 +1794,9 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
 **Week 4 · Verify and rehearse**
 
 - [ ] KW-11 · P0 (04,05,09) · Calibrate three passages under an approved spending cap, record actual costs and one true machine draft. Keep synthetic faults and manual examples separately labelled. Expand only if budget and verification allow. RQ06, RQ07.
-  - [Offline prerequisite](backend/tests/test_workbench_rehearsal.py) passed both RQ07 examples, including 8/9 precision, 8/10 recall, shared omissions, withheld scores and empty ratios. Ruff and mypy passed on the 17 Python files. These are simulated arithmetic checks. The provider adapter, authorized calibration set, approved spending cap, real costs and true machine draft remain outstanding.
+  - Authorized pilot plan · USD 5 total across both repetitions, three models and three public passages. Bind the input digests before dispatch. Check API token counts, rate and maximum output, persist each reservation, stop on unknown charges and replay without new calls. Verify adapter failures, provenance, cap and resume with mock transport first. Avoid private data, automatic retries, graph writes and simulated performance claims.
+  - [Offline prerequisite](backend/tests/test_workbench_rehearsal.py) passed both RQ07 examples, including 8/9 precision, 8/10 recall, shared omissions, withheld scores and empty ratios. Ruff and mypy passed on the 17 Python files. These are simulated arithmetic checks.
+  - The [bounded Responses runner](backend/scripts/kw11.py) and [operating notes](docs/product/knowledge-workbench/engineering.md#kw-11-isolated-public-calibration) cover HAS page 6, Zhang figure 3A narrative and Araya-Quintanilla table 3 from JATS cells. All 36 targeted backend tests, Ruff and mypy passed. A separate disposable run held 18 empty mock answers on the pinned public inputs and replayed them without new calls. Live ledger initialized with zero attempts. Waiting for an API key in the credited organization. Verify real usage and draft fidelity before marking complete.
 - [ ] KW-12 · P0 (08–11) · Exercise the full walkthrough on desktop and mobile, including a stale eligibility policy, shared omission, critical error, replay without a provider and preloaded export. Report measured observations and failed checks. Repeat legacy baselines. All 25 acceptance cases.
 
 **After the bounded pilot**
@@ -1814,7 +1816,7 @@ Silent scope merging, losing a negation, information leakage through prior views
 
 ### Status
 
-22 December 2026 · KW-07 through KW-10 verified on the bounded simulated R17 pilot. KW-11 remains open for authorized calibration. The offline client and isolated API share a tested topology. Live review and ZIP downloads are outside this browser exercise. No deployment, clinical validation or human acceptance. Existing work below remains independent.
+23 December 2026 · KW-11 has a USD 5 authorization and a tested offline harness. Real calibration has not started. The isolated API and browser exercise remain separate. No clinical validation, publication or deployment. Existing work below remains independent.
 
 ## Synonym resolution of new entities (2026-12-03)
 

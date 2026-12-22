@@ -267,6 +267,63 @@ Real calibration still requires three authorized passages including a visual,
 a verified adapter and tariff, a spending limit and recorded actual usage.
 The exercise cannot establish reviewer independence or extraction quality.
 
+### KW-11 isolated public calibration
+
+Use the [local runner](../../../backend/scripts/kw11.py) from `backend/`.
+Its SQLite ledger is separate from application data, testing stacks and the
+browser demo. No application endpoint can run it. Access to the ledger grants
+access to raw drafts. Keep it private and retain it across restarts.
+
+[The source selector](../../../backend/scripts/kw11_sources.py) checks whole-file
+SHA-256 before parsing. Place the original bytes under `.temp/workbench/kw11/`
+at the repository root. The filenames and scope are fixed.
+
+- [has.pdf](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6)
+  supplies two excerpts from page 6 for R17. Join PDF line wraps and normalize
+  spacing. Inspect the preconditions, modality and document attached to each option.
+- [zhang.xml](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6365227/fullTextXML)
+  supplies the overall pain paragraph for figure 3A. Review sign, interval, comparator,
+  study count, time, unit and certainty.
+- [araya.xml](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11334136/fullTextXML)
+  supplies the caption and first outcome of table 3. Pair leaf headers and cells
+  in source order. The model sees the linearized table. This tests column binding
+  and excludes image recognition. Original XML locators take precedence over the
+  single virtual representation page. Preserve the difference between the table
+  and the study count in the separate article narrative.
+
+Set up the normal backend environment. Initialize once with
+`python -m scripts.kw11 init`. Never delete or recreate a funded ledger to retry.
+Use `python -m scripts.kw11 replay` without API credentials for an offline receipt
+report. Only `python -m scripts.kw11 run` reads `OPENAI_API_KEY` from the process.
+Use the credited organization. Keep secrets outside files and command arguments.
+The CLI checks the age of the tariff. Recheck [standard prices](https://developers.openai.com/api/docs/pricing)
+and account eligibility before dispatch. Credentials, service access and rate
+availability are external prerequisites.
+
+The authorization is USD 5 total. Six independent projects each reserve at most
+62 cents for Sol, Terra and Astra together. Each project permits one attempt per
+model in the runner. The KW-04 conservative byte guard reserves using 36,000
+input and 4,000 output tokens. After reservation the adapter requests an
+[API token count](https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens/methods/count)
+for the identical model and prompt. Above 12,000 input tokens no generation is
+sent. The 18 generations at these narrower bounds cost at most USD 2.112 at the
+recorded rates without cache discounts. The second pass is an independent call
+with the same input. A restart reuses the recorded attempts. Reported usage
+including cached tokens and dated prices determines the local cost, subject to
+comparison with the provider invoice. Missing or uncertain usage leaves the
+reservation in place. Investigate interrupted attempts before any further calls.
+
+The [adapter](../../../backend/app/services/workbench_openai.py) uses standard
+Responses requests, provider-default sampling, no tools, no redirects, no
+automatic retries and disabled response storage. KW-04 validates the returned
+JSON array locally. A held output is never a successful draft. Equal raw output
+digests indicate byte identity only. Compare the two repetitions with the source
+and review critical differences before using any metrics. Keep real drafts
+unfrozen until the source, visual and coverage checks are complete.
+
+Run `python -m pytest -q tests/test_workbench_calibration.py tests/test_workbench_extraction.py`
+for simulated accounting and restart checks. These tests use no external service.
+
 ## Proposed typed operations
 
 See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.
