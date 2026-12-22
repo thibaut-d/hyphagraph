@@ -9,12 +9,20 @@ const additionalAllowedHosts = (
   .map((host) => host.trim())
   .filter(Boolean);
 
+// Only the remote-dev stack sets this. Through dev.algiagraph.com the edge Caddy routes
+// /api to the API before Vite sees it; through `make dev-tunnel` (SSH tunnel straight to
+// Vite, no Caddy) Vite has to forward /api itself.
+const apiProxyTarget = process.env.__VITE_API_PROXY_TARGET?.trim();
+
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
     allowedHosts:
       additionalAllowedHosts.length > 0 ? additionalAllowedHosts : undefined,
+    proxy: apiProxyTarget
+      ? { "/api": { target: apiProxyTarget, changeOrigin: true } }
+      : undefined,
   },
   esbuild: {
     logOverride: {

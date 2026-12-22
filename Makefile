@@ -208,6 +208,10 @@ demo-backup: ## Back up the demo database now (/srv/backups/hyphagraph)
 dev-refresh-db: ## Copy the demo's real data into the dev database
 	bash scripts/demo.sh dev-refresh-db
 
+.PHONY: dev-tunnel
+dev-tunnel: ## From your machine: open dev at http://localhost:5173 through SSH (no basic auth)
+	bash scripts/dev-tunnel.sh
+
 .PHONY: edge-up
 edge-up: ## Start the edge Caddy (ports 80/443, all sites)
 	$(COMPOSE_EDGE) up -d
