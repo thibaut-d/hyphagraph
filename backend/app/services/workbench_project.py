@@ -166,6 +166,15 @@ async def _record_revisions(db: AsyncSession, row: WorkEdition, submission: Subm
         )
 
 
+async def _load_frozen(db: AsyncSession, project: WorkProject, seal: WorkFreeze) -> FrozenDraft:
+    row = await db.get(
+        WorkEdition, {"project_id": project.id, "arm": seal.arm, "number": seal.number}
+    )
+    if row is None or _seal_digest(project, row) != seal.digest:
+        raise Conflict("invalid frozen edition")
+    return FrozenDraft(freeze=_freeze_record(seal), edition=_edition(project, row))
+
+
 class WorkbenchProjectService:
     def __init__(self, sessions: async_sessionmaker[AsyncSession], actor_id: UUID):
         self.sessions = sessions
@@ -263,9 +272,22 @@ class WorkbenchProjectService:
                 )
             )
 
-    async def save(self, project_id: UUID, arm: Arm, raw_json: str, *, expected: int) -> Edition:
+    async def import_manual(self, project_id: UUID, raw_json: str, *, expected: int) -> Edition:
+        """H0 envelope with an explicit pinned schema and a KW-03 submission."""
+        return await self.save(project_id, "H0", raw_json, expected=expected, versioned=True)
+
+    async def save(
+        self, project_id: UUID, arm: Arm, raw_json: str, *, expected: int, versioned: bool = False
+    ) -> Edition:
         async with self._access(project_id, f"save:{arm}", _WRITERS[arm]) as (db, project):
-            submission = Submission.model_validate(json.loads(raw_json, object_pairs_hook=_object))
+            data = json.loads(raw_json, object_pairs_hook=_object)
+            if versioned:
+                if not isinstance(data, dict) or set(data) != {"schema_version", "submission"}:
+                    raise ValueError("invalid submission envelope")
+                if data["schema_version"] != project.manifest["schema_version"]:
+                    raise ValueError("unsupported schema version")
+                data = data["submission"]
+            submission = Submission.model_validate(data)
             for index, item in enumerate(submission.draft.assertions):
                 if (arm == "A0") != (item.origin == "extracted"):
                     raise ValueError(f"assertions[{index}] origin incompatible with {arm}")
@@ -349,7 +371,16 @@ class WorkbenchProjectService:
         self, project_id: UUID
     ) -> AsyncIterator[tuple[AsyncSession, WorkProject, Pair]]:
         """Keep authorization and any dependent reviewer operation under one lock."""
-        async with self._access(project_id, "reveal", "reviewer") as (db, project):
+        async with self._review_session(project_id, assisted_only=False) as (db, project, arms):
+            yield db, project, Pair(manual=arms["H0"], machine=arms["A0"])
+
+    @asynccontextmanager
+    async def _review_session(
+        self, project_id: UUID, *, assisted_only: bool
+    ) -> AsyncIterator[tuple[AsyncSession, WorkProject, dict[str, FrozenDraft]]]:
+        action = "assisted_read" if assisted_only else "reveal"
+        required = ("A0",) if assisted_only else ("H0", "A0")
+        async with self._access(project_id, action, "reviewer") as (db, project):
             assisted = await db.scalar(
                 select(WorkEvent.id)
                 .where(
@@ -363,27 +394,20 @@ class WorkbenchProjectService:
                 s.arm: s
                 for s in await db.scalars(
                     select(WorkFreeze).where(
-                        WorkFreeze.project_id == project_id, WorkFreeze.arm.in_(("H0", "A0"))
+                        WorkFreeze.project_id == project_id, WorkFreeze.arm.in_(required)
                     )
                 )
             }
-            allowed = assisted is None and len(seals) == 2
+            allowed = (assisted is not None) == assisted_only and len(seals) == len(required)
             db.add(
                 WorkEvent(
-                    project_id=project_id, actor_id=self.actor_id, action="reveal", allowed=allowed
+                    project_id=project_id, actor_id=self.actor_id, action=action, allowed=allowed
                 )
             )
             if allowed:
-                pair = {}
+                pair: dict[str, FrozenDraft] = {}
                 for arm, seal in seals.items():
-                    row = await db.get(
-                        WorkEdition, {"project_id": project_id, "arm": arm, "number": seal.number}
-                    )
-                    if row is None or _seal_digest(project, row) != seal.digest:
-                        raise Conflict("invalid frozen edition")
-                    pair[arm] = FrozenDraft(
-                        freeze=_freeze_record(seal), edition=_edition(project, row)
-                    )
-                yield db, project, Pair(manual=pair["H0"], machine=pair["A0"])
+                    pair[arm] = await _load_frozen(db, project, seal)
+                yield db, project, pair
                 return
         raise PermissionError(_DENIED)

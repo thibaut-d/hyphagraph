@@ -157,6 +157,20 @@ from `backend/`. The PostgreSQL suite above also upgrades populated 037 to 038,
 races two sessions on one decision round, verifies immutable history and downgrades
 to 037 before testing the earlier rollback path.
 
+### KW-06 comparison boundary
+
+The [comparison service](../../../backend/app/services/workbench_comparison.py)
+uses the same project lock as policy admission. Import H0 with `import_manual`
+using a JSON object with `schema_version` matching the manifest and `submission`
+carrying the complete KW-03 submission. External IDs and revisions retain their
+existing replay rules. A0 comes from the independently frozen worker submission.
+
+- A reviewer calls `compare` for one scope after the double freeze and paired assessment. Both sides resolve under one lock. After disclosure only `assisted_only=True` is available. That path needs a frozen, assessed A0 and exposes neither H0 nor a pairwise result. Use `record_assisted` to assess an A0-only run. Every result is labelled simulated.
+- [Alignment](../../../backend/app/services/workbench_alignment.py) partitions typed topic and canonical roles. Mutually unique passages can disambiguate candidates. A disjoint partition of one step's options under the same matched parent counts once. Other competing groups remain indeterminate. Evidence, wording and issuer grade differences are separate from logical differences. Cross-dictionary matching and arbitrary group restructuring remain manual work.
+- Only the reference assignee can release a frozen checklist. Before release, a null checklist means unmeasured coverage. After release, shared absences are reported by reference ID outside the six outcomes. Coverage compares the original submissions to avoid counting filtered records as omissions. Ambiguous expected rows remain unresolved. The operation does not return the reference draft. No clinical independence or time savings can be inferred from these fixtures.
+
+Run `python -m pytest -q tests/test_workbench_comparison.py tests/test_workbench_policy.py tests/test_workbench_project.py` from `backend/`.
+
 ## Proposed typed operations
 
 See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.
