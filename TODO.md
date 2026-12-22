@@ -722,6 +722,18 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
   - Acceptance. Check all six pairs and all sixteen evidence paths, distinct function measures, pain-only response rates, source navigation, retained scroll and focus, English and French, dark mode and representative mobile through desktop widths.
   - Risks. Assume a documentary French example for adults. Do not rank indirect comparisons or merge walking distance, reported function and disability. Preserve negative and inconclusive results, trial scope and safety. No backend or individual recommendations.
 
+### DES-96 · Reconcile the design with the future data boundary
+
+- [x] DES-96A · Map one question from selection to evidence, review and export. Keep the existing KW implementation backlog open.
+  - Scope. Workbench design and engineering notes, frontend test fixtures and targeted contract tests. No new screen, backend, migration, live request or dependency.
+  - Plan. Inventory reusable owners, compare their current inputs with the proposed operations, exercise a typed offline example against the existing R17–R19 selection and record missing guarantees and KW dependencies.
+  - Assumptions and risks. Local fixture IDs are scoped to a demonstration. Keep eligibility separate from folding, roles separate from reading modes, evidence separate from approval and simulated examples separate from backend guarantees.
+  - Verification. Check exact selected IDs, document anchors and branch ownership, held and empty states, review separation and invalid references. Run targeted tests, static checks and documentation link checks.
+  - Decision. Reuse the current reader, layout and serializers for rehearsal. Use explicit revision and branch references in the proposed operations. Compare edge identity, direction, predicate and revision independently of storage order.
+  - Files. [Handoff and KW map](docs/product/knowledge-workbench/handoff.md), associated design, engineering, model and view notes, `frontend/src/workbench/__tests__/fixtures/referral.json` and `referralContract.test.ts`.
+  - Results. 48 targeted tests passed across five suites, including 12 checks of the referral example. Both locales preserved the expected selection in all four cases. A wrong document endpoint failed the comparison with unchanged counts. Scoped TypeScript, formatting and lint passed.
+  - Limits. The second manual passage is abridged. Verification of original offsets, access isolation, server decisions and a real Neo4j import remain unproven. No KW implementation or human validation is claimed.
+
 ### DES-95T · Separate tasks, domains and source actions
 
 - [x] DES-95T · Resolve UX-95-F through H in the existing bilingual prototype.
@@ -811,7 +823,7 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
 - [x] DES-93 · Evaluate the interface against a bounded, read-only sample of real source material. Include a conflicting finding, a missing passage and a shared study. Check whether each exception remains visible. No connection to the live graph in the prototype.
 - [x] DES-94 · Repeat the four tasks with the existing ImageNet example. Check for clinical assumptions in navigation, evidence attribution and review.
 - [ ] DES-95 · Consolidate first-time user observations from DES-65F, DES-35H and UX-89-C. Report time, assistance, attribution mistakes and unresolved risks separately from automated checks.
-- [ ] DES-96 · Reconcile reusable components and interface contracts, document remaining gaps and map a single end-to-end question to KW dependencies. Retain the technical backlog until each implementation is verified.
+- [x] DES-96 · Reconcile reusable components and interface contracts, document remaining gaps and map a single end-to-end question to KW dependencies. Retain the technical backlog until each implementation is verified. See [DES-96A](#des-96--reconcile-the-design-with-the-future-data-boundary).
 
 ### DES-90 · Attribute clinical statements and preserve evidence scope
 

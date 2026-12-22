@@ -8,7 +8,7 @@
 
 Start from search, an entity, or a claim. Offer a question template, a subject, a predicate or goal, and optional constraints such as outcome, comparator, population, or protocol. Show the resolved terms and let the reader correct ambiguity. P0 uses structured controls and curated examples. It requires no LLM to explore, compare, or export.
 
-The [HAS pathway, page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6) supplies an orientation example. R17, R18 and R19 are local example identifiers. Show this example in the expert workspace with its draft status. An unverified grade cannot pass a strict policy that requires grading.
+The [HAS pathway, page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6) supplies an orientation example. R17, R18 and R19 are local example identifiers. Keep the draft status visible in both reading modes and the workspace. An unverified grade cannot pass a strict policy that requires grading.
 
 ```mermaid
 flowchart TD
@@ -47,6 +47,8 @@ Every action must work from a keyboard and from the equivalent hierarchical list
 The acupuncture Summary is a compact tree over a multigraph. Expand an outcome to read the individual result links and inspect the original passage or hyperrelation. A shared document count is a count of distinct reviews for that branch. Bibliographic overlap never supplies an extra vote. An explicit scope change keeps the comparison context and all parallel estimates for that branch. The JSON and Cypher previews use the same node and link IDs. See [the coverage rules](engineering.md#multiple-outcomes-in-a-shared-comparison). A local download does not demonstrate import into Neo4j.
 
 ## Projection contract
+
+The [R17 selection cases](handoff.md#observable-examples) make the distinction between folded details and held assertions testable. Their IDs describe the local simulation.
 
 The backend resolves a typed view request. Its inputs include `snapshot_id`, `evidence_scope`, policy and rule versions, normalized question, output locale, filters, focus and expanded or pinned IDs. Derive `projection_id` from canonicalized semantic inputs, effective visibility scope and the selected revision IDs. Exclude reading mode, tab, zoom and coordinates. All readers can move between Practitioner and Researcher without signing in or losing focus. Check current access on every read and export. Discard out-of-order responses.
 

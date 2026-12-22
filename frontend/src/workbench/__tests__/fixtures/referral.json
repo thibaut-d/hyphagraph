@@ -1,0 +1,194 @@
+{
+  "simulation": true,
+  "project_id": "demo-pathway",
+  "snapshot_id": "Pain-18A",
+  "policy_version": "pilot.2",
+  "question_id": "referral",
+  "root_revision_id": "R17-1",
+  "document": {
+    "id": "HAS-path-2024",
+    "revision_id": "demo:HAS-path-2024:1",
+    "language": "fr",
+    "jurisdiction": "FR",
+    "issuer": "Haute Autorité de santé (HAS)",
+    "year": 2024
+  },
+  "anchors": [
+    {
+      "anchor_id": "HAS-path-2024-p6-a",
+      "document_revision_id": "demo:HAS-path-2024:1",
+      "page": 6,
+      "coverage": "excerpt",
+      "verification": "unverified"
+    },
+    {
+      "anchor_id": "HAS-path-2024-p6-b",
+      "document_revision_id": "demo:HAS-path-2024:1",
+      "page": 6,
+      "coverage": "abridged",
+      "verification": "unverified"
+    }
+  ],
+  "assertions": [
+    {
+      "assertion_id": "R17",
+      "revision_id": "R17-1",
+      "kind": "recommendation",
+      "predicate": "refer_to_level_2",
+      "roles": {
+        "actor": "physician"
+      },
+      "modality": "may",
+      "polarity": "positive",
+      "guard": {
+        "all_of": ["refractory_pain", "adequate_level_1_care"]
+      },
+      "choices": {
+        "any_of": [
+          {
+            "option_id": "sdc",
+            "destination": "local_pain_service"
+          },
+          {
+            "option_id": "specialist",
+            "destination": "hospital_specialty_service"
+          }
+        ],
+        "selection_context": "pain_type"
+      },
+      "exceptions": {
+        "status": "unknown"
+      },
+      "grade": {
+        "status": "unverified"
+      },
+      "anchor_ids": ["HAS-path-2024-p6-a", "HAS-path-2024-p6-b"]
+    },
+    {
+      "assertion_id": "R18",
+      "revision_id": "R18-1",
+      "kind": "step",
+      "predicate": "associated_document",
+      "roles": {
+        "document": "liaison_letter"
+      },
+      "applies_to": {
+        "revision_id": "R17-1",
+        "option_id": "specialist"
+      },
+      "anchor_ids": ["HAS-path-2024-p6-b"]
+    },
+    {
+      "assertion_id": "R19",
+      "revision_id": "R19-1",
+      "kind": "step",
+      "predicate": "associated_document",
+      "roles": {
+        "document": "request_form_annex_3"
+      },
+      "applies_to": {
+        "revision_id": "R17-1",
+        "option_id": "sdc"
+      },
+      "anchor_ids": ["HAS-path-2024-p6-b"]
+    }
+  ],
+  "cases": [
+    {
+      "name": "expanded",
+      "evidence_scope": "allEvidence",
+      "focus": "R17",
+      "expanded": ["R18", "R19"],
+      "pinned": [],
+      "state": "ready",
+      "visible_revisions": ["R17-1", "R18-1", "R19-1"],
+      "folded": [],
+      "held": [],
+      "nodes": 7,
+      "relationships": 6
+    },
+    {
+      "name": "letter_pinned",
+      "evidence_scope": "allEvidence",
+      "focus": "R18",
+      "expanded": [],
+      "pinned": ["R18"],
+      "state": "ready",
+      "visible_revisions": ["R17-1", "R18-1"],
+      "folded": ["R19"],
+      "held": [],
+      "nodes": 6,
+      "relationships": 5
+    },
+    {
+      "name": "choice_only",
+      "evidence_scope": "allEvidence",
+      "focus": "R17",
+      "expanded": [],
+      "pinned": [],
+      "state": "ready",
+      "visible_revisions": ["R17-1"],
+      "folded": ["R18", "R19"],
+      "held": [],
+      "nodes": 5,
+      "relationships": 4
+    },
+    {
+      "name": "grade_unverified",
+      "evidence_scope": "approvedOnly",
+      "focus": "R18",
+      "expanded": [],
+      "pinned": ["R18"],
+      "state": "empty",
+      "visible_revisions": [],
+      "folded": [],
+      "held": ["R17", "R18", "R19"],
+      "nodes": 0,
+      "relationships": 0
+    }
+  ],
+  "expected_links": [
+    {
+      "id": "adequate-junction",
+      "from_id": "adequate",
+      "to_id": "junction",
+      "predicate": "and",
+      "revision_id": "R17-1"
+    },
+    {
+      "id": "resistant-junction",
+      "from_id": "resistant",
+      "to_id": "junction",
+      "predicate": "and",
+      "revision_id": "R17-1"
+    },
+    {
+      "id": "junction-local",
+      "from_id": "junction",
+      "to_id": "local",
+      "predicate": "optionA",
+      "revision_id": "R17-1"
+    },
+    {
+      "id": "junction-hospital",
+      "from_id": "junction",
+      "to_id": "hospital",
+      "predicate": "optionB",
+      "revision_id": "R17-1"
+    },
+    {
+      "id": "local-R19",
+      "from_id": "local",
+      "to_id": "R19",
+      "predicate": "document",
+      "revision_id": "R19-1"
+    },
+    {
+      "id": "hospital-R18",
+      "from_id": "hospital",
+      "to_id": "R18",
+      "predicate": "document",
+      "revision_id": "R18-1"
+    }
+  ]
+}

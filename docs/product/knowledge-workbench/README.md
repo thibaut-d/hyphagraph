@@ -25,6 +25,7 @@ Build a reusable workbench that produces a **source-linked draft, a checklist an
 | Define admissible knowledge | [Model and evidence](model-and-evidence.md) | Typed assertions, semantic scope, evidence filters, provenance, safeguards and M01–M10 |
 | Build the interactive views | [Views and Neo4j](views-and-neo4j.md) | Navigation, accessibility, projection, export contract and V01–V08 |
 | Design the comparison | [Review and evaluation](review-and-evaluation.md) | H0, A0, H1 and R, alignment, coverage, cost, measurements and RQ01–RQ07 |
+| Trace a single question before integration | [R17 handoff](handoff.md) | Reusable components, data ownership, replayable examples and gaps by KW dependency |
 | Plan code changes | [Engineering boundaries](engineering.md) | Existing code, proposed operations, persistence and regression risks |
 | Resume implementation | [Codex handoff](CODEX.md) and [TODO](../../../TODO.md#knowledge-workbench) | A bounded first task, next-task rule, test commands, priorities and dependencies |
 

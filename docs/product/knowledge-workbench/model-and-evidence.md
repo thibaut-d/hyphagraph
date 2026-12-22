@@ -27,56 +27,15 @@ Represent guards as typed trees with `all_of`, `any_of`, `not` and typed leaves.
 
 ### Three linked assertions
 
-This schematic fragment paraphrases [HAS, December 2024, page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6). Local IDs and the anchor are illustrative. Ingestion must resolve the actual document digest and locations before review. No clinical approval is implied.
+The [machine-readable example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) paraphrases [HAS, December 2024, page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6). It contains the original three-assertion example, explicit links to the two public passage samples and four expected selections. The [handoff](handoff.md) explains how to replay it. This example file combines inputs and expected results for testing. It must never serve as a response to a reader or a blinded author.
 
-```json
-{
-  "snapshot_id": "demo-referral",
-  "evidence_scope": "allEvidence",
-  "assertions": [
-    {
-      "assertion_id": "R17",
-      "revision_id": "R17-1",
-      "kind": "recommendation",
-      "predicate": "refer_to_level_2",
-      "roles": {"actor": "physician"},
-      "modality": "may",
-      "polarity": "positive",
-      "guard": {"all_of": ["refractory_pain", "adequate_level_1_care"]},
-      "choices": {
-        "any_of": [
-          {"option_id": "sdc", "destination": "local_pain_service"},
-          {"option_id": "specialist", "destination": "hospital_specialty_service"}
-        ],
-        "selection_context": "pain_type"
-      },
-      "exceptions": {"status": "unknown"},
-      "grade": {"status": "unverified"},
-      "anchor_ids": ["has-pathway-p6"]
-    },
-    {
-      "assertion_id": "R18",
-      "revision_id": "R18-1",
-      "kind": "step",
-      "predicate": "associated_document",
-      "roles": {"document": "liaison_letter"},
-      "applies_to": {"revision_id": "R17-1", "option_id": "specialist"},
-      "anchor_ids": ["has-pathway-p6"]
-    },
-    {
-      "assertion_id": "R19",
-      "revision_id": "R19-1",
-      "kind": "step",
-      "predicate": "associated_document",
-      "roles": {"document": "request_form_annex_3"},
-      "applies_to": {"revision_id": "R17-1", "option_id": "sdc"},
-      "anchor_ids": ["has-pathway-p6"]
-    }
-  ]
-}
-```
+| Local revision | Meaning in this example | Evidence and dependency |
+| --- | --- | --- |
+| R17-1 | A physician **may** seek specialist advice. Both prerequisites apply. Preserve the two options as `any_of` without adding an exclusivity rule. The choice depends on pain type. | Passage A for prerequisites and modality, B for destinations. Exceptions are unknown and grade is unverified. |
+| R18-1 | Liaison letter | Passage B. Applies only to the `specialist` option of R17-1. |
+| R19-1 | Request form | Passage B. Applies only to the `sdc` option of R17-1. |
 
-R19 binds the form to the local service. Replacing R17 requires explicit revalidation of R18 and R19. Never infer that the letter applies to both destinations.
+The two passages refer to one document. B is abridged. A shared page, a display excerpt and an anchor with verified offsets carry different guarantees. The local revision IDs and sample anchors are illustrative. Ingestion must resolve the actual document digest and locations before review. No clinical approval is implied. Replacing R17 requires explicit revalidation of R18 and R19. Never infer that the letter applies to both destinations.
 
 ## From passage to auditable result
 

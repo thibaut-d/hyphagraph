@@ -91,6 +91,8 @@ Use additive migrations, indexes for project plus revision lookup, scoped unique
 
 ## Proposed typed operations
 
+See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.
+
 Names describe intent, not existing endpoints. Choose exact route names after inspecting the current router. Keep an authenticated, project-scoped API and shared TypeScript client. Never authorize a request solely because it contains an opaque ID.
 
 | Operation | Input | Result or refusal |
