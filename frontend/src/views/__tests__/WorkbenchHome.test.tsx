@@ -24,6 +24,60 @@ async function click(name: string | RegExp) {
 }
 
 describe('Workbench home journeys', () => {
+  it('keeps a paired transcription private until submission and routes a correction from Home', async () => {
+    const field = await start();
+    fireEvent.change(field, { target: { value: 'ImageNet' } });
+    await click('View results');
+    await click('TPU v3');
+    await click('Home');
+    await click('Compare protocols');
+    expect(screen.getByRole('button', { name: 'TPU v3' })).toHaveAttribute('aria-pressed', 'true');
+    await click('Home');
+    await click('Contribute');
+    const entry = () => screen.getByRole('textbox', { name: /EfficientNet/ });
+    const lane = (name: RegExp) => fireEvent.click(screen.getByRole('tab', { name }));
+    expect(entry()).toHaveValue('13.4');
+    fireEvent.change(entry(), { target: { value: '31.4' } });
+    lane(/^Review/);
+    expect(screen.getByText(/No submission for this protocol/)).toBeVisible();
+    expect(screen.queryByDisplayValue('31.4')).toBeNull();
+    lane(/^Contribute/);
+    await click('Submit for review');
+    await click('Home');
+    await click(/B2 · Review transcription/);
+    expect(screen.getByText('31.4')).toBeVisible();
+    expect(screen.getByText('13.4')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Confirm transcription' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Request a correction' })).toBeDisabled();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Correction requested' }), {
+      target: { value: 'Check the TPU row' },
+    });
+    await click('Request a correction');
+    await click('Home');
+    await click(/B2 · Resume transcription/);
+    expect(entry()).toHaveValue('31.4');
+    fireEvent.change(entry(), { target: { value: '13.4' } });
+    await click('Submit for review');
+    lane(/^Review/);
+    await click('Confirm transcription');
+    expect(screen.getByText('History · 4')).toBeVisible();
+    await click('Home');
+    expect(screen.queryByRole('button', { name: /B2 · Review transcription/ })).toBeNull();
+    await click('View results');
+    expect(screen.getByText('13.4 ms')).toBeVisible();
+    await click('Analysis · Protocols and sources');
+    await click('Filters');
+    const filter = screen.getByRole('checkbox', { name: 'Approved items only' });
+    fireEvent.click(filter);
+    expect(screen.getByText('No eligible evidence')).toBeInTheDocument();
+    fireEvent.keyDown(filter, { key: 'Escape' });
+    await waitFor(() => expect(filter).not.toBeInTheDocument());
+    await click('Workspace');
+    expect(screen.getByText('History · 4')).toBeVisible();
+    await click('Analysis · Protocols and sources');
+    expect(screen.getByText('No eligible evidence')).toBeVisible();
+  });
+
   it('previews three questions before shortcuts and searches the entire catalogue', async () => {
     const field = await start();
     const list = within(screen.getByRole('region', { name: 'Questions' }));

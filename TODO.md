@@ -722,6 +722,19 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
   - Acceptance. Check all six pairs and all sixteen evidence paths, distinct function measures, pain-only response rates, source navigation, retained scroll and focus, English and French, dark mode and representative mobile through desktop widths.
   - Risks. Assume a documentary French example for adults. Do not rank indirect comparisons or merge walking distance, reported function and disability. Preserve negative and inconclusive results, trial scope and safety. No backend or individual recommendations.
 
+### DES-94 · Four tasks beyond healthcare
+
+- [x] DES-94A · Start at Home with ImageNet. Read a scoped result, compare protocols, submit a transcription and check it against the original table.
+  - Scope. Existing paired observations, question actions, navigation, results, evidence inspection and the session-only workspace. Keep other question types, independent comparisons, technical tasks and production data unchanged.
+  - Plan. Verify the four references and baseline journeys. Use measurement-specific language. Keep the chosen protocol across tasks and add a local submission, correction and verification cycle. Retain the graph editor separately.
+  - Risks and assumptions. Hardware and measurement units can change the ranking. A transcription check does not imply independent reproduction, editorial publication or evidence eligibility. Never use a draft value for the displayed result, calculation or export.
+  - Acceptance. Test all four tasks from Home, source links, a correction and resubmission, strict evidence filtering, history, keyboard, small screens and EN/FR. Check that the existing medical paths still work.
+  - Verified. Compared the eight pairs against two papers and two pinned files. Checked 37 targeted tests in five files including medical regressions, scoped TypeScript, ESLint, Prettier and 65 offline Chrome states across 320, 360, 390, 768 and 1280 px in French and English, light and dark. Checked keyboard protocol switching, original page link, focus return, the four-event history and the strict filter after a local check.
+  - Limits. One simulated session, no independent reviewer identities or persistence. No model execution, publication, scientific approval or new backend capability. Observations from people remain separate under DES-95.
+- [x] UX-94-A · `frontend/src/workbench/QuestionHome.tsx:405`, `QuestionActions.tsx:31` and `WorkbenchNavigation.tsx:56` used clinical roles and benefit language for an engineering comparison. Bind the four task labels and navigation to the paired measurement contract.
+- [x] UX-94-B · `frontend/src/workbench/EditorialWorkspace.tsx:676` offered no relevant review for a paired measurement. Keep the protocol and source through a private draft, submission, request, resubmission and check. Resume unfinished work by observation from Home.
+- [x] UX-94-C · `frontend/src/workbench/MeasurementTask.tsx:202` and `MeasurementView.tsx:410` made units and evidence origin ambiguous. Preserve unit case, distinguish the reference transcription from the original and move the source link next to the protocol table.
+
 ### DES-93 · Test the reader against a frozen source sample
 
 - [x] DES-93A · Check whether the acupuncture reader distinguishes a divergent result, a shared study and an incomplete source passage.
@@ -767,7 +780,7 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
 
 - [x] DES-92 · Verify the initial acupuncture, referral and screening readings in both languages against the cited passages. See DES-92A above for findings and limits. The wider DES-90 follow-up remains open.
 - [x] DES-93 · Evaluate the interface against a bounded, read-only sample of real source material. Include a conflicting finding, a missing passage and a shared study. Check whether each exception remains visible. No connection to the live graph in the prototype.
-- [ ] DES-94 · Repeat the four tasks with the existing ImageNet example. Check for clinical assumptions in navigation, evidence attribution and review.
+- [x] DES-94 · Repeat the four tasks with the existing ImageNet example. Check for clinical assumptions in navigation, evidence attribution and review.
 - [ ] DES-95 · Consolidate first-time user observations from DES-65F, DES-35H and UX-89-C. Report time, assistance, attribution mistakes and unresolved risks separately from automated checks.
 - [ ] DES-96 · Reconcile reusable components and interface contracts, document remaining gaps and map a single end-to-end question to KW dependencies. Retain the technical backlog until each implementation is verified.
 

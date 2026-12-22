@@ -305,7 +305,7 @@ function ProtocolTable({ q, selection: s, change }: ReadingProps) {
     >
       <TableHead>
         <TableRow>
-          <TableCell width="36%">{t('testProtocolRole')}</TableCell>
+          <TableCell width="33%">{t('testProtocolRole')}</TableCell>
           {q.conditions.map((c) => (
             <TableCell key={c.name} align="right" scope="col">
               {t(c.name)}
@@ -370,7 +370,13 @@ export function MeasurementView(props: ReadingProps) {
         {practice ? (
           <>
             <ProtocolPicker {...props} />
-            <Stack gap={2} aria-live="polite">
+            <Stack gap={1.25} aria-live="polite">
+              <Typography variant="body2" color="text.secondary">
+                {t('pairAccording', {
+                  source: item.source.publication!.issuer,
+                  year: item.source.publication!.year,
+                })}
+              </Typography>
               <Typography
                 component="h2"
                 fontSize={{ xs: 19, sm: 22 }}
@@ -395,28 +401,28 @@ export function MeasurementView(props: ReadingProps) {
                 <PairValues q={q} id={s.focus} compact />
               </>
             )}
+            <Stack
+              direction="row"
+              flexWrap="wrap"
+              alignItems="center"
+              justifyContent="space-between"
+            >
+              <MeasureSource q={q} id={s.focus} inspect={inspect} />
+              <Button
+                sx={{ minHeight: 44 }}
+                startIcon={<Hub />}
+                aria-label={t('hyper') + ' · ' + s.focus}
+                onClick={() => select(s.focus)}
+              >
+                {t('hyper')}
+              </Button>
+            </Stack>
             <Typography fontWeight={600}>{t(measure.limit)}</Typography>
             <Stack gap={0.75} aria-live="polite">
               <Typography component="h3" fontWeight={700}>
                 {t(item.observation!.protocol)} · {item.id}
               </Typography>
               <Typography variant="body2">{t(item.observation!.details)}</Typography>
-              <Stack
-                direction="row"
-                flexWrap="wrap"
-                alignItems="center"
-                justifyContent="space-between"
-              >
-                <MeasureSource q={q} id={s.focus} inspect={inspect} />
-                <Button
-                  sx={{ minHeight: 44 }}
-                  startIcon={<Hub />}
-                  aria-label={t('hyper') + ' · ' + s.focus}
-                  onClick={() => select(s.focus)}
-                >
-                  {t('hyper')}
-                </Button>
-              </Stack>
             </Stack>
           </>
         )}

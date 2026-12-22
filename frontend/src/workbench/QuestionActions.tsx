@@ -28,6 +28,7 @@ export function CardStatus({ state, question }: { state: CardState; question: Qu
 }
 
 function readerAction(question: Question, state: CardState, t: ReturnType<typeof useCopy>['t']) {
+  if (question.series) return { title: t('pairRead'), description: t(question.summary) };
   if (state.notice?.kind === 'suspended')
     return { title: t('noticeRead'), description: t('noticeHomeHeld') };
   if (state.notice || state.edition || state.revised || !question.brief)
@@ -94,13 +95,18 @@ export function QuestionActions({
         />
         <Divider />
         <Task
-          title={t('home_researcher')}
+          title={t(question.series ? 'transcriptionCompare' : 'home_researcher')}
           description={
-            source && group
-              ? t(source.term.name) + ' · ' + t(group.label)
-              : outcomes
-                ? t('homeStudies', { outcomes, papers: publications(question).length })
-                : t('homeHint_researcher')
+            question.series
+              ? t('pairCompareHint', {
+                  measures: question.series.measures.length,
+                  papers: publications(question).length,
+                })
+              : source && group
+                ? t(source.term.name) + ' · ' + t(group.label)
+                : outcomes
+                  ? t('homeStudies', { outcomes, papers: publications(question).length })
+                  : t('homeHint_researcher')
           }
           icon={<DestinationIcon id="researcher" />}
           open={() => open('researcher')}
@@ -113,13 +119,13 @@ export function QuestionActions({
         <Stack divider={<Divider />}>
           <Task
             title={t('queue_contribute')}
-            description={t('homeContribute')}
+            description={t(question.series ? 'pairContributeHint' : 'homeContribute')}
             icon={<Edit />}
             open={() => open('contribute')}
           />
           <Task
             title={t('queue_review')}
-            description={t('homeReview')}
+            description={t(question.series ? 'pairReviewHint' : 'homeReview')}
             icon={<Check />}
             open={() => open('review')}
           />

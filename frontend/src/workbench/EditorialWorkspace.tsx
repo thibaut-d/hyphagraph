@@ -445,6 +445,7 @@ export function EditorialWorkspace({
   contribution,
   incoming,
   exercises = [],
+  measurementTask,
 }: {
   lane: Lane;
   setLane: (lane: Lane) => void;
@@ -472,6 +473,7 @@ export function EditorialWorkspace({
   contribution?: { step?: ReviewStep; holdReason?: string; open: () => void };
   incoming?: { description: string; lane?: Lane; open: () => void };
   exercises?: { title: string; description: string; lane?: Lane; open: () => void }[];
+  measurementTask?: ReactNode;
 }) {
   const { t, lang } = useCopy();
   const writing = lane === 'contribute';
@@ -671,6 +673,9 @@ export function EditorialWorkspace({
           alignItems: 'start',
         }}
       >
+        {measurementTask && (
+          <Box sx={{ gridColumn: '1 / -1', maxWidth: 680, minWidth: 0 }}>{measurementTask}</Box>
+        )}
         {hasWork && (
           <Stack gap={1.5} minWidth={0}>
             <Typography component="h2" fontSize={20} fontWeight={700}>
@@ -842,7 +847,9 @@ export function EditorialWorkspace({
               </SectionCard>
             )
           )}
-          {!writing && !compare && !canCheck && <Typography>{t('queueNoReview')}</Typography>}
+          {!writing && !measurementTask && !compare && !canCheck && (
+            <Typography>{t('queueNoReview')}</Typography>
+          )}
           {writing && (
             <Button
               startIcon={<Add />}
@@ -907,7 +914,7 @@ export function EditorialWorkspace({
           )}
           {!hasWork && (
             <Typography color="text.secondary" variant="body2">
-              {!writing && t('queuePrivate') + ' '}
+              {!writing && !measurementTask && t('queuePrivate') + ' '}
               {t('queueSession')}
             </Typography>
           )}

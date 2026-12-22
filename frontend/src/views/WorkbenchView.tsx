@@ -7,6 +7,8 @@ import { jin2026, startVersions, versionState, type VersionBook } from '../workb
 import { reviewFile, type Lane, type ReviewFile } from '../workbench/editorialFiles';
 import { WorkbenchNavigation, type Destination } from '../workbench/WorkbenchNavigation';
 import { EditorialWorkspace } from '../workbench/EditorialWorkspace';
+import { MeasurementTask } from '../workbench/MeasurementTask';
+import type { Transcriptions } from '../workbench/transcription';
 import { CoverageContext, type CoverageSession } from '../workbench/coverageSession';
 import { coverageLane, updateCoverage } from '../workbench/coverageFile';
 import { coeliacPath, direct, emptyFile } from '../workbench/coeliacEvidence';
@@ -251,6 +253,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
   const [selection, set] = useState(() => initialSelection(corpus.questions[0]));
   const [history, push] = useState<Selection[]>([]);
   const [lane, setLane] = useState<Lane>('contribute');
+  const [transcriptions, setTranscriptions] = useState<Transcriptions>({});
   const [files, setFiles] = useState<ReviewFile[]>([]);
   const [resumeId, setResumeId] = useState<string>();
   const views = useRef<HTMLDivElement>(null);
@@ -311,9 +314,10 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
     });
   }, [readingReplay, corpus.questions, graphs, lang, publishedReplay, sample, q.key, setFollows]);
   const active: Destination = studio ? 'studio' : practitioner ? 'practitioner' : 'researcher';
-  const evidenceScope = practitioner && !studio ? 'allEvidence' : analysisScope;
+  const evidenceScope =
+    (practitioner && !studio) || (studio && q.series) ? 'allEvidence' : analysisScope;
   const showFilters =
-    review || active === 'researcher' || (studio && analysisScope !== 'allEvidence');
+    review || active === 'researcher' || (studio && evidenceScope !== 'allEvidence');
   const state = readingState(q, evidenceScope);
   const partial = state === 'partial';
   const canRead = state === 'ready';
@@ -524,7 +528,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
               ...selectFinding(question, base, focus),
               resultOpen: true,
             })
-          : { ...base, focus };
+          : { ...base, focus, node: question.series ? undefined : base.node };
       }
       const workspace = destination === 'contribute' || destination === 'review';
       if (workspace) setLane(destination);
@@ -561,6 +565,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
       >
         {exerciseDialog}
         <QuestionHome
+          transcriptions={transcriptions}
           lookup={home.lookup}
           openLookup={home.openLookup}
           closeLookup={home.back}
@@ -776,6 +781,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
     >
       {exerciseDialog}
       <WorkbenchNavigation
+        measurements={!!q.series}
         active={active}
         select={navigate}
         search={() => show('search')}
@@ -821,7 +827,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
               ) : (
                 !studio && (
                   <Typography variant="body2" color="primary" fontWeight={700}>
-                    {t(active)}
+                    {t(q.series ? 'pair_short_' + active : active)}
                   </Typography>
                 )
               )}
@@ -911,6 +917,16 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
         <Review key={reviewKey} corpus={corpus} {...reviewProps} />
       ) : studio ? (
         <EditorialWorkspace
+          measurementTask={
+            q.series ? (
+              <MeasurementTask
+                {...props}
+                lane={lane}
+                files={transcriptions}
+                setFiles={setTranscriptions}
+              />
+            ) : undefined
+          }
           incoming={incoming?.lane || incoming?.question.key === q.key ? incoming : undefined}
           exercises={[
             ...(reassessment || (q.key === 'acupuncture' && versions)
@@ -1007,8 +1023,10 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
             updateFile(file, { checked: changeMembership(file.checked, label) })
           }
           canCheck={!!q.brief && canRead}
-          example={versions ? () => write(acupunctureExample(corpus, lang)) : undefined}
-          versions={coordinated?.lane ? undefined : versions}
+          example={
+            !q.series && versions ? () => write(acupunctureExample(corpus, lang)) : undefined
+          }
+          versions={q.series || coordinated?.lane ? undefined : versions}
           received={received}
         />
       ) : practitioner && reading ? (

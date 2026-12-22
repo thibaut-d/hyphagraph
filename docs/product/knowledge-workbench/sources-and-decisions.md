@@ -282,6 +282,14 @@ The combination view is scoped to fibromyalgia, pain and sleep. A pair of labels
 
 An individual effect, a comparison of alternatives and the incremental benefit of a combination are three separate claims. Retain the study arm, comparator, time point and outcome when linking to the evidence layer.
 
+## DES-94 · Transcription check
+
+The [eight recorded comparisons](#image-classification-benchmark) were checked against the two original tables and the two pinned timm files. They are four documents, with a shared origin for the two files. No new benchmark was run.
+
+For a reproducible UI check, use the latency rows of [Li et al., Table 3, p. 8](https://arxiv.org/pdf/2102.05610#page=8). In model order EfficientNet-B0 then ResNet-50, B1 on V100 gives 38.1 and 35.6 ms. B2 on TPU v3 gives 13.4 and 35.1 ms. The faster model changes with the device. Both rows describe batches of 128 images.
+
+In the B2 contribution only, deliberately enter **31.4** instead of **13.4**. This is a simulated typing error. It must never enter the evidence fixture, the projections, the cost calculation or an export. Return the submission with a reason, correct it and check the new pair. Both submissions and both decisions remain in the session history. The independent verification filter still excludes the pair.
+
 ## DES-93 · Frozen sample of acupuncture sources
 
 The reader inspects three source revisions from the 21 December 2026 pain corpus snapshot. The local input was `.temp/pain-ma/audit-moderators-live.jsonl`. No runtime access to this file, the source API or the live graph is required. The fixture stores short public excerpts and identifiers. The first two abstracts have no extracted relations in that snapshot. Their displayed numbers come from the existing manually checked analyses. The last record is an actual extraction. Its exclusion here is a prototype decision, independent of its stored status.

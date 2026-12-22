@@ -46,6 +46,7 @@ import Columns from '@mui/icons-material/ViewColumnOutlined';
 import { conceptQuery } from './conceptSearch';
 import { Task } from './Task';
 import { useCopy } from './useCopy';
+import { pendingTranscriptions, type Transcriptions } from './transcription';
 import { readingFile } from './publication';
 import { currentEdition, currentNotice } from './editorialCard';
 import type { GraphFile } from './graphSubmission';
@@ -66,6 +67,7 @@ export function QuestionHome({
   subscriptions,
   inbox,
   toggleSimulation,
+  transcriptions,
   bulletins,
   mark,
   graphs,
@@ -88,6 +90,7 @@ export function QuestionHome({
   subscriptions?: SubscriptionControl;
   inbox: InboxControl;
   toggleSimulation?: () => void;
+  transcriptions: Transcriptions;
   bulletins?: Bulletin[];
   mark: (item: FollowedCard) => void;
   graphs: GraphFile[];
@@ -130,6 +133,22 @@ export function QuestionHome({
   }, [query]);
   const { term, matches, exactId, focus } = questionSearch(corpus, query, t);
   const match = matches.length === 1 ? matches[0] : undefined;
+  const pending = corpus.questions
+    .filter((q) => q.series && (!term || q === match))
+    .flatMap((q) =>
+      pendingTranscriptions(q, transcriptions)
+        .filter((task) => !exactId || task.id === term.toUpperCase())
+        .map(({ id, lane }) => (
+          <Button
+            key={q.key + id}
+            variant="outlined"
+            sx={{ minHeight: 46, textAlign: 'left' }}
+            onClick={() => enter(q, lane, id)}
+          >
+            {t(q.scope)} · {id} · {t(lane === 'review' ? 'pairReviewNow' : 'pairResume')}
+          </Button>
+        )),
+    );
   const file = useContext(CoverageContext)?.file;
   const dossiers = [...new Set(corpus.questions.flatMap((q) => (q.dossier ? [q.dossier] : [])))];
   const results =
@@ -383,9 +402,9 @@ export function QuestionHome({
             flexWrap="wrap"
           >
             <Typography color="warning.main" variant="body2" fontWeight={700}>
-              {t('sim')}
+              {t(match?.series ? 'demoMeasurement' : 'sim')}
             </Typography>
-            {subscriptions && time === undefined && (
+            {!match?.series && subscriptions && time === undefined && (
               <Button
                 aria-haspopup="dialog"
                 aria-label={t('subEntry')}
@@ -579,6 +598,19 @@ export function QuestionHome({
         )}
         {time === undefined && (
           <Stack ref={result} tabIndex={-1} gap={1.75} aria-live="polite">
+            {pending.length > 1 ? (
+              <Box
+                component="details"
+                sx={{ '& summary': { cursor: 'pointer', py: 1.6, fontWeight: 700 } }}
+              >
+                <summary>
+                  {t('pairPending')} · {pending.length}
+                </summary>
+                <Stack gap={1}>{pending}</Stack>
+              </Box>
+            ) : (
+              pending
+            )}
             {!term && !match && !paper && questionList}
             {!term && compareControls}
             {!!results.length && (

@@ -345,7 +345,7 @@ describe('Workbench user paths', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     click('TPU v3');
     expect(screen.getByText(/EfficientNet-B0 processes the batch faster/)).toBeVisible();
-    click('Evidence · Researcher');
+    click('Analysis · Protocols and sources');
     expect(screen.queryByRole('button', { name: 'Compare drafts' })).toBeNull();
     expect(screen.getByRole('table', { name: 'Time per batch' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'TPU v3' })).toHaveAttribute('aria-pressed', 'true');

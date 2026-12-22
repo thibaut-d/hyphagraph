@@ -32,6 +32,7 @@ export function DestinationIcon({ id, size = 24 }: { id: Destination; size?: num
 /** Both layouts move the same selection between two readings and a separate workspace. */
 export function WorkbenchNavigation({
   active,
+  measurements,
   select,
   search,
   home,
@@ -39,6 +40,7 @@ export function WorkbenchNavigation({
   returnToSummary,
 }: {
   active: Destination;
+  measurements?: boolean;
   select: (destination: Destination) => void;
   search: () => void;
   home?: () => void;
@@ -51,10 +53,11 @@ export function WorkbenchNavigation({
   const sidebar = large && !!slots.navigation;
   const item = (id: Destination) => {
     const selected = active === id;
+    const prefix = measurements && id !== 'studio' ? 'pair_' : '';
     return (
       <ButtonBase
         key={id}
-        aria-label={t('dest_' + id)}
+        aria-label={t(prefix + 'dest_' + id)}
         aria-pressed={selected}
         onClick={() => select(id)}
         sx={{
@@ -83,11 +86,11 @@ export function WorkbenchNavigation({
             lineHeight={1.3}
             color={selected ? 'primary.main' : sidebar ? 'text.primary' : 'text.secondary'}
           >
-            {t('short_' + id)}
+            {t(prefix + 'short_' + id)}
           </Typography>
           {sidebar && (
             <Typography component="span" variant="body2" color="text.secondary">
-              {t('hint_' + id)}
+              {t(prefix + 'hint_' + id)}
             </Typography>
           )}
         </Stack>
