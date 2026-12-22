@@ -669,7 +669,7 @@ Agents continuing PAIN-MA-25 can claim a batch in
     Refused 7 roles whose relation already holds both concepts in that role
     (exercise/physical-activity, acupuncture/dry-needling). Undo: `aliases92.py undo` with
     `aliases92-register.json`.
-- [ ] PAIN-MA-93 `.temp/pain-ma/PAIN-MA-72/remplacements.json:1` Harm findings in earlier
+- [x] PAIN-MA-93 `.temp/pain-ma/PAIN-MA-72/remplacements.json:1` Harm findings in earlier
   batches use `associated_with` with the drug as the condition. Example: a lower adverse-event
   OR is drafted as `associated_with` with polarity supports, which reads as "the drug is
   associated with the harm". `backend/app/llm/prompts.py` requires `causes` for harms
@@ -677,6 +677,37 @@ Agents continuing PAIN-MA-25 can claim a batch in
   lower or higher odds. A rough scan finds about 217 candidates: PAIN-MA-72 (103), 73 (90),
   75 (7), 70 (6), 74 (5), 76 (3), 77 (3). Some may be true disease co-occurrences. Audit them
   precisely, then re-encode them through a reversible revision.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done | Claimed: 2026-12-22T22:49:29Z | Done: 2026-12-22T22:55:48Z
+  - Precise audit on the demo: 586 current `associated_with` relations from PAIN-MA batches have
+    a treatment or drug entity as condition. 398 are harm findings and are re-encoded. Each one
+    gets a new current revision: condition role renamed agent, a review note, and
+    `created_with_llm` suffixed with PAIN-MA-93. The old revision stays in history.
+    - Re-encoding: `causes` 393 (286 uncertain, 58 contradicts, 33 supports, 16 neutral) and
+      `decreases_risk` 5 (biologics and cardiovascular events; paeony glucosides and
+      gastrointestinal and liver events).
+    - Rules: neutral or contradicting findings with a comparator become `contradicts`; neutral
+      ones without a comparator stay neutral; uncertain raw counts stay uncertain; single-arm
+      complications stay supports.
+    - By batch: 72 (221), 73 (112), 75 (19), 74 (16), 77 (11), 70 (10), 76 (9).
+  - Checks and records:
+    - Rolled-back preview 398/0 refused, then commit under the ingestion lock.
+    - Read back 398 with 0 mismatches. 160 readings re-warmed with no API error.
+    - Backup: `hyphagraph-20261222T225316Z-pre-pain-ma-93-harms.dump`.
+    - Script `.temp/pain-ma/PAIN-MA-93/reencode.py` (`undo < register.json` restores the old
+      revisions); plan `plan.json`, register `register.json`, read-back `verifie.csv`.
+  - Left as is:
+    - 12 rows that are not harms (tDCS neurophysiology markers, dienogest pelvic pain, need
+      for open joint surgery), listed in `left-as-is.json`; disease-as-condition associations
+      are true co-occurrences and are out of scope.
+    - The domain reading (`backend/app/services/inference/domains.py:42`) counts only
+      `causes` and `increases_risk` as harms. The 5 `decreases_risk` rows (and those of
+      PAIN-MA-82) therefore do not enter the adverse-events domain.
+- [ ] PAIN-MA-94 `.temp/pain-ma/PAIN-MA-93/candidates.jsonl:1` 176 treatment effects on non-harm
+  outcomes are drafted as `associated_with` with the treatment as condition: anti-Mullerian
+  hormone level 128 (ovarian reserve after endometrioma surgery), pain 22, maximum mouth
+  opening 12, antral follicle count 8, and a few others. They read as co-occurrence rather than
+  as an effect. Decide per outcome between `treats` (benefit) and `causes` or `decreases_risk`
+  (a fall in ovarian reserve is a harm), then re-encode with `PAIN-MA-93/reencode.py`.
 
 ### Parallel extraction assignments
 
