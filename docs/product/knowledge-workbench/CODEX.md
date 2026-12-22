@@ -55,7 +55,10 @@ This first slice is a characterization exercise. No application behavior, new AP
 3. Inspect the source/direction vote and the separate outcome-domain roll-up. Verify within-group discounting, repeated statements, opposing results, overlap, newer trials, withdrawn documents and default extraction. Add only missing focused regressions using fixed IDs and non-sensitive data. If already covered, cite the exact passing tests.
 4. Explain the observed category versus comparator identity in the appropriate guide. Do not retroactively alter scores, identifiers or existing test expectations to match the planned scope. Capture evidence and remaining unknowns in the existing task block.
 
-Initial local commands from the repository root, using the project's prepared dependencies.
+Run from the repository root with the project's prepared dependencies, an isolated test
+`DATABASE_URL` and a temporary `SECRET_KEY` in the process environment. The first two
+commands in `backend/` reproduce the original suites. The third checks fixed IDs, votes
+and simulated extraction responses added in KW-01.
 
 ```bash
 git status --short --branch
@@ -63,6 +66,7 @@ git rev-parse HEAD
 cd backend
 uv run pytest -q tests/test_inference_claims.py tests/test_inference_domains.py tests/test_review_overlap_claims.py tests/test_inference_math.py
 uv run pytest -q tests/test_llm_prompts.py tests/test_llm_schemas.py tests/test_document_service.py tests/test_extraction_evaluation.py
+uv run pytest -q tests/test_inference_legacy_replay.py tests/test_legacy_extraction.py
 ```
 
 ## Later verification by change boundary

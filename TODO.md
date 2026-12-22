@@ -1010,7 +1010,7 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
   - Acceptance. Check sleep-specific examples, all four goals, seven interventions and their evidence, comparison and return, changing goals without losing a selection, keyboard and narrow screens, French and English. Run scoped frontend checks and capture the mobile journey.
   - Risks. Treat initial examples as editorial navigation in a French adult dossier. Show uncertainty and gaps explicitly. Do not rank, recommend for a patient, transfer results between therapies or change backend behavior.
 
-### Technical backlog · deferred until design review
+### Technical backlog · KW-01 legacy baseline and workbench contracts
 
 ### Objective
 
@@ -1034,7 +1034,10 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
 
 **Week 1 · Lock meaning and provenance**
 
-- [ ] KW-01 · P0 · Characterize legacy claim identity, comparator categories, within-group weighting, mixed and duplicate votes, review pooling and ordinary extraction with focused backend tests. Record baseline and reconcile the category wording in the inference guide after verification. M10.
+- [x] KW-01 · P0 · Characterize legacy claim identity, comparator categories, within-group weighting, mixed and duplicate votes, review pooling and ordinary extraction with focused backend tests. Record baseline and reconcile the category wording in the inference guide after verification. M10.
+  - 22 December 2026 · Checked `54886c6` on `codex/evidence-workbench-ux`. The two [baseline suites](docs/product/knowledge-workbench/CODEX.md#kw-01-exit-criteria) passed before edits (81 inference, 46 extraction). Final targeted pytest run passed 135 tests with isolated SQLite, including seven new cases and `test_build_extraction_preview_with_service_infers_evidence_context_from_relation_text`. Ruff and mypy passed on both new files.
+  - [Fixed replay](backend/tests/test_inference_legacy_replay.py) pins legacy IDs and scores under reordered inputs. Two active controls can share an ID. Within-group discounting precedes deduplication. Opposing directions can give a mixed domain vote. The latest synthesis sets the trial cutoff even when another review leads. See the [corrected guide](docs/architecture/COMPUTED_RELATIONS.md) and [engineering notes](docs/product/knowledge-workbench/engineering.md).
+  - [Simulated extraction](backend/tests/test_legacy_extraction.py) distinguishes an invalid context from an absent one. A guideline span can be dropped or default to a finding. Require explicit [assertion kinds](docs/product/knowledge-workbench/model-and-evidence.md#boundaries-in-the-current-repository) in KW-02. Scoped M10 replay, trial membership, provider behavior and live data remain unverified.
 - [ ] KW-02 · P0 (01) · Add typed, opt-in domain, anchor, assertion and guard contracts. Test R17–R19 plus AI, process and material fixtures. Keep existing unscoped contracts intact. M02, M03, M08.
 - [ ] KW-03 · P0 (02) · Design and test the isolated project, roles, manifest, coverage, draft revisions and freeze boundary. Prove additive migrations on an existing fixture, rollback on a disposable DB, denial across arms, and zero active-graph writes. M01, RQ01, RQ02.
 - [ ] KW-04 · P0 (03) · Add a workbench extraction path for recommendations, findings and screening. Preserve raw proposals, passage checks and failure states. Add transactional reservations, reported-usage status and repeat-safe replay before provider dispatch. M01, M02, RQ06.
@@ -1073,7 +1076,7 @@ Silent scope merging, losing a negation, information leakage through prior views
 
 ### Status
 
-16 December 2026 · DES-01–13 cover the local prototype only. Next, observe practitioners and experts using the walkthrough. No human acceptance or clinical validation yet. KW-01 remains the first later technical task. Existing work below remains independent.
+22 December 2026 · KW-01 establishes the legacy baseline only. KW-02 is next. The design prototype and simulated walkthroughs have no human acceptance or clinical validation. Existing work below remains independent.
 
 ## Synonym resolution of new entities (2026-12-03)
 

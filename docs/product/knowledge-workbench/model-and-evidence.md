@@ -6,7 +6,12 @@ A guide can describe an option without claiming that it improves an outcome. A s
 
 ## Boundaries in the current repository
 
-At `630bdfe0`, [extraction instructions](../../../backend/app/llm/prompts.py#L328) can omit standalone recommendations and screening statements. The [extraction schema](../../../backend/app/llm/schemas.py#L536) treats a guideline as a document design. The [claim service](../../../backend/app/services/inference/claims.py#L195) defaults a missing statement type to a finding. Reusing these defaults on a guide risks both missing branches and counting recommendations as results.
+The [ordinary prompts](../../../backend/app/llm/prompts.py#L328) ask the model to skip recommendation-only or screening-only text unless the same span also contains an explicit finding. The [offline regression tests](../../../backend/tests/test_legacy_extraction.py) distinguish two paths if a relation is returned.
+
+- With an explicit evidence context, the [batch validator](../../../backend/app/llm/schemas.py#L716) requires a recognized statement kind. It logs and drops an item with a missing kind or `statement_kind="recommendation"`, even when `study_design="guideline"`. Other valid items survive.
+- With the entire context omitted, [preview normalization](../../../backend/app/services/document_extraction_processing.py#L321) can infer a guideline design from the span and default the kind to `finding`. The [claim service](../../../backend/app/services/inference/claims.py#L195) also treats missing kinds as findings on stored relations.
+
+The workbench must require an explicit assertion kind before conversion. A guide's recommendation or screening rule must survive as such and remain ineligible for an effect vote. These tests describe simulated inputs. They do not measure how often a model would return either shape.
 
 Add an opt-in extraction contract for workbench projects. Use the existing PostgreSQL revision, role and provenance architecture. Keep draft assertions isolated from active relations and automatic materialization. Preserve existing behavior and IDs for unscoped calls. The following names describe logical, typed contracts. Decide physical tables and migrations after checking current ownership.
 

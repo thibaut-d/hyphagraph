@@ -84,7 +84,7 @@ def test_unlinked_outcome_or_other_kind_is_left_out():
     assert domains == [] and composites == []
 
 
-# --- review overlap: only the most recent evidence synthesis votes
+# --- Review overlap pools reviews and retains trials after the latest synthesis.
 
 def test_reviews_are_pooled_into_one_weighted_vote():
     old_ma, old_sr, new_ma, narrative = uuid4(), uuid4(), uuid4(), uuid4()

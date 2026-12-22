@@ -12,30 +12,38 @@ Implementation: `backend/app/services/inference/claims.py` (aggregation) and
 
 ## 1. The unit of aggregation is a claim
 
-A **claim** is what a relation asserts, independently of how a source words it:
+The existing engine groups relations by the same **claim key** across sources.
 
 ```
-claim = relation kind + the entities in the roles that kind requires + disease context
+core = sorted pairs of (key role, entity id)
+key  = (relation kind, core, comparator category)
+       + optional sorted subgroup triples for key roles
 ```
 
-Examples:
+For example, consider `treats(agent=A, target=pain, condition=fibromyalgia)` with
+different controls. The following rows yield three claims.
 
-- `treats(agent=ssris, target=pain, condition=fibromyalgia)`
-- `causes(agent=ssris, target=nausea)`
-- `associated_with(condition=fibromyalgia, target=depression)`
+| Reported control | Category | Grouping |
+| --- | --- | --- |
+| Exercise | `active` | Shares a claim with usual care |
+| Usual care | `active` | Shares a claim with exercise |
+| Placebo | `placebo` | Separate claim |
+| Unstated | `unspecified` | Separate claim |
 
 Key roles per kind come from the relation-type role contract (`_REQUIRED_RELATION_ROLE_GROUPS`
 in `app/llm/schemas.py`) plus `condition`. Kinds without a contract use every role except pure
 qualifiers (population, control_group, study_group, dosage, duration, frequency, severity,
 location, effect_size).
 
-Consequences:
+The [claim builder](../../backend/app/services/inference/claims.py) applies these rules.
 
-- Every relation asserting the same claim, from any source, adds up in **one** score.
-- Different outcomes (pain vs depression), efficacy vs adverse effects (`treats` vs `causes`),
-  or different disease contexts are **different claims**: they are never mixed.
-- The comparator (`control_group`) is reported with the claim but is not part of its key.
-- The claim id is a stable hash of the key (`claim_id`, 16 hex chars).
+- Changing a key participant, disease context or relation kind changes the claim.
+- **Comparator category** enters the key. Exact comparator IDs and labels remain available
+  for inspection. A `control_group` entity takes precedence over free text. For `treats`,
+  `prevents` and `decreases_risk` without such an entity, specific control names in
+  `scope.comparator` determine the category. Vague text such as “the control” leaves it
+  unspecified. A mix of active and inactive controls counts as active.
+- The claim ID is a stable hash of the key (`claim_id`, 16 hex characters).
 - **Subgroup qualifiers** are part of the key. When graph consolidation splits a compound
   entity into its head (`abdominal-pain` → `pain` + location `abdominal`,
   `TODO-graph-consolidation.md`), it writes the qualifier as a flat scope key
@@ -45,15 +53,16 @@ Consequences:
   them up with a per-subgroup breakdown. On a non-key role (population…) it is ignored by
   the key. The API returns them as `qualifiers` ({role_type, key, value}) and the statement
   reads "duloxetine treats pain (location: abdominal)".
-- Free-text scope written at extraction (`timeframe` "3 months", `outcome_measure`, `route`…)
-  stays **out** of the key: its wording varies too much to identify a claim.
-- The key only grows when a subgroup qualifier is present: claims without one keep the id they
-  had before qualifiers existed.
+- Other free-text fields such as `timeframe`, `outcome_measure` and `route` stay outside
+  the key. Without a qualifying subgroup the key retains its original three elements.
 
-The extraction pipeline makes this possible by encoding the same claim the same way
-(`app/services/extraction_canonicalizer.py`): patient wrappers and abbreviations resolve to the
-disease entity, a disease given as population becomes `condition`, one claim per target,
-duplicates merged.
+A shared ID alone cannot establish that two comparisons answer the same question.
+The [workbench design](../product/knowledge-workbench/model-and-evidence.md) calls for
+partitioning by compatible scope **before** aggregation while retaining these legacy IDs.
+
+Before inference, [extraction canonicalization](../../backend/app/services/extraction_canonicalizer.py)
+resolves patient wrappers and abbreviations, moves a disease supplied as population to
+`condition`, separates targets and merges duplicates.
 
 ---
 
@@ -66,29 +75,52 @@ c(h) = +1   if h supports the claim     (direction "supports")
 c(h) =  0   if h finds no effect        (direction "neutral": null finding)
 c(h) = -1   if h contradicts the claim  (direction "contradicts")
 
-w(h) = trust(source of h) × confidence(h)   if h is a finding
-w(h) = 0                                    otherwise (background, methodology, hypothesis)
+w(h) = trust(source of h) × confidence(h) × factor(h)   for findings
+w(h) = 0                                                for context
+factor(h) = 0.5 for a detected within-group change, 1 otherwise
 ```
 
 - `trust(source)` is the curated `trust_level` when set, else the `calculated_trust_level`
   computed at import from the study design and venue (`app/utils/source_quality.py`),
   else 0.5.
 - `confidence(h)` is the relation confidence (0.5 when missing).
-- The statement kind comes from the relation's evidence context. Relations without one
-  (curated by hand) count as findings.
-- **Context statements are listed with the claim but weigh 0**: an introduction sentence is
-  not evidence.
+- For a stored relation, an absent or empty `evidence_context.statement_kind` defaults to
+  `finding`. Explicit background, methodology and hypothesis statements remain visible
+  with zero weight. A document classified as a guideline can still contain a finding.
+- The within-group heuristic reads `evidence_context.assertion_text`. A detected change
+  from baseline without a between-group signal halves the weight before deduplication.
+  This flag leaves the comparator category and claim ID unchanged.
 
 ---
 
 ## 3. Claim score, confidence, disagreement
 
-**Votes.** A source that states the same result twice (abstract results and conclusion)
-must not count twice: the findings of one source with the same contribution form a single
-vote v, weighing as the strongest of them. Different findings of one source (e.g. positive
-in adults, negative in children) keep separate votes, so a contradiction inside a study stays
-visible. In the explanation, each relation carries its vote's weight shared among the
-identical findings that form it.
+**Direct claim.** For each independently counted source and direction, the strongest
+positive weight wins. Its share in the explanation is divided equally among the eligible
+repeats. Opposing directions from one source retain separate votes.
+
+**Outcome domain.** For a domain such as pain, [the domain reading](../../backend/app/services/inference/domains.py)
+uses one vote per source. It averages distinct directions and uses the largest weight
+across them. A source with opposing results has a mixed vote with position zero. The
+breakdown retains the underlying findings.
+
+**Review overlap.** With study designs supplied, both readings use
+[the same selection rule](../../backend/app/services/inference/review_overlap.py).
+Withdrawn sources carry zero weight. When at least one eligible systematic review or
+meta-analysis is present, all eligible reviews, including narrative reviews, share one
+vote. Each review contributes its mean of distinct directions, weighted by
+[reported methods and size](../../backend/app/utils/study_design.py). The pooled vote
+carries the largest individual review evidence weight. Opposing sides each reaching
+25% of total review weight flag the pool as contested.
+
+The highest-weight review leads the display. The year of the **latest systematic review
+or meta-analysis** sets the cutoff. Only primary studies dated strictly later vote
+independently. Earlier, same-year and undated studies stay visible with zero weight.
+This is a heuristic for overlap. It cannot verify which trials a review included.
+
+Without a design map, the direct claim skips review selection. When selection runs,
+`counted_studies` counts independent sources plus the review pool, even when a direct
+claim has more than one directional vote per source.
 
 Over the votes V(C) of claim C (each with weight w(v) and contribution c(v)):
 
@@ -96,19 +128,22 @@ Over the votes V(C) of claim C (each with weight w(v) and contribution c(v)):
 coverage(C)     = sum over v in V(C) of w(v)
 
 score(C)        = sum of w(v) × c(v)  /  coverage(C)        in [-1, 1]
-                  (undefined when coverage is 0: no finding yet)
+                  (undefined when no positive weight remains)
 
 confidence(C)   = 1 - exp(-λ × coverage(C)),  λ = 1          in [0, 1)
 
 disagreement(C) = 1 - |sum of w(v) × c(v)|  /  sum of w(v) × |c(v)|   in [0, 1]
 ```
 
-Reading:
+Disagreement is zero when every vote has position zero. Null votes can dilute the score.
+A zero score can reflect null findings, balanced evidence or a mixed vote. Read it alongside
+the underlying directions, `mixed_studies` on domains and `contested` for review pools.
 
-- score +1: every weighted finding supports the claim; 0: null findings or balanced
-  evidence; -1: every weighted finding contradicts it.
-- Null findings pull the score towards 0 but are not disagreement (they carry no direction).
-- disagreement 0: findings agree; 1: supporting and contradicting weights cancel exactly.
+In the [fixed replay](../../backend/tests/test_inference_legacy_replay.py), one source has
+two supporting findings weighing 0.25 and 0.4 and a contrary finding weighing 0.2.
+The direct claim keeps +0.4 and −0.2, giving a score of 1/3 and disagreement of 2/3.
+The domain gives the source one mixed vote of weight 0.4, with score and disagreement
+both zero. Both readings retain all three relation IDs.
 
 ---
 
@@ -120,7 +155,7 @@ under `low-back-pain`) and its subgroups (subgroup qualifiers on E's role: `pain
 `abdominal`). A relation joins E's roll-up when, in a key role, a descendant stands where E would
 (replaced by E, part "subtype"), or E carries subgroup qualifiers (dropped, part "subgroup"),
 or E stands plainly (part "direct"). The rewritten relations are grouped like any claim and
-scored with the same formula, so a source still votes once.
+scored with the same per-source and per-direction rule as direct claims.
 
 Each roll-up claim lists its `breakdown`: one entry per part with its own score and
 supporting / null / contradicting counts, so a subtype that contradicts the others stays visible
@@ -143,7 +178,8 @@ supporting / null / contradicting counts and the ids of the relations behind it.
 confidence factors, contradictions (findings only) and the source chain, each relation with
 its statement kind, evidence weight and share of the score.
 
-Claims are computed on the fly from the entity's relations; nothing is cached or stored.
+Claims are derived from the entity's relations. The API can [cache serialized readings](../../backend/app/services/inference/response_cache.py)
+when a PostgreSQL graph stamp is available.
 
 ---
 
