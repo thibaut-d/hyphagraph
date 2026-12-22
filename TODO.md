@@ -702,19 +702,41 @@ Agents continuing PAIN-MA-25 can claim a batch in
     - The domain reading (`backend/app/services/inference/domains.py:42`) counts only
       `causes` and `increases_risk` as harms. The 5 `decreases_risk` rows (and those of
       PAIN-MA-82) therefore do not enter the adverse-events domain.
-- [ ] PAIN-MA-94 `.temp/pain-ma/PAIN-MA-93/candidates.jsonl:1` 176 treatment effects on non-harm
+- [x] PAIN-MA-94 `.temp/pain-ma/PAIN-MA-93/candidates.jsonl:1` 176 treatment effects on non-harm
   outcomes are drafted as `associated_with` with the treatment as condition: anti-Mullerian
   hormone level 128 (ovarian reserve after endometrioma surgery), pain 22, maximum mouth
   opening 12, antral follicle count 8, and a few others. They read as co-occurrence rather than
   as an effect. Decide per outcome between `treats` (benefit) and `causes` or `decreases_risk`
   (a fall in ovarian reserve is a harm), then re-encode with `PAIN-MA-93/reencode.py`.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done | Claimed: 2026-12-22T23:03:29Z | Done: 2026-12-22T23:07:41Z
+  - 149 relations re-encoded with a new current revision (treatment as agent, review note, old
+    revision kept), 27 archived:
+    - Ovarian reserve after endometrioma surgery (AMH 128, antral follicle count 8): now `treats`;
+      polarity recomputed from the mean-difference CI (51 supports, 81 neutral, 4 contradicts).
+      The draft had 4 contradicting comparisons as supports (e.g. cystectomy vs cystectomy
+      with sealants, MD -0.28); they are now `contradicts`.
+    - Other effects (pain, mouth opening, efficacy, robotic laparoscopy): `treats`, draft
+      polarity kept. Acupuncture transient pain (an adverse event): `causes`, uncertain.
+      Fracture treatment and CRPS (non-significant risk factors): `causes`.
+    - Archived with a visible `graph_cleaning` note (restore by clearing `is_rejected`):
+      19 SUCRA or mean-rank rows; 8 heterogeneity, sensitivity, inconsistency,
+      publication-bias or subgroup-difference tests (stellate ganglion block, TMD networks).
+  - Checks and records:
+    - Rolled-back preview 149/27/0 refused, demo backup
+      `hyphagraph-20261222T230515Z-pre-pain-ma-94.dump`, commit under the ingestion lock.
+    - Read back 176 with 0 mismatches. Readings re-warmed with no API error.
+    - Corpus after: 6,516 active relations (27 fewer), 2,155 sources uncovered.
+    - Script `.temp/pain-ma/PAIN-MA-94/reencode94.py` (`undo < register.json`); plan,
+      register and `verifie.csv` in the same folder.
+  - The AMH league table holds both orientations of some pairs (A vs B and B vs A). That
+    double counting belongs to PAIN-MA-79's weighting question.
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-22`, after PAIN-MA-82) contains 2,895
-selected sources, 6,543 active relations, 2,155 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-94) contains 2,895
+selected sources, 6,516 active relations, 2,155 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-82/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-94/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
