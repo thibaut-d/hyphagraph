@@ -669,14 +669,21 @@ Agents continuing PAIN-MA-25 can claim a batch in
     Refused 7 roles whose relation already holds both concepts in that role
     (exercise/physical-activity, acupuncture/dry-needling). Undo: `aliases92.py undo` with
     `aliases92-register.json`.
+- [ ] PAIN-MA-93 `.temp/pain-ma/PAIN-MA-72/remplacements.json:1` Harm findings in earlier
+  batches use `associated_with` with the drug as the condition. Example: a lower adverse-event
+  OR is drafted as `associated_with` with polarity supports, which reads as "the drug is
+  associated with the harm". `backend/app/llm/prompts.py` requires `causes` for harms
+  (`contradicts` when no difference is found) and `decreases_risk` or `increases_risk` for
+  lower or higher odds. A rough scan finds about 217 candidates: PAIN-MA-72 (103), 73 (90),
+  75 (7), 70 (6), 74 (5), 76 (3), 77 (3). Some may be true disease co-occurrences. Audit them
+  precisely, then re-encode them through a reversible revision.
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-22`, after PAIN-MA-90) contains 2,895
-selected sources, 6,408 active relations, 2,165 sources with zero admitted
-relations (42609299 is archived), and three geographic proposals awaiting evidence
-under PAIN-MA-38. The snapshot is `.temp/pain-ma/deferrals/corpus-after-archive.jsonl`.
-All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The last verified snapshot (`2026-12-22`, after PAIN-MA-82) contains 2,895
+selected sources, 6,543 active relations, 2,155 sources with zero admitted
+relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
+The snapshot is `.temp/pain-ma/PAIN-MA-82/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -841,8 +848,21 @@ mention elsewhere in this TODO. Sources with a PMC full text come first (924 of 
 candidates), most recent first. See `.temp/pain-ma/batch-tools/new-batches.json`. Settle PAIN-MA-79
 (per-source volume, league tables, single-cohort rows) and PAIN-MA-80 (synonym resolution) before
 admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
-- [ ] PAIN-MA-82 Review 10 endometriosis sources covering endometrioma and fertility treatment, hormonal and herbal therapy, environmental exposures, sleep and HPV.
-  - Owner: unassigned
+- [x] PAIN-MA-82 Review 10 endometriosis sources covering endometrioma and fertility treatment, hormonal and herbal therapy, environmental exposures, sleep and HPV.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-22T22:15:21Z | Done: 2026-12-22T22:41:11Z
+  - Codex quota not applicable (Codex paused). Three Claude sub-agents drafted the batch under
+    `.temp/pain-ma/PAIN-MA-82/BRIEF.md` (about 615k sub-agent tokens in all). Claude Code then
+    reviewed it: dropped SUCRA rankings, per-study rows and non-endometriosis populations;
+    renamed herbal network nodes `<preparation>-plus-conventional-therapy`; deferred 41754818
+    adverse events (the Discussion contradicts Results 3.5); re-encoded 12 harm findings as
+    `causes` or `decreases_risk` per `backend/app/llm/prompts.py`; marked 42 joined
+    list quotes of 42210952 with `[…]`. Checks: every quote matches its source exactly (abstract
+    or full text), estimates appear in their spans, local strict validation holds 0.
+  - Admitted 135 of 135 after a clean rolled-back preview, under the ingestion lock; read back
+    135 (88 supporting, 34 neutral, 7 contradicting, 6 uncertain). Labelled
+    `Claude Code (Opus 5.5 sub-agents, pain-ma-82)`, provider `anthropic`. Full text for 8 of
+    10 sources; 43042747 and 42746927 (Cochrane) are abstract only. Per-PMID deferrals:
+    `.temp/pain-ma/PAIN-MA-82/disposition.csv`; register `verifie.csv`.
   - PMIDs: 43042747, 42746927, 42388459, 42210952, 42158187, 42151285,
     42056713, 42043164, 41993993, 41754818.
 - [ ] PAIN-MA-83 Review 10 irritable bowel syndrome sources covering brain imaging, H. pylori, markers, exercise, probiotics, CBT delivery and amitriptyline.
