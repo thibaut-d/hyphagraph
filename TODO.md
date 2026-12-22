@@ -633,7 +633,7 @@ Agents continuing PAIN-MA-25 can claim a batch in
   supplements, impossible values, or material not available locally. Query the
   authors or journals for the main sources (42609299, 42404251, 42359248,
   42222640, 42164538) and check PubMed for errata again before re-review.
-- [ ] PAIN-MA-92 `.temp/pain-ma/PAIN-MA-80/aliases.jsonl:1` The alias audit found 82
+- [x] PAIN-MA-92 `.temp/pain-ma/PAIN-MA-80/aliases.jsonl:1` The alias audit found 82
   aliases longer than their entity's slug; only the clear subtypes were corrected (PAIN-MA-80).
   Needs a clinical decision: Traditional acupuncture, Clinical depression, dry-needling
   variants, Culture probiotics, Lactobacillus and Bifidobacterium probiotics, Morbid and
@@ -644,6 +644,31 @@ Agents continuing PAIN-MA-25 can claim a batch in
   musculoskeletal disorders', 'Other progestins'. Also 'analgesic' on analgesic-effects (drug
   class vs effect, 4 roles). The audit's suffix rule misses non-suffix subtypes (it missed
   'resistance training' on exercise): extend it before closing.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done | Claimed: 2026-12-22T22:03:41Z | Done: 2026-12-22T22:09:10Z
+  - Widened the audit: instead of a slug-shape rule, counted the roles that extraction
+    actually sent to an entity through each alias. 127 alias pairs redirected roles
+    (`.temp/pain-ma/PAIN-MA-80/alias-impact.psv`). Most are true synonyms (spelling,
+    abbreviation, drug name). Kept as synonyms: Traditional acupuncture, Clinical
+    depression, dry-needling variants, probiotics variants, Adult women, sciatica, HRQoL,
+    TMJ disorders, Dronabinol, FIQ-R, descending pain modulation.
+  - Corrected on the demo after a rolled-back preview and a backup
+    (`/srv/backups/hyphagraph/hyphagraph-20261222T220700Z-pre-pain-ma-92-aliases.dump`); 100
+    roles re-linked, every quoted span checked:
+    - to the existing entity: Chronic fatigue syndrome -> ME/CFS (34), Major depressive
+      disorder -> major-depression (12), strength training -> resistance-training (2),
+      physical activity -> physical-activity (1);
+    - new subtypes with 'is a' links: semaglutide (12) and liraglutide (1) under
+      glp-1-receptor-agonists (the alias sat on the hormone glp-1), vertigo (3) and
+      lightheadedness (1) under dizziness;
+    - new distinct concepts, no link: proprioception (3, was body-awareness), functional
+      restoration (3, a programme, was functional-recovery), analgesics (6, drug class, was
+      analgesic-effects);
+    - outcomes per the outcome-concept policy: Pain relief (5) and Analgesia (3) -> pain with
+      `outcome_measure` (was the intervention pain-management); functional outcomes -> function (14).
+    Removed 10 wrong aliases with no role (the 7 compounds above, Morbid and Severe obesity).
+    Refused 7 roles whose relation already holds both concepts in that role
+    (exercise/physical-activity, acupuncture/dry-needling). Undo: `aliases92.py undo` with
+    `aliases92-register.json`.
 
 ### Parallel extraction assignments
 
