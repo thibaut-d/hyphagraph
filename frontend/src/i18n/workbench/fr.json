@@ -1,4 +1,9 @@
 {
+  "coverageSeparate": "Couverture des sources",
+  "coverageSeparateHint": "La référence indépendante R signale des éléments absents des deux graphes. Ils sont comptés séparément.",
+  "graphDocument": "Document",
+  "entryExcerpt": "Conditions d’accès · extrait de la page 6",
+  "choiceExcerpt": "Destinations et documents · extrait abrégé de la page 6",
   "tcKind_guide": "Recommandations",
   "tcKind_report": "Rapport",
   "tcKind_criteria": "Critères",

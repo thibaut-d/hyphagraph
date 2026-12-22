@@ -95,11 +95,14 @@ export function SharedDiagram({ q, choice, selection: s, change, onOverflow }: P
             color: 'text.secondary',
             fontWeight: 700,
             fontSize: { xs: 12, sm: 14 },
-            minWidth: prefix ? 23 : 0,
+            minWidth: prefix ? '3ch' : 0,
+            flexShrink: prefix ? 0 : 1,
+            whiteSpace: prefix ? 'nowrap' : 'normal',
             textTransform: prefix ? 'uppercase' : 'none',
           }}
         >
-          {role} {pinned && <PushPin sx={{ fontSize: 14, verticalAlign: 'middle' }} />}
+          {n.role === 'document' ? t('graphDocument') : role}{' '}
+          {pinned && <PushPin sx={{ fontSize: 14, verticalAlign: 'middle' }} />}
         </Box>
         <Box component="span">{t(n.name)}</Box>
       </ButtonBase>

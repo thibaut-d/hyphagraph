@@ -2,6 +2,7 @@ import type { Assertion, Corpus, Policy, PolicyResult, Source, WorkbenchProvider
 import { manualResearchPassages, researchQuestions } from './research';
 import { fibromyalgiaGuidelineUrl } from './fibromyalgiaDossier';
 import { classifierQuestion, li } from './benchmarks';
+import { referralReplay } from './referralReplay';
 
 const pathwayPage = (page: number) =>
   'https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=' +
@@ -23,6 +24,8 @@ const referral: Source = {
     'Pour les douleurs rebelles, résistant aux traitements bien conduits en niveau 1, le médecin peut requérir le niveau 2',
 };
 const manualReferral = { ...referral, citation: 'HAS · France · 2024 · p. 6' };
+const branchExcerpt =
+  'soit une SDC de proximité, soit un service hospitalier de spécialité selon le type de douleur, respectivement […] formulaire de demande […] lettre de liaison.';
 const fibromyalgia = (page: number, excerpt: string): Source & { url: string } => ({
   id: 'HAS-FM-2025',
   page,
@@ -117,8 +120,7 @@ const corpus: Corpus = {
       ...manualReferral,
       passageId: 'HAS-path-2024-p6-b',
       locator: 'networkNextPassage',
-      excerpt:
-        'soit une SDC de proximité, soit un service hospitalier de spécialité selon le type de douleur, respectivement […] formulaire de demande […] lettre de liaison.',
+      excerpt: branchExcerpt,
       glossary: {
         entries: [{ role: 'networkAcronym', name: 'networkExpansion' }],
         locator: 'networkDefinition',
@@ -160,45 +162,45 @@ const corpus: Corpus = {
       },
       limits: 'urgent',
       missing: 'missingType',
-      conditions: [
-        { role: 'context', name: 'adequate' },
-        { role: 'condition', name: 'resistant' },
-      ],
-      operator: 'and',
-      predicate: 'permission',
-      junction: 'or',
-      agreement: 'single',
-      branches: [
+      ...referralReplay(
+        [
+          {
+            ...path,
+            id: 'R17',
+            kind: 'recommendation',
+            statement: 'mayRefer',
+            source: { ...referral, passageId: 'HAS-path-2024-p6-a', continuation: branchExcerpt },
+          },
+          {
+            ...path,
+            id: 'R19',
+            kind: 'step',
+            statement: 'localForm',
+            source: {
+              ...referral,
+              passageId: 'HAS-path-2024-p6-b',
+              excerpt: 'formulaire de demande pour un avis',
+              branchContext: branchExcerpt,
+            },
+          },
+          {
+            ...path,
+            id: 'R18',
+            kind: 'step',
+            statement: 'hospitalLetter',
+            source: {
+              ...referral,
+              passageId: 'HAS-path-2024-p6-b',
+              excerpt: 'lettre de liaison',
+              branchContext: branchExcerpt,
+            },
+          },
+        ],
         {
-          term: { role: 'optionA', name: 'local' },
-          id: 'R17',
-          explanation: { body: 'localRole', citation: 'localSource', url: pathwayPage(6) },
-          detail: { id: 'R19', term: { role: 'document', name: 'form' } },
+          local: { body: 'localRole', citation: 'localSource', url: pathwayPage(6) },
+          hospital: { body: 'hospitalRole', citation: 'hospitalSource', url: pathwayPage(7) },
         },
-        {
-          term: { role: 'optionB', name: 'hospital' },
-          id: 'R17',
-          explanation: { body: 'hospitalRole', citation: 'hospitalSource', url: pathwayPage(7) },
-          detail: { id: 'R18', term: { role: 'document', name: 'letter' } },
-        },
-      ],
-      assertions: [
-        { ...path, id: 'R17', kind: 'recommendation', statement: 'mayRefer' },
-        {
-          ...path,
-          id: 'R19',
-          kind: 'step',
-          statement: 'localForm',
-          source: { ...referral, excerpt: 'formulaire de demande pour un avis' },
-        },
-        {
-          ...path,
-          id: 'R18',
-          kind: 'step',
-          statement: 'hospitalLetter',
-          source: { ...referral, excerpt: 'lettre de liaison' },
-        },
-      ],
+      ),
     },
     {
       key: 'screening',

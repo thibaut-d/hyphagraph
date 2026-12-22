@@ -160,3 +160,20 @@ class WorkPolicy(Base, Authored):
     number: Mapped[int] = mapped_column(primary_key=True)
     payload: Mapped[dict[str, object]] = mapped_column(JSON)
     digest: Mapped[str]
+
+
+class WorkReview(Base, Authored):
+    """Reviewer-only journal for a specific immutable comparison."""
+
+    __tablename__ = "work_reviews"
+    __table_args__ = (
+        UniqueConstraint("comparison_key", "operation_id"),
+        CheckConstraint("number > 0"),
+    )
+
+    comparison_key: Mapped[str] = mapped_column(primary_key=True)
+    number: Mapped[int] = mapped_column(primary_key=True)
+    project_id: Mapped[UUID] = mapped_column(ForeignKey("work_projects.id"))
+    operation_id: Mapped[UUID]
+    payload: Mapped[dict[str, object]] = mapped_column(JSON)
+    digest: Mapped[str]

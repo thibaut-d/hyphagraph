@@ -205,7 +205,7 @@ export function Audit({
           <Box>
             <Citation source={a.source} />
             <Typography variant="subtitle2" mt={2} color="text.secondary">
-              {t(a.source.url ? 'excerpt' : 'simExcerpt')}
+              {t(a.source.continuation ? 'entryExcerpt' : a.source.url ? 'excerpt' : 'simExcerpt')}
             </Typography>
             <Typography
               component="blockquote"
@@ -223,6 +223,37 @@ export function Audit({
             >
               “{a.source.excerpt}”
             </Typography>
+            {a.source.continuation && (
+              <>
+                <Typography variant="subtitle2" mt={2} color="text.secondary">
+                  {t('choiceExcerpt')}
+                </Typography>
+                <Typography
+                  component="blockquote"
+                  lang={a.source.language}
+                  sx={{
+                    m: 0,
+                    pl: 2,
+                    my: 1,
+                    borderLeft: 3,
+                    borderColor: 'primary.main',
+                    overflowWrap: 'anywhere',
+                  }}
+                >
+                  “{a.source.continuation}”
+                </Typography>
+              </>
+            )}
+            {a.source.branchContext && (
+              <Box component="details" my={1.5}>
+                <Typography component="summary" color="primary" sx={{ cursor: 'pointer' }}>
+                  {t('choiceExcerpt')}
+                </Typography>
+                <Typography component="blockquote" lang={a.source.language} sx={{ m: 1 }}>
+                  “{a.source.branchContext}”
+                </Typography>
+              </Box>
+            )}
             {a.source.columns && <Typography variant="body2">{t(a.source.columns)}</Typography>}
             {a.source.url && (
               <Link

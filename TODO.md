@@ -1668,17 +1668,22 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
   - Started at `1ebeb87` on `codex/evidence-workbench-ux`. Added [versioned import, comparison contracts and alignment](docs/product/knowledge-workbench/engineering.md#kw-06-comparison-boundary) with one locked assessment across both frozen arms. A disclosed run allows A0-only assistance and disables comparison. Reference release is separate and coverage remains unmeasured without it.
   - [RQ01–RQ04](backend/tests/test_workbench_comparison.py) exercise all six outcomes, a disjoint option split, ambiguous candidates, a changed exception, immutable reimport and one shared R18 omission. 131 targeted pytest checks, two disposable PostgreSQL 16 checks, Ruff and mypy passed. Simulated inputs only. No human performance measurement, general split inference or live routes. Next step is KW-07.
   - Continue autonomously with the bilingual R17 projection, bounded graph navigation, review history and isolated interchange. Verify each boundary with targeted regressions. Avoid cross-arm leaks, inflated agreement and stale exports. No live data or paid calls.
-- [ ] KW-07 · P0 (04,05) · Resolve one structured question, return one typed projection, display the bilingual card and pathway with anchored evidence in two actions. Demonstrate simulated replay without a provider. V01, V04–V06.
+- [x] KW-07 · P0 (04,05) · Resolve one structured question, return one typed projection, display the bilingual card and pathway with anchored evidence in two actions. Demonstrate simulated replay without a provider. V01, V04–V06.
+  - [One selection](backend/app/services/workbench_question.py) resolves current access, scope, revisions and anchor membership. The [offline adapter](frontend/src/workbench/referralReplay.ts) replays the tested topology. R17 shows both prerequisites and the abridged destination passage. R18 and R19 lead with the branch-specific excerpt and disclose the common context on demand. Checked the [HAS PDF, page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6). No live client or automated PDF verification.
 
 **Week 3 · Explore and adjudicate**
 
-- [ ] KW-08 · P0 (07) · Render a bounded SVG hyperedge and compact choice graph with expansion, pin, collapse, refocus, accessible list and stable state across views. Verify rectangle membership and conflict visibility. V01–V06.
-- [ ] KW-09 · P0 (06,07) · Build the comparison overlay and checklist. Record H1 decisions, stale-write conflicts, reasons, reversal and unresolved items. Round-trip authorized JSON and readable CSV. RQ03–RQ05.
-- [ ] KW-10 · P0 (07,08) · Export the displayed compact selection and audit index. Import twice into isolated Neo4j Community and compare exact IDs, counts, branches and citations against the API. Reject corruption. V07, V08.
+- [x] KW-08 · P0 (07) · Render a bounded SVG hyperedge and compact choice graph with expansion, pin, collapse, refocus, accessible list and stable state across views. Verify rectangle membership and conflict visibility. V01–V06.
+  - [Geometry checks](frontend/src/workbench/overlap.ts) and shared selection preserve the two alternative destinations, their own attachments and visible membership. 40 frontend contract and projection tests plus five focused user journeys passed. Offline Chrome exercised the card, both detail excerpts, proof dialog, hypergraph and compact view at 320, 390, 768 and 1280 px in French/light and English/dark pairs. Vite build, ESLint and TypeScript passed. Bounded fixture only.
+- [x] KW-09 · P0 (06,07) · Build the comparison overlay and checklist. Record H1 decisions, stale-write conflicts, reasons, reversal and unresolved items. Round-trip authorized JSON and readable CSV. RQ03–RQ05.
+  - [Review service](backend/app/services/workbench_review.py) and [migration 039](backend/alembic/versions/039_workbench_reviews.py) journal H1 under a lock. JSON replay verifies current stored authority. CSV is a report. A separate [reference checklist](frontend/src/workbench/Review.tsx) keeps shared omissions out of pair counts. Two disposable PostgreSQL checks passed including competing H1 writers and rollback. Browser edits are simulated. No live review submission or clinical approval.
+- [x] KW-10 · P0 (07,08) · Export the displayed compact selection and audit index. Import twice into isolated Neo4j Community and compare exact IDs, counts, branches and citations against the API. Reject corruption. V07, V08.
+  - [Isolated API](backend/app/api/workbench.py) rechecks authorization, selection and digest before download. [Import test](backend/tests/test_workbench_neo4j.py) passed on Neo4j Community 5.26.12 without network or host ports. Two imports per selection preserved exact IDs, endpoints, captions, operators, citations and the first projection. Unauthorized, stale, corrupt and orphan cases passed. 353 targeted backend checks passed, followed by a quoted issuer CSV check. ZIP is limited to documentary choices in the test API. No public mount or deployment.
 
 **Week 4 · Verify and rehearse**
 
 - [ ] KW-11 · P0 (04,05,09) · Calibrate three passages under an approved spending cap, record actual costs and one true machine draft. Keep synthetic faults and manual examples separately labelled. Expand only if budget and verification allow. RQ06, RQ07.
+  - [Offline prerequisite](backend/tests/test_workbench_rehearsal.py) passed both RQ07 examples, including 8/9 precision, 8/10 recall, shared omissions, withheld scores and empty ratios. Ruff and mypy passed on the 17 Python files. These are simulated arithmetic checks. The provider adapter, authorized calibration set, approved spending cap, real costs and true machine draft remain outstanding.
 - [ ] KW-12 · P0 (08–11) · Exercise the full walkthrough on desktop and mobile, including a stale eligibility policy, shared omission, critical error, replay without a provider and preloaded export. Report measured observations and failed checks. Repeat legacy baselines. All 25 acceptance cases.
 
 **After the bounded pilot**
@@ -1698,7 +1703,7 @@ Silent scope merging, losing a negation, information leakage through prior views
 
 ### Status
 
-22 December 2026 · KW-06 separates assisted review, independent comparison and checklist coverage. KW-07 and KW-08 are next for one bilingual projection across readings. The browser remains a simulation without human acceptance or clinical validation. Existing work below remains independent.
+22 December 2026 · KW-07 through KW-10 verified on the bounded simulated R17 pilot. KW-11 remains open for authorized calibration. The offline client and isolated API share a tested topology. Live review and ZIP downloads are outside this browser exercise. No deployment, clinical validation or human acceptance. Existing work below remains independent.
 
 ## Synonym resolution of new entities (2026-12-03)
 

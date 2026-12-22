@@ -36,7 +36,7 @@ export function project(q: Question, evidenceScope: EvidenceScope, s: Selection)
   const nodes: GraphNode[] = [],
     links: GraphLink[] = [],
     omitted: string[] = [];
-  const root = q.assertions[0].id;
+  const root = q.rootId ?? q.assertions[0].id;
   if (
     readingState(q, evidenceScope) !== 'ready' ||
     !eligible(q, evidenceScope).some((a) => a.id === root)
@@ -133,6 +133,7 @@ export function project(q: Question, evidenceScope: EvidenceScope, s: Selection)
 }
 
 export function participants(q: Question, id: string): Term[] {
+  if (q.membership) return q.membership[id] ?? [];
   if (q.series) {
     const { measure, observation } = measurement(q, id);
     return [

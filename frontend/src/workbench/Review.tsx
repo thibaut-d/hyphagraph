@@ -48,7 +48,10 @@ export function Review(props: Props) {
   const allowed = corpus.questions
     .flatMap((q) => q.assertions)
     .filter((a) => a.policy[evidenceScope].status === 'include');
-  const pairs = corpus.pairs.filter((p) => allowed.some((a) => a.id === p.id));
+  const admitted = corpus.pairs.filter((p) => allowed.some((a) => a.id === p.id));
+  const pairs = admitted.filter((p) => p.match !== 'gap');
+  const gaps = admitted.filter((p) => p.match === 'gap');
+  const [coverage, setCoverage] = useState('');
   const sources = new Map(
     allowed.filter((a) => pairs.some((p) => p.id === a.id)).map((a) => [a.id, a.source]),
   );
@@ -169,7 +172,7 @@ export function Review(props: Props) {
       <Typography role="status" variant="body2">
         {t('unresolvedCount')} · {pairs.filter((p) => unresolved(events, p)).length}/{pairs.length}{' '}
         · {t('critical')} · {pairs.filter((p) => p.critical && unresolved(events, p)).length} ·{' '}
-        {t('hidden')} · {corpus.pairs.length - pairs.length}
+        {t('hidden')} · {corpus.pairs.length - admitted.length}
       </Typography>
       {!pair ? (
         <SectionCard>
@@ -258,20 +261,42 @@ export function Review(props: Props) {
                 </TableCell>
                 <TableCell>{t(p.human ?? 'absent')}</TableCell>
                 <TableCell>{t(p.machine ?? 'absent')}</TableCell>
-                <TableCell>
-                  {label(p)}
-                  {p.match === 'gap' && (
-                    <Typography variant="body2">R · {t(p.reference)}</Typography>
-                  )}
-                </TableCell>
+                <TableCell>{label(p)}</TableCell>
                 <TableCell sx={{ minWidth: 82 }}>{status(p)}</TableCell>
               </TableRow>
             ))}
           </TableBody>
         </DataTableCard>
       )}
+      {gaps.length > 0 && (
+        <SectionCard title={t('coverageSeparate')}>
+          <Typography variant="body2" color="text.secondary">
+            {t('coverageSeparateHint')} · {t('pendingOnly')}{' '}
+            {gaps.filter((g) => unresolved(events, g)).length}/{gaps.length}
+          </Typography>
+          {gaps.map((gap) => (
+            <Stack key={gap.id} mt={1.5} gap={1.25} alignItems="start">
+              {label(gap)}
+              <Typography>
+                R · {gap.id} · {t(gap.reference)}
+              </Typography>
+              <Button
+                aria-expanded={coverage === gap.id}
+                onClick={() => setCoverage(coverage === gap.id ? '' : gap.id)}
+              >
+                {t(coverage === gap.id ? 'close' : 'view')} · {gap.id}
+              </Button>
+              {coverage === gap.id && (
+                <Box width="100%">
+                  <Comparison {...props} pair={gap} />
+                </Box>
+              )}
+            </Stack>
+          ))}
+        </SectionCard>
+      )}
       <SectionCard>
-        <History events={events.filter((e) => pairs.some((p) => p.id === e.id))} />
+        <History events={events.filter((e) => admitted.some((p) => p.id === e.id))} />
         <Typography mt={1} variant="body2">
           {t('session')}
         </Typography>

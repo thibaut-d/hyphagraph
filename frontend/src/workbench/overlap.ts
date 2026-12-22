@@ -13,8 +13,18 @@ export function sharedChoice(q: Question, graph: Projection) {
   const conditions = graph.nodes.filter((n) => n.column === 0);
   const options = graph.nodes.filter((n) => n.column === 2);
   const attachments = graph.nodes.filter((n) => n.column === 3);
-  const root = q.assertions[0].id;
+  const root = q.rootId ?? q.assertions[0].id;
   if (
+    new Set(graph.nodes.map((n) => n.id)).size !== graph.nodes.length ||
+    graph.links.length !== conditions.length + options.length + attachments.length ||
+    conditions.some(
+      (n) =>
+        !graph.links.some((l) => l.from === n.id && l.to === 'junction' && l.assertion === root),
+    ) ||
+    options.some(
+      (n) =>
+        !graph.links.some((l) => l.from === 'junction' && l.to === n.id && l.assertion === root),
+    ) ||
     q.operator !== 'and' ||
     q.junction !== 'or' ||
     conditions.length !== 2 ||
@@ -65,6 +75,25 @@ function outline({ x, y, width, height }: Rect) {
 }
 
 export function outlinesFor(choice: SharedChoice, tiles: Map<string, Rect>) {
+  const rectangles = Array.from(tiles.values());
+  if (
+    rectangles.some(
+      (box, i) =>
+        ![box.x, box.y, box.width, box.height].every(Number.isFinite) ||
+        box.width <= 0 ||
+        box.height <= 0 ||
+        rectangles
+          .slice(0, i)
+          .some(
+            (other) =>
+              box.x < other.x + other.width &&
+              other.x < box.x + box.width &&
+              box.y < other.y + other.height &&
+              other.y < box.y + box.height,
+          ),
+    )
+  )
+    return;
   const paths: string[] = [];
   for (const group of choice.groups) {
     const members = group.members.map((n) => tiles.get(n.id));

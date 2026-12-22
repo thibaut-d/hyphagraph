@@ -105,48 +105,54 @@ class WorkbenchComparison(WorkbenchReading):
             project,
             arms,
         ):
-            manifest = Manifest.model_validate(project.manifest)
-            machine = await self._read_locked(db, project, arms["A0"], "A0", scope)
-            manual = None
-            checklist = None
-            groups = None
-            version = manifest.comparison_version + "/" + _MATCH
-            if not assisted_only:
-                manual = await self._read_locked(db, project, arms["H0"], "H0", scope)
-                if (
-                    manual.projection.number != machine.projection.number
-                    or manual.inputs.rules != machine.inputs.rules
-                ):
-                    raise Conflict("inconsistent comparison round")
-                left, right = _checked(arms["H0"], manifest), _checked(arms["A0"], manifest)
-                checklist = await _checklist(
-                    db, project, manifest, left, right, machine.inputs.withdrawn_documents
-                )
-                groups = align(
-                    manual.projection.members,
-                    machine.projection.members,
-                    left,
-                    right,
-                    _digest([version, manual.projection.key, machine.projection.key]),
-                )
-            key = _digest(
-                [
-                    version,
-                    manual.projection.key if manual else None,
-                    machine.projection.key,
-                    checklist.model_dump(mode="json") if checklist else None,
-                ]
+            return await self._comparison(db, project, arms, scope)
+
+    async def _comparison(
+        self, db: AsyncSession, project: WorkProject, arms: dict[str, FrozenDraft], scope: str
+    ) -> Comparison:
+        assisted_only = "H0" not in arms
+        manifest = Manifest.model_validate(project.manifest)
+        machine = await self._read_locked(db, project, arms["A0"], "A0", scope)
+        manual = None
+        checklist = None
+        groups = None
+        version = manifest.comparison_version + "/" + _MATCH
+        if not assisted_only:
+            manual = await self._read_locked(db, project, arms["H0"], "H0", scope)
+            if (
+                manual.projection.number != machine.projection.number
+                or manual.inputs.rules != machine.inputs.rules
+            ):
+                raise Conflict("inconsistent comparison round")
+            left, right = _checked(arms["H0"], manifest), _checked(arms["A0"], manifest)
+            checklist = await _checklist(
+                db, project, manifest, left, right, machine.inputs.withdrawn_documents
             )
-            return Comparison(
-                key=key,
-                mode="assisted" if assisted_only else "independent",
-                comparison_version=version,
-                manual=manual.projection if manual else None,
-                machine=machine.projection,
-                manual_digest=arms["H0"].freeze.digest if manual else None,
-                machine_digest=arms["A0"].freeze.digest,
-                manual_decisions=manual.decisions if manual else (),
-                machine_decisions=machine.decisions,
-                alignments=groups,
-                checklist=checklist,
+            groups = align(
+                manual.projection.members,
+                machine.projection.members,
+                left,
+                right,
+                _digest([version, manual.projection.key, machine.projection.key]),
             )
+        key = _digest(
+            [
+                version,
+                manual.projection.key if manual else None,
+                machine.projection.key,
+                checklist.model_dump(mode="json") if checklist else None,
+            ]
+        )
+        return Comparison(
+            key=key,
+            mode="assisted" if assisted_only else "independent",
+            comparison_version=version,
+            manual=manual.projection if manual else None,
+            machine=machine.projection,
+            manual_digest=arms["H0"].freeze.digest if manual else None,
+            machine_digest=arms["A0"].freeze.digest,
+            manual_decisions=manual.decisions if manual else (),
+            machine_decisions=machine.decisions,
+            alignments=groups,
+            checklist=checklist,
+        )

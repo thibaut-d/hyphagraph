@@ -21,6 +21,8 @@ export interface Publication {
 export interface Source {
   id: string;
   passageId?: string;
+  continuation?: string;
+  branchContext?: string;
   methodsExcerpt?: string;
   publication?: Publication;
   locator?: Label;
@@ -532,6 +534,8 @@ export interface Brief {
   checks: Label[];
 }
 export interface Question {
+  rootId?: string;
+  membership?: Record<string, Term[]>;
   catalogueGroup?: Label;
   key: string;
   /** Optional short query for a featured example on the local home page. */
@@ -633,7 +637,7 @@ export interface Selection {
 }
 export const initialSelection = (q: Question): Selection => ({
   key: q.key,
-  focus: q.assertions[0].id,
+  focus: q.rootId ?? q.assertions[0].id,
   expanded: q.branches.flatMap((b) => (b.detail ? [b.detail.id] : [])),
   pins: [],
   reading: 'card',

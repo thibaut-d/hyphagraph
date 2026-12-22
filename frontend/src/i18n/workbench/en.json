@@ -1,4 +1,9 @@
 {
+  "coverageSeparate": "Source coverage",
+  "coverageSeparateHint": "Independent reference R identifies items missing from both graphs. They are counted separately.",
+  "graphDocument": "Document",
+  "entryExcerpt": "Referral conditions · excerpt from page 6",
+  "choiceExcerpt": "Destinations and documents · abridged excerpt from page 6",
   "tcKind_guide": "Guideline",
   "tcKind_report": "Report",
   "tcKind_criteria": "Criteria",

@@ -28,7 +28,7 @@ from tests.test_workbench_contracts import health_domain as health_domain
 from tests.test_workbench_contracts import referral_draft as referral_draft
 from tests.test_workbench_extraction import SECOND, SETTINGS, Simulated, proposals, worker
 from tests.test_workbench_policy import BROAD, STRICT, policy, reader
-from tests.test_workbench_project import prepare
+from tests.test_workbench_project import Run, prepare
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("KW03_TEST_PORT"), reason="disposable PostgreSQL only"
@@ -36,7 +36,8 @@ pytestmark = pytest.mark.skipif(
 BASE = "035_entity_outcome_domains"
 PROJECTS = "036_workbench_projects"
 EXTRACTION = "037_workbench_extraction"
-HEAD = "038_workbench_policies"
+POLICIES = "038_workbench_policies"
+HEAD = "039_workbench_reviews"
 
 
 def migrate(url: str, action: str, revision: str) -> None:
@@ -93,6 +94,38 @@ async def check_dispatch(
         assert saved.cost_nano is None and saved.usage is None
         assert await service.extract(run.project, saved.request.settings, provider) == saved
         assert provider.calls == [attempt_id]
+
+
+async def check_review(run: Run) -> None:
+    from app.schemas.workbench_review import Command
+    from app.services.workbench_review import WorkbenchReview
+
+    reviewer = WorkbenchReview(run.reviewer.sessions, run.reviewer.actor_id)
+    pair = await reviewer.compare(run.project, BROAD)
+    assert pair.alignments
+    results = await asyncio.gather(
+        *(
+            reviewer.decide(
+                run.project,
+                BROAD,
+                Command(
+                    comparison=pair.key,
+                    operation_id=uuid4(),
+                    target=pair.alignments[0].id,
+                    action="defer",
+                    expected=0,
+                    reason="Simulated review",
+                ),
+            )
+            for _ in range(2)
+        ),
+        return_exceptions=True,
+    )
+    assert sum(isinstance(result, Conflict) for result in results) == 1
+    assert len((await reviewer.journal(run.project, BROAD)).events) == 1
+    with pytest.raises(DBAPIError, match="immutable workbench history"):
+        async with reviewer.sessions.begin() as db:
+            await db.execute(text("DELETE FROM work_reviews"))
 
 
 async def test_empty_upgrade() -> None:
@@ -159,7 +192,7 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
                 await conn.execute(text("UPDATE work_editions SET digest = 'tampered'"))
         assert await graph(db) == before
         await engine.dispose()
-        migrate(url, "upgrade", HEAD)
+        migrate(url, "upgrade", POLICIES)
         pair = await run.reviewer.reveal(p)
         manual = policy(pair.manual.freeze.snapshot_id, health, referral)
         machine = policy(pair.machine.freeze.snapshot_id, health, referral)
@@ -177,6 +210,12 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
             async with engine.begin() as conn:
                 await conn.execute(text("DELETE FROM work_policies"))
         await engine.dispose()
+        migrate(url, "upgrade", HEAD)
+        await check_review(run)
+        await engine.dispose()
+        migrate(url, "downgrade", POLICIES)
+        assert await db.fetchval("SELECT to_regclass('work_reviews')") is None
+        assert await db.fetchval("SELECT count(*) FROM work_policies") == 2
         migrate(url, "downgrade", EXTRACTION)
         assert await db.fetchval("SELECT to_regclass('work_policies')") is None
         assert await db.fetchval("SELECT count(*) FROM work_attempts") == 2

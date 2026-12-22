@@ -175,6 +175,14 @@ is retained. Each round writes H0 and A0 under the same project lock. Derived
 scores are recomputed. Downgrading 038 loses these decisions and preserves
 the frozen drafts and extraction ledger.
 
+[Migration 039](../../backend/alembic/versions/039_workbench_reviews.py) adds
+`work_reviews` for H1. Each row is scoped to a project and keyed by the frozen
+comparison digest and a positive sequence number. Operation IDs are unique per
+comparison. The payload records the command, predecessor and before/after states.
+The server records the actor, time and payload digest. The existing PostgreSQL
+history trigger protects prior events. A reversal appends another row. Downgrading
+039 discards H1 history and preserves the earlier snapshots and policy rounds.
+
 Downgrading through 036 removes **all** workbench history and leaves the graph tables intact.
 Rehearse downgrade on a disposable database only. Disabling access requires no downgrade.
 

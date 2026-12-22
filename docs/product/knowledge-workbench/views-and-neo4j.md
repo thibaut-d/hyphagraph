@@ -65,7 +65,15 @@ Return one selection with stable node and relationship IDs, assertion references
 
 The [local study](design.md) previews the active selection and downloads standalone Cypher or JSON. It uses fixed Cypher map keys and escaped string data from controlled fixtures. The compact view retains required branches together. Optional detail checkboxes immediately change the displayed selection. Pins prevent hiding a selected detail. A hidden detail can share an assertion with a retained node, so its node ID belongs in the omission list while the reference remains intact. The UI offers an ordered list first below 900 px. The inspector uses a dialog to reserve the right drawer for filters.
 
-The future importer must distinguish a folded node from an excluded assertion, preserve AND on incoming prerequisites and OR on outgoing choices, and verify exact endpoints as well as counts. It must carry all source IDs on a grouped statement and preserve per-finding directions. A single issuer never supplies multiple votes by appearing on multiple links. Current files are examples for visual inspection. V07 and V08 remain open.
+The [isolated KW-10 API](engineering.md#kw-10-isolated-neo4j-interchange) exports
+the R17 documentary selection as a ZIP. The compact choice carries both prerequisite
+and option logic. Folded optional documents and policy omissions are distinct.
+Each edge links to the source IDs and its own revision in the package audit index.
+The [import test](../../../backend/tests/test_workbench_neo4j.py) checks two
+coexisting selections against the test API. The browser's standalone downloads
+remain illustrative. A broader consensus export will also need per-finding
+directions and de-duplicated source groups. Repeated links to the same issuer
+never imply independent votes.
 
 ### Predict the local file contents
 

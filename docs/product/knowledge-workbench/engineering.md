@@ -171,6 +171,102 @@ existing replay rules. A0 comes from the independently frozen worker submission.
 
 Run `python -m pytest -q tests/test_workbench_comparison.py tests/test_workbench_policy.py tests/test_workbench_project.py` from `backend/`.
 
+### KW-07 and KW-08 choice replay
+
+[WorkbenchQuestion](../../../backend/app/services/workbench_question.py) resolves one
+structured selection on a frozen arm for an authorized reviewer. An explicit root,
+evidence scope, language, pins and expanded revisions produce a bounded topology.
+The selection key binds the actual visible graph, locale and authorized current reading.
+A collapsed attachment leaves the choice intact. A held root leaves no graph, focus
+or export key. Inspection resolves current access and exact group membership again
+before returning a single anchor in its original language. Unsupported complex guards,
+essential hidden dependencies and oversized graphs fail closed.
+
+The [offline R17 client](../../../frontend/src/workbench/referralReplay.ts) consumes
+[recorded topology](../../../frontend/src/workbench/referralReplay.json) checked against
+the Python service by [an integration fixture](../../../backend/tests/test_workbench_question.py).
+The local language pack supplies the historical tile IDs, bilingual wording and
+French demonstration excerpts. The schema test uses synthetic English paraphrases.
+Only graph membership and bindings are replayed. Abridged text is labelled in the
+evidence dialog and the original document stays one link away. This demo supplies
+neither authenticated live data nor verification of the original PDF.
+
+The card, pathway, accessible list and SVG reuse the same bindings. A document appears
+only with its own destination. The renderer rejects duplicate or missing links,
+non-finite or overlapping rectangles and contours covering foreign tiles.
+Run `python -m pytest -q tests/test_workbench_question.py` from `backend/` and
+`npm test -- src/workbench/__tests__/referralReplay.test.ts src/workbench/__tests__/referralContract.test.ts src/workbench/__tests__/projection.test.ts`
+from `frontend/`.
+
+### KW-09 review and coverage
+
+[WorkbenchReview](../../../backend/app/services/workbench_review.py) starts H1
+from H0 after independent release, or A0 alone in assisted mode. Each comparison
+key has its own journal. R-only omissions and unresolved reference items are
+separate review units. The [browser comparison](../../../frontend/src/workbench/Review.tsx)
+also separates the reference checklist from filtered alignment counts. Browser
+decisions are local simulations. No server edits are submitted from this view.
+
+Under the project lock, each command rechecks access, scope, current comparison,
+sequence, target, reason and operation identity. Concrete decisions check exact
+passage IDs. A correction or addition needs a fresh manual revision in broad
+documentary scope. The service validates the resulting draft as a whole. A
+change leaving a dependent assertion unbound fails until it can be represented
+consistently. Deferral stays pending. Undo appends the previous state of that unit
+and names the last decision being reversed. Neither operation changes H0 or A0.
+
+An authorized broad-scope JSON archive contains the sealed inputs, journal,
+outstanding units and extraction cost records. Replay checks it against the current
+authorized project and rejects divergence. It cannot create or replace a project.
+The escaped CSV is a reading aid. Use the JSON for replay. Run
+`python -m pytest -q tests/test_workbench_review.py` from `backend/`.
+The disposable PostgreSQL integration test covers concurrent decisions.
+
+### KW-10 isolated Neo4j interchange
+
+The [pilot router](../../../backend/app/api/workbench.py) is mounted only in
+the in-process test application. Resolve, inspect and download require a current
+reviewer. Every download re-resolves the selected frozen arm, policy round, visible
+branches, pins and language under the same lock. Stale keys fail. The browser
+continues to show an offline demonstration and does not request these routes.
+
+[WorkbenchExport](../../../backend/app/services/workbench_export.py) packages
+a single documentary choice. The manifest lists IDs, counts, selection, omissions,
+versions and file digests. Audit references point to selected assertion revisions,
+anchor offsets and document IDs. The source index carries the issuer, jurisdiction,
+language and document digest. The bundle excludes full text and private review
+history. Unknown disagreement counts remain empty. Compare package members with
+a freshly authorized snapshot before import. Checksums alone cannot authenticate
+a new manifest.
+
+Run `python -m pytest -q tests/test_workbench_export.py` from `backend/`.
+For [the optional import test](../../../backend/tests/test_workbench_neo4j.py),
+use an empty disposable `neo4j:5.26.12-community` container with
+`--network none --hostname localhost` so the JVM resolves its name locally,
+no published ports or host data, label `hyphagraph.kw10=disposable`, local import
+directory `/var/lib/neo4j/import` and authentication disabled only inside this
+isolated test. Set `KW10_TEST_CONTAINER` to its full ID once ready. Run
+`python -m pytest -q tests/test_workbench_neo4j.py`, then stop and remove the
+container. The test copies only generated node and relationship CSVs, imports
+each projection twice and checks the first again after a second locale and a
+different branch selection. No graph database is required for regular use.
+
+### KW-11 offline arithmetic
+
+The [exercise](../../../backend/app/services/workbench_rehearsal.py) accepts
+one pre-adjudicated synthetic set per reading, with the same normalized meaning
+ID used only for strict equivalents. The caller must give partial or unsupported
+claims separate IDs. Each scope describes the same passages for H0, A0, H1 and R.
+The exercise rejects duplicate units. An indeterminate match withholds the scores
+and shared omission calculation. Empty denominators yield no ratio. H1 additions
+cannot affect H0/A0 agreement. Results are labelled `simulation_only` and do
+not feed performance, publication, billing or evidence aggregation.
+
+Run `python -m pytest -q tests/test_workbench_rehearsal.py` from `backend/`.
+Real calibration still requires three authorized passages including a visual,
+a verified adapter and tariff, a spending limit and recorded actual usage.
+The exercise cannot establish reviewer independence or extraction quality.
+
 ## Proposed typed operations
 
 See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.

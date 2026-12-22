@@ -621,6 +621,8 @@ describe('Workbench simulation', () => {
       links: all.links.map((l) => (l.to === 'R18' ? { ...l, from: 'local' } : l)),
     };
     expect(sharedChoice(q, crossed)).toBeUndefined();
+    expect(sharedChoice(q, { ...all, links: [...all.links, all.links[0]] })).toBeUndefined();
+    expect(sharedChoice(q, { ...all, links: all.links.slice(1) })).toBeUndefined();
   });
   it('refuses envelopes intersecting a foreign document or missing a participant', async () => {
     const {
@@ -637,6 +639,11 @@ describe('Workbench simulation', () => {
       ['R18', rect(174, 330)],
     ]);
     expect(outlinesFor(choice, tiles)).toHaveLength(3);
+    tiles.set('resistant', rect(28, 90, 258));
+    expect(outlinesFor(choice, tiles)).toBeUndefined();
+    tiles.set('resistant', rect(Number.NaN, 122, 258));
+    expect(outlinesFor(choice, tiles)).toBeUndefined();
+    tiles.set('resistant', rect(28, 122, 258));
     tiles.set('R18', rect(174, 300));
     expect(outlinesFor(choice, tiles)).toBeUndefined();
     tiles.delete('R18');

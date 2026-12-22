@@ -1,0 +1,146 @@
+{
+  "root": "sim:R17-1",
+  "actor": "h:physician",
+  "modality": "may",
+  "polarity": "positive",
+  "guard": "all_of",
+  "choice": "any_of",
+  "context": "h:pain_type",
+  "exceptions": "unknown",
+  "grade": "unverified",
+  "nodes": [
+    {
+      "id": "sim:R17-1",
+      "concept": "h:refer_to_level_2",
+      "role": "choice",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "h:refractory_pain",
+      "concept": "h:refractory_pain",
+      "role": "condition",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "h:adequate_level_1_care",
+      "concept": "h:adequate_level_1_care",
+      "role": "condition",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "h:sdc",
+      "concept": "h:local_pain_service",
+      "role": "option",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "h:specialist",
+      "concept": "h:hospital_specialty_service",
+      "role": "option",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "sim:R18-1",
+      "concept": "h:liaison_letter",
+      "role": "attachment",
+      "revision": "sim:R18-1"
+    },
+    {
+      "id": "sim:R19-1",
+      "concept": "h:request_form_annex_3",
+      "role": "attachment",
+      "revision": "sim:R19-1"
+    }
+  ],
+  "links": [
+    {
+      "id": "requires:h:refractory_pain",
+      "start": "h:refractory_pain",
+      "end": "sim:R17-1",
+      "predicate": "requires",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "requires:h:adequate_level_1_care",
+      "start": "h:adequate_level_1_care",
+      "end": "sim:R17-1",
+      "predicate": "requires",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "option:h:sdc",
+      "start": "sim:R17-1",
+      "end": "h:sdc",
+      "predicate": "option",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "option:h:specialist",
+      "start": "sim:R17-1",
+      "end": "h:specialist",
+      "predicate": "option",
+      "revision": "sim:R17-1"
+    },
+    {
+      "id": "binding:4429da8961f63cacdc48886d9727722be6bf1498eec1998e6b4ad8fe6f4aaffd",
+      "start": "h:specialist",
+      "end": "sim:R18-1",
+      "predicate": "attachment",
+      "revision": "sim:R18-1"
+    },
+    {
+      "id": "binding:3de0b3095c6e338a6aa8a57eb68d1bb89b64aa9b4f1b50985a0062514eb66571",
+      "start": "h:sdc",
+      "end": "sim:R19-1",
+      "predicate": "attachment",
+      "revision": "sim:R19-1"
+    }
+  ],
+  "groups": [
+    {
+      "assertion": "sim:R17",
+      "revision": "sim:R17-1",
+      "participants": [
+        "h:refractory_pain",
+        "h:adequate_level_1_care",
+        "h:sdc",
+        "h:specialist"
+      ],
+      "anchors": [
+        "sim:excerpt:0",
+        "sim:excerpt:1"
+      ],
+      "documents": [
+        "sim:document:1"
+      ]
+    },
+    {
+      "assertion": "sim:R18",
+      "revision": "sim:R18-1",
+      "participants": [
+        "h:specialist",
+        "sim:R18-1"
+      ],
+      "anchors": [
+        "sim:excerpt:1"
+      ],
+      "documents": [
+        "sim:document:1"
+      ]
+    },
+    {
+      "assertion": "sim:R19",
+      "revision": "sim:R19-1",
+      "participants": [
+        "h:sdc",
+        "sim:R19-1"
+      ],
+      "anchors": [
+        "sim:excerpt:1"
+      ],
+      "documents": [
+        "sim:document:1"
+      ]
+    }
+  ]
+}

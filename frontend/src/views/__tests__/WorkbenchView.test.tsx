@@ -1187,6 +1187,14 @@ describe('Workbench user paths', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     click('Authorize comparison');
     expect(screen.getByText(/Shared omission/)).toBeVisible();
+    expect(screen.getByText('Source coverage')).toBeVisible();
+    const coverage = screen.getByRole('button', { name: 'Inspect · F7' });
+    expect(coverage.closest('table')).toBeNull();
+    expect(coverage).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(coverage);
+    expect(screen.getByText(/R identifies an absent item in both drafts/)).toBeVisible();
+    fireEvent.click(coverage);
+    expect(coverage).toHaveAttribute('aria-expanded', 'false');
     click('Inspect · R17');
     click('Accept A0');
     expect(screen.getByRole('button', { name: 'Record decision' })).toBeDisabled();
