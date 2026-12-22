@@ -730,13 +730,26 @@ Agents continuing PAIN-MA-25 can claim a batch in
       register and `verifie.csv` in the same folder.
   - The AMH league table holds both orientations of some pairs (A vs B and B vs A). That
     double counting belongs to PAIN-MA-79's weighting question.
-- [ ] PAIN-MA-95 `backend/app/services/extraction_review/materialization.py` The demo has no
+- [x] PAIN-MA-95 `backend/app/services/extraction_review/materialization.py` The demo has no
   `abdominal-pain` entity, so every `abdominal-pain` role resolves to the generic `pain` entity
   through the outcome base candidates. PAIN-MA-83 alone sent 28 roles there, and 107 current
   relations on `pain` mention abdominal pain in their scope. Abdominal pain is the core symptom
   of IBS, so the reading for IBS mixes it with any pain. Create `abdominal-pain` as a subtype of
   `pain` and re-link the roles drafted with that slug, as PAIN-MA-80 did with
   `.temp/pain-ma/PAIN-MA-80/subtypes.py`.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done | Claimed: 2026-12-22T23:33:22Z | Done: 2026-12-22T23:36:40Z | Decision (user): correct it.
+  - `abdominal-pain` now exists on the demo (category outcomes, display names "Abdominal pain"
+    and "Douleur abdominale"), linked under `pain` as a manual "is a". 116 current roles drafted
+    `abdominal-pain` were re-linked from `pain`, with 0 refused and 0 left on `pain`. New
+    extractions resolve to it by exact slug.
+  - Checks and records:
+    - Rolled-back preview first, demo backup
+      `hyphagraph-20261222T233430Z-pre-pain-ma-95.dump`, commit under the ingestion lock.
+    - Readings re-warmed with no API error.
+    - Script `.temp/pain-ma/PAIN-MA-95/subtypes95.py`, adapted from PAIN-MA-80 for a subtype
+      without an alias (`undo < register.json`); plan and register in the same folder.
+  - Roles drafted with other slugs whose scope mentions abdominal pain stay on `pain`. The 107
+    relations counted earlier were a scope text match, not a drafted slug.
 
 ### Parallel extraction assignments
 
