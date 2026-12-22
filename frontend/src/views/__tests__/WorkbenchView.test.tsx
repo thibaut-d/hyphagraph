@@ -160,11 +160,12 @@ describe('Workbench user paths', () => {
     click('Preview practitioner card');
     const dialog = () => within(screen.getByRole('dialog'));
     expect(dialog().getByText(/1\.13 cm/)).toBeVisible();
-    expect(dialog().queryByText(/French HAS/)).toBeNull();
+    expect(dialog().queryByText(/France’s HAS/)).toBeNull();
+    expect(dialog().queryByRole('link', { name: /R\.106/ })).toBeNull();
     click('Change card scope');
     click('France · HAS');
     click('Preview practitioner card');
-    expect(dialog().getByText(/French HAS/)).toBeVisible();
+    expect(dialog().getByText(/France’s HAS finds insufficient evidence/)).toBeVisible();
     expect(dialog().getByRole('link', { name: /R\.106/ })).toHaveAttribute(
       'href',
       expect.stringContaining('#page=30'),
