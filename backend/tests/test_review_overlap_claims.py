@@ -74,3 +74,22 @@ def test_one_review_alone_is_not_divergent():
     lead = uuid4()
     claim = compute_claim_inferences([treats(lead, "contradicts")], {}, {lead: ("meta_analysis", 2018)})[0]
     assert not claim.contested and claim.score == -1.0
+
+
+def test_relation_volume_of_one_review_adds_no_weight():
+    """PAIN-MA-79: a network meta-analysis transcribed row by row (league tables, sensitivity
+    tables, per-cohort estimates) still casts one vote; only the directions it reports count."""
+    big, small = uuid4(), uuid4()
+    designs = {big: ("meta_analysis", 2025), small: ("meta_analysis", 2024)}
+    few = [treats(big), treats(big, "neutral"), treats(small, "contradicts")]
+    many = [*(treats(big) for _ in range(150)), *(treats(big, "neutral") for _ in range(90)),
+            treats(small, "contradicts")]
+    claim_few = compute_claim_inferences(few, {}, designs)[0]
+    claim_many = compute_claim_inferences(many, {}, designs)[0]
+    assert claim_many.score == claim_few.score
+    assert claim_many.coverage == claim_few.coverage
+    assert claim_many.finding_count == 241 and claim_many.source_count == 2
+    weights = group_claims(many, {}, designs)[0].effective_weights()
+    big_share = sum(w for r, w in weights.items() if r in {x.id for x in many if x.source_id == big})
+    small_share = sum(w for r, w in weights.items() if r in {x.id for x in many if x.source_id == small})
+    assert big_share == small_share  # equal review weights: the 240 rows share one vote

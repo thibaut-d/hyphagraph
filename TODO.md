@@ -529,7 +529,7 @@ Agents continuing PAIN-MA-25 can claim a batch in
     committed under the ingestion lock and read back (14 supporting, 9 neutral),
     labelled `Claude Code (Opus 5.5) deferral review` with provider `anthropic`.
     Registers: `.temp/pain-ma/deferrals/decisions.csv` and `.temp/pain-ma/deferrals/verifie.csv`.
-- [ ] PAIN-MA-79 `.temp/pain-ma/PAIN-MA-70/verifie.csv:2` PAIN-MA-70 admitted
+- [x] PAIN-MA-79 `.temp/pain-ma/PAIN-MA-70/verifie.csv:2` PAIN-MA-70 admitted
   36 single-cohort estimates from the 42322096 supplementary workbook. It
   also admitted 91 network league-table comparisons for 42164538, including a
   low-risk-of-bias sensitivity table. A further 90 narrative relations for 42308873 split
@@ -541,7 +541,17 @@ Agents continuing PAIN-MA-25 can claim a batch in
   41640843 has 498, 42374337 has 288, 42620831 has 248 and 36593515 has 197.
   They add 213, 141 and 72 network league-table rows in batches 72, 75 and 76.
   Check per-source weighting in inference before admitting further batches of this size.
-- [ ] PAIN-MA-80 `backend/app/services/extraction_review/materialization.py:165`
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done | Claimed: 2026-12-22T21:39:15Z | Done: 2026-12-22T21:54:37Z
+  - No double counting. The claim inference (`backend/app/services/inference/claims.py`,
+    `review_overlap.py`) gives one source one vote per claim. The vote's value is the mean
+    of the distinct directions it reports, not of its row count. All reviews of a claim are
+    pooled into one vote. The flagged rows (single cohorts, league tables, narrative splits)
+    all carry `study_design: meta_analysis`, so they stay inside their review's vote.
+    Volume only matters in that many neutral rows can turn a review's vote from supporting
+    to mixed, which keeps the contradiction visible as intended. Guard test:
+    `backend/tests/test_review_overlap_claims.py::test_relation_volume_of_one_review_adds_no_weight`.
+    Caveat: relabelling such rows as primary designs would make them vote on their own.
+- [x] PAIN-MA-80 `backend/app/services/extraction_review/materialization.py:165`
   `resolve_entity_or_compound` attaches new slugs to an existing entity or to the
   head of a compound that consolidation has split. Qualifiers that distinguish
   concepts are lost. In PAIN-MA-70 to PAIN-MA-77: `electroacupuncture` ->
@@ -554,6 +564,21 @@ Agents continuing PAIN-MA-25 can claim a batch in
   distinct entity when the compound modifier changes the clinical meaning, or carry it
   as a role qualifier. Then re-link the affected roles through a reversible merge undo.
   Rows are in the `entity_resolution` column of each `verifie.csv`.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done | Claimed: 2026-12-22T21:39:15Z | Done: 2026-12-22T21:54:37Z
+  - Four causes, one defect. `pain-intensity` -> `pain` is the merge of 2026-12-02 (measure
+    kept in `scope.outcome_measure`). `abdominal-`, `serious-`, `aquatic-` and `land-based-`
+    compounds resolve by GC-4 with their qualifier written (`subgroup.*` scope keys, which are
+    part of the claim identity: 47, 18, 12 and 25 relations). `usual-care` is a true synonym
+    merge. The defect: alias terms that name a subtype. No resolution code changed.
+  - Correction on the demo, owner-approved, after a rolled-back preview and a backup
+    (`/srv/backups/hyphagraph/hyphagraph-20261222T215200Z-pre-pain-ma-80-subtypes.dump`):
+    created electroacupuncture, laser-acupuncture, phytocannabinoids, major-depression,
+    resistance-training and cluster-headache, with 'is a' links (plus migraine -> headache).
+    Re-linked 104 roles whose extraction named the subtype (45, 1, 5, 1, 50 and 2); spans
+    using EA, RT and STR were checked by hand. Moved 9 alias terms and removed 13 that had no
+    subtype entity and no role. Refused 3 roles whose relation already holds both exercise
+    and aerobic-exercise in the role. Script, register and undo:
+    `.temp/pain-ma/PAIN-MA-80/subtypes.py`, `subtypes-register.json` (`subtypes.py undo`).
 - [x] PAIN-MA-81 `.temp/pain-ma/PAIN-MA-72/disposition.csv:2` Batches
   PAIN-MA-72 to PAIN-MA-77 deferred results in 57 of 60 sources. Most of them involve
   disagreements between text, tables, figures and supplements, or undefined abbreviations.
@@ -608,6 +633,17 @@ Agents continuing PAIN-MA-25 can claim a batch in
   supplements, impossible values, or material not available locally. Query the
   authors or journals for the main sources (42609299, 42404251, 42359248,
   42222640, 42164538) and check PubMed for errata again before re-review.
+- [ ] PAIN-MA-92 `.temp/pain-ma/PAIN-MA-80/aliases.jsonl:1` The alias audit found 82
+  aliases longer than their entity's slug; only the clear subtypes were corrected (PAIN-MA-80).
+  Needs a clinical decision: Traditional acupuncture, Clinical depression, dry-needling
+  variants, Culture probiotics, Lactobacillus and Bifidobacterium probiotics, Morbid and
+  Severe obesity, Adult women, Lumbar radiculopathy with sciatica, Health-related quality of
+  life. Wrong compounds to remove: 'Analgesia and sedation' (sedation), 'Primary and
+  secondary somatosensory cortex', 'Hearing and position impairment', 'Low-grade
+  inflammation- and stress-related pathologies', 'Empowerment intervention', 'Other
+  musculoskeletal disorders', 'Other progestins'. Also 'analgesic' on analgesic-effects (drug
+  class vs effect, 4 roles). The audit's suffix rule misses non-suffix subtypes (it missed
+  'resistance training' on exercise): extend it before closing.
 
 ### Parallel extraction assignments
 
