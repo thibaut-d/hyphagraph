@@ -27,6 +27,7 @@ from app.services.workbench_project import Conflict
 from tests.test_workbench_contracts import health_domain as health_domain
 from tests.test_workbench_contracts import referral_draft as referral_draft
 from tests.test_workbench_extraction import SECOND, SETTINGS, Simulated, proposals, worker
+from tests.test_workbench_policy import BROAD, STRICT, policy, reader
 from tests.test_workbench_project import prepare
 
 pytestmark = pytest.mark.skipif(
@@ -34,7 +35,8 @@ pytestmark = pytest.mark.skipif(
 )
 BASE = "035_entity_outcome_domains"
 PROJECTS = "036_workbench_projects"
-HEAD = "037_workbench_extraction"
+EXTRACTION = "037_workbench_extraction"
+HEAD = "038_workbench_policies"
 
 
 def migrate(url: str, action: str, revision: str) -> None:
@@ -137,7 +139,7 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
         assert sum(isinstance(r, Conflict) for r in results) == 1
         assert (await run.author.read(p, "H0")).number == 1
         await engine.dispose()
-        migrate(url, "upgrade", HEAD)
+        migrate(url, "upgrade", EXTRACTION)
         await check_dispatch(async_sessionmaker(engine, expire_on_commit=False), health, referral)
         with pytest.raises(DBAPIError, match="immutable workbench history"):
             async with engine.begin() as conn:
@@ -157,6 +159,27 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
                 await conn.execute(text("UPDATE work_editions SET digest = 'tampered'"))
         assert await graph(db) == before
         await engine.dispose()
+        migrate(url, "upgrade", HEAD)
+        pair = await run.reviewer.reveal(p)
+        manual = policy(pair.manual.freeze.snapshot_id, health, referral)
+        machine = policy(pair.machine.freeze.snapshot_id, health, referral)
+        attempts = await asyncio.gather(
+            *(reader(run).record(p, manual, machine, expected=0) for _ in range(2)),
+            return_exceptions=True,
+        )
+        assert attempts.count(1) == 1 and sum(isinstance(a, Conflict) for a in attempts) == 1
+        assert await db.fetchval("SELECT count(*) FROM work_policies") == 2
+        service = reader(run)
+        current = await service.read_evidence(p, "H0", BROAD)
+        assert len(current.projection.members) == 3
+        assert not (await service.read_evidence(p, "A0", STRICT)).projection.members
+        with pytest.raises(DBAPIError, match="immutable workbench history"):
+            async with engine.begin() as conn:
+                await conn.execute(text("DELETE FROM work_policies"))
+        await engine.dispose()
+        migrate(url, "downgrade", EXTRACTION)
+        assert await db.fetchval("SELECT to_regclass('work_policies')") is None
+        assert await db.fetchval("SELECT count(*) FROM work_attempts") == 2
         migrate(url, "downgrade", PROJECTS)
         assert await db.fetchval("SELECT to_regclass('work_attempts')") is None
         assert (await run.reviewer.reveal(p)).manual.freeze == seals[0]

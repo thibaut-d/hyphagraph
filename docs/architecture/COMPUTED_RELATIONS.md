@@ -213,6 +213,30 @@ lower the level for well-supported entities.
 
 ---
 
+## Workbench scoped estimates
+
+The [workbench adapter](../../backend/app/services/workbench_scoring.py) uses the
+same relation weighting, claim votes, review selection and effective weights after
+[policy admission](../product/knowledge-workbench/engineering.md#kw-05-eligibility-and-replay).
+Each exact KW-02 finding scope gets a separate deterministic ID. Original participant,
+outcome, qualifier, anchor and assertion revision IDs remain on its contributing members.
+Unscoped claim identities are unchanged.
+
+Within a scope, primary reports linked by shared study IDs form one voting group.
+A report with several results still votes at most once per direction. Opposing
+directions remain separate. Known membership in a weighted review overrides a later
+primary report date. Otherwise the shared review cutoff applies to the earliest
+known primary report, conservatively setting aside groups with an unknown year.
+Reviews keep their document identity and share a single pooled vote. Known studies
+are listed once across reports. Unknown membership is flagged. Study IDs and method
+assessments are supplied by the reviewer, never inferred from titles or counts.
+
+Inspect the unrounded denominator and votes alongside each contribution. Pooled
+rows retain their original sign and the review's vote position. Pooled opposition
+can coexist with zero disagreement between votes, so inspect the contested pool
+and opposing directions separately. A neutral finding with positive weight differs
+from an absent score. No score creates a recommendation.
+
 ## 7. Summary
 
 A claim inference is the weighted reading of every documented finding that asserts the same

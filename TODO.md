@@ -1053,7 +1053,10 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
 
 **Week 2 · Deliver a readable answer and compare it**
 
-- [ ] KW-05 · P0 (02,03) · Apply versioned eligibility rules independently of the two reading modes before grouping, inference, derived outputs, caches and exports. Preserve effective weights, disagreements, explanations, study membership, withdrawal and invalidation. M04–M07, M09, M10.
+- [x] KW-05 · P0 (02,03) · Apply versioned eligibility rules independently of the two reading modes before grouping, inference, derived outputs, caches and exports. Preserve effective weights, disagreements, explanations, study membership, withdrawal and invalidation. M04–M07, M09, M10.
+  - 22 December 2026 · Started at `27bf173` on `codex/evidence-workbench-ux`. Added [migration 038](docs/architecture/DATABASE_SCHEMA.md#isolated-workbench-records), [policy contracts, selection and reviewer service](docs/product/knowledge-workbench/engineering.md#kw-05-eligibility-and-replay) and [scoped scoring](docs/architecture/COMPUTED_RELATIONS.md#workbench-scoped-estimates). Reused KW-02 dependency edges, KW-03 double freeze and the existing claim weight, vote and review calculations. H0 and A0 share a withdrawal list and one transactional decision round.
+  - [Synthetic checks](backend/tests/test_workbench_policy.py) cover M04–M07, M09 and M10. Strict selection removes individual findings before scores and compact export, distinguishes outcome certainty and preserves authorized grade exceptions. Three reports yield two opposing votes and a score of 1/3. Withdrawal blocks dependent branches and stale exports. Replaying a superseded round preserves scoped IDs, decisions and weights. Revocation denies even warm reads. 342 targeted pytest checks passed, including legacy inference, extraction, auth, cache, review and export. Ruff and mypy passed on all 11 touched Python files.
+  - [Two PostgreSQL 16 checks](backend/tests/test_workbench_postgres.py) passed on disposable databases. Concurrent reviewer sessions produced one paired round. Populated 037 → 038 → 037 preserved frozen editions and the ledger. Graph write guards remained in place through rollback to 035 and re-upgrade. Supplied study identity, method assessments and authority decisions remain trusted pilot inputs. No clinical validation, live routes, provider calls, file packaging or deployment. Next eligible task is KW-06.
 - [ ] KW-06 · P0 (03,05) · Import versioned H0 JSON and a frozen A0. Compare independent and assisted modes on six alignment outcomes and a separate coverage checklist. Enforce server-side authorization. RQ01–RQ04.
 - [ ] KW-07 · P0 (04,05) · Resolve one structured question, return one typed projection, display the bilingual card and pathway with anchored evidence in two actions. Demonstrate simulated replay without a provider. V01, V04–V06.
 
@@ -1085,7 +1088,7 @@ Silent scope merging, losing a negation, information leakage through prior views
 
 ### Status
 
-22 December 2026 · KW-04 adds offline extraction and spend controls. KW-05 is next for evidence eligibility before aggregation. The browser remains a simulation without human acceptance or clinical validation. Existing work below remains independent.
+22 December 2026 · KW-05 applies evidence rules to frozen workbench snapshots. KW-06 is next for authorized comparison of independent and assisted graphs. The browser remains a simulation without human acceptance or clinical validation. Existing work below remains independent.
 
 ## Synonym resolution of new entities (2026-12-03)
 

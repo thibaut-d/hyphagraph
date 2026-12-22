@@ -146,3 +146,17 @@ class WorkCharge(Base, Authored):
     cost_nano: Mapped[int] = mapped_column(BigInteger)
     usage: Mapped[dict[str, object]] = mapped_column(JSON)
     reference: Mapped[str]
+
+
+class WorkPolicy(Base, Authored):
+    """Complete assessment set for a frozen arm, in append order."""
+
+    __tablename__ = "work_policies"
+    __table_args__ = (CheckConstraint("number > 0"),)
+
+    snapshot_id: Mapped[UUID] = mapped_column(
+        ForeignKey("work_freezes.snapshot_id"), primary_key=True
+    )
+    number: Mapped[int] = mapped_column(primary_key=True)
+    payload: Mapped[dict[str, object]] = mapped_column(JSON)
+    digest: Mapped[str]

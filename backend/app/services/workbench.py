@@ -66,6 +66,7 @@ class Scope:
 class Checked:
     assertion: Assertion
     scope: Scope | Hold
+    dependencies: tuple[str, ...] = ()
 
     @property
     def finding_scope(self) -> Scope | None:
@@ -292,7 +293,7 @@ def check_draft(draft: Draft, domain: Domain) -> tuple[Checked, ...]:
             if isinstance(qualifiers, Hold)
             else Scope(domain.id, domain.version, item.predicate, roles, qualifiers, details)
         )
-        checked.append(Checked(item, scope))
+        checked.append(Checked(item, scope, tuple(sorted(refs))))
     _check_dependencies(graph)
     return tuple(checked)
 

@@ -167,6 +167,14 @@ without a receipt. Integer amounts are in billionths of a US dollar. Rolling bac
 discards the extraction ledger, including unresolved reservations, and retains 036
 projects and editions. Never resume paid work against a discarded ledger.
 
+[Migration 038](../../backend/alembic/versions/038_workbench_policies.py) adds
+`work_policies`, keyed by frozen snapshot UUID and positive round number. Each
+append stores the complete policy, calculation version, revision assessments,
+source withdrawals, input digest, reviewer and timestamp. The preceding round
+is retained. Each round writes H0 and A0 under the same project lock. Derived
+scores are recomputed. Downgrading 038 loses these decisions and preserves
+the frozen drafts and extraction ledger.
+
 Downgrading through 036 removes **all** workbench history and leaves the graph tables intact.
 Rehearse downgrade on a disposable database only. Disabling access requires no downgrade.
 

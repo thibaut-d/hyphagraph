@@ -137,6 +137,26 @@ Run `python -m pytest -q tests/test_workbench_extraction.py` for offline cases. 
 disposable PostgreSQL suite above also upgrades a populated 036 project, races identical
 and distinct requests, checks immutable receipts and rolls back 037 before 036.
 
+### KW-05 eligibility and replay
+
+[WorkbenchReading](../../../backend/app/services/workbench_reading.py) is an internal
+reviewer service. It reuses KW-03's independent double freeze check and project lock
+before every record, reading, cache hit, replay or compact export. It has no public
+route. The server must supply a trusted [policy](../../../backend/app/schemas/workbench_policy.py),
+canonical study identities and documented assessments. An end user must never grant
+themselves approval or select the authority allowlist. The pilot has no clinical
+identity verification, institutional authorization service or withdrawal feed.
+
+- Record a complete assessment round for both frozen arms with the previous round number, initially zero. The first policy version must match the manifest. Different rules require a different version. The inputs share one source withdrawal list. A retired assertion or withdrawn document cannot be silently reintroduced on that snapshot.
+- [Selection](../../../backend/app/services/workbench_policy.py) evaluates each revision and its required references before any grouping. Omitted assessments are held. Documentary scope keeps assessed drafts visible, including uncertain or mixed findings without a directional vote. Strict scope requires current status, extraction verification and context fit. Guidance requires approval and an allowed issuer, jurisdiction and grade or an explicitly authorized exception that preserves the grade. A supporting synthesis needs a link to admitted guidance, reviewed systematic methods, sufficient identified independent studies, complete membership and accepted certainty for that outcome. Primary findings are excluded even inside a review. Missing prerequisites propagate through dependent actions. Cycles or foreign references reject the round.
+- Reading mode never changes admission. The reviewer receives all decisions and input reasons. Only `Reading.projection` supplies the admitted members, dependency edges and [estimates](../../architecture/COMPUTED_RELATIONS.md#workbench-scoped-estimates) for downstream consumers. No admitted members means no eligible content. An empty estimate list says nothing about effectiveness. Compact export checks the expected current key and returns this same typed projection. File packaging, public summaries, graph rendering and domain roll-ups are separate work.
+- The one-entry service cache binds the reviewer and role, project manifest including question and vocabulary, arm, frozen edition, decision round and digest, requested evidence scope and calculation version. Each access resolves the current round again. A new round makes prior keys stale. Historical reads recompute from retained inputs with a superseded warning. Unsupported calculation versions fail closed. Changes in the independent project require a new assessment round. Existing files held outside this service cannot be recalled.
+
+Run `python -m pytest -q tests/test_workbench_policy.py tests/test_inference_legacy_replay.py`
+from `backend/`. The PostgreSQL suite above also upgrades populated 037 to 038,
+races two sessions on one decision round, verifies immutable history and downgrades
+to 037 before testing the earlier rollback path.
+
 ## Proposed typed operations
 
 See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.

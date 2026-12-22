@@ -341,6 +341,14 @@ class WorkbenchProjectService:
 
     async def reveal(self, project_id: UUID) -> Pair:
         """No result or partial counts until the independent pair is sealed."""
+        async with self._revealed(project_id) as (_, _, pair):
+            return pair
+
+    @asynccontextmanager
+    async def _revealed(
+        self, project_id: UUID
+    ) -> AsyncIterator[tuple[AsyncSession, WorkProject, Pair]]:
+        """Keep authorization and any dependent reviewer operation under one lock."""
         async with self._access(project_id, "reveal", "reviewer") as (db, project):
             assisted = await db.scalar(
                 select(WorkEvent.id)
@@ -376,5 +384,6 @@ class WorkbenchProjectService:
                     pair[arm] = FrozenDraft(
                         freeze=_freeze_record(seal), edition=_edition(project, row)
                     )
-                return Pair(manual=pair["H0"], machine=pair["A0"])
+                yield db, project, Pair(manual=pair["H0"], machine=pair["A0"])
+                return
         raise PermissionError(_DENIED)

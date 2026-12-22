@@ -31,6 +31,7 @@ import hashlib
 import re
 from collections import OrderedDict
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, cast
 from uuid import UUID
 
 from sqlalchemy import select
@@ -42,6 +43,9 @@ from app.schemas.inference import ClaimInference, ClaimParticipant, ClaimQualifi
 from app.schemas.relation import RelationRead
 
 from .math import compute_confidence, compute_disagreement, normalize_direction
+
+if TYPE_CHECKING:
+    from .review_overlap import Designs, VoteSelection
 
 DEFAULT_SOURCE_TRUST = 0.5
 DEFAULT_RELATION_CONFIDENCE = 0.5
@@ -188,14 +192,14 @@ _BETWEEN_GROUP_RE = re.compile(
 def is_within_group(relation: RelationRead) -> bool:
     """The finding reports a change inside one group (before/after), not a comparison
     with the control: "the Ba-Duan-Jin group showed significant improvement in pain"."""
-    text = (relation.evidence_context or {}).get("assertion_text") or ""
+    text = cast(str, (relation.evidence_context or {}).get("assertion_text") or "")
     return bool(_WITHIN_GROUP_RE.search(text)) and not _BETWEEN_GROUP_RE.search(text)
 
 
 def statement_kind(relation: RelationRead) -> str:
     """Relations without an extraction context (curated by hand) count as findings."""
     context = relation.evidence_context or {}
-    return context.get("statement_kind") or "finding"
+    return cast(str, context.get("statement_kind") or "finding")
 
 
 @dataclass(frozen=True)
@@ -223,10 +227,10 @@ class Claim:
     # Study design, year and review quality per source (load_source_designs). When set,
     # review overlap applies (review_overlap.py): the reviews are pooled into one weighted
     # vote, primary studies after the most recent review vote on their own.
-    designs: dict | None = None
+    designs: Designs | None = None
     comparator_texts: list[str] = field(default_factory=list)  # free-text comparators (no entity)
 
-    def selection(self):
+    def selection(self) -> VoteSelection | None:
         """The sources that vote (review_overlap.VoteSelection), or None without designs."""
         if self.designs is None:
             return None
@@ -289,7 +293,7 @@ class Claim:
         selection = self.selection()
         lead = selection.lead if selection else None
         lead_design = lead_year = None
-        if lead and selection:
+        if lead and selection and self.designs is not None:
             from .review_overlap import claim_designs
 
             lead_design, lead_year = claim_designs(self.evidence, self.designs)[lead][:2]
@@ -332,7 +336,7 @@ def _key_roles(relation: RelationRead) -> set[str]:
     return key_role_types(relation.kind, {role.role_type for role in relation.roles or []})
 
 
-def _claim_identity(relation: RelationRead) -> tuple[str, tuple] | None:
+def _claim_identity(relation: RelationRead) -> tuple[str, tuple[object, ...]] | None:
     keys = _key_roles(relation)
     core = sorted(
         (role.role_type, str(role.entity_id))
@@ -341,7 +345,7 @@ def _claim_identity(relation: RelationRead) -> tuple[str, tuple] | None:
     )
     if not core:
         return None
-    identity: tuple = (relation.kind, tuple(core), comparator_category(relation))
+    identity: tuple[object, ...] = (relation.kind, tuple(core), comparator_category(relation))
     subgroups = tuple(q for q in subgroup_qualifiers(relation) if q[0] in keys)
     if subgroups:  # appended only when present, so existing claim ids do not change
         identity = identity + (subgroups,)
@@ -349,8 +353,27 @@ def _claim_identity(relation: RelationRead) -> tuple[str, tuple] | None:
     return digest, identity
 
 
+def claim_evidence(relation: RelationRead, source_trust: dict[UUID, float]) -> ClaimEvidence:
+    """Apply the shared direction, confidence and within-group rules to one relation."""
+    direction = normalize_direction(relation.direction)
+    is_finding = statement_kind(relation) == "finding"
+    trust = source_trust.get(relation.source_id, DEFAULT_SOURCE_TRUST)
+    confidence = relation.confidence if relation.confidence is not None else DEFAULT_RELATION_CONFIDENCE
+    within_group = is_finding and is_within_group(relation)
+    weight = trust * confidence * (WITHIN_GROUP_FACTOR if within_group else 1.0) if is_finding else 0.0
+    return ClaimEvidence(
+        relation=relation,
+        source_trust=trust,
+        weight=weight,
+        contribution=_CONTRIBUTION[direction],
+        direction=direction,
+        is_finding=is_finding,
+        within_group=within_group,
+    )
+
+
 def group_claims(
-    relations: list[RelationRead], source_trust: dict[UUID, float], designs: dict | None = None,
+    relations: list[RelationRead], source_trust: dict[UUID, float], designs: Designs | None = None,
 ) -> list[Claim]:
     """Group relations by claim, in order of first appearance. designs (source id ->
     (study design, year)) turns on the review-overlap rule."""
@@ -369,7 +392,7 @@ def group_claims(
                 if r.role_type in keys
             ]
             claim = claims[claim_id] = Claim(
-                claim_id, relation.kind, participants, [], [], comparator_category(relation),
+                claim_id, cast(str, relation.kind), participants, [], [], comparator_category(relation),
                 [
                     ClaimQualifier(role_type=role, key=qualifier, value=value)
                     for role, qualifier, value in subgroup_qualifiers(relation)
@@ -386,28 +409,12 @@ def group_claims(
             if text.lower() not in (t.lower() for t in claim.comparator_texts):
                 claim.comparator_texts.append(text)
 
-        direction = normalize_direction(relation.direction)
-        is_finding = statement_kind(relation) == "finding"
-        trust = source_trust.get(relation.source_id, DEFAULT_SOURCE_TRUST)
-        confidence = relation.confidence if relation.confidence is not None else DEFAULT_RELATION_CONFIDENCE
-        within_group = is_finding and is_within_group(relation)
-        weight = trust * confidence * (WITHIN_GROUP_FACTOR if within_group else 1.0) if is_finding else 0.0
-        claim.evidence.append(
-            ClaimEvidence(
-                relation=relation,
-                source_trust=trust,
-                weight=weight,
-                contribution=_CONTRIBUTION[direction],
-                direction=direction,
-                is_finding=is_finding,
-                within_group=within_group,
-            )
-        )
+        claim.evidence.append(claim_evidence(relation, source_trust))
     return list(claims.values())
 
 
 def compute_claim_inferences(
-    relations: list[RelationRead], source_trust: dict[UUID, float], designs: dict | None = None,
+    relations: list[RelationRead], source_trust: dict[UUID, float], designs: Designs | None = None,
 ) -> list[ClaimInference]:
     """Claim inferences ordered by evidence weight (most supported claims first)."""
     inferences = [claim.to_inference() for claim in group_claims(relations, source_trust, designs)]
@@ -433,7 +440,7 @@ async def load_source_trust(db: AsyncSession, source_ids: set[UUID]) -> dict[UUI
     return trust
 
 
-async def load_source_designs(db: AsyncSession, source_ids: set[UUID]) -> dict[UUID, tuple]:
+async def load_source_designs(db: AsyncSession, source_ids: set[UUID]) -> Designs:
     """Source study design (app/utils/study_design.py), publication year and review quality
     (scripts/extract_review_quality.py, None when not read)."""
     if not source_ids:
