@@ -917,6 +917,7 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
         <Review key={reviewKey} corpus={corpus} {...reviewProps} />
       ) : studio ? (
         <EditorialWorkspace
+          inspectEvidence={inspect}
           measurementTask={
             q.series ? (
               <MeasurementTask

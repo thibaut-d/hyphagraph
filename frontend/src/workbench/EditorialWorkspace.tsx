@@ -446,6 +446,7 @@ export function EditorialWorkspace({
   incoming,
   exercises = [],
   measurementTask,
+  inspectEvidence,
 }: {
   lane: Lane;
   setLane: (lane: Lane) => void;
@@ -474,6 +475,7 @@ export function EditorialWorkspace({
   incoming?: { description: string; lane?: Lane; open: () => void };
   exercises?: { title: string; description: string; lane?: Lane; open: () => void }[];
   measurementTask?: ReactNode;
+  inspectEvidence: (id: string) => void;
 }) {
   const { t, lang } = useCopy();
   const writing = lane === 'contribute';
@@ -620,6 +622,8 @@ export function EditorialWorkspace({
                 {t(current.question.title)}
               </Typography>
               <BriefChecks
+                q={current.question}
+                inspect={inspectEvidence}
                 brief={openChecks.brief}
                 checked={current.checked}
                 next={openChecks.next}

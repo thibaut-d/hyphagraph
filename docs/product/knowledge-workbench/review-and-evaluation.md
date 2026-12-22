@@ -36,6 +36,41 @@ Record the task, language, viewport, starting state and whether this was the fir
 
 Save only consented, non-identifying observations. Use no patient details. The local wrapper holds voluntary text and self-reported task status in memory and offers a local text download. It records no clickstream. Refresh clears responses. The application can open public sources via explicit links. Compare the same task and starting state after a correction. Record actionable findings in [TODO.md](../../../TODO.md#des-65--rehearse-four-unassisted-mobile-tasks).
 
+## DES-95S · Simulated first encounters
+
+On 2026-12-22, in the absence of first-time participants, we used **eight isolated agent sessions** on the DES-94 reader at `d291bc7`. Four new sessions tried the revised screens. These are exploratory observations of software agents only. No person participated. The [human pilot](#des-65--mobile-comprehension-pilot) stays open. Do not combine the counts below with participant records, usability scores, reading times or evidence of clinical understanding.
+
+### Procedure
+
+Each agent received a new context without the project conversation, one goal in French and a constraint on attention. Use an offline 390 × 844 phone viewport, French and light mode. Show only the current screen. Allow taps by position, scrolling, typing, Escape and stopping. Do not supply selectors, the code, expected wording, paths, prior screenshots, other agents' replies or coaching. Start at Home except for prepared handoffs. Capture a screen after each gesture. Count a text entry as one gesture in addition to focusing the field. Omit setup, the first screen and recording a prediction. A simulated keyboard did not cover the page. A gesture cap is a test constraint, not a measure of a person's patience.
+
+Use the four [mobile tasks](#participant-instructions). For the researcher also request a graphical link between the result and the source. For the biopsy task ask what the result means, who supports that interpretation and what the cited studies measure. Run once with free search and once browsing without typing. For the [export exercise](design.md#reviewer-exercise) ask for a prediction in each format, including context, citations, private notes and changes to the draft. Record predictions before saving. Keep the saved files out of the participant's view. Inspect them independently. Stop on completion, a request for help or the gesture limit. Separate screen observations from reported uncertainty.
+
+### First attempts
+
+| Task and limit | First action and observed result | Reported difficulty or missing check |
+| --- | --- | --- |
+| Practitioner, 6 | Opened the acupuncture question, then the institutional position. In 2 gestures identified the issuer, country, recommendation and page, uncertainty and local draft status. | Did not follow an external link. Distinguished insufficient support from a prohibition. |
+| Researcher, 17 | Opened acupuncture. In 14 gestures visited the AC2 passage twice, identified Deare, the four shared papers and the difference in controls, then returned to the expanded result. | The first two visible rows suggested the wrong pair. The source node opened below the fixed bar. Explored the relation view and comparison, without switching to the sources graph. |
+| Contributor, 14 | Searched for Jin, checked exclusions, submitted one request and reopened it in 11 gestures. Identified the two checks and dependent summary. | Looked for the effect on current editions before sending. Did not verify the contributor's tracking view separately. |
+| Reviewer, 13 | Opened acupuncture, left the checklist to read the card and reopened it. After interruption via Home, resumed one of three checks and identified the remaining two in 13 gestures. | The checklist did not show the wording being checked. No approval was inferred. The route to a committee decision remained unclear. |
+| Biopsy, 8 with typing | Searched for “biopsie cutanée”, opened the data and scrolled. In 4 gestures distinguished fibre density from study-defined diagnostic criteria and identified the sources. | Correctly declined to infer a conditional probability from two different populations. |
+| Biopsy, 8 without typing | Expanded the question list, followed the direct neuropathy entry and went to fibromyalgia and back. Found the interpretation and attribution. | **Partial at the limit.** Did not find the two study measures. The reciprocal link opened the other dossier instead of a comparison. |
+| Follow-up export, 18 | From the isolated preview, opened AC8 in one tap, identified figure 3D and table 2, saved both formats and switched to adverse events. | The evidence filter looked broader than the outcome. Did not predict the list of omitted IDs. |
+| R17 export, 14 | From Consensus, opened the R17 locator in one tap, checked the evidence and saved both formats in 13 gestures. | The Neo4j label hid the JSON choice. Uncertain about transmitted status, excerpts and omitted IDs. |
+
+No hints were provided. Two dossier routes were specified in advance, so they are not evidence of spontaneous route preference. The cases reached different stopping points. Do not compute a completion rate. No elapsed time or independent user preference was measured. An agent's explanation is a generated interpretation. It is not a quotation from a practitioner.
+
+### Predictions checked against four downloads
+
+The first session started with a simulated acceptance of AC8 and deferral of AC9. Both formats contained the same four nodes, four edges and two references. Only the opted-in JSON evidence index included AC8-1 at H1.2 with action, date and passage flag. The other session started with R18 pinned and R19 folded. Both formats had six nodes, five edges and one reference, including the letter and no form edge. Both JSON packages contained only the requested assertion records. Both formats carried draft status on source-backed edges. Neither Cypher file included a review log. Private reasons and reviewer identifiers were absent. R19 and AC9 survived only as omission IDs in the respective JSON manifests. This checks file contents, not a database import.
+
+### Replays and limits
+
+New agents received the same four prompts and gesture limits on the revised reader. The browsing agent again expanded the list and chose the neuropathy entry. This time the two measures and their separate sources were reached in 6 gestures. The reviewer used the inline text, resumed the same check and finished the task in 10 gestures. The contributor saw the unchanged-editions message before sending and found the dossier in 10 gestures. The researcher used 17 gestures, named the two reviews, also inspected the nine-paper control roster and recovered AC2. The control roster was distinguished from a further estimate. Seeing the source displaced the number on this route. A subsequent layout adjustment limits scrolling to the newly opened content. The two graph layers still need the planned human check.
+
+Treat these as individual paths with a shared model lineage. Explicit goals, complete text entry in one action, familiarity with software patterns and an artificial gesture budget can all distort the results. Repeated uncertainty about the purpose of the checklist, the mixed catalogue and the difference between a personal check and a submitted review warrants further testing. See [the work log](../../../TODO.md#des-95s--simulated-first-encounters) for tracked changes and remaining questions.
+
 ## Freeze the inputs before revealing the draft
 
 The coordinator fixes the question, source revisions, selected passages, coverage checklist, extraction instructions, scoring unit, dictionary, comparison rules, eligibility policy and spending limit. Record each version in the run manifest. Keep the answer key separate from the shared instructions. Use public documents and simulated cases for the demonstration. Exclude patient data.

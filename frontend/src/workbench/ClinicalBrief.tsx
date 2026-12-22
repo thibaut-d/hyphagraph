@@ -478,18 +478,20 @@ export function ClinicalBrief({
 }
 
 export function BriefChecks({
+  q,
+  inspect,
   brief,
   checked,
   next,
   toggle,
-}: {
-  brief: Brief;
+}: BriefProps & {
   checked: string[];
   next?: string;
   toggle: (key: string) => void;
 }) {
   const { t } = useCopy();
   const guidance = brief.guidance;
+  const [showText, setShowText] = useState(false);
   return (
     <Stack gap={1.5} sx={{ maxWidth: '78ch' }}>
       <Typography fontWeight={700} aria-live="polite">
@@ -501,6 +503,25 @@ export function BriefChecks({
           <DocumentLink {...guidance} />
           <Typography variant="body2">{t('separateGuidance')}</Typography>
         </Box>
+      )}
+      {guidance && brief.benefitId && (
+        <Stack gap={1}>
+          <Button
+            variant="outlined"
+            sx={{ alignSelf: 'start', minHeight: 44 }}
+            aria-expanded={showText}
+            onClick={() => setShowText(!showText)}
+          >
+            {t(showText ? 'tcHide' : 'checkCardText')}
+          </Button>
+          {showText && (
+            <Stack gap={1} sx={{ pl: 1.5, borderLeft: 3, borderColor: 'divider' }}>
+              <Typography fontWeight={700}>{t('homePracticeDraft')}</Typography>
+              <Typography>{t(brief.scope)}</Typography>
+              <BenefitText q={q} brief={brief} inspect={inspect} />
+            </Stack>
+          )}
+        </Stack>
       )}
       {brief.checks.map((key) => (
         <FormControlLabel

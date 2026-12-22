@@ -572,7 +572,19 @@ describe('Workbench home journeys', () => {
     await click('Pain');
     fireEvent.click(panel.getByRole('tab', { name: 'Investigations' }));
     await click('Fibromyalgia');
+    const topic = 'Skin biopsy and fibromyalgia';
+    expect(button(topic)).toHaveAttribute('aria-expanded', 'false');
     await click(toSf);
+    expect(button('Causes')).toHaveAttribute('aria-pressed', 'true');
+    await click(topic);
+    const evidence = within(panel.getByRole('region', { name: topic }));
+    expect(evidence.getByText(/11 studies, 591 people/)).toBeVisible();
+    expect(evidence.getByText(/Among 46 people/)).toBeVisible();
+    expect(evidence.getByRole('link', { name: /Sommer/ })).toHaveAttribute(
+      'href',
+      'https://pubmed.ncbi.nlm.nih.gov/39726855/',
+    );
+    await click(topic);
     expect(button('Causes')).toHaveAttribute('aria-pressed', 'true');
     link(/de Greef/, 'PMC5814938');
     await click('Diabetes');
@@ -1255,6 +1267,7 @@ describe('Workbench home journeys', () => {
     expect(panel().getByText('Discrepancy to examine')).toBeVisible();
     tap('Back to affected cards');
     tap('Organize the review');
+    expect(panel().getByText(/Current cards remain unchanged/)).toBeVisible();
     tap(/Defer · .*fatigue/i);
     expect(panel().getByRole('button', { name: 'Send one dossier' })).toBeDisabled();
     fireEvent.change(panel().getByRole('textbox', { name: 'Reason for deferral' }), {
@@ -1739,6 +1752,10 @@ describe('Workbench home journeys', () => {
     await click('Review');
     expect(screen.getByRole('tab', { name: 'Review' })).toHaveAttribute('aria-selected', 'true');
     await click(/^Before approving.*0\/3/);
+    await click('Read the benefit on the card');
+    expect(screen.getByText(/Pain relief remains uncertain/)).toBeVisible();
+    expect(screen.getByText(/Checking a box does not submit/)).toBeVisible();
+    await click('Collapse');
     fireEvent.click(screen.getAllByRole('checkbox')[0]);
     await click('Home');
     await click('Contribute');

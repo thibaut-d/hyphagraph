@@ -722,6 +722,24 @@ Verified [task navigation](docs/product/knowledge-workbench/design.md#navigation
   - Acceptance. Check all six pairs and all sixteen evidence paths, distinct function measures, pain-only response rates, source navigation, retained scroll and focus, English and French, dark mode and representative mobile through desktop widths.
   - Risks. Assume a documentary French example for adults. Do not rank indirect comparisons or merge walking distance, reported function and disability. Preserve negative and inconclusive results, trial scope and safety. No backend or individual recommendations.
 
+### DES-95S · Simulated first encounters
+
+- [x] DES-95S · Run an exploratory mobile walkthrough with separate, task-limited software agents while first-time participants are unavailable.
+  - Scope. Four acupuncture tasks, the biopsy comparison and an export prediction. Preserve the original human protocol and keep the DES-95 human observations open.
+  - Plan. Freeze the current reader, separate sessions, show only the French viewport and a single goal, collect first moves, predicted contents, backtracks, omissions and requests for help. Reproduce friction before prioritizing it. Repeat any affected path after a correction.
+  - Risks and assumptions. Agents share a model family and can be unusually persistent. A device emulator, scripted setup and screen captures cannot establish comprehension rates, clinical safety, user preferences or human speed. Separate an actual interface defect from a simulation limitation.
+  - Acceptance. Document prompts, constraints, evidence, uncertainty and next steps. Keep the fixture and clinical claims unchanged. Check any UI correction with a focused test and inspect the rendered result.
+  - Result. [Eight initial sessions and four replays](docs/product/knowledge-workbench/review-and-evaluation.md#des-95s--simulated-first-encounters) on isolated French mobile screens. Compared two recorded predictions with four local files. Verified 42 targeted tests, scoped type checking, ESLint, Prettier and 45 offline Chrome states at 320, 360, 390, 768 and 1280 px in French and English across light and dark modes.
+  - Limits. No measured human task times, independent medical assessment, device keyboard, external source visit, Neo4j import or human validation. DES-95, DES-35H, DES-65F and UX-89-C remain open.
+- [x] UX-95-A · Major · `frontend/src/workbench/GuideConnections.tsx:59`. A reader entered a reciprocal loop without finding the two study endpoints. Expose the same curated comparison inline in both linked dossiers, preserving source and group.
+- [x] UX-95-B · Major · `frontend/src/workbench/SourceInspection.tsx:138` and `FindingDiagram.tsx:130`. Unnamed disagreement could be attributed to the first two visible rows. Name the compared reviews and reveal linked sources above the fixed bar with minimal scrolling.
+- [x] UX-95-C · Major · `frontend/src/workbench/ReassessmentPlan.tsx:295` and `ClinicalBrief.tsx:512`. The current editions and the wording under review were unclear at the point of action. Explain the destination before submission, expose the source-linked benefit without leaving the checklist and clarify the personal scope of checks.
+- [x] UX-95-D · Major · `frontend/src/workbench/Export.tsx:85`, `ExportSelection.tsx:29` and `frontend/src/i18n/workbench/en.json:1725`. The entry suggested only Neo4j. JSON omission IDs and decision sharing were not predicted reliably. Name both formats, list the omitted IDs in the file preview, make the journal state explicit and reveal version details in the viewport.
+- [x] UX-95-E · Minor · `frontend/src/views/__tests__/WorkbenchView.test.tsx:409`. The preview test still expected the former English HAS phrasing. Verify the current attributed wording in both preview and reader.
+- [ ] UX-95-F · Major · `frontend/src/workbench/EditorialWorkspace.tsx:831`. The personal checklist still competes with the assigned dossier. Separate the personal task from submitted work in the existing queue, show who can decide when that information exists and retest after interruption. Never invent an assignee or submission.
+- [ ] UX-95-G · Minor · `frontend/src/workbench/QuestionHome.tsx:240`. Expanding questions interleaves specialties and examples before the dossier directory. Test a shorter route to the current domain without hiding the rest of the catalogue.
+- [ ] UX-95-H · Minor · `frontend/src/workbench/ReviewResults.tsx:47`. A reader hesitated between the passage icon and the article link. Test an explicit passage label within the expanded row and check the path back to both graph layers.
+
 ### DES-94 · Four tasks beyond healthcare
 
 - [x] DES-94A · Start at Home with ImageNet. Read a scoped result, compare protocols, submit a transcription and check it against the original table.

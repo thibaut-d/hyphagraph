@@ -763,6 +763,7 @@ function DossierPane({
                           : undefined)
                       }
                       network={network}
+                      comparisons={dossier.comparison?.pairs}
                       article={item}
                       open={followLink}
                     >

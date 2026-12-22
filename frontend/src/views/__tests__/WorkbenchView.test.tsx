@@ -363,7 +363,7 @@ describe('Workbench user paths', () => {
     click('Close');
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     fireEvent.click(screen.getByRole('tab', { name: 'Summary' }));
-    click('Export to Neo4j');
+    click('Export · Neo4j or JSON');
     expect(
       within(screen.getByRole('dialog')).getByText(/Findings outside selection · 4/),
     ).toBeInTheDocument();
@@ -406,7 +406,9 @@ describe('Workbench user paths', () => {
     await waitFor(() => expect(preview.getByRole('tab', { name: 'Proposed brief' })).toBeVisible());
     fireEvent.click(preview.getByRole('tab', { name: 'Proposed brief' }));
     expect(preview.getByText(wording)).toBeVisible();
-    expect(preview.getByText(/The French HAS finds/)).toBeVisible();
+    expect(
+      preview.getByText(/France’s HAS finds insufficient evidence to recommend acupuncture/),
+    ).toBeVisible();
     click('Back to decision');
     await waitFor(() => expect(screen.getByRole('switch')).toBeChecked());
     expect(screen.getByLabelText(/Reason for decision/)).toHaveValue('Checked interval');
@@ -423,15 +425,18 @@ describe('Workbench user paths', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     click('Return to question');
     click('Card · Practitioner');
-    expect(screen.getByText(/The French HAS finds/)).toBeVisible();
+    expect(
+      screen.getByText(/France’s HAS finds insufficient evidence to recommend acupuncture/),
+    ).toBeVisible();
     expect(screen.queryByText(wording)).toBeNull();
     click('Evidence · Researcher');
     fireEvent.click(screen.getByRole('tab', { name: 'Summary' }));
-    click('Export to Neo4j');
+    click('Export · Neo4j or JSON');
     const sheet = within(screen.getByRole('dialog'));
     fireEvent.click(sheet.getByRole('tab', { name: 'File' }));
     click('JSON');
     const share = () => sheet.getByRole('checkbox', { name: /Attach decision log/ });
+    expect(sheet.getByText(/Log excluded from this file/)).toBeVisible();
     expect(share()).not.toBeChecked();
     fireEvent.click(share());
     expect(sheet.getByText(/AC9-1 · Text corrected/)).toBeVisible();
@@ -578,7 +583,7 @@ describe('Workbench user paths', () => {
     summary();
     click('Isolate this outcome');
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
-    click('Export to Neo4j');
+    click('Export · Neo4j or JSON');
     const dialog = within(screen.getByRole('dialog'));
     expect(dialog.getByRole('status')).toHaveTextContent(/4.*4.*2/);
     expect(dialog.queryByText(/Araya/)).toBeNull();
@@ -595,6 +600,7 @@ describe('Workbench user paths', () => {
     click('Prepare file');
     click('JSON');
     expect(dialog.getByRole('checkbox', { name: 'Include evidence index' })).toBeChecked();
+    expect(dialog.getByText(/Only the IDs of omitted items.*AC9/)).toBeVisible();
     expect(dialog.queryByRole('checkbox', { name: /Attach decision log/ })).toBeNull();
     expect(dialog.getByRole('button', { name: 'Download JSON' })).toBeVisible();
     click('Close');
@@ -608,10 +614,12 @@ describe('Workbench user paths', () => {
       within(screen.getByRole('dialog')).getByRole('button', { name: /Can acupuncture/ }),
     );
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect(screen.queryByText(/Valera-Calero|Two reviews disagree/)).toBeNull();
+    expect(screen.queryByText(/Valera-Calero|Deare and Zhang disagree/)).toBeNull();
     click('Evidence · Researcher');
     fireEvent.click(screen.getByRole('button', { name: /Zhang.*2019.*1.04/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Two reviews disagree.*4 shared papers/ }));
+    fireEvent.click(
+      screen.getByRole('button', { name: /Deare and Zhang disagree.*4 shared papers/ }),
+    );
     const inspection = () => within(screen.getByRole('dialog'));
     expect(inspection().getByRole('link', { name: /Deare.*2.1/ })).toHaveAttribute(
       'href',
@@ -657,7 +665,7 @@ describe('Workbench user paths', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Results' }));
     click('Filters');
     fireEvent.click(screen.getByRole('checkbox', { name: 'Approved items only' }));
-    expect(screen.queryByText('Two reviews disagree')).toBeNull();
+    expect(screen.queryByText('Deare and Zhang disagree')).toBeNull();
   });
   it('checks publication overlap and preserves a paper across the two graph layers', async () => {
     await start();
@@ -790,7 +798,7 @@ describe('Workbench user paths', () => {
     };
     expect(picker()).toHaveTextContent('Pain intensity');
     await choose('Fatigue');
-    expect(screen.queryByText('Two reviews disagree')).toBeNull();
+    expect(screen.queryByText('Deare and Zhang disagree')).toBeNull();
     expect(screen.getByRole('button', { name: 'Inspect evidence · AC4' })).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Inspect evidence · AC2' })).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: 'Hypergraph' }));
@@ -867,10 +875,10 @@ describe('Workbench user paths', () => {
       'true',
     );
     fireEvent.click(screen.getByRole('tab', { name: 'Consensus' }));
-    expect(screen.getByRole('button', { name: 'Export to Neo4j' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Export · Neo4j or JSON' })).toBeVisible();
     click('Card · Practitioner');
     expect(screen.getByText('Community care')).not.toBeVisible();
-    expect(screen.queryByRole('button', { name: 'Export to Neo4j' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Export · Neo4j or JSON' })).toBeNull();
     click('Evidence · Researcher');
     expect(screen.getByRole('tab', { name: 'Consensus' })).toHaveAttribute('aria-selected', 'true');
   });

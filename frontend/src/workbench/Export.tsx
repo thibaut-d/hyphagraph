@@ -83,6 +83,9 @@ function FilePane({
       </ToggleButtonGroup>
       <Typography variant="body2">
         {t(format === 'json' ? 'exportJson' : 'exportScript')}
+        {format === 'json' &&
+          data.manifest.omitted.length > 0 &&
+          ' ' + t('exportListed', { ids: data.manifest.omitted.join(', ') })}
       </Typography>
       {format === 'json' && (
         <Box>

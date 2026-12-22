@@ -26,6 +26,10 @@ export function ExportDetails({ title, children }: { title: string; children: Re
   return (
     <Box
       component="details"
+      onToggle={(event) => {
+        const panel = event.currentTarget;
+        if (panel.open) panel.scrollIntoView?.({ block: 'nearest' });
+      }}
       sx={{
         '& summary': {
           cursor: 'pointer',

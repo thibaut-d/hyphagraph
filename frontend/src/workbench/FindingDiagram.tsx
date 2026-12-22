@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Box, Button, ButtonBase, Stack, alpha, useTheme } from '@mui/material';
 import Article from '@mui/icons-material/ArticleOutlined';
 import PushPin from '@mui/icons-material/PushPinOutlined';
@@ -22,6 +23,7 @@ function Connector() {
 export function FindingDiagram({ q, selection: s, map, list, openReport, inspect, change }: Props) {
   const { t } = useCopy();
   const { palette } = useTheme();
+  const linked = useRef<HTMLDivElement>(null);
   const terms = participants(q, s.focus);
   const participant = terms.find((n) => n.name === s.participant);
   const reports = reportsFor(map, s.focus);
@@ -114,7 +116,11 @@ export function FindingDiagram({ q, selection: s, map, list, openReport, inspect
           })}
         </Box>
       </Box>
-      <Stack alignItems="center">
+      <Stack
+        ref={linked}
+        alignItems="center"
+        sx={{ scrollMarginBottom: 'calc(84px + env(safe-area-inset-bottom))' }}
+      >
         <Connector />
         <Button
           size="small"
@@ -122,7 +128,11 @@ export function FindingDiagram({ q, selection: s, map, list, openReport, inspect
           startIcon={<Article />}
           endIcon={<ExpandMore sx={{ transform: s.showSources ? 'rotate(180deg)' : undefined }} />}
           aria-expanded={!!s.showSources}
-          onClick={() => change({ showSources: !s.showSources })}
+          onClick={() => {
+            change({ showSources: !s.showSources });
+            if (!s.showSources)
+              requestAnimationFrame(() => linked.current?.scrollIntoView?.({ block: 'nearest' }));
+          }}
         >
           {t(s.showSources ? 'hideLinked' : 'showLinked')}
         </Button>

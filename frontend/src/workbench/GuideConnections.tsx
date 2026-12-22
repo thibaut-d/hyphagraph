@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Button, Divider, Link, Stack, Typography } from '@mui/material';
 import External from '@mui/icons-material/OpenInNewRounded';
-import type { DossierArticle, DossierLink, DossierNetwork } from './model';
+import type { ComparisonPair, DossierArticle, DossierLink, DossierNetwork } from './model';
+import { ComparisonAnswer } from './ComparisonAnswer';
 import { neighbors } from './readingPaths';
 import { GuideCoverage } from './GuideCoverage';
 import { Task } from './Task';
@@ -9,6 +10,7 @@ import { useCopy } from './useCopy';
 
 export function GuideConnections({
   network,
+  comparisons,
   initialGroup,
   article,
   open,
@@ -16,6 +18,7 @@ export function GuideConnections({
 }: {
   children: ReactNode;
   network: DossierNetwork;
+  comparisons?: ComparisonPair[];
   initialGroup?: string;
   article: DossierArticle;
   open: (button: HTMLElement, link: DossierLink) => void;
@@ -53,6 +56,16 @@ export function GuideConnections({
         divider={<Divider />}
         sx={{ bgcolor: 'action.hover', px: 1.5, borderRadius: 2 }}
       >
+        {comparisons
+          ?.filter(
+            (pair) =>
+              pair.highlight &&
+              pair.topics.includes(article.question) &&
+              items.some(({ article: other }) => pair.topics.includes(other.question)),
+          )
+          .map((pair) => (
+            <ComparisonAnswer key={pair.summary.text} placement="dossier" pair={pair} />
+          ))}
         {items.map(task)}
       </Stack>
     );

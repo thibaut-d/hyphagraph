@@ -135,7 +135,7 @@ export function SourceInspection({ q, map, sample, selection, change }: Props) {
       >
         <Stack component="span" gap={0.4}>
           <Typography component="span" fontWeight={700} color="primary">
-            {t('sampleOpen')}
+            {t('sampleOpen', { a: first.roster.author, b: second.roster.author })}
           </Typography>
           <Typography component="span" variant="body2">
             {t('sampleFlags', { n: shared.length })}

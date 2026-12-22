@@ -291,6 +291,9 @@ export function ReassessmentPlan({ book, lane, save, close, queue, versions }: P
           <Typography variant="body2" color="text.secondary">
             {t('rpWait')}
           </Typography>
+          <Typography variant="body2" fontWeight={700}>
+            {t('rpBeforeSend')}
+          </Typography>
           {!remaining.some((id) => !plan.instructions[id].defer) && (
             <Typography role="status" color="warning.main">
               {t('rpNeed')}
