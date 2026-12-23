@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-86) contains 2,895
-selected sources, 7,152 active relations, 2,116 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-87) contains 2,895
+selected sources, 7,305 active relations, 2,107 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-86/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-87/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1038,8 +1038,31 @@ admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
     API error. Deferrals: `PAIN-MA-86/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42680183, 42089060, 42088229, 42058410, 41971670, 41896883,
     41804330, 41757298, 41704683, 41625548.
-- [ ] PAIN-MA-87 Review 10 fibromyalgia sources covering physiotherapy, exercise adherence, balneotherapy, CBT and ACT, complementary medicine, sleep apnea and caregivers.
-  - Owner: unassigned
+- [x] PAIN-MA-87 Review 10 fibromyalgia sources covering physiotherapy, exercise adherence, balneotherapy, CBT and ACT, complementary medicine, sleep apnea and caregivers.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T04:50:43Z | Done: 2026-12-23T05:04:18Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-87/BRIEF.md`, about 580k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review:
+    - 12 pooled prevalences of fibromyalgia in sleep apnea (38831795) were drafted as
+      `associated_with` uncertain, following a wrong rule in the brief. Re-encoded as
+      `prevalence_in` supports, as `backend/app/llm/prompts.py` and PAIN-MA-77/82 do; the
+      brief is corrected for the next batches.
+    - 37410542 (digital health, low back pain): its single result was deferred. The text
+      calls it a mean difference, the figure a standardised difference. The source has no
+      relation.
+    - Two 37538942 results that the text calls maintained or effective, while the CI includes
+      0, set to uncertain.
+    - `fiq-total-score` rewritten to the existing `fibromyalgia-impact-questionnaire`
+      (18 roles).
+    - Every quote checked against the article or its supplement. Strict local validation
+      holds 0.
+  - Admitted 153 of 153 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T050031Z-pre-pain-ma-87.dump`) and a clean rolled-back preview. Read
+    back 153: 94 supporting, 44 neutral, 14 uncertain, 1 contradicting.
+  - Entity resolution only merged synonyms (`massage`, `tender-point-count`, `mixed-exercise`
+    -> `combined-exercise`); no subtype was needed.
+  - Corpus after: 7,305 active relations, 2,107 sources uncovered. Readings re-warmed with no
+    API error. Deferrals: `PAIN-MA-87/disposition.csv`; register `verifie.csv`.
   - PMIDs: 39457724, 39346498, 39100274, 39008110, 38860694, 38831795,
     38344332, 38268732, 37538942, 37410542.
 - [ ] PAIN-MA-88 Review 10 bladder pain and chronic prostatitis sources covering intravesical therapies, PRP, stem cells, shock waves, acupuncture and drugs.
