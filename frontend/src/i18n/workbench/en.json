@@ -1,4 +1,11 @@
 {
+  "demoRestart": "Restart demo",
+  "demoConfirm": "Return home and start over?",
+  "demoEffects": "Drafts and decisions in this session will be lost. Graphs saved in the browser will be kept.",
+  "demoCancel": "Cancel",
+  "demoDark": "Switch to dark mode",
+  "demoLight": "Switch to light mode",
+  "demoSkip": "Skip to content",
   "coverageSeparate": "Source coverage",
   "coverageSeparateHint": "Independent reference R identifies items missing from both graphs. They are counted separately.",
   "graphDocument": "Document",
