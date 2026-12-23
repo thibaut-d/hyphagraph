@@ -15,6 +15,8 @@ import {
   Stack,
   Tab,
   Tabs,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from '@mui/material';
 import Expand from '@mui/icons-material/ExpandMoreRounded';
@@ -25,6 +27,8 @@ import { participantName } from '../../utils/claimPresentation';
 import { comparisonFields, findings, mixedScales, pairFor, type Finding } from './comparison';
 import { assertionText } from './readingTrail';
 import { ReviewOverlap } from './ReviewOverlap';
+import { plotFor } from './contributions';
+import { Contributions } from './TrialContributions';
 
 const sides = ['A', 'B'];
 const columns = { display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 1 };
@@ -62,7 +66,8 @@ export function PublicationComparison({ rows, members }: Props) {
   const [editing, setEditing] = useState<0 | 1 | null>(null);
   const pair = pairFor(rows, params.get('relation'), params.get('against'));
   const results = params.get('panel') === 'results';
-  const studies = params.get('panel') === 'studies';
+  const focused = params.get('panel') === 'contributions';
+  const studies = focused || params.get('panel') === 'studies';
   const options = findings(rows);
   const sourceIds = Array.from(new Set(options.map((r) => r.source.source_id)));
   const reset = () => {
@@ -77,7 +82,16 @@ export function PublicationComparison({ rows, members }: Props) {
       </Alert>
     );
   const fields = (row: Finding) => comparisonFields(row, members, i18n.language);
-  const values = pair.map(fields);
+  const plots = pair.map(plotFor);
+  const values = pair.map((row, i) => {
+    const extracted = fields(row);
+    if (plots[i]?.kind !== 'short') return extracted;
+    return {
+      ...extracted,
+      timeframe: t('plots.shortTime'),
+      sample: extracted.sample ? t('plots.sampleScope', { sample: extracted.sample }) : undefined,
+    };
+  });
   const citation = ({ source }: Finding) =>
     [source.source_authors?.[0] || source.source_title || t('research.unknown'), source.source_year]
       .filter(Boolean)
@@ -113,7 +127,11 @@ export function PublicationComparison({ rows, members }: Props) {
       <SectionCard>
         <Stack gap={1.5}>
           <Stack direction="row" justifyContent="space-between" alignItems="baseline" gap={1}>
-            <Typography component="h2" variant="h5" sx={{ '&::first-letter': { textTransform: 'uppercase' } }}>
+            <Typography
+              component="h2"
+              variant="h5"
+              sx={{ '&::first-letter': { textTransform: 'uppercase' } }}
+            >
               {outcomes || t('compare.action')}
             </Typography>
             <Typography variant="body2" color="text.secondary">
@@ -169,11 +187,40 @@ export function PublicationComparison({ rows, members }: Props) {
             <Tab value="studies" label={t('overlap.tab')} />
           </Tabs>
           {studies ? (
-            <ReviewOverlap
-              key={pair.map((row) => row.source.source_id).join(':')}
-              left={pair[0].source.source_url}
-              right={pair[1].source.source_url}
-            />
+            <Stack gap={1.75} key={pair.map((row) => row.relation.id).join(':')}>
+              {(focused || plots.some(Boolean)) && (
+                <ToggleButtonGroup
+                  exclusive
+                  fullWidth
+                  size="small"
+                  color="primary"
+                  aria-label={t('plots.scope')}
+                  value={focused ? 'contributions' : 'studies'}
+                  sx={{
+                    '& .MuiToggleButton-root': {
+                      minHeight: 44,
+                      fontWeight: 700,
+                      fontSize: 14,
+                      textTransform: 'none',
+                    },
+                  }}
+                  onChange={(_, value) => {
+                    if (!value) return;
+                    const next = new URLSearchParams(params);
+                    next.set('panel', value);
+                    update(next);
+                  }}
+                >
+                  <ToggleButton value="studies">{t('plots.reviews')}</ToggleButton>
+                  <ToggleButton value="contributions">{t('plots.findings')}</ToggleButton>
+                </ToggleButtonGroup>
+              )}
+              {focused ? (
+                <Contributions a={plots[0]} b={plots[1]} />
+              ) : (
+                <ReviewOverlap left={pair[0].source.source_url} right={pair[1].source.source_url} />
+              )}
+            </Stack>
           ) : results ? (
             <Stack gap={2}>
               <Stack gap={0.75} sx={{ bgcolor: 'action.hover', borderRadius: 2, p: 1.5 }}>
