@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-105) contains 2,895
-selected sources, 9,360 active relations, 1,998 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-106) contains 2,895
+selected sources, 9,430 active relations, 1,988 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-105/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-106/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1406,8 +1406,27 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 9,360 active relations, 1,998 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-105/verifie.csv`.
   - PMIDs: 41234925, 41220042, 41179906, 41089279, 41065045, 41011167, 40851946, 40766070, 40748500, 40698088.
-- [ ] PAIN-MA-106 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:40:24Z
+- [x] PAIN-MA-106 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T23:40:24Z | Done: 2026-12-23T23:54:20Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-106/BRIEF.md`, about 580k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 11 results set to uncertain: dietary supplements and SF-12 mental
+    component of 40288359 (abstract says little to no improvement, Discussion labels it PCS);
+    long-COVID prevalence of 40375203 (no interval); both Shannon-index rows of 40400684 (forest
+    plot study labels do not match Table 2); both fecal-microbiota machine-learning AUCs of
+    40428846 (no interval, genera selected and tested on the same samples); all five rows of
+    40674550 (abstract, Results and Discussion give opposite directions for the same odds
+    ratios, and two bounds are garbled).
+  - Drafters' deferrals accepted: pain catastrophizing of 40288359 (point outside its interval);
+    pain and health profile of 40580241 (sign and interval conflicts); dysmenorrhoea of 40573240
+    (abstract, text and Table 3 disagree); Simpson and Chao indices of 40400684 (SMD in text, MD
+    in figures); the significant results of 40674550.
+  - Admitted 70 of 70 under the ingestion lock, after a demo backup (`hyphagraph-20261223T235046Z-pre-pain-ma-106.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 70: 28 neutral, 21 supporting,
+    12 uncertain, 9 contradicting.
+  - Entity resolution: synonyms only (sf-12 mental component, hospital length of stay, CA-125).
+  - Corpus after: 9,430 active relations, 1,988 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-106/verifie.csv`.
   - PMIDs: 40674550, 40580241, 40573240, 40438397, 40428846, 40400684, 40375203, 40352216, 40297931, 40288359.
 - [ ] PAIN-MA-107 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:48:40Z
