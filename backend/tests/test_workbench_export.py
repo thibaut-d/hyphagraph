@@ -95,6 +95,32 @@ async def package_from_api(
         return answer, archive.content
 
 
+async def test_preloaded_package_expires_on_policy_change(
+    db_session: AsyncSession, health: Domain, referral: Draft
+) -> None:
+    reader, project, manifest, query, app = await preview(db_session, health, referral)
+    old, package = await package_from_api(app, project, query)
+    assert old.key and old.graph
+    pair = await reader.reveal(project)
+    manual = policy(pair.manual.freeze.snapshot_id, manifest.domain, referral)
+    machine = policy(pair.machine.freeze.snapshot_id, manifest.domain, referral)
+    rules = manual.rules.model_copy(update={"version": "pilot.3", "minimum_studies": 3})
+    await reader.record(
+        project,
+        manual.model_copy(update={"rules": rules}),
+        machine.model_copy(update={"rules": rules}),
+        expected=1,
+    )
+    # Even identical rendered nodes cannot authorize an obsolete download or passage.
+    current, _ = await package_from_api(app, project, query)
+    assert current.graph == old.graph and current.key != old.key
+    with pytest.raises(Conflict, match="stale"):
+        await reader.download(project, query, old.key, verify=package)
+    group = old.graph.groups[0]
+    with pytest.raises(Conflict):
+        await reader.inspect(project, query, old.key, group.revision, group.anchors[0])
+
+
 async def test_exact_package_and_authority(
     db_session: AsyncSession, health: Domain, referral: Draft
 ) -> None:

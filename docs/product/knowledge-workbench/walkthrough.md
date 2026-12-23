@@ -1,6 +1,6 @@
 # Walking through one question
 
-For the implemented, simulated local route, see [Try it locally](design.md#try-it-locally). The figures below are the original studies. The preloaded database, real extraction, cost ledger and independent evaluation remain future technical work.
+For the simulated local route, see [Try it locally](design.md#try-it-locally). The figures below are the original studies. [KW-12](#kw-12-engineering-rehearsal) tests the offline client, isolated services, private extraction ledger and disposable Neo4j separately. Independent human evaluation remains open.
 
 [Overview](README.md) · [Interaction contract](views-and-neo4j.md) · [Source index](sources-and-decisions.md)
 
@@ -67,3 +67,90 @@ The negative or uncertain FIRST branch is missing on both sides of this simulati
 | 7–8 min | Neo4j selection, audit and cost ledger | Locate the original source again and name an interchange requirement. |
 
 Record errors, time, uncertain labels and what the reader needed to open. Compare card-first and pathway-first tasks with equivalent material. The demo can show feasibility. Only the [independent evaluation](review-and-evaluation.md) can assess quality and time saved.
+
+## KW-12 engineering rehearsal
+
+23 December 2026, branch `codex/evidence-workbench-ux`, starting at
+`39153ef`. The client used its recorded topology and simulated review data.
+The service exercises used isolated synthetic projects. [KW-11](engineering.md#kw-11-interpretation-safeguards)
+replayed real stored responses separately. The browser never accessed the
+private ledger or a running application API.
+
+### Observed path
+
+Chrome ran offline in French light mode at 390 and 1280 CSS pixels and
+English dark mode at 320 and 768. Each run captured nine states covering the
+card, both branch excerpts with and without context, pathway, root evidence,
+hypergraph and compact projection. No document exceeded its viewport width.
+The compact view used a list on narrow screens. The letter and form remained
+under separate options.
+
+A second English dark run exercised touch at 390 × 844 and keyboard plus
+pointer at 1280 × 920. Opening R18 showed the relevant passage in one action
+and the page 6 PDF link for the second. Escape restored focus to the opener
+on both. No external PDF was fetched in this offline check.
+
+| Checkpoint | Phone | Desktop | Observation |
+| --- | ---: | ---: | --- |
+| Fold R18 and open export | 2.80 s | 2.02 s | Six nodes, five relationships, one source. R19 selected, R18 absent. |
+| Authorize comparison and open F7 | 3.93 s | 3.05 s | The independent checklist identifies the shared gap. |
+| Record R17 and undo | 5.31 s | 4.36 s | Both entries remain in H1 history. |
+| Inspect F6 | 5.89 s | 4.95 s | The injected confirmation has no accept action. Reject with a reason and checked excerpt. |
+| Return to the strict view | 7.74 s | 6.59 s | After rejection and a card round trip, no eligible evidence or active export. |
+
+Times are cumulative automated elapsed seconds since navigation, including
+scripted waits and screenshots. They do not measure reading speed, accessibility
+with assistive technology or human task completion. Two initial script steps
+looked for Inspect after opening a row. Use Close for the expanded F7 checklist
+and switch from Graph to Table before opening F6. Both reruns completed with
+the observed controls. These were automation errors.
+
+### Acceptance evidence
+
+Each row identifies the tested boundary. Test names below refer to
+[backend tests](../../../backend/tests/), [projection tests](../../../frontend/src/workbench/__tests__/projection.test.ts)
+or [browser component tests](../../../frontend/src/views/__tests__/WorkbenchView.test.tsx).
+The tests verify configured examples only.
+
+| ID | Exercise and result |
+| --- | --- |
+| M01 | Project and extraction tests block freeze on missing visual inspection, unfinished pages or unresolved anchors. |
+| M02 | Contracts and extraction retain a recommendation without a finding scope and hold a missing kind. The new choice check holds all six unsupported claims on reassessment. |
+| M03 | Semantic changes report stronger modality, altered operators and crossed option bindings. |
+| M04 | Policy fixtures exclude primary studies from strict results, including contributions embedded in reviews. The question and export checks refuse stale or empty scope. |
+| M05 | Two outcomes from one review receive separate assessments. The agreement exception keeps its own grade. |
+| M06 | Policy and projection cases retain overlap and opposition without counting duplicate reports as independent. |
+| M07 | Withdrawal blocks a dependent rule. Historical reads retain the earlier decisions and a superseded warning. |
+| M08 | Contracts separate benchmark versions, material temperatures and process outcomes through configuration. |
+| M09 | Scope changes invalidate the old detail key. Revocation denies the warmed read. Empty evidence is distinct from a negative finding. |
+| M10 | The KW-01 baseline retains fixed IDs and scores. All 18 original receipts matched the dispatch log without a provider. |
+| V01 | The four views and topology checks preserve permission, alternatives and each option's document. |
+| V02 | Folding R18 preserves its shared destination. Pinning retains the selected step and one source. Returning restores context. |
+| V03 | Projection tests reject missing members and foreign intersections. The four viewport runs retained both document bindings. |
+| V04 | Touch and keyboard exposed the passage and original link within two actions. Focus returned after dismissal. |
+| V05 | Different windows and comparators remain distinct. Opposed results remain visible and editorial actions add no votes. |
+| V06 | The strict view stayed empty on return. A new eligibility version invalidated both inspection and ZIP retrieval with the previous key even when the topology was unchanged. |
+| V07 | Disposable Neo4j Community 5.26.12 imported full and folded packages twice each. Rechecking the preloaded full graph after the second import preserved IDs, counts, labels, links and references. |
+| V08 | The export tests reject checksum changes, orphan endpoints and unauthorized access. Quoted accents and line breaks survive CSV round trip. |
+| RQ01 | Project tests deny early disclosure and disqualify an exposed run. The browser lock is only a simulation. |
+| RQ02 | Repeated import preserves identity. Row errors are located and incomplete editions cannot freeze. |
+| RQ03 | Comparison exercises six alignment outcomes, a unique split, ambiguity and changed semantics. F6 rejection was recorded on both layouts. |
+| RQ04 | The backend reveals the common omission only with a released independent reference. The UI uses the separate F7 example. |
+| RQ05 | Review archives replay correction and reversal with both frozen inputs intact. |
+| RQ06 | Disposable PostgreSQL exercises concurrent reservations. Missing usage stays reserved. Real replay made zero new requests. |
+| RQ07 | Simulation gives 8/9 precision, 8/10 recall and one common gap. Unavailable denominators stay empty. No human performance claim follows. |
+
+### Reproduction and limits
+
+Run the [legacy baseline](CODEX.md#kw-01-exit-criteria), isolated workbench
+pytest modules and `tests/test_kw11_checks.py`. PostgreSQL and Neo4j require
+the disposable targets described in their test modules. From `backend/` with
+the original private ledger, run `python -m scripts.kw11 replay`. For the
+browser use the local route above and follow the checkpoints in order.
+From `frontend/`, run the three legacy navigation suites, projection,
+referral contract and replay tests, and the R17 and F6 WorkbenchView paths.
+
+The rehearsal establishes feasibility on fixed examples. It does not evaluate
+a connected deployment, clinical validity, reviewer independence in practice
+or performance on unseen publications. The revised prompts have had no paid
+trial. Actual independent evaluation remains a separate protocol.

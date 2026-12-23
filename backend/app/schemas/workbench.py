@@ -243,5 +243,12 @@ class Draft(Contract):
 
 
 class Hold(Contract):
-    reason: Literal["missing_kind", "unsupported_kind", "unresolved_dimension", "unverified_unit"]
+    reason: Literal[
+        "missing_kind",
+        "unsupported_kind",
+        "unresolved_dimension",
+        "unverified_unit",
+        "missing_separate_evidence",
+        "unverified_exclusivity",
+    ]
     field: Text

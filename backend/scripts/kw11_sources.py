@@ -38,6 +38,8 @@ SOURCES = {
         "a3e392948f41afa2edb212b67818dcd850b62f6e811ee5b6b7b790f37f3fec85",
     ),
 }
+CURRENT = "kw11.2"
+LEGACY = "kw11.1"
 LIMIT_CENTS = 62
 CUTOFF = datetime(2026, 12, 23, tzinfo=UTC)
 
@@ -46,7 +48,7 @@ def _text(element: ElementTree.Element) -> str:
     return " ".join("".join(element.itertext()).split())
 
 
-def _select(name: str, data: bytes) -> tuple[str, tuple[str, ...]]:
+def _select(name: str, data: bytes, version: str) -> tuple[str, tuple[str, ...]]:
     if name == "has.pdf":
         from io import BytesIO
 
@@ -84,12 +86,21 @@ def _select(name: str, data: bytes) -> tuple[str, tuple[str, ...]]:
     caption = table.find("caption")
     if caption is None:
         raise ValueError("table caption missing")
-    return "Table 3, first outcome (JATS, linearized cells)", (
-        " | ".join([_text(caption), rows[2][0], *fields]),
-    )
+    excerpts = [" | ".join([_text(caption), rows[2][0], *fields])]
+    if version == CURRENT:
+        [paragraph] = [
+            _text(p)
+            for p in root.findall(".//body//p")
+            if _text(p).startswith("Data from eight randomized clinical trials")
+        ]
+        marker = "(Figure 2)."
+        excerpts.append(paragraph[: paragraph.index(marker) + len(marker)])
+    return "Table 3, first outcome (JATS, linearized cells)", tuple(excerpts)
 
 
-def _domain(guidance: bool) -> Domain:
+def _domain(guidance: bool, version: str) -> Domain:
+    if version not in (CURRENT, LEGACY):
+        raise ValueError("unsupported calibration dictionary")
     if guidance:
         names = [
             "physician",
@@ -134,6 +145,7 @@ def _domain(guidance: bool) -> Domain:
             "after_treatment",
             "overall",
             "follow_up",
+            *(["subgroup", "comparator_not_stated"] if version == CURRENT else []),
         ]
         predicates = [
             {
@@ -142,7 +154,14 @@ def _domain(guidance: bool) -> Domain:
                 "label": "Reported mean difference in pain",
                 "roles": [
                     {"role": "h:intervention", "allowed": ["h:acupuncture"]},
-                    {"role": "h:comparator", "allowed": ["h:sham", "h:sham_or_placebo"]},
+                    {
+                        "role": "h:comparator",
+                        "allowed": [
+                            "h:sham",
+                            "h:sham_or_placebo",
+                            *(["h:comparator_not_stated"] if version == CURRENT else []),
+                        ],
+                    },
                 ],
                 "outcomes": [{"concept": "h:pain", "unit": "unit:cm"}],
                 "dimensions": [
@@ -165,27 +184,47 @@ def _domain(guidance: bool) -> Domain:
                         "id": "h:time",
                         "kind": "category",
                         "label": "Analysis window",
-                        "allowed": ["h:after_treatment", "h:overall", "h:follow_up"],
+                        "allowed": ["h:after_treatment", "h:overall", "h:follow_up"]
+                        if version == LEGACY
+                        else ["h:after_treatment", "h:follow_up"],
                     },
+                    *(
+                        [
+                            {
+                                "id": "h:aggregation",
+                                "kind": "category",
+                                "label": "Pooling scope",
+                                "allowed": ["h:overall", "h:subgroup"],
+                            },
+                            {
+                                "id": "h:duration",
+                                "kind": "quantity",
+                                "label": "Reported follow-up duration",
+                                "unit": "unit:week",
+                            },
+                        ]
+                        if version == CURRENT
+                        else []
+                    ),
                 ],
             }
         ]
     return Domain.model_validate(
         {
             "id": "domain:kw11_guidance" if guidance else "domain:kw11_findings",
-            "version": "kw11.1",
+            "version": version,
             "concepts": [{"id": "h:" + n, "label": n.replace("_", " ")} for n in names],
             "predicates": predicates,
         }
     )
 
 
-def source_manifest(directory: Path, name: str) -> Manifest:
+def source_manifest(directory: Path, name: str, *, version: str = CURRENT) -> Manifest:
     url, page, issuer, language, country, digest = SOURCES[name]
     data = (directory / name).read_bytes()
     if sha256(data).hexdigest() != digest:
         raise ValueError(f"unverified source {name}")
-    section, excerpts = _select(name, data)
+    section, excerpts = _select(name, data, version)
     text = "\n".join(excerpts)
     doc = Document(
         revision_id="kw11:" + name,
@@ -193,13 +232,16 @@ def source_manifest(directory: Path, name: str) -> Manifest:
         language=language,
         issuer=issuer,
         jurisdiction=country,
-        representation_id="kw11:normalized.1",
+        representation_id="kw11:normalized.2"
+        if name == "araya.xml" and version == CURRENT
+        else "kw11:normalized.1",
         normalized_text=text,
         text_digest=sha256(text.encode()).hexdigest(),
     )
     anchors = []
     start = 0
     for i, excerpt in enumerate(excerpts):
+        narrative = name == "araya.xml" and i == 1
         anchors.append(
             Anchor(
                 id=f"kw11:{name}:{i}",
@@ -208,8 +250,13 @@ def source_manifest(directory: Path, name: str) -> Manifest:
                 representation_id=doc.representation_id,
                 text_digest=doc.text_digest,
                 page=page,
-                section=section,
-                original_locator=url,
+                section="Pain intensity, paragraph citing Figure 2 (JATS)"
+                if narrative
+                else section,
+                original_locator=url.split("#")[0]
+                + "#:~:text=Data%20from%20eight%20randomized%20clinical%20trials"
+                if narrative
+                else url,
                 location=Passage(
                     kind="text", start=start, end=start + len(excerpt), excerpt=excerpt
                 ),
@@ -225,12 +272,24 @@ def source_manifest(directory: Path, name: str) -> Manifest:
         "signed estimate and interval, and reported certainty. Use all configured dimensions. "
         "A reduction in pain supports benefit. Do not infer clinical importance."
     )
+    if version == CURRENT and not guidance:
+        question += (
+            " Separate pooling scope (aggregation) from assessment window (time) and"
+            " numeric follow-up (duration in weeks). Overall is not a time. Use unresolved"
+            " with reason not_stated for absent dimensions, never zero or an inferred duration."
+        )
+        if name == "araya.xml":
+            question += (
+                " Report one finding per passage with its own count and anchor."
+                " Do not reconcile counts or transfer certainty between passages."
+                " Use comparator_not_stated when the excerpt omits the comparator."
+            )
     return Manifest(
         question=question,
         cutoff=CUTOFF,
-        domain=_domain(guidance),
-        dictionary_version="kw11.1",
-        instructions_version="kw11.1",
+        domain=_domain(guidance, version),
+        dictionary_version=version,
+        instructions_version=version,
         schema_version="kw.2",
         comparison_version="kw11.1",
         policy_version="kw11.1",

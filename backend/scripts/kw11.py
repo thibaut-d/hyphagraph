@@ -26,7 +26,7 @@ from app.services.workbench_openai import PRICE_DATE, RATES, PublicPassages, set
 from app.services.workbench_project import _digest
 from app.services.workbench_proposals import build_request
 from scripts.kw11_checks import observations
-from scripts.kw11_sources import LIMIT_CENTS, SOURCES, source_manifest
+from scripts.kw11_sources import CURRENT, LIMIT_CENTS, SOURCES, source_manifest
 
 ROOT = Path(__file__).resolve().parents[2] / ".temp" / "workbench" / "kw11"
 CAP_CENTS = 500
@@ -206,7 +206,12 @@ async def run(
 
 
 async def main(action: str) -> None:
-    manifests = [source_manifest(ROOT, k) for k in SOURCES]
+    version = CURRENT
+    if action == "replay":
+        async with ledger(ROOT, False) as sessions, sessions() as db:
+            saved = await db.scalar(select(WorkProject.manifest).limit(1))
+            version = Manifest.model_validate(saved).dictionary_version
+    manifests = [source_manifest(ROOT, k, version=version) for k in SOURCES]
     approved = verify_plan(manifests)
     async with ledger(ROOT, action == "init") as sessions:
         if action == "init":

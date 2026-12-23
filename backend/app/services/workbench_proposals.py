@@ -39,7 +39,13 @@ def build_request(manifest: Manifest, digest: str, settings: Settings) -> Reques
         "schema": schema,
         "anchors": [a.model_dump(mode="json") for a in manifest.anchors],
     }
-    prompt = _INSTRUCTIONS + "\n" + json.dumps(selected, sort_keys=True, ensure_ascii=False)
+    instructions = _INSTRUCTIONS
+    if manifest.instructions_version == "kw11.2":
+        instructions += """
+Use any_of for alternatives. Leave exclusivity_anchor_id null for "or", "either",
+"soit" or a choice based on context. Only cite a separate passage explicitly
+forbidding the combination as proposed exclusivity. This requires human review."""
+    prompt = instructions + "\n" + json.dumps(selected, sort_keys=True, ensure_ascii=False)
     return Request(
         settings=settings,
         prompt=prompt,

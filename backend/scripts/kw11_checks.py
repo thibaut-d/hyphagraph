@@ -12,7 +12,9 @@ from app.schemas.workbench import (
     Guidance,
     Quantity,
     Step,
+    Unresolved,
 )
+from scripts.kw11_sources import CURRENT
 
 # The source-bound outcomes in sources-and-decisions.md, AC2 and AC3.
 # Read the first outcome of table 3 independently of the eight trials in the narrative.
@@ -22,16 +24,20 @@ _FINDINGS = {
 }
 
 
-def _finding(name: str, draft: Draft) -> dict[str, bool]:
+def _finding(name: str, item: Finding, *, revised: bool, narrative: bool) -> dict[str, bool]:
     comparator, window, certainty, point, low, high = _FINDINGS[name]
-    if len(draft.assertions) != 1 or not isinstance(draft.assertions[0], Finding):
-        return {"single_finding": False}
-    item = draft.assertions[0]
+    if narrative:
+        comparator = "h:comparator_not_stated"
     quantities = {
         v.dimension: (v.value, v.unit) for v in item.qualifiers if isinstance(v, Quantity)
     }
     categories = {v.dimension: v.concept for v in item.qualifiers if isinstance(v, Category)}
-    return {
+    unstated = {
+        v.dimension
+        for v in item.qualifiers
+        if isinstance(v, Unresolved) and v.reason == "not_stated"
+    }
+    checks = {
         "pain_comparison": item.predicate == "h:mean_difference"
         and item.outcome == "h:pain"
         and item.unit == "unit:cm"
@@ -41,11 +47,19 @@ def _finding(name: str, draft: Draft) -> dict[str, bool]:
         "estimate": quantities.get("h:estimate") == (Decimal(point), "unit:cm"),
         "interval": quantities.get("h:lower95") == (Decimal(low), "unit:cm")
         and quantities.get("h:upper95") == (Decimal(high), "unit:cm"),
-        "studies": quantities.get("h:studies") == (Decimal(9), "unit:count"),
-        "certainty": categories.get("h:certainty") == certainty,
-        "time": categories.get("h:time") == window,
-        "anchor": item.anchor_ids == (f"kw11:{name}:0",),
+        "studies": quantities.get("h:studies") == (Decimal(8 if narrative else 9), "unit:count"),
+        "certainty": "h:certainty" in unstated
+        if narrative
+        else categories.get("h:certainty") == certainty,
+        "time": "h:time" in unstated
+        if revised and name == "araya.xml"
+        else categories.get("h:time") == window,
+        "anchor": item.anchor_ids == (f"kw11:{name}:{int(narrative)}",),
     }
+    if revised:
+        checks["aggregation"] = categories.get("h:aggregation") == "h:overall"
+        checks["duration"] = "h:duration" in unstated
+    return checks
 
 
 def _guidance(draft: Draft) -> dict[str, bool]:
@@ -100,4 +114,19 @@ def observations(name: str, draft: Draft) -> dict[str, bool]:
     """Only for the three checked KW-11 inputs after normal structural validation."""
     if name == "has.pdf":
         return _guidance(draft)
-    return _finding(name, draft)
+    revised = draft.domain_version == CURRENT
+    if revised and name == "araya.xml":
+        # Match by provenance, never by order. Report both rows even if the estimates agree.
+        rows = {a.anchor_ids: a for a in draft.assertions if isinstance(a, Finding)}
+        result = {"two_findings": len(rows) == len(draft.assertions) == 2}
+        for index, label in enumerate(("table", "narrative")):
+            item = rows.get((f"kw11:{name}:{index}",))
+            if item is None:
+                result[label + "_anchor"] = False
+                continue
+            fields = _finding(name, item, revised=True, narrative=index == 1)
+            result.update({label + "_" + key: ok for key, ok in fields.items()})
+        return result
+    if len(draft.assertions) != 1 or not isinstance(draft.assertions[0], Finding):
+        return {"single_finding": False}
+    return _finding(name, draft.assertions[0], revised=revised, narrative=False)

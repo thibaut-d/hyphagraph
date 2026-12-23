@@ -1174,6 +1174,25 @@ describe('Workbench user paths', () => {
     expect(dialog.getByText('“lettre de liaison”')).toBeVisible();
     expect(dialog.getByText('Recommendation grade')).toBeVisible();
   });
+  it('blocks the injected confirmation and records the reviewed rejection', async () => {
+    await start();
+    click('Evidence · Researcher');
+    click('Workspace');
+    fireEvent.click(screen.getByRole('tab', { name: /^Review/ }));
+    click('Compare drafts');
+    click('Authorize comparison');
+    click('Inspect · F6');
+    expect(screen.getByText(/Confirms the diagnosis \(injected error\)/)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Accept A0' })).toBeNull();
+    click('Reject A0');
+    fireEvent.change(screen.getByLabelText(/Reason for decision/), {
+      target: { value: 'Screening cannot establish a diagnosis' },
+    });
+    expect(screen.getByRole('button', { name: 'Record decision' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'I checked the passage' }));
+    click('Record decision');
+    expect(screen.getByText(/H1.1 · F6 · Reject A0/)).toBeVisible();
+  });
   it('keeps H0 blind, checks approval prerequisites and appends undo without modifying the inputs', async () => {
     const snapshot = JSON.stringify(await mockWorkbench.load());
     await start();

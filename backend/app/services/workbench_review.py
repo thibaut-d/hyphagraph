@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.workbench import WorkAttempt, WorkCharge, WorkProject, WorkReview
-from app.schemas.workbench import Assertion, Draft
+from app.schemas.workbench import Assertion, Draft, Hold
 from app.schemas.workbench_comparison import Comparison
 from app.schemas.workbench_domain import unique
 from app.schemas.workbench_project import Manifest
@@ -143,7 +143,16 @@ def _decide(journal: Journal, cmd: Command, manifest: Manifest, base: Draft) -> 
     chosen = tuple(i for unit in units.values() for i in unit.assertions)
     if chosen:
         draft = base.model_copy(update={"assertions": chosen})
-        check_draft(draft, manifest.domain)
+        # Only reviewer-authored corrections with verified anchors count. A manual
+        # origin in an imported arm is insufficient, even after an accept/keep.
+        confirmed = frozenset(
+            c.correction.revision_id
+            for c in [*(e.change.command for e in journal.events), cmd]
+            if c.correction
+        )
+        for result in check_draft(draft, manifest.domain, confirmed_exclusivity=confirmed):
+            if isinstance(result.scope, Hold):
+                raise Conflict(f"{result.scope.reason} {result.scope.field}")
     return Change(
         command=cmd,
         number=cmd.expected + 1,

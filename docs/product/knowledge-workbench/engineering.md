@@ -368,6 +368,47 @@ of raw JSON formatting and do not change any receipt or authorize publication.
   Keep Sol as the provisional comparator. Test other unseen passages before
   choosing a default. No extra provider calls were made to improve results.
 
+### KW-11 interpretation safeguards
+
+The recorded experiment above used `kw11.1`. Replaying it reproduces the
+original request and receipt, including its original assessment. The runner reads
+the dictionary version from the stored manifest and checks every project digest.
+New plans use `kw11.2`. A run cannot silently continue a ledger made with another
+dictionary. The three revised requests passed offline input and reservation
+checks. They were **not** submitted to a provider.
+
+- **Choice.** An alternative remains `any_of` by default. A passage listing
+  destinations or a condition for choosing between them does not establish
+  mutual exclusion. A separate, non-overlapping passage from the same
+  document is necessary. A shared document step, duplicate text or another
+  identifier for the same span fails this check. Even a distinct passage
+  leaves an extracted proposal on hold. The reviewer must verify the meaning,
+  cite the affected anchors and record a reason on a new manual H1 revision.
+  Imported origin flags cannot authorize this. The synthetic positive case
+  covers an independent choice. Changing a root with dependent steps still
+  requires valid new bindings. The R17 projection does not render exclusive
+  rules or convert them into ordinary alternatives.
+- **Timing.** The findings dictionary separates pooling scope
+  (`h:aggregation`), assessment window (`h:time`) and follow-up
+  (`h:duration` in weeks). An absent duration is unresolved with reason
+  `not_stated`. The current comparison requires complete dimensions, so
+  an unresolved batch stays held with its original raw response.
+  A pooled estimate does not supply a date or imply zero weeks.
+- **Conflicting counts.** The updated Araya representation pairs the
+  [table](https://pmc.ncbi.nlm.nih.gov/articles/PMC11334136/#table3-1759720X241271775)
+  with the [paragraph citing Figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC11334136/#:~:text=Data%20from%20eight%20randomized%20clinical%20trials).
+  Require separate assertions anchored to the table (9 trials) and the
+  paragraph (8 trials), with no transfer of missing certainty or comparator.
+  Calibration checks match by locator even if output order changes. These are
+  two descriptions from one publication, not two independent votes.
+
+On reassessment in memory all six original HAS responses were held for
+shared evidence. Six counterfactual copies with only the exclusivity field
+cleared passed as drafts. The twelve original findings lacked the new
+dimensions and were refused under the revised dictionary. None of these
+checks measures how a model would respond to the revised instructions.
+See [KW-12](walkthrough.md#kw-12-engineering-rehearsal) for the walkthrough.
+
 ## Proposed typed operations
 
 See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.

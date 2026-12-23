@@ -259,7 +259,45 @@ def _check_dependencies(graph: dict[str, set[str]]) -> None:
         raise ValueError(f"review cyclic dependencies {exc.args[1]}") from exc
 
 
-def check_draft(draft: Draft, domain: Domain) -> tuple[Checked, ...]:
+def _exclusivity_hold(item: Guidance, draft: Draft, confirmed: frozenset[str]) -> Hold | None:
+    """A distinct passage is necessary. Its meaning is for the reviewer to verify."""
+    key = item.choices.exclusivity_anchor_id if item.choices else None
+    if not key:
+        return None
+    anchors = {a.id: a for a in draft.anchors}
+    evidence = anchors[key]
+    location = evidence.location
+    missing = Hold(reason="missing_separate_evidence", field=key)
+    others = set(item.anchor_ids) - {key}
+    if not others or not isinstance(location, Passage):
+        return missing
+    for step in draft.assertions:
+        if (
+            isinstance(step, Step)
+            and step.applies_to
+            and step.applies_to.revision_id == item.revision_id
+        ):
+            others.update(step.anchor_ids)
+    for other in others:
+        source = anchors[other]
+        passage = source.location
+        if (
+            not isinstance(passage, Passage)
+            or source.document_revision_id != evidence.document_revision_id
+        ):
+            return missing
+        if passage.excerpt == location.excerpt or (
+            passage.start < location.end and location.start < passage.end
+        ):
+            return missing
+    if item.origin != "manual" or item.revision_id not in confirmed:
+        return Hold(reason="unverified_exclusivity", field=key)
+    return None
+
+
+def check_draft(
+    draft: Draft, domain: Domain, *, confirmed_exclusivity: frozenset[str] = frozenset()
+) -> tuple[Checked, ...]:
     """Validate all edges and units against the selected revisions and trusted configuration."""
     if (draft.domain_id, draft.domain_version) != (domain.id, domain.version):
         raise ValueError("domain version mismatch")
@@ -288,6 +326,8 @@ def check_draft(draft: Draft, domain: Domain) -> tuple[Checked, ...]:
         refs = graph[item.revision_id] = set()
         details = _details(item, concepts, revisions, refs)
         qualifiers = _qualifiers(item, spec, aliases)
+        if isinstance(item, Guidance):
+            qualifiers = _exclusivity_hold(item, draft, confirmed_exclusivity) or qualifiers
         scope = (
             qualifiers
             if isinstance(qualifiers, Hold)
