@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-103) contains 2,895
-selected sources, 9,102 active relations, 2,015 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-104) contains 2,895
+selected sources, 9,179 active relations, 2,007 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-103/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-104/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1345,8 +1345,29 @@ Claude Code review), unless Codex resumes.
     API error. Register `PAIN-MA-103/verifie.csv`.
   - PMIDs: 37898798, 37408028, 37337273, 36948138, 36767803, 36274177, 36264901, 36249791, 35945779,
     35140252.
-- [ ] PAIN-MA-104 Review 10 migraine sources covering pediatric acute drugs, episodic versus chronic migraine, microglial receptors, anti-CGRP antibodies with medication overuse, Alzheimer's disease, neck pain, temporomandibular disorders, placebo response, occipital nerve block and periodontitis.
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:17:18Z
+- [x] PAIN-MA-104 Review 10 migraine sources covering pediatric acute drugs, episodic versus chronic migraine, microglial receptors, anti-CGRP antibodies with medication overuse, Alzheimer's disease, neck pain, temporomandibular disorders, placebo response, occipital nerve block and periodontitis.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T23:17:18Z | Done: 2026-12-23T23:40:19Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-104/BRIEF.md`, about 600k tokens
+    in all. Full text was read for all 10 sources (42529232 supplement not reachable).
+  - Claude Code review, 12 results set to uncertain: 9 rows of 41760096 (anti-CGRP antibodies in
+    chronic migraine with medication overuse: mean differences of about -0.3 days and HIT-6
+    points, implausible as raw differences); 41439318 migraine -> TMD after a post-hoc exclusion
+    (same event counts in both directions); both MR rows of 41581199 (study-design figure shows
+    other exposures; outcome GWAS size differs between text and Table 1). Deferred at review:
+    4 rows of 42529232 that state significance with no estimate.
+  - Drafters' deferrals accepted: 41366588 (placebo response, figure-only values) and 42363048
+    (spectrum analysis, no comparative estimate) whole; 42529232 adverse-event values swapped
+    between text and Table 2; 41287059 headache days vs pulsed radiofrequency contradicted by the
+    Discussion; 41581199 IVW upper limits that differ from the figure; 41517515 mouth opening
+    (point outside its interval).
+  - Admitted 77 of 77 under the ingestion lock, after a demo backup (`hyphagraph-20261223T233607Z-pre-pain-ma-104.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 77: 33 supporting, 17 uncertain,
+    15 contradicting, 12 neutral.
+  - Entity resolution: monthly-migraine-days -> migraine (3) and monthly-headache-days ->
+    headache (3), with the measure kept in the outcome scope; temporomandibular-disorder plural
+    (5); pain-intensity -> pain (4).
+  - Corpus after: 9,179 active relations, 2,007 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-104/verifie.csv`.
   - PMIDs: 42529232, 42363048, 42045826, 41760096, 41581199, 41517515, 41439318, 41366588, 41287059,
     41123006.
 
