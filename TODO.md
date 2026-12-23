@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-102) contains 2,895
-selected sources, 8,843 active relations, 2,025 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-103) contains 2,895
+selected sources, 9,102 active relations, 2,015 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-102/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-103/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1320,8 +1320,29 @@ Claude Code review), unless Codex resumes.
     API error. Register `PAIN-MA-102/verifie.csv`.
   - PMIDs: 38109700, 37752879, 37079509, 36506258, 35706494, 35677571, 34911370, 34040523, 33532304,
     32734597.
-- [ ] PAIN-MA-103 Review 10 ME/CFS sources covering viral infection, urinary biomarkers, acylcarnitine, objective sleep, COVID-19, long COVID prevalence, fitness, Chinese herbal medicine, acupuncture and moxibustion and cognition.
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:16:33Z
+- [x] PAIN-MA-103 Review 10 ME/CFS sources covering viral infection, urinary biomarkers, acylcarnitine, objective sleep, COVID-19, long COVID prevalence, fitness, Chinese herbal medicine, acupuncture and moxibustion and cognition.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T23:16:33Z | Done: 2026-12-23T23:36:28Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-103/BRIEF.md`, about 600k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 3 results set to uncertain: 36264901 peak lactate (Z = 3.44 printed with
+    p = 0.00001) and voluntary activation (interval crosses 0 while the text calls it lower);
+    36274177 ME/CFS prevalence in long COVID 45.2% (included studies measured persistent
+    fatigue, not diagnosed ME/CFS). Drafted uncertain: three reaction-time domains of 35140252
+    (authors say heterogeneity prevents a conclusion), HHV-6 antibody OR with lower bound 1.00,
+    raw adverse-reaction rates of acupuncture and moxibustion.
+  - Drafters' deferrals accepted: 35945779 response-rate cells whose text and Table 1A bounds
+    differ and Tables 1B-1D (undocumented scale); 36249791 NK cells vs placebo (copied row);
+    37898798 merged parvovirus B19 OR and XMRV rows (text contradicts table and figure); 35140252
+    WAIS-R vocabulary (misprinted bound); 36948138 adolescent sleep latency and efficiency
+    (abstract contradicts text and Table 1); 36264901 muscle mass and single-diagnosis estimates.
+  - Admitted 259 of 259 under the ingestion lock, after a demo backup (`hyphagraph-20261223T233154Z-pre-pain-ma-103.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 259: 153 supporting, 95 neutral,
+    9 uncertain, 2 contradicting.
+  - Entity resolution: only severe-covid-19 -> covid-19 (1 neutral MR relation; "severe" stays in
+    the exposure text of the scope; no subtype created for a single null result). New slugs for
+    the cognition domains, sleep measures, viral infections and fitness outcomes.
+  - Corpus after: 9,102 active relations, 2,015 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-103/verifie.csv`.
   - PMIDs: 37898798, 37408028, 37337273, 36948138, 36767803, 36274177, 36264901, 36249791, 35945779,
     35140252.
 - [ ] PAIN-MA-104 Review 10 migraine sources covering pediatric acute drugs, episodic versus chronic migraine, microglial receptors, anti-CGRP antibodies with medication overuse, Alzheimer's disease, neck pain, temporomandibular disorders, placebo response, occipital nerve block and periodontitis.
@@ -1337,7 +1358,7 @@ with titles: `.temp/pain-ma/batch-tools/new-batches-105.json`; grouping:
 `uncovered-after-102.json` (script `batch-tools/cut-batches.py`). The user asked on 2026-12-24 to
 drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96 to 104.
 - [ ] PAIN-MA-105 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:34:10Z
   - PMIDs: 41234925, 41220042, 41179906, 41089279, 41065045, 41011167, 40851946, 40766070, 40748500, 40698088.
 - [ ] PAIN-MA-106 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
