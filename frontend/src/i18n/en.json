@@ -2,7 +2,7 @@
   "original": {
     "action": "Check the original trial",
     "table": "Original article · Table {{n}}, p. {{page}}",
-    "when": "When was pain measured?",
+    "when": "When was the outcome measured?",
     "end": "End of treatment",
     "month": "One month later",
     "baseline": "Baseline",
@@ -10,24 +10,13 @@
     "mean": "Mean",
     "treatment": "Treatment",
     "control": "Control",
-    "karatay": {
-      "scale": "Visual analogue pain scale (0 to 10)",
-      "design": "8 sessions in 4 weeks. Acupuncture compared with needles inserted at sham points. The third group, without insertion (23), is excluded from this calculation.",
-      "note": "Jin’s Table 1 lists end of treatment and three-month follow-up for Karatay. The changes in Figure 3A instead match the one-month means."
-    },
-    "martin": {
-      "scale": "Pain · FIQ item",
-      "design": "6 sessions in 2 to 3 weeks. Electroacupuncture compared with a non-penetrating simulation. Of 50 randomised participants, 49 were included in the analysis.",
-      "note": "Martin’s Table 3 distinguishes the Fibromyalgia Impact Questionnaire (FIQ) pain item, its total score and a separate pain index (MPI). Only FIQ pain is used here. The authors report adjustment for baseline values."
-    },
     "check": "Can we reproduce the reported values?",
     "printed": "Published SMD {{value}}",
     "g": "Change from baseline, with correction",
     "d": "Score at this visit, without correction",
     "same": "Calculated {{value}} · matches after rounding",
     "other": "Calculated {{value}} · differs",
-    "noSD": "Change score standard deviation unavailable here",
-    "limit": "Changes at this visit differ from those in Jin. Calculations use rounded published values.",
+    "limit": "An unavailable calculation does not establish disagreement.",
     "caution": "Both calculations agree after rounding. Ye’s exact method and the link to this trial still need verification.",
     "method": "Calculations and sources",
     "formula": "Here the standardised mean difference (SMD) is the treatment mean minus the control mean divided by the pooled standard deviation, weighted by each group size minus one. Values are listed in that order.",
@@ -36,7 +25,29 @@
     "correction": "For changes we test Hedges’ g by multiplying d by 1 − 3/(4N − 9), where N is the combined group size. The calculations use rounded published data.",
     "duration": "In Ye, 2 to 4 weeks refers to treatment duration. Figure S2 does not state the visit for each row. Group sizes may differ from the actual number of observations at a visit.",
     "reference": "Statistical method",
-    "disagree": "Not all calculations agree with the figures."
+    "disagree": "Not all calculations agree with the figures.",
+    "loading": "Reading published observations",
+    "error": "Could not load trial measurements.",
+    "unlinked": "No documented comparison matches these two results.",
+    "after": "{{n}} months later",
+    "followup": "Later follow-up",
+    "outside": "The trial reports this measurement at {{n}} months. It is not used to verify the two selected findings.",
+    "arms": "View all {{n}} trial groups",
+    "observations": "Observations by group",
+    "group": "Group",
+    "sd": "Std. dev.",
+    "locator": "Row “{{row}}” · {{visit}}",
+    "excluded": "Outside comparison",
+    "provenance": "Transcription {{revision}} · no human validation. Counts describe analysis groups. A dash indicates a missing value.",
+    "reasons": {
+      "outside_scope": "Outside scope",
+      "missing_value": "Missing measurement",
+      "missing_size": "Insufficient or unknown sample size",
+      "missing_sd": "Missing standard deviation",
+      "zero_variance": "Zero pooled standard deviation",
+      "change_mismatch": "Changes differ from plot inputs",
+      "different_visit": "Change SD unknown for this visit"
+    }
   },
   "plots": {
     "jin": "Jin · ≤ 8 weeks",

@@ -1,0 +1,325 @@
+[
+  {
+    "revision": 1,
+    "pmid": "29220534",
+    "doi": "10.1093/pm/pnx263",
+    "design": {
+      "fr": "8 séances en 4 semaines. Acupuncture comparée à des aiguilles insérées hors des points prévus. Le troisième groupe, sans insertion (23), est exclu de ce calcul.",
+      "en": "8 sessions in 4 weeks. Acupuncture compared with needles inserted at sham points. The third group, without insertion (23), is excluded from this calculation."
+    },
+    "duration": {
+      "sessions": 8,
+      "min_weeks": 4,
+      "max_weeks": 4
+    },
+    "arms": {
+      "acupuncture": {
+        "size": 24,
+        "label": {
+          "fr": "Acupuncture",
+          "en": "Acupuncture"
+        }
+      },
+      "sham": {
+        "size": 25,
+        "label": {
+          "fr": "Aiguilles hors des points prévus",
+          "en": "Needles at sham points"
+        }
+      },
+      "simulated": {
+        "size": 23,
+        "label": {
+          "fr": "Simulation sans insertion",
+          "en": "Non-penetrating simulation"
+        }
+      }
+    },
+    "measures": {
+      "pain": {
+        "outcome": "pain",
+        "instrument": "vas",
+        "label": {
+          "fr": "Douleur sur échelle visuelle (0 à 10)",
+          "en": "Visual analogue pain scale (0 to 10)"
+        },
+        "row": "VAS",
+        "table": 1,
+        "page": 620,
+        "visits": {
+          "baseline": {
+            "anchor": "baseline",
+            "months_after": 0,
+            "observations": {
+              "acupuncture": {
+                "mean": 8.1,
+                "sd": 2.52
+              },
+              "sham": {
+                "mean": 7.73,
+                "sd": 1.98
+              },
+              "simulated": {
+                "mean": 8.73,
+                "sd": 1.25
+              }
+            }
+          },
+          "end": {
+            "anchor": "treatment_end",
+            "months_after": 0,
+            "observations": {
+              "acupuncture": {
+                "mean": 4.7,
+                "sd": 2.53
+              },
+              "sham": {
+                "mean": 6.74,
+                "sd": 2.08
+              },
+              "simulated": {
+                "mean": 7.75,
+                "sd": 1.4
+              }
+            }
+          },
+          "month": {
+            "anchor": "treatment_end",
+            "months_after": 1,
+            "observations": {
+              "acupuncture": {
+                "mean": 4.11,
+                "sd": 2.46
+              },
+              "sham": {
+                "mean": 6.86,
+                "sd": 2.68
+              },
+              "simulated": {
+                "mean": 8.19,
+                "sd": 1.45
+              }
+            }
+          },
+          "late": {
+            "anchor": "treatment_end",
+            "months_after": 3,
+            "observations": {
+              "acupuncture": {
+                "mean": 4.47,
+                "sd": 2.62
+              },
+              "sham": {
+                "mean": 7.01,
+                "sd": 2.7
+              },
+              "simulated": {
+                "mean": 8.2,
+                "sd": 1.86
+              }
+            }
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "pain_vs_sham": {
+        "measure": "pain",
+        "intervention": "acupuncture",
+        "comparator": "sham",
+        "default_visit": "month",
+        "check_visits": [
+          "end",
+          "month"
+        ],
+        "caveat": {
+          "fr": "Le tableau 1 de Jin indique la fin du traitement et le suivi à trois mois pour Karatay. Les variations de sa figure 3A correspondent pourtant aux moyennes à un mois.",
+          "en": "Jin’s Table 1 lists end of treatment and three-month follow-up for Karatay. The changes in Figure 3A instead match the one-month means."
+        },
+        "figures": [
+          {
+            "review": "41919066",
+            "author": "Jin",
+            "figure": "3A",
+            "subgroup": null,
+            "reference": 63,
+            "link": "explicit",
+            "smd": -1.25,
+            "method": "change_g",
+            "change_visit": "month",
+            "changes": {
+              "acupuncture": {
+                "mean": -3.99,
+                "sd": 2.49
+              },
+              "sham": {
+                "mean": -0.87,
+                "sd": 2.41
+              }
+            }
+          },
+          {
+            "review": "41625751",
+            "author": "Ye",
+            "figure": "S2",
+            "subgroup": "2–4 weeks",
+            "reference": 13,
+            "link": "candidate",
+            "smd": -1.07,
+            "method": "endpoint_d"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "revision": 1,
+    "pmid": "16770975",
+    "doi": "10.4065/81.6.749",
+    "design": {
+      "fr": "6 séances en 2 à 3 semaines. Électroacupuncture comparée à une simulation sans pénétration de la peau. Sur 50 participants répartis au hasard, 49 sont inclus dans l’analyse.",
+      "en": "6 sessions in 2 to 3 weeks. Electroacupuncture compared with a non-penetrating simulation. Of 50 randomised participants, 49 were included in the analysis."
+    },
+    "duration": {
+      "sessions": 6,
+      "min_weeks": 2,
+      "max_weeks": 3
+    },
+    "arms": {
+      "electroacupuncture": {
+        "size": 25,
+        "label": {
+          "fr": "Électroacupuncture",
+          "en": "Electroacupuncture"
+        }
+      },
+      "simulation": {
+        "size": 24,
+        "label": {
+          "fr": "Simulation sans insertion",
+          "en": "Non-penetrating simulation"
+        }
+      }
+    },
+    "measures": {
+      "pain": {
+        "outcome": "pain",
+        "instrument": "fiq_pain",
+        "label": {
+          "fr": "Douleur · question du FIQ",
+          "en": "Pain · FIQ item"
+        },
+        "row": "FIQ / Pain",
+        "table": 3,
+        "page": 755,
+        "visits": {
+          "baseline": {
+            "anchor": "baseline",
+            "months_after": 0,
+            "observations": {
+              "electroacupuncture": {
+                "mean": 6.2,
+                "sd": 2.2
+              },
+              "simulation": {
+                "mean": 6.5,
+                "sd": 1.8
+              }
+            }
+          },
+          "end": {
+            "anchor": "treatment_end",
+            "months_after": 0,
+            "observations": {
+              "electroacupuncture": {
+                "mean": 4.9,
+                "sd": 2.6
+              },
+              "simulation": {
+                "mean": 5.6,
+                "sd": 2.3
+              }
+            }
+          },
+          "month": {
+            "anchor": "treatment_end",
+            "months_after": 1,
+            "observations": {
+              "electroacupuncture": {
+                "mean": 4.7,
+                "sd": 2.4
+              },
+              "simulation": {
+                "mean": 5.9,
+                "sd": 2.3
+              }
+            }
+          },
+          "late": {
+            "anchor": "treatment_end",
+            "months_after": 7,
+            "observations": {
+              "electroacupuncture": {
+                "mean": 5.5,
+                "sd": 2.3
+              },
+              "simulation": {
+                "mean": 6.4,
+                "sd": 2.1
+              }
+            }
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "pain_vs_sham": {
+        "measure": "pain",
+        "intervention": "electroacupuncture",
+        "comparator": "simulation",
+        "default_visit": "month",
+        "check_visits": [
+          "end",
+          "month"
+        ],
+        "caveat": {
+          "fr": "Le tableau 3 de Martin distingue la douleur du questionnaire sur la fibromyalgie (FIQ), son score total et un autre indice de douleur (MPI). Seule la ligne « douleur » du FIQ est utilisée ici. Les auteurs indiquent un ajustement sur les valeurs initiales.",
+          "en": "Martin’s Table 3 distinguishes the Fibromyalgia Impact Questionnaire (FIQ) pain item, its total score and a separate pain index (MPI). Only FIQ pain is used here. The authors report adjustment for baseline values."
+        },
+        "figures": [
+          {
+            "review": "41919066",
+            "author": "Jin",
+            "figure": "3A",
+            "subgroup": null,
+            "reference": 69,
+            "link": "explicit",
+            "smd": -0.4,
+            "method": "change_g",
+            "change_visit": "month",
+            "changes": {
+              "electroacupuncture": {
+                "mean": -1.5,
+                "sd": 2.31
+              },
+              "simulation": {
+                "mean": -0.6,
+                "sd": 2.1
+              }
+            }
+          },
+          {
+            "review": "41625751",
+            "author": "Ye",
+            "figure": "S2",
+            "subgroup": "2–4 weeks",
+            "reference": 14,
+            "link": "candidate",
+            "smd": -0.51,
+            "method": "endpoint_d"
+          }
+        ]
+      }
+    }
+  }
+]

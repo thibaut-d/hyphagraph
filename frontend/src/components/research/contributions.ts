@@ -17,6 +17,7 @@ export interface PlotRow {
 }
 
 export interface Plot {
+  outcomeKey: string;
   kind: 'short' | 'duration' | 'network';
   pmid: string;
   figure: string;
@@ -45,6 +46,7 @@ function jin(
 }
 const shortTerm: Plot = {
   kind: 'short',
+  outcomeKey: 'pain',
   pmid: '41919066',
   figure: '3A',
   url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#f0003',
@@ -97,6 +99,7 @@ function ye(
 function subgroup(timeframe: string, statistic: string, rows: PlotRow[]): Plot {
   return {
     kind: 'duration',
+    outcomeKey: 'pain',
     pmid: '41625751',
     figure: 'S2',
     url: 'https://ndownloader.figshare.com/files/61456015#page=3',
@@ -131,6 +134,7 @@ const plots: Plot[] = [
   ]),
   {
     kind: 'network',
+    outcomeKey: 'pain',
     pmid: '42620831',
     figure: '7',
     url: 'https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1869198/full#fig7',
@@ -150,14 +154,17 @@ export function plotFor({ source, relation }: Finding) {
   if (!review || !scope || source.statement_kind !== 'finding') return;
   for (const [role, slug] of Object.entries({
     agent: 'acupuncture',
-    target: 'pain',
+
     condition: 'fibromyalgia',
   })) {
     const matches = relation.roles.filter((r) => r.role_type === role);
     if (matches.length !== 1 || matches[0].entity_slug !== slug) return;
   }
+  const targets = relation.roles.filter((r) => r.role_type === 'target');
+  if (targets.length !== 1) return;
   return plots.find(
     (p) =>
+      p.outcomeKey === targets[0].entity_slug &&
       p.pmid === review.pmid &&
       p.statistic === relation.evidence_context?.statistical_support &&
       p.comparator === scope.comparator &&

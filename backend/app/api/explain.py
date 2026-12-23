@@ -18,9 +18,11 @@ from app.api.inference_dependencies import (
 )
 from app.api.service_dependencies import get_entity_service
 from app.schemas.explanation import ExplanationRead
+from app.schemas.trial_evidence import PMID, TrialExplanation
 from app.services.entity_service import EntityService
 from app.services.explanation_service import ExplanationService
 from app.services.inference.response_cache import READINGS, graph_stamp
+from app.services.trial_evidence import get_trial_explanation
 from app.utils.errors import AppException, ErrorCode
 
 logger = logging.getLogger(__name__)
@@ -28,6 +30,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 _EXPLANATION = TypeAdapter(ExplanationRead)
+
+
+@router.get("/trials/{pmid}", response_model=TrialExplanation | None)
+def explain_trial_report(pmid: PMID) -> TrialExplanation | None:
+    """Published observations and provisional checks, or null for an unindexed publication."""
+    return get_trial_explanation(pmid)
 
 
 @router.get("/claim/{entity_ref}/{claim_id}", response_model=ExplanationRead)

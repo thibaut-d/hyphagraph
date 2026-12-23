@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { candidates, citationFor, plotFor } from '../contributions';
 import type { Finding } from '../comparison';
-import { primaryCheck, checkVisit } from '../primaryReport';
+import type { TrialExplanation } from '../../../api/trialEvidence';
+import { primaryCheck, bindTrial } from '../primaryReport';
 
 function finding(pmid: string, statistic: string, scope: Finding['relation']['scope']): Finding {
   return {
@@ -57,29 +58,83 @@ describe('primary trial checks', () => {
   const a = plotFor(jin())!,
     b = plotFor(early())!;
   const pairs = candidates(a, b)!;
-  it.each([
-    ['Karatay 2018', -1.25, -1.07, -0.88],
-    ['Martin 2006', -0.4, -0.51, -0.28],
-  ] as const)('compares both visit hypotheses for %s', (label, j, y, end) => {
-    const { left, right } = pairs.find((p) => p.left.label === label)!;
-    const check = primaryCheck(a, left, b, right)!;
-    expect(primaryCheck(b, right, a, left)).toEqual(check);
-    const month = checkVisit(check, 'month');
-    expect(month.jin?.value).toBeCloseTo(j, 2);
-    expect(month.ye.value).toBeCloseTo(y, 2);
-    expect(month.jin?.agrees && month.ye.agrees).toBe(true);
-    const immediate = checkVisit(check, 'end');
-    expect(immediate.jin).toBeUndefined();
-    expect(immediate.ye.agrees).toBe(false);
-    expect(immediate.ye.value).toBeCloseTo(end, 2);
-  });
-  it('rejects mismatched arms, unlinked rows and stale selections', () => {
+  it.each(['Karatay 2018', 'Martin 2006'])(
+    'requests a shared primary publication for %s regardless of order',
+    (label) => {
+      const { left, right } = pairs.find((p) => p.left.label === label)!;
+      const selection = primaryCheck(a, left, b, right)!;
+      expect(selection.pmid).toBe(label === 'Karatay 2018' ? '29220534' : '16770975');
+      expect(primaryCheck(b, right, a, left)).toEqual(selection);
+    },
+  );
+  it('rejects mismatched arms and stale rows', () => {
     const { left, right } = pairs[0];
     expect(primaryCheck(a, left, b, pairs[1].right)).toBeUndefined();
-    expect(primaryCheck(a, left, { ...b, timeframe: '5–6 weeks' }, right)).toBeUndefined();
     expect(primaryCheck(a, left, b, { ...right })).toBeUndefined();
     const wrong = { ...left, arms: [24, 25] as [number, number] };
     expect(primaryCheck({ ...a, rows: [wrong] }, wrong, b, right)).toBeUndefined();
+  });
+  it('requires an unambiguous outcome, visit scope and matching published row', () => {
+    const { left, right } = pairs[0];
+    const selection = primaryCheck(a, left, b, right)!;
+    const label = { en: 'Pain', fr: 'Douleur' };
+    const figures = selection.sources.map(({ row, plot }) => ({
+      review: plot.pmid,
+      figure: plot.figure,
+      subgroup: plot.timeframe ?? null,
+      author: 'author',
+      reference: row.ref!,
+      smd: row.smd,
+      link: row.arms ? ('explicit' as const) : ('candidate' as const),
+      method: 'endpoint_d' as const,
+      changes: null,
+      change_visit: null,
+    }));
+    const contrast = {
+      measure: 'score',
+      intervention: 'treatment',
+      comparator: 'control',
+      default_visit: 'end',
+      check_visits: ['end'],
+      figures,
+      caveat: label,
+    };
+    const result: TrialExplanation = {
+      trial: {
+        pmid: selection.pmid,
+        doi: selection.doi,
+        design: label,
+        revision: 1,
+        duration: { sessions: 6, min_weeks: 2, max_weeks: 3 },
+        arms: { treatment: { label, size: 25 }, control: { label, size: 24 } },
+        measures: {
+          score: {
+            label,
+            outcome: 'pain',
+            instrument: 'fiq_pain',
+            visits: {},
+            row: 'Pain',
+            table: 3,
+            page: 755,
+          },
+        },
+        contrasts: { first: contrast },
+      },
+      validation: 'unreviewed',
+      checks: { first: {} },
+    };
+    expect(bindTrial(selection, result)?.contrast).toEqual(contrast);
+    expect(
+      bindTrial(primaryCheck(a, left, { ...b, timeframe: '5–6 weeks' }, right)!, result),
+    ).toBeUndefined();
+    result.trial.contrasts.second = contrast;
+    expect(bindTrial(selection, result)).toBeUndefined();
+    delete result.trial.contrasts.second;
+    result.trial.measures.score.outcome = 'fatigue';
+    expect(bindTrial(selection, result)).toBeUndefined();
+    result.trial.measures.score.outcome = 'pain';
+    figures[0].smd += 0.1;
+    expect(bindTrial(selection, result)).toBeUndefined();
   });
 });
 describe('published plot contributions', () => {
