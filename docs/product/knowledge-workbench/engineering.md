@@ -324,6 +324,50 @@ unfrozen until the source, visual and coverage checks are complete.
 Run `python -m pytest -q tests/test_workbench_calibration.py tests/test_workbench_extraction.py`
 for simulated accounting and restart checks. These tests use no external service.
 
+### KW-11 measured calibration, 23 December 2026
+
+A single authorized USD 5 experiment used the development API credential in
+place via SSH. The standard adapter dispatched only the approved public prompts
+and received API responses through a temporary transport. No credential was
+copied back. The application databases and production were outside the run.
+The private local ledger contains real responses and proposed A0 drafts.
+The offline simulation and its injected errors remain separate.
+
+| Model | Input tokens | Cached subset | Output tokens | Computed USD | Drafts | Held | Identical raw pairs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-6.1 Terra | 39,954 | 19,968 | 3,976 | 0.0408644 | 5 | 1 | 0/3 |
+| GPT-6.2 Sol | 39,954 | 19,968 | 3,514 | 0.0771088 | 6 | 0 | 0/3 |
+| GPT-6.3 Astra | 39,954 | 19,968 | 3,844 | 0.3216352 | 6 | 0 | 2/3 |
+
+Eighteen distinct responses cost USD 0.4396084 at the dated rates using reported
+token counts, with zero unsettled reservations. This is a usage calculation.
+The linked account's credit allocation and invoice were not inspected.
+The second pass benefited from cached input. The identical-pair column compares
+raw output bytes across the two calls per passage. Local IDs and formatting can
+change while the selected facts stay the same.
+
+**Review findings.** The [post-hoc checks](../../../backend/scripts/kw11_checks.py)
+compare selected fields to the [R17 interpretation](model-and-evidence.md)
+and [AC2 and AC3 readings](sources-and-decisions.md). Checks are independent
+of raw JSON formatting and do not change any receipt or authorize publication.
+
+- All six HAS drafts retained both prerequisites, permission, destinations
+  and document bindings. All six also marked the second passage as evidence
+  of exclusivity. The [HAS passage on page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6)
+  lists alternatives. The pilot reference requires separate support for
+  exclusivity. Flag all six for review, even though they passed schema checks.
+- All twelve quantitative responses reproduced the signed estimate, both
+  interval limits, study count and certainty for the selected passage.
+  The second Terra reading of table 3 left time unstated. The ledger held
+  it as an unresolved dimension. “Overall” labels a pooled result without
+  specifying a follow-up duration. The table reports nine trials. The
+  separate narrative reports eight and was outside this input.
+- The sample covers three selected excerpts, including linearized table
+  cells. No independent reviewer scored them. The case checks cannot
+  estimate general accuracy, clinical reliability or human time savings.
+  Keep Sol as the provisional comparator. Test other unseen passages before
+  choosing a default. No extra provider calls were made to improve results.
+
 ## Proposed typed operations
 
 See the [R17 handoff](handoff.md#one-selection-separate-operations) for the component owners, request boundaries and refusal cases. The [example](../../../frontend/src/workbench/__tests__/fixtures/referral.json) is a test input with expected results. Keep it outside authenticated responses.

@@ -1793,10 +1793,13 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
 
 **Week 4 · Verify and rehearse**
 
-- [ ] KW-11 · P0 (04,05,09) · Calibrate three passages under an approved spending cap, record actual costs and one true machine draft. Keep synthetic faults and manual examples separately labelled. Expand only if budget and verification allow. RQ06, RQ07.
+- [x] KW-11 · P0 (04,05,09) · Calibrate three passages under an approved spending cap, record actual costs and one true machine draft. Keep synthetic faults and manual examples separately labelled. Expand only if budget and verification allow. RQ06, RQ07.
   - Authorized pilot plan · USD 5 total across both repetitions, three models and three public passages. Bind the input digests before dispatch. Check API token counts, rate and maximum output, persist each reservation, stop on unknown charges and replay without new calls. Verify adapter failures, provenance, cap and resume with mock transport first. Avoid private data, automatic retries, graph writes and simulated performance claims.
   - [Offline prerequisite](backend/tests/test_workbench_rehearsal.py) passed both RQ07 examples, including 8/9 precision, 8/10 recall, shared omissions, withheld scores and empty ratios. Ruff and mypy passed on the 17 Python files. These are simulated arithmetic checks.
-  - The [bounded Responses runner](backend/scripts/kw11.py) and [operating notes](docs/product/knowledge-workbench/engineering.md#kw-11-isolated-public-calibration) cover HAS page 6, Zhang figure 3A narrative and Araya-Quintanilla table 3 from JATS cells. All 36 targeted backend tests, Ruff and mypy passed. A separate disposable run held 18 empty mock answers on the pinned public inputs and replayed them without new calls. Live ledger initialized with zero attempts. Waiting for an API key in the credited organization. Verify real usage and draft fidelity before marking complete.
+  - The [bounded Responses runner](backend/scripts/kw11.py) and [operating notes](docs/product/knowledge-workbench/engineering.md#kw-11-isolated-public-calibration) cover HAS page 6, Zhang figure 3A narrative and Araya-Quintanilla table 3 from JATS cells. All 36 targeted backend tests, Ruff and mypy passed. A separate disposable run held 18 empty mock answers on the pinned public inputs and replayed them without new calls.
+  - [Measured calibration](docs/product/knowledge-workbench/engineering.md#kw-11-measured-calibration-23-december-2026) · 18 live calls, 17 drafts and one hold for the analysis window. USD 0.4396084 calculated from reported usage, no outstanding reservations. All receipts replayed offline with matching hashes, outcomes and costs. The 24 targeted tests, Ruff and mypy passed. No clinical validation, publication, invoice verification or independent human scoring.
+- [ ] KW-11a · P0 before expanding calibration · `backend/app/services/workbench_proposals.py:17` and `backend/app/services/workbench.py:153`. All six HAS drafts added exclusivity from a shared options passage. Version the instructions and require separate evidence and reviewer confirmation before treating any extracted alternatives as mutually exclusive. Preserve prior outputs. Test an ordinary choice and an explicitly exclusive counterexample.
+- [ ] KW-11b · P0 before expanding calibration · `backend/scripts/kw11_sources.py:167`. The current time axis mixes pooling across visits with follow-up duration. Separate aggregation scope from time in a new dictionary version and verify that unstated follow-up stays unknown. Preserve table and narrative counts independently.
 - [ ] KW-12 · P0 (08–11) · Exercise the full walkthrough on desktop and mobile, including a stale eligibility policy, shared omission, critical error, replay without a provider and preloaded export. Report measured observations and failed checks. Repeat legacy baselines. All 25 acceptance cases.
 
 **After the bounded pilot**
@@ -1816,7 +1819,7 @@ Silent scope merging, losing a negation, information leakage through prior views
 
 ### Status
 
-23 December 2026 · KW-11 has a USD 5 authorization and a tested offline harness. Real calibration has not started. The isolated API and browser exercise remain separate. No clinical validation, publication or deployment. Existing work below remains independent.
+23 December 2026 · KW-11 measured on three public passages. Address the two interpretation issues above before expanding. KW-12 remains open. The isolated API and browser exercise remain separate. No clinical validation, publication or deployment. Existing work below remains independent.
 
 ## Synonym resolution of new entities (2026-12-03)
 

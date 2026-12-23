@@ -25,6 +25,7 @@ from app.services.workbench_extraction import WorkbenchExtraction, cost_nano
 from app.services.workbench_openai import PRICE_DATE, RATES, PublicPassages, settings
 from app.services.workbench_project import _digest
 from app.services.workbench_proposals import build_request
+from scripts.kw11_checks import observations
 from scripts.kw11_sources import LIMIT_CENTS, SOURCES, source_manifest
 
 ROOT = Path(__file__).resolve().parents[2] / ".temp" / "workbench" / "kw11"
@@ -183,6 +184,12 @@ async def run(
                     else 0,
                     "issues": [issue.model_dump() for issue in outcome.issues] if outcome else [],
                 }
+                if (
+                    outcome
+                    and outcome.submission
+                    and manifests[i].domain.id.startswith("domain:kw11_")
+                ):
+                    row["calibration_checks"] = observations(name, outcome.submission.draft)
                 rows.append(row)
                 print(json.dumps(row), flush=True)
                 if provider is not None and (
