@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-84) contains 2,895
-selected sources, 6,897 active relations, 2,136 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-85) contains 2,895
+selected sources, 7,053 active relations, 2,126 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-84/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-85/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -986,8 +986,29 @@ admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
     API error. Deferrals: `PAIN-MA-84/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42305533, 42112340, 41826342, 41602985, 41321953, 41235077,
     41107884, 41001393, 40720479, 40621455.
-- [ ] PAIN-MA-85 Review 10 temporomandibular disorder sources covering muscle properties, drugs, arthrocentesis, injections, splints, self-management and prognosis.
-  - Owner: unassigned
+- [x] PAIN-MA-85 Review 10 temporomandibular disorder sources covering muscle properties, drugs, arthrocentesis, injections, splints, self-management and prognosis.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T03:47:28Z | Done: 2026-12-23T04:04:55Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-85/BRIEF.md`, about 619k tokens
+    in all. Full text was read for 9 sources; 41648698 (botulinum toxin) is embargoed, abstract
+    only.
+  - Claude Code review:
+    - 51 prognostic factors (41760141) were drafted as `predicts` with polarity supports, which
+      reads a protective factor as predicting pain. Re-encoded: worse course `increases_risk`,
+      protective `decreases_risk`, non-significant `increases_risk` neutral. Four of them lose
+      the TMD condition role, which their abstract span does not name; TMD stays in scope.
+    - 25 pooled "pharmacological therapy" rows (42058481) set to uncertain: the pooled arms mix
+      drug and non-drug interventions, so the orientation is unclear.
+    - Every quote checked against the article or its supplement. Strict local validation
+      holds 0.
+  - Admitted 156 of 156 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T040028Z-pre-pain-ma-85.dump`) and a clean rolled-back preview. Read
+    back 156: 76 neutral, 48 uncertain, 32 supporting.
+  - Entity resolution sent `jaw-function` to the generic `function`. Following the PAIN-MA-80
+    policy, `jaw-function` was created under `function`; 27 roles were re-linked, 0 refused.
+    - Backup: `hyphagraph-20261223T040240Z-pre-pain-ma-85-subtypes.dump`.
+    - Script: `PAIN-MA-85/subtypes/`.
+  - Corpus after: 7,053 active relations, 2,126 sources uncovered. Readings re-warmed with no
+    API error. Deferrals: `PAIN-MA-85/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42174574, 42058481, 42046845, 42016156, 42010612, 41924677,
     41858088, 41816993, 41760141, 41648698.
 - [ ] PAIN-MA-86 Review 10 chronic low back pain sources covering assistive devices, core training, yoga, Tai Chi, aquatic exercise, brain stimulation and mood.
