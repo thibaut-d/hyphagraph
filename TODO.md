@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-98) contains 2,895
-selected sources, 8,005 active relations, 2,063 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-99) contains 2,895
+selected sources, 8,278 active relations, 2,054 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-98/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-99/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1216,8 +1216,33 @@ Claude Code review), unless Codex resumes.
     API error. Register `PAIN-MA-98/verifie.csv`.
   - PMIDs: 41620618, 41050332, 41436108, 41375631, 41366348, 41331805, 41311854, 41091278, 41089095,
     41070533.
-- [ ] PAIN-MA-99 Review 10 axial spondyloarthritis sources covering acupuncture, thoracolumbar fractures, bimekizumab safety, non-drug interventions, sex differences, upadacitinib, TNF/IL-17/JAK inhibitors, diabetes and cost-effectiveness.
-  - Owner: unassigned
+- [x] PAIN-MA-99 Review 10 axial spondyloarthritis sources covering acupuncture, thoracolumbar fractures, bimekizumab safety, non-drug interventions, sex differences, upadacitinib, TNF/IL-17/JAK inhibitors, diabetes and cost-effectiveness.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T21:27:41Z | Done: 2026-12-23T21:47:36Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-99/BRIEF.md`, about 680k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 29 results set to uncertain:
+    - 39966910 (upadacitinib): all 23; Table 1 lists three duplicated arm pairs (one matching an
+      nr-axSpA trial) and the patient totals disagree, so the pools may double-count.
+    - 39657601: etanercept adverse events, whose direction depends on an unstated league-table
+      orientation.
+    - 40183114 (BASMI, abstract significant vs table interval), 40419885 (thoracic mobility only
+      after excluding a trial), 40312373 (bed rest direction from a SUCRA sentence), 39261370
+      (pooled diabetes prevalence 7.0% below every study's 9-16%), 39649224 (fasting glucose
+      labelled beta and OR).
+  - Deferred at review: the 5 ASAS20 network rows of 39657601 (zero-width intervals, broken
+    network) and one complications row of 40312373 with no comparator. 39989255 response rows
+    were re-encoded with `male-sex` as condition, matching their men-vs-women ORs.
+  - Kept as drafted: 80 bimekizumab long-term safety rates (40194794, axSpA and PsA), all
+    polarity uncertain (open-label, no comparator).
+  - Whole-source deferral: 39155381 (cost-effectiveness model, no pooled clinical estimate).
+  - Admitted 273 of 273 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T214140Z-pre-pain-ma-99.dump`) and a clean rolled-back preview at the first
+    attempt. Read back 273: 109 uncertain, 102 supporting, 49 neutral, 13 contradicting.
+  - Entity resolution: c-reactive-protein -> crp (18), serious-adverse-events -> adverse-events
+    (14, `subgroup.target.severity` = serious written), pain-intensity -> pain (7), and single
+    synonyms (type-2-diabetes, back-pain, neutrophil-count, hospital-length-of-stay).
+  - Corpus after: 8,278 active relations, 2,054 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-99/verifie.csv`.
   - PMIDs: 40419885, 40312373, 40194794, 40183114, 39989255, 39966910, 39657601, 39649224, 39261370,
     39155381.
 - [ ] PAIN-MA-100 Review 10 low back pain sources covering rehabilitation versus fusion, spinal manipulation, active and passive physical therapy, pain neuroscience education, loaded resistance training, multifidus and paraspinal muscles, virtual reality and core training.
