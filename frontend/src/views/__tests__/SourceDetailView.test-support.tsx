@@ -9,6 +9,11 @@ import type { RelationRead } from "../../types/relation";
 import * as sourcesApi from "../../api/sources";
 import * as relationsApi from "../../api/relations";
 
+export const session = { signedIn: true };
+vi.mock("../../auth/AuthContext", () => ({
+  useAuthContext: () => ({ user: session.signedIn ? { id: "reader" } : null }),
+}));
+
 vi.mock("../../api/sources", () => ({
   getSource: vi.fn(),
   deleteSource: vi.fn(),
@@ -59,10 +64,10 @@ vi.mock("react-router", async () => {
   };
 });
 
-export const getSource = sourcesApi.getSource as any;
-export const deleteSource = sourcesApi.deleteSource as any;
-export const listRelationsBySource = relationsApi.listRelationsBySource as any;
-export const deleteRelation = relationsApi.deleteRelation as any;
+export const getSource = vi.mocked(sourcesApi.getSource);
+export const deleteSource = vi.mocked(sourcesApi.deleteSource);
+export const listRelationsBySource = vi.mocked(relationsApi.listRelationsBySource);
+export const deleteRelation = vi.mocked(relationsApi.deleteRelation);
 
 export const mockSource: SourceRead = {
   id: "123e4567-e89b-12d3-a456-426614174000",

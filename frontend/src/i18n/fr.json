@@ -544,7 +544,7 @@
     "submit": "Créer",
     "untitled": "Relation sans titre",
     "no_participants": "Aucun participant lié",
-    "detail_description": "Relation tirée d'un document, avec ses rôles, son sens et sa source.",
+    "detail_description": "Le statut et la confiance concernent l’enregistrement de cette relation. Même « confirmed » ne garantit pas une validation scientifique.",
     "view_source": "Voir la source",
     "no_roles": "Aucun rôle n'a été enregistré pour cette relation.",
     "weight": "Poids",

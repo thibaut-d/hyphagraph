@@ -544,7 +544,7 @@
     "submit": "Create",
     "untitled": "Untitled relation",
     "no_participants": "No linked participants",
-    "detail_description": "Document-grounded relation with explicit roles, direction, and source traceability.",
+    "detail_description": "Status and confidence describe the recorded relation. Even “confirmed” does not establish scientific validation.",
     "view_source": "View source",
     "no_roles": "No roles were recorded for this relation.",
     "weight": "Weight",

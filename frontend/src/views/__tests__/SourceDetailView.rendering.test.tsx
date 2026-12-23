@@ -6,6 +6,7 @@ import {
   listRelationsBySource,
   mockRelations,
   mockSource,
+  session,
   renderSourceDetailViewAt,
   renderSourceDetailView,
 } from "./SourceDetailView.test-support";
@@ -13,12 +14,23 @@ import {
 describe("SourceDetailView rendering", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    session.signedIn = true;
   });
 
   describe("Source display", () => {
     beforeEach(() => {
-      (getSource as any).mockResolvedValue(mockSource);
-      (listRelationsBySource as any).mockResolvedValue(mockRelations);
+      getSource.mockResolvedValue(mockSource);
+      listRelationsBySource.mockResolvedValue(mockRelations);
+    });
+
+    it("keeps the document readable without curation controls for guests", async () => {
+      session.signedIn = false;
+      renderSourceDetailView(mockSource.id);
+      expect(await screen.findByRole("heading", { name: mockSource.title! })).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Edit" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
+      expect(screen.queryByTitle("Delete")).not.toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Jump to extraction" })).not.toBeInTheDocument();
     });
 
     it("displays source title", async () => {
@@ -90,8 +102,8 @@ describe("SourceDetailView rendering", () => {
 
   describe("Relations display", () => {
     beforeEach(() => {
-      (getSource as any).mockResolvedValue(mockSource);
-      (listRelationsBySource as any).mockResolvedValue(mockRelations);
+      getSource.mockResolvedValue(mockSource);
+      listRelationsBySource.mockResolvedValue(mockRelations);
     });
 
     it("displays the relations section and relation rows", async () => {
@@ -174,8 +186,8 @@ describe("SourceDetailView rendering", () => {
 
   describe("Empty relations", () => {
     beforeEach(() => {
-      (getSource as any).mockResolvedValue(mockSource);
-      (listRelationsBySource as any).mockResolvedValue([]);
+      getSource.mockResolvedValue(mockSource);
+      listRelationsBySource.mockResolvedValue([]);
     });
 
     it("displays no relations message when empty", async () => {

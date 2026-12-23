@@ -108,7 +108,7 @@ export function ResearchEvidence({
               const first = records[0].source;
               return (
                 <Stack key={key} gap={1} py={2}>
-                  <Link component={RouterLink} to={'/sources/' + key} fontWeight={700}>
+                  <Link component={RouterLink} to={'/sources/' + key} state={{ fromResearchSource: key }} fontWeight={700}>
                     {first.source_title || t('research.unknown')} {first.source_year}
                   </Link>
                   {records.map(({ relation: r, source: c }) => (
@@ -225,7 +225,7 @@ export function ResearchEvidence({
               <Typography>
                 {typeof text === 'string' && text.trim() ? text : t('research.noText')}
               </Typography>
-              <Link component={RouterLink} to={'/sources/' + source.source_id} fontWeight={700}>
+              <Link component={RouterLink} to={'/sources/' + source.source_id} state={{ fromResearchSource: source.source_id }} fontWeight={700}>
                 {title} {source.source_year}
               </Link>
             </Stack>
@@ -241,7 +241,7 @@ export function ResearchEvidence({
                   {t('research.read')}
                 </Button>
               )}
-              <Button component={RouterLink} to={'/relations/' + relation.id}>
+              <Button component={RouterLink} to={'/relations/' + relation.id} state={{ fromResearchRelation: relation.id }}>
                 {t('research.relationRecord')}
               </Button>
             </Stack>
