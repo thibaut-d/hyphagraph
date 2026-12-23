@@ -80,23 +80,16 @@ describe("HomeView", () => {
     expect(screen.queryByText("Failed to load statistics")).not.toBeInTheDocument();
   });
 
-  it("keeps the warning for actual statistics fetch failures", async () => {
+  it("distinguishes an API failure from an empty graph", async () => {
     vi.mocked(entitiesApi.listEntities).mockRejectedValue(new Error("boom"));
-
     renderView();
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(
-          "No data yet. Create entities and relationships to start building the graph.",
-        ),
-      ).toBeInTheDocument();
-    });
+    expect(await screen.findByText("research.problem")).toBeInTheDocument();
+    expect(screen.queryByText(/No data yet/)).not.toBeInTheDocument();
   });
 
   it("shows the relations total next to entities and sources", async () => {
     renderView();
-    expect(await screen.findByText((1234).toLocaleString())).toBeInTheDocument();
+    expect(await screen.findByText((1234).toLocaleString().replace(/\s/g," "))).toBeInTheDocument();
   });
 
   it("says the relations count is unavailable when it cannot load", async () => {
@@ -113,17 +106,19 @@ describe("HomeView entry points", () => {
     vi.mocked(sourcesApi.listSources).mockResolvedValue({ items: [], total: 0, limit: 1, offset: 0 } as never);
   });
 
-  it("points visitors to the About section and the patient page", () => {
+  it("points visitors to the About section and the patient page", async () => {
     authState.user = null;
     renderView();
+    await screen.findByText(/No data yet/);
     expect(screen.getByRole("button", { name: "home.cta_about" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /review new evidence/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /living with chronic pain/i })).toHaveAttribute("href", "/about/patients");
   });
 
-  it("keeps the review queue as the first action for administrators", () => {
+  it("keeps the review queue as the first action for administrators", async () => {
     authState.user = { is_superuser: true };
     renderView();
+    await screen.findByText(/No data yet/);
     expect(screen.getByRole("button", { name: /review new evidence/i })).toBeInTheDocument();
     authState.user = null;
   });

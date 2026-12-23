@@ -135,6 +135,10 @@ export function Layout() {
             maxWidth: 1440,
           }}
         >
+          <Box role="note" sx={{ mb: 2, px: 1.75, py: 1.1, bgcolor: "background.paper", borderRadius: 2, borderLeft: 3, borderColor: "warning.main", fontSize: 14 }}>
+            <Box component="strong">{t("research.status")}</Box>{" "}
+            <Box component="span" sx={{ color: "text.secondary" }}>{t("research.caution")}</Box>
+          </Box>
           <Outlet />
         </Box>
       </Box>

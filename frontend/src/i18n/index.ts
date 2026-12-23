@@ -13,7 +13,7 @@ i18n
       en: { translation: en },
       fr: { translation: fr },
     },
-    lng: localStorage.getItem(LANG_KEY) ?? "en",  // restore persisted language
+    lng: localStorage.getItem(LANG_KEY) ?? (navigator.language.startsWith("fr") ? "fr" : "en"),
     fallbackLng: "en",
     interpolation: {
       escapeValue: false,
