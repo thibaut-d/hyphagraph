@@ -10,12 +10,18 @@ from app.schemas.workbench_project import Manifest
 from app.schemas.workbench_question import (
     Answer,
     Edge,
+    Expansion,
     Group,
+    Layout,
     Omission,
     PassageView,
+    Restored,
+    SavedQuestion,
     Selection,
     Topology,
     Vertex,
+    Window,
+    WindowRequest,
 )
 from app.services.workbench_project import Conflict, _digest
 from app.services.workbench_reading import WorkbenchReading
@@ -181,6 +187,28 @@ def resolve_choice(selection: Selection, reading: Reading, question: str) -> Ans
     )
 
 
+def page_answer(answer: Answer, request: WindowRequest) -> Window:
+    """Page the audit list only. The full answer remains authoritative for export."""
+    if request.selection != answer.selection:
+        raise Conflict("foreign selection")
+    version = _digest(
+        [answer.key, answer.round, answer.policy_version, answer.selection.model_dump(mode="json")]
+    )
+    if (request.offset or request.version is not None) and request.version != version:
+        raise Conflict("missing or stale window version")
+    total = len(answer.omitted)
+    if request.offset and request.offset >= total:
+        raise ValueError("offset outside omission list")
+    end = request.offset + request.limit
+    return Window(
+        answer=answer.model_copy(update={"omitted": answer.omitted[request.offset : end]}),
+        total_omitted=total,
+        offset=request.offset,
+        next_offset=end if end < total else None,
+        version=version,
+    )
+
+
 class WorkbenchQuestion(WorkbenchReading):
     async def resolve(self, project_id: UUID, selection: Selection) -> Answer:
         async with self._revealed(project_id) as (db, project, pair):
@@ -190,6 +218,72 @@ class WorkbenchQuestion(WorkbenchReading):
             )
             return resolve_choice(
                 selection, reading, Manifest.model_validate(project.manifest).question
+            )
+
+    @staticmethod
+    def _layout(answer: Answer, expected_key: str, layout: Layout) -> Layout:
+        if not answer.graph or answer.key != expected_key:
+            raise Conflict("stale or empty selection")
+        vertices = {node.id for node in answer.graph.nodes}
+        if layout.positions.keys() - vertices:
+            raise ValueError("layout outside current selection")
+        if any(abs(v) > 10000 for xy in layout.positions.values() for v in xy):
+            raise ValueError("position outside canvas")
+        if len(vertices) > 20:
+            return layout.model_copy(update={"view": "list"})
+        return layout
+
+    async def bookmark(
+        self, project_id: UUID, selection: Selection, expected_key: str, name: str, layout: Layout
+    ) -> SavedQuestion:
+        answer = await self.resolve(project_id, selection)
+        return SavedQuestion(
+            version="view.1",
+            name=name.strip(),
+            owner=self.actor_id,
+            project=project_id,
+            selection=selection,
+            key=expected_key,
+            layout=self._layout(answer, expected_key, layout),
+        )
+
+    async def reopen(self, project_id: UUID, saved: SavedQuestion) -> Restored:
+        if (saved.owner, saved.project) != (self.actor_id, project_id):
+            raise PermissionError("foreign saved view")
+        answer = await self.resolve(project_id, saved.selection)
+        return Restored(answer=answer, layout=self._layout(answer, saved.key, saved.layout))
+
+    async def expand(self, project_id: UUID, selection: Selection, expected_key: str) -> Expansion:
+        """Append up to three complete eligible steps in recorded order. Never split a binding."""
+        async with self._revealed(project_id) as (db, project, pair):
+            frozen = pair.manual if selection.arm == "H0" else pair.machine
+            reading = await self._read_locked(
+                db, project, frozen, selection.arm, selection.evidence_scope
+            )
+            question = Manifest.model_validate(project.manifest).question
+            answer = resolve_choice(selection, reading, question)
+            graph = answer.graph
+            if graph is None or expected_key != answer.key:
+                raise Conflict("stale or empty selection")
+            pending = [o.revision for o in answer.omitted if o.reason == "folded"]
+            members = {m.assertion.revision_id: m.assertion for m in reading.projection.members}
+            extra: list[str] = []
+            links = len(graph.links)
+            blocked = False
+            for key in pending[:3]:
+                item = members[key]
+                if not isinstance(item, Step) or not item.applies_to:
+                    raise Conflict("unresolved attachment")
+                links += len(item.applies_to.option_ids)
+                if len(graph.nodes) + len(extra) >= 24 or links > 32:
+                    blocked = True
+                    break
+                extra.append(key)
+            if extra:
+                updated = selection.model_copy(update={"expanded": (*selection.expanded, *extra)})
+                answer = resolve_choice(updated, reading, question)
+            return Expansion(
+                answer=answer, remaining=len(pending) - len(extra), refocus_required=blocked
             )
 
     async def inspect(

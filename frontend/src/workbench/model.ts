@@ -625,6 +625,7 @@ export interface Selection {
   pins: string[];
   reading: Reading;
   lastAnalysis?: Exclude<Reading, 'card'>;
+  list?: boolean;
   reviewLayer?: 'reports' | 'findings';
   reportId?: string;
   compareReports?: boolean;

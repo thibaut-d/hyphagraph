@@ -98,7 +98,31 @@ def _decide(journal: Journal, cmd: Command, manifest: Manifest, base: Draft) -> 
         raise ValueError("unexpected or missing correction")
     if (cmd.action == "undo") != (cmd.reverses is not None):
         raise ValueError("unexpected or missing reversal")
-    if cmd.action == "undo":
+    if (cmd.action == "align") != bool(cmd.partition):
+        raise ValueError("supply a partition only for alignment")
+    ambiguous = any(
+        group.id == cmd.target and group.outcome == "indeterminate"
+        for group in pair.alignments or ()
+    )
+    if cmd.action == "align":
+        if not ambiguous or before.resolved:
+            raise Conflict("only pending indeterminate groups can be aligned")
+        for group in cmd.partition:
+            if not (group.manual or group.machine):
+                raise ValueError("empty correspondence")
+        for side, rows in (
+            ("manual", original[cmd.target].assertions),
+            ("machine", proposals[cmd.target]),
+        ):
+            ids = [key for group in cmd.partition for key in getattr(group, side)]
+            if sorted(ids) != sorted(r.revision_id for r in rows):
+                raise Conflict("account for each revision exactly once in its own arm")
+        affected = (*original[cmd.target].assertions, *proposals[cmd.target])
+        unique(cmd.anchors, "checked anchor")
+        if set(cmd.anchors) != {key for item in affected for key in item.anchor_ids}:
+            raise Conflict("verify all alignment passages")
+        after = before.model_copy(update={"partition": cmd.partition})
+    elif cmd.action == "undo":
         latest = next(
             (e.change for e in reversed(journal.events) if e.change.command.target == cmd.target),
             None,
@@ -107,10 +131,14 @@ def _decide(journal: Journal, cmd: Command, manifest: Manifest, base: Draft) -> 
             raise Conflict("only the latest decision on this unit can be reversed")
         after = latest.before
     elif cmd.action == "defer":
-        after = Unit(target=cmd.target, assertions=before.assertions)
+        after = before.model_copy(update={"resolved": False})
     else:
         selected = original[cmd.target].assertions
         if cmd.action == "accept":
+            if ambiguous and (
+                not before.partition or any(not g.manual or not g.machine for g in before.partition)
+            ):
+                raise Conflict("resolve competing correspondences before accepting the group")
             selected = proposals[cmd.target]
             if not selected:
                 raise Conflict("no machine proposal")
@@ -138,7 +166,9 @@ def _decide(journal: Journal, cmd: Command, manifest: Manifest, base: Draft) -> 
             wanted.update(a for i in proposals[cmd.target] for a in i.anchor_ids)
         if not wanted or checked != wanted:
             raise Conflict("verify exactly the affected passages")
-        after = Unit(target=cmd.target, assertions=selected, resolved=True)
+        after = Unit(
+            target=cmd.target, assertions=selected, resolved=True, partition=before.partition
+        )
     units[cmd.target] = after
     chosen = tuple(i for unit in units.values() for i in unit.assertions)
     if chosen:

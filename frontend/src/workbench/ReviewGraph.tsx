@@ -43,7 +43,7 @@ export function ReviewGraph(props: Props) {
   const { t, lang } = useCopy();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [detail, setDetail] = useState<Report>();
-  const [list, setList] = useState(false);
+  const list = s.list ?? false;
   const menuId = useId();
   const sources = s.reviewLayer === 'reports';
   const finding = evidenceFor(q, s.focus);
@@ -257,7 +257,7 @@ export function ReviewGraph(props: Props) {
                 size="small"
                 variant="outlined"
                 sx={{ minWidth: 52, minHeight: 44, px: 1 }}
-                onClick={() => setList(!list)}
+                onClick={() => change({ list: !list })}
               >
                 {t(list ? 'diagram' : 'shortList')}
               </Button>

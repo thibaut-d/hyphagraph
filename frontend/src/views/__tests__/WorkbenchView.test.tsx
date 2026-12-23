@@ -1130,6 +1130,42 @@ describe('Workbench user paths', () => {
     click('Card · Practitioner');
     expect(screen.getByText('Community care')).not.toBeVisible();
   });
+  it('reopens a saved view without broadening the active filter and reuses a saved filter explicitly', async () => {
+    const corpus = await mockWorkbench.load();
+    const key = 'hyphagraph.simulated.' + corpus.snapshot;
+    localStorage.removeItem(key);
+    try {
+      await start();
+      click('Evidence · Researcher');
+      fireEvent.click(screen.getByRole('tab', { name: 'Hypergraph' }));
+      click('List');
+      click('Saved graphs');
+      fireEvent.change(screen.getByLabelText('Graph name'), { target: { value: 'Referral' } });
+      click('Save graph');
+      const dismiss = async () => {
+        fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      };
+      await dismiss();
+      click('Diagram');
+      click('Filters');
+      fireEvent.click(screen.getByRole('checkbox', { name: 'Approved items only' }));
+      await dismiss();
+      click('Saved graphs');
+      click('Reopen · Referral');
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      expect(screen.getByText('No eligible evidence')).toBeVisible();
+      click('Saved graphs');
+      click('Apply filter here · All evidence');
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      click('Saved graphs');
+      click('Reopen · Referral');
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      expect(screen.getByRole('button', { name: 'Diagram' })).toBeVisible();
+    } finally {
+      localStorage.removeItem(key);
+    }
+  });
   it('keeps the option shared while the visible contours change focus', async () => {
     await start();
     click('Evidence · Researcher');

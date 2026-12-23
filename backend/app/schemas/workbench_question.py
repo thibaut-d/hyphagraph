@@ -3,7 +3,9 @@
 from typing import Literal
 from uuid import UUID
 
-from app.schemas.workbench import Anchor, Digest, Positive
+from pydantic import Field
+
+from app.schemas.workbench import Anchor, Digest, Index, Positive
 from app.schemas.workbench_domain import Contract, Identifier, Text
 from app.schemas.workbench_policy import ReadingArm
 
@@ -17,6 +19,24 @@ class Selection(Contract):
     focus: Identifier | None = None
     expanded: tuple[Identifier, ...] = ()
     pinned: tuple[Identifier, ...] = ()
+
+
+class Layout(Contract):
+    view: Literal["path", "hyper", "consensus", "list"]
+    zoom: float = Field(ge=0.7, le=2, allow_inf_nan=False)
+    positions: dict[Identifier, tuple[int, int]] = Field(default_factory=dict, max_length=24)
+
+
+class SavedQuestion(Contract):
+    """Client-held selection, never an authorization or a cached answer."""
+
+    version: Literal["view.1"]
+    name: Text = Field(max_length=100)
+    owner: UUID
+    project: UUID
+    selection: Selection
+    key: Digest
+    layout: Layout
 
 
 class Vertex(Contract):
@@ -73,6 +93,32 @@ class Answer(Contract):
     state: Literal["ready", "empty", "partial"]
     graph: Topology | None
     omitted: tuple[Omission, ...]
+
+
+class WindowRequest(Contract):
+    selection: Selection
+    offset: Index = 0
+    limit: int = Field(default=30, strict=True, ge=1, le=100)
+    version: Digest | None = None
+
+
+class Window(Contract):
+    answer: Answer
+    total_omitted: Index
+    offset: Index
+    next_offset: Index | None
+    version: Digest
+
+
+class Restored(Contract):
+    answer: Answer
+    layout: Layout
+
+
+class Expansion(Contract):
+    answer: Answer
+    remaining: int
+    refocus_required: bool
 
 
 class PassageView(Contract):
