@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-97) contains 2,895
-selected sources, 7,932 active relations, 2,070 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-98) contains 2,895
+selected sources, 8,005 active relations, 2,063 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-97/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-98/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1189,8 +1189,31 @@ Claude Code review), unless Codex resumes.
     API error. Register `PAIN-MA-97/verifie.csv`.
   - PMIDs: 41488823, 41473163, 41112576, 40994804, 40903688, 40529486, 40511506, 40471839, 40371198,
     40190543.
-- [ ] PAIN-MA-98 Review 10 temporomandibular disorder sources covering AI diagnosis on MRI and in management, intra-articular injections, arthrocentesis irrigants, injectable PRF, disc repositioning surgery, needling, splints, conservative care and global prevalence.
-  - Owner: unassigned
+- [x] PAIN-MA-98 Review 10 temporomandibular disorder sources covering AI diagnosis on MRI and in management, intra-articular injections, arthrocentesis irrigants, injectable PRF, disc repositioning surgery, needling, splints, conservative care and global prevalence.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T20:46:36Z | Done: 2026-12-23T21:00:50Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-98/BRIEF.md`, about 630k tokens
+    in all. Full text was read for all 10 sources.
+  - Three sources fully deferred by the drafters, accepted at review (no relation):
+    - 41620618 (AI on MRI): the per-model inputs contradict Table 2, and the pooled sensitivity
+      and specificity (0.399) contradict the authors' conclusion.
+    - 41089095 (conservative vs minimally invasive): the forest plots contradict their captions
+      and the Methods, and no included trial has an inactive control.
+    - 41091278 (stabilization splints): SMD 0.75 in the text and tables, a risk-ratio plot in
+      Figure 2.
+  - Claude Code review, 3 results set to uncertain: 41050332 (AI diagnosis, untraceable pooled
+    inputs mixing detection with severity grading), 41366348 (an SMD written as "2.46 mm") and
+    41375631 (ozonated water, identical 1-month and 3-6-month VAS columns). Six per-arm
+    descriptive means from 41375631 were deferred (no pooled model or comparison).
+  - Other deferrals (all in `disposition.csv`): estimates outside their own interval, abstract vs
+    league-table disagreements in 41311854 and 41436108, SUCRA rankings, single studies.
+  - Admitted 73 of 73 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T205714Z-pre-pain-ma-98.dump`) and a clean rolled-back preview at the first
+    attempt. Read back 73: 48 supporting, 19 neutral, 6 uncertain.
+  - Entity resolution: temporomandibular-disorders -> temporomandibular-disorder (65, a plural),
+    pain-intensity -> pain (17, the merge of 2026-12-02, measure kept in scope) and
+    cognitive-behavioral-therapy -> cognitive-behavioural-therapy (1). No subtype was needed.
+  - Corpus after: 8,005 active relations, 2,063 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-98/verifie.csv`.
   - PMIDs: 41620618, 41050332, 41436108, 41375631, 41366348, 41331805, 41311854, 41091278, 41089095,
     41070533.
 - [ ] PAIN-MA-99 Review 10 axial spondyloarthritis sources covering acupuncture, thoracolumbar fractures, bimekizumab safety, non-drug interventions, sex differences, upadacitinib, TNF/IL-17/JAK inhibitors, diabetes and cost-effectiveness.
