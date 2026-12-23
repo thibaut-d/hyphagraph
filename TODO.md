@@ -1120,19 +1120,6 @@ admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
   - PMIDs: 42219745, 41994440, 41467182, 41356241, 41244870, 40904577,
     39981187, 39483457, 38831460, 38228869.
 
-## Knowledge workbench
-
-### Design-first phase · 16 December 2026
-
-Validate a documentary experience in a local React prototype before starting KW.
-Branch `codex/evidence-workbench-ux` from `1811416`. See the [UX plan and verification record](docs/product/knowledge-workbench/design.md).
-Scope is the local shell entry, views, typed fixtures, i18n and focused tests.
-No live corpus, database, model, authentication changes or deployment. Test one
-selection from card to original passage, compare frozen examples, then check
-the exact export at phone, tablet and desktop widths. Watch for incorrect
-membership, lost exceptions, leaked drafts and confusion between validation
-and evidence. A simulated interaction cannot close a KW task.
-
 **Next batches (prepared 2026-12-23 by Claude Code, after PAIN-MA-89).** Selected from
 `.temp/pain-ma/PAIN-MA-89/corpus-after.jsonl`: sources with no relation, no proposal and no
 mention elsewhere in this TODO (2,069 of 2,088 uncovered), with a PMC full text (844), grouped
@@ -1177,6 +1164,19 @@ Claude Code review), unless Codex resumes.
   - Owner: unassigned
   - PMIDs: 42529232, 42363048, 42045826, 41760096, 41581199, 41517515, 41439318, 41366588, 41287059,
     41123006.
+
+## Knowledge workbench
+
+### Design-first phase · 16 December 2026
+
+Validate a documentary experience in a local React prototype before starting KW.
+Branch `codex/evidence-workbench-ux` from `1811416`. See the [UX plan and verification record](docs/product/knowledge-workbench/design.md).
+Scope is the local shell entry, views, typed fixtures, i18n and focused tests.
+No live corpus, database, model, authentication changes or deployment. Test one
+selection from card to original passage, compare frozen examples, then check
+the exact export at phone, tablet and desktop widths. Watch for incorrect
+membership, lost exceptions, leaked drafts and confusion between validation
+and evidence. A simulated interaction cannot close a KW task.
 - [x] DES-01 Inspect Horizon, existing screens, scientific sources and figures.
 - [x] DES-02 Define the information architecture, journeys and failure states.
 - [x] DES-03 Establish shared controls and typed simulation contracts.
