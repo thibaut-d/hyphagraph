@@ -251,6 +251,7 @@ export function ResearchEvidence({
       <Button
         component={RouterLink}
         to={claimPath(slug, claim.claim_id)}
+        state={{ fromResearchClaim: claim.claim_id }}
         variant="outlined"
         sx={{ alignSelf: 'start', minHeight: 44 }}
       >

@@ -34,6 +34,9 @@
     "back": "Back to results",
     "criteria": "Study question",
     "calculation": "Calculation and limitations",
+    "resume": "Return to selection",
+    "singleVote": "One vote in the calculation",
+    "pooled": "The {{count}} reviews count as a single vote. Their findings may differ.",
     "relation": "Relation",
     "publication": "Publication",
     "roles": "Participants in this extraction",
@@ -763,7 +766,7 @@
     "disagreement": "Disagreement",
     "loading": "Generating explanation...",
     "summary_title": "Summary",
-    "summary_intro": "Across {{count}} source(s), the weighted findings show {{direction}}. Calculated confidence is {{confidence_level}} ({{pct}}%).",
+    "summary_intro": "The weighted findings show {{direction}}. Calculated confidence is {{confidence_level}} ({{pct}}%).",
     "summary_direction_strong_positive": "a clear balance in favour of the claim",
     "summary_direction_weak_positive": "a slight balance in favour of the claim",
     "summary_direction_neutral": "no clear direction",
@@ -1225,7 +1228,7 @@
     "legend_text": "Read these metrics together: the score (from -1 to +1) shows whether the findings support (+1), find no effect (0) or contradict (-1) the claim; confidence grows with the amount of reliable evidence; disagreement highlights findings that point in opposite directions.",
     "limitation": {
       "context_statements": "{{count}} statement(s) from introductions or methods are listed but not counted in the score.",
-      "review_overlap": "Overlapping reviews: they are pooled into one vote, weighted by the method and size each reports ({{summary}})."
+      "review_overlap": "Pooling reduces the risk of counting the same studies more than once. {{summary}}."
     },
     "kind": {
       "treats": "· studied effect on",
@@ -1341,7 +1344,7 @@
     "condition_not_stated": "Condition not stated",
     "reviews_pooled_one": "{{count}} review",
     "reviews_pooled_other": "{{count}} reviews pooled",
-    "reviews_split": "{{agree}} agreeing, {{disagree}} disagreeing",
+    "reviews_split": "matching the pooled direction · {{agree}}, other directions including neutral · {{disagree}}",
     "earlier_studies_one": "{{count}} earlier study covered by the reviews",
     "earlier_studies_other": "{{count}} earlier studies covered by the reviews"
   },
@@ -1476,7 +1479,7 @@
       "sources_detail": "Limited source diversity ({{count}} source(s))."
     },
     "confidence": "Confidence: {{value}}%",
-    "disagreement": "Disagreement: {{value}}%",
+    "disagreement": "Weighted disagreement · {{value}}%",
     "conclusion": "Computed reading",
     "score_label": "Computed Score",
     "summary_disclaimer": "The score measures the direction of weighted evidence. It does not measure effect size or establish a recommendation.",
@@ -1642,7 +1645,7 @@
       "confidence_name": "Confidence",
       "confidence_help": "How much evidence: grows with the total weight, never reaches 100 %.",
       "disagreement_name": "Disagreement",
-      "disagreement_help": "How much results cancel out: 0 % they all agree, 100 % they cancel exactly.",
+      "disagreement_help": "This measures how much weighted votes cancel out after pooling. A value of 0% does not imply that all publications agree.",
       "formulas": "The formulas",
       "formula_score": "Score = Σ(weight × direction) / Σ weight, with direction +1, 0 or −1",
       "formula_confidence": "Confidence = 1 − e^(−Σ weight)",

@@ -6,7 +6,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Typography,
@@ -47,6 +47,7 @@ export function ClaimDetailView() {
   const { t, i18n } = useTranslation();
   const handlePageError = usePageErrorHandler();
   const navigate = useNavigate();
+  const fromResearch = useLocation().state?.fromResearchClaim === claimId;
 
   const [entity, setEntity] = useState<EntityRead | null>(null);
   const [explanation, setExplanation] = useState<ExplanationRead | null>(null);
@@ -97,6 +98,7 @@ export function ClaimDetailView() {
 
   const entityLabel = entity.slug;
   const claim = explanation.claim;
+  const singleVote = claim.counted_studies === 1;
   const statement = formatClaimStatement(claim, t, i18n?.language);
   const comparators = formatClaimComparators(claim, t, i18n?.language);
   const canonicalEntityPath = entityPath(entity);
@@ -204,7 +206,7 @@ export function ClaimDetailView() {
       <EntityPageHeader
         entityRef={entity.slug || entity.id}
         entityLabel={entityLabel}
-        extraCrumbs={[{ label: statement }]}
+        extraCrumbs={[{ label: t("research.calculation") }]}
         longTitle
         title={statement}
         subtitle={
@@ -230,23 +232,28 @@ export function ClaimDetailView() {
                 variant="outlined"
               />
               <Chip
-                label={t("property.disagreement", "Disagreement: {{value}}%", {
-                  value: Math.round(explanation.disagreement * 100),
-                })}
+                label={singleVote
+                  ? t("research.singleVote", "One vote in the calculation")
+                  : t("property.disagreement", "Weighted disagreement: {{value}}%", {
+                      value: Math.round(explanation.disagreement * 100),
+                    })}
                 variant="outlined"
                 color={explanation.disagreement > 0.3 ? "warning" : "default"}
               />
             </Box>
+            {(claim.review_count ?? 0) > 1 && (
+              <span>{t("research.pooled", { count: claim.review_count })}</span>
+            )}
           </Stack>
         }
         actions={
           <Button
             startIcon={<ArrowBackIcon />}
-            onClick={() => navigate(canonicalEntityPath)}
+            onClick={() => fromResearch ? navigate(-1) : navigate(canonicalEntityPath)}
             variant="outlined"
             size="small"
           >
-            {t("common.back", "Back to entity")}
+            {fromResearch ? t("research.resume") : t("common.back", "Back to entity")}
           </Button>
         }
       />
@@ -267,7 +274,7 @@ export function ClaimDetailView() {
           )}
 
           <Typography variant="body1" sx={{ fontStyle: "italic", color: "text.secondary" }}>
-            {formatExplanationSummary(explanation.summary, t)}
+            {formatExplanationSummary(explanation.summary, t, claim.counted_studies)}
           </Typography>
           <Typography variant="caption" display="block" sx={{ mt: 1 }}>
             {t("property.summary_disclaimer", "Generated summary. Use evidence below for auditability.")}
