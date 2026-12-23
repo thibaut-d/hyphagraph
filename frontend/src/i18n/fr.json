@@ -1,4 +1,43 @@
 {
+  "original": {
+    "action": "Vérifier dans l’essai original",
+    "table": "Article original · tableau {{n}}, p. {{page}}",
+    "when": "Quand la douleur est-elle mesurée ?",
+    "end": "Fin du traitement",
+    "month": "Un mois après",
+    "baseline": "Départ",
+    "change": "Variation",
+    "mean": "Moyenne",
+    "treatment": "Traitement",
+    "control": "Témoin",
+    "karatay": {
+      "scale": "Douleur sur échelle visuelle (0 à 10)",
+      "design": "8 séances en 4 semaines. Acupuncture comparée à des aiguilles insérées hors des points prévus. Le troisième groupe, sans insertion (23), est exclu de ce calcul.",
+      "note": "Le tableau 1 de Jin indique la fin du traitement et le suivi à trois mois pour Karatay. Les variations de sa figure 3A correspondent pourtant aux moyennes à un mois."
+    },
+    "martin": {
+      "scale": "Douleur · question du FIQ",
+      "design": "6 séances en 2 à 3 semaines. Électroacupuncture comparée à une simulation sans pénétration de la peau. Sur 50 participants répartis au hasard, 49 sont inclus dans l’analyse.",
+      "note": "Le tableau 3 de Martin distingue la douleur du questionnaire sur la fibromyalgie (FIQ), son score total et un autre indice de douleur (MPI). Seule la ligne « douleur » du FIQ est utilisée ici. Les auteurs indiquent un ajustement sur les valeurs initiales."
+    },
+    "check": "Peut-on retrouver les valeurs publiées ?",
+    "printed": "SMD publiée {{value}}",
+    "g": "Variation depuis le départ, avec correction",
+    "d": "Score à cette date, sans correction",
+    "same": "Calcul {{value}} · identique à l’arrondi",
+    "other": "Calcul {{value}} · valeur différente",
+    "noSD": "Écart-type des variations non établi ici",
+    "limit": "Les variations à cette date diffèrent de celles de Jin. Les calculs utilisent des valeurs publiées arrondies.",
+    "caution": "Les deux calculs concordent à l’arrondi près. La méthode exacte de Ye et le lien avec cet essai restent à vérifier.",
+    "method": "Détail des calculs et sources",
+    "formula": "La différence moyenne standardisée (SMD) est calculée ici en divisant la différence traitement − témoin par l’écart-type groupé, pondéré par les effectifs moins un. Les valeurs sont données dans cet ordre.",
+    "changes": "Jin décrit une analyse des variations. Sa figure 3A rapporte {{means}} avec des écarts-types de {{sd}}. On les utilise uniquement si les variations correspondent.",
+    "scores": "Pour tester l’hypothèse des scores à la date choisie, on utilise les écarts-types de l’essai ({{sd}}) et les effectifs affichés. Ce calcul donne le d de Cohen.",
+    "correction": "Pour les variations, on teste le g de Hedges en multipliant le d par 1 − 3/(4N − 9), où N est l’effectif des deux groupes. Les calculs utilisent des données publiées arrondies.",
+    "duration": "Chez Ye, 2 à 4 semaines désigne la durée du traitement. La figure S2 ne précise pas la visite retenue pour chaque ligne. Les effectifs analysés ne garantissent pas le nombre de mesures disponibles à chaque visite.",
+    "reference": "Méthode statistique",
+    "disagree": "Les valeurs calculées ne concordent pas toutes avec les figures."
+  },
   "plots": {
     "jin": "Jin · ≤ 8 semaines",
     "ye": "Ye · {{period}} semaines",

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { candidates, citationFor, plotFor } from '../contributions';
 import type { Finding } from '../comparison';
+import { primaryCheck, checkVisit } from '../primaryReport';
 
 function finding(pmid: string, statistic: string, scope: Finding['relation']['scope']): Finding {
   return {
@@ -52,6 +53,35 @@ const ye = (timeframe: string, stat: string) =>
     outcome_measure: 'Pain intensity',
   });
 const early = () => ye('2–4 weeks', 'SMD −1.11; 95% CI: −1.34, −0.88; I2 = 31.6%');
+describe('primary trial checks', () => {
+  const a = plotFor(jin())!,
+    b = plotFor(early())!;
+  const pairs = candidates(a, b)!;
+  it.each([
+    ['Karatay 2018', -1.25, -1.07, -0.88],
+    ['Martin 2006', -0.4, -0.51, -0.28],
+  ] as const)('compares both visit hypotheses for %s', (label, j, y, end) => {
+    const { left, right } = pairs.find((p) => p.left.label === label)!;
+    const check = primaryCheck(a, left, b, right)!;
+    expect(primaryCheck(b, right, a, left)).toEqual(check);
+    const month = checkVisit(check, 'month');
+    expect(month.jin?.value).toBeCloseTo(j, 2);
+    expect(month.ye.value).toBeCloseTo(y, 2);
+    expect(month.jin?.agrees && month.ye.agrees).toBe(true);
+    const immediate = checkVisit(check, 'end');
+    expect(immediate.jin).toBeUndefined();
+    expect(immediate.ye.agrees).toBe(false);
+    expect(immediate.ye.value).toBeCloseTo(end, 2);
+  });
+  it('rejects mismatched arms, unlinked rows and stale selections', () => {
+    const { left, right } = pairs[0];
+    expect(primaryCheck(a, left, b, pairs[1].right)).toBeUndefined();
+    expect(primaryCheck(a, left, { ...b, timeframe: '5–6 weeks' }, right)).toBeUndefined();
+    expect(primaryCheck(a, left, b, { ...right })).toBeUndefined();
+    const wrong = { ...left, arms: [24, 25] as [number, number] };
+    expect(primaryCheck({ ...a, rows: [wrong] }, wrong, b, right)).toBeUndefined();
+  });
+});
 describe('published plot contributions', () => {
   it('excludes the long-term Targino result from Jin 3A and retains the discrepancy', () => {
     const plot = plotFor(jin())!;
