@@ -28,15 +28,20 @@ function Trial({ plot, row, side }: { plot: Plot; row: PlotRow; side?: string })
     <Stack gap={0.45} py={1.5} sx={{ fontVariantNumeric: 'tabular-nums' }}>
       <Stack direction="row" gap={1} alignItems="baseline" justifyContent="space-between">
         <Typography fontSize={15} fontWeight={700}>
-          {side ? side + ' · ' : ''}
-          {row.label}
+          {side
+            ? side +
+              ' · ' +
+              (plot.kind === 'short'
+                ? t('plots.jin')
+                : t('plots.ye', { period: plot.timeframe?.split(' ')[0] }))
+            : row.label}
         </Typography>
         <Typography fontSize={15} fontWeight={700} color="primary" whiteSpace="nowrap">
           {pct}
         </Typography>
       </Stack>
       <Typography variant="body2">
-        SMD {fmt.format(row.smd)} [{fmt.format(row.lower)} ; {fmt.format(row.upper)}]
+        SMD {fmt.format(row.smd)} [{fmt.format(row.lower)} ; {fmt.format(row.upper)}]
       </Typography>
       {row.arms && (
         <Typography variant="body2">
@@ -50,8 +55,11 @@ function Trial({ plot, row, side }: { plot: Plot; row: PlotRow; side?: string })
       )}
       {row.table && (
         <Typography variant="body2">
-          {t('plots.possibleTable')} · {row.table[0]} / {row.table[1]} ·{' '}
-          {t('plots.controls.' + row.table[2])}
+          {t('plots.possibleTable')} ·{' '}
+          <span style={{ whiteSpace: 'nowrap' }}>
+            {row.table[0]} / {row.table[1]}
+          </span>{' '}
+          · {t('plots.controls.' + row.table[2])}
         </Typography>
       )}
       {plot.kind === 'duration' && row.ref === 20 && (

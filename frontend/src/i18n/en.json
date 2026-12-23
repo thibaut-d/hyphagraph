@@ -1,5 +1,7 @@
 {
   "plots": {
+    "jin": "Jin · ≤ 8 weeks",
+    "ye": "Ye · {{period}} weeks",
     "fig": "Figure {{id}}",
     "scope": "Trial scope",
     "reviews": "Entire reviews",
