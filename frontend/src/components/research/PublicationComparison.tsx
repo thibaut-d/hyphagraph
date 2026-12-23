@@ -24,6 +24,7 @@ import type { ClaimParticipant } from '../../types/inference';
 import { participantName } from '../../utils/claimPresentation';
 import { comparisonFields, findings, mixedScales, pairFor, type Finding } from './comparison';
 import { assertionText } from './readingTrail';
+import { ReviewOverlap } from './ReviewOverlap';
 
 const sides = ['A', 'B'];
 const columns = { display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 1 };
@@ -61,6 +62,7 @@ export function PublicationComparison({ rows, members }: Props) {
   const [editing, setEditing] = useState<0 | 1 | null>(null);
   const pair = pairFor(rows, params.get('relation'), params.get('against'));
   const results = params.get('panel') === 'results';
+  const studies = params.get('panel') === 'studies';
   const options = findings(rows);
   const sourceIds = Array.from(new Set(options.map((r) => r.source.source_id)));
   const reset = () => {
@@ -152,19 +154,27 @@ export function PublicationComparison({ rows, members }: Props) {
           </Box>
           <Tabs
             variant="fullWidth"
-            value={results ? 'results' : 'methods'}
+            value={studies ? 'studies' : results ? 'results' : 'methods'}
+            sx={{ '& .MuiTab-root': { minWidth: 0, px: 0.25, fontSize: { xs: 14, sm: 16 } } }}
             aria-label={t('compare.action')}
             onChange={(_, panel) => {
               const next = new URLSearchParams(params);
-              if (panel === 'results') next.set('panel', panel);
+              if (panel !== 'methods') next.set('panel', panel);
               else next.delete('panel');
               update(next, { replace: true });
             }}
           >
             <Tab value="methods" label={t('compare.methods')} />
             <Tab value="results" label={t('compare.results')} />
+            <Tab value="studies" label={t('overlap.tab')} />
           </Tabs>
-          {results ? (
+          {studies ? (
+            <ReviewOverlap
+              key={pair.map((row) => row.source.source_id).join(':')}
+              left={pair[0].source.source_url}
+              right={pair[1].source.source_url}
+            />
+          ) : results ? (
             <Stack gap={2}>
               <Stack gap={0.75} sx={{ bgcolor: 'action.hover', borderRadius: 2, p: 1.5 }}>
                 <Typography fontWeight={700} variant="body2">
@@ -233,9 +243,11 @@ export function PublicationComparison({ rows, members }: Props) {
               })}
             </Stack>
           )}
-          <Typography color="text.secondary" variant="body2">
-            {t('compare.interpret')}
-          </Typography>
+          {!studies && (
+            <Typography color="text.secondary" variant="body2">
+              {t('compare.interpret')}
+            </Typography>
+          )}
         </Stack>
       </SectionCard>
       <SectionCard title={t('research.sources')}>
