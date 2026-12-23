@@ -1,0 +1,724 @@
+[
+  {
+    "pmid": "42620831",
+    "url": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1869198/full#tab1",
+    "reports": [
+      {
+        "ref": 23,
+        "rows": [
+          1
+        ],
+        "surname": "Cao",
+        "year": "2003",
+        "source": "J Tradit Chin Med",
+        "volume": "5",
+        "fpage": "813"
+      },
+      {
+        "ref": 24,
+        "rows": [
+          2
+        ],
+        "surname": "Chen",
+        "year": "2024",
+        "source": "Chongqing Med",
+        "volume": "53",
+        "fpage": "28"
+      },
+      {
+        "ref": 25,
+        "rows": [
+          3
+        ],
+        "surname": "Gong",
+        "year": "2010",
+        "source": "Shanghai J Acupunct Moxibustion",
+        "volume": "29",
+        "fpage": "725"
+      },
+      {
+        "ref": 26,
+        "rows": [
+          4
+        ],
+        "surname": "Guo",
+        "year": "2014",
+        "source": "Chin J Basic Med Tradit Chin Med",
+        "volume": "20",
+        "fpage": "380"
+      },
+      {
+        "ref": 27,
+        "rows": [
+          5
+        ],
+        "surname": "Jang",
+        "year": "2010",
+        "source": "Chin Acupunct Moxibustion",
+        "volume": "30",
+        "fpage": "265"
+      },
+      {
+        "ref": 28,
+        "rows": [
+          6
+        ],
+        "surname": "Li",
+        "year": "2006",
+        "source": "Chin Acupunct Moxibustion",
+        "volume": "1",
+        "fpage": "8"
+      },
+      {
+        "ref": 29,
+        "rows": [
+          7
+        ],
+        "surname": "Liang",
+        "year": "2017",
+        "source": "Liaoning J Tradit Chin Med",
+        "volume": "44",
+        "fpage": "1901"
+      },
+      {
+        "ref": 30,
+        "rows": [
+          8
+        ],
+        "surname": "Shao",
+        "year": "2013",
+        "source": "Hubei J Tradit Chin Med",
+        "volume": "35",
+        "fpage": "62"
+      },
+      {
+        "ref": 31,
+        "rows": [
+          9
+        ],
+        "surname": "Shi",
+        "year": "2011",
+        "source": "Zhejiang J Tradit Chin Med",
+        "volume": "46",
+        "fpage": "289"
+      },
+      {
+        "ref": 32,
+        "rows": [
+          10
+        ],
+        "surname": "Wang",
+        "year": "2002",
+        "source": "Chin Acupunct Moxibustion",
+        "volume": "12",
+        "fpage": "15"
+      },
+      {
+        "ref": 33,
+        "rows": [
+          11
+        ],
+        "surname": "Wu",
+        "year": "2016",
+        "source": "Clin J Tradit Chin Med",
+        "volume": "28",
+        "fpage": "983",
+        "doi": "10.16448/j.cjtcm.2016.0348"
+      },
+      {
+        "ref": 34,
+        "rows": [
+          12
+        ],
+        "surname": "Wu",
+        "year": "2022",
+        "source": "Mod J Integr Tradit Chin West Med",
+        "volume": "31",
+        "fpage": "1487"
+      },
+      {
+        "ref": 35,
+        "rows": [
+          13
+        ],
+        "surname": "Yang",
+        "year": "2015",
+        "source": "J Yunnan Univ Tradit Chin Med",
+        "volume": "38",
+        "fpage": "53"
+      },
+      {
+        "ref": 36,
+        "rows": [
+          14
+        ],
+        "surname": "Yang",
+        "year": "2017",
+        "source": "J Anhui Univ Chin Med",
+        "volume": "36",
+        "fpage": "39"
+      },
+      {
+        "ref": 37,
+        "rows": [
+          15
+        ],
+        "surname": "Yu",
+        "year": "2016",
+        "source": "Hubei J Tradit Chin Med",
+        "volume": "38",
+        "fpage": "37"
+      },
+      {
+        "ref": 38,
+        "rows": [
+          16
+        ],
+        "surname": "Hadianfard",
+        "year": "2012",
+        "source": "Iran Red Crescent Med J",
+        "volume": "14",
+        "fpage": "631",
+        "pmid": "23285415"
+      },
+      {
+        "ref": 39,
+        "rows": [
+          17
+        ],
+        "surname": "Targino",
+        "year": "2008",
+        "source": "J Rehabil Med",
+        "volume": "40",
+        "fpage": "582",
+        "pmid": "18758677",
+        "doi": "10.2340/16501977-0216"
+      },
+      {
+        "ref": 40,
+        "rows": [
+          18
+        ],
+        "surname": "Zhao",
+        "year": "2009",
+        "source": "Chin Acupunct Moxibustion",
+        "volume": "29",
+        "fpage": "200"
+      },
+      {
+        "ref": 41,
+        "rows": [
+          19
+        ],
+        "surname": "Wei",
+        "year": "2006",
+        "source": "J Anhui Univ Chin Med",
+        "volume": "6",
+        "fpage": "9"
+      },
+      {
+        "ref": 42,
+        "rows": [
+          20
+        ],
+        "surname": "Chen",
+        "year": "2010",
+        "source": "Chin Med Res",
+        "volume": "23",
+        "fpage": "72"
+      },
+      {
+        "ref": 43,
+        "rows": [
+          21
+        ],
+        "surname": "Fan",
+        "year": "2012",
+        "source": "J Changchun Univ Chin Med",
+        "volume": "28",
+        "fpage": "983"
+      },
+      {
+        "ref": 44,
+        "rows": [
+          22
+        ],
+        "surname": "Jia",
+        "year": "2013",
+        "source": "J Changchun Univ Chin Med",
+        "volume": "29",
+        "fpage": "802"
+      },
+      {
+        "ref": 45,
+        "rows": [
+          23
+        ],
+        "surname": "Gong",
+        "year": "2016",
+        "source": "Med Equip",
+        "volume": "29",
+        "fpage": "87"
+      },
+      {
+        "ref": 46,
+        "rows": [
+          24
+        ],
+        "surname": "Chi",
+        "year": "2014",
+        "source": "Mod Distance Educ Chin Med",
+        "volume": "12",
+        "fpage": "54"
+      },
+      {
+        "ref": 47,
+        "rows": [
+          25
+        ],
+        "surname": "Chen",
+        "year": "2014",
+        "source": "Chin J Med Sci Technol",
+        "volume": "21",
+        "fpage": "556"
+      },
+      {
+        "ref": 48,
+        "rows": [
+          26
+        ],
+        "surname": "Deluze",
+        "year": "1992",
+        "source": "BMJ",
+        "volume": "305",
+        "fpage": "1249",
+        "pmid": "1477566",
+        "doi": "10.1136/bmj.305.6864.1249"
+      }
+    ]
+  },
+  {
+    "pmid": "41625751",
+    "url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1710642/full#T1",
+    "reports": [
+      {
+        "ref": 13,
+        "rows": [
+          1
+        ],
+        "surname": "Karatay",
+        "year": "2018",
+        "source": "Pain Med",
+        "volume": "19",
+        "fpage": "615",
+        "pmid": "29220534",
+        "doi": "10.1093/pm/pnx263"
+      },
+      {
+        "ref": 14,
+        "rows": [
+          2
+        ],
+        "surname": "Martin",
+        "year": "2006",
+        "source": "Mayo Clin Proc",
+        "volume": "81",
+        "fpage": "749",
+        "pmid": "16770975",
+        "doi": "10.4065/81.6.749"
+      },
+      {
+        "ref": 15,
+        "rows": [
+          3
+        ],
+        "surname": "Ugurlu",
+        "year": "2017",
+        "source": "Acta Reumatol Port",
+        "volume": "42",
+        "fpage": "32",
+        "pmid": "28371571"
+      },
+      {
+        "ref": 29,
+        "rows": [
+          4
+        ],
+        "surname": "Harris",
+        "year": "2005",
+        "source": "J Altern Complement Med",
+        "volume": "11",
+        "fpage": "663",
+        "pmid": "16131290",
+        "doi": "10.1089/acm.2005.11.663"
+      },
+      {
+        "ref": 16,
+        "rows": [
+          5
+        ],
+        "surname": "Assefi",
+        "year": "2005",
+        "source": "Ann Intern Med",
+        "volume": "143",
+        "fpage": "10",
+        "pmid": "15998750",
+        "doi": "10.7326/0003-4819-143-1-200507050-00005"
+      },
+      {
+        "ref": 17,
+        "rows": [
+          6
+        ],
+        "surname": "Vas",
+        "year": "2016",
+        "source": "Acupunct Med",
+        "volume": "34",
+        "fpage": "257",
+        "pmid": "26879181",
+        "doi": "10.1136/acupmed-2015-010950"
+      },
+      {
+        "ref": 18,
+        "rows": [
+          7,
+          9
+        ],
+        "surname": "Garrido-Ardila",
+        "year": "2021",
+        "source": "J Clin Med",
+        "volume": "10",
+        "fpage": "3765",
+        "pmid": "34501213",
+        "doi": "10.3390/jcm10173765"
+      },
+      {
+        "ref": 19,
+        "rows": [
+          8
+        ],
+        "surname": "Aydin Özaslan",
+        "year": "2024",
+        "source": "Turk J Phys Med Rehabil",
+        "volume": "71",
+        "fpage": "174",
+        "pmid": "40740183",
+        "doi": "10.5606/tftrd.2024.14372"
+      },
+      {
+        "ref": 27,
+        "rows": [
+          10
+        ],
+        "surname": "Hadianfard",
+        "year": "2012",
+        "source": "Iran Red Crescent Med J",
+        "volume": "14",
+        "fpage": "631",
+        "pmid": "23285415"
+      },
+      {
+        "ref": 28,
+        "rows": [
+          11
+        ],
+        "surname": "Ye",
+        "year": "2019",
+        "source": "World J Sleep Med",
+        "volume": "6",
+        "fpage": "1054"
+      },
+      {
+        "ref": 20,
+        "rows": [
+          12
+        ],
+        "surname": "Gong",
+        "year": "2010",
+        "source": "Shanghai J Acupunct Moxibust",
+        "volume": "29",
+        "fpage": "725"
+      },
+      {
+        "ref": 21,
+        "rows": [
+          13
+        ],
+        "surname": "Wu",
+        "year": "2022",
+        "source": "Mod J Integr Tradit Chin West Med",
+        "volume": "31",
+        "fpage": "1487"
+      },
+      {
+        "ref": 22,
+        "rows": [
+          14
+        ],
+        "surname": "Guo",
+        "year": "2005",
+        "source": "Chin Acupunct Moxibust",
+        "fpage": "30",
+        "pmid": "16312890",
+        "doi": "10.13703/j.0255-2930.2005.02.010"
+      },
+      {
+        "ref": 23,
+        "rows": [
+          15
+        ],
+        "surname": "Wang",
+        "year": "2004",
+        "source": "Forum Tradit Chin Med",
+        "fpage": "26"
+      },
+      {
+        "ref": 24,
+        "rows": [
+          16
+        ],
+        "surname": "Liu",
+        "year": "2002",
+        "source": "Anthol Med",
+        "fpage": "183"
+      },
+      {
+        "ref": 25,
+        "rows": [
+          17
+        ],
+        "surname": "Yang",
+        "year": "2015",
+        "source": "J Yunnan Univ Tradit Chin Med",
+        "volume": "38",
+        "fpage": "53",
+        "doi": "10.19288/j.cnki.issn.1000-2723.2015.05.012"
+      }
+    ]
+  },
+  {
+    "pmid": "41919066",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#t0001",
+    "reports": [
+      {
+        "ref": 68,
+        "rows": [
+          1
+        ],
+        "surname": "Deluze",
+        "year": "1992",
+        "source": "BMJ",
+        "volume": "305",
+        "fpage": "1249",
+        "pmid": "1477566",
+        "doi": "10.1136/bmj.305.6864.1249"
+      },
+      {
+        "ref": 57,
+        "rows": [
+          2
+        ],
+        "surname": "Harris",
+        "year": "2005",
+        "source": "J Altern Complementary Med",
+        "volume": "11",
+        "fpage": "663",
+        "pmid": "16131290",
+        "doi": "10.1089/acm.2005.11.663"
+      },
+      {
+        "ref": 69,
+        "rows": [
+          3
+        ],
+        "surname": "Martin",
+        "year": "2006",
+        "source": "Mayo Clin Proc",
+        "volume": "81",
+        "fpage": "749",
+        "pmid": "16770975",
+        "doi": "10.4065/81.6.749"
+      },
+      {
+        "ref": 58,
+        "rows": [
+          4
+        ],
+        "surname": "Targino",
+        "year": "2008",
+        "source": "J Rehabil Med",
+        "volume": "40",
+        "fpage": "582",
+        "pmid": "18758677",
+        "doi": "10.2340/16501977-0216"
+      },
+      {
+        "ref": 59,
+        "rows": [
+          5
+        ],
+        "surname": "Harris",
+        "year": "2009",
+        "source": "NeuroImage",
+        "volume": "47",
+        "fpage": "1077",
+        "pmid": "19501658",
+        "doi": "10.1016/j.neuroimage.2009.05.083"
+      },
+      {
+        "ref": 70,
+        "rows": [
+          6
+        ],
+        "surname": "Itoh",
+        "year": "2010",
+        "source": "ChinMed",
+        "volume": "5",
+        "fpage": "11",
+        "pmid": "20331844",
+        "doi": "10.1186/1749-8546-5-11"
+      },
+      {
+        "ref": 60,
+        "rows": [
+          7
+        ],
+        "surname": "Hadianfard",
+        "year": "2012",
+        "source": "Iran Red Crescent Med J",
+        "volume": "14",
+        "fpage": "631",
+        "pmid": "23285415"
+      },
+      {
+        "ref": 61,
+        "rows": [
+          8
+        ],
+        "surname": "Casanueva",
+        "year": "2014",
+        "source": "Rheumatol Int",
+        "volume": "34",
+        "fpage": "861",
+        "pmid": "23609584",
+        "doi": "10.1007/s00296-013-2759-3"
+      },
+      {
+        "ref": 62,
+        "rows": [
+          9
+        ],
+        "surname": "Dias",
+        "year": "2016",
+        "source": "J Integr Med",
+        "volume": "14",
+        "fpage": "29",
+        "pmid": "26778226",
+        "doi": "10.1016/S2095-4964(16)60235-2"
+      },
+      {
+        "ref": 63,
+        "rows": [
+          11
+        ],
+        "surname": "Karatay",
+        "year": "2018",
+        "source": "Pain Med",
+        "volume": "19",
+        "fpage": "615",
+        "pmid": "29220534",
+        "doi": "10.1093/pm/pnx263"
+      },
+      {
+        "ref": 64,
+        "rows": [
+          12
+        ],
+        "surname": "Castro-Sánchez",
+        "year": "2020",
+        "source": "Acupuncture Med",
+        "volume": "38",
+        "fpage": "140",
+        "pmid": "31986897",
+        "doi": "10.1136/acupmed-2017-011504"
+      },
+      {
+        "ref": 65,
+        "rows": [
+          13
+        ],
+        "surname": "Schweiger",
+        "year": "2020",
+        "source": "Nutrients",
+        "volume": "12",
+        "fpage": "821",
+        "pmid": "32204554",
+        "doi": "10.3390/nu12030821"
+      },
+      {
+        "ref": 66,
+        "rows": [
+          14
+        ],
+        "surname": "Garrido-Ardila",
+        "year": "2021",
+        "source": "J Clin Med",
+        "volume": "10",
+        "fpage": "3765",
+        "pmid": "34501213",
+        "doi": "10.3390/jcm10173765"
+      },
+      {
+        "ref": 71,
+        "rows": [
+          15
+        ],
+        "surname": "Boggiss",
+        "year": "2022",
+        "source": "J Lasers Med Sci",
+        "volume": "13",
+        "fpage": "e53",
+        "pmid": "37041781",
+        "doi": "10.34172/jlms.2022.53"
+      },
+      {
+        "ref": 67,
+        "rows": [
+          16
+        ],
+        "surname": "Baelz",
+        "year": "2023",
+        "source": "Acta Sci Health Sci",
+        "volume": "45",
+        "fpage": "e61315",
+        "doi": "10.4025/actascihealthsci.v45i1.61315"
+      },
+      {
+        "ref": 72,
+        "rows": [
+          17
+        ],
+        "surname": "Moreira",
+        "year": "2023",
+        "source": "J Acupunct Meridian Stud",
+        "volume": "16",
+        "fpage": "139",
+        "pmid": "37609769",
+        "doi": "10.51507/j.jams.2023.16.4.139"
+      },
+      {
+        "ref": 73,
+        "rows": [
+          18
+        ],
+        "surname": "Murphy",
+        "year": "2024",
+        "source": "J Pain",
+        "volume": "25",
+        "fpage": "104622",
+        "pmid": "38986891",
+        "doi": "10.1016/j.jpain.2024.104622"
+      }
+    ]
+  }
+]

@@ -1,4 +1,24 @@
 {
+  "overlap": {
+    "tab": "Trials",
+    "table": "Table 1",
+    "ref": "ref. {{n}}",
+    "shared_one": "At least 1 shared report",
+    "shared_other": "At least {{count}} shared reports",
+    "scope": "Both reviews list this research in their inclusion tables. Its contribution to the selected findings has not been established.",
+    "noMatch": "No matching identifier found",
+    "pending": "Needs checking ({{n}})",
+    "excluded": "Similar citations are excluded from the shared count.",
+    "criteria": "Same first author surname, year, journal, volume and first page. No shared identifier.",
+    "conflict": "Identifiers conflict.",
+    "limit": "Comparison coverage",
+    "missing": "Trial table not indexed.",
+    "coverage": "{{n}} of {{total}} references have a PMID or DOI in the bibliography.",
+    "repeat": "Reference {{n}} appears in rows {{rows}} and is counted once.",
+    "unknown": "Overlap undetermined",
+    "incomplete": "Two distinct, indexed trial tables are needed to compare references.",
+    "caution": "Only identical PMIDs or DOIs count. Several reports may describe a single trial. No match does not establish independence."
+  },
   "compare": {
     "action": "Compare publications",
     "choose": "Choose finding {{side}}",

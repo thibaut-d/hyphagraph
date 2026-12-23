@@ -1,4 +1,24 @@
 {
+  "overlap": {
+    "tab": "Essais",
+    "table": "Tableau 1",
+    "ref": "réf. {{n}}",
+    "shared_one": "Au moins 1 publication commune",
+    "shared_other": "Au moins {{count}} publications communes",
+    "scope": "Les deux revues incluent ces travaux. Leur contribution aux deux résultats sélectionnés reste à vérifier.",
+    "noMatch": "Aucun identifiant commun repéré",
+    "pending": "À vérifier ({{n}})",
+    "excluded": "Ces références se ressemblent mais ne sont pas comptées comme communes.",
+    "criteria": "Même nom de famille du premier auteur, même année, revue, volume et première page. Aucun identifiant commun.",
+    "conflict": "Les identifiants se contredisent.",
+    "limit": "Couverture de la comparaison",
+    "missing": "Tableau d’essais non indexé.",
+    "coverage": "{{n}} références sur {{total}} avec PMID ou DOI dans la bibliographie.",
+    "repeat": "La référence {{n}} figure aux lignes {{rows}}. Elle est comptée une seule fois.",
+    "unknown": "Recoupement indéterminé",
+    "incomplete": "Deux tableaux d’essais distincts et indexés sont nécessaires pour comparer les références.",
+    "caution": "Seuls les PMID ou DOI identiques sont comptés. Plusieurs articles peuvent décrire un même essai. L’absence de correspondance ne prouve pas l’indépendance des données."
+  },
   "compare": {
     "action": "Comparer les publications",
     "choose": "Choisir le résultat {{side}}",
