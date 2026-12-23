@@ -1,5 +1,6 @@
 import { Box, Divider, Link, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { PrimaryReportButton } from './PrimaryReportButton';
 import { candidates, citationFor, type Plot, type PlotRow } from './contributions';
 
 const disclosure = {
@@ -160,6 +161,7 @@ export function Contributions({ a, b }: { a?: Plot; b?: Plot }) {
               <Box component="summary" sx={disclosure}>
                 {left.label}
               </Box>
+              <PrimaryReportButton a={a} b={b} left={left} right={right} />
               <Typography variant="body2">{t('plots.denominator')}</Typography>
               <Trial plot={a} row={left} side="A" />
               <Divider />
