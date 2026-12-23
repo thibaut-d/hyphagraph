@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-85) contains 2,895
-selected sources, 7,053 active relations, 2,126 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-86) contains 2,895
+selected sources, 7,152 active relations, 2,116 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-85/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-86/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1011,8 +1011,31 @@ admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
     API error. Deferrals: `PAIN-MA-85/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42174574, 42058481, 42046845, 42016156, 42010612, 41924677,
     41858088, 41816993, 41760141, 41648698.
-- [ ] PAIN-MA-86 Review 10 chronic low back pain sources covering assistive devices, core training, yoga, Tai Chi, aquatic exercise, brain stimulation and mood.
-  - Owner: unassigned
+- [x] PAIN-MA-86 Review 10 chronic low back pain sources covering assistive devices, core training, yoga, Tai Chi, aquatic exercise, brain stimulation and mood.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T04:21:46Z | Done: 2026-12-23T04:48:00Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-86/BRIEF.md`, about 640k tokens
+    in all. Full text was read for 9 sources; 42680183 (Cochrane, lumbar supports) is embargoed,
+    abstract only.
+  - Claude Code review:
+    - 42088229 spans first joined a drafter's own reading of the Figure 6 image to the league
+      row. They were redrafted to quote only the published league tables; figure values sit in
+      the notes.
+    - 41896883 tDCS over the DLPFC -> disability set to uncertain: the CI excludes 0 but the
+      Results text calls it not significant (p = 0.53).
+    - `chronic-nonspecific-low-back-pain` rewritten to the existing
+      `chronic-non-specific-low-back-pain` (32 roles).
+    - Every quote checked against the article or its supplement. Strict local validation
+      holds 0.
+  - Admitted 99 of 99 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T044258Z-pre-pain-ma-86.dump`) and a clean rolled-back preview. Read
+    back 99: 65 supporting, 23 neutral, 11 uncertain.
+  - Entity resolution sent `aquatic-exercise` and `land-based-exercise` (separate nodes of the
+    41704683 network) to `exercise`. Following the PAIN-MA-80 policy, both were created under
+    `exercise`; 31 roles from this and earlier batches were re-linked, 0 refused.
+    - Backup: `hyphagraph-20261223T044543Z-pre-pain-ma-86-subtypes.dump`.
+    - Script: `PAIN-MA-86/subtypes/`.
+  - Corpus after: 7,152 active relations, 2,116 sources uncovered. Readings re-warmed with no
+    API error. Deferrals: `PAIN-MA-86/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42680183, 42089060, 42088229, 42058410, 41971670, 41896883,
     41804330, 41757298, 41704683, 41625548.
 - [ ] PAIN-MA-87 Review 10 fibromyalgia sources covering physiotherapy, exercise adherence, balneotherapy, CBT and ACT, complementary medicine, sleep apnea and caregivers.
@@ -1853,9 +1876,13 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
 **After the bounded pilot**
 
 - [ ] KW-13 · P1 (12) · Add saved questions and layouts, reusable filters, controlled larger projections and CSV mapping with a pilot interchange sample. Record loss and verify round trips.
+  - Plan · Start at `0f526b6`. Extend the simulated picker and isolated question service with scoped saved views, explicit filter reuse, reauthorization and bounded expansion. Stage H0 CSV against the pinned manifest and reuse versioned import. Test stale access, shared branches, incomplete rows, formula escaping, round trips, mobile and desktop. No production storage, paid calls or assumed partner format. Continue with documentary operations and independent evaluation preparation. Risks include hidden filter changes, data leakage and lossy flattening.
 - [ ] KW-14 · P1 (12) · Expand instrument, scoring-rule and sequence descriptions, table and diagram extraction, complex manual alignments and optional eligible-only summaries. Keep the documentary boundary.
+  - Plan · Extend only the isolated proposal, review and reading services. Use versioned, pinned structured visual inputs, preserve documentary thresholds and ordered references, journal explicit partitions of ambiguous groups, and build optional source-linked extracts from current eligible members only. Exercise missing visual checks, crossed or incomplete groups, undo, stale projections and empty scopes. No patient data, automated scores, inferred equivalence or unreviewed OCR.
 - [ ] KW-15 · P1 (12) · Run the separate fidelity and matched-time protocols on fresh material with independent reviewers. Report raw units, denominator rules, ambiguity and critical residuals. RQ07.
+  - Plan · Reuse the KW-06 rehearsal arithmetic. Validate separate material, independent role assignments, paired crossover sessions and interruptions. Exercise empty, partial, unresolved and critical cases on simulations. Independent human reviewers and unseen adjudicated lots are unavailable. Keep actual results open.
 - [ ] KW-16 · P2 (13–15) · Define source refresh and expert governance at scale, measure performance, test a second real domain and assess external adapters against confirmed samples.
+  - Independent preparation while KW-15 waits · Benchmark bounded resolution, verify a second domain against pinned upstream CSV samples, and document refresh, governance and adapter limits. Do not equate example throughput with deployment performance or treat unconfirmed partner formats as tested.
 
 ### Validation
 
