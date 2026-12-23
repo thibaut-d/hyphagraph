@@ -1,4 +1,4 @@
-import type { TFunction } from "i18next";
+import { assertionText, type ReadingTrail } from "../research/readingTrail";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -19,13 +19,8 @@ import type { SourceRead } from "../../types/source";
 interface SourceEvidenceSectionProps {
   source: SourceRead;
   relations: RelationRead[];
-}
-
-interface EvidenceStatement {
-  relationId: string;
-  relationKind: string;
-  direction: string;
-  text: string;
+  trail?: ReadingTrail;
+  selectedId?: string;
 }
 
 function resolveLocalizedText(
@@ -43,61 +38,41 @@ function resolveLocalizedText(
   return value[preferredLanguage] || value.en || Object.values(value)[0] || null;
 }
 
-function buildEvidenceStatements(
-  relations: RelationRead[],
-  t: TFunction,
-  preferredLanguage: string,
-) {
-  const seen = new Set<string>();
-  const statements: EvidenceStatement[] = [];
-
-  relations.forEach((relation) => {
-    const text = resolveLocalizedText(relation.notes, preferredLanguage)?.trim();
-    if (!text) {
-      return;
-    }
-
-    const dedupeKey = `${relation.id}:${text}`;
-    if (seen.has(dedupeKey)) {
-      return;
-    }
-
-    seen.add(dedupeKey);
-    statements.push({
-      relationId: relation.id,
-      relationKind: relation.kind || t("sources.unknown_relation_kind", "Uncategorized"),
-      direction: relation.direction || t("relation.no_direction", "No direction"),
-      text,
-    });
-  });
-
-  return statements;
-}
-
 export function SourceEvidenceSection({
   source,
   relations,
+  trail,
+  selectedId,
 }: SourceEvidenceSectionProps) {
   const { t, i18n } = useTranslation();
   const preferredLanguage = i18n?.language || "en";
   const sourceSummary = resolveLocalizedText(source.summary, preferredLanguage);
-  const statements = buildEvidenceStatements(relations, t, preferredLanguage);
+  const statements = relations.flatMap((relation) => {
+    const text = assertionText(relation);
+    return text && relation.id !== selectedId ? [{
+      relationId: relation.id,
+      relationKind: relation.kind || t("sources.unknown_relation_kind", "Uncategorized"),
+      direction: relation.direction || t("relation.no_direction", "No direction"),
+      text,
+    }] : [];
+  });
   const hasEvidence = Boolean(sourceSummary) || statements.length > 0;
 
+  if (selectedId && !hasEvidence) return null;
   return (
     <Paper id="source-evidence" sx={{ p: 3 }}>
       <Stack spacing={2.5}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <FormatQuoteIcon color="primary" />
           <Typography variant="h5">
-            {t("sources.evidence_statements", "Source-backed statements")}
+            {t("sources.evidence_statements", "Publication and extractions")}
           </Typography>
         </Box>
 
         <Typography variant="body2" color="text.secondary">
           {t(
             "sources.evidence_statements_description",
-            "Read the document-grounded summary and recorded statements before curating new extractions."
+            "Check extracted assertions against the publication."
           )}
         </Typography>
 
@@ -105,7 +80,7 @@ export function SourceEvidenceSection({
           <Alert severity="info">
             {t(
               "sources.no_evidence_statements",
-              "No source-backed summary or statement excerpts are recorded yet. Review the linked relations below or extract new evidence."
+              "No summary or extracted assertion is available."
             )}
           </Alert>
         ) : (
@@ -126,7 +101,7 @@ export function SourceEvidenceSection({
             {statements.length > 0 && (
               <Box>
                 <Typography variant="subtitle2" sx={{ mb: 1 }}>
-                  {t("sources.recorded_statements", "Recorded statements")}
+                  {t("sources.recorded_statements", "Extracted assertions")}
                 </Typography>
                 <Stack spacing={1.5}>
                   {statements.map((statement) => (
@@ -140,12 +115,13 @@ export function SourceEvidenceSection({
                           <Chip label={statement.relationKind} size="small" />
                           <Chip label={statement.direction} size="small" variant="outlined" />
                         </Box>
-                        <Typography variant="body2" sx={{ fontStyle: "italic" }}>
-                          "{statement.text}"
+                        <Typography variant="body2">
+                          {statement.text}
                         </Typography>
                         <Link
                           component={RouterLink}
                           to={`/relations/${statement.relationId}`}
+                          state={trail ? { reading: { ...trail, focusId: statement.relationId } } : undefined}
                           underline="hover"
                           sx={{ width: "fit-content" }}
                         >

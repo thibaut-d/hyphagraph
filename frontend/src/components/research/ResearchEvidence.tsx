@@ -15,24 +15,14 @@ import {
   Typography,
   alpha,
 } from '@mui/material';
-import Open from '@mui/icons-material/OpenInNewRounded';
+import { ExtractedFinding } from './ExtractedFinding';
+import { roleKeys, type ReadingTrail } from './readingTrail';
 import { getExplanation } from '../../api/explanations';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { claimPath, participantName } from '../../utils/claimPresentation';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { DirectionBadge, SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
-
-const roles: Record<string, string> = {
-  agent: 'roleAgent',
-  condition: 'roleCondition',
-  target: 'roleTarget',
-  control_group: 'roleControl',
-  outcome: 'roleOutcome',
-  population: 'rolePopulation',
-  subject: 'roleSubject',
-  object: 'roleObject',
-};
 
 import { bindEvidence } from './researchSelection';
 
@@ -85,8 +75,8 @@ export function ResearchEvidence({
     );
   const { relation, source } = current;
   const publications = Array.from(new Set(rows.map((r) => r.relation.source_id)));
-  const text = relation.evidence_context?.assertion_text;
   const members = [...claim.participants, ...claim.comparators];
+  const trail: ReadingTrail = { query: params.toString(), sourceId: source.source_id, focusId: id, members };
   const title = source.source_title || t('research.unknown');
   const weight = new Intl.NumberFormat(i18n.language, { maximumSignificantDigits: 4 });
   return (
@@ -108,7 +98,7 @@ export function ResearchEvidence({
               const first = records[0].source;
               return (
                 <Stack key={key} gap={1} py={2}>
-                  <Link component={RouterLink} to={'/sources/' + key} state={{ fromResearchSource: key }} fontWeight={700}>
+                  <Link component={RouterLink} to={'/sources/' + key} state={{ reading: { ...trail, sourceId: key, focusId: key === source.source_id ? id : undefined } }} fontWeight={700}>
                     {first.source_title || t('research.unknown')} {first.source_year}
                   </Link>
                   {records.map(({ relation: r, source: c }) => (
@@ -205,8 +195,8 @@ export function ResearchEvidence({
                       }}
                     >
                       <Typography component="span" color="text.secondary" fontSize={13}>
-                        {roles[r.role_type]
-                          ? t('research.' + roles[r.role_type])
+                        {roleKeys[r.role_type]
+                          ? t('research.' + roleKeys[r.role_type])
                           : r.role_type.replace(/_/g, ' ')}
                       </Typography>
                       {known
@@ -218,30 +208,14 @@ export function ResearchEvidence({
                 {!relation.roles.length && <Typography>{t('research.missing')}</Typography>}
               </Box>
             </Box>
-            <Stack gap={0.75}>
-              <Typography variant="body2" color="text.secondary">
-                {t('research.text')}
-              </Typography>
-              <Typography>
-                {typeof text === 'string' && text.trim() ? text : t('research.noText')}
-              </Typography>
-              <Link component={RouterLink} to={'/sources/' + source.source_id} state={{ fromResearchSource: source.source_id }} fontWeight={700}>
+            <Stack gap={1.5}>
+              <ExtractedFinding relation={relation} url={source.source_url} />
+              <Link component={RouterLink} to={'/sources/' + source.source_id} state={{ reading: trail }} fontWeight={700}>
                 {title} {source.source_year}
               </Link>
             </Stack>
             <Stack direction="row" flexWrap="wrap" gap={1}>
-              {/^https?:\/\//i.test(source.source_url) && (
-                <Button
-                  component="a"
-                  href={source.source_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  endIcon={<Open />}
-                >
-                  {t('research.read')}
-                </Button>
-              )}
-              <Button component={RouterLink} to={'/relations/' + relation.id} state={{ fromResearchRelation: relation.id }}>
+              <Button component={RouterLink} to={'/relations/' + relation.id} state={{ reading: trail }}>
                 {t('research.relationRecord')}
               </Button>
             </Stack>

@@ -64,7 +64,13 @@ describe("RelationDetailView", () => {
       kind: "treats",
       direction: "supports",
       confidence: signedIn ? 0.82 : null,
-      scope: { population: "adults" },
+      scope: { population: "adults", comparator: "Matched comparison" },
+      evidence_context: {
+        assertion_text: "Extracted text",
+        statistical_support: "CI [1, 2]",
+        sample_size_text: "Two cohorts",
+        sample_size: 40,
+      },
       notes: "Explicitly stated in the abstract.",
       created_with_llm: null,
       status: "confirmed",
@@ -117,7 +123,7 @@ describe("RelationDetailView", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "treats" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Extraction details" })).toBeInTheDocument();
     });
 
     expect(screen.getByText("aspirin • headache")).toBeInTheDocument();
@@ -127,12 +133,16 @@ describe("RelationDetailView", () => {
     expect(screen.getByText("aspirin")).toBeInTheDocument();
     expect(screen.getByText("headache")).toBeInTheDocument();
     expect(screen.getByText("Explicitly stated in the abstract.")).toBeInTheDocument();
-    expect(screen.getByText(/Document-grounded relation/)).toBeInTheDocument();
+    expect(screen.getByText("Extracted text")).toBeInTheDocument();
+    expect(screen.getByText("CI [1, 2]")).toBeInTheDocument();
+    expect(screen.getByText("Two cohorts")).toBeInTheDocument();
+    expect(screen.getByText("Matched comparison")).toBeInTheDocument();
+    expect(screen.getByText(/Status and confidence/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "View source" })).toHaveAttribute("href", "/sources/src-1");
     if (signedIn) {
       expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute("href", "/relations/rel-1/edit");
     } else {
-      expect(screen.queryByText(/Confidence: 0%/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Confidence.*0%/)).not.toBeInTheDocument();
       expect(screen.queryByRole("link", { name: "Edit" })).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
     }

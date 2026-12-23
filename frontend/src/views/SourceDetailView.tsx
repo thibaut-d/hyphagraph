@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useNotification } from "../notifications/NotificationContext";
 import { useAuthContext } from "../auth/AuthContext";
@@ -11,6 +11,7 @@ import {
   Stack,
 } from "@mui/material";
 
+import { assertionText, readingTrail, selectedRelation } from "../components/research/readingTrail";
 import { getSource, deleteSource } from "../api/sources";
 import { deleteRelation } from "../api/relations";
 import { uploadAndExtract, startExtractFromUrlJob } from "../api/extraction";
@@ -32,6 +33,7 @@ import { useSourceRelations } from "../hooks/useSourceRelations";
 export function SourceDetailView() {
   const { id } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
+  const { state } = useLocation();
   const { t } = useTranslation();
   const { showError } = useNotification();
   const navigate = useNavigate();
@@ -69,6 +71,7 @@ export function SourceDetailView() {
     }
 
     const sourceData = await getSource(id);
+    if (sourceData.id !== id) throw new Error("Source ID mismatch");
     await reloadRelations();
     return sourceData;
   }, [id, reloadRelations]);
@@ -326,30 +329,27 @@ export function SourceDetailView() {
   const hasUrl = !!source.url;
   const hasRelations = relations.length > 0;
   const isHighQuality = source.trust_level != null && source.trust_level >= 0.75;
-  const statementCount = relations.filter((relation) => {
-    if (!relation.notes) {
-      return false;
-    }
-
-    if (typeof relation.notes === "string") {
-      return relation.notes.trim().length > 0;
-    }
-
-    return Object.values(relation.notes).some((value) => value.trim().length > 0);
-  }).length;
+  const trail = readingTrail(state, source.id);
+  const ownRelations = relations.filter((relation) => relation.source_id === source.id);
+  const selected = selectedRelation(ownRelations, source.id, trail?.focusId);
+  const statementCount = ownRelations.filter(assertionText).length;
 
   return (
-    <Stack spacing={3}>
+    <Stack spacing={2} sx={{ maxWidth: 1050, mx: "auto", overflowWrap: "anywhere" }}>
       <SourceMetadataSection
         source={source}
-        relationsCount={relations.length}
+        trail={trail}
+        selected={selected}
+        relationsCount={ownRelations.length}
         statementsCount={statementCount}
         onDelete={user ? () => setDeleteDialogOpen(true) : undefined}
       />
 
       <SourceEvidenceSection
         source={source}
-        relations={relations}
+        relations={ownRelations}
+        trail={trail}
+        selectedId={selected?.id}
       />
 
       {user && extractionPreview && (
@@ -363,7 +363,8 @@ export function SourceDetailView() {
       )}
 
       <SourceRelationsSection
-        relations={relations}
+        relations={ownRelations}
+        trail={trail}
         relationsError={relationsError}
         highlightedRelationId={highlightedRelationId}
         onDeleteRelation={user ? openDeleteRelationDialog : undefined}
