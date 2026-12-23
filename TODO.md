@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-100) contains 2,895
-selected sources, 8,353 active relations, 2,044 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-101) contains 2,895
+selected sources, 8,490 active relations, 2,034 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-100/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-101/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1270,8 +1270,28 @@ Claude Code review), unless Codex resumes.
     API error. Register `PAIN-MA-100/verifie.csv`.
   - PMIDs: 41769568, 41494147, 41042338, 41440522, 41356326, 41224648, 41204536, 41178988, 41156116,
     41148279.
-- [ ] PAIN-MA-101 Review 10 fibromyalgia sources covering eating and swallowing problems, traditional Chinese medicine, voxel-based morphometry, exercise dose and type, telerehabilitation, vitamin D, tDCS and endocannabinoids.
-  - Owner: unassigned
+- [x] PAIN-MA-101 Review 10 fibromyalgia sources covering eating and swallowing problems, traditional Chinese medicine, voxel-based morphometry, exercise dose and type, telerehabilitation, vitamin D, tDCS and endocannabinoids.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T22:07:15Z | Done: 2026-12-23T22:24:18Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-101/BRIEF.md`, about 600k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 17 results set to uncertain: 14 network contrasts of 36444171 (FIQ, sleep,
+    depression, anxiety labelled SMD with values 1.9 to 12, likely raw scale points); 37123268
+    movement-techniques pain (the Discussion says yoga and tai chi were not significant);
+    36381652 pooled plasma OEA (interval starts at 0.00); 37347255 GERD prevalence (cited
+    studies and n = 760 match neither study in Table 4).
+  - Drafters' deferrals accepted: 36248603 head-to-head cells (caption orientation contradicts the
+    text) and rankings; 36444171 pool-based aerobic anxiety (CI bound sign differs); 37123268
+    overall pain SMD (point outside the printed interval); vitamin D SF-36 role physical and
+    bodily pain (text says no improvement, intervals exclude 0). Vitamin D SF-36 and BDI rows come
+    from uncontrolled cohorts: uncertain as drafted.
+  - Admitted 137 of 137 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T222043Z-pre-pain-ma-101.dump`) and a clean rolled-back preview at the
+    first attempt. Read back 137: 81 supporting, 30 neutral, 26 uncertain.
+  - Entity resolution: pain-intensity -> pain (26), tender-point-count -> tender-points (5), and
+    single synonyms (social-function, health-status for SF-36 general health, spelling
+    pain-catastrophising). No qualifier lost; no subtype needed.
+  - Corpus after: 8,490 active relations, 2,034 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-101/verifie.csv`.
   - PMIDs: 37347255, 37325034, 37229427, 37123268, 37097721, 37048833, 36444171, 36435660, 36381652,
     36248603.
 - [ ] PAIN-MA-102 Review 10 chronic pelvic pain sources covering urologic pain flares, catastrophizing, alpha-blocker and Chinese medicine combinations, acupuncture, oral drugs, pentosan polysulfate, shock waves and bladder pain syndrome interventions.
