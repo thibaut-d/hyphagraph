@@ -24,6 +24,9 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { DirectionBadge, SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 
+import CompareIcon from '@mui/icons-material/CompareArrowsRounded';
+import { PublicationComparison } from './PublicationComparison';
+import { pairFor } from './comparison';
 import { bindEvidence } from './researchSelection';
 
 export function ResearchEvidence({
@@ -52,6 +55,10 @@ export function ResearchEvidence({
         {t('research.missing')}
       </Alert>
     );
+  const members = [...claim.participants, ...claim.comparators];
+  if (params.get('layer') === 'compare') {
+    return <PublicationComparison rows={rows} members={members} />;
+  }
   const id = params.get('relation') ?? rows[0].relation.id;
   const current = rows.find((r) => r.relation.id === id);
   const sources = params.get('layer') === 'sources';
@@ -75,12 +82,34 @@ export function ResearchEvidence({
     );
   const { relation, source } = current;
   const publications = Array.from(new Set(rows.map((r) => r.relation.source_id)));
-  const members = [...claim.participants, ...claim.comparators];
-  const trail: ReadingTrail = { query: params.toString(), sourceId: source.source_id, focusId: id, members };
+  const offer = pairFor(rows, source.statement_kind === 'finding' ? id : null, null);
+  const trail: ReadingTrail = {
+    query: params.toString(),
+    sourceId: source.source_id,
+    focusId: id,
+    members,
+  };
   const title = source.source_title || t('research.unknown');
   const weight = new Intl.NumberFormat(i18n.language, { maximumSignificantDigits: 4 });
   return (
     <Stack gap={2}>
+      {offer && (
+        <Button
+          variant="contained"
+          startIcon={<CompareIcon />}
+          sx={{ alignSelf: { sm: 'start' }, minHeight: 44 }}
+          onClick={() => {
+            const next = new URLSearchParams(params);
+            next.set('layer', 'compare');
+            next.set('relation', offer[0].relation.id);
+            next.set('against', offer[1].relation.id);
+            next.delete('panel');
+            update(next);
+          }}
+        >
+          {t('compare.action')}
+        </Button>
+      )}
       <SectionCard>
         <Tabs
           value={sources ? 'sources' : 'relation'}
@@ -98,7 +127,18 @@ export function ResearchEvidence({
               const first = records[0].source;
               return (
                 <Stack key={key} gap={1} py={2}>
-                  <Link component={RouterLink} to={'/sources/' + key} state={{ reading: { ...trail, sourceId: key, focusId: key === source.source_id ? id : undefined } }} fontWeight={700}>
+                  <Link
+                    component={RouterLink}
+                    to={'/sources/' + key}
+                    state={{
+                      reading: {
+                        ...trail,
+                        sourceId: key,
+                        focusId: key === source.source_id ? id : undefined,
+                      },
+                    }}
+                    fontWeight={700}
+                  >
                     {first.source_title || t('research.unknown')} {first.source_year}
                   </Link>
                   {records.map(({ relation: r, source: c }) => (
@@ -210,12 +250,21 @@ export function ResearchEvidence({
             </Box>
             <Stack gap={1.5}>
               <ExtractedFinding relation={relation} url={source.source_url} />
-              <Link component={RouterLink} to={'/sources/' + source.source_id} state={{ reading: trail }} fontWeight={700}>
+              <Link
+                component={RouterLink}
+                to={'/sources/' + source.source_id}
+                state={{ reading: trail }}
+                fontWeight={700}
+              >
                 {title} {source.source_year}
               </Link>
             </Stack>
             <Stack direction="row" flexWrap="wrap" gap={1}>
-              <Button component={RouterLink} to={'/relations/' + relation.id} state={{ reading: trail }}>
+              <Button
+                component={RouterLink}
+                to={'/relations/' + relation.id}
+                state={{ reading: trail }}
+              >
                 {t('research.relationRecord')}
               </Button>
             </Stack>
