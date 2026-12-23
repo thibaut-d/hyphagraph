@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-96) contains 2,895
-selected sources, 7,812 active relations, 2,079 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-97) contains 2,895
+selected sources, 7,932 active relations, 2,070 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-96/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-97/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1159,8 +1159,34 @@ Claude Code review), unless Codex resumes.
     API error. Register `PAIN-MA-96/verifie.csv`.
   - PMIDs: 41743446, 41742182, 41684928, 41675639, 41668890, 41462252, 41403592, 41306462, 41268238,
     41244554.
-- [ ] PAIN-MA-97 Review 10 irritable bowel syndrome sources covering global and student prevalence, gut flora, chromogranin A, immune status, Si Shen Wan, allergic rhinitis, drug safety, antidepressants and acupoint application.
-  - Owner: unassigned
+- [x] PAIN-MA-97 Review 10 irritable bowel syndrome sources covering global and student prevalence, gut flora, chromogranin A, immune status, Si Shen Wan, allergic rhinitis, drug safety, antidepressants and acupoint application.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T20:23:51Z | Done: 2026-12-23T20:39:53Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-97/BRIEF.md`, about 580k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 10 results set to uncertain:
+    - 40511506: allergic rhinitis and IBS, both directions; the abstract attaches each OR to the
+      opposite direction from the full text and forest plots.
+    - 40903688: TNF-alpha, PLR and fecal calprotectin (a summary sentence says p > 0.05 against
+      plots at p < 0.00001), and IL-10 (SMD vs MD label).
+    - 40994804: three significant chromogranin A density results; the abstract says higher in IBS,
+      Table 2 and the Discussion say lower, and the duodenum SMD is -12.08.
+    - 40471839: plecanatide RR not significant while its NNH is.
+  - Deferred at review: 10 number-needed-to-harm rows (40471839) that restate the RR comparison
+    for the same drug (double counting).
+  - Deferrals by the drafters (all in `disposition.csv`):
+    - 40190543 (acupoint application): whole source; its only pooled result prints an interval
+      that excludes its own estimate, with mixed controls. The source has no relation.
+    - 40903688: IL-6 (upper bound contradicts the p value) and sensitivity estimates.
+    - 40994804: the abstract's "higher CgA density" claim with no matching estimate.
+    - Plus single-study rows, moderator tests and sensitivity analyses.
+  - Admitted 120 of 120 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T203609Z-pre-pain-ma-97.dump`) and a clean rolled-back preview at the first
+    attempt. Read back 120: 81 supporting, 23 uncertain, 13 neutral, 3 contradicting.
+  - Entity resolution merged nothing; no subtype was needed. New entities include the five gut
+    genus abundances, `chromogranin-a-cell-density`, `medical-students`, `allergic-rhinitis` and the
+    three Si Shen Wan regimens.
+  - Corpus after: 7,932 active relations, 2,070 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-97/verifie.csv`.
   - PMIDs: 41488823, 41473163, 41112576, 40994804, 40903688, 40529486, 40511506, 40471839, 40371198,
     40190543.
 - [ ] PAIN-MA-98 Review 10 temporomandibular disorder sources covering AI diagnosis on MRI and in management, intra-articular injections, arthrocentesis irrigants, injectable PRF, disc repositioning surgery, needling, splints, conservative care and global prevalence.
