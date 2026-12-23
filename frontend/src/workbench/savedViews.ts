@@ -1,4 +1,13 @@
-import { evidenceScopes, readings, type Corpus, type EvidenceScope, type Selection } from './model';
+import {
+  evidenceScopes,
+  initialSelection,
+  readings,
+  type Corpus,
+  type EvidenceScope,
+  type Question,
+  type Selection,
+} from './model';
+import { participants, project } from './projection';
 import { reportFor } from './reportSets';
 
 export interface SavedView {
@@ -9,11 +18,37 @@ export interface SavedView {
   policy?: string;
 }
 
-export function readViews(raw: string, corpus: Corpus, snapshot: string): SavedView[] {
+function validReferences(q: Question, s: Selection) {
+  // Validate identities across collapsed branches without changing the active evidence scope.
+  const layout = { ...initialSelection(q), focus: s.focus };
+  const nodes = new Set(project(q, 'allEvidence', layout).nodes.map((n) => n.id));
+  const pins = new Set(nodes);
+  if (q.reviewMap) {
+    // Pins survive a change of finding, while the selected participant belongs to the focus.
+    for (const { id, term } of q.branches) {
+      nodes.add(term.name);
+      pins.add('finding:' + term.name);
+      for (const member of participants(q, id)) pins.add('finding:' + member.name);
+    }
+  } else if (!q.series) {
+    for (const member of participants(q, s.focus)) nodes.add(member.name);
+  }
+  return (
+    (s.node === undefined || nodes.has(s.node)) &&
+    (s.participant === undefined ||
+      (q.reviewMap && participants(q, s.focus).some((term) => term.name === s.participant))) &&
+    s.pins.every((id) => pins.has(id))
+  );
+}
+
+export function readViews(raw: string, corpus: Corpus, snapshot: string) {
   const values: unknown = JSON.parse(raw);
   if (!Array.isArray(values)) throw new Error('Invalid saved views');
   const names = new Set<string>();
-  for (const { name, selection: s, scope, policy } of values as SavedView[]) {
+  const items: SavedView[] = [];
+  for (const entry of values as SavedView[]) {
+    if (!entry?.selection) continue;
+    const { name, selection: s, scope, policy } = entry;
     const q = corpus.questions.find((item) => item.key === s.key);
     if (
       !q ||
@@ -37,8 +72,9 @@ export function readViews(raw: string, corpus: Corpus, snapshot: string): SavedV
       !Array.isArray(s.expanded) ||
       !s.expanded.every((id) => q.branches.some((b) => b.detail?.id === id)) ||
       !Array.isArray(s.pins) ||
-      !s.pins.every((id) => typeof id === 'string') ||
-      ![s.participant, s.node].every((v) => v === undefined || typeof v === 'string') ||
+      new Set(s.pins).size !== s.pins.length ||
+      new Set(s.expanded).size !== s.expanded.length ||
+      !validReferences(q, s) ||
       ![
         s.compareReports,
         s.resultOpen,
@@ -48,8 +84,10 @@ export function readViews(raw: string, corpus: Corpus, snapshot: string): SavedV
         s.list,
       ].every((v) => v === undefined || typeof v === 'boolean')
     )
-      throw new Error('Invalid saved view');
+      continue;
     names.add(name);
+    items.push(entry);
   }
-  return values;
+  // The picker must preserve the original bytes if even one row could not be restored.
+  return { items, unavailable: values.length - items.length };
 }

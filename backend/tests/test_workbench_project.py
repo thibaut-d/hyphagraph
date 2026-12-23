@@ -42,11 +42,12 @@ class Run:
                 "draft": draft,
                 "pages": [
                     {
-                        "document_revision_id": self.draft.documents[0].revision_id,
+                        "document_revision_id": document.revision_id,
                         "page": 6,
                         "status": "processed",
-                        "inspected_visual_ids": ["sim:diagram"],
+                        "inspected_visual_ids": ["sim:diagram"] if index == 0 else [],
                     }
+                    for index, document in enumerate(self.draft.documents)
                 ],
                 "resolved_anchor_ids": [a.id for a in self.draft.anchors],
             }
@@ -83,12 +84,13 @@ async def prepare(
         spending_limit_cents=budget_cents,
         documents=draft.documents,
         anchors=draft.anchors,
-        pages=(
+        pages=tuple(
             SelectedPage(
-                document_revision_id=draft.documents[0].revision_id,
+                document_revision_id=document.revision_id,
                 page=6,
-                visual_ids=("sim:diagram",),
-            ),
+                visual_ids=("sim:diagram",) if index == 0 else (),
+            )
+            for index, document in enumerate(draft.documents)
         ),
     )
     project = await services[0].create(

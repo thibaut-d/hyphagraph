@@ -1675,6 +1675,7 @@
   "localSave": "Saved in this browser. Opening a graph keeps your current filter. You can apply a saved filter separately to the current question.",
   "reuseFilter": "Apply filter here",
   "savedPolicyChanged": "Evidence rules have changed. Reopen the question from search.",
+  "savedReadOnly": "Some saved graphs could not be restored. You can reopen the others. Saving and deleting are disabled to preserve your data.",
   "storageError": "Cannot read or save local graphs. Check browser storage.",
   "noMatch": "No results in this demo",
   "homeTryAgain": "Try fewer words or search for an author and publication year.",

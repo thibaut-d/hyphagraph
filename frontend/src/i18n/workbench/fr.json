@@ -1675,6 +1675,7 @@
   "localSave": "Enregistrement dans ce navigateur. Ouvrir un graphe conserve le filtre actif. Vous pouvez aussi appliquer un filtre enregistré à la question actuelle.",
   "reuseFilter": "Appliquer ce filtre ici",
   "savedPolicyChanged": "Les règles de sélection ont changé. Retrouvez la question dans la recherche.",
+  "savedReadOnly": "Certains graphes enregistrés sont illisibles. Vous pouvez rouvrir les autres. L’enregistrement et la suppression sont désactivés pour préserver vos données.",
   "storageError": "Lecture ou enregistrement impossible. Vérifiez le stockage du navigateur.",
   "noMatch": "Aucun résultat dans cette démo",
   "homeTryAgain": "Essayez moins de mots ou cherchez un auteur avec son année de publication.",

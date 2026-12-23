@@ -1320,19 +1320,20 @@ function Picker({
   const key = 'hyphagraph.simulated.' + snapshot;
   const [error, setError] = useState(false);
   const [done, setDone] = useState(false);
-  const [items, setItems] = useState<Saved[]>(() => {
-    if (!saved) return [];
+  const [{ items, unavailable }, setStored] = useState(() => {
+    if (!saved) return { items: [], unavailable: 0 };
     try {
       return readViews(localStorage.getItem(key) ?? '[]', corpus, snapshot);
     } catch {
       setError(true);
-      return [];
+      return { items: [], unavailable: 0 };
     }
   });
   function store(list: Saved[]) {
+    if (unavailable) return false;
     try {
       localStorage.setItem(key, JSON.stringify(list));
-      setItems(list);
+      setStored({ items: list, unavailable: 0 });
       setValue('');
       searchInput.current?.focus();
       return true;
@@ -1359,6 +1360,7 @@ function Picker({
             autoFocus
             inputRef={searchInput}
             fullWidth
+            disabled={unavailable > 0}
             label={t(saved ? 'graphName' : 'navQuery')}
             value={value}
             onChange={(e) => {
@@ -1376,9 +1378,12 @@ function Picker({
                 <Alert severity="error">{t('storageError')}</Alert>
               ) : (
                 <>
+                  {unavailable > 0 && <Alert severity="warning">{t('savedReadOnly')}</Alert>}
                   <Button
                     variant="contained"
-                    disabled={!value.trim() || items.some((i) => i.name === value.trim())}
+                    disabled={
+                      unavailable > 0 || !value.trim() || items.some((i) => i.name === value.trim())
+                    }
                     onClick={() => {
                       setDone(
                         store([
@@ -1391,7 +1396,7 @@ function Picker({
                     {t('save')}
                   </Button>
                   {done && <Alert severity="success">{t('saveDone')}</Alert>}
-                  {!items.length && <Typography>{t('noSaved')}</Typography>}
+                  {!items.length && !unavailable && <Typography>{t('noSaved')}</Typography>}
                   {items.map((i) => (
                     <Stack
                       key={i.name}
@@ -1411,6 +1416,7 @@ function Picker({
                           {t('load')} · {i.name}
                         </Button>
                         <Button
+                          disabled={unavailable > 0}
                           onClick={() => {
                             store(items.filter((v) => v !== i));
                             setDone(false);

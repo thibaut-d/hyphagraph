@@ -19,6 +19,13 @@ part of the local state. The browser stores simulation settings, never a service
 response. A policy change disables reopening. Older selections without a
 recorded scope cannot supply a filter.
 
+The picker checks branch, pin, participant, measurement and publication IDs
+against the question and snapshot. A pin on another finding can survive a
+change of outcome. A report must still support the selected finding.
+If a saved row is unusable, its valid neighbors can still be opened. The
+picker warns and disables writes to preserve the original storage. A broken
+JSON container still blocks access. No automatic repair is attempted.
+
 The [isolated API](../../../backend/app/api/workbench.py) has a different trust
 boundary. All operations require access to the project and re-evaluate the
 selection against current policy. The client stores a portable bookmark.
@@ -72,6 +79,12 @@ the replay format for H1.
   units, coordinates or connector endpoints. A model cannot attest to visual
   inspection. Pages and visual anchors remain unresolved until checked.
   The service does not discover arbitrary regions in raw scans.
+- A finding citing cells must cite its exact outcome unit. Other cited units
+  must occur on quantity qualifiers. For example, yield in percent and duration
+  in weeks can share a row. A mass unit in either position holds the entire
+  proposal batch when no mass qualifier exists. This checks unit coverage only.
+  A reviewer still needs to match values to columns and inspect the headers.
+  No unit conversion is inferred.
 - [Documentary descriptions](../../../backend/app/services/workbench_documentary.py)
   preserve instrument and score versions, thresholds, units, inputs, missing
   data handling, limitations and permissions. Sequences follow explicit step
@@ -114,6 +127,15 @@ The real protocol requires two reference readers, an independent adjudicator,
 fresh material, blinded scoring and separate paired sessions.
 
 ## KW-16 · Refresh, governance and scale
+
+The isolated question API and export manifest carry the same omission reasons.
+When a prerequisite is withheld, `blocked_by` lists its immediate revision ID.
+Follow those IDs across omission pages within the same version to reach a
+direct withdrawal. Empty lists are omitted for compatibility. A synthetic
+three-document test checks two dependency links, preservation of a separate
+branch and rejection of the obsolete download. The omission list contains
+no withdrawn passages. It does not identify a source outside the authorized
+reading or issue a notification.
 
 ### Refresh policy for a connected service
 

@@ -94,6 +94,39 @@ def test_unmatched_sessions_are_rejected(change: dict[str, object]) -> None:
         evaluate(data.model_copy(update={"sessions": (first, *data.sessions[1:])}))
 
 
+@pytest.mark.parametrize(
+    ("change", "reason"),
+    [
+        ({"rejected": ("sim:partial",)}, "machine disposition"),
+        ({"corrected": ("sim:absent",)}, "unknown machine disposition"),
+        ({"residual_critical": ("sim:a",)}, "critical residual outside final differences"),
+    ],
+)
+def test_disposition_and_residuals_must_link_to_raw_units(
+    change: dict[str, object], reason: str
+) -> None:
+    data = demo()
+    row = data.fidelity[0].model_copy(update=change)
+    with pytest.raises(ValueError, match=reason):
+        evaluate(data.model_copy(update={"fidelity": (row,)}))
+
+
+def test_matched_material_cannot_reappear_in_another_lot() -> None:
+    data = demo()
+    sessions = tuple(s.model_copy(update={"passages": ("sim:reused",)}) for s in data.sessions)
+    with pytest.raises(ValueError, match="material reused"):
+        evaluate(data.model_copy(update={"sessions": sessions}))
+
+
+def test_failed_quality_gate_retains_times_without_computing_a_difference() -> None:
+    data = demo()
+    first = data.sessions[0].model_copy(update={"quality": "below_target"})
+    result = evaluate(data.model_copy(update={"sessions": (first, *data.sessions[1:])}))
+    pair = result.paired[0]
+    assert pair.manual_active_seconds == 215 and pair.assisted_active_seconds == 205
+    assert pair.active_difference_seconds is None
+
+
 def test_tuning_material_and_conflicting_assignments_rejected() -> None:
     data = demo()
     for change in ({"author": "sim:r1"}, {"tuning": ("sim:source",)}, {"tuning": ("sim:p1",)}):

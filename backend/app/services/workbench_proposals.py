@@ -6,7 +6,7 @@ from uuid import UUID
 
 from pydantic import TypeAdapter, ValidationError
 
-from app.schemas.workbench import Assertion, Draft, Hold, Passage, TableCell
+from app.schemas.workbench import Assertion, Draft, Finding, Hold, Passage, Quantity, TableCell
 from app.schemas.workbench_extraction import Issue, Outcome, Request, Settings
 from app.schemas.workbench_project import Manifest, Submission
 from app.services.workbench import check_draft, parse_proposal
@@ -71,6 +71,7 @@ def _invalid_constant(value: str) -> None:
 def _proposal(
     row: object,
     passages: dict[str, str],
+    cell_units: dict[str, str],
     metadata: dict[str, str],
 ) -> Assertion:
     if not isinstance(row, dict) or _SERVER_FIELDS.intersection(row):
@@ -82,6 +83,14 @@ def _proposal(
         raise ValueError("unknown or non-text anchor requires inspection")
     if item.original_wording != " ".join(passages[k] for k in item.anchor_ids):
         raise ValueError("wording differs from cited text")
+    if isinstance(item, Finding):
+        # The domain checks the proposed outcome unit, not the transcription.
+        # Additional cells may document a quantity such as follow-up duration.
+        cited = {cell_units[k] for k in item.anchor_ids if k in cell_units}
+        if cited:
+            qualifiers = {q.unit for q in item.qualifiers if isinstance(q, Quantity)}
+            if item.unit not in cited or cited - {item.unit} - qualifiers:
+                raise ValueError("table units do not match finding and qualifier units")
     return item
 
 
@@ -106,6 +115,7 @@ def assess(
     # Only pre-located structured inputs are supported. Visual inspection is
     # a separate coverage requirement, even when the transcription matches.
     text_ids = set(passages)
+    cell_units: dict[str, str] = {}
     if manifest.instructions_version == "kw14.1":
         selected = {
             (p.document_revision_id, p.page, v) for p in manifest.pages for v in p.visual_ids
@@ -117,9 +127,11 @@ def assess(
                 return Outcome(
                     status="held", issues=(Issue(row=None, reason=f"unregistered visual {a.id}"),)
                 )
-            passages[a.id] = (
-                a.location.value if isinstance(a.location, TableCell) else a.location.label
-            )
+            if isinstance(a.location, TableCell):
+                passages[a.id] = a.location.value
+                cell_units[a.id] = a.location.unit
+            else:
+                passages[a.id] = a.location.label
     metadata = {
         "origin": "extracted",
         "creator_id": f"attempt:{attempt_id}",
@@ -129,7 +141,7 @@ def assess(
     issues = []
     for index, row in enumerate(rows):
         try:
-            accepted.append(_proposal(row, passages, metadata))
+            accepted.append(_proposal(row, passages, cell_units, metadata))
         except ValidationError as exc:
             for error in exc.errors(include_input=False):
                 issues.append(Issue(row=index, reason=f"{error['loc']} {error['type']}"))
