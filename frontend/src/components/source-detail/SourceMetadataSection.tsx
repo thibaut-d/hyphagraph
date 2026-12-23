@@ -1,6 +1,7 @@
-import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  Alert,
   Box,
   Breadcrumbs,
   Button,
@@ -18,6 +19,9 @@ import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
 import LinkIcon from "@mui/icons-material/Link";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 
+import { ExtractedFinding } from "../research/ExtractedFinding";
+import { assertionText, publicationUrl, selectionPath, type ReadingTrail } from "../research/readingTrail";
+import type { RelationRead } from "../../types/relation";
 import type { SourceRead } from "../../types/source";
 import { SourceVerificationSummary } from "./SourceVerificationSummary";
 import { PageHeader, SectionCard } from "../ui";
@@ -26,6 +30,8 @@ interface SourceMetadataSectionProps {
   source: SourceRead;
   relationsCount: number;
   statementsCount: number;
+  trail?: ReadingTrail;
+  selected?: RelationRead;
   onDelete?: () => void;
 }
 
@@ -34,10 +40,12 @@ export function SourceMetadataSection({
   relationsCount,
   statementsCount,
   onDelete,
+  trail,
+  selected,
 }: SourceMetadataSectionProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const fromResearch = useLocation().state?.fromResearchSource === source.id;
+  const url = publicationUrl(source.url);
 
   const title = source.title ?? t("sources.untitled", "Untitled source");
 
@@ -68,8 +76,8 @@ export function SourceMetadataSection({
         }
         actions={
           <>
-            {fromResearch && (
-              <Button onClick={() => navigate(-1)} variant="outlined" size="small">
+            {trail && (
+              <Button onClick={() => navigate(selectionPath(trail), { replace: true })} variant="outlined" size="small">
                 {t("research.resume")}
               </Button>
             )}
@@ -102,12 +110,26 @@ export function SourceMetadataSection({
         }
       />
 
+      {selected && trail ? (
+        <Box mb={2}>
+          <SectionCard title={t("research.selected")}>
+            <Stack gap={1.5}>
+              <ExtractedFinding relation={selected} expanded />
+              <Link component={RouterLink} state={{ reading: trail }} to={`/relations/${selected.id}`}>
+                {t("research.relationRecord")}
+              </Link>
+            </Stack>
+          </SectionCard>
+        </Box>
+      ) : trail?.focusId ? <Alert severity="warning" sx={{ mb: 2 }}>{t("research.missing")}</Alert> : null}
       <SectionCard>
         <Stack spacing={2.5}>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-            <Button component="a" href="#source-evidence" variant="text" size="small" startIcon={<LinkIcon />}>
-              {t("source_metadata.jump_to_evidence", "Jump to evidence")}
-            </Button>
+            {(!selected || source.summary || statementsCount > (assertionText(selected) ? 1 : 0)) && (
+              <Button component="a" href="#source-evidence" variant="text" size="small" startIcon={<LinkIcon />}>
+                {t("source_metadata.jump_to_evidence", "Jump to evidence")}
+              </Button>
+            )}
             {onDelete && (
               <Button component="a" href="#knowledge-extraction" variant="text" size="small" startIcon={<UploadFileIcon />}>
                 {t("source_metadata.jump_to_extraction", "Jump to extraction")}
@@ -116,17 +138,17 @@ export function SourceMetadataSection({
           </Box>
 
           {/* Provenance */}
-          {(source.url || source.source_metadata?.pmid || source.source_metadata?.doi) && (
+          {(url || source.source_metadata?.pmid || source.source_metadata?.doi) && (
             <>
               <Stack spacing={0.5}>
                 <Typography variant="overline" color="text.secondary" lineHeight={1.5}>
                   {t("source_metadata.section_provenance", "Provenance")}
                 </Typography>
                 <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
-                  {source.url && (
-                    <Tooltip title={source.url}>
+                  {url && (
+                    <Tooltip title={url}>
                       <Link
-                        href={source.url}
+                        href={url}
                         target="_blank"
                         rel="noopener noreferrer"
                         sx={{ display: "flex", alignItems: "center", gap: 0.5, fontSize: "0.875rem" }}
@@ -150,6 +172,9 @@ export function SourceMetadataSection({
                   {source.source_metadata?.doi && (
                     <Chip
                       label={`DOI: ${source.source_metadata.doi}`}
+                      {...(typeof source.source_metadata.doi === "string" && /^10\.\d{4,9}\/\S+$/i.test(source.source_metadata.doi)
+                        ? { component: "a" as const, href: "https://doi.org/" + encodeURI(source.source_metadata.doi).replace(/#/g, "%23").replace(/\?/g, "%3F"), target: "_blank", rel: "noopener noreferrer", clickable: true }
+                        : {})}
                       size="small"
                       variant="outlined"
                     />
@@ -181,11 +206,8 @@ export function SourceMetadataSection({
           )}
 
           <SourceVerificationSummary
-            title={title}
-            trustLevel={source.trust_level}
             relationsCount={relationsCount}
             statementsCount={statementsCount}
-            isConfirmed={source.status === "confirmed"}
           />
         </Stack>
       </SectionCard>

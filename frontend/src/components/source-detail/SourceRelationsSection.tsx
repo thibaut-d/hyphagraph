@@ -1,3 +1,4 @@
+import type { ReadingTrail } from "../research/readingTrail";
 import { useEffect, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -27,6 +28,7 @@ import type { RelationRead } from "../../types/relation";
 interface SourceRelationsSectionProps {
   relations: RelationRead[];
   relationsError: string | null;
+  trail?: ReadingTrail;
   highlightedRelationId?: string | null;
   onDeleteRelation?: (relation: RelationRead) => void;
 }
@@ -35,6 +37,7 @@ export function SourceRelationsSection({
   relations,
   relationsError,
   highlightedRelationId,
+  trail,
   onDeleteRelation,
 }: SourceRelationsSectionProps) {
   const { t } = useTranslation();
@@ -291,6 +294,7 @@ export function SourceRelationsSection({
                                   <Link
                                     component={RouterLink}
                                     to={`/relations/${relation.id}`}
+                                    state={trail ? { reading: { ...trail, focusId: relation.id } } : undefined}
                                     underline="hover"
                                     color="inherit"
                                     sx={{ fontWeight: 500 }}
@@ -324,7 +328,7 @@ export function SourceRelationsSection({
                                           color="text.primary"
                                           sx={{ display: "block", mb: 0.75 }}
                                         >
-                                          {resolvedNotes}
+                                          <strong>{t("evidence.table.notes", "Notes")} · </strong><span>{resolvedNotes}</span>
                                         </Typography>
                                       )}
                                     </>

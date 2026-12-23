@@ -63,7 +63,7 @@ describe("SourceDetailView rendering", () => {
 
       await waitFor(() => {
         expect(screen.getByText("Evidence weight: 85%")).toBeInTheDocument();
-        expect(screen.getAllByText("Quality: 85%").length).toBeGreaterThanOrEqual(1);
+        expect(screen.queryByText("Quality: 85%")).not.toBeInTheDocument();
       });
     });
 
@@ -80,15 +80,15 @@ describe("SourceDetailView rendering", () => {
       renderSourceDetailView(mockSource.id);
 
       await waitFor(() => {
-        expect(screen.getByText("Verification summary")).toBeInTheDocument();
+        expect(screen.getByText("Recorded in the graph")).toBeInTheDocument();
         expect(screen.getByText("Document summary")).toBeInTheDocument();
         expect(
           screen.getByText("This study reports that aspirin reduced platelet aggregation in the observed cohort."),
         ).toBeInTheDocument();
       });
 
-      const verificationSummary = screen.getByText("Verification summary");
-      const evidenceSection = screen.getByRole("heading", { name: "Source-backed statements" });
+      const verificationSummary = screen.getByText("Recorded in the graph");
+      const evidenceSection = screen.getByRole("heading", { name: "Publication and extractions" });
       const extractionSection = screen.getByRole("heading", { name: "Knowledge Extraction" });
 
       expect(
@@ -118,14 +118,23 @@ describe("SourceDetailView rendering", () => {
       });
     });
 
-    it("renders a dedicated recorded statements layer with relation evidence links", async () => {
+    it("does not turn a note into a source quotation or an extracted assertion", async () => {
       renderSourceDetailView(mockSource.id);
+      expect(await screen.findByText("2 linked relations, 0 with an extracted assertion.")).toBeInTheDocument();
+      expect(screen.queryByText("Extracted assertions")).not.toBeInTheDocument();
+      expect(screen.queryByText('"Aspirin inhibits cyclooxygenase in platelets."')).not.toBeInTheDocument();
+    });
 
-      await waitFor(() => {
-        expect(screen.getByText("Recorded statements")).toBeInTheDocument();
-        expect(screen.getByText('"Aspirin inhibits cyclooxygenase in platelets."')).toBeInTheDocument();
-      });
-
+    it("counts only recorded assertions on the right source and links each to its relation", async () => {
+      listRelationsBySource.mockResolvedValue([
+        { ...mockRelations[0], evidence_context: { assertion_text: "  " } },
+        { ...mockRelations[1], evidence_context: { assertion_text: "Result A" } },
+        { ...mockRelations[0], source_id: "another-source", evidence_context: { assertion_text: "Result B" } },
+      ]);
+      renderSourceDetailView(mockSource.id);
+      expect(await screen.findByText("2 linked relations, 1 with an extracted assertion.")).toBeInTheDocument();
+      expect(screen.getByText("Result A")).toBeInTheDocument();
+      expect(screen.queryByText("Result B")).not.toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Open relation evidence" })).toHaveAttribute(
         "href",
         "/relations/rel-2",
