@@ -14,7 +14,7 @@ i18n
       fr: { translation: fr },
     },
     // The portable demonstration starts in French even when file storage is blocked.
-    lng: import.meta.env.MODE === "presentation" ? "fr" : localStorage.getItem(LANG_KEY) ?? "en",
+    lng: import.meta.env.MODE === "presentation" ? "fr" : localStorage.getItem(LANG_KEY) ?? (navigator.language.startsWith("fr") ? "fr" : "en"),
     fallbackLng: "en",
     interpolation: {
       escapeValue: false,

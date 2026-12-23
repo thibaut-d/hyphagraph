@@ -1,4 +1,4 @@
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Box,
@@ -26,7 +26,7 @@ interface SourceMetadataSectionProps {
   source: SourceRead;
   relationsCount: number;
   statementsCount: number;
-  onDelete: () => void;
+  onDelete?: () => void;
 }
 
 export function SourceMetadataSection({
@@ -36,6 +36,8 @@ export function SourceMetadataSection({
   onDelete,
 }: SourceMetadataSectionProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const fromResearch = useLocation().state?.fromResearchSource === source.id;
 
   const title = source.title ?? t("sources.untitled", "Untitled source");
 
@@ -66,6 +68,11 @@ export function SourceMetadataSection({
         }
         actions={
           <>
+            {fromResearch && (
+              <Button onClick={() => navigate(-1)} variant="outlined" size="small">
+                {t("research.resume")}
+              </Button>
+            )}
             <Button
               component={RouterLink}
               to="/sources"
@@ -75,18 +82,22 @@ export function SourceMetadataSection({
             >
               {t("source_metadata.back_to_sources", "Back to sources")}
             </Button>
-            <Button
-              component={RouterLink}
-              to={`/sources/${source.id}/edit`}
-              variant="outlined"
-              size="small"
-              startIcon={<EditIcon />}
-            >
-              {t("common.edit", "Edit")}
-            </Button>
-            <Button onClick={onDelete} variant="outlined" color="error" size="small" startIcon={<DeleteIcon />}>
-              {t("common.delete", "Delete")}
-            </Button>
+            {onDelete && (
+              <>
+                <Button
+                  component={RouterLink}
+                  to={`/sources/${source.id}/edit`}
+                  variant="outlined"
+                  size="small"
+                  startIcon={<EditIcon />}
+                >
+                  {t("common.edit", "Edit")}
+                </Button>
+                <Button onClick={onDelete} variant="outlined" color="error" size="small" startIcon={<DeleteIcon />}>
+                  {t("common.delete", "Delete")}
+                </Button>
+              </>
+            )}
           </>
         }
       />
@@ -97,9 +108,11 @@ export function SourceMetadataSection({
             <Button component="a" href="#source-evidence" variant="text" size="small" startIcon={<LinkIcon />}>
               {t("source_metadata.jump_to_evidence", "Jump to evidence")}
             </Button>
-            <Button component="a" href="#knowledge-extraction" variant="text" size="small" startIcon={<UploadFileIcon />}>
-              {t("source_metadata.jump_to_extraction", "Jump to extraction")}
-            </Button>
+            {onDelete && (
+              <Button component="a" href="#knowledge-extraction" variant="text" size="small" startIcon={<UploadFileIcon />}>
+                {t("source_metadata.jump_to_extraction", "Jump to extraction")}
+              </Button>
+            )}
           </Box>
 
           {/* Provenance */}

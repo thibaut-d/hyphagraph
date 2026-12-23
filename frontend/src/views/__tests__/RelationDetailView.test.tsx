@@ -7,6 +7,11 @@ import { RelationDetailView } from "../RelationDetailView";
 import * as relationsApi from "../../api/relations";
 import * as sourcesApi from "../../api/sources";
 
+const session = vi.hoisted(() => ({ signedIn: true }));
+vi.mock("../../auth/AuthContext", () => ({
+  useAuthContext: () => ({ user: session.signedIn ? { id: "reader" } : null }),
+}));
+
 vi.mock("../../api/relations");
 vi.mock("../../api/sources");
 vi.mock("react-i18next", () => ({
@@ -46,9 +51,11 @@ vi.mock("../../notifications/NotificationContext", () => ({
 describe("RelationDetailView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    session.signedIn = true;
   });
 
-  it("renders relation meaning, roles, and source traceability", async () => {
+  it.each([true, false])("preserves source traceability with signedIn=%s", async (signedIn) => {
+    session.signedIn = signedIn;
     vi.spyOn(relationsApi, "getRelation").mockResolvedValue({
       id: "rel-1",
       created_at: "2026-01-01T00:00:00Z",
@@ -56,7 +63,7 @@ describe("RelationDetailView", () => {
       source_id: "src-1",
       kind: "treats",
       direction: "supports",
-      confidence: 0.82,
+      confidence: signedIn ? 0.82 : null,
       scope: { population: "adults" },
       notes: "Explicitly stated in the abstract.",
       created_with_llm: null,
@@ -122,7 +129,13 @@ describe("RelationDetailView", () => {
     expect(screen.getByText("Explicitly stated in the abstract.")).toBeInTheDocument();
     expect(screen.getByText(/Document-grounded relation/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "View source" })).toHaveAttribute("href", "/sources/src-1");
-    expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute("href", "/relations/rel-1/edit");
+    if (signedIn) {
+      expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute("href", "/relations/rel-1/edit");
+    } else {
+      expect(screen.queryByText(/Confidence: 0%/)).not.toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "Edit" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
+    }
     expect(screen.getByRole("link", { name: "aspirin" })).toHaveAttribute("href", "/entities/aspirin");
     expect(screen.getByText(/Relation ID:/)).toBeInTheDocument();
   });

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useNotification } from "../notifications/NotificationContext";
+import { useAuthContext } from "../auth/AuthContext";
 
 import {
   Alert,
@@ -34,6 +35,7 @@ export function SourceDetailView() {
   const { t } = useTranslation();
   const { showError } = useNotification();
   const navigate = useNavigate();
+  const { user } = useAuthContext();
   const handlePageError = usePageErrorHandler();
 
   const {
@@ -59,7 +61,7 @@ export function SourceDetailView() {
   // URL extraction state
   const [urlDialogOpen, setUrlDialogOpen] = useState(false);
   const [urlExtracting, setUrlExtracting] = useState(false);
-  const extractionJobStorageKey = id ? `hyphagraph.sourceUrlExtractionJobId.${id}` : null;
+  const extractionJobStorageKey = user && id ? `hyphagraph.sourceUrlExtractionJobId.${id}` : null;
 
   const loadSource = useCallback(async (): Promise<SourceRead> => {
     if (!id) {
@@ -342,7 +344,7 @@ export function SourceDetailView() {
         source={source}
         relationsCount={relations.length}
         statementsCount={statementCount}
-        onDelete={() => setDeleteDialogOpen(true)}
+        onDelete={user ? () => setDeleteDialogOpen(true) : undefined}
       />
 
       <SourceEvidenceSection
@@ -350,7 +352,7 @@ export function SourceDetailView() {
         relations={relations}
       />
 
-      {extractionPreview && (
+      {user && extractionPreview && (
         <Box ref={extractionPreviewRef}>
           <ExtractionPreview
             preview={extractionPreview}
@@ -364,43 +366,47 @@ export function SourceDetailView() {
         relations={relations}
         relationsError={relationsError}
         highlightedRelationId={highlightedRelationId}
-        onDeleteRelation={openDeleteRelationDialog}
+        onDeleteRelation={user ? openDeleteRelationDialog : undefined}
       />
 
-      <SourceExtractionSection
-        hasUrl={hasUrl}
-        hasRelations={hasRelations}
-        relationsCount={relations.length}
-        relationsError={relationsError}
-        isHighQuality={isHighQuality}
-        autoExtracting={autoExtracting}
-        uploading={uploading}
-        urlExtracting={urlExtracting}
-        uploadedFileName={uploadedFileName}
-        saveResult={saveResult}
-        onClearSaveResult={() => setSaveResult(null)}
-        onAutoExtract={() => void handleAutoExtract()}
-        onFileUpload={handleFileUpload}
-        onOpenUrlDialog={() => setUrlDialogOpen(true)}
-        onClearUploadedFile={() => setUploadedFileName(null)}
-      />
+      {user && (
+        <>
+          <SourceExtractionSection
+            hasUrl={hasUrl}
+            hasRelations={hasRelations}
+            relationsCount={relations.length}
+            relationsError={relationsError}
+            isHighQuality={isHighQuality}
+            autoExtracting={autoExtracting}
+            uploading={uploading}
+            urlExtracting={urlExtracting}
+            uploadedFileName={uploadedFileName}
+            saveResult={saveResult}
+            onClearSaveResult={() => setSaveResult(null)}
+            onAutoExtract={() => void handleAutoExtract()}
+            onFileUpload={handleFileUpload}
+            onOpenUrlDialog={() => setUrlDialogOpen(true)}
+            onClearUploadedFile={() => setUploadedFileName(null)}
+          />
 
-      <SourceDetailDialogs
-        source={source}
-        deleteDialogOpen={deleteDialogOpen}
-        deleting={deleting}
-        onCloseDeleteDialog={() => setDeleteDialogOpen(false)}
-        onConfirmDelete={() => void handleDelete()}
-        deleteRelationDialogOpen={deleteRelationDialogOpen}
-        deletingRelation={deletingRelation}
-        relationToDelete={relationToDelete}
-        onCloseDeleteRelationDialog={() => setDeleteRelationDialogOpen(false)}
-        onConfirmDeleteRelation={() => void handleDeleteRelation()}
-        urlDialogOpen={urlDialogOpen}
-        urlExtracting={urlExtracting}
-        onCloseUrlDialog={() => setUrlDialogOpen(false)}
-        onSubmitUrlExtraction={handleUrlExtraction}
-      />
+          <SourceDetailDialogs
+            source={source}
+            deleteDialogOpen={deleteDialogOpen}
+            deleting={deleting}
+            onCloseDeleteDialog={() => setDeleteDialogOpen(false)}
+            onConfirmDelete={() => void handleDelete()}
+            deleteRelationDialogOpen={deleteRelationDialogOpen}
+            deletingRelation={deletingRelation}
+            relationToDelete={relationToDelete}
+            onCloseDeleteRelationDialog={() => setDeleteRelationDialogOpen(false)}
+            onConfirmDeleteRelation={() => void handleDeleteRelation()}
+            urlDialogOpen={urlDialogOpen}
+            urlExtracting={urlExtracting}
+            onCloseUrlDialog={() => setUrlDialogOpen(false)}
+            onSubmitUrlExtraction={handleUrlExtraction}
+          />
+        </>
+      )}
     </Stack>
   );
 }

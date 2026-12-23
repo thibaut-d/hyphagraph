@@ -1,489 +1,260 @@
-import { useEffect, useState } from "react";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { listEntities } from "../api/entities";
-import { listSources } from "../api/sources";
-import { listRelations } from "../api/relations";
-import { StatCard } from "../components/ui";
-import { brand } from "../theme";
-import HubRoundedIcon from "@mui/icons-material/HubRounded";
-
+import { useEffect, useState } from 'react';
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
-  Typography,
-  Box,
-  Stack,
-  Paper,
-  Button,
-  Grid,
-  Card,
-  CardContent,
-  CardActions,
-  CircularProgress,
   Alert,
+  Box,
+  Button,
+  Divider,
+  InputAdornment,
   Link,
-} from "@mui/material";
-import StorageIcon from "@mui/icons-material/Storage";
-import SourceIcon from "@mui/icons-material/Source";
-import AccountTreeIcon from "@mui/icons-material/AccountTree";
-import PsychologyIcon from "@mui/icons-material/Psychology";
-import AddIcon from "@mui/icons-material/Add";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import RateReviewIcon from "@mui/icons-material/RateReview";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import { siteDisplayName } from "../config/site";
-import { useAuthContext } from "../auth/AuthContext";
-
-interface Stats {
-  entities: number;
-  sources: number;
-  isLoading: boolean;
-  error: string | null;
-}
+  ListItemButton,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import Search from '@mui/icons-material/SearchRounded';
+import Next from '@mui/icons-material/ChevronRightRounded';
+import { getSuggestions } from '../api/search';
+import { listEntityTerms } from '../api/entityTerms';
+import { listEntities } from '../api/entities';
+import { listSources } from '../api/sources';
+import { listRelations } from '../api/relations';
+import { useAuthContext } from '../auth/AuthContext';
+import { siteDisplayName } from '../config/site';
+import { SectionCard } from '../components/ui';
+import { useAsyncResource } from '../hooks/useAsyncResource';
+import { ResearchTopic } from '../components/research/ResearchTopic';
+import { ReadingState } from '../components/research/ReadingState';
 
 export function HomeView() {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const topic = params.get('topic');
+  return topic ? <ResearchTopic key={topic} topic={topic} /> : <ResearchHome />;
+}
+
+function ResearchHome() {
+  const { t, i18n } = useTranslation();
+  const language = i18n?.language?.split('-')[0] ?? 'en';
   const { user } = useAuthContext();
-  const emptyGraphMessage = t(
-    "home.empty_graph",
-    "No data yet. Create entities and relationships to start building the graph.",
-  );
-  const [stats, setStats] = useState<Stats>({
-    entities: 0,
-    sources: 0,
-    isLoading: true,
-    error: null,
-  });
-
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const [input, setInput] = useState(query);
+  useEffect(() => setInput(query), [query]);
   useEffect(() => {
-    async function fetchStats() {
-      try {
-        // Fetch counts from paginated endpoints (limit=1 to minimize data transfer)
-        const [entitiesResponse, sourcesResponse] = await Promise.all([
-          listEntities({ limit: 1, offset: 0 }),
-          listSources({ limit: 1, offset: 0 }),
-        ]);
-
-        setStats({
-          entities: entitiesResponse.total,
-          sources: sourcesResponse.total,
-          isLoading: false,
-          error: null,
-        });
-      } catch {
-        setStats({
-          entities: 0,
-          sources: 0,
-          isLoading: false,
-          error: emptyGraphMessage,
-        });
+    if (query === input.trim()) return;
+    const token = setTimeout(
+      () => setParams(input.trim() ? { q: input.trim() } : {}, { replace: true }),
+      300,
+    );
+    return () => clearTimeout(token);
+  }, [input, query, setParams]);
+  const entities = useAsyncResource({
+    deps: [query, language],
+    load: async () => {
+      if (query.length >= 3) {
+        const { suggestions } = await getSuggestions(query, ['entity'], 12);
+        const distinct = new Map<string, string>();
+        for (const entry of suggestions)
+          if (entry.type === 'entity' && !distinct.has(entry.id))
+            distinct.set(entry.id, entry.label);
+        return {
+          items: Array.from(distinct, ([id, label]) => ({
+            id,
+            slug: id,
+            label,
+            relation_count: null,
+          })),
+          namesMissing: false,
+        };
       }
-    }
-
-    fetchStats();
-  }, [emptyGraphMessage]);
-
-  // Relations total, loaded on its own: if it fails the card says so explicitly.
-  const [relationsTotal, setRelationsTotal] = useState<number | null | "error">(null);
-  useEffect(() => {
-    listRelations(1, 0)
-      .then((response) => setRelationsTotal(response.total))
-      .catch(() => setRelationsTotal("error"));
-  }, []);
-
-  const isEmptyGraph =
-    !stats.isLoading &&
-    !stats.error &&
-    stats.entities === 0 &&
-    stats.sources === 0;
-
+      const { items } = await listEntities({
+        sort: 'relations',
+        search: query || undefined,
+        limit: 6,
+        offset: 0,
+      });
+      const names = await Promise.allSettled(items.map((item) => listEntityTerms(item.id)));
+      return {
+        items: items.map((item, index) => {
+          const terms = names[index];
+          const label =
+            terms.status === 'fulfilled'
+              ? terms.value.find((term) => term.is_display_name && term.language === language)?.term
+              : null;
+          return { ...item, label: label || item.slug.replace(/[-_]/g, ' ') };
+        }),
+        namesMissing: names.some((result) => result.status === 'rejected'),
+      };
+    },
+  });
+  const totals = useAsyncResource({
+    deps: [],
+    load: async () =>
+      Promise.allSettled([
+        listEntities({ limit: 1, offset: 0 }),
+        listSources({ limit: 1, offset: 0 }),
+        listRelations(1, 0),
+      ]),
+  });
+  const emptyGraph = totals.data
+    ?.slice(0, 2)
+    .every((result) => result.status === 'fulfilled' && result.value.total === 0);
+  const searchPath = '/search?q=' + encodeURIComponent(input.trim());
   return (
-    <Box>
-      {/* Hero Section */}
-      <Paper
-        sx={{
-          background: `linear-gradient(135deg, ${brand.primaryLight} 0%, ${brand.primary} 55%, ${brand.primaryDark} 100%)`,
-          color: "white",
-          p: { xs: 3, sm: 4 },
-          mb: 4,
-          borderRadius: "20px",
+    <Stack spacing={2.5} sx={{ maxWidth: 1000, mx: 'auto', overflowWrap: 'anywhere' }}>
+      <Stack spacing={1}>
+        <Typography
+          component="h1"
+          variant="h4"
+          sx={{ fontSize: { xs: 26, sm: 34 }, lineHeight: 1.2, textWrap: 'balance' }}
+        >
+          {t('research.explore')}
+        </Typography>
+        <Typography color="text.secondary">{t('research.hint')}</Typography>
+      </Stack>
+      <Box
+        component="form"
+        role="search"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (input.trim()) navigate(searchPath);
         }}
       >
-        <Stack spacing={2}>
-          <Typography variant="h3" fontWeight="bold" sx={{ fontSize: { xs: '1.75rem', sm: '2.5rem', md: '3rem' } }}>
-            {t("home.title", {
-              brand: siteDisplayName,
-              defaultValue: siteDisplayName,
-            })}
-          </Typography>
-          <Typography variant="h6" sx={{ opacity: 0.9 }}>
-            {t(
-              "home.subtitle",
-              "Review evidence, spot disagreement, and trace every conclusion back to its source"
-            )}
-          </Typography>
-          <Typography variant="body1" sx={{ opacity: 0.85, maxWidth: 700 }}>
-            {t(
-              "home.description",
-              {
-                brand: siteDisplayName,
-                defaultValue:
-                  "Start from the evidence itself. Compare supporting and contradicting statements, inspect source quality, and keep provenance visible while you decide what the graph should say.",
-              }
-            )}
-          </Typography>
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={1} pt={1}>
-            <Button
-              variant="contained"
-              color="inherit"
-              sx={{
-                // Fixed colours: the banner is brand violet in both modes.
-                color: brand.primaryDark,
-                bgcolor: "#FFFFFF",
-                "&:hover": { bgcolor: "#EFF4FB" },
-                width: { xs: "100%", sm: "auto" },
-              }}
-              onClick={() => navigate(user?.is_superuser ? "/review-queue" : "/about")}
-            >
-              {user?.is_superuser
-                ? t("home.cta_review_evidence", "Review new evidence")
-                : t("home.cta_about", { defaultValue: "Why {{brand}}?", brand: siteDisplayName })}
-            </Button>
-            <Button
-              variant="outlined"
-              color="inherit"
-              sx={{ borderColor: "rgba(255,255,255,0.6)", color: "white", width: { xs: "100%", sm: "auto" } }}
-              onClick={() => navigate("/inferences")}
-            >
-              {t("home.cta_explore_evidence", "Explore evidence")}
-            </Button>
-            <Button
-              variant="outlined"
-              color="inherit"
-              sx={{ borderColor: "rgba(255,255,255,0.6)", color: "white", width: { xs: "100%", sm: "auto" } }}
-              onClick={() => navigate("/search")}
-            >
-              {t("home.cta_search", "Search the knowledge base")}
-            </Button>
-          </Stack>
-          <Link
-            component={RouterLink}
-            to="/about/patients"
-            sx={{ color: "white", fontWeight: 700, textDecorationColor: "rgba(255,255,255,0.6)", alignSelf: "flex-start" }}
-          >
-            {t("home.patients_link", "Living with chronic pain? A simple introduction →")}
-          </Link>
-        </Stack>
-      </Paper>
-
-      {/* Error Alert */}
-      {stats.error && (
-        <Alert severity="warning" sx={{ mb: 3 }}>
-          {stats.error}
-        </Alert>
+        <TextField
+          fullWidth
+          type="search"
+          label={t('research.search')}
+          placeholder={t('research.example')}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }}
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search color="primary" />
+                </InputAdornment>
+              ),
+            },
+          }}
+        />
+      </Box>
+      {!query && !emptyGraph && (
+        <Button
+          component={RouterLink}
+          to="?topic=acupuncture&context=fibromyalgia"
+          endIcon={<Next />}
+          sx={{ mt: '8px !important', alignSelf: 'start', minHeight: 44, textAlign: 'left' }}
+        >
+          {t('research.question')}
+        </Button>
       )}
-
-      {isEmptyGraph && (
-        <Alert severity="info" sx={{ mb: 3 }}>
-          {emptyGraphMessage}
-        </Alert>
+      {user?.is_superuser && (
+        <Button
+          variant="contained"
+          sx={{ alignSelf: 'start' }}
+          onClick={() => navigate('/review-queue')}
+        >
+          {t('home.cta_review_evidence', 'Review new evidence')}
+        </Button>
       )}
-
-      {/* Statistics Cards */}
-      {stats.isLoading ? (
-        <Box sx={{ display: "flex", justifyContent: "center", my: 8 }}>
-          <CircularProgress />
-        </Box>
-      ) : (
-        <>
-          {/* Data metrics */}
-          <Typography variant="h6" color="text.secondary" mb={2}>
-            {t("home.data_heading", "Data")}
-          </Typography>
-          <Box
-            sx={{
-              display: "grid",
-              gap: 3,
-              mb: 4,
-              gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
-            }}
-          >
-            <StatCard
-              icon={StorageIcon}
-              label={t("home.entities", "Entities")}
-              value={stats.entities.toLocaleString()}
-              action={
-                <>
-                  <Button size="small" startIcon={<AddIcon />} onClick={() => navigate("/entities/new")}>
-                    {t("home.createEntity", "Create")}
-                  </Button>
-                  <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => navigate("/entities")}>
-                    {t("home.viewAll", "View All")}
-                  </Button>
-                </>
-              }
-            />
-            <StatCard
-              icon={SourceIcon}
-              label={t("home.sources", "Sources")}
-              value={stats.sources.toLocaleString()}
-              action={
-                <>
-                  <Button size="small" startIcon={<AddIcon />} onClick={() => navigate("/sources/new")}>
-                    {t("home.createSource", "Create")}
-                  </Button>
-                  <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => navigate("/sources")}>
-                    {t("home.viewAll", "View All")}
-                  </Button>
-                </>
-              }
-            />
-            <StatCard
-              icon={HubRoundedIcon}
-              label={t("home.relations", "Relations")}
-              value={
-                relationsTotal === null
-                  ? "…"
-                  : relationsTotal === "error"
-                    ? "—"
-                    : relationsTotal.toLocaleString()
-              }
-              hint={relationsTotal === "error" ? t("home.relations_unavailable", "Count unavailable") : undefined}
-              action={
-                <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => navigate("/relations")}>
-                  {t("home.viewAll", "View All")}
-                </Button>
-              }
-            />
-          </Box>
-
-          {/* Analysis shortcuts */}
-          <Typography variant="h6" color="text.secondary" mb={2}>
-            {t("home.analysis_heading", "Analysis tasks")}
-          </Typography>
-          <Grid container spacing={3} mb={4}>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <Card variant="outlined" sx={{ height: "100%" }}>
-                <CardContent>
-                  <Stack direction="row" spacing={2} alignItems="flex-start">
-                    <Box
-                      sx={{
-                        bgcolor: "background.default",
-                        color: "primary.main",
-                        p: 1.5,
-                        borderRadius: 2,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
-                      <PsychologyIcon fontSize="large" />
-                    </Box>
-                    <Box>
-                      <Typography variant="subtitle1" fontWeight="bold">
-                        {t("home.inferences", "Inferences")}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" mt={0.5}>
-                        {t(
-                          "home.inferencesDesc",
-                          "Review aggregated evidence per entity. See confidence levels, contradictions, and source quality at a glance."
-                        )}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                </CardContent>
-                <CardActions sx={{ justifyContent: "flex-end", px: 2, pb: 2 }}>
-                  <Button
-                    size="small"
-                    endIcon={<ArrowForwardIcon />}
-                    onClick={() => navigate("/inferences")}
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1.65fr) minmax(0,1fr)' },
+          gap: 2.5,
+          alignItems: 'start',
+        }}
+      >
+        <SectionCard title={t(query ? 'research.matches' : 'research.start')}>
+          <ReadingState request={entities} />
+          {!entities.loading && input.trim() === query && entities.data && (
+            <Stack divider={<Divider />}>
+              {entities.data.namesMissing && (
+                <Alert severity="warning">{t('research.namesMissing')}</Alert>
+              )}
+              {entities.data.items.map((item) => (
+                <ListItemButton
+                  component={RouterLink}
+                  to={
+                    '?' + new URLSearchParams({ topic: item.slug, ...(query ? { q: query } : {}) })
+                  }
+                  key={item.id}
+                  sx={{ gap: 1, px: 0, py: 1.3 }}
+                >
+                  <Typography
+                    fontWeight={700}
+                    sx={{ flex: 1, '&::first-letter': { textTransform: 'uppercase' } }}
                   >
-                    {t("home.exploreInferences", "Explore inferences")}
-                  </Button>
-                </CardActions>
-              </Card>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <Card variant="outlined" sx={{ height: "100%" }}>
-                <CardContent>
-                  <Stack direction="row" spacing={2} alignItems="flex-start">
-                    <Box
-                      sx={{
-                        bgcolor: "background.default",
-                        color: "primary.main",
-                        p: 1.5,
-                        borderRadius: 2,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
-                      <AccountTreeIcon fontSize="large" />
-                    </Box>
-                    <Box>
-                      <Typography variant="subtitle1" fontWeight="bold">
-                        {t("home.relations", "Relations")}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" mt={0.5}>
-                        {t(
-                          "home.relationsDesc",
-                          "Inspect source-grounded relations linking entities. Follow evidence trails from relation to original document."
-                        )}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                </CardContent>
-                <CardActions sx={{ justifyContent: "flex-end", px: 2, pb: 2 }}>
-                  <Button
-                    size="small"
-                    endIcon={<ArrowForwardIcon />}
-                    onClick={() => navigate("/sources")}
-                  >
-                    {t("home.browseSources", "Browse by source")}
-                  </Button>
-                </CardActions>
-              </Card>
-            </Grid>
-          </Grid>
-
-          <Typography variant="h6" color="text.secondary" mb={2}>
-            {t("home.review_heading", "Next review steps")}
-          </Typography>
-          <Grid container spacing={3} mb={4}>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <Card variant="outlined" sx={{ height: "100%" }}>
-                <CardContent>
-                  <Stack direction="row" spacing={2} alignItems="flex-start">
-                    <Box
-                      sx={{
-                        bgcolor: "background.default",
-                        color: "primary.main",
-                        p: 1.5,
-                        borderRadius: 2,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
-                      <RateReviewIcon fontSize="large" />
-                    </Box>
-                    <Box>
-                      <Typography variant="subtitle1" fontWeight="bold">
-                        {t("home.review_queue", "Review queue")}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" mt={0.5}>
-                        {t(
-                          "home.review_queue_desc",
-                          "Triage newly extracted entities and relations before they change the visible graph."
-                        )}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                </CardContent>
-                <CardActions sx={{ justifyContent: "flex-end", px: 2, pb: 2 }}>
-                  <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => navigate("/review-queue")}>
-                    {t("home.open_review_queue", "Open review queue")}
-                  </Button>
-                </CardActions>
-              </Card>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <Card variant="outlined" sx={{ height: "100%" }}>
-                <CardContent>
-                  <Stack direction="row" spacing={2} alignItems="flex-start">
-                    <Box
-                      sx={{
-                        bgcolor: "background.default",
-                        color: "primary.main",
-                        p: 1.5,
-                        borderRadius: 2,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
-                      <WarningAmberIcon fontSize="large" />
-                    </Box>
-                    <Box>
-                      <Typography variant="subtitle1" fontWeight="bold">
-                        {t("home.inspect_disagreements", "Inspect disagreements")}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" mt={0.5}>
-                        {t(
-                          "home.inspect_disagreements_desc",
-                          "Follow where sources diverge so contradiction stays visible instead of being averaged away."
-                        )}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                </CardContent>
-                <CardActions sx={{ justifyContent: "flex-end", px: 2, pb: 2 }}>
-                  <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => navigate("/inferences")}>
-                    {t("home.open_disagreements", "Open disagreement views")}
-                  </Button>
-                </CardActions>
-              </Card>
-            </Grid>
-          </Grid>
-
-          {/* Evidence workflow guide */}
-          <Paper variant="outlined" sx={{ p: 3 }}>
-            <Typography variant="h6" fontWeight="bold" mb={2}>
-              {t("home.workflowTitle", "Evidence analysis workflow")}
-            </Typography>
-            <Stack spacing={2}>
-              <Box>
-                <Typography variant="subtitle2" fontWeight="bold" gutterBottom>
-                  {t("home.step1Title", "1. Review extracted evidence")}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {t(
-                    "home.step1Desc",
-                    "Check the review queue for newly extracted relations. Approve, reject, or flag each relation before it affects inferences."
+                    {item.label}
+                  </Typography>
+                  {item.relation_count != null && (
+                    <Typography variant="body2" color="text.secondary">
+                      {t('research.counts', { count: item.relation_count })}
+                    </Typography>
                   )}
+                  <Next color="primary" />
+                </ListItemButton>
+              ))}
+              {!entities.data.items.length && (
+                <Typography>
+                  {emptyGraph
+                    ? t(
+                        'home.empty_graph',
+                        'No data yet. Create entities and relationships to start building the graph.',
+                      )
+                    : t('research.empty')}
                 </Typography>
-              </Box>
-              <Box>
-                <Typography variant="subtitle2" fontWeight="bold" gutterBottom>
-                  {t("home.step2Title", "2. Inspect disagreements")}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {t(
-                    "home.step2Desc",
-                    "Navigate to any entity's disagreement view to see where sources conflict. Contradictions are preserved — not resolved — so you can assess them directly."
-                  )}
-                </Typography>
-              </Box>
-              <Box>
-                <Typography variant="subtitle2" fontWeight="bold" gutterBottom>
-                  {t("home.step3Title", "3. Trace evidence to its source")}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {t(
-                    "home.step3Desc",
-                    "Open any inference explanation to see which publications contributed, their confidence weights, and the exact passage or relation each came from."
-                  )}
-                </Typography>
-              </Box>
-              <Box>
-                <Typography variant="subtitle2" fontWeight="bold" gutterBottom>
-                  {t("home.step4Title", "4. Add or import new sources")}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {t(
-                    "home.step4Desc",
-                    "Extend coverage by adding publications via URL, PubMed ID, or bulk import. New sources trigger automatic relation extraction for review."
-                  )}
-                </Typography>
-              </Box>
+              )}
             </Stack>
-          </Paper>
-        </>
-      )}
-    </Box>
+          )}
+          <Button component={RouterLink} to={searchPath} sx={{ mt: 1, minHeight: 44 }}>
+            {t('research.all')}
+          </Button>
+        </SectionCard>
+        <Stack gap={2}>
+          <SectionCard title={t('research.corpus')}>
+            <Stack divider={<Divider />}>
+              {['entities', 'sources', 'relations'].map((key, i) => {
+                const total = totals.data?.[i];
+                return (
+                  <ListItemButton
+                    key={key}
+                    component={RouterLink}
+                    to={'/' + key}
+                    sx={{ px: 0, minHeight: 46, gap: 1 }}
+                  >
+                    <Typography flex={1}>
+                      {t(key === 'relations' ? 'nav.relations' : 'menu.' + key)}
+                    </Typography>
+                    <Typography fontWeight={700}>
+                      {!total
+                        ? '…'
+                        : total.status === 'fulfilled'
+                          ? total.value.total.toLocaleString()
+                          : t('home.relations_unavailable', 'Count unavailable')}
+                    </Typography>
+                    <Next color="primary" />
+                  </ListItemButton>
+                );
+              })}
+            </Stack>
+          </SectionCard>
+        </Stack>
+      </Box>
+      <Stack direction="row" gap={1.5} alignItems="center" flexWrap="wrap">
+        <Button onClick={() => navigate('/about')}>
+          {t('home.cta_about', { defaultValue: 'Why {{brand}}?', brand: siteDisplayName })}
+        </Button>
+        <Button component={RouterLink} to="/inferences">
+          {t('home.cta_explore_evidence', 'Explore evidence')}
+        </Button>
+        <Link component={RouterLink} to="/about/patients">
+          {t('home.patients_link', 'Living with chronic pain? A simple introduction →')}
+        </Link>
+      </Stack>
+    </Stack>
   );
 }

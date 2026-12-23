@@ -28,7 +28,7 @@ interface SourceRelationsSectionProps {
   relations: RelationRead[];
   relationsError: string | null;
   highlightedRelationId?: string | null;
-  onDeleteRelation: (relation: RelationRead) => void;
+  onDeleteRelation?: (relation: RelationRead) => void;
 }
 
 export function SourceRelationsSection({
@@ -262,7 +262,7 @@ export function SourceRelationsSection({
                               mb: 1,
                               bgcolor: isHighlighted ? "action.selected" : "background.default",
                             }}
-                            secondaryAction={
+                            secondaryAction={onDeleteRelation &&
                               <Box sx={{ display: "flex", gap: 0.5 }}>
                                 <IconButton
                                   component={RouterLink}

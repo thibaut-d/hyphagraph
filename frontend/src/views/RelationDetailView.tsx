@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { Link as RouterLink, useNavigate, useParams } from "react-router-dom";
+import { Link as RouterLink, useNavigate, useLocation, useParams } from "react-router-dom";
+import { useAuthContext } from "../auth/AuthContext";
 import { useTranslation } from "react-i18next";
 import {
   Alert,
@@ -56,6 +57,8 @@ export function RelationDetailView() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { user } = useAuthContext();
+  const fromResearch = useLocation().state?.fromResearchRelation === id;
   const handlePageError = usePageErrorHandler();
   const { showError } = useNotification();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -166,11 +169,13 @@ export function RelationDetailView() {
                 variant="outlined"
                 size="small"
               />
-              <Chip
-                label={`${t("relation.confidence", "Confidence")}: ${Math.round((relation.confidence ?? 0) * 100)}%`}
-                variant="outlined"
-                size="small"
-              />
+              {relation.confidence != null && (
+                <Chip
+                  label={`${t("relation.confidence", "Confidence")}: ${Math.round(relation.confidence * 100)}%`}
+                  variant="outlined"
+                  size="small"
+                />
+              )}
               <Chip
                 label={`${t("relation.status", "Status")}: ${relation.status}`}
                 variant="outlined"
@@ -181,14 +186,16 @@ export function RelationDetailView() {
         }
         actions={
           <>
-            <Button
-              startIcon={<ArrowBackIcon />}
-              onClick={() => navigate(`/sources/${relation.source_id}`)}
-              variant="outlined"
-              size="small"
-            >
-              {t("common.back", "Back to source")}
-            </Button>
+            {fromResearch && (
+              <Button
+                startIcon={<ArrowBackIcon />}
+                onClick={() => navigate(-1)}
+                variant="outlined"
+                size="small"
+              >
+                {t("research.resume")}
+              </Button>
+            )}
             <Button
               component={RouterLink}
               to={`/sources/${relation.source_id}`}
@@ -198,23 +205,27 @@ export function RelationDetailView() {
             >
               {t("relation.view_source", "View source")}
             </Button>
-            <Button
-              component={RouterLink}
-              to={`/relations/${relation.id}/edit`}
-              startIcon={<EditIcon />}
-              variant="contained"
-              size="small"
-            >
-              {t("common.edit", "Edit")}
-            </Button>
-            <Button
-              color="error"
-              variant="outlined"
-              size="small"
-              onClick={() => setDeleteDialogOpen(true)}
-            >
-              {t("common.delete", "Delete")}
-            </Button>
+            {user && (
+              <>
+                <Button
+                  component={RouterLink}
+                  to={`/relations/${relation.id}/edit`}
+                  startIcon={<EditIcon />}
+                  variant="contained"
+                  size="small"
+                >
+                  {t("common.edit", "Edit")}
+                </Button>
+                <Button
+                  color="error"
+                  variant="outlined"
+                  size="small"
+                  onClick={() => setDeleteDialogOpen(true)}
+                >
+                  {t("common.delete", "Delete")}
+                </Button>
+              </>
+            )}
           </>
         }
       />
@@ -396,7 +407,7 @@ export function RelationDetailView() {
       )}
 
       <Dialog
-        open={deleteDialogOpen}
+        open={Boolean(user) && deleteDialogOpen}
         onClose={() => !isDeleting && setDeleteDialogOpen(false)}
       >
         <DialogTitle>{t("relation.delete_confirm_title", "Delete Relation")}</DialogTitle>
