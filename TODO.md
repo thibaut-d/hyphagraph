@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-87) contains 2,895
-selected sources, 7,305 active relations, 2,107 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-88) contains 2,895
+selected sources, 7,482 active relations, 2,097 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-87/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-88/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1065,8 +1065,30 @@ admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
     API error. Deferrals: `PAIN-MA-87/disposition.csv`; register `verifie.csv`.
   - PMIDs: 39457724, 39346498, 39100274, 39008110, 38860694, 38831795,
     38344332, 38268732, 37538942, 37410542.
-- [ ] PAIN-MA-88 Review 10 bladder pain and chronic prostatitis sources covering intravesical therapies, PRP, stem cells, shock waves, acupuncture and drugs.
-  - Owner: unassigned
+- [x] PAIN-MA-88 Review 10 bladder pain and chronic prostatitis sources covering intravesical therapies, PRP, stem cells, shock waves, acupuncture and drugs.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T13:15:04Z | Done: 2026-12-23T13:36:50Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-88/BRIEF.md`, about 680k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review:
+    - 42928807 (mesenchymal stem cells) is a meta-analysis of rat models; its 45 relations gave
+      the species only in scope. Each now has an explicit population role `rat-models`, as
+      `backend/app/llm/prompts.py` requires for animal populations.
+    - 38658949 instillation class -> pain set to uncertain: the forest plot is significant,
+      the paper's Table 1 is not.
+    - Every quote checked against the article or its supplement. Strict local validation
+      holds 0.
+  - The first preview stopped without writing: the added population role had no entity entry
+    in the batch, so the relation stayed pending. Fixed in `PAIN-MA-88/merge.py`.
+    `batch-tools/run-claude.py` now reports the staged status, score and flags when a
+    replacement cannot be materialized.
+  - Admitted 177 of 177 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T132957Z-pre-pain-ma-88.dump`) and a clean rolled-back preview. Read
+    back 177: 126 supporting, 29 uncertain, 21 neutral, 1 contradicting.
+  - Entity resolution only merged synonyms. `traditional-chinese-medicine` (41302342) is a new
+    entity next to `traditional-chinese-herbal-medicine`; it is kept, since the review's TCM
+    class is broader than herbal medicine.
+  - Corpus after: 7,482 active relations, 2,097 sources uncovered. Readings re-warmed with no
+    API error. Deferrals: `PAIN-MA-88/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42928807, 42294361, 41940881, 41858811, 41682952, 41403738,
     41302342, 40693196, 40303921, 38658949.
 - [ ] PAIN-MA-89 Review 10 ME/CFS sources covering CBT, exercise, traditional Chinese therapies, NK-cell cytotoxicity, depression and fatigue severity.
