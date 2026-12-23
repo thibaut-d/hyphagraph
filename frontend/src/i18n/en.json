@@ -9,7 +9,7 @@
     "noMatch": "No matching identifier found",
     "pending": "Needs checking ({{n}})",
     "excluded": "Similar citations are excluded from the shared count.",
-    "criteria": "Same first author, year, journal, volume and first page. No shared identifier.",
+    "criteria": "Same first author surname, year, journal, volume and first page. No shared identifier.",
     "conflict": "Identifiers conflict.",
     "limit": "Comparison coverage",
     "missing": "Trial table not indexed.",
