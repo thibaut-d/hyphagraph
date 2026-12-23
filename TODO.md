@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-88) contains 2,895
-selected sources, 7,482 active relations, 2,097 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-89) contains 2,895
+selected sources, 7,633 active relations, 2,088 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-88/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-89/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1091,8 +1091,32 @@ admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
     API error. Deferrals: `PAIN-MA-88/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42928807, 42294361, 41940881, 41858811, 41682952, 41403738,
     41302342, 40693196, 40303921, 38658949.
-- [ ] PAIN-MA-89 Review 10 ME/CFS sources covering CBT, exercise, traditional Chinese therapies, NK-cell cytotoxicity, depression and fatigue severity.
-  - Owner: unassigned
+- [x] PAIN-MA-89 Review 10 ME/CFS sources covering CBT, exercise, traditional Chinese therapies, NK-cell cytotoxicity, depression and fatigue severity.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T13:51:52Z | Done: 2026-12-23T14:07:46Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-89/BRIEF.md`, about 630k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 34 results set to uncertain:
+    - 41244870: 12 results whose "Cohen's d" values (up to 12.18) look like mislabelled mean
+      differences.
+    - 41356241: 14 results whose text prints MD where Methods and forest plots use SMD, and
+      where one implausible trial drives the subgroups.
+    - 39981187: 5 Xiaoyao San scores with no stated direction of subtraction.
+    - 42219745: two results where text and CI disagree, plus one modelled component
+      combination.
+    - Where a note would pass 500 characters, the reason is kept in `disposition.csv`.
+  - Deferrals:
+    - 38831460: 17 pooled baseline fatigue levels drafted as `other`, with no comparison. The
+      source has no relation.
+    - 41994440: cupping -> sleep quality, SMD in the abstract vs MD in the table.
+  - The first preview held 4 Xiaoyao San subgroup rows as existing claims: alone vs add-on
+    was only in `co_intervention`, which is not part of the claim identity. Fixed with a
+    `subgroup.agent.co_intervention` key.
+  - Admitted 151 of 151 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T140232Z-pre-pain-ma-89.dump`) and a clean rolled-back preview. Read
+    back 151: 83 supporting, 36 uncertain, 26 neutral, 6 contradicting.
+  - Entity resolution only merged synonyms; no subtype was needed.
+  - Corpus after: 7,633 active relations, 2,088 sources uncovered. Readings re-warmed with no
+    API error. Deferrals: `PAIN-MA-89/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42219745, 41994440, 41467182, 41356241, 41244870, 40904577,
     39981187, 39483457, 38831460, 38228869.
 
