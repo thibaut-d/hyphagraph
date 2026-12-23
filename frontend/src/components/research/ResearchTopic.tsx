@@ -47,20 +47,22 @@ export function ResearchTopic({ topic }: { topic: string }) {
   });
   return (
     <Stack gap={2} sx={{ mx: 'auto', maxWidth: 1050, overflowWrap: 'anywhere' }}>
-      <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
-        <Button
-          component={RouterLink}
-          to={q ? '/?' + new URLSearchParams({ q }) : '/'}
-          startIcon={<Back />}
-        >
-          {t('research.topics')}
-        </Button>
-        {request.data && (
-          <Button component={RouterLink} to={entityPath(request.data.entity)}>
-            {t('research.details')}
+      {!(request.data && params.get('claim') && params.get('layer') === 'compare') && (
+        <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
+          <Button
+            component={RouterLink}
+            to={q ? '/?' + new URLSearchParams({ q }) : '/'}
+            startIcon={<Back />}
+          >
+            {t('research.topics')}
           </Button>
-        )}
-      </Stack>
+          {request.data && (
+            <Button component={RouterLink} to={entityPath(request.data.entity)}>
+              {t('research.details')}
+            </Button>
+          )}
+        </Stack>
+      )}
       <ReadingState request={request} />
       {request.data && <Groups reading={request.data.reading} slug={request.data.entity.slug} />}
     </Stack>
@@ -74,6 +76,7 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
   const context = params.get('context') ?? '';
   const conflicts = params.get('opposed') === '1';
   const active = params.get('claim');
+  const comparing = params.get('layer') === 'compare';
   const [limit, setLimit] = useState(12);
   const claims = reading.claim_inferences ?? [];
   const topics = new Map<string, ClaimParticipant>();
@@ -90,14 +93,14 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
   const selected = matches.find((c) => c.claim_id === active);
   const change = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
-    for (const k of ['claim', 'relation', 'layer']) next.delete(k);
+    for (const k of ['claim', 'relation', 'layer', 'against', 'panel']) next.delete(k);
     if (value) next.set(key, value);
     else next.delete(key);
     update(next);
   };
   useEffect(() => {
     document.scrollingElement?.scrollTo?.(0, 0);
-  }, [active]);
+  }, [active, comparing]);
   const summary = (c: ClaimInference) => {
     const comparator = formatClaimComparators(c, t, lang);
     const overlap = reviewOverlapSummary(c, t);
@@ -141,7 +144,7 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
       <Typography
         variant="h4"
         component="h1"
-        sx={{ fontSize: { xs: 24, sm: 30 }, textWrap: 'balance' }}
+        sx={{ fontSize: { xs: comparing ? 21 : 24, sm: 30 }, textWrap: 'balance' }}
       >
         {name(slug)}
         {context && ' × ' + name(context)}
@@ -157,7 +160,7 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
           </Button>
           {selected ? (
             <>
-              <SectionCard>{summary(selected)}</SectionCard>
+              {!comparing && <SectionCard>{summary(selected)}</SectionCard>}
               <ResearchEvidence key={active} claim={selected} reading={reading} slug={slug} />
             </>
           ) : (
