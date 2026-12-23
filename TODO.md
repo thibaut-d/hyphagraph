@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-83) contains 2,895
-selected sources, 6,702 active relations, 2,145 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-84) contains 2,895
+selected sources, 6,897 active relations, 2,136 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-83/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-84/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -959,8 +959,31 @@ admitting batches of the size of PAIN-MA-72 to PAIN-MA-77.
     `.temp/pain-ma/PAIN-MA-83/disposition.csv`; register `verifie.csv`.
   - PMIDs: 43009475, 42147584, 41884124, 41793943, 41756281, 41736418,
     41682832, 41597541, 41505702, 41496023.
-- [ ] PAIN-MA-84 Review 10 axial spondyloarthritis sources covering genetics and biomarkers, TNF response, acupuncture, exercise, bDMARD tapering, sex differences and uveitis.
-  - Owner: unassigned
+- [x] PAIN-MA-84 Review 10 axial spondyloarthritis sources covering genetics and biomarkers, TNF response, acupuncture, exercise, bDMARD tapering, sex differences and uveitis.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T03:20:29Z | Done: 2026-12-23T03:43:48Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-84/BRIEF.md`, about 629k
+    tokens in all. The brief adds rules for within-arm changes, fixed vs random effects,
+    diagnostic markers (`biomarker_for`) and genetic variants. Full text was read for all 10.
+  - Claude Code review dropped 14 drafted relations as deferrals:
+    - 41826342 TNF-alpha polymorphisms (all 7): allele counts impossible, OR direction
+      contradicts the figure, single-study rows.
+    - 41107884 CRP by sex (5): the sign contradicts the text.
+    - 40621455 bimekizumab vs secukinumab: contradicted by the next sentence.
+    - 41602985: one subgroup row with a reversed interval.
+  - Admitted 195 of 195 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T033432Z-pre-pain-ma-84.dump`) and a clean rolled-back preview. Read
+    back 195: 144 supporting, 45 neutral, 5 contradicting, 1 uncertain.
+    - The first preview stopped on `assert len(source_ids)==10` because 41826342 ends with no
+      relation. `batch-tools/run-claude.py` now accepts 1 to 10 sources; `check.py` still
+      requires 10 disposition rows.
+  - Entity resolution again stripped qualifiers: aquatic and land-based aerobic and stretching
+    exercise resolved to `aerobic-exercise` and `stretching-exercise`, which merges network
+    nodes. Following the PAIN-MA-80 policy, four subtypes now exist under those entities, with
+    English and French names. 46 roles across batches were re-linked, 0 refused.
+    - Backup: `hyphagraph-20261223T034128Z-pre-pain-ma-84-subtypes.dump`.
+    - Script `PAIN-MA-84/subtypes/subtypes84.py` (`undo < register.json`).
+  - Corpus after: 6,897 active relations, 2,136 sources uncovered. Readings re-warmed with no
+    API error. Deferrals: `PAIN-MA-84/disposition.csv`; register `verifie.csv`.
   - PMIDs: 42305533, 42112340, 41826342, 41602985, 41321953, 41235077,
     41107884, 41001393, 40720479, 40621455.
 - [ ] PAIN-MA-85 Review 10 temporomandibular disorder sources covering muscle properties, drugs, arthrocentesis, injections, splints, self-management and prognosis.
