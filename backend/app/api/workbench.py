@@ -11,8 +11,19 @@ from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.workbench import Digest
 from app.schemas.workbench_domain import Contract, Identifier
-from app.schemas.workbench_question import Answer, PassageView, Selection
+from app.schemas.workbench_question import (
+    Answer,
+    Expansion,
+    Layout,
+    PassageView,
+    Restored,
+    SavedQuestion,
+    Selection,
+    Window,
+    WindowRequest,
+)
 from app.services.workbench_export import WorkbenchExport
+from app.services.workbench_question import page_answer
 from app.utils.errors import ForbiddenException, ValidationException
 
 router = APIRouter(prefix="/workbench/{project_id}")
@@ -21,6 +32,11 @@ router = APIRouter(prefix="/workbench/{project_id}")
 class Current(Contract):
     selection: Selection
     key: Digest
+
+
+class Bookmark(Current):
+    name: str
+    layout: Layout
 
 
 class Inspect(Current):
@@ -52,6 +68,49 @@ async def resolve(
 ) -> Answer:
     with _guard(response):
         return await reader.resolve(project_id, query)
+
+
+@router.post("/window")
+async def window(
+    project_id: UUID,
+    query: WindowRequest,
+    response: Response,
+    reader: WorkbenchExport = Depends(service),
+) -> Window:
+    with _guard(response):
+        return page_answer(await reader.resolve(project_id, query.selection), query)
+
+
+@router.post("/bookmark")
+async def bookmark(
+    project_id: UUID,
+    query: Bookmark,
+    response: Response,
+    reader: WorkbenchExport = Depends(service),
+) -> SavedQuestion:
+    with _guard(response):
+        return await reader.bookmark(
+            project_id, query.selection, query.key, query.name, query.layout
+        )
+
+
+@router.post("/reopen")
+async def reopen(
+    project_id: UUID,
+    query: SavedQuestion,
+    response: Response,
+    reader: WorkbenchExport = Depends(service),
+) -> Restored:
+    with _guard(response):
+        return await reader.reopen(project_id, query)
+
+
+@router.post("/expand")
+async def expand(
+    project_id: UUID, query: Current, response: Response, reader: WorkbenchExport = Depends(service)
+) -> Expansion:
+    with _guard(response):
+        return await reader.expand(project_id, query.selection, query.key)
 
 
 @router.post("/inspect")

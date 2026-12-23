@@ -6,7 +6,7 @@ from uuid import UUID
 
 from pydantic import TypeAdapter, ValidationError
 
-from app.schemas.workbench import Assertion, Draft, Hold, Passage
+from app.schemas.workbench import Assertion, Draft, Hold, Passage, TableCell
 from app.schemas.workbench_extraction import Issue, Outcome, Request, Settings
 from app.schemas.workbench_project import Manifest, Submission
 from app.services.workbench import check_draft, parse_proposal
@@ -40,11 +40,19 @@ def build_request(manifest: Manifest, digest: str, settings: Settings) -> Reques
         "anchors": [a.model_dump(mode="json") for a in manifest.anchors],
     }
     instructions = _INSTRUCTIONS
-    if manifest.instructions_version == "kw11.2":
+    if manifest.instructions_version in ("kw11.2", "kw14.1"):
         instructions += """
 Use any_of for alternatives. Leave exclusivity_anchor_id null for "or", "either",
 "soit" or a choice based on context. Only cite a separate passage explicitly
 forbidding the combination as proposed exclusivity. This requires human review."""
+    if manifest.instructions_version == "kw14.1":
+        instructions += """
+For a supplied table cell use the exact value as its wording. Preserve the
+reported unit. For a supplied diagram branch copy the branch label. Keep
+each visual anchor ID so its coordinates, headers or connector can be
+inspected. Do not invent missing rows, edges, scoring inputs or thresholds.
+Document the instrument version, input names, missing-input handling,
+limitations and permissions as reported. Never compute an individual score."""
     prompt = instructions + "\n" + json.dumps(selected, sort_keys=True, ensure_ascii=False)
     return Request(
         settings=settings,
@@ -95,6 +103,23 @@ def assess(
     passages = {
         a.id: a.location.excerpt for a in manifest.anchors if isinstance(a.location, Passage)
     }
+    # Only pre-located structured inputs are supported. Visual inspection is
+    # a separate coverage requirement, even when the transcription matches.
+    text_ids = set(passages)
+    if manifest.instructions_version == "kw14.1":
+        selected = {
+            (p.document_revision_id, p.page, v) for p in manifest.pages for v in p.visual_ids
+        }
+        for a in manifest.anchors:
+            if isinstance(a.location, Passage):
+                continue
+            if (a.document_revision_id, a.page, a.id) not in selected:
+                return Outcome(
+                    status="held", issues=(Issue(row=None, reason=f"unregistered visual {a.id}"),)
+                )
+            passages[a.id] = (
+                a.location.value if isinstance(a.location, TableCell) else a.location.label
+            )
     metadata = {
         "origin": "extracted",
         "creator_id": f"attempt:{attempt_id}",
@@ -139,6 +164,6 @@ def assess(
         submission=Submission(
             draft=draft,
             pages=(),
-            resolved_anchor_ids=tuple(sorted(cited)),
+            resolved_anchor_ids=tuple(sorted(cited & text_ids)),
         ),
     )

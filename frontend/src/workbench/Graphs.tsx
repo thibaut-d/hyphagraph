@@ -275,12 +275,11 @@ export function Graphs(props: ReadingProps & { corpus: Corpus; onExport: () => v
   const { q, selection: s, change, inspect, evidenceScope } = props;
   const { t } = useCopy();
   const small = useMediaQuery(useTheme().breakpoints.down('md'));
-  const [list, setList] = useState<boolean>();
   const [overflow, setOverflow] = useState(false);
   const hyper = s.reading === 'hyper';
   const graph = project(q, evidenceScope, s);
   const choice = hyper ? sharedChoice(q, graph) : undefined;
-  const showList = overflow || (list ?? (small && !choice));
+  const showList = overflow || (s.list ?? (small && !choice));
   const a = evidenceFor(q, s.focus);
   const current =
     graph.nodes.find((n) => n.id === s.node) ?? graph.nodes.find((n) => n.assertion === s.focus);
@@ -322,7 +321,7 @@ export function Graphs(props: ReadingProps & { corpus: Corpus; onExport: () => v
             size="small"
             sx={choice ? { minWidth: 48, px: 1, whiteSpace: 'nowrap', flexShrink: 0 } : undefined}
             disabled={overflow}
-            onClick={() => setList(!showList)}
+            onClick={() => change({ list: !showList })}
           >
             {t(showList ? 'diagram' : choice ? 'shortList' : 'list')}
           </Button>
@@ -387,6 +386,9 @@ export function Graphs(props: ReadingProps & { corpus: Corpus; onExport: () => v
                     textAlign: 'left',
                     justifyContent: 'flex-start',
                     flex: 1,
+                    minWidth: 0,
+                    overflowWrap: 'anywhere',
+                    px: 1,
                     color: n.id === s.node ? 'primary.main' : 'text.primary',
                     bgcolor: n.id === s.node ? 'background.default' : undefined,
                   }}
@@ -396,6 +398,7 @@ export function Graphs(props: ReadingProps & { corpus: Corpus; onExport: () => v
                   {t(n.role)} · {t(n.name)} {s.pins.includes(n.id) && '• ' + t('pinned')}
                 </Button>
                 <Button
+                  sx={{ minWidth: 48, minHeight: 44, px: 0.5 }}
                   aria-label={t('readSource') + ' · ' + n.assertion + ' · ' + t(n.name)}
                   onClick={() => inspect(n.assertion)}
                 >

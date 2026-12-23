@@ -1,6 +1,6 @@
 # Evidence workbench
 
-**Design and delivery plan · 16 December 2026 · [Local interactive UX prototype](design.md) · Technical implementation pending**
+**Design and delivery plan · [Local interactive UX prototype](design.md) · [Isolated services and extensions](extensions.md)**
 
 [Start a Codex session](CODEX.md) · [Live backlog](../../../TODO.md#knowledge-workbench) · [Sources and decisions](sources-and-decisions.md) · [Visual walkthrough](walkthrough.md)
 

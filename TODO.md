@@ -1808,10 +1808,18 @@ P0 covers the smallest end-to-end example. Dependencies are shown in parentheses
 
 **After the bounded pilot**
 
-- [ ] KW-13 · P1 (12) · Add saved questions and layouts, reusable filters, controlled larger projections and CSV mapping with a pilot interchange sample. Record loss and verify round trips.
-- [ ] KW-14 · P1 (12) · Expand instrument, scoring-rule and sequence descriptions, table and diagram extraction, complex manual alignments and optional eligible-only summaries. Keep the documentary boundary.
+- [x] KW-13 · P1 (12) · Add saved questions and layouts, reusable filters, controlled larger projections and CSV mapping with a pilot interchange sample. Record loss and verify round trips.
+  - Plan · Start at `0f526b6`. Extend the simulated picker and isolated question service with scoped saved views, explicit filter reuse, reauthorization and bounded expansion. Stage H0 CSV against the pinned manifest and reuse versioned import. Test stale access, shared branches, incomplete rows, formula escaping, round trips, mobile and desktop. No production storage, paid calls or assumed partner format. Continue with documentary operations and independent evaluation preparation. Risks include hidden filter changes, data leakage and lossy flattening.
+  - Verified the local picker at 390 px French and 1280 px English with reload, saved list, retained strict scope and explicit filter reuse. Five selected frontend tests, TypeScript and ESLint passed. The isolated API reauthorizes portable layouts, expands three steps at a time and pages omission reasons. The [synthetic sample](backend/tests/fixtures/workbench-manual.csv) round-trips with a pinned manifest. Changed or flattened rows cannot silently replace a typed graph. No server synchronization.
+- [x] KW-14 · P1 (12) · Expand instrument, scoring-rule and sequence descriptions, table and diagram extraction, complex manual alignments and optional eligible-only summaries. Keep the documentary boundary.
+  - Plan · Extend only the isolated proposal, review and reading services. Use versioned, pinned structured visual inputs, preserve documentary thresholds and ordered references, journal explicit partitions of ambiguous groups, and build optional source-linked extracts from current eligible members only. Exercise missing visual checks, crossed or incomplete groups, undo, stale projections and empty scopes. No patient data, automated scores, inferred equivalence or unreviewed OCR.
+  - [Documentary operations](docs/product/knowledge-workbench/extensions.md#kw-14--inspect-structure-without-executing-it) use pre-located visual data. Coverage remains pending until visual inspection. Tests verify ordered references, instrument limits, eligible extracts, many-to-many review, rejection, undo and replay. No raw image recognition, score execution, patient logic or new paid extraction.
 - [ ] KW-15 · P1 (12) · Run the separate fidelity and matched-time protocols on fresh material with independent reviewers. Report raw units, denominator rules, ambiguity and critical residuals. RQ07.
+  - Plan · Reuse the KW-06 rehearsal arithmetic. Validate separate material, independent role assignments, paired crossover sessions and interruptions. Exercise empty, partial, unresolved and critical cases on simulations. Independent human reviewers and unseen adjudicated lots are unavailable. Keep actual results open.
+  - [Protocol checks](backend/app/services/workbench_protocol.py) passed seven synthetic cases plus both earlier arithmetic checks. Human fidelity and matched time remain unavailable. Do not recruit, issue performance claims or treat an agent simulation as independent human evidence.
 - [ ] KW-16 · P2 (13–15) · Define source refresh and expert governance at scale, measure performance, test a second real domain and assess external adapters against confirmed samples.
+  - Independent preparation while KW-15 waits · Benchmark bounded resolution, verify a second domain against pinned upstream CSV samples, and document refresh, governance and adapter limits. Do not equate example throughput with deployment performance or treat unconfirmed partner formats as tested.
+  - [Scale and governance](docs/product/knowledge-workbench/extensions.md#kw-16--refresh-governance-and-scale) define roles, invalidation and release gates. Verified both original timm CSV digests and four B6/B7 values. The first audit window at 3,000 synthetic assertions fell from 142,383 to 4,170 bytes. Full eligibility still runs before paging. No end-to-end production load test or confirmed clinical partner schema. Keep completion dependent on KW-15.
 
 ### Validation
 
@@ -1823,7 +1831,7 @@ Silent scope merging, losing a negation, information leakage through prior views
 
 ### Status
 
-23 December 2026 · KW-11 safeguards and KW-12 engineering rehearsal complete on bounded examples. Next eligible task is KW-13. No clinical validation, publication or deployment. Existing work below remains independent.
+23 December 2026 · KW-13 and KW-14 implemented in the isolated pilot. KW-15 awaits independent human evaluation. KW-16 has a tested registry adapter, scale measurements and a documented refresh process. See the [extension report](docs/product/knowledge-workbench/extensions.md). No clinical validation, publication or deployment. Existing work below remains independent.
 
 ## Synonym resolution of new entities (2026-12-03)
 

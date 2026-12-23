@@ -101,6 +101,7 @@ import Tree from '@mui/icons-material/AccountTreeOutlined';
 import { PageHeader, SectionCard, EmptyState, LoadingState, ErrorState } from '../components/ui';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { mockWorkbench } from '../workbench/fixtures';
+import { readViews, type SavedView as Saved } from '../workbench/savedViews';
 import {
   readingState,
   switchReading,
@@ -1207,6 +1208,12 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
       {(panel === 'search' || panel === 'saved') && (
         <Picker
           saved={panel === 'saved'}
+          scope={analysisScope}
+          applyFilter={(scope) => {
+            choose(scope);
+            close();
+            focusQuestion();
+          }}
           corpus={corpus}
           selection={selection}
           go={(next) => {
@@ -1288,15 +1295,18 @@ function Workspace({ corpus, home }: { corpus: Corpus; home?: HomeNavigation }) 
   return <CoverageContext.Provider value={coverage}>{page}</CoverageContext.Provider>;
 }
 
-type Saved = { name: string; selection: Selection };
 function Picker({
   saved,
+  scope,
+  applyFilter,
   corpus,
   selection,
   go,
   close,
 }: {
   saved: boolean;
+  scope: EvidenceScope;
+  applyFilter: (scope: EvidenceScope) => void;
   corpus: Corpus;
   selection: Selection;
   go: (s: Selection) => void;
@@ -1313,28 +1323,11 @@ function Picker({
   const [items, setItems] = useState<Saved[]>(() => {
     if (!saved) return [];
     try {
-      const list: Saved[] = JSON.parse(localStorage.getItem(key) ?? '[]');
-      if (
-        list.every(
-          ({ name, selection: s }) =>
-            typeof name === 'string' &&
-            readings.includes(s.reading) &&
-            (s.lastAnalysis === undefined || readings.slice(1).includes(s.lastAnalysis)) &&
-            Array.isArray(s.expanded) &&
-            Array.isArray(s.pins) &&
-            s.zoom >= 0.7 &&
-            s.zoom <= 2 &&
-            corpus.questions.some(
-              (q) => q.key === s.key && q.assertions.some((a) => a.id === s.focus),
-            ),
-        )
-      )
-        return list;
-      setError(true);
+      return readViews(localStorage.getItem(key) ?? '[]', corpus, snapshot);
     } catch {
       setError(true);
+      return [];
     }
-    return [];
   });
   function store(list: Saved[]) {
     try {
@@ -1342,8 +1335,10 @@ function Picker({
       setItems(list);
       setValue('');
       searchInput.current?.focus();
+      return true;
     } catch {
       setError(true);
+      return false;
     }
   }
   const { term, exactId, matches } = questionSearch(corpus, value, t);
@@ -1374,6 +1369,9 @@ function Picker({
           {saved ? (
             <>
               <Typography variant="body2">{t('localSave')}</Typography>
+              <Typography variant="body2" fontWeight={700}>
+                {t('filters')} · {t(scope)}
+              </Typography>
               {error ? (
                 <Alert severity="error">{t('storageError')}</Alert>
               ) : (
@@ -1382,8 +1380,12 @@ function Picker({
                     variant="contained"
                     disabled={!value.trim() || items.some((i) => i.name === value.trim())}
                     onClick={() => {
-                      store([...items, { name: value.trim(), selection }]);
-                      setDone(true);
+                      setDone(
+                        store([
+                          ...items,
+                          { name: value.trim(), selection, scope, policy: corpus.policyVersion },
+                        ]),
+                      );
                     }}
                   >
                     {t('save')}
@@ -1391,21 +1393,48 @@ function Picker({
                   {done && <Alert severity="success">{t('saveDone')}</Alert>}
                   {!items.length && <Typography>{t('noSaved')}</Typography>}
                   {items.map((i) => (
-                    <Stack key={i.name} direction="row" alignItems="center" gap={1}>
-                      <Button
-                        sx={{ flex: 1, justifyContent: 'start', overflowWrap: 'anywhere' }}
-                        onClick={() => go(i.selection)}
-                      >
-                        {t('load')} · {i.name}
-                      </Button>
-                      <Button
-                        onClick={() => {
-                          store(items.filter((v) => v !== i));
-                          setDone(false);
-                        }}
-                      >
-                        {t('remove')}
-                      </Button>
+                    <Stack
+                      key={i.name}
+                      gap={0.5}
+                      sx={{ borderTop: 1, borderColor: 'divider', pt: 1 }}
+                    >
+                      <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>
+                        {t(corpus.questions.find((q) => q.key === i.selection.key)!.title)} ·{' '}
+                        {t(i.selection.reading)}
+                      </Typography>
+                      <Stack direction="row" alignItems="center" gap={1}>
+                        <Button
+                          disabled={i.policy !== undefined && i.policy !== corpus.policyVersion}
+                          sx={{ flex: 1, justifyContent: 'start', overflowWrap: 'anywhere' }}
+                          onClick={() => go(i.selection)}
+                        >
+                          {t('load')} · {i.name}
+                        </Button>
+                        <Button
+                          onClick={() => {
+                            store(items.filter((v) => v !== i));
+                            setDone(false);
+                          }}
+                        >
+                          {t('remove')}
+                        </Button>
+                      </Stack>
+                      {i.policy !== undefined && i.policy !== corpus.policyVersion ? (
+                        <Alert severity="warning">{t('savedPolicyChanged')}</Alert>
+                      ) : i.scope && i.scope !== scope ? (
+                        <Button
+                          sx={{ alignSelf: 'start', minHeight: 44 }}
+                          onClick={() => applyFilter(i.scope!)}
+                        >
+                          {t('reuseFilter')} · {t(i.scope)}
+                        </Button>
+                      ) : (
+                        i.scope && (
+                          <Typography variant="caption" color="text.secondary">
+                            {t(i.scope)}
+                          </Typography>
+                        )
+                      )}
                     </Stack>
                   ))}
                 </>
