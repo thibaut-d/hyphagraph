@@ -45,6 +45,7 @@ node_modules/
 npm-debug.log*
 dist/
 dist-ssr/
+frontend/dist-demo/
 *.local
 .vite/
 
