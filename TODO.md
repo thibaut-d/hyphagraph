@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-101) contains 2,895
-selected sources, 8,490 active relations, 2,034 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-102) contains 2,895
+selected sources, 8,843 active relations, 2,025 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-101/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-102/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1294,8 +1294,30 @@ Claude Code review), unless Codex resumes.
     API error. Register `PAIN-MA-101/verifie.csv`.
   - PMIDs: 37347255, 37325034, 37229427, 37123268, 37097721, 37048833, 36444171, 36435660, 36381652,
     36248603.
-- [ ] PAIN-MA-102 Review 10 chronic pelvic pain sources covering urologic pain flares, catastrophizing, alpha-blocker and Chinese medicine combinations, acupuncture, oral drugs, pentosan polysulfate, shock waves and bladder pain syndrome interventions.
-  - Owner: unassigned
+- [x] PAIN-MA-102 Review 10 chronic pelvic pain sources covering urologic pain flares, catastrophizing, alpha-blocker and Chinese medicine combinations, acupuncture, oral drugs, pentosan polysulfate, shock waves and bladder pain syndrome interventions.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T22:27:44Z | Done: 2026-12-23T22:47:54Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-102/BRIEF.md`, about 735k tokens
+    in all. Full text was read for all 10 sources (Cochrane 32734597 from the Aberdeen repository
+    version of record; 35706494 supplement eTable 5 from the publisher).
+  - Claude Code review, 30 results set to uncertain: all 26 drafted cells of 34911370 (ESWT vs
+    acupuncture network; arm labels swapped between text and Table 2, points outside intervals,
+    lost minus signs; 18 further cells already deferred by the drafter); 2 NIH-category subgroups
+    of 33532304 printed without interval; 2 adverse-event rows of 35706494 that the authors call
+    higher risk while the credible interval includes 1.
+  - Drafters' deferrals accepted: 38109700 flare review whole (pooled strategies with no nameable
+    agent, unstated sign convention; trigger proportions deferred); 37079509 clinical effective
+    rate (negative values labelled OR); 32734597 PPS cure abstract typo (0.14 outside its interval)
+    and single-trial pairwise rows; 35706494 doxazosin and DIT total-score intervals that differ
+    between abstract, text and eTable 5; 36506258 pain vs sham (abstract vs Results).
+  - Admitted 353 of 353 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T224211Z-pre-pain-ma-102.dump`) and a clean rolled-back preview at the
+    first attempt. Read back 353: 222 neutral (mostly network contrasts vs placebo), 80
+    supporting, 33 uncertain, 18 contradicting.
+  - Entity resolution: only pain-intensity -> pain (34). Network nodes were mapped by the drafter
+    to their single agent where every trial used it (e.g. antidepressants -> amitriptyline),
+    recorded in each note.
+  - Corpus after: 8,843 active relations, 2,025 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-102/verifie.csv`.
   - PMIDs: 38109700, 37752879, 37079509, 36506258, 35706494, 35677571, 34911370, 34040523, 33532304,
     32734597.
 - [ ] PAIN-MA-103 Review 10 ME/CFS sources covering viral infection, urinary biomarkers, acylcarnitine, objective sleep, COVID-19, long COVID prevalence, fitness, Chinese herbal medicine, acupuncture and moxibustion and cognition.
