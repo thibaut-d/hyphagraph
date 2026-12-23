@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-89) contains 2,895
-selected sources, 7,633 active relations, 2,088 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-96) contains 2,895
+selected sources, 7,812 active relations, 2,079 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-89/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-96/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1128,8 +1128,35 @@ cross-batch duplicate were swapped for the next candidate. List:
 `.temp/pain-ma/batch-tools/new-batches-96.json`; candidates: `uncovered-after-89.json`. Codex is
 paused: drafting follows the PAIN-MA-82 to PAIN-MA-89 protocol (three Claude sub-agents, then
 Claude Code review), unless Codex resumes.
-- [ ] PAIN-MA-96 Review 10 endometriosis sources covering non-drug interventions, miRNA and machine-learning diagnosis, reproductive outcomes, VEGF-directed drugs, antioxidants, mental health, oral GnRH antagonists, herbal medicine and ovarian clear cell carcinoma.
-  - Owner: unassigned
+- [x] PAIN-MA-96 Review 10 endometriosis sources covering non-drug interventions, miRNA and machine-learning diagnosis, reproductive outcomes, VEGF-directed drugs, antioxidants, mental health, oral GnRH antagonists, herbal medicine and ovarian clear cell carcinoma.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T19:52:01Z | Done: 2026-12-23T20:20:07Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-96/BRIEF.md`, about 620k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 8 results set to uncertain:
+    - 41743446: 7 network results with SMDs of 3.4 to 4.5 (pelvic pain, quality of life),
+      implausible for an SMD, where the league-table footnote states the opposite orientation.
+    - 41306462: LDL/HDL ratio, "change from baseline" in the text vs a placebo-controlled plot.
+  - Deferrals (all in `disposition.csv`):
+    - 41403592 (mental health): whole source. The forest plots enter RRs and prevalences as
+      log-HR, and the pooled RRs disagree with the text's own logRR. The source has no relation.
+    - 41244554: early-stage overall survival, whose estimate lies outside its own interval.
+    - 41462252: chronic pelvic pain by risk of bias (text and Table 2 disagree), and vitamin D
+      for pelvic pain (estimate outside its interval).
+    - 41668890: curcumin lesion size and cetrorelix lesion number (SMD in the abstract vs MD
+      in the results), plus intervals not centred on their estimates.
+    - 41306462: dysmenorrhea on the mB&B score (text repeats the NRS values, the figure differs).
+    - 41742182: DOR and post-test probability, which differ between Results and Discussion.
+  - The first preview held 11 machine-learning validation-set rows (41675639) as existing
+    claims: training vs validation was only in `dataset`, which is not part of the claim
+    identity. Fixed with a `subgroup.biomarker.dataset` key.
+  - Admitted 179 of 179 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T201312Z-pre-pain-ma-96.dump`) and a clean rolled-back preview. Read
+    back 179: 105 supporting, 62 neutral, 11 uncertain, 1 contradicting.
+  - Entity resolution only merged a synonym (pre-eclampsia -> preeclampsia); no subtype was
+    needed. The machine-learning imaging models target `ovarian-endometrioma` (the three
+    imaging studies separated endometriotic cysts from other ovarian lesions).
+  - Corpus after: 7,812 active relations, 2,079 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-96/verifie.csv`.
   - PMIDs: 41743446, 41742182, 41684928, 41675639, 41668890, 41462252, 41403592, 41306462, 41268238,
     41244554.
 - [ ] PAIN-MA-97 Review 10 irritable bowel syndrome sources covering global and student prevalence, gut flora, chromogranin A, immune status, Si Shen Wan, allergic rhinitis, drug safety, antidepressants and acupoint application.
