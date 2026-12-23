@@ -1133,6 +1133,50 @@ the exact export at phone, tablet and desktop widths. Watch for incorrect
 membership, lost exceptions, leaked drafts and confusion between validation
 and evidence. A simulated interaction cannot close a KW task.
 
+**Next batches (prepared 2026-12-23 by Claude Code, after PAIN-MA-89).** Selected from
+`.temp/pain-ma/PAIN-MA-89/corpus-after.jsonl`: sources with no relation, no proposal and no
+mention elsewhere in this TODO (2,069 of 2,088 uncovered), with a PMC full text (844), grouped
+by condition and most recent first. Two methodology-only papers (41464810, 41467479) and one
+cross-batch duplicate were swapped for the next candidate. List:
+`.temp/pain-ma/batch-tools/new-batches-96.json`; candidates: `uncovered-after-89.json`. Codex is
+paused: drafting follows the PAIN-MA-82 to PAIN-MA-89 protocol (three Claude sub-agents, then
+Claude Code review), unless Codex resumes.
+- [ ] PAIN-MA-96 Review 10 endometriosis sources covering non-drug interventions, miRNA and machine-learning diagnosis, reproductive outcomes, VEGF-directed drugs, antioxidants, mental health, oral GnRH antagonists, herbal medicine and ovarian clear cell carcinoma.
+  - Owner: unassigned
+  - PMIDs: 41743446, 41742182, 41684928, 41675639, 41668890, 41462252, 41403592, 41306462, 41268238,
+    41244554.
+- [ ] PAIN-MA-97 Review 10 irritable bowel syndrome sources covering global and student prevalence, gut flora, chromogranin A, immune status, Si Shen Wan, allergic rhinitis, drug safety, antidepressants and acupoint application.
+  - Owner: unassigned
+  - PMIDs: 41488823, 41473163, 41112576, 40994804, 40903688, 40529486, 40511506, 40471839, 40371198,
+    40190543.
+- [ ] PAIN-MA-98 Review 10 temporomandibular disorder sources covering AI diagnosis on MRI and in management, intra-articular injections, arthrocentesis irrigants, injectable PRF, disc repositioning surgery, needling, splints, conservative care and global prevalence.
+  - Owner: unassigned
+  - PMIDs: 41620618, 41050332, 41436108, 41375631, 41366348, 41331805, 41311854, 41091278, 41089095,
+    41070533.
+- [ ] PAIN-MA-99 Review 10 axial spondyloarthritis sources covering acupuncture, thoracolumbar fractures, bimekizumab safety, non-drug interventions, sex differences, upadacitinib, TNF/IL-17/JAK inhibitors, diabetes and cost-effectiveness.
+  - Owner: unassigned
+  - PMIDs: 40419885, 40312373, 40194794, 40183114, 39989255, 39966910, 39657601, 39649224, 39261370,
+    39155381.
+- [ ] PAIN-MA-100 Review 10 low back pain sources covering rehabilitation versus fusion, spinal manipulation, active and passive physical therapy, pain neuroscience education, loaded resistance training, multifidus and paraspinal muscles, virtual reality and core training.
+  - Owner: unassigned
+  - PMIDs: 41769568, 41494147, 41042338, 41440522, 41356326, 41224648, 41204536, 41178988, 41156116,
+    41148279.
+- [ ] PAIN-MA-101 Review 10 fibromyalgia sources covering eating and swallowing problems, traditional Chinese medicine, voxel-based morphometry, exercise dose and type, telerehabilitation, vitamin D, tDCS and endocannabinoids.
+  - Owner: unassigned
+  - PMIDs: 37347255, 37325034, 37229427, 37123268, 37097721, 37048833, 36444171, 36435660, 36381652,
+    36248603.
+- [ ] PAIN-MA-102 Review 10 chronic pelvic pain sources covering urologic pain flares, catastrophizing, alpha-blocker and Chinese medicine combinations, acupuncture, oral drugs, pentosan polysulfate, shock waves and bladder pain syndrome interventions.
+  - Owner: unassigned
+  - PMIDs: 38109700, 37752879, 37079509, 36506258, 35706494, 35677571, 34911370, 34040523, 33532304,
+    32734597.
+- [ ] PAIN-MA-103 Review 10 ME/CFS sources covering viral infection, urinary biomarkers, acylcarnitine, objective sleep, COVID-19, long COVID prevalence, fitness, Chinese herbal medicine, acupuncture and moxibustion and cognition.
+  - Owner: unassigned
+  - PMIDs: 37898798, 37408028, 37337273, 36948138, 36767803, 36274177, 36264901, 36249791, 35945779,
+    35140252.
+- [ ] PAIN-MA-104 Review 10 migraine sources covering pediatric acute drugs, episodic versus chronic migraine, microglial receptors, anti-CGRP antibodies with medication overuse, Alzheimer's disease, neck pain, temporomandibular disorders, placebo response, occipital nerve block and periodontitis.
+  - Owner: unassigned
+  - PMIDs: 42529232, 42363048, 42045826, 41760096, 41581199, 41517515, 41439318, 41366588, 41287059,
+    41123006.
 - [x] DES-01 Inspect Horizon, existing screens, scientific sources and figures.
 - [x] DES-02 Define the information architecture, journeys and failure states.
 - [x] DES-03 Establish shared controls and typed simulation contracts.
