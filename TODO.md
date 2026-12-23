@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-99) contains 2,895
-selected sources, 8,278 active relations, 2,054 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-100) contains 2,895
+selected sources, 8,353 active relations, 2,044 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-99/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-100/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1245,8 +1245,29 @@ Claude Code review), unless Codex resumes.
     API error. Register `PAIN-MA-99/verifie.csv`.
   - PMIDs: 40419885, 40312373, 40194794, 40183114, 39989255, 39966910, 39657601, 39649224, 39261370,
     39155381.
-- [ ] PAIN-MA-100 Review 10 low back pain sources covering rehabilitation versus fusion, spinal manipulation, active and passive physical therapy, pain neuroscience education, loaded resistance training, multifidus and paraspinal muscles, virtual reality and core training.
-  - Owner: unassigned
+- [x] PAIN-MA-100 Review 10 low back pain sources covering rehabilitation versus fusion, spinal manipulation, active and passive physical therapy, pain neuroscience education, loaded resistance training, multifidus and paraspinal muscles, virtual reality and core training.
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T21:48:35Z | Done: 2026-12-23T22:05:12Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-100/BRIEF.md`, about 680k tokens
+    in all. Full text was read for 9 sources; 41494147 (Cochrane, spinal manipulation) is under
+    embargo until 2027-01-06, so its 8 relations rest on the abstract, and very-low-certainty
+    results are uncertain as in PAIN-MA-86.
+  - Claude Code review, 10 results set to uncertain: 41178988 SF-36 PCS 6.07 (SMD in text, MD in
+    Fig 8A, not significant in sensitivity analysis), and all 9 of 41204536 (virtual reality:
+    Methods state SMD, Results report MD; duration subgroups fixed-effect at I2 94%).
+  - Drafters' deferrals accepted: text-vs-figure bound or sign mismatches (41178988 Pilates and
+    ODI rows, 41356326 headline pain at end of treatment, 41042338 RMQ and implausible network
+    SMDs) and abstract-vs-text mismatches in 41769568 (ODI, back pain, overall outcome; only leg
+    pain drafted). Restorative neurostimulation (41224648) is within-arm change only: uncertain.
+  - Admitted 75 of 75 under the ingestion lock, after a demo backup
+    (`hyphagraph-20261223T220139Z-pre-pain-ma-100.dump`) and a clean rolled-back preview at the
+    first attempt. Read back 75: 34 supporting, 23 uncertain, 18 neutral.
+  - Entity resolution: pain-intensity -> pain (18), spinal-manipulative-therapy ->
+    spinal-manipulation (8; the review also covers mobilisation, noted in scope), spelling
+    pain-catastrophizing (2), crp (1), serious-adverse-events -> adverse-events (1), and
+    leg-pain -> pain (1 neutral relation; "Leg pain, VAS" stays in the outcome measure; no subtype
+    created for a single relation).
+  - Corpus after: 8,353 active relations, 2,044 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-100/verifie.csv`.
   - PMIDs: 41769568, 41494147, 41042338, 41440522, 41356326, 41224648, 41204536, 41178988, 41156116,
     41148279.
 - [ ] PAIN-MA-101 Review 10 fibromyalgia sources covering eating and swallowing problems, traditional Chinese medicine, voxel-based morphometry, exercise dose and type, telerehabilitation, vitamin D, tDCS and endocannabinoids.
