@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-104) contains 2,895
-selected sources, 9,179 active relations, 2,007 sources with zero admitted
+The last verified snapshot (`2026-12-23`, after PAIN-MA-105) contains 2,895
+selected sources, 9,360 active relations, 1,998 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-104/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-105/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1378,17 +1378,42 @@ condition from their titles and most recent first; this round takes PMC full tex
 with titles: `.temp/pain-ma/batch-tools/new-batches-105.json`; grouping:
 `uncovered-after-102.json` (script `batch-tools/cut-batches.py`). The user asked on 2026-12-24 to
 drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96 to 104.
-- [ ] PAIN-MA-105 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:34:10Z
+- [x] PAIN-MA-105 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T23:34:10Z | Done: 2026-12-23T23:50:56Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-105/BRIEF.md`, about 740k tokens
+    in all. Full text was read for all 10 sources (the Cochrane progestagen review 41065045 from
+    the PMC HTML after its embargo lifted; single-study Cochrane analyses outside the
+    summary-of-findings tables deferred as per-study results).
+  - Claude Code review, 60 results set to uncertain: all 25 relugolix EHP-30 rows of 41089279
+    (doses, time points and extension phases of the same trials share control arms, so
+    participants are counted more than once); Cochrane analysis 10.1.3 (97% dysmenorrhoea rate
+    with GnRH agonists); vitamin E side effects of 40851946 (SMD in text, odds ratios in the
+    figure); BMI-category risk of 40748500 (fixed-effect OR at I2 98.4%, studies in opposite
+    directions); five gene-expression rows of 40698088 (comparator tissue never named); all
+    pooled rows of 41011167 and 41234925 (effect measure named differently in text and figures).
+  - Drafters' deferrals accepted: 40766070 whole (diagnostic-delay SMDs with no defined
+    comparison, mostly from qualitative studies, as PAIN-MA-96 41403592); obese OR and total
+    oocytes of 40748500 (abstract differs from Results and figure); C7, SERPINA5 and KIT of
+    40698088 (text, abstract and figure disagree); overall VAS of 41179906 (p and interval
+    differ between abstract, Results and Discussion); dyspareunia and vitamin D MDA of 40851946.
+  - Admitted 181 of 181 under the ingestion lock, after a demo backup (`hyphagraph-20261223T234838Z-pre-pain-ma-105.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 181: 63 uncertain, 62 supporting,
+    33 neutral, 23 contradicting.
+  - Entity resolution: pain-intensity -> pain (6), ca-125-level -> ca-125 (2),
+    malondialdehyde-level -> malondialdehyde (2), physical-health-related-quality-of-life ->
+    physical-quality-of-life (2), general-health -> health-status (1), and mood-change -> mood
+    (3, Cochrane side-effect rows; "mood changes" stays in the outcome scope).
+  - Corpus after: 9,360 active relations, 1,998 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-105/verifie.csv`.
   - PMIDs: 41234925, 41220042, 41179906, 41089279, 41065045, 41011167, 40851946, 40766070, 40748500, 40698088.
 - [ ] PAIN-MA-106 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:40:24Z
   - PMIDs: 40674550, 40580241, 40573240, 40438397, 40428846, 40400684, 40375203, 40352216, 40297931, 40288359.
 - [ ] PAIN-MA-107 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:48:40Z
   - PMIDs: 40273491, 40246293, 40228263, 40221832, 40166065, 40102483, 40019501, 39962770, 39890644, 39796277.
 - [ ] PAIN-MA-108 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:49:30Z
   - PMIDs: 42147929, 40134805, 40126935, 39777150, 39768453, 39687489, 39669195, 39560589, 39289768, 39166955.
 - [ ] PAIN-MA-109 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
