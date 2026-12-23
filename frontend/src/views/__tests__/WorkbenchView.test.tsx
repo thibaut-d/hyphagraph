@@ -1130,6 +1130,47 @@ describe('Workbench user paths', () => {
     click('Card · Practitioner');
     expect(screen.getByText('Community care')).not.toBeVisible();
   });
+  it('reopens the saved publication comparison after returning to the referral question', async () => {
+    const corpus = await mockWorkbench.load();
+    const key = 'hyphagraph.simulated.' + corpus.snapshot;
+    localStorage.removeItem(key);
+    const closed = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    const report = () => screen.getByRole('button', { name: /Assefi.*Deare.*Zhang/ });
+    try {
+      await start();
+      click('Change question');
+      fireEvent.click(
+        within(screen.getByRole('dialog')).getByRole('button', { name: /Can acupuncture/ }),
+      );
+      await closed();
+      click('Evidence · Researcher');
+      click('Compare publications →');
+      fireEvent.click(report());
+      click('Close');
+      await closed();
+      click('List');
+      click('Saved graphs');
+      fireEvent.change(screen.getByLabelText('Graph name'), { target: { value: 'Shared papers' } });
+      click('Save graph');
+      const mixed = JSON.stringify([null, ...JSON.parse(localStorage.getItem(key)!)]);
+      localStorage.setItem(key, mixed);
+      cleanup();
+      await start();
+      click('Evidence · Researcher');
+      click('Saved graphs');
+      expect(screen.getByText(/Some saved graphs could not be restored/)).toBeVisible();
+      expect(screen.getByRole('button', { name: 'Save graph' })).toBeDisabled();
+      expect(screen.getByLabelText('Graph name')).toBeDisabled();
+      click('Reopen · Shared papers');
+      expect(localStorage.getItem(key)).toBe(mixed);
+      await closed();
+      expect(screen.getByText('4 shared reports')).toBeVisible();
+      expect(report()).toHaveAttribute('aria-current', 'true');
+      expect(screen.getByRole('button', { name: 'Diagram' })).toBeVisible();
+    } finally {
+      localStorage.removeItem(key);
+    }
+  });
   it('reopens a saved view without broadening the active filter and reuses a saved filter explicitly', async () => {
     const corpus = await mockWorkbench.load();
     const key = 'hyphagraph.simulated.' + corpus.snapshot;

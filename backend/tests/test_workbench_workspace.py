@@ -18,8 +18,8 @@ from app.services.workbench_project import Conflict
 from app.services.workbench_question import WorkbenchQuestion, page_answer
 from tests.test_workbench_contracts import health_domain as health_domain
 from tests.test_workbench_contracts import referral_draft as referral_draft
-from tests.test_workbench_export import preview
-from tests.test_workbench_policy import BROAD, ROOT, STRICT, policy
+from tests.test_workbench_export import package_from_api, preview, unpack
+from tests.test_workbench_policy import BROAD, ROOT, STRICT, corpus, policy, trial
 from tests.test_workbench_project import prepare
 
 
@@ -80,6 +80,58 @@ async def test_bookmark_reauthorizes_layout_and_filter(
                 update={"layout": layout.model_copy(update={"positions": {"sim:outside": (0, 0)}})}
             ),
         )
+
+
+async def test_withdrawal_chain_survives_paging_and_export(
+    db_session: AsyncSession, health: Domain, referral: Draft
+) -> None:
+    domain, draft, inputs = corpus(
+        health,
+        referral,
+        ("sim:removed", "supports", "pain", trial("study:a", 0.8)),
+        ("sim:other", "contradicts", "pain", trial("study:b", 0.7)),
+    )
+    reader, p, _, selection, app = await preview(db_session, domain, draft)
+    old = await reader.resolve(p, selection)
+    assert old.key and old.graph
+    pair = await reader.reveal(p)
+    dependencies = {"sim:f1": ("sim:f0",), "sim:R18-1": ("sim:f1",)}
+    revised = inputs.model_copy(
+        update={
+            "withdrawn_documents": ("sim:removed",),
+            "assessments": tuple(
+                a.model_copy(update={"requires": dependencies.get(a.revision_id, ())})
+                for a in inputs.assessments
+            ),
+        }
+    )
+    await reader.record(
+        p,
+        revised.model_copy(update={"snapshot_id": pair.manual.freeze.snapshot_id}),
+        revised.model_copy(update={"snapshot_id": pair.machine.freeze.snapshot_id}),
+        expected=1,
+    )
+    with pytest.raises(Conflict):
+        await reader.download(p, selection, old.key)
+    current, data = await package_from_api(app, p, selection)
+    assert current.graph and {g.revision for g in current.graph.groups} == {ROOT, "sim:R19-1"}
+    first = page_answer(current, WindowRequest(selection=selection, limit=1))
+    rest = page_answer(current, WindowRequest(selection=selection, offset=1, version=first.version))
+    omissions = [o.model_dump(mode="json") for o in first.answer.omitted + rest.answer.omitted]
+    assert omissions == json.loads(unpack(data)["manifest.json"])["omissions"]
+    assert {o["revision"]: o for o in omissions} == {
+        "sim:f0": {"revision": "sim:f0", "reason": "withdrawn_document"},
+        "sim:f1": {
+            "revision": "sim:f1",
+            "reason": "incomplete_dependency",
+            "blocked_by": ["sim:f0"],
+        },
+        "sim:R18-1": {
+            "revision": "sim:R18-1",
+            "reason": "incomplete_dependency",
+            "blocked_by": ["sim:f1"],
+        },
+    }
 
 
 async def test_expand_complete_steps_and_limit(

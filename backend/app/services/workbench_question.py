@@ -142,7 +142,7 @@ def resolve_choice(selection: Selection, reading: Reading, question: str) -> Ans
         raise ValueError("unknown revision")
     available = {m.assertion.revision_id: m for m in view.members}
     omitted = [
-        Omission(revision=d.revision_id, reason=d.reason)
+        Omission(revision=d.revision_id, reason=d.reason, blocked_by=d.blocked_by)
         for d in reading.decisions
         if d.status != "include"
     ]

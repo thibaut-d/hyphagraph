@@ -15,9 +15,16 @@ from app.services.workbench_documentary import WorkbenchDocuments
 from app.services.workbench_project import Conflict
 from app.services.workbench_proposals import assess, build_request
 from app.services.workbench_review import WorkbenchReview
+from tests.test_workbench_contracts import (
+    experiment,
+    observation,
+    quantity,
+    revision,
+    sample,
+    vocabulary,
+)
 from tests.test_workbench_contracts import health_domain as health_domain
 from tests.test_workbench_contracts import referral_draft as referral_draft
-from tests.test_workbench_contracts import revision, sample, vocabulary
 from tests.test_workbench_extraction import SETTINGS, proposals
 from tests.test_workbench_policy import BROAD, STRICT, policy
 from tests.test_workbench_project import Run, prepare
@@ -165,6 +172,57 @@ async def test_pinned_visual_values_are_never_auto_verified(
     data["pages"][0]["visual_ids"] = []
     manifest = Manifest.model_validate(data)
     assert "unregistered visual" in read().issues[0].reason
+
+
+@pytest.mark.parametrize(
+    ("units", "held"),
+    [
+        (("unit:percent",), False),
+        (("unit:kg",), True),
+        (("unit:percent", "unit:week"), False),
+        (("unit:percent", "unit:kg"), True),
+        (("unit:week",), True),
+    ],
+)
+async def test_table_finding_units(
+    db_session: AsyncSession, units: tuple[str, ...], held: bool
+) -> None:
+    domain = experiment(
+        "p:process",
+        [{"id": "p:duration", "label": "Duration", "kind": "quantity", "unit": "unit:week"}],
+        {"p:yield": "unit:percent"},
+    )
+    row = observation(
+        "p:process", "p:yield", "unit:percent", quantity("p:duration", "2", "unit:week")
+    )
+    values = ("85", "2")[: len(units)]
+    row.update(
+        original_wording=" ".join(values),
+        anchor_ids=[f"sim:excerpt:{n}" for n in range(len(values))],
+    )
+    draft = sample(domain, [row], values)
+    task = await prepare(async_sessionmaker(db_session.bind, expire_on_commit=False), domain, draft)
+    data = (await task.owner.manifest(task.project)).model_dump(mode="json")
+    for n, unit in enumerate(units):
+        data["anchors"][n]["location"] = {
+            "kind": "table",
+            "row": 1,
+            "column": n + 1,
+            "headers": [("Yield", "Duration")[n]],
+            "unit": unit,
+            "value": values[n],
+        }
+    data["instructions_version"] = "kw14.1"
+    data["pages"][0]["visual_ids"] = row["anchor_ids"]
+    manifest = Manifest.model_validate(data)
+    outcome = assess(
+        json.dumps(proposals(draft)), manifest, task.project, uuid4(), "2026-12-23T00:00:00Z"
+    )
+    if held:
+        assert outcome.status == "held" and outcome.submission is None
+        assert outcome.issues[0].row == 0 and "unit" in outcome.issues[0].reason
+    else:
+        assert outcome.submission and not outcome.submission.resolved_anchor_ids
 
 
 async def test_manual_partition_is_reviewed_and_reversible(

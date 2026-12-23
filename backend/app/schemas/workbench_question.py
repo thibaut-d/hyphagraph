@@ -80,6 +80,8 @@ class Topology(Contract):
 class Omission(Contract):
     revision: Identifier
     reason: Text
+    # Keep ordinary omissions byte-compatible and link only direct blocked revisions.
+    blocked_by: tuple[Identifier, ...] = Field(default=(), exclude_if=lambda value: not value)
 
 
 class Answer(Contract):
