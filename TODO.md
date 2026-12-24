@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-113) contains 2,895
-selected sources, 10,506 active relations, 1,920 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-114) contains 2,895
+selected sources, 10,586 active relations, 1,911 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-113/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-114/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1610,14 +1610,31 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 10,506 active relations, 1,920 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-113/verifie.csv`.
   - PMIDs: 40999526, 40959499, 40941446, 40530198, 40520315, 40432621, 40361738, 40236984, 40132821, 39975971.
-- [ ] PAIN-MA-114 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T00:32:23Z
+- [x] PAIN-MA-114 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T00:32:23Z | Done: 2026-12-24T00:46:33Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-114/BRIEF.md`, about 600k tokens
+    in all. Full text was read for all 10 sources (39383118 from the PMC page).
+  - Claude Code review: 38773302 node estimates set uncertain (comparator inferred from figure
+    images); the 11 acupuncture response-rate cells of 39350218 set uncertain (league-table
+    orientation inferred, one table duplicates another, many text claims contradict cells);
+    respiratory muscle training and CoP path length of 38892764 set uncertain (longer path labelled
+    as favourable); mixed TENS disability at 1 month of 38979440 deferred (sentence says pain); all
+    7 meta-regression slopes of 39293716 deferred as in PAIN-MA-101 (source stays uncovered).
+  - Drafters' deferrals accepted: most of 39350218 (recovery, VAS, JOA copied from VAS, ODI);
+    balance, NPRS, PILE and SF-36 of 38541865; Ai Chi and 'other' schools of 38980862; McKenzie
+    intermediate-term pain of 39383118 (text and Table 2 differ).
+  - Admitted 80 of 80 under the ingestion lock, after a demo backup (`hyphagraph-20261224T004302Z-pre-pain-ma-114.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 80: 35 supporting, 23 neutral, 22 uncertain.
+  - Entity resolution: pain-intensity -> pain (26), mckenzie-method -> mckenzie-therapy (22),
+    therapeutic-exercise -> exercise-therapy (1).
+  - Corpus after: 10,586 active relations, 1,911 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-114/verifie.csv`.
   - PMIDs: 39383118, 39350218, 39293716, 38980862, 38979440, 38892764, 38773302, 38739907, 38638928, 38541865.
 - [ ] PAIN-MA-115 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T00:38:38Z
   - PMIDs: 38505505, 38470617, 38407948, 38222804, 38157883, 38068539, 38035307, 38026467, 37962085, 37960716.
 - [ ] PAIN-MA-116 Review 10 temporomandibular and orofacial sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T00:43:01Z
   - PMIDs: 41036244, 40914979, 40898240, 40775766, 40721772, 40533828, 40295246, 40181345, 40136587, 40077027.
 - [ ] PAIN-MA-117 Review 10 temporomandibular and orofacial sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
