@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-141) contains 2,895
-selected sources, 13,431 active relations, 1,672 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-142) contains 2,895
+selected sources, 13,584 active relations, 1,662 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-141/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-142/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2335,8 +2335,37 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 13,431 active relations, 1,672 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-141/verifie.csv`.
   - PMIDs: 38438776, 38395801, 38294811, 38276241, 38218833, 38115379, 38062181, 38033648, 38029775, 37763762.
-- [ ] PAIN-MA-142 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:07:16Z
+- [x] PAIN-MA-142 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T17:07:16Z | Done: 2026-12-24T17:26:33Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-142/BRIEF.md`, about 635k tokens
+    in all. Full text was read for all 10 sources (35678794 from the publisher PDF).
+  - Claude Code review, 68 rows set to uncertain: the 32 eluxadoline-vs-antispasmodic league-table
+    rows of 35281934 (orientation not stated in the caption); in 35433498 the symptom-relief ORs of
+    60.7 and 15.6, inconsistency-model estimates, treatment-length subgroups and a bound printed
+    -0.00; the Table 2 score estimates of 35355730 (labelled mean differences with credible
+    intervals against SMDs in the methods) and its single Bacillus trial (136 vs 108
+    participants); the nine colorectal-cancer estimates of 35308554 (risk ratio vs HR labels, 6 vs
+    5 studies); the Bifidobacterium SMD of 35678794 (heterogeneity judged too high to merge); the
+    IBS-SSS estimate of 35631213 (p differs between text and figure); identical vomiting and
+    weight-loss rows of 35385602; the cohort subgroup of 34630293. More were uncertain at drafting
+    (before-after estimates of the IBD low-FODMAP review, single-arm metronidazole, SMDs above 3).
+  - Dropped: two raw adverse-event count rows of 35355730.
+  - The three probiotic reviews (35433498, 35355730, 34712929) share many trials; every note names
+    them.
+  - Drafters' deferrals accepted: text and table disagreements in 35385602 and 35281934; an
+    S. cerevisiae node label contradicting Table 1; a positive low-FODMAP SMD contradicting the
+    claim; a low-FODMAP RR called insignificant with an interval excluding 1; figure-only
+    estimates; sensitivity analyses; NNT and risk differences re-expressing the RRs; rankings;
+    per-study rows.
+  - Admitted 153 of 153 under the ingestion lock, after a demo backup (`hyphagraph-20261224T172247Z-pre-pain-ma-142.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 153: 91 uncertain, 48 supporting,
+    11 neutral, 3 contradicting.
+  - Entity resolution: parkinson-disease -> parkinsons-disease (5); gastrointestinal-symptoms ->
+    gastrointestinal-issues (1). New slugs to watch: eluxadoline dose nodes beside eluxadoline,
+    species-level probiotic nodes beside strain slugs, colonic-spirochetosis, colonic-polyps beside
+    colorectal-polyps, stool-frequency-and-consistency.
+  - Corpus after: 13,584 active relations, 1,662 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-142/verifie.csv`.
   - PMIDs: 35678794, 35631213, 35433498, 35385602, 35355730, 35308554, 35281934, 34712929, 34630293, 34539813.
 - [ ] PAIN-MA-143 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:14:16Z
