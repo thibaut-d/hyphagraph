@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-175) contains 2,895
-selected sources, 17,818 active relations, 1,347 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-178) contains 2,895
+selected sources, 17,921 active relations, 1,338 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-175/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-178/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3427,10 +3427,37 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
     API error. Register `PAIN-MA-176/verifie.csv`.
   - PMIDs: 35935936, 33725018, 29455165, 27708375, 27187093, 26294683, 26261478, 26010224, 25181532, 24759798.
 - [ ] PAIN-MA-177 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:49:42Z
   - PMIDs: 24743301, 24376550, 23449757, 23144446, 22870266, 22034969, 21639874, 21497341, 21154398, 20630058.
-- [ ] PAIN-MA-178 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-178 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:49:45Z | Done: 2026-12-24T22:09:08Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-178/BRIEF.md` (mixed brief
+    adapted from PAIN-MA-176), about 590k tokens in all. Full text was read for all 10 sources
+    (the TCM, mebeverine and IBS psychological-treatment reviews from their PMC HTML pages).
+  - Claude Code review, 30 rows set to uncertain: the eighteen Table 4 pain subgroups of the
+    aerobic-exercise review 20459730 (exercise type, combination, duration, frequency, total
+    minutes, intensity, control type); all twelve rows of the 2009 Cochrane acupuncture review for
+    tension-type headache 19160338, whose 2016 update 27092807 is already admitted (PAIN-MA-139),
+    so the same trials would otherwise count twice. Seven rows were uncertain at drafting (fixed
+    and random effects disagreeing for sham acupuncture, raw adverse-event counts without a test,
+    bounds at the null, a fixed-effect re-analysis on an unvalidated outcome).
+  - 19706292 stays without relation (measurement properties of IBS endpoints, no treatment
+    estimate). The probiotic review 19220890 keeps its dichotomous and continuous pools apart
+    because they disagree for pain, flatulence and bloating.
+  - Drafters' deferrals accepted: values differing between abstract, table and text; rows
+    repeated across tables; intervals printed three ways; single trials; derived percentages;
+    sensitivity analyses.
+  - Admitted 103 of 103 under the ingestion lock, after a demo backup (`hyphagraph-20261224T220422Z-pre-pain-ma-178.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 103: 39 supporting, 37 uncertain,
+    26 neutral, 1 contradicting.
+  - Entity resolution: pain-intensity -> pain (23); cognitive-behavioral-therapy ->
+    cognitive-behavioural-therapy (8); headache-intensity, monthly-headache-days and headache-score
+    -> headache (7); analgesic-medication-use -> analgesic-use (2); tender-point-count ->
+    tender-points (1). New slugs to watch: combined-land-and-water-aerobic-exercise,
+    physical-fitness, symptom-relapse, acupuncture-with-cupping, interpersonal-psychotherapy,
+    relaxation-or-stress-management, bran, hyoscine.
+  - Corpus after: 17,921 active relations, 1,338 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-178/verifie.csv`.
   - PMIDs: 20459730, 20423209, 20406476, 20128021, 19706292, 19590596, 19220890, 19160338, 19160286, 19008265.
 - [ ] PAIN-MA-179 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
