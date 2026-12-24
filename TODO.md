@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-171) contains 2,895
-selected sources, 17,248 active relations, 1,385 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-174) contains 2,895
+selected sources, 17,308 active relations, 1,375 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-171/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-174/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3308,8 +3308,35 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
 - [ ] PAIN-MA-173 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:16:24Z
   - PMIDs: 28574993, 28537267, 28534014, 28444099, 28337228, 28159926, 27854255, 27749551, 27525656, 27433212.
-- [ ] PAIN-MA-174 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:16:26Z
+- [x] PAIN-MA-174 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:16:26Z | Done: 2026-12-24T21:26:24Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-174/BRIEF.md`, about 520k tokens
+    in all. Full text was read for 7 sources (the two Cochrane biomarker reviews from their free
+    PMC pages); the Cochrane imaging review 26919512 and the AhR and VEGF reviews 26101050 and
+    25573961 were read from their abstracts only (reCAPTCHA not passed).
+  - Claude Code review, 28 rows set to uncertain: the 18 ethnicity, control-source and quality
+    subgroups of the GST review 27168783; both menstrual-cycle-length rows of 26945395 (reference
+    category never stated; the Discussion calls the short-cycle association inverse); three
+    control-type subgroups of the smoking review 25534211; the PCB-endometriosis odds ratio of
+    26512648 (off-centre in its interval; four studies pooled but six listed); four Asian MMP-9
+    subgroups of 26171166. The AhRR dominant odds ratio was uncertain at drafting.
+  - The four Cochrane imaging rows of 26919512 share primary studies with 31861142, 30964888 and
+    32855690; its site-level estimates need the full text.
+  - Drafters' deferrals accepted: GSTT1 and combined GST estimates differing between text and
+    table; a high-quality GST row copying the overall estimate; CYP19 sensitivity 0.77 versus 0.78;
+    single-study biomarker and genotype rows; sensitivity restrictions; abstract statements
+    without estimates; per-study rows.
+  - Admitted 60 of 60 under the ingestion lock, after a demo backup (`hyphagraph-20261224T212445Z-pre-pain-ma-174.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 60: 29 uncertain, 16 neutral,
+    15 supporting.
+  - Entity resolution: ca-125-level -> ca-125 (6); moderate-current-smoking -> current-smoking (1,
+    intensity kept in scope). New slugs to watch: ca-19-9-level, gstm1-null-genotype,
+    gstt1-null-genotype, gstm1-gstt1-double-null-genotype,
+    menstrual-cycle-length-27-days-or-shorter, menstrual-cycle-length-29-days-or-longer,
+    former-smoking, heavy-current-smoking, pgp-9-5-endometrial-nerve-fibre-density,
+    mmp-9-1562c-t, mmp-2-735c-t, ahrr-pro185ala-polymorphism, vegf-405g-c-polymorphism.
+  - Corpus after: 17,308 active relations, 1,375 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-174/verifie.csv`.
   - PMIDs: 27168783, 27132058, 27094925, 26945395, 26919512, 26512648, 26171166, 26101050, 25573961, 25534211.
 - [ ] PAIN-MA-175 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
