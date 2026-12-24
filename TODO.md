@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-121) contains 2,895
-selected sources, 11,185 active relations, 1,858 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-120) contains 2,895
+selected sources, 11,407 active relations, 1,849 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-121/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-120/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1744,8 +1744,33 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 10,871 active relations, 1,875 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-119/verifie.csv`.
   - PMIDs: 34270606, 34140802, 33916744, 33467458, 33266511, 33182522, 33104162, 32555018, 31534469, 30787631.
-- [ ] PAIN-MA-120 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:22:01Z
+- [x] PAIN-MA-120 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T12:22:01Z | Done: 2026-12-24T12:41:04Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-120/BRIEF.md`, about 670k tokens
+    in all. Full text was read for all 10 sources (the NIHR HTA report from the journals library,
+    since NCBI Bookshelf asked for a CAPTCHA, which was not attempted).
+  - Claude Code review, 20 more set to uncertain: three atogepant rows of 40898163 (ratios labelled
+    'MD'); hypertension, tolerability and acceptability of 39800953 (the antibody pool includes two
+    gepant trials); nine single-trial NNT/NNH rows of 39022494 (several of its cells lie outside
+    their intervals); three greater occipital nerve block rows of 39244547 (MD in the Methods, SMD
+    in the Results); male sex and onset age of 40968706 (orientation not stated, sign contradicts
+    the means).
+  - Sources left without relations: 40329276 (pooled estimate only in a figure, fixed and random
+    effects disagree).
+  - Drafters' deferrals accepted: overall TEAE and UTI rows of 39030528; atogepant migraine-type
+    subgroups of 40898163; erenumab subgroup tests of 40134001; total adverse events of 39800953;
+    four HTA nodes of 39365169 (text and league table differ) and its SAE table; second-month GONB
+    rows of 39244547; figure-only TRPV1 meta-analysis of 39105976.
+  - The 39022494 spans append a definition line after a newline; `batch-tools/quotes.py` now
+    splits appended lines on newlines as well as on ` […] `, which cleared 15 false failures.
+  - Admitted 222 of 222 under the ingestion lock, after a demo backup (`hyphagraph-20261224T123631Z-pre-pain-ma-120.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 222: 109 supporting, 62 contradicting,
+    29 uncertain, 22 neutral.
+  - Entity resolution: monthly-migraine-days -> migraine (23), monthly-headache-days -> headache
+    (11), serious-adverse-events -> adverse-events (10; seriousness kept in the outcome measure),
+    headache intensity and frequency -> headache, pain-intensity -> pain.
+  - Corpus after: 11,407 active relations, 1,849 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-120/verifie.csv`.
   - PMIDs: 40968706, 40898163, 40329276, 40134001, 39800953, 39365169, 39244547, 39105976, 39030528, 39022494.
 - [x] PAIN-MA-121 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T12:24:23Z | Done: 2026-12-24T12:36:39Z
