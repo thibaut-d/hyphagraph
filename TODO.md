@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-178) contains 2,895
-selected sources, 17,921 active relations, 1,338 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-177) contains 2,895
+selected sources, 18,139 active relations, 1,329 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-178/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-177/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3426,8 +3426,39 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 17,505 active relations, 1,357 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-176/verifie.csv`.
   - PMIDs: 35935936, 33725018, 29455165, 27708375, 27187093, 26294683, 26261478, 26010224, 25181532, 24759798.
-- [ ] PAIN-MA-177 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:49:42Z
+- [x] PAIN-MA-177 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:49:42Z | Done: 2026-12-24T22:19:54Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-177/BRIEF.md` (mixed brief
+    adapted from PAIN-MA-176), about 590k tokens in all. Full text was read for 9 sources (the
+    GnRH Cochrane review from its PMC HTML page); the TMJ clinical-test review 23449757 was
+    drafted from its abstract (scanned PDF behind a bot check, not passed).
+  - Claude Code review, 134 rows set to uncertain: 69 tiredness-subgroup rows of the duloxetine
+    pooled analysis 20630058 (arm-level changes from baseline with significance stars, no
+    between-group interval, subgroups by a baseline feature); 55 single-trial data-table rows of
+    the 2010 Cochrane GnRH-analogue review 21154398; three CYP2C19-region meta-analysis rows of
+    21497341 (P values differ between text and table); three alpha-blocker subscore rows of the
+    CP/CPPS review 22870266 (the abstract denies a benefit the intervals and Discussion show);
+    the single-trial detrusor-overactivity pain row of 24376550; three TMJ test rows of 23449757
+    (two tests print identical ratios and intervals). Rows with SMD above 3 (semen parameters),
+    within-arm pregabalin work changes and discovery-only GWAS rows were uncertain at drafting.
+  - 23144446 (IL-6 blockade) stays without relation: its pooled estimates are only in a
+    forest-plot image. 21154398 is superseded by the 2023 Cochrane overview 37341141, which is
+    not in the corpus. Plasma IL-6, the headline of the cytokine review 22034969, is deferred
+    (the text says higher in fibromyalgia, the tabulated means are lower).
+  - Drafters' deferrals accepted: text and table disagreeing; estimates outside their interval;
+    single-trial results; interaction tests; forest-plot-only values; allele coding not stated.
+  - Admitted 218 of 218 under the ingestion lock, after a demo backup (`hyphagraph-20261224T221340Z-pre-pain-ma-177.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 218: 157 uncertain, 33 neutral,
+    21 supporting, 7 contradicting.
+  - Entity resolution: pain-intensity -> pain (9); general-health -> health-status,
+    social-functioning -> social-function, sleep-disturbance -> sleep-disturbances (3 each);
+    mood-change -> mood, interleukin-6 -> il-6 (1 each). New slugs to watch: five semen-parameter
+    slugs, storage-lower-urinary-tract-symptoms, bladder-pain, detrusor-overactivity,
+    mandibular-deflection, two TMJ test-cluster slugs, days-of-work-missed, work-interference,
+    eight rs slugs, nafarelin, buserelin, intranasal-gnrh-agonist, revised-afs-score,
+    morning-tiredness and eleven side-effect slugs.
+  - Corpus after: 18,139 active relations, 1,329 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-177/verifie.csv`.
   - PMIDs: 24743301, 24376550, 23449757, 23144446, 22870266, 22034969, 21639874, 21497341, 21154398, 20630058.
 - [x] PAIN-MA-178 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:49:45Z | Done: 2026-12-24T22:09:08Z
@@ -3460,10 +3491,10 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
     API error. Register `PAIN-MA-178/verifie.csv`.
   - PMIDs: 20459730, 20423209, 20406476, 20128021, 19706292, 19590596, 19220890, 19160338, 19160286, 19008265.
 - [ ] PAIN-MA-179 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T22:09:19Z
   - PMIDs: 18646067, 18627602, 18253976, 18242143, 17943887, 17943797, 17119962, 16437491, 16034851, 15674876.
 - [ ] PAIN-MA-180 Review 2 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T22:09:27Z
   - PMIDs: 15266496, 14583930.
 
 ## Knowledge workbench
