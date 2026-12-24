@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-148) contains 2,895
-selected sources, 14,413 active relations, 1,604 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-149) contains 2,895
+selected sources, 14,445 active relations, 1,598 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-148/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-149/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2559,14 +2559,41 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 14,413 active relations, 1,604 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-148/verifie.csv`.
   - PMIDs: 32434828, 32398096, 32256790, 32159073, 32149142, 32107666, 32080122, 31960614, 31803500, 31772947.
-- [ ] PAIN-MA-149 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:04:46Z
+- [x] PAIN-MA-149 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T18:04:46Z | Done: 2026-12-24T18:17:30Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-149/BRIEF.md`, about 500k tokens
+    in all. Full text was read for 7 sources; 36703686, the Cochrane review 35951347 and 35813786
+    were abstract-only (PMC body withheld behind a bot check, which was not passed).
+  - Claude Code review, 8 rows set to uncertain: the four ozone rows of 36571381 (arthrocentesis
+    arm sizes do not match the listed trials; discussion and conclusion disagree on mouth
+    opening); the two distress-vs-control rows of 35951347 (one study of 101 participants); the
+    two between-group stem-cell rows of 36078117 (unweighted means of three study-level
+    differences, no interval, mixed controls). Within-arm pre-post rows were uncertain at drafting.
+  - Dropped: the only relation of 35877320 (the sagittal-angle grouping mixes non-TMD studies; unit
+    named differently in text and figure). 35877320, 35813786, 36703686 and 36359466 stay without
+    relation.
+  - In 36138607 the effect sizes are normal disc position minus displacement, opposite to the
+    authors' reading; the neutral rows say so and the two significant measures are deferred.
+  - Drafters' deferrals accepted: a controlled anxiety SMD whose lower bound changes sign between
+    text and table in 36832144; unlabelled pooled MDs in 36703686; overall changes presented as
+    subgroup differences in 36359466; irreproducible means and differing regression equations in
+    36078117; a disability SMD outside its interval in 35951347; text and figure contradictions in
+    35877320; an odds ratio with no interval in 35813786; single-study subgroups; sensitivity
+    analyses; per-study rows.
+  - Admitted 32 of 32 under the ingestion lock, after a demo backup (`hyphagraph-20261224T181538Z-pre-pain-ma-149.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 32: 14 neutral, 13 uncertain, 5 supporting.
+  - Entity resolution: cognitive-behavioral-therapy -> cognitive-behavioural-therapy (11);
+    pain-intensity -> pain (6); psychological-distress -> psychological-issues (4; the measure
+    stays in span and scope). New slugs to watch: interventions-for-temporomandibular-disorders,
+    transdermal-ozone-therapy, cephalometric measure slugs.
+  - Corpus after: 14,445 active relations, 1,598 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-149/verifie.csv`.
   - PMIDs: 36832144, 36703686, 36601241, 36571381, 36359466, 36138607, 36078117, 35951347, 35877320, 35813786.
 - [ ] PAIN-MA-150 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:12:57Z
   - PMIDs: 24288564, 24217986, 24082911, 24018611, 23996081, 23728665, 23569397, 22513976, 22336864, 22046512.
 - [ ] PAIN-MA-151 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:15:50Z
   - PMIDs: 36361745, 36352037, 36248948, 36138433, 35492879, 35472084, 35464885, 35433452, 35289968, 35250579.
 - [ ] PAIN-MA-152 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
