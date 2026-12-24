@@ -42,7 +42,7 @@ def score(reports: list[dict], reference: list[dict]) -> dict:
         elif not eligible:
             result = "unsupported"
         elif (
-            int(source["sd_column"]) != column
+            int(source["sd_column"]) != cell.get("sd_column", column)
             or Decimal(source["mean"]) != Decimal(cell["value"])
             or Decimal(source["sd"]) != Decimal(cell["spread"])
         ):
