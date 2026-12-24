@@ -158,6 +158,38 @@
     "origin": "Texte des extractions conservé dans sa langue d’origine.",
     "check": "À vérifier"
   },
+  "workGraph": {
+    "references": "Publications et traçabilité",
+    "title": "Mon graphe",
+    "keep": "Garder",
+    "remove": "Retirer",
+    "back": "Retour à l’exploration",
+    "empty": "Sélection vide. Utilisez « Garder » sous une relation pour l’ajouter.",
+    "scope": "Sélection limitée à cet onglet. Les effets ne sont pas cumulés.",
+    "download": "Télécharger la synthèse (.txt)",
+    "exportScope": "Sélection de recherche non exhaustive. Les effets ne sont pas cumulés. Les liens renvoient aux fiches courantes.",
+    "revision": "Révision de la relation",
+    "opposed": "Des résultats favorables et contraires coexistent dans la sélection.",
+    "mixed": "Les résultats diffèrent. Un résultat neutre ne démontre pas une absence d’effet.",
+    "omitted_one": "{{count}} autre résultat hors sélection.",
+    "omitted_other": "{{count}} autres résultats hors sélection.",
+    "summary": "Synthèse",
+    "map": "Hypergraphe",
+    "hint": "Touchez un participant pour le repérer dans les autres relations.",
+    "highlight": "Repérer {{name}} ({{role}})",
+    "unseen": {
+      "neutral": "Dont au moins un résultat neutre.",
+      "supports": "Dont au moins un résultat favorable.",
+      "contradicts": "Dont au moins un résultat contraire."
+    },
+    "inspectDifference": "Voir le résultat différent",
+    "inspectRest": "Voir les autres résultats",
+    "inspect": "Preuves et détails",
+    "open": "Voir la relation",
+    "unspecified": "Non précisé",
+    "stale": "Une extraction a changé ou n’est plus disponible. Elle est exclue de la synthèse.",
+    "storage": "Sélection indisponible dans cet onglet. Vérifiez le stockage du navigateur."
+  },
   "research": {
     "selectionSummary": "Synthèse des deux relations",
     "selectionLimit": "Le concept commun relie deux extractions. Leurs effets ne sont pas cumulés. Les champs absents restent à vérifier dans les publications.",

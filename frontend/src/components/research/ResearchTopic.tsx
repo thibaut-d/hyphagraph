@@ -27,11 +27,22 @@ import { ResearchEvidence } from './ResearchEvidence';
 
 import { ReadingState } from './ReadingState';
 import { filterClaims } from './researchSelection';
+import { WorkingSelection, OpenSelection } from './WorkingSelection';
+import { WorkSummary } from './WorkSummary';
 
 export function ResearchTopic({ topic }: { topic: string }) {
+  const [params] = useSearchParams();
+  const work = params.get('work') === '1';
+  return <TopicReader key={topic + ':' + work} topic={topic} work={work} />;
+}
+
+function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const q = params.get('q');
+  useEffect(() => {
+    document.scrollingElement?.scrollTo?.(0, 0);
+  }, []);
   const request = useAsyncResource({
     deps: [topic],
     load: async () => {
@@ -43,7 +54,7 @@ export function ResearchTopic({ topic }: { topic: string }) {
   });
   return (
     <Stack gap={2} sx={{ mx: 'auto', maxWidth: 1050, overflowWrap: 'anywhere' }}>
-      {!(request.data && params.get('claim')) && (
+      {!work && !(request.data && params.get('claim')) && (
         <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
           <Button
             component={RouterLink}
@@ -60,7 +71,11 @@ export function ResearchTopic({ topic }: { topic: string }) {
         </Stack>
       )}
       <ReadingState request={request} />
-      {request.data && <Groups reading={request.data.reading} slug={request.data.entity.slug} />}
+      {request.data && (
+        <WorkingSelection entity={request.data.reading.entity_id}>
+          <Groups reading={request.data.reading} slug={request.data.entity.slug} />
+        </WorkingSelection>
+      )}
     </Stack>
   );
 }
@@ -104,6 +119,8 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
     document.scrollingElement?.scrollTo?.(0, 0);
   }, [active, comparing]);
 
+  if (params.get('work') === '1') return <WorkSummary reading={reading} subject={name(slug)} />;
+
   return (
     <>
       <Typography
@@ -114,6 +131,7 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
         {name(slug)}
         {context && ' × ' + name(context)}
       </Typography>
+      <OpenSelection />
       {active ? (
         <>
           <Button

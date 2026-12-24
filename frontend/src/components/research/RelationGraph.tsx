@@ -26,6 +26,7 @@ import { comparisonFields, type Finding } from './comparison';
 import { graphSelection, neighbours, type Branch } from './neighbours';
 import { roleKeys, type ReadingTrail } from './readingTrail';
 import { bindEvidence } from './researchSelection';
+import { PinFinding } from './WorkingSelection';
 
 function name(role: RoleRead, members: ClaimParticipant[], language: string) {
   const match = members.find((p) => p.entity_id === role.entity_id);
@@ -35,6 +36,7 @@ function name(role: RoleRead, members: ClaimParticipant[], language: string) {
 }
 
 interface EvidenceProps {
+  claimId: string;
   row: Finding;
   trail: ReadingTrail;
   via: string;
@@ -58,7 +60,116 @@ function Extraction({ row }: { row: Finding }) {
   );
 }
 
-function RelationEvidence({ row, trail, via, toggle }: EvidenceProps) {
+export function RelationContour({
+  roles,
+  members,
+  via,
+  toggle,
+  highlight = false,
+}: {
+  roles: RoleRead[];
+  members: ClaimParticipant[];
+  via: string;
+  toggle?: (id: string) => void;
+  highlight?: boolean;
+}) {
+  const { t, i18n } = useTranslation();
+  return (
+    <Box
+      component="section"
+      aria-label={t('research.roles')}
+      sx={{
+        border: '1.5px solid',
+        borderColor: 'primary.main',
+        borderRadius: '36px 50px 38px 46px',
+        p: { xs: 1.75, sm: 2.5 },
+        bgcolor: (theme) => alpha(theme.palette.primary.main, 0.055),
+      }}
+    >
+      {!highlight && !via && (
+        <Typography component="h3" textAlign="center" fontWeight={700} mb={1.25}>
+          {t('research.roles')}
+        </Typography>
+      )}
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit,minmax(min(125px,100%),1fr))',
+          gap: 1,
+        }}
+      >
+        {roles.map((role) => {
+          const active = role.entity_id === via;
+          const label = name(role, members, i18n.language);
+          const caption = roleKeys[role.role_type]
+            ? t('research.' + roleKeys[role.role_type])
+            : role.role_type.replace(/_/g, ' ');
+          const content = (
+            <>
+              <Typography
+                component="span"
+                color={active ? 'inherit' : 'text.secondary'}
+                fontSize={13}
+              >
+                {caption}
+              </Typography>
+              <Stack component="span" direction="row" alignItems="center" gap={0.25}>
+                {label}
+                {toggle &&
+                  !highlight &&
+                  (active ? <Remove fontSize="small" /> : <Add fontSize="small" />)}
+              </Stack>
+            </>
+          );
+          const sx = {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minWidth: 0,
+            flexDirection: 'column',
+            textAlign: 'center',
+            bgcolor: active ? 'primary.main' : 'background.paper',
+            color: active ? 'primary.contrastText' : 'primary.main',
+            borderRadius: 2,
+            p: 0.75,
+            fontWeight: 700,
+            fontSize: 14,
+            '&:hover': { bgcolor: active ? 'primary.dark' : 'background.paper' },
+          };
+          return toggle ? (
+            <Button
+              key={role.id}
+              sx={sx}
+              aria-pressed={highlight ? active : undefined}
+              aria-expanded={highlight ? undefined : active}
+              aria-label={t(
+                highlight
+                  ? 'workGraph.highlight'
+                  : active
+                    ? 'research.foldNode'
+                    : 'research.expandNode',
+                {
+                  name: label,
+                  role: caption,
+                },
+              )}
+              onClick={() => toggle(role.entity_id)}
+            >
+              {content}
+            </Button>
+          ) : (
+            <Box key={role.id} sx={sx}>
+              {content}
+            </Box>
+          );
+        })}
+        {!roles.length && <Typography>{t('research.missing')}</Typography>}
+      </Box>
+    </Box>
+  );
+}
+
+function RelationEvidence({ row, trail, via, toggle, claimId }: EvidenceProps) {
   const { t, i18n } = useTranslation();
   const { relation, source } = row;
   const { comparator, within } = comparisonFields(row, trail.members, i18n.language);
@@ -97,87 +208,8 @@ function RelationEvidence({ row, trail, via, toggle }: EvidenceProps) {
           </Typography>
         )}
       </Stack>
-      <Box
-        component="section"
-        aria-label={t('research.roles')}
-        sx={{
-          border: '1.5px solid',
-          borderColor: 'primary.main',
-          borderRadius: '36px 50px 38px 46px',
-          p: { xs: 1.75, sm: 2.5 },
-          bgcolor: (theme) => alpha(theme.palette.primary.main, 0.055),
-        }}
-      >
-        {!via && (
-          <Typography component="h3" textAlign="center" fontWeight={700} mb={1.25}>
-            {t('research.roles')}
-          </Typography>
-        )}
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit,minmax(min(130px,100%),1fr))',
-            gap: 1,
-          }}
-        >
-          {relation.roles.map((role) => {
-            const active = role.entity_id === via;
-            const label = name(role, trail.members, i18n.language);
-            const caption = roleKeys[role.role_type]
-              ? t('research.' + roleKeys[role.role_type])
-              : role.role_type.replace(/_/g, ' ');
-            const content = (
-              <>
-                <Typography
-                  component="span"
-                  color={active ? 'inherit' : 'text.secondary'}
-                  fontSize={13}
-                >
-                  {caption}
-                </Typography>
-                <Stack component="span" direction="row" alignItems="center" gap={0.25}>
-                  {label}
-                  {toggle && (active ? <Remove fontSize="small" /> : <Add fontSize="small" />)}
-                </Stack>
-              </>
-            );
-            const sx = {
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minWidth: 0,
-              flexDirection: 'column',
-              textAlign: 'center',
-              bgcolor: active ? 'primary.main' : 'background.paper',
-              color: active ? 'primary.contrastText' : 'primary.main',
-              borderRadius: 2,
-              p: 0.75,
-              fontWeight: 700,
-              fontSize: 14,
-              '&:hover': { bgcolor: active ? 'primary.dark' : 'background.paper' },
-            };
-            return toggle ? (
-              <Button
-                key={role.id}
-                sx={sx}
-                aria-expanded={active}
-                aria-label={t(active ? 'research.foldNode' : 'research.expandNode', {
-                  name: label,
-                  role: caption,
-                })}
-                onClick={() => toggle(role.entity_id)}
-              >
-                {content}
-              </Button>
-            ) : (
-              <Box key={role.id} sx={sx}>
-                {content}
-              </Box>
-            );
-          })}
-          {!relation.roles.length && <Typography>{t('research.missing')}</Typography>}
-        </Box>
-      </Box>
+      <RelationContour roles={relation.roles} members={trail.members} via={via} toggle={toggle} />
+      <PinFinding claim={claimId} row={row} showOpen={!via || !toggle} />
       {!via && (
         <>
           {citation}
@@ -237,7 +269,13 @@ export function RelationGraph({ reading, claim, matches, current, trail }: Props
     (!node && (via || id !== null)) || ((id !== null || choices.length > 0) && !selected);
   return (
     <Stack gap={1.25} ref={graph} sx={{ scrollMarginTop: 96 }}>
-      <RelationEvidence row={current} trail={trail} via={via} toggle={toggle} />
+      <RelationEvidence
+        claimId={claim.claim_id}
+        row={current}
+        trail={trail}
+        via={via}
+        toggle={toggle}
+      />
       {invalid ? (
         <Alert
           severity="warning"
@@ -321,7 +359,7 @@ export function RelationGraph({ reading, claim, matches, current, trail }: Props
   );
 }
 
-function ResultSummary({ row, trail }: { row: Finding; trail: ReadingTrail }) {
+export function ResultSummary({ row, trail }: { row: Finding; trail: ReadingTrail }) {
   const { t, i18n } = useTranslation();
   const data = comparisonFields(row, trail.members, i18n.language);
   const kind = row.relation.kind;
@@ -393,7 +431,7 @@ function Neighbour({
             : 'research.otherPaper',
         )}
       </Typography>
-      <RelationEvidence row={row} trail={trail} via={via} />
+      <RelationEvidence claimId={claim.claim_id} row={row} trail={trail} via={via} />
       <Box component="details" key={relation.id}>
         <Box
           component="summary"

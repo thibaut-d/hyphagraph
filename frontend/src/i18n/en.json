@@ -158,6 +158,38 @@
     "origin": "Extraction text is shown in its original language.",
     "check": "Check before comparing"
   },
+  "workGraph": {
+    "references": "Publications and provenance",
+    "title": "My graph",
+    "keep": "Keep",
+    "remove": "Remove",
+    "back": "Back to exploration",
+    "empty": "No findings selected. Use “Keep” below a relation to add it.",
+    "scope": "Selected in this tab only. Effects are not pooled.",
+    "download": "Download summary (.txt)",
+    "exportScope": "Non-exhaustive research selection. Effects are not pooled. Links point to the current records.",
+    "revision": "Relation revision",
+    "opposed": "Supporting and contradicting findings coexist in this selection.",
+    "mixed": "Findings differ. A neutral finding does not establish a lack of effect.",
+    "omitted_one": "{{count}} more finding outside the selection.",
+    "omitted_other": "{{count}} more findings outside the selection.",
+    "summary": "Summary",
+    "map": "Hypergraph",
+    "hint": "Select a participant to highlight it across relations.",
+    "highlight": "Highlight {{name}} ({{role}})",
+    "unseen": {
+      "neutral": "Includes a neutral finding.",
+      "supports": "Includes a supporting finding.",
+      "contradicts": "Includes a contradicting finding."
+    },
+    "inspectDifference": "Inspect the different finding",
+    "inspectRest": "Inspect other findings",
+    "inspect": "Evidence and details",
+    "open": "View relation",
+    "unspecified": "Not specified",
+    "stale": "An extraction changed or is unavailable. It is excluded from this summary.",
+    "storage": "Selection unavailable in this tab. Check browser storage."
+  },
   "research": {
     "selectionSummary": "Summary of both relations",
     "selectionLimit": "A shared concept connects two extractions. Effects are not pooled. Check missing fields in the publications.",
