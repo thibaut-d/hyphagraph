@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-149) contains 2,895
-selected sources, 14,445 active relations, 1,598 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-150) contains 2,895
+selected sources, 14,669 active relations, 1,588 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-149/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-150/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2589,14 +2589,49 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 14,445 active relations, 1,598 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-149/verifie.csv`.
   - PMIDs: 36832144, 36703686, 36601241, 36571381, 36359466, 36138607, 36078117, 35951347, 35877320, 35813786.
-- [ ] PAIN-MA-150 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:12:57Z
+- [x] PAIN-MA-150 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T18:12:57Z | Done: 2026-12-24T18:29:20Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-150/BRIEF.md`, about 660k tokens
+    in all. Full text was read for all 10 sources (the six Cochrane reviews from their PMC web
+    pages, as PMC withholds their XML).
+  - Claude Code review, 67 rows set to uncertain: in the Cochrane CBT review 24018611 the subgroups
+    by type of control, delivery mode and age (25 rows); in the Cochrane acupuncture review
+    23728665 the single-trial comparisons, the sham-type subgroups, the adverse-event RR (counts
+    differ across sections) and an electro-acupuncture well-being row whose text direction
+    contradicts the SMD; in the MAOI review 22513976 the single-study rows (the 89-patient
+    adverse-event analysis labelled MAOIs, the pirlindole and moclobemide comparisons). More were
+    uncertain at drafting (within-arm biofeedback and CAM-exercise changes).
+  - Dropped: rows with only arm proportions or counts and no effect estimate (MAOI review, lacosamide
+    fibromyalgia study of 22336864) and a narrative adverse-event count of 23569397.
+  - 23996081 included no fibromyalgia trial; its harm rows pool painful diabetic neuropathy and
+    lumbar radiculopathy, named in scope. The pregabalin PGIC rows of the overview 24217986
+    re-report the Cochrane pregabalin review (Moore 2009); the notes say so.
+  - Drafters' deferrals accepted: three intervals for one estimate and operant rows where text and
+    table disagree in 24018611; transposed pain-reduction outcomes in 24217986; a misprinted
+    interval and an implausible SMD in 24082911; single-study long-term qigong results in 24288564;
+    estimates outside their intervals and text and footnote disagreements in 23728665; no pooled
+    topiramate efficacy in 23996081; an RR excluding 1 against a text of no difference in 22336864;
+    an intention-to-treat estimate outside its interval in 22046512; sensitivity analyses;
+    per-study rows.
+  - Admitted 224 of 224 under the ingestion lock, after a demo backup (`hyphagraph-20261224T182707Z-pre-pain-ma-150.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 224: 82 uncertain, 65 neutral,
+    61 supporting, 16 contradicting.
+  - Entity resolution: cognitive-behavioural-therapies (39) and cognitive-behavioral-therapy (15)
+    -> cognitive-behavioural-therapy (the CBT-type subgroup key keeps traditional CBT apart from the
+    umbrella); pain-intensity -> pain (38); tender-point-count -> tender-points (17);
+    sleep-disturbance -> sleep-disturbances (5); withdrawal-due-to-lack-of-efficacy ->
+    lack-of-efficacy-withdrawal (4); serious-adverse-events -> adverse-events (4, severity in scope);
+    analgesic-medication-use -> analgesic-use (2). New slugs to watch: emg-biofeedback,
+    eeg-biofeedback, operant-behavioural-therapy, self-management-education, negative-mood,
+    pain-self-efficacy, monoamine-oxidase-inhibitors, pirlindole, moclobemide, lacosamide.
+  - Corpus after: 14,669 active relations, 1,588 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-150/verifie.csv`.
   - PMIDs: 24288564, 24217986, 24082911, 24018611, 23996081, 23728665, 23569397, 22513976, 22336864, 22046512.
 - [ ] PAIN-MA-151 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:15:50Z
   - PMIDs: 36361745, 36352037, 36248948, 36138433, 35492879, 35472084, 35464885, 35433452, 35289968, 35250579.
 - [ ] PAIN-MA-152 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:26:00Z
   - PMIDs: 33413140, 33407171, 33354220, 33346998, 33244207, 33206753, 32961342, 32317962, 32272678, 32190365.
 - [ ] PAIN-MA-153 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
