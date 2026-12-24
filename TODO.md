@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-142) contains 2,895
-selected sources, 13,584 active relations, 1,662 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-143) contains 2,895
+selected sources, 13,807 active relations, 1,652 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-142/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-143/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2367,8 +2367,33 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 13,584 active relations, 1,662 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-142/verifie.csv`.
   - PMIDs: 35678794, 35631213, 35433498, 35385602, 35355730, 35308554, 35281934, 34712929, 34630293, 34539813.
-- [ ] PAIN-MA-143 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:14:16Z
+- [x] PAIN-MA-143 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T17:14:16Z | Done: 2026-12-24T17:43:34Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-143/BRIEF.md`, about 590k tokens
+    in all. Full text was read for all 10 sources (33001775 from the PMC web page).
+  - Claude Code review, 16 rows set to uncertain: the six estimates of 33001775 (OR in the text,
+    risk difference in the figure captions; follow-up 6 or 16 weeks); in 33170493 the single-study
+    rows (TNF inhibitors and all events, heart failure, MACE) and naproxen and diclofenac (outcome
+    named differently in sentence and heading); the sinomenine total effective rate of 32508948
+    (pooled study count not stated). The 105 ixekizumab incidence rates of 32449924 were uncertain
+    at drafting (single-arm rates per 100 patient-years, each indication its own condition, as for
+    the bimekizumab rates of PAIN-MA-99), as was the GPR finger-floor distance of 32825373.
+  - 33192173 and 33001775 share MEASURE 1 to 3; the notes say so. The 32449924 erratum (PMID
+    34549772) is already in the PMC text.
+  - Drafters' deferrals accepted: an ASAS40 estimate outside its interval; abstract and results
+    numbers that differ in 33170493; text and table prevalences that differ in 33053193; IBD
+    rates that differ between abstract and table in 32449924; figure-only estimates; single-study
+    P values; sensitivity analyses; per-study rows.
+  - Admitted 223 of 223 under the ingestion lock, after a demo backup (`hyphagraph-20261224T173651Z-pre-pain-ma-143.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 223: 122 uncertain, 78 supporting,
+    13 neutral, 10 contradicting.
+  - Entity resolution: serious-adverse-events -> adverse-events (3, seriousness kept as a subgroup
+    key); nonfatal-myocardial-infarction and nonfatal-stroke -> hyphenated forms (3 each);
+    c-reactive-protein -> crp (2); parkinson-disease -> parkinsons-disease (1). New slugs to watch:
+    juvenile and undifferentiated spondyloarthritis forms, plaque-psoriasis, iritis and
+    iridocyclitis beside uveitis, stroke-or-transient-ischemic-attack, solid-cancer.
+  - Corpus after: 13,807 active relations, 1,652 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-143/verifie.csv`.
   - PMIDs: 33192173, 33170493, 33053193, 33001775, 32868451, 32825373, 32664053, 32617106, 32508948, 32449924.
 - [ ] PAIN-MA-144 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:16:14Z
@@ -2382,7 +2407,7 @@ recent first. The last five batches mix the small topics (pelvic pain, ME/CFS, m
 List with titles: `.temp/pain-ma/batch-tools/new-batches-145.json`. Same protocol as PAIN-MA-96 to 141.
 About 1,320 uncovered sources have no PMC full text and are not batched yet.
 - [ ] PAIN-MA-145 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:26:56Z
   - PMIDs: 37543781, 37475152, 37226166, 37078454, 36897132, 36656435, 36617195, 36438681, 36401252, 36386543.
 - [ ] PAIN-MA-146 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
