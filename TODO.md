@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-120) contains 2,895
-selected sources, 11,407 active relations, 1,849 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-122) contains 2,895
+selected sources, 11,527 active relations, 1,842 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-120/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-122/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1796,11 +1796,33 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 11,185 active relations, 1,858 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-121/verifie.csv`.
   - PMIDs: 38247409, 38110000, 38057728, 38053051, 37814223, 37235366, 37193973, 36504667, 36316871, 36081276.
-- [ ] PAIN-MA-122 Review 10 chronic pelvic pain sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:34:10Z
+- [x] PAIN-MA-122 Review 10 chronic pelvic pain sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T12:34:10Z | Done: 2026-12-24T12:48:03Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-122/BRIEF.md`, about 620k tokens
+    in all. Full text was read for all 10 sources.
+  - 29372565 and 29757454 are Cochrane CD012551 pub2 and pub3 with identical analysis rows (pub3
+    changed only GRADE wording); relations are drafted once under pub3 and pub2 is recorded as a
+    superseded duplicate with no relations.
+  - Claude Code review, 15 more set to uncertain: four BoNT/A rows of 27624897 (trial counts differ
+    between text and table); eight BoNT/A SMDs of 31480323 (no interval printed); Analysis 22.1 of
+    29757454 (sensitivity analysis the authors adopt as headline, kept beside Analysis 2.1); its
+    TENS pain row (pooled only in the text); the UPOINT psychosocial proportion of 32420154
+    (labelled SMD).
+  - Sources left without relations: 26590137 (per-study effect sizes only), 31261537 (protocol),
+    29372565 (superseded duplicate).
+  - Drafters' deferrals accepted: Cochrane analyses 1.4.2, 2.7, 5.1-5.3, 9.3 and comparison 11 of
+    29757454; four network cells of 27759111 (text and table differ); urinary subscore of 31032268;
+    single-group means of 32420154.
+  - Admitted 120 of 120 under the ingestion lock, after a demo backup (`hyphagraph-20261224T124636Z-pre-pain-ma-122.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 120: 51 supporting, 34 neutral,
+    29 uncertain, 6 contradicting.
+  - Entity resolution: pain-intensity -> pain (2), increased-post-void-residual-volume ->
+    post-void-residual-volume (2).
+  - Corpus after: 11,527 active relations, 1,842 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-122/verifie.csv`.
   - PMIDs: 32420154, 31480323, 31261537, 31032268, 29757454, 29372565, 27759111, 27624897, 27462520, 26590137.
 - [ ] PAIN-MA-123 Review 10 ME/CFS sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:41:11Z
   - PMIDs: 34804182, 34361987, 34348314, 34341773, 33374291, 33327624, 31651868, 28444695, 28335756, 27995604.
 - [ ] PAIN-MA-124 Review 10 complex regional pain syndrome and chronic pain sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
