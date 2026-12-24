@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-143) contains 2,895
-selected sources, 13,807 active relations, 1,652 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-144) contains 2,895
+selected sources, 13,899 active relations, 1,642 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-143/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-144/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2395,8 +2395,36 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 13,807 active relations, 1,652 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-143/verifie.csv`.
   - PMIDs: 33192173, 33170493, 33053193, 33001775, 32868451, 32825373, 32664053, 32617106, 32508948, 32449924.
-- [ ] PAIN-MA-144 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:16:14Z
+- [x] PAIN-MA-144 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T17:16:14Z | Done: 2026-12-24T17:47:39Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-144/BRIEF.md`, about 605k tokens
+    in all. Full text was read for all 10 sources (35509875 from the PMC web page).
+  - Claude Code review, 41 rows set to uncertain: in the BMJ network meta-analysis 35354560,
+    function at short and mid term and pain at short term (network inconsistency at those time
+    points) and a lopsided interval; in 35345623 self-efficacy and 12-month disability (text and
+    table disagree); the three MBSR-vs-CBT rows of 35010319 (one trial compares MBCT with
+    cognitive therapy); all nine parasagittal epidural rows of 35295439 (study lists differ
+    between text and figures; fixed-effect pools at I2 up to 98%); the RMDQ rows of 35509875
+    (post values and change scores pooled); the 1-month ODI of 34840977 (called uncertain by the
+    authors); all twelve virtual-reality rows of 34831562 (multi-arm trials re-use one VR arm);
+    two GPR disability rows of 34830609 (abstract, GRADE table and figures disagree); the
+    radiofrequency-vs-sham row of 34531682 (sham trial list unclear).
+  - 35345623 and 35010319 share nine trials; 34840977 overlaps the ESWT review 37355623
+    (PAIN-MA-136). The notes say so.
+  - Drafters' deferrals accepted: an overall VR disability estimate outside its interval; GPR
+    estimates that differ between abstract, GRADE table and figures; text values outside their
+    intervals in 35345623 and 35010319; a compliance OR without stated direction; sensitivity
+    analyses; estimates only in figures or supplements; per-study rows.
+  - Admitted 92 of 92 under the ingestion lock, after a demo backup (`hyphagraph-20261224T174309Z-pre-pain-ma-144.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 92: 45 uncertain, 27 supporting,
+    20 neutral.
+  - Entity resolution: pain-intensity -> pain (47, the December merge);
+    cognitive-behavioral-therapy -> cognitive-behavioural-therapy (20); horse-riding-simulator ->
+    plural (1). New slugs to watch: the physiotherapy-care combination nodes, pain-education,
+    fear-avoidance beside fear-avoidance-beliefs, mindfulness-based-stress-reduction,
+    chronic-radicular-low-back-pain, parasagittal-interlaminar-epidural-steroid-injection.
+  - Corpus after: 13,899 active relations, 1,642 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-144/verifie.csv`.
   - PMIDs: 35509875, 35354560, 35345623, 35295439, 35010319, 34889291, 34840977, 34831562, 34830609, 34531682.
 
 **Next batches (prepared 2026-12-24 by Claude Code, after PAIN-MA-141).** Selected from
@@ -2410,7 +2438,7 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:26:56Z
   - PMIDs: 37543781, 37475152, 37226166, 37078454, 36897132, 36656435, 36617195, 36438681, 36401252, 36386543.
 - [ ] PAIN-MA-146 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:43:52Z
   - PMIDs: 34490319, 34441793, 34385918, 34371973, 34358263, 34358238, 34276193, 34190027, 34049374, 33960587.
 - [ ] PAIN-MA-147 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
