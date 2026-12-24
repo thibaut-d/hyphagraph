@@ -1,0 +1,281 @@
+[
+  {
+    "pmcid": "PMC10449141",
+    "sha256": "f07b081fb9b903ccf94ab37a43083d241a9bb28834e908277e9e2cd2c281a6cf",
+    "blocks": [
+      {
+        "table": "pone.0281968.t003",
+        "rows": [
+          3
+        ],
+        "columns": [
+          2,
+          3,
+          5,
+          6,
+          8,
+          9
+        ],
+        "group": "column:1",
+        "visit": "column:2",
+        "scale": "VAS",
+        "location": "p18",
+        "quote": "Pain severity was measured using a visual analog scale (VAS)"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC12227939",
+    "sha256": "3509fd333219faa1485942f75bec27a420a7d68547c8b93da53030a1f7a7a12d",
+    "blocks": [
+      {
+        "table": "table2-2515690X251355513",
+        "rows": [
+          4,
+          5,
+          6
+        ],
+        "columns": [
+          2,
+          4
+        ],
+        "group": "column:1",
+        "visit": "row:1",
+        "scale": "VAS",
+        "location": "p11",
+        "quote": "Leg pain intensity measured by the visual analogue scale",
+        "section": 3
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC12121775",
+    "sha256": "f707225e6421f8919a7ce25f36af68a2b2565e392b575de54a1ccd4efc7d292d",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC12303989",
+    "sha256": "55255de5f8f53429a2225b4f4b9eb44447bd0251b137689eb0605265b8be9988",
+    "blocks": [
+      {
+        "table": "tab3",
+        "rows": [
+          4,
+          5
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:1",
+        "visit": "row:1",
+        "scale": "VAS",
+        "location": "p18",
+        "quote": "pain intensity, which was assessed using the VAS score",
+        "section": 3
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC12453036",
+    "sha256": "d9e82edbc70a6d6f5d9808f8579c44314410fa816658d9fc3e172dc9e1fba0b0",
+    "blocks": [
+      {
+        "table": "t0001",
+        "rows": [
+          2,
+          3
+        ],
+        "columns": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "group": "row:1",
+        "visit": "column:1",
+        "scale": "NRS",
+        "location": "t0001:caption",
+        "quote": "Postoperative Pain Scores (NRS)"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC12682433",
+    "sha256": "0e10ff283da22bc3165d3509a600df5535fcafb68faced29b0a3bce77c58ff25",
+    "blocks": [
+      {
+        "table": "tbl-0002",
+        "rows": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:1",
+        "visit": "row:1",
+        "scale": "VAS",
+        "location": "p16",
+        "quote": "pain condition was measured by using the visual analog scale (VAS)"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC6084088",
+    "sha256": "a0c3428a485e065dbf0a990a37369c1b526b5a4fcd2cd278cb719388dfc7a4e9",
+    "blocks": [
+      {
+        "table": "t2-jpr-11-1489",
+        "rows": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "columns": [
+          2,
+          4
+        ],
+        "group": "column:1",
+        "visit": "row:1",
+        "scale": "VAS",
+        "location": "p25",
+        "quote": "VAS, VRS, and WB are frequently used to evaluate the pain levels"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC6304674",
+    "sha256": "e738851739a8c2da499e317fa82b5234f5ee630510938fa637f77a6044697349",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC6886190",
+    "sha256": "c965cb13ce00f36eb0083b29ecfe6704ff3318e64df9226798956389833ae762",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC6935824",
+    "sha256": "56285b4ff500fc78b1d672635be40631617a4f64a5477828c6688d82b9f66f05",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC7131997",
+    "sha256": "7c56166bb1ad7c8806135f94dfa697a160de408715ba0ee430ce1770be88c108",
+    "blocks": [
+      {
+        "table": "T0002",
+        "rows": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "columns": [
+          3,
+          4
+        ],
+        "group": "column:1",
+        "visit": "row:2",
+        "scale": "VAS",
+        "location": "p13",
+        "quote": "VAS scores for low back and/or leg pain"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC7731605",
+    "sha256": "86d369f1ab44f8985d187f772146f2f558d393ad3978bf60c0fdae444611fed6",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC7994087",
+    "sha256": "1aeabc138eba16a96db2f21d64f013661afd2d36fdea8cf7c1e7f7bb1312a160",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC8232932",
+    "sha256": "479bf277c3ea4af07121b41cb15658bee456fd3214200cd72e2223e7aed08ff0",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC8488730",
+    "sha256": "50a0c435511f214aa462a2ac31ae5d1f08f9f61b42f851a2953cea142533a391",
+    "blocks": [
+      {
+        "table": "T1",
+        "rows": [
+          40
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:1",
+        "visit": "caption",
+        "scale": "NRS",
+        "location": "p35",
+        "quote": "Evening PGP intensity at its worst, measured by a NRS of 0–10; 10=worst pain"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC9364130",
+    "sha256": "df6a17ca6e54542e9e02a23f8dd53dc940b9b1898f723ebda130660d64066acf",
+    "blocks": [
+      {
+        "table": "zoi220727t1",
+        "rows": [
+          14
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:2",
+        "visit": "caption",
+        "scale": "VAS",
+        "location": "p11",
+        "quote": "severity of pain as higher than an 8 score on the VAS"
+      },
+      {
+        "table": "zoi220727t2",
+        "rows": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:1",
+        "visit": "row:1",
+        "scale": "VAS",
+        "location": "p11",
+        "quote": "severity of pain as higher than an 8 score on the VAS",
+        "section": 11
+      }
+    ]
+  }
+]
