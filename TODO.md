@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-160) contains 2,895
-selected sources, 15,721 active relations, 1,495 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-162) contains 2,895
+selected sources, 15,896 active relations, 1,476 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-160/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-162/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2940,14 +2940,69 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 15,721 active relations, 1,495 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-160/verifie.csv`.
   - PMIDs: 32364348, 30285469, 30146108, 30123299, 29861802, 29455373, 29420457, 28166255, 28081371, 27823980.
-- [ ] PAIN-MA-161 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T20:08:21Z
+- [x] PAIN-MA-161 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T20:08:21Z | Done: 2026-12-24T20:24:53Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-161/BRIEF.md`, about 600k tokens
+    in all. Full text was read for all 10 sources (the two Cochrane reviews from their free PMC
+    pages).
+  - Claude Code review, 20 rows set to uncertain: the MBzP odds ratio of 34227050 (exposure contrast
+    not stated); the ELEMI prevalences of 34053382 (study count differs between abstract and
+    results; some prevalences simulated from mean scores); a dienogest VAS row of 33898487 whose Z
+    and P do not fit its interval; two SGA rows of 33572322 (a 92% CI; an estimate identical to one
+    register study); the miscarriage subgroups by study design and diagnostic method in 33490243;
+    in the Cochrane review 33206374 the postsurgical AFS row and five rows printed only in a PMC
+    full text (25 trials) that differs from the stored abstract (26 trials).
+  - 33398505 stays without relation (pooled estimates only in figure images; the rest single
+    studies). The pregnancy reviews 33572322 and 33490243 share outcomes with 35203685 and 35203599
+    (PAIN-MA-156) over different study sets.
+  - Drafters' deferrals accepted: a chronic pelvic pain prevalence with an upper bound above 100%;
+    phthalate estimates only in figures; dienogest total rows pooling two comparators and
+    adverse-event estimates whose P contradicts the interval; version-dependent estimates of
+    33206374; an EHP-30 estimate differing between abstract and text in 33095458; single-study and
+    per-study rows.
+  - Admitted 99 of 99 under the ingestion lock, after a demo backup (`hyphagraph-20261224T202057Z-pre-pain-ma-161.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 99: 38 neutral, 31 supporting,
+    24 uncertain, 6 contradicting.
+  - Entity resolution: postsurgical-hormonal-suppression -> hormonal-suppression (5; timing in
+    scope, worth a subtype later); pain-intensity and overall-pain -> pain (7); pre-eclampsia ->
+    preeclampsia (2); anxiety-symptoms -> anxiety (2); ca-125-level -> ca-125;
+    sf-12-mental-component-score -> sf-12-mental-component. New slugs to watch: eight phthalate
+    slugs, high-quality-embryo-rate, cleavage-rate, embryo-formation-rate,
+    presurgical-hormonal-suppression, laparoscopic-ablation-or-excision, helium-thermal-coagulator,
+    superficial-peritoneal-endometriosis, early-miscarriage, late-miscarriage.
+  - Corpus after: 15,820 active relations, 1,486 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-161/verifie.csv`.
   - PMIDs: 34228822, 34227050, 34150804, 34053382, 33898487, 33572322, 33490243, 33398505, 33206374, 33095458.
-- [ ] PAIN-MA-162 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-162 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T20:10:57Z | Done: 2026-12-24T20:24:56Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-162/BRIEF.md`, about 540k tokens
+    in all. Full text was read for all 10 sources (30069978 from its NIH author manuscript).
+  - Claude Code review, 39 rows set to uncertain: the Tongxieyaofang rows of 30723513 (methods say
+    RR, results print OR); eleven single-trial rows of the acupuncture overview 30719074; the
+    lactose dose and test subgroups of 30560578; the depression-severity subgroups by country,
+    criteria, setting and HAM-D version of 30263003; the curcumin row of 30248988 (pooled trial set
+    unclear; combination products); the aloe vera treatment-period subgroups of 30153721; all seven
+    network rows of 29977312 (abstract and results disagree on trial count, patient count and
+    framework; acupuncture estimates indirect only). Negative "odds ratios" for anxiety and
+    depression scales in 30633208 and HAM-D factor SMDs above 3 were uncertain at drafting.
+  - In 30069978 four VSL#3 results are deferred because the abstract and the results print them with
+    opposite signs or other intervals; the Rome I row of 30263003 is deferred (the discussion
+    contradicts the table); the network odds ratios of 30719074 exist only in a figure.
+  - Drafters' deferrals accepted: secondary Tongxieyaofang outcomes without estimates; the FM dose
+    subgroup test; rankings and heterogeneity-corrected estimates in 29977312; an aloe vera
+    sensitivity analysis; per-study rows.
+  - Admitted 76 of 76 under the ingestion lock, after a demo backup (`hyphagraph-20261224T202252Z-pre-pain-ma-162.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 76: 49 uncertain, 20 supporting,
+    5 neutral, 2 contradicting.
+  - Entity resolution: no merges. New slugs to watch: lactose-maldigestion, lactose-intolerance,
+    self-reported-lactose-intolerance, four hamd factor slugs, periorbital-acupuncture,
+    catgut-embedding-plus-trimebutine-maleate, manual-acupuncture-plus-geshanxiaoyao-formula,
+    flupentixol-melitracen-plus-pinaverium-bromide.
+  - Corpus after: 15,896 active relations, 1,476 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-162/verifie.csv`.
   - PMIDs: 30723513, 30719074, 30654773, 30633208, 30560578, 30263003, 30248988, 30153721, 30069978, 29977312.
 - [ ] PAIN-MA-163 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T20:20:55Z
   - PMIDs: 26329399, 26316704, 26133923, 25955090, 25710765, 25694111, 25180773, 24919119, 24346291, 23983011.
 - [ ] PAIN-MA-164 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
