@@ -1,4 +1,8 @@
 ## Public research demonstrator
+- [ ] ALG-12 · Separate analysis groups and time points before interpreting pain measurements.
+  - Plan · Extend the offline JATS audit under backend/scripts behind an explicit option. Preserve the earlier outputs. Keep evidence, conflict and rejection traces, identify marginal overlap, recover numeric visits and distinguish absolute values from changes. No app, database, inference or publication changes.
+  - Verify · Reproduce ALG-11, test adversarial labels, then recheck the 26 shoulder occurrences, 17 aggregates and 14 follow-ups. Freeze code and a fresh knee osteoarthritis corpus before opening its tables. Score values, populations and visits separately against a prospective transcription. No tuning on this set.
+  - Assumptions and risks · Repeated observations count for extraction only. The same people can contribute to multiple summaries. Unclear population or visit stays unresolved. Same-session reference is provisional. No independent review available.
 - [x] ALG-11 · Evaluate source-bound context extraction and conflict handling offline. See [protocol and results](docs/architecture/PAIN_CONTEXT_REVIEW.md).
   - Frozen 71b0001 on four new trials proposed 0/16 eligible pairs vs 6/16 for ALG-10. Diagnostic replay after corrections reached 16/16 on the same material, six with complete review context.
   - Second lock ae7ecba on three further trials proposed 4/26 vs 6/26 for ALG-10. Rules alone and rules with accepted Codex spans tied. Four of eight spans failed. All readers missed all 14 post-baseline values and proposed 17 aggregates outside scope. No comparisons authorized. Same-session reference only.

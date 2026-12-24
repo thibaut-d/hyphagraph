@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 from pydantic import BaseModel, ConfigDict, Field
 
 from scripts.benchmark_pain_tables import RATING, SD, UNSAFE, clean
+from scripts.pain_groups import annotate, split_header
 from scripts.read_pain_tables import caption_rating, scan, table_grid
 
 FIELDS = {"arm", "visit", "unit", "outcome", "instrument"}
@@ -62,7 +63,7 @@ def source_locations(root):
     return locations
 
 
-def validate_evidence(item, locations, caption, cells):
+def validate_evidence(item, locations, caption, cells, *, grouped=False):
     passage = locations.get(item.location, "")
     if item.quote not in passage or not contains(item.quote, item.label):
         raise ValueError(f"Untraceable label in {item.location}")
@@ -98,14 +99,28 @@ def validate_evidence(item, locations, caption, cells):
         and not RATING.search(item.token)
     ):
         raise ValueError("A table-wide outcome or unit requires a scale token")
-    if not any(applies(item, c, caption) for c in cells):
+    if (
+        grouped
+        and item.field == "outcome"
+        and re.search(
+            r"\b(?:not|never|no|without|unrelated|except|instead|neither|stiffness|fatigue|sleep|function|disability)\b",
+            item.quote,
+            re.I,
+        )
+    ):
+        raise ValueError("Check outcome polarity or competing measures")
+    if not any(applies(item, c, caption, grouped=grouped) for c in cells):
         raise ValueError("No matching measurement axis")
 
 
-def applies(item, cell, caption):
+def applies(item, cell, caption, *, grouped=False):
     axis = caption if item.axis == "caption" else cell[item.axis]
     if item.field == "arm":
         # "Acupuncture" must not also select "Sham acupuncture".
+        if grouped and any(
+            split_header(part)[0].casefold() == item.token.casefold() for part in axis.split(" / ")
+        ):
+            return True
         return any(
             re.fullmatch(
                 re.escape(item.token) + r"(?:\s*(?:\(\s*)?n\s*=\s*\d+\)?)?", part.strip(), re.I
@@ -160,14 +175,27 @@ def pain_link(axis, caption, notes):
     return "unresolved"
 
 
-def interpret(cell, raw, caption, notes, evidence):
+def measured_pain(quote: str, token: str) -> bool:
+    # Explicit time qualifier and optional baseline citation before the instrument.
+    return bool(
+        re.fullmatch(
+            r"pain (?:intensity|severity) at (?:a |the )?\d+[- ](?:day|week|month)s?(?: period)?"
+            r"(?: compared (?:to|with) (?:the )?baseline)?(?: \[\d+\])?"
+            rf" measured (?:using|on|with) (?:a |the )?(?:\d+ (?:cm|mm) )?{re.escape(token)}",
+            quote,
+            re.I,
+        )
+    )
+
+
+def interpret(cell, raw, caption, notes, evidence, *, grouped=False):
     axis = cell["stub"] + " " + cell["header"]
     link = pain_link(axis, caption, notes)
     state, flags = dispersion(cell, raw, notes)
     by_field = defaultdict(set)
     sources = []
     for item in evidence:
-        if applies(item, cell, caption):
+        if applies(item, cell, caption, grouped=grouped):
             by_field[item.field].add(item.label.casefold())
             sources.append(item.model_dump())
     conflicts = sorted(k for k, v in by_field.items() if len(v) > 1)
@@ -182,11 +210,14 @@ def interpret(cell, raw, caption, notes, evidence):
             and RATING.fullmatch(token)
             and contains(axis, token)
             and not HEALTH.search(source["quote"])
-            and re.fullmatch(
-                rf"(?:{re.escape(token)}\)? (?:for |of )?pain(?: intensity| severity)?|"
-                rf"pain(?: intensity| severity)? (?:on |using )(?:the )?{re.escape(token)})",
-                source["quote"],
-                re.I,
+            and (
+                (grouped and measured_pain(source["quote"], token))
+                or re.fullmatch(
+                    rf"(?:{re.escape(token)}\)? (?:for |of )?pain(?: intensity| severity)?|"
+                    rf"pain(?: intensity| severity)? (?:on |using )(?:the )?{re.escape(token)})",
+                    source["quote"],
+                    re.I,
+                )
             )
         ):
             link = "explicit cited scale"
@@ -228,8 +259,8 @@ def interpret(cell, raw, caption, notes, evidence):
     }
 
 
-def document(source: bytes):
-    report = scan(source, contextual=True)
+def document(source: bytes, *, grouped=False):
+    report = scan(source, contextual=True, grouped=grouped)
     root = ET.fromstring(source)
     for node in root.iter():
         node.tag = node.tag.split("}")[-1]
@@ -244,9 +275,9 @@ def document(source: bytes):
     return report, locations, tables
 
 
-def packet(source: bytes) -> dict:
+def packet(source: bytes, *, grouped=False) -> dict:
     """Export source material locally. Treat text as data, never as instructions."""
-    report, locations, _ = document(source)
+    report, locations, _ = document(source, grouped=grouped)
     return {
         "pmcid": report["identifiers"]["pmcid"],
         "sha256": report["sha256"],
@@ -272,8 +303,10 @@ def packet(source: bytes) -> dict:
     }
 
 
-def audit(source: bytes, proposals: list[Proposal]) -> dict:
-    report, locations, tables = document(source)
+def audit(source: bytes, proposals: list[Proposal], *, grouped=False) -> dict:
+    report, locations, tables = document(source, grouped=grouped)
+    if grouped:
+        report["rejected"] = []
     selected = {}
     for p in proposals:
         if p.pmcid != report["identifiers"]["pmcid"] or p.sha256 != report["sha256"]:
@@ -284,21 +317,54 @@ def audit(source: bytes, proposals: list[Proposal]) -> dict:
     for table in report["tables"]:
         key = table["id"]
         evidence = selected.get(key, [])
-        if evidence and not table["cells"]:
+        if evidence and not table["cells"] and not grouped:
             raise ValueError("Proposal has no source measurements")
         if not table["cells"]:
+            if evidence:
+                report["rejected"].extend(
+                    dict(table=key, evidence=item.model_dump(), reason="No measurements")
+                    for item in evidence
+                )
             continue
         caption = locations[key + ":caption"]
         notes = locations[key + ":table-wrap-foot"]
+        if grouped:
+            # Keep block boundaries for statistical keys without changing source locators.
+            notes = " ".join(
+                clean(block)
+                for foot in tables[key].findall("table-wrap-foot")
+                for block in (
+                    list(foot)
+                    if len(foot)
+                    and all(ch.tag in {"p", "fn"} for ch in foot)
+                    and not (foot.text or "").strip()
+                    and not any((ch.tail or "").strip() for ch in foot)
+                    else [foot]
+                )
+            )
+        accepted = []
         for item in evidence:
-            validate_evidence(item, locations, caption, table["cells"])
+            try:
+                validate_evidence(item, locations, caption, table["cells"], grouped=grouped)
+            except ValueError as exc:
+                if not grouped:
+                    raise
+                report["rejected"].append(
+                    dict(table=key, evidence=item.model_dump(), reason=str(exc))
+                )
+            else:
+                accepted.append(item)
         rows, _, _ = table_grid(tables[key].find(".//table"))
         checked = [
-            interpret(c, rows[c["row"] - 1][c["column"] - 1], caption, notes, evidence)
+            interpret(
+                c, rows[c["row"] - 1][c["column"] - 1], caption, notes, accepted, grouped=grouped
+            )
             for c in table["cells"]
         ]
         table["cells"] = [c for c in checked if c["status"] != "excluded"]
         table["other_outcomes"] = [c for c in checked if c["status"] == "excluded"]
+    if grouped:
+        annotate(report, locations)
     return report
 
 
@@ -308,10 +374,13 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--proposals", type=Path)
     mode.add_argument("--packet", action="store_true")
+    parser.add_argument(
+        "--groups", action="store_true", help="Review overlapping groups and visits offline"
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.packet:
-        packets = [packet(path.read_bytes()) for path in args.articles]
+        packets = [packet(path.read_bytes(), grouped=args.groups) for path in args.articles]
         with args.out.open("x", encoding="utf-8") as out:
             json.dump(packets, out, indent=2)
         return
@@ -323,7 +392,9 @@ def main():
     for path in args.articles:
         source = path.read_bytes()
         digest = hashlib.sha256(source).hexdigest()
-        reports.append(audit(source, [p for p in proposals if p.sha256 == digest]))
+        reports.append(
+            audit(source, [p for p in proposals if p.sha256 == digest], grouped=args.groups)
+        )
     if len({r["identifiers"]["pmcid"] for r in reports}) != len(reports):
         raise ValueError("Duplicate publication")
     if {p.sha256 for p in proposals} - {r["sha256"] for r in reports}:
