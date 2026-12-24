@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-169) contains 2,895
-selected sources, 17,004 active relations, 1,403 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-171) contains 2,895
+selected sources, 17,248 active relations, 1,385 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-169/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-171/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3248,17 +3248,68 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 16,854 active relations, 1,413 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-170/verifie.csv`.
   - PMIDs: 27537599, 27296254, 27293460, 26825893, 26652749, 25853241, 25802514, 25780308, 25002150, 24876757.
-- [ ] PAIN-MA-171 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:07:48Z
+- [x] PAIN-MA-171 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:07:48Z | Done: 2026-12-24T21:19:27Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-171/BRIEF.md`, about 545k tokens
+    in all. Full text was read for 9 sources (the Cochrane oral-contraceptive review from its free
+    PMC page); the Cochrane progesterone receptor modulator review 28742263 was read from its
+    abstract only (reCAPTCHA not passed).
+  - Claude Code review, 12 rows set to uncertain: the nine rows of 28701212 (estimates repeated
+    from four earlier meta-analyses, reference numbers differing between text and table); the
+    LINC01279 fold change of 30106115 (scale not stated); the serum ICAM-1 accuracy of 30075598
+    (14 studies in the results versus 9 elsewhere); the oral-contraceptive VAS row of 29786828
+    (two trials in the row, one in its footnote). The mifepristone amenorrhea and hot-flush rates
+    were uncertain at drafting.
+  - 29113136 (in-sample classifier performance) and 28668150 (medians across single arms) stay
+    without relation.
+  - Drafters' deferrals accepted: three contradictory Cochrane oral-contraceptive rows; an
+    endometrioma odds ratio with a negative lower bound; Rossi 2016 "odds ratios" that are
+    negative; a gestrinone dyspareunia score without signs; Bushen Huoxue adverse-event counts
+    contradicting their denominators; ICAM-1 subgroups only in a table image; single-trial
+    Cochrane analyses; per-study rows.
+  - Admitted 48 of 48 under the ingestion lock, after a demo backup (`hyphagraph-20261224T211807Z-pre-pain-ma-171.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 48: 16 neutral, 14 supporting,
+    14 uncertain, 4 contradicting.
+  - Entity resolution: nothing merged. New slugs to watch: linc01279, serum-icam-1,
+    bushen-huoxue-prescription, hirsutism, decreased-breast-size, spotting-or-bleeding.
+  - Corpus after: 17,248 active relations, 1,385 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-171/verifie.csv`.
   - PMIDs: 30127709, 30106115, 30075598, 29786828, 29344847, 29333184, 29113136, 28742263, 28701212, 28668150.
-- [ ] PAIN-MA-172 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:07:50Z
+- [x] PAIN-MA-172 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:07:50Z | Done: 2026-12-24T21:19:25Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-172/BRIEF.md`, about 520k tokens
+    in all. Full text was read for 9 sources (the acupuncture review 24587665 from its PMC HTML
+    page); the IL-10 review 24409078 was read from its abstract only (bot checks not passed).
+  - Claude Code review, 117 rows set to uncertain: the 71 ethnic-stratum rows of the 5-HTTLPR
+    review 24512255 and the fifteen region subgroups of the SLC6A4 review 24069428 (the two
+    reviews overlap); the renzapride row with an asymmetric upper bound 1.239; the acupuncture row
+    of 24587665 (relative risk, odds ratio and "relative risk (OR)" in different places; mixed
+    controls called placebo); the three IL-10 rows of 24409078 (the article labels -1082 A/G as
+    rs1800870, and both opposite contrasts fall below 1); four single-trial moxibustion
+    comparisons of 24088418; the 22 rows of the rectal-distension ALE meta-analysis 20696168
+    (convergence values, not effect sizes). Eight nominal-only 5-HTTLPR contrasts and the
+    one-year hypnotherapy pain row were uncertain at drafting.
+  - Drafters' deferrals accepted: an IL-10 estimate outside its interval; a 5-HTTLPR row whose
+    interval and P value disagree; single-study ethnic strata; a recessive interval differing
+    between abstract and text; a renzapride Discussion sentence contradicting the abstract; an
+    abstract sex-difference estimate with no matching table row; moxibustion sensitivity
+    analyses; per-study rows.
+  - Admitted 196 of 196 under the ingestion lock, after a demo backup (`hyphagraph-20261224T211625Z-pre-pain-ma-172.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 196: 121 uncertain, 45 neutral,
+    24 supporting, 6 contradicting.
+  - Entity resolution: increased-stool-frequency -> stool-frequency (2); withdrawals ->
+    withdrawal (1). New slugs to watch: renzapride, il10-rs1800870 (possibly rs1800896), fifteen
+    `*-rectal-distension-activation` region slugs, abdominal-pain-relieved-by-defecation,
+    abdominal-pain-with-change-in-stool-frequency, abdominal-pain-with-change-in-stool-form,
+    infrequent-stools, loose-or-watery-stools.
+  - Corpus after: 17,200 active relations, 1,393 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-172/verifie.csv`.
   - PMIDs: 24840368, 24701208, 24587665, 24512255, 24409078, 24088418, 24069428, 22371720, 20696168, 20662786.
 - [ ] PAIN-MA-173 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:16:24Z
   - PMIDs: 28574993, 28537267, 28534014, 28444099, 28337228, 28159926, 27854255, 27749551, 27525656, 27433212.
 - [ ] PAIN-MA-174 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:16:26Z
   - PMIDs: 27168783, 27132058, 27094925, 26945395, 26919512, 26512648, 26171166, 26101050, 25573961, 25534211.
 - [ ] PAIN-MA-175 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
