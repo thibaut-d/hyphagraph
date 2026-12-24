@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-152) contains 2,895
-selected sources, 14,910 active relations, 1,569 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-153) contains 2,895
+selected sources, 15,003 active relations, 1,560 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-152/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-153/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2686,14 +2686,44 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 14,910 active relations, 1,569 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-152/verifie.csv`.
   - PMIDs: 33413140, 33407171, 33354220, 33346998, 33244207, 33206753, 32961342, 32317962, 32272678, 32190365.
-- [ ] PAIN-MA-153 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:29:28Z
+- [x] PAIN-MA-153 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T18:29:28Z | Done: 2026-12-24T18:43:28Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-153/BRIEF.md`, about 565k tokens
+    in all. Full text was read for all 10 sources (32623724 and 29970367 from their PMC web pages).
+  - Claude Code review, 32 rows set to uncertain: all mindful-exercise rows of 31072005 (pooled
+    after removing comparisons blamed for funnel asymmetry); the study-design subgroups of
+    31653249; the spa therapy MDs of 31517832 (sign never stated, orientation inferred from the
+    text); the motor-control exercise rows of 31940397 (abstract P values do not fit the Z
+    statistics; double-counted shared arms); the single-trial responder row of 32623724. Mislabelled
+    SMDs of 32000392 were uncertain at drafting.
+  - Dropped: raw or zero adverse-event counts without a test (32623724, 31517832, 31072005).
+    32694993 stays without relation (every pooled analysis mixes six osteoarthritis trials with the
+    single low back pain trial).
+  - 30867144 pools 21 trials also in the IPD review 33186277 (PAIN-MA-147); 29764423 re-expresses
+    the Kamper 2014 Cochrane comparison in MID units. The notes say so.
+  - Drafters' deferrals accepted: a negative odds ratio and P values that differ between abstract
+    and text in 32000392; figure-only subgroups in 31940397; a Schober result printed with
+    P < .00001 against its interval in 31517832; an allocation-concealment estimate outside its
+    interval in 31072005; moderator analyses in 31653249; single-study rows and outlier-excluded
+    analyses in 30867144 and 29970367; an SMD re-analysis duplicating Cochrane in 29764423;
+    per-study rows.
+  - Admitted 93 of 93 under the ingestion lock, after a demo backup (`hyphagraph-20261224T184059Z-pre-pain-ma-153.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 93: 35 uncertain, 26 neutral,
+    24 supporting, 8 contradicting.
+  - Entity resolution: pain-intensity -> pain (28); spinal-manipulative-therapy ->
+    spinal-manipulation (19); gabapentinoid -> gabapentinoids (3); leg-pain -> pain (1, the leg
+    site stays in span and scope); back-pain-intensity -> back-pain; serious-adverse-events ->
+    adverse-events (severity in scope). New slugs to watch: topping-off-technique,
+    adjacent-segment-disease slugs, hvla-spinal-manipulation, lumbar-radicular-pain,
+    multidisciplinary-biopsychosocial-rehabilitation, spa-therapy, work-factor slugs of 31653249.
+  - Corpus after: 15,003 active relations, 1,560 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-153/verifie.csv`.
   - PMIDs: 32694993, 32623724, 32000392, 31940397, 31653249, 31517832, 31072005, 30867144, 29970367, 29764423.
 - [ ] PAIN-MA-154 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:35:56Z
   - PMIDs: 31702633, 31046809, 30941036, 30461632, 30255098, 30089757, 30076155, 29390254, 29335342, 29042938.
 - [ ] PAIN-MA-155 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:40:26Z
   - PMIDs: 35107512, 34967349, 34873409, 34306537, 34282199, 34202292, 33691709, 33409363, 33114236, 32872670.
 - [ ] PAIN-MA-156 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
