@@ -12,10 +12,12 @@ from xml.etree import ElementTree as ET
 from pydantic import BaseModel, ConfigDict, Field
 
 from scripts.benchmark_pain_tables import RATING, SD, UNSAFE, clean
-from scripts.read_pain_tables import scan, table_grid
+from scripts.read_pain_tables import caption_rating, scan, table_grid
 
 FIELDS = {"arm", "visit", "unit", "outcome", "instrument"}
-HEALTH = re.compile(r"\b(?:EQ[\s‐‑–-]*VAS|euroqol|general health|health status)\b", re.I)
+HEALTH = re.compile(
+    r"\b(?:EQ[\s‐‑–-]*(?:5D[\s‐‑–-]*)?VAS|euroqol|general health|health status)\b", re.I
+)
 PAIN = re.compile(r"\bpain\b", re.I)
 SCALE_UNIT = re.compile(r"\b(?:mm|cm|0\s*(?:[–-]|to)\s*(?:10|100))\b", re.I)
 MEAN_SD = re.compile(r"\bmeans?\s*(?:±|\()\s*(?:SD\b|standard deviations?\b)", re.I)
@@ -64,6 +66,16 @@ def validate_evidence(item, locations, caption, cells):
     passage = locations.get(item.location, "")
     if item.quote not in passage or not contains(item.quote, item.label):
         raise ValueError(f"Untraceable label in {item.location}")
+    if item.field == "outcome":
+        contexts = [
+            passage[max(0, m.start() - 36) : m.end() + 24]
+            for m in re.finditer(re.escape(item.quote), passage)
+        ]
+        if any(
+            re.search(r"\b(?:not|never|no measure|unrelated|except)\b", context, re.I)
+            for context in contexts
+        ):
+            raise ValueError("Check outcome polarity in source")
     if not contains(item.quote, item.token):
         raise ValueError("Source must name the axis token")
     if item.field == "arm" and re.search(r"\bgroup\s+[A-Z]\b", item.quote, re.I):
@@ -92,8 +104,14 @@ def validate_evidence(item, locations, caption, cells):
 
 def applies(item, cell, caption):
     axis = caption if item.axis == "caption" else cell[item.axis]
-    if item.field == "arm" and len(item.token) == 1:
-        return any(part.strip().casefold() == item.token.casefold() for part in axis.split(" / "))
+    if item.field == "arm":
+        # "Acupuncture" must not also select "Sham acupuncture".
+        return any(
+            re.fullmatch(
+                re.escape(item.token) + r"(?:\s*(?:\(\s*)?n\s*=\s*\d+\)?)?", part.strip(), re.I
+            )
+            for part in axis.split(" / ")
+        )
     if not contains(axis, item.token):
         return False
     if item.axis == "caption" and item.field in {"outcome", "unit"}:
@@ -137,11 +155,8 @@ def pain_link(axis, caption, notes):
     for token in re.findall(r"\b[A-Z]{2,6}\b", local):
         if re.search(r"\b" + token + r"\s*[,=:]\s*[^;.,]{0,32}\bpain\b", notes):
             return "defined abbreviation"
-    if PAIN.search(caption) and len(RATING.findall(caption)) == 1 and not HEALTH.search(caption):
-        if re.search(
-            r"\bpain (?:VAS|NRS|NPRS)\b|\b(?:VAS|NRS|NPRS) (?:for |of )?pain\b", caption, re.I
-        ):
-            return "scale caption"
+    if caption_rating(caption) and not HEALTH.search(caption):
+        return "scale caption"
     return "unresolved"
 
 
@@ -157,7 +172,25 @@ def interpret(cell, raw, caption, notes, evidence):
             sources.append(item.model_dump())
     conflicts = sorted(k for k, v in by_field.items() if len(v) > 1)
     present = set(by_field)
-    if RATING.search(axis):
+    # A model proposal only locates a passage. The scale and outcome must also
+    # form a direct, affirmative phrase on that same source axis.
+    for source in sources:
+        token = source["token"]
+        if (
+            link == "unresolved"
+            and source["field"] == "outcome"
+            and RATING.fullmatch(token)
+            and contains(axis, token)
+            and not HEALTH.search(source["quote"])
+            and re.fullmatch(
+                rf"(?:{re.escape(token)}\)? (?:for |of )?pain(?: intensity| severity)?|"
+                rf"pain(?: intensity| severity)? (?:on |using )(?:the )?{re.escape(token)})",
+                source["quote"],
+                re.I,
+            )
+        ):
+            link = "explicit cited scale"
+    if RATING.search(axis) or caption_rating(caption):
         present.add("instrument")
     if link not in {"other", "unresolved"}:
         present.add("outcome")
@@ -196,7 +229,7 @@ def interpret(cell, raw, caption, notes, evidence):
 
 
 def document(source: bytes):
-    report = scan(source)
+    report = scan(source, contextual=True)
     root = ET.fromstring(source)
     for node in root.iter():
         node.tag = node.tag.split("}")[-1]

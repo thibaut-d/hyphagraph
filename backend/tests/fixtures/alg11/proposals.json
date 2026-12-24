@@ -1,0 +1,112 @@
+[
+  {
+    "pmcid": "PMC9154191",
+    "sha256": "6b2e1deeeed96d2e9518a64aea30d90ce93417efd0d3656a7ef6a31c46eea425",
+    "table": "pone.0269282.t002",
+    "evidence": [
+      {
+        "field": "outcome",
+        "axis": "stub",
+        "token": "VAS",
+        "location": "p11",
+        "quote": "VAS) for pain",
+        "label": "pain"
+      },
+      {
+        "field": "unit",
+        "axis": "stub",
+        "token": "VAS",
+        "location": "p11",
+        "quote": "100 mm visual analog scale (VAS)",
+        "label": "mm"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "control group",
+        "location": "p16",
+        "quote": "control group, sham laser",
+        "label": "sham laser"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "650 group",
+        "location": "p16",
+        "quote": "650 group, 650 nm-wavelength laser",
+        "label": "650 nm-wavelength laser"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "830 group",
+        "location": "p16",
+        "quote": "830 group, 830 nm-wavelength laser",
+        "label": "830 nm-wavelength laser"
+      },
+      {
+        "field": "visit",
+        "axis": "caption",
+        "token": "baseline",
+        "location": "pone.0269282.t002:caption",
+        "quote": "baseline demographic characteristics",
+        "label": "baseline"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC9154191",
+    "sha256": "6b2e1deeeed96d2e9518a64aea30d90ce93417efd0d3656a7ef6a31c46eea425",
+    "table": "pone.0269282.t003",
+    "evidence": [
+      {
+        "field": "outcome",
+        "axis": "stub",
+        "token": "VAS",
+        "location": "p11",
+        "quote": "VAS) for pain",
+        "label": "pain"
+      },
+      {
+        "field": "unit",
+        "axis": "stub",
+        "token": "VAS",
+        "location": "p11",
+        "quote": "100 mm visual analog scale (VAS)",
+        "label": "mm"
+      },
+      {
+        "field": "arm",
+        "axis": "stub",
+        "token": "control group",
+        "location": "p16",
+        "quote": "control group, sham laser",
+        "label": "sham laser"
+      },
+      {
+        "field": "visit",
+        "axis": "header",
+        "token": "Week 0",
+        "location": "p7",
+        "quote": "baseline (week 0)",
+        "label": "baseline"
+      },
+      {
+        "field": "visit",
+        "axis": "header",
+        "token": "Week 4",
+        "location": "p17",
+        "quote": "intervention endpoint (week 4)",
+        "label": "intervention endpoint"
+      },
+      {
+        "field": "visit",
+        "axis": "header",
+        "token": "Week 8",
+        "location": "p17",
+        "quote": "4 weeks after intervention completion (week 8)",
+        "label": "4 weeks after intervention completion"
+      }
+    ]
+  }
+]

@@ -12,3 +12,11 @@ Preserve the previous two readers. Freeze the offline audit, schema and this pla
 ## Development checks
 
 [Jamali Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC11060228/#T2) distinguishes first session, last session and one-month follow-up. Preserve each visit definition. [Sotiropoulos](https://pmc.ncbi.nlm.nih.gov/articles/PMC12410419/) gives competing assignments for groups A–C across the methods and baseline table legend. [Pham](https://pmc.ncbi.nlm.nih.gov/articles/PMC12271432/) defines the four groups and the NRS range. [Park](https://pmc.ncbi.nlm.nih.gov/articles/PMC11191944/#T2) specifies parentheses for SD and brackets for quartiles. [Hwangbo](https://www.mdpi.com/2227-9032/11/22/2939) mentions joint range of motion and includes a general health scale. These known examples are regression checks only.
+
+## First blind run and second lock
+
+At commit 71b0001 the audit held every detected pair, including the six eligible pairs the old reader had found. It ignored the proposed pain-to-scale evidence for eligibility, skipped digit-leading groups and missed a caption-only NRS definition. Both also held two test statistics and eight EQ-5D VAS values unrelated to the target measure. Preserve original reports, proposals and references under tests/fixtures/alg11.
+
+The diagnostic replay handles caption-defined single scales, digit-leading arms, test statistic columns, EQ-5D VAS, and explicit cited phrases connecting a scale to pain. These checks are opt-in. The ALG-10 default reader output remains unchanged. This replay retrieves 16/16 printed pairs. Only six have all five context fields from the original proposals. No assignments were authorized.
+
+Second holdout: all three results of the same search strategy with the condition changed to shoulder pain (PMC11020276, PMC6165767, PMC6954538). Require an acupuncture randomized trial in the title, English randomized/randomised spellings, Europe PMC open access, 2015–2025, no explicit protocol or meta-analysis. No selection by table content, no post-test tuning. Evaluate ALG-10, context rules without proposals and the same rules with source-anchored proposals on identical inputs. Count ties and misses.

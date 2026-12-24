@@ -105,6 +105,49 @@ def test_wrong_group_wrong_location_and_changed_source():
         audit(src + b" ", [proposal(src, [evidence("Group A: Standard", "p1")])])
 
 
+def test_scale_definition_supports_numeric_review_without_authorizing_use():
+    src = sample(label="VAS").replace(b"Group B: Other", b"VAS for pain")
+    item = dict(
+        field="outcome", axis="stub", token="VAS", location="p3", quote="VAS for pain", label="pain"
+    )
+    c = result(src, [item])["cells"][0]
+    assert c["status"] == "candidate" and not c["comparison_allowed"]
+    with pytest.raises(ValueError):
+        result(src.replace(b"VAS for pain", b"not VAS for pain"), [item])
+
+
+def test_skip_test_statistics_and_support_caption_only_scale():
+    footnote = sample(label="Treatment", note="Mean (SD) of pain intensity obtained by the NRS.")
+    assert result(footnote)["cells"] == []
+    src = sample(label="Treatment", note="").replace(
+        b"Scores by arm", b"Mean (SD) of pain intensity obtained by the NRS."
+    )
+    assert result(src)["cells"][0]["pain_link"] == "scale caption"
+    stats = sample(value="3 (0.25)").replace(b"Post</th>", b"F or chi-square(p)</th>")
+    assert result(stats)["cells"] == []
+    assert result(sample("EQ-5D VAS"))["other_outcomes"]
+
+
+def test_numeric_arm_name_and_qualified_control_do_not_collapse():
+    src = sample("500 group").replace(b"<td>A</td>", b"<td>VAS</td>")
+    assert result(src)["cells"][0]["stub"] == "500 group / VAS"
+    src = (
+        sample()
+        .replace(b"<td>A</td>", b"<td>Sham acupuncture</td>")
+        .replace(b"Group B: Other", b"Acupuncture")
+    )
+    item = dict(
+        field="arm",
+        axis="stub",
+        token="Acupuncture",
+        location="p3",
+        quote="Acupuncture",
+        label="Acupuncture",
+    )
+    with pytest.raises(ValueError, match="axis"):
+        result(src, [item])
+
+
 def test_packet_provenance_and_unmatched_input():
     p = packet(sample())
     assert p["locations"]["p2"] == "Group A: Sham"
