@@ -1,0 +1,21 @@
+pmcid,table,row,column,sd_column,arm,visit,mean,sd,qualification
+PMC11060228,T2,3,2,2,physical therapy,baseline,7.61,1.52,table
+PMC11060228,T2,3,3,3,acupuncture,baseline,7.57,2.06,table
+PMC11060228,T2,3,4,4,venesection,baseline,6.71,2.00,table
+PMC11060228,T2,4,2,2,physical therapy,first session,7.03,1.94,table
+PMC11060228,T2,4,3,3,acupuncture,first session,6.03,1.77,table
+PMC11060228,T2,4,4,4,venesection,first session,3.26,1.98,table
+PMC11060228,T2,5,2,2,physical therapy,last session,3.70,1.93,table
+PMC11060228,T2,5,3,3,acupuncture,last session,1.57,1.85,table
+PMC11060228,T2,5,4,4,venesection,last session,2.10,1.72,table
+PMC11060228,T2,6,2,2,physical therapy,month 1,5.15,1.94,table
+PMC11060228,T2,6,3,3,acupuncture,month 1,1.93,2.05,table
+PMC11060228,T2,6,4,4,venesection,month 1,2.39,1.78,table
+PMC11191944,T2,17,2,2,T-MSAT,baseline,61.3,10.2,table
+PMC11191944,T2,17,3,3,control,baseline,60.4,10.7,table
+PMC10671479,healthcare-11-02939-t001,29,3,3,PL-MSAT,baseline,5.7,0.8,table
+PMC10671479,healthcare-11-02939-t001,29,4,4,control,baseline,5.5,0.8,table
+PMC10671479,healthcare-11-02939-t001,32,3,3,PL-MSAT,baseline,4.8,1.7,table
+PMC10671479,healthcare-11-02939-t001,32,4,4,control,baseline,5.1,1,table
+PMC10671479,healthcare-11-02939-t001,33,3,3,PL-MSAT,baseline,59.7,8.2,table
+PMC10671479,healthcare-11-02939-t001,33,4,4,control,baseline,58.2,7.5,table
