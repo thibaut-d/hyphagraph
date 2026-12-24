@@ -1,4 +1,8 @@
 ## Public research demonstrator
+- [ ] ALG-13 · Test source-bound table maps on previously unseen publications.
+  - Scope · Add an offline adapter under backend/scripts and tests. Freeze code and the 12-paper list before opening the articles. Use this Codex session to describe axes from masked grids, then lock the maps before transcribing the original printed measurements and running both readers.
+  - Verification · Synthetic counterexamples, Jun regression, ALG-12 comparison on identical XML, independent scoring dimensions for pair, group, visit, rejected and ambiguous results. Inspect conflicts and a local mobile report. Keep temporary data in .temp/workbench/alg13.
+  - Assumptions and risks · Source citations are hypotheses. Repeated numbers may be coincidental. Avoid assigning inferred counts, resolving contradictory visits, or treating grouped summaries as independent. Same-session reference only. No external model request, inference write or deployment.
 - [x] ALG-12 · Separate analysis groups and time points in the offline JATS audit. [Protocol and results](docs/architecture/PAIN_GROUPS.md).
   - Shoulder development replay · 20/26 with rules, 22/26 with original spans, 26/26 including 14 follow-ups with an additional source link. All 17 aggregates held with membership links. Six possible repeats retained.
   - Prospective lock bb3e4a2 · Four new knee articles. Only Jun contained eligible pairs. Both readers proposed 0/12. Two held and ten missed. Grouped mode captured two visit labels and zero group identities. No tuning on this set.
