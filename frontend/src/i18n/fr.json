@@ -158,6 +158,48 @@
     "origin": "Texte des extractions conservé dans sa langue d’origine.",
     "check": "À vérifier"
   },
+  "practitionerCard": {
+    "title": "Fiche praticien",
+    "graph": "Graphe, version {{number}}",
+    "revision": "Texte, version {{number}}",
+    "inbox": {
+      "private": "Fiche en rédaction",
+      "submitted": "Fiche en relecture",
+      "revise": "Fiche à corriger",
+      "approve": "Décision éditoriale enregistrée"
+    },
+    "status": {
+      "private": "Brouillon privé",
+      "submitted": "Texte soumis au relecteur",
+      "revise": "Corrections demandées sur le texte",
+      "approve": "Accord éditorial · Fiche non publiée"
+    },
+    "past": {
+      "approve": "Accord sur le texte",
+      "revise": "Demande de correction"
+    },
+    "blocked": "Les preuves ont changé ou sont incomplètes. Le texte est consultable pour historique uniquement. Reprenez la relecture du graphe.",
+    "open": "Ouvrir la fiche praticien",
+    "start": "Rédiger la fiche praticien",
+    "edit": "Réviser le texte",
+    "hint": "Citez les travaux retenus et distinguez les résultats des recommandations. Le relecteur ne verra que les versions soumises.",
+    "question": "Question pratique",
+    "scope": "Population et contexte",
+    "wording": "Message proposé",
+    "limits": "Limites",
+    "save": "Enregistrer le brouillon",
+    "submit": "Soumettre le texte",
+    "error": "Enregistrement non confirmé. Vérifiez la version et les preuves avant de poursuivre.",
+    "history": "Versions précédentes",
+    "unshared": "Brouillon non soumis",
+    "decision": "Décision sur le texte nº {{number}}",
+    "revise": "Demander une correction",
+    "approve": "Approuver la formulation",
+    "warning": "Cette décision concerne le texte. Elle ne publie pas la fiche et ne vaut pas validation clinique.",
+    "record": "Enregistrer l’avis éditorial",
+    "evidence": "Résultats et sources",
+    "graphLink": "Examiner le graphe et les preuves"
+  },
   "reviewGraph": {
     "inbox": "Mes relectures",
     "back": "Retour à la relecture",

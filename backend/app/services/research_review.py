@@ -16,12 +16,15 @@ from app.models.source_revision import SourceRevision
 from app.models.user import User
 from app.schemas.research_graph import GraphSnapshot
 from app.schemas.research_review import (
+    CardCommand,
+    DecideCard,
     Decision,
     RecordedDecision,
     ReviewDetail,
     ReviewEntry,
     Submission,
 )
+from app.services import practitioner_card
 from app.services.research_graph import (
     ChangedEvidence,
     ResearchGraphService,
@@ -99,11 +102,16 @@ class ResearchReviewService:
         rows = await self.db.execute(
             self._visible()
             .outerjoin(ResearchDecision, ResearchDecision.review_id == ResearchReview.id)
-            .add_columns(ResearchDecision.action)
+            .add_columns(ResearchDecision.action, ResearchDecision.id)
             .order_by(ResearchDecision.action.is_not(None), ResearchReview.created_at.desc())
+        )
+        entries = rows.all()
+        stages = await practitioner_card.stages(
+            self.db, self.actor, [key for *_, key in entries if key is not None]
         )
         return [
             ReviewEntry(
+                card_stage=stages.get(key),
                 id=review.id,
                 received=review.reviewer_id == self.actor,
                 submitted_at=utc(review.created_at),
@@ -111,7 +119,7 @@ class ResearchReviewService:
                 version=_version(graph, revision),
                 action=action,
             )
-            for review, graph, revision, action in rows
+            for review, graph, revision, action, key in entries
         ]
 
     async def submit(self, data: Submission) -> ReviewDetail:
@@ -188,12 +196,20 @@ class ResearchReviewService:
     async def decide(self, review_id: UUID, command: Decision) -> ReviewDetail:
         return await self._review(review_id, command)
 
-    async def _review(self, review_id: UUID, command: Decision | None) -> ReviewDetail:
+    async def edit_card(self, review_id: UUID, card: CardCommand) -> ReviewDetail:
+        return await self._review(review_id, None, card)
+
+    async def _review(
+        self, review_id: UUID, command: Decision | None, card: CardCommand | None = None
+    ) -> ReviewDetail:
         query = self._visible().where(ResearchReview.id == review_id)
-        if command:
-            query = query.where(ResearchReview.reviewer_id == self.actor).with_for_update(
-                of=ResearchReview
+        if command or card:
+            participant = (
+                ResearchReview.reviewer_id
+                if command or isinstance(card, DecideCard)
+                else ResearchGraph.owner_id
             )
+            query = query.where(participant == self.actor).with_for_update(of=ResearchReview)
         row = (await self.db.execute(query)).one_or_none()
         if not row:
             raise _missing()
@@ -217,6 +233,25 @@ class ResearchReviewService:
             self.db.add(decision)
             await self.db.flush()
         result = self._detail(review, snapshot, decision, changed, graph.owner_id)
-        if command:
+        if card:
+            if not decision or decision.action != "ready":
+                raise _conflict()
+            if changed:
+                raise ChangedEvidence()
+            reviewer = await self.db.get(User, review.reviewer_id) if review.reviewer_id else None
+            if (
+                not reviewer
+                or not reviewer.is_active
+                or not reviewer.is_verified
+                or reviewer.id != decision.actor_id
+                or reviewer.id == graph.owner_id
+            ):
+                raise _conflict()
+            await practitioner_card.apply(self.db, self.actor, decision.id, card)
+        if decision and decision.action == "ready":
+            result.cards = await practitioner_card.history(self.db, self.actor, decision.id)
+            if not changed:
+                result.card_stage = practitioner_card.current_stage(result.cards)
+        if command or card:
             await self.db.commit()
         return result

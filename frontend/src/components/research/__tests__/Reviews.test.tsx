@@ -12,7 +12,11 @@ vi.mock('../../../api/inferences', () => ({
   getInferenceForEntity: async () => ({ entity_id: 'topic' }),
 }));
 vi.mock('../../../api/researchReviews', () => ({
-  researchReviews: { read: vi.fn(), decide: vi.fn() },
+  researchReviews: { read: vi.fn(), decide: vi.fn(), card: vi.fn() },
+  reviewPath: () => '/?review=review',
+}));
+vi.mock('../workGraph', () => ({
+  resolveSelection: async () => ({ rows: [{}], groups: [], stale: [] }),
 }));
 vi.mock('../WorkSummary', () => ({
   ResolvedSummary: ({ children }: { children: ReactNode }) => <>{children}</>,
@@ -24,6 +28,8 @@ vi.mock('react-i18next', async (importOriginal) => ({
 
 const item: ReviewDetail = {
   id: 'review',
+  cards: [],
+  card_stage: null,
   question: 'Both studies?',
   received: true,
   submitted_at: '2026-01-01T10:00:00Z',
@@ -98,5 +104,112 @@ describe('reviewing a submitted version', () => {
     await open({ ...item, received: false, author_id: 'viewer', reviewer_id: 'peer' });
     expect(screen.queryByText('reviewGraph.record')).toBeNull();
     expect(screen.getByText('reviewGraph.workspace')).toBeInTheDocument();
+  });
+});
+
+const clearance = {
+  ...item,
+  action: 'ready' as const,
+  decision: {
+    action: 'ready' as const,
+    reason: 'Proceed',
+    actor_id: 'viewer',
+    created_at: item.submitted_at,
+  },
+};
+const draft = {
+  id: 'draft-1',
+  question: 'Which outcomes?',
+  scope: 'Adults',
+  wording: 'Extracted finding',
+  limits: 'Small sample',
+  submitted_at: item.submitted_at,
+  created_at: item.submitted_at,
+  clearance_id: 'clearance',
+  number: 1,
+  author_id: 'author',
+  decision: null,
+};
+
+async function cardPage(data: ReviewDetail) {
+  vi.mocked(researchReviews.read).mockResolvedValue(data);
+  render(
+    <MemoryRouter initialEntries={['/?review=review&card=1']}>
+      <Reviews id={item.id} />
+    </MemoryRouter>,
+  );
+  await screen.findByText('practitionerCard.title');
+}
+
+describe('practitioner wording', () => {
+  beforeEach(() => vi.clearAllMocks());
+  it('requires all fields and stores a private proposal before sharing', async () => {
+    const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
+    await cardPage(author);
+    const save = screen.getByText('practitionerCard.save');
+    expect(save).toBeDisabled();
+    expect(screen.queryByText('practitionerCard.submit')).toBeNull();
+    const text = {
+      question: 'Who?',
+      scope: 'Adults',
+      wording: 'From the reviewed report',
+      limits: 'Population',
+    };
+    for (const [name, value] of Object.entries(text)) {
+      fireEvent.change(screen.getByLabelText(new RegExp('practitionerCard.' + name)), {
+        target: { value },
+      });
+    }
+    vi.mocked(researchReviews.card).mockResolvedValue(author);
+    fireEvent.click(save);
+    await waitFor(() =>
+      expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
+        action: 'save',
+        previous: null,
+        ...text,
+      }),
+    );
+  });
+  it('requires a distinct reason for the exact submitted text', async () => {
+    const review = { ...clearance, cards: [draft], card_stage: 'submitted' as const };
+    await cardPage(review);
+    const record = screen.getByText('practitionerCard.record');
+    expect(record).toBeDisabled();
+    fireEvent.click(screen.getByLabelText('practitionerCard.approve'));
+    expect(record).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('reviewGraph.reason'), {
+      target: { value: ' Wording checked ' },
+    });
+    vi.mocked(researchReviews.card).mockResolvedValue(review);
+    fireEvent.click(record);
+    await waitFor(() =>
+      expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
+        action: 'approve',
+        draft_id: draft.id,
+        reason: 'Wording checked',
+      }),
+    );
+  });
+  it('shows only history after drift and suppresses active approval', async () => {
+    await cardPage({
+      ...clearance,
+      cards: [
+        {
+          ...draft,
+          decision: {
+            draft_id: draft.id,
+            reason: 'Previously checked',
+            action: 'approve',
+            actor_id: 'viewer',
+            created_at: item.submitted_at,
+          },
+        },
+      ],
+      changed: true,
+    });
+    expect(screen.getByText('practitionerCard.blocked')).toBeInTheDocument();
+    expect(screen.getByText('Previously checked')).toBeInTheDocument();
+    expect(screen.queryByText('practitionerCard.status.approve')).toBeNull();
+    expect(screen.queryByText('practitionerCard.record')).toBeNull();
   });
 });
