@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-164) contains 2,895
-selected sources, 16,158 active relations, 1,457 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-166) contains 2,895
+selected sources, 16,476 active relations, 1,437 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-164/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-166/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3063,11 +3063,68 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 16,158 active relations, 1,457 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-164/verifie.csv`.
   - PMIDs: 27103566, 26986130, 26801999, 26683943, 26509050, 26248636, 26186173, 25922796, 25887212, 25780459.
-- [ ] PAIN-MA-165 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T20:31:39Z
+- [x] PAIN-MA-165 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T20:31:39Z | Done: 2026-12-24T20:49:51Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-165/BRIEF.md`, about 550k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 29 rows set to uncertain: the binary IVF outcomes of 32979078 (effect
+    measure named both OR and RR; one row cites a non-included study); a transrectal-ultrasound
+    accuracy row of 32855690 (DOR interval inconsistent with its likelihood ratios); the
+    continued-treatment cohort subgroup of 32558987 (comparator not stated); the overall row of
+    32430756 (P 0.451 in the abstract, <0.001 in the text) and its subgroups by study features;
+    the presacral neurectomy design subgroups of 32327689 (authors call them sensitivity analyses);
+    the xCell score rows of 31941945 (no effect size); the NAT2 ethnicity strata and a G590A row
+    whose P differs between text and table in 31881062. AMH rows of 32972380 were uncertain at
+    drafting (within-group levels).
+  - Every continuous outcome of 32979078, including its headline oocyte result, is deferred: the
+    printed intervals are reversed or exclude their estimates. 33020832 and 32558987 share trials
+    with the Cochrane review 33206374 (PAIN-MA-161).
+  - Drafters' deferrals accepted: an AMH baseline misprinted in the abstract; a stage I-IV age row
+    with conflicting P values; supplementary-only network estimates; per-cell immune differences
+    without effect sizes; a NAT2 row whose interval differs from the stored abstract; sensitivity
+    analyses and per-study rows.
+  - Admitted 119 of 119 under the ingestion lock, after a demo backup (`hyphagraph-20261224T204615Z-pre-pain-ma-165.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 119: 49 neutral, 33 supporting,
+    32 uncertain, 5 contradicting.
+  - Entity resolution: postsurgical-hormonal-suppression -> hormonal-suppression (5);
+    pain-intensity -> pain. New slugs to watch: combined-hormonal-contraceptives,
+    cyclic-oral-contraceptives, continuous-oral-contraceptives, gnrh-agonist-plus-lng-ius,
+    gnrh-agonist-plus-oral-contraceptives, age-at-surgery, presacral-neurectomy,
+    midline-pain-treatment-failure, physical-examination, transrectal-ultrasound,
+    ovarian-stimulation-duration, xcell scores, five nat2 slugs.
+  - Corpus after: 16,277 active relations, 1,447 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-165/verifie.csv`.
   - PMIDs: 33020832, 32979078, 32972380, 32855690, 32558987, 32430756, 32327689, 32113479, 31941945, 31881062.
-- [ ] PAIN-MA-166 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-166 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T20:37:55Z | Done: 2026-12-24T20:49:53Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-166/BRIEF.md`, about 555k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 104 rows set to uncertain: the 40 Asian and Caucasian strata of the GNB3
+    C825T rows of 29416810 and the 14 ethnicity strata of the HTR3A/HTR3E rows of 29245992; twelve
+    linaclotide-versus-plecanatide meta-regression rows of 29380823 (no interval, numerator not
+    stated); three TCM rows of 29253850 (comparator inferred or counts differ between text and
+    tables); the low-FODMAP between-group row of 28806407 (post-diet values pooled across mixed
+    designs); 27 subgroup rows of 28672433 by region, criteria, questionnaire and subtype; the
+    subpopulation rows of the manufacturer-sponsored yeast analysis 28127207 (the abstract labels
+    a stool result as ITT).
+  - 29408906 overlaps the Tongxie review 30723513 (PAIN-MA-162); 28672433 shares trials with
+    33413140 (PAIN-MA-152). 29380823 also reports chronic idiopathic constipation, kept under its
+    own condition.
+  - Drafters' deferrals accepted: a Tongxie distention row whose P contradicts its interval; a TCM
+    stool-form row whose interval differs between text and table; a BDI depression subgroup and a
+    CHM global row differing between text and table; ramosetron sensitivity analyses; per-study
+    rows.
+  - Admitted 199 of 199 under the ingestion lock, after a demo backup (`hyphagraph-20261224T204756Z-pre-pain-ma-166.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 199: 107 uncertain, 68 supporting,
+    23 neutral, 1 contradicting.
+  - Entity resolution: no merges. New slugs to watch: modified-tongxie-yaofang,
+    discontinuation-due-to-diarrhea, hard-stool, htr3a-rs1062613, htr3e-rs62625044,
+    standard-ibs-diet, saccharomyces-cerevisiae-cncm-i-3856,
+    abdominal-pain-or-discomfort-response, two kidney/liver-spleen herbal therapy slugs,
+    rectal-pain-threshold, rectal-defecation-threshold. ibs-d and ibs-c coexist with the longer
+    diarrhea- and constipation-predominant slugs: worth reconciling.
+  - Corpus after: 16,476 active relations, 1,437 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-166/verifie.csv`.
   - PMIDs: 29416810, 29408906, 29380823, 29310568, 29253850, 29245992, 28806407, 28672433, 28127207, 27547226.
 - [ ] PAIN-MA-167 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
