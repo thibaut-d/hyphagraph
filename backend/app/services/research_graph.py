@@ -117,7 +117,10 @@ class ResearchGraphService:
         graph = Graph(name=data.name, owner_id=self.owner, entity_id=data.entity_id)
         self.db.add(graph)
         await self.db.flush()
-        return await self._store(graph, data.pins, 1, None)
+        revision = await self._store(graph, data.pins, 1, None)
+        result = _snapshot(graph, revision)
+        await self.db.commit()
+        return result
 
     async def append(self, graph_id: UUID, data: GraphAppend) -> GraphSnapshot:
         graph = await self.db.scalar(
@@ -128,12 +131,19 @@ class ResearchGraphService:
         if data.based_on > data.expected_version:
             raise AppException(422, ErrorCode.VALIDATION_ERROR, "Invalid base version")
         await self.checked_reading(graph.entity_id, data.pins)
+        revision = await self.stage_revision(graph, data)
+        result = _snapshot(graph, revision)
+        await self.db.commit()
+        return result
+
+    async def stage_revision(self, graph: Graph, data: GraphAppend) -> Revision:
+        """Append already checked pins. The caller commits all related changes together."""
         # Compare-and-swap the current pointer in the same transaction as the insert.
         # Version numbers are contiguous and no version can be individually deleted.
         previous = await self.db.scalar(
             update(Revision)
             .where(
-                Revision.graph_id == graph_id,
+                Revision.graph_id == graph.id,
                 Revision.is_current.is_(True),
                 Revision.number == data.expected_version,
             )
@@ -152,7 +162,7 @@ class ResearchGraphService:
         pins: list[FindingRef],
         number: int,
         based_on: int | None,
-    ) -> GraphSnapshot:
+    ) -> Revision:
         revision = Revision(
             graph_id=graph.id,
             created_by_user_id=self.owner,
@@ -163,6 +173,4 @@ class ResearchGraphService:
         )
         self.db.add(revision)
         await self.db.flush()
-        result = _snapshot(graph, revision)
-        await self.db.commit()
-        return result
+        return revision

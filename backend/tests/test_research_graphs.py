@@ -64,7 +64,7 @@ async def graph_case(db_session):
                 kind="treats",
                 direction="supports",
                 confidence=0.8,
-                evidence_context={"outcome": "sleep"},
+                evidence_context={"outcome": "sleep", "assertion_text": "Improved sleep"},
                 roles=[
                     RoleRevisionWrite(entity_id=topic.id, role_type="agent"),
                     RoleRevisionWrite(entity_id=outcome.id, role_type="target"),
@@ -275,10 +275,7 @@ async def test_changed_included_or_omitted_source_blocks_clearance(graph_case, d
         assert result.status_code == expected
 
 
-@pytest.mark.asyncio
-@pytest.mark.parametrize("index", [0, 1])
-async def test_passage_conflict_and_reassessment(graph_case, db_session, monkeypatch, index):
-    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+async def _flag(graph_case, db_session, monkeypatch, index=0):
     body = graph_case[2]
     reading = await InferenceService(db_session).infer_for_entity(UUID(body["entity_id"]))
     relation = next(
@@ -300,6 +297,15 @@ async def test_passage_conflict_and_reassessment(graph_case, db_session, monkeyp
         deep=True,
     )
     monkeypatch.setattr(publication_passages, "catalogue", lambda: {(source.url, key): entry})
+    return entry, relation, source
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("index", [0, 1])
+async def test_passage_conflict_and_reassessment(graph_case, db_session, monkeypatch, index):
+    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+    entry, relation, source = await _flag(graph_case, db_session, monkeypatch, index)
+    key = entry.finding_sha256
     modified = relation.model_copy(deep=True)
     modified.roles.reverse()
     assert publication_passages.finding_key(modified) == key
@@ -338,6 +344,82 @@ async def test_passage_conflict_and_reassessment(graph_case, db_session, monkeyp
     assert detail["changed"] and detail["decision"]["action"] == (
         "revise" if index == 0 else "ready"
     )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case", ["approve", "revise", "stale", "advanced"])
+async def test_private_correction(graph_case, db_session, monkeypatch, case):
+    client, owner, reviewer, other, submission, _ = await _submit_case(graph_case, db_session)
+    entry, relation, _ = await _flag(graph_case, db_session, monkeypatch)
+    first = (await client.post(REVIEWS, headers=owner, json=submission)).json()
+    path = REVIEWS + "/" + first["id"]
+    proposal = dict(relation=str(relation.id), wording="No clear improvement in this subgroup")
+
+    async def correct(headers, *items, expected=422, route=path):
+        res = await client.post(route + "/corrections", headers=headers, json=dict(items=items))
+        assert res.status_code == expected, res.text
+        return res.json()
+
+    await correct(owner, proposal, expected=409)
+    ask = dict(action="revise", reason="Check subgroup")
+    assert (await client.post(path + "/decision", headers=reviewer, json=ask)).status_code == 201
+    assert (await client.get(path, headers=owner)).json()["can_correct"]
+    assert not (await client.get(path, headers=reviewer)).json()["can_correct"]
+    await correct(reviewer, proposal, expected=404)
+    await correct(other, proposal, expected=404)
+    await correct(owner, proposal, proposal)
+    await correct(owner, dict(proposal, relation=graph_case[2]["pins"][1]["relation"]))
+    await correct(owner, dict(proposal, wording="  "))
+    await correct(owner, dict(proposal, wording="Improved sleep"))
+    await correct(owner, dict(proposal, original="Invented"))
+    versions = URL + "/" + submission["graph_id"] + "/versions"
+    if case == "stale":
+        entry.passage.note["fr"] = "Changed"
+        await correct(owner, proposal)
+        assert len((await client.get(versions, headers=owner)).json()) == 1
+        return
+    if case == "advanced":
+        data = dict(expected_version=1, based_on=1, pins=graph_case[2]["pins"])
+        assert (await client.post(versions, headers=owner, json=data)).status_code == 201
+        await correct(owner, proposal, expected=409)
+        return
+    second = await correct(owner, proposal, expected=201)
+    await correct(owner, proposal, expected=409)
+    new = REVIEWS + "/" + second["id"]
+    assert (await client.get(new, headers=other)).status_code == 404
+    assert second["reviewer_id"] == first["reviewer_id"]
+    assert second["version"]["number"] == 2 and second["version"]["based_on"] == 1
+    assert second["version"]["pins"] == first["version"]["pins"]
+    assert second["decision"] is None and not second["passage_hold"]
+    initial = (await client.get(path, headers=owner)).json()
+    assert initial["resubmitted_id"] == second["id"] and not initial["can_correct"]
+    assert initial["decision"]["reason"] == ask["reason"] and initial["passage_hold"]
+    detail = (await client.get(new, headers=reviewer)).json()
+    assert detail["correction"]["parent_id"] == first["id"]
+    item = detail["correction"]["items"][0]
+    assert item["passage"]["excerpt"] == entry.passage.excerpt
+    assert item["original"] == "Improved sleep" and item["wording"] == proposal["wording"]
+    ready = dict(action="ready", reason="Checked subgroup")
+    assert (await client.post(new + "/decision", headers=reviewer, json=ready)).status_code == 422
+    if case == "revise":
+        assert (await client.post(new + "/decision", headers=reviewer, json=ask)).status_code == 201
+        await correct(owner, proposal, route=new)
+        third = await correct(
+            owner, dict(proposal, wording="Updated reading"), route=new, expected=201
+        )
+        assert third["correction"]["parent_id"] == second["id"]
+        assert third["version"]["number"] == 3
+        return
+    ready["accept_correction_for"] = first["id"]
+    assert (await client.post(new + "/decision", headers=owner, json=ready)).status_code == 404
+    assert (await client.post(new + "/decision", headers=reviewer, json=ready)).status_code == 201
+    assert (await client.post(new + "/cards", headers=owner, json=CARD)).status_code == 201
+    public = await RelationService(db_session).get(relation.id)
+    assert public.evidence_context["assertion_text"] == "Improved sleep"
+    assert public.passage.assessment == "conflict"
+    entry.passage.note["en"] = "New evidence"
+    assert (await client.get(new, headers=owner)).json()["changed"]
+    assert (await client.post(new + "/cards", headers=owner, json=CARD)).status_code == 422
 
 
 CARD = dict(

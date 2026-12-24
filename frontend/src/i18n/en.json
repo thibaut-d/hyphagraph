@@ -158,6 +158,24 @@
     "origin": "Extraction text is shown in its original language.",
     "check": "Check before comparing"
   },
+  "correction": {
+    "private": "Private reading for this version",
+    "open": "Propose a correction",
+    "title": "Revise the reading of this passage",
+    "scope": "The proposal stays private. Sources and the original extraction are preserved.",
+    "wording": "Your wording",
+    "send": "Submit version {{number}} to the same reviewer",
+    "proposed": "Proposed wording",
+    "accepted": "Interpretation cleared for drafting",
+    "accept": "Accept the correction for this version and allow drafting",
+    "previous": "View correction request · version {{number}}",
+    "next": "View corrected version · {{number}}",
+    "failed": "Could not submit. Check the version and evidence before retrying.",
+    "missing": "The passage or finding no longer matches the request.",
+    "cancel": "Cancel",
+    "compare": "Compare with original extraction",
+    "same": "Change the wording to submit a new version."
+  },
   "passage": {
     "original": "Original passage",
     "open": "Read in publication",

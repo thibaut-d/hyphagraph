@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import Field, StringConstraints
 
 from app.schemas.base import Schema
+from app.schemas.passage import PassageRead
 from app.schemas.research_graph import GraphSnapshot, GraphVersion
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -23,6 +24,29 @@ class Submission(Schema):
 class Decision(Schema):
     action: Action
     reason: Text = Field(max_length=2000)
+
+
+class DecisionCommand(Decision):
+    accept_correction_for: UUID | None = None
+
+
+class ProposedReading(Schema):
+    relation: UUID
+    wording: Text = Field(max_length=1000)
+
+
+class Resubmission(Schema):
+    items: list[ProposedReading] = Field(min_length=1)
+
+
+class CorrectedReading(ProposedReading):
+    original: str
+    passage: PassageRead
+
+
+class Correction(Schema):
+    parent_id: UUID
+    items: list[CorrectedReading] = Field(min_length=1)
 
 
 class RecordedDecision(Decision):
@@ -89,4 +113,7 @@ class ReviewDetail(ReviewEntry):
     decision: RecordedDecision | None
     changed: bool
     passage_hold: bool = False
+    correction: Correction | None = None
+    resubmitted_id: UUID | None = None
+    can_correct: bool = False
     cards: list[CardRevision] = Field(default_factory=list)

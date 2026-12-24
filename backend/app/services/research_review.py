@@ -5,6 +5,7 @@ from uuid import UUID
 from sqlalchemy import or_, select
 
 from app.models.research_graph import (
+    ResearchCorrection,
     ResearchDecision,
     ResearchGraph,
     ResearchReview,
@@ -14,12 +15,16 @@ from app.models.research_graph import (
 )
 from app.models.source_revision import SourceRevision
 from app.models.user import User
-from app.schemas.research_graph import GraphSnapshot
+from app.schemas.relation import RelationRead
+from app.schemas.research_graph import GraphAppend, GraphSnapshot
 from app.schemas.research_review import (
     CardCommand,
+    CorrectedReading,
+    Correction,
     DecideCard,
-    Decision,
+    DecisionCommand,
     RecordedDecision,
+    Resubmission,
     ReviewDetail,
     ReviewEntry,
     Submission,
@@ -50,7 +55,9 @@ class ResearchReviewService:
         self.db = graphs.db
         self.actor = graphs.owner
 
-    async def _context(self, snapshot: GraphSnapshot) -> list[dict[str, str]]:
+    async def _context(
+        self, snapshot: GraphSnapshot
+    ) -> tuple[list[dict[str, str]], dict[UUID, RelationRead]]:
         # Freeze the IDs of omitted evidence too. A new counterexample changes the review.
         reading = await self.graphs.checked_reading(snapshot.entity_id, snapshot.pins)
         selected = {pin.claim for pin in snapshot.pins}
@@ -69,6 +76,8 @@ class ResearchReviewService:
         )
         versions = dict(rows.all())
         context = []
+        pins = {pin.relation for pin in snapshot.pins}
+        flagged = {}
         for claim, rid in members:
             relation = relations.get(rid)
             if not relation or relation.source_id not in versions:
@@ -93,7 +102,9 @@ class ResearchReviewService:
                     raise ChangedEvidence()
                 context[-1]["passage"] = digest(passage.model_dump(mode="json"))
                 context[-1]["assessment"] = passage.assessment
-        return context
+                if rid in pins and passage.assessment == "conflict":
+                    flagged[rid] = relation
+        return context, flagged
 
     def _visible(self):
         return (
@@ -131,6 +142,16 @@ class ResearchReviewService:
             for review, graph, revision, action, key in entries
         ]
 
+    async def _check_reviewer(self, reviewer_id: UUID) -> None:
+        reviewer = await self.db.get(User, reviewer_id)
+        if (
+            not reviewer
+            or not reviewer.is_active
+            or not reviewer.is_verified
+            or reviewer.id == self.actor
+        ):
+            raise AppException(422, ErrorCode.VALIDATION_ERROR, "Choose another verified reviewer")
+
     async def submit(self, data: Submission) -> ReviewDetail:
         result = await self.db.execute(
             select(ResearchGraph, Revision)
@@ -150,20 +171,14 @@ class ResearchReviewService:
             select(ResearchReview.id).where(ResearchReview.revision_id == revision.id)
         ):
             raise _conflict()
-        reviewer = await self.db.get(User, data.reviewer_id)
-        if (
-            not reviewer
-            or not reviewer.is_active
-            or not reviewer.is_verified
-            or reviewer.id == self.actor
-        ):
-            raise AppException(422, ErrorCode.VALIDATION_ERROR, "Choose another verified reviewer")
+        await self._check_reviewer(data.reviewer_id)
         snapshot = _snapshot(graph, revision)
+        current, _ = await self._context(snapshot)
         review = ResearchReview(
             revision_id=revision.id,
-            reviewer_id=reviewer.id,
+            reviewer_id=data.reviewer_id,
             question=data.question,
-            context=await self._context(snapshot),
+            context=current,
         )
         self.db.add(review)
         await self.db.flush()
@@ -178,8 +193,10 @@ class ResearchReviewService:
         decision: ResearchDecision | None,
         current: list[dict[str, str]] | None,
         author_id: UUID | None,
+        correction: Correction | None = None,
     ) -> ReviewDetail:
         selected = {str(pin.relation) for pin in snapshot.pins}
+        addressed = {str(item.relation) for item in correction.items} if correction else set()
         return ReviewDetail(
             id=review.id,
             received=review.reviewer_id == self.actor,
@@ -190,8 +207,9 @@ class ResearchReviewService:
             author_id=author_id,
             reviewer_id=review.reviewer_id,
             changed=current != review.context,
+            correction=correction,
             passage_hold=any(
-                item["relation"] in selected and item.get("assessment") == "conflict"
+                item["relation"] in selected - addressed and item.get("assessment") == "conflict"
                 for item in current or []
             ),
             decision=RecordedDecision(
@@ -204,17 +222,102 @@ class ResearchReviewService:
             else None,
         )
 
+    async def correct(self, review_id: UUID, data: Resubmission) -> ReviewDetail:
+        """Return a version to the same reviewer without modifying scientific records."""
+        row = (
+            await self.db.execute(
+                self._visible()
+                .where(ResearchReview.id == review_id, ResearchGraph.owner_id == self.actor)
+                .with_for_update(of=ResearchReview)
+            )
+        ).one_or_none()
+        if not row:
+            raise _missing()
+        parent, graph, revision = row
+        decision = await self.db.scalar(
+            select(ResearchDecision).where(ResearchDecision.review_id == parent.id)
+        )
+        if (
+            not revision.is_current
+            or not decision
+            or decision.action != "revise"
+            or not parent.reviewer_id
+            or decision.actor_id != parent.reviewer_id
+        ):
+            raise _conflict()
+        await self._check_reviewer(parent.reviewer_id)
+        snapshot = _snapshot(graph, revision)
+        current, flagged = await self._context(snapshot)
+        if current != parent.context:
+            raise ChangedEvidence()
+        proposals = {item.relation: item.wording for item in data.items}
+        if len(proposals) != len(data.items) or proposals.keys() != flagged.keys():
+            raise AppException(
+                422, ErrorCode.VALIDATION_ERROR, "Address each selected conflict once"
+            )
+        items = []
+        previous = await self.db.get(ResearchCorrection, parent.id)
+        prior = (
+            {item.relation: item.wording for item in Correction.model_validate(previous).items}
+            if previous
+            else {}
+        )
+        for rid, relation in flagged.items():
+            text = (relation.evidence_context or {}).get("assertion_text")
+            if not isinstance(text, str) or not text.strip() or not relation.passage:
+                raise ChangedEvidence()
+            if proposals[rid] == text.strip():
+                raise AppException(
+                    422, ErrorCode.VALIDATION_ERROR, "The original extraction is unchanged"
+                )
+            items.append(
+                CorrectedReading(
+                    relation=rid, wording=proposals[rid], original=text, passage=relation.passage
+                )
+            )
+        if prior == proposals:
+            raise AppException(
+                422, ErrorCode.VALIDATION_ERROR, "Revise the previous interpretation"
+            )
+        child = await self.graphs.stage_revision(
+            graph,
+            GraphAppend(
+                expected_version=snapshot.number, based_on=snapshot.number, pins=snapshot.pins
+            ),
+        )
+        review = ResearchReview(
+            revision_id=child.id,
+            reviewer_id=parent.reviewer_id,
+            question=parent.question,
+            context=current,
+        )
+        self.db.add(review)
+        await self.db.flush()
+        correction = Correction(parent_id=parent.id, items=items)
+        self.db.add(
+            ResearchCorrection(
+                review_id=review.id,
+                parent_id=parent.id,
+                items=[item.model_dump(mode="json") for item in items],
+            )
+        )
+        result = self._detail(
+            review, _snapshot(graph, child), None, current, graph.owner_id, correction
+        )
+        await self.db.commit()
+        return result
+
     async def read(self, review_id: UUID) -> ReviewDetail:
         return await self._review(review_id, None)
 
-    async def decide(self, review_id: UUID, command: Decision) -> ReviewDetail:
+    async def decide(self, review_id: UUID, command: DecisionCommand) -> ReviewDetail:
         return await self._review(review_id, command)
 
     async def edit_card(self, review_id: UUID, card: CardCommand) -> ReviewDetail:
         return await self._review(review_id, None, card)
 
     async def _review(
-        self, review_id: UUID, command: Decision | None, card: CardCommand | None = None
+        self, review_id: UUID, command: DecisionCommand | None, card: CardCommand | None = None
     ) -> ReviewDetail:
         query = self._visible().where(ResearchReview.id == review_id)
         if command or card:
@@ -234,11 +337,19 @@ class ResearchReviewService:
         if command and decision:
             raise _conflict()
         snapshot = _snapshot(graph, revision)
+        stored = await self.db.get(ResearchCorrection, review.id)
+        correction = Correction.model_validate(stored) if stored else None
         try:
-            current = await self._context(snapshot)
+            current, _ = await self._context(snapshot)
         except ChangedEvidence:
             current = None
-        result = self._detail(review, snapshot, decision, current, graph.owner_id)
+        result = self._detail(review, snapshot, decision, current, graph.owner_id, correction)
+        if command:
+            expected = correction.parent_id if correction and command.action == "ready" else None
+            if command.accept_correction_for != expected:
+                raise AppException(
+                    422, ErrorCode.VALIDATION_ERROR, "Explicit correction decision required"
+                )
         if card or (command and command.action == "ready"):
             if result.changed:
                 raise ChangedEvidence()
@@ -250,11 +361,28 @@ class ResearchReviewService:
                 )
         if command:
             decision = ResearchDecision(
-                review_id=review.id, actor_id=self.actor, **command.model_dump()
+                review_id=review.id,
+                actor_id=self.actor,
+                action=command.action,
+                reason=command.reason,
             )
             self.db.add(decision)
             await self.db.flush()
-            result = self._detail(review, snapshot, decision, current, graph.owner_id)
+            result = self._detail(review, snapshot, decision, current, graph.owner_id, correction)
+        if decision and decision.action == "revise":
+            result.resubmitted_id = await self.db.scalar(
+                select(ResearchCorrection.review_id).where(
+                    ResearchCorrection.parent_id == review.id
+                )
+            )
+            result.can_correct = bool(
+                not result.received
+                and revision.is_current
+                and not result.changed
+                and review.reviewer_id
+                and not result.resubmitted_id
+                and (result.passage_hold or correction)
+            )
         if card:
             if not decision or decision.action != "ready":
                 raise _conflict()

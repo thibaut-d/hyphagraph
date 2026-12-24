@@ -158,6 +158,24 @@
     "origin": "Texte des extractions conservé dans sa langue d’origine.",
     "check": "À vérifier"
   },
+  "correction": {
+    "private": "Lecture privée de cette version",
+    "open": "Proposer une correction",
+    "title": "Corriger la lecture du passage",
+    "scope": "La proposition reste privée. Les sources et l’extraction initiale sont conservées.",
+    "wording": "Votre formulation",
+    "send": "Soumettre la version {{number}} au même relecteur",
+    "proposed": "Formulation proposée",
+    "accepted": "Lecture retenue pour la rédaction",
+    "accept": "Accepter la correction pour cette version et autoriser la rédaction",
+    "previous": "Voir la demande de correction · version {{number}}",
+    "next": "Voir la version corrigée · {{number}}",
+    "failed": "Envoi impossible. Vérifiez la version et les preuves avant de réessayer.",
+    "missing": "Le passage ou la relation ne correspond plus à la demande.",
+    "cancel": "Annuler",
+    "compare": "Comparer avec l’extraction initiale",
+    "same": "Modifiez la formulation pour soumettre une nouvelle version."
+  },
   "passage": {
     "original": "Passage original",
     "open": "Lire dans la publication",

@@ -66,6 +66,16 @@ class ResearchReview(Base, UUIDMixin, TimestampMixin):
     context: Mapped[list[dict[str, str]]] = mapped_column(JSON)
 
 
+class ResearchCorrection(Base):
+    """Private interpretation attached to one resubmission, never to the public finding."""
+
+    __tablename__ = "research_corrections"
+
+    review_id: Mapped[UUID] = mapped_column(ForeignKey("research_reviews.id"), primary_key=True)
+    parent_id: Mapped[UUID] = mapped_column(ForeignKey("research_reviews.id"), unique=True)
+    items: Mapped[list[dict]] = mapped_column(JSON)
+
+
 class ResearchDecision(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "research_decisions"
 
