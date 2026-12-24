@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import {
   Alert,
-  Box,
   Button,
   Divider,
   Link,
@@ -14,13 +13,12 @@ import {
   Tabs,
   TextField,
   Typography,
-  alpha,
 } from '@mui/material';
-import { ExtractedFinding } from './ExtractedFinding';
-import { roleKeys, type ReadingTrail } from './readingTrail';
+import { RelationGraph } from './RelationGraph';
+import type { ReadingTrail } from './readingTrail';
 import { getExplanation } from '../../api/explanations';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
-import { claimPath, participantName } from '../../utils/claimPresentation';
+import { claimPath } from '../../utils/claimPresentation';
 import { ClaimSummary } from './ClaimSummary';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { DirectionBadge, SectionCard } from '../ui';
@@ -28,17 +26,19 @@ import { ReadingState } from './ReadingState';
 
 import CompareIcon from '@mui/icons-material/CompareArrowsRounded';
 import { PublicationComparison } from './PublicationComparison';
-import { comparisonFields, pairFor, researchQuestion } from './comparison';
+import { pairFor, researchQuestion } from './comparison';
 import { bindEvidence } from './researchSelection';
 
 export function ResearchEvidence({
   reading,
   claim,
   slug,
+  matches,
 }: {
   reading: InferenceRead;
   claim: ClaimInference;
   slug: string;
+  matches: ClaimInference[];
 }) {
   const { t, i18n } = useTranslation();
   const [params, update] = useSearchParams();
@@ -67,6 +67,10 @@ export function ResearchEvidence({
   const sources = params.get('layer') === 'sources';
   const set = (relation: string, showSources: boolean) => {
     const next = new URLSearchParams(params);
+    if (relation !== id) {
+      next.delete('via');
+      next.delete('branch');
+    }
     next.set('relation', relation);
     if (showSources) next.set('layer', 'sources');
     else next.delete('layer');
@@ -83,8 +87,7 @@ export function ResearchEvidence({
         {t('research.invalid')}
       </Alert>
     );
-  const { relation, source } = current;
-  const { comparator, within } = comparisonFields(current, members, i18n.language);
+  const { source } = current;
   const publications = Array.from(new Set(rows.map((r) => r.relation.source_id)));
   const offer = pairFor(rows, source.statement_kind === 'finding' ? id : null, null);
 
@@ -94,7 +97,7 @@ export function ResearchEvidence({
     focusId: id,
     members,
   };
-  const title = source.source_title || t('research.unknown');
+
   const weight = new Intl.NumberFormat(i18n.language, { maximumSignificantDigits: 4 });
   return (
     <Stack gap={2}>
@@ -123,6 +126,10 @@ export function ResearchEvidence({
                 sx={{ alignSelf: { sm: 'start' }, minHeight: 44 }}
                 onClick={() => {
                   const next = new URLSearchParams(params);
+                  if (offer[0].relation.id !== id) {
+                    next.delete('via');
+                    next.delete('branch');
+                  }
                   next.set('layer', 'compare');
                   next.set('relation', offer[0].relation.id);
                   next.set('against', offer[1].relation.id);
@@ -216,97 +223,13 @@ export function ResearchEvidence({
                 </MenuItem>
               ))}
             </TextField>
-            <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1}>
-              <DirectionBadge direction={relation.direction} />
-              {within && <Typography variant="body2">{t('compare.within')}</Typography>}
-              {comparator && (
-                <Typography variant="body2">
-                  {t('research.comparison')} · {comparator}
-                </Typography>
-              )}
-              {source.statement_kind !== 'finding' && (
-                <Typography variant="body2">
-                  {t('research.context')} · {source.statement_kind}
-                </Typography>
-              )}
-            </Stack>
-            <Box
-              component="section"
-              aria-label={t('research.roles')}
-              sx={{
-                border: '1.5px solid',
-                borderColor: 'primary.main',
-                borderRadius: '36px 50px 38px 46px',
-                p: { xs: 2, sm: 2.5 },
-                bgcolor: (theme) => alpha(theme.palette.primary.main, 0.055),
-              }}
-            >
-              <Typography component="h3" textAlign="center" fontWeight={700} mb={1.5}>
-                {t('research.roles')}
-              </Typography>
-              <Box
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit,minmax(min(135px,100%),1fr))',
-                  gap: 1,
-                }}
-              >
-                {relation.roles.map((r) => {
-                  const known = members.find((p) => p.entity_id === r.entity_id);
-                  return (
-                    <Button
-                      component={RouterLink}
-                      to={'?topic=' + encodeURIComponent(r.entity_slug || r.entity_id)}
-                      key={r.id}
-                      sx={{
-                        flexDirection: 'column',
-                        bgcolor: 'background.paper',
-                        textAlign: 'center',
-                        borderRadius: 2,
-                        py: 1,
-                      }}
-                    >
-                      <Typography component="span" color="text.secondary" fontSize={13}>
-                        {roleKeys[r.role_type]
-                          ? t('research.' + roleKeys[r.role_type])
-                          : r.role_type.replace(/_/g, ' ')}
-                      </Typography>
-                      {known
-                        ? participantName(known, i18n.language)
-                        : (r.entity_slug || r.entity_id).replace(/-/g, ' ')}
-                    </Button>
-                  );
-                })}
-                {!relation.roles.length && <Typography>{t('research.missing')}</Typography>}
-              </Box>
-            </Box>
-            <Stack gap={1.5}>
-              <ExtractedFinding key={id} relation={relation} url={source.source_url}>
-                <Typography variant="body2">
-                  {t('research.weight')} ·{' '}
-                  <span title={String(source.evidence_weight)}>
-                    {weight.format(source.evidence_weight)}
-                  </span>
-                </Typography>
-              </ExtractedFinding>
-              <Link
-                component={RouterLink}
-                to={'/sources/' + source.source_id}
-                state={{ reading: trail }}
-                fontWeight={700}
-              >
-                {title} {source.source_year}
-              </Link>
-            </Stack>
-            <Stack direction="row" flexWrap="wrap" gap={1}>
-              <Button
-                component={RouterLink}
-                to={'/relations/' + relation.id}
-                state={{ reading: trail }}
-              >
-                {t('research.relationRecord')}
-              </Button>
-            </Stack>
+            <RelationGraph
+              reading={reading}
+              claim={claim}
+              matches={matches}
+              current={current}
+              trail={trail}
+            />
           </Stack>
         )}
       </SectionCard>

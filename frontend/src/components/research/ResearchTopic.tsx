@@ -89,7 +89,8 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
   const selected = matches.find((c) => c.claim_id === active);
   const change = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
-    for (const k of ['claim', 'relation', 'layer', 'against', 'panel']) next.delete(k);
+    for (const k of ['claim', 'relation', 'layer', 'against', 'panel', 'via', 'branch'])
+      next.delete(k);
     if (value) next.set(key, value);
     else next.delete(key);
     update(next);
@@ -123,7 +124,13 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
             {t(comparing && selected ? 'research.backSummary' : 'research.back')}
           </Button>
           {selected ? (
-            <ResearchEvidence key={active} claim={selected} reading={reading} slug={slug} />
+            <ResearchEvidence
+              key={active}
+              claim={selected}
+              reading={reading}
+              slug={slug}
+              matches={matches}
+            />
           ) : (
             <Alert severity="warning">{t('research.invalid')}</Alert>
           )}

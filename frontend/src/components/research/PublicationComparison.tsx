@@ -72,7 +72,7 @@ export function PublicationComparison({ rows, members }: Props) {
   const sourceIds = Array.from(new Set(options.map((r) => r.source.source_id)));
   const reset = () => {
     const next = new URLSearchParams(params);
-    for (const key of ['layer', 'relation', 'against', 'panel']) next.delete(key);
+    for (const key of ['layer', 'relation', 'against', 'panel', 'via', 'branch']) next.delete(key);
     update(next, { replace: true });
   };
   if (!pair)
@@ -103,6 +103,10 @@ export function PublicationComparison({ rows, members }: Props) {
   const other = editing === 0 ? 1 : 0;
   const choose = (row: Finding) => {
     const next = new URLSearchParams(params);
+    if (editing === 0 && row.relation.id !== params.get('relation')) {
+      next.delete('via');
+      next.delete('branch');
+    }
     next.set(editing === 0 ? 'relation' : 'against', row.relation.id);
     setEditing(null);
     update(next);
