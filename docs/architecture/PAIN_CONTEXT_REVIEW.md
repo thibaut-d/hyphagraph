@@ -20,3 +20,44 @@ At commit 71b0001 the audit held every detected pair, including the six eligible
 The diagnostic replay handles caption-defined single scales, digit-leading arms, test statistic columns, EQ-5D VAS, and explicit cited phrases connecting a scale to pain. These checks are opt-in. The ALG-10 default reader output remains unchanged. This replay retrieves 16/16 printed pairs. Only six have all five context fields from the original proposals. No assignments were authorized.
 
 Second holdout: all three results of the same search strategy with the condition changed to shoulder pain (PMC11020276, PMC6165767, PMC6954538). Require an acupuncture randomized trial in the title, English randomized/randomised spellings, Europe PMC open access, 2015–2025, no explicit protocol or meta-analysis. No selection by table content, no post-test tuning. Evaluate ALG-10, context rules without proposals and the same rules with source-anchored proposals on identical inputs. Count ties and misses.
+
+## Results of the two evaluations
+
+Count a match only when a proposed pair has both printed values at the reference coordinates. A match does not establish semantic correctness. Each repeat counts as a printed occurrence, never as independent evidence. Held counts below refer to eligible cells only.
+
+| Series | Reader | Exact / eligible | Eligible held | Missed | Proposed outside scope |
+|---|---|---:|---:|---:|---:|
+| Back and neck | ALG-10 | 6 / 16 | 0 | 10 | 0 |
+| Back and neck | Frozen audit 71b0001 | 0 / 16 | 6 | 10 | 0 |
+| Back and neck | Diagnostic replay after corrections | 16 / 16 | 0 | 0 | 0 |
+| Shoulder | ALG-10 | 6 / 26 | 0 | 20 | 17 |
+| Shoulder | ae7ecba rules | 4 / 26 | 2 | 20 | 17 |
+| Shoulder | ae7ecba with accepted passages | 4 / 26 | 2 | 20 | 17 |
+
+First series contributions were 12 from [laser acupuncture](https://pmc.ncbi.nlm.nih.gov/articles/PMC9154191/) and four from [auricular acupuncture](https://pmc.ncbi.nlm.nih.gov/articles/PMC4588355/). The [abdominal acupuncture](https://pmc.ncbi.nlm.nih.gov/articles/PMC5513533/) and [thread embedding](https://pmc.ncbi.nlm.nih.gov/articles/PMC7850897/) studies had no eligible pairs. The replay used the same articles and original proposals after seeing the failures. It provides no estimate of performance on new sources.
+
+### Shoulder trials
+
+- [Shi, Tables 1–3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6165767/#t2-jpr-11-2039) accounts for 20 of the 26 reference pairs. Four initial pairs matched. The reader lost the scale on numeric week rows in Table 2. It also proposed the entire cohort in Table 1 and 16 marginal observations in Table 3. At week six, the MSAT summary (82 participants) includes two of the four randomized groups of 41. The same people also appear in the other factor's analysis. These published summaries require their own analysis population and membership links. Treating them as additional independent groups would double count participants.
+- [Eslamian, Tables 1 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6954538/#Tab3) contributes six pairs. The audit held both initial observations because the cited description did not match its narrow pain-scale phrase. The caption of Table 3 mentions changes alongside absolute values. The reader excluded all four eligible observations there.
+- [Minakawa](https://pmc.ncbi.nlm.nih.gov/articles/PMC11020276/) has no eligible pairs under the predefined summary statistic rule. Retain the article in the corpus.
+
+The initial batch of eight proposed spans failed validation. Testing each unchanged span separately identified four rejected Shi group mappings. The exact axis guard did not accept the comma before the sample size. Archive all proposals and score the explicitly retained subset of four separately. No silent retries or modified quotations. No shoulder candidate had complete review context. All readers missed all 14 post-baseline observations. The accepted spans added no matches. The same Codex session transcribed the reference and proposed spans. This small, concentrated sample has no independent adjudication and cannot establish general accuracy or treatment effects.
+
+### Reproduce offline
+
+From `backend/`, run the scorer on frozen reports. Use the same command with `baseline.json` or the second series' `rules.json` to compare readers.
+
+```sh
+python -m scripts.score_pain_tables tests/fixtures/alg11 tests/fixtures/alg11/observed.json
+python -m scripts.score_pain_tables tests/fixtures/alg11/retest tests/fixtures/alg11/retest/observed.json
+```
+
+For a fresh shoulder replay, supply the original JATS article bytes in the order below and a new output path. Source fingerprints are checked by the scorer. An updated XML file is a different input. Keep the original raw proposals for diagnosing the rejected batch.
+
+```sh
+python -m scripts.audit_pain_context PMC11020276.xml PMC6165767.xml PMC6954538.xml --proposals tests/fixtures/alg11/retest/accepted.json --out replay.json
+python -m scripts.score_pain_tables tests/fixtures/alg11/retest replay.json
+```
+
+Omit `--proposals` for rules alone. Use `--packet` to prepare an offline source packet for extraction. Reproducing the first frozen audit requires the code at 71b0001 on the research branch and the first series' proposals from the archive. No automatic import into the graph or publication is permitted by this experiment.
