@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-137) contains 2,895
-selected sources, 12,949 active relations, 1,708 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-139) contains 2,895
+selected sources, 13,074 active relations, 1,698 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-137/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-139/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2229,11 +2229,35 @@ methodological studies are expected to be deferred whole at drafting.
 - [ ] PAIN-MA-138 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:38:54Z
   - PMIDs: 28105430, 27251337, 25856658, 25674213, 25350761, 25000940, 24771480, 24719027, 24362925, 24297457.
-- [ ] PAIN-MA-139 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-139 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T16:44:23Z | Done: 2026-12-24T16:57:30Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-139/BRIEF.md`, about 560k tokens
+    in all. Full text was read for 8 sources; the two Cochrane SSRI/SNRI reviews (25931277,
+    25829028) are drafted from their abstracts, the full texts sitting behind bot checks that the
+    drafter did not pass.
+  - Claude Code review, 28 rows set to uncertain: the eight rows of the journal summary 31315864
+    (same analyses as the Cochrane review 29939406, with numbers that differ in places); the eight
+    spinal manipulation rows of 30973196 (headline analysis after a post hoc exclusion, a priori
+    analysis at I2 93.8%); the TMS overall OR of 28831756 (undefined response, mixed acute and
+    preventive trials, one BoNT-A comparator); the eight VBM clusters of 26064347 (study and patient
+    counts differ within the article); pre-obese men of 25903159 (upper bound 1.00 with P = 0.040);
+    two SSRI rows of 25931277 (SSRI label covering an SNRI trial; orientation inferred).
+  - Drafters' deferrals accepted: the PREEMPT-only sensitivity estimate (-2.0 migraine days);
+    text and table disagreements; Comparison 4 totals counting one trial twice; the unpooled
+    routine-care comparison of 27092807; a VBM cluster with conflicting Brodmann areas; the
+    broad-criteria underweight row with an implausible P; single-trial results; heterogeneity tests.
+  - Admitted 125 of 125 under the ingestion lock, after a demo backup (`hyphagraph-20261224T165517Z-pre-pain-ma-139.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 125: 42 supporting, 29 uncertain,
+    27 neutral, 27 contradicting.
+  - Entity resolution: monthly-migraine-days -> migraine (9) and monthly-headache-days,
+    headache-frequency, headache-intensity -> headache (10), as in earlier migraine batches;
+    analgesic-medication-use -> analgesic-use (4); transcranial-magnetic-stimulation -> tms (2).
+    New slugs to watch: tension-type-headache beside chronic-tension-type-headache, ssris-or-snris.
+  - Corpus after: 13,074 active relations, 1,698 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-139/verifie.csv`.
   - PMIDs: 31315864, 30973196, 29939406, 28831756, 27092807, 26064347, 25931277, 25903159, 25829028, 25793740.
 - [ ] PAIN-MA-140 Review 10 mixed-topic (other conditions in the corpus) sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:56:25Z
   - PMIDs: 36154313, 35979355, 35867953, 35686035, 35241050, 33811041, 33345703, 32459816, 31725647, 26352601.
 - [ ] PAIN-MA-141 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
