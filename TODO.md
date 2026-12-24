@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-170) contains 2,895
-selected sources, 16,854 active relations, 1,413 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-169) contains 2,895
+selected sources, 17,004 active relations, 1,403 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-170/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-169/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3187,8 +3187,39 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 16,806 active relations, 1,421 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-168/verifie.csv`.
   - PMIDs: 25688367, 25427435, 25289064, 25169729, 24832835, 23838027, 23450553, 22562972, 19854717, 18254008.
-- [ ] PAIN-MA-169 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:00:05Z
+- [x] PAIN-MA-169 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:00:05Z | Done: 2026-12-24T21:15:37Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-169/BRIEF.md`, about 630k tokens
+    in all. Full text was read for all 10 sources (the Cochrane GnRH-agonist review from its free
+    PMC page).
+  - Claude Code review, 49 rows set to uncertain: the eleven univariate log diagnostic odds ratios
+    of the deep-endometriosis imaging review 31861142 (pooled "with descriptive purpose"); three
+    live-birth rows of the Cochrane GnRH-agonist review 31747470 (one unpublished trial); thirty
+    region, design and setting subgroups of the phthalate review 31574938 and four
+    treatment-length subgroups of the Guizhi Fuling add-on review 31415429; the MRI row of
+    30964888, whose abstract prints the transvaginal sensitivity and specificity for MRI.
+  - 31574938 contradicts 34227050 (PAIN-MA-161) on MBzP (OR 0.976 null versus 0.75 protective):
+    both stay visible. 30239732 overlaps the pregnancy reviews of PAIN-MA-156 and 161 with shared
+    slugs; 31861142 shares studies with 32855690 and 30964888.
+  - Drafters' deferrals accepted: MRI sensitivity and specificity copied from TVS in the abstract;
+    a GnRH multiple-pregnancy interval differing between tables; single-study autoimmune and
+    obstetric rows; Mendelian randomization estimates without intervals; phthalate sensitivity
+    analyses only in figures; imaging rows outside their interval or duplicated across study sets;
+    per-study rows.
+  - Admitted 150 of 150 under the ingestion lock, after a demo backup (`hyphagraph-20261224T211345Z-pre-pain-ma-169.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 150: 53 uncertain, 50 supporting,
+    32 neutral, 15 contradicting.
+  - Entity resolution: pre-eclampsia -> preeclampsia (3). New slugs to watch:
+    rectal-endoscopy-sonography, pouch-of-douglas-endometriosis,
+    long-term-gnrh-agonist-pretreatment-before-ivf (next to gnrh-agonist-pretreatment-before-ivf),
+    ivf-complications, ovarian-hyperstimulation-syndrome, premature-luteinization,
+    fetal-abnormality, endometrioma-surgery-plus-art,
+    endometrioma-aspiration-sclerotherapy-plus-art, monoethyl-phthalate,
+    guizhi-fuling-pill-capsule-plus-mifepristone, autoimmune-thyroid-disorder,
+    induction-of-labor, preterm-premature-rupture-of-membranes, low-apgar-score, nicu-admission,
+    neonatal-death.
+  - Corpus after: 17,004 active relations, 1,403 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-169/verifie.csv`.
   - PMIDs: 31861142, 31747470, 31649266, 31607791, 31574938, 31416144, 31415429, 31260048, 30964888, 30239732.
 - [x] PAIN-MA-170 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:00:08Z | Done: 2026-12-24T21:07:42Z
@@ -3218,10 +3249,10 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
     API error. Register `PAIN-MA-170/verifie.csv`.
   - PMIDs: 27537599, 27296254, 27293460, 26825893, 26652749, 25853241, 25802514, 25780308, 25002150, 24876757.
 - [ ] PAIN-MA-171 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:07:48Z
   - PMIDs: 30127709, 30106115, 30075598, 29786828, 29344847, 29333184, 29113136, 28742263, 28701212, 28668150.
 - [ ] PAIN-MA-172 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:07:50Z
   - PMIDs: 24840368, 24701208, 24587665, 24512255, 24409078, 24088418, 24069428, 22371720, 20696168, 20662786.
 - [ ] PAIN-MA-173 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
