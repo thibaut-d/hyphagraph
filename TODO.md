@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-136) contains 2,895
-selected sources, 12,889 active relations, 1,716 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-137) contains 2,895
+selected sources, 12,949 active relations, 1,708 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-136/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-137/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2200,11 +2200,34 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 12,889 active relations, 1,716 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-136/verifie.csv`.
   - PMIDs: 37355623, 37193730, 37183000, 37132207, 36833545, 36475107, 36466167, 36425870, 36169931, 35597961.
-- [ ] PAIN-MA-137 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:30:25Z
+- [x] PAIN-MA-137 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T16:30:25Z | Done: 2026-12-24T16:44:18Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-137/BRIEF.md`, about 505k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 31 rows set to uncertain: the nine deep dry needling network rows of
+    37924127 (the effect measure is labelled MD, SMD and OR in different places); both orthodontic
+    rows of 37645665 (fixed effect at I2 87-88%, no untreated group in most studies); obesity vs
+    normal weight (no interval in the text) and BMI >= 25 vs < 25 (mislabelled in the abstract) of
+    37644424; 18 HA/PRP/PRF network cells of 37633896 at the time points with a significant
+    design-by-treatment inconsistency test. Three were uncertain at drafting (magnesium sulfate
+    SMD -5.81, both ARS odds ratios without a defined contrast).
+  - Dropped: the bite-splint posture RR of 37048735 (undefined event, estimate off-centre in its
+    interval) and six MR-Egger or weighted-median rows of 37550788 (IVW kept). 37048735 and
+    36836198 (no pooled estimate) stay without relation.
+  - Drafters' deferrals accepted: figure-only network comparisons; SUCRA and the MT vs CT cell of
+    37924127 (text and conclusions disagree); single-study subgroups of 37645665; per-study rows;
+    the combined MR analysis shown only as a figure; heterogeneity and publication-bias tests.
+  - Admitted 60 of 60 under the ingestion lock, after a demo backup (`hyphagraph-20261224T164248Z-pre-pain-ma-137.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 60: 34 uncertain, 18 neutral,
+    8 supporting.
+  - Entity resolution: pain-intensity -> pain (28). New slugs to watch: overweight-or-obesity,
+    orthodontic-treatment beside orthodontic-treatment-history, deep-dry-needling beside
+    dry-needling, tmj-disc-displacement-without-reduction.
+  - Corpus after: 12,949 active relations, 1,708 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-137/verifie.csv`.
   - PMIDs: 38103150, 38021532, 37924127, 37645665, 37644424, 37633896, 37550788, 37048735, 36836829, 36836198.
 - [ ] PAIN-MA-138 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:38:54Z
   - PMIDs: 28105430, 27251337, 25856658, 25674213, 25350761, 25000940, 24771480, 24719027, 24362925, 24297457.
 - [ ] PAIN-MA-139 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
