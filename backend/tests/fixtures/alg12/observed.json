@@ -1,0 +1,205 @@
+[
+  {
+    "sha256": "370e2b7b365e8d9524c9be1e820f7e7f32358935f16bf59371e1c8422f546cdf",
+    "identifiers": {
+      "pmcid": "PMC5153913",
+      "pmcid-ver": "PMC5153913.1",
+      "pmcaid": "5153913",
+      "pmcaiid": "5153913",
+      "pmid": "27965830",
+      "doi": "10.1186/s40814-016-0051-5",
+      "publisher-id": "51"
+    },
+    "tables": [
+      {
+        "id": "Tab1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab2",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "Tab3",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "a298fae9c9ad44e833d71fb1dce5590bcd17d11002aaddb9c2b7d500548b0a3c",
+    "identifiers": {
+      "pmcid": "PMC6168192",
+      "pmcid-ver": "PMC6168192.1",
+      "pmcaid": "6168192",
+      "pmcaiid": "6168192",
+      "pmid": "30283702",
+      "doi": "10.3831/KPI.2018.21.018",
+      "publisher-id": "2093-6966-v21-n03-151"
+    },
+    "tables": [
+      {
+        "id": "t1-2093-6966-v21-n03-151",
+        "cells": [
+          {
+            "row": 8,
+            "column": 3,
+            "sd_column": 3,
+            "stub": "VAS / VAS",
+            "header": "Group \u00b1 SD / Experiment group",
+            "footnotes": [],
+            "value": "5.53",
+            "spread": "2.15",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Group \u00b1 SD",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          },
+          {
+            "row": 8,
+            "column": 4,
+            "sd_column": 4,
+            "stub": "VAS / VAS",
+            "header": "Group \u00b1 SD / Control group",
+            "footnotes": [],
+            "value": "4.90",
+            "spread": "1.72",
+            "status": "held",
+            "flags": [
+              "pain link requires review",
+              "verify population, visit or conflicts"
+            ],
+            "reader_context_required": [
+              "visit",
+              "unit",
+              "pain",
+              "verify arm and interpretation"
+            ],
+            "reader_status": "candidate",
+            "pain_link": "unresolved",
+            "sources": [],
+            "conflicts": [],
+            "unresolved": [
+              "arm",
+              "outcome",
+              "unit",
+              "visit"
+            ],
+            "disposition": "incomplete",
+            "comparison_allowed": false,
+            "analysis": {
+              "kind": "unresolved",
+              "label": "Group \u00b1 SD",
+              "n": null,
+              "members": [],
+              "visit": "baseline"
+            },
+            "independent_count_allowed": false
+          }
+        ],
+        "excluded": [],
+        "status": "scanned",
+        "other_outcomes": [],
+        "caption": "Baseline characteristics and outcome measurements for participants"
+      },
+      {
+        "id": "t2-2093-6966-v21-n03-151",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "t3-2093-6966-v21-n03-151",
+        "cells": [],
+        "excluded": [],
+        "status": "no explicit header"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "fa818325a1dc089eb2c95e97a9205c7dcf3568c21e66039020236583eeaeab3b",
+    "identifiers": {
+      "pmcid": "PMC6723024",
+      "pmcid-ver": "PMC6723024.1",
+      "pmcaid": "6723024",
+      "pmcaiid": "6723024",
+      "pmid": "31443284",
+      "doi": "10.3390/jcm8081229",
+      "publisher-id": "jcm-08-01229"
+    },
+    "tables": [
+      {
+        "id": "jcm-08-01229-t001",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      },
+      {
+        "id": "jcm-08-01229-t002",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  },
+  {
+    "sha256": "e6e53f9a4f3fd5547ae048026b41d3f0aa7e58fed76ca0230765036439231c20",
+    "identifiers": {
+      "pmcid": "PMC7071766",
+      "pmcid-ver": "PMC7071766.1",
+      "pmcaid": "7071766",
+      "pmcaiid": "7071766",
+      "pmid": "32171318",
+      "doi": "10.1186/s13063-019-4034-8",
+      "publisher-id": "4034"
+    },
+    "tables": [
+      {
+        "id": "Tab1",
+        "cells": [],
+        "excluded": [],
+        "status": "scanned"
+      }
+    ],
+    "rejected": [],
+    "arm_partitions": {}
+  }
+]
