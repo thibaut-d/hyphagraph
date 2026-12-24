@@ -112,6 +112,21 @@ export function PractitionerCard({ item, reading, reload }: Props) {
           {t(key + 'status.' + (item.card_stage ?? 'private'))}
         </Typography>
       )}
+      {item.correction && (
+        <SectionCard>
+          <Stack gap={1}>
+            <Typography fontWeight={700}>{t('correction.accepted')}</Typography>
+            {item.correction.items.map(({ relation, wording, passage }) => (
+              <Box key={relation}>
+                <Typography variant="body2" color="text.secondary">
+                  DOI · {passage.doi} · {passage.locator}
+                </Typography>
+                <Typography sx={{ whiteSpace: 'pre-wrap' }}>{wording}</Typography>
+              </Box>
+            ))}
+          </Stack>
+        </SectionCard>
+      )}
       {latest?.decision?.action === 'revise' && <Rationale card={latest} />}
       {writing ? (
         <SectionCard>

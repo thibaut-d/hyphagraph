@@ -9,7 +9,14 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
-from app.schemas.research_review import CardCommand, Decision, ReviewDetail, ReviewEntry, Submission
+from app.schemas.research_review import (
+    CardCommand,
+    DecisionCommand,
+    Resubmission,
+    ReviewDetail,
+    ReviewEntry,
+    Submission,
+)
 from app.services.research_graph import ResearchGraphService
 from app.services.research_review import ResearchReviewService
 
@@ -87,9 +94,16 @@ async def review(
     return await journal.read(review_id)
 
 
+@router.post("/reviews/{review_id}/corrections", status_code=201)
+async def correct(
+    review_id: UUID, data: Resubmission, journal: ResearchReviewService = Depends(reviews)
+) -> ReviewDetail:
+    return await journal.correct(review_id, data)
+
+
 @router.post("/reviews/{review_id}/decision", status_code=201)
 async def decide(
-    review_id: UUID, data: Decision, journal: ResearchReviewService = Depends(reviews)
+    review_id: UUID, data: DecisionCommand, journal: ResearchReviewService = Depends(reviews)
 ) -> ReviewDetail:
     return await journal.decide(review_id, data)
 

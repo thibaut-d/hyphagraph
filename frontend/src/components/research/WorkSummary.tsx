@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { ReviewDetail } from '../../api/researchReviews';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { Alert, Box, Button, Divider, Link, Stack, Tab, Tabs, Typography } from '@mui/material';
@@ -76,12 +77,14 @@ export function ResolvedSummary({
   pins,
   remove,
   saved,
+  correction,
   children,
 }: {
   reading: InferenceRead;
   pins: Pin[];
   remove?: Remove;
   saved?: boolean;
+  correction?: ReviewDetail['correction'];
   children?: ReactNode;
 }) {
   const [params, update] = useSearchParams();
@@ -141,7 +144,12 @@ export function ResolvedSummary({
             </Typography>
             <Stack divider={<Divider />} gap={2.5}>
               {groups.map((group) => (
-                <GroupSummary key={group.claim.claim_id} group={group} remove={remove} />
+                <GroupSummary
+                  key={group.claim.claim_id}
+                  group={group}
+                  remove={remove}
+                  correction={correction}
+                />
               ))}
             </Stack>
             {!!remove && !graphical && !stale.length && (
@@ -186,7 +194,15 @@ function focus(params: URLSearchParams, claim: ClaimInference, relation: string)
   return next;
 }
 
-function GroupSummary({ group, remove }: { group: SelectionGroup; remove?: Remove }) {
+function GroupSummary({
+  group,
+  remove,
+  correction,
+}: {
+  group: SelectionGroup;
+  remove?: Remove;
+  correction?: ReviewDetail['correction'];
+}) {
   const { claim, rows, omitted } = group;
   const { t, i18n } = useTranslation();
   const [params, update] = useSearchParams();
@@ -206,7 +222,13 @@ function GroupSummary({ group, remove }: { group: SelectionGroup; remove?: Remov
       )}
       <Stack gap={2} sx={{ borderLeft: '2px solid', borderColor: 'divider', ml: 0.75, pl: 2 }}>
         {rows.map((row) => (
-          <SummaryLine key={row.relation.id} row={row} claim={claim} remove={remove} />
+          <SummaryLine
+            key={row.relation.id}
+            row={row}
+            claim={claim}
+            remove={remove}
+            wording={correction?.items.find((i) => i.relation === row.relation.id)?.wording}
+          />
         ))}
       </Stack>
       {!graphical && pair && (
@@ -243,10 +265,12 @@ function GroupSummary({ group, remove }: { group: SelectionGroup; remove?: Remov
 }
 
 function SummaryLine({
+  wording,
   row,
   claim,
   remove,
 }: {
+  wording?: string;
   row: Finding;
   claim: ClaimInference;
   remove?: Remove;
@@ -291,6 +315,17 @@ function SummaryLine({
         </Link>
         <FindingDirection relation={relation} />
       </Stack>
+      {wording && (
+        <Box component="details">
+          <Box
+            component="summary"
+            sx={{ cursor: 'pointer', color: 'primary.main', py: 1.25, fontWeight: 700 }}
+          >
+            {t('correction.private')}
+          </Box>
+          <Typography sx={{ whiteSpace: 'pre-wrap' }}>{wording}</Typography>
+        </Box>
+      )}
       <OriginalPassage relation={relation} />
       {params.has('workNode') ? (
         <>

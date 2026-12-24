@@ -1,4 +1,5 @@
 import { apiFetch } from './client';
+import type { PassageRead } from '../types/relation';
 import type { GraphVersion, GraphSnapshot } from './researchGraphs';
 
 export type ReviewAction = 'ready' | 'revise';
@@ -42,7 +43,18 @@ export interface ReviewEntry {
   action: ReviewAction | null;
 }
 
+export interface ProposedReading {
+  relation: string;
+  wording: string;
+}
+
 export interface ReviewDetail extends ReviewEntry {
+  can_correct?: boolean;
+  resubmitted_id?: string | null;
+  correction?: {
+    parent_id: string;
+    items: (ProposedReading & { original: string; passage: PassageRead })[];
+  } | null;
   cards: CardRevision[];
   version: GraphSnapshot;
   author_id: string | null;
@@ -68,8 +80,9 @@ export const researchReviews = {
   read: (id: string) => apiFetch<ReviewDetail>(item(id)),
   submit: (graph_id: string, number: number, reviewer_id: string, question: string) =>
     post(root, { graph_id, number, reviewer_id, question }),
-  decide: (id: string, action: ReviewAction, reason: string) =>
-    post(item(id) + '/decision', { action, reason }),
+  correct: (id: string, items: ProposedReading[]) => post(item(id) + '/corrections', { items }),
+  decide: (id: string, action: ReviewAction, reason: string, acceptCorrectionFor?: string) =>
+    post(item(id) + '/decision', { action, reason, accept_correction_for: acceptCorrectionFor }),
 };
 
 export function reviewPath(review: ReviewEntry) {

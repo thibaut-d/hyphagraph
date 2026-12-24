@@ -30,6 +30,7 @@ import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 import { ResolvedSummary } from './WorkSummary';
 import { PractitionerCard } from './PractitionerCard';
+import { ReviewCorrection } from './ReviewCorrection';
 
 export function Reviews({ id }: { id: string }) {
   const { user } = useAuthContext();
@@ -164,7 +165,7 @@ function ReviewPage({ id }: { id: string }) {
       </Typography>
       <Stamp item={item} />
       {item.changed && <Alert severity="warning">{t('reviewGraph.changed')}</Alert>}
-      {item.passage_hold && <Alert severity="warning">{t('passage.hold')}</Alert>}
+      {item.passage_hold && !decision && <Alert severity="warning">{t('passage.hold')}</Alert>}
       {decision && (
         <SectionCard>
           <Stack gap={1}>
@@ -178,6 +179,7 @@ function ReviewPage({ id }: { id: string }) {
           </Stack>
         </SectionCard>
       )}
+      <ReviewCorrection item={item} reading={reading} reload={request.reload} />
       {canOpen && (
         <Button
           variant="contained"
@@ -214,7 +216,11 @@ function ReviewPage({ id }: { id: string }) {
           {t('reviewGraph.workspace')}
         </Button>
       )}
-      <ResolvedSummary reading={reading} pins={version.pins}>
+      <ResolvedSummary
+        reading={reading}
+        pins={version.pins}
+        correction={item.changed ? null : item.correction}
+      >
         {item.received && !decision && !item.changed && (
           <DecisionForm item={item} reload={request.reload} />
         )}
@@ -236,7 +242,11 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
     if (!action || !reason.trim() || busy) return;
     setBusy(true);
     try {
-      await researchReviews.decide(item.id, action, reason.trim());
+      if (item.correction && action === 'ready') {
+        await researchReviews.decide(item.id, action, reason.trim(), item.correction.parent_id);
+      } else {
+        await researchReviews.decide(item.id, action, reason.trim());
+      }
       await reload();
       document.scrollingElement?.scrollTo?.(0, 0);
     } catch {
@@ -266,7 +276,7 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
               disabled={busy}
               value="ready"
               control={<Radio />}
-              label={t('reviewGraph.allow')}
+              label={t(item.correction ? 'correction.accept' : 'reviewGraph.allow')}
             />
           )}
         </RadioGroup>

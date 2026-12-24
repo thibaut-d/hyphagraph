@@ -9,10 +9,30 @@ vi.mock('../../../auth/AuthContext', () => ({
   useAuthContext: () => ({ user: { id: 'viewer' }, loading: false }),
 }));
 vi.mock('../../../api/inferences', () => ({
-  getInferenceForEntity: async () => ({ entity_id: 'topic' }),
+  getInferenceForEntity: async () => ({
+    entity_id: 'topic',
+    relations_by_kind: {
+      treats: [
+        {
+          id: 'r',
+          source_id: 's',
+          roles: [{ relation_revision_id: 'v' }],
+          evidence_context: { assertion_text: 'Extracted claim' },
+          passage: {
+            assessment: 'conflict',
+            relation_revision_id: 'v',
+            block: 'sec',
+            url: 'https://example.org/#sec',
+            note: { en: 'Check scope' },
+            excerpt: 'Original words',
+          },
+        },
+      ],
+    },
+  }),
 }));
 vi.mock('../../../api/researchReviews', () => ({
-  researchReviews: { read: vi.fn(), decide: vi.fn(), card: vi.fn() },
+  researchReviews: { read: vi.fn(), decide: vi.fn(), card: vi.fn(), correct: vi.fn() },
   reviewPath: () => '/?review=review',
 }));
 vi.mock('../workGraph', () => ({
@@ -99,6 +119,66 @@ describe('reviewing a submitted version', () => {
     );
     await screen.findByText('reviewGraph.revise');
     expect(screen.queryByText('reviewGraph.record')).toBeNull();
+  });
+  it('submits only the private interpretation and retains edits on conflict', async () => {
+    await open({
+      ...item,
+      received: false,
+      can_correct: true,
+      passage_hold: true,
+      action: 'revise',
+      decision: {
+        actor_id: 'peer',
+        reason: 'Check the subgroup',
+        action: 'revise',
+        created_at: item.submitted_at,
+      },
+    });
+    fireEvent.click(screen.getByText('correction.open'));
+    expect(screen.getByText('Extracted claim')).toBeVisible();
+    expect(screen.getByText('Original words')).toBeVisible();
+    const send = screen.getByText('correction.send');
+    expect(send).toBeDisabled();
+    const editor = screen.getByRole('textbox');
+    fireEvent.change(editor, { target: { value: 'Extracted claim' } });
+    expect(send).toBeDisabled();
+    fireEvent.change(editor, { target: { value: ' New text ' } });
+    vi.mocked(researchReviews.correct).mockRejectedValueOnce(new Error('Conflict'));
+    fireEvent.click(send);
+    await screen.findByText('correction.failed');
+    expect(editor).toHaveValue(' New text ');
+    expect(researchReviews.correct).toHaveBeenCalledWith('review', [
+      { relation: 'r', wording: 'New text' },
+    ]);
+  });
+  it('binds a corrected clearance to its parent request', async () => {
+    const corrected = {
+      ...item,
+      correction: {
+        parent_id: 'parent',
+        items: [
+          {
+            relation: 'r',
+            original: 'Old',
+            wording: 'New',
+            passage: { doi: 'test', excerpt: 'Words', note: { en: 'Check' } },
+          },
+        ],
+      },
+    } as ReviewDetail;
+    await open(corrected);
+    expect(screen.queryByLabelText('reviewGraph.allow')).toBeNull();
+    fireEvent.click(screen.getByText('correction.compare'));
+    expect(screen.getByText('Old')).toBeVisible();
+    fireEvent.click(screen.getByLabelText('correction.accept'));
+    fireEvent.change(screen.getByLabelText('reviewGraph.reason'), {
+      target: { value: 'Reviewed' },
+    });
+    vi.mocked(researchReviews.decide).mockResolvedValue(corrected);
+    fireEvent.click(screen.getByText('reviewGraph.record'));
+    await waitFor(() =>
+      expect(researchReviews.decide).toHaveBeenCalledWith('review', 'ready', 'Reviewed', 'parent'),
+    );
   });
   it('offers only a return for correction after an evidence change', async () => {
     await open({ ...item, changed: true });
