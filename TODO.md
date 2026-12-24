@@ -1,4 +1,8 @@
 ## Public research demonstrator
+- [ ] ALG-14 · Evaluate local statistical evidence with identical controls on new papers.
+  - Scope · Extend the offline source map adapter and tests under backend/scripts and backend/tests. Keep ALG-13 reproducible. Decode explicit mean, SD and CI structure, scope competing notes, preserve conflicting visits, units and dispersion definitions. Compare automatic and Codex layout selection using one validator.
+  - Verify · Adversarial fixtures, replay the 12 prior publications, freeze protocol and new roster before retrieval, lock maps before unmasking values and reference before running. Score by coordinates, time, group and eligibility, inspect errors and render a local mobile report.
+  - Risks and assumptions · Convenience sample, duplicated observations, ambiguous population and competing summary conventions. Same-session reference only. No paid API request, graph writes or deployment. Temporary files under .temp/workbench/alg14.
 - [x] ALG-13 · [Test source-bound table maps](docs/architecture/PAIN_TABLE_MAPS.md) on twelve new publications. Reader c47cae4, maps 98bbe92 and reference 6860120 locked separately.
   - Five eligible articles, 30 printed pairs. Numeric pairs found including holds increased from 16 to 20. Exact candidates with matching group and visit increased from 0 to 3, all at baseline. No follow-up candidate passed. No claim of independent validation.
   - 126 targeted tests passed. Ruff and local French report at 320, 390 and 820 px checked. No paid API request, inference write or deployment.
