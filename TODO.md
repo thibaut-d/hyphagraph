@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-153) contains 2,895
-selected sources, 15,003 active relations, 1,560 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-155) contains 2,895
+selected sources, 15,212 active relations, 1,542 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-153/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-155/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2719,14 +2719,69 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 15,003 active relations, 1,560 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-153/verifie.csv`.
   - PMIDs: 32694993, 32623724, 32000392, 31940397, 31653249, 31517832, 31072005, 30867144, 29970367, 29764423.
-- [ ] PAIN-MA-154 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:35:56Z
+- [x] PAIN-MA-154 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T18:35:56Z | Done: 2026-12-24T18:50:42Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-154/BRIEF.md`, about 555k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 20 rows set to uncertain: in 30941036 the total glucosides of paeony
+    duration subgroups (study feature) and dose subgroups (high or low inferred from sentence
+    order); the race, BASDAI and anti-TNF strata of 30089757 (study-level averages); the Asian
+    rs4333130 OR of 30255098 (data not shown); the vertebral-fracture OR of 29390254 (intervals
+    symmetric on the OR scale); the crude pooled serious-infection RRs of 29042938 (alternative
+    pooling beside the primary estimate). The secukinumab pooled safety rates of 31046809 have no
+    comparator and were uncertain at drafting; its three conditions are kept apart.
+  - Dropped: raw Table 2 adverse-event counts of 30941036 without a test.
+  - The NMA 29335342 shares trials with 32107666 (PAIN-MA-148); its 12-week infliximab superiority
+    and 24-week null are both kept so the contradiction stays visible.
+  - Drafters' deferrals accepted: an overall LMP2 OR called significant with an interval including
+    1 in 31702633; a malformed rs30187 interval in 30461632; a morning-stiffness interval that
+    differs between abstract and results and an ESR estimate outside its interval in 30941036;
+    post-marketing reports in 31046809; an rs4333130 estimate equal to its own bound in 30255098;
+    register-only estimates in 30076155; an adalimumab estimate outside its interval and a
+    golimumab AS estimate without AS trials in 29042938; an open-label-excluded sensitivity
+    analysis in 29335342; per-study rows.
+  - Admitted 187 of 187 under the ingestion lock, after a demo backup (`hyphagraph-20261224T184739Z-pre-pain-ma-154.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 187: 87 uncertain, 61 supporting,
+    21 neutral, 18 contradicting.
+  - Entity resolution: c-reactive-protein -> crp (14); serious-adverse-events -> adverse-events (3,
+    severity in scope); vertebral-fracture -> vertebral-fractures. New slugs to watch:
+    infliximab-dyyb, carotid-intima-media-thickness, lmp2-cfoi-polymorphism, erap1 and antxr2 SNP
+    slugs, work-instability, fracture, hip-fracture.
+  - Corpus after: 15,190 active relations, 1,550 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-154/verifie.csv`.
   - PMIDs: 31702633, 31046809, 30941036, 30461632, 30255098, 30089757, 30076155, 29390254, 29335342, 29042938.
-- [ ] PAIN-MA-155 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:40:26Z
+- [x] PAIN-MA-155 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T18:40:26Z | Done: 2026-12-24T18:50:45Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-155/BRIEF.md`, about 520k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 14 rows set to uncertain: the laser mouth-opening row of 35107512 (unit
+    named differently in text and chart; mixed comparators); the GaAlAs rows of 34967349 (reduced
+    trial sets after dropping heterogeneous trials); the warm-needle rows of 34873409 (arms
+    apparently counted twice); in 33409363 the capsaicin row (participant counts differ) and two
+    single-study ointment and cannabidiol rows; the neck-versus-jaw disability row of 32872670
+    (labelled SMD but pooled from correlations); the prolotherapy pain row of 34282199 (study count
+    differs between abstract and analysis); the global quality-of-life row of 33691709 (lopsided
+    interval).
+  - Dropped: two descriptive within-arm manual-therapy rows of 33114236. 33114236 and 34306537 (a
+    pooled MD outside its own interval) stay without relation. The three laser reviews pool
+    disjoint trial sets.
+  - Drafters' deferrals accepted: a pain estimate called significant with an interval including 0
+    in 34967349; sensitivity values that do not match in 34873409; VAS and mouth-opening values that
+    differ between text, figures and abstract in 34202292; estimates outside their intervals for
+    topical NSAIDs, Theraflex and Ping On in 33409363; narrative syntheses in 32872670;
+    single-trial comparisons; per-study rows.
+  - Admitted 22 of 22 under the ingestion lock, after a demo backup (`hyphagraph-20261224T184905Z-pre-pain-ma-155.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 22: 15 uncertain, 4 neutral, 3 supporting.
+  - Entity resolution: pain-intensity -> pain (4); oral-health-related-quality-of-life ->
+    health-related-quality-of-life (4; OHIP stays in span and scope, worth a subtype later);
+    topical-cannabidiol -> cannabidiol (route in scope). New slugs to watch:
+    low-level-gaalas-laser-therapy, warm-acupuncture, neck-disability, jaw-disability,
+    craniocervical-position, cervical-spine-alignment, topical-capsaicin, ping-on-ointment.
+  - Corpus after: 15,212 active relations, 1,542 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-155/verifie.csv`.
   - PMIDs: 35107512, 34967349, 34873409, 34306537, 34282199, 34202292, 33691709, 33409363, 33114236, 32872670.
 - [ ] PAIN-MA-156 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:47:43Z
   - PMIDs: 35203685, 35203599, 35176781, 34901283, 34869918, 34755503, 34684458, 34630638, 34485218, 34368211.
 - [ ] PAIN-MA-157 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
