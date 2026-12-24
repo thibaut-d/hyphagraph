@@ -164,7 +164,32 @@ class VisitCheck(Schema):
     estimates: list[Calculation]
 
 
+class TableCandidate(Record):
+    pmid: PMID
+    doi: str
+    parser: Literal["pain-tables-1"]
+    input_kind: Literal["pdf", "indexed_text"]
+    input_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    table: PositiveInt
+    page: PositiveInt
+    row: str
+    instrument: Key
+    outcome: Key
+    visits: dict[Key, Visit] = Field(min_length=1)
+
+
+class TableAudit(Schema):
+    candidate: TableCandidate
+    measure: Key
+    revision: PositiveInt
+    # Visit then arm. A match requires both numbers, without rounding.
+    results: dict[Key, dict[Key, Literal["match", "missing", "different"]]]
+    matched: int
+    total: int
+
+
 class TrialExplanation(Schema):
+    extraction: TableAudit | None = None
     trial: Trial
     validation: Literal["unreviewed"] = "unreviewed"
     # Keyed by contrast and visit, with an explicit review on each estimate.

@@ -63,7 +63,21 @@ export type TrialEstimate = {
     | 'different_visit'
     | null;
 };
+export type TableAudit = {
+  revision: number;
+  measure: string;
+  matched: number;
+  total: number;
+  results: Record<string, Record<string, 'missing' | 'different' | 'match'>>;
+  candidate: {
+    parser: string;
+    input_kind: 'pdf' | 'indexed_text';
+    input_sha256: string;
+    visits: Record<string, TrialVisit>;
+  };
+};
 export type TrialExplanation = {
+  extraction?: TableAudit | null;
   trial: TrialRecord;
   validation: 'unreviewed';
   checks: Record<
