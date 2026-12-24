@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-162) contains 2,895
-selected sources, 15,896 active relations, 1,476 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-163) contains 2,895
+selected sources, 16,033 active relations, 1,467 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-162/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-163/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3001,11 +3001,40 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 15,896 active relations, 1,476 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-162/verifie.csv`.
   - PMIDs: 30723513, 30719074, 30654773, 30633208, 30560578, 30263003, 30248988, 30153721, 30069978, 29977312.
-- [ ] PAIN-MA-163 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T20:20:55Z
+- [x] PAIN-MA-163 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T20:20:55Z | Done: 2026-12-24T20:31:33Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-163/BRIEF.md`, about 580k tokens
+    in all. Full text was read for 9 sources (the Cochrane massage, Pilates and opioid reviews from
+    their free PMC pages); the Cochrane MBR review 25180773 was read from its abstract only.
+  - Claude Code review, 42 rows set to uncertain: the acute massage rows of 26329399 (one trial);
+    every between-group row of the epidural review 26316704 (one trial apparently counted three
+    times, P values copied across paragraphs); TCM rows of 25710765 with inferred or unstated time
+    points, a row not robust in sensitivity analysis and qigong rows without a sign convention; the
+    six Cochrane rows of 25180773, which duplicate the BMJ version 25694111 of the same review; the
+    Pilates rows of 24346291 (same trials as the Cochrane review 26133923; table SDs look like
+    standard errors); a buprenorphine responder row and the opioids-versus-antidepressants row of
+    23983011 (flupirtine among the comparators). Epidural within-arm changes were uncertain at
+    drafting.
+  - 25955090 stays without relation (correlations between disability instruments only).
+  - Drafters' deferrals accepted: epidural opioid-intake comparisons whose P values contradict the
+    estimates; Pilates rows whose bounds or direction differ between sections; TCM rows whose
+    abstract and body differ; sling-exercise long-term rows resting on one trial; buprenorphine
+    pain estimates that differ between text, table and abstract; single-trial and per-study rows.
+  - Admitted 137 of 137 under the ingestion lock, after a demo backup (`hyphagraph-20261224T202950Z-pre-pain-ma-163.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 137: 62 uncertain, 50 supporting,
+    22 neutral, 3 contradicting.
+  - Entity resolution: pain-intensity -> pain (51); massage -> massage-therapy (12);
+    non-specific-low-back-pain -> nonspecific-low-back-pain (12); somnolence -> drowsiness (3);
+    spinal-surgery -> spine-surgery; body-weight-change -> body-weight. New slugs to watch:
+    acupressure, chinese-manipulation, acupuncture-plus-usual-care, acute-low-back-pain,
+    work-status, strong-opioids, transdermal-buprenorphine, loss-of-appetite,
+    pain-relief-of-30-percent-or-moderate-improvement, epidural-local-anesthetic(-with-steroid),
+    chronic-low-back-pain-due-to-lumbar-spinal-stenosis, opioid-intake, total-relief-time.
+  - Corpus after: 16,033 active relations, 1,467 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-163/verifie.csv`.
   - PMIDs: 26329399, 26316704, 26133923, 25955090, 25710765, 25694111, 25180773, 24919119, 24346291, 23983011.
 - [ ] PAIN-MA-164 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T20:25:02Z
   - PMIDs: 27103566, 26986130, 26801999, 26683943, 26509050, 26248636, 26186173, 25922796, 25887212, 25780459.
 - [ ] PAIN-MA-165 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
