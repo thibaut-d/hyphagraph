@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-147) contains 2,895
-selected sources, 14,281 active relations, 1,614 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-148) contains 2,895
+selected sources, 14,413 active relations, 1,604 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-147/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-148/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2527,14 +2527,43 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 14,281 active relations, 1,614 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-147/verifie.csv`.
   - PMIDs: 34395477, 34349845, 33683497, 33306198, 33193795, 33186277, 33037280, 32971921, 32870936, 32773288.
-- [ ] PAIN-MA-148 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:57:26Z
+- [x] PAIN-MA-148 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T17:57:26Z | Done: 2026-12-24T18:15:42Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-148/BRIEF.md`, about 605k tokens
+    in all. Full text was read for all 10 sources (the 32107666 supplement through the Europe PMC
+    supplementary-files service).
+  - Claude Code review, 34 rows set to uncertain: all 23 Treg rows of 32149142 (text, tables and
+    abstract disagree in many places); in 32256790 the NSAID class rows (a range of six per-drug
+    network estimates, not one pooled estimate); in 32107666 two golimumab IV cells that lose
+    significance in the other model and a unitless CRP difference; in 31803500 the age-at-onset,
+    BASFI and ASQoL rows (called similar in the text, small significant differences in the table),
+    ASDAS-CRP and physician global assessment (interval reaching zero) and an asymmetric
+    MRI-sacroiliitis RR.
+  - 32149142 and 31772947 share at least nine primary studies, including Wu 2011 (PMID 21338515),
+    retracted, which both reference lists mark; the six IL-17 trials of 32398096 are all in
+    32107666, and MEASURE 1-4 also in PAIN-MA-143 reviews. The notes say so.
+  - Drafters' deferrals accepted: text and supplement disagreements in 32107666; per-drug values
+    only in figures in 32256790; overall Treg estimates outside their intervals and a CD4+
+    direction opposite to the abstract in 32149142; single-study anxiety incidence in 32159073; a
+    low risk-of-bias sensitivity analysis and inconsistent rescaled estimates in 31960614;
+    estimates outside their intervals in 31803500; design-only sensitivity analyses; per-study rows.
+  - Admitted 132 of 132 under the ingestion lock, after a demo backup (`hyphagraph-20261224T181335Z-pre-pain-ma-148.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 132: 55 supporting, 37 neutral,
+    35 uncertain, 5 contradicting.
+  - Entity resolution: pain-intensity -> pain (3); home-based-exercise-program -> exercise (4,
+    control role; the comparator scope keeps "Home-based exercise programme"); c-reactive-protein
+    -> crp (2); back-pain-intensity -> back-pain; serious-adverse-events -> adverse-events
+    (severity kept in scope). New slugs to watch: supervised-exercise-program,
+    intravenous-golimumab, tnf-inhibitor-naive, overweight-or-obesity, r-axSpA characteristic
+    slugs of 31803500.
+  - Corpus after: 14,413 active relations, 1,604 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-148/verifie.csv`.
   - PMIDs: 32434828, 32398096, 32256790, 32159073, 32149142, 32107666, 32080122, 31960614, 31803500, 31772947.
 - [ ] PAIN-MA-149 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:04:46Z
   - PMIDs: 36832144, 36703686, 36601241, 36571381, 36359466, 36138607, 36078117, 35951347, 35877320, 35813786.
 - [ ] PAIN-MA-150 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:12:57Z
   - PMIDs: 24288564, 24217986, 24082911, 24018611, 23996081, 23728665, 23569397, 22513976, 22336864, 22046512.
 - [ ] PAIN-MA-151 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
