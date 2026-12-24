@@ -25,7 +25,8 @@ import {
 } from '../../api/researchReviews';
 import type { InferenceRead } from '../../types/inference';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
-import { DirectionBadge, SectionCard } from '../ui';
+import { SectionCard } from '../ui';
+import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { formatClaimStatement } from '../../utils/claimPresentation';
 import { ReadingState } from './ReadingState';
 import {
@@ -81,7 +82,11 @@ export function PractitionerCard({ item, reading, reload }: Props) {
     }
   }
   if (!evidence.data || evidence.loading) return <ReadingState request={evidence} />;
-  const blocked = item.changed || evidence.data.stale.length > 0 || !evidence.data.rows.length;
+  const blocked =
+    item.changed ||
+    item.passage_hold ||
+    evidence.data.stale.length > 0 ||
+    !evidence.data.rows.length;
   const pending = !!latest?.submitted_at && !latest.decision;
   const canEdit = !item.received && !pending && !blocked;
   const writing = editing && canEdit;
@@ -371,7 +376,8 @@ function CardEvidence({
                       {label}
                     </Link>
                   )}
-                  <DirectionBadge direction={relation.direction} />
+                  <FindingDirection relation={relation} />
+                  <OriginalPassage relation={relation} />
                 </Stack>
               );
             })}

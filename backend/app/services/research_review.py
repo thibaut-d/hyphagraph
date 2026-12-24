@@ -25,6 +25,7 @@ from app.schemas.research_review import (
     Submission,
 )
 from app.services import practitioner_card
+from app.services.publication_passages import digest
 from app.services.research_graph import (
     ChangedEvidence,
     ResearchGraphService,
@@ -84,6 +85,14 @@ class ResearchReviewService:
                     "source_revision": str(versions[relation.source_id]),
                 }
             )
+            if passage := relation.passage:
+                if (
+                    passage.source_revision_id != versions[relation.source_id]
+                    or str(passage.relation_revision_id) != context[-1]["revision"]
+                ):
+                    raise ChangedEvidence()
+                context[-1]["passage"] = digest(passage.model_dump(mode="json"))
+                context[-1]["assessment"] = passage.assessment
         return context
 
     def _visible(self):
@@ -158,7 +167,7 @@ class ResearchReviewService:
         )
         self.db.add(review)
         await self.db.flush()
-        result = self._detail(review, snapshot, None, False, self.actor)
+        result = self._detail(review, snapshot, None, review.context, self.actor)
         await self.db.commit()
         return result
 
@@ -167,9 +176,10 @@ class ResearchReviewService:
         review: ResearchReview,
         snapshot: GraphSnapshot,
         decision: ResearchDecision | None,
-        changed: bool,
+        current: list[dict[str, str]] | None,
         author_id: UUID | None,
     ) -> ReviewDetail:
+        selected = {str(pin.relation) for pin in snapshot.pins}
         return ReviewDetail(
             id=review.id,
             received=review.reviewer_id == self.actor,
@@ -179,7 +189,11 @@ class ResearchReviewService:
             action=decision.action if decision else None,
             author_id=author_id,
             reviewer_id=review.reviewer_id,
-            changed=changed,
+            changed=current != review.context,
+            passage_hold=any(
+                item["relation"] in selected and item.get("assessment") == "conflict"
+                for item in current or []
+            ),
             decision=RecordedDecision(
                 actor_id=decision.actor_id,
                 created_at=utc(decision.created_at),
@@ -221,23 +235,29 @@ class ResearchReviewService:
             raise _conflict()
         snapshot = _snapshot(graph, revision)
         try:
-            changed = await self._context(snapshot) != review.context
+            current = await self._context(snapshot)
         except ChangedEvidence:
-            changed = True
-        if command:
-            if command.action == "ready" and changed:
+            current = None
+        result = self._detail(review, snapshot, decision, current, graph.owner_id)
+        if card or (command and command.action == "ready"):
+            if result.changed:
                 raise ChangedEvidence()
+            if result.passage_hold:
+                raise AppException(
+                    422,
+                    ErrorCode.VALIDATION_ERROR,
+                    "Selected extraction conflicts with the original passage",
+                )
+        if command:
             decision = ResearchDecision(
                 review_id=review.id, actor_id=self.actor, **command.model_dump()
             )
             self.db.add(decision)
             await self.db.flush()
-        result = self._detail(review, snapshot, decision, changed, graph.owner_id)
+            result = self._detail(review, snapshot, decision, current, graph.owner_id)
         if card:
             if not decision or decision.action != "ready":
                 raise _conflict()
-            if changed:
-                raise ChangedEvidence()
             reviewer = await self.db.get(User, review.reviewer_id) if review.reviewer_id else None
             if (
                 not reviewer
@@ -250,7 +270,7 @@ class ResearchReviewService:
             await practitioner_card.apply(self.db, self.actor, decision.id, card)
         if decision and decision.action == "ready":
             result.cards = await practitioner_card.history(self.db, self.actor, decision.id)
-            if not changed:
+            if not result.changed and not result.passage_hold:
                 result.card_stage = practitioner_card.current_stage(result.cards)
         if command or card:
             await self.db.commit()

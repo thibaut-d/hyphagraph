@@ -21,7 +21,8 @@ import {
 } from '@mui/material';
 import Expand from '@mui/icons-material/ExpandMoreRounded';
 import Close from '@mui/icons-material/CloseRounded';
-import { DirectionBadge, SectionCard } from '../ui';
+import { SectionCard } from '../ui';
+import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import type { ClaimParticipant } from '../../types/inference';
 import { participantName } from '../../utils/claimPresentation';
 import { comparisonFields, findings, mixedScales, pairFor, type Finding } from './comparison';
@@ -170,7 +171,7 @@ export function PublicationComparison({ rows, members }: Props) {
                 <Typography component="span" fontSize={15} lineHeight={1.35} fontWeight={700}>
                   {citation(row)}
                 </Typography>
-                <DirectionBadge direction={row.relation.direction} />
+                <FindingDirection relation={row.relation} />
               </Button>
             ))}
           </Box>
@@ -250,6 +251,7 @@ export function PublicationComparison({ rows, members }: Props) {
                       {values[i].analysis}
                     </Typography>
                   )}
+                  <OriginalPassage relation={row.relation} />
                   {assertionText(row.relation) && (
                     <Box component="details">
                       <Typography
@@ -392,7 +394,7 @@ export function PublicationComparison({ rows, members }: Props) {
                               <Typography variant="body2" fontWeight={700}>
                                 {t('compare.index', { n: index + 1 })}
                               </Typography>
-                              <DirectionBadge direction={row.relation.direction} />
+                              <FindingDirection relation={row.relation} />
                             </Stack>
                             <Typography variant="body2">
                               {display(v, 'comparator') || t('compare.unknown')}

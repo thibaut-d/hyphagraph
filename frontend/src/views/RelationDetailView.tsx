@@ -34,7 +34,8 @@ import type { SourceRead } from "../types/source";
 import { useAsyncResource } from "../hooks/useAsyncResource";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { useNotification } from "../notifications/NotificationContext";
-import { DirectionBadge, PageHeader, SectionCard } from "../components/ui";
+import { PageHeader, SectionCard } from "../components/ui";
+import { FindingDirection } from "../components/research/OriginalPassage";
 
 interface RelationDetailData {
   relation: RelationRead;
@@ -164,7 +165,7 @@ export function RelationDetailView() {
             </Typography>
             <Box component="span" sx={{ display: "flex", gap: 2, flexWrap: "wrap", alignItems: "center" }}>
               {relation.direction ? (
-                <DirectionBadge direction={relation.direction} />
+                <FindingDirection relation={relation} />
               ) : (
                 <span>{t("relation.no_direction", "No direction")}</span>
               )}

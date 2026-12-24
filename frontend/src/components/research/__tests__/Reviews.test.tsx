@@ -62,6 +62,12 @@ async function open(data: ReviewDetail) {
 
 describe('reviewing a submitted version', () => {
   beforeEach(() => vi.clearAllMocks());
+  it('only offers correction when the selected passage conflicts', async () => {
+    await open({ ...item, passage_hold: true });
+    expect(screen.getByText('passage.hold')).toBeVisible();
+    expect(screen.queryByLabelText('reviewGraph.allow')).toBeNull();
+    expect(screen.getByLabelText('reviewGraph.ask')).toBeEnabled();
+  });
   it('requires an explicit choice and a reason, then reads the recorded decision', async () => {
     await open(item);
     const record = screen.getByText('reviewGraph.record');

@@ -17,6 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.mappers.relation_mapper import relation_to_read
+from app.services.publication_passages import attach_passages
 from app.models.entity_revision import EntityRevision
 from app.models.entity_term import EntityTerm
 from app.schemas.inference import ClaimInference, InferenceRead
@@ -128,6 +129,7 @@ async def relation_reads(db: AsyncSession, relations) -> list[RelationRead]:
             reads.append(relation_to_read(relation, current_revision=current_rev, entity_slug_map=entity_slug_map))
         except ValidationError as exc:
             logger.error("Relation %s is malformed; left out of the reading: %s", relation.id, exc)
+    await attach_passages(db, reads)
     return reads
 
 

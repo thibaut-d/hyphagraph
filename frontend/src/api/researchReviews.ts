@@ -48,6 +48,7 @@ export interface ReviewDetail extends ReviewEntry {
   author_id: string | null;
   reviewer_id: string | null;
   changed: boolean;
+  passage_hold?: boolean;
   decision: {
     actor_id: string | null;
     created_at: string;

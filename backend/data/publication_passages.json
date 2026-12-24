@@ -1,0 +1,68 @@
+[
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41919066/",
+    "title": "Efficacy of Acupuncture in Patients with Fibromyalgia Syndrome: A Meta-Analysis.",
+    "year": 2026,
+    "finding_sha256": "1df69551dd072a59e09ca61d2c94187e724fe8b55c7512abdce7a46615cb4d8b",
+    "passage": {
+      "doi": "10.2147/JPR.S568235",
+      "document_sha256": "c445d3d8a92be156acdbe136d0dbe34d8bf89f7b913901065303bc65303ef1d3",
+      "block": "s0003-s2004-s3001",
+      "position": 1,
+      "column": null,
+      "locator": "Fig. 3A · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#s0003-s2004-s3001",
+      "excerpt": "significantly greater pain reduction compared to control interventions in the short term (≤8 weeks) (SMD = −0.72, 95% CI: −1.02 to −0.41",
+      "start": 102,
+      "assessment": "scope",
+      "note": {
+        "fr": "Selon Jin et coll., 16 essais (718 participants) portent sur la douleur à 8 semaines ou moins. Les 773 participants concernent la revue entière.",
+        "en": "Jin et al. report 16 trials (718 participants) for pain at up to 8 weeks. The entire review included 773 participants."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42620831/",
+    "title": "Comparison of clinical efficacy of different acupuncture methods in the treatment of fibromyalgia: a network meta-analysis based on randomized controlled trials.",
+    "year": 2026,
+    "finding_sha256": "749807e9b87420a833408298f29f73bfd73de7719eac827b8a97893dfb5b0c1f",
+    "passage": {
+      "doi": "10.3389/fneur.2026.1869198",
+      "document_sha256": "2e1e4d7b3a131df21df03d916142e837c084663d78fbb8a1ef48436b7c0d6364",
+      "block": "tab2",
+      "position": 1,
+      "column": 4,
+      "locator": "Table 2 · A · VAS",
+      "url": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1869198/full#tab2",
+      "excerpt": "−1.79 (−4.10, 0.52)",
+      "start": 0,
+      "assessment": "located",
+      "note": {
+        "fr": "Wang et coll., ligne A (acupuncture), colonne VAS. Différence moyenne et intervalle de confiance à 95 %. Le rang SUCRA figure dans une autre colonne.",
+        "en": "Wang et al., row A (acupuncture), VAS column. Mean difference and 95% confidence interval. The SUCRA rank is in a separate column."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/36011540/",
+    "title": "Efficacy of Dry Needling and Acupuncture in Patients with Fibromyalgia: A Systematic Review and Meta-Analysis.",
+    "year": 2022,
+    "finding_sha256": "7d105ff682f33cbf11eab62d0c98f573177fe0c4c3b4949492d6a2efd481fa7e",
+    "passage": {
+      "doi": "10.3390/ijerph19169904",
+      "document_sha256": "65511746ee3a3c1ff59e1417db83ef0b3431080d2b1b4dbacff5be71985a2803",
+      "block": "sec3dot5dot3-ijerph-19-09904",
+      "position": 1,
+      "column": null,
+      "locator": "§ 3.5.3 · ¶ 1 · Fig. 8",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9408486/#sec3dot5dot3-ijerph-19-09904",
+      "excerpt": "but not for acupuncture (SMD −0.31, 95% CI −0.93 to 0.30, p = 0.32",
+      "start": 414,
+      "assessment": "conflict",
+      "note": {
+        "fr": "Selon Valera-Calero et coll., jusqu’à trois mois, l’amélioration du sommeil n’est pas statistiquement significative pour l’acupuncture seule (4 essais, 350 participants). Le résultat significatif concerne le dry needling.",
+        "en": "Valera-Calero et al. found no statistically significant improvement in sleep with acupuncture alone up to three months (4 trials, 350 participants). The significant result concerns dry needling."
+      }
+    }
+  }
+]

@@ -7,6 +7,7 @@ from sqlalchemy.orm import selectinload
 from app.schemas.relation import RelationWrite, RelationRead
 from app.schemas.pagination import PaginatedResponse
 from app.repositories.relation_repo import RelationRepository
+from app.services.publication_passages import attach_passages
 from app.models.entity import Entity
 from app.models.entity_revision import EntityRevision
 from app.models.relation import Relation
@@ -140,7 +141,9 @@ class RelationService:
 
         entity_ids = {role.entity_id for role in current_revision.roles}
         entity_slug_map = await resolve_entity_slugs(self.db, entity_ids)
-        return relation_to_read(relation, current_revision, entity_slug_map=entity_slug_map)
+        result = relation_to_read(relation, current_revision, entity_slug_map=entity_slug_map)
+        await attach_passages(self.db, [result])
+        return result
 
     async def list_all(self, limit: int = 50, offset: int = 0) -> PaginatedResponse[RelationRead]:
         count_stmt = (
@@ -187,6 +190,7 @@ class RelationService:
             for relation, revision, source_title, source_year in rows
         ]
 
+        await attach_passages(self.db, items)
         return PaginatedResponse(
             items=items,
             total=total,
@@ -222,10 +226,12 @@ class RelationService:
         }
         entity_slug_map = await resolve_entity_slugs(self.db, entity_ids)
 
-        return [
+        items = [
             relation_to_read(relation, revision, entity_slug_map=entity_slug_map)
             for relation, revision in revisions
         ]
+        await attach_passages(self.db, items)
+        return items
 
     async def update(self, relation_id: UUID, payload: RelationWrite, user_id: UUID | None = None) -> RelationRead:
         """

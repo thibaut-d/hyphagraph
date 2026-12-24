@@ -88,4 +88,5 @@ class ReviewDetail(ReviewEntry):
     reviewer_id: UUID | None
     decision: RecordedDecision | None
     changed: bool
+    passage_hold: bool = False
     cards: list[CardRevision] = Field(default_factory=list)

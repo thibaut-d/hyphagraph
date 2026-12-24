@@ -11,10 +11,11 @@ import { findings, type Finding } from './comparison';
 
 interface Props {
   claim: ClaimInference;
+  flagged?: boolean;
   evidence?: { rows: Finding[]; open: (id: string) => void };
 }
 
-export function ClaimSummary({ claim, evidence }: Props) {
+export function ClaimSummary({ claim, evidence, flagged }: Props) {
   const { t, i18n } = useTranslation();
   const comparator = formatClaimComparators(claim, t, i18n.language);
   const overlap = reviewOverlapSummary(claim, t);
@@ -75,6 +76,15 @@ export function ClaimSummary({ claim, evidence }: Props) {
           })}
         </Stack>
       </Stack>
+      {(flagged || results.some(({ relation }) => relation.passage?.assessment === 'conflict')) && (
+        <Typography
+          variant="body2"
+          fontWeight={700}
+          sx={{ borderLeft: 3, borderColor: 'warning.main', pl: 1 }}
+        >
+          {t('passage.included')}
+        </Typography>
+      )}
       {overlap && (
         <Typography variant="body2" color={opposed(claim) ? 'warning.main' : 'text.secondary'}>
           {overlap}

@@ -19,7 +19,7 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import type { ClaimInference, ClaimParticipant, InferenceRead } from '../../types/inference';
 import type { RoleRead } from '../../types/relation';
 import { formatClaimStatement, participantName } from '../../utils/claimPresentation';
-import { DirectionBadge } from '../ui';
+import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { ExtractedFinding } from './ExtractedFinding';
 import { ReadingState } from './ReadingState';
 import { comparisonFields, type Finding } from './comparison';
@@ -189,7 +189,7 @@ function RelationEvidence({ row, trail, via, toggle, claimId }: EvidenceProps) {
   return (
     <Stack gap={1.25}>
       <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1}>
-        <DirectionBadge direction={relation.direction} />
+        <FindingDirection relation={relation} />
         {via ? (
           citation
         ) : (
@@ -213,6 +213,7 @@ function RelationEvidence({ row, trail, via, toggle, claimId }: EvidenceProps) {
       {!via && (
         <>
           {citation}
+          <OriginalPassage relation={relation} />
           <Extraction row={row} />
         </>
       )}
@@ -316,7 +317,7 @@ export function RelationGraph({ reading, claim, matches, current, trail }: Props
                           {choices.indexOf(option) + 1} · {branchLabel(option)}
                         </Typography>
                         <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
-                          <DirectionBadge direction={option.relation.direction} />
+                          <FindingDirection relation={option.relation} />
                           {typeof option.relation.scope?.comparator === 'string' && (
                             <Typography variant="body2">
                               {option.relation.scope.comparator}
@@ -359,7 +360,15 @@ export function RelationGraph({ reading, claim, matches, current, trail }: Props
   );
 }
 
-export function ResultSummary({ row, trail }: { row: Finding; trail: ReadingTrail }) {
+export function ResultSummary({
+  row,
+  trail,
+  hidePassage,
+}: {
+  row: Finding;
+  trail: ReadingTrail;
+  hidePassage?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const data = comparisonFields(row, trail.members, i18n.language);
   const kind = row.relation.kind;
@@ -373,7 +382,7 @@ export function ResultSummary({ row, trail }: { row: Finding; trail: ReadingTrai
       <Typography fontWeight={700}>
         {row.source.source_title || t('research.unknown')} {row.source.source_year}
       </Typography>
-      <DirectionBadge direction={row.relation.direction} />
+      <FindingDirection relation={row.relation} />
       {kind && (
         <Typography>{formatClaimStatement({ kind, participants }, t, i18n.language)}</Typography>
       )}
@@ -386,6 +395,7 @@ export function ResultSummary({ row, trail }: { row: Finding; trail: ReadingTrai
             </Typography>
           ),
       )}
+      {!hidePassage && <OriginalPassage relation={row.relation} />}
       <Extraction row={row} />
     </Stack>
   );

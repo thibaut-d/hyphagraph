@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { Alert, Box, Button, Divider, Link, Stack, Tab, Tabs, Typography } from '@mui/material';
 import Back from '@mui/icons-material/ArrowBackRounded';
-import { DirectionBadge, SectionCard } from '../ui';
+import { SectionCard } from '../ui';
+import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { formatClaimStatement } from '../../utils/claimPresentation';
@@ -288,8 +289,9 @@ function SummaryLine({
           {source.source_authors?.[0] || source.source_title || t('research.unknown')}{' '}
           {source.source_year}
         </Link>
-        <DirectionBadge direction={relation.direction} />
+        <FindingDirection relation={relation} />
       </Stack>
+      <OriginalPassage relation={relation} />
       {params.has('workNode') ? (
         <>
           <RelationContour
@@ -327,7 +329,7 @@ function SummaryLine({
             >
               {t('workGraph.inspect')}
             </Box>
-            <ResultSummary row={row} trail={trail} />
+            <ResultSummary row={row} trail={trail} hidePassage />
             <Stack direction="row" gap={1} flexWrap="wrap">
               <Button onClick={() => update(focus(params, claim, relation.id))}>
                 {t('workGraph.open')}
