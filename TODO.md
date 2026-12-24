@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-140) contains 2,895
-selected sources, 13,367 active relations, 1,681 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-141) contains 2,895
+selected sources, 13,431 active relations, 1,672 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-140/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-141/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2306,14 +2306,40 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 13,367 active relations, 1,681 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-140/verifie.csv`.
   - PMIDs: 36154313, 35979355, 35867953, 35686035, 35241050, 33811041, 33345703, 32459816, 31725647, 26352601.
-- [ ] PAIN-MA-141 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:59:51Z
+- [x] PAIN-MA-141 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T16:59:51Z | Done: 2026-12-24T17:16:06Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-141/BRIEF.md`, about 585k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 18 rows set to uncertain: the 13 acupuncture rows of 38033648 (331 vs 371
+    participants; two other rows of the review print estimates outside their intervals); the
+    sclerotherapy pregnancy rate of 37763762 (abstract direction contradicts the OR); the BDNF
+    blood-only estimate of 38218833 (called a sensitivity analysis); blood loss and complications
+    of 38115379 (every result labelled MD without unit); the vitamin D mean difference of 38276241
+    (only the interval is printed). Two more were uncertain at drafting (operation and hospital
+    time of 38115379).
+  - Dropped: the per-study adverse-event range of 38033648 (no control, no test). 38029775
+    (no pooling) and 37763762's single-arm rates add nothing; 38029775 stays without relation.
+  - 38115379 and 38062181 share seven studies, six of them also in 38753180 (PAIN-MA-133);
+    38294811 published-study and registry results overlap through Kamath 2022. The notes say so.
+  - Drafters' deferrals accepted: the RA cohort estimate of 38395801 (abstract 2.18 vs text and
+    figure 1.89); figure-only MR and subtotals; text and figure disagreements in 38115379;
+    estimates outside their intervals in 38062181 and 38033648; supplement-only subgroups;
+    sensitivity analyses; per-study rows.
+  - Admitted 64 of 64 under the ingestion lock, after a demo backup (`hyphagraph-20261224T171411Z-pre-pain-ma-141.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 64: 21 supporting, 20 uncertain,
+    17 neutral, 6 contradicting.
+  - Entity resolution: two synonym merges (hospital length of stay, 25-hydroxyvitamin D). New slugs
+    to watch: endometriosis-associated-ovarian-cancer and ovarian-cancer-arising-in-endometriosis
+    beside endometriosis-associated-ovarian-malignancy, sjogren-syndrome beside sicca-syndrome,
+    operating-room-time.
+  - Corpus after: 13,431 active relations, 1,672 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-141/verifie.csv`.
   - PMIDs: 38438776, 38395801, 38294811, 38276241, 38218833, 38115379, 38062181, 38033648, 38029775, 37763762.
 - [ ] PAIN-MA-142 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:07:16Z
   - PMIDs: 35678794, 35631213, 35433498, 35385602, 35355730, 35308554, 35281934, 34712929, 34630293, 34539813.
 - [ ] PAIN-MA-143 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:14:16Z
   - PMIDs: 33192173, 33170493, 33053193, 33001775, 32868451, 32825373, 32664053, 32617106, 32508948, 32449924.
 - [ ] PAIN-MA-144 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
