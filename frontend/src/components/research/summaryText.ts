@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next';
 import { claimPath, formatClaimStatement, participantName } from '../../utils/claimPresentation';
 import { comparisonFields } from './comparison';
-import { assertionText, publicationUrl, roleKeys } from './readingTrail';
+import { assertionText, originalPassage, publicationUrl, roleKeys } from './readingTrail';
 import { directionSummary, firstUnseenDirection, type resolveSelection } from './workGraph';
 
 type Selection = Awaited<ReturnType<typeof resolveSelection>>;
@@ -45,6 +45,7 @@ export function summaryText(
       const citation = [source.source_authors?.join(', '), source.source_title, source.source_year]
         .filter(Boolean)
         .join(' · ');
+      const passage = originalPassage(relation);
       const direction = relation.direction;
       const lead = [
         source.source_authors?.[0] || source.source_title || t('research.unknown'),
@@ -54,12 +55,25 @@ export function summaryText(
         .join(' ');
       lines.push(
         `[${++number}] ${lead}` +
-          (direction ? ' · ' + t('evidence.' + direction, { defaultValue: direction }) : ''),
+          (relation.passage?.assessment === 'conflict'
+            ? ' · ' + t('passage.conflict')
+            : direction
+              ? ' · ' + t('evidence.' + direction, { defaultValue: direction })
+              : ''),
         '    ' + comparisonLine(fields, t),
       );
       references.push('', `[${number}] ${citation || t('research.unknown')}`);
       const url = publicationUrl(source.source_url);
       if (url) references.push(url);
+      if (passage) {
+        references.push(
+          t('passage.original') + ' · ' + passage.locator + ' · ' + passage.url,
+          '“' + passage.excerpt + '”',
+          passage.note[language.startsWith('fr') ? 'fr' : 'en'],
+          'DOI · ' + passage.doi + ' · XML SHA-256 · ' + passage.document_sha256,
+          t('passage.source') + ' · ' + passage.source_revision_id,
+        );
+      }
       const labels = new Set<string>();
       for (const role of relation.roles) {
         const member = members.find((p) => p.entity_id === role.entity_id);

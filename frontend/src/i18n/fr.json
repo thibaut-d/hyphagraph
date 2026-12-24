@@ -158,6 +158,17 @@
     "origin": "Texte des extractions conservé dans sa langue d’origine.",
     "check": "À vérifier"
   },
+  "passage": {
+    "original": "Passage original",
+    "open": "Lire dans la publication",
+    "versions": "Versions et traçabilité",
+    "source": "Révision de la source",
+    "offset": "Position dans le texte normalisé",
+    "missing": "Passage original non localisé",
+    "conflict": "Extraction à revoir",
+    "included": "Les décomptes incluent une extraction à revoir.",
+    "hold": "Un résultat retenu contredit le passage original. Demandez une correction du graphe avant la rédaction de la fiche."
+  },
   "practitionerCard": {
     "title": "Fiche praticien",
     "graph": "Graphe, version {{number}}",

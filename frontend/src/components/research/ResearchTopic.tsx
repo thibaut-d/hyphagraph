@@ -114,6 +114,12 @@ function Groups({
   const comparing = params.get('layer') === 'compare';
   const [limit, setLimit] = useState(12);
   const claims = reading.claim_inferences ?? [];
+  const flagged = new Set(
+    Object.values(reading.relations_by_kind)
+      .flat()
+      .filter((r) => r.passage?.assessment === 'conflict')
+      .map((r) => r.id),
+  );
   const topics = new Map<string, ClaimParticipant>();
   for (const claim of claims)
     for (const p of claim.participants) if (p.entity_slug) topics.set(p.entity_slug, p);
@@ -217,7 +223,7 @@ function Groups({
                   onClick={() => change('claim', c.claim_id)}
                   sx={{ px: 0, py: 2, gap: 1, justifyContent: 'space-between' }}
                 >
-                  <ClaimSummary claim={c} />
+                  <ClaimSummary claim={c} flagged={c.relation_ids.some((id) => flagged.has(id))} />
                   <Next color="primary" />
                 </ListItemButton>
               ))}

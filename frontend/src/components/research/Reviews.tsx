@@ -150,7 +150,9 @@ function ReviewPage({ id }: { id: string }) {
   const { item, reading } = request.data;
   const { version, decision } = item;
   const hasCard = item.cards.length > 0;
-  const canOpen = decision?.action === 'ready' && (hasCard || (!item.received && !item.changed));
+  const canOpen =
+    decision?.action === 'ready' &&
+    (hasCard || (!item.received && !item.changed && !item.passage_hold));
   if (canOpen && params.get('card') === '1') {
     return <PractitionerCard item={item} reading={reading} reload={request.reload} />;
   }
@@ -162,6 +164,7 @@ function ReviewPage({ id }: { id: string }) {
       </Typography>
       <Stamp item={item} />
       {item.changed && <Alert severity="warning">{t('reviewGraph.changed')}</Alert>}
+      {item.passage_hold && <Alert severity="warning">{t('passage.hold')}</Alert>}
       {decision && (
         <SectionCard>
           <Stack gap={1}>
@@ -258,7 +261,7 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
             control={<Radio />}
             label={t('reviewGraph.ask')}
           />
-          {!item.changed && (
+          {!item.changed && !item.passage_hold && (
             <FormControlLabel
               disabled={busy}
               value="ready"
@@ -267,7 +270,9 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
             />
           )}
         </RadioGroup>
-        <Typography variant="body2">{t('reviewGraph.limit')}</Typography>
+        {!item.passage_hold && !item.changed && (
+          <Typography variant="body2">{t('reviewGraph.limit')}</Typography>
+        )}
         <TextField
           label={t('reviewGraph.reason')}
           disabled={busy}

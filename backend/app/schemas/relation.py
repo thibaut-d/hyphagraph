@@ -2,6 +2,7 @@ from uuid import UUID
 from typing import List, Optional
 from datetime import datetime
 from app.schemas.base import Schema
+from app.schemas.passage import PassageRead
 from app.schemas.common_types import I18nText, JsonObject, ScopeFilter
 
 
@@ -69,6 +70,7 @@ class RelationRead(Schema):
     source_id: UUID  # Immutable
     source_title: Optional[str] = None
     source_year: Optional[int] = None
+    passage: PassageRead | None = None
 
     # Current revision data
     kind: Optional[str] = None

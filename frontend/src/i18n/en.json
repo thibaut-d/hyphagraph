@@ -158,6 +158,17 @@
     "origin": "Extraction text is shown in its original language.",
     "check": "Check before comparing"
   },
+  "passage": {
+    "original": "Original passage",
+    "open": "Read in publication",
+    "versions": "Versions and traceability",
+    "source": "Source revision",
+    "offset": "Normalized text offset",
+    "missing": "Original passage not located",
+    "conflict": "Check extraction",
+    "included": "Counts include an extraction that needs review.",
+    "hold": "A selected finding conflicts with the original passage. Request a graph correction before drafting the card."
+  },
   "practitionerCard": {
     "title": "Practitioner card",
     "graph": "Graph version {{number}}",

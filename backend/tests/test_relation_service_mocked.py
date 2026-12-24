@@ -150,8 +150,8 @@ class TestRelationServiceMocked:
 
         monkeypatch.setattr("app.services.relation_service.resolve_entity_slugs", mock_resolve_entity_slugs)
 
-        # Mock relation_to_read
-        mock_to_read = MagicMock()
+        # Match the role-free revision returned by the repository.
+        mock_to_read = MagicMock(return_value=MagicMock(roles=[]))
         monkeypatch.setattr("app.services.relation_service.relation_to_read", mock_to_read)
 
         # Act

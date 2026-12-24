@@ -14,10 +14,12 @@ from httpx import ASGITransport, AsyncClient
 
 from app.api.research_graphs import router
 from app.database import get_db
+from app.models.source_revision import SourceRevision
 from app.models.user import User
 from app.schemas.entity import EntityWrite
 from app.schemas.relation import RelationWrite, RoleRevisionWrite
 from app.schemas.source import SourceWrite
+from app.services import publication_passages
 from app.services.entity_service import EntityService
 from app.services.inference_service import InferenceService
 from app.services.relation_service import RelationService
@@ -52,7 +54,9 @@ async def graph_case(db_session):
     outcome = await EntityService(db_session).create(EntityWrite(slug="sleep"))
     for i in range(2):
         source = await SourceService(db_session).create(
-            SourceWrite(kind="study", title=f"Report {i}", url=f"https://example.org/{i}")
+            SourceWrite(
+                kind="study", title=f"Report {i}", year=2022, url=f"https://example.org/{i}"
+            )
         )
         await RelationService(db_session).create(
             RelationWrite(
@@ -60,6 +64,7 @@ async def graph_case(db_session):
                 kind="treats",
                 direction="supports",
                 confidence=0.8,
+                evidence_context={"outcome": "sleep"},
                 roles=[
                     RoleRevisionWrite(entity_id=topic.id, role_type="agent"),
                     RoleRevisionWrite(entity_id=outcome.id, role_type="target"),
@@ -268,6 +273,71 @@ async def test_changed_included_or_omitted_source_blocks_clearance(graph_case, d
             path + "/decision", headers=reviewer, json=dict(action=action, reason="New evidence")
         )
         assert result.status_code == expected
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("index", [0, 1])
+async def test_passage_conflict_and_reassessment(graph_case, db_session, monkeypatch, index):
+    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+    body = graph_case[2]
+    reading = await InferenceService(db_session).infer_for_entity(UUID(body["entity_id"]))
+    relation = next(
+        r
+        for r in reading.relations_by_kind["treats"]
+        if str(r.id) == body["pins"][index]["relation"]
+    )
+    source = await db_session.scalar(
+        sa.select(SourceRevision).where(SourceRevision.source_id == relation.source_id)
+    )
+    key = publication_passages.finding_key(relation)
+    entry = next(
+        e for e in publication_passages.catalogue().values() if e.passage.assessment == "conflict"
+    )
+    entry = entry.model_copy(
+        update=dict(
+            publication_url=source.url, title=source.title, year=source.year, finding_sha256=key
+        ),
+        deep=True,
+    )
+    monkeypatch.setattr(publication_passages, "catalogue", lambda: {(source.url, key): entry})
+    modified = relation.model_copy(deep=True)
+    modified.roles.reverse()
+    assert publication_passages.finding_key(modified) == key
+    modified.roles[0].role_type = "comparator"
+    paraphrase = relation.model_copy(update={"evidence_context": {"outcome": "different"}})
+    await publication_passages.attach_passages(db_session, [modified, paraphrase])
+    assert modified.passage is None and paraphrase.passage is None
+    entry.title = "Wrong article"
+    await publication_passages.attach_passages(db_session, [relation])
+    assert relation.passage is None
+    entry.title = source.title
+    await publication_passages.attach_passages(db_session, [relation])
+    assert relation.passage.source_revision_id == source.id
+    assert relation.passage.relation_revision_id == relation.roles[0].relation_revision_id
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    assert sent.json()["passage_hold"] is (index == 0)
+    path = REVIEWS + "/" + sent.json()["id"]
+    ready = dict(action="ready", reason="Checked")
+    if index == 0:
+        assert (
+            await client.post(path + "/decision", headers=reviewer, json=ready)
+        ).status_code == 422
+        assert (
+            await client.post(
+                path + "/decision",
+                headers=reviewer,
+                json=dict(action="revise", reason="Check subgroup"),
+            )
+        ).status_code == 201
+    else:
+        assert (
+            await client.post(path + "/decision", headers=reviewer, json=ready)
+        ).status_code == 201
+    entry.passage.note["en"] = "Revised interpretation"
+    detail = (await client.get(path, headers=reviewer)).json()
+    assert detail["changed"] and detail["decision"]["action"] == (
+        "revise" if index == 0 else "ready"
+    )
 
 
 CARD = dict(

@@ -2,6 +2,7 @@ import { Box, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import { useTranslation } from 'react-i18next';
 import type { RelationRead } from '../../types/relation';
+import { OriginalPassage } from './OriginalPassage';
 import { assertionText, publicationUrl, recordedText } from './readingTrail';
 
 interface Props {
@@ -32,6 +33,7 @@ export function ExtractedFinding({ relation, url, expanded = false, children }: 
   );
   return (
     <Stack gap={1.25} sx={{ overflowWrap: 'anywhere' }}>
+      {expanded && <OriginalPassage relation={relation} showMissing />}
       {expanded ? (
         <Box>
           <Typography variant="subtitle2" color="text.secondary">{t('research.text')}</Typography>

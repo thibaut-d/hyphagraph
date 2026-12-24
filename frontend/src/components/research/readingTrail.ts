@@ -32,10 +32,28 @@ export interface ReadingTrail {
 export function readingTrail(state: unknown, sourceId: string): ReadingTrail | undefined {
   if (!state || typeof state !== 'object' || !('reading' in state)) return;
   const trail = state.reading as ReadingTrail | null;
-  if (trail?.sourceId !== sourceId || typeof trail.query !== 'string' || !Array.isArray(trail.members)) return;
+  if (
+    trail?.sourceId !== sourceId ||
+    typeof trail.query !== 'string' ||
+    !Array.isArray(trail.members)
+  )
+    return;
   const params = new URLSearchParams(trail.query);
   if (!params.get('topic') || (!params.get('claim') && params.get('work') !== '1')) return;
   return trail;
+}
+
+export function originalPassage(relation: RelationRead) {
+  const p = relation.passage;
+  if (
+    !p ||
+    !relation.roles.length ||
+    !relation.roles.every((role) => role.relation_revision_id === p.relation_revision_id)
+  )
+    return;
+  const url = publicationUrl(p.url);
+  if (!url?.startsWith('https://') || new URL(url).hash !== '#' + p.block) return;
+  return p;
 }
 
 export function selectionPath(trail: ReadingTrail) {

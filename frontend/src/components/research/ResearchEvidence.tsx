@@ -21,7 +21,8 @@ import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { claimPath } from '../../utils/claimPresentation';
 import { ClaimSummary } from './ClaimSummary';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
-import { DirectionBadge, SectionCard } from '../ui';
+import { SectionCard } from '../ui';
+import { FindingDirection } from './OriginalPassage';
 import { ReadingState } from './ReadingState';
 
 import CompareIcon from '@mui/icons-material/CompareArrowsRounded';
@@ -191,7 +192,7 @@ export function ResearchEvidence({
                       <Typography fontWeight={700}>
                         {t('research.relation')} {rows.findIndex((x) => x.relation.id === r.id) + 1}
                       </Typography>
-                      <DirectionBadge direction={r.direction} />
+                      <FindingDirection relation={r} />
                       <Typography variant="body2">
                         {t('research.weight')} ·{' '}
                         <span title={String(c.evidence_weight)}>

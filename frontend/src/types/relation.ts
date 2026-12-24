@@ -27,7 +27,24 @@ export interface RelationRevisionRead {
   roles: RoleRead[];
 }
 
+export interface PassageRead {
+  source_revision_id: string;
+  relation_revision_id: string;
+  doi: string;
+  document_sha256: string;
+  block: string;
+  position: number;
+  column: number | null;
+  start: number;
+  url: string;
+  locator: string;
+  excerpt: string;
+  assessment: "located" | "scope" | "conflict";
+  note: Record<"en" | "fr", string>;
+}
+
 export interface RelationRead {
+  passage?: PassageRead | null;
   id: string;
   created_at: string;
   updated_at: string;
