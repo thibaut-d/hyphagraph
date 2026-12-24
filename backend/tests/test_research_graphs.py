@@ -157,6 +157,88 @@ async def test_invalid_claims_sources_and_revisions_never_save(graph_case):
     ).json() == []
 
 
+@pytest.mark.asyncio
+async def test_question_follows_pair_not_review_grant(graph_case, db_session):
+    client, (owner, reviewer), body = graph_case
+    path = URL + "/questions"
+    text = "Do both studies measure sleep at the same time?"
+    data = dict(body, via=body["entity_id"], text=text, focus="pmid:29220534")
+    sent = await client.post(path, headers=owner, json=data)
+    assert sent.status_code == 201, sent.text
+    graph = sent.json()["graph"]
+    note = sent.json()["question"]
+    assert graph["pins"] == body["pins"] == [a["pin"] for a in note["evidence"]]
+    assert note["text"] == text and not note["changed"] and note["focus"] == data["focus"]
+    listing = URL + "/" + graph["graph_id"] + "/questions"
+    change = path + "/" + note["id"]
+    assert (await client.get(listing, headers=owner)).json() == [note]
+    reviewer_id = decode_access_token_payload(reviewer["Authorization"].split()[1])["sub"]
+    shared = await client.post(
+        REVIEWS,
+        headers=owner,
+        json=dict(
+            graph_id=graph["graph_id"],
+            number=1,
+            reviewer_id=reviewer_id,
+            question="Examine these findings",
+        ),
+    )
+    assert shared.status_code == 201 and text not in shared.text
+    detail = await client.get(REVIEWS + "/" + shared.json()["id"], headers=reviewer)
+    assert detail.status_code == 200 and text not in detail.text and note["id"] not in detail.text
+    assert (await client.get(listing, headers=reviewer)).status_code == 404
+    assert (await client.post(change, headers=reviewer, json=dict(text="Other"))).status_code == 404
+    edit = await client.post(change, headers=owner, json=dict(text="  Next wording  "))
+    assert edit.status_code == 201 and edit.json()["previous_id"] == note["id"]
+    assert edit.json()["text"] == "Next wording" and edit.json()["evidence"] == note["evidence"]
+    assert (await client.post(change, headers=owner, json=dict(text="Stale"))).status_code == 409
+    assert (await client.get(listing, headers=owner)).json() == [edit.json()]
+    await SourceService(db_session).update(
+        UUID(body["pins"][0]["source"]),
+        SourceWrite(kind="study", title="Changed report", url="https://example.org/new"),
+    )
+    fresh = (await client.get(listing, headers=owner)).json()[0]
+    assert fresh["changed"] and fresh["evidence"] == note["evidence"]
+    assert (
+        await client.post(path + "/" + fresh["id"], headers=owner, json=dict(text="New"))
+    ).status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_question_requires_a_real_path_and_owned_version(graph_case):
+    client, (owner, other), body = graph_case
+    path = URL + "/questions"
+    a, b = body["pins"]
+    data = dict(body, via=body["entity_id"], text="What changed?")
+    for patch in [
+        dict(pins=[a, a]),
+        dict(pins=[b]),
+        dict(pins=[b, dict(a, revision=str(uuid4()))]),
+        dict(via=str(uuid4())),
+        dict(text=" "),
+        dict(focus="javascript:bogus"),
+        dict(number=2),
+        dict(author_id=str(uuid4())),
+    ]:
+        assert (await client.post(path, headers=owner, json={**data, **patch})).status_code == 422
+    assert (
+        await client.get(URL, headers=owner, params={"entity_id": body["entity_id"]})
+    ).json() == []
+    graph = (await client.post(URL, headers=owner, json=dict(body, pins=[a]))).json()
+    del data["name"]
+    data.update(graph_id=graph["graph_id"], number=1)
+    assert (await client.post(path, headers=other, json=data)).status_code == 404
+    assert (await client.post(path, headers=owner, json=data)).status_code == 422
+    await client.post(
+        URL + "/" + graph["graph_id"] + "/versions",
+        headers=owner,
+        json=dict(expected_version=1, based_on=1, pins=[a, b]),
+    )
+    out = await client.post(path, headers=owner, json=dict(data, number=2, pins=[b, a]))
+    assert out.status_code == 201
+    assert out.json()["question"]["evidence"][0]["pin"] == b
+
+
 def test_migration_round_trip():
     path = Path(__file__).parents[1] / "alembic" / "versions" / "040_research_graphs.py"
     spec = spec_from_file_location("research_graph_migration", path)

@@ -22,6 +22,7 @@ import { formatClaimStatement, participantName } from '../../utils/claimPresenta
 import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { ExtractedFinding } from './ExtractedFinding';
 import { ReadingState } from './ReadingState';
+import { PairActions } from './PairActions';
 import { comparisonFields, type Finding } from './comparison';
 import { graphSelection, neighbours, type Branch } from './neighbours';
 import { roleKeys, type ReadingTrail } from './readingTrail';
@@ -339,6 +340,7 @@ export function RelationGraph({ reading, claim, matches, current, trail }: Props
             {selected && (
               <Neighbour
                 key={selected.claim.claim_id}
+                rootClaim={claim.claim_id}
                 reading={reading}
                 branch={selected}
                 current={current}
@@ -402,6 +404,7 @@ export function ResultSummary({
 }
 
 function Neighbour({
+  rootClaim,
   reading,
   branch,
   current,
@@ -409,6 +412,7 @@ function Neighbour({
   via,
 }: {
   reading: InferenceRead;
+  rootClaim: string;
   branch: Branch;
   current: Finding;
   rootTrail: ReadingTrail;
@@ -442,6 +446,14 @@ function Neighbour({
         )}
       </Typography>
       <RelationEvidence claimId={claim.claim_id} row={row} trail={trail} via={via} />
+      <PairActions
+        left={current}
+        right={row}
+        leftClaim={rootClaim}
+        rightClaim={claim.claim_id}
+        via={via}
+        entity={reading.entity_id}
+      />
       <Box component="details" key={relation.id}>
         <Box
           component="summary"

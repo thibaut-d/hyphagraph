@@ -94,6 +94,11 @@ class ResearchGraphService:
     async def checked_reading(self, entity: UUID, pins: list[FindingRef]) -> InferenceRead:
         # Reuse canonical claim grouping. Do not trust client-supplied membership.
         reading = await InferenceService(self.db).infer_for_entity(entity)
+        self.validate_pins(reading, pins)
+        return reading
+
+    @staticmethod
+    def validate_pins(reading: InferenceRead, pins: list[FindingRef]) -> None:
         membership = {
             (claim.claim_id, rid)
             for claim in reading.claim_inferences
@@ -110,14 +115,17 @@ class ResearchGraphService:
                 or {role.relation_revision_id for role in relation.roles} != {pin.revision}
             ):
                 raise ChangedEvidence()
-        return reading
 
-    async def create(self, data: GraphCreate) -> GraphSnapshot:
-        await self.checked_reading(data.entity_id, data.pins)
+    async def stage_graph(self, data: GraphCreate) -> tuple[Graph, Revision]:
+        """Stage a graph after validating its pins, allowing an atomic first note."""
         graph = Graph(name=data.name, owner_id=self.owner, entity_id=data.entity_id)
         self.db.add(graph)
         await self.db.flush()
-        revision = await self._store(graph, data.pins, 1, None)
+        return graph, await self._store(graph, data.pins, 1, None)
+
+    async def create(self, data: GraphCreate) -> GraphSnapshot:
+        await self.checked_reading(data.entity_id, data.pins)
+        graph, revision = await self.stage_graph(data)
         result = _snapshot(graph, revision)
         await self.db.commit()
         return result
