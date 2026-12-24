@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-146) contains 2,895
-selected sources, 14,163 active relations, 1,623 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-147) contains 2,895
+selected sources, 14,281 active relations, 1,614 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-146/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-147/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2495,14 +2495,43 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 14,163 active relations, 1,623 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-146/verifie.csv`.
   - PMIDs: 34490319, 34441793, 34385918, 34371973, 34358263, 34358238, 34276193, 34190027, 34049374, 33960587.
-- [ ] PAIN-MA-147 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:47:57Z
+- [x] PAIN-MA-147 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T17:47:57Z | Done: 2026-12-24T18:05:43Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-147/BRIEF.md`, about 670k tokens
+    in all. Full text was read for all 10 sources (33306198 and 32773288 from the PMC web page; the
+    33186277 supplement through the Europe PMC supplementary-files service).
+  - Claude Code review, 11 rows set to uncertain: the seven MiSpEx rows of 32971921 (no interval in
+    the text; intervals only in figures); in 34349845 the minor adverse-event OR (one trial in
+    effect) and the etanercept rows (participant counts differ); the acupoint-injection pain
+    estimate of 33193795 (two trials with different comparators). Two PCRT rows of 33683497 with a
+    bound at 0.00 were uncertain at drafting.
+  - Dropped: the two within-arm pre-post effect sizes of 33037280 (no control, no interval);
+    33037280 stays without relation.
+  - The SMT main effects of 33186277 come from supplement eTable 10 and may duplicate the IPD
+    project's companion article; the note says so. Its moderator interactions are deferred.
+  - Drafters' deferrals accepted: single-trial comparator subgroups with inconsistent P values in
+    34395477; a pooled value equal to a single trial and text and table disagreements in 34349845;
+    a TENS estimate called significant with an interval including zero in 33306198; an
+    effective-rate interval that differs between abstract and results in 33193795; text and table
+    disagreements in 33683497 and 32870936; dose-response coefficients; sensitivity analyses;
+    per-study rows.
+  - Admitted 118 of 118 under the ingestion lock, after a demo backup (`hyphagraph-20261224T180303Z-pre-pain-ma-147.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 118: 51 supporting, 49 neutral,
+    13 uncertain, 5 contradicting.
+  - Entity resolution: pain-intensity -> pain (38); spinal-manipulative-therapy ->
+    spinal-manipulation (8); mckenzie-method -> mckenzie-therapy (4);
+    physical-health-related-quality-of-life -> physical-quality-of-life (4); serious- and
+    minor-adverse-events -> adverse-events (1 each, severity kept in scope). New slugs to watch:
+    myofascial-release, characteristic-pain-intensity, intradiscal therapy slugs,
+    posterior-chain-resistance-training.
+  - Corpus after: 14,281 active relations, 1,614 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-147/verifie.csv`.
   - PMIDs: 34395477, 34349845, 33683497, 33306198, 33193795, 33186277, 33037280, 32971921, 32870936, 32773288.
 - [ ] PAIN-MA-148 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:57:26Z
   - PMIDs: 32434828, 32398096, 32256790, 32159073, 32149142, 32107666, 32080122, 31960614, 31803500, 31772947.
 - [ ] PAIN-MA-149 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:04:46Z
   - PMIDs: 36832144, 36703686, 36601241, 36571381, 36359466, 36138607, 36078117, 35951347, 35877320, 35813786.
 - [ ] PAIN-MA-150 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
