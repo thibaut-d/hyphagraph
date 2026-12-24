@@ -51,6 +51,21 @@ class ResearchGraphRevision(Base, UUIDMixin, TimestampMixin):
     pins: Mapped[list[dict[str, str]]] = mapped_column(JSON)
 
 
+class ResearchQuestion(Base, UUIDMixin, TimestampMixin):
+    """Private notes on an ordered pair, outside the review and inference payloads."""
+
+    __tablename__ = "research_questions"
+    revision_id: Mapped[UUID] = mapped_column(ForeignKey("research_graph_revisions.id"), index=True)
+    author_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    previous_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("research_questions.id"), unique=True
+    )
+    via: Mapped[UUID]
+    text: Mapped[str] = mapped_column(String(500))
+    focus: Mapped[str | None] = mapped_column(String(300))
+    evidence: Mapped[list[dict]] = mapped_column(JSON)
+
+
 class ResearchReview(Base, UUIDMixin, TimestampMixin):
     """The named reviewer may inspect exactly this revision and its evidence boundary."""
 

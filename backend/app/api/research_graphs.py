@@ -9,6 +9,7 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
+from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
     CardCommand,
     DecisionCommand,
@@ -18,6 +19,7 @@ from app.schemas.research_review import (
     Submission,
 )
 from app.services.research_graph import ResearchGraphService
+from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
 
 router = APIRouter(prefix="/research-graphs", tags=["research graphs"])
@@ -69,6 +71,25 @@ async def append(
     graphs: ResearchGraphService = Depends(service),
 ) -> GraphSnapshot:
     return await graphs.append(graph_id, data)
+
+
+@router.post("/questions", status_code=201)
+async def ask(data: Ask, graphs: ResearchGraphService = Depends(service)) -> CreatedQuestion:
+    return await ResearchQuestions(graphs).ask(data)
+
+
+@router.get("/{graph_id}/questions")
+async def questions(
+    graph_id: UUID, graphs: ResearchGraphService = Depends(service)
+) -> list[Question]:
+    return await ResearchQuestions(graphs).for_graph(graph_id)
+
+
+@router.post("/questions/{question_id}", status_code=201)
+async def edit_question(
+    question_id: UUID, data: Reword, graphs: ResearchGraphService = Depends(service)
+) -> Question:
+    return await ResearchQuestions(graphs).edit(question_id, data)
 
 
 def reviews(graphs: ResearchGraphService = Depends(service)) -> ResearchReviewService:

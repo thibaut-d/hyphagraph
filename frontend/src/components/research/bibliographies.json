@@ -1,0 +1,2403 @@
+[
+  {
+    "pmid": "42620831",
+    "url": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1869198/full#tab1",
+    "doi": "10.3389/fneur.2026.1869198",
+    "sha256": "2e1e4d7b3a131df21df03d916142e837c084663d78fbb8a1ef48436b7c0d6364",
+    "entries": [
+      {
+        "ref": 1,
+        "anchor": "ref1",
+        "title": "Fibromyalgia: an update on clinical characteristics, aetiopathogenesis and treatment",
+        "surname": "Sarzi-Puttini",
+        "year": "2020",
+        "pmid": "33024295",
+        "doi": "10.1038/s41584-020-00506-w"
+      },
+      {
+        "ref": 2,
+        "anchor": "ref2",
+        "title": "Fibromyalgia: prevalence, epidemiologic profiles and economic costs",
+        "surname": "Cabo-Meseguer",
+        "year": "2017",
+        "pmid": "28734619",
+        "doi": "10.1016/j.medcli.2017.06.008"
+      },
+      {
+        "ref": 3,
+        "anchor": "ref3",
+        "title": "Juvenile primary fibromyalgia syndrome: epidemiology, etiology, pathogenesis, clinical manifestations and diagnosis",
+        "surname": "Levy Coles",
+        "year": "2021",
+        "pmid": "33648522",
+        "doi": "10.1186/s12969-021-00493-6"
+      },
+      {
+        "ref": 4,
+        "anchor": "ref4",
+        "title": "The diagnosis of fibromyalgia syndrome",
+        "surname": "Barker",
+        "year": "2022",
+        "pmid": "36427885",
+        "doi": "10.7861/clinmed.2022-0402"
+      },
+      {
+        "ref": 5,
+        "anchor": "ref5",
+        "title": "Antidepressants for pain management in adults with chronic pain: a network meta-analysis",
+        "surname": "Birkinshaw",
+        "year": "2023",
+        "pmid": "37160297",
+        "doi": "10.1002/14651858.CD014682.pub2"
+      },
+      {
+        "ref": 6,
+        "anchor": "ref6",
+        "title": "Duloxetine for fibromyalgia syndrome: a systematic review and meta-analysis",
+        "surname": "Migliorini",
+        "year": "2023",
+        "pmid": "37461044",
+        "doi": "10.1186/s13018-023-03995-z"
+      },
+      {
+        "ref": 7,
+        "anchor": "ref7",
+        "title": "Evidence-based guidelines on the therapeutic use of transcranial direct current stimulation (tDCS)",
+        "surname": "Lefaucheur",
+        "year": "2017",
+        "pmid": "27866120",
+        "doi": "10.1016/j.clinph.2016.10.087"
+      },
+      {
+        "ref": 8,
+        "anchor": "ref8",
+        "title": "Long-term use of muscle relaxant medications for chronic pain: a systematic review",
+        "surname": "Oldfield",
+        "year": "2024",
+        "doi": "10.1001/jamanetworkopen.2024.38827"
+      },
+      {
+        "ref": 9,
+        "anchor": "ref9",
+        "title": "Ozone therapy in 65 patients with fibromyalgia: an effective therapy",
+        "surname": "Tirelli",
+        "year": "2019",
+        "pmid": "30840304",
+        "doi": "10.26355/eurrev20190217135"
+      },
+      {
+        "ref": 10,
+        "anchor": "ref10",
+        "title": "Antidepressants for pain management in adults with chronic pain: a network meta-analysis",
+        "surname": "Birkinshaw",
+        "year": "2024",
+        "doi": "10.3310/THAG5712"
+      },
+      {
+        "ref": 11,
+        "anchor": "ref11",
+        "title": "Fibromyalgia: one year in review 2023",
+        "surname": "Giorgi",
+        "year": "2023",
+        "pmid": "37378487",
+        "doi": "10.55563/clinexprheumatol/257e99"
+      },
+      {
+        "ref": 12,
+        "anchor": "ref12",
+        "title": "Fibromyalgia: advances in pathophysiology, diagnostic biomarkers, genetic insights, multisystemic involvement, and treatment updates and multidisciplinary interventions",
+        "surname": "Benjamin",
+        "year": "2025",
+        "pmid": "40582925",
+        "doi": "10.1016/j.disamonth.2025.101965"
+      },
+      {
+        "ref": 13,
+        "anchor": "ref13",
+        "title": "Comparing verum and sham acupuncture in fibromyalgia syndrome: a systematic review and meta-analysis",
+        "surname": "Kim",
+        "year": "2019",
+        "pmid": "31534469",
+        "doi": "10.1155/2019/8757685"
+      },
+      {
+        "ref": 14,
+        "anchor": "ref14",
+        "title": "Efficacy of dry needling and acupuncture in patients with fibromyalgia: a systematic review and meta-analysis",
+        "surname": "Valera-Calero",
+        "year": "2022",
+        "pmid": "36011939",
+        "doi": "10.3390/ijerph191610304"
+      },
+      {
+        "ref": 15,
+        "anchor": "ref15",
+        "title": "Efficacy of physiotherapy treatment in medium and long term in adults with fibromyalgia: an umbrella of systematic reviews",
+        "surname": "Carrasco-Vega",
+        "year": "2024",
+        "doi": "10.55563/clinexprheumatol/s8d4a1"
+      },
+      {
+        "ref": 16,
+        "anchor": "ref16",
+        "title": "Predicting acupuncture efficacy in fibromyalgia: results of a pragmatic open-label study",
+        "surname": "Di Carlo",
+        "year": "2023",
+        "doi": "10.55563/clinexprheumatol/wemq7r"
+      },
+      {
+        "ref": 17,
+        "anchor": "ref17",
+        "title": "Effectiveness of non-pharmacological interventions for fibromyalgia and quality of review methods: an overview of Cochrane reviews",
+        "surname": "Bidonde",
+        "year": "2023",
+        "pmid": "37229846",
+        "doi": "10.1016/j.semarthrit.2023.152218"
+      },
+      {
+        "ref": 18,
+        "anchor": "ref18",
+        "title": "The American College of Rheumatology 1990 criteria for the classification of fibromyalgia. Report of the Multicenter criteria committee",
+        "surname": "Wolfe",
+        "year": "1990",
+        "pmid": "2306288",
+        "doi": "10.1002/art.1780330203"
+      },
+      {
+        "ref": 19,
+        "anchor": "ref19",
+        "title": "VAS—visuell analog skala [VAS—visual analog scale]",
+        "surname": "Faiz",
+        "year": "2014",
+        "pmid": "24518484",
+        "doi": "10.4045/tidsskr.13.1145"
+      },
+      {
+        "ref": 20,
+        "anchor": "ref20",
+        "title": "The Hamilton depression rating scale in normals and depressives",
+        "surname": "Fava",
+        "year": "1982",
+        "pmid": "7124430",
+        "doi": "10.1111/j.1600-0447.1982.tb00911.x"
+      },
+      {
+        "ref": 21,
+        "anchor": "ref21",
+        "title": "The Cochrane collaboration's tool for assessing risk of bias in randomised trials",
+        "surname": "Higgins",
+        "year": "2011",
+        "pmid": "22008217",
+        "doi": "10.1136/bmj.d5928"
+      },
+      {
+        "ref": 22,
+        "anchor": "ref22",
+        "title": "CINeMA: an approach for assessing confidence in the results of a network meta-analysis",
+        "surname": "Nikolakopoulou",
+        "year": "2020",
+        "pmid": "32243458",
+        "doi": "10.1371/journal.pmed.1003082"
+      },
+      {
+        "ref": 23,
+        "anchor": "ref23",
+        "title": "Treatment of 56 cases of fibromyalgia syndrome with acupuncture and antidepressant",
+        "surname": "Cao",
+        "year": "2003"
+      },
+      {
+        "ref": 24,
+        "anchor": "ref24",
+        "title": "Clinical study of self-made Chaihu Guizhi decoction combined with dong's extra points in the treatment of fibromyalgia syndrome",
+        "surname": "Chen",
+        "year": "2024"
+      },
+      {
+        "ref": 25,
+        "anchor": "ref25",
+        "title": "Observation on the therapeutic effect of acupuncture on fibromyalgia syndrome",
+        "surname": "Gong",
+        "year": "2010"
+      },
+      {
+        "ref": 26,
+        "anchor": "ref26",
+        "title": "Clinical effect observation of acupoint catgut embedding on fibromyalgia syndrome",
+        "surname": "Guo",
+        "year": "2014"
+      },
+      {
+        "ref": 27,
+        "anchor": "ref27",
+        "title": "Combination of acupuncture, cupping and medicine for treatment of fibromyalgia syndrome: a multi-central randomized controlled trial",
+        "surname": "Jang",
+        "year": "2010"
+      },
+      {
+        "ref": 28,
+        "anchor": "ref28",
+        "title": "Clinical study on the treatment of fibromyalgia syndrome with combination of acupuncture, cupping and medicine",
+        "surname": "Li",
+        "year": "2006"
+      },
+      {
+        "ref": 29,
+        "anchor": "ref29",
+        "title": "Clinical efficacy analysis of intradermal needling in the treatment of fibromyalgia syndrome",
+        "surname": "Liang",
+        "year": "2017"
+      },
+      {
+        "ref": 30,
+        "anchor": "ref30",
+        "title": "Treatment of fibromyalgia syndrome with acupuncture for soothing liver and relieving depression",
+        "surname": "Shao",
+        "year": "2013"
+      },
+      {
+        "ref": 31,
+        "anchor": "ref31",
+        "title": "Acupuncture combined with cupping therapy for fibromyalgia syndrome in 30 cases",
+        "surname": "Shi",
+        "year": "2011"
+      },
+      {
+        "ref": 32,
+        "anchor": "ref32",
+        "title": "Observation on therapeutic effect of acupuncture based on meridian differentiation on fibromyalgia syndrome",
+        "surname": "Wang",
+        "year": "2002"
+      },
+      {
+        "ref": 33,
+        "anchor": "ref33",
+        "title": "Effect of acupoint catgut embedding on SOD and MDA in patients with fibromyalgia syndrome",
+        "surname": "Wu",
+        "year": "2016",
+        "doi": "10.16448/j.cjtcm.2016.0348"
+      },
+      {
+        "ref": 34,
+        "anchor": "ref34",
+        "title": "Effect of acupuncture at Huatuo Jiaji points combined with electroacupuncture on fibromyalgia syndrome",
+        "surname": "Wu",
+        "year": "2022"
+      },
+      {
+        "ref": 35,
+        "anchor": "ref35",
+        "title": "Clinical observation of abdominal acupuncture combined with antidepressant in the treatment of fibromyalgia syndrome",
+        "surname": "Yang",
+        "year": "2015"
+      },
+      {
+        "ref": 36,
+        "anchor": "ref36",
+        "title": "Clinical observation of massage combined with internal heat needle in the treatment of fibromyalgia syndrome",
+        "surname": "Yang",
+        "year": "2017"
+      },
+      {
+        "ref": 37,
+        "anchor": "ref37",
+        "title": "Clinical observation of Zhengqing Fengtongning combined with acupuncture in the treatment of fibromyalgia syndrome",
+        "surname": "Yu",
+        "year": "2016"
+      },
+      {
+        "ref": 38,
+        "anchor": "ref38",
+        "title": "A randomized clinical trial of fibromyalgia treatment with acupuncture compared with fluoxetine",
+        "surname": "Hadianfard",
+        "year": "2012",
+        "pmid": "23285415"
+      },
+      {
+        "ref": 39,
+        "anchor": "ref39",
+        "title": "A randomized controlled trial of acupuncture added to usual treatment for fibromyalgia",
+        "surname": "Targino",
+        "year": "2008",
+        "pmid": "18758677",
+        "doi": "10.2340/16501977-0216"
+      },
+      {
+        "ref": 40,
+        "anchor": "ref40",
+        "title": "Observation on therapeutic effect of herb-partitioned moxibustion on fibromyalgia syndrome",
+        "surname": "Zhao",
+        "year": "2009"
+      },
+      {
+        "ref": 41,
+        "anchor": "ref41",
+        "title": "Treatment of fibromyalgia syndrome with acupoint injection of snake venom injection",
+        "surname": "Wei",
+        "year": "2006"
+      },
+      {
+        "ref": 42,
+        "anchor": "ref42",
+        "title": "Fu's subcutaneous needling combined with moving cupping in the treatment of 80 cases of fibromyalgia syndrome",
+        "surname": "Chen",
+        "year": "2010"
+      },
+      {
+        "ref": 43,
+        "anchor": "ref43",
+        "title": "Clinical study on oblique needling with acuknife combined with heat-sensitive moxibustion in the treatment of back fibromyalgia syndrome",
+        "surname": "Fan",
+        "year": "2012"
+      },
+      {
+        "ref": 44,
+        "anchor": "ref44",
+        "title": "Treatment of fibromyalgia syndrome with acupuncture and medication",
+        "surname": "Jia",
+        "year": "2013"
+      },
+      {
+        "ref": 45,
+        "anchor": "ref45",
+        "title": "Effect of small needle knife therapy on patients with fibromyalgia syndrome",
+        "surname": "Gong",
+        "year": "2016"
+      },
+      {
+        "ref": 46,
+        "anchor": "ref46",
+        "title": "Fire needling therapy for 104 cases of fibromyalgia",
+        "surname": "Chi",
+        "year": "2014"
+      },
+      {
+        "ref": 47,
+        "anchor": "ref47",
+        "title": "Clinical observation of small needle knife combined with amitriptyline and psychological behavior therapy in the treatment of 60 cases of fibromyalgia syndrome",
+        "surname": "Chen",
+        "year": "2014"
+      },
+      {
+        "ref": 48,
+        "anchor": "ref48",
+        "title": "Electroacupuncture in fibromyalgia: results of a controlled trial",
+        "surname": "Deluze",
+        "year": "1992",
+        "pmid": "1477566",
+        "doi": "10.1136/bmj.305.6864.1249"
+      },
+      {
+        "ref": 49,
+        "anchor": "ref49",
+        "surname": "Fu",
+        "year": "2000"
+      },
+      {
+        "ref": 50,
+        "anchor": "ref50",
+        "title": "Treatment of fibromyalgia syndrome with back penetrating acupoint method",
+        "surname": "Guo",
+        "year": "2005"
+      },
+      {
+        "ref": 51,
+        "anchor": "ref51",
+        "title": "Electroacupuncture mitigates TRPV1 overexpression in the central nervous system associated with fibromyalgia in mice",
+        "surname": "Doan",
+        "year": "2024",
+        "pmid": "39063616",
+        "doi": "10.3390/life14070862"
+      },
+      {
+        "ref": 52,
+        "anchor": "ref52",
+        "title": "Functional characterization of nociceptive mechanisms involved in fibromyalgia and electroacupuncture",
+        "surname": "Lottering",
+        "year": "2021",
+        "pmid": "34339711",
+        "doi": "10.1016/j.brainres.2021.147594"
+      },
+      {
+        "ref": 53,
+        "anchor": "ref53",
+        "title": "Electroacupuncture attenuates fibromyalgia pain through increased PD-1 expression in female mice",
+        "surname": "Hsiao",
+        "year": "2025",
+        "pmid": "39851426",
+        "doi": "10.3390/brainsci15010058"
+      },
+      {
+        "ref": 54,
+        "anchor": "ref54",
+        "title": "Electroacupuncture regulates cannabinoid receptor 1 expression in a mouse fibromyalgia model: pharmacological and chemogenetic modulation",
+        "surname": "Yeh",
+        "year": "2024",
+        "pmid": "39768322",
+        "doi": "10.3390/life14121614"
+      },
+      {
+        "ref": 55,
+        "anchor": "ref55",
+        "title": "Effectiveness of complementary and alternative medicine in fibromyalgia syndrome: a network meta-analysis",
+        "surname": "Ye",
+        "year": "2024",
+        "doi": "10.2147/JPR.S455212"
+      },
+      {
+        "ref": 56,
+        "anchor": "ref56",
+        "title": "Temporal summation but not expectations of pain relief predict response to acupuncture treatment in fibromyalgia",
+        "surname": "Murphy",
+        "year": "2024",
+        "pmid": "38734042",
+        "doi": "10.1016/j.jpain.2024.104557"
+      },
+      {
+        "ref": 57,
+        "anchor": "ref57",
+        "title": "Dry needling, trigger point electroacupuncture and motor point electroacupuncture for the treatment of myofascial pain syndrome involving the trapezius: a randomised clinical trial",
+        "surname": "Moro",
+        "year": "2024",
+        "doi": "10.1177/09645284241260496"
+      },
+      {
+        "ref": 58,
+        "anchor": "ref58",
+        "title": "Study on the spinal cord and peripheral mechanisms of electroacupuncture in anti-inflammation and analgesia in rats with fibromyalgia syndrome",
+        "surname": "Huang",
+        "year": "2025",
+        "doi": "10.13702/j.1000-0607.20240123"
+      },
+      {
+        "ref": 59,
+        "anchor": "ref59",
+        "title": "Comparison of efficacy of acupuncture-related therapies in treating acute gouty arthritis: a network meta-analysis of randomized controlled trials",
+        "surname": "Fan",
+        "year": "2024",
+        "pmid": "38576580",
+        "doi": "10.1016/j.heliyon.2024.e28122"
+      },
+      {
+        "ref": 60,
+        "anchor": "ref60",
+        "title": "What is the appropriate acupuncture treatment schedule for chronic pain? Review and analysis of randomized controlled trials",
+        "surname": "Chen",
+        "year": "2019",
+        "pmid": "31316572",
+        "doi": "10.1155/2019/5281039"
+      },
+      {
+        "ref": 61,
+        "anchor": "ref61",
+        "title": "Acupuncture for migraine: a systematic review and meta-regression of randomized controlled trials",
+        "surname": "Li",
+        "year": "2024",
+        "pmid": "38734186",
+        "doi": "10.1016/j.ctim.2024.103048"
+      },
+      {
+        "ref": 62,
+        "anchor": "ref62",
+        "title": "Comparison of efficacy of acupuncture-related therapy in the treatment of rheumatoid arthritis: a network meta-analysis of randomized controlled trials",
+        "surname": "Wan",
+        "year": "2022",
+        "pmid": "35320944",
+        "doi": "10.3389/fimmu.2022.829409"
+      },
+      {
+        "ref": 63,
+        "anchor": "ref63",
+        "title": "Embracing clinical value in traditional Chinese medicine development",
+        "surname": "Zhang",
+        "year": "2024",
+        "doi": "10.1097/HM9.0000000000000139"
+      },
+      {
+        "ref": 64,
+        "anchor": "ref64",
+        "title": "Research trends of acupuncture therapy on fibromyalgia from 2000 to 2021: a bibliometric analysis",
+        "surname": "Yu",
+        "year": "2022",
+        "doi": "10.2147/JPR.S384606"
+      },
+      {
+        "ref": 65,
+        "anchor": "ref65",
+        "title": "Reporting and methodological quality of acupuncture network meta-analyses could be improved: an evidence mapping",
+        "surname": "Wang",
+        "year": "2023",
+        "pmid": "36351510",
+        "doi": "10.1016/j.jclinepi.2022.11.002"
+      },
+      {
+        "ref": 66,
+        "anchor": "ref66",
+        "title": "Comparative efficacy and acceptability of pharmacological, psychological, and neurostimulatory interventions for ADHD in adults: a systematic review and component network meta-analysis",
+        "surname": "Ostinelli",
+        "year": "2025",
+        "doi": "10.1016/S2215-0366(24)00342-8"
+      }
+    ]
+  },
+  {
+    "pmid": "41625751",
+    "url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2025.1710642/full#T1",
+    "doi": "10.3389/fmed.2025.1710642",
+    "sha256": "22fe1af1ad66e26faa1c1f1d6f39a1e9d85ef02e9642b80c1e53aa9f2857f85f",
+    "entries": [
+      {
+        "ref": 1,
+        "anchor": "B1",
+        "title": "Chronic fatigue syndrome and fibromyalgia in Canada: prevalence and associations with six health status indicators",
+        "surname": "Rusu",
+        "year": "2015",
+        "pmid": "25811400",
+        "doi": "10.24095/hpcdp.35.1.02"
+      },
+      {
+        "ref": 2,
+        "anchor": "B2",
+        "title": "2016 Revisions to the 2010/2011 fibromyalgia diagnostic criteria",
+        "surname": "Wolfe",
+        "year": "2016",
+        "pmid": "27916278",
+        "doi": "10.1016/j.semarthrit.2016.08.012"
+      },
+      {
+        "ref": 3,
+        "anchor": "B3",
+        "title": "Fibromyalgia",
+        "surname": "Häuser",
+        "year": "2015",
+        "doi": "10.1038/nrdp.2015.22"
+      },
+      {
+        "ref": 4,
+        "anchor": "B4",
+        "title": "OMERACT fibromyalgia working group. Fibromyalgia syndrome module at OMERACT 9: domain construct",
+        "surname": "Mease",
+        "year": "2009",
+        "doi": "10.3899/jrheum.090367"
+      },
+      {
+        "ref": 5,
+        "anchor": "B5",
+        "title": "Fibromyalgia: an update on clinical characteristics, aetiopathogenesis and treatment",
+        "surname": "Sarzi-Puttini",
+        "year": "2020",
+        "pmid": "33024295",
+        "doi": "10.1038/s41584-020-00506-w"
+      },
+      {
+        "ref": 6,
+        "anchor": "B6",
+        "title": "Managing pain in fibromyalgia: current and future options",
+        "surname": "Clarke",
+        "year": "2025",
+        "pmid": "40679776",
+        "doi": "10.1007/s40265-025-02204-x"
+      },
+      {
+        "ref": 7,
+        "anchor": "B7",
+        "title": "randomised, double-blinded study comparing giving etoricoxib vs. placebo to female patients with fibromyalgia",
+        "surname": "Mahagna",
+        "year": "2016",
+        "doi": "10.1111/ijcp.12760"
+      },
+      {
+        "ref": 8,
+        "anchor": "B8",
+        "title": "EULAR revised recommendations for the management of fibromyalgia",
+        "surname": "Macfarlane",
+        "year": "2017",
+        "pmid": "27377815",
+        "doi": "10.1136/annrheumdis-2016-209724"
+      },
+      {
+        "ref": 9,
+        "anchor": "B9",
+        "title": "Pain modulation in patients with fibromyalgia undergoing acupuncture treatment is associated with fluctuations in serum neuropeptide Y levels",
+        "surname": "Iannuccelli",
+        "year": "2017",
+        "pmid": "28598785"
+      },
+      {
+        "ref": 10,
+        "anchor": "B10",
+        "title": "Transient receptor potential V1 (TRPV1) modulates the therapeutic effects for comorbidity of pain and depression: the common molecular implication for electroacupuncture and omega-3 polyunsaturated fatty acids",
+        "surname": "Lin",
+        "year": "2020",
+        "pmid": "32640285",
+        "doi": "10.1016/j.bbi.2020.06.033"
+      },
+      {
+        "ref": 11,
+        "anchor": "B11",
+        "title": "Electroacupuncture reduces fibromyalgia pain by attenuating the HMGB1, S100B, and TRPV1 signalling pathways in the mouse brain",
+        "surname": "Hsiao",
+        "year": "2022",
+        "pmid": "35341159",
+        "doi": "10.1155/2022/2242074"
+      },
+      {
+        "ref": 12,
+        "anchor": "B12",
+        "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+        "surname": "Page",
+        "year": "2021",
+        "pmid": "33782057",
+        "doi": "10.1136/bmj.n71"
+      },
+      {
+        "ref": 13,
+        "anchor": "B13",
+        "title": "Effects of acupuncture treatment on fibromyalgia symptoms, serotonin, and substance p levels: a randomized sham and placebo-controlled clinical trial",
+        "surname": "Karatay",
+        "year": "2018",
+        "pmid": "29220534",
+        "doi": "10.1093/pm/pnx263"
+      },
+      {
+        "ref": 14,
+        "anchor": "B14",
+        "title": "Improvement in fibromyalgia symptoms with acupuncture: results of a randomized controlled trial",
+        "surname": "Martin",
+        "year": "2006",
+        "pmid": "16770975",
+        "doi": "10.4065/81.6.749"
+      },
+      {
+        "ref": 15,
+        "anchor": "B15",
+        "title": "The effects of acupuncture versus sham acupuncture in the treatment of fibromyalgia: a randomized controlled clinical trial",
+        "surname": "Ugurlu",
+        "year": "2017",
+        "pmid": "28371571"
+      },
+      {
+        "ref": 16,
+        "anchor": "B16",
+        "title": "A randomized clinical trial of acupuncture compared with sham acupuncture in fibromyalgia",
+        "surname": "Assefi",
+        "year": "2005",
+        "pmid": "15998750",
+        "doi": "10.7326/0003-4819-143-1-200507050-00005"
+      },
+      {
+        "ref": 17,
+        "anchor": "B17",
+        "title": "Acupuncture for fibromyalgia in primary care: a randomised controlled trial",
+        "surname": "Vas",
+        "year": "2016",
+        "pmid": "26879181",
+        "doi": "10.1136/acupmed-2015-010950"
+      },
+      {
+        "ref": 18,
+        "anchor": "B18",
+        "title": "Effects of physiotherapy vs. acupuncture in quality of life, pain, stiffness, difficulty to work and depression of women with fibromyalgia: a randomized controlled trial",
+        "surname": "Garrido-Ardila",
+        "year": "2021",
+        "pmid": "34501213",
+        "doi": "10.3390/jcm10173765"
+      },
+      {
+        "ref": 19,
+        "anchor": "B19",
+        "title": "Effects of acupuncture on oxidative stress mechanisms, pain, and quality of life in fibromyalgia: a prospective study from Türkiye",
+        "surname": "Aydin Özaslan",
+        "year": "2024",
+        "pmid": "40740183",
+        "doi": "10.5606/tftrd.2024.14372"
+      },
+      {
+        "ref": 20,
+        "anchor": "B20",
+        "title": "Observations on the therapeutic effect of acupuncture on fibromyalgia syndrome",
+        "surname": "Gong",
+        "year": "2010"
+      },
+      {
+        "ref": 21,
+        "anchor": "B21",
+        "title": "Observation on therapeutic effect of acupuncture at Huatuo Jiaji acupoints combined with electroacupuncture on fibromyalgia syndrome",
+        "surname": "Wu",
+        "year": "2022"
+      },
+      {
+        "ref": 22,
+        "anchor": "B22",
+        "title": "Clinical study on treatment of fibromyalgia syndrome with penetration needling at the back",
+        "surname": "Guo",
+        "year": "2005",
+        "pmid": "16312890",
+        "doi": "10.13703/j.0255-2930.2005.02.010"
+      },
+      {
+        "ref": 23,
+        "anchor": "B23",
+        "title": "42 cases of clinical observation on fibromyoma syndrome with typing treatment based on differentiation of symptoms and signs according to acupuncture",
+        "surname": "Wang",
+        "year": "2004"
+      },
+      {
+        "ref": 24,
+        "anchor": "B24",
+        "title": "Clinical analysis of acupuncture treatment for fibromyalgia in 30 cases",
+        "surname": "Liu",
+        "year": "2002"
+      },
+      {
+        "ref": 25,
+        "anchor": "B25",
+        "title": "Observations on the therapeutic effect of abdominal acupuncture combining with anti-depressant on fibromyalgia syndrome",
+        "surname": "Yang",
+        "year": "2015",
+        "doi": "10.19288/j.cnki.issn.1000-2723.2015.05.012"
+      },
+      {
+        "ref": 26,
+        "anchor": "B26",
+        "title": "Effectiveness of acupuncture vs. core stability training in balance and functional capacity of women with fibromyalgia: a randomized controlled trial",
+        "surname": "Garrido-Ardila",
+        "year": "2020",
+        "pmid": "32204612",
+        "doi": "10.1177/0269215520911992"
+      },
+      {
+        "ref": 27,
+        "anchor": "B27",
+        "title": "A randomized clinical trial of fibromyalgia treatment with acupuncture compared with fluoxetine",
+        "surname": "Hadianfard",
+        "year": "2012",
+        "pmid": "23285415"
+      },
+      {
+        "ref": 28,
+        "anchor": "B28",
+        "title": "Effect of acupuncture on the sleep and life quality in the fibromyalgia syndrome patients",
+        "surname": "Ye",
+        "year": "2019"
+      },
+      {
+        "ref": 29,
+        "anchor": "B29",
+        "title": "Treatment of fibromyalgia with formula acupuncture: investigation of needle placement, needle stimulation, and treatment frequency",
+        "surname": "Harris",
+        "year": "2005",
+        "pmid": "16131290",
+        "doi": "10.1089/acm.2005.11.663"
+      },
+      {
+        "ref": 30,
+        "anchor": "B30",
+        "title": "RoB 2: a revised tool for assessing risk of bias in randomised trials",
+        "surname": "Sterne",
+        "year": "2019",
+        "pmid": "31462531",
+        "doi": "10.1136/bmj.l4898"
+      },
+      {
+        "ref": 31,
+        "anchor": "B31",
+        "title": "The development methods of official GRADE articles and requirements for claiming the use of GRADE—a statement by the GRADE guidance group",
+        "surname": "Schünemann",
+        "year": "2023",
+        "doi": "10.1016/j.jclinepi.2023.05.010"
+      },
+      {
+        "ref": 32,
+        "anchor": "B32",
+        "title": "Fernández-de-Las-Peñas C, Navarro-Santana MJ, Plaza-Manzano G. Efficacy of dry needling and acupuncture in patients with fibromyalgia: a systematic review and meta-analysis",
+        "surname": "Valera-Calero",
+        "year": "2022",
+        "doi": "10.3390/ijerph19169904"
+      },
+      {
+        "ref": 33,
+        "anchor": "B33",
+        "title": "Effect of Acupuncture on pain, fatigue, sleep, physical function, stiffness, well-being, and safety in fibromyalgia: a systematic review and meta-analysis",
+        "surname": "Zheng",
+        "year": "2022",
+        "pmid": "35140516",
+        "doi": "10.2147/JPR.S351320"
+      },
+      {
+        "ref": 34,
+        "anchor": "B34",
+        "title": "Fibromyalgia: pathogenesis, mechanisms, diagnosis and treatment options update",
+        "surname": "Siracusa",
+        "year": "2021",
+        "pmid": "33918736",
+        "doi": "10.3390/ijms22083891"
+      },
+      {
+        "ref": 35,
+        "anchor": "B35",
+        "title": "Central sensitivity and fibromyalgia",
+        "surname": "Mezhov",
+        "year": "2021",
+        "pmid": "34139045",
+        "doi": "10.1111/imj.15430"
+      },
+      {
+        "ref": 36,
+        "anchor": "B36",
+        "title": "Fibromyalgia and inflammation: unrevealing the connection",
+        "surname": "García-Domínguez",
+        "year": "2025",
+        "pmid": "39996743",
+        "doi": "10.3390/cells14040271"
+      },
+      {
+        "ref": 37,
+        "anchor": "B37",
+        "title": "Micro-inflammation related gene signatures are associated with clinical features and immune status of fibromyalgia",
+        "surname": "Yao",
+        "year": "2023",
+        "pmid": "37670381",
+        "doi": "10.1186/s12967-023-04477-w"
+      },
+      {
+        "ref": 38,
+        "anchor": "B38",
+        "title": "Fibromyalgia: a review of the pathophysiological mechanisms and multidisciplinary treatment strategies",
+        "surname": "Jurado-Priego",
+        "year": "2024",
+        "pmid": "39062116",
+        "doi": "10.3390/biomedicines12071543"
+      },
+      {
+        "ref": 39,
+        "anchor": "B39",
+        "title": "Study on the spinal cord and peripheral mechanisms of electroacupuncture in antiinflammation and analgesia in rats with fibromyalgia syndrome",
+        "surname": "Huang",
+        "year": "2025",
+        "doi": "10.13702/j.1000-0607.20250043"
+      },
+      {
+        "ref": 40,
+        "anchor": "B40",
+        "title": "Fibromyalgia: centralized pain processing and neuroimaging",
+        "surname": "Richard",
+        "year": "2019",
+        "pmid": "31322995",
+        "doi": "10.1176/appi.neuropsych.19050107"
+      },
+      {
+        "ref": 41,
+        "anchor": "B41",
+        "title": "Greater somatosensory afference with acupuncture increases primary somatosensory connectivity and alleviates fibromyalgia pain via insular γ-aminobutyric acid: a randomized neuroimaging trial",
+        "surname": "Mawla",
+        "year": "2021",
+        "pmid": "33314799",
+        "doi": "10.1002/art.41620"
+      },
+      {
+        "ref": 42,
+        "anchor": "B42",
+        "title": "Mechanism of peripheral nerve stimulation in chronic pain",
+        "surname": "Lin",
+        "year": "2020",
+        "pmid": "32804230",
+        "doi": "10.1093/pm/pnaa164"
+      },
+      {
+        "ref": 43,
+        "anchor": "B43",
+        "title": "Effects of internal heat-type acupuncture needle intervention on chronic soft tissue pain based on central sensitization in the spinal cord",
+        "surname": "Duan",
+        "year": "2021"
+      },
+      {
+        "ref": 44,
+        "anchor": "B44",
+        "title": "Electroacupuncture reduces chronic fibromyalgia pain through attenuation of transient receptor potential vanilloid 1 signaling pathway in mouse brains",
+        "surname": "Yen",
+        "year": "2020",
+        "pmid": "32774811",
+        "doi": "10.22038/ijbms.2020.39708.9408"
+      },
+      {
+        "ref": 45,
+        "anchor": "B45",
+        "title": "Study on the expressions of TRP,IL-1 and TNF-a in serum of caseswith fibromyalgia syndrome and the intervention of diacerein",
+        "surname": "Wen",
+        "year": "2017"
+      },
+      {
+        "ref": 46,
+        "anchor": "B46",
+        "title": "Critical roles of TRPV2 channels, histamine H1 and adenosine A1 receptors in the initiation of acupoint signals for acupuncture analgesia",
+        "surname": "Huang",
+        "year": "2018",
+        "pmid": "29695862",
+        "doi": "10.1038/s41598-018-24654-y"
+      },
+      {
+        "ref": 47,
+        "anchor": "B47",
+        "title": "Fibromyalgia",
+        "surname": "Bair",
+        "year": "2020",
+        "doi": "10.7326/AITC202003030"
+      },
+      {
+        "ref": 48,
+        "anchor": "B48",
+        "title": "Acupuncture promotes muscle cells ATP metabolism in ST36 acupoint local exerting effect by activating TRPV1/CaMKII/AMPK/PGC1α signaling pathway",
+        "surname": "Chen",
+        "year": "2025",
+        "pmid": "40660305",
+        "doi": "10.1186/s13020-025-01169-z"
+      },
+      {
+        "ref": 49,
+        "anchor": "B49",
+        "title": "Research progress on mechanism of acupuncture in treatment of fibromyalgia syndrome in recent",
+        "surname": "Chen",
+        "year": "2024"
+      },
+      {
+        "ref": 50,
+        "anchor": "B50",
+        "title": "Dry needling increases antioxidant activity and grip force in a rat model of muscle pain",
+        "surname": "Felber",
+        "year": "2022",
+        "pmid": "34894763",
+        "doi": "10.1177/09645284211056941"
+      },
+      {
+        "ref": 51,
+        "anchor": "B51",
+        "title": "Patients with fibromyalgia, depression, and/or anxiety and sex differences",
+        "surname": "Henao-Pérez",
+        "year": "2022",
+        "pmid": "35818673",
+        "doi": "10.1177/15579883221110351"
+      },
+      {
+        "ref": 52,
+        "anchor": "B52",
+        "title": "Efficacy and mechanism of acupuncture in animal models of depressive-like behaviors: a systematic review and meta-analysis",
+        "surname": "Huang",
+        "year": "2024",
+        "pmid": "38426019",
+        "doi": "10.3389/fnins.2024.1330594"
+      },
+      {
+        "ref": 53,
+        "anchor": "B53",
+        "title": "Electroacupuncture regulate hypothalamic-pituitary-adrenal axis and enhance hippocampal serotonin system in a rat model of depression",
+        "surname": "Le",
+        "year": "2016",
+        "pmid": "26773866",
+        "doi": "10.1016/j.neulet.2016.01.004"
+      },
+      {
+        "ref": 54,
+        "anchor": "B54",
+        "title": "Prefrontal-limbic change in dopamine turnover by acupuncture in maternally separated rat pups",
+        "surname": "Kwon",
+        "year": "2012",
+        "pmid": "22714092",
+        "doi": "10.1007/s11064-012-0830-1"
+      },
+      {
+        "ref": 55,
+        "anchor": "B55",
+        "title": "Antidepressant-like effects of acupuncture-insights from DNA methylation and histone modifications of brain-derived neurotrophic factor",
+        "surname": "Jiang",
+        "year": "2018",
+        "pmid": "29636708",
+        "doi": "10.3389/fpsyt.2018.00102"
+      },
+      {
+        "ref": 56,
+        "anchor": "B56",
+        "title": "Acupuncture stimulation at HT7 alleviates depression-induced behavioral changes via regulation of the serotonin system in the prefrontal cortex of maternally-separated rat pups",
+        "surname": "Park",
+        "year": "2012",
+        "pmid": "22627707",
+        "doi": "10.1007/s12576-012-0211-1"
+      },
+      {
+        "ref": 57,
+        "anchor": "B57",
+        "title": "Regularity of acupoints selection in the treatment of fibromyalgia syndrome by acupuncture and related therapies",
+        "surname": "Chen",
+        "year": "2021"
+      },
+      {
+        "ref": 58,
+        "anchor": "B58",
+        "title": "basic introduction to fixed-effect and random-effects models for meta-analysis",
+        "surname": "Borenstein",
+        "year": "2010",
+        "doi": "10.1002/jrsm.12"
+      }
+    ]
+  },
+  {
+    "pmid": "41919066",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#t0001",
+    "doi": "10.2147/JPR.S568235",
+    "sha256": "c445d3d8a92be156acdbe136d0dbe34d8bf89f7b913901065303bc65303ef1d3",
+    "entries": [
+      {
+        "ref": 1,
+        "anchor": "cit0001",
+        "title": "The American College of Rheumatology preliminary diagnostic criteria for fibromyalgia and measurement of symptom severity",
+        "surname": "Wolfe",
+        "year": "2010",
+        "pmid": "20461783",
+        "doi": "10.1002/acr.20140"
+      },
+      {
+        "ref": 2,
+        "anchor": "cit0002",
+        "title": "Diagnostic criteria for fibromyalgia: critical review and future perspectives",
+        "surname": "Galvez-Sánchez",
+        "year": "2020",
+        "pmid": "32340369",
+        "doi": "10.3390/jcm9041219"
+      },
+      {
+        "ref": 3,
+        "anchor": "cit0003",
+        "title": "Impact of fibromyalgia on alpha-2 EEG power spectrum in the resting condition: a descriptive correlational study",
+        "surname": "Villafaina",
+        "year": "2019",
+        "pmid": "31058192",
+        "doi": "10.1155/2019/7851047"
+      },
+      {
+        "ref": 4,
+        "anchor": "cit0004",
+        "title": "Cost-effectiveness and cost-utility of exposure-based vs. traditional cognitive behavior therapy for fibromyalgia: results from a randomized controlled trial",
+        "surname": "Hedman-Lagerlöf",
+        "year": "2025",
+        "pmid": "40107589",
+        "doi": "10.1016/j.jpain.2025.105375"
+      },
+      {
+        "ref": 5,
+        "anchor": "cit0005",
+        "title": "Social costs associated with fibromyalgia in Spain",
+        "surname": "Oliva-Moreno",
+        "year": "2024",
+        "pmid": "38997577",
+        "doi": "10.1186/s13561-024-00527-1"
+      },
+      {
+        "ref": 6,
+        "anchor": "cit0006",
+        "title": "Chronicity rhetoric in health and welfare systems inhibits patient recovery: a qualitative, ethnographic study of fibromyalgia care",
+        "surname": "Cupit",
+        "year": "2025",
+        "pmid": "40561591",
+        "doi": "10.1016/j.socscimed.2025.118313"
+      },
+      {
+        "ref": 7,
+        "anchor": "cit0007",
+        "title": "Fibromyalgia: advances in pathophysiology, diagnostic biomarkers, genetic insights, multisystemic involvement, and treatment updates and multidisciplinary interventions",
+        "surname": "Benjamin",
+        "year": "2025",
+        "pmid": "40582925",
+        "doi": "10.1016/j.disamonth.2025.101965"
+      },
+      {
+        "ref": 8,
+        "anchor": "cit0008",
+        "title": "EULAR revised recommendations for the management of fibromyalgia",
+        "surname": "Macfarlane",
+        "year": "2017",
+        "pmid": "27377815",
+        "doi": "10.1136/annrheumdis-2016-209724"
+      },
+      {
+        "ref": 9,
+        "anchor": "cit0009",
+        "title": "Antipsychotics for fibromyalgia in adults",
+        "surname": "Walitt",
+        "year": "2016",
+        "pmid": "27251337",
+        "doi": "10.1002/14651858.CD011804.pub2"
+      },
+      {
+        "ref": 10,
+        "anchor": "cit0010",
+        "title": "Guidelines on the management of fibromyalgia syndrome – a systematic review",
+        "surname": "Häuser",
+        "year": "2010",
+        "pmid": "19264521",
+        "doi": "10.1016/j.ejpain.2009.01.006"
+      },
+      {
+        "ref": 11,
+        "anchor": "cit0011",
+        "title": "Adherence to depression treatment in primary care: a randomized clinical trial",
+        "surname": "Sirey",
+        "year": "2017",
+        "pmid": "28973066",
+        "doi": "10.1001/jamapsychiatry.2017.3047"
+      },
+      {
+        "ref": 12,
+        "anchor": "cit0012",
+        "title": "The role of the vagus nerve in fibromyalgia syndrome",
+        "surname": "Martins",
+        "year": "2021",
+        "pmid": "34710514",
+        "doi": "10.1016/j.neubiorev.2021.10.021"
+      },
+      {
+        "ref": 13,
+        "anchor": "cit0013",
+        "title": "Managing Pain in Fibromyalgia: current and Future Options",
+        "surname": "Clarke",
+        "year": "2025",
+        "pmid": "40679776",
+        "doi": "10.1007/s40265-025-02204-x"
+      },
+      {
+        "ref": 14,
+        "anchor": "cit0014",
+        "title": "Electroacupuncture regulates sympathetic nerve through the NTSGlu ‐ RVLM circuit to relieve spontaneous pain in SNI rats",
+        "surname": "Chen",
+        "year": "2025",
+        "pmid": "40150822",
+        "doi": "10.1111/cns.70327"
+      },
+      {
+        "ref": 15,
+        "anchor": "cit0015",
+        "title": "Efficacy of different acupuncture techniques for pain and dysfunction in patients with knee osteoarthritis: a randomized controlled trial",
+        "surname": "Sun",
+        "year": "2025",
+        "pmid": "39961986",
+        "doi": "10.1007/s40122-025-00713-x"
+      },
+      {
+        "ref": 16,
+        "anchor": "cit0016",
+        "title": "Treatment of Insomnia with traditional chinese medicine presents a promising prospect",
+        "surname": "Zhang",
+        "year": "2025",
+        "pmid": "40251853",
+        "doi": "10.1002/ptr.8495"
+      },
+      {
+        "ref": 17,
+        "anchor": "cit0017",
+        "title": "Acupuncture for primary insomnia: effectiveness, safety, mechanisms and recommendations for clinical practice",
+        "surname": "Zhao",
+        "year": "2024",
+        "pmid": "38232645",
+        "doi": "10.1016/j.smrv.2023.101892"
+      },
+      {
+        "ref": 18,
+        "anchor": "cit0018",
+        "title": "A systematic review of systematic reviews and a pooled meta-analysis on complementary and integrative medicine for improving cancer-related fatigue",
+        "surname": "Belloni",
+        "year": "2023",
+        "pmid": "36566113",
+        "doi": "10.1016/j.clinthera.2022.12.001"
+      },
+      {
+        "ref": 19,
+        "anchor": "cit0019",
+        "title": "Development of evidence-based chinese medicine clinical service recommendations for cancer palliative care using delphi approach based on the evidence to decision framework",
+        "surname": "Wong",
+        "year": "2020",
+        "pmid": "32646246",
+        "doi": "10.1177/1534735420940418"
+      },
+      {
+        "ref": 20,
+        "anchor": "cit0020",
+        "title": "Acupuncture and sleep quality among patients with Parkinson disease: a randomized clinical trial",
+        "surname": "Yan",
+        "year": "2024",
+        "pmid": "38922617",
+        "doi": "10.1001/jamanetworkopen.2024.17862"
+      },
+      {
+        "ref": 21,
+        "anchor": "cit0021",
+        "title": "Effect of acupuncture on menopausal depressive disorder and serum hormone levels: a systematic review and meta-analysis",
+        "surname": "He",
+        "year": "2025",
+        "pmid": "40727855",
+        "doi": "10.3389/fpsyt.2025.1591389"
+      },
+      {
+        "ref": 22,
+        "anchor": "cit0022",
+        "title": "Effects of acupuncture versus placebo on clinical status and potential specific effects in Fibromyalgia: an umbrella review of 11 meta-analyses",
+        "surname": "Araya-Quintanilla",
+        "year": "2024",
+        "pmid": "39165909",
+        "doi": "10.1177/1759720X241271775"
+      },
+      {
+        "ref": 23,
+        "anchor": "cit0023",
+        "title": "Effectiveness of complementary and alternative medicine in fibromyalgia syndrome: a network meta-analysis",
+        "surname": "Ye",
+        "year": "2024",
+        "pmid": "38268732",
+        "doi": "10.2147/JPR.S439906"
+      },
+      {
+        "ref": 24,
+        "anchor": "cit0024",
+        "title": "Effectiveness of non-pharmacological interventions for fibromyalgia and quality of review methods: an overview of Cochrane Reviews",
+        "surname": "Bidonde",
+        "year": "2023",
+        "pmid": "37598586",
+        "doi": "10.1016/j.semarthrit.2023.152248"
+      },
+      {
+        "ref": 25,
+        "anchor": "cit0025",
+        "title": "Acupuncture for treating fibromyalgia",
+        "surname": "Deare",
+        "year": "2013",
+        "pmid": "23728665",
+        "doi": "10.1002/14651858.CD007070.pub2"
+      },
+      {
+        "ref": 26,
+        "anchor": "cit0026",
+        "title": "Acupuncture therapy for fibromyalgia: a systematic review and meta-analysis of randomized controlled trials",
+        "surname": "Zhang",
+        "year": "2019",
+        "pmid": "30787631",
+        "doi": "10.2147/JPR.S186227"
+      },
+      {
+        "ref": 27,
+        "anchor": "cit0027",
+        "title": "Effectiveness of acupuncture on clinical outcomes in patients with fibromyalgia: an overview of systematic reviews and meta-analyses",
+        "surname": "Araya-Quintanilla",
+        "year": "2025",
+        "pmid": "40397389",
+        "doi": "10.1177/10538127251344497"
+      },
+      {
+        "ref": 28,
+        "anchor": "cit0028",
+        "title": "Effect of acupuncture on pain, fatigue, sleep, physical function, stiffness, well-being, and safety in fibromyalgia: a systematic review and meta-analysis",
+        "surname": "Zheng",
+        "year": "2022",
+        "pmid": "35140516",
+        "doi": "10.2147/JPR.S351320"
+      },
+      {
+        "ref": 29,
+        "anchor": "cit0029",
+        "title": "Acupuncture for fibromyalgia: a review based on multidimensional evidence",
+        "surname": "Han",
+        "year": "2023",
+        "pmid": "36599648",
+        "doi": "10.1142/S0192415X23500143"
+      },
+      {
+        "ref": 30,
+        "anchor": "cit0030",
+        "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+        "surname": "Page",
+        "year": "2021",
+        "pmid": "33782057",
+        "doi": "10.1136/bmj.n71"
+      },
+      {
+        "ref": 31,
+        "anchor": "cit0031",
+        "surname": "Higgins",
+        "year": "2024"
+      },
+      {
+        "ref": 32,
+        "anchor": "cit0032",
+        "title": "Sustained efficacy of dry needling therapy in a 12-week trial in fibromyalgia patients",
+        "surname": "Rivas",
+        "year": "2018",
+        "doi": "10.1007/s00198-018-4465-1"
+      },
+      {
+        "ref": 33,
+        "anchor": "cit0033",
+        "title": "Does acupuncture help reduce pain in patients with fibromyalgia?",
+        "surname": "Clauw",
+        "year": "2005",
+        "pmid": "16932634",
+        "doi": "10.1038/ncprheum0065"
+      },
+      {
+        "ref": 34,
+        "anchor": "cit0034",
+        "title": "Effects of yoga and the addition of Tui Na in patients with fibromyalgia",
+        "surname": "da Silva",
+        "year": "2007",
+        "pmid": "18166122",
+        "doi": "10.1089/acm.2007.0615"
+      },
+      {
+        "ref": 35,
+        "anchor": "cit0035",
+        "title": "Effects of Shiatsu in the management of fibromyalgia symptoms: a controlled pilot study",
+        "surname": "Yuan",
+        "year": "2013",
+        "pmid": "23830713",
+        "doi": "10.1016/j.jmpt.2013.05.019"
+      },
+      {
+        "ref": 36,
+        "anchor": "cit0036",
+        "title": "Effects of group acupuncture among women with fibromyalgia",
+        "surname": "Mist",
+        "year": "2016",
+        "doi": "10.1089/acm.2016.29003.abstracts"
+      },
+      {
+        "ref": 37,
+        "anchor": "cit0037",
+        "title": "Acupuncture promotes sensorimotor network neuroplasticity in fibromyalgia",
+        "surname": "Mawla",
+        "year": "2019",
+        "doi": "10.1089/acm.2019.29074.abstracts"
+      },
+      {
+        "ref": 38,
+        "anchor": "cit0038",
+        "title": "Partially randomized patient preference trial: comparative evaluation of fibromyalgia between acupuncture and cupping therapy (PRPP-FACT)",
+        "surname": "Cao",
+        "year": "2020",
+        "pmid": "33176272",
+        "doi": "10.1016/j.ctcp.2020.101255"
+      },
+      {
+        "ref": 39,
+        "anchor": "cit0039",
+        "title": "Pressure pain threshold and perceived impact of pain differentially predict short-term and long-term pain reduction following acupuncture in fibromyalgia",
+        "surname": "Murphy",
+        "year": "2025",
+        "pmid": "39915157",
+        "doi": "10.1016/j.joim.2025.01.005"
+      },
+      {
+        "ref": 40,
+        "anchor": "cit0040",
+        "title": "Pre-treatment μ-opioid receptor (MOR) availability in vivo differentially predicts analgesic response to verum and sham acupuncture in chronic pain patients",
+        "surname": "Love",
+        "year": "2013",
+        "doi": "10.1089/acm.2013.1502a"
+      },
+      {
+        "ref": 41,
+        "anchor": "cit0041",
+        "title": "Abdominal acupuncture changes cortical responses to nociceptive stimuli in fibromyalgia patients",
+        "surname": "De Tommaso",
+        "year": "2014",
+        "pmid": "24836741",
+        "doi": "10.1111/cns.12280"
+      },
+      {
+        "ref": 42,
+        "anchor": "cit0042",
+        "title": "Effects of music in combination with vibration in acupuncture points on the treatment of fibromyalgia",
+        "surname": "Weber",
+        "year": "2015",
+        "pmid": "25635925",
+        "doi": "10.1089/acm.2014.0199"
+      },
+      {
+        "ref": 43,
+        "anchor": "cit0043",
+        "title": "Effects of dry needling on spinal mobility and trigger points in patients with fibromyalgia syndrome",
+        "surname": "Castro-Sanchez",
+        "year": "2017",
+        "pmid": "28158152",
+        "doi": "10.36076/ppj/2017/52"
+      },
+      {
+        "ref": 44,
+        "anchor": "cit0044",
+        "title": "Quantitative Data for Transcutaneous Electrical Nerve Stimulation and Acupuncture Effectiveness in Treatment of Fibromyalgia Syndrome",
+        "surname": "Yüksel",
+        "year": "2019",
+        "pmid": "30949223",
+        "doi": "10.1155/2019/9684649"
+      },
+      {
+        "ref": 45,
+        "anchor": "cit0045",
+        "title": "Effectiveness of acupuncture vs. core stability training in balance and functional capacity of women with fibromyalgia: a randomized controlled trial",
+        "surname": "Garrido-Ardila",
+        "year": "2020",
+        "pmid": "32204612",
+        "doi": "10.1177/0269215520911992"
+      },
+      {
+        "ref": 46,
+        "anchor": "cit0046",
+        "title": "A comparison between the effects of vibration exercise and needle therapy on fibromyalgia symptoms and well-being in community-dwelling older adults: a randomized control study",
+        "surname": "Moawd",
+        "year": "2024",
+        "pmid": "39141955",
+        "doi": "10.1016/j.gerinurse.2024.07.040"
+      },
+      {
+        "ref": 47,
+        "anchor": "cit0047",
+        "title": "Dry needling in people with fibromyalgia: a randomized controlled trial of its effects on pain sensitivity and pain catastrophizing influence",
+        "surname": "Vicente-Mampel",
+        "year": "2024",
+        "pmid": "39641330",
+        "doi": "10.1002/pmrj.13289"
+      },
+      {
+        "ref": 48,
+        "anchor": "cit0048",
+        "title": "Validation of questionnaire-based response criteria of treatment efficacy in the fibromyalgia syndrome",
+        "surname": "Finckh",
+        "year": "1998",
+        "pmid": "9668734",
+        "doi": "10.1002/art.1790110207"
+      },
+      {
+        "ref": 49,
+        "anchor": "cit0049",
+        "title": "Manual acupuncture in fibromyalgia: a long-term pilot study",
+        "surname": "Sandberg",
+        "year": "1999",
+        "doi": "10.1300/J094v07n03_04"
+      },
+      {
+        "ref": 50,
+        "anchor": "cit0050",
+        "title": "A randomized clinical trial of acupuncture compared with sham acupuncture in fibromyalgia",
+        "surname": "Assefi",
+        "year": "2005",
+        "pmid": "15998750",
+        "doi": "10.7326/0003-4819-143-1-200507050-00005"
+      },
+      {
+        "ref": 51,
+        "anchor": "cit0051",
+        "title": "Comparison of clinical and evoked pain measures in fibromyalgia",
+        "surname": "Harris",
+        "year": "2006",
+        "pmid": "16814691",
+        "doi": "10.1016/j.jpain.2006.01.455"
+      },
+      {
+        "ref": 52,
+        "anchor": "cit0052",
+        "title": "Pressure pain sensitivity and insular combined glutamate and glutamine (Glx) are associated with subsequent clinical response to sham but not traditional acupuncture in patients who have chronic pain",
+        "surname": "Harte",
+        "year": "2013",
+        "pmid": "24761170",
+        "doi": "10.1089/acu.2013.0965"
+      },
+      {
+        "ref": 53,
+        "anchor": "cit0053",
+        "title": "Acupuncture for Fibromyalgia in Primary Care: a Randomised Controlled Trial",
+        "surname": "Vas",
+        "year": "2016",
+        "pmid": "26879181",
+        "doi": "10.1136/acupmed-2015-010950"
+      },
+      {
+        "ref": 54,
+        "anchor": "cit0054",
+        "title": "Evoked pressure pain sensitivity is associated with differential analgesic response to verum and sham acupuncture in fibromyalgia",
+        "surname": "Zucker",
+        "year": "2017",
+        "pmid": "28340147",
+        "doi": "10.1093/pm/pnx001"
+      },
+      {
+        "ref": 55,
+        "anchor": "cit0055",
+        "title": "Randomized controlled trial of acupuncture for women with fibromyalgia: group acupuncture with traditional Chinese medicine diagnosis-based point selection",
+        "surname": "Mist",
+        "year": "2018",
+        "pmid": "29447382",
+        "doi": "10.1093/pm/pnx322"
+      },
+      {
+        "ref": 56,
+        "anchor": "cit0056",
+        "title": "Improvement in clinical outcomes after dry needling versus myofascial release on pain pressure thresholds, quality of life, fatigue, pain intensity, quality of sleep, anxiety, and depression in patients with fibromyalgia syndrome",
+        "surname": "Castro Sánchez",
+        "year": "2019",
+        "pmid": "29681188",
+        "doi": "10.1080/09638288.2018.1461259"
+      },
+      {
+        "ref": 57,
+        "anchor": "cit0057",
+        "title": "Treatment of fibromyalgia with formula acupuncture: investigation of needle placement, needle stimulation, and treatment frequency",
+        "surname": "Harris",
+        "year": "2005",
+        "pmid": "16131290",
+        "doi": "10.1089/acm.2005.11.663"
+      },
+      {
+        "ref": 58,
+        "anchor": "cit0058",
+        "title": "A randomized controlled trial of acupuncture added to usual treatment for fibromyalgia",
+        "surname": "Targino",
+        "year": "2008",
+        "pmid": "18758677",
+        "doi": "10.2340/16501977-0216"
+      },
+      {
+        "ref": 59,
+        "anchor": "cit0059",
+        "title": "Traditional Chinese acupuncture and placebo (sham) acupuncture are differentiated by their effects on mu-opioid receptors (MORs)",
+        "surname": "Harris",
+        "year": "2009",
+        "pmid": "19501658",
+        "doi": "10.1016/j.neuroimage.2009.05.083"
+      },
+      {
+        "ref": 60,
+        "anchor": "cit0060",
+        "title": "A randomized clinical trial of fibromyalgia treatment with acupuncture compared with fluoxetine",
+        "surname": "Hadianfard",
+        "year": "2012",
+        "pmid": "23285415"
+      },
+      {
+        "ref": 61,
+        "anchor": "cit0061",
+        "title": "Short-term improvement following dry needle stimulation of tender points in fibromyalgia",
+        "surname": "Casanueva",
+        "year": "2014",
+        "pmid": "23609584",
+        "doi": "10.1007/s00296-013-2759-3"
+      },
+      {
+        "ref": 62,
+        "anchor": "cit0062",
+        "title": "Short-term complementary and alternative medicine on quality of life in women with fibromyalgia",
+        "surname": "Dias",
+        "year": "2016",
+        "pmid": "26778226",
+        "doi": "10.1016/S2095-4964(16)60235-2"
+      },
+      {
+        "ref": 63,
+        "anchor": "cit0063",
+        "title": "Effects of acupuncture treatment on fibromyalgia symptoms, serotonin, and substance P levels: a randomized sham and placebo-controlled clinical trial",
+        "surname": "Karatay",
+        "year": "2018",
+        "pmid": "29220534",
+        "doi": "10.1093/pm/pnx263"
+      },
+      {
+        "ref": 64,
+        "anchor": "cit0064",
+        "title": "Benefits of dry needling of myofascial trigger points on autonomic function and photoelectric plethysmography in patients with fibromyalgia syndrome",
+        "surname": "Castro-Sánchez",
+        "year": "2020",
+        "pmid": "31986897",
+        "doi": "10.1136/acupmed-2017-011504"
+      },
+      {
+        "ref": 65,
+        "anchor": "cit0065",
+        "title": "Comparison between acupuncture and nutraceutical treatment with Migratens(®) in patients with fibromyalgia syndrome: a prospective randomized clinical trial",
+        "surname": "Schweiger",
+        "year": "2020",
+        "pmid": "32204554",
+        "doi": "10.3390/nu12030821"
+      },
+      {
+        "ref": 66,
+        "anchor": "cit0066",
+        "title": "Effects of Physiotherapy vs. Acupuncture in quality of life, pain, stiffness, difficulty to work and depression of women with fibromyalgia: a randomized controlled trial",
+        "surname": "Garrido-Ardila",
+        "year": "2021",
+        "pmid": "34501213",
+        "doi": "10.3390/jcm10173765"
+      },
+      {
+        "ref": 67,
+        "anchor": "cit0067",
+        "title": "Acupuncture effects on pain and health status in women with fibromyalgia: a randomized clinical trial",
+        "surname": "Baelz",
+        "year": "2023",
+        "doi": "10.4025/actascihealthsci.v45i1.61315"
+      },
+      {
+        "ref": 68,
+        "anchor": "cit0068",
+        "title": "Electroacupuncture in fibromyalgia: results of a controlled trial",
+        "surname": "Deluze",
+        "year": "1992",
+        "pmid": "1477566",
+        "doi": "10.1136/bmj.305.6864.1249"
+      },
+      {
+        "ref": 69,
+        "anchor": "cit0069",
+        "title": "Improvement in fibromyalgia symptoms with acupuncture: results of a randomized controlled trial",
+        "surname": "Martin",
+        "year": "2006",
+        "pmid": "16770975",
+        "doi": "10.4065/81.6.749"
+      },
+      {
+        "ref": 70,
+        "anchor": "cit0070",
+        "title": "Effects of acupuncture to treat fibromyalgia: a preliminary randomised controlled trial",
+        "surname": "Itoh",
+        "year": "2010",
+        "pmid": "20331844",
+        "doi": "10.1186/1749-8546-5-11"
+      },
+      {
+        "ref": 71,
+        "anchor": "cit0071",
+        "title": "Pulsed laser acupuncture in the treatment of pain and heart rate variability in fibromyalgia patients: a pilot randomized clinical trial",
+        "surname": "Boggiss",
+        "year": "2022",
+        "pmid": "37041781",
+        "doi": "10.34172/jlms.2022.53"
+      },
+      {
+        "ref": 72,
+        "anchor": "cit0072",
+        "title": "Effect of systemic and auricular acupuncture with a 2/100 Hz frequency and nogier frequency in fibromyalgia: a randomized clinical trial, pilot study",
+        "surname": "Moreira",
+        "year": "2023",
+        "pmid": "37609769",
+        "doi": "10.51507/j.jams.2023.16.4.139"
+      },
+      {
+        "ref": 73,
+        "anchor": "cit0073",
+        "title": "Temporal summation but not expectations of pain relief predict response to acupuncture treatment in fibromyalgia",
+        "surname": "Murphy",
+        "year": "2024",
+        "pmid": "38986891",
+        "doi": "10.1016/j.jpain.2024.104622"
+      },
+      {
+        "ref": 74,
+        "anchor": "cit0074",
+        "title": "Comparing verum and sham acupuncture in fibromyalgia syndrome: a systematic review and meta-analysis",
+        "surname": "Kim",
+        "year": "2019",
+        "pmid": "31534469",
+        "doi": "10.1155/2019/8757685"
+      },
+      {
+        "ref": 75,
+        "anchor": "cit0075",
+        "title": "Lengthened cutaneous silent period in fibromyalgia suggesting central sensitization as a pathogenesis",
+        "surname": "Baek",
+        "year": "2016",
+        "pmid": "26871583",
+        "doi": "10.1371/journal.pone.0149248"
+      },
+      {
+        "ref": 76,
+        "anchor": "cit0076",
+        "title": "The role of neuroglial crosstalk and synaptic plasticity-mediated central sensitization in acupuncture analgesia",
+        "surname": "Lyu",
+        "year": "2021",
+        "pmid": "33531894",
+        "doi": "10.1155/2021/8881557"
+      },
+      {
+        "ref": 77,
+        "anchor": "cit0077",
+        "title": "Acupuncture for pain management: molecular mechanisms of action",
+        "surname": "Chen",
+        "year": "2020",
+        "pmid": "32420752",
+        "doi": "10.1142/S0192415X20500408"
+      },
+      {
+        "ref": 78,
+        "anchor": "cit0078",
+        "title": "Patient perspectives on the impact of fibromyalgia",
+        "surname": "Arnold",
+        "year": "2008",
+        "pmid": "18640807",
+        "doi": "10.1016/j.pec.2008.06.005"
+      },
+      {
+        "ref": 79,
+        "anchor": "cit0079",
+        "title": "Acupuncture for migraine: a systematic review and meta-regression of randomized controlled trials",
+        "surname": "Yang",
+        "year": "2024",
+        "pmid": "39243985",
+        "doi": "10.1016/j.ctim.2024.103076"
+      },
+      {
+        "ref": 80,
+        "anchor": "cit0080",
+        "title": "Nociplastic pain: towards an understanding of prevalent pain conditions",
+        "surname": "Fitzcharles",
+        "year": "2021",
+        "pmid": "34062144",
+        "doi": "10.1016/S0140-6736(21)00392-5"
+      },
+      {
+        "ref": 81,
+        "anchor": "cit0081",
+        "title": "Bibliometric and visual analysis in the field of electroacupuncture’s analgesia and regulation on negative emotion from 2014 to 2024",
+        "surname": "Huang",
+        "year": "2025",
+        "pmid": "40066312",
+        "doi": "10.3389/fneur.2025.1502657"
+      },
+      {
+        "ref": 82,
+        "anchor": "cit0082",
+        "title": "Acupuncture for mood disorders in perimenopausal women: a meta-analysis of randomized controlled trials",
+        "surname": "Li",
+        "year": "2025",
+        "pmid": "40859567",
+        "doi": "10.1097/MD.0000000000043568"
+      },
+      {
+        "ref": 83,
+        "anchor": "cit0083",
+        "title": "Acupuncture for the management of fibromyalgia: insights on evidence, mechanisms, and treatment methodologies",
+        "surname": "Serra",
+        "year": "2024",
+        "doi": "10.1016/j.acu.2025.100310"
+      },
+      {
+        "ref": 84,
+        "anchor": "cit0084",
+        "title": "Research trends of acupuncture therapy on fibromyalgia from 2000 to 2021: a bibliometric analysis",
+        "surname": "Yu",
+        "year": "2022",
+        "pmid": "36545405",
+        "doi": "10.2147/JPR.S382847"
+      }
+    ]
+  },
+  {
+    "pmid": "36011540",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9408486/#ijerph-19-09904-t003",
+    "doi": "10.3390/ijerph19169904",
+    "sha256": "65511746ee3a3c1ff59e1417db83ef0b3431080d2b1b4dbacff5be71985a2803",
+    "entries": [
+      {
+        "ref": 1,
+        "anchor": "B1-ijerph-19-09904",
+        "title": "2016 Revisions to the 2010/2011 fibromyalgia diagnostic criteria",
+        "surname": "Wolfe",
+        "year": "2016",
+        "pmid": "27916278",
+        "doi": "10.1016/j.semarthrit.2016.08.012"
+      },
+      {
+        "ref": 2,
+        "anchor": "B2-ijerph-19-09904",
+        "title": "Fibromyalgia: A clinical review",
+        "surname": "Clauw",
+        "year": "2014",
+        "pmid": "24737367",
+        "doi": "10.1001/jama.2014.3266"
+      },
+      {
+        "ref": 3,
+        "anchor": "B3-ijerph-19-09904",
+        "title": "Efficacy of acupuncture in fibromyalgia syndrome–A systematic review with a meta-analysis of controlled clinical trials",
+        "surname": "Langhorst",
+        "year": "2010",
+        "pmid": "20100789",
+        "doi": "10.1093/rheumatology/kep439"
+      },
+      {
+        "ref": 4,
+        "anchor": "B4-ijerph-19-09904",
+        "title": "2012 Canadian Guidelines for the diagnosis and management of fibromyalgia syndrome: Executive summary",
+        "surname": "Fitzcharles",
+        "year": "2013",
+        "pmid": "23748251",
+        "doi": "10.1155/2013/918216"
+      },
+      {
+        "ref": 5,
+        "anchor": "B5-ijerph-19-09904",
+        "title": "Epidemiology of fibromyalgia",
+        "surname": "Neumann",
+        "year": "2003",
+        "pmid": "12946289",
+        "doi": "10.1007/s11916-003-0035-z"
+      },
+      {
+        "ref": 6,
+        "anchor": "B6-ijerph-19-09904",
+        "title": "Improvement in clinical outcomes after dry needling versus myofascial release on pain pressure thresholds, quality of life, fatigue, pain intensity, quality of sleep, anxiety, and depression in patients with fibromyalgia syndrome",
+        "surname": "Castro Sánchez",
+        "year": "2019",
+        "pmid": "29681188",
+        "doi": "10.1080/09638288.2018.1461259"
+      },
+      {
+        "ref": 7,
+        "anchor": "B7-ijerph-19-09904",
+        "title": "Altered processing of pain-related information in patients with fibromyalgia",
+        "surname": "Montoya",
+        "year": "2005",
+        "pmid": "15862479",
+        "doi": "10.1016/j.ejpain.2004.07.012"
+      },
+      {
+        "ref": 8,
+        "anchor": "B8-ijerph-19-09904",
+        "title": "Neurophysiologic evidence for a central sensitization in patients with fibromyalgia",
+        "surname": "Desmeules",
+        "year": "2003",
+        "pmid": "12746916",
+        "doi": "10.1002/art.10893"
+      },
+      {
+        "ref": 9,
+        "anchor": "B9-ijerph-19-09904",
+        "title": "Pain and sex hormones: A review of current understanding",
+        "surname": "Maurer",
+        "year": "2016",
+        "pmid": "26983893",
+        "doi": "10.2217/pmt-2015-0002"
+      },
+      {
+        "ref": 10,
+        "anchor": "B10-ijerph-19-09904",
+        "title": "Fibromyalgia syndrome in need of effective treatments",
+        "surname": "Theoharides",
+        "year": "2015",
+        "pmid": "26306765",
+        "doi": "10.1124/jpet.115.227298"
+      },
+      {
+        "ref": 11,
+        "anchor": "B11-ijerph-19-09904",
+        "title": "Treatment of fibromyalgia syndrome: Recommendations of recent evidence-based interdisciplinary guidelines with special emphasis on complementary and alternative therapies",
+        "surname": "Ablin",
+        "year": "2013",
+        "pmid": "24348701",
+        "doi": "10.1155/2013/485272"
+      },
+      {
+        "ref": 12,
+        "anchor": "B12-ijerph-19-09904",
+        "title": "EULAR revised recommendations for the management of fibromyalgia",
+        "surname": "Macfarlane",
+        "year": "2017",
+        "pmid": "27377815",
+        "doi": "10.1136/annrheumdis-2016-209724"
+      },
+      {
+        "ref": 13,
+        "anchor": "B13-ijerph-19-09904",
+        "title": "Efficacy of acupuncture on fibromyalgia syndrome: A meta-analysis",
+        "surname": "Yang",
+        "year": "2014",
+        "pmid": "25185355",
+        "doi": "10.1016/s0254-627230037-6"
+      },
+      {
+        "ref": 14,
+        "anchor": "B14-ijerph-19-09904",
+        "title": "Dry needling: A literature review with implications for clinical practice guidelines",
+        "surname": "Dunning",
+        "year": "2014",
+        "pmid": "25143704",
+        "doi": "10.1179/108331913X13844245102034"
+      },
+      {
+        "ref": 15,
+        "anchor": "B15-ijerph-19-09904",
+        "title": "The Effectiveness of Trigger Point Dry Needling for Musculoskeletal Conditions by Physical Therapists: A Systematic Review and Meta-analysis",
+        "surname": "Gattie",
+        "year": "2017",
+        "pmid": "28158962",
+        "doi": "10.2519/jospt.2017.7096"
+      },
+      {
+        "ref": 16,
+        "anchor": "B16-ijerph-19-09904",
+        "title": "Dry needling in the management of myofascial trigger points: A systematic review of randomized controlled trials",
+        "surname": "Espejo-Antúnez",
+        "year": "2017",
+        "pmid": "28735825",
+        "doi": "10.1016/j.ctim.2017.06.003"
+      },
+      {
+        "ref": 17,
+        "anchor": "B17-ijerph-19-09904",
+        "title": "History of acupuncture research",
+        "surname": "Zhuang",
+        "year": "2013",
+        "pmid": "24215915",
+        "doi": "10.1016/B978-0-12-411545-3.00001-8"
+      },
+      {
+        "ref": 18,
+        "anchor": "B18-ijerph-19-09904",
+        "title": "Acupuncture for treating fibromyalgia",
+        "surname": "Deare",
+        "year": "2013",
+        "pmid": "23728665",
+        "doi": "10.1002/14651858.CD007070.pub2"
+      },
+      {
+        "ref": 19,
+        "anchor": "B19-ijerph-19-09904",
+        "title": "Dry needling versus acupuncture: The ongoing debate",
+        "surname": "Zhou",
+        "year": "2015",
+        "pmid": "26546163",
+        "doi": "10.1136/acupmed-2015-010911"
+      },
+      {
+        "ref": 20,
+        "anchor": "B20-ijerph-19-09904",
+        "title": "Comparing Verum and Sham Acupuncture in Fibromyalgia Syndrome: A Systematic Review and Meta-Analysis",
+        "surname": "Kim",
+        "year": "2019",
+        "pmid": "31534469",
+        "doi": "10.1155/2019/8757685"
+      },
+      {
+        "ref": 21,
+        "anchor": "B21-ijerph-19-09904",
+        "title": "Acupuncture therapy for fibromyalgia: A systematic review and meta-analysis of randomized controlled trials",
+        "surname": "Zhang",
+        "year": "2019",
+        "pmid": "30787631",
+        "doi": "10.2147/JPR.S186227"
+      },
+      {
+        "ref": 22,
+        "anchor": "B22-ijerph-19-09904",
+        "title": "Preferred reporting items for systematic reviews and meta-analyses: The PRISMA statement",
+        "surname": "Moher",
+        "year": "2009",
+        "pmid": "19621072",
+        "doi": "10.1371/journal.pmed.1000097"
+      },
+      {
+        "ref": 23,
+        "anchor": "B23-ijerph-19-09904",
+        "title": "Papers that summarise other papers (systematic reviews and meta-analyses)",
+        "surname": "Greenhalgh",
+        "year": "1997",
+        "pmid": "9310574",
+        "doi": "10.1136/bmj.315.7109.672"
+      },
+      {
+        "ref": 24,
+        "anchor": "B24-ijerph-19-09904",
+        "title": "Study-based registers of randomized controlled trials: Starting a systematic review with data extraction or meta-analysis",
+        "surname": "Shokraneh",
+        "year": "2017",
+        "pmid": "29435428",
+        "doi": "10.15171/bi.2017.25"
+      },
+      {
+        "ref": 25,
+        "anchor": "B25-ijerph-19-09904",
+        "title": "The PEDro scale is a valid measure of the methodological quality of clinical trials: A demographic study",
+        "surname": "de Morton",
+        "year": "2009",
+        "pmid": "19463084",
+        "doi": "10.1016/S0004-9514(09)70043-1"
+      },
+      {
+        "ref": 26,
+        "anchor": "B26-ijerph-19-09904",
+        "title": "GRADE: Assessing the quality of evidence for diagnostic recommendations",
+        "surname": "Schünemann",
+        "year": "2008",
+        "pmid": "19043023",
+        "doi": "10.1136/ebm.13.6.162-a"
+      },
+      {
+        "ref": 27,
+        "anchor": "B27-ijerph-19-09904",
+        "title": "Introduction to the GRADE approach for guideline development: Considerations for physical therapist practice",
+        "surname": "Austin",
+        "year": "2014",
+        "pmid": "25035268",
+        "doi": "10.2522/ptj.20130627"
+      },
+      {
+        "ref": 28,
+        "anchor": "B28-ijerph-19-09904",
+        "title": "Optimally estimating the sample mean from the sample size, median, mid-range, and/or mid-quartile range",
+        "surname": "Luo",
+        "year": "2018",
+        "pmid": "27683581",
+        "doi": "10.1177/0962280216669183"
+      },
+      {
+        "ref": 29,
+        "anchor": "B29-ijerph-19-09904",
+        "title": "Using Effect Size—Or Why the P Value Is Not Enough",
+        "surname": "Sullivan",
+        "year": "2012",
+        "pmid": "23997866",
+        "doi": "10.4300/JGME-D-12-00156.1"
+      },
+      {
+        "ref": 30,
+        "anchor": "B30-ijerph-19-09904",
+        "title": "Analyzing data and undertaking metanalyses",
+        "surname": "Deeks",
+        "year": "2017"
+      },
+      {
+        "ref": 31,
+        "anchor": "B31-ijerph-19-09904",
+        "title": "Assessing heterogeneity in meta-analysis: Q statistic or I2 index?",
+        "surname": "Huedo-Medina",
+        "year": "2006",
+        "pmid": "16784338",
+        "doi": "10.1037/1082-989X.11.2.193"
+      },
+      {
+        "ref": 32,
+        "anchor": "B32-ijerph-19-09904",
+        "title": "Effectiveness of acupuncture therapy for pain relief in patients with fibromyalgia",
+        "surname": "Collazo-Chao",
+        "year": "2010",
+        "doi": "10.1016/S1887-836970014-4"
+      },
+      {
+        "ref": 33,
+        "anchor": "B33-ijerph-19-09904",
+        "title": "Acupuncture and traditional Chinese dietary therapy in the treatment of patients with fibromyalgia. A randomized prospective study",
+        "surname": "Collazo-Chao",
+        "year": "2012"
+      },
+      {
+        "ref": 34,
+        "anchor": "B34-ijerph-19-09904",
+        "title": "Complementary treatment in fibromyalgia: Combination of somatic and abdominal acupuncture",
+        "surname": "Iannuccelli",
+        "year": "2012",
+        "pmid": "23261009"
+      },
+      {
+        "ref": 35,
+        "anchor": "B35-ijerph-19-09904",
+        "title": "Scalp acupuncture and acupuncture for treatment of patients with fibromyalgia. Prospective randomized study",
+        "surname": "Collazo-Chao",
+        "year": "2013"
+      },
+      {
+        "ref": 36,
+        "anchor": "B36-ijerph-19-09904",
+        "title": "Short-term improvement following dry needle stimulation of tender points in fibromyalgia",
+        "surname": "Casanueva",
+        "year": "2014",
+        "pmid": "23609584",
+        "doi": "10.1007/s00296-013-2759-3"
+      },
+      {
+        "ref": 37,
+        "anchor": "B37-ijerph-19-09904",
+        "title": "Randomized prospective study to assess the effectiveness of several therapeutic procedures of traditional Chinese medicine in alleviation of pain and improvement in the standard of living in patients with fibromyalgia",
+        "surname": "Collazo-Chao",
+        "year": "2014",
+        "doi": "10.1016/S1887-836970127-9"
+      },
+      {
+        "ref": 38,
+        "anchor": "B38-ijerph-19-09904",
+        "title": "Acupuntura na fibromialgia: Um estudo randomizado-controlado abordando a resposta imediata da dor [Acupuncture in fibromyalgia: A randomized, controlled study addressing the immediate pain response]",
+        "surname": "Stival",
+        "year": "2014",
+        "pmid": "25458024",
+        "doi": "10.1016/j.rbr.2014.06.001"
+      },
+      {
+        "ref": 39,
+        "anchor": "B39-ijerph-19-09904",
+        "title": "Effects of music in combination with vibration in acupuncture points on the treatment of fibromyalgia",
+        "surname": "Weber",
+        "year": "2015",
+        "pmid": "25635925",
+        "doi": "10.1089/acm.2014.0199"
+      },
+      {
+        "ref": 40,
+        "anchor": "B40-ijerph-19-09904",
+        "title": "Short-term complementary and alternative medicine on quality of life in women with fibromyalgia",
+        "surname": "Días",
+        "year": "2016",
+        "pmid": "26778226",
+        "doi": "10.1016/S2095-4964(16)60235-2"
+      },
+      {
+        "ref": 41,
+        "anchor": "B41-ijerph-19-09904",
+        "title": "Fibromyalgia syndrome treated with acupuncture at the acupoints of the affected meridians and heavy moxibustion at painful points: A randomized controlled trial",
+        "surname": "Li",
+        "year": "2016",
+        "pmid": "27348913"
+      },
+      {
+        "ref": 42,
+        "anchor": "B42-ijerph-19-09904",
+        "title": "Acupuncture for fibromyalgia in primary care: A randomised controlled trial",
+        "surname": "Vas",
+        "year": "2016",
+        "pmid": "26879181",
+        "doi": "10.1136/acupmed-2015-010950",
+        "different_marker": 41
+      },
+      {
+        "ref": 43,
+        "anchor": "B43-ijerph-19-09904",
+        "title": "Effects of Dry Needling on Spinal Mobility and Trigger Points in Patients with Fibromyalgia Syndrome",
+        "surname": "Castro-Sanchez",
+        "year": "2017",
+        "pmid": "28158152",
+        "doi": "10.36076/ppj/2017/52"
+      },
+      {
+        "ref": 44,
+        "anchor": "B44-ijerph-19-09904",
+        "title": "Pain modulation in patients with fibromyalgia undergoing acupuncture treatment is associated with fluctuations in serum neuropeptide Y levels",
+        "surname": "Iannuccelli",
+        "year": "2017",
+        "pmid": "28598785",
+        "different_marker": 43
+      },
+      {
+        "ref": 45,
+        "anchor": "B45-ijerph-19-09904",
+        "title": "The effects of acupuncture versus sham acupuncture in the treatment of fibromyalgia: A randomized controlled clinical trial",
+        "surname": "Uğurlu",
+        "year": "2017",
+        "pmid": "28371571"
+      },
+      {
+        "ref": 46,
+        "anchor": "B46-ijerph-19-09904",
+        "title": "Evoked Pressure Pain Sensitivity Is Associated with Differential Analgesic Response to Verum and Sham Acupuncture in Fibromyalgia",
+        "surname": "Zucker",
+        "year": "2017",
+        "pmid": "28340147",
+        "doi": "10.1093/pm/pnx001",
+        "different_marker": 45
+      },
+      {
+        "ref": 47,
+        "anchor": "B47-ijerph-19-09904",
+        "title": "Effects of Acupuncture Treatment on Fibromyalgia Symptoms, Serotonin, and Substance P Levels: A Randomized Sham and Placebo-Controlled Clinical Trial",
+        "surname": "Karatay",
+        "year": "2018",
+        "pmid": "29220534",
+        "doi": "10.1093/pm/pnx263",
+        "different_marker": 46
+      },
+      {
+        "ref": 48,
+        "anchor": "B48-ijerph-19-09904",
+        "title": "Randomized Controlled Trial of Acupuncture for Women with Fibromyalgia: Group Acupuncture with Traditional Chinese Medicine Diagnosis-Based Point Selection",
+        "surname": "Mist",
+        "year": "2018",
+        "pmid": "29447382",
+        "doi": "10.1093/pm/pnx322",
+        "different_marker": 47
+      },
+      {
+        "ref": 49,
+        "anchor": "B49-ijerph-19-09904",
+        "title": "Quantitative Data for Transcutaneous Electrical Nerve Stimulation and Acupuncture Effectiveness in Treatment of Fibromyalgia Syndrome",
+        "surname": "Yüksel",
+        "year": "2019",
+        "pmid": "30949223",
+        "doi": "10.1155/2019/9684649"
+      },
+      {
+        "ref": 50,
+        "anchor": "B50-ijerph-19-09904",
+        "title": "A Comparison of Physical Therapy Modalities Versus Acupuncture in the Treatment of Fibromyalgia Syndrome: A Pilot Study",
+        "surname": "Ozen",
+        "year": "2019",
+        "pmid": "30620209",
+        "doi": "10.1089/acm.2018.0330",
+        "different_marker": 49
+      },
+      {
+        "ref": 51,
+        "anchor": "B51-ijerph-19-09904",
+        "title": "Benefits of dry needling of myofascial trigger points on autonomic function and photoelectric plethysmography in patients with fibromyalgia syndrome",
+        "surname": "Castro-Sánchez",
+        "year": "2020",
+        "pmid": "31986897",
+        "doi": "10.1136/acupmed-2017-011504"
+      },
+      {
+        "ref": 52,
+        "anchor": "B52-ijerph-19-09904",
+        "title": "Acupuncture for Fibromyalgia: An Open-Label Pragmatic Study on Effects on Disease Severity, Neuropathic Pain Features, and Pain Catastrophizing",
+        "surname": "Di Carlo",
+        "year": "2020",
+        "pmid": "32184903",
+        "doi": "10.1155/2020/9869250",
+        "different_marker": 51
+      },
+      {
+        "ref": 53,
+        "anchor": "B53-ijerph-19-09904",
+        "title": "Effectiveness of acupuncture vs. core stability training in balance and functional capacity of women with fibromyalgia: A randomized controlled trial",
+        "surname": "Garrido-Ardila",
+        "year": "2020",
+        "pmid": "32204612",
+        "doi": "10.1177/0269215520911992"
+      },
+      {
+        "ref": 54,
+        "anchor": "B54-ijerph-19-09904",
+        "title": "Comparison between Acupuncture and Nutraceutical Treatment with Migratens® in Patients with Fibromyalgia Syndrome: A Prospective Randomized Clinical Trial",
+        "surname": "Schweiger",
+        "year": "2020",
+        "pmid": "32204554",
+        "doi": "10.3390/nu12030821",
+        "different_marker": 53
+      },
+      {
+        "ref": 55,
+        "anchor": "B55-ijerph-19-09904",
+        "title": "Effects of Physiotherapy vs. Acupuncture in Quality of Life, Pain, Stiffness, Difficulty to Work and Depression of Women with Fibromyalgia: A Randomized Controlled Trial",
+        "surname": "Garrido-Ardila",
+        "year": "2021",
+        "pmid": "34501213",
+        "doi": "10.3390/jcm10173765",
+        "different_marker": 54
+      },
+      {
+        "ref": 56,
+        "anchor": "B56-ijerph-19-09904",
+        "title": "Pain and Cortisol in Patients with Fibromyalgia: Systematic Review and Meta-Analysis",
+        "surname": "Úbeda-D’Ocasar",
+        "year": "2020",
+        "pmid": "33182522",
+        "doi": "10.3390/diagnostics10110922"
+      },
+      {
+        "ref": 57,
+        "anchor": "B57-ijerph-19-09904",
+        "title": "Pain Intensity and Sensory Perception of Tender Points in Female Patients with Fibromyalgia: A Pilot Study",
+        "surname": "Úbeda-D’Ocasar",
+        "year": "2021",
+        "pmid": "33557288",
+        "doi": "10.3390/ijerph18041461"
+      },
+      {
+        "ref": 58,
+        "anchor": "B58-ijerph-19-09904",
+        "title": "Bayesian Linear Regressions Applied to Fibromyalgia Syndrome for Understanding the Complexity of This Disorder",
+        "surname": "Cigarán-Méndez",
+        "year": "2022",
+        "pmid": "35457550",
+        "doi": "10.3390/ijerph19084682"
+      },
+      {
+        "ref": 59,
+        "anchor": "B59-ijerph-19-09904",
+        "title": "Distress and Sensitization as Main Mediators of Severity in Women with Fibromyalgia: A Structural Equation Model",
+        "surname": "Liew",
+        "year": "2022",
+        "pmid": "35625923",
+        "doi": "10.3390/biomedicines10051188"
+      },
+      {
+        "ref": 60,
+        "anchor": "B60-ijerph-19-09904",
+        "title": "The hand grip force test as a measure of physical function in women with fibromyalgia",
+        "surname": "Cigarán-Méndez",
+        "year": "2022",
+        "pmid": "35233066",
+        "doi": "10.1038/s41598-022-07480-1"
+      },
+      {
+        "ref": 61,
+        "anchor": "B61-ijerph-19-09904",
+        "title": "Association of Neuropathic Pain Symptoms with Sensitization Related Symptomatology in Women with Fibromyalgia",
+        "surname": "Úbeda-D’Ocasar",
+        "year": "2022",
+        "pmid": "35327414",
+        "doi": "10.3390/biomedicines10030612"
+      },
+      {
+        "ref": 62,
+        "anchor": "B62-ijerph-19-09904",
+        "title": "Cervical Multifidus Morphology and Quality Are Not Associated with Clinical Variables in Women with Fibromyalgia: An Observational Study",
+        "surname": "Valera-Calero",
+        "year": "2022",
+        "pmid": "34633451",
+        "doi": "10.1093/pm/pnab297"
+      },
+      {
+        "ref": 63,
+        "anchor": "B63-ijerph-19-09904",
+        "title": "Pain extent is associated with Central Sensitization Inventory but not widespread pressure pain sensitivity or psychological variables in women with fibromyalgia",
+        "surname": "Cigarán-Méndez",
+        "year": "2022",
+        "pmid": "35343366",
+        "doi": "10.1080/03009742.2022.2050503"
+      },
+      {
+        "ref": 64,
+        "anchor": "B64-ijerph-19-09904",
+        "title": "Effectiveness of Invasive Techniques in Patients with Fibromyalgia: Systematic Review and Meta-Analysis",
+        "surname": "Sarmiento-Hernández",
+        "year": "2020",
+        "pmid": "33156331",
+        "doi": "10.1093/pm/pnaa321"
+      },
+      {
+        "ref": 65,
+        "anchor": "B65-ijerph-19-09904",
+        "title": "International Consensus on Diagnostic Criteria and Clinical Considerations of Myofascial Trigger Points: A Delphi Study",
+        "surname": "Fernández-de-las-Peñas",
+        "year": "2018",
+        "pmid": "29025044",
+        "doi": "10.1093/pm/pnx207"
+      },
+      {
+        "ref": 66,
+        "anchor": "B66-ijerph-19-09904",
+        "title": "Percutaneous Electrolysis: A Potential Tool for Myofascial Pain Syndrome Treatment?",
+        "surname": "Valera-Calero",
+        "year": "2020",
+        "doi": "10.26717/BJSTR.2020.27.004550"
+      },
+      {
+        "ref": 67,
+        "anchor": "B67-ijerph-19-09904",
+        "title": "The American College of Rheumatology preliminary diagnostic criteria for fibromyalgia and measurement of symptom severity",
+        "surname": "Wolfe",
+        "year": "2010",
+        "pmid": "20461783",
+        "doi": "10.1002/acr.20140"
+      }
+    ]
+  }
+]

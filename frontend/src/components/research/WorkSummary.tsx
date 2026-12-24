@@ -15,6 +15,7 @@ import { ReadingState } from './ReadingState';
 import { RelationContour, ResultSummary } from './RelationGraph';
 import { useSelection } from './selectionContext';
 import { SavedGraphs } from './SavedGraphs';
+import { PairActions } from './PairActions';
 import { comparisonLine, downloadSummary, summaryText } from './summaryText';
 import {
   directionSummary,
@@ -152,6 +153,21 @@ export function ResolvedSummary({
                 />
               ))}
             </Stack>
+            {remove &&
+              !stale.length &&
+              rows.length === 2 &&
+              rows.every((r) =>
+                r.relation.roles.some((role) => role.entity_id === reading.entity_id),
+              ) && (
+                <PairActions
+                  left={rows[0]}
+                  right={rows[1]}
+                  leftClaim={groups[0].claim.claim_id}
+                  rightClaim={groups[groups.length - 1].claim.claim_id}
+                  via={reading.entity_id}
+                  entity={reading.entity_id}
+                />
+              )}
             {!!remove && !graphical && !stale.length && (
               <Button
                 variant="outlined"

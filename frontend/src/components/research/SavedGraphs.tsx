@@ -19,6 +19,7 @@ import { ErrorCode } from '../../utils/errorHandler';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { ReadingState } from './ReadingState';
 import { RequestReview } from './RequestReview';
+import { SavedQuestions } from './SavedQuestions';
 import { useSelection } from './selectionContext';
 
 type Panel = 'save' | 'copy' | 'library' | 'history' | 'confirm';
@@ -51,6 +52,7 @@ export function SavedGraphs({ entity, onOpen }: { entity: string; onOpen: () => 
         </Typography>
       )}
       <Stack direction="row" gap={1} flexWrap="wrap">
+        {base && <SavedQuestions key={base.id} graph={base.id} />}
         {base && !dirty && base.number === base.latest && (
           <RequestReview key={base.id + ':' + base.number} version={base} />
         )}

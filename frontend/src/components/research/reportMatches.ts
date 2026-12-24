@@ -18,8 +18,12 @@ export interface Review {
   reports: Report[];
 }
 
+export function publicationId(url: string) {
+  return /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?(?:[?#].*)?$/.exec(url)?.[1];
+}
+
 export function reviewFor(url: string): Review | undefined {
-  const id = /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?(?:[?#].*)?$/.exec(url)?.[1];
+  const id = publicationId(url);
   return tables.find((table) => table.pmid === id);
 }
 
@@ -28,11 +32,17 @@ function comparableJournal(source: string) {
 }
 
 // Never merge cohorts or attribute review-level matches to individual estimates.
-export function matchReports(a: Report, b: Report) {
+type Identifiers = Pick<Report, 'doi' | 'pmid'>;
+export function matchIdentifiers(a: Identifiers, b: Identifiers) {
   const doi = a.doi?.toLowerCase();
   const other = b.doi?.toLowerCase();
   const sameId = (doi && doi === other) || (a.pmid && a.pmid === b.pmid);
   const conflict = (doi && other && doi !== other) || (a.pmid && b.pmid && a.pmid !== b.pmid);
+  return { sameId, conflict };
+}
+
+export function matchReports(a: Report, b: Report) {
+  const { sameId, conflict } = matchIdentifiers(a, b);
   if (sameId) return conflict ? 'conflict' : 'shared';
   if (
     a.surname === b.surname &&

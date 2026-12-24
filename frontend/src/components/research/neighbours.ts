@@ -1,5 +1,20 @@
+import type { Question } from '../../api/researchQuestions';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import type { RelationRead } from '../../types/relation';
+
+export function restoredPath(params: URLSearchParams, q: Question) {
+  if (q.changed) return;
+  const [a, b] = q.evidence;
+  const next = graphSelection(
+    new URLSearchParams(),
+    a.pin.claim,
+    a.pin.relation,
+    q.via,
+    b.pin.relation,
+  );
+  next.set('topic', params.get('topic') ?? '');
+  return next;
+}
 
 export interface Branch {
   claim: ClaimInference;
