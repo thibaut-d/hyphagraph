@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-127) contains 2,895
-selected sources, 11,995 active relations, 1,800 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-128) contains 2,895
+selected sources, 12,113 active relations, 1,790 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-127/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-128/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1953,14 +1953,38 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 11,995 active relations, 1,800 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-127/verifie.csv`.
   - PMIDs: 36865909, 36401455, 36091702, 35910198, 35907948, 35845959, 35817017, 35281463, 35052296, 34788902.
-- [ ] PAIN-MA-128 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:14:04Z
+- [x] PAIN-MA-128 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T13:14:04Z | Done: 2026-12-24T13:27:29Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-128/BRIEF.md`, about 600k tokens
+    in all. Full text was read for all 10 sources (37801776 from the PMC page, outside the
+    open-access subset).
+  - Claude Code review, 16 rows set to uncertain: three interferential-current disability rows of
+    37801776 (scale 0-10 in the text, RMDQ 0-24 in Table 1; TENS trial count differs); twelve
+    non-specific vs specific chronic LBP rows of 37581384 (the authors call the split a sensitivity
+    analysis; kept beside the main pooled odds ratios); the acupuncture plus non-drug disability row of
+    37637183 (stated studies and participants do not fit Table 1). Five more were uncertain at
+    drafting (37512079 pools counting the same participants twice, kinesiophobia SMD above 3).
+  - 37672270 keeps the direct SATS-vs-waiting-list function row beside the significant network
+    estimate, so the disagreement stays visible.
+  - Drafters' deferrals accepted: IC vs TENS pain and the manual-therapy and add-on rows of 37801776
+    (text and Table 1 differ in measure, sign or values); the unweighted MD of 37744192; three
+    37637183 rows where text, table and abstract differ; league cells and SUCRA of 37755380 and
+    37672270; long-term PNE and kinesiophobia subgroups of 37512079 (no estimate); single-study
+    results of 37510796 and 37374242.
+  - Admitted 118 of 118 under the ingestion lock, after a demo backup (`hyphagraph-20261224T132552Z-pre-pain-ma-128.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 118: 71 supporting, 21 uncertain,
+    20 neutral, 6 contradicting.
+  - Entity resolution: pain-intensity -> pain (25), analgesic-medication-use -> analgesic-use (3),
+    cognitive-behavioral-therapy -> cognitive-behavioural-therapy (2). Open point:
+    `mind-body-therapy` (new, 37755380) may duplicate `mind-body-exercise`.
+  - Corpus after: 12,113 active relations, 1,790 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-128/verifie.csv`.
   - PMIDs: 37801776, 37755380, 37752526, 37744192, 37672270, 37637183, 37581384, 37512079, 37510796, 37374242.
 - [ ] PAIN-MA-129 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:19:30Z
   - PMIDs: 38989167, 38970385, 38592227, 38483856, 38431574, 38424599, 38308258, 38263554, 38218874, 38202113.
 - [ ] PAIN-MA-130 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:25:50Z
   - PMIDs: 30402199, 30364046, 29788461, 29388512, 29264793, 29123619, 28990665, 28950401, 28453534, 28299460.
 - [ ] PAIN-MA-131 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
