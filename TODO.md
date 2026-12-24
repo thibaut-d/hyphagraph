@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-138) contains 2,895
-selected sources, 13,259 active relations, 1,688 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-140) contains 2,895
+selected sources, 13,367 active relations, 1,681 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-138/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-140/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2280,14 +2280,37 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 13,074 active relations, 1,698 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-139/verifie.csv`.
   - PMIDs: 31315864, 30973196, 29939406, 28831756, 27092807, 26064347, 25931277, 25903159, 25829028, 25793740.
-- [ ] PAIN-MA-140 Review 10 mixed-topic (other conditions in the corpus) sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:56:25Z
+- [x] PAIN-MA-140 Review 10 mixed-topic (other conditions in the corpus) sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T16:56:25Z | Done: 2026-12-24T17:09:48Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-140/BRIEF.md` (mixed-batch brief
+    adapted from PAIN-MA-132), about 520k tokens in all. Full text was read for all 10 sources.
+  - Claude Code review, 5 rows set to uncertain: the indication and drug IBD incidence rates of
+    32459816 (best- or worst-case scenario inferred; the article defines the scenarios both ways).
+    Four more were uncertain at drafting (RA ESR SMD -3.09 of 35979355, two MTHFR rows with a bound
+    at 1.00, the within-arm FMA odds ratio of 35241050).
+  - Dropped: six FMT harm rows of 33345703 (raw counts or percentages pooled across indications,
+    no test). 33811041 (diet-microbiome coefficients without intervals), 31725647 (NMA contrasts
+    printed as intervals only, orientation contradicting the text) and 26352601 (gene-expression
+    screen with p-values only) stay without relation.
+  - The MTHFR notes of 35686035 record that leave-one-out analyses overturn the psoriasis and
+    Behcet findings.
+  - Drafters' deferrals accepted: figure-only modifier and histotype estimates of 35867953; a UC
+    remission/response label conflict; the FMA sensitivity headline (OR 0.54); single-trial
+    narratives; study-quality strata; per-study rows.
+  - Admitted 108 of 108 under the ingestion lock, after a demo backup (`hyphagraph-20261224T170712Z-pre-pain-ma-140.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 108: 48 neutral, 44 supporting,
+    9 uncertain, 7 contradicting.
+  - Entity resolution: c-reactive-protein -> crp (2); das28 -> das-28 (1). New slugs to watch:
+    curcumin-or-curcuma-longa-extract beside curcumin, mthfr-rs1801133 and mthfr-rs1801131,
+    frequent-aspirin-use, generic clinical-remission and endoscopic-remission.
+  - Corpus after: 13,367 active relations, 1,681 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-140/verifie.csv`.
   - PMIDs: 36154313, 35979355, 35867953, 35686035, 35241050, 33811041, 33345703, 32459816, 31725647, 26352601.
 - [ ] PAIN-MA-141 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:59:51Z
   - PMIDs: 38438776, 38395801, 38294811, 38276241, 38218833, 38115379, 38062181, 38033648, 38029775, 37763762.
 - [ ] PAIN-MA-142 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:07:16Z
   - PMIDs: 35678794, 35631213, 35433498, 35385602, 35355730, 35308554, 35281934, 34712929, 34630293, 34539813.
 - [ ] PAIN-MA-143 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
