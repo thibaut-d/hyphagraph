@@ -1,0 +1,48 @@
+[
+  {
+    "pmcid": "PMC6165767",
+    "sha256": "0d653c69a7d7cf831335dd9d7e7972a88900a6e878b641d65c93ee3712c58d2c",
+    "table": "t1-jpr-11-2039",
+    "evidence": [
+      {
+        "field": "visit",
+        "axis": "caption",
+        "token": "Baseline",
+        "location": "t1-jpr-11-2039:caption",
+        "quote": "Baseline characteristics",
+        "label": "Baseline"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC6954538",
+    "sha256": "9dfec9add6905e894dca218274052e3b0f0a019059373c2a97cf39e086503c1e",
+    "table": "Tab1",
+    "evidence": [
+      {
+        "field": "visit",
+        "axis": "caption",
+        "token": "Baseline",
+        "location": "Tab1:caption",
+        "quote": "Baseline participants",
+        "label": "Baseline"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "Acupuncture group",
+        "location": "p67",
+        "quote": "electrical acupuncture group",
+        "label": "electrical acupuncture"
+      },
+      {
+        "field": "outcome",
+        "axis": "stub",
+        "token": "VAS",
+        "location": "p25",
+        "quote": "pain intensity at a 5-week period compared to the baseline [27] measured using a 10 cm VAS",
+        "label": "pain intensity"
+      }
+    ]
+  }
+]

@@ -95,7 +95,7 @@ def numbers(row, heads, col, paired_headers, stub):
     return None
 
 
-def row_labels(row, previous):
+def row_labels(row, previous, *, contextual=False):
     """Carry a scale only through its adjacent statistical or blank-leading rows."""
     first = row[0]
     if first and not STATS.match(first) and not VISIT.match(first.replace("_", " ")):
@@ -104,14 +104,30 @@ def row_labels(row, previous):
         previous = ""
     labels = [previous] if previous and first != previous else []
     for value in row:
-        if re.match(r"^[<>≤≥±+-]?\s*[\d.]", value) and not VISIT.match(value):
+        numeric_arm = contextual and re.match(r"^\d+\s+(?:group|arm)\b", value, re.I)
+        if re.match(r"^[<>≤≥±+-]?\s*[\d.]", value) and not VISIT.match(value) and not numeric_arm:
             break
         if value:
             labels.append(value)
     return previous, " / ".join(labels)
 
 
-def inspect(wrap):
+def caption_rating(caption: str) -> str:
+    """Accept an unambiguous single pain scale, never a multi-outcome caption."""
+    matches = RATING.findall(caption)
+    if len(matches) != 1 or OTHER.search(caption) or EXCLUDE.search(caption):
+        return ""
+    if not re.search(
+        r"\bpain(?: intensity)? (?:obtained by|on|measured by|using) (?:the )?(?:NRS|VAS|NPRS)\b"
+        r"|\b(?:NRS|VAS|NPRS) (?:for |of )?pain\b",
+        caption,
+        re.I,
+    ):
+        return ""
+    return matches[0]
+
+
+def inspect(wrap, *, contextual=False):
     tables = wrap.findall(".//table")
     report = {"id": wrap.get("id"), "cells": [], "excluded": []}
     if len(tables) != 1:
@@ -147,7 +163,7 @@ def inspect(wrap):
     notes = " ".join(clean(x) for x in wrap.findall("table-wrap-foot"))
     previous = ""
     for r, row in enumerate(rows[start:], start):
-        previous, stub = row_labels(row, previous)
+        previous, stub = row_labels(row, previous, contextual=contextual)
         for c in range(len(row)):
             found = numbers(row, heads, c, paired_headers, stub)
             if not found:
@@ -161,10 +177,16 @@ def inspect(wrap):
             context = f"{stub} {head}".replace("_", " ")
             if not RATING.search(context) and RATING.search(definition):
                 context += " " + definition
+            if contextual and not RATING.search(context) and caption_rating(caption):
+                context += " " + caption_rating(caption)
             if not RATING.search(context):
                 continue
             reason = None
-            if OTHER.search(context) or EXCLUDE.search(context):
+            if contextual and re.search(
+                r"(?:\bF\s+or\b|χ[2²]|(?:^|\s)[tFpP]\s*(?:\(|value\b))", head
+            ):
+                reason = "test statistic"
+            elif OTHER.search(context) or EXCLUDE.search(context):
                 reason = "other outcome"
             elif CHANGE.search(context) or re.search(
                 r"\b(?:change|difference)s? (?:from|between|in scores from)\b", caption, re.I
@@ -217,7 +239,7 @@ def inspect(wrap):
     return {**report, "status": "scanned"}
 
 
-def scan(source: bytes) -> dict:
+def scan(source: bytes, *, contextual: bool = False) -> dict:
     root = ET.fromstring(source)
     for node in root.iter():
         node.tag = node.tag.split("}")[-1]
@@ -238,7 +260,7 @@ def scan(source: bytes) -> dict:
                 {"id": wrap.get("id"), "cells": [], "status": "missing or repeated identifier"}
             )
         else:
-            tables.append(inspect(wrap))
+            tables.append(inspect(wrap, contextual=contextual))
     return {"sha256": hashlib.sha256(source).hexdigest(), "identifiers": ids, "tables": tables}
 
 
