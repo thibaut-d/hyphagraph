@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-158) contains 2,895
-selected sources, 15,506 active relations, 1,514 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-160) contains 2,895
+selected sources, 15,721 active relations, 1,495 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-158/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-160/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2879,14 +2879,69 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 15,506 active relations, 1,514 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-158/verifie.csv`.
   - PMIDs: 29371112, 28809936, 28804504, 28770974, 27257858, 27207675, 26863524, 26667480, 26644701, 26495910.
-- [ ] PAIN-MA-159 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T19:53:30Z
+- [x] PAIN-MA-159 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T19:53:30Z | Done: 2026-12-24T20:10:43Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-159/BRIEF.md`, about 550k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 39 rows set to uncertain: the twelve ASAS rows of the industry-funded network
+    meta-analysis 27747581 (comparator of the odds-ratio column inferred); the infliximab rows of
+    27667027 (two infliximab trials with identical baseline data, probably one trial counted
+    twice); the follow-up and region subgroups of the undifferentiated SpA progression rate in
+    28121944; the ERAP1 rs30187 European and Asian rows (study counts differ between text and
+    table) and rs27044 rows (text claims significance the table does not show) of 28901420.
+  - The rs27434 Asian result of 28901420 (G minor allele, OR 0.76) and the East Asian result of
+    30461632 (PAIN-MA-154, A vs G, OR 1.143) use opposite allele orientations; both stay visible.
+    In 27917334 the three significant overall TNF-alpha -857 models are deferred (the discussion
+    restates them with other values). The two TNF-inhibitor network meta-analyses share about ten
+    trials with each other, 29335342 (PAIN-MA-154) and 32107666 (PAIN-MA-148). 27578555 pools
+    mixed spondyloarthritis, psoriatic and Crohn's disease patients, in scope.
+  - Drafters' deferrals accepted: single-study PTPN22 rs2476601 rows; in-silico predictions; a
+    Caucasian TNF-alpha -857 estimate outside its interval; sclerostin sensitivity analyses; a
+    three-threshold single-study estimate and cumulative analyses without intervals in 27578555;
+    cost per responder and rankings; per-study rows.
+  - Admitted 124 of 124 under the ingestion lock, after a demo backup (`hyphagraph-20261224T200651Z-pre-pain-ma-159.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 124: 49 supporting, 41 uncertain,
+    18 neutral, 16 contradicting.
+  - Entity resolution: serious-adverse-events -> adverse-events (9, severity in scope). New slugs to
+    watch: ten erap1 SNP slugs, four mefv slugs, ptpn22 slugs, tnf-alpha-857-c-t-polymorphism,
+    serum-sclerostin, progression-to-ankylosing-spondylitis,
+    secukinumab-150-mg-with-loading-dose.
+  - Corpus after: 15,630 active relations, 1,504 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-159/verifie.csv`.
   - PMIDs: 28901420, 28800602, 28640088, 28555069, 28553652, 28121944, 27917334, 27747581, 27667027, 27578555.
-- [ ] PAIN-MA-160 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T19:59:17Z
+- [x] PAIN-MA-160 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T19:59:17Z | Done: 2026-12-24T20:10:48Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-160/BRIEF.md`, about 525k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 40 rows set to uncertain: in the laser review 29861802 the dosage and
+    follow-up subgroups and all change-from-baseline rows (sign convention never stated); in
+    29455373 the ultrasonography subgroups by technique, transducer frequency and centre; in the
+    oral-splint review 32364348 a 1-month row whose P contradicts its interval and two rows pooling
+    the same patients across time points; the three rows of 30123299 (no interval, unit or model);
+    in 28166255 the subgroups by RDC/TMD use; in 27823980 three probable single-trial subgroups and
+    a pain-frequency row whose population label differs between text and table.
+  - Oral splints were significantly worse than control at 3, 6 and 12 months in 32364348, while
+    28166255 finds no long-term difference; both stay visible. 30285469 stays without relation
+    (pooled accuracy only in a figure image). The ultrasonography reviews 29455373, 29420457 and
+    30285469 share primary studies; the splint reviews 32364348, 28166255 and 27823980 overlap. The
+    GWAS 28081371 contributes only its two-cohort replication meta-analysis.
+  - Drafters' deferrals accepted: a dysfunction P differing between text and abstract in 30123299; a
+    disc-displacement PPV differing between text and abstract in 29420457; a mouth-opening direction
+    the text contradicts and a depression estimate outside its interval in 28166255; an SGCA P
+    differing between text and table and discovery-cohort rows in 28081371; function subgroups only
+    in a supplement in 29861802; per-study rows.
+  - Admitted 91 of 91 under the ingestion lock, after a demo backup (`hyphagraph-20261224T200849Z-pre-pain-ma-160.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 91: 42 uncertain, 30 supporting,
+    16 neutral, 3 contradicting.
+  - Entity resolution: pain-intensity -> pain (32); pain-frequency -> pain (1, frequency in scope);
+    pain-reduction -> analgesic-effects (1). New slugs to watch: nonsurgical-management,
+    masticatory-muscle-tenderness, temporomandibular-joint-tenderness, bahcc1-rs1531554,
+    rxfp2-rs60249166 (the article prints RXP2), maximum-passive-mouth-opening.
+  - Corpus after: 15,721 active relations, 1,495 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-160/verifie.csv`.
   - PMIDs: 32364348, 30285469, 30146108, 30123299, 29861802, 29455373, 29420457, 28166255, 28081371, 27823980.
 - [ ] PAIN-MA-161 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T20:08:21Z
   - PMIDs: 34228822, 34227050, 34150804, 34053382, 33898487, 33572322, 33490243, 33398505, 33206374, 33095458.
 - [ ] PAIN-MA-162 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
