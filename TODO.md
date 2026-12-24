@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-139) contains 2,895
-selected sources, 13,074 active relations, 1,698 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-138) contains 2,895
+selected sources, 13,259 active relations, 1,688 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-139/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-138/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2226,8 +2226,32 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 12,949 active relations, 1,708 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-137/verifie.csv`.
   - PMIDs: 38103150, 38021532, 37924127, 37645665, 37644424, 37633896, 37550788, 37048735, 36836829, 36836198.
-- [ ] PAIN-MA-138 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:38:54Z
+- [x] PAIN-MA-138 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T16:38:54Z | Done: 2026-12-24T16:59:44Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-138/BRIEF.md`, about 630k tokens
+    in all. Full text was read for 8 sources; the Cochrane reviews 25350761 (aquatic exercise) and
+    24771480 (gabapentin) are drafted from their abstracts, the full texts sitting behind bot
+    checks that the drafter did not pass. 24771480 is superseded by CD007938.pub4 (PMID 28597471),
+    and the carbamazepine and lamotrigine reviews contain no fibromyalgia study: their relations
+    are on neuropathic conditions only.
+  - Claude Code review, 8 rows set to uncertain: both VBM clusters of 28105430 (six vs seven
+    studies); quetiapine >= 30% pain relief of 27251337 (lower bound 0.00 with P = 0.04); two
+    mind-body rows of 25856658 (SMD/MD label clash, interval copied from another row); the pooled
+    and single-study carbamazepine rows of 24719027; resistance vs flexibility pain of 24362925
+    (Summary of findings says not significant). Ten narrative quetiapine vs amitriptyline rows of
+    27251337 were dropped (per-arm values and P values, no effect estimate).
+  - Drafters' deferrals accepted: text, table and Summary of findings disagreements (mind-body,
+    resistance training, carbamazepine NNH, COMT Mixed heterozygote); estimates outside their own
+    intervals; figure-only supplements; sensitivity and HWE strata; single-study results.
+  - Admitted 185 of 185 under the ingestion lock, after a demo backup (`hyphagraph-20261224T165708Z-pre-pain-ma-138.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 185: 77 neutral, 74 supporting,
+    20 uncertain, 14 contradicting.
+  - Entity resolution: tender-point-count -> tender-points (13); neuropathic-pain ->
+    neuropathic-pain-conditions (4); and single synonym merges (drowsiness, physical power,
+    physical function, sleep disturbances, lack-of-efficacy withdrawal, adverse events with
+    seriousness kept as subgroup key).
+  - Corpus after: 13,259 active relations, 1,688 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-138/verifie.csv`.
   - PMIDs: 28105430, 27251337, 25856658, 25674213, 25350761, 25000940, 24771480, 24719027, 24362925, 24297457.
 - [x] PAIN-MA-139 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T16:44:23Z | Done: 2026-12-24T16:57:30Z
