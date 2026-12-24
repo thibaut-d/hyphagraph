@@ -1,0 +1,257 @@
+[
+  {
+    "sha256": "1533aa6b96ec2c5eb80a9132c9ff89266d5cc9cac0e389640309579413f451c6",
+    "identifiers": {
+      "pmcid": "PMC11060228",
+      "pmcid-ver": "PMC11060228.1",
+      "pmcaid": "11060228",
+      "pmcaiid": "11060228",
+      "pmid": "38694293",
+      "doi": "10.1097/MS9.0000000000001944",
+      "publisher-id": "AMSU-D-23-02544"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "T1",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 2",
+        "id": "T2",
+        "cells": [
+          {
+            "row": 3,
+            "column": 2,
+            "stub": "Pre",
+            "header": "VAS score (mean\u00b1standard deviation) / Physical therapy N=33",
+            "value": "7.61",
+            "spread": "1.52",
+            "status": "candidate"
+          },
+          {
+            "row": 3,
+            "column": 3,
+            "stub": "Pre",
+            "header": "VAS score (mean\u00b1standard deviation) / Acupuncture N=30",
+            "value": "7.57",
+            "spread": "2.06",
+            "status": "candidate"
+          },
+          {
+            "row": 3,
+            "column": 4,
+            "stub": "Pre",
+            "header": "VAS score (mean\u00b1standard deviation) / Venesection N=31",
+            "value": "6.71",
+            "spread": "2.00",
+            "status": "candidate"
+          },
+          {
+            "row": 4,
+            "column": 2,
+            "stub": "Post",
+            "header": "VAS score (mean\u00b1standard deviation) / Physical therapy N=33",
+            "value": "7.03",
+            "spread": "1.94",
+            "status": "candidate"
+          },
+          {
+            "row": 4,
+            "column": 3,
+            "stub": "Post",
+            "header": "VAS score (mean\u00b1standard deviation) / Acupuncture N=30",
+            "value": "6.03",
+            "spread": "1.77",
+            "status": "candidate"
+          },
+          {
+            "row": 4,
+            "column": 4,
+            "stub": "Post",
+            "header": "VAS score (mean\u00b1standard deviation) / Venesection N=31",
+            "value": "3.26",
+            "spread": "1.98",
+            "status": "candidate"
+          },
+          {
+            "row": 5,
+            "column": 2,
+            "stub": "End",
+            "header": "VAS score (mean\u00b1standard deviation) / Physical therapy N=33",
+            "value": "3.70",
+            "spread": "1.93",
+            "status": "candidate"
+          },
+          {
+            "row": 5,
+            "column": 3,
+            "stub": "End",
+            "header": "VAS score (mean\u00b1standard deviation) / Acupuncture N=30",
+            "value": "1.57",
+            "spread": "1.85",
+            "status": "candidate"
+          },
+          {
+            "row": 5,
+            "column": 4,
+            "stub": "End",
+            "header": "VAS score (mean\u00b1standard deviation) / Venesection N=31",
+            "value": "2.10",
+            "spread": "1.72",
+            "status": "candidate"
+          },
+          {
+            "row": 6,
+            "column": 2,
+            "stub": "FU",
+            "header": "VAS score (mean\u00b1standard deviation) / Physical therapy N=33",
+            "value": "5.15",
+            "spread": "1.94",
+            "status": "candidate"
+          },
+          {
+            "row": 6,
+            "column": 3,
+            "stub": "FU",
+            "header": "VAS score (mean\u00b1standard deviation) / Acupuncture N=30",
+            "value": "1.93",
+            "spread": "2.05",
+            "status": "candidate"
+          },
+          {
+            "row": 6,
+            "column": 4,
+            "stub": "FU",
+            "header": "VAS score (mean\u00b1standard deviation) / Venesection N=31",
+            "value": "2.39",
+            "spread": "1.78",
+            "status": "candidate"
+          }
+        ],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 3",
+        "id": "T3",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "cdeb83b19cdf9dc12987d1ca1c3142392a25477601bc709d8750e4282a5164f8",
+    "identifiers": {
+      "pmcid": "PMC10980909",
+      "pmcid-ver": "PMC10980909.1",
+      "pmcaid": "10980909",
+      "pmcaiid": "10980909",
+      "pmid": "38558622",
+      "doi": "10.7759/cureus.55198"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "TAB1",
+        "cells": [],
+        "status": "no explicit header"
+      },
+      {
+        "label": "Table 2",
+        "id": "TAB2",
+        "cells": [],
+        "status": "no explicit header"
+      },
+      {
+        "label": "Table 3",
+        "id": "TAB3",
+        "cells": [],
+        "status": "no explicit header"
+      }
+    ]
+  },
+  {
+    "sha256": "8530ab7a48d39bfdb7b7d13446a3be437381cdf6844c9ebfa80620addc0c9e60",
+    "identifiers": {
+      "pmcid": "PMC11191944",
+      "pmcid-ver": "PMC11191944.1",
+      "pmcaid": "11191944",
+      "pmcaiid": "11191944",
+      "pmid": "38905412",
+      "doi": "10.1097/MD.0000000000038590",
+      "publisher-id": "MD-D-24-04041"
+    },
+    "tables": [
+      {
+        "label": "Table 1",
+        "id": "T1",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 2",
+        "id": "T2",
+        "cells": [
+          {
+            "row": 17,
+            "column": 2,
+            "stub": "WAD / VAS (LBP)",
+            "header": "T-MSAT (n = 49)",
+            "value": "61.3",
+            "spread": "10.2",
+            "status": "ambiguous dispersion"
+          },
+          {
+            "row": 17,
+            "column": 3,
+            "stub": "WAD / VAS (LBP)",
+            "header": "Control (n = 49)",
+            "value": "60.4",
+            "spread": "10.7",
+            "status": "ambiguous dispersion"
+          }
+        ],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 3",
+        "id": "T3",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 4",
+        "id": "T4",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  },
+  {
+    "sha256": "8adc98c0ba55f17da1ab6a1a3150ae9c0ef632051fe271797f737ca0a3f311c2",
+    "identifiers": {
+      "pmcid": "PMC10671479",
+      "pmcid-ver": "PMC10671479.1",
+      "pmcaid": "10671479",
+      "pmcaiid": "10671479",
+      "pmid": "37998431",
+      "doi": "10.3390/healthcare11222939",
+      "publisher-id": "healthcare-11-02939"
+    },
+    "tables": [
+      {
+        "label": "Table 3",
+        "id": "healthcare-11-02939-t003",
+        "cells": [],
+        "status": "scanned"
+      },
+      {
+        "label": "Table 4",
+        "id": "healthcare-11-02939-t004",
+        "cells": [],
+        "status": "scanned"
+      }
+    ]
+  }
+]
