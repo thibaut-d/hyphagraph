@@ -49,6 +49,11 @@ describe('Research reading', () => {
       ['two', 'two'],
     ]);
   });
+  it('refuses ambiguous hyperrelations even when their source IDs match', () => {
+    const duplicate = reading.relations_by_kind.effect[0];
+    const relations_by_kind = { ...reading.relations_by_kind, extra: [duplicate] };
+    expect(bindEvidence({ ...reading, relations_by_kind }, claim, explanation)).toBeNull();
+  });
   it('rejects foreign, incomplete, duplicate or stale chains', () => {
     const [two, one] = explanation.source_chain;
     for (const patch of [

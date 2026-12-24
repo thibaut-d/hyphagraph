@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import {
@@ -20,13 +21,14 @@ import { roleKeys, type ReadingTrail } from './readingTrail';
 import { getExplanation } from '../../api/explanations';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { claimPath, participantName } from '../../utils/claimPresentation';
+import { ClaimSummary } from './ClaimSummary';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { DirectionBadge, SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 
 import CompareIcon from '@mui/icons-material/CompareArrowsRounded';
 import { PublicationComparison } from './PublicationComparison';
-import { pairFor } from './comparison';
+import { comparisonFields, pairFor, researchQuestion } from './comparison';
 import { bindEvidence } from './researchSelection';
 
 export function ResearchEvidence({
@@ -40,6 +42,7 @@ export function ResearchEvidence({
 }) {
   const { t, i18n } = useTranslation();
   const [params, update] = useSearchParams();
+  const relationTab = useRef<HTMLButtonElement>(null);
   const request = useAsyncResource({
     deps: [reading, claim],
     load: () => getExplanation(reading.entity_id, claim.claim_id),
@@ -81,8 +84,10 @@ export function ResearchEvidence({
       </Alert>
     );
   const { relation, source } = current;
+  const { comparator, within } = comparisonFields(current, members, i18n.language);
   const publications = Array.from(new Set(rows.map((r) => r.relation.source_id)));
   const offer = pairFor(rows, source.statement_kind === 'finding' ? id : null, null);
+
   const trail: ReadingTrail = {
     query: params.toString(),
     sourceId: source.source_id,
@@ -93,23 +98,44 @@ export function ResearchEvidence({
   const weight = new Intl.NumberFormat(i18n.language, { maximumSignificantDigits: 4 });
   return (
     <Stack gap={2}>
-      {offer && (
-        <Button
-          variant="contained"
-          startIcon={<CompareIcon />}
-          sx={{ alignSelf: { sm: 'start' }, minHeight: 44 }}
-          onClick={() => {
-            const next = new URLSearchParams(params);
-            next.set('layer', 'compare');
-            next.set('relation', offer[0].relation.id);
-            next.set('against', offer[1].relation.id);
-            next.delete('panel');
-            update(next);
-          }}
-        >
-          {t('compare.action')}
-        </Button>
-      )}
+      <SectionCard>
+        <Stack gap={1}>
+          <ClaimSummary
+            claim={claim}
+            evidence={{
+              rows,
+              open: (relationId) => {
+                set(relationId, false);
+                relationTab.current?.focus({ preventScroll: true });
+                relationTab.current?.scrollIntoView({ block: 'start' });
+              },
+            }}
+          />
+          {offer && (
+            <>
+              <Divider sx={{ my: 0.5 }} />
+              <Typography fontWeight={600}>
+                {t(researchQuestion(offer, members, i18n.language))}
+              </Typography>
+              <Button
+                variant="contained"
+                startIcon={<CompareIcon />}
+                sx={{ alignSelf: { sm: 'start' }, minHeight: 44 }}
+                onClick={() => {
+                  const next = new URLSearchParams(params);
+                  next.set('layer', 'compare');
+                  next.set('relation', offer[0].relation.id);
+                  next.set('against', offer[1].relation.id);
+                  next.delete('panel');
+                  update(next);
+                }}
+              >
+                {t('compare.action')}
+              </Button>
+            </>
+          )}
+        </Stack>
+      </SectionCard>
       <SectionCard>
         <Tabs
           value={sources ? 'sources' : 'relation'}
@@ -117,7 +143,13 @@ export function ResearchEvidence({
           variant="fullWidth"
           aria-label={t('research.focus')}
         >
-          <Tab value="relation" label={t('research.relation') + ' · ' + rows.length} />
+          <Tab
+            component="button"
+            ref={relationTab}
+            sx={{ scrollMarginTop: 96 }}
+            value="relation"
+            label={t('research.relation') + ' · ' + rows.length}
+          />
           <Tab value="sources" label={t('research.sources') + ' · ' + publications.length} />
         </Tabs>
         {sources ? (
@@ -186,12 +218,12 @@ export function ResearchEvidence({
             </TextField>
             <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1}>
               <DirectionBadge direction={relation.direction} />
-              <Typography variant="body2">
-                {t('research.weight')} ·{' '}
-                <span title={String(source.evidence_weight)}>
-                  {weight.format(source.evidence_weight)}
-                </span>
-              </Typography>
+              {within && <Typography variant="body2">{t('compare.within')}</Typography>}
+              {comparator && (
+                <Typography variant="body2">
+                  {t('research.comparison')} · {comparator}
+                </Typography>
+              )}
               {source.statement_kind !== 'finding' && (
                 <Typography variant="body2">
                   {t('research.context')} · {source.statement_kind}
@@ -249,7 +281,14 @@ export function ResearchEvidence({
               </Box>
             </Box>
             <Stack gap={1.5}>
-              <ExtractedFinding relation={relation} url={source.source_url} />
+              <ExtractedFinding key={id} relation={relation} url={source.source_url}>
+                <Typography variant="body2">
+                  {t('research.weight')} ·{' '}
+                  <span title={String(source.evidence_weight)}>
+                    {weight.format(source.evidence_weight)}
+                  </span>
+                </Typography>
+              </ExtractedFinding>
               <Link
                 component={RouterLink}
                 to={'/sources/' + source.source_id}

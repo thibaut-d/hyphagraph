@@ -60,6 +60,20 @@ export function comparisonFields(row: Finding, members: ClaimParticipant[], lang
   };
 }
 
+// Point to a field in the proposed pair. Different labels are not evidence of a cause.
+export function researchQuestion(
+  pair: readonly [Finding, Finding],
+  members: ClaimParticipant[],
+  language?: string,
+) {
+  const [a, b] = pair.map((row) => comparisonFields(row, members, language));
+  if (a.within || b.within) return 'research.askWithin';
+  for (const key of ['comparator', 'outcome', 'population', 'timeframe'] as const) {
+    if (a[key] && b[key] && a[key] !== b[key]) return 'research.ask.' + key;
+  }
+  return 'research.askScope';
+}
+
 // A pooled standardised effect and a raw mean difference have different units.
 export function mixedScales(left?: string, right?: string) {
   const metric = (s?: string) =>

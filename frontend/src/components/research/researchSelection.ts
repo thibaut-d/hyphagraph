@@ -23,13 +23,13 @@ export function bindEvidence(
   claim: ClaimInference,
   explanation: ExplanationRead,
 ) {
-  const indexed = new Map(
-    Object.values(reading.relations_by_kind)
-      .flat()
-      .map((r) => [r.id, r]),
-  );
-  const chain = new Map(explanation.source_chain.map((c) => [c.relation_id, c]));
   const ids = new Set(claim.relation_ids);
+  const relations = Object.values(reading.relations_by_kind)
+    .flat()
+    .filter((r) => ids.has(r.id));
+  const indexed = new Map(relations.map((r) => [r.id, r]));
+  if (indexed.size !== relations.length) return null;
+  const chain = new Map(explanation.source_chain.map((c) => [c.relation_id, c]));
   if (
     reading.entity_id !== explanation.entity_id ||
     claim.claim_id !== explanation.claim.claim_id ||

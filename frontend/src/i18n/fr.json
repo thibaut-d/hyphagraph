@@ -159,6 +159,21 @@
     "check": "À vérifier"
   },
   "research": {
+    "extractionDetails": "Extraction et poids dans le calcul",
+    "backSummary": "Retour à la synthèse",
+    "sourceCount_one": "{{count}} source",
+    "sourceCount_other": "{{count}} sources",
+    "extractedCount_one": "{{count}} résultat extrait",
+    "extractedCount_other": "{{count}} résultats extraits",
+    "openFirst": "{{label}}. Voir la première relation correspondante",
+    "askWithin": "Quels résultats décrivent une évolution au sein d’un seul groupe ?",
+    "ask": {
+      "comparator": "Les deux publications utilisent-elles le même comparateur ?",
+      "outcome": "Les deux publications mesurent-elles le même effet ?",
+      "population": "Les populations étudiées sont-elles comparables ?",
+      "timeframe": "Les effets sont-ils mesurés au même moment ?"
+    },
+    "askScope": "Les deux publications étudient-elles la même population et le même critère ?",
     "comparison": "Comparateur",
     "sample": "Échantillon",
     "statistic": "Statistiques extraites",
