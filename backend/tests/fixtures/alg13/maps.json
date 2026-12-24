@@ -1,0 +1,238 @@
+[
+  {
+    "pmcid": "PMC7387022",
+    "sha256": "e94255ce68b5822621ff2fdaad8920a6fdd834f006c1fdfdc2e23b8c34eb7536",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC7520975",
+    "sha256": "6272e729af9c0be17b43f75beca127de502160a711ade017714fec88e716e100",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC9175460",
+    "sha256": "b93be2a13f761990c978bacc178e5f4dbdd95cf46501db3f44a3c4c1a41cad9a",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC10758196",
+    "sha256": "0b07552803bd18343839e1a55db0846fc3dbea8d1e392a1a0f3361a8c24be8f8",
+    "blocks": [
+      {
+        "table": "t0001",
+        "rows": [
+          12
+        ],
+        "columns": [
+          2,
+          3,
+          4
+        ],
+        "group": "column:1",
+        "visit": "caption",
+        "scale": "VAS",
+        "location": "p36",
+        "quote": "Visual Analogue Scale (VAS) to evaluate the average pain intensity"
+      },
+      {
+        "table": "t0002",
+        "rows": [
+          7,
+          8
+        ],
+        "columns": [
+          2,
+          3,
+          4
+        ],
+        "group": "column:1",
+        "visit": "row:1",
+        "scale": "VAS",
+        "location": "p36",
+        "quote": "Visual Analogue Scale (VAS) to evaluate the average pain intensity",
+        "section": 6
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC11379033",
+    "sha256": "dc313d2f351e2cf7773474cd9659dc6cac01c0f74f85924b1b4db1efda3d73a1",
+    "blocks": [
+      {
+        "table": "t0001",
+        "rows": [
+          27
+        ],
+        "columns": [
+          2,
+          3,
+          4
+        ],
+        "group": "column:1",
+        "visit": "caption",
+        "scale": "VAS",
+        "location": "p9",
+        "quote": "Visual Analogue Scale for pain (VAS)"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC11725237",
+    "sha256": "d5ef33ccade8d093c75f847d429f4552b19ee19924796adb08cd8d094bcfedb0",
+    "blocks": [
+      {
+        "table": "t0001",
+        "rows": [
+          29
+        ],
+        "columns": [
+          3,
+          4
+        ],
+        "group": "column:1",
+        "visit": "caption",
+        "scale": "VAS",
+        "location": "p14",
+        "quote": "VAS valuates a subject’s pain level"
+      },
+      {
+        "table": "t0002",
+        "rows": [
+          3,
+          4,
+          7,
+          10,
+          13
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:1",
+        "visit": "row:1",
+        "scale": "VAS",
+        "location": "p14",
+        "quote": "VAS valuates a subject’s pain level"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC11914559",
+    "sha256": "f8f93160e7e51ebc3d555e90886ac25c8d32bee68fb13fa72e19d4d7f8c2e30e",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC5015670",
+    "sha256": "4c4a826dbc9ee7a53509b88579dc5b8bed1321366d79e4269c103082741a516e",
+    "blocks": []
+  },
+  {
+    "pmcid": "PMC6291972",
+    "sha256": "28588eedbfdfc92264ece6084b79478bddcd745b291dcf84e637fd3e3cc511a5",
+    "blocks": [
+      {
+        "table": "Tab4",
+        "rows": [
+          7
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:2",
+        "visit": "caption",
+        "scale": "VAS",
+        "location": "p22",
+        "quote": "VAS is an instrument for the self-assessment of pain"
+      },
+      {
+        "table": "Tab5",
+        "rows": [
+          3,
+          4
+        ],
+        "columns": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "group": "row:2",
+        "visit": "column:2",
+        "scale": "VAS",
+        "location": "p22",
+        "quote": "VAS is an instrument for the self-assessment of pain"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC7412620",
+    "sha256": "04f58cd982bf25ed4d5e22d274a18705768553583744f54301357b527061b69d",
+    "blocks": [
+      {
+        "table": "T1",
+        "rows": [
+          23,
+          24
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:1",
+        "visit": "caption",
+        "scale": "NRS",
+        "location": "T1:table-wrap-foot",
+        "quote": "NRS (0–10), Numerical Rating Scale, higher score represents more pain"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC7717797",
+    "sha256": "88b49d5f62fe512c93ac8d26cab19653fa3e4fc28449763d42b4c5d6281253c2",
+    "blocks": [
+      {
+        "table": "T1",
+        "rows": [
+          9
+        ],
+        "columns": [
+          2,
+          3
+        ],
+        "group": "column:2",
+        "visit": "caption",
+        "scale": "VAS",
+        "location": "p19",
+        "quote": "pain (VAS)"
+      },
+      {
+        "table": "T2",
+        "rows": [
+          2,
+          3
+        ],
+        "columns": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "group": "row:2",
+        "visit": "column:1",
+        "scale": "VAS",
+        "location": "p19",
+        "quote": "pain (VAS)"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC8217681",
+    "sha256": "7eb1afdda9ad4181fb3443d5d63e479676135008e7454638808bf6ec54dd393c",
+    "blocks": []
+  }
+]
