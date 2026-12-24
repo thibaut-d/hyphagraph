@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-107) contains 2,895
-selected sources, 9,482 active relations, 1,979 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-108) contains 2,895
+selected sources, 9,653 active relations, 1,970 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-107/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-108/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1454,14 +1454,39 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 9,482 active relations, 1,979 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-107/verifie.csv`.
   - PMIDs: 40273491, 40246293, 40228263, 40221832, 40166065, 40102483, 40019501, 39962770, 39890644, 39796277.
-- [ ] PAIN-MA-108 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:49:30Z
+- [x] PAIN-MA-108 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T23:49:30Z | Done: 2026-12-24T00:14:11Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-108/BRIEF.md`, about 690k tokens
+    in all. Full text was read for all 10 sources, with the supplements of 39768453, 39166955
+    and 39777150.
+  - Claude Code review, 28 results set to uncertain: SDS, IBS-SSS and relapse of 39560589 (the
+    direction rests on reading arm values as reductions; relapse labelled MD but an odds ratio
+    in the figure); network stool frequency and consistency of 39768453 (intervals reach 0.0
+    while called significant); six ROSE-010 rows of 40134805 (two pooled reports look like the
+    same trial counted twice); triglycerides and the four subtype metabolic-syndrome rows of
+    40126935 (all significant while the overall estimate is not; implausibly narrow interval);
+    the ten GWAS loci of 39166955 (the per-cohort supplementary table contradicts its own
+    Direction column); both microbiota machine-learning AUCs of 39777150.
+  - Drafters' deferrals accepted: 39687489 whole (pooled FA estimate printed as -88, outside its
+    own interval, and called non-significant while the figure interval excludes 0); oral-capsule
+    response of 39289768; SAS and overall response of 39560589; the leave-one-out headline values
+    and abstract systolic MD of 40126935; the delta-AUC of 39166955; the 26 genera and diversity
+    results of 39777150 (figure only, contradictory text).
+  - Admitted 171 of 171 under the ingestion lock, after a demo backup (`hyphagraph-20261224T001004Z-pre-pain-ma-108.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 171: 84 supporting, 56 neutral,
+    31 uncertain.
+  - Entity resolution: major-depressive-disorder -> major-depression (2), waist-circumference ->
+    waist-size (1), and moderate- and severe-depressive-episode -> depressive-episode (1 each,
+    genetic-correlation rows of 39166955; the severity stays in the span and scope, but the three
+    phenotypes now share one target entity).
+  - Corpus after: 9,653 active relations, 1,970 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-108/verifie.csv`.
   - PMIDs: 42147929, 40134805, 40126935, 39777150, 39768453, 39687489, 39669195, 39560589, 39289768, 39166955.
 - [ ] PAIN-MA-109 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:58:57Z
   - PMIDs: 38999862, 38970007, 38892659, 38835657, 38669363, 38643935, 38568932, 38439604, 38186470, 38024368.
 - [ ] PAIN-MA-110 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T00:10:06Z
   - PMIDs: 38004138, 37942144, 37834010, 37686889, 37685480, 37565634, 37247177, 36902512, 36871131, 36799531.
 - [ ] PAIN-MA-111 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
