@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-166) contains 2,895
-selected sources, 16,476 active relations, 1,437 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-168) contains 2,895
+selected sources, 16,806 active relations, 1,421 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-166/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-168/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3126,17 +3126,72 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 16,476 active relations, 1,437 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-166/verifie.csv`.
   - PMIDs: 29416810, 29408906, 29380823, 29310568, 29253850, 29245992, 28806407, 28672433, 28127207, 27547226.
-- [ ] PAIN-MA-167 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-167 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T20:49:59Z | Done: 2026-12-24T21:04:26Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-167/BRIEF.md`, about 585k tokens
+    in all. Full text was read for all 10 sources (the Cochrane reviews from their free PMC pages).
+  - Claude Code review, 24 rows set to uncertain and 13 dropped: three duloxetine rows restricted
+    to patients not taking NSAIDs (23686477); eleven single-study rows and seven low-risk-of-bias
+    subset rows of the Cochrane spinal manipulation review 21328304; three antidepressant rows of
+    18253994 printed only in an amended full-text version that adds trials. Dropped: the yoga
+    adverse-event raw count (9/401, no control) and the twelve prognosis rows of 22586331 indexed
+    on time since pain onset (extrapolated); its twelve rows on time since study entry stay
+    uncertain as natural-course levels without comparator.
+  - 23505524 (methodological), 18646078 (no pooling possible) and 18797937 (no meta-analysis
+    performed) stay without relation.
+  - Drafters' deferrals accepted: yoga follow-up rows whose abstract swaps pain and disability;
+    duloxetine class-versus-placebo estimates only in a figure; SMT and behavioural rows whose sign
+    or significance differs between text and tables; an antidepressant overall pain SMD that
+    differs between versions; single-trial and per-study rows.
+  - Admitted 117 of 117 under the ingestion lock, after a demo backup (`hyphagraph-20261224T210006Z-pre-pain-ma-167.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 117: 61 neutral, 38 uncertain,
+    18 supporting.
+  - Entity resolution: pain-intensity -> pain (60); spinal-manipulative-therapy ->
+    spinal-manipulation (23); perceived-recovery -> recovery (5). New slugs to watch:
+    scheduled-opioids, non-scheduled-opioids, persistent-low-back-pain,
+    spinal-manipulative-therapy-plus-other-intervention, progressive-relaxation,
+    respondent-therapy, combined-behavioural-therapy, generic-functional-status,
+    lumbar-flexion-range-of-motion.
+  - Corpus after: 16,593 active relations, 1,430 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-167/verifie.csv`.
   - PMIDs: 23894731, 23686477, 23505524, 22586331, 21328304, 20614428, 18797937, 18646078, 18425909, 18253994.
-- [ ] PAIN-MA-168 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-168 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T20:50:01Z | Done: 2026-12-24T21:04:28Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-168/BRIEF.md`, about 600k tokens
+    in all. Full text was read for 9 sources (Cochrane sulfasalazine and methotrexate reviews from
+    their free PMC pages); the Cochrane physiotherapy review 18254008 was read from its abstract
+    only.
+  - Claude Code review, 94 rows set to uncertain: a sulfasalazine chest-expansion row (loses
+    significance when one trial is excluded) and a single-trial serious adverse-event row
+    (25427435); three etanercept-versus-sulfasalazine rows of 25289064 resting on the ASCEND trial
+    already recorded from 25887212; all 27 ANTXR2 rows of 25169729 (no interval); 39 within-arm and
+    correlation rows of the post hoc golimumab haemoglobin analysis 23838027; the twelve
+    single-trial rows of the Cochrane methotrexate review 23450553; four 16q22 variant rows of
+    19854717 without intervals; the seven abstract-only physiotherapy rows. The adalimumab safety
+    rates of 22562972 were uncertain at drafting (no comparator; six indications kept apart).
+  - 25688367 stays without relation (rank products only). The biologic reviews 25289064 and
+    24832835 overlap 25887212 and the TNF-inhibitor network meta-analyses.
+  - Drafters' deferrals accepted: sulfasalazine withdrawals differing between text and
+    summary-of-findings table; biosimilar head-to-head odds ratios only in figures; a golimumab
+    median outside its IQR and a negative P value; methotrexate rows with an asymmetric interval or
+    contradictory direction; zero-event safety cells; per-study rows.
+  - Admitted 213 of 213 under the ingestion lock, after a demo backup (`hyphagraph-20261224T210139Z-pre-pain-ma-168.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 213: 160 uncertain, 32 supporting,
+    16 neutral, 5 contradicting.
+  - Entity resolution: hemoglobin-level -> hemoglobin (42); serious-* -> base slugs for
+    opportunistic infections, non-melanoma skin cancer and adverse events (15, seriousness in
+    scope); c-reactive-protein -> crp (6); home-based-exercise-program -> exercise (2); and three
+    single merges. New slugs to watch: eight antxr2 variant slugs, morning-stiffness-severity,
+    asas50-response, asas70-response, anemia-of-inflammation, das28-crp, composite-index-response,
+    supervised-group-physiotherapy, malignancies-excluding-lymphoma-and-nmsc.
+  - Corpus after: 16,806 active relations, 1,421 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-168/verifie.csv`.
   - PMIDs: 25688367, 25427435, 25289064, 25169729, 24832835, 23838027, 23450553, 22562972, 19854717, 18254008.
 - [ ] PAIN-MA-169 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:00:05Z
   - PMIDs: 31861142, 31747470, 31649266, 31607791, 31574938, 31416144, 31415429, 31260048, 30964888, 30239732.
 - [ ] PAIN-MA-170 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:00:08Z
   - PMIDs: 27537599, 27296254, 27293460, 26825893, 26652749, 25853241, 25802514, 25780308, 25002150, 24876757.
 - [ ] PAIN-MA-171 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
