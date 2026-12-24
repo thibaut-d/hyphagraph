@@ -14,6 +14,13 @@ It is intentionally concise. Use models, schemas, and migrations for executable 
 
 ## Core records
 
+### Research review
+
+- A row in `research_reviews` grants a single named reviewer access to one saved revision, its question and name. The owner submits the current version. The review never grants access to the owner's other revisions. The author and reviewer must be different accounts.
+- The evidence boundary records claim, relation, relation revision, source and source revision IDs for the entire selected claim groups, including omitted results. Reads and decisions compare this boundary with current records. The interface displays current evidence and flags drift. These IDs do not archive document text or protect against changes outside those groups.
+- One `research_decisions` entry per review records the reviewer, time, reason and either a request for changes or clearance to draft. The reviewer must decide again on any subsequent submission. Changes to the evidence boundary block clearance and leave any past decision as history. No decision validates a clinical recommendation.
+- The H0/A0 comparison journal in the pilot deals with a pair of independently frozen extractions. This handoff applies its attributed, append-only decision pattern to a single saved selection without creating a synthetic comparison or a second inference path.
+
 ### Private research selections
 
 - `research_graphs` associates a name with one owner and one topic entity. Deleting the owner or topic leaves the selection inaccessible.

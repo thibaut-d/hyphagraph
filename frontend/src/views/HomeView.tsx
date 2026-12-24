@@ -25,11 +25,13 @@ import { siteDisplayName } from '../config/site';
 import { SectionCard } from '../components/ui';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { ResearchTopic } from '../components/research/ResearchTopic';
+import { Reviews } from '../components/research/Reviews';
 import { ReadingState } from '../components/research/ReadingState';
 
 export function HomeView() {
   const [params] = useSearchParams();
   const topic = params.get('topic');
+  if (params.has('review')) return <Reviews id={params.get('review') ?? ''} />;
   return topic ? <ResearchTopic key={topic} topic={topic} /> : <ResearchHome />;
 }
 
@@ -113,6 +115,11 @@ function ResearchHome() {
           {t('research.explore')}
         </Typography>
         <Typography color="text.secondary">{t('research.hint')}</Typography>
+        {user && (
+          <Button component={RouterLink} to="/?review=" sx={{ alignSelf: 'start' }}>
+            {t('reviewGraph.inbox')}
+          </Button>
+        )}
       </Stack>
       <Box
         component="form"

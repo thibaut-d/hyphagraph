@@ -38,3 +38,27 @@ class ResearchGraphRevision(Base, UUIDMixin, TimestampMixin):
     based_on: Mapped[int | None] = mapped_column(Integer)
     is_current: Mapped[bool] = mapped_column(Boolean)
     pins: Mapped[list[dict[str, str]]] = mapped_column(JSON)
+
+
+class ResearchReview(Base, UUIDMixin, TimestampMixin):
+    """The named reviewer may inspect exactly this revision and its evidence boundary."""
+
+    __tablename__ = "research_reviews"
+
+    revision_id: Mapped[UUID] = mapped_column(
+        ForeignKey("research_graph_revisions.id"), unique=True
+    )
+    reviewer_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    question: Mapped[str] = mapped_column(String(500))
+    context: Mapped[list[dict[str, str]]] = mapped_column(JSON)
+
+
+class ResearchDecision(Base, UUIDMixin, TimestampMixin):
+    __tablename__ = "research_decisions"
+
+    review_id: Mapped[UUID] = mapped_column(ForeignKey("research_reviews.id"), unique=True)
+    actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    action: Mapped[str] = mapped_column(String(20))
+    reason: Mapped[str] = mapped_column(String(2000))

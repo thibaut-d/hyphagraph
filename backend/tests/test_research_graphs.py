@@ -2,7 +2,7 @@
 
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 import pytest_asyncio
@@ -22,7 +22,7 @@ from app.services.entity_service import EntityService
 from app.services.inference_service import InferenceService
 from app.services.relation_service import RelationService
 from app.services.source_service import SourceService
-from app.utils.auth import create_access_token
+from app.utils.auth import create_access_token, decode_access_token_payload
 
 URL = "/api/research-graphs"
 
@@ -167,3 +167,104 @@ def test_migration_round_trip():
         } == {"ix_research_graph_current"}
         migration.downgrade()
         assert sa.inspect(connection).get_table_names() == []
+
+
+REVIEWS = URL + "/reviews"
+
+
+async def _submit_case(graph_case, db):
+    client, (owner, reviewer), body = graph_case
+
+    def uid(headers):
+        return decode_access_token_payload(headers["Authorization"].split()[1])["sub"]
+
+    outsider = User(email=f"{uuid4()}@example.org", hashed_password="", is_verified=True)
+    db.add(outsider)
+    await db.commit()
+    other = {"Authorization": "Bearer " + create_access_token({"sub": str(outsider.id), "tv": 1})}
+    graph = (await client.post(URL, headers=owner, json={**body, "pins": body["pins"][:1]})).json()
+    request = dict(
+        graph_id=graph["graph_id"], number=1, reviewer_id=uid(reviewer), question="Review omissions"
+    )
+    return client, owner, reviewer, other, request, uid(owner)
+
+
+@pytest.mark.asyncio
+async def test_named_review_is_bound_to_one_revision(graph_case, db_session):
+    client, owner, reviewer, other, submission, owner_id = await _submit_case(
+        graph_case, db_session
+    )
+    assert (await client.get(REVIEWS)).status_code == 401
+    assert (await client.post(REVIEWS, headers=other, json=submission)).status_code == 404
+    for patch in (
+        dict(reviewer_id=owner_id),
+        dict(question=" "),
+        dict(pins=[]),
+        dict(reviewer_id=str(uuid4())),
+    ):
+        assert (
+            await client.post(REVIEWS, headers=owner, json={**submission, **patch})
+        ).status_code == 422
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    assert sent.status_code == 201, sent.text
+    assert not sent.json()["changed"]
+    assert sent.headers["cache-control"] == "private, no-store"
+    path = REVIEWS + "/" + sent.json()["id"]
+    assert (await client.post(REVIEWS, headers=owner, json=submission)).status_code == 409
+    assert (await client.get(REVIEWS, headers=other)).json() == []
+    assert (await client.get(path, headers=other)).status_code == 404
+    versions = URL + "/" + submission["graph_id"] + "/versions"
+    assert (await client.get(versions, headers=reviewer)).status_code == 404
+    newer = dict(expected_version=1, based_on=1, pins=graph_case[2]["pins"])
+    assert (await client.post(versions, headers=owner, json=newer)).status_code == 201
+    read = (await client.get(path, headers=reviewer)).json()
+    assert read["received"] and read["version"] == sent.json()["version"]
+    assert read["version"]["count"] == 1
+    command = {"action": "revise", "reason": " Include the second result "}
+    for actor in (owner, other):
+        assert (
+            await client.post(path + "/decision", headers=actor, json=command)
+        ).status_code == 404
+    for patch in (dict(reason=" "), dict(action="publish"), dict(actor_id=owner_id)):
+        assert (
+            await client.post(path + "/decision", headers=reviewer, json={**command, **patch})
+        ).status_code == 422
+    response = await client.post(path + "/decision", headers=reviewer, json=command)
+    assert response.status_code == 201
+    assert response.json()["decision"]["actor_id"] == submission["reviewer_id"]
+    assert (
+        await client.post(path + "/decision", headers=reviewer, json=command)
+    ).status_code == 409
+    assert (await client.get(path, headers=owner)).json()["decision"][
+        "reason"
+    ] == "Include the second result"
+    again = await client.post(REVIEWS, headers=owner, json={**submission, "number": 2})
+    assert again.status_code == 201
+    new_path = REVIEWS + "/" + again.json()["id"]
+    approval = await client.post(
+        new_path + "/decision",
+        headers=reviewer,
+        json={"action": "ready", "reason": "Both results represented"},
+    )
+    assert approval.status_code == 201
+    inbox = (await client.get(REVIEWS, headers=owner)).json()
+    assert {(r["version"]["number"], r["action"]) for r in inbox} == {(1, "revise"), (2, "ready")}
+    assert all(not r["received"] and "pins" not in r["version"] for r in inbox)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("index", [0, 1])
+async def test_changed_included_or_omitted_source_blocks_clearance(graph_case, db_session, index):
+    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    path = REVIEWS + "/" + sent.json()["id"]
+    await SourceService(db_session).update(
+        UUID(graph_case[2]["pins"][index]["source"]),
+        SourceWrite(kind="study", title="Revised", url=f"https://example.org/{index}"),
+    )
+    assert (await client.get(path, headers=reviewer)).json()["changed"]
+    for action, expected in [("ready", 422), ("revise", 201)]:
+        result = await client.post(
+            path + "/decision", headers=reviewer, json=dict(action=action, reason="New evidence")
+        )
+        assert result.status_code == expected

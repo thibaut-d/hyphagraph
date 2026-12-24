@@ -1,0 +1,275 @@
+import { useState } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import {
+  Alert,
+  Box,
+  Button,
+  Divider,
+  FormControlLabel,
+  ListItemButton,
+  Radio,
+  RadioGroup,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import Back from '@mui/icons-material/ArrowBackRounded';
+import { getInferenceForEntity } from '../../api/inferences';
+import {
+  researchReviews,
+  reviewPath,
+  type ReviewEntry,
+  type ReviewDetail,
+  type ReviewAction,
+} from '../../api/researchReviews';
+import { useAuthContext } from '../../auth/AuthContext';
+import { useAsyncResource } from '../../hooks/useAsyncResource';
+import { ProtectedRoute } from '../ProtectedRoute';
+import { SectionCard } from '../ui';
+import { ReadingState } from './ReadingState';
+import { ResolvedSummary } from './WorkSummary';
+
+export function Reviews({ id }: { id: string }) {
+  const { user } = useAuthContext();
+  const { t } = useTranslation();
+  return (
+    <ProtectedRoute>
+      <Stack
+        key={user?.id}
+        gap={id ? 1.25 : 2}
+        sx={{ mx: 'auto', maxWidth: 880, overflowWrap: 'anywhere' }}
+      >
+        <Button
+          component={RouterLink}
+          startIcon={<Back />}
+          sx={{ alignSelf: 'start' }}
+          to={id ? '/?review=' : '/'}
+        >
+          {t(id ? 'reviewGraph.inbox' : 'menu.home')}
+        </Button>
+        {id ? <ReviewPage key={id} id={id} /> : user && <Inbox account={user.id} />}
+      </Stack>
+    </ProtectedRoute>
+  );
+}
+
+function Stamp({ item }: { item: ReviewEntry }) {
+  const { t, i18n } = useTranslation();
+  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(
+    new Date(item.submitted_at),
+  );
+  return (
+    <Stack gap={0.5}>
+      <Typography variant="body2">
+        {item.version.name} · {t('savedGraphs.version', { number: item.version.number })} · {date}
+      </Typography>
+      <Typography
+        variant="body2"
+        fontWeight={700}
+        color={item.action === 'revise' ? 'warning.main' : 'primary.main'}
+      >
+        {t('reviewGraph.' + (item.action ?? (item.received ? 'pending' : 'waiting')))}
+      </Typography>
+    </Stack>
+  );
+}
+
+function Inbox({ account }: { account: string }) {
+  const { t } = useTranslation();
+  const list = useAsyncResource({ deps: [account], load: researchReviews.list });
+  return (
+    <>
+      <Typography variant="h4" component="h1">
+        {t('reviewGraph.inbox')}
+      </Typography>
+      <Box component="details">
+        <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
+          {t('reviewGraph.myCode')}
+        </Box>
+        <Typography variant="body2">{t('reviewGraph.share')}</Typography>
+        <TextField
+          fullWidth
+          size="small"
+          sx={{ mt: 1.5 }}
+          label={t('reviewGraph.reviewer')}
+          value={account}
+          onFocus={(e) => e.target.select()}
+          slotProps={{ input: { readOnly: true } }}
+        />
+      </Box>
+      <ReadingState request={list} />
+      {list.data?.length === 0 && <Alert severity="info">{t('reviewGraph.empty')}</Alert>}
+      {[true, false].map((received) => {
+        const items = list.data?.filter((item) => item.received === received);
+        if (!items?.length) return null;
+        return (
+          <SectionCard key={String(received)}>
+            <Typography component="h2" fontWeight={700}>
+              {t(received ? 'reviewGraph.received' : 'reviewGraph.sent')}
+            </Typography>
+            <Stack divider={<Divider />}>
+              {items.map((item) => (
+                <ListItemButton
+                  component={RouterLink}
+                  to={reviewPath(item)}
+                  key={item.id}
+                  sx={{ px: 0, py: 1.5 }}
+                >
+                  <Stack gap={0.75}>
+                    <Typography fontWeight={700}>{item.question}</Typography>
+                    <Stamp item={item} />
+                  </Stack>
+                </ListItemButton>
+              ))}
+            </Stack>
+          </SectionCard>
+        );
+      })}
+    </>
+  );
+}
+
+function ReviewPage({ id }: { id: string }) {
+  const { t, i18n } = useTranslation();
+  const request = useAsyncResource({
+    deps: [id],
+    load: async () => {
+      const item = await researchReviews.read(id);
+      const reading = await getInferenceForEntity(item.version.entity_id);
+      if (item.id !== id || reading.entity_id !== item.version.entity_id)
+        throw new Error('Review mismatch');
+      return { item, reading };
+    },
+  });
+  if (!request.data || request.loading) return <ReadingState request={request} />;
+  const { item, reading } = request.data;
+  const { version, decision } = item;
+  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  return (
+    <>
+      <Typography component="h1" variant="h4" sx={{ fontSize: { xs: 21, sm: 28 } }}>
+        {item.question}
+      </Typography>
+      <Stamp item={item} />
+      {item.changed && <Alert severity="warning">{t('reviewGraph.changed')}</Alert>}
+      {decision && (
+        <SectionCard>
+          <Stack gap={1}>
+            <Typography variant="body2" color="text.secondary">
+              {t('reviewGraph.reason')} · {date.format(new Date(decision.created_at))}
+            </Typography>
+            <Typography sx={{ whiteSpace: 'pre-wrap' }}>{decision.reason}</Typography>
+            {decision.action === 'ready' && (
+              <Typography variant="body2">{t('reviewGraph.limit')}</Typography>
+            )}
+          </Stack>
+        </SectionCard>
+      )}
+      <Box component="details">
+        <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 0.5 }}>
+          {t('reviewGraph.trace')}
+        </Box>
+        <Typography variant="body2">
+          {t('reviewGraph.author')} · {item.author_id}
+        </Typography>
+        <Typography variant="body2">
+          {t('reviewGraph.reviewer')} · {item.reviewer_id ?? t('reviewGraph.removed')}
+        </Typography>
+        {version.pins.map((pin) => (
+          <Typography key={pin.relation} variant="body2" sx={{ mt: 1 }}>
+            {t('workGraph.revision')} · {pin.revision}
+          </Typography>
+        ))}
+      </Box>
+      {!item.received && (
+        <Button
+          component={RouterLink}
+          variant="outlined"
+          sx={{ alignSelf: 'start' }}
+          to={'/?' + new URLSearchParams({ topic: version.entity_id, work: '1' })}
+        >
+          {t('reviewGraph.workspace')}
+        </Button>
+      )}
+      <ResolvedSummary reading={reading} pins={version.pins}>
+        {item.received && !decision && !item.changed && (
+          <DecisionForm item={item} reload={request.reload} />
+        )}
+      </ResolvedSummary>
+      {item.received && !decision && item.changed && (
+        <DecisionForm item={item} reload={request.reload} />
+      )}
+    </>
+  );
+}
+
+function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Promise<void> }) {
+  const { t } = useTranslation();
+  const [action, setAction] = useState<ReviewAction | ''>('');
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function record() {
+    if (!action || !reason.trim() || busy) return;
+    setBusy(true);
+    try {
+      await researchReviews.decide(item.id, action, reason.trim());
+      await reload();
+      document.scrollingElement?.scrollTo?.(0, 0);
+    } catch {
+      setFailed(true);
+      setBusy(false);
+    }
+  }
+  return (
+    <SectionCard>
+      <Stack gap={1.5}>
+        <Typography id="review-action" component="h2" fontWeight={700}>
+          {t('reviewGraph.decision', { number: item.version.number })}
+        </Typography>
+        <RadioGroup
+          aria-labelledby="review-action"
+          value={action}
+          onChange={(e) => setAction(e.target.value as ReviewAction)}
+        >
+          <FormControlLabel
+            disabled={busy}
+            value="revise"
+            control={<Radio />}
+            label={t('reviewGraph.ask')}
+          />
+          {!item.changed && (
+            <FormControlLabel
+              disabled={busy}
+              value="ready"
+              control={<Radio />}
+              label={t('reviewGraph.allow')}
+            />
+          )}
+        </RadioGroup>
+        <Typography variant="body2">{t('reviewGraph.limit')}</Typography>
+        <TextField
+          label={t('reviewGraph.reason')}
+          disabled={busy}
+          multiline
+          minRows={2}
+          value={reason}
+          slotProps={{ htmlInput: { maxLength: 2000 } }}
+          onChange={(e) => setReason(e.target.value)}
+        />
+        {failed && (
+          <Alert
+            severity="error"
+            action={<Button onClick={reload}>{t('reviewGraph.refresh')}</Button>}
+          >
+            {t('reviewGraph.retry')}
+          </Alert>
+        )}
+        <Button variant="contained" disabled={busy || !action || !reason.trim()} onClick={record}>
+          {t('reviewGraph.record')}
+        </Button>
+      </Stack>
+    </SectionCard>
+  );
+}

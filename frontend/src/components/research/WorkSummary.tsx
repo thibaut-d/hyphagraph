@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { Alert, Box, Button, Divider, Link, Stack, Tab, Tabs, Typography } from '@mui/material';
@@ -17,6 +18,7 @@ import {
   directionSummary,
   firstUnseenDirection,
   resolveSelection,
+  type Pin,
   type SelectionGroup,
 } from './workGraph';
 import { filterClaims, opposed } from './researchSelection';
@@ -31,7 +33,7 @@ export function WorkSummary({
   onOpen: () => void;
 }) {
   const { t } = useTranslation();
-  const { pins } = useSelection();
+  const { pins, remove, base, dirty } = useSelection();
   const [params, update] = useSearchParams();
   return (
     <Stack gap={2}>
@@ -54,14 +56,33 @@ export function WorkSummary({
       {!pins.length ? (
         <Alert severity="info">{t('workGraph.empty')}</Alert>
       ) : (
-        <ResolvedSummary key={pins.map((p) => p.relation).join(',')} reading={reading} />
+        <ResolvedSummary
+          key={pins.map((p) => p.relation).join(',')}
+          reading={reading}
+          pins={pins}
+          remove={remove}
+          saved={!!base && !dirty}
+        />
       )}
     </Stack>
   );
 }
 
-function ResolvedSummary({ reading }: { reading: InferenceRead }) {
-  const { pins, remove, base, dirty } = useSelection();
+type Remove = (id: string) => void;
+
+export function ResolvedSummary({
+  reading,
+  pins,
+  remove,
+  saved,
+  children,
+}: {
+  reading: InferenceRead;
+  pins: Pin[];
+  remove?: Remove;
+  saved?: boolean;
+  children?: ReactNode;
+}) {
   const [params, update] = useSearchParams();
   const graphical = params.has('workNode');
   const { t, i18n } = useTranslation();
@@ -69,7 +90,7 @@ function ResolvedSummary({ reading }: { reading: InferenceRead }) {
     deps: [reading, pins],
     load: () => resolveSelection(reading, pins),
   });
-  if (!request.data) return <ReadingState request={request} />;
+  if (!request.data || request.loading) return <ReadingState request={request} />;
   const resolved = request.data;
   const { groups, rows, sourceCount, stale } = resolved;
   return (
@@ -77,11 +98,12 @@ function ResolvedSummary({ reading }: { reading: InferenceRead }) {
       {!!stale.length && (
         <Alert severity="warning">
           {t('workGraph.stale')}
-          {stale.map((pin) => (
-            <Button key={pin.relation} onClick={() => remove(pin.relation)}>
-              {t('workGraph.remove')} · {pin.relation.slice(0, 8)}
-            </Button>
-          ))}
+          {remove &&
+            stale.map((pin) => (
+              <Button key={pin.relation} onClick={() => remove(pin.relation)}>
+                {t('workGraph.remove')} · {pin.relation.slice(0, 8)}
+              </Button>
+            ))}
         </Alert>
       )}
       {!!rows.length && (
@@ -109,17 +131,19 @@ function ResolvedSummary({ reading }: { reading: InferenceRead }) {
               {t(
                 graphical
                   ? 'workGraph.hint'
-                  : base && !dirty
-                    ? 'workGraph.savedScope'
-                    : 'workGraph.scope',
+                  : !remove
+                    ? 'reviewGraph.scope'
+                    : saved
+                      ? 'workGraph.savedScope'
+                      : 'workGraph.scope',
               )}
             </Typography>
             <Stack divider={<Divider />} gap={2.5}>
               {groups.map((group) => (
-                <GroupSummary key={group.claim.claim_id} group={group} />
+                <GroupSummary key={group.claim.claim_id} group={group} remove={remove} />
               ))}
             </Stack>
-            {!graphical && !stale.length && (
+            {!!remove && !graphical && !stale.length && (
               <Button
                 variant="outlined"
                 sx={{ alignSelf: { sm: 'start' }, minHeight: 44 }}
@@ -141,6 +165,7 @@ function ResolvedSummary({ reading }: { reading: InferenceRead }) {
           </Stack>
         </SectionCard>
       )}
+      {!stale.length && rows.length > 0 && children}
     </>
   );
 }
@@ -149,13 +174,18 @@ function focus(params: URLSearchParams, claim: ClaimInference, relation: string)
   const next = graphSelection(params, claim.claim_id, relation);
   next.delete('work');
   next.delete('workNode');
+  const review = params.get('review');
+  if (review) {
+    next.set('fromReview', review);
+    next.delete('review');
+  }
   const context = params.get('context') ?? '';
   if (!filterClaims([claim], context, false).length) next.delete('context');
   if (!opposed(claim)) next.delete('opposed');
   return next;
 }
 
-function GroupSummary({ group }: { group: SelectionGroup }) {
+function GroupSummary({ group, remove }: { group: SelectionGroup; remove?: Remove }) {
   const { claim, rows, omitted } = group;
   const { t, i18n } = useTranslation();
   const [params, update] = useSearchParams();
@@ -175,7 +205,7 @@ function GroupSummary({ group }: { group: SelectionGroup }) {
       )}
       <Stack gap={2} sx={{ borderLeft: '2px solid', borderColor: 'divider', ml: 0.75, pl: 2 }}>
         {rows.map((row) => (
-          <SummaryLine key={row.relation.id} row={row} claim={claim} />
+          <SummaryLine key={row.relation.id} row={row} claim={claim} remove={remove} />
         ))}
       </Stack>
       {!graphical && pair && (
@@ -211,9 +241,16 @@ function GroupSummary({ group }: { group: SelectionGroup }) {
   );
 }
 
-function SummaryLine({ row, claim }: { row: Finding; claim: ClaimInference }) {
+function SummaryLine({
+  row,
+  claim,
+  remove,
+}: {
+  row: Finding;
+  claim: ClaimInference;
+  remove?: Remove;
+}) {
   const { t, i18n } = useTranslation();
-  const { remove } = useSelection();
   const [params, update] = useSearchParams();
   const { relation, source } = row;
   const members = [...claim.participants, ...claim.comparators];
@@ -295,7 +332,9 @@ function SummaryLine({ row, claim }: { row: Finding; claim: ClaimInference }) {
               <Button onClick={() => update(focus(params, claim, relation.id))}>
                 {t('workGraph.open')}
               </Button>
-              <Button onClick={() => remove(relation.id)}>{t('workGraph.remove')}</Button>
+              {remove && (
+                <Button onClick={() => remove(relation.id)}>{t('workGraph.remove')}</Button>
+              )}
             </Stack>
           </Box>
         </>
