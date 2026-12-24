@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-23`, after PAIN-MA-106) contains 2,895
-selected sources, 9,430 active relations, 1,988 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-107) contains 2,895
+selected sources, 9,482 active relations, 1,979 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-106/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-107/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1428,14 +1428,37 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 9,430 active relations, 1,988 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-106/verifie.csv`.
   - PMIDs: 40674550, 40580241, 40573240, 40438397, 40428846, 40400684, 40375203, 40352216, 40297931, 40288359.
-- [ ] PAIN-MA-107 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:48:40Z
+- [x] PAIN-MA-107 Review 10 endometriosis sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-23T23:48:40Z | Done: 2026-12-24T00:00:29Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-107/BRIEF.md`, about 600k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 23 results set to uncertain: acupuncture-related therapies on VAS of
+    40019501 (the network SUCRA ranks conventional treatment first); all seven oxidative-stress
+    rows of 40228263 (Table 2 does not match the pooled studies, two included studies have
+    identical arms); AMH at four time points of 39890644 (within-arm changes point the opposite
+    way to the between-group differences); seven continuous GI-score rows of 39962770 (printed as
+    odds ratios with negative values); three crude prevalences and the fixed-effect OR of
+    40246293 (aggregates of case series and case reports). Deferred at review: body
+    electroacupuncture of 40019501 (upper bound differs between abstract and text).
+  - Drafters' deferrals accepted: 39796277 whole (no per-gene estimate, ranking only); catgut and
+    moxa-stick nodes of 40019501 (text, abstract and league table disagree); SF-12 of 40273491
+    (text and figure differ); the main network estimates of 40221832 (image only) and its
+    untreated subgroup (two outcomes print identical odds ratios); the TVS vs MRI difference of
+    40166065 (p values only).
+  - Admitted 52 of 52 under the ingestion lock, after a demo backup (`hyphagraph-20261223T235859Z-pre-pain-ma-107.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 52: 24 uncertain, 13 neutral,
+    9 supporting, 6 contradicting.
+  - Entity resolution: increased-stool-frequency -> stool-frequency (1, the "more than 3 stools a
+    day" threshold stays in the outcome scope), pain-intensity -> pain (2), vitamin-e-level ->
+    vitamin-e (1), pain-catastrophizing spelling (1).
+  - Corpus after: 9,482 active relations, 1,979 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-107/verifie.csv`.
   - PMIDs: 40273491, 40246293, 40228263, 40221832, 40166065, 40102483, 40019501, 39962770, 39890644, 39796277.
 - [ ] PAIN-MA-108 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:49:30Z
   - PMIDs: 42147929, 40134805, 40126935, 39777150, 39768453, 39687489, 39669195, 39560589, 39289768, 39166955.
 - [ ] PAIN-MA-109 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-23T23:58:57Z
   - PMIDs: 38999862, 38970007, 38892659, 38835657, 38669363, 38643935, 38568932, 38439604, 38186470, 38024368.
 - [ ] PAIN-MA-110 Review 10 irritable bowel syndrome and functional gut sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
