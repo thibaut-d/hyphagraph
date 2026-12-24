@@ -1,0 +1,115 @@
+import type { ClaimInference, InferenceRead } from '../../types/inference';
+import type { Finding } from './comparison';
+import { findings } from './comparison';
+import { getExplanation } from '../../api/explanations';
+import { bindEvidence } from './researchSelection';
+
+export interface Pin {
+  claim: string;
+  relation: string;
+  source: string;
+  revision: string;
+}
+
+// Keep identifiers only. No cached text, scores or bibliographic data.
+export function reference(claim: string, row: Finding): Pin | undefined {
+  const { relation, source } = row;
+  const revision = relation.roles[0]?.relation_revision_id;
+  if (
+    !revision ||
+    !claim ||
+    source.statement_kind !== 'finding' ||
+    !relation.roles.every((role) => role.relation_revision_id === revision) ||
+    source.source_id !== relation.source_id ||
+    source.relation_id !== relation.id
+  )
+    return;
+  return { claim, relation: relation.id, source: source.source_id, revision };
+}
+
+export function parsePins(raw: string | null): Pin[] {
+  if (raw === null) return [];
+  const pins: unknown = JSON.parse(raw);
+  if (
+    !Array.isArray(pins) ||
+    pins.some(
+      (item) =>
+        !item ||
+        !['claim', 'relation', 'source', 'revision'].every(
+          (key) => typeof item[key] === 'string' && item[key],
+        ),
+    ) ||
+    new Set(pins.map((item) => item.relation)).size !== pins.length
+  )
+    throw new Error('Invalid saved relations');
+  return pins;
+}
+
+export interface SelectionGroup {
+  claim: ClaimInference;
+  rows: Finding[];
+  omitted: Finding[];
+}
+
+export function selectGroup(claim: ClaimInference, rows: Finding[], pins: Pin[]): SelectionGroup {
+  const selected: Finding[] = [];
+  for (const pin of pins) {
+    if (pin.claim !== claim.claim_id) continue;
+    const row = rows.find((item) => item.relation.id === pin.relation);
+    if (!row) continue;
+    const ref = reference(claim.claim_id, row);
+    if (ref && ref.source === pin.source && ref.revision === pin.revision) selected.push(row);
+  }
+  return {
+    claim,
+    rows: selected,
+    omitted: findings(rows).filter((row) => !selected.includes(row)),
+  };
+}
+
+// The original claim boundary is kept even for apparently identical outcome labels.
+// Fetch once per claim, with bounded parallelism for larger selections.
+export async function resolveSelection(reading: InferenceRead, pins: Pin[]) {
+  const groups: SelectionGroup[] = [];
+  const ids = Array.from(new Set(pins.map((pin) => pin.claim)));
+  const claims = reading.claim_inferences ?? [];
+  for (let i = 0; i < ids.length; i += 3) {
+    const batch = await Promise.all(
+      ids.slice(i, i + 3).map(async (id) => {
+        const matches = claims.filter((c) => c.claim_id === id);
+        if (matches.length !== 1) return;
+        const claim = matches[0];
+        const explanation = await getExplanation(reading.entity_id, id);
+        const rows = bindEvidence(reading, claim, explanation);
+        if (rows) return selectGroup(claim, rows, pins);
+      }),
+    );
+    for (const group of batch) if (group?.rows.length) groups.push(group);
+  }
+  const rows = groups.flatMap((group) => group.rows);
+  const included = new Set(rows.map((row) => row.relation.id));
+  return {
+    groups,
+    rows,
+    sourceCount: new Set(rows.map((row) => row.source.source_id)).size,
+    stale: pins.filter((pin) => !included.has(pin.relation)),
+  };
+}
+
+// Surface an unrepresented polarity without equating neutrality with opposition.
+export function firstUnseenDirection(rows: Finding[], omitted: Finding[]) {
+  const seen = new Set(rows.map((row) => row.relation.direction));
+  for (const direction of ['contradicts', 'supports', 'neutral']) {
+    if (seen.has(direction)) continue;
+    const candidate = omitted.find((row) => row.relation.direction === direction);
+    if (candidate) return candidate;
+  }
+}
+
+export function directionSummary(rows: Finding[]) {
+  const directions = new Set(rows.map((row) => row.relation.direction));
+  if (directions.has('supports') && directions.has('contradicts')) return 'workGraph.opposed';
+  if (directions.has('neutral') && (directions.has('supports') || directions.has('contradicts')))
+    return 'workGraph.mixed';
+  return undefined;
+}

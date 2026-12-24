@@ -34,7 +34,7 @@ export function readingTrail(state: unknown, sourceId: string): ReadingTrail | u
   const trail = state.reading as ReadingTrail | null;
   if (trail?.sourceId !== sourceId || typeof trail.query !== 'string' || !Array.isArray(trail.members)) return;
   const params = new URLSearchParams(trail.query);
-  if (!params.get('topic') || !params.get('claim')) return;
+  if (!params.get('topic') || (!params.get('claim') && params.get('work') !== '1')) return;
   return trail;
 }
 
