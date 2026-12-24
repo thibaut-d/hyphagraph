@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-117) contains 2,895
-selected sources, 10,799 active relations, 1,884 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-119) contains 2,895
+selected sources, 10,871 active relations, 1,875 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-117/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-119/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1706,11 +1706,26 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
 - [ ] PAIN-MA-118 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:09:34Z
   - PMIDs: 35845034, 35624957, 35341042, 35295451, 35140516, 35051402, 34875034, 34867495, 34834518, 34682790.
-- [ ] PAIN-MA-119 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:11:22Z
+- [x] PAIN-MA-119 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T12:11:22Z | Done: 2026-12-24T12:23:24Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-119/BRIEF.md`, about 530k tokens
+    in all. Full text was read for all 10 sources (33104162 from the PMC page; its supplement and
+    that of 32555018 sit behind a bot check and were not read).
+  - Claude Code review: the post hoc before/after-2011 split of 31534469 set to uncertain (2); no
+    other change. The 0.94 vs 0.946 dynamic balance value of 33467458 read as table truncation.
+  - Drafters' deferrals accepted: pain vs SA-AP of 31534469 (point outside its text interval); five
+    2-week and 6-month rows of 33916744 (text and Table 4 disagree); figure-only therapy rows of
+    33104162; functional balance of 33266511; four active-comparator rows of 34270606 (text and
+    table disagree); eyes-open sway area of 33467458 (Z printed as upper bound); both pooled
+    estimates of 33182522 (outside their intervals), so that source stays uncovered.
+  - Admitted 72 of 72 under the ingestion lock, after a demo backup (`hyphagraph-20261224T122202Z-pre-pain-ma-119.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 72: 58 supporting, 12 neutral, 2 uncertain.
+  - Entity resolution: cognitive-behavioural-therapy (1), tender-point-count -> tender-points (2).
+  - Corpus after: 10,871 active relations, 1,875 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-119/verifie.csv`.
   - PMIDs: 34270606, 34140802, 33916744, 33467458, 33266511, 33182522, 33104162, 32555018, 31534469, 30787631.
 - [ ] PAIN-MA-120 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:22:01Z
   - PMIDs: 40968706, 40898163, 40329276, 40134001, 39800953, 39365169, 39244547, 39105976, 39030528, 39022494.
 - [ ] PAIN-MA-121 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
