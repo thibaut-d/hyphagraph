@@ -14,6 +14,13 @@ It is intentionally concise. Use models, schemas, and migrations for executable 
 
 ## Core records
 
+### Private research selections
+
+- `research_graphs` associates a name with one owner and one topic entity. Deleting the owner or topic leaves the selection inaccessible.
+- `research_graph_revisions` records the author, timestamp, sequence number, optional parent number (`based_on`) and ordered references to findings. Each reference keeps claim, relation, source and relation revision IDs together, even if the underlying evidence later changes.
+- A partial unique index allows at most one current version per graph. Appends conditionally retire the expected current version and insert the next number in one transaction. Reopening an older version changes the parent of the next save and preserves intervening revisions.
+- Selections carry no validation status, evidence text or aggregate. The service checks membership against topic inference on write. The reader resolves references against current evidence on reopen and blocks export if a reference cannot be verified.
+
 ### Entity
 
 Stable domain object with minimal immutable identity.

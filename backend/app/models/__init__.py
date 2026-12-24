@@ -8,6 +8,7 @@ from app.models.base import Base
 # User and authentication
 from app.models.user import User
 from app.models.refresh_token import RefreshToken
+from app.models.research_graph import ResearchGraph, ResearchGraphRevision
 from app.models.audit_log import AuditLog
 
 # Core data models
@@ -38,6 +39,8 @@ __all__ = [
     "Base",
     "User",
     "RefreshToken",
+    "ResearchGraph",
+    "ResearchGraphRevision",
     "AuditLog",
     "Entity",
     "EntityMergeRecord",

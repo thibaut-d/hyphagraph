@@ -7,7 +7,8 @@ import type { Finding } from '../comparison';
 import { RelationGraph } from '../RelationGraph';
 
 vi.mock('../../../api/explanations', () => ({ getExplanation: vi.fn() }));
-vi.mock('react-i18next', () => ({
+vi.mock('react-i18next', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('react-i18next')>()),
   useTranslation: () => ({
     t: (key: string, opts?: { name?: string }) => (opts?.name ? key + ' ' + opts.name : key),
     i18n: { language: 'en' },

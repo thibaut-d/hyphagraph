@@ -11,6 +11,7 @@ import { graphSelection } from './neighbours';
 import { ReadingState } from './ReadingState';
 import { RelationContour, ResultSummary } from './RelationGraph';
 import { useSelection } from './selectionContext';
+import { SavedGraphs } from './SavedGraphs';
 import { comparisonLine, downloadSummary, summaryText } from './summaryText';
 import {
   directionSummary,
@@ -20,7 +21,15 @@ import {
 } from './workGraph';
 import { filterClaims, opposed } from './researchSelection';
 
-export function WorkSummary({ reading, subject }: { reading: InferenceRead; subject: string }) {
+export function WorkSummary({
+  reading,
+  subject,
+  onOpen,
+}: {
+  reading: InferenceRead;
+  subject: string;
+  onOpen: () => void;
+}) {
   const { t } = useTranslation();
   const { pins } = useSelection();
   const [params, update] = useSearchParams();
@@ -41,6 +50,7 @@ export function WorkSummary({ reading, subject }: { reading: InferenceRead; subj
       <Typography variant="h4" component="h1" sx={{ fontSize: { xs: 24, sm: 30 } }}>
         {t('workGraph.title')} · {subject}
       </Typography>
+      <SavedGraphs entity={reading.entity_id} onOpen={onOpen} />
       {!pins.length ? (
         <Alert severity="info">{t('workGraph.empty')}</Alert>
       ) : (
@@ -51,7 +61,7 @@ export function WorkSummary({ reading, subject }: { reading: InferenceRead; subj
 }
 
 function ResolvedSummary({ reading }: { reading: InferenceRead }) {
-  const { pins, remove } = useSelection();
+  const { pins, remove, base, dirty } = useSelection();
   const [params, update] = useSearchParams();
   const graphical = params.has('workNode');
   const { t, i18n } = useTranslation();
@@ -96,7 +106,13 @@ function ResolvedSummary({ reading }: { reading: InferenceRead }) {
               <Tab value="map" label={t('workGraph.map')} />
             </Tabs>
             <Typography color="text.secondary" variant="body2">
-              {t(graphical ? 'workGraph.hint' : 'workGraph.scope')}
+              {t(
+                graphical
+                  ? 'workGraph.hint'
+                  : base && !dirty
+                    ? 'workGraph.savedScope'
+                    : 'workGraph.scope',
+              )}
             </Typography>
             <Stack divider={<Divider />} gap={2.5}>
               {groups.map((group) => (
