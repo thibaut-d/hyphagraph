@@ -159,6 +159,21 @@
     "check": "Check before comparing"
   },
   "research": {
+    "extractionDetails": "Extraction and calculation weight",
+    "backSummary": "Back to summary",
+    "sourceCount_one": "{{count}} source",
+    "sourceCount_other": "{{count}} sources",
+    "extractedCount_one": "{{count}} extracted finding",
+    "extractedCount_other": "{{count}} extracted findings",
+    "openFirst": "{{label}}. Open the first matching relation",
+    "askWithin": "Which findings describe change within a single group?",
+    "ask": {
+      "comparator": "Do both publications use the same comparator?",
+      "outcome": "Do both publications measure the same outcome?",
+      "population": "Are the study populations comparable?",
+      "timeframe": "Are effects measured at the same time point?"
+    },
+    "askScope": "Do both publications study the same population and outcome?",
     "comparison": "Comparator",
     "sample": "Sample",
     "statistic": "Extracted statistics",

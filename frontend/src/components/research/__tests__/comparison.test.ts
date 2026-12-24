@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { comparisonFields, pairFor, mixedScales, type Finding } from '../comparison';
+import {
+  comparisonFields,
+  pairFor,
+  mixedScales,
+  researchQuestion,
+  type Finding,
+} from '../comparison';
 
 function make(id: string, source: string, direction: string, kind = 'finding'): Finding {
   return {
@@ -69,6 +75,19 @@ describe('compare individual findings', () => {
     });
     row.relation.scope.outcome_measure = 'Pain score';
     expect(comparisonFields(row, members, 'fr').outcome).toBe('Pain score');
+  });
+  it('asks only about fields documented for both findings and distinguishes within-group results', () => {
+    const left = make('l', '1', 'supports');
+    const right = make('r', '2', 'neutral');
+    const question = () => researchQuestion([left, right], []);
+    left.relation.scope = { comparator: 'Sham', timeframe: 'Week 4' };
+    expect(question()).toBe('research.askScope');
+    right.relation.scope = { comparator: 'Sham', timeframe: 'Week 8' };
+    expect(question()).toBe('research.ask.timeframe');
+    right.relation.scope.comparator = 'Usual care';
+    expect(question()).toBe('research.ask.comparator');
+    right.source.within_group = true;
+    expect(question()).toBe('research.askWithin');
   });
   it('flags only an explicitly reported MD / SMD mismatch', () => {
     expect(mixedScales('SMD = −1', 'MD −0.2')).toBe(true);

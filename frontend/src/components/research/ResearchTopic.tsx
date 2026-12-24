@@ -18,19 +18,15 @@ import Next from '@mui/icons-material/ChevronRightRounded';
 import { getEntity } from '../../api/entities';
 import { getInferenceForEntity } from '../../api/inferences';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
-import {
-  formatClaimStatement,
-  formatClaimComparators,
-  reviewOverlapSummary,
-  participantName,
-} from '../../utils/claimPresentation';
+import { participantName } from '../../utils/claimPresentation';
+import { ClaimSummary } from './ClaimSummary';
 import { entityPath } from '../../utils/entityPath';
-import type { ClaimInference, ClaimParticipant, InferenceRead } from '../../types/inference';
+import type { ClaimParticipant, InferenceRead } from '../../types/inference';
 import { SectionCard } from '../ui';
 import { ResearchEvidence } from './ResearchEvidence';
 
 import { ReadingState } from './ReadingState';
-import { opposed, filterClaims } from './researchSelection';
+import { filterClaims } from './researchSelection';
 
 export function ResearchTopic({ topic }: { topic: string }) {
   const { t } = useTranslation();
@@ -47,7 +43,7 @@ export function ResearchTopic({ topic }: { topic: string }) {
   });
   return (
     <Stack gap={2} sx={{ mx: 'auto', maxWidth: 1050, overflowWrap: 'anywhere' }}>
-      {!(request.data && params.get('claim') && params.get('layer') === 'compare') && (
+      {!(request.data && params.get('claim')) && (
         <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
           <Button
             component={RouterLink}
@@ -98,47 +94,15 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
     else next.delete(key);
     update(next);
   };
+  const backToSummary = () => {
+    const next = new URLSearchParams(params);
+    for (const key of ['layer', 'against', 'panel']) next.delete(key);
+    update(next);
+  };
   useEffect(() => {
     document.scrollingElement?.scrollTo?.(0, 0);
   }, [active, comparing]);
-  const summary = (c: ClaimInference) => {
-    const comparator = formatClaimComparators(c, t, lang);
-    const overlap = reviewOverlapSummary(c, t);
-    return (
-      <Stack gap={0.75} minWidth={0}>
-        <Typography fontWeight={700} fontSize={17} lineHeight={1.4}>
-          {formatClaimStatement(c, t, lang)}
-        </Typography>
-        {comparator && (
-          <Typography color="text.secondary" variant="body2">
-            {comparator}
-          </Typography>
-        )}
-        <Stack direction="row" useFlexGap flexWrap="wrap" gap={1.4}>
-          {[
-            [t('research.sources'), c.source_count],
-            [t('research.for'), c.supporting_count],
-            [t('research.neutral'), c.neutral_count],
-            [t('research.against'), c.contradicting_count],
-          ].map(([label, count]) => (
-            <Typography key={label} variant="body2">
-              {label} <strong>{count}</strong>
-            </Typography>
-          ))}
-        </Stack>
-        {overlap && (
-          <Typography variant="body2" color={opposed(c) ? 'warning.main' : 'text.secondary'}>
-            {overlap}
-          </Typography>
-        )}
-        {opposed(c) && (!overlap || (c.supporting_count > 0 && c.contradicting_count > 0)) && (
-          <Typography variant="body2" fontWeight={700} color="warning.main">
-            {t('research.disputed')}
-          </Typography>
-        )}
-      </Stack>
-    );
-  };
+
   return (
     <>
       <Typography
@@ -154,15 +118,12 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
           <Button
             sx={{ alignSelf: 'start' }}
             startIcon={<Back />}
-            onClick={() => change('claim', null)}
+            onClick={comparing && selected ? backToSummary : () => change('claim', null)}
           >
-            {t('research.back')}
+            {t(comparing && selected ? 'research.backSummary' : 'research.back')}
           </Button>
           {selected ? (
-            <>
-              {!comparing && <SectionCard>{summary(selected)}</SectionCard>}
-              <ResearchEvidence key={active} claim={selected} reading={reading} slug={slug} />
-            </>
+            <ResearchEvidence key={active} claim={selected} reading={reading} slug={slug} />
           ) : (
             <Alert severity="warning">{t('research.invalid')}</Alert>
           )}
@@ -206,7 +167,7 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
                   onClick={() => change('claim', c.claim_id)}
                   sx={{ px: 0, py: 2, gap: 1, justifyContent: 'space-between' }}
                 >
-                  {summary(c)}
+                  <ClaimSummary claim={c} />
                   <Next color="primary" />
                 </ListItemButton>
               ))}

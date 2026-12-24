@@ -8,10 +8,11 @@ interface Props {
   relation: RelationRead;
   url?: string | null;
   expanded?: boolean;
+  children?: React.ReactNode;
 }
 
 /** Only recorded fields. An extraction is neither a quote nor a reconstructed effect. */
-export function ExtractedFinding({ relation, url, expanded = false }: Props) {
+export function ExtractedFinding({ relation, url, expanded = false, children }: Props) {
   const { t } = useTranslation();
   const context = relation.evidence_context;
   const n = context?.sample_size;
@@ -22,16 +23,28 @@ export function ExtractedFinding({ relation, url, expanded = false }: Props) {
   ].filter(([, value]) => value);
   const target = publicationUrl(url);
   const text = assertionText(relation);
+  const assertion = (
+    <Stack gap={1}>
+      {children}
+      <Typography sx={{ lineHeight: 1.65 }}>{text ?? t('research.noText')}</Typography>
+      {text && <Typography variant="body2" color="text.secondary">{t('research.notQuote')}</Typography>}
+    </Stack>
+  );
   return (
     <Stack gap={1.25} sx={{ overflowWrap: 'anywhere' }}>
-      <Box>
-        <Typography variant="subtitle2" color="text.secondary">
-          {t('research.text', 'Extracted assertion')}
-        </Typography>
-        <Typography sx={{ mt: 0.5, lineHeight: 1.65 }}>
-          {text ?? t('research.noText')}
-        </Typography>
-      </Box>
+      {expanded ? (
+        <Box>
+          <Typography variant="subtitle2" color="text.secondary">{t('research.text')}</Typography>
+          {assertion}
+        </Box>
+      ) : (
+        <Box component="details">
+          <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', fontWeight: 700, py: 1.25 }}>
+            {t('research.extractionDetails')}
+          </Box>
+          {assertion}
+        </Box>
+      )}
       {expanded && fields.length > 0 && (
         <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: { sm: '1fr 3fr' }, gap: { xs: 0.5, sm: 1 }, m: 0 }}>
           {fields.map(([key, value]) => (
@@ -42,7 +55,7 @@ export function ExtractedFinding({ relation, url, expanded = false }: Props) {
           ))}
         </Box>
       )}
-      {text && <Typography variant="body2" color="text.secondary">{t('research.notQuote')}</Typography>}
+
       {target && (
         <Link href={target} target="_blank" rel="noopener noreferrer" sx={{ width: 'fit-content', py: 0.5 }}>
           {t('research.publicationLink')} <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
