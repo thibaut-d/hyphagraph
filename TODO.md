@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-116) contains 2,895
-selected sources, 10,643 active relations, 1,901 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-115) contains 2,895
+selected sources, 10,750 active relations, 1,892 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-116/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-115/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1630,8 +1630,31 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 10,586 active relations, 1,911 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-114/verifie.csv`.
   - PMIDs: 39383118, 39350218, 39293716, 38980862, 38979440, 38892764, 38773302, 38739907, 38638928, 38541865.
-- [ ] PAIN-MA-115 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T00:38:38Z
+- [x] PAIN-MA-115 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T00:38:38Z | Done: 2026-12-24T12:05:48Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-115/BRIEF.md`; groups b and c were
+    stopped at the usage limit and redrafted, about 600k tokens in all. Full text was read for all
+    10 sources, with the supplements of 37960716 and 38026467.
+  - Claude Code review, 48 results set to uncertain: the 31 exercise network cells of 38035307
+    (text says SMD, league-table caption says mean difference); 8 Table 3 cells of 38505505 (league
+    orientation inferred from layout); CBT social participation at 6 months of 37960716 (labelled
+    MD while the Methods pool SMDs); the remaining 8 hydrotherapy rows of 38026467 (forest plots
+    enter trials twice or six times and label disability rows as VAS). The dry-needling overview
+    38157883 was deferred in full (no meta-analysis; earlier reviews re-reported).
+  - Drafters' deferrals accepted: stretching of 38035307 (point outside interval); pain vs minimal
+    intervention of 38068539 (text and table differ); immediate TSK of 38407948; RMDQ rows of
+    38222804; two corticosteroid-vs-lidocaine cells of 38505505; depression after treatment of
+    37960716; several hydrotherapy subgroups of 38026467.
+  - The local quote check flagged two 37962085 spans; both are verbatim in the live abstract
+    (checked by hand), the checker only looks for post-locator text in the full-text files.
+  - Admitted 107 of 107 under the ingestion lock, after a demo backup (`hyphagraph-20261224T120354Z-pre-pain-ma-115.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 107: 57 uncertain, 27 neutral,
+    21 supporting, 2 contradicting.
+  - Entity resolution: pain-intensity -> pain (56) and synonyms: cognitive-behavioural-therapy (4),
+    analgesic-use (2), combined-exercise (2), mckenzie-therapy (2), treatment-as-usual (2),
+    antibiotics (1), corticosteroid-injections (3).
+  - Corpus after: 10,750 active relations, 1,892 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-115/verifie.csv`.
   - PMIDs: 38505505, 38470617, 38407948, 38222804, 38157883, 38068539, 38035307, 38026467, 37962085, 37960716.
 - [x] PAIN-MA-116 Review 10 temporomandibular and orofacial sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T00:43:01Z | Done: 2026-12-24T12:03:48Z
