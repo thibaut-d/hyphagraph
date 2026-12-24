@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-131) contains 2,895
-selected sources, 12,447 active relations, 1,764 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-132) contains 2,895
+selected sources, 12,500 active relations, 1,756 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-131/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-132/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2070,14 +2070,37 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 12,447 active relations, 1,764 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-131/verifie.csv`.
   - PMIDs: 36006191, 35184742, 34580838, 34136641, 34130525, 34093199, 33789668, 33676408, 32508742, 32006159.
-- [ ] PAIN-MA-132 Review 10 mixed-topic (other conditions in the corpus) sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:35:55Z
+- [x] PAIN-MA-132 Review 10 mixed-topic (other conditions in the corpus) sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T13:35:55Z | Done: 2026-12-24T13:49:28Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-132/BRIEF.md` (a mixed-topic brief
+    written for this batch), about 565k tokens in all. Full text was read for 9 sources; 37946467
+    rests on its abstract (publisher withholds the XML; bot checks not attempted).
+  - Claude Code review, 23 rows set to uncertain: three WHO-region subgroups of 40456878 (values
+    matched to regions only by list order); four dienogest adverse-event rows of 40312882 (two
+    trials carry identical counts across outcomes); fourteen UK Biobank and meta-analysis rows of
+    37576957 (linear-scale effects, low power, partly duplicating each other); four probiotic rows
+    of 36197181 (the article says pooling was inappropriate yet prints pooled estimates over mixed
+    populations). Eight more were uncertain at drafting (within-arm joint-space changes of
+    40818265, a suggestive-only MR result of 37675772, and one more).
+  - Sources left without relations: 38181261 (pooled sensitivity and specificity differ between
+    abstract and Results), 37946467 (abstract only, no estimates).
+  - Drafters' deferrals accepted: the low back pain MR result of 37675772 (point estimate outside
+    its interval); MR-Egger and weighted-median estimates of 37675772 and 37576957; dienogest
+    discontinuation of 40312882 (outcome definitions conflict); figure-only league cells of
+    36869313; the TNF-alpha biomarker claim of 37373082 (no accuracy measure).
+  - Admitted 53 of 53 under the ingestion lock, after a demo backup (`hyphagraph-20261224T134806Z-pre-pain-ma-132.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 53: 31 uncertain, 15 supporting,
+    5 neutral, 2 contradicting. No entity was resolved to another slug. Open point:
+    `educational-attainment` (new) may duplicate `educational-level`, and `stabilisation-splint`
+    (new) sits beside `full-hard-stabilisation-splint`.
+  - Corpus after: 12,500 active relations, 1,756 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-132/verifie.csv`.
   - PMIDs: 40818265, 40456878, 40312882, 38181261, 37946467, 37675772, 37576957, 37373082, 36869313, 36197181.
 - [ ] PAIN-MA-133 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:44:13Z
   - PMIDs: 38976704, 38926850, 38893013, 38853493, 38820340, 38753180, 38733102, 38699387, 38575880, 38445439.
 - [ ] PAIN-MA-134 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:48:05Z
   - PMIDs: 36017012, 36013502, 35942522, 35879058, 35766861, 35758349, 35745212, 35728042, 35719141, 35716771.
 - [ ] PAIN-MA-135 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
