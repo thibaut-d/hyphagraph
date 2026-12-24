@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-150) contains 2,895
-selected sources, 14,669 active relations, 1,588 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-151) contains 2,895
+selected sources, 14,756 active relations, 1,579 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-150/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-151/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2627,14 +2627,42 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 14,669 active relations, 1,588 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-150/verifie.csv`.
   - PMIDs: 24288564, 24217986, 24082911, 24018611, 23996081, 23728665, 23569397, 22513976, 22336864, 22046512.
-- [ ] PAIN-MA-151 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:15:50Z
+- [x] PAIN-MA-151 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T18:15:50Z | Done: 2026-12-24T18:31:01Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-151/BRIEF.md`, about 550k tokens
+    in all. Full text was read for 9 sources; 35472084 was abstract-only (bot check not passed).
+  - Claude Code review, 27 rows set to uncertain: in 35433452 the region and adjustment subgroups
+    (study features; the tables label the hazard ratios as odds ratios); in 35250579 the CA-125 SMD
+    (model named differently in methods and results) and the treatment-duration subgroups; all five
+    uterine artery embolization rows of 36248948 (study counts per outcome differ between Table 1
+    and the text); two pandemic-impact proportions of 36361745 with asymmetric intervals; the
+    current/former alcohol category of 36352037 (one study); low-fat dairy (bound on 1.00) and
+    legumes (no study lists the exposure) in 36138433. The mucinous IVW estimate of 35492879 was
+    uncertain at drafting (weighted median null).
+  - 35492879 genetic correlations are drafted for both LDSC and HDL, the method kept in scope. The
+    alcohol and food reviews share Trabert 2011 and Parazzini 2004, and several datasets come from
+    the Nurses' Health Study II; the notes say so. 35464885 stays without relation (rank
+    aggregation, no effect estimates).
+  - Drafters' deferrals accepted: a total effective rate printed with P < 0.05 although its interval
+    includes 1 in 36248948; an infrequent-intake estimate carried over from 2013 in 36352037;
+    weighted-median and MR-Egger estimates and per-locus rows; a study count that does not add up
+    in 35433452; an unweighted prevalence in 35289968; a duration claim contradicted by its own
+    estimates in 35250579; sensitivity analyses; per-study rows.
+  - Admitted 87 of 87 under the ingestion lock, after a demo backup (`hyphagraph-20261224T182917Z-pre-pain-ma-151.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 87: 37 supporting, 28 uncertain,
+    20 neutral, 2 contradicting.
+  - Entity resolution: ca-125-level -> ca-125 (2); moderate-alcohol-consumption ->
+    alcohol-consumption (1, intake level kept in scope). New slugs to watch: food-intake slugs of
+    36138433, alcohol timing slugs, sliding-sign-transvaginal-ultrasound,
+    pouch-of-douglas-obliteration, bowel-endometriosis, pandemic-impact slugs of 36361745.
+  - Corpus after: 14,756 active relations, 1,579 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-151/verifie.csv`.
   - PMIDs: 36361745, 36352037, 36248948, 36138433, 35492879, 35472084, 35464885, 35433452, 35289968, 35250579.
 - [ ] PAIN-MA-152 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:26:00Z
   - PMIDs: 33413140, 33407171, 33354220, 33346998, 33244207, 33206753, 32961342, 32317962, 32272678, 32190365.
 - [ ] PAIN-MA-153 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:29:28Z
   - PMIDs: 32694993, 32623724, 32000392, 31940397, 31653249, 31517832, 31072005, 30867144, 29970367, 29764423.
 - [ ] PAIN-MA-154 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
