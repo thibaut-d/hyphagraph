@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-157) contains 2,895
-selected sources, 15,430 active relations, 1,524 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-158) contains 2,895
+selected sources, 15,506 active relations, 1,514 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-157/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-158/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2844,14 +2844,46 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 15,430 active relations, 1,524 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-157/verifie.csv`.
   - PMIDs: 31713856, 31662860, 31615448, 31602169, 31305414, 31277101, 31272255, 31191832, 31110553, 30762787.
-- [ ] PAIN-MA-158 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T19:43:41Z
+- [x] PAIN-MA-158 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T19:43:41Z | Done: 2026-12-24T20:00:51Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-158/BRIEF.md`, about 555k tokens
+    in all. Full text was read for 9 sources (the back-school and radiofrequency Cochrane reviews
+    from their free PMC pages); the NSAID Cochrane review 26863524 was read from the abstract only
+    (full text behind bot checks).
+  - Claude Code review, 23 rows set to uncertain: the eight back-school rows of 27257858 (no
+    confidence interval in the text); the laser subgroups by pain duration, dose and acupuncture use
+    in 27207675; the thrust-manipulation 3- and 6-month rows of 29371112 (data not shown); the
+    auricular acupressure rows of 28804504 that may count two identical trials twice; a single-trial
+    back-school row of 28770974; an asymmetric laser ODI interval in 26667480; two facet-joint
+    radiofrequency rows of 26495910 whose participant counts differ between text and table.
+  - 28809936 keeps only harm rows (its gabapentin pain estimate lies outside its interval; its
+    pregabalin pain estimate is labelled MD in text and SMD in table). The NSAID pain estimate of
+    26863524 is deferred: the live February 2016 abstract (MD -3.30) differs from the amended
+    August 2016 abstract (-6.97), so the stored source text may be the pre-amendment version.
+  - Overlaps noted: 29371112 with 30867144 and 33186277; 28809936 with 29970367; the back-school
+    reviews 28770974 and 27257858; the laser reviews 27207675 and 26667480; the radiofrequency
+    review 26495910 (2015) with its 2025 update 42463214.
+  - Drafters' deferrals accepted: back-school rows whose summary table and text disagree; misprinted
+    laser subgroup intervals; flexion results whose P contradicts the interval; a pain-drawing AUC
+    inconsistent with its likelihood ratios; radiofrequency rows whose abstract, text and table
+    disagree; single-trial and per-study rows.
+  - Admitted 76 of 76 under the ingestion lock, after a demo backup (`hyphagraph-20261224T195918Z-pre-pain-ma-158.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 76: 26 neutral, 24 supporting,
+    24 uncertain, 2 contradicting.
+  - Entity resolution: pain-intensity -> pain (34); spinal-manipulative-therapy ->
+    spinal-manipulation (2); psychological-distress -> psychological-issues (1, worth checking).
+    New slugs to watch: spinal-mobilization, auricular-acupressure, improvement-rate,
+    difficulty-with-mentation, visual-disturbance, qualitative-pain-drawing,
+    lumbar-extension-range-of-motion. chronic-non-specific-low-back-pain and
+    chronic-nonspecific-low-back-pain look like duplicate entities.
+  - Corpus after: 15,506 active relations, 1,514 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-158/verifie.csv`.
   - PMIDs: 29371112, 28809936, 28804504, 28770974, 27257858, 27207675, 26863524, 26667480, 26644701, 26495910.
 - [ ] PAIN-MA-159 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T19:53:30Z
   - PMIDs: 28901420, 28800602, 28640088, 28555069, 28553652, 28121944, 27917334, 27747581, 27667027, 27578555.
 - [ ] PAIN-MA-160 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T19:59:17Z
   - PMIDs: 32364348, 30285469, 30146108, 30123299, 29861802, 29455373, 29420457, 28166255, 28081371, 27823980.
 - [ ] PAIN-MA-161 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
