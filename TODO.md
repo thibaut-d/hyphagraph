@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-155) contains 2,895
-selected sources, 15,212 active relations, 1,542 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-157) contains 2,895
+selected sources, 15,430 active relations, 1,524 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-155/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-157/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2780,14 +2780,72 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 15,212 active relations, 1,542 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-155/verifie.csv`.
   - PMIDs: 35107512, 34967349, 34873409, 34306537, 34282199, 34202292, 33691709, 33409363, 33114236, 32872670.
-- [ ] PAIN-MA-156 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T18:47:43Z
+- [x] PAIN-MA-156 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T18:47:43Z | Done: 2026-12-24T19:53:18Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-156/BRIEF.md`, about 575k tokens
+    in all (two groups were cut by the usage limit and resumed). Full text was read for all 10
+    sources.
+  - Claude Code review, 17 rows set to uncertain: the seven continuous HIFU plus GnRH-agonist rows
+    of 34485218 (the text says the combination is better, but the figures put the control on the
+    positive side; the pooled lesion volume counts the same trials at two time points); in
+    34901283 the rows printed only after heterogeneous studies were removed, and the progesterone
+    row (a lower level counted as a benefit for a progestin); the three 2D imaging sub-analysis
+    rows of 34869918. The within-group AMH changes of 34755503 and three dairy estimates with an
+    upper bound of exactly 1.00 in 34368211 were uncertain at drafting.
+  - 35176781 (every pooled before-after estimate printed twice with conflicting values or signs) and
+    34630638 (SF-36 values labelled OR and prevalence at once, some negative) stay without
+    relation. The dairy review 34368211 rests partly on two Nurses' Health Study II publications
+    also in 36138433 (PAIN-MA-151). The assisted-reproduction rows of 35203599 concern pregnant
+    women in general, with that population in scope.
+  - Drafters' deferrals accepted: single-study estimates in 35203685 and 35203599; overall imaging
+    rows restated with other values and a specificity outside its interval in 34869918; a
+    laser-ablation direction contradicted by the discussion and a suture interval differing
+    between table and text in 34755503; sensitivity analyses in 34684458; ice-cream, skim-milk and
+    yogurt estimates differing between text and figure in 34368211; per-study rows.
+  - Admitted 71 of 71 under the ingestion lock, after a demo backup (`hyphagraph-20261224T194704Z-pre-pain-ma-156.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 71: 35 supporting, 24 uncertain,
+    12 neutral.
+  - Entity resolution: placenta-accreta-spectrum-disorder -> placenta-accreta-spectrum (5);
+    ca-125-level -> ca-125 (2). New slugs to watch: hifu-plus-gnrh-agonist,
+    letrozole-plus-dydrogesterone, caffeine-intake, butter-intake, whole-milk-intake,
+    instrumental-delivery, non-deep-endometriosis, assisted-reproductive-technology,
+    frozen-embryo-transfer, two-dimensional imaging slugs, endometrioma-bipolar-ablation.
+  - Corpus after: 15,283 active relations, 1,534 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-156/verifie.csv`.
   - PMIDs: 35203685, 35203599, 35176781, 34901283, 34869918, 34755503, 34684458, 34630638, 34485218, 34368211.
-- [ ] PAIN-MA-157 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-157 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T18:50:53Z | Done: 2026-12-24T19:53:22Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-157/BRIEF.md`, about 620k tokens
+    in all (all three groups were cut by the usage limit and resumed). Full text was read for all
+    10 sources; the biofeedback Cochrane review 31713856 from its free PMC page.
+  - Claude Code review, 22 rows set to uncertain: the single-trial comparisons of 31713856; the
+    5-HTTLPR Mongoloid and IL6 Rome III subgroups of 31615448; the mesalazine adverse-event row of
+    31305414 (labelled SMD, computed from counts); the dose subgroups and the five star-shaped
+    network contrasts of 31277101 (no direct comparisons, risk ratios near 7 against 1.3
+    pairwise); the Rome II and III anti-tTG subgroups of 31191832; the two leave-one-out
+    general-acupoint subgroups of 31110553.
+  - Dropped: two zero-event adverse-event rows of 31713856.
+  - The FMT review 31662860 pools five RCTs that are all in later FMT reviews (PAIN-MA-108, 109,
+    110, 126, 134). In 31272255 the Hardy-Weinberg-restricted 5-HTTLPR rows are deferred, which
+    removes the review's headline finding; random- and fixed-effects disagreements were uncertain
+    at drafting.
+  - Drafters' deferrals accepted: a trait-anxiety interval differing between text and table in
+    31713856; a 12-week IBS-SSS interval with swapped bounds in 31662860; duplicated or asymmetric
+    SNP rows in 31615448; a malformed IBS-D bound in 31272255; celiac subgroups labelled differently
+    in table and discussion and Marsh stages summing to 120% in 31191832; a distension subgroup
+    whose P contradicts its interval in 31110553; single-trial and per-study rows.
+  - Admitted 147 of 147 under the ingestion lock, after a demo backup (`hyphagraph-20261224T195021Z-pre-pain-ma-157.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 147: 72 neutral, 43 supporting,
+    32 uncertain.
+  - Entity resolution: no merges. New slugs to watch: probiotic-protocol-duo, -pro and -f19 (DUO is
+    probably the existing probiotic-mixture-duolac-7-strain), slc6a4-5-httlpr and the IL10, IL6,
+    IL23R, TNFSF15 and GNB3 SNP slugs, heart-rate-variability-biofeedback,
+    electrocutaneous-biofeedback, celiac-disease, mucosal-immune-cell-count, restricted-diet.
+  - Corpus after: 15,430 active relations, 1,524 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-157/verifie.csv`.
   - PMIDs: 31713856, 31662860, 31615448, 31602169, 31305414, 31277101, 31272255, 31191832, 31110553, 30762787.
 - [ ] PAIN-MA-158 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T19:43:41Z
   - PMIDs: 29371112, 28809936, 28804504, 28770974, 27257858, 27207675, 26863524, 26667480, 26644701, 26495910.
 - [ ] PAIN-MA-159 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
