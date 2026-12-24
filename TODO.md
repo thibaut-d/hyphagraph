@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-130) contains 2,895
-selected sources, 12,220 active relations, 1,774 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-131) contains 2,895
+selected sources, 12,447 active relations, 1,764 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-130/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-131/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2037,14 +2037,44 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 12,220 active relations, 1,774 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-130/verifie.csv`.
   - PMIDs: 30402199, 30364046, 29788461, 29388512, 29264793, 29123619, 28990665, 28950401, 28453534, 28299460.
-- [ ] PAIN-MA-131 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:30:56Z
+- [x] PAIN-MA-131 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T13:30:56Z | Done: 2026-12-24T13:46:33Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-131/BRIEF.md`, about 650k tokens
+    in all. Full text was read for all 10 sources (34580838 from the PMC page, outside the
+    open-access subset).
+  - Claude Code review, 39 rows set to uncertain: 30 efficacy rows of 34093199 (the Fig. 1 footnote
+    says a positive SMD favours treatment while the text and axis read negative SMDs as benefit,
+    and three abstract estimates appear nowhere in the body; its adverse-event risk ratios are
+    unaffected); five eptinezumab 300 vs 100 mg rows of 33676408 (dose orientation not stated);
+    four galcanezumab monthly-migraine-day rows of 32006159 (intervals appear computed from
+    standard errors entered as SDs). Twelve more were uncertain at drafting: within-patient and
+    single-arm rows of 36006191 and 33789668, implausible SMDs of 35184742 and 34093199, and
+    eptinezumab monthly migraine days of 33676408 (MD vs SMD label).
+  - The eptinezumab, fremanezumab and galcanezumab reviews pool the same phase 3 trials as other
+    corpus reviews; the notes name them. Doses stay in subgroup keys in group c while groups a and
+    b and PAIN-MA-121 use dose-specific slugs.
+  - Drafters' deferrals accepted: head-to-head league cells and eTable-only arms of 35184742 and
+    34580838; abstract estimates of 34093199 that differ from the body; abstract-vs-body
+    differences of 33789668; text-vs-table differences of 32508742 (intervals, risk ratios,
+    p values); responder rates, total adverse events, antibodies, injection-site pain and back pain
+    of 32006159 (text, abstract and corrected figure differ); the alternative BoNTA weighting of
+    34130525.
+  - Admitted 227 of 227 under the ingestion lock, after a demo backup (`hyphagraph-20261224T134415Z-pre-pain-ma-131.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 227: 111 supporting, 51 uncertain,
+    40 contradicting, 25 neutral.
+  - Entity resolution: monthly-migraine-days -> migraine (55), monthly-headache-days -> headache
+    (15), pain-intensity -> pain (9), serious-adverse-events -> adverse-events (4),
+    major-depressive-disorder -> major-depression (2), headache-intensity -> headache (2),
+    right-noninvasive-vagus-nerve-stimulation -> noninvasive-vagus-nerve-stimulation (2). The
+    migraine-days merge into the disease entity is the open point already noted for PAIN-MA-119.
+  - Corpus after: 12,447 active relations, 1,764 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-131/verifie.csv`.
   - PMIDs: 36006191, 35184742, 34580838, 34136641, 34130525, 34093199, 33789668, 33676408, 32508742, 32006159.
 - [ ] PAIN-MA-132 Review 10 mixed-topic (other conditions in the corpus) sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:35:55Z
   - PMIDs: 40818265, 40456878, 40312882, 38181261, 37946467, 37675772, 37576957, 37373082, 36869313, 36197181.
 - [ ] PAIN-MA-133 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:44:13Z
   - PMIDs: 38976704, 38926850, 38893013, 38853493, 38820340, 38753180, 38733102, 38699387, 38575880, 38445439.
 - [ ] PAIN-MA-134 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
