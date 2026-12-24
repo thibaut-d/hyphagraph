@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-135) contains 2,895
-selected sources, 12,771 active relations, 1,726 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-136) contains 2,895
+selected sources, 12,889 active relations, 1,716 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-135/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-136/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2173,8 +2173,32 @@ methodological studies are expected to be deferred whole at drafting.
   - Corpus after: 12,771 active relations, 1,726 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-135/verifie.csv`.
   - PMIDs: 34745144, 34663371, 34447765, 34349398, 34295337, 34271991, 33992063, 33950988, 33432451, 33382842.
-- [ ] PAIN-MA-136 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:58:57Z
+- [x] PAIN-MA-136 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T13:58:57Z | Done: 2026-12-24T16:38:47Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-136/BRIEF.md`, about 590k tokens
+    in all; two groups stopped at the usage limit and were resumed. Full text was read for all
+    10 sources.
+  - Claude Code review, 18 rows set to uncertain: ESWT ODI rows of 37355623 (the Results call the
+    negative WMD an increase; P values differ); PRP rows of 37183000 (intervals only in the forest
+    plots, Methods describe risk ratios); firm-surface body sway of 37193730 (the Discussion cites
+    other values); pairwise tai chi and qigong vs usual care of 36466167 (trial counts differ from
+    Table 1); all four MET rows of 36169931 (19, 21 and 22 RCTs in different places); CFT mean
+    differences of 35597961 (Table 3 labels them SMDs). Six more were uncertain at drafting
+    (Pilates within-group changes, sit-and-reach).
+  - 37132207 and 36833545 (Pilates) share seven trials, and 36466167 shares three more with
+    36833545; the notes name them.
+  - Drafters' deferrals accepted: text, table and figure disagreements (MET chronic pain and
+    control rows, PNF RMDQ, Pilates vs qigong function, yoga function pairwise); figure-only
+    subgroups; moderator tests; sensitivity and leave-one-out analyses; opioid subgroup of
+    36425870 (unreadable supplement table); per-study rows.
+  - Admitted 118 of 118 under the ingestion lock, after a demo backup (`hyphagraph-20261224T163655Z-pre-pain-ma-136.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 118: 57 supporting, 36 neutral,
+    24 uncertain, 1 contradicting.
+  - Entity resolution: pain-intensity -> pain (39); pharmacotherapy -> pharmacological-intervention
+    (11); and single synonym merges (physical quality of life, health status, social function,
+    adverse events with seriousness kept as subgroup key).
+  - Corpus after: 12,889 active relations, 1,716 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-136/verifie.csv`.
   - PMIDs: 37355623, 37193730, 37183000, 37132207, 36833545, 36475107, 36466167, 36425870, 36169931, 35597961.
 - [ ] PAIN-MA-137 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T16:30:25Z
