@@ -1,0 +1,207 @@
+[
+  {
+    "pmcid": "PMC12410419",
+    "sha256": "01e9fa580cc40f63bc125c9092196775333ceb60b02af002a3e34050720647fe",
+    "table": "TAB4",
+    "evidence": [
+      {
+        "field": "arm",
+        "axis": "stub",
+        "token": "A",
+        "location": "p13",
+        "quote": "Group A: Acupuncture Only",
+        "label": "Acupuncture Only"
+      },
+      {
+        "field": "arm",
+        "axis": "stub",
+        "token": "A",
+        "location": "TAB1:caption",
+        "quote": "Group A: Acupuncture + Stretching",
+        "label": "Acupuncture + Stretching"
+      },
+      {
+        "field": "arm",
+        "axis": "stub",
+        "token": "B",
+        "location": "p15",
+        "quote": "Group B: Acupuncture & Stretching Exercises",
+        "label": "Acupuncture & Stretching Exercises"
+      },
+      {
+        "field": "arm",
+        "axis": "stub",
+        "token": "B",
+        "location": "TAB1:caption",
+        "quote": "Group B: Acupuncture + Qigong",
+        "label": "Acupuncture + Qigong"
+      },
+      {
+        "field": "arm",
+        "axis": "stub",
+        "token": "C",
+        "location": "p17",
+        "quote": "Group C: Acupuncture & Qigong",
+        "label": "Acupuncture & Qigong"
+      },
+      {
+        "field": "arm",
+        "axis": "stub",
+        "token": "C",
+        "location": "TAB1:caption",
+        "quote": "Group C: Control",
+        "label": "Control"
+      },
+      {
+        "field": "visit",
+        "axis": "header",
+        "token": "T1",
+        "location": "TAB4:caption",
+        "quote": "baseline (T1)",
+        "label": "baseline"
+      },
+      {
+        "field": "visit",
+        "axis": "header",
+        "token": "T2",
+        "location": "TAB4:caption",
+        "quote": "post-intervention (T2)",
+        "label": "post-intervention"
+      },
+      {
+        "field": "visit",
+        "axis": "header",
+        "token": "T3",
+        "location": "TAB4:caption",
+        "quote": "two-month follow-up (T3)",
+        "label": "two-month follow-up"
+      },
+      {
+        "field": "outcome",
+        "axis": "stub",
+        "token": "VAS",
+        "location": "p55",
+        "quote": "pain intensity on the VAS",
+        "label": "pain intensity"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC11060228",
+    "sha256": "1533aa6b96ec2c5eb80a9132c9ff89266d5cc9cac0e389640309579413f451c6",
+    "table": "T2",
+    "evidence": [
+      {
+        "field": "visit",
+        "axis": "stub",
+        "token": "Pre",
+        "location": "T2:table-wrap-foot",
+        "quote": "Pre, Before treatment",
+        "label": "Before treatment"
+      },
+      {
+        "field": "visit",
+        "axis": "stub",
+        "token": "Post",
+        "location": "T2:table-wrap-foot",
+        "quote": "Post, after the first session of treatment",
+        "label": "after the first session of treatment"
+      },
+      {
+        "field": "visit",
+        "axis": "stub",
+        "token": "End",
+        "location": "T2:table-wrap-foot",
+        "quote": "End, after the last session of treatment",
+        "label": "after the last session of treatment"
+      },
+      {
+        "field": "visit",
+        "axis": "stub",
+        "token": "FU",
+        "location": "T2:table-wrap-foot",
+        "quote": "FU, after 1 month follow-up",
+        "label": "after 1 month follow-up"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "Physical therapy",
+        "location": "T2:table-wrap-foot",
+        "quote": "Physical therapy",
+        "label": "Physical therapy"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "Acupuncture",
+        "location": "T2:table-wrap-foot",
+        "quote": "Acupuncture",
+        "label": "Acupuncture"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "Venesection",
+        "location": "T2:table-wrap-foot",
+        "quote": "Venesection",
+        "label": "Venesection"
+      }
+    ]
+  },
+  {
+    "pmcid": "PMC12271432",
+    "sha256": "a57ebd486b7d224f79c5ac2ec41fe6c1aab373025d25bd1fe72d187993969d34",
+    "table": "tbl0001",
+    "evidence": [
+      {
+        "field": "unit",
+        "axis": "stub",
+        "token": "NRS",
+        "location": "p14",
+        "quote": "0–10 pain-NRS",
+        "label": "0–10"
+      },
+      {
+        "field": "visit",
+        "axis": "caption",
+        "token": "Baseline",
+        "location": "tbl0001:caption",
+        "quote": "Baseline characteristics",
+        "label": "Baseline"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "TEA+AA",
+        "location": "p4",
+        "quote": "TEA and AA (TEA+AA)",
+        "label": "TEA and AA"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "TEA+sham AA",
+        "location": "p4",
+        "quote": "TEA and sham AA (TEA+sham AA)",
+        "label": "TEA and sham AA"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "AA+sham TEA",
+        "location": "p4",
+        "quote": "AA and sham TEA (AA+sham TEA)",
+        "label": "AA and sham TEA"
+      },
+      {
+        "field": "arm",
+        "axis": "header",
+        "token": "Sham both",
+        "location": "p4",
+        "quote": "conventional treatment alone (Sham both)",
+        "label": "conventional treatment alone"
+      }
+    ]
+  }
+]
