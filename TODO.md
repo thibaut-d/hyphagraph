@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-144) contains 2,895
-selected sources, 13,899 active relations, 1,642 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-146) contains 2,895
+selected sources, 14,163 active relations, 1,623 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-144/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-146/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -2434,17 +2434,72 @@ relation, no proposal, no mention elsewhere in this TODO and not already listed 
 recent first. The last five batches mix the small topics (pelvic pain, ME/CFS, migraine, RA, other).
 List with titles: `.temp/pain-ma/batch-tools/new-batches-145.json`. Same protocol as PAIN-MA-96 to 141.
 About 1,320 uncovered sources have no PMC full text and are not batched yet.
-- [ ] PAIN-MA-145 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:26:56Z
+- [x] PAIN-MA-145 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T17:26:56Z | Done: 2026-12-24T18:04:32Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-145/BRIEF.md`, about 605k tokens
+    in all. Full text was read for all 10 sources (Additional file 1 of 37226166 from Europe PMC).
+  - Claude Code review, 32 rows set to uncertain: three effective-rate rows of 37543781 (the
+    sentence attaches the ORs to the wrong comparators); a concurrent-endometriosis miscarriage
+    row of 37078454 (sample described inconsistently); in 36897132 the adjuvant-therapy subgroups
+    (17 studies against 12), a proportion with a negative lower bound and the 24-month analysis
+    (called a sensitivity analysis); all ten GnRH antagonist harm rows of 36656435 (estimates
+    matched to drugs by list order); all five p53 rs1042522 rows of 36438681 (allele ORs
+    contradict genotype ORs and are not reciprocal). Ten more were uncertain at drafting
+    (fixed/random IVW disagreements in 37226166, model disagreements, a bound at 1.00).
+  - Low-birth-weight and preterm-birth in 37475152 denote the woman's own birth; the notes say so.
+  - Drafters' deferrals accepted: league-table intervals that differ from the text in 37543781;
+    an overall recurrence rate printed 15.2% and 15.4% in 36897132; degenerate discontinuation
+    estimates and figure-only pain results in 36656435; a breast-cancer case-control estimate
+    outside its interval in 36401252; a cure rate that differs between text and figure legend in
+    36386543; weighted-median and MR-Egger estimates; sensitivity analyses; methodological strata;
+    per-study rows.
+  - Admitted 145 of 145 under the ingestion lock, after a demo backup (`hyphagraph-20261224T175928Z-pre-pain-ma-145.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 145: 62 supporting, 42 uncertain,
+    41 neutral.
+  - Entity resolution: no alias merge. New slugs to watch: levonorgestrel-intrauterine-system
+    beside levonorgestrel-releasing-intrauterine-system, endometriosis sub-phenotype slugs,
+    plasma coagulation-factor slugs, tp53-rs1042522, elagolix, linzagolix, asp1707.
+  - Corpus after: 14,044 active relations, 1,632 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-145/verifie.csv`.
   - PMIDs: 37543781, 37475152, 37226166, 37078454, 36897132, 36656435, 36617195, 36438681, 36401252, 36386543.
-- [ ] PAIN-MA-146 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:43:52Z
+- [x] PAIN-MA-146 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T17:43:52Z | Done: 2026-12-24T18:04:37Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-146/BRIEF.md`, about 615k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 29 rows set to uncertain: in 34371973 the Table 2 subgroups by study
+    features (subtype mix, duration, instrument, control type; two intervals cross zero though the
+    text says all stayed significant); in 34385918 the pinaverium relief row (p does not fit the
+    interval) and the IBS-D adverse-event row (more participants than the whole comparison); in
+    34358238 the bloating rate (one trial compares a synbiotic with inulin) and the author-defined
+    standard abdominal pain (re-uses the pain-score trials); breath-test subgroups of 34190027;
+    study-feature subgroups of 34049374; in 33960587 the resveratrol symptom estimate and the
+    adverse-event OR (orientation unclear). More were uncertain at drafting (34358263 "SMD" cells
+    that behave like ratios).
+  - Dropped: the probiotic IBS-QoL estimate of 34441793 (printed outside its interval; 34441793
+    stays without relation) and three crude IBS-subtype proportions of 34049374 without interval.
+  - All 10 RCTs of 34490319 are among the 22 of 34371973; 34385918 shares 7 trials with 34358263,
+    with control arms described differently. The notes say so.
+  - Drafters' deferrals accepted: text and GRADE table disagreements in 34490319; a malformed
+    interval in 34371973; text and league-table bounds that differ in 34358263; ramosetron values
+    that differ between results and discussion in 34276193; estimates outside their intervals in
+    34190027 and 33960587; outlier-excluded and sensitivity analyses; figure-only subgroups;
+    per-study rows.
+  - Admitted 119 of 119 under the ingestion lock, after a demo backup (`hyphagraph-20261224T180116Z-pre-pain-ma-146.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 119: 57 supporting, 41 uncertain,
+    16 neutral, 5 contradicting.
+  - Entity resolution: gastrointestinal-symptoms -> gastrointestinal-issues (7); abdominal-pain-
+    frequency -> abdominal-pain (2; frequency stays in span and scope); c-reactive-protein -> crp;
+    malondialdehyde-level -> malondialdehyde. New slugs to watch: non-constipated-irritable-bowel-
+    syndrome, abdominal-pain-or-discomfort, methane-positive-small-intestinal-bacterial-
+    overgrowth, post-infection-irritable-bowel-syndrome, Chinese herbal therapy nodes.
+  - Corpus after: 14,163 active relations, 1,623 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-146/verifie.csv`.
   - PMIDs: 34490319, 34441793, 34385918, 34371973, 34358263, 34358238, 34276193, 34190027, 34049374, 33960587.
 - [ ] PAIN-MA-147 Review 10 low back pain sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:47:57Z
   - PMIDs: 34395477, 34349845, 33683497, 33306198, 33193795, 33186277, 33037280, 32971921, 32870936, 32773288.
 - [ ] PAIN-MA-148 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T17:57:26Z
   - PMIDs: 32434828, 32398096, 32256790, 32159073, 32149142, 32107666, 32080122, 31960614, 31803500, 31772947.
 - [ ] PAIN-MA-149 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
