@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-123) contains 2,895
-selected sources, 11,599 active relations, 1,834 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-124) contains 2,895
+selected sources, 11,674 active relations, 1,826 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-123/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-124/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1846,8 +1846,32 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 11,599 active relations, 1,834 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-123/verifie.csv`.
   - PMIDs: 34804182, 34361987, 34348314, 34341773, 33374291, 33327624, 31651868, 28444695, 28335756, 27995604.
-- [ ] PAIN-MA-124 Review 10 complex regional pain syndrome and chronic pain sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:48:15Z
+- [x] PAIN-MA-124 Review 10 complex regional pain syndrome and chronic pain sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T12:48:15Z | Done: 2026-12-24T13:03:24Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-124/BRIEF.md` (new CRPS specifics
+    written for this batch), about 620k tokens in all. Full text was read for all 10 sources.
+  - Claude Code review: 20 cytokine rows of 23267031 dropped (the text prints no pooled estimate;
+    the SMDs exist only in forest-plot images, several 'pooled' results are single studies, and
+    the figures cite references outside the stated included set). 5 more set to uncertain: two
+    graded motor imagery long-term rows of 26905470 (abstract and results attribute them to
+    different trial sets); the corpus callosum 'grey matter' cluster of 36009176; two crude CRPS
+    frequencies of 28691512 (no meta-analysis, no interval).
+  - Single-trial Cochrane estimates are drafted only where the review grades them (SoF rows or
+    GRADE statements); the 23633371 overview keeps only estimates it computes itself.
+  - Sources left without relations: 23267031 (figure-only estimates), 36355456 (reporting-quality
+    study of histopathology articles).
+  - Drafters' deferrals accepted: LASB vs placebo and Lim 2007 of 27467116; two physiotherapy rows
+    of 26905470 (estimate outside interval); re-reported estimates of 23633371; unlabelled
+    clusters and meta-regression of 36009176; meta-regression slopes of 34833449; two rows of
+    35814357 (text and table differ).
+  - Admitted 75 of 75 under the ingestion lock, after a demo backup (`hyphagraph-20261224T125916Z-pre-pain-ma-124.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 75: 49 supporting, 14 neutral,
+    9 uncertain, 3 contradicting. Readings re-warmed afterwards with 0 API errors.
+  - Entity resolution: ultrasound-guided-stellate-ganglion-block -> stellate-ganglion-block (2;
+    the image-guided vs non-guided contrast stays in span and scope), physiotherapy ->
+    physical-therapy, spasticity-severity -> spasticity, temporomandibular-disorders -> singular.
+  - Corpus after: 11,674 active relations, 1,826 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-124/verifie.csv`.
   - PMIDs: 36355456, 36009176, 34833449, 28691512, 27467116, 26905470, 23633371, 23267031, 35814357, 24336429.
 
 **Next batches (prepared 2026-12-24 by Claude Code, after PAIN-MA-123).** Selected from
@@ -1858,10 +1882,10 @@ List with titles: `.temp/pain-ma/batch-tools/new-batches-125.json`; grouping:
 `uncovered-after-123.json`. Same protocol as PAIN-MA-96 to 124; qualitative syntheses and
 methodological studies are expected to be deferred whole at drafting.
 - [ ] PAIN-MA-125 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:57:49Z
   - PMIDs: 39654212, 39598079, 39544239, 39440568, 39331336, 39200818, 39145875, 39067674, 39061077, 38989166.
 - [ ] PAIN-MA-126 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:59:15Z
   - PMIDs: 36620677, 36606047, 36578611, 36502789, 36405622, 36362745, 36277191, 36121467, 36110348, 36091782.
 - [ ] PAIN-MA-127 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
