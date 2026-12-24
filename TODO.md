@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-115) contains 2,895
-selected sources, 10,750 active relations, 1,892 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-117) contains 2,895
+selected sources, 10,799 active relations, 1,884 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-115/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-117/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1680,14 +1680,34 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 10,643 active relations, 1,901 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-116/verifie.csv`.
   - PMIDs: 41036244, 40914979, 40898240, 40775766, 40721772, 40533828, 40295246, 40181345, 40136587, 40077027.
-- [ ] PAIN-MA-117 Review 10 temporomandibular and orofacial sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:01:52Z
+- [x] PAIN-MA-117 Review 10 temporomandibular and orofacial sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T12:01:52Z | Done: 2026-12-24T12:12:44Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-117/BRIEF.md`, about 545k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review, 12 results set to uncertain: nine arthrocentesis network rows of 39294620
+    (Methods pool SMDs, Results label MD, signs change between time points); temporalis pressure
+    pain threshold of 39788572 (direction only from the Discussion); smoking and TMD pain of 39252210
+    (named WMD, SMD and OR in different places); impaired oral health-related quality of life of
+    39410591 (event undefined, caption says SMD). The tinnitus review 39020483 and the ultrasonography
+    review 39023186 were deferred in full (incoherent pools; no reference standard).
+  - Drafters' deferrals accepted: tenoxicam ranges of 39064095; range of motion at 1-6 months of
+    39124823; two 39294620 points outside their intervals; the 1-week saline value of 39518752; four
+    39788572 results whose abstract and text intervals differ.
+  - Admitted 49 of 49 under the ingestion lock, after a demo backup (`hyphagraph-20261224T121122Z-pre-pain-ma-117.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 49: 22 uncertain, 13 supporting,
+    12 neutral, 2 contradicting.
+  - Entity resolution: temporomandibular-disorders -> temporomandibular-disorder (18),
+    pain-intensity -> pain (20), tobacco-smoking -> smoking (1), oral-health-related-quality-of-life
+    -> health-related-quality-of-life (2; the "oral" qualifier now lives only in span and scope;
+    an oral-health subtype would restore it).
+  - Corpus after: 10,799 active relations, 1,884 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-117/verifie.csv`.
   - PMIDs: 39788572, 39518752, 39410591, 39294620, 39252210, 39239079, 39124823, 39064095, 39023186, 39020483.
 - [ ] PAIN-MA-118 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:09:34Z
   - PMIDs: 35845034, 35624957, 35341042, 35295451, 35140516, 35051402, 34875034, 34867495, 34834518, 34682790.
 - [ ] PAIN-MA-119 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:11:22Z
   - PMIDs: 34270606, 34140802, 33916744, 33467458, 33266511, 33182522, 33104162, 32555018, 31534469, 30787631.
 - [ ] PAIN-MA-120 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
