@@ -39,7 +39,7 @@ def table_grid(table: ET.Element):
             continue
         targets = []
         for x in cell.iter("xref"):
-            if x.get("ref-type") == "fn":
+            if x.get("ref-type") in {"fn", "table-fn"}:
                 targets.append(x.get("rid") or clean(x))
         link.text = " ".join(targets)
         for node in link.iter():
@@ -47,9 +47,9 @@ def table_grid(table: ET.Element):
                 node.text = node.tail = ""
         if targets:
             for x in cell.iter("xref"):
-                if x.get("ref-type") == "fn" and re.match(r"^\d", x.tail or ""):
+                if x.get("ref-type") in {"fn", "table-fn"} and re.match(r"^\d", x.tail or ""):
                     raise ValueError("footnote interrupts number")
-                if x.get("ref-type") == "fn":
+                if x.get("ref-type") in {"fn", "table-fn"}:
                     for node in x.iter():
                         node.text = ""
                         if node is not x:
@@ -73,7 +73,7 @@ def aligned(left: str, right: str) -> bool:
     return a == b and mean.lower() == "mean" and SD.fullmatch(sd) is not None
 
 
-def numbers(row, heads, col):
+def numbers(row, heads, col, paired_headers, stub):
     pair = PAIR.fullmatch(row[col])
     if pair:
         return pair[1], pair[2] or pair[3], col
@@ -84,13 +84,21 @@ def numbers(row, heads, col):
         and NUMBER.fullmatch(row[col + 1])
     ):
         return row[col], row[col + 1], col + 1
+    # Mean and parenthesized SD below the same two-column arm heading.
+    if (
+        col in paired_headers
+        and NUMBER.fullmatch(row[col])
+        and re.search(r"\bmean\s*\(\s*SD\s*\)", stub, re.I)
+        and (spread := re.fullmatch(rf"\(\s*({NUM})\s*\)", row[col + 1]))
+    ):
+        return row[col], spread[1], col + 1
     return None
 
 
 def row_labels(row, previous):
     """Carry a scale only through its adjacent statistical or blank-leading rows."""
     first = row[0]
-    if first and not STATS.match(first):
+    if first and not STATS.match(first) and not VISIT.match(first.replace("_", " ")):
         previous = first if RATING.search(first) else ""
     if not any(row):
         previous = ""
@@ -113,7 +121,27 @@ def inspect(wrap):
     except ValueError as exc:
         return {**report, "status": str(exc)}
     if not start:
-        return {**report, "status": "no explicit header"}
+        # Some publishers encode a statistical header as a regular body row.
+        if (
+            len(rows) < 2
+            or not re.fullmatch(r"measure|outcome|variable|parameter", rows[0][0], re.I)
+            or not any(SD.search(h) and re.search(r"\bmean\b", h, re.I) for h in rows[0])
+            or any(PAIR.fullmatch(h) for h in rows[0])
+        ):
+            return {**report, "status": "no explicit header"}
+        start = 1
+        report["header_source"] = "body row"
+    paired_headers = set()
+    if start == 1:
+        col = 0
+        for cell in tables[0].findall(".//tr")[0]:
+            width = int(cell.get("colspan", "1"))
+            if width == 2 and clean(cell):
+                paired_headers.add(col)
+            col += width
+    footnotes = {
+        n.get("id"): clean(n) for n in wrap.findall("./table-wrap-foot//fn") if n.get("id")
+    }
     heads = [header(rows[:start], i) for i in range(len(rows[0]))]
     caption = " ".join(clean(x) for x in wrap.findall("caption"))
     notes = " ".join(clean(x) for x in wrap.findall("table-wrap-foot"))
@@ -121,14 +149,18 @@ def inspect(wrap):
     for r, row in enumerate(rows[start:], start):
         previous, stub = row_labels(row, previous)
         for c in range(len(row)):
-            found = numbers(row, heads, c)
+            found = numbers(row, heads, c, paired_headers, stub)
             if not found:
                 continue
             mean, spread, end = found
             head = heads[c]
-            if end != c:
+            if end != c and heads[end] != head:
                 head += " / " + heads[end]
+            linked = refs[r][0].split() if c and re.search(r"\bpain\b", stub, re.I) else []
+            definition = " ".join(footnotes.get(key, "") for key in linked)
             context = f"{stub} {head}".replace("_", " ")
+            if not RATING.search(context) and RATING.search(definition):
+                context += " " + definition
             if not RATING.search(context):
                 continue
             reason = None
@@ -138,7 +170,10 @@ def inspect(wrap):
                 r"\b(?:change|difference)s? (?:from|between|in scores from)\b", caption, re.I
             ):
                 reason = "contrast or change"
-            elif re.search(r"(?:^| / )(?:total|overall|all patients)(?: / |$)", stub, re.I):
+            elif any(
+                re.search(r"(?:^| / )(?:total|overall|all patients)(?: \(| / |$)", axis, re.I)
+                for axis in (stub, head)
+            ):
                 reason = "pooled group"
             if reason:
                 report["excluded"].append([r + 1, c + 1, reason])
@@ -162,7 +197,7 @@ def inspect(wrap):
                     sd_column=end + 1,
                     stub=stub,
                     header=head,
-                    footnotes=list(dict.fromkeys(" ".join(refs[r][c : end + 1]).split())),
+                    footnotes=list(dict.fromkeys(linked + " ".join(refs[r][c : end + 1]).split())),
                     value=mean,
                     spread=spread,
                     status="held" if flags else "candidate",

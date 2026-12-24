@@ -94,6 +94,53 @@ def test_unknown_units_or_missing_sd_never_promoted():
     assert "unit" in cells(source)[0]["context_required"]
 
 
+def test_scale_section_visit_and_reset():
+    source = article(
+        row("VAS", "")
+        + row("Baseline (mean ± SD)")
+        + row("Duration", "")
+        + row("Baseline (mean ± SD)")
+    )
+    (item,) = cells(source)
+    assert item["row"] == 3 and item["stub"] == "VAS / Baseline (mean ± SD)"
+
+
+def test_supports_structural_headers_but_not_numeric_first_rows():
+    source = (
+        article(row("Pain VAS"), "<td>Outcome</td><td>Visit 2 Mean SD</td>")
+        .replace(b"<thead>", b"<tbody>")
+        .replace(b"</thead><tbody>", b"")
+    )
+    assert len(cells(source)) == 1
+    assert not cells(source.replace(b"Outcome", b"Age"))
+
+
+def test_grouped_split_requires_span_and_exact_statistic():
+    source = article(
+        "<tr><td>VAS mean (SD)</td><td>4</td><td>(2)</td></tr>",
+        '<th>Score</th><th colspan="2">Arm A</th>',
+    )
+    (item,) = cells(source)
+    assert item["sd_column"] == 3 and item["spread"] == "2"
+    assert not cells(source.replace(b"mean (SD)", b"median"))
+    assert not cells(source.replace(b'<th colspan="2">Arm A</th>', b"<th>A</th><th>B</th>"))
+
+
+def test_linked_scale_does_not_spill_into_other_rows_or_overall():
+    label = 'Pain, mean (SD)<xref ref-type="table-fn" rid="note">a</xref>'
+    source = article(
+        "<tr><td>" + label + "</td><td>3 (1)</td><td>4 (2)</td></tr>"
+        "<tr><td>Other pain, mean (SD)</td><td>7 (1)</td><td>5 (2)</td></tr>",
+        "<th>Score</th><th>Overall (50)</th><th>Arm 1</th>",
+    )
+    source = source.replace(
+        b"</table-wrap>",
+        b'<table-wrap-foot><fn id="note">numerical rating scale</fn></table-wrap-foot></table-wrap>',
+    )
+    (item,) = cells(source)
+    assert item["footnotes"] == ["note"] and item["value"] == "4"
+
+
 def test_proposals_are_bound_to_actual_sources_and_cannot_supply_numbers():
     source = article(row("Pain VAS"))
     report = scan(source)
