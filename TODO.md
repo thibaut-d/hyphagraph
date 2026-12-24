@@ -1850,6 +1850,74 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:48:15Z
   - PMIDs: 36355456, 36009176, 34833449, 28691512, 27467116, 26905470, 23633371, 23267031, 35814357, 24336429.
 
+**Next batches (prepared 2026-12-24 by Claude Code, after PAIN-MA-123).** Selected from
+`.temp/pain-ma/PAIN-MA-123/corpus-after.jsonl` with `batch-tools/cut-batches-123.py`: sources with no
+relation, no proposal and no mention elsewhere in this TODO (1,777 of 1,834 uncovered, 552 with a
+PMC full text), grouped by condition from their titles, most recent first, PMC full texts only.
+List with titles: `.temp/pain-ma/batch-tools/new-batches-125.json`; grouping:
+`uncovered-after-123.json`. Same protocol as PAIN-MA-96 to 124; qualitative syntheses and
+methodological studies are expected to be deferred whole at drafting.
+- [ ] PAIN-MA-125 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 39654212, 39598079, 39544239, 39440568, 39331336, 39200818, 39145875, 39067674, 39061077, 38989166.
+- [ ] PAIN-MA-126 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 36620677, 36606047, 36578611, 36502789, 36405622, 36362745, 36277191, 36121467, 36110348, 36091782.
+- [ ] PAIN-MA-127 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 36865909, 36401455, 36091702, 35910198, 35907948, 35845959, 35817017, 35281463, 35052296, 34788902.
+- [ ] PAIN-MA-128 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 37801776, 37755380, 37752526, 37744192, 37672270, 37637183, 37581384, 37512079, 37510796, 37374242.
+- [ ] PAIN-MA-129 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 38989167, 38970385, 38592227, 38483856, 38431574, 38424599, 38308258, 38263554, 38218874, 38202113.
+- [ ] PAIN-MA-130 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 30402199, 30364046, 29788461, 29388512, 29264793, 29123619, 28990665, 28950401, 28453534, 28299460.
+- [ ] PAIN-MA-131 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 36006191, 35184742, 34580838, 34136641, 34130525, 34093199, 33789668, 33676408, 32508742, 32006159.
+- [ ] PAIN-MA-132 Review 10 mixed-topic (other conditions in the corpus) sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 40818265, 40456878, 40312882, 38181261, 37946467, 37675772, 37576957, 37373082, 36869313, 36197181.
+- [ ] PAIN-MA-133 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 38976704, 38926850, 38893013, 38853493, 38820340, 38753180, 38733102, 38699387, 38575880, 38445439.
+- [ ] PAIN-MA-134 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 36017012, 36013502, 35942522, 35879058, 35766861, 35758349, 35745212, 35728042, 35719141, 35716771.
+- [ ] PAIN-MA-135 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 34745144, 34663371, 34447765, 34349398, 34295337, 34271991, 33992063, 33950988, 33432451, 33382842.
+- [ ] PAIN-MA-136 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 37355623, 37193730, 37183000, 37132207, 36833545, 36475107, 36466167, 36425870, 36169931, 35597961.
+- [ ] PAIN-MA-137 Review 10 temporomandibular disorder sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 38103150, 38021532, 37924127, 37645665, 37644424, 37633896, 37550788, 37048735, 36836829, 36836198.
+- [ ] PAIN-MA-138 Review 10 fibromyalgia sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 28105430, 27251337, 25856658, 25674213, 25350761, 25000940, 24771480, 24719027, 24362925, 24297457.
+- [ ] PAIN-MA-139 Review 10 migraine and headache sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 31315864, 30973196, 29939406, 28831756, 27092807, 26064347, 25931277, 25903159, 25829028, 25793740.
+- [ ] PAIN-MA-140 Review 10 mixed-topic (other conditions in the corpus) sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 36154313, 35979355, 35867953, 35686035, 35241050, 33811041, 33345703, 32459816, 31725647, 26352601.
+- [ ] PAIN-MA-141 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 38438776, 38395801, 38294811, 38276241, 38218833, 38115379, 38062181, 38033648, 38029775, 37763762.
+- [ ] PAIN-MA-142 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 35678794, 35631213, 35433498, 35385602, 35355730, 35308554, 35281934, 34712929, 34630293, 34539813.
+- [ ] PAIN-MA-143 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 33192173, 33170493, 33053193, 33001775, 32868451, 32825373, 32664053, 32617106, 32508948, 32449924.
+- [ ] PAIN-MA-144 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: unassigned
+  - PMIDs: 35509875, 35354560, 35345623, 35295439, 35010319, 34889291, 34840977, 34831562, 34830609, 34531682.
+
 ## Knowledge workbench
 
 ### Design-first phase · 16 December 2026
