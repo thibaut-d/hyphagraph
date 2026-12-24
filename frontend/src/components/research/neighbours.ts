@@ -1,0 +1,61 @@
+import type { ClaimInference, InferenceRead } from '../../types/inference';
+import type { RelationRead } from '../../types/relation';
+
+export interface Branch {
+  claim: ClaimInference;
+  relation: RelationRead;
+}
+
+// Only the recorded roles establish membership. The filtered claim set limits the
+// neighbourhood but its pooled participants and free-text comparators are not edges.
+export function neighbours(
+  reading: InferenceRead,
+  claims: ClaimInference[],
+  current: RelationRead,
+  via: string,
+): Branch[] {
+  const hasNode = (r: RelationRead) => r.roles.some((role) => role.entity_id === via);
+  if (!via || !hasNode(current)) return [];
+  const indexed = new Map<string, RelationRead | null>();
+  for (const r of Object.values(reading.relations_by_kind).flat()) {
+    indexed.set(r.id, indexed.has(r.id) ? null : r);
+  }
+  const eligible = new Map<string, Branch | null>();
+  for (const claim of claims) {
+    for (const id of claim.relation_ids) {
+      const relation = indexed.get(id);
+      if (!relation || id === current.id || !hasNode(relation)) continue;
+      eligible.set(id, eligible.has(id) ? null : { claim, relation });
+    }
+  }
+  // Show different participant sets before repetitions, preserving API order
+  // within each tier. No ordering by result, weight, or strength of evidence.
+  const signature = (r: RelationRead) =>
+    JSON.stringify(r.roles.map((role) => [role.entity_id, role.role_type]).sort());
+  const seen = new Set([signature(current)]);
+  const distinct: Branch[] = [],
+    repeated: Branch[] = [];
+  for (const branch of eligible.values()) {
+    if (!branch) continue;
+    const key = signature(branch.relation);
+    (seen.has(key) ? repeated : distinct).push(branch);
+    seen.add(key);
+  }
+  return [...distinct, ...repeated];
+}
+
+export function graphSelection(
+  params: URLSearchParams,
+  claimId: string,
+  relationId: string,
+  via?: string,
+  branchId?: string,
+) {
+  const next = new URLSearchParams(params);
+  for (const key of ['layer', 'panel', 'against', 'via', 'branch']) next.delete(key);
+  next.set('claim', claimId);
+  next.set('relation', relationId);
+  if (via) next.set('via', via);
+  if (via && branchId) next.set('branch', branchId);
+  return next;
+}

@@ -2,6 +2,8 @@ import type { ClaimBreakdownItem, ClaimInference, ClaimParticipant } from "../ty
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
+type Statement = Pick<ClaimInference, "kind" | "participants" | "qualifiers">;
+
 const SUBJECT_ROLES = ["agent", "biomarker", "measured_by"];
 const OBJECT_ROLES = ["target", "outcome"];
 const CONTEXT_ROLES = ["condition"];
@@ -25,7 +27,7 @@ export function formatQualifier(q: { key: string; value: string }, t: Translate)
 }
 
 /** "pain (location: abdominal)" when the claim is about a subgroup of the participant. */
-function qualifiedName(claim: ClaimInference, p: ClaimParticipant, t: Translate, language?: string): string {
+function qualifiedName(claim: Statement, p: ClaimParticipant, t: Translate, language?: string): string {
   const name = participantName(p, language);
   const qualifiers = (claim.qualifiers ?? []).filter((q) => q.role_type === p.role_type);
   if (!qualifiers.length) return name;
@@ -35,7 +37,7 @@ function qualifiedName(claim: ClaimInference, p: ClaimParticipant, t: Translate,
   return `${name} (${detail})`;
 }
 
-function names(claim: ClaimInference, roles: string[], t: Translate, language?: string): string {
+function names(claim: Statement, roles: string[], t: Translate, language?: string): string {
   return claim.participants
     .filter((p) => roles.includes(p.role_type))
     .map((p) => qualifiedName(claim, p, t, language))
@@ -43,7 +45,7 @@ function names(claim: ClaimInference, roles: string[], t: Translate, language?: 
 }
 
 /** "ssris treats pain — in fibromyalgia" (localised verb and connector). */
-export function formatClaimStatement(claim: ClaimInference, t: Translate, language?: string): string {
+export function formatClaimStatement(claim: Statement, t: Translate, language?: string): string {
   const subject = names(claim, SUBJECT_ROLES, t, language);
   const object = names(claim, OBJECT_ROLES, t, language);
   const condition = names(claim, CONTEXT_ROLES, t, language);
