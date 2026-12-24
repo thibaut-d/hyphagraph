@@ -4,12 +4,8 @@ import { findings } from './comparison';
 import { getExplanation } from '../../api/explanations';
 import { bindEvidence } from './researchSelection';
 
-export interface Pin {
-  claim: string;
-  relation: string;
-  source: string;
-  revision: string;
-}
+import type { FindingRef as Pin } from '../../api/researchGraphs';
+export type { FindingRef as Pin } from '../../api/researchGraphs';
 
 // Keep identifiers only. No cached text, scores or bibliographic data.
 export function reference(claim: string, row: Finding): Pin | undefined {

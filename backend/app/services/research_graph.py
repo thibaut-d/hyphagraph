@@ -1,0 +1,161 @@
+"""Private, append-only working graph selections, separate from the knowledge base."""
+
+from datetime import timezone
+from uuid import UUID
+
+from sqlalchemy import select, update
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models.research_graph import ResearchGraph as Graph
+from app.models.research_graph import ResearchGraphRevision as Revision
+from app.schemas.research_graph import (
+    FindingRef,
+    GraphAppend,
+    GraphCreate,
+    GraphSnapshot,
+    GraphVersion,
+)
+from app.services.inference.claims import statement_kind
+from app.services.inference_service import InferenceService
+from app.utils.errors import AppException, ErrorCode
+
+
+def _missing() -> AppException:
+    return AppException(404, ErrorCode.NOT_FOUND, "Research graph or version not found")
+
+
+def _version(graph: Graph, revision: Revision) -> GraphVersion:
+    if graph.entity_id is None:
+        raise _missing()
+    return GraphVersion(
+        graph_id=graph.id,
+        entity_id=graph.entity_id,
+        name=graph.name,
+        number=revision.number,
+        based_on=revision.based_on,
+        # TimestampMixin writes UTC. SQLite strips the timezone on a round trip.
+        created_at=revision.created_at
+        if revision.created_at.tzinfo
+        else revision.created_at.replace(tzinfo=timezone.utc),
+        count=len(revision.pins),
+    )
+
+
+def _snapshot(graph: Graph, revision: Revision) -> GraphSnapshot:
+    return GraphSnapshot(**_version(graph, revision).model_dump(), pins=revision.pins)
+
+
+class ResearchGraphService:
+    def __init__(self, db: AsyncSession, owner: UUID):
+        self.db = db
+        self.owner = owner
+
+    def _owned(self):
+        return (
+            select(Graph, Revision)
+            .join(Revision, Revision.graph_id == Graph.id)
+            .where(Graph.owner_id == self.owner, Graph.entity_id.is_not(None))
+        )
+
+    async def library(self, entity_id: UUID) -> list[GraphVersion]:
+        rows = await self.db.execute(
+            self._owned()
+            .where(Graph.entity_id == entity_id, Revision.is_current.is_(True))
+            .order_by(Revision.created_at.desc(), Graph.id)
+        )
+        return [_version(graph, revision) for graph, revision in rows]
+
+    async def history(self, graph_id: UUID) -> list[GraphVersion]:
+        rows = await self.db.execute(
+            self._owned().where(Graph.id == graph_id).order_by(Revision.number.desc())
+        )
+        versions = [_version(graph, revision) for graph, revision in rows]
+        if not versions:
+            raise _missing()
+        return versions
+
+    async def read(self, graph_id: UUID, number: int) -> GraphSnapshot:
+        result = await self.db.execute(
+            self._owned().where(Graph.id == graph_id, Revision.number == number)
+        )
+        row = result.one_or_none()
+        if row is None:
+            raise _missing()
+        return _snapshot(*row)
+
+    async def _validate(self, entity: UUID, pins: list[FindingRef]) -> None:
+        # Reuse canonical claim grouping. Do not trust client-supplied membership.
+        reading = await InferenceService(self.db).infer_for_entity(entity)
+        membership = {
+            (claim.claim_id, rid)
+            for claim in reading.claim_inferences
+            for rid in claim.relation_ids
+        }
+        relations = {r.id: r for group in reading.relations_by_kind.values() for r in group}
+        for pin in pins:
+            relation = relations.get(pin.relation)
+            if (
+                relation is None
+                or (pin.claim, pin.relation) not in membership
+                or relation.source_id != pin.source
+                or statement_kind(relation) != "finding"
+                or {role.relation_revision_id for role in relation.roles} != {pin.revision}
+            ):
+                raise AppException(
+                    422, ErrorCode.VALIDATION_ERROR, "Finding is unavailable or changed"
+                )
+
+    async def create(self, data: GraphCreate) -> GraphSnapshot:
+        await self._validate(data.entity_id, data.pins)
+        graph = Graph(name=data.name, owner_id=self.owner, entity_id=data.entity_id)
+        self.db.add(graph)
+        await self.db.flush()
+        return await self._store(graph, data.pins, 1, None)
+
+    async def append(self, graph_id: UUID, data: GraphAppend) -> GraphSnapshot:
+        graph = await self.db.scalar(
+            select(Graph).where(Graph.id == graph_id, Graph.owner_id == self.owner)
+        )
+        if graph is None or graph.entity_id is None:
+            raise _missing()
+        if data.based_on > data.expected_version:
+            raise AppException(422, ErrorCode.VALIDATION_ERROR, "Invalid base version")
+        await self._validate(graph.entity_id, data.pins)
+        # Compare-and-swap the current pointer in the same transaction as the insert.
+        # Version numbers are contiguous and no version can be individually deleted.
+        previous = await self.db.scalar(
+            update(Revision)
+            .where(
+                Revision.graph_id == graph_id,
+                Revision.is_current.is_(True),
+                Revision.number == data.expected_version,
+            )
+            .values(is_current=False)
+            .returning(Revision.id)
+        )
+        if previous is None:
+            raise AppException(
+                409, ErrorCode.DATABASE_CONSTRAINT_VIOLATION, "A newer version exists"
+            )
+        return await self._store(graph, data.pins, data.expected_version + 1, data.based_on)
+
+    async def _store(
+        self,
+        graph: Graph,
+        pins: list[FindingRef],
+        number: int,
+        based_on: int | None,
+    ) -> GraphSnapshot:
+        revision = Revision(
+            graph_id=graph.id,
+            created_by_user_id=self.owner,
+            number=number,
+            based_on=based_on,
+            is_current=True,
+            pins=[pin.model_dump(mode="json") for pin in pins],
+        )
+        self.db.add(revision)
+        await self.db.flush()
+        result = _snapshot(graph, revision)
+        await self.db.commit()
+        return result

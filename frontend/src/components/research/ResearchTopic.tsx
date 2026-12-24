@@ -73,14 +73,28 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
       <ReadingState request={request} />
       {request.data && (
         <WorkingSelection entity={request.data.reading.entity_id}>
-          <Groups reading={request.data.reading} slug={request.data.entity.slug} />
+          {!request.loading && (
+            <Groups
+              reading={request.data.reading}
+              slug={request.data.entity.slug}
+              onOpen={request.reload}
+            />
+          )}
         </WorkingSelection>
       )}
     </Stack>
   );
 }
 
-function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
+function Groups({
+  reading,
+  slug,
+  onOpen,
+}: {
+  reading: InferenceRead;
+  slug: string;
+  onOpen: () => void;
+}) {
   const { t, i18n } = useTranslation();
   const lang = i18n?.language;
   const [params, update] = useSearchParams();
@@ -119,7 +133,8 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
     document.scrollingElement?.scrollTo?.(0, 0);
   }, [active, comparing]);
 
-  if (params.get('work') === '1') return <WorkSummary reading={reading} subject={name(slug)} />;
+  if (params.get('work') === '1')
+    return <WorkSummary reading={reading} subject={name(slug)} onOpen={onOpen} />;
 
   return (
     <>
@@ -131,7 +146,7 @@ function Groups({ reading, slug }: { reading: InferenceRead; slug: string }) {
         {name(slug)}
         {context && ' × ' + name(context)}
       </Typography>
-      <OpenSelection />
+      <OpenSelection library />
       {active ? (
         <>
           <Button

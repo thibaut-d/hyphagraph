@@ -37,7 +37,7 @@ BASE = "035_entity_outcome_domains"
 PROJECTS = "036_workbench_projects"
 EXTRACTION = "037_workbench_extraction"
 POLICIES = "038_workbench_policies"
-HEAD = "039_workbench_reviews"
+HEAD = "041_merge_research_graphs"
 
 
 def migrate(url: str, action: str, revision: str) -> None:
@@ -134,6 +134,7 @@ async def test_empty_upgrade() -> None:
     db = await asyncpg.connect(url.replace("+asyncpg", ""))
     try:
         assert await db.fetchval("SELECT version_num FROM alembic_version") == HEAD
+        assert await db.fetchval("SELECT to_regclass('research_graph_revisions')") is not None
         assert await db.fetchval("SELECT count(*) FROM work_projects") == 0
     finally:
         await db.close()
@@ -226,6 +227,7 @@ async def test_populated_upgrade_isolation_concurrency_and_rollback(
         migrate(url, "downgrade", BASE)
         assert await db.fetchval("SELECT version_num FROM alembic_version") == BASE
         assert await db.fetchval("SELECT to_regclass('work_projects')") is None
+        assert await db.fetchval("SELECT to_regclass('research_graph_revisions')") is None
         assert await graph(db) == before
         migrate(url, "upgrade", HEAD)
         assert await graph(db) == before

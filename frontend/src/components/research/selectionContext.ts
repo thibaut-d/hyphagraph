@@ -1,8 +1,16 @@
 import { createContext, useContext } from 'react';
 import type { Pin } from './workGraph';
 
-interface Selection {
+import type { GraphSnapshot } from '../../api/researchGraphs';
+
+export interface Draft {
   pins: Pin[];
+  base?: { id: string; name: string; number: number; latest: number };
+  dirty: boolean;
+}
+interface Selection extends Draft {
+  account: boolean;
+  restore: (snapshot: GraphSnapshot, latest: number) => void;
   remove: (id: string) => void;
   add: (pin: Pin) => void;
 }
