@@ -22,3 +22,18 @@ For each eligible endpoint the service computes Cohen's d as the treatment mean 
 [Karatay et al.](https://doi.org/10.1093/pm/pnx263), Table 1, p. 620, reports VAS scores in three groups through three months. The checked control is penetrating sham. [Martin et al.](https://doi.org/10.4065/81.6.749), Table 3, p. 755, reports the FIQ pain item through seven months. Its authors describe baseline adjustment. The MPI pain score and FIQ total are different measures. Both are compared to [Jin Figure 3A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#f0003) and [Ye Figure S2](https://ndownloader.figshare.com/files/61456015#page=3). Ye's plot does not specify reference numbers or individual measurement visits.
 
 The initial contract covers continuous outcomes, two-arm contrasts, post-treatment month offsets and a single source article per trial record. It does not resolve multiple publications of one cohort, changing denominators or patient-level measurements. Add an explicit observation model for those cases before calculating further estimates. No database migration or API write path is involved.
+
+## Independent table extraction
+
+From `backend/`, run the offline extractor against locally held copies. Use a new destination. Inspect the resulting diff before updating `data/trial_table_candidates.json`.
+
+```sh
+uv run python -m scripts.extract_trial_tables --karatay-pdf karatay.pdf --martin-text martin-table3.txt --output candidates.json
+```
+
+- [Gazi University PDF](https://avesis.gazi.edu.tr/yayin/84ff1c2a-8d90-4d99-9339-1f4a25c611b1/effects-of-acupuncture-treatment-on-fibromyalgia-symptoms-serotonin-and-substance-p-levels-a-randomized-sham-and-placebo-controlled-clinical-trial/document.pdf#page=6), page 6 of the file. The adapter checks the Karatay DOI, Table 1, three group headers and the ordered VAS rows before the tender point count. In this PDF, pypdf 6.5 reads the plus/minus sign as a 6 next to the standard deviation. Only this layout permits that encoding between fixed-precision scores.
+- [Martin article indexed by Atrium Health](https://atriumhealth.org/documents/northeastinternalintegrative/research-library/fibromyalgia/symptomsimprovement.pdf#page=7), Table 3. Direct PDF retrieval failed. The input is the indexed text from the table title through the adjustment footnote inclusive, UTF-8 with LF line endings and a final newline, excluding index line markers. The adapter checks the four visit headings, repeated treatment and control columns and the SD note. It extracts the Pain row in the FIQ section before Fatigue, excluding MPI. The DOI and page for this excerpt come from source selection, not automatic document identification. The optional `--martin-pdf` path requires the same text layout on PDF page 7 and has not been verified on the original file.
+
+The extractor reads neither the catalogue nor the review estimates. These two explicit layout mappings do not constitute a general PDF reader. Inputs stay outside Git. Each candidate records the SHA-256 of the supplied bytes and parser version. Index changes can affect the hash. Malformed or ambiguous layouts stop generation before writing any file.
+
+The optional `extraction` field on a trial explanation compares the candidate against the returned catalogue revision. Publication, locator, outcome, instrument, arm and visit identities must line up. Each arm at each visit counts once. Exact equality of both mean and SD is required. Missing numbers remain missing and differences are visible even outside the selected contrast. Extraction never updates the catalogue or drives effect estimates. Agreement is a transcription check only. Both inputs can share errors and neither has human sign-off.

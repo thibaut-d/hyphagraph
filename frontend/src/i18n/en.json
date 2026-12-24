@@ -1,4 +1,20 @@
 {
+  "trialTable": {
+    "audit": "Check table extraction",
+    "pdf": "Automatic reading of the original PDF",
+    "indexed_text": "Extracted from indexed table text. PDF not checked directly.",
+    "matched": "{{n}} of {{total}} measurements match",
+    "detail": "Table {{table}}, p. {{page}} · {{row}}",
+    "scope": "Mean ± standard deviation for each group. Catalogue transcription (revision {{revision}}) without human validation.",
+    "extracted": "Extracted",
+    "catalogue": "Transcribed",
+    "visit": "Visit",
+    "different": "Differs",
+    "missing": "Incomplete",
+    "warning": "Some values differ or are missing. Calculations use the transcription.",
+    "note": "A match checks the copied numbers. It confirms neither the reviews’ methods nor treatment effectiveness.",
+    "hash": "Input fingerprint"
+  },
   "original": {
     "action": "Check the original trial",
     "table": "Original article · Table {{n}}, p. {{page}}",

@@ -141,7 +141,7 @@ export function PublicationComparison({ rows, members }: Props) {
           <Box sx={columns} aria-label={t('compare.pair')} role="group">
             {pair.map((row, i) => (
               <Button
-                key={row.relation.id}
+                key={sides[i]}
                 variant="outlined"
                 onClick={() => setEditing(i === 0 ? 0 : 1)}
                 aria-label={t('compare.choose', { side: sides[i] }) + ' · ' + citation(row)}
@@ -337,74 +337,77 @@ export function PublicationComparison({ rows, members }: Props) {
           </Typography>
         </Stack>
       </SectionCard>
-      <Dialog
-        open={editing !== null}
-        onClose={() => setEditing(null)}
-        fullWidth
-        maxWidth="sm"
-        aria-labelledby="pick-finding"
-        slotProps={{ paper: { sx: { m: 1.5, width: 'calc(100% - 24px)', maxHeight: '90dvh' } } }}
-      >
-        <DialogTitle
-          id="pick-finding"
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            fontSize: 19,
-          }}
+      {/* Unmount on selection so an interrupted exit cannot block the updated comparison. */}
+      {editing !== null && (
+        <Dialog
+          open
+          onClose={() => setEditing(null)}
+          fullWidth
+          maxWidth="sm"
+          aria-labelledby="pick-finding"
+          slotProps={{ paper: { sx: { m: 1.5, width: 'calc(100% - 24px)', maxHeight: '90dvh' } } }}
         >
-          {t('compare.choose', { side: sides[editing ?? 0] })}
-          <IconButton aria-label={t('compare.close')} onClick={() => setEditing(null)}>
-            <Close />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent dividers sx={{ p: 0, overflowWrap: 'anywhere' }}>
-          {sourceIds
-            .filter((id) => id !== pair[other].source.source_id)
-            .map((id) => {
-              const choices = options.filter((row) => row.source.source_id === id);
-              return (
-                <Box key={id}>
-                  <Box sx={{ bgcolor: 'action.hover', px: 2, py: 1.5 }}>
-                    <Typography fontWeight={700}>{citation(choices[0])}</Typography>
-                    <Typography color="text.secondary" variant="body2">
-                      {choices[0].source.source_title}
-                    </Typography>
-                  </Box>
-                  {choices.map((row, index) => {
-                    const v = fields(row);
-                    return (
-                      <ListItemButton
-                        key={row.relation.id}
-                        selected={pair[editing ?? 0].relation.id === row.relation.id}
-                        onClick={() => choose(row)}
-                        sx={{ py: 1.5, borderBottom: 1, borderColor: 'divider' }}
-                      >
-                        <Stack gap={0.5} minWidth={0}>
-                          <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
-                            <Typography variant="body2" fontWeight={700}>
-                              {t('compare.index', { n: index + 1 })}
+          <DialogTitle
+            id="pick-finding"
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              fontSize: 19,
+            }}
+          >
+            {t('compare.choose', { side: sides[editing] })}
+            <IconButton aria-label={t('compare.close')} onClick={() => setEditing(null)}>
+              <Close />
+            </IconButton>
+          </DialogTitle>
+          <DialogContent dividers sx={{ p: 0, overflowWrap: 'anywhere' }}>
+            {sourceIds
+              .filter((id) => id !== pair[other].source.source_id)
+              .map((id) => {
+                const choices = options.filter((row) => row.source.source_id === id);
+                return (
+                  <Box key={id}>
+                    <Box sx={{ bgcolor: 'action.hover', px: 2, py: 1.5 }}>
+                      <Typography fontWeight={700}>{citation(choices[0])}</Typography>
+                      <Typography color="text.secondary" variant="body2">
+                        {choices[0].source.source_title}
+                      </Typography>
+                    </Box>
+                    {choices.map((row, index) => {
+                      const v = fields(row);
+                      return (
+                        <ListItemButton
+                          key={row.relation.id}
+                          selected={pair[editing].relation.id === row.relation.id}
+                          onClick={() => choose(row)}
+                          sx={{ py: 1.5, borderBottom: 1, borderColor: 'divider' }}
+                        >
+                          <Stack gap={0.5} minWidth={0}>
+                            <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
+                              <Typography variant="body2" fontWeight={700}>
+                                {t('compare.index', { n: index + 1 })}
+                              </Typography>
+                              <DirectionBadge direction={row.relation.direction} />
+                            </Stack>
+                            <Typography variant="body2">
+                              {display(v, 'comparator') || t('compare.unknown')}
                             </Typography>
-                            <DirectionBadge direction={row.relation.direction} />
+                            <Typography variant="body2" color="text.secondary">
+                              {[v.outcome, v.timeframe, v.analysis, v.statistic]
+                                .filter(Boolean)
+                                .join(' · ')}
+                            </Typography>
                           </Stack>
-                          <Typography variant="body2">
-                            {display(v, 'comparator') || t('compare.unknown')}
-                          </Typography>
-                          <Typography variant="body2" color="text.secondary">
-                            {[v.outcome, v.timeframe, v.analysis, v.statistic]
-                              .filter(Boolean)
-                              .join(' · ')}
-                          </Typography>
-                        </Stack>
-                      </ListItemButton>
-                    );
-                  })}
-                </Box>
-              );
-            })}
-        </DialogContent>
-      </Dialog>
+                        </ListItemButton>
+                      );
+                    })}
+                  </Box>
+                );
+              })}
+          </DialogContent>
+        </Dialog>
+      )}
     </Stack>
   );
 }

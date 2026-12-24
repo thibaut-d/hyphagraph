@@ -19,6 +19,7 @@ import Close from '@mui/icons-material/CloseRounded';
 import { bindTrial, primaryCheck, type TrialCheck, type TrialSelection } from './primaryReport';
 import {
   getTrialExplanation,
+  type Observation,
   type TrialExplanation,
   type TrialLabel,
 } from '../../api/trialEvidence';
@@ -69,7 +70,7 @@ function TrialLoader({ selection }: { selection: TrialSelection }) {
 
 function OriginalResults({ check }: { check: TrialCheck }) {
   const { t, i18n } = useTranslation();
-  const { trial, contrast, measure, visits, figures } = check;
+  const { trial, contrast, measure, visits, figures, extraction } = check;
   const [visit, setVisit] = useState(contrast.default_visit);
   const current = visits[visit],
     point = measure.visits[visit];
@@ -79,6 +80,13 @@ function OriginalResults({ check }: { check: TrialCheck }) {
     maximumFractionDigits: 2,
   });
   const fmt = (n: number | null | undefined) => (n == null ? '—' : number.format(n));
+  // A transcription discrepancy can be smaller than the displayed effect precision.
+  const sourceNumber = new Intl.NumberFormat(i18n.language, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 20,
+  });
+  const measurement = (v?: Observation) =>
+    v ? [v.mean, v.sd].map((n) => (n == null ? '—' : sourceNumber.format(n))).join(' ± ') : '—';
   const arms = [contrast.intervention, contrast.comparator];
   const title = (key: string) => {
     const v = measure.visits[key];
@@ -122,6 +130,9 @@ function OriginalResults({ check }: { check: TrialCheck }) {
           {t('original.table', { n: measure.table, page: measure.page })} ↗
         </Link>
       </Stack>
+      {extraction && extraction.matched !== extraction.total && (
+        <Alert severity="warning">{t('trialTable.warning')}</Alert>
+      )}
       <Stack gap={1}>
         {heading('when')}
         <ToggleButtonGroup
@@ -271,6 +282,85 @@ function OriginalResults({ check }: { check: TrialCheck }) {
           {t('original.provenance', { revision: trial.revision })}
         </Typography>
       </Box>
+      {extraction && (
+        <Box component="details">
+          <Box component="summary" sx={disclosure}>
+            {t('trialTable.audit')}
+          </Box>
+          <Stack gap={1.5}>
+            <Box>
+              <Typography fontSize={16} fontWeight={700}>
+                {t('trialTable.matched', { n: extraction.matched, total: extraction.total })}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {t('trialTable.detail', {
+                  table: measure.table,
+                  page: measure.page,
+                  row: measure.row,
+                })}
+              </Typography>
+            </Box>
+            <Typography variant="body2">
+              {t('trialTable.' + extraction.candidate.input_kind)}
+            </Typography>
+            <Typography variant="body2">
+              {t('trialTable.scope', { revision: extraction.revision })}
+            </Typography>
+            {Object.entries(trial.arms).map(([id, arm]) => (
+              <Box
+                key={id}
+                component="table"
+                sx={{
+                  ...tableStyles,
+                  fontSize: { xs: 13, sm: 14 },
+                  '& td': { overflowWrap: 'anywhere', pl: 0.5 },
+                }}
+              >
+                <Box component="caption" sx={{ textAlign: 'left', fontSize: 15, fontWeight: 700 }}>
+                  {display(arm.label)}
+                </Box>
+                <thead>
+                  <tr>
+                    <th scope="col">{t('trialTable.visit')}</th>
+                    <th scope="col">{t('trialTable.extracted')}</th>
+                    <th scope="col">{t('trialTable.catalogue')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {['baseline', ...followups].map((k) => {
+                    const status = extraction.results[k][id];
+                    return (
+                      <Box
+                        component="tr"
+                        key={k}
+                        sx={{ bgcolor: k === visit ? 'action.selected' : undefined }}
+                      >
+                        <th scope="row">
+                          {title(k)}
+                          {status !== 'match' && (
+                            <Box color="warning.main">{t('trialTable.' + status)}</Box>
+                          )}
+                        </th>
+                        <td>{measurement(extraction.candidate.visits[k]?.observations[id])}</td>
+                        <td>{measurement(measure.visits[k].observations[id])}</td>
+                      </Box>
+                    );
+                  })}
+                </tbody>
+              </Box>
+            ))}
+            <Typography variant="body2">{t('trialTable.note')}</Typography>
+            <Box component="details">
+              <Box component="summary" sx={disclosure}>
+                {t('trialTable.hash')}
+              </Box>
+              <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>
+                {extraction.candidate.parser} · SHA-256 · {extraction.candidate.input_sha256}
+              </Typography>
+            </Box>
+          </Stack>
+        </Box>
+      )}
       <Typography variant="body2">{display(contrast.caveat)}</Typography>
       {!outside && (
         <Box component="details">

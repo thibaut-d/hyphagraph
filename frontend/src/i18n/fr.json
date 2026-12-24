@@ -1,4 +1,20 @@
 {
+  "trialTable": {
+    "audit": "Vérifier l’extraction du tableau",
+    "pdf": "Lecture automatique du PDF original",
+    "indexed_text": "Lecture du texte indexé du tableau. PDF non vérifié directement.",
+    "matched": "{{n}} mesures sur {{total}} concordent",
+    "detail": "Tableau {{table}}, p. {{page}} · {{row}}",
+    "scope": "Moyenne ± écart-type pour chaque groupe. Transcription du catalogue (révision {{revision}}) sans validation humaine.",
+    "extracted": "Extraction",
+    "catalogue": "Transcription",
+    "visit": "Visite",
+    "different": "Écart",
+    "missing": "Incomplet",
+    "warning": "Des valeurs diffèrent ou manquent. Les calculs utilisent la transcription.",
+    "note": "Ce contrôle porte sur les chiffres recopiés. Il ne valide ni la méthode des revues ni l’efficacité du traitement.",
+    "hash": "Empreinte de l’entrée"
+  },
   "original": {
     "action": "Vérifier dans l’essai original",
     "table": "Article original · tableau {{n}}, p. {{page}}",

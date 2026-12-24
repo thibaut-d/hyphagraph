@@ -56,7 +56,10 @@ export function bindTrial(selection: TrialSelection, result: TrialExplanation) {
     const selected = selection.sources.find((s) => s.plot.pmid === f.review);
     return selected ? [{ ...f, url: selected.plot.url }] : [];
   });
-  return { trial, contrast, measure, figures, visits: checks[key] };
+  const audit = result.extraction;
+  const extraction =
+    audit?.measure === contrast.measure && audit.revision === trial.revision ? audit : undefined;
+  return { trial, contrast, measure, figures, visits: checks[key], extraction };
 }
 
 export type TrialCheck = NonNullable<ReturnType<typeof bindTrial>>;

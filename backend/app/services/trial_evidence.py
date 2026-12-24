@@ -11,6 +11,8 @@ from app.schemas.trial_evidence import (
     Contrast,
     FigureRow,
     Reason,
+    TableAudit,
+    TableCandidate,
     Trial,
     TrialExplanation,
     VisitCheck,
@@ -96,6 +98,66 @@ def explain_trial(trial: Trial) -> TrialExplanation:
     return TrialExplanation(trial=trial, checks=checks)
 
 
+@lru_cache(maxsize=1)
+def _candidates() -> dict[str, TableCandidate]:
+    path = Path(__file__).resolve().parents[2] / "data" / "trial_table_candidates.json"
+    records = TypeAdapter(list[TableCandidate]).validate_json(path.read_bytes())
+    indexed = {record.pmid: record for record in records}
+    if len(indexed) != len(records) or indexed.keys() - _catalog().keys():
+        raise ValueError("Duplicate or unknown candidate publication")
+    return indexed
+
+
+def compare_table(trial: Trial, candidate: TableCandidate) -> TableAudit:
+    if (candidate.pmid, candidate.doi) != (trial.pmid, trial.doi):
+        raise ValueError("Candidate comes from another publication")
+    matches = [
+        key
+        for key, measure in trial.measures.items()
+        if (measure.table, measure.page, measure.row, measure.outcome, measure.instrument)
+        == (candidate.table, candidate.page, candidate.row, candidate.outcome, candidate.instrument)
+    ]
+    if len(matches) != 1:
+        raise ValueError("Ambiguous or missing candidate measure")
+    visits = trial.measures[matches[0]].visits
+    if candidate.visits.keys() - visits.keys():
+        raise ValueError("Unexpected visit")
+    results = {}
+    total = matched = 0
+    for key, visit in visits.items():
+        parsed = candidate.visits.get(key)
+        if parsed and (parsed.anchor, parsed.months_after) != (visit.anchor, visit.months_after):
+            raise ValueError("Different visit anchor or offset")
+        observations = parsed.observations if parsed else {}
+        if observations.keys() - trial.arms.keys():
+            raise ValueError("Unexpected arm")
+        results[key] = {}
+        for arm in trial.arms:
+            a, b = observations.get(arm), visit.observations.get(arm)
+            total += 1
+            if a is None or b is None or None in (a.mean, a.sd, b.mean, b.sd):
+                results[key][arm] = "missing"
+            elif (a.mean, a.sd) != (b.mean, b.sd):
+                results[key][arm] = "different"
+            else:
+                matched += 1
+                results[key][arm] = "match"
+    return TableAudit(
+        candidate=candidate,
+        measure=matches[0],
+        revision=trial.revision,
+        results=results,
+        matched=matched,
+        total=total,
+    )
+
+
 def get_trial_explanation(pmid: str) -> TrialExplanation | None:
     trial = _catalog().get(pmid)
-    return explain_trial(trial) if trial is not None else None
+    if trial is None:
+        return None
+    result = explain_trial(trial)
+    candidate = _candidates().get(pmid)
+    if candidate is not None:
+        result.extraction = compare_table(trial, candidate)
+    return result
