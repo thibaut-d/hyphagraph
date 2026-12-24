@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-174) contains 2,895
-selected sources, 17,308 active relations, 1,375 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-173) contains 2,895
+selected sources, 17,390 active relations, 1,367 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-174/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-173/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3305,8 +3305,34 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 17,200 active relations, 1,393 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-172/verifie.csv`.
   - PMIDs: 24840368, 24701208, 24587665, 24512255, 24409078, 24088418, 24069428, 22371720, 20696168, 20662786.
-- [ ] PAIN-MA-173 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:16:24Z
+- [x] PAIN-MA-173 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:16:24Z | Done: 2026-12-24T21:34:18Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-173/BRIEF.md`, about 525k tokens
+    in all. Full text was read for 8 sources; the CYP1A1 review 27525656 and the adenomyosis
+    sonography review 27433212 were read from their abstracts only (bot checks not passed) and
+    stay without relation, since neither abstract prints an estimate.
+  - Claude Code review, 39 rows set to uncertain: eight GWAS rows of 28537267 that miss
+    genome-wide significance; the eight PTPN22 rows of 28444099 (its ten pooled data sets reuse
+    the same cases and controls); the Dan'e-fukang recurrence row (abstract contradicts the
+    results) and three mifepristone comparisons (some trials combined the extract with
+    mifepristone) of 28337228; design and region subgroups of the BMI review 28159926 and the
+    region subgroups of 27854255; the highest-level row (category label differs) and four
+    case- and control-selection subgroups of the physical-activity review 27749551. Two
+    cystectomy rows labelled WMD but implausibly small were uncertain at drafting.
+  - Drafters' deferrals accepted: cystectomy bounds differing between abstract, table and text
+    (one interval excluding its estimate); a tubal-ligation odds ratio printed four ways; a
+    physical-activity bound differing between abstract and results; a GWAS table only as an image;
+    sensitivity analyses; single-study strata; per-study rows.
+  - Admitted 82 of 82 under the ingestion lock, after a demo backup (`hyphagraph-20261224T213010Z-pre-pain-ma-173.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 82: 41 uncertain, 29 supporting,
+    9 neutral, 3 contradicting.
+  - Entity resolution: ca-125-level -> ca-125 (1). New slugs to watch: dominant-follicles, fifteen
+    endometriosis GWAS variant slugs (wnt4-rs12037376 and others), ptpn22-rs2476601,
+    dane-fukang-soft-extract, epithelial-ovarian-cancer, hysterectomy, tubal-ligation,
+    recent-physical-activity, highest-level-recent-physical-activity,
+    adolescent-physical-activity.
+  - Corpus after: 17,390 active relations, 1,367 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-173/verifie.csv`.
   - PMIDs: 28574993, 28537267, 28534014, 28444099, 28337228, 28159926, 27854255, 27749551, 27525656, 27433212.
 - [x] PAIN-MA-174 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:16:26Z | Done: 2026-12-24T21:26:24Z
@@ -3339,10 +3365,10 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
     API error. Register `PAIN-MA-174/verifie.csv`.
   - PMIDs: 27168783, 27132058, 27094925, 26945395, 26919512, 26512648, 26171166, 26101050, 25573961, 25534211.
 - [ ] PAIN-MA-175 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:26:31Z
   - PMIDs: 25336714, 25257822, 25208225, 24676469, 24518590, 23104006, 22728052, 22592712, 22515510, 22419284.
 - [ ] PAIN-MA-176 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:26:33Z
   - PMIDs: 35935936, 33725018, 29455165, 27708375, 27187093, 26294683, 26261478, 26010224, 25181532, 24759798.
 - [ ] PAIN-MA-177 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
