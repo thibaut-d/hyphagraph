@@ -10,6 +10,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from scripts import pain_statistics as stats
 from scripts.audit_pain_context import HEALTH, Strict, document
 from scripts.benchmark_pain_tables import OTHER, PAIR, RATING, SD, UNSAFE, clean
 from scripts.pain_groups import COHORT, MARGINAL, POOL, SUBSET, split_header, visit_label
@@ -149,6 +150,7 @@ def mapped_cell(
     notes: str,
     r: int,
     c: int,
+    note_index: dict[str, str] | None = None,
 ) -> dict:
     if not start or not start <= r < len(rows) or not 0 < c < len(heads):
         raise ValueError("Missing headers or coordinates out of bounds")
@@ -156,14 +158,15 @@ def mapped_cell(
         dict.fromkeys(v for v in rows[r][: min(block.columns) - 1] if v and not PAIR.search(v))
     )
     stub = " / ".join(labels)
-    found = numbers(rows[r], heads, c, set(), stub)
+    scoped = note_index is not None
+    ci = stats.interval(rows[r][c], heads[c]) if scoped else None
+    found = (ci["mean"], ci["sd"], c) if ci else numbers(rows[r], heads, c, set(), stub)
     if not found:
         raise ValueError("No supported numeric pair")
     mean, sd, end = found
     group = axis(block.group, rows, start, r, c, caption)
     raw = axis(block.visit, rows, start, r, c, caption)
-    name, n = split_header(group)
-    visit = time_label(raw, caption)
+    name, n = stats.group_label(group) if scoped else split_header(group)
     local = stub + " / " + heads[c]
     flags = []
     if block.section is not None:
@@ -184,6 +187,7 @@ def mapped_cell(
         or time_label(name, "")
     ):
         flags.append("ambiguous group")
+    visit = stats.visit(raw, caption, local) if scoped else time_label(raw, caption)
     if not visit or block.group == block.visit:
         flags.append("ambiguous visit")
     if any(TEST.fullmatch(p.strip()) for p in local.split(" / ")):
@@ -196,15 +200,53 @@ def mapped_cell(
         token.search(local + " " + caption) for token in (POOL, MARGINAL, SUBSET)
     ):
         flags.append("possible aggregate or subset")
-    if not re.search(SCALES[block.scale], local, re.I):
+    legend = (
+        scoped
+        and block.location == block.table + ":table-wrap-foot"
+        and stats.legend_matches(local, block.quote, notes)
+    )
+    if not legend and not re.search(SCALES[block.scale], local, re.I):
         if not re.search(SCALES[block.scale], caption, re.I) or competing(caption, block.scale):
             flags.append("scale not local")
     if competing(local, block.scale) or NEGATIVE.search(local):
         flags.append("competing outcome")
     proof = " ".join([local, caption, notes])
-    if not SD.search(proof) or UNSAFE.search(proof) or Decimal(sd) < 0 or Decimal(mean) < 0:
+    extra = {}
+    if note_index is not None:
+        anchors = (
+            refs[r][: min(block.columns) - 1]
+            + refs[r][c : end + 1]
+            + [refs[i][c] for i in range(start)]
+        )
+        if block.section:
+            anchors.append(refs[block.section - 1][0])
+        targets = list(dict.fromkeys(" ".join(anchors).split()))
+        linked = " ".join(note_index[k] for k in targets if k in note_index)
+        if any(key not in note_index for key in targets):
+            flags.append("missing note")
+        section = stats.section_summary(rows, start, r, c)
+        proof_axis = local + " / " + section[1] if section else local
+        evidence = stats.dispersion(proof_axis, caption, notes, linked, ci)
+        if evidence not in {"local SD", "table SD"}:
+            flags.append(evidence)
+        if Decimal(sd) < 0 or Decimal(mean) < 0:
+            flags.append("negative spread or possible change")
+        measure = stats.units(local + " " + caption + " " + block.quote)
+        if len(measure["units"]) > 1 or len(measure["ranges"]) > 1:
+            flags.append("conflicting units or ranges")
+        extra = dict(
+            dispersion=evidence,
+            summary_section=section,
+            linked_notes=targets,
+            raw_cell=rows[r][c],
+            interval=ci,
+            scale_legend=legend,
+            **measure,
+        )
+    elif not SD.search(proof) or UNSAFE.search(proof) or Decimal(sd) < 0 or Decimal(mean) < 0:
         flags.append("uncertain summary")
     return dict(
+        **extra,
         row=r + 1,
         column=c + 1,
         sd_column=end + 1,
@@ -226,7 +268,7 @@ def mapped_cell(
     )
 
 
-def apply_layout(source: bytes, layout: Layout) -> dict:
+def apply_layout(source: bytes, layout: Layout, *, scoped: bool = False) -> dict:
     report, locations, tables = document(source)
     if (layout.sha256, layout.pmcid) != (report["sha256"], report["identifiers"]["pmcid"]):
         raise ValueError("Wrong document or revision")
@@ -240,7 +282,11 @@ def apply_layout(source: bytes, layout: Layout) -> dict:
             raise ValueError("Missing or non-unique table")
         rows, start, refs = table_grid(tables[key].find(".//table"))
         heads = [header(rows[:start], i) for i in range(len(rows[0]))]
-        notes = " ".join(clean(x) for x in tables[key].findall("table-wrap-foot"))
+        if scoped:
+            notes, note_index = stats.separate_notes(tables[key])
+        else:
+            notes = " ".join(clean(x) for x in tables[key].findall("table-wrap-foot"))
+            note_index = None
         caption = locations[key + ":caption"]
         result = dict(
             id=key, caption=caption, notes=notes, cells=[], maps=[x.model_dump() for x in blocks]
@@ -267,7 +313,16 @@ def apply_layout(source: bytes, layout: Layout) -> dict:
                     seen.add((row, column))
                     try:
                         cell = mapped_cell(
-                            block, rows, start, refs, heads, caption, notes, row - 1, column - 1
+                            block,
+                            rows,
+                            start,
+                            refs,
+                            heads,
+                            caption,
+                            notes,
+                            row - 1,
+                            column - 1,
+                            note_index,
                         )
                     except ValueError as e:
                         out["rejected"].append(
@@ -297,6 +352,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--packet", action="store_true")
     mode.add_argument("--maps", type=Path)
+    parser.add_argument("--scoped", action="store_true", help="ALG-14 local statistical checks")
     args = parser.parse_args()
     sources = [p.read_bytes() for p in args.articles]
     if args.packet:
@@ -305,7 +361,9 @@ def main():
         layouts = [
             Layout.model_validate(x) for x in json.loads(args.maps.read_text(encoding="utf-8"))
         ]
-        reports = [apply_layout(s, m) for s, m in zip(sources, layouts, strict=True)]
+        reports = [
+            apply_layout(s, m, scoped=args.scoped) for s, m in zip(sources, layouts, strict=True)
+        ]
     ids = [r["pmcid"] if args.packet else r["identifiers"]["pmcid"] for r in reports]
     if len(set(ids)) != len(ids):
         raise ValueError("Duplicate publication")
