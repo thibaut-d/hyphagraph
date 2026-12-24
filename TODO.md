@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-112) contains 2,895
-selected sources, 10,383 active relations, 1,930 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-113) contains 2,895
+selected sources, 10,506 active relations, 1,920 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-112/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-113/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1587,14 +1587,34 @@ drain the corpus without a go-ahead between batches; same protocol as PAIN-MA-96
   - Corpus after: 10,383 active relations, 1,930 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-112/verifie.csv`.
   - PMIDs: 37551049, 37527250, 37503346, 37359532, 37336841, 37256218, 37209071, 36974243, 36936924, 36923085.
-- [ ] PAIN-MA-113 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T00:30:20Z
+- [x] PAIN-MA-113 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T00:30:20Z | Done: 2026-12-24T00:40:22Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-113/BRIEF.md`, about 600k tokens
+    in all. Full text was read for all 10 sources (40236984 from the PMC page, not open access).
+  - Claude Code review, 12 results set to uncertain: tanezumab 10 mg pain at 1 week of 40959499
+    and somatic cell therapy ODI of 40999526 (p values far smaller than the intervals allow);
+    anxiety and three control-type subgroups of 40432621 (sign taken from the authors' wording;
+    p values that do not fit the intervals); left middle occipital ALFF of 39975971 (voxel count
+    and cluster breakdown shifted from another row); the trial-size subgroups and 2004 cumulative
+    estimate of 40132821 (post hoc thresholds from the same data; abstract-only value).
+  - Drafters' deferrals accepted: several 40520315 contrasts (text and league table disagree);
+    core and spinal stability pain of 40361738 (text and figure differ); Qigong vs passive pain
+    and vs active disability of 40530198 (sign of the upper bound differs); home-exercise pain of
+    40941446 (g vs MD); depression of 40432621; tanezumab 10 mg at 16 weeks of 40959499 (copies
+    the 2-week values with another p); lumbar flexion and walking time of 40236984.
+  - Admitted 123 of 123 under the ingestion lock, after a demo backup (`hyphagraph-20261224T003840Z-pre-pain-ma-113.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 123: 85 supporting, 18 neutral,
+    12 uncertain, 8 contradicting.
+  - Entity resolution: pain-intensity -> pain (64, the intended merge), serious-adverse-events ->
+    adverse-events (3, severity kept in span and scope).
+  - Corpus after: 10,506 active relations, 1,920 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-113/verifie.csv`.
   - PMIDs: 40999526, 40959499, 40941446, 40530198, 40520315, 40432621, 40361738, 40236984, 40132821, 39975971.
 - [ ] PAIN-MA-114 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T00:32:23Z
   - PMIDs: 39383118, 39350218, 39293716, 38980862, 38979440, 38892764, 38773302, 38739907, 38638928, 38541865.
 - [ ] PAIN-MA-115 Review 10 low back pain sources with PMC full text (titles in `new-batches-105.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T00:38:38Z
   - PMIDs: 38505505, 38470617, 38407948, 38222804, 38157883, 38068539, 38035307, 38026467, 37962085, 37960716.
 - [ ] PAIN-MA-116 Review 10 temporomandibular and orofacial sources with PMC full text (titles in `new-batches-105.json`).
   - Owner: unassigned
