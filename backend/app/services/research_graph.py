@@ -1,6 +1,6 @@
 """Private, append-only working graph selections, separate from the knowledge base."""
 
-from datetime import timezone
+from datetime import datetime, timezone
 from uuid import UUID
 
 from sqlalchemy import select, update
@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.research_graph import ResearchGraph as Graph
 from app.models.research_graph import ResearchGraphRevision as Revision
+from app.schemas.inference import InferenceRead
 from app.schemas.research_graph import (
     FindingRef,
     GraphAppend,
@@ -18,6 +19,16 @@ from app.schemas.research_graph import (
 from app.services.inference.claims import statement_kind
 from app.services.inference_service import InferenceService
 from app.utils.errors import AppException, ErrorCode
+
+
+class ChangedEvidence(AppException):
+    def __init__(self):
+        super().__init__(422, ErrorCode.VALIDATION_ERROR, "Finding is unavailable or changed")
+
+
+def utc(value: datetime) -> datetime:
+    # TimestampMixin writes UTC. SQLite strips the timezone on a round trip.
+    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
 
 
 def _missing() -> AppException:
@@ -33,10 +44,7 @@ def _version(graph: Graph, revision: Revision) -> GraphVersion:
         name=graph.name,
         number=revision.number,
         based_on=revision.based_on,
-        # TimestampMixin writes UTC. SQLite strips the timezone on a round trip.
-        created_at=revision.created_at
-        if revision.created_at.tzinfo
-        else revision.created_at.replace(tzinfo=timezone.utc),
+        created_at=utc(revision.created_at),
         count=len(revision.pins),
     )
 
@@ -83,7 +91,7 @@ class ResearchGraphService:
             raise _missing()
         return _snapshot(*row)
 
-    async def _validate(self, entity: UUID, pins: list[FindingRef]) -> None:
+    async def checked_reading(self, entity: UUID, pins: list[FindingRef]) -> InferenceRead:
         # Reuse canonical claim grouping. Do not trust client-supplied membership.
         reading = await InferenceService(self.db).infer_for_entity(entity)
         membership = {
@@ -101,12 +109,11 @@ class ResearchGraphService:
                 or statement_kind(relation) != "finding"
                 or {role.relation_revision_id for role in relation.roles} != {pin.revision}
             ):
-                raise AppException(
-                    422, ErrorCode.VALIDATION_ERROR, "Finding is unavailable or changed"
-                )
+                raise ChangedEvidence()
+        return reading
 
     async def create(self, data: GraphCreate) -> GraphSnapshot:
-        await self._validate(data.entity_id, data.pins)
+        await self.checked_reading(data.entity_id, data.pins)
         graph = Graph(name=data.name, owner_id=self.owner, entity_id=data.entity_id)
         self.db.add(graph)
         await self.db.flush()
@@ -120,7 +127,7 @@ class ResearchGraphService:
             raise _missing()
         if data.based_on > data.expected_version:
             raise AppException(422, ErrorCode.VALIDATION_ERROR, "Invalid base version")
-        await self._validate(graph.entity_id, data.pins)
+        await self.checked_reading(graph.entity_id, data.pins)
         # Compare-and-swap the current pointer in the same transaction as the insert.
         # Version numbers are contiguous and no version can be individually deleted.
         previous = await self.db.scalar(

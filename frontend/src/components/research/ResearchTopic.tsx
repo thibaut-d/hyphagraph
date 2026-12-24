@@ -54,6 +54,16 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   });
   return (
     <Stack gap={2} sx={{ mx: 'auto', maxWidth: 1050, overflowWrap: 'anywhere' }}>
+      {params.get('fromReview') && (
+        <Button
+          component={RouterLink}
+          startIcon={<Back />}
+          sx={{ alignSelf: 'start' }}
+          to={'/?' + new URLSearchParams({ review: params.get('fromReview')!, topic, work: '1' })}
+        >
+          {t('reviewGraph.back')}
+        </Button>
+      )}
       {!work && !(request.data && params.get('claim')) && (
         <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
           <Button

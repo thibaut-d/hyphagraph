@@ -9,7 +9,9 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
+from app.schemas.research_review import Decision, ReviewDetail, ReviewEntry, Submission
 from app.services.research_graph import ResearchGraphService
+from app.services.research_review import ResearchReviewService
 
 router = APIRouter(prefix="/research-graphs", tags=["research graphs"])
 
@@ -60,3 +62,33 @@ async def append(
     graphs: ResearchGraphService = Depends(service),
 ) -> GraphSnapshot:
     return await graphs.append(graph_id, data)
+
+
+def reviews(graphs: ResearchGraphService = Depends(service)) -> ResearchReviewService:
+    return ResearchReviewService(graphs)
+
+
+@router.get("/reviews")
+async def inbox(journal: ResearchReviewService = Depends(reviews)) -> list[ReviewEntry]:
+    return await journal.inbox()
+
+
+@router.post("/reviews", status_code=201)
+async def submit(
+    data: Submission, journal: ResearchReviewService = Depends(reviews)
+) -> ReviewDetail:
+    return await journal.submit(data)
+
+
+@router.get("/reviews/{review_id}")
+async def review(
+    review_id: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> ReviewDetail:
+    return await journal.read(review_id)
+
+
+@router.post("/reviews/{review_id}/decision", status_code=201)
+async def decide(
+    review_id: UUID, data: Decision, journal: ResearchReviewService = Depends(reviews)
+) -> ReviewDetail:
+    return await journal.decide(review_id, data)
