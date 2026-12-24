@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-163) contains 2,895
-selected sources, 16,033 active relations, 1,467 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-164) contains 2,895
+selected sources, 16,158 active relations, 1,457 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-163/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-164/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3033,11 +3033,38 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 16,033 active relations, 1,467 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-163/verifie.csv`.
   - PMIDs: 26329399, 26316704, 26133923, 25955090, 25710765, 25694111, 25180773, 24919119, 24346291, 23983011.
-- [ ] PAIN-MA-164 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T20:25:02Z
+- [x] PAIN-MA-164 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T20:25:02Z | Done: 2026-12-24T20:37:50Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-164/BRIEF.md`, about 600k tokens
+    in all. Full text was read for 9 sources (the Cochrane TNF-inhibitor review from its free PMC
+    page); the Cochrane NSAID review 26186173 was read from its abstract only.
+  - Claude Code review, 35 rows set to uncertain: two adalimumab secondary-outcome rows of the
+    biologic network meta-analysis 26986130 (authors discount secondary outcomes); a PWO-versus-PSO
+    osteotomy row whose direction comes from a figure; the male-sex predictor rows of 26509050
+    (coding not stated); the between-class, indomethacin and naproxen rows of 26186173 (reference
+    class not stated, not robust, direction read from wording); two IL-23R rows of 25922796 that
+    lose significance when one study is left out, and its ethnicity subgroups; the class-effect
+    serious adverse-event row (16 versus 15 studies) and every single-trial row of 25887212.
+  - The TNF-inhibitor reviews 26986130 and 25887212 overlap 27747581, 27667027, 29335342 and
+    32107666; the two NSAID reviews share trials without duplicating relations. The DKK-1 result
+    of 27103566 conflicts with 37503346 (PAIN-MA-112), kept visible.
+  - Drafters' deferrals accepted: rows with misprinted upper limits in 26509050; NSAID estimates
+    only in figures or an inaccessible supplement; an osteotomy blood-loss interval differing
+    between abstract and results; a golimumab MRI row and a low-dose infliximab row whose values
+    differ within 25887212; leave-one-out analyses; per-study rows.
+  - Admitted 125 of 125 under the ingestion lock, after a demo backup (`hyphagraph-20261224T203603Z-pre-pain-ma-164.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 125: 49 supporting, 36 uncertain,
+    26 neutral, 14 contradicting.
+  - Entity resolution: serious-adverse-events -> adverse-events (9, seriousness kept as subgroup
+    key); pain-intensity -> pain (7); c-reactive-protein -> crp. New slugs to watch:
+    infliximab-5-mg-kg, infliximab-3-mg-kg, three osteotomy slugs, kyphosis-correction,
+    il23r-rs7517847, il23r-rs2201841, asspimri-activity-score, eleven IIEF and FSFI domain slugs,
+    acr20/50/70-response, indomethacin, neurological-adverse-events.
+  - Corpus after: 16,158 active relations, 1,457 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-164/verifie.csv`.
   - PMIDs: 27103566, 26986130, 26801999, 26683943, 26509050, 26248636, 26186173, 25922796, 25887212, 25780459.
 - [ ] PAIN-MA-165 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T20:31:39Z
   - PMIDs: 33020832, 32979078, 32972380, 32855690, 32558987, 32430756, 32327689, 32113479, 31941945, 31881062.
 - [ ] PAIN-MA-166 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
