@@ -1,0 +1,13 @@
+pmcid,table,row,column,sd_column,arm,visit,mean,sd,qualification
+PMC6168192,t1-2093-6966-v21-n03-151,8,3,3,Experiment group,baseline,5.53,2.15,table
+PMC6168192,t1-2093-6966-v21-n03-151,8,4,4,Control group,baseline,4.90,1.72,table
+PMC6168192,t2-2093-6966-v21-n03-151,3,2,2,MA group,screening,7.14,1.63,table
+PMC6168192,t2-2093-6966-v21-n03-151,3,3,3,MA group,week 1,5.53,2.15,table
+PMC6168192,t2-2093-6966-v21-n03-151,3,4,4,MA group,week 2,4.74,2.04,table
+PMC6168192,t2-2093-6966-v21-n03-151,3,5,5,MA group,week 3,3.72,2.70,table
+PMC6168192,t2-2093-6966-v21-n03-151,3,6,6,MA group,week 5,3.33,2.67,table
+PMC6168192,t2-2093-6966-v21-n03-151,4,2,2,Acupuncture group,screening,6.60,1.68,table
+PMC6168192,t2-2093-6966-v21-n03-151,4,3,3,Acupuncture group,week 1,4.90,1.72,table
+PMC6168192,t2-2093-6966-v21-n03-151,4,4,4,Acupuncture group,week 2,4.19,1.64,table
+PMC6168192,t2-2093-6966-v21-n03-151,4,5,5,Acupuncture group,week 3,3.46,2.08,table
+PMC6168192,t2-2093-6966-v21-n03-151,4,6,6,Acupuncture group,week 5,2.67,2.17,table

@@ -127,7 +127,23 @@ def caption_rating(caption: str) -> str:
     return matches[0]
 
 
-def inspect(wrap, *, contextual=False):
+def contrast(context: str, caption: str, grouped: bool) -> bool:
+    if CHANGE.search(context):
+        return True
+    # A mixed table can report both levels and contrasts. Only explicit
+    # before/after axes can override the caption, never a local change label.
+    if (
+        grouped
+        and re.search(r"\bbefore and after\b", caption, re.I)
+        and re.search(r"(?:^| / )(before|after)(?: / | |$)", context, re.I)
+    ):
+        return False
+    return bool(
+        re.search(r"\b(?:change|difference)s? (?:from|between|in scores from)\b", caption, re.I)
+    )
+
+
+def inspect(wrap, *, contextual=False, grouped=False):
     tables = wrap.findall(".//table")
     report = {"id": wrap.get("id"), "cells": [], "excluded": []}
     if len(tables) != 1:
@@ -163,7 +179,15 @@ def inspect(wrap, *, contextual=False):
     notes = " ".join(clean(x) for x in wrap.findall("table-wrap-foot"))
     previous = ""
     for r, row in enumerate(rows[start:], start):
-        previous, stub = row_labels(row, previous, contextual=contextual)
+        if (
+            grouped
+            and previous
+            and re.fullmatch(r"\d+", row[0])
+            and re.fullmatch(r"weeks?|days?|months?|hours?", heads[0], re.I)
+        ):
+            stub = f"{previous} / {heads[0]} {row[0]}"
+        else:
+            previous, stub = row_labels(row, previous, contextual=contextual)
         for c in range(len(row)):
             found = numbers(row, heads, c, paired_headers, stub)
             if not found:
@@ -188,11 +212,9 @@ def inspect(wrap, *, contextual=False):
                 reason = "test statistic"
             elif OTHER.search(context) or EXCLUDE.search(context):
                 reason = "other outcome"
-            elif CHANGE.search(context) or re.search(
-                r"\b(?:change|difference)s? (?:from|between|in scores from)\b", caption, re.I
-            ):
+            elif contrast(context, caption, grouped):
                 reason = "contrast or change"
-            elif any(
+            elif not grouped and any(
                 re.search(r"(?:^| / )(?:total|overall|all patients)(?: \(| / |$)", axis, re.I)
                 for axis in (stub, head)
             ):
@@ -239,7 +261,7 @@ def inspect(wrap, *, contextual=False):
     return {**report, "status": "scanned"}
 
 
-def scan(source: bytes, *, contextual: bool = False) -> dict:
+def scan(source: bytes, *, contextual: bool = False, grouped: bool = False) -> dict:
     root = ET.fromstring(source)
     for node in root.iter():
         node.tag = node.tag.split("}")[-1]
@@ -260,7 +282,7 @@ def scan(source: bytes, *, contextual: bool = False) -> dict:
                 {"id": wrap.get("id"), "cells": [], "status": "missing or repeated identifier"}
             )
         else:
-            tables.append(inspect(wrap, contextual=contextual))
+            tables.append(inspect(wrap, contextual=contextual, grouped=grouped))
     return {"sha256": hashlib.sha256(source).hexdigest(), "identifiers": ids, "tables": tables}
 
 
