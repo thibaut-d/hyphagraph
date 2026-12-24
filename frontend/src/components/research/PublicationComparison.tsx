@@ -141,7 +141,7 @@ export function PublicationComparison({ rows, members }: Props) {
           <Box sx={columns} aria-label={t('compare.pair')} role="group">
             {pair.map((row, i) => (
               <Button
-                key={row.relation.id}
+                key={sides[i]}
                 variant="outlined"
                 onClick={() => setEditing(i === 0 ? 0 : 1)}
                 aria-label={t('compare.choose', { side: sides[i] }) + ' · ' + citation(row)}
