@@ -3,7 +3,37 @@ import type { GraphVersion, GraphSnapshot } from './researchGraphs';
 
 export type ReviewAction = 'ready' | 'revise';
 
+export interface CardText {
+  question: string;
+  scope: string;
+  wording: string;
+  limits: string;
+}
+
+export type EditorialAction = 'revise' | 'approve';
+export type CardCommand =
+  | (CardText & { action: 'save'; previous: string | null })
+  | { action: 'submit'; draft_id: string }
+  | { action: EditorialAction; draft_id: string; reason: string };
+
+export interface CardRevision extends CardText {
+  id: string;
+  clearance_id: string;
+  number: number;
+  author_id: string | null;
+  created_at: string;
+  submitted_at: string | null;
+  decision: {
+    actor_id: string | null;
+    draft_id: string;
+    action: EditorialAction;
+    reason: string;
+    created_at: string;
+  } | null;
+}
+
 export interface ReviewEntry {
+  card_stage: 'private' | 'submitted' | EditorialAction | null;
   id: string;
   version: GraphVersion;
   received: boolean;
@@ -13,6 +43,7 @@ export interface ReviewEntry {
 }
 
 export interface ReviewDetail extends ReviewEntry {
+  cards: CardRevision[];
   version: GraphSnapshot;
   author_id: string | null;
   reviewer_id: string | null;
@@ -32,6 +63,7 @@ const post = (url: string, body: object) =>
 
 export const researchReviews = {
   list: () => apiFetch<ReviewEntry[]>(root),
+  card: (id: string, command: CardCommand) => post(item(id) + '/cards', command),
   read: (id: string) => apiFetch<ReviewDetail>(item(id)),
   submit: (graph_id: string, number: number, reviewer_id: string, question: string) =>
     post(root, { graph_id, number, reviewer_id, question }),

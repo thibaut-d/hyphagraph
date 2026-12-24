@@ -30,7 +30,50 @@ class RecordedDecision(Decision):
     created_at: datetime
 
 
+class CardText(Schema):
+    question: Text = Field(max_length=240)
+    scope: Text = Field(max_length=500)
+    wording: Text = Field(max_length=1200)
+    limits: Text = Field(max_length=900)
+
+
+class SaveCard(CardText):
+    action: Literal["save"]
+    previous: UUID | None
+
+
+class SubmitCard(Schema):
+    action: Literal["submit"]
+    draft_id: UUID
+
+
+class DecideCard(Schema):
+    action: Literal["revise", "approve"]
+    draft_id: UUID
+    reason: Text = Field(max_length=2000)
+
+
+CardCommand = Annotated[SaveCard | SubmitCard | DecideCard, Field(discriminator="action")]
+CardStage = Literal["private", "submitted", "revise", "approve"]
+
+
+class EditorialRecord(DecideCard):
+    actor_id: UUID | None
+    created_at: datetime
+
+
+class CardRevision(CardText):
+    id: UUID
+    number: int
+    clearance_id: UUID
+    author_id: UUID | None
+    created_at: datetime
+    submitted_at: datetime | None
+    decision: EditorialRecord | None
+
+
 class ReviewEntry(Schema):
+    card_stage: CardStage | None = None
     id: UUID
     version: GraphVersion
     received: bool
@@ -45,3 +88,4 @@ class ReviewDetail(ReviewEntry):
     reviewer_id: UUID | None
     decision: RecordedDecision | None
     changed: bool
+    cards: list[CardRevision] = Field(default_factory=list)

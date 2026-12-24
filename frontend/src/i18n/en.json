@@ -158,6 +158,48 @@
     "origin": "Extraction text is shown in its original language.",
     "check": "Check before comparing"
   },
+  "practitionerCard": {
+    "title": "Practitioner card",
+    "graph": "Graph version {{number}}",
+    "revision": "Text version {{number}}",
+    "inbox": {
+      "private": "Drafting card",
+      "submitted": "Card under review",
+      "revise": "Card changes requested",
+      "approve": "Editorial decision recorded"
+    },
+    "status": {
+      "private": "Private draft",
+      "submitted": "Text submitted for review",
+      "revise": "Wording changes requested",
+      "approve": "Editorial clearance · Unpublished card"
+    },
+    "past": {
+      "approve": "Wording approved",
+      "revise": "Correction requested"
+    },
+    "blocked": "Evidence has changed or is incomplete. This text is available for historical reference only. Reopen graph review.",
+    "open": "Open practitioner card",
+    "start": "Draft practitioner card",
+    "edit": "Revise text",
+    "hint": "Cite the selected work and distinguish findings from recommendations. The reviewer will only see submitted versions.",
+    "question": "Practical question",
+    "scope": "Population and context",
+    "wording": "Proposed wording",
+    "limits": "Limitations",
+    "save": "Save draft",
+    "submit": "Submit text",
+    "error": "Save unconfirmed. Check the version and evidence before continuing.",
+    "history": "Previous versions",
+    "unshared": "Unsubmitted draft",
+    "decision": "Decision on text version {{number}}",
+    "revise": "Request a correction",
+    "approve": "Approve wording",
+    "warning": "This decision concerns the wording. It does not publish the card or constitute clinical validation.",
+    "record": "Record editorial decision",
+    "evidence": "Findings and sources",
+    "graphLink": "Inspect graph and evidence"
+  },
   "reviewGraph": {
     "inbox": "My reviews",
     "back": "Back to review",

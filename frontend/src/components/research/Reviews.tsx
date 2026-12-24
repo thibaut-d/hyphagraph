@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
@@ -29,6 +29,7 @@ import { ProtectedRoute } from '../ProtectedRoute';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 import { ResolvedSummary } from './WorkSummary';
+import { PractitionerCard } from './PractitionerCard';
 
 export function Reviews({ id }: { id: string }) {
   const { user } = useAuthContext();
@@ -69,7 +70,9 @@ function Stamp({ item }: { item: ReviewEntry }) {
         fontWeight={700}
         color={item.action === 'revise' ? 'warning.main' : 'primary.main'}
       >
-        {t('reviewGraph.' + (item.action ?? (item.received ? 'pending' : 'waiting')))}
+        {item.card_stage
+          ? t('practitionerCard.inbox.' + item.card_stage)
+          : t('reviewGraph.' + (item.action ?? (item.received ? 'pending' : 'waiting')))}
       </Typography>
     </Stack>
   );
@@ -112,7 +115,7 @@ function Inbox({ account }: { account: string }) {
               {items.map((item) => (
                 <ListItemButton
                   component={RouterLink}
-                  to={reviewPath(item)}
+                  to={reviewPath(item) + (item.card_stage ? '&card=1' : '')}
                   key={item.id}
                   sx={{ px: 0, py: 1.5 }}
                 >
@@ -131,6 +134,7 @@ function Inbox({ account }: { account: string }) {
 }
 
 function ReviewPage({ id }: { id: string }) {
+  const [params] = useSearchParams();
   const { t, i18n } = useTranslation();
   const request = useAsyncResource({
     deps: [id],
@@ -145,6 +149,11 @@ function ReviewPage({ id }: { id: string }) {
   if (!request.data || request.loading) return <ReadingState request={request} />;
   const { item, reading } = request.data;
   const { version, decision } = item;
+  const hasCard = item.cards.length > 0;
+  const canOpen = decision?.action === 'ready' && (hasCard || (!item.received && !item.changed));
+  if (canOpen && params.get('card') === '1') {
+    return <PractitionerCard item={item} reading={reading} reload={request.reload} />;
+  }
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
   return (
     <>
@@ -165,6 +174,16 @@ function ReviewPage({ id }: { id: string }) {
             )}
           </Stack>
         </SectionCard>
+      )}
+      {canOpen && (
+        <Button
+          variant="contained"
+          component={RouterLink}
+          to={reviewPath(item) + '&card=1'}
+          sx={{ alignSelf: 'start' }}
+        >
+          {t(hasCard ? 'practitionerCard.open' : 'practitionerCard.start')}
+        </Button>
       )}
       <Box component="details">
         <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 0.5 }}>

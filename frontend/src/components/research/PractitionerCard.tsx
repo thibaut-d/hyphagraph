@@ -1,0 +1,395 @@
+import { useState } from 'react';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import {
+  Alert,
+  Box,
+  Button,
+  Divider,
+  FormControlLabel,
+  Link,
+  Radio,
+  RadioGroup,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import {
+  researchReviews,
+  reviewPath,
+  type ReviewDetail,
+  type CardRevision,
+  type CardText,
+  type CardCommand,
+  type EditorialAction,
+} from '../../api/researchReviews';
+import type { InferenceRead } from '../../types/inference';
+import { useAsyncResource } from '../../hooks/useAsyncResource';
+import { DirectionBadge, SectionCard } from '../ui';
+import { formatClaimStatement } from '../../utils/claimPresentation';
+import { ReadingState } from './ReadingState';
+import {
+  directionSummary,
+  firstUnseenDirection,
+  resolveSelection,
+  type SelectionGroup,
+} from './workGraph';
+
+interface Props {
+  item: ReviewDetail;
+  reading: InferenceRead;
+  reload: () => Promise<void>;
+}
+
+const fields = [
+  ['question', 240],
+  ['scope', 500],
+  ['wording', 1200],
+  ['limits', 900],
+] as const;
+const key = 'practitionerCard.';
+
+export function PractitionerCard({ item, reading, reload }: Props) {
+  const { t } = useTranslation();
+  const evidence = useAsyncResource({
+    deps: [reading, item.version.pins],
+    load: () => resolveSelection(reading, item.version.pins),
+  });
+  const [latest, ...older] = item.cards;
+  const [editing, setEditing] = useState(!latest);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [text, setText] = useState<CardText>({
+    question: latest?.question ?? '',
+    scope: latest?.scope ?? '',
+    wording: latest?.wording ?? '',
+    limits: latest?.limits ?? '',
+  });
+  const [action, setAction] = useState<EditorialAction | ''>('');
+  const [reason, setReason] = useState('');
+  async function send(command: CardCommand) {
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      await researchReviews.card(item.id, command);
+      await reload();
+      document.scrollingElement?.scrollTo?.(0, 0);
+    } catch {
+      setFailed(true);
+      setBusy(false);
+    }
+  }
+  if (!evidence.data || evidence.loading) return <ReadingState request={evidence} />;
+  const blocked = item.changed || evidence.data.stale.length > 0 || !evidence.data.rows.length;
+  const pending = !!latest?.submitted_at && !latest.decision;
+  const canEdit = !item.received && !pending && !blocked;
+  const writing = editing && canEdit;
+  return (
+    <>
+      <Stack direction="row" flexWrap="wrap" alignItems="baseline" gap={1}>
+        <Typography variant="body2" fontWeight={700}>
+          {t(key + 'title')}
+        </Typography>
+        <Typography variant="body2">
+          {t(key + 'graph', { number: item.version.number })}
+          {latest && ' · ' + t(key + 'revision', { number: latest.number })}
+        </Typography>
+      </Stack>
+      {blocked ? (
+        <Alert severity="warning">{t(key + 'blocked')}</Alert>
+      ) : (
+        <Typography
+          variant="body2"
+          fontWeight={700}
+          color={item.card_stage === 'revise' ? 'warning.main' : 'text.secondary'}
+        >
+          {t(key + 'status.' + (item.card_stage ?? 'private'))}
+        </Typography>
+      )}
+      {latest?.decision?.action === 'revise' && <Rationale card={latest} />}
+      {writing ? (
+        <SectionCard>
+          <Stack gap={2}>
+            <Typography component="h1" variant="h5">
+              {t(key + (latest ? 'edit' : 'start'))}
+            </Typography>
+            <Typography variant="body2">{t(key + 'hint')}</Typography>
+            {fields.map(([name, maxLength]) => (
+              <TextField
+                key={name}
+                multiline
+                required
+                minRows={name === 'wording' ? 3 : 1}
+                label={t(key + name)}
+                value={text[name]}
+                disabled={busy}
+                slotProps={{ htmlInput: { maxLength } }}
+                onChange={(event) => setText({ ...text, [name]: event.target.value })}
+              />
+            ))}
+            <Button
+              variant="contained"
+              disabled={busy || fields.some(([name]) => !text[name].trim())}
+              onClick={() => send({ ...text, action: 'save', previous: latest?.id ?? null })}
+            >
+              {t(key + 'save')}
+            </Button>
+            {latest && (
+              <Button disabled={busy} onClick={() => setEditing(false)}>
+                {t('savedGraphs.cancel')}
+              </Button>
+            )}
+          </Stack>
+        </SectionCard>
+      ) : (
+        latest && (
+          <SectionCard>
+            <Wording card={latest} />
+          </SectionCard>
+        )
+      )}
+      {latest?.decision?.action === 'approve' && !writing && <Rationale card={latest} />}
+      {canEdit && latest && !editing && (
+        <Stack direction="row" flexWrap="wrap" gap={1}>
+          {!latest.submitted_at && (
+            <Button
+              variant="contained"
+              disabled={busy}
+              onClick={() => send({ action: 'submit', draft_id: latest.id })}
+            >
+              {t(key + 'submit')}
+            </Button>
+          )}
+          <Button
+            variant="outlined"
+            disabled={busy}
+            onClick={() => {
+              const { question, scope, wording, limits } = latest;
+              setText({ question, scope, wording, limits });
+              setEditing(true);
+            }}
+          >
+            {t(key + 'edit')}
+          </Button>
+        </Stack>
+      )}
+      {failed && (
+        <Alert
+          severity="error"
+          ref={(node) => node?.scrollIntoView?.({ block: 'center' })}
+          action={<Button onClick={reload}>{t('reviewGraph.refresh')}</Button>}
+        >
+          {t(key + 'error')}
+        </Alert>
+      )}
+      <CardEvidence groups={evidence.data.groups} item={item} writing={writing} />
+      {latest && !writing && <Attribution card={latest} />}
+      {older.length > 0 && (
+        <Box component="details">
+          <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
+            {t(key + 'history')}
+          </Box>
+          <Stack divider={<Divider />} gap={2}>
+            {older.map((card) => (
+              <Stack key={card.id} gap={1}>
+                <Typography fontWeight={700}>
+                  {t(key + 'revision', { number: card.number })}
+                </Typography>
+                <Rationale card={card} />
+                <Wording card={card} historical />
+                <Attribution card={card} />
+              </Stack>
+            ))}
+          </Stack>
+        </Box>
+      )}
+      {item.received && pending && !blocked && (
+        <SectionCard>
+          <Stack gap={1.5}>
+            <Typography component="h2" fontWeight={700} id="editorial-choice">
+              {t(key + 'decision', { number: latest.number })}
+            </Typography>
+            <RadioGroup
+              aria-labelledby="editorial-choice"
+              value={action}
+              onChange={(event) => setAction(event.target.value as EditorialAction)}
+            >
+              <FormControlLabel
+                disabled={busy}
+                value="revise"
+                control={<Radio />}
+                label={t(key + 'revise')}
+              />
+              <FormControlLabel
+                disabled={busy}
+                value="approve"
+                control={<Radio />}
+                label={t(key + 'approve')}
+              />
+            </RadioGroup>
+            <Typography variant="body2">{t(key + 'warning')}</Typography>
+            <TextField
+              label={t('reviewGraph.reason')}
+              disabled={busy}
+              multiline
+              minRows={2}
+              value={reason}
+              slotProps={{ htmlInput: { maxLength: 2000 } }}
+              onChange={(e) => setReason(e.target.value)}
+            />
+            <Button
+              variant="contained"
+              disabled={busy || !action || !reason.trim()}
+              onClick={() => action && send({ action, draft_id: latest.id, reason: reason.trim() })}
+            >
+              {t(key + 'record')}
+            </Button>
+          </Stack>
+        </SectionCard>
+      )}
+    </>
+  );
+}
+
+function Wording({ card, historical = false }: { card: CardRevision; historical?: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <Stack gap={1.25} sx={{ whiteSpace: 'pre-wrap' }}>
+      <Typography
+        component={historical ? 'h3' : 'h1'}
+        variant="h5"
+        sx={{ lineHeight: 1.28, textWrap: 'balance', fontSize: { xs: 21, sm: 24 } }}
+      >
+        {card.question}
+      </Typography>
+      <Typography variant="body2" color="text.secondary">
+        {card.scope}
+      </Typography>
+      <Typography>{card.wording}</Typography>
+      <Divider />
+      <Typography variant="body2">
+        <strong>{t(key + 'limits')}</strong> · {card.limits}
+      </Typography>
+    </Stack>
+  );
+}
+
+function Attribution({ card }: { card: CardRevision }) {
+  const { t, i18n } = useTranslation();
+  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  return (
+    <Box component="details">
+      <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
+        {t('reviewGraph.trace')}
+      </Box>
+      <Typography variant="body2">
+        {t('reviewGraph.author')} · {date.format(new Date(card.created_at))} ·{' '}
+        {card.author_id ?? t('reviewGraph.removed')}
+      </Typography>
+      {card.decision && (
+        <Typography variant="body2">
+          {t('reviewGraph.reviewer')} · {card.decision.actor_id ?? t('reviewGraph.removed')}
+        </Typography>
+      )}
+      <Typography variant="body2">
+        {t('reviewGraph.ready')} · {card.clearance_id}
+      </Typography>
+    </Box>
+  );
+}
+
+function Rationale({ card }: { card: CardRevision }) {
+  const { t, i18n } = useTranslation();
+  const decision = card.decision;
+  if (!decision) return <Typography variant="body2">{t(key + 'unshared')}</Typography>;
+  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
+  return (
+    <Box sx={{ borderLeft: 2, borderColor: 'divider', pl: 1.5 }}>
+      <Typography variant="caption">
+        {t(key + 'past.' + decision.action)} · {date.format(new Date(decision.created_at))}
+      </Typography>
+      <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
+        {decision.reason}
+      </Typography>
+    </Box>
+  );
+}
+
+function CardEvidence({
+  groups,
+  item,
+  writing,
+}: {
+  groups: SelectionGroup[];
+  item: ReviewDetail;
+  writing: boolean;
+}) {
+  const { t, i18n } = useTranslation();
+  const [params] = useSearchParams();
+  return (
+    <Stack gap={1}>
+      <Typography component="h2" fontWeight={700}>
+        {t(key + 'evidence')}
+      </Typography>
+      {groups.map(({ claim, rows, omitted }) => {
+        const unseen = firstUnseenDirection(rows, omitted);
+        const mixed = directionSummary(rows);
+        return (
+          <Stack key={claim.claim_id} gap={0.75}>
+            <Typography variant="body2" fontWeight={700}>
+              {formatClaimStatement(claim, t, i18n.language)}
+            </Typography>
+            {rows.map(({ source, relation }) => {
+              const label =
+                (source.source_authors?.[0] || source.source_title || t('research.unknown')) +
+                ' ' +
+                (source.source_year ?? '');
+              return (
+                <Stack
+                  key={relation.id}
+                  direction="row"
+                  flexWrap="wrap"
+                  alignItems="center"
+                  gap={1}
+                >
+                  {writing ? (
+                    <Typography variant="body2">{label}</Typography>
+                  ) : (
+                    <Link
+                      component={RouterLink}
+                      to={'/sources/' + source.source_id}
+                      state={{
+                        reading: {
+                          query: params.toString(),
+                          members: [...claim.participants, ...claim.comparators],
+                          sourceId: source.source_id,
+                          focusId: relation.id,
+                        },
+                      }}
+                    >
+                      {label}
+                    </Link>
+                  )}
+                  <DirectionBadge direction={relation.direction} />
+                </Stack>
+              );
+            })}
+            {mixed && <Typography variant="body2">{t(mixed)}</Typography>}
+            {omitted.length > 0 && (
+              <Typography variant="body2" color="warning.main">
+                {t('workGraph.omitted', { count: omitted.length })}
+                {unseen && ' ' + t('workGraph.unseen.' + unseen.relation.direction)}
+              </Typography>
+            )}
+          </Stack>
+        );
+      })}
+      {!writing && (
+        <Button component={RouterLink} to={reviewPath(item)} sx={{ alignSelf: 'start' }}>
+          {t(key + 'graphLink')}
+        </Button>
+      )}
+    </Stack>
+  );
+}

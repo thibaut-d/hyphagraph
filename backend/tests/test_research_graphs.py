@@ -268,3 +268,116 @@ async def test_changed_included_or_omitted_source_blocks_clearance(graph_case, d
             path + "/decision", headers=reviewer, json=dict(action=action, reason="New evidence")
         )
         assert result.status_code == expected
+
+
+CARD = dict(
+    action="save",
+    previous=None,
+    question="How was sleep assessed?",
+    scope="Study population",
+    wording="According to the selected report, sleep was assessed.",
+    limits="One source.",
+)
+
+
+@pytest.mark.asyncio
+async def test_editorial_decision_is_distinct_private_and_version_specific(graph_case, db_session):
+    client, owner, reviewer, other, submission, owner_id = await _submit_case(
+        graph_case, db_session
+    )
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    path = REVIEWS + "/" + sent.json()["id"]
+    cards = path + "/cards"
+
+    async def write(who, data, status=201):
+        response = await client.post(cards, headers=who, json=data)
+        assert response.status_code == status, response.text
+        return response.json()
+
+    async def inbox(who):
+        return (await client.get(REVIEWS, headers=who)).json()[0]
+
+    await write(owner, CARD, 409)
+    await client.post(
+        path + "/decision", headers=reviewer, json=dict(action="ready", reason="Proceed")
+    )
+    await write(reviewer, CARD, 404)
+    await write(other, CARD, 404)
+    for patch in (
+        dict(limits="  "),
+        dict(clearance_id=str(uuid4())),
+        dict(action="publish"),
+        dict(approved=True),
+    ):
+        await write(owner, {**CARD, **patch}, 422)
+    draft = (await write(owner, CARD))["cards"][0]
+    assert draft["author_id"] == owner_id and draft["submitted_at"] is None
+    assert (await inbox(owner))["card_stage"] == "private"
+    assert (await inbox(reviewer))["card_stage"] is None
+    assert (await client.get(path, headers=reviewer)).json()["cards"] == []
+    submit = dict(action="submit", draft_id=draft["id"])
+    revise = dict(action="revise", draft_id=draft["id"], reason="Clarify scope")
+    await write(reviewer, revise, 409)
+    await write(reviewer, submit, 404)
+    await write(owner, CARD, 409)
+    submitted = await write(owner, submit)
+    assert submitted["card_stage"] == "submitted"
+    await write(owner, submit, 409)
+    await write(owner, revise, 404)
+    await write(other, revise, 404)
+    await write(reviewer, dict(revise, reason="  "), 422)
+    second = dict(CARD, previous=draft["id"], scope="Participants in report 1")
+    await write(owner, second, 409)
+    result = await write(reviewer, revise)
+    assert result["card_stage"] == "revise"
+    assert result["decision"]["action"] == "ready"
+    await write(reviewer, revise, 409)
+    new = (await write(owner, second))["cards"][0]
+    assert new["number"] == 2 and new["clearance_id"] == draft["clearance_id"]
+    assert (await inbox(reviewer))["card_stage"] == "revise"
+    assert len((await client.get(path, headers=reviewer)).json()["cards"]) == 1
+    await write(owner, submit, 409)
+    await write(owner, dict(submit, draft_id=new["id"]))
+    await write(reviewer, dict(revise, action="approve"), 409)
+    approved = await write(
+        reviewer, dict(action="approve", draft_id=new["id"], reason="Scope explicit")
+    )
+    assert approved["card_stage"] == "approve"
+    latest, old = approved["cards"]
+    assert latest["decision"]["actor_id"] == submission["reviewer_id"]
+    assert latest["decision"]["draft_id"] == latest["id"] and old["decision"]["action"] == "revise"
+    assert old["scope"] == CARD["scope"] and latest["scope"] == second["scope"]
+    updated = await write(owner, dict(second, previous=new["id"]))
+    assert updated["card_stage"] == "private" and updated["cards"][0]["decision"] is None
+    assert (await client.get(path, headers=other)).status_code == 404
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("stage", ["save", "submit", "approve", "history"])
+async def test_card_rechecks_omitted_evidence_on_every_transition(graph_case, db_session, stage):
+    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    path = REVIEWS + "/" + sent.json()["id"]
+    await client.post(
+        path + "/decision", headers=reviewer, json=dict(action="ready", reason="Proceed")
+    )
+    cards = path + "/cards"
+    actor, command = owner, CARD
+    if stage != "save":
+        draft = (await client.post(cards, headers=owner, json=CARD)).json()["cards"][0]
+        command = dict(action="submit", draft_id=draft["id"])
+    if stage in ("approve", "history"):
+        assert (await client.post(cards, headers=owner, json=command)).status_code == 201
+        actor, command = reviewer, dict(action="approve", draft_id=draft["id"], reason="OK")
+    if stage == "history":
+        assert (await client.post(cards, headers=actor, json=command)).status_code == 201
+    await SourceService(db_session).update(
+        UUID(graph_case[2]["pins"][1]["source"]),
+        SourceWrite(kind="study", title="Revised", url="https://example.org/revised"),
+    )
+    detail = (await client.get(path, headers=reviewer)).json()
+    assert detail["changed"] is True and detail["card_stage"] is None
+    if stage == "history":
+        assert detail["cards"][0]["decision"]["action"] == "approve"
+    else:
+        assert (await client.post(cards, headers=actor, json=command)).status_code == 422

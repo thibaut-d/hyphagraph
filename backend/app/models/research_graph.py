@@ -1,8 +1,19 @@
 """Private bookmarks for findings. Revisions never store evidence or conclusions."""
 
+from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import JSON, Boolean, ForeignKey, Index, Integer, String, UniqueConstraint, text
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    UniqueConstraint,
+    text,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, TimestampMixin, UUIDMixin
@@ -59,6 +70,33 @@ class ResearchDecision(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "research_decisions"
 
     review_id: Mapped[UUID] = mapped_column(ForeignKey("research_reviews.id"), unique=True)
+    actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    action: Mapped[str] = mapped_column(String(20))
+    reason: Mapped[str] = mapped_column(String(2000))
+
+
+class PractitionerDraft(Base, UUIDMixin, TimestampMixin):
+    """Editorial proposals only. No draft can contribute to inference."""
+
+    __tablename__ = "practitioner_drafts"
+    __table_args__ = (
+        UniqueConstraint("clearance_id", "number", name="uq_practitioner_draft_number"),
+    )
+
+    clearance_id: Mapped[UUID] = mapped_column(ForeignKey("research_decisions.id"))
+    number: Mapped[int] = mapped_column(Integer)
+    author_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    question: Mapped[str] = mapped_column(String(240))
+    scope: Mapped[str] = mapped_column(String(500))
+    wording: Mapped[str] = mapped_column(String(1200))
+    limits: Mapped[str] = mapped_column(String(900))
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class EditorialDecision(Base, UUIDMixin, TimestampMixin):
+    __tablename__ = "editorial_decisions"
+
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("practitioner_drafts.id"), unique=True)
     actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     action: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str] = mapped_column(String(2000))

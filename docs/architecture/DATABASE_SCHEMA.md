@@ -14,6 +14,13 @@ It is intentionally concise. Use models, schemas, and migrations for executable 
 
 ## Core records
 
+### Practitioner wording
+
+- `practitioner_drafts` stores a proposed wording, question, scope and limitations as an editorial artifact. The foreign key to one `research_decisions` clearance binds every version to a reviewed selection and its full evidence boundary. No wording enters the evidence tables or inference pipeline.
+- The graph owner appends a numbered version against the previous draft ID. Submission sets its timestamp once and grants the assigned reviewer access to that exact text. Unsubmitted versions remain private, including after a later version is submitted. The next revision must wait for a decision on any pending submission.
+- `editorial_decisions` records one reasoned decision by the assigned reviewer per submitted draft. The review lock serializes saves, submissions and decisions. All three require current evidence and a distinct active verified reviewer. A new draft inherits no approval.
+- The inbox shows workflow metadata. Opening a card rechecks the reviewed claim groups, including omissions. Changed evidence leaves prior decisions in history and removes current editorial clearance. This private workflow has no publication endpoint or clinical validation status.
+
 ### Research review
 
 - A row in `research_reviews` grants a single named reviewer access to one saved revision, its question and name. The owner submits the current version. The review never grants access to the owner's other revisions. The author and reviewer must be different accounts.
