@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-124) contains 2,895
-selected sources, 11,674 active relations, 1,826 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-125) contains 2,895
+selected sources, 11,722 active relations, 1,819 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-124/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-125/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -1881,14 +1881,32 @@ PMC full text), grouped by condition from their titles, most recent first, PMC f
 List with titles: `.temp/pain-ma/batch-tools/new-batches-125.json`; grouping:
 `uncovered-after-123.json`. Same protocol as PAIN-MA-96 to 124; qualitative syntheses and
 methodological studies are expected to be deferred whole at drafting.
-- [ ] PAIN-MA-125 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:57:49Z
+- [x] PAIN-MA-125 Review 10 endometriosis sources with PMC full text (titles in `new-batches-125.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T12:57:49Z | Done: 2026-12-24T13:09:46Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-125/BRIEF.md`, about 565k tokens
+    in all. Full text was read for all 10 sources.
+  - Claude Code review: four narrative rows of 39200818 dropped (neurolysis quality of life;
+    neuromodulation pain, anxiety and quality of life: effects stated with no estimate). 4 more set
+    to uncertain: estradiol, pain, MMP and cyst diameter of 39654212 (a p value that does not fit
+    its interval; trial and participant counts that differ between text and Table 1).
+  - Sources left without relations: 39598079 (network estimates only in figure images), 39440568
+    (qualitative meta-synthesis), 39061077 (per-study accuracy ranges only).
+  - Drafters' deferrals accepted: stage subgroups of 39544239 (Results and Discussion differ); the
+    3/11 complication share of 39200818; benign-cyst AMH at 1 and 6 months and all antral follicle
+    counts of 39145875 (text contradicts the figures); pelvic pain, dyschezia and dyspareunia of
+    38989166.
+  - Admitted 48 of 48 under the ingestion lock, after a demo backup (`hyphagraph-20261224T130800Z-pre-pain-ma-125.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 48: 20 uncertain, 13 supporting,
+    11 neutral, 4 contradicting.
+  - Entity resolution: pain-intensity -> pain (2), ca-125-level -> ca-125 (1).
+  - Corpus after: 11,722 active relations, 1,819 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-125/verifie.csv`.
   - PMIDs: 39654212, 39598079, 39544239, 39440568, 39331336, 39200818, 39145875, 39067674, 39061077, 38989166.
 - [ ] PAIN-MA-126 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T12:59:15Z
   - PMIDs: 36620677, 36606047, 36578611, 36502789, 36405622, 36362745, 36277191, 36121467, 36110348, 36091782.
 - [ ] PAIN-MA-127 Review 10 axial spondyloarthritis sources with PMC full text (titles in `new-batches-125.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T13:07:59Z
   - PMIDs: 36865909, 36401455, 36091702, 35910198, 35907948, 35845959, 35817017, 35281463, 35052296, 34788902.
 - [ ] PAIN-MA-128 Review 10 low back pain sources with PMC full text (titles in `new-batches-125.json`).
   - Owner: unassigned
