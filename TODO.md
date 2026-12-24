@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-168) contains 2,895
-selected sources, 16,806 active relations, 1,421 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-170) contains 2,895
+selected sources, 16,854 active relations, 1,413 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-168/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-170/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3190,8 +3190,32 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
 - [ ] PAIN-MA-169 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:00:05Z
   - PMIDs: 31861142, 31747470, 31649266, 31607791, 31574938, 31416144, 31415429, 31260048, 30964888, 30239732.
-- [ ] PAIN-MA-170 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:00:08Z
+- [x] PAIN-MA-170 Review 10 irritable bowel syndrome sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:00:08Z | Done: 2026-12-24T21:07:42Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-170/BRIEF.md`, about 460k tokens
+    in all. Full text was read for 8 sources; the probiotic review 25780308 and the GNB3 review
+    24876757 were read from their abstracts only (PDF-only articles behind bot checks, not passed).
+  - Claude Code review, 23 rows set to uncertain: the study-design subgroups of the IBS-bipolar
+    review 27537599; the probiotic subgroups by type, dose and duration of 27296254; two
+    single-trial rifaximin distention rows of 26825893; the eight Table 3 subgroups of the
+    psychological-therapy review 25802514 (trial counts not printed); the four GNB3 rows of
+    24876757, whose seven studies are very likely all inside 29416810 (PAIN-MA-166). The rifaximin
+    adverse-event odds ratios were uncertain at drafting (implausibly narrow intervals).
+  - 27293460 (moxibustion; estimates only in figures, P values differing between abstract and
+    results) and 26652749 (a protocol without results) stay without relation.
+  - Drafters' deferrals accepted: the main rifaximin end-of-treatment row (its printed interval
+    excludes its estimate); a probiotic long-duration interval copied from the overall row;
+    quality-of-life subgroups labelled RR with negative bounds; a probiotic distension SMD outside
+    its interval; a lactoferrin likelihood ratio differing between abstract and results;
+    meta-regression slopes; per-study rows.
+  - Admitted 48 of 48 under the ingestion lock, after a demo backup (`hyphagraph-20261224T210630Z-pre-pain-ma-170.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 48: 27 uncertain, 17 supporting,
+    4 neutral.
+  - Entity resolution: cognitive-behavioral-therapy -> cognitive-behavioural-therapy (2). New slugs
+    to watch: shugan-jianpi-zhixie-therapy (next to shugan-jianpi-therapy),
+    psychotherapy-other-than-cbt, fecal-lactoferrin.
+  - Corpus after: 16,854 active relations, 1,413 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-170/verifie.csv`.
   - PMIDs: 27537599, 27296254, 27293460, 26825893, 26652749, 25853241, 25802514, 25780308, 25002150, 24876757.
 - [ ] PAIN-MA-171 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
