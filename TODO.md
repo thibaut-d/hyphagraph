@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-24`, after PAIN-MA-173) contains 2,895
-selected sources, 17,390 active relations, 1,367 sources with zero admitted
+The last verified snapshot (`2026-12-24`, after PAIN-MA-175) contains 2,895
+selected sources, 17,818 active relations, 1,347 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-173/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-175/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3364,11 +3364,67 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 17,308 active relations, 1,375 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-174/verifie.csv`.
   - PMIDs: 27168783, 27132058, 27094925, 26945395, 26919512, 26512648, 26171166, 26101050, 25573961, 25534211.
-- [ ] PAIN-MA-175 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:26:31Z
+- [x] PAIN-MA-175 Review 10 endometriosis sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:26:31Z | Done: 2026-12-24T21:49:35Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-175/BRIEF.md`, about 630k tokens
+    in all. Full text was read for all 10 sources (the IL1A article and both Cochrane reviews from
+    their PMC HTML pages).
+  - Claude Code review, 233 rows set to uncertain: all 93 rows of the 2012 Cochrane progestagen
+    review 22419284, superseded by its 2025 update 41065045 (PAIN-MA-105), so the same trials
+    would otherwise count twice; 76 table subgroups of the ovarian cancer review 24518590 (design,
+    assessment, quality, adjustment; two significant survival subgroups contradict the text); 36
+    ethnicity, sample-size, quality and control-source subgroups of the ER-beta and GST reviews
+    25257822 and 25208225; twenty single-trial Chinese herbal medicine rows of 22592712 and four
+    per-trial dienogest rows of 22515510; four menarche subsets of 22728052 that the authors
+    present as sensitivity analyses.
+  - 25208225 overlaps 27168783 (PAIN-MA-174); the GWAS loci of 24676469 and 23104006 overlap
+    28537267 (PAIN-MA-173) with different index SNPs; 24518590 shares studies with 27854255.
+  - Drafters' deferrals accepted: GWAS rows whose text and table differ; an infertility recessive
+    odds ratio differing between text and table; a herbal dysmenorrhoea row filed under another
+    comparison; progestagen rows outside their interval or with conflicting direction; conflicting
+    common-language effect sizes; single-study strata; per-study rows.
+  - Admitted 313 of 313 under the ingestion lock, after a demo backup (`hyphagraph-20261224T214617Z-pre-pain-ma-175.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 313: 234 uncertain, 59 supporting,
+    20 neutral.
+  - Entity resolution: pain-intensity -> pain (2); faintness -> dizziness, mood-change -> mood
+    (1 each). New slugs to watch: eight il1a variant slugs, esr2-rs4986938, esr2-rs1256049, nine
+    GWAS variant slugs, figo-stage-i-ii, histologic-grade-1, nulliparity,
+    optimal-debulking-surgery, nei-yi-wan-oral, nei-yi-wan-oral-plus-herbal-enema,
+    medroxyprogesterone-acetate, dydrogesterone, endometriosis-symptom-score and fourteen
+    side-effect slugs.
+  - Corpus after: 17,818 active relations, 1,347 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-175/verifie.csv`.
   - PMIDs: 25336714, 25257822, 25208225, 24676469, 24518590, 23104006, 22728052, 22592712, 22515510, 22419284.
-- [ ] PAIN-MA-176 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T21:26:33Z
+- [x] PAIN-MA-176 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T21:26:33Z | Done: 2026-12-24T21:49:30Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-176/BRIEF.md` (mixed brief
+    adapted from PAIN-MA-132), about 595k tokens in all. Full text was read for all 10 sources
+    (two TMD and HSD17B1 articles from their PMC HTML pages; the exercise-anxiety review from its
+    published correction of Table 4).
+  - Claude Code review, 38 rows set to uncertain: twelve osteoarthritis Table 2 rows of the
+    curcumin review 35935936 (one MD column header covers standardised differences and risk
+    ratios; 29 versus 30 RCTs); five region subgroups of the arthritis-stroke review 33725018;
+    sixteen moderator subgroups of the ME/CFS exercise review 27187093 (study features,
+    unadjusted for nesting); five Asian HSD17B1 rows of 26261478. Three rheumatoid rows with SMD
+    above 3, four CBCT voxel-size subgroups without intervals and two orofacial-pain rows (tests
+    on counts of studies) were uncertain at drafting.
+  - Drafters' deferrals accepted: overall curcumin estimates pooling unlike comparators; an
+    asymmetric curcumin CRP interval; arthritis-type estimates only in a figure; a duplicated
+    Asia cell; uncorrected exercise intervals; a TMD upper bound 45.06 versus 45.08; a urinary
+    NGF before-after row; single-study rows.
+  - Admitted 115 of 115 under the ingestion lock, after a demo backup (`hyphagraph-20261224T214402Z-pre-pain-ma-176.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 115: 48 uncertain, 45 supporting,
+    21 neutral, 1 contradicting.
+  - Entity resolution: pain-intensity -> pain (11); das28 -> das-28, c-reactive-protein -> crp,
+    malondialdehyde-level -> malondialdehyde (1 each). New slugs to watch: tender-joint-count,
+    swollen-joint-count, rheumatoid-factor, arthritis-and-other-rheumatic-diseases,
+    maximal-oxygen-uptake, cone-beam-computed-tomography, tmj-osseous-defects,
+    post-exercise-fatigue, posture-correction-exercise, jaw-exercise, jaw-and-neck-exercise,
+    manual-therapy-plus-exercise, active-mouth-opening, hsd17b1-rs605059,
+    interpositional-arthroplasty, temporomandibular-joint-reankylosis,
+    trigeminal-neuropathic-pain.
+  - Corpus after: 17,505 active relations, 1,357 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-176/verifie.csv`.
   - PMIDs: 35935936, 33725018, 29455165, 27708375, 27187093, 26294683, 26261478, 26010224, 25181532, 24759798.
 - [ ] PAIN-MA-177 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: unassigned
