@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-184) contains 2,895
-selected sources, 18,442 active relations, 1,293 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-185) contains 2,895
+selected sources, 18,459 active relations, 1,287 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-184/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-185/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3663,8 +3663,30 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,442 active relations, 1,293 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-184/verifie.csv`.
   - PMIDs: 40440796, 40418406, 40373315, 40343766, 40237269, 40179834, 40024324, 39946760, 39929398, 39829175.
-- [ ] PAIN-MA-185 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T15:44:34Z
+- [x] PAIN-MA-185 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T15:44:34Z | Done: 2026-12-26T16:08:53Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-185/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 270k tokens in all. All ten sources are abstract only (Europe PMC lists
+    none as open access; Elsevier, Springer and Wiley pages are subscription only).
+  - Four sources stay without relation: 39754909 (within-arm change without interval), 39692186
+    (statements of significance only), 39648811 (rankings only) and 39098538 (recurrence rates
+    without intervals).
+  - Claude Code review, 10 rows set to uncertain: four rows of the adenomyosis GnRHa review
+    39116480 (reciprocal odds ratios whose orientation is inferred from the wording); three rows
+    of the elagolix review 39096881 (same trials as 36656435, PAIN-MA-145, so they would
+    otherwise count twice); two own-cohort rows of 39688600 (a single cohort that also enters
+    the matching pooled estimate); the chronic-endometritis row of 39821822 (erratum PMID
+    39885001 not read). The two GnRH-antagonist rows of 39098266 were uncertain at drafting
+    (negative values labelled odds ratios). The depression correlates of 39236356 are encoded
+    within women with endometriosis (endometriosis in population scope).
+  - Drafters' deferrals accepted: estimates without interval; within-arm changes; statements of
+    significance only; rankings; results not in the abstract.
+  - Admitted 17 of 17 under the ingestion lock, after a demo backup (`hyphagraph-20261226T160523Z-pre-pain-ma-185.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 17: 12 uncertain, 5 supporting.
+  - Entity resolution: serious-adverse-events -> adverse-events (1). New slugs to watch:
+    endometriosis-associated-pain, rumination, illness-perceptions-low-control.
+  - Corpus after: 18,459 active relations, 1,287 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-185/verifie.csv`.
   - PMIDs: 39821822, 39754909, 39692186, 39688600, 39648811, 39236356, 39116480, 39098538, 39098266, 39096881.
 - [ ] PAIN-MA-186 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:01:14Z
