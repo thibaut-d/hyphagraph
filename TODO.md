@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-217) contains 2,895
-selected sources, 19,524 active relations, 1,068 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-220) contains 2,895
+selected sources, 19,598 active relations, 1,049 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-217/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-220/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4535,14 +4535,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,524 active relations, 1,068 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-217/verifie.csv`.
   - PMIDs: 37043967, 36943763, 36893318, 36471652, 36400905, 36400393, 36369692, 36326999, 36286762, 36257872.
-- [ ] PAIN-MA-218 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:39:31Z
+- [x] PAIN-MA-218 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:39:31Z | Done: 2026-12-26T20:46:47Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-218/BRIEF.md` (mixed brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the four favourable acupuncture rows of 36153458 (two other estimates in the abstract lie outside their intervals or contradict their P values) and the two alarm-symptom rows of 36168183 (pooled risk differences larger than the crude prevalence gaps the abstract prints). The catamenial pneumothorax recurrence of 36179536 and the laser vaporization rows of 36175684 are kept. 36219129 (narrative review) stays without relation.
+  - group b: set to uncertain the 6-month arthrocentesis pain row of 36084892 (not stable on sensitivity analysis), the adverse-event row of 36068035 (fewer adverse events with the drug add-on than with surgery alone) and the two vitamin D receptor rows of 35999389 (other genetic-model contrasts in the abstract are mislabelled). 36098600 (narrative) and 36005834 (undefined measures) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC; Unpaywall closed or no record for all). Drafters' deferrals accepted: see disposition.csv (raw counts, estimates outside their intervals, mislabelled genetic contrasts, undefined measures, narrative). Retraction status of 36068035 checked in Europe PMC on 2026-12-26: none recorded.
+  - Admitted 23 of 23 under the ingestion lock, after a demo backup (`hyphagraph-20261226T204349Z-pre-pain-ma-218.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 23: 13 uncertain, 5 supporting, 5 neutral.
+  - Entity resolution: temporomandibular-disorders -> temporomandibular-disorder (5), pain-intensity -> pain (3). New slugs to watch: catamenial-pneumothorax, laser-vaporization, alarm-symptoms, drug-therapy-after-laparoscopic-surgery, vdr-bsmi-rs1544410, vdr-taqi-rs731236.
+  - Corpus after: 19,547 active relations, 1,061 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-218/verifie.csv`.
   - PMIDs: 36219129, 36179536, 36175684, 36168183, 36153458, 36098600, 36084892, 36068035, 36005834, 35999389.
-- [ ] PAIN-MA-219 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:39:34Z
+- [x] PAIN-MA-219 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:39:34Z | Done: 2026-12-26T20:46:48Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-219/BRIEF.md` (mixed brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the favourable Th17 and interleukin rows of 35960483 (SMDs of 3.5 to 7.7 elsewhere in the same abstract). The lupus row of 35915351 is kept. 35947146 (mean differences without interval), 35905901 (bare P values) and 35864762 (scoping review, version of record read; no pooled estimates) stay without relation.
+  - group b: set to uncertain the two registry-cohort rows of 35777821 (the authors' own BSRBR-AS cohort, not a pooled estimate) and the postprandial distress and Americas prevalence rows of 35830045 (version of record, SciELO; intervals printed differently in abstract, text and table). Rows of 35848115 and 35796820 were already uncertain (comparator not named; reversed sign convention). 35798855 (no estimates) stays without relation; the Wageningen and VU copies of 35848115 returned 403.
+  - Eight sources are abstract only (Europe PMC lists none in PMC; two copies returned 403). Drafters' deferrals accepted: see disposition.csv (estimates without interval, estimates off their interval midpoints, sensitivity analyses by design, bare P values, per-study narrative).
+  - Admitted 29 of 29 under the ingestion lock, after a demo backup (`hyphagraph-20261226T204443Z-pre-pain-ma-219.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 29: 21 uncertain, 5 supporting, 2 neutral, 1 contradicting.
+  - Entity resolution: none. New slugs to watch: th17-cell-proportion, interleukin-17, interleukin-21, children-and-adolescents, functional-constipation, postprandial-distress-syndrome, functional-gastrointestinal-disorders, complementary-and-alternative-medical-exercise.
+  - Corpus after: 19,576 active relations, 1,055 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-219/verifie.csv`.
   - PMIDs: 35960483, 35947146, 35915351, 35905901, 35864762, 35848115, 35830045, 35798855, 35796820, 35777821.
-- [ ] PAIN-MA-220 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:39:35Z
+- [x] PAIN-MA-220 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:39:35Z | Done: 2026-12-26T20:46:50Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-220/BRIEF.md` (mixed brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the supplement pain row of 35642461 (comparator not named; direction from wording), the two favourable rTMS rows of 35636518 (a subgroup estimate in the same abstract contradicts its P value; the APMR PDF returned a bot check) and the at-least-3-months subgroup of 35675616. 35718532 (rankings only) stays without relation.
+  - group b: set to uncertain the favourable thalidomide rows of 35635651 (control treatment not described). The e-health rows of 35532971 are kept as neutral (the open repository file holds only the abstract and references of the version of record). 35588467 (significance contradicts P), 35583389 (bare P values) and 35531738 (rankings) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC; an APMR PDF returned a bot check; Unpaywall returned no record for two Chinese-language DOIs). Drafters' deferrals accepted: see disposition.csv (rankings, raw proportions, internally inconsistent subgroup tests, bare P values, narrative).
+  - Admitted 22 of 22 under the ingestion lock, after a demo backup (`hyphagraph-20261226T204537Z-pre-pain-ma-220.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 22: 10 neutral, 10 uncertain, 1 supporting, 1 contradicting.
+  - Entity resolution: pain-intensity -> pain (3), gastrointestinal-symptoms -> gastrointestinal-issues (1). New slugs to watch: androgenic-side-effects, e-health-intervention, back-specific-functional-status.
+  - Corpus after: 19,598 active relations, 1,049 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-220/verifie.csv`.
   - PMIDs: 35718532, 35675616, 35642461, 35641437, 35636518, 35635651, 35588467, 35583389, 35532971, 35531738.
 - [ ] PAIN-MA-221 Restore the COVID-19 severity lost by entity resolution in PAIN-MA-204 (source 38047738).
   - Problem: entity resolution merged `moderate-covid-19` and `severe-covid-19` into `covid-19`. The
