@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-188) contains 2,895
-selected sources, 18,586 active relations, 1,259 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-190) contains 2,895
+selected sources, 18,593 active relations, 1,254 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-188/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-190/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3806,8 +3806,27 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,544 active relations, 1,266 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-189/verifie.csv`.
   - PMIDs: 36739867, 36690299, 36528440, 36503998, 36434439, 36403695, 36334993, 36282195, 36268633, 36184064.
-- [ ] PAIN-MA-190 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:21:09Z
+- [x] PAIN-MA-190 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:21:09Z | Done: 2026-12-26T16:32:23Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-190/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 230k tokens in all. All ten sources are abstract only (Europe PMC lists
+    none as open access).
+  - Five sources stay without relation: 42034508 (its only pooled SMD has no named outcome while
+    the conclusion claims an effect), 41968833 (narrative), 41813453 (accuracy without
+    intervals), 41591807 (SMDs with threshold P values only) and 41420455 (no estimates).
+  - Claude Code review, 2 rows set to uncertain: the anterior-repositioning-splint pain row of
+    42827079 (sign convention not stated; the two other comparisons in the same sentence print
+    intervals that seem to have lost minus signs) and the evening salivary-cortisol row of
+    41677029 (lower bound printed as -0.00). Two were uncertain at drafting: the
+    photobiomodulation rows of 41251874 (comparator not named).
+  - Drafters' deferrals accepted: estimates without interval; threshold P values; garbled
+    intervals; rankings; sensitivity analyses; narrative.
+  - Admitted 7 of 7 under the ingestion lock, after a demo backup (`hyphagraph-20261226T163018Z-pre-pain-ma-190.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 7: 4 uncertain, 3 supporting.
+  - Entity resolution: pain-intensity -> pain (1). No new slug of note (salivary-cortisol keeps
+    its sampling time as a subgroup key).
+  - Corpus after: 18,593 active relations, 1,254 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-190/verifie.csv`.
   - PMIDs: 42827079, 42053559, 42034508, 41968833, 41874803, 41813453, 41677029, 41591807, 41420455, 41251874.
 - [ ] PAIN-MA-191 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:21:21Z
