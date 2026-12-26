@@ -27,6 +27,8 @@ import { ResearchEvidence } from './ResearchEvidence';
 
 import { ReadingState } from './ReadingState';
 import { filterClaims } from './researchSelection';
+import { outcomeIndex } from './outcomeIndex';
+import { OutcomeSummary } from './OutcomeSummary';
 import { WorkingSelection, OpenSelection } from './WorkingSelection';
 import { WorkSummary } from './WorkSummary';
 import { Physician, ReadingModes } from './Journeys';
@@ -138,11 +140,17 @@ function Groups({
     .filter((k) => k !== slug)
     .sort((a, b) => name(a).localeCompare(name(b), lang));
   const matches = filterClaims(claims, context, conflicts);
+  const outcome = params.get('outcome');
+  const outcomes =
+    active || params.get('mode') === 'physician' || params.get('work') === '1'
+      ? []
+      : outcomeIndex(reading, matches, slug, context);
   const selected = matches.find((c) => c.claim_id === active);
   const change = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
     for (const k of ['claim', 'relation', 'layer', 'against', 'panel', 'via', 'branch'])
       next.delete(k);
+    if (key === 'context' || key === 'opposed') next.delete('outcome');
     if (value) next.set(key, value);
     else next.delete(key);
     update(next);
@@ -154,7 +162,7 @@ function Groups({
   };
   useEffect(() => {
     document.scrollingElement?.scrollTo?.(0, 0);
-  }, [active, comparing]);
+  }, [active, comparing, outcome]);
 
   if (params.get('mode') === 'physician')
     return (
@@ -203,52 +211,72 @@ function Groups({
         </>
       ) : (
         <>
-          <Stack direction={{ xs: 'column', sm: 'row' }} gap={1.5} alignItems={{ sm: 'center' }}>
-            <Autocomplete
-              sx={{ flex: 1, bgcolor: 'background.paper', borderRadius: 3 }}
-              options={options}
-              value={context || null}
-              getOptionLabel={name}
-              onChange={(_, key) => change('context', key)}
-              renderInput={(props) => (
-                <TextField
-                  {...props}
-                  label={t('research.related')}
-                  placeholder={t('research.any')}
-                />
-              )}
-            />
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={conflicts}
-                  onChange={(_, v) => change('opposed', v ? '1' : null)}
-                />
-              }
-              label={t('research.only')}
-            />
-          </Stack>
-          <SectionCard
-            title={t('research.groups') + ' · ' + matches.length}
-            subtitle={t('research.groupNote')}
-          >
-            <Stack divider={<Divider />}>
-              {!matches.length && <Typography>{t('research.none')}</Typography>}
-              {matches.slice(0, limit).map((c) => (
-                <ListItemButton
-                  key={c.claim_id}
-                  onClick={() => change('claim', c.claim_id)}
-                  sx={{ px: 0, py: 2, gap: 1, justifyContent: 'space-between' }}
-                >
-                  <ClaimSummary claim={c} flagged={c.relation_ids.some((id) => flagged.has(id))} />
-                  <Next color="primary" />
-                </ListItemButton>
-              ))}
-              {matches.length > limit && (
-                <Button onClick={() => setLimit((n) => n + 12)}>{t('research.more')}</Button>
-              )}
+          {(!outcome || outcome === 'all') && (
+            <Stack direction={{ xs: 'column', sm: 'row' }} gap={1.5} alignItems={{ sm: 'center' }}>
+              <Autocomplete
+                sx={{ flex: 1, bgcolor: 'background.paper', borderRadius: 3 }}
+                options={options}
+                value={context || null}
+                getOptionLabel={name}
+                onChange={(_, key) => change('context', key)}
+                renderInput={(props) => (
+                  <TextField
+                    {...props}
+                    label={t('research.related')}
+                    placeholder={t('research.any')}
+                  />
+                )}
+              />
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={conflicts}
+                    onChange={(_, v) => change('opposed', v ? '1' : null)}
+                  />
+                }
+                label={t('research.only')}
+              />
             </Stack>
-          </SectionCard>
+          )}
+          {outcome !== 'all' && (outcomes.length > 0 || outcome) ? (
+            <OutcomeSummary rows={outcomes} total={matches.length} change={change} />
+          ) : (
+            <>
+              {!!outcomes.length && (
+                <Button
+                  sx={{ alignSelf: 'start' }}
+                  startIcon={<Back />}
+                  onClick={() => change('outcome', null)}
+                >
+                  {t('outcomes.back')}
+                </Button>
+              )}
+              <SectionCard
+                title={t('research.groups') + ' · ' + matches.length}
+                subtitle={t('research.groupNote')}
+              >
+                <Stack divider={<Divider />}>
+                  {!matches.length && <Typography>{t('research.none')}</Typography>}
+                  {matches.slice(0, limit).map((c) => (
+                    <ListItemButton
+                      key={c.claim_id}
+                      onClick={() => change('claim', c.claim_id)}
+                      sx={{ px: 0, py: 2, gap: 1, justifyContent: 'space-between' }}
+                    >
+                      <ClaimSummary
+                        claim={c}
+                        flagged={c.relation_ids.some((id) => flagged.has(id))}
+                      />
+                      <Next color="primary" />
+                    </ListItemButton>
+                  ))}
+                  {matches.length > limit && (
+                    <Button onClick={() => setLimit((n) => n + 12)}>{t('research.more')}</Button>
+                  )}
+                </Stack>
+              </SectionCard>
+            </>
+          )}
         </>
       )}
     </>

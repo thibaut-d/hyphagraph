@@ -1,3 +1,7 @@
+## Research synthesis by outcome
+
+- [ ] ALG-CORE-13 · P0 · `frontend/src/components/research/ResearchTopic.tsx`. Group exact intervention and condition pairs by the recorded outcome for navigation. Preserve claim IDs, separate comparators, instruments, combinations and contextual records. Keep all other groups accessible. Surface divergent results, missing passages and extraction conflicts before any direction summary. Check real acupuncture, exercise, pregabalin and duloxetine readings, evidence links and back navigation on mobile and desktop. No scoring, schema, publication or clinical interpretation changes.
+
 ## Reviewed reuse · 26 December 2026
 
 ALG-CORE-07 below records the operator rehearsal and its limits. Protected dev and public deployment `demo-20261226-223327` run `8df6cf2054f20556ee8c7e4746da0a2f0943bbf8` from `codex/research-integration`, schema 052. Public promotion preserved the complete row fingerprints of all seven scientific tables including 3,430 sources and 25,905 relations. Recovery point `demo-20261226-215247`, schema 050, archive `hyphagraph-20261226T223329Z-pre-demo-20261226-223327.dump` fully read. Preserve subsequent corpus writes and review records before recovery.

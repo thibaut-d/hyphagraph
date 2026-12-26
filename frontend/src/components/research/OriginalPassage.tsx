@@ -20,7 +20,8 @@ export function OriginalPassage({
   relation,
   showMissing,
   expanded,
-}: Props & { showMissing?: boolean; expanded?: boolean }) {
+  showNote,
+}: Props & { showMissing?: boolean; expanded?: boolean; showNote?: boolean }) {
   const { t, i18n } = useTranslation();
   const p = originalPassage(relation);
   if (!p)
@@ -34,7 +35,7 @@ export function OriginalPassage({
   const summary = { cursor: 'pointer', color: 'primary.main', fontWeight: 700, py: 1.25 };
   return (
     <Box sx={{ width: '100%', overflowWrap: 'anywhere' }}>
-      {p.assessment !== 'located' && (
+      {(showNote || p.assessment !== 'located') && (
         <Typography
           variant="body2"
           sx={{
@@ -52,7 +53,9 @@ export function OriginalPassage({
           {t('passage.original')} · {p.locator}
         </Box>
         <Stack gap={1}>
-          {p.assessment === 'located' && <Typography variant="body2">{note}</Typography>}
+          {!showNote && p.assessment === 'located' && (
+            <Typography variant="body2">{note}</Typography>
+          )}
           <Typography
             component="blockquote"
             lang="en"
