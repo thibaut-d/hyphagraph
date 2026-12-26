@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-246) contains 2,895
-selected sources, 20,388 active relations, 873 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-248) contains 2,895
+selected sources, 20,465 active relations, 866 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-246/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-248/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4921,17 +4921,32 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 20,374 active relations, 877 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-247/verifie.csv`.
   - PMIDs: 31482155, 31155735, 30991812, 30888712, 30724168, 29851110, 29320883, 29244893, 29182905, 28919368.
-- [ ] PAIN-MA-248 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T22:44:29Z
+- [x] PAIN-MA-248 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:44:29Z | Done: 2026-12-26T22:54:01Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-248/BRIEF.md` (low back pain brief as in
+    PAIN-MA-100, no-PMC rule as in PAIN-MA-181), about 250k tokens in all.
+  - group a: set to uncertain the favourable PNF rows of 34852989 (another of its estimates cannot fit its interval; the disability SMD above 3 already uncertain) and the meditation row of 34516731 (comparator differs between results and conclusions). Meditation-based therapy rows of 35226059 and adiposity rows of 34561729 are kept. 34735866 (effect sizes without interval; ScienceDirect returned 403) stays without relation.
+  - group b: set to uncertain the 2.34 disc space narrowing row of 34450274 (off the centre of its interval) and the rows of 34049207 attributed by assumption (misplaced table heading or footnote). Older adult prevalence and imaging rows of 34450274 (version of record from the Hong Kong Polytechnic repository; jpain.org returned a bot check), PNF rows of 34250930 (IOS Press returned a bot check) and the other spinal manipulation rows of 34049207 (version of record from the Aarhus repository; statistically significant rows judged not clinically relevant by the authors) are kept. 34326292 and 33960180 (narrative) stay without relation.
+  - Six sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (an estimate that cannot fit its interval, effect sizes without interval, conflicting comparators, single-study factors, a row copied from another, appendix-only results, narrative).
+  - Admitted 77 of 77 under the ingestion lock, after a demo backup (`hyphagraph-20261226T225143Z-pre-pain-ma-248.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 77: 40 neutral, 22 supporting, 15 uncertain.
+  - Entity resolution: spinal-manipulative-therapy -> spinal-manipulation (37; the manipulation versus mobilisation rows of 34049207
+    keep the comparator in `subgroup.comparator.control`), pain-intensity -> pain (15), physical-health-related-quality-of-life ->
+    physical-quality-of-life (9), perceived-recovery -> recovery (4), analgesic-medication-use -> analgesic-use (4),
+    waist-circumference -> waist-size (2), non-specific-low-back-pain -> nonspecific-low-back-pain (1). New slugs to watch:
+    meditation-based-therapy, pain-bothersomeness, waist-hip-ratio, body-fat-rate, total-body-fat-mass,
+    community-dwelling-older-adults, disc-space-narrowing, lumbar-osteophytes, pulmonary-function.
+  - Corpus after: 20,465 active relations, 866 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-248/verifie.csv`.
   - PMIDs: 35226059, 34852989, 34735866, 34561729, 34516731, 34450274, 34326292, 34250930, 34049207, 33960180.
 - [ ] PAIN-MA-249 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T22:50:59Z
   - PMIDs: 33896808, 33884409, 33706636, 33492279, 33400430, 33253955, 33197571, 32967388, 32826004, 32647923.
 - [ ] PAIN-MA-250 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T22:51:04Z
   - PMIDs: 32379643, 32169731, 31823442, 31816418, 31780447, 31696916, 31544952, 30526011, 30508983, 30277912.
 - [ ] PAIN-MA-251 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T22:51:08Z
   - PMIDs: 30256990, 30178503, 29952880, 29678893, 29565945, 29549815, 29443723, 29257996, 29207885, 28576500.
 - [ ] PAIN-MA-252 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
