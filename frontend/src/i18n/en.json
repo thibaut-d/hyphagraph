@@ -317,6 +317,22 @@
     "failure": "Request failed. Your selection remains in this tab.",
     "signIn": "Sign in to save"
   },
+  "personalSynthesis": {
+    "extracted": "Unverified extraction",
+    "questions": "Open questions",
+    "outside": "Outside this selection",
+    "link": "In this synthesis",
+    "created": "Recorded in version {{number}}",
+    "conflict": "Discrepancy between extraction and passage",
+    "opposed": "Opposing directions",
+    "mixed": "Different findings",
+    "scales": "The effects are expressed in different units.",
+    "checked": "Research synthesis without human validation. Effects are not pooled.",
+    "citation": "Source [{{number}}]",
+    "context": "Context and evidence weight",
+    "private": "Private · excluded from export and review",
+    "divergence": "A neutral result alone does not establish a contradiction."
+  },
   "workGraph": {
     "references": "Publications and provenance",
     "title": "My graph",

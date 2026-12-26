@@ -27,7 +27,7 @@ export function formatQualifier(q: { key: string; value: string }, t: Translate)
 }
 
 /** "pain (location: abdominal)" when the claim is about a subgroup of the participant. */
-function qualifiedName(claim: Statement, p: ClaimParticipant, t: Translate, language?: string): string {
+export function qualifiedName(claim: Statement, p: ClaimParticipant, t: Translate, language?: string): string {
   const name = participantName(p, language);
   const qualifiers = (claim.qualifiers ?? []).filter((q) => q.role_type === p.role_type);
   if (!qualifiers.length) return name;

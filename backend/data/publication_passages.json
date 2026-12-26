@@ -16,8 +16,8 @@
       "start": 102,
       "assessment": "scope",
       "note": {
-        "fr": "Selon Jin et coll., 16 essais (718 participants) portent sur la douleur à 8 semaines ou moins. Les 773 participants concernent la revue entière.",
-        "en": "Jin et al. report 16 trials (718 participants) for pain at up to 8 weeks. The entire review included 773 participants."
+        "fr": "Selon Jin et coll., l’acupuncture réduit davantage la douleur que les interventions témoins à 8 semaines ou moins (16 essais, 718 participants sur les 773 de la revue).",
+        "en": "Jin et al. report greater pain relief with acupuncture than with controls at up to 8 weeks (16 trials, 718 of the review’s 773 participants)."
       }
     }
   },
@@ -38,8 +38,8 @@
       "start": 0,
       "assessment": "located",
       "note": {
-        "fr": "Wang et coll., ligne A (acupuncture), colonne VAS. Différence moyenne et intervalle de confiance à 95 %. Le rang SUCRA figure dans une autre colonne.",
-        "en": "Wang et al., row A (acupuncture), VAS column. Mean difference and 95% confidence interval. The SUCRA rank is in a separate column."
+        "fr": "Chez Wang et coll., la différence de douleur entre acupuncture et médicaments seuls reste incertaine. L’intervalle de confiance à 95 % inclut zéro (échelle visuelle analogique, ligne A).",
+        "en": "Wang et al. report an uncertain difference in pain between acupuncture and medication alone. The 95% confidence interval includes zero (visual analogue scale, row A)."
       }
     }
   },

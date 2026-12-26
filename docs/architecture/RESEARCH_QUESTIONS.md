@@ -16,6 +16,16 @@ Reuse the same identifier check for both views. For whole bibliographies, count 
 
 The [Jin bibliography](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#cit0063) and [Valera-Calero bibliography](https://pmc.ncbi.nlm.nih.gov/articles/PMC9408486/#B47-ijerph-19-09904) cite [Karatay](https://pubmed.ncbi.nlm.nih.gov/29220534/) at 63 and 47. The latter [study table](https://pmc.ncbi.nlm.nih.gov/articles/PMC9408486/#ijerph-19-09904-t003) prints 46 next to that author. The bibliographic identity does not show whether both outcomes were measured together.
 
+## Reading a personal synthesis
+
+In My graph, the Summary tab resolves the current pins against the evidence chain. A citation number identifies a finding in this view and in its text export. Repeated studies can have more than one finding. Keep the claim boundaries and pin order within each claim. Numbering can change when a different result is added or removed. Never store these numbers as identifiers.
+
+A reading comes from the localized note of an exactly located passage. Show an unlocated assertion as an extraction with its own status. Opening a citation reveals the original excerpt, direct section link, source record, extraction details and route to the relation. Summarize opposing and mixed directions separately within each group. A flagged extraction remains visible for inspection but cannot establish agreement or opposition between publications. The calculation on the underlying graph is unchanged. No pooled effect or recommendation is generated.
+
+Open questions are private. Request them on demand from the owner’s graph, including questions from earlier versions. Recompute the two citation numbers only for unchanged anchors matching claim, relation, revision and source. Mark all other questions as outside the selection or requiring verification. The graph version shown beside the question is the version it was attached to. No resolution status is inferred. Neither the wording nor its optional bibliographic focus enters the scientific text export or reviewer view.
+
+The Jin and Wang reading notes now include the reported result and comparison. Existing fingerprints include the notes. When an older question or review is affected, the normal changed-evidence guard applies. Keep the original snapshot and require a new check before reuse.
+
 ## Private graph notes
 
 A signed-in author can save the two displayed findings with a question. If the clean saved graph contains both, attach to that version. Otherwise create a named graph containing the pair in the same transaction. Preserve any unrelated draft. A note may also be created without selecting a bibliographic focus.

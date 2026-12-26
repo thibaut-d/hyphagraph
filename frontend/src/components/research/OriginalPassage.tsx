@@ -16,7 +16,11 @@ export function FindingDirection({ relation }: Props) {
   );
 }
 
-export function OriginalPassage({ relation, showMissing }: Props & { showMissing?: boolean }) {
+export function OriginalPassage({
+  relation,
+  showMissing,
+  expanded,
+}: Props & { showMissing?: boolean; expanded?: boolean }) {
   const { t, i18n } = useTranslation();
   const p = originalPassage(relation);
   if (!p)
@@ -43,7 +47,7 @@ export function OriginalPassage({ relation, showMissing }: Props & { showMissing
           {note}
         </Typography>
       )}
-      <Box component="details" key={p.relation_revision_id}>
+      <Box component="details" open={expanded} key={p.relation_revision_id}>
         <Box component="summary" sx={summary}>
           {t('passage.original')} · {p.locator}
         </Box>

@@ -317,6 +317,22 @@
     "failure": "Opération impossible. La sélection reste dans cet onglet.",
     "signIn": "Se connecter pour enregistrer"
   },
+  "personalSynthesis": {
+    "extracted": "Extraction à vérifier",
+    "questions": "Questions ouvertes",
+    "outside": "Hors de cette sélection",
+    "link": "Dans cette synthèse",
+    "created": "Notée en version {{number}}",
+    "conflict": "Écart entre l’extraction et le passage",
+    "opposed": "Directions opposées",
+    "mixed": "Résultats différents",
+    "scales": "Les effets sont exprimés dans des unités différentes.",
+    "checked": "Synthèse de recherche sans validation humaine. Les effets ne sont pas cumulés.",
+    "citation": "Source [{{number}}]",
+    "context": "Contexte et poids de la source",
+    "private": "Privées · exclues de l’export et de la relecture",
+    "divergence": "Un résultat neutre ne suffit pas à établir une contradiction."
+  },
   "workGraph": {
     "references": "Publications et traçabilité",
     "title": "Mon graphe",
