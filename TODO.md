@@ -4306,6 +4306,20 @@ The remaining 825 older sources are not batched yet.
 - [ ] PAIN-MA-220 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
   - PMIDs: 35718532, 35675616, 35642461, 35641437, 35636518, 35635651, 35588467, 35583389, 35532971, 35531738.
+- [ ] PAIN-MA-221 Restore the COVID-19 severity lost by entity resolution in PAIN-MA-204 (source 38047738).
+  - Problem: entity resolution merged `moderate-covid-19` and `severe-covid-19` into `covid-19`. The
+    two disease-activity relations of 38047738 (RR 1.19 and 1.30 for IBS) now have the same agent and
+    identical scope, so the reader cannot tell them apart or from the overall COVID-19 relation. The
+    severity lived only in the slug; the drafter added no `subgroup.*` key.
+  - Tried on 2026-12-26: re-running `batch-tools/pipeline.sh 204` with a `subgroup.agent.covid_severity`
+    key is refused by the integration script (`assert not existing`: it only admits new relations).
+    The file was restored to the admitted version (sha256 884667bc…); nothing changed in the demo.
+    Backup taken before the attempt: `hyphagraph-20261226T174208Z-pre-pain-ma-204-severity.dump`.
+  - Fix: write a new revision for those two relations (and the mild one) through the backend's revision
+    service, adding `subgroup.agent.covid_severity` = moderate / severe / mild to their scope, with a
+    revision note citing this item. Then check whether other batches lost a qualifier the same way
+    (resolved pairs whose source slug carries mild-/moderate-/severe-/acute-/chronic-), and add to
+    `batch-tools/nopmc-brief.py` the rule that any qualifier in a slug must also be a `subgroup.*` key.
 
 ## Knowledge workbench
 
