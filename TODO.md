@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-189) contains 2,895
-selected sources, 18,544 active relations, 1,266 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-188) contains 2,895
+selected sources, 18,586 active relations, 1,259 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-189/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-188/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3749,8 +3749,35 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,529 active relations, 1,272 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-187/verifie.csv`.
   - PMIDs: 38428575, 38354602, 38190884, 38176680, 38168857, 38134610, 38065008, 38064608, 37856152, 37678989.
-- [ ] PAIN-MA-188 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:12:35Z
+- [x] PAIN-MA-188 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:12:35Z | Done: 2026-12-26T16:30:24Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-188/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 300k tokens in all. Nine sources are abstract only (none in PMC;
+    ScienceDirect, fertstert.org and the Lisbon repository returned bot checks); 36847868 was
+    drafted from the CC BY Research Square preprint that Europe PMC links.
+  - Three sources stay without relation: 37120704 (no estimates), 36948440 (narrative synthesis)
+    and 36840769 (negative values labelled risk ratios, no intervals).
+  - Claude Code review, 23 rows set to uncertain: the 21 rows of the rectal-endometriosis
+    surgery review 36847868 (drafted from the preprint; the Springer version of record could
+    not be checked and none of the values is in the PubMed abstract) and the two cardiovascular
+    rows of 37075537 (largely the same cohorts as 40450807, PAIN-MA-183, and 37856152,
+    PAIN-MA-187). Seven were uncertain at drafting: the tissue NGF row of 37678988 (SMD above 3,
+    unstable) and six HIFU combination rows of 36965889 (regimen pair, sign and scale not
+    stated).
+  - Not drafted but worth knowing: 37075537 also reports a lower cardiovascular mortality with
+    endometriosis (HR 0.55, 0.47-0.65) from a single study, opposite to its pooled incidence
+    results.
+  - Drafters' deferrals accepted: estimates without interval; single studies; an internally
+    inconsistent length-of-stay result; baseline comparability; results not in the abstract.
+  - Admitted 42 of 42 under the ingestion lock, after a demo backup (`hyphagraph-20261226T162833Z-pre-pain-ma-188.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 42: 30 uncertain, 12 supporting.
+  - Entity resolution: length-of-hospital-stay -> hospital-length-of-stay (2). New slugs to
+    watch: gynaecological-conditions, tnf-alpha-rs1799964, ifn-gamma-a13-allele,
+    il10-rs1800872, nonexcisional-adenomyosis-treatment, hifu-plus-gnrh-agonist-plus-lng-ius,
+    conservative-colorectal-surgery, rectal-disc-excision, stoma-formation, postoperative-leak,
+    pelvic-abscess, rectovaginal-fistula, rectal-stenosis.
+  - Corpus after: 18,586 active relations, 1,259 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-188/verifie.csv`.
   - PMIDs: 37678988, 37675797, 37295065, 37120704, 37075537, 36972750, 36965889, 36948440, 36847868, 36840769.
 - [x] PAIN-MA-189 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:12:45Z | Done: 2026-12-26T16:25:52Z
@@ -3786,10 +3813,10 @@ The remaining 825 older sources are not batched yet.
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:21:21Z
   - PMIDs: 41152065, 41091224, 40866158, 40825527, 40707237, 40695666, 40645839, 40598875, 40393844, 40263055.
 - [ ] PAIN-MA-192 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:28:46Z
   - PMIDs: 40107000, 39893122, 39764930, 39756891, 39543916, 39473029, 39400257, 39290041, 39286939, 39284729.
 - [ ] PAIN-MA-193 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:28:52Z
   - PMIDs: 39112804, 39097521, 39007230, 38943858, 38867545, 38757865, 38648000, 38616535, 38461514, 38454576.
 - [ ] PAIN-MA-194 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
