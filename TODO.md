@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-195) contains 2,895
-selected sources, 18,703 active relations, 1,228 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-194) contains 2,895
+selected sources, 18,728 active relations, 1,222 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-195/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-194/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3912,8 +3912,35 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,644 active relations, 1,240 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-193/verifie.csv`.
   - PMIDs: 39112804, 39097521, 39007230, 38943858, 38867545, 38757865, 38648000, 38616535, 38461514, 38454576.
-- [ ] PAIN-MA-194 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:33:57Z
+- [x] PAIN-MA-194 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:33:57Z | Done: 2026-12-26T16:45:59Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-194/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 260k tokens in all. Nine sources are abstract only (none in PMC; Wiley,
+    IJOMS and bmj.com links returned bot checks); the BMJ network meta-analysis 38101924 was read
+    from its CC BY-NC published version in the Geneva repository (archive-ouverte.unige.ch).
+  - Four sources stay without relation: 38395688 (directions only), 37517977 (its rows were
+    dropped, see below), 37802670 and 37635375 (no estimates).
+  - Claude Code review, 12 rows set to uncertain and 2 dropped. Uncertain: the 12 rows of
+    38101924 (a second erratum, PMID 42951279, could not be read). Dropped: the two discopexy
+    rows of 37517977 ("ranged from 15.5 to 41.6 mm" may be extremes across studies; before
+    versus after surgery without interval). Six were uncertain at drafting: the LightGBM
+    accuracy row of 38430334 (identical sensitivity and specificity), two laser-acupuncture rows
+    of 38374226 (SMD above 3, signs against the wording, comparator not stated; likely overlap
+    with 38648000, PAIN-MA-193) and three botulinum-toxin rows of 38151884.
+  - Drafters' deferrals accepted: estimates without interval; rankings; figure values with lost
+    minus signs; low-certainty rows; per-study ranges; narrative.
+  - Admitted 25 of 25 under the ingestion lock, after a demo backup (`hyphagraph-20261226T164427Z-pre-pain-ma-194.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 25: 18 uncertain, 7 supporting.
+  - Entity resolution: pain-intensity -> pain (12); cognitive-behavioral-therapy ->
+    cognitive-behavioural-therapy (1); usual-care -> treatment-as-usual (1). New slugs to watch:
+    three machine-learning diagnosis slugs, masseter-muscle-electrical-activity, occlusal-force,
+    temporomandibular-joint-prosthesis-survival, chronic-temporomandibular-disorder,
+    cognitive-behavioral-therapy-augmented-with-biofeedback-or-relaxation,
+    therapist-assisted-jaw-mobilization (beside temporomandibular-joint-mobilization),
+    manual-trigger-point-therapy, supervised-postural-exercise, three supervised jaw-exercise
+    slugs, manipulation-therapy-temporomandibular.
+  - Corpus after: 18,728 active relations, 1,222 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-194/verifie.csv`.
   - PMIDs: 38430334, 38395688, 38374226, 38151884, 38101924, 38071499, 37802670, 37743593, 37635375, 37517977.
 - [x] PAIN-MA-195 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:34:01Z | Done: 2026-12-26T16:44:32Z
