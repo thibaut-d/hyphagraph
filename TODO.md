@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-239) contains 2,895
-selected sources, 20,191 active relations, 915 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-242) contains 2,895
+selected sources, 20,330 active relations, 893 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-239/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-242/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4817,14 +4817,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 20,191 active relations, 915 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-239/verifie.csv`.
   - PMIDs: 34672052, 34592369, 34488313, 34425274, 34215016, 34114657, 33983640, 33508441, 33258340, 32951752.
-- [ ] PAIN-MA-240 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-240 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:10:41Z | Done: 2026-12-26T22:33:03Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-240/BRIEF.md` (irritable bowel syndrome brief as in
+    PAIN-MA-97, no-PMC rule as in PAIN-MA-181), about 240k tokens in all.
+  - group a: drafts kept as written (mind-body therapy rows of 32632072 and psychological therapy rows of 32276950 already uncertain, the latter read as the accepted manuscript from the White Rose repository; probiotic rows of 32387213, whose LWW page returned a bot check). 32487960 and 32229334 (no estimates) stay without relation.
+  - group b: set to uncertain the CB1 inverse agonist adverse event rows of 31826058 (version of record, publisher PDF; trials outside IBS; its overall adverse event figures differ between Results and Discussion and two vomiting rows print identical values) and the ispaghula versus tricyclic safety row of 31859183 (accepted manuscript only, indirect). Abstract rows of 31859183, osteoporosis rows of 32008157 and SIBO rows of 31913194 are kept. 31987249 (narrative) stays without relation.
+  - Seven sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (estimates outside or off their intervals, figure-only values, figures that differ between abstract and text, lost exponents, sensitivity analyses, narrative).
+  - Admitted 39 of 39 under the ingestion lock, after a demo backup (`hyphagraph-20261226T222835Z-pre-pain-ma-240.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 39: 26 uncertain, 11 supporting, 2 neutral.
+  - Entity resolution: none. New slugs to watch: whole-gut-transit-time, face-to-face-cognitive-behavioral-therapy, group-cognitive-behavioral-therapy, osteoporotic-fracture, methane-positive-breath-test, proton-pump-inhibitors, rimonabant, taranabant, psychiatric-adverse-events.
+  - Corpus after: 20,268 active relations, 900 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-240/verifie.csv`.
   - PMIDs: 32632072, 32487960, 32387213, 32276950, 32229334, 32008157, 31987249, 31913194, 31859183, 31826058.
-- [ ] PAIN-MA-241 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-241 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:10:46Z | Done: 2026-12-26T22:32:58Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-241/BRIEF.md` (irritable bowel syndrome brief as in
+    PAIN-MA-97, no-PMC rule as in PAIN-MA-181), about 240k tokens in all.
+  - group a: set to uncertain the SIBO prevalence of 31750966 (off the centre of its interval; another estimate of the abstract lies outside its interval), the tegaserod network rows of 31302307 (values only in the accepted manuscript from the White Rose repository) and the Chinese subgroup row of 31473156. Herbal medicine rows of 31674057 and mast cell rows of 31498961 are kept.
+  - group b: set to uncertain the non-neutral faecal microbiota transplantation rows of 31136009 (values only in the accepted manuscript from the White Rose repository). Anxiety and depression rows of 31157418 and post-infectious IBS rows of 31112663 (odds ratio comparator not named, already uncertain) are kept. 31002149 (costs) and 30996042 (no estimates; Gut returned a bot check) stay without relation.
+  - Eight sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (an estimate outside its interval, P values only, figure-only values, a duplicate of another estimate, costs, statements without estimate, heterogeneity).
+  - Admitted 38 of 38 under the ingestion lock, after a demo backup (`hyphagraph-20261226T222545Z-pre-pain-ma-241.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 38: 19 supporting, 13 uncertain, 6 neutral.
+  - Entity resolution: none. New slugs to watch: small-intestinal-bacterial-overgrowth, mucosal-mast-cell-count, post-infectious-irritable-bowel-syndrome, salmonellosis, shigellosis, escherichia-coli-infection, bacterial-gastroenteritis.
+  - Corpus after: 20,229 active relations, 907 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-241/verifie.csv`.
   - PMIDs: 31750966, 31674057, 31498961, 31473156, 31302307, 31157418, 31136009, 31112663, 31002149, 30996042.
-- [ ] PAIN-MA-242 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-242 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:10:50Z | Done: 2026-12-26T22:33:08Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-242/BRIEF.md` (irritable bowel syndrome brief as in
+    PAIN-MA-97, no-PMC rule as in PAIN-MA-181), about 240k tokens in all.
+  - group a: set to uncertain the non-neutral rows of 30949662 (accepted manuscript from King's College London, whose cover page says peer reviewed version although Unpaywall labels it published) and of 30177784 (accepted manuscript from the White Rose repository). Conditioned pain modulation row of 30730473 and CBT rows of 30240469 (version of record, publisher PDF) are kept. 30935559 (narrative review) stays without relation.
+  - group b: set to uncertain the favourable rows of 30144426 (values only in the accepted manuscript from the White Rose repository; tenapanor bloating already uncertain). Online CBT rows of 29901820 (comparator not named, already uncertain) and depression rows of 29758449 are kept. 30121382 (P values only) and 29673008 (no estimates; the Groningen copy returned 403) stay without relation.
+  - Six sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (estimates off their intervals, digits broken in the extracted text, a measure labelled both SMD and WMD, figure-only values, mediation estimates, single trials, heterogeneity).
+  - Admitted 62 of 62 under the ingestion lock, after a demo backup (`hyphagraph-20261226T223036Z-pre-pain-ma-242.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 62: 37 uncertain, 20 neutral, 5 supporting.
+  - Entity resolution: psychological-interventions -> psychological-treatments (1), cognitive-behavioral-therapy -> cognitive-behavioural-therapy (3). New slugs to watch: functional-bowel-disorders, inulin-type-fructans, non-inulin-type-fructan-prebiotics, psychosocial-distress, multicomponent-psychological-therapy, internet-delivered-cognitive-behavioral-therapy, online-cognitive-behavioral-therapy.
+  - Corpus after: 20,330 active relations, 893 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-242/verifie.csv`.
   - PMIDs: 30949662, 30935559, 30730473, 30240469, 30177784, 30144426, 30121382, 29901820, 29758449, 29673008.
 - [ ] PAIN-MA-243 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
@@ -4888,61 +4918,92 @@ The remaining 825 older sources are not batched yet.
 
 ### AlgiaGraph and DoloClic · 26 December 2026
 
+#### AlgiaGraph · Espace médecin
+
+Use four entries in this order within **Médecin**. Each opens the same
+short, source-linked card format. A card can appear under several entries
+without duplicating its content or review history.
+
+Compare against [ANALGESIA's public objectives](https://www.fondation-analgesia.org/projets-recherche-douleur-france/outil-diagnostic-douleur-chronique-doloclic/).
+The four labels are our navigation proposal. The public description groups
+the work under diagnosis and management, including referral and follow-up.
+It does not specify the internal clinical rules or acceptance tests.
+
+| Entry | Example question | Show first |
+| --- | --- | --- |
+| **Diagnostiquer** | Que peut indiquer le score FiRST ? | Screening criteria, score interpretation and diagnostic limits |
+| **Traiter** | Quelles options discuter pour la fibromyalgie ? | Drug and non-drug options, conditions and conflicting evidence |
+| **Orienter** | Quand demander un avis spécialisé ? | Referral conditions, destinations and documents to attach |
+| **Suivre** | Que réévaluer et quand ? | Outcomes, tolerability and reassessment criteria. Only show timing stated by a source. |
+
+**Publication rule for all physician content.** AI-generated material can
+be published before human validation. Show one visible banner at the top
+of every such publication, including direct links and shared copies.
+
+> Contenu généré par IA et non validé par un humain.
+
+No confirmation dialog or mandatory human review queue. Remove the banner
+only when a qualified human validates that exact revision. An AI check never
+counts as human validation. A new AI revision carries the banner again.
+Keep source checks and contradictions visible. Publication on AlgiaGraph
+does not imply clinical validation or adoption by DoloClic.
+
 #### ANALGESIA meeting · 12 January 2027
 
-**One question, one AI draft, one physician card.** Start with JAN-02, then
-JAN-01, JAN-03 and JAN-05. Aim to rehearse by 7 January. The French demo
-should work with a recorded run and no patient data. Keep research available
-on demand. The larger DC items below are independent of this meeting.
-
-ALG-INT-04 already delivered the four roles, direct study passages and private
-review. Reuse them. Integration paths below refer to `codex/research-integration`
-at `683589b` (deployment record `58ee831`). KW-11 paths refer to this branch.
+Show all four entries and follow **Orienter** end to end. Aim to rehearse
+by 7 January with a recorded run and no patient data. Reuse the four roles,
+direct passages and private review from ALG-INT-04. Integration paths below
+refer to `codex/research-integration` at `683589b` (deployment record
+`58ee831`). KW-11 paths refer to this branch.
 
 - [x] JAN-00 · Reviewed the physician and evidence screens against DES-92.
   The same 29 reader and review tests passed twice. Replayed all 18 KW-11
   outputs offline with matching identifiers and digests. The five indexed
   study passages have separate provenance. Zhang Figure 3A and Table 2
   cannot share an extraction record solely because their DOI matches.
-- [ ] JAN-02 · P0 · `backend/scripts/kw11_sources.py:52` and integration
-  `frontend/src/components/research/Journeys.tsx:106` · The current institutional
-  wording is fixed in translations. In Préparer, choose the HAS passage
-  (December 2024, p. 6) and question, then **Préparer avec l’IA**. Have AI
-  extract the conditions, possible actions, destinations, attached documents
-  and exact citations, then draft concise French wording from eligible claims.
-  Generate the card and graph from the same structured assertions. No manual
-  drawing, retyping or separate answer per screen. Preserve the original
-  proposal, run, model, input and revision. Label replay explicitly.
 - [ ] JAN-01 · P0 · Integration `frontend/src/views/HomeView.tsx:162` and
-  `frontend/src/components/research/Journeys.tsx:70` · Lead the Médecin view
-  with **Quand demander un avis spécialisé ?** Show the condition, two possible
-  destinations and the correct form or letter for each. Keep « Brouillon IA
-  non validé » visible. From either branch, open **Voir la source** or
-  **Comment cette fiche a été construite ?** in at most two actions. Return
-  to the same selection. Keep the existing acupuncture question available.
-- [ ] JAN-03 · P0 · Integration `backend/app/services/research_review.py:145`
-  and `backend/app/schemas/research_review.py:57` · A verified account does
-  not establish expertise. Let AI highlight omissions and propose corrections.
-  Show the disputed wording beside the passage first, with the full draft
-  accessible. All six HAS attempts added unsupported exclusivity. The existing
-  check must hold that proposal. Let a reviewer correct, reject or defer it
-  with a reason. Keep the original and the revised preview. Human review is
-  optional for a draft. Only an actual qualified decision on that revision
-  may be shown as approval. A changed input reopens review.
+  `frontend/src/components/research/Journeys.tsx:70` · Change the existing
+  `mode=physician` landing page and reading only. Put the four entries
+  before concept search. Replace the single hard-coded topic pair with
+  a shared card selected by question and revision. Show the answer, conditions
+  and limits first. Open **Voir la source** or **Comment cette fiche a été
+  construite ?** in at most two actions. Preserve entry, branch and evidence
+  on search, deep link, switch to Chercheur and return. Test old links and
+  the other three roles unchanged. Avoid an empty page for uncovered topics.
+- [ ] JAN-02 · P0 · `backend/scripts/kw11_sources.py:52` and integration
+  `frontend/src/components/research/Journeys.tsx:106` · Replace fixed wording
+  with **Préparer avec l’IA**. Starting from a source and a question, have AI
+  suggest the relevant entries, extract claims, conditions, alternatives
+  and exact citations, flag gaps and propose concise wording. Build the card
+  and graph from the same eligible assertions. No manual drawing or retyping.
+  Preserve the source revision, original proposal, model, run and edits.
+- [ ] JAN-03 · P0 · Integration `backend/app/services/research_review.py:386`
+  and `frontend/src/components/Layout.tsx:139` · Private cards require a
+  reviewed selection today. Keep that boundary. Expose only the deliberately
+  published revision and permitted evidence to Médecin, independent of the
+  private review and recipient export. Include provenance and human decision
+  status from the backend. Adapt the existing generic notice for the current
+  physician publication so it shows a single accurate banner. Check anonymous
+  access, direct links, AI-only review, exact human validation and a subsequent
+  AI revision. Never expose a private note or treat a verified account as approval.
+- [ ] JAN-04 · P0 · Integration `docs/product/PRACTITIONER_KNOWLEDGE.md:7` ·
+  The current reading excludes scoring. Extend only the fictional exercise.
+  For Diagnostiquer show why a validated instrument applies, vary one FiRST
+  answer around the threshold, test missing input and highlight the resulting
+  path from the backend calculation. Screening cannot establish diagnosis.
+  For Traiter compare sourced drug and non-drug options for an established
+  diagnosis, including the limits of the acupuncture evidence. For Suivre
+  show what changes at a second fictional visit, who reassesses and which
+  source supports each criterion. Leave unstated intervals unspecified.
+  Test Orienter in JAN-05. No patient records. Broader simulation stays in DC-03.
 - [ ] JAN-05 · P0 · Integration `docs/product/REVIEWED_REUSE.md:21` and
-  `docs/product/knowledge-workbench/presentation.md:3` · Rehearse one continuous
-  six-minute walkthrough in French on a projector and phone. Switch branches,
-  open the exact passage, replay the AI proposal, inspect the correction and
-  return to the card. Show one branch with its conditions and exclusions.
-  Test a missing citation and a stale revision. Block reuse of unsupported
-  claims. Without clearance show only the sources for transfer. No live model
-  call, new export format or DoloClic connector required for the rehearsal.
-- [ ] JAN-04 · P1 · Integration `docs/product/PRACTITIONER_KNOWLEDGE.md:7` ·
-  Once the walkthrough works, reuse the same card for **Évaluer** (FiRST)
-  and **Prendre en charge** (existing acupuncture example). Test fictional
-  scores just below and at the threshold and a missing input. The backend
-  computes the score. Screening cannot establish diagnosis or trigger treatment.
-  Leave broader treatment and follow-up simulation to DC-03.
+  `docs/product/knowledge-workbench/presentation.md:3` · Rehearse in French on
+  a projector and phone. In Orienter, switch between the two destinations
+  and check each document. Open HAS p. 6, replay the labelled AI draft and
+  show how the existing check holds the unsupported exclusivity found in all
+  six runs. Inspect the correction, return to the same branch and show its
+  sources. Check missing citations and stale inputs. No live model call or
+  DoloClic connector required.
 
 #### Wider product work · after the meeting pilot
 
