@@ -31,6 +31,7 @@ import { ReadingState } from './ReadingState';
 import { ResolvedSummary } from './WorkSummary';
 import { PractitionerCard } from './PractitionerCard';
 import { ReviewCorrection } from './ReviewCorrection';
+import { ReusePanel } from './ReusePanel';
 import { Dossier, Dossiers, Requests } from './EditorialTasks';
 
 export function Reviews({ id }: { id: string }) {
@@ -147,13 +148,22 @@ function Inbox({ account, preparing }: { account: string; preparing: boolean }) 
             {items.map((item) => (
               <ListItemButton
                 component={RouterLink}
-                to={reviewPath(item) + (item.card_stage ? '&card=1' : '')}
+                to={
+                  reviewPath(item) +
+                  (item.reuse_pending ? '&reuse=1' : item.card_stage ? '&card=1' : '')
+                }
                 key={item.id}
                 sx={{ px: 0, py: 1.5 }}
               >
                 <Stack gap={0.75}>
                   <Typography fontWeight={700}>{item.question}</Typography>
                   <Stamp item={item} />
+                  {!!item.reuse_pending && (
+                    <Typography fontWeight={700} color="primary">
+                      {t(item.received ? 'reuse.inspect' : 'reuse.status.return')} ·{' '}
+                      {item.reuse_pending}
+                    </Typography>
+                  )}
                 </Stack>
               </ListItemButton>
             ))}
@@ -180,6 +190,8 @@ function ReviewPage({ id }: { id: string }) {
   if (!request.data || request.loading) return <ReadingState request={request} />;
   const { item, reading } = request.data;
   const { version, decision } = item;
+  const eligible = !item.changed && item.action !== 'revise';
+  if (eligible && params.has('reuse')) return <ReusePanel id={id} back={reviewPath(item)} />;
   const hasCard = item.cards.length > 0;
   const canOpen =
     decision?.action === 'ready' &&
@@ -217,6 +229,16 @@ function ReviewPage({ id }: { id: string }) {
         </SectionCard>
       )}
       <ReviewCorrection item={item} reading={reading} reload={request.reload} />
+      {eligible && (
+        <Button
+          sx={{ alignSelf: 'start' }}
+          variant="outlined"
+          component={RouterLink}
+          to={reviewPath(item) + '&reuse=1'}
+        >
+          {t(item.received ? 'reuse.reviewEntry' : 'reuse.entry')}
+        </Button>
+      )}
       {canOpen && (
         <Button
           variant="contained"

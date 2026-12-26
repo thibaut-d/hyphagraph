@@ -129,6 +129,24 @@ class ResearchDecision(Base, UUIDMixin, TimestampMixin):
     reason: Mapped[str] = mapped_column(String(2000))
 
 
+class ReuseEvent(Base, UUIDMixin, TimestampMixin):
+    """Append-only proposals and decisions for an exact documentary item."""
+
+    __tablename__ = "reuse_events"
+    __table_args__ = (
+        UniqueConstraint("review_id", "relation_id", "number", name="uq_reuse_sequence"),
+    )
+
+    review_id: Mapped[UUID] = mapped_column(ForeignKey("research_reviews.id"))
+    relation_id: Mapped[UUID]
+    number: Mapped[int]
+    actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    action: Mapped[str] = mapped_column(String(12))
+    reason: Mapped[str] = mapped_column(String(1000))
+    meaning: Mapped[dict | None] = mapped_column(JSON)
+    evidence: Mapped[dict] = mapped_column(JSON)
+
+
 class PractitionerDraft(Base, UUIDMixin, TimestampMixin):
     """Editorial proposals only. No draft can contribute to inference."""
 

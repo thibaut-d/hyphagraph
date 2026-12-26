@@ -248,6 +248,137 @@ async def test_question_requires_a_real_path_and_owned_version(graph_case):
     assert out.json()["question"]["evidence"][0]["pin"] == b
 
 
+@pytest.mark.asyncio
+async def test_reuse_explicit_scope_and_retraction(graph_case, db_session, monkeypatch):
+    import json
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    client, owner, reviewer, other, submission, _ = await _submit_case(graph_case, db_session)
+    entry, relation, source = await _flag(graph_case, db_session, monkeypatch)
+    sent = (await client.post(REVIEWS, headers=owner, json=submission)).json()
+    path = REVIEWS + "/" + sent["id"] + "/reuse"
+    assert (await client.get(path, headers=other)).status_code == 404
+    assert (await client.get(path)).status_code == 401
+
+    async def workspace(actor):
+        r = await client.get(path, headers=actor)
+        assert r.status_code == 200, r.text
+        return r.json()["items"][0]
+
+    async def send(actor, payload, status):
+        result = await client.post(path, headers=actor, json=payload)
+        assert result.status_code == status, result.text
+
+    item = await workspace(owner)
+    rid = str(relation.id)
+    data = dict(mode="statements", relations=[rid])
+
+    async def preview(actor, command):
+        return await client.post(path + "/preview", headers=actor, json=command)
+
+    async def download(actor, command):
+        return await client.post(path + "/download", headers=actor, json=command)
+
+    assert (await preview(owner, data)).status_code == 422
+    assert (
+        await preview(owner, dict(mode="references", relations=[str(uuid4())]))
+    ).status_code == 422
+    refs = dict(mode="references", relations=[rid])
+    reference = (await preview(owner, refs)).json()
+    assert {n["kind"] for n in reference["nodes"]} == {"source", "locator"}
+    assert "Improved sleep" not in str(reference) and rid not in str(reference)
+    assert (await preview(reviewer, refs)).status_code == 404
+    assert (await download(owner, {**refs, "fingerprint": "0" * 64})).status_code == 409
+    meaning = dict(
+        direction="uncertain",
+        wording='Uncertain "sleep" outcome',
+        scope="Group A",
+        comparator="Standard care",
+        timeframe="4 weeks",
+        uncertainty="Interval includes zero",
+    )
+    proposal = dict(
+        relation=rid,
+        action="propose",
+        reason="Check subgroup",
+        meaning=meaning,
+        fingerprint=item["fingerprint"],
+    )
+    await send(reviewer, proposal, 404)
+    await send(owner, {**proposal, "meaning": dict(meaning, direction="supports")}, 422)
+    await send(owner, proposal, 201)
+    await send(owner, proposal, 409)
+    assert (await client.get(REVIEWS, headers=reviewer)).json()[0]["reuse_pending"] == 1
+    assert (await client.get(REVIEWS, headers=owner)).json()[0]["reuse_pending"] == 0
+
+    async def decision(action, actor=reviewer, status=201):
+        item = await workspace(reviewer)
+        await send(
+            actor,
+            dict(
+                relation=rid,
+                action=action,
+                reason="Read the excerpt",
+                fingerprint=item["fingerprint"],
+            ),
+            status,
+        )
+
+    await decision("accept", owner, 404)
+    await decision("defer")
+    assert (await preview(owner, data)).status_code == 422
+    for action in ["return", "accept"]:
+        await send(owner, dict(proposal, fingerprint=(await workspace(owner))["fingerprint"]), 201)
+        await decision(action)
+    manifest = (await preview(owner, data)).json()
+    doc = next(n for n in manifest["nodes"] if n["kind"] == "finding")
+    assert (
+        doc["direction"] == "uncertain" and doc["audit"]["original"]["original"] == "Improved sleep"
+    )
+    assert doc["name"] == meaning["wording"] and doc["audit"]["original"]["document"][
+        "revision"
+    ] == str(source.id)
+    assert {r["role"] for r in manifest["relationships"]} == {
+        "located_in",
+        "documented_at",
+        "agent",
+        "target",
+    }
+    args = dict(data, fingerprint=manifest["fingerprint"])
+    assert (await download(other, args)).status_code == 404
+    package = await download(owner, args)
+    assert package.status_code == 200
+    assert package.content == (await download(owner, args)).content
+    assert package.headers["cache-control"] == "private, no-store"
+    with ZipFile(BytesIO(package.content)) as archive:
+        assert json.loads(archive.read("manifest.json")) == manifest
+        for member in archive.namelist():
+            content = archive.read(member).decode()
+            assert sent["question"] not in content and sent["author_id"] not in content
+            assert sent["reviewer_id"] not in content and sent["version"]["name"] not in content
+    await decision("exclude")
+    assert (await download(owner, args)).status_code == 422
+    entry.passage.note["fr"] = "Different"
+    assert (await preview(owner, refs)).status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_reuse_unlocated_is_ineligible(graph_case, db_session):
+    client, owner, _, _, submission, _ = await _submit_case(graph_case, db_session)
+    sent = (await client.post(REVIEWS, headers=owner, json=submission)).json()
+    path = REVIEWS + "/" + sent["id"] + "/reuse"
+    data = (await client.get(path, headers=owner)).json()
+    assert data["missing"] == 1 and not data["items"]
+    assert (
+        await client.post(
+            path + "/preview",
+            headers=owner,
+            json=dict(mode="references", relations=[sent["version"]["pins"][0]["relation"]]),
+        )
+    ).status_code == 422
+
+
 def test_migration_round_trip():
     path = Path(__file__).parents[1] / "alembic" / "versions" / "040_research_graphs.py"
     spec = spec_from_file_location("research_graph_migration", path)

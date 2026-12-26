@@ -1,3 +1,8 @@
+## Reviewed reuse · implementation plan
+
+Build ALG-CORE-07 in the existing named review. Verify source editions, bind proposed meaning to evidence, require a separate decision and explicit selection, then preview and export scoped records or references alone. Do not copy personal notes, release a practitioner card or write to another team's database.
+Verify authorization, drift, excluded data and repeatability with API tests, real mobile and desktop cases, a disposable Neo4j import twice and an isolated migration rehearsal. Treat test decisions as workflow checks only. Promote dev first and preserve unrelated corpus writes.
+
 ## Four real-data journeys · 26 December 2026
 
 - [x] ALG-INT-04 · P1 · `frontend/src/components/research/Journeys.tsx:1`, `frontend/src/components/research/Contribute.tsx:1`, `backend/app/services/finding_request.py:1` and `backend/data/publication_passages.json:1`. Connect public reading modes and separate private preparation and review queues. Send a single version-bound correction request or save a private dossier for explicit submission. Preserve the shared graph, existing personal selections and private notes. Verified the five publication bindings against original XML and graph evidence, including Deare (Analysis 2.1) and Zhang (Table 2). The first institutional position covers adult fibromyalgia and acupuncture in France. No human clinical validation or automatic publication. Independent structured reuse remains under ALG-CORE-07.

@@ -34,6 +34,7 @@ export interface CardRevision extends CardText {
 }
 
 export interface ReviewEntry {
+  reuse_pending?: number;
   card_stage: 'private' | 'submitted' | EditorialAction | null;
   id: string;
   version: GraphVersion;

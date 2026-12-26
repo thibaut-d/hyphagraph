@@ -19,10 +19,13 @@ from app.schemas.research_review import (
     ReviewEntry,
     Submission,
 )
+from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services.finding_request import FindingRequests
 from app.services.research_graph import ResearchGraphService
 from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
+from app.services.reuse_package import archive
+from app.services.reviewed_reuse import Reuse, conflict
 from app.services.trial_search import TrialSearch
 
 router = APIRouter(prefix="/research-graphs", tags=["research graphs"])
@@ -140,6 +143,44 @@ async def submit(
     data: Submission, journal: ResearchReviewService = Depends(reviews)
 ) -> ReviewDetail:
     return await journal.submit(data)
+
+
+@router.get("/reviews/{review_id}/reuse")
+async def reuse_workspace(
+    review_id: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> dict:
+    return await Reuse(journal).workspace(review_id)
+
+
+@router.post("/reviews/{review_id}/reuse", status_code=201)
+async def reuse_action(
+    review_id: UUID, data: ReuseCommand, journal: ResearchReviewService = Depends(reviews)
+) -> dict:
+    return await Reuse(journal).record(review_id, data)
+
+
+@router.post("/reviews/{review_id}/reuse/preview")
+async def reuse_preview(
+    review_id: UUID, data: Selection, journal: ResearchReviewService = Depends(reviews)
+) -> dict:
+    return await Reuse(journal).preview(review_id, data)
+
+
+@router.post("/reviews/{review_id}/reuse/download")
+async def reuse_download(
+    review_id: UUID, data: Download, journal: ResearchReviewService = Depends(reviews)
+) -> Response:
+    manifest = await Reuse(journal).preview(review_id, data)
+    if manifest["fingerprint"] != data.fingerprint:
+        raise conflict()
+    return Response(
+        content=archive(manifest),
+        media_type="application/zip",
+        headers={
+            "Cache-Control": "private, no-store",
+            "Content-Disposition": f'attachment; filename="research-{data.fingerprint[:12]}.zip"',
+        },
+    )
 
 
 @router.get("/reviews/{review_id}")

@@ -9,6 +9,7 @@ from app.models.research_graph import (
     ResearchDecision,
     ResearchGraph,
     ResearchReview,
+    ReuseEvent,
 )
 from app.models.research_graph import (
     ResearchGraphRevision as Revision,
@@ -129,8 +130,25 @@ class ResearchReviewService:
         stages = await practitioner_card.stages(
             self.db, self.actor, [key for *_, key in entries if key is not None]
         )
+        pending = {}
+        if entries:
+            rows = await self.db.execute(
+                select(ReuseEvent.review_id, ReuseEvent.relation_id, ReuseEvent.action)
+                .where(ReuseEvent.review_id.in_([r.id for r, *_ in entries]))
+                .order_by(ReuseEvent.number)
+            )
+            for key, relation, state in rows:
+                pending.setdefault(key, {})[relation] = state
         return [
             ReviewEntry(
+                reuse_pending=(
+                    sum(
+                        state == ("propose" if review.reviewer_id == self.actor else "return")
+                        for state in pending.get(review.id, {}).values()
+                    )
+                    if revision.is_current and action != "revise"
+                    else 0
+                ),
                 card_stage=stages.get(key),
                 id=review.id,
                 received=review.reviewer_id == self.actor,
