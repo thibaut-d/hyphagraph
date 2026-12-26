@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-203) contains 2,895
-selected sources, 18,983 active relations, 1,168 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-202) contains 2,895
+selected sources, 19,037 active relations, 1,161 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-203/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-202/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4144,8 +4144,37 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,957 active relations, 1,175 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-201/verifie.csv`.
   - PMIDs: 36805590, 36645193, 36565010, 36542785, 36504248, 36076626, 35914641, 35879124, 35779457, 35633383.
-- [ ] PAIN-MA-202 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:13:55Z
+- [x] PAIN-MA-202 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:13:55Z | Done: 2026-12-26T17:27:28Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-202/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 350k tokens in all. Eight sources are abstract only (none in PMC;
+    ScienceDirect, gastrojournal.org, tandfonline and a repository returned bot checks).
+    41453098 was read as the version of record on jgld.ro; 41077057 from its accepted manuscript
+    in the White Rose repository.
+  - Three sources stay without relation: 41604554 (point estimates without interval), 41453098
+    (network estimates only in figure images) and 40929652 (SUCRA only).
+  - Claude Code review, 31 rows set to uncertain: the three favourable FMT rows of 42162772
+    (per-protocol and study-feature subgroups while ITT is not significant), the GI-infection
+    antibiotic row of 41860116 (sensitivity analysis), the two moxibustion rows of 41707883
+    (orientation inferred), the 18 rows of 41077057 whose values appear only in the accepted
+    manuscript, and the seven tenapanor rows of 41342330 (an abdominal-pain estimate that does
+    not fit its interval in the same abstract). The 15 abstract-confirmed rows of 41077057 keep
+    their polarity.
+  - Correction during review: my first check flagged all 33 rows of 41077057 as manuscript-only,
+    because the abstract prints decimals with a middle dot; after normalising, 18 were. The batch
+    was re-merged and re-validated before admission.
+  - Drafters' deferrals accepted: estimates without interval or not fitting it; figure-only
+    network estimates; rankings; ranges across studies; narrative.
+  - Admitted 54 of 54 under the ingestion lock, after a demo backup (`hyphagraph-20261226T172509Z-pre-pain-ma-202.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 54: 32 uncertain, 20 supporting,
+    1 neutral, 1 contradicting.
+  - Entity resolution: cognitive-behavioral-therapy -> cognitive-behavioural-therapy (3). New
+    slugs to watch: hypnotherapy (beside gut-directed-hypnotherapy), abdominal-cramping,
+    abdominal-discomfort, abdominal-fullness, natural-fruits, inulin-based-composite-foods and
+    eleven behavioural-therapy network nodes of 41077057 (for example
+    minimal-contact-disease-self-management, digital-gut-directed-hypnotherapy, stress-management).
+  - Corpus after: 19,037 active relations, 1,161 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-202/verifie.csv`.
   - PMIDs: 42162772, 41860116, 41707883, 41604554, 41453098, 41401051, 41342330, 41217200, 41077057, 40929652.
 - [x] PAIN-MA-203 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:13:59Z | Done: 2026-12-26T17:23:59Z
@@ -4175,10 +4204,10 @@ The remaining 825 older sources are not batched yet.
     API error. Register `PAIN-MA-203/verifie.csv`.
   - PMIDs: 40735813, 40715773, 40358469, 40179285, 39998756, 39854263, 39780334, 39576289, 39407084, 39235428.
 - [ ] PAIN-MA-204 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:25:08Z
   - PMIDs: 39013599, 38777133, 38754307, 38711328, 38661391, 38479936, 38253876, 38199885, 38199049, 38047738.
 - [ ] PAIN-MA-205 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:25:15Z
   - PMIDs: 37823411, 37341454, 37328079, 37068773, 37038318, 36867517, 36719820, 36656484, 36649166, 36573039.
 - [ ] PAIN-MA-206 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
