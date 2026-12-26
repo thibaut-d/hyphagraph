@@ -187,9 +187,15 @@ async def test_question_follows_pair_not_review_grant(graph_case, db_session):
     detail = await client.get(REVIEWS + "/" + shared.json()["id"], headers=reviewer)
     assert detail.status_code == 200 and text not in detail.text and note["id"] not in detail.text
     assert (await client.get(listing, headers=reviewer)).status_code == 404
+    search = change + "/trials"
+    assert (await client.get(search, headers=reviewer)).status_code == 404
+    unknown = await client.get(search, headers=owner)
+    assert unknown.status_code == 200 and unknown.json() is None
+    assert "no-store" in unknown.headers["cache-control"]
     assert (await client.post(change, headers=reviewer, json=dict(text="Other"))).status_code == 404
     edit = await client.post(change, headers=owner, json=dict(text="  Next wording  "))
     assert edit.status_code == 201 and edit.json()["previous_id"] == note["id"]
+    assert (await client.get(search, headers=owner)).status_code == 409
     assert edit.json()["text"] == "Next wording" and edit.json()["evidence"] == note["evidence"]
     assert (await client.post(change, headers=owner, json=dict(text="Stale"))).status_code == 409
     assert (await client.get(listing, headers=owner)).json() == [edit.json()]
@@ -199,6 +205,7 @@ async def test_question_follows_pair_not_review_grant(graph_case, db_session):
     )
     fresh = (await client.get(listing, headers=owner)).json()[0]
     assert fresh["changed"] and fresh["evidence"] == note["evidence"]
+    assert (await client.get(path + "/" + fresh["id"] + "/trials", headers=owner)).status_code == 422
     assert (
         await client.post(path + "/" + fresh["id"], headers=owner, json=dict(text="New"))
     ).status_code == 422

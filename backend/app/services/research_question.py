@@ -12,6 +12,7 @@ from app.schemas.research_graph import FindingRef, GraphCreate
 from app.schemas.research_question import Anchor, Ask, CreatedQuestion, Question, Reword
 from app.services.inference_service import InferenceService
 from app.services.research_graph import ChangedEvidence, ResearchGraphService, _snapshot, utc
+from app.services.trial_search import TrialSearch, search_reports
 from app.utils.errors import AppException, ErrorCode
 
 
@@ -166,14 +167,11 @@ class ResearchQuestions:
                 q.changed = True
         return notes
 
-    async def edit(self, question_id: UUID, data: Reword) -> Question:
-        row = (
-            await self.db.execute(
-                self._owned()
-                .where(ResearchQuestion.id == question_id)
-                .with_for_update(of=ResearchQuestion)
-            )
-        ).one_or_none()
+    async def _current(self, question_id: UUID, *, lock: bool):
+        stmt = self._owned().where(ResearchQuestion.id == question_id)
+        if lock:
+            stmt = stmt.with_for_update(of=ResearchQuestion)
+        row = (await self.db.execute(stmt)).one_or_none()
         if not row:
             raise missing()
         note, version, graph = row
@@ -191,6 +189,16 @@ class ResearchQuestions:
             != current.evidence
         ):
             raise ChangedEvidence()
+        return note, version, current, reading
+
+    async def search(self, question_id: UUID) -> TrialSearch | None:
+        _, _, current, reading = await self._current(question_id, lock=False)
+        relations = {r.id: r for group in reading.relations_by_kind.values() for r in group}
+        a, b = current.evidence
+        return search_reports(relations[a.pin.relation], relations[b.pin.relation])
+
+    async def edit(self, question_id: UUID, data: Reword) -> Question:
+        note, version, current, _ = await self._current(question_id, lock=True)
         edited = ResearchQuestion(
             revision_id=version.id,
             author_id=self.graphs.owner,

@@ -1,6 +1,6 @@
 [
   {
-    "revision": 1,
+    "revision": 2,
     "pmid": "29220534",
     "doi": "10.1093/pm/pnx263",
     "design": {
@@ -120,6 +120,176 @@
             }
           }
         }
+      },
+      "nhp_pain": {
+        "outcome": "pain",
+        "instrument": "nhp",
+        "label": {
+          "fr": "Douleur",
+          "en": "Pain"
+        },
+        "row": "NHP pain",
+        "table": 2,
+        "page": 621,
+        "visits": {
+          "baseline": {
+            "anchor": "baseline",
+            "months_after": 0,
+            "observations": {
+              "acupuncture": {
+                "mean": 82.56,
+                "sd": 28
+              },
+              "sham": {
+                "mean": 65.22,
+                "sd": 30.53
+              },
+              "simulated": {
+                "mean": 67.92,
+                "sd": 32.66
+              }
+            }
+          },
+          "end": {
+            "anchor": "treatment_end",
+            "months_after": 0,
+            "observations": {
+              "acupuncture": {
+                "mean": 19.72,
+                "sd": 31.94
+              },
+              "sham": {
+                "mean": 53.49,
+                "sd": 35.07
+              },
+              "simulated": {
+                "mean": 46.55,
+                "sd": 34.24
+              }
+            }
+          },
+          "month": {
+            "anchor": "treatment_end",
+            "months_after": 1,
+            "observations": {
+              "acupuncture": {
+                "mean": 18.3,
+                "sd": 30.36
+              },
+              "sham": {
+                "mean": 55.68,
+                "sd": 36.64
+              },
+              "simulated": {
+                "mean": 73.42,
+                "sd": 32.17
+              }
+            }
+          },
+          "late": {
+            "anchor": "treatment_end",
+            "months_after": 3,
+            "observations": {
+              "acupuncture": {
+                "mean": 18.64,
+                "sd": 29.9
+              },
+              "sham": {
+                "mean": 57.9,
+                "sd": 39.31
+              },
+              "simulated": {
+                "mean": 72.28,
+                "sd": 33.71
+              }
+            }
+          }
+        }
+      },
+      "nhp_sleep": {
+        "outcome": "sleep-disturbances",
+        "instrument": "nhp",
+        "label": {
+          "fr": "Sommeil",
+          "en": "Sleep"
+        },
+        "row": "NHP sleep",
+        "table": 2,
+        "page": 621,
+        "visits": {
+          "baseline": {
+            "anchor": "baseline",
+            "months_after": 0,
+            "observations": {
+              "acupuncture": {
+                "mean": 59.76,
+                "sd": 36.06
+              },
+              "sham": {
+                "mean": 54.4,
+                "sd": 34.3
+              },
+              "simulated": {
+                "mean": 58.94,
+                "sd": 35.31
+              }
+            }
+          },
+          "end": {
+            "anchor": "treatment_end",
+            "months_after": 0,
+            "observations": {
+              "acupuncture": {
+                "mean": 23.3,
+                "sd": 34.86
+              },
+              "sham": {
+                "mean": 41.13,
+                "sd": 36.08
+              },
+              "simulated": {
+                "mean": 51.14,
+                "sd": 36.83
+              }
+            }
+          },
+          "month": {
+            "anchor": "treatment_end",
+            "months_after": 1,
+            "observations": {
+              "acupuncture": {
+                "mean": 12.73,
+                "sd": 26.04
+              },
+              "sham": {
+                "mean": 40.1,
+                "sd": 35.49
+              },
+              "simulated": {
+                "mean": 59.95,
+                "sd": 38.91
+              }
+            }
+          },
+          "late": {
+            "anchor": "treatment_end",
+            "months_after": 3,
+            "observations": {
+              "acupuncture": {
+                "mean": 9.7,
+                "sd": 19.95
+              },
+              "sham": {
+                "mean": 47.91,
+                "sd": 38.24
+              },
+              "simulated": {
+                "mean": 63.32,
+                "sd": 38.62
+              }
+            }
+          }
+        }
       }
     },
     "contrasts": {
@@ -173,7 +343,7 @@
     }
   },
   {
-    "revision": 1,
+    "revision": 2,
     "pmid": "16770975",
     "doi": "10.4065/81.6.749",
     "design": {
@@ -266,6 +436,75 @@
               "simulation": {
                 "mean": 6.4,
                 "sd": 2.1
+              }
+            }
+          }
+        }
+      },
+      "rest": {
+        "outcome": "rest",
+        "instrument": "fiq",
+        "label": {
+          "fr": "Repos",
+          "en": "Rest"
+        },
+        "row": "Rest",
+        "table": 3,
+        "page": 755,
+        "visits": {
+          "baseline": {
+            "anchor": "baseline",
+            "months_after": 0,
+            "observations": {
+              "electroacupuncture": {
+                "mean": 6.9,
+                "sd": 2.1
+              },
+              "simulation": {
+                "mean": 7.3,
+                "sd": 2.4
+              }
+            }
+          },
+          "end": {
+            "anchor": "treatment_end",
+            "months_after": 0,
+            "observations": {
+              "electroacupuncture": {
+                "mean": 5.6,
+                "sd": 2.9
+              },
+              "simulation": {
+                "mean": 6.4,
+                "sd": 3
+              }
+            }
+          },
+          "month": {
+            "anchor": "treatment_end",
+            "months_after": 1,
+            "observations": {
+              "electroacupuncture": {
+                "mean": 5.9,
+                "sd": 3.1
+              },
+              "simulation": {
+                "mean": 6.8,
+                "sd": 2.2
+              }
+            }
+          },
+          "late": {
+            "anchor": "treatment_end",
+            "months_after": 7,
+            "observations": {
+              "electroacupuncture": {
+                "mean": 6.1,
+                "sd": 2.9
+              },
+              "simulation": {
+                "mean": 6.3,
+                "sd": 2.5
               }
             }
           }

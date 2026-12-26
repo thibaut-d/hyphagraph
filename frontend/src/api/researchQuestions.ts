@@ -28,8 +28,27 @@ type Ask = {
   via: string;
   focus?: string;
 } & ({ name: string } | { graph_id: string; number: number });
+type Label = { fr: string; en: string };
+export interface TrialHit {
+  pmid: string;
+  doi: string;
+  kind: 'table' | 'abstract' | 'related';
+  method: Label;
+  rows: string[];
+  page: number | null;
+  table: number | null;
+  group: Label | null;
+  visits: { months_after: number | null; means: number[] }[];
+}
+export interface TrialSearch {
+  label: Label;
+  outcomes: Label[];
+  reports: TrialHit[];
+}
 const root = '/research-graphs';
 export const researchQuestions = {
+  trials: (id: string) =>
+    apiFetch<TrialSearch | null>(root + '/questions/' + encodeURIComponent(id) + '/trials'),
   ask: (data: Ask) =>
     apiFetch<{ graph: GraphSnapshot; question: Question }>(root + '/questions', {
       method: 'POST',
