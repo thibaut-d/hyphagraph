@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-208) contains 2,895
-selected sources, 19,217 active relations, 1,127 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-209) contains 2,895
+selected sources, 19,261 active relations, 1,119 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-208/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-209/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4330,8 +4330,26 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,217 active relations, 1,127 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-208/verifie.csv`.
   - PMIDs: 38830028, 38824212, 38317498, 38158505, 38116697, 38042364, 37814094, 36826790, 36809734, 36738959.
-- [ ] PAIN-MA-209 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:50:10Z
+- [x] PAIN-MA-209 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:50:10Z | Done: 2026-12-26T18:05:43Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-209/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 240k tokens in all. Seven sources are abstract only; 40153322, 40153319
+    (publisher PDFs) and 38447702 (University of Zaragoza repository) were read as versions of record.
+  - Two sources stay without relation: 42776321 (trial-registration counts) and 39004771 (group SMDs
+    with no between-group test).
+  - Claude Code review, 11 rows set to uncertain: every favourable COMT row of 40153322 (Table II
+    prints an allele odds ratio outside its interval; the text denies a significant row), the
+    original-data subgroup of 40153319, the aquatic-exercise anxiety row of 39799663, the two
+    favourable rows of 39451074 (interventions pooled; an SMD of -3.01 in the same abstract) and the
+    two favourable ERP rows of 38447702 (bounds near the null; malformed coefficient nearby).
+  - Admitted 44 of 44 under the ingestion lock, after a demo backup (`hyphagraph-20261226T180348Z-pre-pain-ma-209.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 44: 23 neutral, 16 uncertain, 5 supporting.
+  - Entity resolution: pain-intensity -> pain (1), sleep-disturbance -> sleep-disturbances (2),
+    cognitive-behavioral-therapy -> cognitive-behavioural-therapy (1), usual-care ->
+    treatment-as-usual (1). New slugs to watch: mindfulness-based-therapy, education-therapy,
+    fibromyalgia-treatments, circulating-insulin-like-growth-factor-1, ERP component slugs.
+  - Corpus after: 19,261 active relations, 1,119 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-209/verifie.csv`.
   - PMIDs: 42776321, 40153322, 40153319, 39799663, 39451074, 39225326, 39051168, 39004771, 38447702, 38387108.
 - [ ] PAIN-MA-210 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T18:02:03Z
