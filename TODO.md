@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-228) contains 2,895
-selected sources, 19,913 active relations, 982 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-231) contains 2,895
+selected sources, 20,003 active relations, 961 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-228/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-231/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4590,6 +4590,9 @@ The remaining 825 older sources are not batched yet.
     `batch-tools/nopmc-brief.py` the rule that any qualifier in a slug must also be a `subgroup.*` key.
   - Same defect in PAIN-MA-210: `home-based-exercise-program` resolved to `exercise` for the two
     37909314 rows versus no exercise; add `subgroup.agent.setting` = home-based in the same revision.
+  - Also PAIN-MA-233: `serious-adverse-events` resolved to `adverse-events` for three rows of 33090385, which
+    also has plain adverse-event rows; seriousness survives only in `outcome_measure`. Add
+    `subgroup.target.seriousness` = serious to those three revisions.
 - [x] PAIN-MA-222 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:50:37Z | Done: 2026-12-26T20:58:24Z
   - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-222/BRIEF.md` (endometriosis brief as in
@@ -4706,14 +4709,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,827 active relations, 997 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-230/verifie.csv`.
   - PMIDs: 29602980, 29154402, 29105527, 29032946, 28980317, 28926725, 28874260, 28865548, 28864044, 28712793.
-- [ ] PAIN-MA-231 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-231 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:10:59Z | Done: 2026-12-26T21:37:57Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-231/BRIEF.md` (axial spondyloarthritis brief as in
+    PAIN-MA-99, no-PMC rule as in PAIN-MA-181), about 225k tokens in all.
+  - group a: set to uncertain the six echocardiographic mean differences of 35259478 (direction of the differences not stated; its odds ratio for diastolic dysfunction is kept) and the physical function row of 35437893 (scale not named). Biologic quality of life rows of 35339841 and aerobic exercise rows of 35274458 are kept. 35461744 (no estimates; the publisher PDF returned a bot check) stays without relation.
+  - group b: set to uncertain the IL-17 inhibitor harm rows of 35188599 (risk differences with a P value only) and the population-stratified IL-1 rows of 34762200 (variant attributed from the surrounding sentences). Klebsiella rows of 35019225, overall IL-1 rows and the tapering and withdrawal rows of 34864896 (rheumatoid arthritis and axial spondyloarthritis pooled, population in scope; an Aalborg repository copy returned a bot check) are kept. 35139766 (no estimates) stays without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (an interval contradicting its P value, statements without estimate, sensitivity analyses, bioinformatics, narrative).
+  - Admitted 41 of 41 under the ingestion lock, after a demo backup (`hyphagraph-20261226T213617Z-pre-pain-ma-231.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 41: 20 uncertain, 19 supporting, 2 neutral.
+  - Entity resolution: c-reactive-protein -> crp (1). New slugs to watch: group-based-exercise, left-ventricular-diastolic-dysfunction, isovolumetric-relaxation-time, left-ventricular-end-diastolic-diameter, left-ventricular-end-systolic-diameter, infections-and-infestations, klebsiella-pneumoniae-fecal-presence, anti-klebsiella-pneumoniae-iga, anti-klebsiella-pneumoniae-igg, biologic-or-targeted-synthetic-dmard-tapering, tnf-inhibitor-withdrawal, inflammatory-arthritis-flare, il1a-rs1800587, il1f7-rs3811047.
+  - Corpus after: 20,003 active relations, 961 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-231/verifie.csv`.
   - PMIDs: 35461744, 35437893, 35339841, 35274458, 35259478, 35188599, 35139766, 35019225, 34864896, 34762200.
-- [ ] PAIN-MA-232 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-232 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:11:17Z | Done: 2026-12-26T21:37:49Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-232/BRIEF.md` (axial spondyloarthritis brief as in
+    PAIN-MA-99, no-PMC rule as in PAIN-MA-181), about 225k tokens in all.
+  - group a: set to uncertain the two neurological-function mean differences of 34598150 (scale and direction not stated; the JNS copy returned 403). The neutrophil-to-lymphocyte ratio row of 34548002 is kept. 34509243, 34101025 and 33993905 (no estimates) stay without relation.
+  - group b: drafts kept as written (TNF polymorphism rows of 33877454 and 33557638, rs1799724 being TNF -857 so the two reviews disagree visibly; sex differences in disease activity of 33795327 and MRI change under TNF inhibitors of 33506749, both read as versions of record from the publisher). 33468245 (guideline; BMC returned 503) stays without relation.
+  - Eight sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (an estimate outside its interval, figure-only values, sensitivity analyses, statements without estimate, narrative).
+  - Admitted 16 of 16 under the ingestion lock, after a demo backup (`hyphagraph-20261226T213343Z-pre-pain-ma-232.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 16: 9 supporting, 5 neutral, 2 uncertain.
+  - Entity resolution: none. New slugs to watch: anterior-cervical-approach, neutrophil-to-lymphocyte-ratio, tnf-alpha-850-c-t-polymorphism, tnf-rs769178.
+  - Corpus after: 19,929 active relations, 976 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-232/verifie.csv`.
   - PMIDs: 34598150, 34548002, 34509243, 34101025, 33993905, 33877454, 33795327, 33557638, 33506749, 33468245.
-- [ ] PAIN-MA-233 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-233 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:11:36Z | Done: 2026-12-26T21:37:53Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-233/BRIEF.md` (axial spondyloarthritis brief as in
+    PAIN-MA-99, no-PMC rule as in PAIN-MA-181), about 225k tokens in all.
+  - group a: set to uncertain the favourable drug-class subgroup rows of 33090385 (version of record, publisher PDF; tocilizumab is listed among the TNF inhibitors and IL-17 and IL-6 antagonists are pooled); its overall rows are kept. ERAP2 rows of 33401999 are kept. 33378002, 33369094 and 33340056 (no estimates) stay without relation.
+  - group b: drafts kept as written (pregnancy outcomes in axial spondyloarthritis of 33065422, its caesarean row already uncertain; secukinumab drug survival of 32946076 and biologic remission of 32696064, already uncertain; BMI and disease activity of 32799405; dementia risk of 32715652). The ScienceDirect copy of 33065422 returned a bot check.
+  - Eight sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (an estimate outside its interval, percentages without intervals, ranges without pooling, subgroup-difference tests, narrative).
+  - Admitted 33 of 33 under the ingestion lock, after a demo backup (`hyphagraph-20261226T213514Z-pre-pain-ma-233.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 33: 9 supporting, 9 neutral, 8 contradicting, 7 uncertain.
+  - Entity resolution: pre-eclampsia -> preeclampsia (1), serious-adverse-events -> adverse-events (3; seriousness kept only in outcome_measure, see PAIN-MA-221). New slugs to watch: erap2-rs2248374, erap2-rs2549782, interleukin-antagonists, drug-survival, overweight-or-obesity, elective-cesarean-section.
+  - Corpus after: 19,962 active relations, 969 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-233/verifie.csv`.
   - PMIDs: 33401999, 33378002, 33369094, 33340056, 33090385, 33065422, 32946076, 32799405, 32715652, 32696064.
 - [ ] PAIN-MA-234 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
@@ -4801,6 +4834,54 @@ The remaining 825 older sources are not batched yet.
   - PMIDs: 28421263, 28419845, 28408275, 28405734, 28339429, 28274883, 28219882, 28179092, 28166427, 28158150.
 
 ## Knowledge workbench
+
+### AlgiaGraph and DoloClic · 26 December 2026
+
+Objective. Assess whether the general workbench can also draft, exercise and
+transfer the capabilities ANALGESIA describes. Assume an unvalidated AI-assisted
+workspace and an independent external decision on every reuse. No partner
+agreement, patient data, clinical validation or target format assumed.
+
+Plan. Check public statements against the workbench plan, inspect documentary,
+question, review and export services and the offline UI, then propose a bounded
+pilot. Verify source passages, run focused offline tests and check the links.
+Watch for unsupported clinical inferences, omitted exceptions, lost provenance
+and treating a simulated handoff or a timing rehearsal as a measured result.
+
+- [x] DC-00 · [Compared the public scope, implementation and proposed use](docs/ideas/algiagraph-doloclic.md)
+  at `cae5e72`. Checked ANALGESIA and HAS passages, local links and the
+  illustrative two-page discussion brief. 42 backend checks passed for
+  documentary descriptions, choices, export, policy, review, protocol and
+  KW-11 safeguards. 53 frontend checks passed for projection, referral,
+  submissions, editorial files, impact, reassessment and retraction.
+  Documentation only. Start with DC-01. External compatibility, clinical
+  validity and measured time savings remain unestablished.
+- [ ] DC-01 · Major · `backend/app/services/workbench_export.py:95` and
+  `backend/app/services/export_service.py:618` · Current graph data and a simulated
+  choice package cannot independently replay a selected conclusion. Define a
+  readable and structured export for an authorized snapshot, branch or computed
+  result. Start with one R17 destination. Preserve dependencies, exceptions,
+  contrary evidence, allowed locators, input revisions, policies, AI and human
+  provenance, omissions and derivation. Reject missing essential context.
+  Verify recipient-side replay without the original UI or a new model call.
+- [ ] DC-02 · Major · `backend/app/services/workbench_documentary.py:1` and
+  `backend/app/schemas/workbench.py:218` · Instrument descriptions cannot select
+  or score a questionnaire. Add an isolated, deterministic simulation on
+  fictional cases beyond KW-14. Test eligibility, permissions, version,
+  branching, boundary scores and missing answers. Verify that a positive
+  screen cannot establish a diagnosis or activate treatment.
+- [ ] DC-03 · Major · `backend/app/services/workbench_question.py:41` · The
+  current projection rejects nested conditions and cannot replay a changing
+  case. Extend the shared evaluator and explain each path, alternative,
+  restriction and unknown. Test separate established-diagnosis scenarios
+  for drug and non-drug options, referral, coordination and a second visit.
+  Compare the trace before and after a single change and round-trip via DC-01.
+- [ ] DC-04 · Major · `backend/app/services/workbench_review.py:253` and
+  `docs/product/knowledge-workbench/extensions.md:129` · Internal decisions do
+  not track downstream reuse. Rehearse keeping, amending, rejecting or deferring
+  one item in a separate recipient record. Trace a revised or withdrawn source
+  to affected selections only. Preserve the earlier record. Tie format checks
+  to KW-16 and measure end-to-end editorial time and quality under KW-15.
 
 - [x] ALG-CORE-11 · Documented the [four functional roles](docs/product/UX.md#functional-roles) and the human approval requirement. Verified the role labels and links from the project and workbench READMEs. Documentation only.
 
