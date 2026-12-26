@@ -4788,7 +4788,7 @@ The remaining 825 older sources are not batched yet.
   - Admitted 34 of 34 under the ingestion lock, after a demo backup (`hyphagraph-20261226T220314Z-pre-pain-ma-237.dump`) and a clean
     rolled-back preview at the first attempt. Read back 34: 11 supporting, 11 contradicting, 8 uncertain, 4 neutral.
   - Entity resolution: serious-adverse-events -> adverse-events (1, 28717941; seriousness kept only in outcome_measure, see PAIN-MA-221). New slugs to watch: non-tnf-inhibitor-biologics, il23r-rs10889677, resistin, hla-b-2702, hla-b-2704, family-history-of-ankylosing-spondylitis, peripheral-joint-involvement, hip-joint-involvement.
-  - Corpus after: 20,191 active relations, 915 sources uncovered. Readings re-warmed with no
+  - Corpus after: 20,122 active relations, 932 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-237/verifie.csv`.
   - PMIDs: 29544750, 29290311, 29290076, 29198991, 28985620, 28860095, 28717941, 28551823, 28526894, 28434410.
 - [x] PAIN-MA-238 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
