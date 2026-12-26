@@ -122,13 +122,15 @@ export function OutcomeSummary({
     <>
       {back}
       <SectionCard title={title(current)} subtitle={counts(current)}>
-        <Stack gap={1.5}>
-          <Typography variant="body2">{t('outcomes.limit')}</Typography>
-          {!hasPassages && <Typography variant="body2">{t('outcomes.noPassage')}</Typography>}
-          <Typography variant="body2" color="text.secondary">
-            {t('outcomes.notCombined')}
+        {!hasPassages && <Typography variant="body2">{t('outcomes.noPassage')}</Typography>}
+        <Box component="details">
+          <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
+            {t('outcomes.method')}
+          </Box>
+          <Typography variant="body2">
+            {t('outcomes.limit')} {t('outcomes.notCombined')}
           </Typography>
-        </Stack>
+        </Box>
         <Stack divider={<Divider />}>
           {current.groups.map(({ claim, located, conflict: flags }) => {
             const multiple =
@@ -146,7 +148,26 @@ export function OutcomeSummary({
                       ? t('outcomes.' + claim.comparator_category)
                       : (comparator ?? t('outcomes.' + claim.comparator_category))}
                   </Typography>
-                  {multiple && <Typography variant="body2">{t('outcomes.varied')}</Typography>}
+                  {multiple && (
+                    <Box component="details">
+                      <Box
+                        component="summary"
+                        sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}
+                      >
+                        {t('outcomes.varied')}
+                      </Box>
+                      <Box component="ul" sx={{ pl: 2 }}>
+                        {claim.comparators
+                          .map((c) => participantName(c, i18n.language))
+                          .concat(claim.comparator_texts ?? [])
+                          .map((text, index) => (
+                            <Typography component="li" variant="body2" key={index}>
+                              {text}
+                            </Typography>
+                          ))}
+                      </Box>
+                    </Box>
+                  )}
                   {claim.qualifiers?.map((q, i) => (
                     <Typography variant="body2" key={i}>
                       {formatQualifier(q, t)}

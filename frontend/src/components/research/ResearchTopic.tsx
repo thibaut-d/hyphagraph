@@ -67,7 +67,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
           {t('reviewGraph.back')}
         </Button>
       )}
-      {!work && !(request.data && params.get('claim')) && (
+      {!work && !(request.data && (params.get('claim') || params.get('outcome'))) && (
         <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
           <Button
             component={RouterLink}
