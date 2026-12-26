@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-206) contains 2,895
-selected sources, 19,157 active relations, 1,140 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-207) contains 2,895
+selected sources, 19,182 active relations, 1,134 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-206/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-207/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4285,8 +4285,26 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,157 active relations, 1,140 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-206/verifie.csv`.
   - PMIDs: 41553631, 41448991, 41165594, 41092313, 41084233, 41075136, 40921017, 40681097, 40644616, 40418343.
-- [ ] PAIN-MA-207 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:37:30Z
+- [x] PAIN-MA-207 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:37:30Z | Done: 2026-12-26T17:54:38Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-207/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 210k tokens in all. All ten sources are abstract only (none in PMC; the
+    open PDF of 38942347 returned a bot check).
+  - Four sources stay without relation: 40010328 (rankings only), 39951225 (proportions without
+    interval), 39388256 and 38874670 (no estimates).
+  - Claude Code review, 6 rows set to uncertain: the placebo and adalimumab malignancy rows of
+    39625246 (time point inferred from the preceding sentence) and the four upadacitinib rows of
+    39162272 (the same SELECT-AXIS trials underlie upadacitinib rows admitted in PAIN-MA-99).
+  - Drafters' deferrals accepted: rankings, vote counts, proportions without interval, unclear
+    comparisons (the ASIA odds ratio of 40234285), narrative.
+  - Admitted 25 of 25 under the ingestion lock, after a demo backup (`hyphagraph-20261226T174958Z-pre-pain-ma-207.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 25: 13 supporting, 8 uncertain,
+    3 neutral, 1 contradicting.
+  - Entity resolution: pain-intensity -> pain (1, the December merge), parkinson-disease ->
+    parkinsons-disease (1). New slugs to watch: circulating-sclerostin (next to serum-sclerostin),
+    thoracic-level-fixation-and-decompression, neurodegenerative-diseases.
+  - Corpus after: 19,182 active relations, 1,134 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-207/verifie.csv`.
   - PMIDs: 40389051, 40234285, 40010328, 39951225, 39625246, 39447692, 39388256, 39162272, 38942347, 38874670.
 - [ ] PAIN-MA-208 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:50:00Z
