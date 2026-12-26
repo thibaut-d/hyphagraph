@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-245) contains 2,895
-selected sources, 20,368 active relations, 880 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-246) contains 2,895
+selected sources, 20,388 active relations, 873 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-245/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-246/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4895,14 +4895,34 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 20,368 active relations, 880 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-245/verifie.csv`.
   - PMIDs: 33218570, 33211331, 33070972, 33044909, 33002200, 32961632, 32896911, 32896478, 32608091, 32464073.
-- [ ] PAIN-MA-246 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-246 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:44:22Z | Done: 2026-12-26T22:50:50Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-246/BRIEF.md` (temporomandibular disorder brief as in
+    PAIN-MA-98, no-PMC rule as in PAIN-MA-181), about 200k tokens in all.
+  - group a: set to uncertain the pain-free mouth opening row of 32181811 (the results text says reduction where abstract and conclusions say improvement) and its masseter threshold row (interval split by a figure block). Its other cervical manual therapy rows are kept; the article was read as the version of record from Zenodo (CC BY 4.0) through the Zenodo files API after the plain file URL returned 403. 32421379 (Taylor & Francis returned a bot check), 32343959, 32083343 and 31982236 (no estimates) stay without relation.
+  - group b: set to uncertain the remaining favourable rows of 31870713 (other estimates of its abstract are off their intervals or misprinted; effect sizes near 3, the largest already uncertain). Arthroscopy injection row of 31895845 and botulinum toxin row of 31513934 (jpain.org returned a bot check) are kept. 31765633 and 31605905 (no estimates) stay without relation.
+  - Nine sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (estimates off their intervals, a misprinted bound, rankings, statements without estimate, per-study rows).
+  - Admitted 14 of 14 under the ingestion lock, after a demo backup (`hyphagraph-20261226T224925Z-pre-pain-ma-246.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 14: 9 uncertain, 4 supporting, 1 neutral.
+  - Entity resolution: pain-intensity -> pain (11), painful-temporomandibular-disorder -> painful-temporomandibular-disorders (1). New slugs to watch: cervical-manual-therapy, cervico-craniomandibular-manual-therapy, arthroscopy-with-intra-articular-injection, intra-articular-corticosteroid, arthroscopy-with-platelet-rich-plasma, arthroscopy-with-hyaluronic-acid, temporomandibular-joint-arthroscopy.
+  - Corpus after: 20,388 active relations, 873 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-246/verifie.csv`.
   - PMIDs: 32421379, 32343959, 32181811, 32083343, 31982236, 31895845, 31870713, 31765633, 31605905, 31513934.
-- [ ] PAIN-MA-247 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-247 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:44:27Z | Done: 2026-12-26T22:50:45Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-247/BRIEF.md` (temporomandibular disorder brief as in
+    PAIN-MA-98, no-PMC rule as in PAIN-MA-181), about 200k tokens in all.
+  - group a: drafts kept as written (bruxism row of 30888712; platelet-rich plasma rows of 30724168). 31482155, 31155735 and 30991812 (narrative, within-arm changes or per-study ranges only) stay without relation.
+  - group b: drafts kept as written (corticosteroid rows of 29182905, the success-rate row already uncertain). 29851110 (odds ratios without interval), 29320883 (prevalences without interval; Taylor & Francis and Trinity College copies returned bot checks), 29244893 and 28919368 (no estimates) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (estimates without interval, within-arm changes, per-study ranges, vote counts, narrative).
+  - Admitted 6 of 6 under the ingestion lock, after a demo backup (`hyphagraph-20261226T224817Z-pre-pain-ma-247.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 6: 4 supporting, 1 contradicting, 1 uncertain.
+  - Entity resolution: pain-intensity -> pain (3). New slugs to watch: arthrocentesis-or-arthroscopy-with-platelet-rich-plasma-or-growth-factor, intra-articular-corticosteroid-injection.
+  - Corpus after: 20,374 active relations, 877 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-247/verifie.csv`.
   - PMIDs: 31482155, 31155735, 30991812, 30888712, 30724168, 29851110, 29320883, 29244893, 29182905, 28919368.
 - [ ] PAIN-MA-248 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T22:44:29Z
   - PMIDs: 35226059, 34852989, 34735866, 34561729, 34516731, 34450274, 34326292, 34250930, 34049207, 33960180.
 - [ ] PAIN-MA-249 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
@@ -5034,6 +5054,17 @@ refer to `codex/research-integration` at `683589b` (deployment record
   six runs. Inspect the correction, return to the same branch and show its
   sources. Check missing citations and stale inputs. No live model call or
   DoloClic connector required.
+
+- [ ] JAN-06 · P1 · Integration `frontend/src/views/about/aboutPages.ts` ·
+  Update the live platform guide in French and English alongside the physician
+  pilot. Give decision-makers a short tour of provenance, limitations and
+  independent reuse decisions. Show users the four entries, warning, evidence
+  and fictional cases. Walk contributors through AI preparation, corrections
+  and human review of a specific revision. Check links on mobile and desktop
+  against the published screens and distinguish available features from plans.
+
+Implementation starts on `codex/physician-journeys` from `d24d469` in a
+separate worktree. Keep JAN-01–05 open until their full checks pass.
 
 #### Wider product work · after the meeting pilot
 
