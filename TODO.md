@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-257) contains 2,895
-selected sources, 20,677 active relations, 808 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-258) contains 2,895
+selected sources, 20,755 active relations, 787 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-257/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-258/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -5057,14 +5057,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 20,677 active relations, 808 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-257/verifie.csv`.
   - PMIDs: 35104332, 34961681, 34091377, 32552576, 32515018, 32293721, 32193827, 32146336, 31919565, 31635478.
-- [ ] PAIN-MA-258 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T23:25:54Z
+- [x] PAIN-MA-258 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:25:54Z | Done: 2026-12-26T23:31:51Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-258/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the occipital nerve block rows of 31568309 (control type not stated) and the inflammatory protein rows of 31465778 (no interval; effect-size type not named). Sacral neuromodulation rows of 30874835 were already uncertain (within-arm change). Acupuncture rows of 31204859 are kept. 30849922 (bare P values; tandfonline.com answered a bot check) stays without relation.
+  - group b: set to uncertain the botulinum toxin harm row of 30589800 (no interval) and the intravesical instillation row of 30552935 (overactive bladder and bladder pain pooled). Erenumab rows of 30793254, the other botulinum toxin rows of 30589800 and the secretagogue rows of 30088533 (version of record, gold OA at SciELO) are kept. 30056195 (within-arm change off its interval) stays without relation.
+  - Nine sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (bare P values, estimates off their intervals, single trials, derived numbers needed to treat, within-arm changes, narrative).
+  - Admitted 35 of 35 under the ingestion lock, after a demo backup (`hyphagraph-20261226T233038Z-pre-pain-ma-258.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 35: 20 supporting, 14 uncertain, 1 neutral.
+  - Entity resolution: migraine-frequency -> migraine (2), monthly-migraine-days -> migraine (2), monthly-headache-days -> headache (1), pain-intensity -> pain (5), c-reactive-protein -> crp (1); the measures stay in outcome_measure. New slugs to watch: greater-occipital-nerve-block, tumor-necrosis-factor, interleukin-2, transforming-growth-factor-beta, sacral-neuromodulation, acute-migraine-specific-medication-days, intestinal-secretagogues, spontaneous-bowel-movement-after-medication, global-symptom-relief.
+  - Corpus after: 20,755 active relations, 787 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-258/verifie.csv`.
   - PMIDs: 31568309, 31465778, 31204859, 30874835, 30849922, 30793254, 30589800, 30552935, 30088533, 30056195.
-- [ ] PAIN-MA-259 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T23:25:57Z
+- [x] PAIN-MA-259 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:25:57Z | Done: 2026-12-26T23:31:49Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-259/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the recurrence row of 29231356 (agent scope applied by assumption). Ketamine rows of 29404715 were already uncertain (single-arm proportions). Cochrane non-drug treatment rows of 30019814, the IBS urinary symptom rows of 29595038, the fibromyalgia cognition row of 29528888 and the other acupuncture row of 29231356 are kept. Unpaywall refused the group's queries, so no open-access check was done for these five.
+  - group b: set to uncertain the favourable CBT rows of 28984402 (its fatigue estimate is garbled; timeframe per estimate not stated; Wiley answered 403). Low FODMAP rows of 29129233, interleukin-6 rows of 28886490 and colonic immune cell rows of 28851005 are kept. 28884860 (no estimates) stays without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (garbled or missing estimates, domain effect sizes without interval, meta-regression, single studies, narrative).
+  - Admitted 29 of 29 under the ingestion lock, after a demo backup (`hyphagraph-20261226T232918Z-pre-pain-ma-259.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 29: 22 supporting, 7 uncertain.
+  - Entity resolution: interleukin-6 -> il-6 (2), cognitive-behavioral-therapy -> cognitive-behavioural-therapy (4), gastrointestinal-symptoms -> gastrointestinal-issues (1). New slugs to watch: physical-activity-programme, lower-urinary-tract-symptoms, pain-relief-of-30-percent-or-more, mucosal-cd3-t-cell-count, mucosal-cd4-t-cell-count.
+  - Corpus after: 20,720 active relations, 795 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-259/verifie.csv`.
   - PMIDs: 30019814, 29595038, 29528888, 29404715, 29231356, 29129233, 28984402, 28886490, 28884860, 28851005.
-- [ ] PAIN-MA-260 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T23:25:59Z
+- [x] PAIN-MA-260 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:25:59Z | Done: 2026-12-26T23:31:47Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-260/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the catamenial pneumothorax proportions of 28762057 (case reports and series, no interval) and the favourable Blastocystis rows of 28668983 (an erratum is listed and was not read); its neutral rows are kept. 28687050 (ranges of averages), 28617258 (within-arm narrative; iss.it answered a block page) and 28591499 (Markov model outputs) stay without relation.
+  - group b: set to uncertain the trigeminal threshold row of 28557358 (off the centre of its interval); its remote-area row is kept. The seminal zinc row of 28488229 was already uncertain (SMD of about 21, no interval). 28579409 (fertstert.org answered a bot check), 28508937 (prevalences without interval), 28438274 (no pooling) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (ranges across studies, prevalences without interval, model outputs, P inequalities, statements without estimate, narrative).
+  - Admitted 14 of 14 under the ingestion lock, after a demo backup (`hyphagraph-20261226T232817Z-pre-pain-ma-260.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 14: 11 uncertain, 2 neutral, 1 supporting.
+  - Entity resolution: none. New slugs to watch: endometrial-implants, diaphragmatic-perforations, pelvic-endometriosis, dientamoeba-fragilis-infection, seminal-plasma-zinc.
+  - Corpus after: 20,691 active relations, 804 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-260/verifie.csv`.
   - PMIDs: 28762057, 28687050, 28668983, 28617258, 28591499, 28579409, 28557358, 28508937, 28488229, 28438274.
 - [ ] PAIN-MA-261 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
