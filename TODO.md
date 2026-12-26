@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-180) contains 2,895
-selected sources, 18,175 active relations, 1,327 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-179) contains 2,895
+selected sources, 18,340 active relations, 1,318 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-180/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-179/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3490,8 +3490,39 @@ About 1,320 uncovered sources have no PMC full text and are not batched yet.
   - Corpus after: 17,921 active relations, 1,338 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-178/verifie.csv`.
   - PMIDs: 20459730, 20423209, 20406476, 20128021, 19706292, 19590596, 19220890, 19160338, 19160286, 19008265.
-- [ ] PAIN-MA-179 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-24T22:09:19Z
+- [x] PAIN-MA-179 Review 10 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T22:09:19Z | Done: 2026-12-26T15:34:30Z
+  - Three Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-179/BRIEF.md` (mixed brief adapted
+    from PAIN-MA-176), about 680k tokens in all. The session ended mid-draft on 2026-12-24 and the
+    sub-agents were resumed on 2026-12-26. Full text was read for 9 sources (most from PMC HTML
+    pages); the 2008 Cochrane NSAID review 18253976 was abstract only (PMC page behind a
+    reCAPTCHA, not passed) and stays without relation (no estimates in the abstract; its 2016
+    chronic-pain split 26863524 is admitted, PAIN-MA-158).
+  - Claude Code review, 116 rows set to uncertain: all 73 rows of three Cochrane reviews whose
+    later versions are admitted (16437491 by 31747470, PAIN-MA-169, whose pregnancy result
+    contradicts this one; 16034851 by 34580864; 15674876 by 33306198, PAIN-MA-147), so the same
+    trials would otherwise count twice; fifteen sex-composition, duration and study-population
+    subgroups of the 5-HT3 antagonist review 18242143; eight Comparison 5 subgroups and five
+    clinical-response rows (orientation of OR below 1 inferred) of the CBT review for chronic
+    fatigue 18646067; six moderator rows of the fibromyalgia level-of-care review 18627602; the six
+    rows of the 2007 Cochrane exercise review 17943797 (values only in the 2008-amended PMC
+    version, whose headline results differ from the abstract); both rows of the surgery review
+    17119962 (erratum PMC2899070 not read, behind a browser check); one resiniferatoxin row of
+    17943887 (study counts differ).
+  - Drafters' deferrals accepted: text and table disagreeing; estimates outside their interval;
+    single trials; interaction ratios; malformed tables; sensitivity analyses.
+  - Admitted 165 of 165 under the ingestion lock, after a demo backup (`hyphagraph-20261226T153101Z-pre-pain-ma-179.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 165: 117 uncertain, 35 supporting,
+    12 neutral, 1 contradicting.
+  - Entity resolution: cognitive-behavioral-therapy -> cognitive-behavioural-therapy (37);
+    pain-intensity -> pain (3); tender-point-count -> tender-points, psychological-distress ->
+    psychological-issues (2 each; the second alias is broad, to watch). New slugs to watch:
+    fibromyalgia-treatment-interventions, anxiety-depression-symptoms, global-function,
+    non-pharmacological-therapy, 5-ht3-receptor-antagonists,
+    non-constipated-irritable-bowel-syndrome, ischemic-colitis, acute-non-specific-low-back-pain,
+    instillation-pain, instillation-intolerance, hematuria.
+  - Corpus after: 18,340 active relations, 1,318 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-179/verifie.csv`.
   - PMIDs: 18646067, 18627602, 18253976, 18242143, 17943887, 17943797, 17119962, 16437491, 16034851, 15674876.
 - [x] PAIN-MA-180 Review 2 mixed-topic sources with PMC full text (titles in `new-batches-145.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-24T22:09:27Z | Done: 2026-12-26T15:29:29Z
@@ -3530,10 +3561,10 @@ The remaining 825 older sources are not batched yet.
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T15:26:18Z
   - PMIDs: 42127730, 42102910, 41979432, 41855532, 41761808, 41758738, 41702301, 41665881, 41587722, 41447907.
 - [ ] PAIN-MA-182 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T15:31:09Z
   - PMIDs: 41419079, 41380833, 41338448, 41317188, 41135726, 41017486, 41005283, 40923654, 40907337, 40905409.
 - [ ] PAIN-MA-183 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T15:31:13Z
   - PMIDs: 40774414, 40745408, 40721059, 40686153, 40675251, 40623663, 40609302, 40581284, 40517509, 40450807.
 - [ ] PAIN-MA-184 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
