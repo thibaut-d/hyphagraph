@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-197) contains 2,895
-selected sources, 18,809 active relations, 1,207 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-199) contains 2,895
+selected sources, 18,893 active relations, 1,192 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-197/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-199/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4024,17 +4024,69 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,809 active relations, 1,207 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-197/verifie.csv`.
   - PMIDs: 42105098, 42002161, 41823894, 41662208, 41643247, 41476427, 41275581, 41005108, 40965964, 40763906.
-- [ ] PAIN-MA-198 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:48:32Z
+- [x] PAIN-MA-198 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:48:32Z | Done: 2026-12-26T17:09:22Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-198/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 320k tokens in all. Nine sources are abstract only (none in PMC; Pure,
+    jpain.org, ScienceDirect, BMJ and LWW pages returned bot checks); 40311262 was read from its
+    accepted manuscript in the Ghent repository, not the version of record.
+  - Four sources stay without relation: 40739731 (rankings and SMDs without interval), 40403861
+    (ALE regions without statistics), 40101974 (no estimates) and 39812312 (GWAS loci without
+    effect estimates).
+  - Claude Code review, 16 rows set to uncertain: the eight long-term rows of 40449512 (comparator
+    mixes placebo, adjuvant, no intervention and usual care), the five cognition rows of 40562264
+    judged as worse performance (orientation taken from the authors' wording; the same abstract
+    prints an attention estimate far from its interval's midpoint), the long-term disability row
+    of 40266700 (interval includes 0, yet the conclusion calls it clinically relevant) and two
+    cupping-variant rows of 40127849 (interval errors elsewhere in the same abstract). Thirteen
+    were uncertain at drafting: the nine within-group muscle-structure rows of 40311262 (values
+    read from rendered figures), the two basivertebral-nerve rows of 40229490 (single-arm
+    baselines pooled as controls) and two cupping rows (direction not stated).
+  - Drafters' deferrals accepted: estimates without interval or outside their interval; rankings;
+    single-study subgroups; GWAS loci; narrative.
+  - Admitted 34 of 34 under the ingestion lock, after a demo backup (`hyphagraph-20261226T170429Z-pre-pain-ma-198.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 34: 29 uncertain, 5 neutral.
+  - Entity resolution: pain-intensity -> pain (9); cognitive-behavioral-therapy ->
+    cognitive-behavioural-therapy (2). New slugs to watch: global-cognition (beside
+    cognitive-function), memory, perception, multifidus-muscle-thickness,
+    quadratus-lumborum-cross-sectional-area,
+    motor-control-stabilization-lumbar-strengthening-exercise, individual-patient-education,
+    basivertebral-and-sinuvertebral-nerve-radiofrequency-ablation,
+    minimum-negative-pressure-cupping-therapy, air-circulating-cupping-therapy.
+  - Corpus after: 18,843 active relations, 1,201 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-198/verifie.csv`.
   - PMIDs: 40739731, 40562264, 40449512, 40403861, 40311262, 40266700, 40229490, 40127849, 40101974, 39812312.
-- [ ] PAIN-MA-199 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:48:36Z
+- [x] PAIN-MA-199 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:48:36Z | Done: 2026-12-26T17:09:30Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-199/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 300k tokens in all. Nine sources are abstract only (none in PMC;
+    tandfonline, ScienceDirect, Wiley, LWW and jospt.org pages and two repositories returned bot
+    checks); 39688822 was read from the free version of record on painphysicianjournal.com.
+  - One source stays without relation: 38307195 (grey-matter directions without statistics).
+  - Claude Code review, 11 rows set to uncertain: the eight controlled rows of 39688822 (the same
+    article prints a 24-month pain interval crossing 0 with P = 0.009 and a single-arm interval
+    that contradicts its P value), the 12-month disability row of 38876697 (upper bound at 0.00)
+    and the medication and usual-care rows of the cupping review 38184285 (implausible d = 5.49
+    in the same abstract; trials likely shared with 40127849, PAIN-MA-198). Thirty-two were
+    uncertain at drafting: single-arm changes, unstated comparators, an SMD above 3 and an
+    exercise-dose row without a reference node.
+  - Drafters' deferrals accepted: estimates without interval or with an interval contradicting
+    the P value; derived predictions; moderator tests; rankings; narrative.
+  - Admitted 50 of 50 under the ingestion lock, after a demo backup (`hyphagraph-20261226T170656Z-pre-pain-ma-199.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 50: 43 uncertain, 7 neutral.
+  - Entity resolution: pain-intensity -> pain (27); physical-health-related-quality-of-life ->
+    physical-quality-of-life (1). New slugs to watch: medial-branch-stimulation (beside
+    restorative-neurostimulation), physiotherapist-led-cognitive-behavioural-interventions,
+    physical-interventions-targeting-pronated-feet, dry-cupping-therapy, wet-cupping-therapy,
+    sensory-and-emotional-pain, digital-self-management-intervention.
+  - Corpus after: 18,893 active relations, 1,192 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-199/verifie.csv`.
   - PMIDs: 39688822, 39453301, 39320283, 38876697, 38457134, 38433468, 38307195, 38184285, 38085630, 38071425.
 - [ ] PAIN-MA-200 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:00:59Z
   - PMIDs: 37942696, 37464184, 37432388, 37395152, 37171950, 37161890, 37140287, 37104694, 36912214, 36812100.
 - [ ] PAIN-MA-201 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:01:10Z
   - PMIDs: 36805590, 36645193, 36565010, 36542785, 36504248, 36076626, 35914641, 35879124, 35779457, 35633383.
 - [ ] PAIN-MA-202 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
