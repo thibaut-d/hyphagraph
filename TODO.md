@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-202) contains 2,895
-selected sources, 19,037 active relations, 1,161 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-205) contains 2,895
+selected sources, 19,058 active relations, 1,153 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-202/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-205/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4206,8 +4206,31 @@ The remaining 825 older sources are not batched yet.
 - [ ] PAIN-MA-204 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:25:08Z
   - PMIDs: 39013599, 38777133, 38754307, 38711328, 38661391, 38479936, 38253876, 38199885, 38199049, 38047738.
-- [ ] PAIN-MA-205 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:25:15Z
+- [x] PAIN-MA-205 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:25:15Z | Done: 2026-12-26T17:33:10Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-205/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 230k tokens in all. Nine sources are abstract only (none in PMC; Wiley,
+    tandfonline and a repository returned bot checks); 36573039 was read as the version of
+    record in the Aalborg repository (CC BY).
+  - Two sources stay without relation: 37328079 (rankings only) and 36649166 (both pooled
+    estimates lie outside or contradict their intervals).
+  - Claude Code review, 8 rows set to uncertain: the two psychological-treatment rows of 37341454
+    (meta-regression effects adjusted for assessment duration), the prospective-cohort row of
+    37038318 (a subset restriction while the all-studies odds ratios are not significant; cohorts
+    likely overlap 38047738), the C4 and FGF19 rows of 36867517 (an estimate outside its interval
+    in the same abstract) and three subgroup rows of 36573039 (overall estimate differs between
+    text and figure legend). Three were uncertain at drafting.
+  - Drafters' deferrals accepted: modelled predictive values; estimates without interval or
+    outside it; the overall rectal-sensitivity estimate of 36573039 (text-figure conflict);
+    rankings; moderators; narrative.
+  - Admitted 21 of 21 under the ingestion lock, after a demo backup (`hyphagraph-20261226T173139Z-pre-pain-ma-205.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 21: 11 uncertain, 7 supporting,
+    3 neutral.
+  - Entity resolution: no merges. New slugs to watch: exposure-therapy,
+    serum-7alpha-hydroxy-4-cholesten-3-one, serum-fibroblast-growth-factor-19,
+    60g-fecal-microbiota-transplantation-via-duodenoscope.
+  - Corpus after: 19,058 active relations, 1,153 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-205/verifie.csv`.
   - PMIDs: 37823411, 37341454, 37328079, 37068773, 37038318, 36867517, 36719820, 36656484, 36649166, 36573039.
 - [ ] PAIN-MA-206 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
