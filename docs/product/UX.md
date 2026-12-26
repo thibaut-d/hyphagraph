@@ -8,6 +8,14 @@ Prepare lists the signed-in user's graphs, submissions and outgoing requests. Re
 
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
+### Research synthesis by outcome
+
+The Researcher view indexes the existing claim groups for a selected pair in either order. Include one agent, one condition and one target or outcome, at least one finding, and an unambiguous join to the recorded relations and sources. Group by agent, relation kind, target role and target slug for navigation only. Each comparator and qualifier stays on its original claim. The full list retains contextual claims, combinations, other roles and groups with incomplete links. The disagreement filter applies before indexing.
+
+List outcomes with located passages first, then by distinct source coverage and finding count. Within an outcome show groups with more located passages first, then placebo or sham contrasts, then more sources. Ordering supports inspection and does not rank clinical value. A source may contribute several findings or supply context. Source counts are distinct within each outcome, not counts of independent trials. No new effect, certainty or agreement is inferred. A source conflict takes precedence over direction counts, with the original counts available inside the group.
+
+Use the existing graph and publication comparison routes. The two-publication shortcut requires exactly two located records from different sources in a findings-only group. Distinct estimates, scales and comparator names remain visible. Missing passage anchors do not imply missing scientific evidence. The index is computed from the current reading without new queries or private material.
+
 ## 0. Content overview
 
 ```
