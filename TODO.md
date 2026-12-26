@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-182) contains 2,895
-selected sources, 18,388 active relations, 1,307 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-183) contains 2,895
+selected sources, 18,408 active relations, 1,301 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-182/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-183/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3610,8 +3610,30 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,388 active relations, 1,307 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-182/verifie.csv`.
   - PMIDs: 41419079, 41380833, 41338448, 41317188, 41135726, 41017486, 41005283, 40923654, 40907337, 40905409.
-- [ ] PAIN-MA-183 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T15:31:13Z
+- [x] PAIN-MA-183 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T15:31:13Z | Done: 2026-12-26T15:53:04Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-183/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 255k tokens in all. All ten sources are abstract only (Europe PMC lists
+    none as open access; Elsevier and Springer pages are subscription only).
+  - Four sources stay without relation: 40609302 (correlations described without values),
+    40517509 (bare P values and rankings; the abstract calls drugs superior to placebo at
+    P 0.31-0.64), 40686153 (bibliometric evidence map) and 40675251 (no estimates).
+  - Claude Code review, 1 row set to uncertain: the pain-improvement row of the
+    central-sensitization review 40721059 (a risk ratio on "changes in pain scores" whose
+    dichotomous outcome is not defined). Four were uncertain at drafting: three stage-comparison
+    coagulation rows of 40745408 (reference stage not stated) and the pooled adverse-event rate of
+    the virtual-reality review 40581284 (single-arm proportion). The thrombin-time stage row is
+    deferred (interval includes 0 while P = 0.037).
+  - Drafters' deferrals accepted: estimates without interval; bare P values; rankings; ranges
+    across studies; within-group before/after changes; results not in the abstract.
+  - Admitted 20 of 20 under the ingestion lock, after a demo backup (`hyphagraph-20261226T154936Z-pre-pain-ma-183.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 20: 15 supporting, 5 uncertain.
+  - Entity resolution: pain-improvement -> pain (1; the row keeps "changes in pain scores" in its
+    measure). New slugs to watch: isthmocele, uterine-scar-endometriosis,
+    immersive-virtual-reality, fibrinogen, d-dimer, prothrombin-time, thrombin-time,
+    central-sensitization, cardiac-arrhythmia.
+  - Corpus after: 18,408 active relations, 1,301 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-183/verifie.csv`.
   - PMIDs: 40774414, 40745408, 40721059, 40686153, 40675251, 40623663, 40609302, 40581284, 40517509, 40450807.
 - [ ] PAIN-MA-184 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T15:44:25Z
