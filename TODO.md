@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-205) contains 2,895
-selected sources, 19,058 active relations, 1,153 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-204) contains 2,895
+selected sources, 19,142 active relations, 1,144 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-205/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-204/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4203,8 +4203,37 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,983 active relations, 1,168 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-203/verifie.csv`.
   - PMIDs: 40735813, 40715773, 40358469, 40179285, 39998756, 39854263, 39780334, 39576289, 39407084, 39235428.
-- [ ] PAIN-MA-204 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:25:08Z
+- [x] PAIN-MA-204 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:25:08Z | Done: 2026-12-26T17:39:30Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-204/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 290k tokens in all. Seven sources are abstract only (none in PMC;
+    ScienceDirect returned a 403). 38777133 (King's College repository) and 38754307 (ARBOR,
+    CC BY) were read as versions of record; 39013599 from its accepted manuscript (White Rose).
+  - One source stays without relation: 38199885 (no estimates).
+  - Claude Code review, 57 rows set to uncertain: the 27 rows of 39013599 whose point estimates
+    appear only in the accepted manuscript (the published abstract prints point estimates
+    without intervals; the 17 rows whose point estimate it prints keep their polarity), the
+    favourable network rows of 38777133 (trials likely shared with 41077057, PAIN-MA-202, same
+    group), two favourable low-FODMAP rows of 38754307 (its abstract contradicts two other
+    estimates), the rows of 38711328 and 38661391 (comparator not stated), five probiotic rows of
+    38479936 (a text-estimate contradiction in the same abstract; study-feature subgroups) and
+    five post-COVID rows of 38047738 (labels paired to values by order).
+  - Correction during review: my first check flagged all 44 rows of 39013599 because the abstract
+    prints no intervals; the rule was narrowed to the point estimate and the batch re-merged and
+    re-validated before admission.
+  - Drafters' deferrals accepted: estimates without interval; abstract-estimate conflicts;
+    sensitivity analyses; supplement-only results; narrative.
+  - Admitted 84 of 84 under the ingestion lock, after a demo backup (`hyphagraph-20261226T173726Z-pre-pain-ma-204.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 84: 59 uncertain, 22 supporting,
+    2 neutral, 1 contradicting.
+  - Entity resolution: moderate-covid-19 -> covid-19 and severe-covid-19 -> covid-19 (1 each;
+    the severity qualifier must be checked in those rows' scope); cognitive-behavioral-therapy ->
+    cognitive-behavioural-therapy (2). New slugs to watch: post-infection-functional-dyspepsia,
+    pathogen-infection slugs (parasitic, proteobacteria, enterobacteriaceae, campylobacter),
+    diarrhea-duration-over-3-weeks, hospitalization, eight delivery-qualified brain-gut therapy
+    slugs of 38777133, depression-or-anxiety, procalcitonin, mild-covid-19.
+  - Corpus after: 19,142 active relations, 1,144 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-204/verifie.csv`.
   - PMIDs: 39013599, 38777133, 38754307, 38711328, 38661391, 38479936, 38253876, 38199885, 38199049, 38047738.
 - [x] PAIN-MA-205 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:25:15Z | Done: 2026-12-26T17:33:10Z
@@ -4233,10 +4262,10 @@ The remaining 825 older sources are not batched yet.
     API error. Register `PAIN-MA-205/verifie.csv`.
   - PMIDs: 37823411, 37341454, 37328079, 37068773, 37038318, 36867517, 36719820, 36656484, 36649166, 36573039.
 - [ ] PAIN-MA-206 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:37:25Z
   - PMIDs: 41553631, 41448991, 41165594, 41092313, 41084233, 41075136, 40921017, 40681097, 40644616, 40418343.
 - [ ] PAIN-MA-207 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:37:30Z
   - PMIDs: 40389051, 40234285, 40010328, 39951225, 39625246, 39447692, 39388256, 39162272, 38942347, 38874670.
 - [ ] PAIN-MA-208 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
