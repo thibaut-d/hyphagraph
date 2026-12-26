@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-200) contains 2,895
-selected sources, 18,919 active relations, 1,184 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-201) contains 2,895
+selected sources, 18,957 active relations, 1,175 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-200/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-201/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4112,8 +4112,37 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,919 active relations, 1,184 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-200/verifie.csv`.
   - PMIDs: 37942696, 37464184, 37432388, 37395152, 37171950, 37161890, 37140287, 37104694, 36912214, 36812100.
-- [ ] PAIN-MA-201 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:01:10Z
+- [x] PAIN-MA-201 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:01:10Z | Done: 2026-12-26T17:16:50Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-201/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 340k tokens in all. Five sources are abstract only (none in PMC; jospt.org,
+    Wiley, jpain.org and ScienceDirect returned bot checks). Four were read as versions of record:
+    36504248 (Porto repository, labelled submitted version by Unpaywall), 36076626 (Ovid open
+    page), 35879124 (the JMPT site, rendered by the sub-agent in the built-in browser without
+    login or bot check; later sub-agents are told not to use the browser) and 35633383 (Aarhus
+    repository, CC BY).
+  - One source stays without relation: 36076626 (activation foci without a control contrast).
+  - Claude Code review, 24 rows set to uncertain: the seven PCBI rows of 36565010 (follow-up and
+    function instrument not defined), the pain row of 36805590 (comparator not restated), the
+    three favourable motor-control rows of 35879124 (text and Table 2 disagree on the
+    transversus abdominis results), the five individualized-exercise rows of 35914641 (an
+    off-centre and a duplicated estimate in the same abstract), both MBSR rows of 35779457 (the
+    abstract calls the 6-month result significant although its interval crosses 0) and the six
+    spinal manipulation rows of 35633383 (other estimates in the article are off-centre or
+    contradict the text).
+  - Drafters' deferrals accepted: the tanezumab RMDQ result of 36542785 (interval and P value
+    inconsistent); estimates outside or off-centre in their interval; text-table conflicts;
+    composites; sensitivity analyses; moderators; narrative.
+  - Admitted 38 of 38 under the ingestion lock, after a demo backup (`hyphagraph-20261226T171456Z-pre-pain-ma-201.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 38: 24 uncertain, 8 supporting,
+    4 neutral, 2 contradicting (tanezumab adverse events versus placebo).
+  - Entity resolution: pain-intensity -> pain (15); spinal-manipulative-therapy ->
+    spinal-manipulation (6); serious-adverse-events -> adverse-events (1). New slugs to watch:
+    sleep (beside sleep-quality), trunk-focused-exercise-program,
+    low-dosed-primary-care-biopsychosocial-intervention, delayed-memory, individualized-exercise,
+    internal-oblique-muscle-thickness, external-oblique-muscle-thickness.
+  - Corpus after: 18,957 active relations, 1,175 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-201/verifie.csv`.
   - PMIDs: 36805590, 36645193, 36565010, 36542785, 36504248, 36076626, 35914641, 35879124, 35779457, 35633383.
 - [ ] PAIN-MA-202 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:13:55Z
