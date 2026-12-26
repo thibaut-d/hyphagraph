@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-187) contains 2,895
-selected sources, 18,529 active relations, 1,272 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-189) contains 2,895
+selected sources, 18,544 active relations, 1,266 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-187/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-189/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3752,14 +3752,38 @@ The remaining 825 older sources are not batched yet.
 - [ ] PAIN-MA-188 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:12:35Z
   - PMIDs: 37678988, 37675797, 37295065, 37120704, 37075537, 36972750, 36965889, 36948440, 36847868, 36840769.
-- [ ] PAIN-MA-189 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:12:45Z
+- [x] PAIN-MA-189 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:12:45Z | Done: 2026-12-26T16:25:52Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-189/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 240k tokens in all. All ten sources are abstract only (Europe PMC lists
+    none as open access).
+  - Four sources stay without relation: 36528440 (per-study accuracy only), 36503998 (rankings
+    only), 36434439 (no estimates; comparators pooled) and 36268633 (pooled rates without
+    intervals; single-centre series).
+  - Claude Code review, 7 rows set to uncertain: three rows of the dienogest-pretreatment review
+    36739867 (control group not defined; likely shares studies with 38176680, PAIN-MA-187); the
+    live-birth row of the ultra-long protocol review 36690299 (the abstract calls a higher
+    fertilization ratio an adverse effect, so the orientation is unclear); the antral-follicle
+    row of 36334993 (likely shares studies with 38509401, PAIN-MA-186); the two bowel-function
+    rows of 36184064 (orientation inferred from the wording). Three were uncertain at drafting:
+    the fertilization row of 36690299 and two within-arm AMH changes of 36334993. The
+    sensitivity analysis of 36403695 is deferred.
+  - Drafters' deferrals accepted: estimates without interval; rankings; per-study values;
+    sensitivity analyses; results not in the abstract.
+  - Admitted 15 of 15 under the ingestion lock, after a demo backup (`hyphagraph-20261226T162308Z-pre-pain-ma-189.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 15: 10 uncertain, 3 supporting,
+    2 neutral.
+  - Entity resolution: pre-eclampsia -> preeclampsia (1); increased-stool-frequency ->
+    stool-frequency (1; "frequent bowel movements" stays in the row's measure). New slugs to
+    watch: breastfeeding, ingesting-human-breast-milk.
+  - Corpus after: 18,544 active relations, 1,266 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-189/verifie.csv`.
   - PMIDs: 36739867, 36690299, 36528440, 36503998, 36434439, 36403695, 36334993, 36282195, 36268633, 36184064.
 - [ ] PAIN-MA-190 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:21:09Z
   - PMIDs: 42827079, 42053559, 42034508, 41968833, 41874803, 41813453, 41677029, 41591807, 41420455, 41251874.
 - [ ] PAIN-MA-191 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:21:21Z
   - PMIDs: 41152065, 41091224, 40866158, 40825527, 40707237, 40695666, 40645839, 40598875, 40393844, 40263055.
 - [ ] PAIN-MA-192 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
