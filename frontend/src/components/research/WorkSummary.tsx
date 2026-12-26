@@ -1,23 +1,46 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { ReviewDetail } from '../../api/researchReviews';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
-import { Alert, Box, Button, Divider, Link, Stack, Tab, Tabs, Typography } from '@mui/material';
+import {
+  Alert,
+  Box,
+  Button,
+  Divider,
+  Link,
+  Stack,
+  Tab,
+  Tabs,
+  Typography,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from '@mui/material';
 import Back from '@mui/icons-material/ArrowBackRounded';
 import { SectionCard } from '../ui';
 import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { formatClaimStatement } from '../../utils/claimPresentation';
-import { comparisonFields, pairFor, type Finding } from './comparison';
+import { comparisonFields, pairFor, mixedScales, type Finding } from './comparison';
 import { graphSelection } from './neighbours';
 import { ReadingState } from './ReadingState';
 import { RelationContour, ResultSummary } from './RelationGraph';
 import { useSelection } from './selectionContext';
 import { SavedGraphs } from './SavedGraphs';
 import { PairActions } from './PairActions';
-import { comparisonLine, downloadSummary, summaryText } from './summaryText';
 import {
+  comparisonLine,
+  downloadSummary,
+  summaryText,
+  synthesisHeading,
+  synthesisLine,
+} from './summaryText';
+import { SavedQuestions } from './SavedQuestions';
+import { assertionText, originalPassage } from './readingTrail';
+import {
+  citationPins,
   directionSummary,
   firstUnseenDirection,
   resolveSelection,
@@ -65,6 +88,7 @@ export function WorkSummary({
           pins={pins}
           remove={remove}
           saved={!!base && !dirty}
+          personalGraph={base?.id}
         />
       )}
     </Stack>
@@ -78,6 +102,7 @@ export function ResolvedSummary({
   pins,
   remove,
   saved,
+  personalGraph,
   correction,
   children,
 }: {
@@ -85,6 +110,7 @@ export function ResolvedSummary({
   pins: Pin[];
   remove?: Remove;
   saved?: boolean;
+  personalGraph?: string;
   correction?: ReviewDetail['correction'];
   children?: ReactNode;
 }) {
@@ -95,9 +121,16 @@ export function ResolvedSummary({
     deps: [reading, pins],
     load: () => resolveSelection(reading, pins),
   });
-  if (!request.data || request.loading) return <ReadingState request={request} />;
+  if (!request.data || request.loading)
+    return (
+      <>
+        <ReadingState request={request} />
+        {request.error && personalGraph && <SavedQuestions graph={personalGraph} />}
+      </>
+    );
   const resolved = request.data;
   const { groups, rows, sourceCount, stale } = resolved;
+  const citations = citationPins(groups);
   return (
     <>
       {!!stale.length && (
@@ -111,6 +144,7 @@ export function ResolvedSummary({
             ))}
         </Alert>
       )}
+      {!rows.length && personalGraph && <SavedQuestions graph={personalGraph} />}
       {!!rows.length && (
         <SectionCard>
           <Stack gap={1.5}>
@@ -132,22 +166,37 @@ export function ResolvedSummary({
               <Tab value="summary" label={t('workGraph.summary')} />
               <Tab value="map" label={t('workGraph.map')} />
             </Tabs>
-            <Typography color="text.secondary" variant="body2">
-              {t(
-                graphical
-                  ? 'workGraph.hint'
-                  : !remove
-                    ? 'reviewGraph.scope'
-                    : saved
-                      ? 'workGraph.savedScope'
-                      : 'workGraph.scope',
+            <Stack
+              gap={0.5}
+              direction={{ xs: 'column', sm: 'row' }}
+              alignItems={{ xs: 'start', sm: 'center' }}
+              justifyContent="space-between"
+            >
+              <Typography color="text.secondary" variant="body2">
+                {t(
+                  graphical
+                    ? 'workGraph.hint'
+                    : !remove
+                      ? 'reviewGraph.scope'
+                      : saved
+                        ? 'personalSynthesis.checked'
+                        : 'workGraph.scope',
+                )}
+              </Typography>
+              {personalGraph && (
+                <SavedQuestions
+                  key={personalGraph}
+                  graph={personalGraph}
+                  citations={graphical ? undefined : citations}
+                />
               )}
-            </Typography>
+            </Stack>
             <Stack divider={<Divider />} gap={2.5}>
               {groups.map((group) => (
                 <GroupSummary
                   key={group.claim.claim_id}
                   group={group}
+                  start={rows.indexOf(group.rows[0]) + 1}
                   remove={remove}
                   correction={correction}
                 />
@@ -212,16 +261,19 @@ function focus(params: URLSearchParams, claim: ClaimInference, relation: string)
 
 function GroupSummary({
   group,
+  start,
   remove,
   correction,
 }: {
   group: SelectionGroup;
+  start: number;
   remove?: Remove;
   correction?: ReviewDetail['correction'];
 }) {
   const { claim, rows, omitted } = group;
   const { t, i18n } = useTranslation();
   const [params, update] = useSearchParams();
+  const personal = !!remove && !params.has('workNode');
   const split = directionSummary(rows);
   const pair = pairFor(rows, null, null);
   const unseen = firstUnseenDirection(rows, omitted);
@@ -229,16 +281,40 @@ function GroupSummary({
   return (
     <Stack gap={1.25}>
       <Typography component="h3" fontSize={17} fontWeight={700} lineHeight={1.35}>
-        {formatClaimStatement(claim, t, i18n.language)}
+        {personal
+          ? synthesisHeading(claim, t, i18n.language)
+          : formatClaimStatement(claim, t, i18n.language)}
       </Typography>
-      {!graphical && split && (
-        <Typography variant="body2" fontWeight={700}>
-          {t(split)}
-        </Typography>
+      {personal && split ? (
+        <Box sx={{ borderLeft: 3, borderColor: 'warning.main', pl: 1.5 }}>
+          <Typography variant="body2" fontWeight={700}>
+            {t(
+              split === 'workGraph.opposed'
+                ? 'personalSynthesis.opposed'
+                : 'personalSynthesis.mixed',
+            )}
+          </Typography>
+          <Typography variant="body2">
+            {t(split === 'workGraph.opposed' ? split : 'personalSynthesis.divergence')}
+          </Typography>
+          {pair &&
+            mixedScales(
+              comparisonFields(pair[0], claim.participants).statistic,
+              comparisonFields(pair[1], claim.participants).statistic,
+            ) && <Typography variant="body2">{t('personalSynthesis.scales')}</Typography>}
+        </Box>
+      ) : (
+        !graphical &&
+        split && (
+          <Typography variant="body2" fontWeight={700}>
+            {t(split)}
+          </Typography>
+        )
       )}
       <Stack gap={2} sx={{ borderLeft: '2px solid', borderColor: 'divider', ml: 0.75, pl: 2 }}>
-        {rows.map((row) => (
+        {rows.map((row, index) => (
           <SummaryLine
+            number={start + index}
             key={row.relation.id}
             row={row}
             claim={claim}
@@ -281,11 +357,13 @@ function GroupSummary({
 }
 
 function SummaryLine({
+  number,
   wording,
   row,
   claim,
   remove,
 }: {
+  number: number;
   wording?: string;
   row: Finding;
   claim: ClaimInference;
@@ -293,6 +371,7 @@ function SummaryLine({
 }) {
   const { t, i18n } = useTranslation();
   const [params, update] = useSearchParams();
+  const [inspect, setInspect] = useState(false);
   const { relation, source } = row;
   const members = [...claim.participants, ...claim.comparators];
   const fields = comparisonFields(row, members, i18n.language);
@@ -302,6 +381,98 @@ function SummaryLine({
     sourceId: source.source_id,
     focusId: relation.id,
   };
+  if (remove && !params.has('workNode')) {
+    const passage = originalPassage(relation);
+    const conflict = relation.passage?.assessment === 'conflict';
+    const citation = [
+      source.source_authors?.[0] || source.source_title || t('research.unknown'),
+      source.source_year,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    return (
+      <Stack gap={0.5} sx={{ overflowWrap: 'anywhere' }}>
+        <Button
+          aria-haspopup="dialog"
+          onClick={() => setInspect(true)}
+          sx={{ alignSelf: 'start', minHeight: 44, px: 0, textAlign: 'left', gap: 1 }}
+        >
+          <Box
+            component="span"
+            sx={{ bgcolor: 'action.selected', borderRadius: 1.5, px: 1, py: 0.5 }}
+          >
+            [{number}]
+          </Box>
+          {citation}
+        </Button>
+        {conflict && (
+          <Typography color="warning.main" variant="body2" fontWeight={700}>
+            {t('personalSynthesis.conflict')}
+          </Typography>
+        )}
+        {!passage && !conflict && (
+          <Box>
+            <FindingDirection relation={relation} />
+          </Box>
+        )}
+        <Typography sx={{ lineHeight: 1.6 }}>{synthesisLine(row, i18n.language, t)}</Typography>
+        <Dialog
+          open={inspect}
+          onClose={() => setInspect(false)}
+          fullWidth
+          maxWidth="sm"
+          aria-labelledby={'source-' + number}
+          slotProps={{
+            paper: { sx: { m: 1.5, width: 'calc(100% - 24px)', overflowWrap: 'anywhere' } },
+          }}
+        >
+          <DialogTitle id={'source-' + number}>
+            {t('personalSynthesis.citation', { number })} · {citation}
+          </DialogTitle>
+          <DialogContent>
+            <Stack gap={1.5}>
+              {conflict && (
+                <Box>
+                  <Typography variant="subtitle2">{t('research.text')}</Typography>
+                  <Typography>{assertionText(relation) ?? t('research.noText')}</Typography>
+                </Box>
+              )}
+              <OriginalPassage relation={relation} showMissing expanded />
+              <Link
+                component={RouterLink}
+                to={'/sources/' + source.source_id}
+                state={{ reading: trail }}
+              >
+                {t('research.trace')}
+              </Link>
+              <Box component="details">
+                <Box
+                  component="summary"
+                  sx={{ cursor: 'pointer', color: 'primary.main', py: 1.25, fontWeight: 700 }}
+                >
+                  {t('personalSynthesis.context')}
+                </Box>
+                <Typography variant="body2">{comparisonLine(fields, t)}</Typography>
+                <ResultSummary row={row} trail={trail} hidePassage />
+              </Box>
+              <Stack direction="row" flexWrap="wrap" gap={1}>
+                <Button
+                  variant="outlined"
+                  onClick={() => update(focus(params, claim, relation.id))}
+                >
+                  {t('workGraph.open')}
+                </Button>
+                <Button onClick={() => remove(relation.id)}>{t('workGraph.remove')}</Button>
+              </Stack>
+            </Stack>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setInspect(false)}>{t('leads.close')}</Button>
+          </DialogActions>
+        </Dialog>
+      </Stack>
+    );
+  }
   return (
     <Stack
       gap={0.75}
@@ -385,9 +556,6 @@ function SummaryLine({
               <Button onClick={() => update(focus(params, claim, relation.id))}>
                 {t('workGraph.open')}
               </Button>
-              {remove && (
-                <Button onClick={() => remove(relation.id)}>{t('workGraph.remove')}</Button>
-              )}
             </Stack>
           </Box>
         </>

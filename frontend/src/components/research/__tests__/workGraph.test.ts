@@ -1,10 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { TFunction } from 'i18next';
-import { summaryText } from '../summaryText';
+import { summaryText, synthesisLine } from '../summaryText';
 import { getExplanation, type ExplanationRead } from '../../../api/explanations';
 import type { ClaimInference, InferenceRead } from '../../../types/inference';
 import type { Finding } from '../comparison';
 import {
+  citationPins,
   directionSummary,
   firstUnseenDirection,
   parsePins,
@@ -114,6 +115,31 @@ describe('working selection', () => {
     expect(text).toContain('rev-a');
     expect(text).not.toContain('rev-c');
     expect(() => render({ ...selection, stale: [pin(c)] })).toThrow('Unresolved selection');
+  });
+  it('numbers findings in synthesis order across interleaved claims', () => {
+    const groups = [
+      { claim, rows: [a, c], omitted: [b] },
+      { claim: { ...claim, claim_id: 'sleep' }, rows: [b], omitted: [] },
+    ];
+    expect(citationPins(groups)).toEqual([pin(a), pin(c), { ...pin(b), claim: 'sleep' }]);
+  });
+  it('keeps the extraction visible without treating its conflict as an opposing paper', () => {
+    const conflict = make('d', 'contradicts', 'three');
+    conflict.relation.passage = {
+      assessment: 'conflict',
+      relation_revision_id: 'rev-d',
+      url: 'https://example.org/#results',
+      block: 'results',
+      note: { en: 'Check the subgroup', fr: 'Vérifiez le sous-groupe' },
+    } as typeof conflict.relation.passage;
+    const t = ((key: string) => key) as TFunction;
+    expect(directionSummary([a, conflict])).toBeUndefined();
+    expect(directionSummary([a, conflict, b])).toBe('workGraph.mixed');
+    expect(directionSummary([a, conflict, c])).toBe('workGraph.opposed');
+    expect(synthesisLine(conflict, 'fr-FR', t)).toBe('Vérifiez le sous-groupe');
+    conflict.relation.roles[0].relation_revision_id = 'new';
+    expect(synthesisLine(conflict, 'fr', t)).toContain('personalSynthesis.extracted');
+    expect(synthesisLine(conflict, 'fr', t)).not.toContain('sous-groupe');
   });
   it('does not silently invent a reference or mask a request failure', async () => {
     vi.mocked(getExplanation)

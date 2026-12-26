@@ -4,6 +4,7 @@ import { describe, it, expect, vi } from 'vitest';
 import type { Question } from '../../../api/researchQuestions';
 import { QuestionDetail } from '../SavedQuestions';
 import { restoredPath } from '../neighbours';
+import { questionCitations } from '../workGraph';
 
 vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react-i18next')>()),
@@ -46,6 +47,16 @@ function show(question: Question) {
   );
 }
 describe('reopening a private question', () => {
+  it('rebinds both original citations only when the complete anchors remain selected', () => {
+    const [a, b] = note.evidence.map((e) => e.pin);
+    const pins = [b, { ...b, relation: 'middle' }, a];
+    expect(questionCitations(note, pins)).toEqual([3, 1]);
+    expect(questionCitations({ ...note, changed: true }, pins)).toBeUndefined();
+    expect(questionCitations(note, [b])).toBeUndefined();
+    for (const key of ['claim', 'relation', 'source', 'revision']) {
+      expect(questionCitations(note, [b, { ...a, [key]: 'new' }])).toBeUndefined();
+    }
+  });
   it('restores the ordered pair through the exact shared participant without leaking the wording', () => {
     const initial = new URLSearchParams(
       'topic=acupuncture&opposed=1&work=1&review=other&branch=old',
@@ -65,6 +76,21 @@ describe('reopening a private question', () => {
     );
     fireEvent.click(screen.getByText('leads.edit'));
     expect(screen.getByRole('textbox')).toHaveValue(note.text);
+  });
+  it('shows the current evidence numbers on the original passages', () => {
+    render(
+      <MemoryRouter>
+        <QuestionDetail
+          question={note}
+          citationLabel="Selected"
+          numbers={[3, 1]}
+          close={vi.fn()}
+          onEdit={vi.fn()}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/\[3\] · 2026 Review 1/)).toBeVisible();
+    expect(screen.getByText(/\[1\] · 2022 Review 2/)).toBeVisible();
   });
   it('retains the original references and withholds the route after a change', () => {
     const changed = { ...note, changed: true };

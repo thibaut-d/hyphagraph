@@ -20,15 +20,20 @@ import { researchQuestions, type Question } from '../../api/researchQuestions';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { ReadingState } from './ReadingState';
 import { restoredPath } from './neighbours';
+import { questionCitations, type Pin } from './workGraph';
 import { bibliographyPair } from './bibliography';
 import { publicationUrl } from './readingTrail';
 
 export function QuestionDetail({
   question: q,
+  citationLabel,
+  numbers,
   onEdit,
   close,
 }: {
   question: Question;
+  citationLabel?: string;
+  numbers?: number[];
   onEdit: (updated: Question) => void;
   close: () => void;
 }) {
@@ -60,7 +65,10 @@ export function QuestionDetail({
   return (
     <Stack gap={1.5}>
       <Typography variant="body2" color="text.secondary">
-        {t('leads.personal')} · {t('savedGraphs.version', { number: q.number })}
+        {citationLabel ?? t('leads.personal')} ·{' '}
+        {t(citationLabel ? 'personalSynthesis.created' : 'savedGraphs.version', {
+          number: q.number,
+        })}
       </Typography>
       {edit ? (
         <Stack gap={1} sx={{ pt: 1 }}>
@@ -139,7 +147,8 @@ export function QuestionDetail({
               component="summary"
               sx={{ cursor: 'pointer', fontSize: 14, color: 'primary.main', py: 0.75 }}
             >
-              {i ? 'B' : 'A'} · {year} {passage?.locator ?? title}
+              {numbers ? '[' + numbers[i] + ']' : i ? 'B' : 'A'} · {year}{' '}
+              {passage?.locator ?? title}
             </Box>
             <Stack gap={1}>
               <Typography variant="body2">{title}</Typography>
@@ -183,7 +192,7 @@ export function QuestionDetail({
   );
 }
 
-export function SavedQuestions({ graph }: { graph: string }) {
+export function SavedQuestions({ graph, citations }: { graph: string; citations?: Pin[] }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [id, setId] = useState<string>();
@@ -193,6 +202,21 @@ export function SavedQuestions({ graph }: { graph: string }) {
     load: () => researchQuestions.list(graph),
   });
   const notes = request.data ?? [];
+  const title = t(citations ? 'personalSynthesis.questions' : 'leads.book');
+  const label = (note: Question) => {
+    if (note.changed) return t('leads.check');
+    if (!citations) return t('savedGraphs.version', { number: note.number });
+    const numbers = questionCitations(note, citations);
+    return numbers
+      ? t('personalSynthesis.link') + ' · ' + numbers.map((n) => '[' + n + ']').join(' ')
+      : t('personalSynthesis.outside');
+  };
+  const ordered = citations
+    ? [...notes].sort(
+        (a, b) =>
+          Number(!!questionCitations(b, citations)) - Number(!!questionCitations(a, citations)),
+      )
+    : notes;
   const selected = id ? notes.find((n) => n.id === id) : notes.length === 1 ? notes[0] : undefined;
   const close = () => {
     setOpen(false);
@@ -200,7 +224,13 @@ export function SavedQuestions({ graph }: { graph: string }) {
   };
   return (
     <>
-      <Button onClick={() => setOpen(true)}>{t('leads.book')}</Button>
+      <Button
+        variant={citations ? 'outlined' : 'text'}
+        sx={{ minHeight: 44, flexShrink: 0 }}
+        onClick={() => setOpen(true)}
+      >
+        {title}
+      </Button>
       <Dialog
         open={open}
         fullWidth
@@ -211,14 +241,21 @@ export function SavedQuestions({ graph }: { graph: string }) {
           paper: { sx: { m: 1.5, width: 'calc(100% - 24px)', overflowWrap: 'anywhere' } },
         }}
       >
-        <DialogTitle id="questions-title">{t('leads.book')}</DialogTitle>
+        <DialogTitle id="questions-title">{title}</DialogTitle>
         <DialogContent>
+          {citations && (
+            <Typography variant="body2" color="text.secondary" sx={{ pb: 1 }}>
+              {t('personalSynthesis.private')}
+            </Typography>
+          )}
           <ReadingState request={request} />
           {!request.loading &&
             request.data &&
             (selected ? (
               <QuestionDetail
                 key={selected.id}
+                citationLabel={citations ? label(selected) : undefined}
+                numbers={citations && questionCitations(selected, citations)}
                 question={selected}
                 close={close}
                 onEdit={(next) => {
@@ -229,7 +266,7 @@ export function SavedQuestions({ graph }: { graph: string }) {
             ) : (
               <Stack divider={<Divider />}>
                 {!notes.length && <Typography>{t('leads.none')}</Typography>}
-                {notes.map((note) => (
+                {ordered.map((note) => (
                   <ListItemButton
                     sx={{ px: 0, py: 1.5 }}
                     key={note.id}
@@ -237,10 +274,7 @@ export function SavedQuestions({ graph }: { graph: string }) {
                   >
                     <Stack>
                       <Typography fontWeight={700}>{note.text}</Typography>
-                      <Typography variant="body2">
-                        {t('savedGraphs.version', { number: note.number })}
-                        {note.changed ? ' · ' + t('leads.check') : ''}
-                      </Typography>
+                      <Typography variant="body2">{label(note)}</Typography>
                     </Stack>
                   </ListItemButton>
                 ))}

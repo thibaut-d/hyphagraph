@@ -1,4 +1,5 @@
 import type { ClaimInference, InferenceRead } from '../../types/inference';
+import type { Question } from '../../api/researchQuestions';
 import type { Finding } from './comparison';
 import { findings } from './comparison';
 import { getExplanation } from '../../api/explanations';
@@ -92,6 +93,26 @@ export async function resolveSelection(reading: InferenceRead, pins: Pin[]) {
   };
 }
 
+// Use the same group order as the numbered text export, even for interleaved pins.
+export function citationPins(groups: SelectionGroup[]) {
+  return groups.flatMap(({ claim, rows }) => rows.map((row) => reference(claim.claim_id, row)!));
+}
+
+export function questionCitations(q: Question, citations: Pin[]) {
+  if (q.changed) return;
+  const numbers = q.evidence.map(
+    ({ pin }) =>
+      citations.findIndex(
+        (c) =>
+          c.relation === pin.relation &&
+          c.claim === pin.claim &&
+          c.revision === pin.revision &&
+          c.source === pin.source,
+      ) + 1,
+  );
+  if (numbers.every(Boolean)) return numbers;
+}
+
 // Surface an unrepresented polarity without equating neutrality with opposition.
 export function firstUnseenDirection(rows: Finding[], omitted: Finding[]) {
   const seen = new Set(rows.map((row) => row.relation.direction));
@@ -103,7 +124,12 @@ export function firstUnseenDirection(rows: Finding[], omitted: Finding[]) {
 }
 
 export function directionSummary(rows: Finding[]) {
-  const directions = new Set(rows.map((row) => row.relation.direction));
+  // A flagged extraction cannot establish agreement or opposition between papers.
+  const directions = new Set(
+    rows
+      .filter((row) => row.relation.passage?.assessment !== 'conflict')
+      .map((row) => row.relation.direction),
+  );
   if (directions.has('supports') && directions.has('contradicts')) return 'workGraph.opposed';
   if (directions.has('neutral') && (directions.has('supports') || directions.has('contradicts')))
     return 'workGraph.mixed';

@@ -1,10 +1,28 @@
 import type { TFunction } from 'i18next';
-import { claimPath, formatClaimStatement, participantName } from '../../utils/claimPresentation';
+import { claimPath, qualifiedName, participantName } from '../../utils/claimPresentation';
+import type { ClaimInference } from '../../types/inference';
+import type { Finding } from './comparison';
 import { comparisonFields } from './comparison';
 import { assertionText, originalPassage, publicationUrl, roleKeys } from './readingTrail';
 import { directionSummary, firstUnseenDirection, type resolveSelection } from './workGraph';
 
 type Selection = Awaited<ReturnType<typeof resolveSelection>>;
+
+// A topic heading should not assert the predicate of a disputed claim.
+export function synthesisHeading(claim: ClaimInference, t: TFunction, language: string) {
+  return (
+    claim.participants.map((p) => qualifiedName(claim, p, t, language)).join(' · ') || claim.kind
+  );
+}
+
+// Preserve the distinction between an attributed reading and an unverified extraction.
+export function synthesisLine({ relation }: Finding, language: string, t: TFunction) {
+  const passage = originalPassage(relation);
+  if (passage) return passage.note[language.startsWith('fr') ? 'fr' : 'en'];
+  return (
+    t('personalSynthesis.extracted') + ' · ' + (assertionText(relation) ?? t('research.noText'))
+  );
+}
 
 // Export only the selection already checked on screen. Never promote its findings
 // to the score of the whole claim or turn an extraction into a source quotation.
@@ -29,7 +47,7 @@ export function summaryText(
   for (const { claim, rows, omitted } of selection.groups) {
     const members = [...claim.participants, ...claim.comparators];
     const split = directionSummary(rows);
-    lines.push('', formatClaimStatement(claim, t, language));
+    lines.push('', synthesisHeading(claim, t, language));
     if (split) lines.push(t(split));
     if (omitted.length) {
       const unseen = firstUnseenDirection(rows, omitted);
@@ -60,6 +78,7 @@ export function summaryText(
             : direction
               ? ' · ' + t('evidence.' + direction, { defaultValue: direction })
               : ''),
+        '    ' + synthesisLine(row, language, t),
         '    ' + comparisonLine(fields, t),
       );
       references.push('', `[${number}] ${citation || t('research.unknown')}`);
@@ -69,7 +88,7 @@ export function summaryText(
         references.push(
           t('passage.original') + ' · ' + passage.locator + ' · ' + passage.url,
           '“' + passage.excerpt + '”',
-          passage.note[language.startsWith('fr') ? 'fr' : 'en'],
+          t('passage.versions'),
           'DOI · ' + passage.doi + ' · XML SHA-256 · ' + passage.document_sha256,
           t('passage.source') + ' · ' + passage.source_revision_id,
         );

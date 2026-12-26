@@ -52,7 +52,7 @@ export function SavedGraphs({ entity, onOpen }: { entity: string; onOpen: () => 
         </Typography>
       )}
       <Stack direction="row" gap={1} flexWrap="wrap">
-        {base && <SavedQuestions key={base.id} graph={base.id} />}
+        {base && !pins.length && <SavedQuestions key={base.id} graph={base.id} />}
         {base && !dirty && base.number === base.latest && (
           <RequestReview key={base.id + ':' + base.number} version={base} />
         )}
