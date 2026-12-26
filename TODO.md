@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-248) contains 2,895
-selected sources, 20,465 active relations, 866 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-250) contains 2,895
+selected sources, 20,538 active relations, 848 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-248/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-250/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4939,14 +4939,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 20,465 active relations, 866 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-248/verifie.csv`.
   - PMIDs: 35226059, 34852989, 34735866, 34561729, 34516731, 34450274, 34326292, 34250930, 34049207, 33960180.
-- [ ] PAIN-MA-249 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T22:50:59Z
+- [x] PAIN-MA-249 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:50:59Z | Done: 2026-12-26T22:58:47Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-249/BRIEF.md` (low back pain brief as in
+    PAIN-MA-100, no-PMC rule as in PAIN-MA-181), about 230k tokens in all.
+  - group a: set to uncertain the favourable factor rows of 33492279 (two other odds ratios of its abstract contradict its wording; the IOS Press copy answered 403). The yoga rows of 33896808 (SMDs above 3) were already uncertain. Opioid rows of 33400430 kept (version of record, free at Pain Physician; the withdrawal network and the pairwise table deferred). 33884409 and 33706636 (no estimates) stay without relation.
+  - group b: set to uncertain the osteopathy rows of 33197571 (another estimate of its abstract has a P value that cannot fit its interval; timing not stated; ScienceDirect answered 403, the repository 404) and the tDCS rows of 32647923 (comparator presumed). Fusion rows of 33253955 and the burst stimulation row of 32967388 (version of record, free at Pain Physician) are kept. 32826004 (no estimate) stays without relation.
+  - Eight sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (odds ratios contradicting the text, conflicting safety statements, rankings, single cohorts, a P value that cannot fit its interval, supplement-only results, narrative).
+  - Admitted 33 of 33 under the ingestion lock, after a demo backup (`hyphagraph-20261226T225608Z-pre-pain-ma-249.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 33: 15 uncertain, 9 supporting, 9 neutral.
+  - Entity resolution: pain-intensity -> pain (8). New slugs to watch: married, night-shift-work, junior-college-education, tramadol-plus-acetaminophen, morphine-plus-nortriptyline, pain-reduction-30-percent, pain-reduction-50-percent, chronic-low-back-pain-due-to-degenerative-disc-disease, all-cause-additional-surgery, complications, osteopathic-interventions, burst-spinal-cord-stimulation.
+  - Corpus after: 20,512 active relations, 856 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-249/verifie.csv`.
   - PMIDs: 33896808, 33884409, 33706636, 33492279, 33400430, 33253955, 33197571, 32967388, 32826004, 32647923.
-- [ ] PAIN-MA-250 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T22:51:04Z
+- [x] PAIN-MA-250 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:51:04Z | Done: 2026-12-26T22:58:49Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-250/BRIEF.md` (low back pain brief as in
+    PAIN-MA-100, no-PMC rule as in PAIN-MA-181), about 230k tokens in all.
+  - group a: set to uncertain the duloxetine rows of 32169731 (osteoarthritis and chronic low back pain pooled; the Elsevier copy was not followed) and the exercise rows of 31780447 read only in the accepted manuscript (JYX repository; research.vu.nl answered 403), keeping its pain row quoted from the abstract. Moxibustion rows of 32379643 were already uncertain (no comparator). Opioid harm row of 31823442 (Wiley answered 403) and the updated analgesic rows of 31816418 are kept.
+  - group b: kinesio taping rows of 31544952 (version of record, gold OA at Medical Journals Sweden; control-arm count differs between text and table) and 31696916 (academic.oup.com answered a bot check), and the group intervention rows of 30277912 (overall row without comparator already uncertain) are kept. 30526011 (bare P values; sage.figshare.com answered without content) and 30508983 (evidence levels, single-arm) stay without relation.
+  - Seven sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (risk ratios printed negative, published-only estimates superseded by the article, bounds differing between abstract and manuscript, interaction terms, appendix-only results, bare P values, evidence levels, narrative).
+  - Admitted 26 of 26 under the ingestion lock, after a demo backup (`hyphagraph-20261226T225735Z-pre-pain-ma-250.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 26: 14 uncertain, 11 supporting, 1 neutral.
+  - Entity resolution: pain-intensity -> pain (12), treatment-emergent-adverse-events -> adverse-events (1). New slugs to watch: kinesio-taping, group-physiotherapy-led-behavioural-psychological-interventions, patient-global-impression-of-improvement, clinical-global-impression-of-severity.
+  - Corpus after: 20,538 active relations, 848 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-250/verifie.csv`.
   - PMIDs: 32379643, 32169731, 31823442, 31816418, 31780447, 31696916, 31544952, 30526011, 30508983, 30277912.
-- [ ] PAIN-MA-251 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T22:51:08Z
+- [x] PAIN-MA-251 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T22:51:08Z | Done: 2026-12-26T22:58:45Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-251/BRIEF.md` (low back pain brief as in
+    PAIN-MA-100, no-PMC rule as in PAIN-MA-181), about 230k tokens in all.
+  - group a: set to uncertain the favourable rows of 30178503 (comparator inferred from context, sign convention not stated; its RMDQ row already uncertain). Vitamin D rows of 29565945 are kept. 30256990, 29952880 and 29678893 (no estimates with interval) stay without relation. Unpaywall rejected the group's queries (HTTP 422), so no open-access check was done for these five.
+  - group b: pain education rows of 29443723 kept as drafted (the reversed interval noted; the 3-month pain row with a bound at 0 already uncertain; the SDU repository and journals.lww.com answered 403). 29549815 (accepted manuscript from the Teesside repository; intervals only in figure images, single-study results) and 29257996, 29207885, 28576500 (no estimates) stay without relation.
+  - Nine sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (statements without estimate, intervals only in figures, single-study results, per-study reliability values, moderator tests).
+  - Admitted 14 of 14 under the ingestion lock, after a demo backup (`hyphagraph-20261226T225451Z-pre-pain-ma-251.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 14: 7 neutral, 4 uncertain, 3 supporting.
+  - Entity resolution: pain-intensity -> pain (6), pain-reduction -> analgesic-effects (2, the vitamin D self-reported pain reduction rows of 29565945; the measure stays in outcome_measure). New slugs to watch: none beyond reused slugs.
+  - Corpus after: 20,479 active relations, 863 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-251/verifie.csv`.
   - PMIDs: 30256990, 30178503, 29952880, 29678893, 29565945, 29549815, 29443723, 29257996, 29207885, 28576500.
 - [ ] PAIN-MA-252 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
@@ -5078,8 +5108,15 @@ refer to `codex/research-integration` at `683589b` (deployment record
   and human review of a specific revision. Check links on mobile and desktop
   against the published screens and distinguish available features from plans.
 
-Implementation starts on `codex/physician-journeys` from `d24d469` in a
-separate worktree. Keep JAN-01–05 open until their full checks pass.
+- [x] JAN-PILOT · Isolated implementation in `codex/physician-journeys`
+  at `8b9e5c7` from `d24d469`. Four bilingual, source-linked examples,
+  a single warning and revision-aware links now work in the existing reader.
+  `backend/scripts/prepare_physician.py` prepares proposed wording from
+  pinned HAS pages and holds unlocated quotes. Verified with the two PDFs,
+  a simulated model, 34 UI tests, 4 backend tests and Chrome at 375 and
+  1280 px using local API examples and simulated graph responses.
+  No deployment. JAN-01–05 remain open for integration, AI preparation in
+  the UI, shared assertions, human decisions and the full rehearsal.
 
 #### Wider product work · after the meeting pilot
 
