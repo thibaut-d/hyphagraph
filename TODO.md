@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-214) contains 2,895
-selected sources, 19,451 active relations, 1,086 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-215) contains 2,895
+selected sources, 19,481 active relations, 1,079 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-214/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-215/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4474,14 +4474,33 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,451 active relations, 1,086 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-214/verifie.csv`.
   - PMIDs: 39982105, 39823374, 39506371, 38910144, 38659322, 38564060, 37735140, 37278480, 36924253, 36415025.
-- [ ] PAIN-MA-215 Review 10 chronic pelvic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:30:10Z
+- [x] PAIN-MA-215 Review 10 chronic pelvic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:30:10Z | Done: 2026-12-26T20:35:49Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-215/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 215k tokens in all. All ten sources are abstract only (none in PMC;
+    Springer Nature, ScienceDirect, OUP and Wiley returned block pages).
+  - Three sources stay without relation: 40787872 (network contrasts given only as P < 0.05),
+    40169407 (no point estimate) and 38847290 (bare P values).
+  - Claude Code review, 5 rows set to uncertain: the two favourable shockwave rows of 42275556 (sham
+    and active comparators pooled), the two electroacupuncture rows of 40783857 (alone and combined
+    arms pooled) and the satisfaction-rate row of 38979850 (outcome mapped to global response by
+    assumption). Pre-post rows of 40205912 and 40910759 were already uncertain.
+  - Drafters' deferrals accepted: subgroup-difference tests, meta-regression on data source, bare P
+    values, unnamed factors, narrative.
+  - Admitted 30 of 30 under the ingestion lock, after a demo backup (`hyphagraph-20261226T203434Z-pre-pain-ma-215.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 30: 16 supporting, 14 uncertain.
+  - Entity resolution: pain-intensity -> pain (3). New slugs to watch: erectile-function,
+    sacral-neuromodulation-conversion-to-permanent-implant, recurrent-urinary-tract-infection,
+    recurrent-vulvovaginal-candidiasis, systemic-inflammation, allergy-or-atopy,
+    monoclonal-antibody-therapies.
+  - Corpus after: 19,481 active relations, 1,079 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-215/verifie.csv`.
   - PMIDs: 42370978, 42275556, 41874314, 40910759, 40787872, 40783857, 40205912, 40169407, 38979850, 38847290.
 - [ ] PAIN-MA-216 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:34:33Z
   - PMIDs: 42026257, 41504224, 38970879, 38016575, 37927223, 37608090, 37270911, 37186016, 37183395, 37082791.
 - [ ] PAIN-MA-217 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:34:36Z
   - PMIDs: 37043967, 36943763, 36893318, 36471652, 36400905, 36400393, 36369692, 36326999, 36286762, 36257872.
 - [ ] PAIN-MA-218 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
