@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-196) contains 2,895
-selected sources, 18,764 active relations, 1,216 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-197) contains 2,895
+selected sources, 18,809 active relations, 1,207 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-196/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-197/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3997,8 +3997,32 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,764 active relations, 1,216 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-196/verifie.csv`.
   - PMIDs: 36732095, 36494246, 36263978, 36263523, 36148997, 35986738, 35906111, 35811261, 35803786, 35752530.
-- [ ] PAIN-MA-197 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:42:04Z
+- [x] PAIN-MA-197 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:42:04Z | Done: 2026-12-26T16:53:10Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-197/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 300k tokens in all. Eight sources are abstract only (none in PMC; jospt.org,
+    ScienceDirect and SAGE returned bot checks, including the open pages of 42002161 and
+    41643247); 41005108 and 40763906 were read from repository PDFs (Vigo, CC BY; Cádiz,
+    CC BY-NC-ND).
+  - One source stays without relation: 41823894 (no estimates).
+  - Claude Code review, 2 rows set to uncertain: the muscle-fitness row of 42002161 (lower bound
+    printed as -0.00) and the perceived-change row of 40763906 (a negative effect is said to
+    favour the intervention, yet the main instrument scores higher as better). Ten were uncertain
+    at drafting: the eight TCM network rows of 42105098 (reference node not named; two SMDs above
+    3) and the two diaphragm rows of 41662208 (comparator not stated).
+  - Drafters' deferrals accepted: estimates without interval; rankings; sensitivity analyses;
+    the all-studies quality-of-life result of 40763906 (text and Table 3 disagree on whether its
+    interval crosses 0); per-review rows of the umbrella review; narrative.
+  - Admitted 45 of 45 under the ingestion lock, after a demo backup (`hyphagraph-20261226T165117Z-pre-pain-ma-197.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 45: 24 supporting, 12 uncertain,
+    9 neutral.
+  - Entity resolution: pain-intensity -> pain (16); traditional-chinese-exercises ->
+    traditional-chinese-exercise (1). New slugs to watch: muscle-fitness,
+    diaphragm-focused-interventions, cognitive-functional-therapy-plus-biofeedback,
+    pain-neuroscience-education-plus-exercise, multidisciplinary-intervention-including-exercise
+    (beside multidisciplinary-treatment), stress, perceived-change.
+  - Corpus after: 18,809 active relations, 1,207 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-197/verifie.csv`.
   - PMIDs: 42105098, 42002161, 41823894, 41662208, 41643247, 41476427, 41275581, 41005108, 40965964, 40763906.
 - [ ] PAIN-MA-198 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:48:32Z
