@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-226) contains 2,895
-selected sources, 19,804 active relations, 1,004 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-228) contains 2,895
+selected sources, 19,913 active relations, 982 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-226/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-228/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4667,14 +4667,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,738 active relations, 1,020 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-227/verifie.csv`.
   - PMIDs: 31785416, 31767378, 31760118, 31755674, 31676397, 31605183, 31546066, 31398415, 31377454, 31318420.
-- [ ] PAIN-MA-228 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T21:00:55Z
+- [x] PAIN-MA-228 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:00:55Z | Done: 2026-12-26T21:07:53Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-228/BRIEF.md` (endometriosis brief as in
+    PAIN-MA-96, no-PMC rule as in PAIN-MA-181), about 215k tokens in all.
+  - group a: set to uncertain the Black-women diagnosis subgroups of 30908874 (values only in the accepted manuscript, QSpace; the Wiley copy returned a bot check). Hormonal biomarker accuracy of 30965114 and endocrine disruptor rows of 30907174 (encoded as in PAIN-MA-174) are kept. 30937963 (no estimates, rankings) and 30933927 (narrative) stay without relation.
+  - group b: set to uncertain the AMH laterality rows of 30715359 (orientation of the WMD inferred) and the favourable overall COMT rows of 30539833 (version of record, Ovid; cases pool endometriosis and adenomyosis and the abstract overstates significance). Adenomyosis pregnancy rows of 30828808, extra-ovarian cancer rows of 30771877 and endometrioma surgery rows of 30717864 are kept.
+  - Eight sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (an interval differing between abstract and manuscript, sensitivity-type subgroups, an estimate shared by two stratifications, single studies, narrative).
+  - Admitted 42 of 42 under the ingestion lock, after a demo backup (`hyphagraph-20261226T210641Z-pre-pain-ma-228.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 42: 21 supporting, 11 neutral, 9 uncertain, 1 contradicting.
+  - Entity resolution: pre-eclampsia -> preeclampsia (1). New slugs to watch: hcg-lh-receptor, estrogen-receptor-alpha, estrogen-receptor-beta, estrogen-sulfotransferase, 17beta-hydroxysteroid-dehydrogenase-type-2, asian-ethnicity, hispanic-ethnicity, black-ethnicity, endocrine-disrupting-chemicals, phthalate-esters.
+  - Corpus after: 19,913 active relations, 982 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-228/verifie.csv`.
   - PMIDs: 30965114, 30937963, 30933927, 30908874, 30907174, 30828808, 30771877, 30717864, 30715359, 30539833.
-- [ ] PAIN-MA-229 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T21:00:57Z
+- [x] PAIN-MA-229 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:00:57Z | Done: 2026-12-26T21:07:51Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-229/BRIEF.md` (endometriosis brief as in
+    PAIN-MA-96, no-PMC rule as in PAIN-MA-181), about 215k tokens in all.
+  - group a: set to uncertain the cervical cancer row of 30460611 (interval excludes 1 but the authors report no association). Organochlorine rows of 30530163, depressive symptom rows of 30419199 and LNG-IUS rows of 30336309 are kept. 30519753 (narrative) stays without relation.
+  - group b: drafts kept as written (AMH and endometrioma rows of 30316440; surgery and quality of life rows of 30244153, already uncertain as before-after changes; preeclampsia composite rows of 29934014). 29944729 (bare P values) and 29744578 (crude summed rates) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC; ScienceDirect and Fertil Steril returned 403; a São Paulo repository record had no file). Drafters' deferrals accepted: see disposition.csv (an estimate outside its interval, single-study results, narrative, quality statements).
+  - Admitted 44 of 44 under the ingestion lock, after a demo backup (`hyphagraph-20261226T210525Z-pre-pain-ma-229.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 44: 23 uncertain, 12 supporting, 9 neutral.
+  - Entity resolution: social-functioning -> social-function (2), general-health -> health-status (1). New slugs to watch: dioxins, organochlorine-pesticides, endometriosis-surgery, mental-component-score, physical-component-score, role-physical, short-form-health-survey-total-score, preeclampsia-eclampsia-or-hellp-syndrome.
+  - Corpus after: 19,871 active relations, 990 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-229/verifie.csv`.
   - PMIDs: 30530163, 30519753, 30460611, 30419199, 30336309, 30316440, 30244153, 29944729, 29934014, 29744578.
-- [ ] PAIN-MA-230 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T21:00:59Z
+- [x] PAIN-MA-230 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:00:59Z | Done: 2026-12-26T21:07:50Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-230/BRIEF.md` (endometriosis brief as in
+    PAIN-MA-96, no-PMC rule as in PAIN-MA-181), about 215k tokens in all.
+  - group a: drafts kept as written (placenta previa and abruption after ART in 29602980, imaging accuracy of 29154402, gestational diabetes of 29105527, bipolar coagulation and AMH of 28980317 encoded as in PAIN-MA-107). 29032946 (single-arm proportion, bare P values) stays without relation.
+  - group b: set to uncertain the Asian subgroup rows of 28926725 (another Asian row repeats an estimate with a different P value). Overall XRCC1 rows, obstetric rows of 28874260 and the miscarriage row of 28712793 are kept. 28865548 (no estimates) and 28864044 (accuracy without intervals) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC; Bern repository returned a bot check, Wiley and Cagliari 403; the figshare item holds only supplements). Drafters' deferrals accepted: see disposition.csv (accuracy without intervals, non-significance without estimate, a duplicated estimate, publication-bias tests, narrative).
+  - Admitted 23 of 23 under the ingestion lock, after a demo backup (`hyphagraph-20261226T210411Z-pre-pain-ma-230.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 23: 16 supporting, 4 uncertain, 2 neutral, 1 contradicting.
+  - Entity resolution: none. New slugs to watch: xrcc1-arg399gln-polymorphism, bipolar-electrocoagulation-hemostasis.
+  - Corpus after: 19,827 active relations, 997 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-230/verifie.csv`.
   - PMIDs: 29602980, 29154402, 29105527, 29032946, 28980317, 28926725, 28874260, 28865548, 28864044, 28712793.
 - [ ] PAIN-MA-231 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
