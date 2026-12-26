@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-199) contains 2,895
-selected sources, 18,893 active relations, 1,192 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-200) contains 2,895
+selected sources, 18,919 active relations, 1,184 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-199/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-200/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4082,17 +4082,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,893 active relations, 1,192 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-199/verifie.csv`.
   - PMIDs: 39688822, 39453301, 39320283, 38876697, 38457134, 38433468, 38307195, 38184285, 38085630, 38071425.
-- [ ] PAIN-MA-200 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:00:59Z
+- [x] PAIN-MA-200 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:00:59Z | Done: 2026-12-26T17:15:02Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-200/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 305k tokens in all. Eight sources are abstract only (none in PMC; LWW,
+    jospt.org, tandfonline and a repository returned bot checks; the UNSW copies are submitted
+    versions). 37140287 was read from the free version of record on europeanreview.org;
+    36912214 from its accepted manuscript in the UEA repository.
+  - Two sources stay without relation: 37942696 (no estimates) and 37104694 (P thresholds only).
+  - Claude Code review, 16 rows set to uncertain: the mixed-exercise pain row of 37464184 (MD
+    -50.33 on an unnamed scale; malformed interval in the same abstract), the four pain
+    neuroscience education rows of 37395152 (estimates matched to arms by sentence order), the
+    three odds-ratio rows of 37140287 (each pool mixes discography, saline, lidocaine and
+    non-Modic comparators that the scrambled Table I does not resolve) and the eight Pilates rows
+    of 36912214 (values only in the accepted manuscript). Three were uncertain at drafting.
+  - Correction during review: my first note wrongly said the serious-adverse-event row of
+    37140287 should not read as contradicting; the brief codes a non-significant harm result as
+    contradicts. The note was fixed and the batch re-merged and re-validated before admission.
+  - Drafters' deferrals accepted: estimates without interval or outside their interval; the
+    self-assessed improvement odds ratio of 37140287 (abstract and Results disagree on the
+    comparison); unnamed outcomes; per-study rows; narrative.
+  - Admitted 26 of 26 under the ingestion lock, after a demo backup (`hyphagraph-20261226T171307Z-pre-pain-ma-200.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 26: 19 uncertain, 4 supporting,
+    3 neutral.
+  - Entity resolution: pain-intensity -> pain (12); serious-adverse-events -> adverse-events (1;
+    seriousness stays in the subgroup key); mixed-exercise -> combined-exercise (1). New slugs to
+    watch: opioid-acetaminophen-combination, pain-neuroscience-education-plus-physiotherapy,
+    chronic-low-back-pain-with-modic-type-1-changes, additional-care-for-chronic-low-back-pain.
+  - Corpus after: 18,919 active relations, 1,184 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-200/verifie.csv`.
   - PMIDs: 37942696, 37464184, 37432388, 37395152, 37171950, 37161890, 37140287, 37104694, 36912214, 36812100.
 - [ ] PAIN-MA-201 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:01:10Z
   - PMIDs: 36805590, 36645193, 36565010, 36542785, 36504248, 36076626, 35914641, 35879124, 35779457, 35633383.
 - [ ] PAIN-MA-202 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:13:55Z
   - PMIDs: 42162772, 41860116, 41707883, 41604554, 41453098, 41401051, 41342330, 41217200, 41077057, 40929652.
 - [ ] PAIN-MA-203 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:13:59Z
   - PMIDs: 40735813, 40715773, 40358469, 40179285, 39998756, 39854263, 39780334, 39576289, 39407084, 39235428.
 - [ ] PAIN-MA-204 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
