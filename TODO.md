@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-220) contains 2,895
-selected sources, 19,598 active relations, 1,049 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-222) contains 2,895
+selected sources, 19,714 active relations, 1,027 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-220/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-222/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4590,23 +4590,53 @@ The remaining 825 older sources are not batched yet.
     `batch-tools/nopmc-brief.py` the rule that any qualifier in a slug must also be a `subgroup.*` key.
   - Same defect in PAIN-MA-210: `home-based-exercise-program` resolved to `exercise` for the two
     37909314 rows versus no exercise; add `subgroup.agent.setting` = home-based in the same revision.
-- [ ] PAIN-MA-222 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-222 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:50:37Z | Done: 2026-12-26T20:58:24Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-222/BRIEF.md` (endometriosis brief as in
+    PAIN-MA-96, no-PMC rule as in PAIN-MA-181), about 220k tokens in all.
+  - group a: dropped the two likelihood-ratio rows of 35144419 (version of record read, AME HTML; sensitivity, specificity and DOR contradict between abstract, text and Table 3, so the source stays without relation) and set to uncertain the favourable adenomyosis rows of 35051948 (risk ratios without interval, P value only). The endometrioma recurrence network of 35123042 is kept. 35421318 (no intervals) and 35275272 (bare P values) stay without relation.
+  - group b: set to uncertain the effective-rate row of 35016430 (version of record, AME; lower bound 1.00), the favourable sclerotherapy rows of 34580747 (P value only, conflicting with the pooled-rate comparison) and the pregnancy-method subgroups of 34541648 (version of record, Via Medica; only significant subgroups printed in the text). Overall rows of 34541648, adenomyosis rows of 34981458 and aspiration rows of 34746993 are kept.
+  - Seven sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (no intervals, bare P values, estimates off their interval midpoints, single-arm rates, figure-only subgroups, narrative).
+  - Admitted 56 of 56 under the ingestion lock, after a demo backup (`hyphagraph-20261226T205702Z-pre-pain-ma-222.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 56: 25 uncertain, 20 supporting, 10 neutral, 1 contradicting.
+  - Entity resolution: pre-eclampsia -> preeclampsia (3). New slugs to watch: gnrh-agonist-plus-dienogest, ultrasound-guided-endometrioma-sclerotherapy, nonendometrioid-histotype, figo-grade-3, figo-stage-ii-iv, lymphovascular-space-invasion, deep-myometrial-invasion.
+  - Corpus after: 19,714 active relations, 1,027 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-222/verifie.csv`.
   - PMIDs: 35421318, 35275272, 35144419, 35123042, 35051948, 35016430, 34981458, 34746993, 34580747, 34541648.
-- [ ] PAIN-MA-223 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-223 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:50:39Z | Done: 2026-12-26T20:58:21Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-223/BRIEF.md` (endometriosis brief as in
+    PAIN-MA-96, no-PMC rule as in PAIN-MA-181), about 220k tokens in all.
+  - group a: set to uncertain the preterm birth rows of 34426947 (exposure pools endometriosis, adenomyosis and endometrioma) and the SMD risk factors of 34148122 (CA-125, cyst size, rASRM score: orientation of the SMD not stated); its odds-ratio rows are kept. Cystectomy rows of 34265271 were already uncertain (within-patient change). 34352799 and 34304687 (no estimates or no intervals) stay without relation.
+  - group b: set to uncertain the hospital-control sub-analysis rows of 34077695 (version of record read, Utrecht repository). Adverse-event rates of 34139945 were already uncertain (single-arm proportions; the Taylor & Francis PDF returned a bot check). Leptin rows of 34126469 and placenta previa rows of 34098177 are kept. 33992553 (single bioinformatic model) stays without relation.
+  - Eight sources are abstract only (Europe PMC lists none in PMC; Taylor & Francis returned a bot check). Drafters' deferrals accepted: see disposition.csv (estimates without interval, estimates off their interval midpoints, single-study results, single-arm descriptive values, narrative).
+  - Admitted 32 of 32 under the ingestion lock, after a demo backup (`hyphagraph-20261226T205458Z-pre-pain-ma-223.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 32: 16 uncertain, 10 supporting, 6 neutral.
+  - Entity resolution: minor-adverse-events -> adverse-events (3; "minor" kept in outcome_measure), ca-125-level -> ca-125 (1). New slugs to watch: prior-endometriosis-surgery, preoperative-medical-therapy, rasrm-score, postoperative-pregnancy (endometrioma-size next to endometrioma-diameter).
+  - Corpus after: 19,630 active relations, 1,042 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-223/verifie.csv`.
   - PMIDs: 34426947, 34352799, 34304687, 34265271, 34148122, 34139945, 34126469, 34098177, 34077695, 33992553.
-- [ ] PAIN-MA-224 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-224 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:50:41Z | Done: 2026-12-26T20:58:23Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-224/BRIEF.md` (endometriosis brief as in
+    PAIN-MA-96, no-PMC rule as in PAIN-MA-181), about 220k tokens in all.
+  - group a: set to uncertain the favourable leptin rows of 33501880 (implausible mg/ml units; the adiponectin estimate in the same abstract lies off its interval) and the two-dimensional ultrasound row of 33932683 (interval printed as a 96 % CI). The surgery-before-IVF rows of 33582380 (version of record, University of Barcelona repository) and the ultra-long protocol row of 33432620 are kept. 33725527 (transcriptomics) stays without relation.
+  - group b: drafts kept as written: cancer risks of 33202017 (abstract; its accepted manuscript, Oxford repository, used only to cross-check, and the clear cell ovarian estimate deferred because abstract and manuscript disagree), excision vs ablation of 33310168 (neutral), thoracic endometriosis of 33345783 and adenomyosis after ART of 33191131. 33355014 (no estimates) stays without relation.
+  - Nine sources are abstract only (Europe PMC lists none in PMC; Maastricht and an Elsevier repository returned 403). Drafters' deferrals accepted: see disposition.csv (complete plus incomplete surgery as a robustness check, single-study subgroups, sensitivity analyses, care-process proportions, abstract and manuscript disagreeing, narrative).
+  - Admitted 28 of 28 under the ingestion lock, after a demo backup (`hyphagraph-20261226T205554Z-pre-pain-ma-224.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 28: 13 supporting, 10 neutral, 5 uncertain.
+  - Entity resolution: none. New slugs to watch: bladder-endometriosis, surgery-for-deep-infiltrating-endometriosis-before-ivf, leptin-bmi-ratio, ultra-long-gnrh-agonist-ivf-protocol, diaphragmatic-anomalies, thoracic-endometriosis-syndrome-recurrence, laparoscopic-excision-of-endometriosis, cervical-cancer.
+  - Corpus after: 19,658 active relations, 1,034 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-224/verifie.csv`.
   - PMIDs: 33932683, 33725527, 33582380, 33501880, 33432620, 33355014, 33345783, 33310168, 33202017, 33191131.
 - [ ] PAIN-MA-225 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:56:04Z
   - PMIDs: 33168492, 33113402, 33038269, 32880200, 32841755, 32776754, 32730989, 32686169, 32683731, 32532666.
 - [ ] PAIN-MA-226 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:56:06Z
   - PMIDs: 32489080, 32479894, 32430755, 32428571, 32146573, 32106991, 32096023, 31967727, 31889294, 31821471.
 - [ ] PAIN-MA-227 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:56:07Z
   - PMIDs: 31785416, 31767378, 31760118, 31755674, 31676397, 31605183, 31546066, 31398415, 31377454, 31318420.
 - [ ] PAIN-MA-228 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
