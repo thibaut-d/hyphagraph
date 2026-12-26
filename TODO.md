@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-213) contains 2,895
-selected sources, 19,404 active relations, 1,095 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-214) contains 2,895
+selected sources, 19,451 active relations, 1,086 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-213/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-214/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4448,8 +4448,31 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,404 active relations, 1,095 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-213/verifie.csv`.
   - PMIDs: 42213459, 42081823, 42024209, 41721358, 41329694, 41232995, 41105531, 41026450, 40312780, 40246358.
-- [ ] PAIN-MA-214 Review 10 migraine sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:25:49Z
+- [x] PAIN-MA-214 Review 10 migraine sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:25:49Z | Done: 2026-12-26T20:32:44Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-214/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 240k tokens in all. Eight sources are abstract only (none in PMC; SAGE
+    returned bot checks). 39506371 (Cambridge publisher PDF, corrected version) and 37735140 (IMR
+    Press HTML) were read as versions of record.
+  - One source stays without relation: 39982105 (descriptive rates by sex).
+  - Claude Code review, 18 rows set to uncertain: the favourable Table 3 rows of the Canadian
+    Headache Society guideline 39506371 (values assigned to columns by header order in flattened PDF
+    text; its trials are those of admitted anti-CGRP reviews). Its contradicting adverse-event rows
+    keep their polarity. Rows already uncertain from drafting: fatty-acid supplementation of
+    39823374 (comparator not stated), topiramate RR 50 of 38910144, fremanezumab and erenumab of
+    37278480, manual therapy headache days of 37735140 (SMD above 3).
+  - Drafters' deferrals accepted: single-study rows, duplicate metrics (responder odds ratios),
+    descriptive rates, rankings, narrative.
+  - Admitted 47 of 47 under the ingestion lock, after a demo backup (`hyphagraph-20261226T203127Z-pre-pain-ma-214.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 47: 27 uncertain, 10 supporting,
+    8 contradicting, 2 neutral.
+  - Entity resolution, the established December merges (measure kept in `outcome_measure`):
+    monthly-migraine-days -> migraine (10), headache-intensity / -frequency -> headache (3),
+    monthly-headache-days -> headache (1). New slugs to watch: fatty-acid-supplementation,
+    blood-pacap-levels, wearing-off-effect, raphe-nuclei-hypoechogenicity, fremanezumab-monthly and
+    erenumab-140-mg (dose also in `subgroup.agent.dose`).
+  - Corpus after: 19,451 active relations, 1,086 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-214/verifie.csv`.
   - PMIDs: 39982105, 39823374, 39506371, 38910144, 38659322, 38564060, 37735140, 37278480, 36924253, 36415025.
 - [ ] PAIN-MA-215 Review 10 chronic pelvic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:30:10Z
