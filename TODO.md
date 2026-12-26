@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-186) contains 2,895
-selected sources, 18,491 active relations, 1,280 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-187) contains 2,895
+selected sources, 18,529 active relations, 1,272 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-186/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-187/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3717,8 +3717,37 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,491 active relations, 1,280 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-186/verifie.csv`.
   - PMIDs: 39032312, 39004475, 38943812, 38797608, 38696910, 38679194, 38576336, 38551430, 38509401, 38504428.
-- [ ] PAIN-MA-187 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:01:27Z
+- [x] PAIN-MA-187 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:01:27Z | Done: 2026-12-26T16:19:10Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-187/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 340k tokens in all. Nine sources are abstract only (Europe PMC lists none
+    as open access; ScienceDirect and SSRN returned bot checks); 38134610 was read from the CC BY
+    version of record deposited at Amsterdam UMC.
+  - Two sources stay without relation: 38065008 (rates without intervals) and 38064608 (no
+    estimates).
+  - Claude Code review, 9 rows set to uncertain: the IL-23 row of 38428575 (sign inferred); the
+    WNT4 row of 38354602 (the result names "rs7521092"; reference genotype not stated); the
+    single-study live-birth row of dienogest versus GnRH agonist in 38176680; the
+    combined-versus-surgery pain row of 38134610 (no interval, value does not match the slopes);
+    the five supporting rows of the cardiovascular review 37856152 (largely the same cohorts as
+    40450807, PAIN-MA-183). Fourteen were uncertain at drafting: 13 within-group pain slopes of
+    38134610 and the endometrioma-volume change of 38190884.
+  - Not drafted but worth knowing: in the surgery-before-IVF review 38168857 the sensitivity
+    analysis without high-risk studies gives a significantly lower live-birth rate with surgery
+    (0.53, 0.33-0.86), against the neutral main estimate that was admitted.
+  - Drafters' deferrals accepted: estimates without interval; sensitivity analyses; table typos
+    and a mislabelled abstract comparison; results not in the abstract.
+  - Admitted 38 of 38 under the ingestion lock, after a demo backup (`hyphagraph-20261226T161617Z-pre-pain-ma-187.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 38: 23 uncertain, 7 supporting,
+    7 neutral, 1 contradicting.
+  - Entity resolution: pain-intensity -> pain (4); peripheral-artery-disease ->
+    peripheral-arterial-disease (1). New slugs to watch: interleukin-1-receptor-antagonist,
+    interleukin-23, hormonal-suppression-of-endometriosis, endometrioma-volume,
+    long-term-dienogest-pretreatment-before-ivf, ongoing-pregnancy, early-pregnancy-loss,
+    endometrioma-hormonal-medication, endometrioma-surgery-plus-medication,
+    disease-specific-survival, histologic-grade-2-or-3.
+  - Corpus after: 18,529 active relations, 1,272 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-187/verifie.csv`.
   - PMIDs: 38428575, 38354602, 38190884, 38176680, 38168857, 38134610, 38065008, 38064608, 37856152, 37678989.
 - [ ] PAIN-MA-188 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:12:35Z
