@@ -5058,17 +5058,146 @@ The remaining 825 older sources are not batched yet.
     API error. Register `PAIN-MA-257/verifie.csv`.
   - PMIDs: 35104332, 34961681, 34091377, 32552576, 32515018, 32293721, 32193827, 32146336, 31919565, 31635478.
 - [ ] PAIN-MA-258 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T23:25:54Z
   - PMIDs: 31568309, 31465778, 31204859, 30874835, 30849922, 30793254, 30589800, 30552935, 30088533, 30056195.
 - [ ] PAIN-MA-259 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T23:25:57Z
   - PMIDs: 30019814, 29595038, 29528888, 29404715, 29231356, 29129233, 28984402, 28886490, 28884860, 28851005.
 - [ ] PAIN-MA-260 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T23:25:59Z
   - PMIDs: 28762057, 28687050, 28668983, 28617258, 28591499, 28579409, 28557358, 28508937, 28488229, 28438274.
 - [ ] PAIN-MA-261 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
   - PMIDs: 28421263, 28419845, 28408275, 28405734, 28339429, 28274883, 28219882, 28179092, 28166427, 28158150.
+- [ ] PAIN-MA-262 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 27659332, 27620811, 27373811, 27328505, 27052442, 26897397, 26493553, 26479158, 26370772, 26364832.
+- [ ] PAIN-MA-263 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 26337243, 26246541, 26194887, 26168799, 26096232, 26051099, 25982092, 25913247, 25859827, 25819169.
+- [ ] PAIN-MA-264 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 25680339, 25678572, 25573183, 25560108, 25511200, 25461363, 25443469, 25288268, 25286781, 25085800.
+- [ ] PAIN-MA-265 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 24999736, 24965973, 24943061, 24791888, 24745831, 24728145, 24696265, 24639087, 24622619, 24597248.
+- [ ] PAIN-MA-266 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 24481690, 24417993, 24308758, 24183097, 24016475, 23919282, 23834505, 23751250, 23707678, 23660087.
+- [ ] PAIN-MA-267 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 23613250, 23440798, 23237776, 23142796, 23061744, 22890138, 22781068, 22723324, 22646295, 22633168.
+- [ ] PAIN-MA-268 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 22613790, 22392487, 22258970, 22258307, 20844546, 20833638, 20646538, 20091519, 19821276, 19588441.
+- [ ] PAIN-MA-269 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 19588398, 18692796, 18425908, 17056043, 16984764, 16675908, 16291859, 16289302, 16244490, 16034960.
+- [ ] PAIN-MA-270 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 27924644, 27924643, 27643888, 27324038, 27108589, 27016486, 26840422, 26681054, 26428207, 26337175.
+- [ ] PAIN-MA-271 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 26255190, 26232179, 26176417, 26125709, 25868095, 25817437, 25771852, 25579502, 25455683, 25448789.
+- [ ] PAIN-MA-272 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 25418272, 25401226, 25388909, 25351868, 25270018, 25213130, 25199851, 25060517, 24942602, 24909809.
+- [ ] PAIN-MA-273 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 24718959, 24673577, 24655534, 24618070, 24506823, 24261772, 23831259, 23803306, 23765978, 23715113.
+- [ ] PAIN-MA-274 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 23686218, 23412168, 22887649, 22717291, 22661255, 22324941, 22272576, 22128865, 22089529, 22071858.
+- [ ] PAIN-MA-275 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 21962386, 21877190, 21794432, 21418777, 21253733, 21229357, 20890982, 20535510, 20360041, 19720680.
+- [ ] PAIN-MA-276 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 19640854, 19465402, 19189980, 19029168, 18560177, 18525349, 18230629, 18063673, 17545684, 17459217.
+- [ ] PAIN-MA-277 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 27870997, 27753436, 27646279, 27605134, 27300149, 27046523, 27021828, 26976238, 26913568, 26721342.
+- [ ] PAIN-MA-278 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 26453949, 26271445, 26164395, 26076071, 26000888, 25916468, 25871571, 25824902, 25748731, 25732419.
+- [ ] PAIN-MA-279 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 25623565, 25579201, 25348873, 25070054, 25070051, 24935275, 24913335, 24901382, 24888296, 24796536.
+- [ ] PAIN-MA-280 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 24705634, 24660576, 24222383, 23927739, 23644388, 23548007, 23259285, 22897390, 22672854, 22444104.
+- [ ] PAIN-MA-281 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 22024145, 21389791, 21332036, 20467896, 20412064, 19602448, 19471254, 19364994, 19001059, 18465170.
+- [ ] PAIN-MA-282 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 18254014, 18254013, 18095162, 17943807, 17877505, 17661757, 17640177, 16928253, 16842449, 16316880.
+- [ ] PAIN-MA-283 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 28087567, 27831982, 27723170, 27554077, 27501800, 27213267, 27075679, 27042787, 26406211, 26235368.
+- [ ] PAIN-MA-284 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 25681408, 25575094, 25503883, 24627326, 24480940, 24284847, 24138020, 23820296, 23585633, 23370072.
+- [ ] PAIN-MA-285 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 23336503, 23250234, 23246998, 23168359, 22622914, 22622911, 22430658, 21856719, 21705261, 21593658.
+- [ ] PAIN-MA-286 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 20102998, 19996331, 18843627, 17909211, 17909210, 17636781, 17632400, 17443572, 17209691, 16625605.
+- [ ] PAIN-MA-287 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 16449365, 15867409, 15838072, 15674889, 14973958, 12779297, 11884907, 11753768, 11295917, 10941436.
+- [ ] PAIN-MA-288 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 28084528, 28034828, 27989500, 27983739, 27977465, 27921150, 27896907, 27150193, 27000046, 26730713.
+- [ ] PAIN-MA-289 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 26676810, 26431141, 25603742, 25457196, 25185355, 25146079, 25139817, 24956205, 24951880, 24290038.
+- [ ] PAIN-MA-290 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 23835064, 23818412, 23235657, 23137770, 22760464, 22760463, 22760462, 22760461, 22760460, 22503162.
+- [ ] PAIN-MA-291 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 22350253, 22336767, 22120916, 22032521, 21973313, 21078630, 20727679, 20722042, 20598442, 20100789.
+- [ ] PAIN-MA-292 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 19608724, 19542792, 19539427, 19177530, 18464301, 18423826, 17937567, 17714117, 14872449, 12218504.
+- [ ] PAIN-MA-293 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 28132759, 27889535, 27765328, 27697824, 27644588, 27511214, 26433770, 26144684, 26054446, 25924094.
+- [ ] PAIN-MA-294 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 25905529, 25702588, 25701306, 25491183, 25468632, 25123511, 25068215, 23630689, 22855899, 22435173.
+- [ ] PAIN-MA-295 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 22417656, 22398185, 22247925, 22209104, 22071849, 21824703, 21563153, 21354460, 20664825, 19892270.
+- [ ] PAIN-MA-296 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 19888478, 18548838, 16385422, 12535488, 12524600, 12160256, 12045761, 11881629, 11809325, 11458263.
+- [ ] PAIN-MA-297 Review 10 neuropathic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 26891396, 26479506, 26247347, 25478803, 25234478, 24035350, 23959684, 23726046, 23042687, 22177715.
+- [ ] PAIN-MA-298 Review 10 ME/CFS sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 27339435, 26852189, 26075755, 25674924, 23916911, 21304571, 20943713, 20209981, 18060672, 15784798.
+- [ ] PAIN-MA-299 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 26976801, 26112761, 25654537, 21920661, 21155719, 19463887, 15179561, 14609871, 12883101, 11433856.
+- [ ] PAIN-MA-300 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 27614759, 27590134, 26888294, 26741647, 26407563, 22535858, 22471591, 21205969, 19821395, 17259653.
+- [ ] PAIN-MA-301 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 17054209, 16898082, 16870951, 16647590, 16175319, 15916620, 15871070, 15846668, 15687941, 15612856.
+- [ ] PAIN-MA-302 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 15606387, 15495035, 14974049, 12519555, 12057720, 12056293, 12030961, 11586143, 11397610, 11355435.
+- [ ] PAIN-MA-303 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 10749947, 10499139, 10361661, 10190797, 9848302, 9820394, 9218016, 8902660, 8584149, 8357117.
+- [ ] PAIN-MA-304 Review 5 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: unassigned
+  - PMIDs: 8227702, 7865642, 7802058, 1980310, 1826967.
 
 ## Knowledge workbench
 
