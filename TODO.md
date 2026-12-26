@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-211) contains 2,895
-selected sources, 19,356 active relations, 1,103 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-213) contains 2,895
+selected sources, 19,404 active relations, 1,095 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-211/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-213/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4421,14 +4421,38 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,310 active relations, 1,108 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-212/verifie.csv`.
   - PMIDs: 39016670, 38702202, 38640992, 38631972, 38406841, 38198235, 38064310, 37923134, 37821655, 37350485.
-- [ ] PAIN-MA-213 Review 10 migraine sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:25:47Z
+- [x] PAIN-MA-213 Review 10 migraine sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:25:47Z | Done: 2026-12-26T20:31:44Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-213/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 240k tokens in all. Nine sources are abstract only (none in PMC; SAGE,
+    Springer Nature and the Erasmus repository returned block pages). 40246358 was read as the
+    version of record (Amsterdam UMC repository, CC BY).
+  - Two sources stay without relation: 41329694 (estimates with threshold P values and no
+    comparator) and 41232995 (placebo proportions without interval).
+  - Claude Code review, 10 rows set to uncertain: the botulinum toxin, dropout and discontinuation
+    rows of 42081823 (comparator implied by a preceding sentence), the nausea row of 42024209
+    (p = 0.05) and the six MIDAS grade IV prevalence rows of 41105531 (values matched to frequency
+    groups by a 'respectively' sentence).
+  - Drafters' deferrals accepted: estimates without interval, text-interval contradictions (three
+    rows of 40312780), descriptive pooled means, rankings, narrative.
+  - Admitted 48 of 48 under the ingestion lock, after a demo backup (`hyphagraph-20261226T203011Z-pre-pain-ma-213.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 48: 26 uncertain, 15 supporting, 6 neutral,
+    1 contradicting.
+  - Entity resolution, the established December merges (every row keeps its measure in
+    `outcome_measure`): monthly-migraine-days -> migraine (14), monthly-headache-days -> headache
+    (2), headache-intensity / -frequency -> headache (3), abdominal-pain-frequency ->
+    abdominal-pain (5), cognitive-behavioral-therapy -> cognitive-behavioural-therapy (2),
+    physiotherapy -> physical-therapy (1). New slugs to watch: angiotensin-receptor-blockers,
+    rimegepant, migraine-specific-quality-of-life, low- and high-frequency-episodic-migraine,
+    migraine-disability-assessment-grade-iv, monthly-migraine-days-50-percent-response, buspirone.
+  - Corpus after: 19,404 active relations, 1,095 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-213/verifie.csv`.
   - PMIDs: 42213459, 42081823, 42024209, 41721358, 41329694, 41232995, 41105531, 41026450, 40312780, 40246358.
 - [ ] PAIN-MA-214 Review 10 migraine sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:25:49Z
   - PMIDs: 39982105, 39823374, 39506371, 38910144, 38659322, 38564060, 37735140, 37278480, 36924253, 36415025.
 - [ ] PAIN-MA-215 Review 10 chronic pelvic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:30:10Z
   - PMIDs: 42370978, 42275556, 41874314, 40910759, 40787872, 40783857, 40205912, 40169407, 38979850, 38847290.
 - [ ] PAIN-MA-216 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
