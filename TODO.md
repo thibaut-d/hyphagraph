@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-253) contains 2,895
-selected sources, 20,592 active relations, 830 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-257) contains 2,895
+selected sources, 20,677 active relations, 808 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-253/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-257/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -5018,14 +5018,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 20,555 active relations, 841 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-254/verifie.csv`.
   - PMIDs: 35296960, 35166137, 35034064, 34649707, 34252914, 34082147, 33393102, 33136176, 32957796, 32668023.
-- [ ] PAIN-MA-255 Review 10 chronic pelvic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-255 Review 10 chronic pelvic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:15:14Z | Done: 2026-12-26T23:22:50Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-255/BRIEF.md` (chronic pelvic pain brief as in
+    PAIN-MA-102, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the tibial nerve stimulation rows of 35032328 (pooled results look like overactive bladder), the pharmacotherapy rows of 33638677 (its botulinum toxin estimates contradict their stated direction) and the low-intensity shock wave rows of 33434323 (sign convention assumed). The placebo-arm rows of 35133667 were already uncertain (within-arm change). 33550164 (no pooled estimates) stays without relation.
+  - group b: set to uncertain the shock wave rows of 32233224 (another of its estimates is off the centre of its interval; control type not stated). Flavonoid rows of 31130294 were already uncertain (odds ratio orientation not stated; a mean difference labelled OR). Sexual function rows of 31227839 are kept. 32886173 (rankings) and 31037757 (bare P values) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (rankings, bare P values, estimates off their intervals, uncommon comparators, baseline checks, narrative).
+  - Admitted 34 of 34 under the ingestion lock, after a demo backup (`hyphagraph-20261226T232005Z-pre-pain-ma-255.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 34: 25 uncertain, 8 supporting, 1 neutral.
+  - Entity resolution: numeric-pain-rating-scale -> numeric-rating-scale (3). New slugs to watch: maximum-urinary-flow-rate, transcutaneous-tibial-nerve-stimulation, percutaneous-tibial-nerve-stimulation, tibial-nerve-stimulation, cyclosporine-a, urologic-chronic-pelvic-pain-syndrome, flavonoids, chronic-prostatitis, chronic-bacterial-prostatitis.
+  - Corpus after: 20,646 active relations, 816 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-255/verifie.csv`.
   - PMIDs: 35133667, 35032328, 33638677, 33550164, 33434323, 32886173, 32233224, 31227839, 31130294, 31037757.
-- [ ] PAIN-MA-256 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-256 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:15:17Z | Done: 2026-12-26T23:22:48Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-256/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the home-based physical activity rows of 33945907 (its quality of life estimate is off the centre of its interval; scale direction not stated) and the movement representation rows of 34592050 (comparator inferred). Discopexy rows of 34034997 were already uncertain (within-arm change). 35044552 (bare P values), 32833792 (estimates without interval) stay without relation.
+  - group b: set to uncertain the electroacupuncture rows of 30826129 (two other estimates of its abstract have garbled or off-centre intervals) and the chronic Q fever rows of 32661808 (role assignment read from the abstract). Lupus sleep rows of 32748069 and JAK inhibitor harm rows of 31926171 (gastrojournal.org answered 403) are kept. 31027859 (bare P values) stays without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (bare P values, estimates without interval, garbled or off-centre intervals, narrative).
+  - Admitted 20 of 20 under the ingestion lock, after a demo backup (`hyphagraph-20261226T231850Z-pre-pain-ma-256.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 20: 13 uncertain, 6 supporting, 1 contradicting.
+  - Entity resolution: complex-regional-pain-syndrome-type-1 -> crps-i (2). New slugs to watch: movement-representation-strategies, discopexy, temporomandibular-joint-internal-derangement, home-based-physical-activity, autoimmune-rheumatic-diseases, daytime-dysfunction, vascular-infection, abscess, activities-of-daily-living.
+  - Corpus after: 20,612 active relations, 823 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-256/verifie.csv`.
   - PMIDs: 35044552, 34592050, 34034997, 33945907, 32833792, 32748069, 32661808, 31926171, 31027859, 30826129.
-- [ ] PAIN-MA-257 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-257 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:15:20Z | Done: 2026-12-26T23:22:53Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-257/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the endometriosis and migraine row of 32552576 (interval symmetric on the linear scale). The gepant nausea row of 32515018 was already uncertain (outcome direction ambiguous). CRPS type I rows of 35104332, vitamin C rows of 34961681 and graded exercise harm rows of 34091377 are kept.
+  - group b: set to uncertain the serotonin and CGRP rows of 32293721 (comparator not stated) and the placebo-arm proportion rows of 31919565 (placebo phenomena, as in PAIN-MA-126). Ubrogepant rows of 32193827 are kept. 32146336 (bare P values) and 31635478 (risk ratios without interval) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (bare P values, estimates without interval or unit, dose subgroups without estimate, moderators, narrative).
+  - Admitted 31 of 31 under the ingestion lock, after a demo backup (`hyphagraph-20261226T232119Z-pre-pain-ma-257.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 31: 14 uncertain, 10 supporting, 5 contradicting, 2 neutral.
+  - Entity resolution: gepants -> cgrp-receptor-antagonists (1), pain-intensity -> pain (2). New slugs to watch: bisphosphonates, ketamine, functional-outcome, self-rated-clinical-deterioration, treatment-withdrawal, blood-calcitonin-gene-related-peptide, absence-of-most-bothersome-symptom, absence-of-photophobia, absence-of-phonophobia, absence-of-nausea, normal-function, placebo-50-percent-responder-rate, nocebo-dropout.
+  - Corpus after: 20,677 active relations, 808 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-257/verifie.csv`.
   - PMIDs: 35104332, 34961681, 34091377, 32552576, 32515018, 32293721, 32193827, 32146336, 31919565, 31635478.
 - [ ] PAIN-MA-258 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
