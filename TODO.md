@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-193) contains 2,895
-selected sources, 18,644 active relations, 1,240 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-192) contains 2,895
+selected sources, 18,680 active relations, 1,234 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-193/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-192/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -3860,8 +3860,33 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 18,624 active relations, 1,247 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-191/verifie.csv`.
   - PMIDs: 41152065, 41091224, 40866158, 40825527, 40707237, 40695666, 40645839, 40598875, 40393844, 40263055.
-- [ ] PAIN-MA-192 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T16:28:46Z
+- [x] PAIN-MA-192 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:28:46Z | Done: 2026-12-26T16:41:41Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-192/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 280k tokens in all. Eight sources are abstract only (none in PMC); the two
+    J Prosthodont Res network meta-analyses 39284729 and 39756891 were read from their CC BY-NC
+    full texts on J-STAGE.
+  - Four sources stay without relation: 39764930 (no estimates), 39473029 (no estimates),
+    39290041 (no intervals or exact P values) and 39286939 (ranking only).
+  - Claude Code review, 5 rows set to uncertain: two COMT rs165774 rows of 40107000 (control
+    group not stated); the TENS-versus-placebo pain row and two analgesic rows of 39284729
+    (indirect estimates that the authors present "only as references"). Six were uncertain at
+    drafting: four analgesic rows of 39284729 with SMD above 3, the clicking row of 39893122
+    (comparator not stated) and the ear-symptom row of 39543916 (within-group change).
+  - Deferred with reasons: the 12-month values of 39756891 (the text attributes to saline
+    comparisons that the league-table figures give against hyaluronic acid, and the abstract's
+    long-term values appear nowhere else); two pain cells of 39284729 where text and Table 1
+    disagree; its 28 non-significant head-to-head cells. The group-b deferral reasons first said
+    Unpaywall found no open copy; Unpaywall returned no record, and the reasons were corrected.
+  - Admitted 36 of 36 under the ingestion lock, after a demo backup (`hyphagraph-20261226T163917Z-pre-pain-ma-192.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 36: 20 neutral, 11 uncertain,
+    4 supporting, 1 contradicting.
+  - Entity resolution: pain-intensity -> pain (18); analgesic -> analgesics (7); massage ->
+    massage-therapy (2); cognitive-behavioral-therapy -> cognitive-behavioural-therapy (1). New
+    slugs to watch: comt-rs165774, otologic-symptoms, self-exercise,
+    arthrocentesis-with-occlusal-splint.
+  - Corpus after: 18,680 active relations, 1,234 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-192/verifie.csv`.
   - PMIDs: 40107000, 39893122, 39764930, 39756891, 39543916, 39473029, 39400257, 39290041, 39286939, 39284729.
 - [x] PAIN-MA-193 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T16:28:52Z | Done: 2026-12-26T16:37:14Z
