@@ -4,7 +4,15 @@ Design specification for ALG-CORE-08. These are worked examples for design revie
 
 ## One question, multiple readings
 
-Start with a professional question and a scope. Show the attributed answer, the material condition or limit and a useful next action. Give the shortest accurate explanation of unfamiliar terms in place. Keep issuer, jurisdiction, edition and local review status visible. Link each assertion directly to the passage or its exact locator. Always disclose abstract-only coverage. No patient values, triage, scores or personalized instructions.
+Start with a professional question and a scope. Show the attributed answer, the material condition or limit and a useful next action. Give the shortest accurate explanation of unfamiliar terms in place. Keep issuer, jurisdiction, edition and local review status visible. Link each assertion directly to the passage or its exact locator. Always disclose abstract-only coverage. No patient data, triage, individual scoring or personalized instructions.
+
+## January physician examples
+
+Open `/?mode=physician` to explore **Diagnostiquer**, **Traiter**, **Orienter** and **Suivre**. The first exercise varies the final answer in a fictional FiRST example. The backend calculates the score and withholds it for incomplete responses. Every example is an unvalidated AI draft. Links carry the selected option and a digest covering the text in both languages and the cited editions. An obsolete link asks the reader to select the current example.
+
+The public endpoint `GET /api/physician/examples` serves only the examples in [physician_examples.py](../../backend/app/services/physician_examples.py). The acupuncture link continues into the existing evidence reader. Private reviews and their decisions stay separate.
+
+From `backend/`, run `python -m scripts.prepare_physician referral PATH_TO_PDF` to check the pinned HAS document locally. Use `diagnosis`, `treatment` or `followup` with the adult fibromyalgia guideline. Adding `--generate` sends the selected pages and example to the configured model and may incur costs. Save stdout to a new file under `.temp/` for the run, model, input revision, prompt digest and original proposal. A missing option or unmatched citation produces a held record and a nonzero exit. Matching text alone cannot establish clinical meaning. The command never publishes or approves a revision.
 
 ## People and responsibilities
 

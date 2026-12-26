@@ -19,6 +19,9 @@ import type { UICategoryOption } from "../api/entities";
  */
 export function Layout() {
   const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const physicianExamples = location.pathname === "/" && params.get("mode") === "physician"
+    && !params.get("topic") && !params.has("prepare") && !params.has("review");
   const { t } = useTranslation();
   const { user } = useAuthContext();
   const handlePageError = usePageErrorHandler();
@@ -136,8 +139,14 @@ export function Layout() {
           }}
         >
           <Box role="note" sx={{ mb: 2, px: 1.75, py: 1.1, bgcolor: "background.paper", borderRadius: 2, borderLeft: 3, borderColor: "warning.main", fontSize: 14 }}>
-            <Box component="strong">{t("research.status")}</Box>{" "}
-            <Box component="span" sx={{ color: "text.secondary" }}>{t("research.caution")}</Box>
+            {physicianExamples ? (
+              <Box component="strong">{t("care.warning")}</Box>
+            ) : (
+              <>
+                <Box component="strong">{t("research.status")}</Box>{" "}
+                <Box component="span" sx={{ color: "text.secondary" }}>{t("research.caution")}</Box>
+              </>
+            )}
           </Box>
           <Outlet />
         </Box>

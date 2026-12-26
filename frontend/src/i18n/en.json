@@ -312,6 +312,23 @@
     "send": "Submit proposal",
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
+  "care": {
+    "form": "Open the HAS adult request form (PDF)",
+    "back": "Back to the card",
+    "navigation": "Physician pathways",
+    "diagnosis": "Diagnose",
+    "treatment": "Treat",
+    "referral": "Refer",
+    "followup": "Follow up",
+    "source": "View source",
+    "studies": "Examine the studies and their conflicting results",
+    "construction": "How was this card made?",
+    "method": "AI paraphrased HAS guidance into fictional examples. Each choice displays its answer and references. FiRST scores are calculated from fictional answers.",
+    "exclusivity": "In six extraction trials, AI presented the two referral options as mutually exclusive. A check flagged this addition. This draft preserves both options without imposing exclusivity.",
+    "revision": "Card digest",
+    "stale": "This revision or option is unavailable. Select an entry to read the current card.",
+    "warning": "AI-generated content without human validation."
+  },
   "journeys": {
     "reading": "Reading mode",
     "physician": "Physician",
@@ -319,7 +336,7 @@
     "prepare": "Prepare",
     "review": "Review",
     "physicianTitle": "Look up a clinical question",
-    "physicianHint": "Find institutional guidance, its limits and available studies.",
+    "physicianHint": "Fictional examples about fibromyalgia and chronic pain. These cards cannot guide individual decisions.",
     "question": "Can acupuncture be recommended for fibromyalgia?",
     "authority": "Haute Autorité de santé · France · June 2025",
     "position": "According to the French HAS, evidence is insufficient to recommend acupuncture for adults with fibromyalgia.",

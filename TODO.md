@@ -1,3 +1,31 @@
+## Physician pilot · January meeting
+
+Scope for this branch from `d24d469`. The full JAN plan lives in the
+workbench TODO. Assume public documentary examples only, no patient input.
+
+- [x] JAN-01/04 · Add four choices to the existing physician home and a
+  single renderer for source-linked AI drafts. Generate paths and FiRST
+  results from the same public examples in the backend. Retain search,
+  reading modes and the detailed acupuncture evidence.
+- [x] JAN-02 · Prepare bilingual proposals from pinned pages in
+  `scripts.prepare_physician`. Check option IDs and exact anchors, record
+  the model and original output. Tested offline with a simulated provider.
+- [x] JAN-03 · Check an anonymous deep link and one warning on unreviewed
+  examples. Keep private review data out of the public responses.
+- [x] JAN-05 · Verify sources, missing answers, referral alternatives,
+  browser navigation and narrow screens. Avoid implying clinical approval.
+- [ ] JAN-02/03 · Connect source selection in Prepare to draft generation,
+  shared graph assertions and revision-specific human decisions. Current
+  examples are public AI drafts only. Rehearse on the integrated graph
+  with recorded runs before the meeting.
+- [ ] JAN-06 · Update the online guide in `frontend/src/views/about/` in
+  both languages for decision-makers (scope and reuse), users (entries,
+  warning and sources) and contributors (AI drafts and revision review).
+
+Checks on this branch passed for 34 UI tests, 4 backend tests, TypeScript,
+the AlgiaGraph build and Chrome at 375 and 1280 px. Browser checks used
+the local API examples with simulated graph data. No live model or deployment.
+
 ## Reviewed reuse · 26 December 2026
 
 ALG-CORE-07 below records the operator rehearsal and its limits. Protected dev and public deployment `demo-20261226-223327` run `8df6cf2054f20556ee8c7e4746da0a2f0943bbf8` from `codex/research-integration`, schema 052. Public promotion preserved the complete row fingerprints of all seven scientific tables including 3,430 sources and 25,905 relations. Recovery point `demo-20261226-215247`, schema 050, archive `hyphagraph-20261226T223329Z-pre-demo-20261226-223327.dump` fully read. Preserve subsequent corpus writes and review records before recovery.

@@ -7,6 +7,7 @@ import Next from '@mui/icons-material/ChevronRightRounded';
 import { SectionCard } from '../ui';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { originalPassage } from './readingTrail';
+import { physicianSelection } from './physicianLinks';
 
 const authority =
   'https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_argumentaire.pdf#page=172';
@@ -116,7 +117,15 @@ export function Physician({
           {!supported && !context && ['acupuncture', 'fibromyalgia'].includes(slug) && (
             <Link
               component={RouterLink}
-              to="/?topic=acupuncture&context=fibromyalgia&mode=physician"
+              to={
+                '/?' +
+                new URLSearchParams({
+                  ...physicianSelection(params),
+                  topic: 'acupuncture',
+                  context: 'fibromyalgia',
+                  mode: 'physician',
+                })
+              }
             >
               {t('journeys.question')}
             </Link>
@@ -128,6 +137,8 @@ export function Physician({
           <Stack divider={<Divider />}>
             {located.map(({ id, passage, claim }) => {
               const next = new URLSearchParams({
+                ...physicianSelection(params),
+                ...(params.has('q') ? { q: params.get('q')! } : {}),
                 topic: slug,
                 claim,
                 relation: id,

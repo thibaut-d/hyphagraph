@@ -22,6 +22,7 @@ from app.api import (
     inferences,
     long_running_jobs,
     relations,
+    physician_examples,
     research_graphs,
     relation_types,
     search,
@@ -159,6 +160,7 @@ app.include_router(bug_reports.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(users.router, prefix="/api")
 app.include_router(research_graphs.router, prefix="/api")
+app.include_router(physician_examples.router, prefix="/api")
 app.include_router(sources.router, prefix="/api/sources", tags=["sources"])
 app.include_router(entities.router, prefix="/api/entities", tags=["entities"])
 app.include_router(entity_terms.router, prefix="/api/entities", tags=["entity-terms"])
