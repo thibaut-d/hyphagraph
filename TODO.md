@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-250) contains 2,895
-selected sources, 20,538 active relations, 848 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-253) contains 2,895
+selected sources, 20,592 active relations, 830 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-250/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-253/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4978,14 +4978,45 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 20,479 active relations, 863 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-251/verifie.csv`.
   - PMIDs: 30256990, 30178503, 29952880, 29678893, 29565945, 29549815, 29443723, 29257996, 29207885, 28576500.
-- [ ] PAIN-MA-252 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-252 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:08:06Z | Done: 2026-12-26T23:15:07Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-252/BRIEF.md` (fibromyalgia brief as in
+    PAIN-MA-101, no-PMC rule as in PAIN-MA-181), about 220k tokens in all.
+  - group a: set to uncertain the pain neuroscience education rows of 35061337 (comparator inferred from the review's aim; pre-post values pooled). Exergame rows of 35033538 were already uncertain (comparator not named; another estimate cannot fit its interval). 35364519 (SMDs without interval), 35347488 and 35184627 (rankings and statements; the LUME repository timed out) stay without relation.
+  - group b: set to uncertain the CBT for insomnia rows of 34297651 (its anxiety estimate cannot fit its interval; sleep efficiency bound at the null) and the sexual pain row of 34262004 (sign convention inferred). Its sexual dysfunction and satisfaction rows are kept. 34966131, 34652480 and 34296741 (directions or narrative only) stay without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (estimates without interval or outside their intervals, rankings, directions only, narrative).
+  - Admitted 18 of 18 under the ingestion lock, after a demo backup (`hyphagraph-20261226T231259Z-pre-pain-ma-252.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 18: 16 uncertain, 2 supporting.
+  - Entity resolution: pain-intensity -> pain (2), pain-catastrophizing -> pain-catastrophising (1). New slugs to watch: cognitive-behavioral-therapy-for-insomnia, sexual-dysfunction, sexual-satisfaction, exercise-capacity, health-perception.
+  - Corpus after: 20,573 active relations, 837 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-252/verifie.csv`.
   - PMIDs: 35364519, 35347488, 35184627, 35061337, 35033538, 34966131, 34652480, 34297651, 34296741, 34262004.
-- [ ] PAIN-MA-253 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-253 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:08:08Z | Done: 2026-12-26T23:15:09Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-253/BRIEF.md` (fibromyalgia brief as in
+    PAIN-MA-101, no-PMC rule as in PAIN-MA-181), about 220k tokens in all.
+  - group a: set to uncertain the expiratory pressure row of 33857393 (other estimates of its abstract lie outside their intervals) and the music therapy rows of 32505520 (no point estimate printed; its McGill estimate contradicts its P value). Psychological therapy cost rows of 33605655 (version of record from the VU Amsterdam repository; spans from the abstract because the PDF text loses minus signs), lifetime stressor rows of 33602373 (version of record, hybrid OA at Cambridge) and pool exercise rows of 32990113 are kept.
+  - group b: internet CBT rows of 29984490 kept as drafted; the sexual function row of 30467351 was already uncertain (SMD above 3). 31150373 (Medwave summary read on the publisher page; no numbers in the text), 31106558 (the Lleida repository served a bot check) and 30293405 (reporting scores and kappas) stay without relation.
+  - Six sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (estimates outside their intervals, forest-plot-only values, per-study ICERs, sensitivity analyses, reporting scores, narrative).
+  - Admitted 19 of 19 under the ingestion lock, after a demo backup (`hyphagraph-20261226T231400Z-pre-pain-ma-253.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 19: 14 supporting, 4 uncertain, 1 neutral.
+  - Entity resolution: none. New slugs to watch: psychological-therapy cost targets healthcare-costs and societal-costs, total-abuse, medical-trauma, other-lifetime-stressors.
+  - Corpus after: 20,592 active relations, 830 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-253/verifie.csv`.
   - PMIDs: 33857393, 33605655, 33602373, 32990113, 32505520, 31150373, 31106558, 30467351, 30293405, 29984490.
-- [ ] PAIN-MA-254 Review 10 migraine sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-254 Review 10 migraine sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T23:08:10Z | Done: 2026-12-26T23:12:40Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-254/BRIEF.md` (migraine brief as in
+    PAIN-MA-104, no-PMC rule as in PAIN-MA-181), about 210k tokens in all.
+  - group a: set to uncertain the rTMS rows of 35034064 (comparator differs between results and conclusion). Transcutaneous stimulation rows of 35296960 were already uncertain (comparator not stated; uncontrolled trials pooled). Neck pain prevalence rows of 35166137 are kept (SAGE answered a bot check). 34649707 (odds ratios as ranges) and 34252914 (moderator effects) stay without relation.
+  - group b: set to uncertain the fremanezumab row of 34082147 (its erenumab estimates are not centred in their intervals). Acupuncture and topiramate rows of 33393102 were already uncertain (comparator not named; only a Research Square preprint is free). Tension-type headache threshold rows of 32957796 and the anti-CGRP rows of 32668023 are kept. 33136176 (bare P values) stays without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (estimates outside their intervals, odds ratios as ranges, moderator effects, rankings, bare P values, descriptive ratios, narrative).
+  - Admitted 17 of 17 under the ingestion lock, after a demo backup (`hyphagraph-20261226T231125Z-pre-pain-ma-254.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 17: 9 supporting, 8 uncertain.
+  - Entity resolution: monthly-headache-days -> headache (3), monthly-migraine-days -> migraine (2), pain-intensity -> pain (2);
+    the day counts stay in outcome_measure. New slugs to watch: transcutaneous-nerve-stimulation, monthly-migraine-headache-days.
+  - Corpus after: 20,555 active relations, 841 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-254/verifie.csv`.
   - PMIDs: 35296960, 35166137, 35034064, 34649707, 34252914, 34082147, 33393102, 33136176, 32957796, 32668023.
 - [ ] PAIN-MA-255 Review 10 chronic pelvic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
