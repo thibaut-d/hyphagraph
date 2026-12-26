@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-207) contains 2,895
-selected sources, 19,182 active relations, 1,134 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-208) contains 2,895
+selected sources, 19,217 active relations, 1,127 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-207/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-208/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4306,14 +4306,35 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,182 active relations, 1,134 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-207/verifie.csv`.
   - PMIDs: 40389051, 40234285, 40010328, 39951225, 39625246, 39447692, 39388256, 39162272, 38942347, 38874670.
-- [ ] PAIN-MA-208 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:50:00Z
+- [x] PAIN-MA-208 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:50:00Z | Done: 2026-12-26T18:03:54Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-208/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 240k tokens in all. Nine sources are abstract only (none in PMC; an
+    accepted manuscript on ScienceDirect returned a 403). 38116697 was read as the version of
+    record (King's College London repository, CC BY).
+  - Three sources stay without relation: 38824212 (single-group utility values), 37814094 and
+    36738959 (no estimates).
+  - Claude Code review, 11 rows set to uncertain: the six sex and age rows of 38317498 (female odds
+    ratio interval symmetric on the linear scale; age cut-offs and contrasts not stated), the
+    12-16-week TNF-inhibitor SPARCC row of 38158505 (bound printed "- 2, 34"), the anti-IL-17
+    uveitis row of 38116697 (significant only in the main analysis) and the three Duhuo Jisheng
+    rows of 36809734 (six other estimates in the same abstract lie outside their intervals).
+  - Drafters' deferrals accepted: single-group values, subgroup-difference tests, estimates outside
+    their intervals, no estimates, narrative.
+  - Admitted 35 of 35 under the ingestion lock, after a demo backup (`hyphagraph-20261226T180203Z-pre-pain-ma-208.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 35: 15 uncertain, 15 supporting,
+    4 contradicting, 1 neutral. Entity resolution merged nothing.
+  - New slugs to watch: cancer and seven cancer types, younger-age (also in
+    `subgroup.condition.age`), hdl-cholesterol, duhuo-jisheng-decoction-plus-western-medicine,
+    thoracic-mobility (kept apart from chest-expansion).
+  - Corpus after: 19,217 active relations, 1,127 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-208/verifie.csv`.
   - PMIDs: 38830028, 38824212, 38317498, 38158505, 38116697, 38042364, 37814094, 36826790, 36809734, 36738959.
 - [ ] PAIN-MA-209 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:50:10Z
   - PMIDs: 42776321, 40153322, 40153319, 39799663, 39451074, 39225326, 39051168, 39004771, 38447702, 38387108.
 - [ ] PAIN-MA-210 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T18:02:03Z
   - PMIDs: 38382420, 38244445, 38211633, 37909314, 37813823, 37535560, 37460329, 37331421, 37229847, 37211677.
 - [ ] PAIN-MA-211 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
