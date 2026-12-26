@@ -87,7 +87,11 @@ export function Physician({
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   return (
     <>
-      <Typography variant="h4" component="h1" sx={{ fontSize: { xs: 23, sm: 30 } }}>
+      <Typography
+        variant="h4"
+        component="h1"
+        sx={{ fontSize: { xs: 21, sm: 30 }, textWrap: 'balance' }}
+      >
         {supported ? t('journeys.question') : title}
       </Typography>
       <ReadingModes />
@@ -109,9 +113,14 @@ export function Physician({
           ) : (
             <Typography fontWeight={700}>{t('journeys.unavailable')}</Typography>
           )}
-          <Typography variant="body2" color="text.secondary">
-            {t('journeys.status')}
-          </Typography>
+          {!supported && !context && ['acupuncture', 'fibromyalgia'].includes(slug) && (
+            <Link
+              component={RouterLink}
+              to="/?topic=acupuncture&context=fibromyalgia&mode=physician"
+            >
+              {t('journeys.question')}
+            </Link>
+          )}
         </Stack>
       </SectionCard>
       {!!located.length && (
@@ -125,25 +134,38 @@ export function Physician({
                 ...(context ? { context } : {}),
               });
               return (
-                <ListItemButton
-                  component={RouterLink}
-                  to={'/?' + next}
-                  key={id}
-                  sx={{ gap: 1, px: 0, py: 1.75 }}
-                >
-                  <Stack gap={0.75}>
-                    {passage.assessment === 'conflict' && (
-                      <Typography color="warning.main" fontWeight={700}>
-                        {t('passage.conflict')}
-                      </Typography>
-                    )}
-                    <Typography sx={{ lineHeight: 1.6 }}>{passage.note[lang]}</Typography>
-                    <Typography variant="body2" color="primary">
+                <Stack key={id} py={1.5}>
+                  <ListItemButton
+                    component={RouterLink}
+                    to={'/?' + next}
+                    sx={{ gap: 1, px: 0, py: 0.75 }}
+                  >
+                    <Stack gap={0.75}>
+                      {passage.assessment === 'conflict' && (
+                        <Typography color="warning.main" fontWeight={700}>
+                          {t('passage.conflict')}
+                        </Typography>
+                      )}
+                      <Typography sx={{ lineHeight: 1.6 }}>{passage.note[lang]}</Typography>
+                    </Stack>
+                    <Next color="primary" />
+                  </ListItemButton>
+                  <details>
+                    <summary style={{ cursor: 'pointer', paddingBlock: 10 }}>
                       {t('passage.original')} · {passage.locator}
+                    </summary>
+                    <Typography
+                      component="blockquote"
+                      lang="en"
+                      sx={{ m: 0, p: 1.5, bgcolor: 'action.hover', borderRadius: 2 }}
+                    >
+                      {passage.excerpt}
                     </Typography>
-                  </Stack>
-                  <Next color="primary" />
-                </ListItemButton>
+                    <Button href={passage.url} target="_blank" rel="noopener noreferrer">
+                      {t('passage.open')}
+                    </Button>
+                  </details>
+                </Stack>
               );
             })}
           </Stack>

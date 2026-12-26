@@ -96,6 +96,7 @@ function Stamp({ item }: { item: ReviewEntry }) {
 function Inbox({ account, preparing }: { account: string; preparing: boolean }) {
   const { t } = useTranslation();
   const list = useAsyncResource({ deps: [account], load: researchReviews.list });
+  const items = list.data?.filter((item) => item.received !== preparing);
   return (
     <>
       <Typography variant="h4" component="h1">
@@ -132,37 +133,33 @@ function Inbox({ account, preparing }: { account: string; preparing: boolean }) 
       )}
       <Requests preparing={preparing} />
       <ReadingState request={list} />
-      {list.data && !list.data.some((item) => item.received !== preparing) && (
+      {items?.length === 0 && (
         <Typography variant="body2">
           {t(preparing ? 'journeys.noSent' : 'journeys.noReceived')}
         </Typography>
       )}
-      {[!preparing].map((received) => {
-        const items = list.data?.filter((item) => item.received === received);
-        if (!items?.length) return null;
-        return (
-          <SectionCard key={String(received)}>
-            <Typography component="h2" fontWeight={700}>
-              {t(received ? 'reviewGraph.received' : 'reviewGraph.sent')}
-            </Typography>
-            <Stack divider={<Divider />}>
-              {items.map((item) => (
-                <ListItemButton
-                  component={RouterLink}
-                  to={reviewPath(item) + (item.card_stage ? '&card=1' : '')}
-                  key={item.id}
-                  sx={{ px: 0, py: 1.5 }}
-                >
-                  <Stack gap={0.75}>
-                    <Typography fontWeight={700}>{item.question}</Typography>
-                    <Stamp item={item} />
-                  </Stack>
-                </ListItemButton>
-              ))}
-            </Stack>
-          </SectionCard>
-        );
-      })}
+      {!!items?.length && (
+        <SectionCard>
+          <Typography component="h2" fontWeight={700}>
+            {t(preparing ? 'reviewGraph.sent' : 'reviewGraph.received')}
+          </Typography>
+          <Stack divider={<Divider />}>
+            {items.map((item) => (
+              <ListItemButton
+                component={RouterLink}
+                to={reviewPath(item) + (item.card_stage ? '&card=1' : '')}
+                key={item.id}
+                sx={{ px: 0, py: 1.5 }}
+              >
+                <Stack gap={0.75}>
+                  <Typography fontWeight={700}>{item.question}</Typography>
+                  <Stamp item={item} />
+                </Stack>
+              </ListItemButton>
+            ))}
+          </Stack>
+        </SectionCard>
+      )}
     </>
   );
 }

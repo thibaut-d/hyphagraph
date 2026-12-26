@@ -80,7 +80,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
           >
             {t('research.topics')}
           </Button>
-          {request.data && (
+          {request.data && params.get('mode') !== 'physician' && (
             <Button component={RouterLink} to={entityPath(request.data.entity)}>
               {t('research.details')}
             </Button>
