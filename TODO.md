@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-209) contains 2,895
-selected sources, 19,261 active relations, 1,119 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-210) contains 2,895
+selected sources, 19,284 active relations, 1,112 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-209/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-210/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4351,14 +4351,35 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,261 active relations, 1,119 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-209/verifie.csv`.
   - PMIDs: 42776321, 40153322, 40153319, 39799663, 39451074, 39225326, 39051168, 39004771, 38447702, 38387108.
-- [ ] PAIN-MA-210 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T18:02:03Z
+- [x] PAIN-MA-210 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T18:02:03Z | Done: 2026-12-26T20:23:34Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-210/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 215k tokens in all. Nine sources are abstract only (none in PMC;
+    ScienceDirect returned bot pages; a Lirias CAPTCHA and an Anubis check were not passed).
+    38244445 was read as the version of record (University of Zaragoza repository).
+  - Three sources stay without relation: 38382420, 37535560 and 37460329 (no estimates).
+  - Claude Code review, 11 rows set to uncertain: three home-based exercise rows of 37909314 (SMDs
+    without intervals; sign coding differs between comparisons), four traditional Chinese exercise
+    rows of 37813823 (control group not specified), the favourable sleep rows of the umbrella
+    review 37229847 (primary trials overlap admitted reviews) and the dropout prevalence of 37331421
+    (trim-and-fill adjusted). 38244445 reports within-group changes only (already uncertain).
+  - Drafters' deferrals accepted: estimates off their interval midpoints, duplicated subgroup
+    values, threshold P values, single-group means, narrative.
+  - Admitted 23 of 23 under the ingestion lock, after a demo backup (`hyphagraph-20261226T202216Z-pre-pain-ma-210.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 23: 19 uncertain, 3 neutral, 1 supporting.
+  - Entity resolution: traditional-chinese-exercises -> traditional-chinese-exercise (7) and
+    home-based-exercise-program -> exercise (2). The second loses the home-based qualifier from the
+    agent of the two 37909314 rows versus no exercise (it survives only in the population text and
+    no `subgroup.*` key carries it): added to PAIN-MA-221. New slugs to watch:
+    pro-inflammatory-biomarkers, center-based-exercise, combined-exercise, sedentary-behaviour.
+  - Corpus after: 19,284 active relations, 1,112 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-210/verifie.csv`.
   - PMIDs: 38382420, 38244445, 38211633, 37909314, 37813823, 37535560, 37460329, 37331421, 37229847, 37211677.
 - [ ] PAIN-MA-211 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:22:15Z
   - PMIDs: 42612723, 42543134, 42202873, 42049179, 41354355, 41201237, 41139434, 41090475, 41048178, 40145613.
 - [ ] PAIN-MA-212 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: unassigned
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:22:17Z
   - PMIDs: 39016670, 38702202, 38640992, 38631972, 38406841, 38198235, 38064310, 37923134, 37821655, 37350485.
 - [ ] PAIN-MA-213 Review 10 migraine sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
@@ -4398,6 +4419,8 @@ The remaining 825 older sources are not batched yet.
     revision note citing this item. Then check whether other batches lost a qualifier the same way
     (resolved pairs whose source slug carries mild-/moderate-/severe-/acute-/chronic-), and add to
     `batch-tools/nopmc-brief.py` the rule that any qualifier in a slug must also be a `subgroup.*` key.
+  - Same defect in PAIN-MA-210: `home-based-exercise-program` resolved to `exercise` for the two
+    37909314 rows versus no exercise; add `subgroup.agent.setting` = home-based in the same revision.
 
 ## Knowledge workbench
 
