@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-212) contains 2,895
-selected sources, 19,310 active relations, 1,108 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-211) contains 2,895
+selected sources, 19,356 active relations, 1,103 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-212/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-211/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4375,8 +4375,31 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,284 active relations, 1,112 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-210/verifie.csv`.
   - PMIDs: 38382420, 38244445, 38211633, 37909314, 37813823, 37535560, 37460329, 37331421, 37229847, 37211677.
-- [ ] PAIN-MA-211 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T20:22:15Z
+- [x] PAIN-MA-211 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:22:15Z | Done: 2026-12-26T20:28:36Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-211/BRIEF.md` (mixed brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181), about 235k tokens in all. Eight sources are
+    abstract only (none in PMC; ScienceDirect, Bristol, SSRN and a Cloudflare-protected repository
+    answered 403 or a challenge). 42543134 (ETH repository) and 41201237 (publisher PDF) were read
+    as versions of record.
+  - Five sources stay without relation: 42612723 (model-validation results), 41354355 (classifier
+    accuracy without interval), 41139434 (an odds ratio far from its interval midpoint; merged
+    comparators), 41048178 (mean differences without interval) and 40145613 (prevalences without
+    interval; a vote count).
+  - Claude Code review, 13 rows set to uncertain: the favourable outcome-level rows of 42543134 (the
+    authors harmonised effect direction, not checkable per outcome; domain-level rows keep their
+    polarity) and the favourable adjuvant rows of 42202873 (SMDs of 2.1 to 3.1 in the same abstract).
+  - Drafters' deferrals accepted: model comparisons, crude counts, restriction analyses, Table 2
+    cells of 42543134 split by PDF extraction (could be added from the PDF), estimates off their
+    interval midpoints, narrative.
+  - Admitted 46 of 46 under the ingestion lock, after a demo backup (`hyphagraph-20261226T202723Z-pre-pain-ma-211.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 46: 20 supporting, 14 uncertain, 12 neutral.
+  - Entity resolution: pain-intensity -> pain (2). New slugs to watch: musculoskeletal-pain, five
+    domain slugs (psychological-, sensory-, motor-, brain-, tissue-measures), knee-osteoarthritis,
+    hyaluronic-acid (next to intra-articular-hyaluronic-acid), bile-acid-sequestrants,
+    revision-surgery, arthrocentesis-with-platelet-rich-fibrin-and-splint.
+  - Corpus after: 19,356 active relations, 1,103 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-211/verifie.csv`.
   - PMIDs: 42612723, 42543134, 42202873, 42049179, 41354355, 41201237, 41139434, 41090475, 41048178, 40145613.
 - [x] PAIN-MA-212 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:22:17Z | Done: 2026-12-26T20:26:54Z
