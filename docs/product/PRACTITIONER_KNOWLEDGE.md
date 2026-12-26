@@ -8,6 +8,8 @@ Start with a professional question and a scope. Show the attributed answer, the 
 
 ## People and responsibilities
 
+The [four functional roles](UX.md#functional-roles) apply to the practitioner card and the evidence behind it.
+
 | Role in the medical domain | Primary purpose | Surface |
 | --- | --- | --- |
 | Physician | Find a usable, attributed answer and see the relevant conditions, limits and alternatives. | Card with a direct route to evidence. |

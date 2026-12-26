@@ -42,7 +42,22 @@ HyphaGraph is a web application dedicated to **evidence-based knowledge synthesi
 
 Typical domains include medicine, science, public policy, or any field requiring **auditable reasoning**.
 
-The primary users are **experts** (physicians, researchers, analysts), but the interface must remain **usable without prior knowledge of graphs, databases, or formal logic**.
+People can use the interface without prior knowledge of graphs, databases or formal logic.
+
+#### Functional roles
+
+The medical workbench has four functional roles. The French labels match the product vocabulary. Other domains can adapt the labels while keeping the same responsibilities.
+
+| Role | Who | Purpose |
+| --- | --- | --- |
+| **Physician** (Médecin) | End user | Consult a practical answer, its conditions, limits, sources and validation status. |
+| **Researcher** (Chercheur) | End user | Explore the hypergraph, compare conflicting findings, trace claims to passages and develop research questions or syntheses. |
+| **Prepare** (Préparer) | Staff, volunteers or AI | Assemble or correct a draft graph or card, link each statement to evidence and submit a specific revision for review. |
+| **Review** (Relire) | Staff, volunteers or AI | Check the submitted revision against the sources, identify omissions or discrepancies and suggest corrections. Only a qualified human reviewer can approve it. |
+
+Anyone can switch between Physician and Researcher for the same question. Neither reading grants editorial rights. A physician or researcher may also volunteer to prepare or review work. Checking one's own draft does not constitute independent review.
+
+**AI review is advisory.** Even if AI prepares a draft and a second AI finds no issues, the draft remains unvalidated. Only a human reviewer with sufficient expertise in the subject can approve a specific revision. Record preparation, review findings and approval separately, including the origin of machine contributions and the reason for the human decision. Graph approval does not approve the card or publish it.
 
 ---
 
