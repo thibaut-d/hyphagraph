@@ -29,6 +29,15 @@ Vite dev server without it: on 2026-12-01 an automated scanner used a Vite 5.4 r
 flaw through the public site to drop a web shell in `frontend/public` (removed; nothing was read or
 exfiltrated according to the Vite logs; evidence in `/srv/backups/incident-20261201/`).
 
+**Opening dev without the password (SSH tunnel).** From a machine with SSH access to the VPS,
+`make dev-tunnel` (or `bash scripts/dev-tunnel.sh` where `make` is missing, e.g. Git Bash on
+Windows) opens a tunnel straight to the dev Vite container and serves dev at
+`http://localhost:5173`, bound to `127.0.0.1` only. Vite forwards `/api` to the dev API
+(`__VITE_API_PROXY_TARGET` in `docker-compose.remote-dev.yml`). Nothing changes on the server and
+no extra credential exists. Settings: `DEV_SSH_HOST` (default `ubuntu@algiagraph.com`),
+`DEV_TUNNEL_PORT` (default `5173`), `DEV_TUNNEL_BG=1` to run in the background. AI agents use
+this to check dev in a browser: they must not type the basic-auth password.
+
 ### Day-to-day process
 
 1. Develop and test on **dev** (`dev.algiagraph.com`). Run `make dev-refresh-db` to work on a

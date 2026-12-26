@@ -83,6 +83,9 @@ databases or volumes.
 
 When the user says "the site", they usually mean `algiagraph.com` (demo); for
 development checks use `dev.algiagraph.com`. See `docs/DEPLOY.md` section 0.
+To look at dev in a browser, do not use the basic-auth password: run
+`DEV_TUNNEL_BG=1 bash scripts/dev-tunnel.sh` (SSH tunnel, see `docs/DEPLOY.md`
+section 0) and open `http://localhost:5173`; kill the printed ssh PID when done.
 
 Never publish a Vite dev server, a test API or a test database on a public
 interface: keep `127.0.0.1:` in published ports and check `docker ps` after
