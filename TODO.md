@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-201) contains 2,895
-selected sources, 18,957 active relations, 1,175 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-203) contains 2,895
+selected sources, 18,983 active relations, 1,168 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-201/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-203/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4147,8 +4147,32 @@ The remaining 825 older sources are not batched yet.
 - [ ] PAIN-MA-202 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:13:55Z
   - PMIDs: 42162772, 41860116, 41707883, 41604554, 41453098, 41401051, 41342330, 41217200, 41077057, 40929652.
-- [ ] PAIN-MA-203 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T17:13:59Z
+- [x] PAIN-MA-203 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T17:13:59Z | Done: 2026-12-26T17:23:59Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-203/BRIEF.md` (no-PMC brief as in
+    PAIN-MA-181), about 280k tokens in all. Nine sources are abstract only (none in PMC;
+    tandfonline returned a bot check; a Research Square preprint was not used); 39854263 was read
+    from the free version of record on advances.umw.edu.pl.
+  - Three sources stay without relation: 40715773 (no estimates), 39998756 (its only row was
+    dropped, see below) and 39576289 (no estimates).
+  - Claude Code review, 9 rows set to uncertain and 1 dropped. Dropped: the sham-moxibustion row
+    of 39998756 (MD -260 on a 0-500 scale with no stated reference arm). Uncertain: the two
+    delivery-subgroup rows and the pain row of the hypnotherapy review 40179285, the four vitamin D
+    rows of 39854263 (adverse events pooled as fewer with vitamin D, I2 and chi2 disagree, trials
+    likely shared with 39235428) and the two favourable low-FODMAP plus gluten-free rows of
+    39407084 (off-centre interval and negative risk ratios in the same abstract). Eight were
+    uncertain at drafting.
+  - Drafters' deferrals accepted: estimates without interval or off-centre; significance claims
+    contradicted by the interval; negative ratios; vote counts; narrative.
+  - Admitted 26 of 26 under the ingestion lock, after a demo backup (`hyphagraph-20261226T172158Z-pre-pain-ma-203.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 26: 17 uncertain, 6 neutral,
+    3 supporting.
+  - Entity resolution: serum-25-hydroxyvitamin-d -> item-25-hydroxyvitamin-d (2);
+    gastrointestinal-symptoms -> gastrointestinal-issues (2). New slugs to watch:
+    probiotics-plus-trimebutine, compound-lactobacillus-plus-trimebutine,
+    low-fodmap-plus-gluten-free-diet.
+  - Corpus after: 18,983 active relations, 1,168 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-203/verifie.csv`.
   - PMIDs: 40735813, 40715773, 40358469, 40179285, 39998756, 39854263, 39780334, 39576289, 39407084, 39235428.
 - [ ] PAIN-MA-204 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-181.json`).
   - Owner: unassigned
