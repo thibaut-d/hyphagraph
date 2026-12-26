@@ -10,6 +10,8 @@ Status: product direction and acceptance plan. The live task list is [ALG-CORE-0
 
 One evidence graph supports the three uses. A personal selection holds versioned references and private notes. A recipient gets a finite, independently inspectable copy. Never add a second internal scientific store for a particular customer. No patient data or clinical decision engine is needed.
 
+See the [practitioner knowledge model](PRACTITIONER_KNOWLEDGE.md) for the distinction between an attributed position, a conditional pathway and comparative findings, with three worked examples.
+
 ## Baseline and gap
 
 - The [personal synthesis](../architecture/RESEARCH_QUESTIONS.md) and [located passages](../architecture/PUBLICATION_PASSAGES.md) connect selected findings to documents. Exact passage coverage is limited. Curated transcriptions must stay distinguishable from observed machine extractions.

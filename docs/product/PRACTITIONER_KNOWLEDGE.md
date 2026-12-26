@@ -1,0 +1,94 @@
+# A practitioner reading of the evidence graph
+
+Design specification for ALG-CORE-08. These are worked examples for design review. No clinical sign-off, change to inference, storage, permissions, production readers or import support is implied. See [reviewed reuse](REVIEWED_REUSE.md) and [the live plan](../../TODO.md).
+
+## One question, multiple readings
+
+Start with a professional question and a scope. Show the attributed answer, the material condition or limit and a useful next action. Give the shortest accurate explanation of unfamiliar terms in place. Keep issuer, jurisdiction, edition and local review status visible. Link each assertion directly to the passage or its exact locator. Always disclose abstract-only coverage. No patient values, triage, scores or personalized instructions.
+
+A reading changes the level of detail. It grants no permissions. Opening the evidence preserves the question, selected branch, comparison, endpoint, visit, evidence policy, revision and scroll position. A researcher sees the same anchored statements with more detail, including exclusions, uncertainty and conflicting findings. A contributor can fork a draft. A reviewer records a decision. A private question stays private.
+
+**Minimal object of reuse** — one statement revision, its required context and its evidence. A card is an ordered view referencing several such objects. The source remains authoritative for what it says. Clinical endorsement is a separate, attributable decision.
+
+| Layer | Preserved by reference | What may change |
+| --- | --- | --- |
+| Document | Original edition and digest, issuer or authors, jurisdiction where applicable, date, persistent identifier, language, section/page/table/row/column or figure, exact span and access level | A new edition gets its own identity. Keep the historical anchor. |
+| Assertion | Stable ID plus immutable revision, original wording, kind, predicate, role-labelled concepts, qualifiers, anchors, origin, parent, creator and time | A correction creates a successor with a reason. The extracted version remains inspectable. |
+| Reading | Question, scope, selected assertion revisions, order, essential qualifications, alternative links, policy version, derivation and source links per sentence | Change language, density and order without changing meaning. Bind any editorial wording to those revisions. |
+| Decision | Target revision and use, reviewer, action, reason, date and superseded decision | Separate extraction check, eligibility for synthesis, approval of wording, approval of clinical use and permission to transfer. |
+
+Use the [research graph references](../../backend/app/schemas/research_graph.py), [located passages](../architecture/PUBLICATION_PASSAGES.md), [trial observations](../architecture/TRIAL_OBSERVATIONS.md) and [review history](../../backend/app/schemas/research_review.py). The current card has question, scope, wording and limits. It still needs per-statement bindings for independently reusable corrections. Personal notes and display citation numbers cannot serve as keys.
+
+### Smallest necessary changes to the pilot model
+
+The separate workbench pilot defines Document, Anchor, Revision, Guidance, Choices, Step, Rule and Finding. Reuse those meanings. Names below are logical contracts for discussion. They do not describe an active API.
+
+- **Guidance** preserves actor, possible or required action, polarity, applicability, exceptions, issuer grade and alternatives. A step may bind to one option of one revision. A condition tree uses all, any or explicit negation. Preserve unknown, unstated, explicitly false and inapplicable separately. Do not invent exclusivity, necessity, timing or an inverse rule. No patient-level evaluation.
+- **Expressed inability to recommend** needs its own institutional position. The current may/should/must plus polarity cannot express it safely. Require an issuer, action under consideration, population, stated reason, scope and passage. Keep explicit opposition and contraindications distinct. Failure to find a position in the selected documents is a coverage state, never a statement by an institution.
+- **Finding** preserves the exact contrast, estimand, instrument, outcome, visit anchor and offset, population, analysis set, unit, estimate, interval, sample denominator and study design, with explicit reasons for unavailable fields. Record outcome priority against its report. Link a report to a study and link that study separately to each synthesis result it contributes to. Keep citation, review inclusion and contribution distinct.
+- **Interpretation** is a derived, labelled explanation with input revisions and an explicit rule or editorial decision. A discrepancy in scope is not a contrary result. Only compare like contrasts, measures and horizons under a documented compatibility rule. Preserve unresolved disagreements. A question remains a question. Findings and recommendations never vote in the same pool.
+
+Concepts, action names, allowed roles, labels and boundaries belong in versioned domain configuration. The core only needs assertions, role bindings, scope, evidence, decisions and projections. A graph display uses an intermediate statement node or an explicit role list wherever a direct edge would drop a participant or condition.
+
+### Rules for the first screen
+
+1. Filter by the professional question, population, context and explicitly chosen jurisdiction. Show the applicable issuer and version with the practical options. A filter must not silently substitute another jurisdiction or more general population. If two applicable positions differ, identify both and expose the difference before details. If none are available, say what was searched and keep related research separate.
+2. Keep any qualification that changes who, when, whether or how an action applies in the first reading. Collapse statistical detail, never a material exception. Give the user a short path to other documented options when the answer is uncertain. Distinguish a missing document, an incomplete extraction, a disagreement and a lack of relevant research in the selected corpus.
+3. Keep source methodology, certainty for an outcome, recommendation strength, agreement, extraction reliability and human review separate. Do not assign a grade from the publication type, sample size or a p-value. Mark unassessed fields explicitly in the evidence detail.
+4. Illustrative drafts carry an unvalidated label. For a reviewed-only use, require a matching approval and fresh, complete dependencies. A newly related study prompts a targeted review without rewriting an issuer's position. A withdrawn or broken supporting anchor blocks affected statements from active reuse. Preserve archived readings, decisions and unaffected statements.
+5. Where independent authorship is required, withhold machine proposals and derived links until the manual version is frozen. Record any screening assistance. Keep the unaltered original, human edits and the decision to adopt them distinguishable after transfer.
+
+## Case A · When to seek specialist input
+
+Audience for this example is adult primary care in France. [HAS pathway sheet, December 2024, pp. 6–7](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6) and [adult request form, pp. 1–2](https://www.has-sante.fr/upload/docs/application/pdf/2024-12/formulaire_de_demande_pour_un_avis_ou_une_consultation_en_structure_douleur_chronique_dun_adulte_presentant_une_douleur_chro.pdf#page=2). R17, R18 and R19 below are local design identifiers. Keep them out of the citation. Level 2 means specialist care in this pathway, independent of pain intensity.
+
+| Local reference | Statement and mandatory context | Interaction |
+| --- | --- | --- |
+| Support | A primary care doctor facing difficulty can seek help, including a hotline or telehealth where available. | Show separately from referral. Do not require treatment failure or create an appointment. |
+| R17 | In the described refractory pain scenario despite properly conducted primary care treatment, a doctor may seek specialist care. The type of pain informs the destination. | Keep the local chronic pain service and specialty hospital service as alternatives without inferred exclusivity. |
+| R19 | R17 → local chronic pain service → form for advice or consultation. | Keep the form and the distinction between advice and consultation. |
+| R18 | R17 → specialty hospital service → referral letter. | Keep the letter with this branch. |
+| Other indications | The source also describes chronic pain requiring integrated care only available in a pain service, or requiring specialist hospital assessment, diagnosis, care or procedures. | Preserve separate scopes. Do not make R17 a universal gate. |
+| Relative urgency | A priority request to the pain service is possible. The adult form asks for justification when requesting urgent care. | Bind the justification to this request. Do not infer urgency or guarantee admission. |
+
+A selected R19 needs its R17 context, destination, form and locators. A partial selection discloses another branch exists. It carries no active hospital letter. An unscoped R17 retains both alternatives. A form alone does not establish a referral. Never delete a shared source when hiding a branch.
+
+## Case B · Can acupuncture be recommended in adult fibromyalgia?
+
+**Practitioner answer.** According to the [French HAS guideline, June 2025, R.106, p. 30](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30), the available evidence does not allow HAS to recommend acupuncture for fibromyalgia. Preserve both the conflicting pain findings and the limitations in study quality and intervention description. The broader sentence on chronic pain does not quantify benefit in fibromyalgia. Link to the [physical activity options, pp. 16–17](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17) as another documentary question, without implying a direct comparison.
+
+| Independent evidence link | Reading and boundary |
+| --- | --- |
+| [Jin et al., 2026, Fig. 3A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#s0003-s2004-s3001) | Pain vs study controls at up to eight weeks, 16 trials and 718 participants. Standardized mean difference −0.72 (95% CI −1.02 to −0.41). Do not use the review-wide denominator. |
+| [Wang et al., 2026, Table 2, row A](https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1869198/full#tab2) | Acupuncture vs medication alone in a network analysis. Pain VAS mean difference −1.79 (95% CI −4.10 to 0.52). Keep the ranking separate. The metric and comparator differ from Jin. |
+| [Valera-Calero et al., 2022, §3.5.3, Fig. 8](https://pmc.ncbi.nlm.nih.gov/articles/PMC9408486/#sec3dot5dot3-ijerph-19-09904) | Sleep or rest up to three months, acupuncture subgroup, four trials and 350 participants. Standardized mean difference −0.31 (95% CI −0.93 to 0.30). Keep dry needling separate. The interval includes zero. A favorable extraction requires review. |
+
+The two 2026 papers can trigger reassessment. They cannot be historical inputs to a 2025 statement. Earlier publication alone also fails to establish historical use. Link with “addresses the same question” unless a documented citation supports a stronger relationship. No automatic reversal of the guideline. Show attributed international differences separately when available.
+
+## Case C · Does exercise in water outperform exercise on land?
+
+**Practitioner answer.** The [French HAS guideline, June 2025, box 2, p. 17](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17) describes progressive low to moderate intensity exercise on land and/or in water, according to local availability and preferences. Buoyancy may aid movement and tolerance. Do not infer superiority for pain or sleep from this rationale.
+
+| Evidence | Assertion boundaries |
+| --- | --- |
+| [Bidonde et al., Cochrane 2014](https://www.cochrane.org/evidence/CD011336_aquatic-exercise-training-fibromyalgia) | Of 16 studies, nine compared water with control, five with land and two with another aquatic program. Keep the denominator for each question. |
+| [Review analyses 1.3, 2.3 and 2.12](https://pmc.ncbi.nlm.nih.gov/articles/PMC10638613/) | Pain against control, seven studies and 382 participants, mean difference −6.59/100 (95% CI −10.71 to −2.48). Pain against land, four studies and 169 participants, −0.75/100 (95% CI −10.72 to 9.23). Neither equivalence nor superiority follows from the second interval. Total sleep time against land uses one study with 50 participants. |
+| [Assis et al., 2006, abstract](https://pubmed.ncbi.nlm.nih.gov/16463414/) and review analysis 2.3 | A 36% mean pain reduction from baseline across both groups at week 15 is a within-group change. The trial is included in the review but does not contribute to pooled pain in analysis 2.3. |
+| [Rivas Neira et al., 2024, abstract](https://pubmed.ncbi.nlm.nih.gov/38447497/) | 40 women randomized, per-protocol analysis. Store separate findings for pain intensity (primary) and sleep quality (secondary, PSQI) at week 12 (end of treatment) and week 18 (six weeks later). No differences detected at week 12. Authors report results favoring water at follow-up for these outcomes. Verify full text and analyzed denominators before reuse. |
+
+Do not merge sleep duration and quality. Do not count the later trial in the earlier review. A change in significance between visits does not establish a treatment-by-time interaction. “Do other direct comparisons measure both outcomes after sessions end?” is a useful private query. The [question workflow](../architecture/RESEARCH_QUESTIONS.md) must keep its accessible indexed scope visible. These examples do not constitute an updated review.
+
+## Fidelity tests for a future implementation
+
+| Manipulation | Required behavior |
+| --- | --- |
+| Select the telephone support statement by itself | No refractory-pain condition, consultation booking, priority request or mandatory referral. |
+| Keep only R19, then restore both options | Preserve R17 modality and its qualifying situation. No R18 attachment under R19, no forced exclusivity, no duplicate shared source. |
+| Remove the position anchor or change its edition | Hold the dependent reading for verification. Keep the prior version inspectable. Do not convert an unavailable answer to a negative. |
+| Add the 2026 findings to the 2025 position | Mark new related evidence. Preserve the issuer date and original evidence links. Never compute a guideline by majority vote. |
+| Compare only acupuncture for sleep | Retain the uncertain subgroup result and the extraction discrepancy. Exclude dry needling and pain-only rows from that result. |
+| Switch control to land, then pain to sleep | The estimates, denominators, instruments, rationale and cited analyses change together. Keep the relevant time points distinct. |
+| Revise one conclusion and propose transfer | Invalidate dependent approvals only. Require new decisions and complete evidence for active reuse. Exclude private notes and unreviewed content. A source-only transfer has no machine propositions. |
+| Reopen the selection outside the application | Resolve source identity, edition, exact locator, scope, decision, alternatives, caveats and exclusions. Verify the corrected relationship itself. No stronger inference may survive underneath cautious wording. |
+
+A demonstration must disclose incomplete coverage. A usable research preview does not authorize clinical publication. These tests describe intended semantics. The separate pilot for exporting documentary choices has not established transfer of these full cases.
