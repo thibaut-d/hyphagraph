@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-26`, after PAIN-MA-234) contains 2,895
-selected sources, 20,088 active relations, 940 sources with zero admitted
+The last verified snapshot (`2026-12-26`, after PAIN-MA-239) contains 2,895
+selected sources, 20,191 active relations, 915 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-234/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-239/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4593,6 +4593,7 @@ The remaining 825 older sources are not batched yet.
   - Also PAIN-MA-233: `serious-adverse-events` resolved to `adverse-events` for three rows of 33090385, which
     also has plain adverse-event rows; seriousness survives only in `outcome_measure`. Add
     `subgroup.target.seriousness` = serious to those three revisions.
+  - Also PAIN-MA-237: the same merge for the serious adverse events row of 28717941.
 - [x] PAIN-MA-222 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:50:37Z | Done: 2026-12-26T20:58:24Z
   - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-222/BRIEF.md` (endometriosis brief as in
@@ -4777,14 +4778,44 @@ The remaining 825 older sources are not batched yet.
 - [ ] PAIN-MA-236 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T21:38:12Z
   - PMIDs: 30398028, 30322951, 30262694, 30220240, 30200745, 30187695, 30057049, 29944013, 29691688, 29589132.
-- [ ] PAIN-MA-237 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-237 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:51:18Z | Done: 2026-12-26T22:10:06Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-237/BRIEF.md` (axial spondyloarthritis brief as in
+    PAIN-MA-99, no-PMC rule as in PAIN-MA-181), about 220k tokens in all.
+  - group a: set to uncertain the European IL23R rs10889677 row of 29198991 (subgroup by study feature). The biologic serious-infection rows of 29290076 (risk differences matched to drugs by the order of the sentence), the Dickkopf-1 row of 29544750 and the adipokine rows of 28985620 are kept. 29290311 (ranges only) stays without relation.
+  - group b: set to uncertain the two exercise rows of 28860095 (comparator not named). TNF inhibitor safety rows of 28717941, HLA-B27 rows of 28526894 and etanercept rows of 28434410 (comparator not stated, already uncertain) are kept. 28551823 (no estimates printed) stays without relation.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (ranges without pooling, P values only, statements without estimate, subgroup-difference tests, heterogeneity).
+  - Admitted 34 of 34 under the ingestion lock, after a demo backup (`hyphagraph-20261226T220314Z-pre-pain-ma-237.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 34: 11 supporting, 11 contradicting, 8 uncertain, 4 neutral.
+  - Entity resolution: serious-adverse-events -> adverse-events (1, 28717941; seriousness kept only in outcome_measure, see PAIN-MA-221). New slugs to watch: non-tnf-inhibitor-biologics, il23r-rs10889677, resistin, hla-b-2702, hla-b-2704, family-history-of-ankylosing-spondylitis, peripheral-joint-involvement, hip-joint-involvement.
+  - Corpus after: 20,191 active relations, 915 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-237/verifie.csv`.
   - PMIDs: 29544750, 29290311, 29290076, 29198991, 28985620, 28860095, 28717941, 28551823, 28526894, 28434410.
-- [ ] PAIN-MA-238 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-238 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:51:31Z | Done: 2026-12-26T22:10:11Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-238/BRIEF.md` (irritable bowel syndrome brief as in
+    PAIN-MA-97, no-PMC rule as in PAIN-MA-181), about 220k tokens in all.
+  - group a: set to uncertain the favourable depression rows of 35067654 (values only in the accepted manuscript from the Sussex repository). Acupuncture rows of 35437029, vitamin D rows of 35396764 (comparator not named, already uncertain) and the adverse childhood experience rows of 35086857 are kept. 35488140 (single economic model) stays without relation.
+  - group b: set to uncertain the gut-directed hypnotherapy rows of 34941977 (version of record, publisher PDF; the pooled outcome is not named), the anti-neuropathic agent row of 34755926 (improvement not defined) and the women's row of 34908158 (interval printed identical to the overall one). Its other Parkinson disease rows are kept. 35066011 and 35051805 (no estimates) stay without relation.
+  - Eight sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (economic model outputs, single-study results, estimates not printed, a figure split across a line break, subgroup-difference statements, heterogeneity).
+  - Admitted 17 of 17 under the ingestion lock, after a demo backup (`hyphagraph-20261226T220526Z-pre-pain-ma-238.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 17: 7 supporting, 8 uncertain, 2 neutral.
+  - Entity resolution: parkinson-disease -> parkinsons-disease (5). New slugs to watch: manual-acupuncture-plus-usual-care, adverse-childhood-experiences, anti-neuropathic-agents.
+  - Corpus after: 20,139 active relations, 925 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-238/verifie.csv`.
   - PMIDs: 35488140, 35437029, 35396764, 35086857, 35067654, 35066011, 35051805, 34941977, 34908158, 34755926.
-- [ ] PAIN-MA-239 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-239 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:51:46Z | Done: 2026-12-26T22:10:16Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-239/BRIEF.md` (irritable bowel syndrome brief as in
+    PAIN-MA-97, no-PMC rule as in PAIN-MA-181), about 220k tokens in all.
+  - group a: set to uncertain the fifteen placebo response rates of 34425274 (values only in the accepted manuscript from the White Rose repository; its IBS-D stool rows, printed identical to the composite rows, are deferred). Adverse event rows of 34672052 (Padua repository returned a bot check), Blastocystis and Giardia rows of 34592369, psychological intervention rows of 34488313 (publisher host unreachable) and linaclotide rows of 34215016 (chronic constipation and IBS-C split by indication) are kept.
+  - group b: set to uncertain the bloating rows of 34114657 (values only in the accepted manuscript from the White Rose repository) and the 10-19 cigarettes row of 33983640 (estimate off the centre of its interval). Other smoking rows, hypnotherapy rows of 33508441 (subgroups already uncertain; ScienceDirect returned a bot check), Shenlingbaizhu rows of 33258340 and tuina rows of 32951752 are kept.
+  - Eight sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (rates without interval, scrambled league tables, rows printed identical to others, statements without estimate, raw counts, heterogeneity).
+  - Admitted 52 of 52 under the ingestion lock, after a demo backup (`hyphagraph-20261226T220803Z-pre-pain-ma-239.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 52: 24 supporting, 25 uncertain, 3 neutral.
+  - Entity resolution: psychological-interventions -> psychological-treatments (4). New slugs to watch: licensed-ibs-drugs, blastocystis-infection, giardia-lamblia-infection, chronic-constipation, cure-rate, shenlingbaizhu-formula.
+  - Corpus after: 20,191 active relations, 915 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-239/verifie.csv`.
   - PMIDs: 34672052, 34592369, 34488313, 34425274, 34215016, 34114657, 33983640, 33508441, 33258340, 32951752.
 - [ ] PAIN-MA-240 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: unassigned
@@ -4857,16 +4888,63 @@ The remaining 825 older sources are not batched yet.
 
 ### AlgiaGraph and DoloClic · 26 December 2026
 
-Objective. Assess whether the general workbench can also draft, exercise and
-transfer the capabilities ANALGESIA describes. Assume an unvalidated AI-assisted
-workspace and an independent external decision on every reuse. No partner
-agreement, patient data, clinical validation or target format assumed.
+#### ANALGESIA meeting · 12 January 2027
 
-Plan. Check public statements against the workbench plan, inspect documentary,
-question, review and export services and the offline UI, then propose a bounded
-pilot. Verify source passages, run focused offline tests and check the links.
-Watch for unsupported clinical inferences, omitted exceptions, lost provenance
-and treating a simulated handoff or a timing rehearsal as a measured result.
+**One question, one AI draft, one physician card.** Start with JAN-02, then
+JAN-01, JAN-03 and JAN-05. Aim to rehearse by 7 January. The French demo
+should work with a recorded run and no patient data. Keep research available
+on demand. The larger DC items below are independent of this meeting.
+
+ALG-INT-04 already delivered the four roles, direct study passages and private
+review. Reuse them. Integration paths below refer to `codex/research-integration`
+at `683589b` (deployment record `58ee831`). KW-11 paths refer to this branch.
+
+- [x] JAN-00 · Reviewed the physician and evidence screens against DES-92.
+  The same 29 reader and review tests passed twice. Replayed all 18 KW-11
+  outputs offline with matching identifiers and digests. The five indexed
+  study passages have separate provenance. Zhang Figure 3A and Table 2
+  cannot share an extraction record solely because their DOI matches.
+- [ ] JAN-02 · P0 · `backend/scripts/kw11_sources.py:52` and integration
+  `frontend/src/components/research/Journeys.tsx:106` · The current institutional
+  wording is fixed in translations. In Préparer, choose the HAS passage
+  (December 2024, p. 6) and question, then **Préparer avec l’IA**. Have AI
+  extract the conditions, possible actions, destinations, attached documents
+  and exact citations, then draft concise French wording from eligible claims.
+  Generate the card and graph from the same structured assertions. No manual
+  drawing, retyping or separate answer per screen. Preserve the original
+  proposal, run, model, input and revision. Label replay explicitly.
+- [ ] JAN-01 · P0 · Integration `frontend/src/views/HomeView.tsx:162` and
+  `frontend/src/components/research/Journeys.tsx:70` · Lead the Médecin view
+  with **Quand demander un avis spécialisé ?** Show the condition, two possible
+  destinations and the correct form or letter for each. Keep « Brouillon IA
+  non validé » visible. From either branch, open **Voir la source** or
+  **Comment cette fiche a été construite ?** in at most two actions. Return
+  to the same selection. Keep the existing acupuncture question available.
+- [ ] JAN-03 · P0 · Integration `backend/app/services/research_review.py:145`
+  and `backend/app/schemas/research_review.py:57` · A verified account does
+  not establish expertise. Let AI highlight omissions and propose corrections.
+  Show the disputed wording beside the passage first, with the full draft
+  accessible. All six HAS attempts added unsupported exclusivity. The existing
+  check must hold that proposal. Let a reviewer correct, reject or defer it
+  with a reason. Keep the original and the revised preview. Human review is
+  optional for a draft. Only an actual qualified decision on that revision
+  may be shown as approval. A changed input reopens review.
+- [ ] JAN-05 · P0 · Integration `docs/product/REVIEWED_REUSE.md:21` and
+  `docs/product/knowledge-workbench/presentation.md:3` · Rehearse one continuous
+  six-minute walkthrough in French on a projector and phone. Switch branches,
+  open the exact passage, replay the AI proposal, inspect the correction and
+  return to the card. Show one branch with its conditions and exclusions.
+  Test a missing citation and a stale revision. Block reuse of unsupported
+  claims. Without clearance show only the sources for transfer. No live model
+  call, new export format or DoloClic connector required for the rehearsal.
+- [ ] JAN-04 · P1 · Integration `docs/product/PRACTITIONER_KNOWLEDGE.md:7` ·
+  Once the walkthrough works, reuse the same card for **Évaluer** (FiRST)
+  and **Prendre en charge** (existing acupuncture example). Test fictional
+  scores just below and at the threshold and a missing input. The backend
+  computes the score. Screening cannot establish diagnosis or trigger treatment.
+  Leave broader treatment and follow-up simulation to DC-03.
+
+#### Wider product work · after the meeting pilot
 
 - [x] DC-00 · [Compared the public scope, implementation and proposed use](docs/ideas/algiagraph-doloclic.md)
   at `cae5e72`. Checked ANALGESIA and HAS passages, local links and the
@@ -4874,7 +4952,7 @@ and treating a simulated handoff or a timing rehearsal as a measured result.
   documentary descriptions, choices, export, policy, review, protocol and
   KW-11 safeguards. 53 frontend checks passed for projection, referral,
   submissions, editorial files, impact, reassessment and retraction.
-  Documentation only. Start with DC-01. External compatibility, clinical
+  Documentation only. External compatibility, clinical
   validity and measured time savings remain unestablished.
 - [ ] DC-01 · Major · `backend/app/services/workbench_export.py:95` and
   `backend/app/services/export_service.py:618` · Current graph data and a simulated
@@ -4902,71 +4980,6 @@ and treating a simulated handoff or a timing rehearsal as a measured result.
   one item in a separate recipient record. Trace a revised or withdrawn source
   to affected selections only. Preserve the earlier record. Tie format checks
   to KW-16 and measure end-to-end editorial time and quality under KW-15.
-
-#### ANALGESIA meeting · 12 January 2027
-
-Objective. Open as a physician, follow one decision, then inspect how **that
-same statement** was prepared, challenged and checked against its source.
-Assume a French demonstration with fictional scenarios and no human sign-off
-unless a real decision exists. This is a proposed meeting scope, not a change
-to the general evidence platform.
-
-Review plan. Compare the integration branch, the offline examples and the
-recorded extraction. Inspect mobile captures, test reader/review navigation,
-replay receipts offline and compare source digests and locations. Watch for
-invented AI lineage, an accidental clinical endorsement or a switch to an
-unrelated case. Integration paths below refer to `codex/research-integration`
-at `d68d43e` (ALG-INT-04). Workbench paths refer to this branch. Leave the
-other agent's four-role integration, source links, account tests and rollout
-with that agent. Existing ALG-CORE-07a–d covers reviewed reuse on that branch.
-
-- [x] JAN-00 · Reviewed the two plans and the dev physician, home and evidence
-  screens against the DES-92 examples. 29 focused integration reader and review
-  tests passed. Replayed 18 saved KW-11 outputs with matching IDs and digests,
-  no new requests. Six attempts on the same HAS sentence added exclusivity.
-  Five study passages are indexed in the integration sample. The institutional
-  position has a separate link. No end-to-end meeting rehearsal yet.
-- [ ] JAN-01 · P0 · Major · Integration `frontend/src/views/HomeView.tsx:162`
-  and `frontend/src/components/research/Journeys.tsx:70` · Only one featured
-  physician question has a position. The home still leads to concepts and
-  counts. Provide a physician entry with three clinical intents (assessment,
-  management, referral). Lead with the HAS referral choice from Case A in
-  `docs/product/PRACTITIONER_KNOWLEDGE.md:62`. Keep both destinations, their
-  respective documents and optional modality visible. Test switching branches
-  and returning from a source without losing the choice. Label partial coverage.
-- [ ] JAN-02 · P0 · Major · Integration `frontend/src/components/research/Journeys.tsx:100`
-  and `backend/data/publication_passages.json:97`, workbench
-  `backend/scripts/kw11_sources.py:52` · The attributed HAS wording is localized
-  copy. The study index and the AI ledger are separate. Attach one permitted
-  KW-11 referral draft to the exact input passage and output revision under
-  ALG-CORE-07a. Show the machine proposal, the unsupported exclusivity,
-  the hold and the source within two actions of the selected statement.
-  Block reuse of a held proposal. A separate corrected revision must preserve
-  the original. Never assign the Zhang Fig. 3A run to Table 2 by DOI alone.
-  The files have different digests even though both normalized passages match.
-- [ ] JAN-03 · P0 · Major · Integration `backend/app/services/research_review.py:145`
-  and `backend/app/schemas/research_review.py:55` · Account verification and
-  a private card decision do not establish clinical expertise or a link from
-  each displayed sentence. Reuse ALG-CORE-07b to preview that exact revision
-  before and after a reasoned correction. Show pending when no reviewer acted,
-  distinguish a test reviewer, and keep graph review, wording approval and
-  external adoption separate. Change one input and verify the prior decision
-  cannot carry over. No private material in the public reading.
-- [ ] JAN-04 · P1 · Major · Integration `docs/product/PRACTITIONER_KNOWLEDGE.md:7`
-  excludes score execution. For a bounded demonstration of DC-02/03, compare
-  fictional complete FiRST inputs just below and at the threshold plus one
-  incomplete case. Show the calculation, highlighted branch and uncertainty.
-  Separately demonstrate an established-diagnosis case with sourced drug and
-  non-drug options and reassessment. Keep the HAS position distinct from
-  research, including later studies. Never jump from screening to treatment.
-- [ ] JAN-05 · P0 · Major · Integration `docs/product/REVIEWED_REUSE.md:21`
-  and workbench `docs/product/knowledge-workbench/presentation.md:3` · The
-  two scripts do not rehearse the same branch throughout. Extend ALG-CORE-07d
-  with one timed French walkthrough on a projector and phone, a fresh session,
-  and a labelled offline replay. Inspect one selected branch and an excluded
-  sibling outside the app under DC-01. Use a source-only sample if clearance
-  is absent. Verify links, desktop readability, return to the same selection,
-  stale and missing-source behavior, and no dependency on a live model call.
 
 - [x] ALG-CORE-11 · Documented the [four functional roles](docs/product/UX.md#functional-roles) and the human approval requirement. Verified the role labels and links from the project and workbench READMEs. Documentation only.
 
