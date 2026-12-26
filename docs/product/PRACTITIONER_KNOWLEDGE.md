@@ -12,11 +12,18 @@ Start with a professional question and a scope. Show the attributed answer, the 
 | --- | --- | --- |
 | Physician | Find a usable, attributed answer and see the relevant conditions, limits and alternatives. | Card with a direct route to evidence. |
 | Researcher | Investigate findings, disagreements and open questions, prepare a synthesis and reuse selected evidence. | Evidence, graph and private research workspace. |
-| Reviewer-editor | Check a passage, correct a relation, document an omission, prepare a revision or review wording. | Editorial workspace with preparation and review tasks. |
+| Prepare | Product staff, volunteers or AI assemble a sourced draft or propose a correction. | Prepare queue with versioned statements, passages and proposed wording. |
+| Review | Product staff, volunteers or AI check the submission against its sources. Only a human reviewer with sufficient expertise for the subject can approve it. | Review queue with the submitted snapshot, comments, correction requests and a separate human decision. |
 
 The first two roles are end users. Anyone reading a question can switch between those two levels without registering a profession, gaining editorial rights or taking on a review task. A private research selection does not enter the editorial queue by default.
 
-The product team and physicians or researchers who volunteer can act as reviewer-editors. Preparing, correcting and reviewing are activities within that one role. “Author” identifies who prepared a particular revision. Keep a separate record of who checked it and of any assistance used. One person editing their own version cannot count as independent review. An editorial action alone confers no clinical endorsement or publication rights. Preserve the existing permission checks and history. Domain-specific titles are display labels.
+Prepare and Review are distinct editorial roles in one workspace. A physician or researcher may volunteer for either. These are responsibilities for a specific revision. Neither a profession, staff membership nor opening a tab confers approval authority. A person checking their own changes cannot count as an independent reviewer.
+
+- Record who prepared the revision, who raised each review finding and who made any decision separately. For machine work, preserve the original output, source anchors and run identity. Subsequent human changes never erase the original provenance.
+- AI may draft from extracted material and flag possible omissions or discrepancies for inspection. Keep deterministic comparisons and calculations reproducible. Even when a machine finds no issues, its review cannot satisfy a human check, sign off, publish or confer a validated status.
+- A qualified human reviewer can request changes or give a reasoned decision for a specific revision and scope. Approving the graph leaves the card unchanged. Approving the wording does not publish it. A revised statement needs its own review.
+
+The portable exercise demonstrates the workflow in one local session. It neither verifies reviewer qualifications nor runs an AI review. Preloaded examples are labelled exercises. Before any real approval, the service must verify the human actor, expertise for the scope, permissions and revision. Preserve a separate record of any assistance used.
 
 Opening the evidence preserves the question, selected branch, comparison, endpoint, visit, evidence policy, revision and scroll position. A researcher sees the same anchored statements with more detail, including exclusions, uncertainty and conflicting findings.
 
