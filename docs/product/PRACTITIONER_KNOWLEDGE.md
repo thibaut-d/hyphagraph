@@ -6,7 +6,19 @@ Design specification for ALG-CORE-08. These are worked examples for design revie
 
 Start with a professional question and a scope. Show the attributed answer, the material condition or limit and a useful next action. Give the shortest accurate explanation of unfamiliar terms in place. Keep issuer, jurisdiction, edition and local review status visible. Link each assertion directly to the passage or its exact locator. Always disclose abstract-only coverage. No patient values, triage, scores or personalized instructions.
 
-A reading changes the level of detail. It grants no permissions. Opening the evidence preserves the question, selected branch, comparison, endpoint, visit, evidence policy, revision and scroll position. A researcher sees the same anchored statements with more detail, including exclusions, uncertainty and conflicting findings. A contributor can fork a draft. A reviewer records a decision. A private question stays private.
+## People and responsibilities
+
+| Role in the medical domain | Primary purpose | Surface |
+| --- | --- | --- |
+| Physician | Find a usable, attributed answer and see the relevant conditions, limits and alternatives. | Card with a direct route to evidence. |
+| Researcher | Investigate findings, disagreements and open questions, prepare a synthesis and reuse selected evidence. | Evidence, graph and private research workspace. |
+| Reviewer-editor | Check a passage, correct a relation, document an omission, prepare a revision or review wording. | Editorial workspace with preparation and review tasks. |
+
+The first two roles are end users. Anyone reading a question can switch between those two levels without registering a profession, gaining editorial rights or taking on a review task. A private research selection does not enter the editorial queue by default.
+
+The product team and physicians or researchers who volunteer can act as reviewer-editors. Preparing, correcting and reviewing are activities within that one role. “Author” identifies who prepared a particular revision. Keep a separate record of who checked it and of any assistance used. One person editing their own version cannot count as independent review. An editorial action alone confers no clinical endorsement or publication rights. Preserve the existing permission checks and history. Domain-specific titles are display labels.
+
+Opening the evidence preserves the question, selected branch, comparison, endpoint, visit, evidence policy, revision and scroll position. A researcher sees the same anchored statements with more detail, including exclusions, uncertainty and conflicting findings.
 
 **Minimal object of reuse** — one statement revision, its required context and its evidence. A card is an ordered view referencing several such objects. The source remains authoritative for what it says. Clinical endorsement is a separate, attributable decision.
 
