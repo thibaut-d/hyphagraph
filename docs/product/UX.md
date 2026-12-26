@@ -1,5 +1,13 @@
 # 📘 Design Brief — HyphaGraph (MVP)
 
+## Four journeys on the research site
+
+Physician and Researcher are public reading modes. Changing the mode preserves the question, claim, relation and filters. The first physician question pairs the French HAS guidance for adult fibromyalgia (June 2025, section 10.4.5, page 172) with separately labelled evidence retrieved by exact graph identity. Without linked guidance, show the gap. Never use private editorial text as public guidance.
+
+Prepare lists the signed-in user's graphs, submissions and outgoing requests. Review lists assignments and the user's reviewer identifier. A named, verified account is required for review. These are functions, not registration profiles or evidence of clinical qualification. A private editorial agreement never confers clinical validation.
+
+Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
+
 ## 0. Content overview
 
 ```

@@ -1,0 +1,48 @@
+import { apiFetch } from './client';
+import type { FindingRef } from './researchGraphs';
+import type { PassageRead } from '../types/relation';
+
+export interface Target {
+  entity_id: string;
+  pin: FindingRef;
+}
+interface Evidence extends Target {
+  original: string;
+  source_revision: string;
+  title: string;
+  passage: PassageRead | null;
+}
+interface Preview {
+  evidence: Evidence;
+  fingerprint: string;
+}
+interface Submission extends Target {
+  reviewer_id: string;
+  fingerprint: string;
+  reason: string;
+  proposal: string | null;
+}
+export interface FindingRequest extends Omit<
+  Submission,
+  'fingerprint' | 'pin' | 'entity_id' | 'reviewer_id'
+> {
+  id: string;
+  received: boolean;
+  author_id: string | null;
+  reviewer_id: string | null;
+  created_at: string;
+  evidence: Evidence;
+  response: string | null;
+  answered_at: string | null;
+}
+
+const root = '/research-graphs/requests';
+const post = <T>(path: string, data: object) =>
+  apiFetch<T>(root + path, { method: 'POST', body: JSON.stringify(data) });
+export const findingRequests = {
+  preview: (target: Target) => post<Preview>('/preview', target),
+  list: () => apiFetch<FindingRequest[]>(root),
+  send: (data: Submission) => post<FindingRequest>('', data),
+  reply: (id: string, response: string) =>
+    post<FindingRequest>('/' + encodeURIComponent(id) + '/reply', { response }),
+};

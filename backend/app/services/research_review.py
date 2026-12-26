@@ -142,7 +142,7 @@ class ResearchReviewService:
             for review, graph, revision, action, key in entries
         ]
 
-    async def _check_reviewer(self, reviewer_id: UUID) -> None:
+    async def check_reviewer(self, reviewer_id: UUID) -> None:
         reviewer = await self.db.get(User, reviewer_id)
         if (
             not reviewer
@@ -171,7 +171,7 @@ class ResearchReviewService:
             select(ResearchReview.id).where(ResearchReview.revision_id == revision.id)
         ):
             raise _conflict()
-        await self._check_reviewer(data.reviewer_id)
+        await self.check_reviewer(data.reviewer_id)
         snapshot = _snapshot(graph, revision)
         current, _ = await self._context(snapshot)
         review = ResearchReview(
@@ -245,7 +245,7 @@ class ResearchReviewService:
             or decision.actor_id != parent.reviewer_id
         ):
             raise _conflict()
-        await self._check_reviewer(parent.reviewer_id)
+        await self.check_reviewer(parent.reviewer_id)
         snapshot = _snapshot(graph, revision)
         current, flagged = await self._context(snapshot)
         if current != parent.context:

@@ -15,6 +15,7 @@ import {
   Typography,
 } from '@mui/material';
 import { RelationGraph } from './RelationGraph';
+import { Contribute } from './Contribute';
 import type { ReadingTrail } from './readingTrail';
 import { getExplanation } from '../../api/explanations';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
@@ -224,6 +225,7 @@ export function ResearchEvidence({
                 </MenuItem>
               ))}
             </TextField>
+            <Contribute key={id} entity={reading.entity_id} claim={claim.claim_id} row={current} />
             <RelationGraph
               reading={reading}
               claim={claim}

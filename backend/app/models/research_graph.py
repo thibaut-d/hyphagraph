@@ -66,6 +66,35 @@ class ResearchQuestion(Base, UUIDMixin, TimestampMixin):
     evidence: Mapped[list[dict]] = mapped_column(JSON)
 
 
+class FindingRequest(Base, UUIDMixin, TimestampMixin):
+    """The evidence snapshot stays available even if a source changes later."""
+
+    __tablename__ = "finding_requests"
+    __table_args__ = (
+        Index(
+            "uq_open_finding_request",
+            "author_id",
+            "revision_id",
+            unique=True,
+            postgresql_where=text("answered_at IS NULL"),
+            sqlite_where=text("answered_at IS NULL"),
+        ),
+    )
+
+    author_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    reviewer_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    revision_id: Mapped[UUID]
+    evidence: Mapped[dict] = mapped_column(JSON)
+    reason: Mapped[str] = mapped_column(String(1500))
+    proposal: Mapped[str | None] = mapped_column(String(1500))
+    response: Mapped[str | None] = mapped_column(String(1500))
+    answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class ResearchReview(Base, UUIDMixin, TimestampMixin):
     """The named reviewer may inspect exactly this revision and its evidence boundary."""
 

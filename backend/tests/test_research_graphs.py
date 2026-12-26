@@ -205,7 +205,9 @@ async def test_question_follows_pair_not_review_grant(graph_case, db_session):
     )
     fresh = (await client.get(listing, headers=owner)).json()[0]
     assert fresh["changed"] and fresh["evidence"] == note["evidence"]
-    assert (await client.get(path + "/" + fresh["id"] + "/trials", headers=owner)).status_code == 422
+    assert (
+        await client.get(path + "/" + fresh["id"] + "/trials", headers=owner)
+    ).status_code == 422
     assert (
         await client.post(path + "/" + fresh["id"], headers=owner, json=dict(text="New"))
     ).status_code == 422
@@ -281,6 +283,54 @@ async def _submit_case(graph_case, db):
         graph_id=graph["graph_id"], number=1, reviewer_id=uid(reviewer), question="Review omissions"
     )
     return client, owner, reviewer, other, request, uid(owner)
+
+
+@pytest.mark.asyncio
+async def test_single_finding_private_request(graph_case, db_session):
+    client, author, reviewer, outsider, review, author_id = await _submit_case(
+        graph_case, db_session
+    )
+    _, _, body = graph_case
+    path = URL + "/requests"
+    target = dict(entity_id=body["entity_id"], pin=body["pins"][1])
+    assert (await client.get(path)).status_code == 401
+    result = await client.post(path + "/preview", headers=author, json=target)
+    assert result.status_code == 200
+    preview = result.json()
+    assert preview["evidence"]["original"] == "Improved sleep"
+    assert preview["evidence"]["source_revision"]
+    data = dict(
+        **target,
+        fingerprint=preview["fingerprint"],
+        reviewer_id=review["reviewer_id"],
+        reason="Check the timeframe",
+        proposal="Short-term only",
+    )
+    for patch in [
+        dict(reviewer_id=author_id),
+        dict(reason="  "),
+        dict(original="altered"),
+        dict(fingerprint="0" * 64),
+        dict(pin={**target["pin"], "revision": str(uuid4())}),
+    ]:
+        assert (await client.post(path, headers=author, json={**data, **patch})).status_code == 422
+    sent = await client.post(path, headers=author, json=data)
+    assert sent.status_code == 201
+    assert (await client.post(path, headers=author, json=data)).status_code == 409
+    assert (await client.get(path, headers=outsider)).json() == []
+    received = await client.get(path, headers=reviewer)
+    assert received.headers["cache-control"] == "private, no-store"
+    assert received.json() == [{**sent.json(), "received": True}]
+    assert (await client.get(URL, headers=reviewer)).json() == []
+    assert len((await client.get(URL, headers=author)).json()) == 1
+    assert (await client.get(REVIEWS, headers=reviewer)).json() == []
+    reply = path + "/" + sent.json()["id"] + "/reply"
+    for actor, status in [(author, 404), (outsider, 404), (reviewer, 200), (reviewer, 404)]:
+        response = await client.post(reply, headers=actor, json={"response": "Check week 8"})
+        assert response.status_code == status
+    record = (await client.get(path, headers=author)).json()[0]
+    assert record["response"] == "Check week 8" and record["answered_at"]
+    assert record["evidence"] == preview["evidence"]
 
 
 @pytest.mark.asyncio

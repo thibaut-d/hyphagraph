@@ -64,5 +64,49 @@
         "en": "Valera-Calero et al. found no statistically significant improvement in sleep with acupuncture alone up to three months (4 trials, 350 participants). The significant result concerns dry needling."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/23728665/",
+    "title": "Acupuncture for treating fibromyalgia.",
+    "year": 2013,
+    "finding_sha256": "d6fd22ec4eea2b674780a568b4112c079108113cc1cb88d027b7852dc4cca87d",
+    "passage": {
+      "doi": "10.1002/14651858.CD007070.pub2",
+      "document_sha256": "3fdbe8945fd45f256288d3e40815c8ffdf4c43e568b18b7f8e5485a6751a71a5",
+      "block": "S72",
+      "position": 1,
+      "column": null,
+      "locator": "Analysis 2.1 · Pain · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4105202/#S72",
+      "excerpt": "Pooled analysis of the six studies showed no statistically significant difference between the groups in reducing pain",
+      "start": 318,
+      "assessment": "scope",
+      "note": {
+        "fr": "Selon Deare et coll. (2013), les six essais réunis ne montrent pas de différence statistiquement significative de douleur face à l’acupuncture simulée (différence standardisée −0,14, IC à 95 % de −0,53 à 0,25).",
+        "en": "Deare et al. (2013) found no statistically significant pain difference versus sham across six trials (standardized difference −0.14, 95% CI −0.53 to 0.25)."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30787631/",
+    "title": "Acupuncture therapy for fibromyalgia: a systematic review and meta-analysis of randomized controlled trials.",
+    "year": 2019,
+    "finding_sha256": "33eb5ac4b7d532556858826c41c3c25ab6b2ea2c3d1a69e4081f3deb21527499",
+    "passage": {
+      "doi": "10.2147/JPR.S186227",
+      "document_sha256": "9d914eb4803ab45a1bd1cf255f0625982d3f29f35cf6ce54e6ba6a243453b294",
+      "block": "t2-jpr-12-527",
+      "position": 2,
+      "column": 10,
+      "locator": "Table 2 · Pain · VAS",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6365227/#t2-jpr-12-527",
+      "excerpt": "MD 1.04 lower (1.70 lower to 0.38 lower)",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Selon Zhang et coll. (2019), la douleur après traitement est en moyenne inférieure de 1,04 point sur 10 par rapport à l’acupuncture simulée (IC à 95 % de 0,38 à 1,70). Les résultats des neuf essais sont hétérogènes.",
+        "en": "Zhang et al. (2019) report pain after treatment averaging 1.04 points lower on a 0–10 scale versus sham (95% CI 0.38 to 1.70 lower). Results varied across the nine trials."
+      }
+    }
   }
 ]

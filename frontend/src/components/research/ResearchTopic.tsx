@@ -29,10 +29,11 @@ import { ReadingState } from './ReadingState';
 import { filterClaims } from './researchSelection';
 import { WorkingSelection, OpenSelection } from './WorkingSelection';
 import { WorkSummary } from './WorkSummary';
+import { Physician, ReadingModes } from './Journeys';
 
 export function ResearchTopic({ topic }: { topic: string }) {
   const [params] = useSearchParams();
-  const work = params.get('work') === '1';
+  const work = params.get('work') === '1' && params.get('mode') !== 'physician';
   return <TopicReader key={topic + ':' + work} topic={topic} work={work} />;
 }
 
@@ -68,7 +69,13 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
         <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
           <Button
             component={RouterLink}
-            to={q ? '/?' + new URLSearchParams({ q }) : '/'}
+            to={
+              '/?' +
+              new URLSearchParams({
+                ...(q ? { q } : {}),
+                ...(params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
+              })
+            }
             startIcon={<Back />}
           >
             {t('research.topics')}
@@ -149,6 +156,15 @@ function Groups({
     document.scrollingElement?.scrollTo?.(0, 0);
   }, [active, comparing]);
 
+  if (params.get('mode') === 'physician')
+    return (
+      <Physician
+        slug={slug}
+        title={name(slug) + (context ? ' × ' + name(context) : '')}
+        reading={reading}
+        claims={filterClaims(claims, context, false)}
+      />
+    );
   if (params.get('work') === '1')
     return <WorkSummary reading={reading} subject={name(slug)} onOpen={onOpen} />;
 
@@ -162,6 +178,7 @@ function Groups({
         {name(slug)}
         {context && ' × ' + name(context)}
       </Typography>
+      <ReadingModes />
       <OpenSelection library />
       {active ? (
         <>

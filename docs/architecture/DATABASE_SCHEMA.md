@@ -4,6 +4,10 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Private finding requests (050)
+
+`finding_requests` stores a server-resolved statement, claim, relation and source revisions, optional indexed passage, author, assigned reviewer, reason, optional proposed wording and one dated reply. A partial unique index allows one open request per author and relation revision. The preview fingerprint binds submission to the displayed evidence. Requests grant no access to personal graphs or notes. Only the assigned reviewer may reply. These records are outside inference, editorial clearance and publication. Preserve requests separately before any downgrade to 048.
+
 ## Core principles
 
 - entities are context-free

@@ -29,6 +29,7 @@ import { ReadingState } from './ReadingState';
 import { RelationContour, ResultSummary } from './RelationGraph';
 import { useSelection } from './selectionContext';
 import { SavedGraphs } from './SavedGraphs';
+import { researchGraphs } from '../../api/researchGraphs';
 import { PairActions } from './PairActions';
 import {
   comparisonLine,
@@ -59,8 +60,46 @@ export function WorkSummary({
   onOpen: () => void;
 }) {
   const { t } = useTranslation();
-  const { pins, remove, base, dirty } = useSelection();
+  const { pins, remove, base, dirty, restore } = useSelection();
   const [params, update] = useSearchParams();
+  const resume = params.get('resume');
+  const version = useAsyncResource({
+    deps: [resume],
+    enabled: !!resume,
+    load: async () => {
+      const [head] = await researchGraphs.history(resume!);
+      if (head.entity_id !== reading.entity_id) throw new Error('Dossier mismatch');
+      return researchGraphs.read(head.graph_id, head.number);
+    },
+  });
+  if (resume)
+    return (
+      <SectionCard title={t('journeys.edit')}>
+        <ReadingState request={version} />
+        {version.data && !version.loading && (
+          <Stack gap={1}>
+            <Typography>
+              {version.data.name} · {t('savedGraphs.version', { number: version.data.number })}
+            </Typography>
+            <Typography>{t(dirty ? 'savedGraphs.replace' : 'savedGraphs.reopen')}</Typography>
+            <Button
+              variant="contained"
+              onClick={() => {
+                restore(version.data!, version.data!.number);
+                const next = new URLSearchParams(params);
+                next.delete('resume');
+                update(next, { replace: true });
+              }}
+            >
+              {t('savedGraphs.open')}
+            </Button>
+          </Stack>
+        )}
+        <Button component={RouterLink} to={'/?prepare=' + encodeURIComponent(resume)}>
+          {t('savedGraphs.cancel')}
+        </Button>
+      </SectionCard>
+    );
   return (
     <Stack gap={2}>
       <Button
@@ -176,7 +215,7 @@ export function ResolvedSummary({
                 {t(
                   graphical
                     ? 'workGraph.hint'
-                    : !remove
+                    : !remove && !personalGraph
                       ? 'reviewGraph.scope'
                       : saved
                         ? 'personalSynthesis.checked'

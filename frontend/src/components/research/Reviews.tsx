@@ -31,8 +31,13 @@ import { ReadingState } from './ReadingState';
 import { ResolvedSummary } from './WorkSummary';
 import { PractitionerCard } from './PractitionerCard';
 import { ReviewCorrection } from './ReviewCorrection';
+import { Dossier, Dossiers, Requests } from './EditorialTasks';
 
 export function Reviews({ id }: { id: string }) {
+  const [params] = useSearchParams();
+  const preparing = params.has('prepare') && !id;
+  const graph = preparing ? params.get('prepare') : null;
+  const request = params.get('request');
   const { user } = useAuthContext();
   const { t } = useTranslation();
   return (
@@ -46,11 +51,20 @@ export function Reviews({ id }: { id: string }) {
           component={RouterLink}
           startIcon={<Back />}
           sx={{ alignSelf: 'start' }}
-          to={id ? '/?review=' : '/'}
+          to={graph || request ? (preparing ? '/?prepare=' : '/?review=') : '/'}
         >
-          {t(id ? 'reviewGraph.inbox' : 'menu.home')}
+          {t(graph || request ? (preparing ? 'journeys.prepare' : 'journeys.review') : 'menu.home')}
         </Button>
-        {id ? <ReviewPage key={id} id={id} /> : user && <Inbox account={user.id} />}
+        {user &&
+          (id ? (
+            <ReviewPage key={id} id={id} />
+          ) : graph ? (
+            <Dossier key={graph} id={graph} />
+          ) : request ? (
+            <Requests key={request} id={request} preparing={preparing} />
+          ) : (
+            <Inbox key={String(preparing)} preparing={preparing} account={user.id} />
+          ))}
       </Stack>
     </ProtectedRoute>
   );
@@ -79,32 +93,51 @@ function Stamp({ item }: { item: ReviewEntry }) {
   );
 }
 
-function Inbox({ account }: { account: string }) {
+function Inbox({ account, preparing }: { account: string; preparing: boolean }) {
   const { t } = useTranslation();
   const list = useAsyncResource({ deps: [account], load: researchReviews.list });
   return (
     <>
       <Typography variant="h4" component="h1">
-        {t('reviewGraph.inbox')}
+        {t(preparing ? 'journeys.prepare' : 'journeys.review')}
       </Typography>
-      <Box component="details">
-        <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
-          {t('reviewGraph.myCode')}
+      <Typography color="text.secondary">
+        {t(preparing ? 'journeys.prepareHint' : 'journeys.reviewHint')}
+      </Typography>
+      <Button
+        component={RouterLink}
+        sx={{ alignSelf: 'start' }}
+        to={preparing ? '/?review=' : '/?prepare='}
+      >
+        {t(preparing ? 'journeys.review' : 'journeys.prepare')}
+      </Button>
+      {preparing ? (
+        <Dossiers />
+      ) : (
+        <Box component="details">
+          <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
+            {t('reviewGraph.myCode')}
+          </Box>
+          <Typography variant="body2">{t('reviewGraph.share')}</Typography>
+          <TextField
+            fullWidth
+            size="small"
+            sx={{ mt: 1.5 }}
+            label={t('reviewGraph.reviewer')}
+            value={account}
+            onFocus={(e) => e.target.select()}
+            slotProps={{ input: { readOnly: true } }}
+          />
         </Box>
-        <Typography variant="body2">{t('reviewGraph.share')}</Typography>
-        <TextField
-          fullWidth
-          size="small"
-          sx={{ mt: 1.5 }}
-          label={t('reviewGraph.reviewer')}
-          value={account}
-          onFocus={(e) => e.target.select()}
-          slotProps={{ input: { readOnly: true } }}
-        />
-      </Box>
+      )}
+      <Requests preparing={preparing} />
       <ReadingState request={list} />
-      {list.data?.length === 0 && <Alert severity="info">{t('reviewGraph.empty')}</Alert>}
-      {[true, false].map((received) => {
+      {list.data && !list.data.some((item) => item.received !== preparing) && (
+        <Typography variant="body2">
+          {t(preparing ? 'journeys.noSent' : 'journeys.noReceived')}
+        </Typography>
+      )}
+      {[!preparing].map((received) => {
         const items = list.data?.filter((item) => item.received === received);
         if (!items?.length) return null;
         return (
@@ -164,6 +197,13 @@ function ReviewPage({ id }: { id: string }) {
         {item.question}
       </Typography>
       <Stamp item={item} />
+      <Button
+        sx={{ alignSelf: 'start' }}
+        component={RouterLink}
+        to={item.received ? '/?review=' : '/?prepare='}
+      >
+        {t(item.received ? 'journeys.review' : 'journeys.prepare')}
+      </Button>
       {item.changed && <Alert severity="warning">{t('reviewGraph.changed')}</Alert>}
       {item.passage_hold && !decision && <Alert severity="warning">{t('passage.hold')}</Alert>}
       {decision && (

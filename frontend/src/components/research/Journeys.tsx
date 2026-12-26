@@ -1,0 +1,157 @@
+import { Button, Divider, Link, ListItemButton, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import Edit from '@mui/icons-material/EditNoteRounded';
+import Review from '@mui/icons-material/FactCheckOutlined';
+import Next from '@mui/icons-material/ChevronRightRounded';
+import { SectionCard } from '../ui';
+import type { ClaimInference, InferenceRead } from '../../types/inference';
+import { originalPassage } from './readingTrail';
+
+const authority =
+  'https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_argumentaire.pdf#page=172';
+
+export function ReadingModes() {
+  const { t } = useTranslation();
+  const [params, update] = useSearchParams();
+  return (
+    <Tabs
+      variant="fullWidth"
+      sx={{ maxWidth: 460, width: '100%' }}
+      aria-label={t('journeys.reading')}
+      value={params.get('mode') === 'physician' ? 'physician' : 'research'}
+      onChange={(_, mode) => {
+        const next = new URLSearchParams(params);
+        if (mode === 'physician') next.set('mode', mode);
+        else next.delete('mode');
+        update(next);
+      }}
+    >
+      <Tab value="physician" label={t('journeys.physician')} />
+      <Tab value="research" label={t('journeys.research')} />
+    </Tabs>
+  );
+}
+
+export function EditorialLinks() {
+  const { t } = useTranslation();
+  return (
+    <Stack
+      component="nav"
+      aria-label={t('journeys.contribute')}
+      direction="row"
+      gap={1}
+      flexWrap="wrap"
+    >
+      <Button component={RouterLink} startIcon={<Edit />} to="/?prepare=">
+        {t('journeys.prepare')}
+      </Button>
+      <Button component={RouterLink} startIcon={<Review />} to="/?review=">
+        {t('journeys.review')}
+      </Button>
+    </Stack>
+  );
+}
+
+export function Physician({
+  slug,
+  title,
+  reading,
+  claims,
+}: {
+  slug: string;
+  title: string;
+  reading: InferenceRead;
+  claims: ClaimInference[];
+}) {
+  const [params] = useSearchParams();
+  const { t, i18n } = useTranslation();
+  const context = params.get('context');
+  const supported =
+    (slug === 'acupuncture' && context === 'fibromyalgia') ||
+    (slug === 'fibromyalgia' && context === 'acupuncture');
+  const rows = new Map(
+    Object.values(reading.relations_by_kind)
+      .flat()
+      .map((r) => [r.id, r]),
+  );
+  const located = claims.flatMap((claim) =>
+    claim.relation_ids.flatMap((id) => {
+      const row = rows.get(id);
+      const passage = row && originalPassage(row);
+      return passage ? [{ claim: claim.claim_id, id, passage }] : [];
+    }),
+  );
+  const research = new URLSearchParams(params);
+  research.delete('mode');
+  const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
+  return (
+    <>
+      <Typography variant="h4" component="h1" sx={{ fontSize: { xs: 23, sm: 30 } }}>
+        {supported ? t('journeys.question') : title}
+      </Typography>
+      <ReadingModes />
+      <SectionCard>
+        <Stack gap={1.5}>
+          {supported ? (
+            <>
+              <Typography variant="body2" fontWeight={700} color="primary">
+                {t('journeys.authority')}
+              </Typography>
+              <Typography component="h2" fontSize={19} fontWeight={700}>
+                {t('journeys.position')}
+              </Typography>
+              <Typography>{t('journeys.limits')}</Typography>
+              <Link href={authority} target="_blank" rel="noopener noreferrer">
+                {t('journeys.readHAS')}
+              </Link>
+            </>
+          ) : (
+            <Typography fontWeight={700}>{t('journeys.unavailable')}</Typography>
+          )}
+          <Typography variant="body2" color="text.secondary">
+            {t('journeys.status')}
+          </Typography>
+        </Stack>
+      </SectionCard>
+      {!!located.length && (
+        <SectionCard title={t('journeys.studies')} subtitle={t('journeys.studiesHint')}>
+          <Stack divider={<Divider />}>
+            {located.map(({ id, passage, claim }) => {
+              const next = new URLSearchParams({
+                topic: slug,
+                claim,
+                relation: id,
+                ...(context ? { context } : {}),
+              });
+              return (
+                <ListItemButton
+                  component={RouterLink}
+                  to={'/?' + next}
+                  key={id}
+                  sx={{ gap: 1, px: 0, py: 1.75 }}
+                >
+                  <Stack gap={0.75}>
+                    {passage.assessment === 'conflict' && (
+                      <Typography color="warning.main" fontWeight={700}>
+                        {t('passage.conflict')}
+                      </Typography>
+                    )}
+                    <Typography sx={{ lineHeight: 1.6 }}>{passage.note[lang]}</Typography>
+                    <Typography variant="body2" color="primary">
+                      {t('passage.original')} · {passage.locator}
+                    </Typography>
+                  </Stack>
+                  <Next color="primary" />
+                </ListItemButton>
+              );
+            })}
+          </Stack>
+        </SectionCard>
+      )}
+      <Button component={RouterLink} variant="outlined" to={'/?' + research}>
+        {t('journeys.explore')}
+      </Button>
+    </>
+  );
+}

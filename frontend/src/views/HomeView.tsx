@@ -26,12 +26,14 @@ import { SectionCard } from '../components/ui';
 import { useAsyncResource } from '../hooks/useAsyncResource';
 import { ResearchTopic } from '../components/research/ResearchTopic';
 import { Reviews } from '../components/research/Reviews';
+import { ReadingModes, EditorialLinks } from '../components/research/Journeys';
 import { ReadingState } from '../components/research/ReadingState';
 
 export function HomeView() {
   const [params] = useSearchParams();
   const topic = params.get('topic');
-  if (params.has('review')) return <Reviews id={params.get('review') ?? ''} />;
+  if (params.has('review') || params.has('prepare'))
+    return <Reviews id={params.get('review') ?? ''} />;
   return topic ? <ResearchTopic key={topic} topic={topic} /> : <ResearchHome />;
 }
 
@@ -42,16 +44,24 @@ function ResearchHome() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const query = params.get('q') ?? '';
+  const physician = params.get('mode') === 'physician';
   const [input, setInput] = useState(query);
   useEffect(() => setInput(query), [query]);
   useEffect(() => {
     if (query === input.trim()) return;
     const token = setTimeout(
-      () => setParams(input.trim() ? { q: input.trim() } : {}, { replace: true }),
+      () =>
+        setParams(
+          {
+            ...(input.trim() ? { q: input.trim() } : {}),
+            ...(physician ? { mode: 'physician' } : {}),
+          },
+          { replace: true },
+        ),
       300,
     );
     return () => clearTimeout(token);
-  }, [input, query, setParams]);
+  }, [input, query, setParams, physician]);
   const entities = useAsyncResource({
     deps: [query, language],
     load: async () => {
@@ -112,14 +122,12 @@ function ResearchHome() {
           variant="h4"
           sx={{ fontSize: { xs: 26, sm: 34 }, lineHeight: 1.2, textWrap: 'balance' }}
         >
-          {t('research.explore')}
+          {t(physician ? 'journeys.physicianTitle' : 'research.explore')}
         </Typography>
-        <Typography color="text.secondary">{t('research.hint')}</Typography>
-        {user && (
-          <Button component={RouterLink} to="/?review=" sx={{ alignSelf: 'start' }}>
-            {t('reviewGraph.inbox')}
-          </Button>
-        )}
+        <ReadingModes />
+        <Typography color="text.secondary">
+          {t(physician ? 'journeys.physicianHint' : 'research.hint')}
+        </Typography>
       </Stack>
       <Box
         component="form"
@@ -151,13 +159,14 @@ function ResearchHome() {
       {!query && !emptyGraph && (
         <Button
           component={RouterLink}
-          to="?topic=acupuncture&context=fibromyalgia"
+          to={'?topic=acupuncture&context=fibromyalgia' + (physician ? '&mode=physician' : '')}
           endIcon={<Next />}
           sx={{ mt: '8px !important', alignSelf: 'start', minHeight: 44, textAlign: 'left' }}
         >
-          {t('research.question')}
+          {t(physician ? 'journeys.question' : 'research.question')}
         </Button>
       )}
+      <EditorialLinks />
       {user?.is_superuser && (
         <Button
           variant="contained"
@@ -186,7 +195,12 @@ function ResearchHome() {
                 <ListItemButton
                   component={RouterLink}
                   to={
-                    '?' + new URLSearchParams({ topic: item.slug, ...(query ? { q: query } : {}) })
+                    '?' +
+                    new URLSearchParams({
+                      topic: item.slug,
+                      ...(query ? { q: query } : {}),
+                      ...(physician ? { mode: 'physician' } : {}),
+                    })
                   }
                   key={item.id}
                   sx={{ gap: 1, px: 0, py: 1.3 }}

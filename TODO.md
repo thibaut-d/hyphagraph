@@ -1,3 +1,8 @@
+## Four real-data journeys · ALG-INT-04
+
+Plan · Use the research reader, graph revision service and named review inbox. Add a physician view with an attributed institutional statement and traceable findings. Keep unreviewed output clearly labelled. Provide separate Prepare and Review queues and a direct, account-scoped correction request independent of dossier submission.
+Verification · Check both article anchors, actor isolation, duplicate requests, stale evidence, migration recovery, EN/FR navigation and the mobile handoff. Promote the same commit from protected dev after these checks and a backup, during an ingestion gap. Preserve other worktrees and the existing public graph.
+
 ## Research rollout · 26 December 2026
 
 Dev and the public research demonstrator run `2032389e1104c28f570a1f6240ae23e8ecc19ae3` from `codex/research-integration`. The four-role prototype and ongoing corpus work remain separate. The research material has no human sign-off.

@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
+from app.schemas.finding_request import Preview, Reply, RequestRead, SendRequest, Target
 from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
 from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
@@ -18,6 +19,7 @@ from app.schemas.research_review import (
     ReviewEntry,
     Submission,
 )
+from app.services.finding_request import FindingRequests
 from app.services.research_graph import ResearchGraphService
 from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
@@ -37,7 +39,7 @@ def service(
 
 @router.get("")
 async def library(
-    entity_id: UUID, graphs: ResearchGraphService = Depends(service)
+    entity_id: UUID | None = None, graphs: ResearchGraphService = Depends(service)
 ) -> list[GraphVersion]:
     return await graphs.library(entity_id)
 
@@ -102,6 +104,30 @@ async def edit_question(
 
 def reviews(graphs: ResearchGraphService = Depends(service)) -> ResearchReviewService:
     return ResearchReviewService(graphs)
+
+
+@router.post("/requests/preview")
+async def preview(data: Target, journal: ResearchReviewService = Depends(reviews)) -> Preview:
+    return await FindingRequests(journal).preview(data)
+
+
+@router.get("/requests")
+async def requests(journal: ResearchReviewService = Depends(reviews)) -> list[RequestRead]:
+    return await FindingRequests(journal).inbox()
+
+
+@router.post("/requests", status_code=201)
+async def send_request(
+    data: SendRequest, journal: ResearchReviewService = Depends(reviews)
+) -> RequestRead:
+    return await FindingRequests(journal).send(data)
+
+
+@router.post("/requests/{request_id}/reply")
+async def reply(
+    request_id: UUID, data: Reply, journal: ResearchReviewService = Depends(reviews)
+) -> RequestRead:
+    return await FindingRequests(journal).reply(request_id, data)
 
 
 @router.get("/reviews")

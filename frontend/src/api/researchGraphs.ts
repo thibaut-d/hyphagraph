@@ -27,6 +27,7 @@ const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
+  all: () => apiFetch<GraphVersion[]>(root),
   library: (topic: string) =>
     apiFetch<GraphVersion[]>(root + '?entity_id=' + encodeURIComponent(topic)),
   history: (graph: string) => apiFetch<GraphVersion[]>(versions(graph)),

@@ -65,12 +65,11 @@ class ResearchGraphService:
             .where(Graph.owner_id == self.owner, Graph.entity_id.is_not(None))
         )
 
-    async def library(self, entity_id: UUID) -> list[GraphVersion]:
-        rows = await self.db.execute(
-            self._owned()
-            .where(Graph.entity_id == entity_id, Revision.is_current.is_(True))
-            .order_by(Revision.created_at.desc(), Graph.id)
-        )
+    async def library(self, entity_id: UUID | None = None) -> list[GraphVersion]:
+        query = self._owned().where(Revision.is_current.is_(True))
+        if entity_id is not None:
+            query = query.where(Graph.entity_id == entity_id)
+        rows = await self.db.execute(query.order_by(Revision.created_at.desc(), Graph.id))
         return [_version(graph, revision) for graph, revision in rows]
 
     async def history(self, graph_id: UUID) -> list[GraphVersion]:
