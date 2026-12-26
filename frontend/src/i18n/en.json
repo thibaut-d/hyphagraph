@@ -286,7 +286,7 @@
     "inspect": "Review proposal",
     "history": "Extraction and history",
     "preview": "Preview selection · {{count}}",
-    "counts": "{{nodes}} nodes · {{links}} links · {{excluded}} items excluded",
+    "counts": "{{nodes}} nodes · {{links}} links · Excluded · {{excluded}}",
     "manifest": "Inspect exact data",
     "instructions": "For Neo4j, put both CSV files in an isolated database’s import directory. Run import.cypher then verify.cypher. The ZIP also includes the JSON manifest and instructions.",
     "download": "Download ZIP",

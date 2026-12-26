@@ -286,7 +286,7 @@
     "inspect": "Examiner la proposition",
     "history": "Extraction et historique",
     "preview": "Aperçu de la sélection · {{count}}",
-    "counts": "{{nodes}} nœuds · {{links}} liens · {{excluded}} éléments écartés",
+    "counts": "{{nodes}} nœuds · {{links}} liens · Éléments écartés · {{excluded}}",
     "manifest": "Inspecter les données exactes",
     "instructions": "Pour Neo4j, placez les deux CSV dans le dossier import d’une base isolée. Exécutez import.cypher puis verify.cypher. Le ZIP contient aussi le manifeste JSON et le guide.",
     "download": "Télécharger le ZIP",

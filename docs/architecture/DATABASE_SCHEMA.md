@@ -4,6 +4,10 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Reviewed reuse events (052)
+
+`reuse_events` is an append-only sequence per named research review and relation. The server records the actor, time, current evidence snapshot, action, reason and structured proposal. A unique sequence constraint prevents competing actions on the same head. Review access is inherited from the submitted revision. Local actor IDs stay in this journal. The proposal and decision identifiers are external audit references. No scientific relation or private card is edited by a transfer decision. See [reviewed reuse](../product/REVIEWED_REUSE.md).
+
 ## Private finding requests (050)
 
 `finding_requests` stores a server-resolved statement, claim, relation and source revisions, optional indexed passage, author, assigned reviewer, reason, optional proposed wording and one dated reply. A partial unique index allows one open request per author and relation revision. The preview fingerprint binds submission to the displayed evidence. Requests grant no access to personal graphs or notes. Only the assigned reviewer may reply. These records are outside inference, editorial clearance and publication. Preserve requests separately before any downgrade to 048.

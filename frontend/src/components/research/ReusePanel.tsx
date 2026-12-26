@@ -207,7 +207,7 @@ function Selection({
           )}
           <Box
             sx={{
-              position: 'sticky',
+              position: relations.length ? 'sticky' : 'static',
               bottom: 8,
               bgcolor: 'background.paper',
               p: 1,
@@ -255,6 +255,7 @@ function Selection({
               <Alert severity="info">{t('reuse.' + mode + 'Hint')}</Alert>
               {preview.nodes
                 .filter((n) => !['participant', 'locator'].includes(n.kind))
+                .sort((a, b) => Number(a.kind === 'source') - Number(b.kind === 'source'))
                 .map((n) => (
                   <Stack key={n.id}>
                     <Typography fontWeight={700}>{n.name}</Typography>

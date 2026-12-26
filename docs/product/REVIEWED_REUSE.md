@@ -1,6 +1,20 @@
 # From research synthesis to independent reuse
 
-Status: product direction and acceptance plan. The live task list is [ALG-CORE-07](../../TODO.md). This document does not assert delivery, clinical validation or compatibility with a recipient's schema.
+Status: the private named review supports references and per-item proposals. The live task list is [ALG-CORE-07](../../TODO.md). The recipient retains full responsibility for mapping, review and any subsequent use. No link to a partner system is configured.
+
+## Operator walkthrough
+
+1. In Researcher, retain a first finding. Use Contribute on a second finding, include the saved finding, then create a private dossier. Submit the version to a different verified account. The reviewer can share their identifier from Review.
+2. Open the submission from Prepare. Choose Reuse. Only exactly located items qualify. When the selected research covers acupuncture and fibromyalgia, the current verified HAS R.106 is a separate optional item. It does not contribute to estimates. Selecting references exports publications and locations only, without assertions, suggestions or machine classifications.
+3. For structured reuse the author proposes the actual wording, direction, population and conditions, comparator, time window, limits and a reason. The reviewer compares the proposal with the document and the unchanged extraction. They can accept, return, defer or exclude each item. Only a separate agreement on that exact item enables selection. The author and reviewer must be distinct. A verified account does not certify qualifications or establish whether a person performed the work.
+4. Choose Reviewed statements, check the intended items and inspect the preview. Changing mode clears the selection. Only the dossier owner can download. The server recomputes the package and verifies the preview fingerprint on download. A change to a dependency, the reviewer grant, or an effective decision may require a new review. Earlier downloads cannot be recalled.
+5. Check the original documents independently. Before importing, inspect the manifest and the Cypher files in the ZIP. In a separate Neo4j 5.26 database copy both CSV files into its import directory, then run `import.cypher` followed by `verify.cypher`. Compare counts and roles with the preview. Each package has its own identity. Reimport of the same selection merges by package and record ID.
+
+The exported proposal and decision reasons are shared. Do not enter personal information there. Account IDs, private questions, cards, dossier titles, review questions and unselected statement text are omitted. Source IDs for other members of the same claim are pointers for further investigation. They do not prove disagreement, independence or completeness.
+
+The original extraction is retained under the audit field, including available model and staging identifiers. The effective statement has the reviewed direction. Participant edges record exact roles. No binary treatment edge is generated. A corrected sleep finding with an unresolved benefit therefore has direction `uncertain`. The current HAS excerpt supports only `insufficient_to_recommend`. The first coverage is limited to five located findings and one linked French guideline. The historical guidance and subsequent research must remain distinguishable.
+
+For reproducible testing, save the preview response as JSON next to the downloaded ZIP and run `python backend/scripts/verify_reviewed_reuse.py package.zip preview.json` on a Docker host with the repository. This verifier uses a disposable, offline Community instance and checks two imports. Only run it on a trusted package from this checkout.
 
 ## Goals, in order
 
@@ -12,7 +26,7 @@ One evidence graph supports the three uses. A personal selection holds versioned
 
 See the [practitioner knowledge model](PRACTITIONER_KNOWLEDGE.md) for the distinction between an attributed position, a conditional pathway and comparative findings, with three worked examples.
 
-## Baseline and gap
+## Starting point before the transfer workflow
 
 - The [personal synthesis](../architecture/RESEARCH_QUESTIONS.md) and [located passages](../architecture/PUBLICATION_PASSAGES.md) connect selected findings to documents. Exact passage coverage is limited. Curated transcriptions must stay distinguishable from observed machine extractions.
 - Research reviews preserve changes, decisions and reasons. Corrections currently cover wording for flagged findings. Readiness to draft and editorial approval do not authorize a corrected structured export. A generic download of the original graph would lose this distinction.
