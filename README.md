@@ -16,6 +16,8 @@ HyphaGraph transforms document-based knowledge into a computable, auditable, and
 
 No prior knowledge of graphs, databases, or formal logic is required.
 
+The [four functional roles](docs/product/UX.md#functional-roles) cover two ways to read the same evidence (Physician and Researcher) and two editorial responsibilities (Prepare and Review). AI can assist in both editorial roles. Only a qualified human reviewer can approve a revision.
+
 ---
 
 ## Key Features

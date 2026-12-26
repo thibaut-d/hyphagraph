@@ -1,6 +1,6 @@
 # Evidence workbench
 
-[Open the portable demo and rehearse the four journeys](presentation.md)
+[Four functional roles and approval rules](../UX.md#functional-roles) · [Open the portable demo and rehearse the four journeys](presentation.md)
 
 **Design and delivery plan · [Local interactive UX prototype](design.md) · [Isolated services and extensions](extensions.md)**
 

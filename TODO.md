@@ -4401,6 +4401,8 @@ The remaining 825 older sources are not batched yet.
 
 ## Knowledge workbench
 
+- [x] ALG-CORE-11 · Documented the [four functional roles](docs/product/UX.md#functional-roles) and the human approval requirement. Verified the role labels and links from the project and workbench READMEs. Documentation only.
+
 ### Design-first phase · 16 December 2026
 
 Validate a documentary experience in a local React prototype before starting KW.
