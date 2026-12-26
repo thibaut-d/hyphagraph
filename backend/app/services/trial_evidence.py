@@ -152,8 +152,12 @@ def compare_table(trial: Trial, candidate: TableCandidate) -> TableAudit:
     )
 
 
+def trial_record(pmid: str) -> Trial | None:
+    return _catalog().get(pmid)
+
+
 def get_trial_explanation(pmid: str) -> TrialExplanation | None:
-    trial = _catalog().get(pmid)
+    trial = trial_record(pmid)
     if trial is None:
         return None
     result = explain_trial(trial)

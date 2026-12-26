@@ -23,6 +23,7 @@ import { restoredPath } from './neighbours';
 import { questionCitations, type Pin } from './workGraph';
 import { bibliographyPair } from './bibliography';
 import { publicationUrl } from './readingTrail';
+import { TrialExplorer } from './TrialExplorer';
 
 export function QuestionDetail({
   question: q,
@@ -40,6 +41,7 @@ export function QuestionDetail({
   const { t } = useTranslation();
   const [params, update] = useSearchParams();
   const [edit, setEdit] = useState(false);
+  const [explore, setExplore] = useState(false);
   const [value, setValue] = useState(q.text);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -48,6 +50,10 @@ export function QuestionDetail({
   // Never switch an unavailable saved citation to the first result.
   const match = pair?.shared.find((m) => m.key === q.focus);
   const link = restoredPath(params, q);
+  if (explore && !q.changed && pair)
+    return (
+      <TrialExplorer question={q} pair={pair} numbers={numbers} back={() => setExplore(false)} />
+    );
   const submit = async () => {
     if (!value.trim() || busy) return;
     setBusy(true);
@@ -115,6 +121,11 @@ export function QuestionDetail({
         </Box>
       )}
       {q.changed && <Alert severity="warning">{t('leads.changed')}</Alert>}
+      {pair && !q.changed && !edit && (
+        <Button variant="contained" sx={{ minHeight: 44 }} onClick={() => setExplore(true)}>
+          {t('trialSearch.action')}
+        </Button>
+      )}
       {q.focus &&
         (match ? (
           <Box sx={{ bgcolor: 'action.hover', borderRadius: 3, p: 1.5 }}>
@@ -178,7 +189,7 @@ export function QuestionDetail({
       })}
       {link && !edit && (
         <Button
-          variant="contained"
+          variant={pair ? 'outlined' : 'contained'}
           sx={{ minHeight: 44 }}
           onClick={() => {
             close();

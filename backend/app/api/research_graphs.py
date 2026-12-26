@@ -21,6 +21,7 @@ from app.schemas.research_review import (
 from app.services.research_graph import ResearchGraphService
 from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
+from app.services.trial_search import TrialSearch
 
 router = APIRouter(prefix="/research-graphs", tags=["research graphs"])
 
@@ -83,6 +84,13 @@ async def questions(
     graph_id: UUID, graphs: ResearchGraphService = Depends(service)
 ) -> list[Question]:
     return await ResearchQuestions(graphs).for_graph(graph_id)
+
+
+@router.get("/questions/{question_id}/trials")
+async def trial_search(
+    question_id: UUID, graphs: ResearchGraphService = Depends(service)
+) -> TrialSearch | None:
+    return await ResearchQuestions(graphs).search(question_id)
 
 
 @router.post("/questions/{question_id}", status_code=201)

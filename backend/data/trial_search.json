@@ -1,0 +1,63 @@
+[
+  {
+    "agent": "acupuncture",
+    "condition": "fibromyalgia",
+    "targets": [
+      "pain",
+      "sleep-disturbances"
+    ],
+    "label": {
+      "fr": "Acupuncture · Fibromyalgie",
+      "en": "Acupuncture · Fibromyalgia"
+    },
+    "outcomes": [
+      {
+        "fr": "Douleur",
+        "en": "Pain"
+      },
+      {
+        "fr": "Sommeil",
+        "en": "Sleep"
+      }
+    ],
+    "reports": [
+      {
+        "pmid": "29220534",
+        "doi": "10.1093/pm/pnx263",
+        "kind": "table",
+        "arm": "acupuncture",
+        "measures": [
+          "nhp_pain",
+          "nhp_sleep"
+        ],
+        "method": {
+          "fr": "Acupuncture · Nottingham Health Profile (NHP)",
+          "en": "Acupuncture · Nottingham Health Profile (NHP)"
+        }
+      },
+      {
+        "pmid": "1477566",
+        "doi": "10.1136/bmj.305.6864.1249",
+        "kind": "abstract",
+        "method": {
+          "fr": "Électroacupuncture. Le résumé cite la douleur sur échelle visuelle et la qualité du sommeil parmi les critères mesurés.",
+          "en": "Electroacupuncture. The abstract lists pain on a visual analogue scale and sleep quality among the outcomes measured."
+        }
+      },
+      {
+        "pmid": "16770975",
+        "doi": "10.4065/81.6.749",
+        "kind": "related",
+        "arm": "electroacupuncture",
+        "measures": [
+          "pain",
+          "rest"
+        ],
+        "method": {
+          "fr": "Électroacupuncture. Le questionnaire FIQ distingue la douleur et le repos (« Rest »). Ce dernier est un indicateur indirect du sommeil.",
+          "en": "Electroacupuncture. The FIQ records pain and rest. Rest is an indirect indicator of sleep."
+        }
+      }
+    ]
+  }
+]

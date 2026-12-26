@@ -26,6 +26,25 @@ Open questions are private. Request them on demand from the owner’s graph, inc
 
 The Jin and Wang reading notes now include the reported result and comparison. Existing fingerprints include the notes. When an older question or review is affected, the normal changed-evidence guard applies. Keep the original snapshot and require a new check before reuse.
 
+## Exploring trials from a question
+
+The owner can follow a current question to indexed trial reports. The text is a private prompt. The search uses both stored findings and their current roles. Editing the wording does not change the query. `GET /research-graphs/questions/{question_id}/trials` reuses the author, revision and evidence checks from editing. It returns no question text. Stale versions must be reopened and changed evidence cannot be traversed.
+
+1. Resolve the two findings. Require a single common agent and condition with matching entity IDs and slugs, and two distinct targets. Look up the unordered target pair in `backend/data/trial_search.json`. A missing scope means no indexed search. These are curated links, not a general search of the literature.
+2. Within each indexed report, intersect observed means by treatment arm, visit anchor and month offset. Use the same trial record for both measures. Baseline is distinct from end of treatment. An indirect measure stays separate even when every visit matches. Neither the number in an analysis arm nor simultaneous group means identify paired individuals.
+3. In the client, follow both indexed bibliographies from the question. Retain reports linked unambiguously by DOI or PMID without conflicting identifiers. Each publication is counted once. The optional intersection requires both edges. A citation is not proof of inclusion in any pooled outcome. Preserve differing table markers. Do not rank studies by citation count.
+4. Return to the question and its original branch. The search is read-only, scoped to indexed reports and never marks a question resolved or changes review data.
+
+The initial scope is acupuncture and fibromyalgia with pain and sleep disturbance. The index is deliberately partial and unreviewed. Recheck the primary report and links on any index update.
+
+| Primary source | Evidence and limits |
+| --- | --- |
+| [Karatay et al.](https://doi.org/10.1093/pm/pnx263) | Table 2, p. 621, NHP pain and NHP sleep. Same treatment arms at baseline, treatment end, one and three months. Show means for AcG. Table 1 pain VAS remains separate. |
+| [Deluze et al.](https://pubmed.ncbi.nlm.nih.gov/1477566/) | Main outcome measures in the abstract name pain and sleep quality. The index does not establish common visits. |
+| [Martin et al.](https://doi.org/10.4065/81.6.749) | Table 3, p. 755, FIQ pain and rest. Rest is a related item. Display the adjusted group data only as a lead. |
+
+The two numeric records in `trial_observations.json` are revision 2. The added measurements do not participate in the existing pain contrasts or table extraction checks. No schema migration, inference change or clinical recommendation.
+
 ## Private graph notes
 
 A signed-in author can save the two displayed findings with a question. If the clean saved graph contains both, attach to that version. Otherwise create a named graph containing the pair in the same transaction. Preserve any unrelated draft. A note may also be created without selecting a bibliographic focus.
