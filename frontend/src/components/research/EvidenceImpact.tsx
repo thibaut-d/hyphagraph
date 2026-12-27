@@ -10,6 +10,8 @@ import {
 } from '../../api/researchGraphs';
 import { reviewPath, type ReviewEntry, type CardRevision } from '../../api/researchReviews';
 import { SectionCard } from '../ui';
+import type { ReviewDetail } from '../../api/researchReviews';
+import { CompareEditions, OpinionHistory } from './CompareEditions';
 
 const key = 'impact.';
 interface Affected {
@@ -42,6 +44,8 @@ function Publication({ change, compact = false }: { change: EvidenceChange; comp
   const { t, i18n } = useTranslation();
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeZone: 'UTC' });
   const edition = change.previous !== change.current;
+  const previous = change.previous_date && date.format(new Date(change.previous_date));
+  const current = change.current_date && date.format(new Date(change.current_date));
   const labels = change.fields.map((field) => t(key + field));
   if (change.finding_changed) labels.push(t(key + 'finding'));
   return (
@@ -52,12 +56,11 @@ function Publication({ change, compact = false }: { change: EvidenceChange; comp
       <Typography fontWeight={700} variant="body2">
         {change.title ?? t('research.unknown')} {change.year && ' · ' + change.year}
       </Typography>
-      {!compact && edition && change.previous_date && change.current_date && (
+      {!compact && edition && previous && current && (
         <Typography variant="body2">
-          {t(key + 'dates', {
-            old: date.format(new Date(change.previous_date)),
-            current: date.format(new Date(change.current_date)),
-          })}
+          {previous === current
+            ? t(key + 'sameDay', { date: current })
+            : t(key + 'dates', { old: previous, current })}
         </Typography>
       )}
       {!compact && change.current && !change.finding_changed && (
@@ -155,12 +158,16 @@ export function ImpactQueue({ items, library }: { items: ReviewEntry[]; library:
 
 export function ImpactDetails({
   snapshot,
+  detail,
+  refresh,
   received,
   card,
   review,
   reload,
 }: {
   snapshot: GraphSnapshot;
+  detail?: ReviewDetail;
+  refresh?: () => Promise<void>;
   received?: boolean;
   card?: CardRevision;
   review?: ReviewEntry;
@@ -202,8 +209,12 @@ export function ImpactDetails({
           <Stack key={change.source_id} gap={0.75}>
             <Publication change={change} />
             <Dependency change={change} />
+            {detail && change.previous && change.current && (
+              <CompareEditions item={detail} change={change} refresh={refresh} />
+            )}
           </Stack>
         ))}
+        {detail && <OpinionHistory item={detail} />}
         {sections.length > 0 && (
           <Typography fontWeight={700}>
             {t(key + 'section', {

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { hasPublications, type GuidanceTask } from '../../../api/hasPublications';
@@ -52,7 +52,9 @@ it('requires a personal check on the specified version before approval', async (
   const approve = screen.getByText('practitionerCard.approve');
   expect(approve).toBeDisabled();
   fireEvent.click(screen.getByRole('checkbox'));
-  fireEvent.click(approve);
+  await act(async () => {
+    fireEvent.click(approve);
+  });
   expect(hasPublications.update).toHaveBeenCalledWith('published', {
     action: 'approve',
     human_confirmed: true,
@@ -65,7 +67,9 @@ it('offers correction while the qualification is pending', async () => {
   fireEvent.change(screen.getByLabelText('hasPublish.correction'), {
     target: { value: 'Check source' },
   });
-  fireEvent.click(screen.getByText('hasPublish.reviseButton'));
+  await act(async () => {
+    fireEvent.click(screen.getByText('hasPublish.reviseButton'));
+  });
   expect(hasPublications.update).toHaveBeenCalledWith('published', {
     action: 'revise',
     reason: 'Check source',
@@ -75,7 +79,9 @@ it('lets the author name a reviewer without validating the text', async () => {
   await open({ role: 'author', status: 'published', reviewer_id: null });
   expect(screen.queryByText('practitionerCard.approve')).toBeNull();
   fireEvent.change(screen.getByLabelText('reviewGraph.reviewer'), { target: { value: 'peer' } });
-  fireEvent.click(screen.getByText('practitionerCard.submit'));
+  await act(async () => {
+    fireEvent.click(screen.getByText('practitionerCard.submit'));
+  });
   expect(hasPublications.update).toHaveBeenCalledWith('published', {
     action: 'submit',
     reviewer_id: 'peer',
@@ -93,7 +99,9 @@ it('keeps the administrative verification separate from personal validation', as
     target: { value: '2090-01-01T10:00' },
   });
   fireEvent.click(screen.getByRole('checkbox'));
-  fireEvent.click(button);
+  await act(async () => {
+    fireEvent.click(button);
+  });
   expect(hasPublications.update).toHaveBeenCalledWith('published', {
     action: 'verify',
     reviewer_id: 'peer',

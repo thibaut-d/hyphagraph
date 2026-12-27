@@ -16,6 +16,7 @@ from app.models.research_graph import (
 )
 from app.models.source_revision import SourceRevision
 from app.schemas.research_graph import EvidenceChange
+from app.utils.datetime import utc
 
 
 async def source_versions(db: AsyncSession, sources: set[UUID]) -> dict[str, str]:
@@ -149,7 +150,9 @@ async def changes_for(
     for (key, _), change in groups.items():
         info = details.get((change.previous, change.source_id))
         if info:
-            change.title, change.year, change.previous_date, change.current_date, *flags = info
+            change.title, change.year, previous_date, current_date, *flags = info
+            change.previous_date = utc(previous_date)
+            change.current_date = utc(current_date) if current_date else None
             if change.current and change.previous != change.current:
                 change.fields = [
                     label

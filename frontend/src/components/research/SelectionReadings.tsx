@@ -29,11 +29,9 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { SectionCard } from '../ui';
 import { FrozenEvidence, RecordedField } from './Contribute';
 import { ReadingState } from './ReadingState';
+import { articleUrl } from './readingTrail';
 
 const key = 'selectionReading.';
-function articleUrl(pmcid?: string | null) {
-  return pmcid ? 'https://pmc.ncbi.nlm.nih.gov/articles/' + pmcid + '/#' : '';
-}
 
 export function AttachProposal({ item, disabled }: { item: FindingRequest; disabled: boolean }) {
   const { t } = useTranslation();

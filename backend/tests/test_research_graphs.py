@@ -849,6 +849,99 @@ def test_selection_reading_migration_preserves_cards():
         assert not sa.inspect(connection).has_table("selection_readings")
 
 
+def test_comparison_migration_round_trip():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "058_evidence_opinions.py"
+    spec = spec_from_file_location(path.stem, path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        migration.op = Operations(MigrationContext.configure(connection))
+        migration.upgrade()
+        assert sa.inspect(connection).has_table("evidence_opinions")
+        migration.downgrade()
+        assert not sa.inspect(connection).has_table("evidence_opinions")
+
+
+def test_comparison_bounds_and_unknown_text():
+    from app.services.evidence_comparison import compare_imports
+
+    left, right = compare_imports("body 40 end", "body 45 end")
+    assert (left.excerpt, right.excerpt) == ("0", "5")
+    left, right = compare_imports(None, "x" * 5000)
+    assert left.length is None and right.changed_length == 5000 and len(right.excerpt) == 800
+    left, right = compare_imports("same", "same")
+    assert left.changed_length == right.changed_length == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("shared", [True, False])
+async def test_comparison_opinion_is_advisory_scoped_and_versioned(graph_case, db_session, shared):
+    client, owner, peer, other, data, _ = await _submit_case(graph_case, db_session)
+    _, _, body = graph_case
+    pin = body["pins"][0]
+    sid = UUID(pin["source"])
+    old = await db_session.scalar(
+        sa.select(SourceRevision).where(SourceRevision.source_id == sid, SourceRevision.is_current)
+    )
+    old.document_text = "Abstract"
+    await db_session.commit()
+    sent = (await client.post(REVIEWS, headers=owner, json=data)).json()
+    path = REVIEWS + "/" + sent["id"]
+    await client.post(path + "/decision", headers=peer, json={"action": "ready", "reason": "Test"})
+    card = (await client.post(path + "/cards", headers=owner, json=CARD)).json()["cards"][0]
+    if shared:
+        await client.post(
+            path + "/cards", headers=owner, json={"action": "submit", "draft_id": card["id"]}
+        )
+    route = path + "/comparisons/" + str(sid)
+    assert (await client.get(route, headers=peer)).status_code == 404
+    await SourceService(db_session).update(
+        sid, SourceWrite(kind="study", title="Revised", url="https://example.org/new")
+    )
+    new = await db_session.scalar(
+        sa.select(SourceRevision).where(SourceRevision.source_id == sid, SourceRevision.is_current)
+    )
+    new.document_text = "Abstract\nImproved sleep"
+    await db_session.commit()
+    assert (await client.get(route, headers=other)).status_code == 404
+    assert (
+        await client.get(path + "/comparisons/" + str(uuid4()), headers=peer)
+    ).status_code == 404
+    result = (await client.get(route, headers=peer)).json()
+    assert result["boundary"]["draft"] == (card["id"] if shared else None)
+    assert result["after"]["excerpt"] == "\nImproved sleep"
+    finding = result["findings"][0]
+    assert finding["matched_before"] is False and finding["matched_after"] is True
+    assert finding["before"] == finding["after"] and finding["selected"]
+    note = dict(
+        token=result["token"],
+        graph="retain",
+        card="revise" if shared else None,
+        reason="Inspect timing",
+    )
+    assert (await client.post(route, headers=owner, json=note)).status_code == 404
+    assert (
+        await client.post(route, headers=peer, json=dict(note, card=None if shared else "retain"))
+    ).status_code == 409
+    assert (await client.post(route, headers=peer, json=dict(note, reason="  "))).status_code == 422
+    saved = await client.post(route, headers=peer, json=note)
+    assert saved.status_code == 201, saved.text
+    assert (await client.post(route, headers=peer, json=note)).status_code == 409
+    report = (await client.get(path, headers=owner)).json()
+    assert report["changed"] and report["cards"][0]["decision"] is None
+    assert report["opinions"][0]["boundary"] == result["boundary"]
+    assert report["opinions"][0]["actor_id"] == data["reviewer_id"]
+    assert report["opinions"][0] == saved.json()["opinion"]
+    assert not report["publishable"] and report["publication"] is None
+    assert (await client.get(route, headers=owner)).json()["opinion"]["reason"] == "Inspect timing"
+    note["token"] = saved.json()["token"]
+    await SourceService(db_session).update(
+        sid, SourceWrite(kind="study", title="Another", url="https://example.org/another")
+    )
+    assert (await client.post(route, headers=peer, json=note)).status_code == 409
+    assert (await client.get(route, headers=peer)).json()["opinion"] is None
+
+
 def test_source_baseline_migration_preserves_legacy_selections():
     path = Path(__file__).parents[1] / "alembic" / "versions" / "057_selection_sources.py"
     spec = spec_from_file_location(path.stem, path)
@@ -1334,6 +1427,8 @@ async def test_impact_reassessment_is_private_versioned_and_scoped(graph_case, d
     assert own["version"]["can_reassess"] and not review["version"]["can_reassess"]
     change = own["version"]["changes"][0]
     assert change["previous"] != change["current"] and change["source_id"] == pin["source"]
+    for field in ("previous_date", "current_date"):
+        assert datetime.fromisoformat(change[field]).utcoffset() == timedelta(0)
     assert "bibliography" in change["fields"]
     assert change["selected" if index == 0 else "omitted"] == [pin["relation"]]
     assert not change["finding_changed"]

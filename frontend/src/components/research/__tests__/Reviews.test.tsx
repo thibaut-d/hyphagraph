@@ -43,7 +43,14 @@ vi.mock('../../../api/researchGraphs', () => ({
   },
 }));
 vi.mock('../../../api/researchReviews', () => ({
-  researchReviews: { read: vi.fn(), decide: vi.fn(), card: vi.fn(), correct: vi.fn() },
+  researchReviews: {
+    read: vi.fn(),
+    decide: vi.fn(),
+    card: vi.fn(),
+    correct: vi.fn(),
+    compare: vi.fn(),
+    assess: vi.fn(),
+  },
   reviewPath: () => '/?review=review',
 }));
 vi.mock('../workGraph', () => ({
@@ -166,7 +173,15 @@ describe('reviewing a submitted version', () => {
     expect(screen.getAllByText('impact.card')).toHaveLength(1);
   });
   it('keeps generation closed for an outdated private dossier', async () => {
-    const snapshot = { ...changedVersion, can_reassess: true };
+    const snapshot = {
+      ...changedVersion,
+      can_reassess: true,
+      changes: changedVersion.changes.map((change) => ({
+        ...change,
+        previous_date: '2026-12-27T00:01:00Z',
+        current_date: '2026-12-27T23:59:00Z',
+      })),
+    };
     vi.mocked(researchGraphs.history).mockResolvedValueOnce([snapshot]);
     vi.mocked(researchGraphs.read).mockResolvedValueOnce(snapshot);
     render(
@@ -175,6 +190,8 @@ describe('reviewing a submitted version', () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText('impact.start')).toBeVisible();
+    expect(screen.getByText('impact.sameDay')).toBeVisible();
+    expect(screen.queryByText('impact.dates')).toBeNull();
     expect(researchGraphs.preparation).not.toHaveBeenCalled();
   });
   it('requires an explicit owner action before creating the successor', async () => {
@@ -184,6 +201,7 @@ describe('reviewing a submitted version', () => {
     });
     const version = { ...changedVersion, can_reassess: true };
     await open({ ...item, version, received: false, changed: true });
+    expect(screen.getByText('impact.dates')).toBeVisible();
     fireEvent.click(screen.getByText('impact.start'));
     expect(start).not.toHaveBeenCalled();
     fireEvent.click(screen.getByText('impact.create'));
@@ -333,6 +351,84 @@ async function cardPage(data: ReviewDetail) {
   );
   await screen.findByText('practitionerCard.title');
 }
+
+describe('edition comparison', () => {
+  const pair = { relation: 'r', selected: true, previous: 'v', current: 'v' };
+  const boundary = {
+    source: 's',
+    previous: 'old',
+    current: 'new',
+    draft: draft.id,
+    findings: [pair],
+  };
+  const extraction = {
+    assertion: 'Text in import',
+    statistic: 'Estimate',
+    direction: 'supports',
+    timeframe: 'Final visit',
+    measure: null,
+    comparator: null,
+    population: null,
+  };
+  const comparison = {
+    boundary,
+    token: 'stamp',
+    opinion: null,
+    before: { length: 5, changed_length: 0, excerpt: '' },
+    after: { length: 19, changed_length: 14, excerpt: 'Text in import' },
+    findings: [
+      {
+        ...pair,
+        before: extraction,
+        after: extraction,
+        matched_before: false,
+        matched_after: true,
+      },
+    ],
+  };
+  const testItem = { ...clearance, changed: true, version: changedVersion, cards: [draft] };
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(researchReviews.compare).mockResolvedValue(comparison);
+  });
+  it('keeps graph and card advice separate and never approves either', async () => {
+    const opinion = {
+      graph: 'retain' as const,
+      card: 'revise' as const,
+      reason: 'Timing',
+      token: 'stamp',
+    };
+    vi.mocked(researchReviews.assess).mockResolvedValue({
+      ...comparison,
+      opinion: { ...opinion, boundary, actor_id: 'viewer', created_at: item.submitted_at },
+    });
+    await cardPage(testItem);
+    fireEvent.click(screen.getByText('compareEvidence.open'));
+    await screen.findByText(/compareEvidence.matched/);
+    fireEvent.click(screen.getByText('compareEvidence.impact'));
+    expect(screen.getByText('Estimate')).toBeVisible();
+    fireEvent.click(screen.getByText('compareEvidence.advice'));
+    fireEvent.click(screen.getAllByText('compareEvidence.retain')[0]);
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Timing' } });
+    expect(screen.getByText('compareEvidence.save')).toBeDisabled();
+    fireEvent.click(screen.getAllByText('compareEvidence.revise')[1]);
+    fireEvent.click(screen.getByText('compareEvidence.source'));
+    fireEvent.click(screen.getByText('compareEvidence.advice'));
+    expect(screen.getByRole('textbox')).toHaveValue('Timing');
+    fireEvent.click(screen.getByText('compareEvidence.save'));
+    await screen.findByText('compareEvidence.saved');
+    expect(researchReviews.assess).toHaveBeenCalledWith(item.id, 's', opinion);
+    expect(researchReviews.card).not.toHaveBeenCalled();
+    expect(researchReviews.decide).not.toHaveBeenCalled();
+  });
+  it('allows the author to inspect the comparison without writing an opinion', async () => {
+    await cardPage({ ...testItem, received: false });
+    fireEvent.click(screen.getByText('compareEvidence.open'));
+    fireEvent.click(await screen.findByText('compareEvidence.advice'));
+    expect(screen.getByText('compareEvidence.waiting')).toBeVisible();
+    expect(screen.queryByText('compareEvidence.save')).toBeNull();
+  });
+});
 
 describe('practitioner wording', () => {
   beforeEach(() => vi.clearAllMocks());

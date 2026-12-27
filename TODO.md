@@ -72,6 +72,36 @@ adding private suggestions to two selections. No new generation.
   six recorded responses with 11 citations, three bilingual examples with
   seven options. The full backend suite passed (1,347 tests). All checks
   used disposable local data, without provider calls or publication.
+- [x] UX-DEC-18 · `frontend/src/components/research/EvidenceImpact.tsx:56`
+  and `backend/app/services/research_impact.py`. The rehearsal showed an
+  arrow between identical dates for two revisions on one day. Reuse the
+  UTC helper so a SQLite timestamp cannot change days in the browser,
+  distinguish same-day changes in FR and EN and retain both identifiers.
+  Verify API offsets, separate-day display and both reviewer roles at
+  three widths. Preserve the existing review and publication rules.
+  Result · 1,347 backend tests and 139 UI tests passed. Replayed in Chrome
+  with Pacific/Kiritimati and America/Los_Angeles. Same-day wording passed
+  at 320, 390 and 1280 px in French and English. Type, lint and build OK.
+- [x] UX-DEC-19 · `backend/alembic/versions/058_evidence_opinions.py:7`.
+  Two newly recorded snapshots are in scope. Join Research `221285d0`
+  to 061 with a new Alembic merge. Then integrate the HAS preparation
+  from `982b06e0`. Preserve historical opinions and separate private
+  drafts, graph opinions, card opinions and qualified approval. Check
+  both populated parents, the full backend suite, related UI, build,
+  archived model responses and the locked mobile flow. The other
+  worktrees and all deployments remain under their owners' control.
+  Result · Joined `221285d0` in `8ecfe56`, then `982b06e0` in `3e4ec82`
+  and the mobile comparison from `0dd969bb`. The unique head is
+  `062_review_opinions`. Six populated PostgreSQL 16 paths (056 reading
+  support, 059, 060, 057 sources, 061 and 058 opinions) retained all
+  87 + 89 + 83 + 82 + 90 + 80 fixture rows and reached matching schemas.
+  No shared data, external model requests or deployment. Local server stopped.
+  All 1,356 backend tests, 143 targeted UI tests, types, lint and build
+  passed. Browser checks in both languages at 320, 390 and 1280 px included
+  separate advice to retain a graph and revise the wording. The stale
+  version stayed blocked. Replayed five archived treatments and six HAS
+  drafts. Verified each indexed citation against its original PDF page
+  and checked that reopening the selection was restricted to its owner.
 
 ## Recorded proposals and scoped review · 27 December 2026
 
@@ -230,6 +260,12 @@ reviewer's declaration for a qualification.
   Expiry, revocation, inactive accounts, old decisions and replacements
   cannot support a current validation. Requests for changes remain available.
 
+## Comparing evidence editions in review · implementation plan
+
+- [ ] ALG-CORE-27 · Compare only authorized review evidence, in the research review API. Show bounded changes to imported text and exact presence of stored assertions alongside old and current finding fields. An import is not a journal correction. Missing matches do not establish absence of the result.
+- [ ] ALG-CORE-28 · Give the named reviewer a mobile comparison of the selected and omitted findings and the cited card wording. Record separate graph and card opinions, rationale, actor and exact comparison boundary in an append-only journal. Reject stale or hidden targets. Never transfer clearance or edit evidence.
+- [ ] ALG-CORE-29 · Verify migration round trip, backend suite, UI and permission checks, then rehearse on mobile in protected dev with disposable accounts and the two stored acupuncture imports. Compare data before and after deployment and verify public reading. Keep artifacts in .temp/.
+
 ## Reassessment after a publication revision · 27 December 2026 UTC
 
 - [x] ALG-CORE-24 · [Source edition baseline](docs/architecture/DATABASE_SCHEMA.md#selection-source-editions-057). New private selections remember confirmed source versions. Review boundaries retain selected and omitted evidence. Batch the comparison by authorized revision and publication. Unknown historical baselines remain unknown.
@@ -353,14 +389,16 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-02g · Localized extraction labels and roles. Preserved original
   excerpts and selection keys. 19 tests passed. Replayed PMID 35885703
   at 375 and 1280 px and checked preview text wrapping at 320 px.
-- [ ] JAN-02o · Publish a checked private HAS run to a chosen physician
-  entry. Work from the isolated 061 integration snapshot. Preserve the
-  original generation and background evidence without creating study votes.
-  Add an immutable publication reference, author withdrawal and optional
-  named review with an independent, dated qualification for this exact
-  text. Check the warning after expiry, revocation and regeneration.
-  Test stale evidence, privacy, permissions, all four entries, PDF links,
-  migration round trips and phone/desktop replay. No shared writes.
+- [x] JAN-02o · Published HAS drafts in all four entries on an isolated
+  copy of UX-DEC-19 at `4766b356`. The unique head `063_has_publications`
+  follows 062. No clinical approval, new provider call or deployment.
+  PostgreSQL 16 retained six recorded generations and 124 relations from
+  062. Replayed publication, independent qualification, simulated confirmation
+  and withdrawal on all six. Automated checks also cover unverified readers,
+  correction, expiry, altered evidence and link invalidation. Chrome at 375
+  and 1280 px checked Suivre with two original PDF passages, the anonymous
+  warning, confirmation, revocation and withdrawal for correction. Backend
+  1363 passed, 89 targeted UI tests passed, types, lint and build OK.
 - [x] JAN-02n · Prepare → HAS guidelines selects up to eight passages from
   one indexed edition by number or keyword. Each private draft retains the
   PDF page, offsets, hash and graph revisions. Changed evidence blocks reuse.
