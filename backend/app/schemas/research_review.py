@@ -55,6 +55,9 @@ class RecordedDecision(Decision):
     created_at: datetime
 
 
+CardTextField = Literal["question", "scope", "wording", "limits"]
+
+
 class CardText(Schema):
     question: Text = Field(max_length=240)
     scope: Text = Field(max_length=500)
@@ -108,7 +111,7 @@ class CardRevision(CardText):
     suggested_entry: Entry | None = None
     ai_run_id: UUID | None = None
     ai_model: str | None = None
-    ai_changed_fields: list[Literal["question", "scope", "wording", "limits"]] | None = None
+    ai_changed_fields: list[CardTextField] | None = None
     id: UUID
     number: int
     clearance_id: UUID

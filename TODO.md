@@ -1,3 +1,26 @@
+## Keep private annotations separate from wording · 27 December 2026
+
+- [x] UX-DEC-15 · `backend/app/services/practitioner_card.py:95` and
+  `frontend/src/api/researchReviews.ts:28`. The research branch added
+  citations to CardText after the first replay. Enumerating all members
+  would compare these annotations with old proposals without that key.
+  Restrict the comparison to question, scope, wording and limits on both
+  sides. Replay an old proposal in isolation with the extra field on the
+  draft. Test private visibility, anonymous reading and TypeScript again.
+  Result · Replayed the final archive again. The isolated SQLite test
+  added a nullable annotation column and extended the list of schema
+  fields in memory. Both saved proposals still showed only the edited
+  limits and their originals showed no differences. 88 backend tests,
+  TypeScript, targeted ESLint and Ruff passed. This compatibility check
+  neither runs the other branch's migration nor integrates its API.
+- [ ] UX-DEC-16 · `backend/alembic/versions/059_checks_corrections.py:4`
+  and `backend/app/services/research_review.py:426`. Research at `8aecf3f`
+  now has another migration head, `056_reading_support`. Reconcile cleared
+  reading citations with archived AI provenance and scoped review, retaining
+  the private boundary. Test both migration paths, source changes and the
+  anonymous response before any rollout. Coordinate with ALG-CORE-24,
+  which is changing those same review and revision contracts.
+
 ## Recorded proposals and scoped review · 27 December 2026
 
 - [x] UX-DEC-12 · `backend/app/services/physician_preparation.py:254` and

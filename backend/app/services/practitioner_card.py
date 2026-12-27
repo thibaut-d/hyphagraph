@@ -1,6 +1,7 @@
 """Editorial history for one cleared selection. Callers authorize and lock the review."""
 
 from datetime import datetime, timezone
+from typing import get_args
 from uuid import UUID
 
 from sqlalchemy import or_, select
@@ -19,7 +20,7 @@ from app.schemas.research_review import (
     CardCommand,
     CardRevision,
     CardStage,
-    CardText,
+    CardTextField,
     DecideCard,
     EditorialRecord,
     PublicationRef,
@@ -92,7 +93,9 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             ai_run_id=draft.ai_run_id,
             ai_model=model,
             ai_changed_fields=[
-                field for field in CardText.model_fields if getattr(draft, field) != original[field]
+                field
+                for field in get_args(CardTextField)
+                if getattr(draft, field) != original[field]
             ]
             if original is not None
             else None,

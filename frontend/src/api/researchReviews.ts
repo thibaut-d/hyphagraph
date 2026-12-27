@@ -25,7 +25,7 @@ export interface CardRevision extends CardText {
   suggested_entry?: CareEntry | null;
   ai_run_id?: string | null;
   ai_model?: string | null;
-  ai_changed_fields?: (keyof CardText)[] | null;
+  ai_changed_fields?: ('question' | 'scope' | 'wording' | 'limits')[] | null;
   id: string;
   clearance_id: string;
   number: number;
