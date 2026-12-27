@@ -1,0 +1,1002 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+  "topics": [
+    {
+      "slug": "peripheral-magnetic-stimulation",
+      "entity": "624c9700-3a01-478f-844b-3c33342228d5",
+      "question": {
+        "fr": "Lombalgie chronique · stimulation magnétique périphérique — que rapporte la revue ?",
+        "en": "Chronic low back pain · peripheral magnetic stimulation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur sur 10 — estimation plus basse. Incapacité ODI sur 100 — écart incertain.",
+        "en": "Pain out of 10 — lower estimate. ODI disability out of 100 — uncertain difference."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "80c3674404f14172",
+          "relation": "1289f27a-94df-4972-875f-d2552ddf19e8",
+          "revision": "19cef7f2-5ffc-4beb-a339-da64db3893b9",
+          "source": "d815680a-43c4-40ee-ab00-a20170e015be",
+          "sourceRevision": "4cad8dbe-82e0-4cd6-b65b-972fdfd905fb",
+          "pmid": "42662494",
+          "pmcid": "PMC13520964",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1833,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 2,
+          "column": null,
+          "document": "7ad56ff7c603e03301d2b8d11ffb6c17c0aefdbb9c9ce690d0f49521d5031551",
+          "excerpt": "08059227ff84db69b842c0b448ecf15f03604b8857fc5c83594d95632a29203f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Results of the Network Meta-Analysis · ¶ 2",
+            "en": "Results of the Network Meta-Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Soins habituels ou simulation",
+            "en": "Usual care or sham"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne de −2,24 (intervalle de crédibilité à 95 % de −3,46 à −1,01) · I² non vérifié pour cette estimation",
+            "en": "Pain out of 10 · mean difference −2.24 (95% CrI −3.46 to −1.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c6e3be93233c42a3",
+          "relation": "5ab654fa-24b5-4710-bdee-23040396884e",
+          "revision": "f3b8f6d5-d70d-4fa5-9461-5d4de4502835",
+          "source": "d815680a-43c4-40ee-ab00-a20170e015be",
+          "sourceRevision": "4cad8dbe-82e0-4cd6-b65b-972fdfd905fb",
+          "pmid": "42662494",
+          "pmcid": "PMC13520964",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 14932,
+          "contextKind": "paragraph",
+          "block": "s0006",
+          "position": 2,
+          "column": null,
+          "document": "7ad56ff7c603e03301d2b8d11ffb6c17c0aefdbb9c9ce690d0f49521d5031551",
+          "excerpt": "c2c36b28372b96de5d54ee846f4648c50ce5346426fc54589abd1a9d723d88f9",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Conclusion · ¶ 2",
+            "en": "Conclusion · ¶ 2"
+          },
+          "comparator": {
+            "fr": "tDCS",
+            "en": "tDCS"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Incapacité ODI sur 100 · différence moyenne de −14,37 (intervalle de crédibilité à 95 % de −36,87 à 7,73) · I² non vérifié pour cette estimation",
+            "en": "ODI disability out of 100 · mean difference −14.37 (95% CrI −36.87 to 7.73) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pulsed-electromagnetic-field-therapy",
+      "entity": "327f626b-4d94-4a06-bd76-b6f5412e8be6",
+      "question": {
+        "fr": "Lombalgie chronique · champs électromagnétiques pulsés — que rapporte la revue ?",
+        "en": "Chronic low back pain · pulsed electromagnetic fields — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur sur 10 — estimation plus basse. Incapacité ODI sur 100 — écart incertain.",
+        "en": "Pain out of 10 — lower estimate. ODI disability out of 100 — uncertain difference."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "506e738ef408e1f1",
+          "relation": "7a43527e-59c9-475e-bcf7-a3beddb68ebe",
+          "revision": "fcf6f150-284c-4364-8026-17ad18426ece",
+          "source": "d815680a-43c4-40ee-ab00-a20170e015be",
+          "sourceRevision": "4cad8dbe-82e0-4cd6-b65b-972fdfd905fb",
+          "pmid": "42662494",
+          "pmcid": "PMC13520964",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1833,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 2,
+          "column": null,
+          "document": "7ad56ff7c603e03301d2b8d11ffb6c17c0aefdbb9c9ce690d0f49521d5031551",
+          "excerpt": "08059227ff84db69b842c0b448ecf15f03604b8857fc5c83594d95632a29203f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Results of the Network Meta-Analysis · ¶ 2",
+            "en": "Results of the Network Meta-Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Soins habituels ou simulation",
+            "en": "Usual care or sham"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne de −1,10 (intervalle de crédibilité à 95 % de −1,79 à −0,41) · I² non vérifié pour cette estimation",
+            "en": "Pain out of 10 · mean difference −1.10 (95% CrI −1.79 to −0.41) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c10709179709505f",
+          "relation": "4095a5b8-8177-4582-9bd5-0fab269adf58",
+          "revision": "b51dbf72-39e0-4408-a42b-d186af669fa7",
+          "source": "d815680a-43c4-40ee-ab00-a20170e015be",
+          "sourceRevision": "4cad8dbe-82e0-4cd6-b65b-972fdfd905fb",
+          "pmid": "42662494",
+          "pmcid": "PMC13520964",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 14932,
+          "contextKind": "paragraph",
+          "block": "s0006",
+          "position": 2,
+          "column": null,
+          "document": "7ad56ff7c603e03301d2b8d11ffb6c17c0aefdbb9c9ce690d0f49521d5031551",
+          "excerpt": "c2c36b28372b96de5d54ee846f4648c50ce5346426fc54589abd1a9d723d88f9",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Conclusion · ¶ 2",
+            "en": "Conclusion · ¶ 2"
+          },
+          "comparator": {
+            "fr": "TENS",
+            "en": "TENS"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Incapacité ODI sur 100 · différence moyenne de 1,65 (intervalle de crédibilité à 95 % de −11,65 à 15,02) · I² non vérifié pour cette estimation",
+            "en": "ODI disability out of 100 · mean difference 1.65 (95% CrI −11.65 to 15.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "sensorimotor-exercise",
+      "entity": "a5c6f1a0-7cec-4632-abdf-5ad63a328812",
+      "question": {
+        "fr": "Fibromyalgie et exercices sensorimoteurs — que rapporte la revue ?",
+        "en": "Fibromyalgia and sensorimotor exercises — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les valeurs publiées sont négatives. Leur amplitude clinique reste incertaine.",
+        "en": "Published estimates are negative. Their clinical magnitude remains uncertain."
+      },
+      "limits": {
+        "fr": "Amplitude inhabituellement forte pour des différences standardisées. Échelles et estimations de réseau à vérifier.",
+        "en": "Unusually large standardised differences. Scales and network estimates need checking."
+      },
+      "alerts": [
+        {
+          "fr": "Amplitude inhabituellement forte pour des différences standardisées. Échelles et estimations de réseau à vérifier. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Unusually large standardised differences. Scales and network estimates need checking. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Amplitude inhabituellement forte pour des différences standardisées. Échelles et estimations de réseau à vérifier.",
+          "en": "Unusually large standardised differences. Scales and network estimates need checking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a671616727dcf3c6",
+          "relation": "6710c578-f4be-4bc4-85a9-3b9af7632546",
+          "revision": "99ba4666-3529-4266-a500-f192720cca83",
+          "source": "439d4734-412d-451f-8b0b-d8fa5d8fbf76",
+          "sourceRevision": "a598aedc-19ab-485c-bd0b-b6bfb7424ea5",
+          "pmid": "36444171",
+          "pmcid": "PMC9700437",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 775,
+          "contextKind": "paragraph",
+          "block": "s0003-s2007",
+          "position": 1,
+          "column": null,
+          "document": "6112864d3ca190550e271c52cd6fddaace7f666ad1d469fc759017506939a558",
+          "excerpt": "7d8037751a893d6d9541cd3464b214d8595ed1a5c1976a3760434d98a2557b55",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Depression · ¶ 1",
+            "en": "Depression · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Dépression · différence moyenne standardisée de −6,33 (IC à 95 % de −10,81 à −1,84) · I² non vérifié pour cette estimation",
+            "en": "Depression · standardised mean difference −6.33 (95% CI −10.81 to −1.84) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a658fa79e8963e9c",
+          "relation": "38280b5d-e8ef-40e0-bd99-94e40242df81",
+          "revision": "1c8abf0f-bc71-4b0a-a774-e82178c3bc6c",
+          "source": "439d4734-412d-451f-8b0b-d8fa5d8fbf76",
+          "sourceRevision": "a598aedc-19ab-485c-bd0b-b6bfb7424ea5",
+          "pmid": "36444171",
+          "pmcid": "PMC9700437",
+          "anchorOrigin": "snapshot",
+          "block": "s0003-s2006",
+          "position": 1,
+          "column": null,
+          "document": "6112864d3ca190550e271c52cd6fddaace7f666ad1d469fc759017506939a558",
+          "excerpt": "71e52b969936d8c575d15c22e1f329291643d1905171b632015b7cda26edd2b4",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Anxiety · ¶ 1",
+            "en": "Anxiety · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Anxiété · différence moyenne standardisée de −1,90 (IC à 95 % de −3,68 à −0,12) · I² non vérifié pour cette estimation",
+            "en": "Anxiety · standardised mean difference −1.90 (95% CI −3.68 to −0.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "acupuncture-related-therapies",
+      "entity": "a9ff7c9c-30bd-45cd-a3ad-1ca2977dfb5a",
+      "question": {
+        "fr": "Endométriose et techniques d’acupuncture — que rapporte la revue ?",
+        "en": "Endometriosis and acupuncture techniques — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réponse clinique — estimation plus élevée. Douleur sur échelle visuelle — estimation plus basse.",
+        "en": "Clinical response — higher estimate. Visual analogue pain — lower estimate."
+      },
+      "limits": {
+        "fr": "L’analyse de douleur a exclu trois études. Le repère nutritionnel ESHRE ne traite pas de l’acupuncture.",
+        "en": "Pain analysis excluded three studies. The ESHRE nutrition passage does not cover acupuncture."
+      },
+      "alerts": [
+        {
+          "fr": "L’analyse de douleur a exclu trois études. Le repère nutritionnel ESHRE ne traite pas de l’acupuncture. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Pain analysis excluded three studies. The ESHRE nutrition passage does not cover acupuncture. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bca136cc4db59a52",
+          "relation": "7d7be1af-883d-4282-a017-af9079e7bfbd",
+          "revision": "f76dc352-1d26-43c6-b1b3-121009b0c121",
+          "source": "f415b7d0-b465-4278-b06c-e8c5f9500d8a",
+          "sourceRevision": "8d668c67-83d1-4fb7-b344-ec5877ccebb5",
+          "pmid": "40019501",
+          "pmcid": "PMC11920332",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 555,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 2,
+          "column": null,
+          "document": "cda494616e57e4dac76e8287762670f9230d16c1872ec70b9525829145bc2f6e",
+          "excerpt": "bc324af76ed0c1050c9eaa6781312b5f20b9a49d201e94373e8cfcdb20214b5b",
+          "direction": "supports",
+          "author": "Su",
+          "year": "2025",
+          "locator": {
+            "fr": "Effect of interventions · ¶ 2",
+            "en": "Effect of interventions · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Traitements témoins variables",
+            "en": "Various control treatments"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse clinique · odds ratio de 2,87 (IC à 95 % de 1,90 à 4,82) · I² non vérifié pour cette estimation",
+            "en": "Clinical response · odds ratio 2.87 (95% CI 1.90 to 4.82) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e55efbc365b6e33c",
+          "relation": "a1fcf74b-8c4b-4f12-84ac-1487fbfaea2b",
+          "revision": "5ebb890b-b7b4-471c-8f63-d96116a0566a",
+          "source": "f415b7d0-b465-4278-b06c-e8c5f9500d8a",
+          "sourceRevision": "8d668c67-83d1-4fb7-b344-ec5877ccebb5",
+          "pmid": "40019501",
+          "pmcid": "PMC11920332",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 515,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 8,
+          "column": null,
+          "document": "cda494616e57e4dac76e8287762670f9230d16c1872ec70b9525829145bc2f6e",
+          "excerpt": "178f8ff429f17d975d34af9a00ed05feb22b18992afc0c66fead5266a308c6d5",
+          "direction": "neutral",
+          "author": "Su",
+          "year": "2025",
+          "locator": {
+            "fr": "Effect of interventions · ¶ 8",
+            "en": "Effect of interventions · ¶ 8"
+          },
+          "comparator": {
+            "fr": "Traitements témoins variables",
+            "en": "Various control treatments"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Douleur sur échelle visuelle · différence moyenne de −0,73 (IC à 95 % de −0,93 à −0,54) · I² non vérifié pour cette estimation",
+            "en": "Visual analogue pain · mean difference −0.73 (95% CI −0.93 to −0.54) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "hands-off-plus-hands-on-physiotherapy",
+      "entity": "2f63dc5d-5295-49b3-8b87-ad1f9431b2ab",
+      "question": {
+        "fr": "Fibromyalgie et ajout de techniques manuelles à la kinésithérapie chez les femmes — que rapporte la revue ?",
+        "en": "Fibromyalgia and manual techniques added to physiotherapy in women — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — écart incertain. Impact FIQ — écart incertain.",
+        "en": "Pain — uncertain difference. FIQ impact — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Wide intervals do not establish equivalence. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d55c58c9b077bc51",
+          "relation": "75030ac8-eed8-4a03-ac65-bebf29b5d4c0",
+          "revision": "c821a516-9280-4868-9475-bc6234eecb63",
+          "source": "3064fc4e-4319-4f6d-9e07-38ddbc599693",
+          "sourceRevision": "362f0fbe-2213-4326-a665-9ccc48e25d7c",
+          "pmid": "39457724",
+          "pmcid": "PMC11506077",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1175,
+          "contextKind": "paragraph",
+          "block": "sec3dot3dot1-biomedicines-12-02412",
+          "position": 1,
+          "column": null,
+          "document": "d6681e4c047c1c0c5e17f2067357fff5f1d473f15226029fd465672c0a153b01",
+          "excerpt": "d62339bc86df130ff2e705cde505d1eb9e808fec1e8a9e9bbb361739be67324b",
+          "direction": "neutral",
+          "author": "Buraschi",
+          "year": "2024",
+          "locator": {
+            "fr": "3.3.1. Primary Outcome (Pain, Quality of Life, Patient’s Health Status) · ¶ 1",
+            "en": "3.3.1. Primary Outcome (Pain, Quality of Life, Patient’s Health Status) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie sans techniques manuelles",
+            "en": "Hands-off physiotherapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de 0,22 (IC à 95 % de −0,10 à 0,55) · I² = 44,0 %",
+            "en": "Pain · standardised mean difference 0.22 (95% CI −0.10 to 0.55) · I² = 44.0%"
+          },
+          "i2": 44
+        },
+        {
+          "claim": "a91c699e79dd7106",
+          "relation": "9d56e23f-341c-4b06-a5bf-bebe2eb0fc0b",
+          "revision": "17c3f142-25af-42eb-b2da-6cc759046c1d",
+          "source": "3064fc4e-4319-4f6d-9e07-38ddbc599693",
+          "sourceRevision": "362f0fbe-2213-4326-a665-9ccc48e25d7c",
+          "pmid": "39457724",
+          "pmcid": "PMC11506077",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1175,
+          "contextKind": "paragraph",
+          "block": "sec3dot3dot1-biomedicines-12-02412",
+          "position": 1,
+          "column": null,
+          "document": "d6681e4c047c1c0c5e17f2067357fff5f1d473f15226029fd465672c0a153b01",
+          "excerpt": "d62339bc86df130ff2e705cde505d1eb9e808fec1e8a9e9bbb361739be67324b",
+          "direction": "neutral",
+          "author": "Buraschi",
+          "year": "2024",
+          "locator": {
+            "fr": "3.3.1. Primary Outcome (Pain, Quality of Life, Patient’s Health Status) · ¶ 1",
+            "en": "3.3.1. Primary Outcome (Pain, Quality of Life, Patient’s Health Status) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie sans techniques manuelles",
+            "en": "Hands-off physiotherapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Impact FIQ · différence moyenne de 3,53 (IC à 95 % de −0,13 à 7,19) · I² = 42,0 %",
+            "en": "FIQ impact · mean difference 3.53 (95% CI −0.13 to 7.19) · I² = 42.0%"
+          },
+          "i2": 42
+        }
+      ]
+    },
+    {
+      "slug": "transcranial-direct-current-stimulation",
+      "entity": "5c72d82b-6d85-4ef3-b01a-534f0fd4d5e9",
+      "question": {
+        "fr": "Lombalgie chronique · stimulation transcrânienne à courant continu — que rapporte la revue ?",
+        "en": "Chronic low back pain · transcranial direct current stimulation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Incapacité — estimation plus basse.",
+        "en": "Pain — lower estimate. Disability — lower estimate."
+      },
+      "limits": {
+        "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+        "en": "Protocols and populations varied. The average cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Protocols and populations varied. The average cannot predict individual response. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7230a45f543f3b10",
+          "relation": "8b829a40-624e-433e-a2bf-41ec60506734",
+          "revision": "4d172d68-4fcb-4526-8468-2e6c0d714437",
+          "source": "00b0a70d-2a2e-4168-be2e-a77b9b775009",
+          "sourceRevision": "fa16a0d7-051a-4181-b8ff-0a3ed5af48f3",
+          "pmid": "41896883",
+          "pmcid": "PMC13023120",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 58,
+          "contextKind": "row",
+          "block": "Tab3",
+          "position": 2,
+          "column": null,
+          "document": "79fbb3e397f40bd574133baa6e9fac67f5e4da8659c2a349f239193bd591b399",
+          "excerpt": "f3f088d5f320937fd8d56ad9aa1e8574869e05454d5a9434358a9270007f3575",
+          "direction": "supports",
+          "author": "Du",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Simulation ou témoin",
+            "en": "Sham or control"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,8 (IC à 95 % de −1,27 à −0,32) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.8 (95% CI −1.27 to −0.32) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1da7461133a39e88",
+          "relation": "6c766a1b-9fb7-49ec-ad6b-aba4427805ec",
+          "revision": "80da50f9-82d6-471d-b597-bfcb70134f59",
+          "source": "00b0a70d-2a2e-4168-be2e-a77b9b775009",
+          "sourceRevision": "fa16a0d7-051a-4181-b8ff-0a3ed5af48f3",
+          "pmid": "41896883",
+          "pmcid": "PMC13023120",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 59,
+          "contextKind": "row",
+          "block": "Tab3",
+          "position": 6,
+          "column": null,
+          "document": "79fbb3e397f40bd574133baa6e9fac67f5e4da8659c2a349f239193bd591b399",
+          "excerpt": "b57a9d823c678755b83d379e69ac380e2653f8d84427242c5bad539e08e83112",
+          "direction": "supports",
+          "author": "Du",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 6",
+            "en": "Table 3 · row 6"
+          },
+          "comparator": {
+            "fr": "Simulation ou témoin",
+            "en": "Sham or control"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Incapacité · différence moyenne standardisée de −0,59 (IC à 95 % de −1,01 à −0,18) · I² non vérifié pour cette estimation",
+            "en": "Disability · standardised mean difference −0.59 (95% CI −1.01 to −0.18) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tens-plus-co-intervention",
+      "entity": "ba1fc033-01b8-46e2-87e2-20d6d3ea3f5b",
+      "question": {
+        "fr": "Lombalgie chronique · TENS associé à un autre traitement — que rapporte la revue ?",
+        "en": "Chronic low back pain · TENS with co-intervention — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur (Après traitement) — écart incertain. Douleur (1 mois après intervention) — écart incertain.",
+        "en": "Pain (Post-treatment) — uncertain difference. Pain (1 month after intervention) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+          "en": "Wide intervals do not establish equivalence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c9b7969e360b3ed7",
+          "relation": "6a276d1f-c8b1-4504-b1f7-29df9f3b8d84",
+          "revision": "cbd9b37c-9146-439b-804b-f462e653944e",
+          "source": "13866931-92b6-4da7-8e1d-42fd65708214",
+          "sourceRevision": "045157dc-2c1c-459a-826a-d92dc017da7a",
+          "pmid": "38979440",
+          "pmcid": "PMC11228365",
+          "anchorOrigin": "snapshot",
+          "block": "s3d5",
+          "position": 1,
+          "column": null,
+          "document": "9c41cd0a9e19b9e2c3abe47ed882f9f793db661800258a438d1f5f3d4b301a82",
+          "excerpt": "555f11f2f9a3cdd60a0208554121e1360a90289ffb62bda646d1270d72e78c97",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2024",
+          "locator": {
+            "fr": "Mixed TENS vs. active controls at post-intervention · ¶ 1",
+            "en": "Mixed TENS vs. active controls at post-intervention · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin actif",
+            "en": "Active control"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Douleur (Après traitement) · différence moyenne standardisée de −0,04 (IC à 95 % de −0,86 à 0,77) · I² non vérifié pour cette estimation",
+            "en": "Pain (Post-treatment) · standardised mean difference −0.04 (95% CI −0.86 to 0.77) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c9b7969e360b3ed7",
+          "relation": "4c63181d-5315-44b4-8e20-b40682ad7d1a",
+          "revision": "9ba6ec2d-ae28-4a02-8d47-291dba9fd7b7",
+          "source": "13866931-92b6-4da7-8e1d-42fd65708214",
+          "sourceRevision": "045157dc-2c1c-459a-826a-d92dc017da7a",
+          "pmid": "38979440",
+          "pmcid": "PMC11228365",
+          "anchorOrigin": "snapshot",
+          "block": "s3d6",
+          "position": 1,
+          "column": null,
+          "document": "9c41cd0a9e19b9e2c3abe47ed882f9f793db661800258a438d1f5f3d4b301a82",
+          "excerpt": "c049be51837aa52f17a12920983866ca08716b1f0c505eea1e31a018f79a5792",
+          "direction": "neutral",
+          "author": "Wolfe",
+          "year": "2024",
+          "locator": {
+            "fr": "Mixed TENS vs. active controls at 1-month post-intervention · ¶ 1",
+            "en": "Mixed TENS vs. active controls at 1-month post-intervention · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin actif",
+            "en": "Active control"
+          },
+          "timeframe": {
+            "fr": "1 mois après intervention",
+            "en": "1 month after intervention"
+          },
+          "finding": {
+            "fr": "Douleur (1 mois après intervention) · différence moyenne standardisée de 0,61 (IC à 95 % de −0,03 à 1,24) · I² non vérifié pour cette estimation",
+            "en": "Pain (1 month after intervention) · standardised mean difference 0.61 (95% CI −0.03 to 1.24) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "kinesio-taping",
+      "entity": "ab122607-37b9-46ad-813b-f7ee5413a219",
+      "question": {
+        "fr": "Lombalgie chronique · bandage élastique ajouté à la kinésithérapie — que rapporte la revue ?",
+        "en": "Chronic low back pain · kinesio taping added to physiotherapy — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réduction de douleur — estimation plus élevée. Réduction d’incapacité — estimation plus élevée.",
+        "en": "Pain reduction — higher estimate. Disability reduction — higher estimate."
+      },
+      "limits": {
+        "fr": "Les valeurs positives représentent une réduction plus importante. Échelles variables.",
+        "en": "Positive values represent greater reductions. Scales varied."
+      },
+      "alerts": [
+        {
+          "fr": "Les valeurs positives représentent une réduction plus importante. Échelles variables. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Positive values represent greater reductions. Scales varied. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4ab5ddfe0cc0ce01",
+          "relation": "73bab397-8d4e-4b31-b554-2fdf19600e49",
+          "revision": "66dc0168-81b2-4a39-bbce-35638dbd67d6",
+          "source": "5d6a6127-d7f4-44ee-afbc-1de6710d4341",
+          "sourceRevision": "7d2b83a7-41e0-4a2e-8a66-1ea363eaf0c6",
+          "pmid": "34889291",
+          "pmcid": "PMC8663828",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 619,
+          "contextKind": "paragraph",
+          "block": "sec4",
+          "position": 1,
+          "column": null,
+          "document": "f0317a5788a2451570005fb9ef16a7c968299aab8069b433aacdc93ada755dab",
+          "excerpt": "2732512728e94c21f1159149aa5cce6b4d0222a61495d0a89c4192bd5bf1ab7a",
+          "direction": "supports",
+          "author": "Sun",
+          "year": "2021",
+          "locator": {
+            "fr": "Results: · ¶ 1",
+            "en": "Results: · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie seule",
+            "en": "Physiotherapy alone"
+          },
+          "timeframe": {
+            "fr": "Au moins 2 semaines",
+            "en": "At least 2 weeks"
+          },
+          "finding": {
+            "fr": "Réduction de douleur · différence moyenne standardisée de 0,73 (IC à 95 % de 0,37 à 1,08) · I² = 78,0 %",
+            "en": "Pain reduction · standardised mean difference 0.73 (95% CI 0.37 to 1.08) · I² = 78.0%"
+          },
+          "i2": 78
+        },
+        {
+          "claim": "d2a03c86bb57b142",
+          "relation": "0e642736-5caa-43a3-94a5-2ec0d89b12f8",
+          "revision": "5590904a-1eb1-473a-b295-3ae08ae05148",
+          "source": "5d6a6127-d7f4-44ee-afbc-1de6710d4341",
+          "sourceRevision": "7d2b83a7-41e0-4a2e-8a66-1ea363eaf0c6",
+          "pmid": "34889291",
+          "pmcid": "PMC8663828",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 619,
+          "contextKind": "paragraph",
+          "block": "sec4",
+          "position": 1,
+          "column": null,
+          "document": "f0317a5788a2451570005fb9ef16a7c968299aab8069b433aacdc93ada755dab",
+          "excerpt": "2732512728e94c21f1159149aa5cce6b4d0222a61495d0a89c4192bd5bf1ab7a",
+          "direction": "supports",
+          "author": "Sun",
+          "year": "2021",
+          "locator": {
+            "fr": "Results: · ¶ 1",
+            "en": "Results: · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Kinésithérapie seule",
+            "en": "Physiotherapy alone"
+          },
+          "timeframe": {
+            "fr": "Au moins 2 semaines",
+            "en": "At least 2 weeks"
+          },
+          "finding": {
+            "fr": "Réduction d’incapacité · différence moyenne standardisée de 1,01 (IC à 95 % de 0,42 à 1,59) · I² = 91,0 %",
+            "en": "Disability reduction · standardised mean difference 1.01 (95% CI 0.42 to 1.59) · I² = 91.0%"
+          },
+          "i2": 91
+        }
+      ]
+    },
+    {
+      "slug": "long-noncoding-rnas",
+      "entity": "a10bbfa7-79b3-4e2c-a36f-a8c960354acd",
+      "question": {
+        "fr": "Spondylarthrite et ARN longs non codants — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis and long non-coding RNAs — what did the review find?"
+      },
+      "answer": {
+        "fr": "Sensibilité combinée de 81 % et rapport de vraisemblance positif de 4,2.",
+        "en": "Pooled sensitivity was 81% and the positive likelihood ratio was 4.2."
+      },
+      "limits": {
+        "fr": "Études comparant 375 patients à 288 témoins sains. Les résultats ne valident pas un test de dépistage.",
+        "en": "Studies compared 375 patients with 288 healthy controls. Results do not validate a screening test."
+      },
+      "alerts": [
+        {
+          "fr": "Études comparant 375 patients à 288 témoins sains. Les résultats ne valident pas un test de dépistage. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Studies compared 375 patients with 288 healthy controls. Results do not validate a screening test. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5c89546327aeb840",
+          "relation": "74a674ff-2685-4589-9b07-a7cd665a79bc",
+          "revision": "7dfbff4f-b4a6-447f-96d6-415bc7766d48",
+          "source": "96e2c683-c977-43f8-ab21-028ca9ab051e",
+          "sourceRevision": "8ef66c86-e21e-4e48-8fad-1a108c53193d",
+          "pmid": "40720479",
+          "pmcid": "PMC12303277",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 701,
+          "contextKind": "paragraph",
+          "block": "sec003",
+          "position": 1,
+          "column": null,
+          "document": "5c7e6c9b6b16c18808ef36ba547b8e79010335fdacd384af1500bbf5dc9d6d20",
+          "excerpt": "3f2034ba4bb19817f90c3ec3c526710cb92d3b5d6cbbba1d7d1614c29a367095",
+          "direction": "supports",
+          "author": "Alemayehu",
+          "year": "2025",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Sensibilité · estimation publiée de 0,81 (IC à 95 % de 0,73 à 0,88) · I² non vérifié pour cette estimation",
+            "en": "Sensitivity · reported estimate 0.81 (95% CI 0.73 to 0.88) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "5c89546327aeb840",
+          "relation": "5f96565a-e786-449d-8261-e754e2f1b80a",
+          "revision": "9b90e609-d856-4769-9e07-00664323f58f",
+          "source": "96e2c683-c977-43f8-ab21-028ca9ab051e",
+          "sourceRevision": "8ef66c86-e21e-4e48-8fad-1a108c53193d",
+          "pmid": "40720479",
+          "pmcid": "PMC12303277",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 701,
+          "contextKind": "paragraph",
+          "block": "sec003",
+          "position": 1,
+          "column": null,
+          "document": "5c7e6c9b6b16c18808ef36ba547b8e79010335fdacd384af1500bbf5dc9d6d20",
+          "excerpt": "3f2034ba4bb19817f90c3ec3c526710cb92d3b5d6cbbba1d7d1614c29a367095",
+          "direction": "supports",
+          "author": "Alemayehu",
+          "year": "2025",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Rapport de vraisemblance positif · estimation publiée de 4,2 (IC à 95 % de 1,64 à 10,77) · I² non vérifié pour cette estimation",
+            "en": "Positive likelihood ratio · reported estimate 4.2 (95% CI 1.64 to 10.77) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "mirnas",
+      "entity": "b6fec6bb-81ab-4558-92eb-e1df12ee386d",
+      "question": {
+        "fr": "Spondylarthrite et sensibilité diagnostique des microARN — que rapporte la revue ?",
+        "en": "Ankylosing spondylitis and diagnostic sensitivity of microRNAs — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les sensibilités publiées sont de 78 % sur cellules et de 67 % sur plasma, sans comparaison directe.",
+        "en": "Reported sensitivity was 78% in cells and 67% in plasma without a direct comparison."
+      },
+      "limits": {
+        "fr": "Plusieurs microARN par publication et effectifs discordants entre résultats et discussion.",
+        "en": "Multiple microRNAs per paper and conflicting counts in results and discussion."
+      },
+      "alerts": [
+        {
+          "fr": "Plusieurs microARN par publication et effectifs discordants entre résultats et discussion. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Multiple microRNAs per paper and conflicting counts in results and discussion. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6f12fb974f0fd71e",
+          "relation": "6ff3a8cb-75aa-4f24-b757-2622dcdb0036",
+          "revision": "089722f2-03bd-49a1-9813-59432300acf2",
+          "source": "c4dcb467-8190-41cc-96f8-be3ad3221252",
+          "sourceRevision": "07b8fa9f-7e09-4165-a3f9-b7f6f3b4cf33",
+          "pmid": "34447765",
+          "pmcid": "PMC8383110",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 107,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 2,
+          "column": null,
+          "document": "452ae7c624ad79c1e03d01e6453fc9af3f601fd8a10c42a62153987b415c7cf8",
+          "excerpt": "eea78834429dfe12a259415aa40cdd1857ed336f18753b9f526796a516230d16",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Sensibilité, cellules mononucléées · estimation publiée de 0,78 (IC à 95 % de 0,71 à 0,84) · I² non vérifié pour cette estimation",
+            "en": "Sensitivity, blood mononuclear cells · reported estimate 0.78 (95% CI 0.71 to 0.84) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8d52ef3fb5981120",
+          "relation": "6d1b9ff9-ca2e-4d30-b58a-b3177cc29a26",
+          "revision": "223af05e-2171-4b52-83f2-a77dda74738e",
+          "source": "c4dcb467-8190-41cc-96f8-be3ad3221252",
+          "sourceRevision": "07b8fa9f-7e09-4165-a3f9-b7f6f3b4cf33",
+          "pmid": "34447765",
+          "pmcid": "PMC8383110",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 107,
+          "contextKind": "row",
+          "block": "T3",
+          "position": 2,
+          "column": null,
+          "document": "452ae7c624ad79c1e03d01e6453fc9af3f601fd8a10c42a62153987b415c7cf8",
+          "excerpt": "eea78834429dfe12a259415aa40cdd1857ed336f18753b9f526796a516230d16",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Sensibilité, plasma · estimation publiée de 0,67 (IC à 95 % de 0,59 à 0,75) · I² non vérifié pour cette estimation",
+            "en": "Sensitivity, plasma · reported estimate 0.67 (95% CI 0.59 to 0.75) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

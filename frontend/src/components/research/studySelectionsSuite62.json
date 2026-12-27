@@ -1,0 +1,1077 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+  "topics": [
+    {
+      "slug": "chest-expansion",
+      "entity": "4a4b14f7-ec34-4e35-8fcd-66904f920df2",
+      "question": {
+        "fr": "Spondyloarthrite · expansion thoracique après exercice aérobie et étirements — que rapporte la revue ?",
+        "en": "Spondyloarthritis · chest expansion after aerobic exercise and stretching — what did the review find?"
+      },
+      "answer": {
+        "fr": "Programme supervisé — estimation plus élevée. Programme sans mention de supervision — estimation plus élevée.",
+        "en": "Supervised programme — higher estimate. Programme without supervision label — higher estimate."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2c84af8043f08464",
+          "relation": "97ae4a43-68cb-4cd2-83c7-f7a63d7283f9",
+          "revision": "4598100e-0844-48e4-92a7-c225d8908edd",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1842,
+          "contextKind": "paragraph",
+          "block": "s3-4",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "4ce8a0fc76d3544165f3e39ed0219a4415996a4f287af8fe8ff804c145c1c01f",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "Chest expansion · ¶ 1",
+            "en": "Chest expansion · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Programme supervisé · différence moyenne standardisée de 0,86 (IC à 95 % de 0,42 à 1,29) · I² non vérifié pour cette estimation",
+            "en": "Supervised programme · standardised mean difference 0.86 (95% CI 0.42 to 1.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "cc16e256b06b37c3",
+          "relation": "e229d44d-ad3d-43bb-937f-b924f0fb1c52",
+          "revision": "ffc599b2-1009-4e5f-b670-71566c548f33",
+          "source": "41b453a8-db7d-4e88-b64c-1d928c4a415e",
+          "sourceRevision": "35def866-1181-4a8d-8b72-039a407dfa23",
+          "pmid": "41640843",
+          "pmcid": "PMC12864062",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1842,
+          "contextKind": "paragraph",
+          "block": "s3-4",
+          "position": 1,
+          "column": null,
+          "document": "3de692772c83f448307981218cc3fb95543bf2f76c14174d140155a905d8668b",
+          "excerpt": "4ce8a0fc76d3544165f3e39ed0219a4415996a4f287af8fe8ff804c145c1c01f",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2026",
+          "locator": {
+            "fr": "Chest expansion · ¶ 1",
+            "en": "Chest expansion · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional treatment"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Programme sans mention de supervision · différence moyenne standardisée de 0,46 (IC à 95 % de 0,05 à 0,87) · I² non vérifié pour cette estimation",
+            "en": "Programme without supervision label · standardised mean difference 0.46 (95% CI 0.05 to 0.87) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ixekizumab",
+      "entity": "f7aa935f-e098-4495-b712-114f2b12e392",
+      "question": {
+        "fr": "Spondyloarthrite · ixékizumab dans la forme axiale active — que rapporte la revue ?",
+        "en": "Spondyloarthritis · ixekizumab in active axial disease — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réponse ASAS40 — estimation plus élevée. Événements graves — écart incertain.",
+        "en": "ASAS40 response — higher estimate. Serious events — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les périodes d’évaluation de la réponse et des événements graves diffèrent.",
+        "en": "Response and serious events have different assessment periods."
+      },
+      "alerts": [
+        {
+          "fr": "Les périodes d’évaluation de la réponse et des événements graves diffèrent. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Response and serious events have different assessment periods. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "aaf2a6818969eb69",
+          "relation": "ec17cf04-686b-4e67-afd5-7bb57c308565",
+          "revision": "5f118cb9-d617-4e15-9631-23e10fbf1898",
+          "source": "ee39d573-b788-428e-8e18-c1671c01ac7f",
+          "sourceRevision": "ad8aaf93-4f0b-4c63-bccb-258f03b08de4",
+          "pmid": "36974243",
+          "pmcid": "PMC10039670",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 231,
+          "contextKind": "row",
+          "block": "TAB3",
+          "position": 2,
+          "column": null,
+          "document": "7e883a7130924d612c291784f4cef04803192ad04e1de97741ca36c36d8b139b",
+          "excerpt": "9ad090e1e5d1f28df6987ed24935dc193df5917ae833c9d3f1f0ca1495546a03",
+          "direction": "supports",
+          "author": "Muacevic",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "16 semaines",
+            "en": "16 weeks"
+          },
+          "finding": {
+            "fr": "Réponse ASAS40 · risque relatif de 2,39 (IC à 95 % de 1,72 à 3,31) · I² non vérifié pour cette estimation",
+            "en": "ASAS40 response · risk ratio 2.39 (95% CI 1.72 to 3.31) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0f942a5b9b335a6f",
+          "relation": "ef0c9ab0-0027-44b0-8d32-9b0871206ccd",
+          "revision": "ffa179bc-b173-46a8-9fc1-094527f86923",
+          "source": "ee39d573-b788-428e-8e18-c1671c01ac7f",
+          "sourceRevision": "ad8aaf93-4f0b-4c63-bccb-258f03b08de4",
+          "pmid": "36974243",
+          "pmcid": "PMC10039670",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 209,
+          "contextKind": "row",
+          "block": "TAB3",
+          "position": 8,
+          "column": null,
+          "document": "7e883a7130924d612c291784f4cef04803192ad04e1de97741ca36c36d8b139b",
+          "excerpt": "48d1e67704530f68292f47d6b0c0bd0d007dc381c41dfa0e0100ebaf784240b9",
+          "direction": "contradicts",
+          "author": "Muacevic",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 8",
+            "en": "Table 3 · row 8"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "16 à 52 semaines",
+            "en": "16–52 weeks"
+          },
+          "finding": {
+            "fr": "Événements graves · risque relatif de 1,19 (IC à 95 % de 0,45 à 3,14) · I² non vérifié pour cette estimation",
+            "en": "Serious events · risk ratio 1.19 (95% CI 0.45 to 3.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "basdai50-response",
+      "entity": "e41ea30d-26c2-4778-891b-1ad117e9baa7",
+      "question": {
+        "fr": "Spondyloarthrite · réponse BASDAI50 sous anti-TNF — que rapporte la revue ?",
+        "en": "Spondyloarthritis · BASDAI50 response on TNF inhibitors — what did the review find?"
+      },
+      "answer": {
+        "fr": "CRP initiale plus élevée — estimation plus élevée. BASDAI initial plus élevé — estimation plus élevée.",
+        "en": "Higher baseline CRP — higher estimate. Higher baseline BASDAI — higher estimate."
+      },
+      "limits": {
+        "fr": "Unité de CRP non précisée. La légende de la figure 3C évoque le BASDAI, le texte précise BASDAI50. Associations pronostiques.",
+        "en": "CRP unit unspecified. Figure 3C mentions BASDAI while the text specifies BASDAI50. Prognostic associations."
+      },
+      "alerts": [
+        {
+          "fr": "Unité de CRP non précisée. La légende de la figure 3C évoque le BASDAI, le texte précise BASDAI50. Associations pronostiques. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "CRP unit unspecified. Figure 3C mentions BASDAI while the text specifies BASDAI50. Prognostic associations. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f0c5c99c11602327",
+          "relation": "2ffb1e9a-d6ce-4e30-b99a-dfd5bfd361f6",
+          "revision": "c2308bd6-8b8a-4846-b093-93e4083190e1",
+          "source": "12fd162a-26a4-4ee7-b191-1b4d85c97442",
+          "sourceRevision": "adc784d6-38ae-447e-9863-945f252c5906",
+          "pmid": "26509050",
+          "pmcid": "PMC4612701",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1900,
+          "contextKind": "paragraph",
+          "block": "s3c",
+          "position": 1,
+          "column": null,
+          "document": "1f4b2de061afe41b7199e479941a278d6eec838f8151a91b2e6becf1f376480b",
+          "excerpt": "a64c664a7e8a4489cc907a4a7d32a80f4c349a0202ce06d53b78c371c38add3f",
+          "direction": "supports",
+          "author": "Maneiro",
+          "year": "2015",
+          "locator": {
+            "fr": "Serological factors · ¶ 1",
+            "en": "Serological factors · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Niveau initial inférieur",
+            "en": "Lower baseline value"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "CRP initiale plus élevée · odds ratio de 1,05 (IC à 95 % de 1,01 à 1,08) · I² non vérifié pour cette estimation",
+            "en": "Higher baseline CRP · odds ratio 1.05 (95% CI 1.01 to 1.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b94855a1b283b5c5",
+          "relation": "42ddf52b-d73e-4155-ba26-4c8cb2511c0f",
+          "revision": "6f9a683b-adbd-4a1d-8ece-c4270d566449",
+          "source": "12fd162a-26a4-4ee7-b191-1b4d85c97442",
+          "sourceRevision": "adc784d6-38ae-447e-9863-945f252c5906",
+          "pmid": "26509050",
+          "pmcid": "PMC4612701",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 870,
+          "contextKind": "paragraph",
+          "block": "s3b",
+          "position": 1,
+          "column": null,
+          "document": "1f4b2de061afe41b7199e479941a278d6eec838f8151a91b2e6becf1f376480b",
+          "excerpt": "37aa0feca49e6ee0c136b60ea1337251e12cd093c5f881520990e747c8a7a955",
+          "direction": "supports",
+          "author": "Maneiro",
+          "year": "2015",
+          "locator": {
+            "fr": "Clinical factors · ¶ 1",
+            "en": "Clinical factors · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Niveau initial inférieur",
+            "en": "Lower baseline value"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "BASDAI initial plus élevé · odds ratio de 1,31 (IC à 95 % de 1,09 à 1,57) · I² non vérifié pour cette estimation",
+            "en": "Higher baseline BASDAI · odds ratio 1.31 (95% CI 1.09 to 1.57) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "certolizumab-pegol",
+      "entity": "18fa8126-d28f-4e19-933f-8be7204b7179",
+      "question": {
+        "fr": "Spondyloarthrite · infliximab face au certolizumab — que rapporte la revue ?",
+        "en": "Spondyloarthritis · infliximab versus certolizumab — what did the review find?"
+      },
+      "answer": {
+        "fr": "Variation BASDAI — estimation plus basse. Variation BASFI — estimation plus basse.",
+        "en": "BASDAI change — lower estimate. BASFI change — lower estimate."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f67956d9fcb97a91",
+          "relation": "57f0a1f4-fd8a-4eb5-ab64-cc9cd2b59023",
+          "revision": "e581ea20-d242-455e-9ded-0e363053ad64",
+          "source": "51809056-b196-462b-9795-6c9d5342daa6",
+          "sourceRevision": "170a2e0e-1d58-471f-8883-eb3ddaf1f60e",
+          "pmid": "29335342",
+          "pmcid": "PMC11034828",
+          "anchorOrigin": "snapshot",
+          "block": "S13",
+          "position": 1,
+          "column": null,
+          "document": "1130bb6fd32b4a243b3f5631e3907a37987432b77113a791177246680cddadd0",
+          "excerpt": "6913c4dd9c7e54c2734d37be4a1cca36a104ea3868936b75071d12c05b5ad3e6",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2018",
+          "locator": {
+            "fr": "Comparisons among TNFi at 12 weeks. · ¶ 1",
+            "en": "Comparisons among TNFi at 12 weeks. · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Certolizumab pegol",
+            "en": "Certolizumab pegol"
+          },
+          "timeframe": {
+            "fr": "Analyse à 12 semaines",
+            "en": "12-week analysis"
+          },
+          "finding": {
+            "fr": "Variation BASDAI · différence moyenne de −1,2 (intervalle de crédibilité à 95 % de −2,3 à −0,02) · I² non vérifié pour cette estimation",
+            "en": "BASDAI change · mean difference −1.2 (95% CrI −2.3 to −0.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "ca40491c34bce6e3",
+          "relation": "0846f699-2b98-45db-8180-de7b9782efb1",
+          "revision": "7b1e77c3-fa8d-4b86-b55c-29e0e437737e",
+          "source": "51809056-b196-462b-9795-6c9d5342daa6",
+          "sourceRevision": "170a2e0e-1d58-471f-8883-eb3ddaf1f60e",
+          "pmid": "29335342",
+          "pmcid": "PMC11034828",
+          "anchorOrigin": "snapshot",
+          "block": "S13",
+          "position": 1,
+          "column": null,
+          "document": "1130bb6fd32b4a243b3f5631e3907a37987432b77113a791177246680cddadd0",
+          "excerpt": "f7b2a7ec0279bf205d0b701008ae65c3bd6bb33f1fe0a1abd6ae1beb00446d99",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2018",
+          "locator": {
+            "fr": "Comparisons among TNFi at 12 weeks. · ¶ 1",
+            "en": "Comparisons among TNFi at 12 weeks. · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Certolizumab pegol",
+            "en": "Certolizumab pegol"
+          },
+          "timeframe": {
+            "fr": "Analyse à 12 semaines",
+            "en": "12-week analysis"
+          },
+          "finding": {
+            "fr": "Variation BASFI · différence moyenne de −1,0 (intervalle de crédibilité à 95 % de −1,7 à −0,03) · I² non vérifié pour cette estimation",
+            "en": "BASFI change · mean difference −1.0 (95% CrI −1.7 to −0.03) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "curcumin-or-curcuma-longa-extract",
+      "entity": "da6a0e30-e15e-4b56-8ca8-53a20253855a",
+      "question": {
+        "fr": "Rectocolite hémorragique et curcumine — que rapporte la revue ?",
+        "en": "Ulcerative colitis and curcumin — what did the review find?"
+      },
+      "answer": {
+        "fr": "CRP — estimation plus basse. Vitesse de sédimentation — estimation plus basse.",
+        "en": "CRP — lower estimate. Erythrocyte sedimentation rate — lower estimate."
+      },
+      "limits": {
+        "fr": "Marqueurs inflammatoires dans la rectocolite. Ils ne mesurent ni la rémission ni le soulagement des douleurs.",
+        "en": "Inflammatory markers in ulcerative colitis. They measure neither remission nor pain relief."
+      },
+      "alerts": [
+        {
+          "fr": "Marqueurs inflammatoires dans la rectocolite. Ils ne mesurent ni la rémission ni le soulagement des douleurs.",
+          "en": "Inflammatory markers in ulcerative colitis. They measure neither remission nor pain relief."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f10efbbdbc795d1c",
+          "relation": "56dd21ad-6f45-49b8-a0f5-3eb8e818c7b8",
+          "revision": "53852432-173d-49c0-ac7d-9baa9d35e7b5",
+          "source": "06f30b81-5cf9-46d8-ac26-2b8db19dd0af",
+          "sourceRevision": "1e833c39-8104-4db5-9f89-3295de436e62",
+          "pmid": "35979355",
+          "pmcid": "PMC9376628",
+          "anchorOrigin": "snapshot",
+          "block": "s3_10_3",
+          "position": 2,
+          "column": null,
+          "document": "ed5479f16cfa5bd8214e5f40f1b315fb4c7cd3fb1f5a930af5a6e0485680c1ad",
+          "excerpt": "3270606b1fa5cca4bc2252068568d51a2e0c4a88e3c225a213643b168944b12f",
+          "direction": "supports",
+          "author": "Zeng",
+          "year": "2022",
+          "locator": {
+            "fr": "3.10.3 Inflammatory Factor · ¶ 2",
+            "en": "3.10.3 Inflammatory Factor · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoin sans curcumine, traitements de fond variables",
+            "en": "Control without curcumin, background therapies varied"
+          },
+          "timeframe": {
+            "fr": "4 à 24 semaines",
+            "en": "4–24 weeks"
+          },
+          "finding": {
+            "fr": "CRP · différence moyenne standardisée de −1,25 (IC à 95 % de −2,36 à −0,14) · I² = 91,0 %",
+            "en": "CRP · standardised mean difference −1.25 (95% CI −2.36 to −0.14) · I² = 91.0%"
+          },
+          "i2": 91
+        },
+        {
+          "claim": "7cfdfdb83e1c0c8e",
+          "relation": "68eb1701-cf28-4893-b1ef-c84948c0ac56",
+          "revision": "2a6006c8-db00-4897-ae5e-032622157a58",
+          "source": "06f30b81-5cf9-46d8-ac26-2b8db19dd0af",
+          "sourceRevision": "1e833c39-8104-4db5-9f89-3295de436e62",
+          "pmid": "35979355",
+          "pmcid": "PMC9376628",
+          "anchorOrigin": "snapshot",
+          "block": "s3_10_3",
+          "position": 1,
+          "column": null,
+          "document": "ed5479f16cfa5bd8214e5f40f1b315fb4c7cd3fb1f5a930af5a6e0485680c1ad",
+          "excerpt": "cd1b9bd03c0d0f7e802a1102665f7724decc05ef81222880cd213f37146e14ce",
+          "direction": "supports",
+          "author": "Zeng",
+          "year": "2022",
+          "locator": {
+            "fr": "3.10.3 Inflammatory Factor · ¶ 1",
+            "en": "3.10.3 Inflammatory Factor · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin sans curcumine, traitements de fond variables",
+            "en": "Control without curcumin, background therapies varied"
+          },
+          "timeframe": {
+            "fr": "4 à 24 semaines",
+            "en": "4–24 weeks"
+          },
+          "finding": {
+            "fr": "Vitesse de sédimentation · différence moyenne standardisée de −0,61 (IC à 95 % de −0,95 à −0,28) · I² = 5,0 %",
+            "en": "Erythrocyte sedimentation rate · standardised mean difference −0.61 (95% CI −0.95 to −0.28) · I² = 5.0%"
+          },
+          "i2": 5
+        }
+      ]
+    },
+    {
+      "slug": "spinal-mri-disease-activity-score",
+      "entity": "49377f8a-ac51-491d-a96a-76579dbcb10e",
+      "question": {
+        "fr": "Spondyloarthrite · CRP initiale et évolution de l’activité rachidienne en IRM — que rapporte la revue ?",
+        "en": "Spondyloarthritis · baseline CRP and change in spinal MRI activity — what did the review find?"
+      },
+      "answer": {
+        "fr": "Corrélations négatives dans les deux analyses qui se recoupent.",
+        "en": "Both overlapping analyses show negative correlations."
+      },
+      "limits": {
+        "fr": "Les échelles d’IRM et le codage du changement limitent l’interprétation du signe.",
+        "en": "MRI scales and change coding limit interpretation of the sign."
+      },
+      "alerts": [
+        {
+          "fr": "Les échelles d’IRM et le codage du changement limitent l’interprétation du signe. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "MRI scales and change coding limit interpretation of the sign. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "590310eaacc0703c",
+          "relation": "930609da-3974-4455-a826-ac5ad59d5fae",
+          "revision": "11342edd-f1dd-4183-baf0-91c36f481be7",
+          "source": "edc90087-6f81-4068-bc35-0bbc00d40810",
+          "sourceRevision": "9ec78f50-2178-4b03-b12d-af2dc8ce6a87",
+          "pmid": "37336841",
+          "pmcid": "PMC10412674",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 623,
+          "contextKind": "paragraph",
+          "block": "sec3",
+          "position": 1,
+          "column": null,
+          "document": "973bd3c63bcfa7cf92320f66156f36f3be56fc7d5dbd482169994c17d721d426",
+          "excerpt": "5b5a6c059a6f60fc3853d7d86c9fbf701f5c413e0e570d061d058383c175d730",
+          "direction": "neutral",
+          "author": "Tian",
+          "year": "2023",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Corrélation avec la CRP initiale",
+            "en": "Correlation with baseline CRP"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Toutes durées · corrélation de −0,327 (IC à 95 % de −0,397 à −0,264) · I² non vérifié pour cette estimation",
+            "en": "All durations · correlation −0.327 (95% CI −0.397 to −0.264) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "590310eaacc0703c",
+          "relation": "70f29da0-75ec-4012-ae92-c3182c842db1",
+          "revision": "03dd763c-938b-4a22-8680-81259df4979d",
+          "source": "edc90087-6f81-4068-bc35-0bbc00d40810",
+          "sourceRevision": "9ec78f50-2178-4b03-b12d-af2dc8ce6a87",
+          "pmid": "37336841",
+          "pmcid": "PMC10412674",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 751,
+          "contextKind": "paragraph",
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "973bd3c63bcfa7cf92320f66156f36f3be56fc7d5dbd482169994c17d721d426",
+          "excerpt": "145f95c8df4e745be8e39412c5747abd8c0a78498efa6557f7379b249c091ca4",
+          "direction": "neutral",
+          "author": "Tian",
+          "year": "2023",
+          "locator": {
+            "fr": "Correlation between baseline CRP and MR DAS change · ¶ 1",
+            "en": "Correlation between baseline CRP and MR DAS change · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Corrélation avec la CRP initiale",
+            "en": "Correlation with baseline CRP"
+          },
+          "timeframe": {
+            "fr": "Moins de 52 semaines",
+            "en": "Under 52 weeks"
+          },
+          "finding": {
+            "fr": "Suivi court · corrélation de −0,319 (IC à 95 % de −0,414 à −0,217) · I² non vérifié pour cette estimation",
+            "en": "Short follow-up · correlation −0.319 (95% CI −0.414 to −0.217) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "total-glucosides-of-paeony",
+      "entity": "235b7910-ac3e-4739-b54a-ce5bb2557493",
+      "question": {
+        "fr": "Spondyloarthrite · ajout de glucosides totaux de pivoine — que rapporte la revue ?",
+        "en": "Spondyloarthritis · add-on total glucosides of paeony — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réponse selon la médecine chinoise — estimation plus élevée. Douleur sur échelle visuelle — estimation plus basse.",
+        "en": "Chinese medicine response criterion — higher estimate. Visual analogue pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Essais chinois. La définition de réponse diffère des indices internationaux.",
+        "en": "Chinese trials. Response definition differs from international indices."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chinois. La définition de réponse diffère des indices internationaux.",
+          "en": "Chinese trials. Response definition differs from international indices."
+        }
+      ],
+      "results": [
+        {
+          "claim": "105d933b0795379d",
+          "relation": "21179e67-241a-4524-b568-46c8bc2edeae",
+          "revision": "c5809b03-0337-459b-84f9-3dd533bc5748",
+          "source": "e08a8b71-3bbe-401b-b02a-06559cd6fb42",
+          "sourceRevision": "1adee55f-6064-47f1-800b-32b6cc55158e",
+          "pmid": "41971360",
+          "pmcid": "PMC13066263",
+          "anchorOrigin": "snapshot",
+          "block": "sec16",
+          "position": 1,
+          "column": null,
+          "document": "ae09946ed2a22fe1000cb58f9c7bc18dded5a28292ddbf614d0fd83d1f0b87d9",
+          "excerpt": "c133064bf551554d4777d27160e9a60212c348024ce726b0d601b5302f627906",
+          "direction": "supports",
+          "author": "Mu",
+          "year": "2026",
+          "locator": {
+            "fr": "TCM efficacy rate · ¶ 1",
+            "en": "TCM efficacy rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Réponse selon la médecine chinoise · risque relatif de 1,22 (IC à 95 % de 1,12 à 1,34) · I² non vérifié pour cette estimation",
+            "en": "Chinese medicine response criterion · risk ratio 1.22 (95% CI 1.12 to 1.34) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fc657ae8cb7094d1",
+          "relation": "b88536be-b7d1-4787-a54e-817d830cf3a3",
+          "revision": "8ce1668d-416d-4196-80d5-750271366533",
+          "source": "e08a8b71-3bbe-401b-b02a-06559cd6fb42",
+          "sourceRevision": "1adee55f-6064-47f1-800b-32b6cc55158e",
+          "pmid": "41971360",
+          "pmcid": "PMC13066263",
+          "anchorOrigin": "snapshot",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "ae09946ed2a22fe1000cb58f9c7bc18dded5a28292ddbf614d0fd83d1f0b87d9",
+          "excerpt": "f1625f4723b6025f55de3a2db6b13482fc9fb79717b5f45cc4a77f412e1eb148",
+          "direction": "supports",
+          "author": "Mu",
+          "year": "2026",
+          "locator": {
+            "fr": "VAS score · ¶ 1",
+            "en": "VAS score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Douleur sur échelle visuelle · différence moyenne pondérée de −0,51 (IC à 95 % de −0,97 à −0,05) · I² non vérifié pour cette estimation",
+            "en": "Visual analogue pain · weighted mean difference −0.51 (95% CI −0.97 to −0.05) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "supervised-physiotherapy",
+      "entity": "99d1d5b2-32ff-4198-abb2-15af16d4eaa0",
+      "question": {
+        "fr": "Spondyloarthrite · kinésithérapie supervisée et fonction — que rapporte la revue ?",
+        "en": "Spondyloarthritis · supervised physiotherapy and function — what did the review find?"
+      },
+      "answer": {
+        "fr": "BASFI vs Soins habituels — estimation plus basse. BASFI vs Exercices à domicile — écart incertain.",
+        "en": "BASFI vs Usual care — lower estimate. BASFI vs Home exercises — uncertain difference."
+      },
+      "limits": {
+        "fr": "Sous-groupes distincts, sans comparaison directe entre eux.",
+        "en": "Separate subgroups without a direct comparison between them."
+      },
+      "alerts": [
+        {
+          "fr": "Sous-groupes distincts, sans comparaison directe entre eux.",
+          "en": "Separate subgroups without a direct comparison between them."
+        }
+      ],
+      "results": [
+        {
+          "claim": "04f0b2c3d9a9bcfd",
+          "relation": "0631c15e-2b26-4a91-af5d-9a8dc4e3772e",
+          "revision": "7856df62-151e-462d-96f9-043e13d78861",
+          "source": "c1bd34e2-b666-4e4e-a57b-33466e0322fd",
+          "sourceRevision": "0206800f-2e8e-400e-abfd-a45098dc6b32",
+          "pmid": "35052296",
+          "pmcid": "PMC8775656",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot3dot3-healthcare-10-00132",
+          "position": 1,
+          "column": null,
+          "document": "c19691e804bfecaf384e3a2fe8a960e342a9a82d54d6b80b166105190ef09f18",
+          "excerpt": "239f9307e0e786e76491d5d68e0ce116b4ebbd28bf8a00c812e2a558f0d48836",
+          "direction": "neutral",
+          "author": "Gravaldi",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3.3. BASFIs · ¶ 1",
+            "en": "3.3.3. BASFIs · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "BASFI vs Soins habituels · différence moyenne standardisée de −0,36 (IC à 95 % de −0,61 à −0,12) · I² non vérifié pour cette estimation",
+            "en": "BASFI vs Usual care · standardised mean difference −0.36 (95% CI −0.61 to −0.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "51d5027aceda506a",
+          "relation": "050ae508-8cac-41d5-b327-77d0bd23a03a",
+          "revision": "32905245-aa9b-48d3-983d-24fc352e227e",
+          "source": "c1bd34e2-b666-4e4e-a57b-33466e0322fd",
+          "sourceRevision": "0206800f-2e8e-400e-abfd-a45098dc6b32",
+          "pmid": "35052296",
+          "pmcid": "PMC8775656",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot3dot3-healthcare-10-00132",
+          "position": 1,
+          "column": null,
+          "document": "c19691e804bfecaf384e3a2fe8a960e342a9a82d54d6b80b166105190ef09f18",
+          "excerpt": "13960ca992cbd5486d56b6dd6677ec5f7a877f36504f76067396abe3809a6e50",
+          "direction": "neutral",
+          "author": "Gravaldi",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3.3. BASFIs · ¶ 1",
+            "en": "3.3.3. BASFIs · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exercices à domicile",
+            "en": "Home exercises"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "BASFI vs Exercices à domicile · différence moyenne standardisée de −0,29 (IC à 95 % de −0,70 à 0,12) · I² non vérifié pour cette estimation",
+            "en": "BASFI vs Home exercises · standardised mean difference −0.29 (95% CI −0.70 to 0.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "etoricoxib",
+      "entity": "50bebfd6-e360-422e-b2ce-c959615e21ca",
+      "question": {
+        "fr": "Spondyloarthrite · étoricoxib et douleur — que rapporte la revue ?",
+        "en": "Spondyloarthritis · etoricoxib and pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur vs Célécoxib — estimation plus basse. Douleur vs Kétoprofène — estimation plus basse.",
+        "en": "Pain vs Celecoxib — lower estimate. Pain vs Ketoprofen — lower estimate."
+      },
+      "limits": {
+        "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+        "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+      },
+      "alerts": [
+        {
+          "fr": "Estimations de réseau. Les comparaisons peuvent être indirectes et ne permettent pas de classer les traitements pour un patient.",
+          "en": "Network estimates may be indirect and cannot rank treatments for an individual."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e20d9ab1f1c30fa5",
+          "relation": "e92bcf92-19ef-4b5b-b52d-30f3006b1d67",
+          "revision": "f951f05b-c646-4858-b910-05791c4e8d4b",
+          "source": "6c3a2932-5cc1-40d3-86d8-39740a6203b0",
+          "sourceRevision": "c5914fe6-7d39-4d77-a48f-520f73d1cb26",
+          "pmid": "26248636",
+          "pmcid": "PMC11034804",
+          "anchorOrigin": "snapshot",
+          "block": "S12",
+          "position": 1,
+          "column": null,
+          "document": "0c1f11ab5aecec989cfc1a67f729423e11a435a1c7d639c1b53588b6139ba197",
+          "excerpt": "4a092a264030683f0b42148cf928428292fd5c196d99818299b0f82895fab017",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2015",
+          "locator": {
+            "fr": "Comparative effects on pain · ¶ 1",
+            "en": "Comparative effects on pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Célécoxib",
+            "en": "Celecoxib"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur vs Célécoxib · différence moyenne standardisée de −1,08 (intervalle de crédibilité à 95 % de −2,14 à −0,05) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Celecoxib · standardised mean difference −1.08 (95% CrI −2.14 to −0.05) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e20d9ab1f1c30fa5",
+          "relation": "ac107009-d9c3-4a40-af0a-7014c6f14d4e",
+          "revision": "8d57cc12-2ea6-40ba-8a3b-62a88bd49456",
+          "source": "6c3a2932-5cc1-40d3-86d8-39740a6203b0",
+          "sourceRevision": "c5914fe6-7d39-4d77-a48f-520f73d1cb26",
+          "pmid": "26248636",
+          "pmcid": "PMC11034804",
+          "anchorOrigin": "snapshot",
+          "block": "S12",
+          "position": 1,
+          "column": null,
+          "document": "0c1f11ab5aecec989cfc1a67f729423e11a435a1c7d639c1b53588b6139ba197",
+          "excerpt": "4a092a264030683f0b42148cf928428292fd5c196d99818299b0f82895fab017",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2015",
+          "locator": {
+            "fr": "Comparative effects on pain · ¶ 1",
+            "en": "Comparative effects on pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Kétoprofène",
+            "en": "Ketoprofen"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur vs Kétoprofène · différence moyenne standardisée de −1,27 (intervalle de crédibilité à 95 % de −2,46 à −0,12) · I² non vérifié pour cette estimation",
+            "en": "Pain vs Ketoprofen · standardised mean difference −1.27 (95% CrI −2.46 to −0.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "acute-coronary-syndrome-or-ischemic-heart-disease",
+      "entity": "8277f217-63b0-4994-9529-4db4854c3103",
+      "question": {
+        "fr": "Spondyloarthrite · événements coronariens sous anti-inflammatoires — que rapporte la revue ?",
+        "en": "Spondyloarthritis · coronary events with NSAIDs — what did the review find?"
+      },
+      "answer": {
+        "fr": "Naproxène — écart incertain. Diclofénac — écart incertain.",
+        "en": "Naproxen — uncertain difference. Diclofenac — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les auteurs emploient aussi le terme plus large d’événements cardiovasculaires. Estimations imprécises.",
+        "en": "Authors also use the broader term cardiovascular events. Estimates are imprecise."
+      },
+      "alerts": [
+        {
+          "fr": "Les auteurs emploient aussi le terme plus large d’événements cardiovasculaires. Estimations imprécises. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Authors also use the broader term cardiovascular events. Estimates are imprecise. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "39fd154edde6a9b7",
+          "relation": "0a7958df-1d2c-4f7f-9f41-3f43b22bcb3c",
+          "revision": "165fb08a-7922-4310-bbd9-e486c0cae951",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1045,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "cbd457a527c7a18f69546254180920aae071c44152ecbc68881eb0d3508815c3",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Acute Coronary Syndrome/Ischemic Heart Disease (ACS/IHD) · ¶ 1",
+            "en": "Acute Coronary Syndrome/Ischemic Heart Disease (ACS/IHD) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Naproxène · risque relatif de 0,78 (IC à 95 % de 0,29 à 2,10) · I² = 63,0 %",
+            "en": "Naproxen · risk ratio 0.78 (95% CI 0.29 to 2.10) · I² = 63.0%"
+          },
+          "i2": 63
+        },
+        {
+          "claim": "3d4aada617e1e1ee",
+          "relation": "bdc25391-38b7-4c76-8d5b-00debb5ffdeb",
+          "revision": "2e263dc3-8e9f-4a07-b446-8bd4c11a237d",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1045,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "cbd457a527c7a18f69546254180920aae071c44152ecbc68881eb0d3508815c3",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Acute Coronary Syndrome/Ischemic Heart Disease (ACS/IHD) · ¶ 1",
+            "en": "Acute Coronary Syndrome/Ischemic Heart Disease (ACS/IHD) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Diclofénac · risque relatif de 1,43 (IC à 95 % de 0,91 à 2,26) · I² = 36,0 %",
+            "en": "Diclofenac · risk ratio 1.43 (95% CI 0.91 to 2.26) · I² = 36.0%"
+          },
+          "i2": 36
+        }
+      ]
+    },
+    {
+      "slug": "male-sex",
+      "entity": "f242deb4-4ed2-49ae-abe4-4ddc2ce99aaf",
+      "question": {
+        "fr": "Spondyloarthrite · vitesse de sédimentation chez les hommes en Asie — que rapporte la revue ?",
+        "en": "Spondyloarthritis · erythrocyte sedimentation rate in Asian men — what did the review find?"
+      },
+      "answer": {
+        "fr": "Asie de l’Est — estimation plus basse. Asie de l’Ouest — écart incertain.",
+        "en": "East Asia — lower estimate. West Asia — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "77ee4c412cdf278e",
+          "relation": "720bfae5-e949-467c-a08b-d344624e1e57",
+          "revision": "014bea2a-dcb3-4dee-b666-24a0a0dbc952",
+          "source": "10580f8e-8657-45af-a7e3-a8d035036551",
+          "sourceRevision": "c0778b2e-3607-4b7a-b407-6b46f7dfb646",
+          "pmid": "41107884",
+          "pmcid": "PMC12535000",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 72,
+          "contextKind": "row",
+          "block": "Tab3",
+          "position": 32,
+          "column": null,
+          "document": "cbf881fdff9194461c97f502c6b678e39b0cc5a11e62c5c6ddf63052f8d298d0",
+          "excerpt": "233653d5b15bbf0b9c5dc286888d8139abdf772b26ffba2cb2dc3c05198b5510",
+          "direction": "supports",
+          "author": "Paudel",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · ligne 32",
+            "en": "Table 3 · row 32"
+          },
+          "comparator": {
+            "fr": "Femmes",
+            "en": "Women"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Asie de l’Est · différence moyenne de −5,02 (IC à 95 % de −7,129 à −2,902) · I² non vérifié pour cette estimation",
+            "en": "East Asia · mean difference −5.02 (95% CI −7.129 to −2.902) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "77ee4c412cdf278e",
+          "relation": "2263d725-b93b-4506-95a2-f5a367a8d6e9",
+          "revision": "b92e7973-325d-4ebd-b184-a4341d8aaf0e",
+          "source": "10580f8e-8657-45af-a7e3-a8d035036551",
+          "sourceRevision": "c0778b2e-3607-4b7a-b407-6b46f7dfb646",
+          "pmid": "41107884",
+          "pmcid": "PMC12535000",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 59,
+          "contextKind": "row",
+          "block": "Tab3",
+          "position": 33,
+          "column": null,
+          "document": "cbf881fdff9194461c97f502c6b678e39b0cc5a11e62c5c6ddf63052f8d298d0",
+          "excerpt": "bc50790ab9ac519faea67ed5886d150181da05b775d12b2e3ebc9952f93a11a2",
+          "direction": "neutral",
+          "author": "Paudel",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 3 · ligne 33",
+            "en": "Table 3 · row 33"
+          },
+          "comparator": {
+            "fr": "Femmes",
+            "en": "Women"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Asie de l’Ouest · différence moyenne de −2,89 (IC à 95 % de −12,276 à 6,505) · I² non vérifié pour cette estimation",
+            "en": "West Asia · mean difference −2.89 (95% CI −12.276 to 6.505) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}
