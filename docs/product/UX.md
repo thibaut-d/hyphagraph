@@ -10,9 +10,15 @@ Contribute on a research finding offers a direct correction request or a working
 
 ### Keeping an unsent correction
 
-From a finding, choose Contribute and Propose a correction. Give a reason and save privately without a reviewer. Prepare shows active drafts before dossiers. Resume on another device with the same account. Earlier versions are available in the draft. The reviewer field starts empty and is never saved.
+From a finding, choose Contribute and Propose a correction. Give a reason and save privately without a reviewer. Prepare shows active drafts before dossiers. On the same relation revision, Contribute offers the author's current draft directly. A different user gets their own entry point. Resume on another device with the same account. Earlier versions are available in the active draft. The reviewer field starts empty and is never saved.
 
 Save edits before sending a specific version. Submission requires an explicitly chosen, different verified account. Only the final request appears in Review. Changes to the evidence block editing and sending while leaving the saved text available for reference. A network failure offers retry. Archiving requires confirmation and leaves the version history in the account. The active list excludes archived and sent versions.
+
+#### Mobile verification in development
+
+1. Open the [pain finding](https://dev.algiagraph.com/?topic=acupuncture&context=fibromyalgia&claim=282437f2171d1406&relation=58b10d30-f3d4-40ba-b533-f1a4ee025d48) as a preparer. Select the time point, enter a question and a proposal, then save without a reviewer. Check Prepare and the shortcut on the original relation.
+2. Open the same result with a different account. Confirm that neither the shortcut nor the draft appears. Return as the author in a fresh session. Edit the wording, save and reload. Check the first wording under Previous versions.
+3. Send the second version to the other test account. Inspect table 2, row 9, column 4 and compare the extracted timing with the proposal. Only the submitted wording and original evidence should reach the reviewer. Reply with an explicit test label, confirm receipt in Prepare and verify the live result remains unchanged.
 
 ### Checking one extracted field
 
