@@ -15,7 +15,7 @@
  * Also accessible from: SynthesisView → View Disagreements button
  */
 
-import { useParams, Link as RouterLink } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useEntityNavigation } from "../hooks/useEntityNavigation";
 import { useTranslation } from "react-i18next";
 import {
