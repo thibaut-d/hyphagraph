@@ -14,8 +14,7 @@ import {
 } from '@mui/material';
 import Add from '@mui/icons-material/AddRounded';
 import Remove from '@mui/icons-material/RemoveRounded';
-import { getExplanation } from '../../api/explanations';
-import { useAsyncResource } from '../../hooks/useAsyncResource';
+import type { ExplanationRequest, useLeadBranch } from './useLeadBranch';
 import type { ClaimInference, ClaimParticipant, InferenceRead } from '../../types/inference';
 import type { RoleRead } from '../../types/relation';
 import { formatClaimStatement, participantName } from '../../utils/claimPresentation';
@@ -233,6 +232,7 @@ function RelationEvidence({ row, trail, via, toggle, claimId }: EvidenceProps) {
 }
 
 interface Props {
+  lead: ReturnType<typeof useLeadBranch>;
   reading: InferenceRead;
   claim: ClaimInference;
   matches: ClaimInference[];
@@ -240,7 +240,7 @@ interface Props {
   trail: ReadingTrail;
 }
 
-export function RelationGraph({ reading, claim, matches, current, trail }: Props) {
+export function RelationGraph({ reading, claim, matches, current, trail, lead }: Props) {
   const { t, i18n } = useTranslation();
   const [params, update] = useSearchParams();
   const via = params.get('via') ?? '';
@@ -251,8 +251,7 @@ export function RelationGraph({ reading, claim, matches, current, trail }: Props
     if (via) graph.current?.scrollIntoView?.({ block: 'start' });
   }, [via, root.id]);
   const node = root.roles.find((r) => r.entity_id === via);
-  const choices = neighbours(reading, matches, root, via);
-  const selected = choices.find((b) => b.relation.id === id);
+  const { choices, selected } = lead;
   const choose = (entity: string, branch?: string) =>
     update(graphSelection(params, claim.claim_id, root.id, entity, branch), { replace: true });
   const toggle = (entity: string) => {
@@ -343,6 +342,7 @@ export function RelationGraph({ reading, claim, matches, current, trail }: Props
                 rootClaim={claim.claim_id}
                 reading={reading}
                 branch={selected}
+                request={lead.request}
                 current={current}
                 rootTrail={trail}
                 via={via}
@@ -407,6 +407,7 @@ function Neighbour({
   rootClaim,
   reading,
   branch,
+  request,
   current,
   rootTrail,
   via,
@@ -414,6 +415,7 @@ function Neighbour({
   reading: InferenceRead;
   rootClaim: string;
   branch: Branch;
+  request: ExplanationRequest;
   current: Finding;
   rootTrail: ReadingTrail;
   via: string;
@@ -421,11 +423,7 @@ function Neighbour({
   const { t } = useTranslation();
   const [params, update] = useSearchParams();
   const { claim, relation } = branch;
-  const request = useAsyncResource({
-    deps: [reading, claim],
-    load: () => getExplanation(reading.entity_id, claim.claim_id),
-  });
-  if (!request.data) return <ReadingState request={request} />;
+  if (request.loading || !request.data) return <ReadingState request={request} />;
   const row = bindEvidence(reading, claim, request.data)?.find(
     (r) => r.relation.id === relation.id,
   );
