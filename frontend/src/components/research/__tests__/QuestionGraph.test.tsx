@@ -20,6 +20,9 @@ vi.mock('../../../api/entities', () => ({
   getEntity: async () => ({ slug: topic.slug, id: topic.entity }),
 }));
 vi.mock('../../../api/inferences', () => ({ getInferenceForEntity: vi.fn() }));
+vi.mock('../../../api/explanations', () => ({
+  getExplanation: vi.fn().mockRejectedValue(new Error('Unavailable explanation')),
+}));
 vi.mock('../../../api/physicianExamples', () => ({
   listTopicCards: async () => [],
   listPhysicianExamples: async () => [],
@@ -53,6 +56,40 @@ function open(lang: 'fr' | 'en', extra = '', stale = false) {
 }
 afterEach(() => vi.unstubAllGlobals());
 describe('From a physician question to the evidence graph', () => {
+  it.each(['fr', 'en'] as const)(
+    'returns to the same selection from a physician question and its graph detail (%s)',
+    async (lang) => {
+      const filters = '&area=pain&goal=treatment&first=need&facet=effect';
+      open(lang, filters + '&resume=private');
+      expect(await screen.findByText(topic.question[lang])).toBeVisible();
+      const name = lang === 'fr' ? 'Retour à mon parcours' : 'Back to my selection';
+      const back = () => screen.getByRole('link', { name });
+      const home = '/?q=acupuncture' + filters + '&catalog=fibro';
+      expect(back()).toHaveAttribute('href', home + '&mode=physician');
+      fireEvent.click(screen.getAllByRole('tab')[1]);
+      expect(back()).toHaveAttribute('href', home);
+      expect(screen.getByTestId('query')).not.toHaveTextContent('private');
+      const link = document.querySelector<HTMLAnchorElement>('a[href*="claim="]')!;
+      const target = new URL(link.href);
+      expect(target.searchParams.get('first')).toBe('need');
+      expect(target.searchParams.get('facet')).toBe('effect');
+      fireEvent.click(link);
+      await waitFor(() => expect(screen.getByTestId('query')).toHaveTextContent('claim='));
+      expect(back()).toHaveAttribute('href', home);
+      fireEvent.click(back());
+      expect(screen.getByTestId('query').textContent).toBe(home.slice(1));
+    },
+  );
+  it('does not expose a review link or load a physician selection in a review context', async () => {
+    open('en', '&goal=treatment&fromReview=private');
+    expect(await screen.findByRole('tab', { name: 'Researcher' })).toBeVisible();
+    expect(screen.queryByText(topic.question.en)).toBeNull();
+    expect(document.querySelector('a[href*="private"]')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Back to my selection' })).toHaveAttribute(
+      'href',
+      '/?q=acupuncture&goal=treatment&catalog=fibro&mode=physician',
+    );
+  });
   it.each(['fr', 'en'] as const)(
     'reports an unavailable batch without replacing the question with other findings (%s)',
     async (lang) => {

@@ -8,6 +8,7 @@ import { SectionCard } from '../ui';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { originalPassage } from './readingTrail';
 import { physicianSelection } from './physicianLinks';
+import { discoverySelection, publicReadingParams } from './discoveryLinks';
 import { ReadingNotice } from './ReadingNotice';
 import { listPhysicianExamples, listTopicCards } from '../../api/physicianExamples';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
@@ -29,7 +30,7 @@ export function ReadingModes({ selection }: { selection?: StudyReading }) {
       aria-label={t('journeys.reading')}
       value={params.get('mode') === 'physician' ? 'physician' : 'research'}
       onChange={(_, mode) => {
-        const next = new URLSearchParams(params);
+        const next = publicReadingParams(params);
         if (mode === 'physician') next.set('mode', mode);
         else {
           next.delete('mode');
@@ -114,6 +115,7 @@ export function Physician({
         care: card.entry,
         edition: card.revision,
         option: branch.id,
+        ...discoverySelection(params),
         ...(params.has('q') ? { q: params.get('q')! } : {}),
       });
       return [{ card, branch, pair, href: '/?' + query }];
@@ -139,7 +141,7 @@ export function Physician({
       return passage ? [{ claim: claim.claim_id, id, passage }] : [];
     }),
   );
-  const research = new URLSearchParams(params);
+  const research = publicReadingParams(params);
   research.delete('mode');
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   return (
@@ -193,6 +195,7 @@ export function Physician({
             {located.map(({ id, passage, claim }) => {
               const next = new URLSearchParams({
                 ...physicianSelection(params),
+                ...discoverySelection(params),
                 ...(params.has('q') ? { q: params.get('q')! } : {}),
                 topic: slug,
                 claim,

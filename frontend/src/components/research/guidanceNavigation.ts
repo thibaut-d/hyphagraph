@@ -1,6 +1,7 @@
 import type { RelationRead } from '../../types/relation';
 import type { SourceRead } from '../../types/source';
 import { physicianSelection } from './physicianLinks';
+import { discoverySelection } from './discoveryLinks';
 import { selectedRelation } from './readingTrail';
 
 export type DocumentFilters = { search: string; kind: string };
@@ -28,7 +29,7 @@ export function physicianQuery(search: string) {
     'topic',
     'context',
     'q',
-    'catalog',
+    ...Object.keys(discoverySelection(params)),
     'claim',
     'relation',
     ...Object.keys(physicianSelection(params)),

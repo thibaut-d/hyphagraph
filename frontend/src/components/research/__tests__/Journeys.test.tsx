@@ -124,6 +124,18 @@ describe('Research and clinical reading', () => {
       '/?mode=physician&topic=exercise&context=sleep&care=treatment&edition=current&option=walk&q=walk',
     );
   });
+  it('keeps discovery filters on related questions and the research link', async () => {
+    topic('exercise', '&area=pain&goal=treatment&catalog=&q=walk&resume=private');
+    const related = await screen.findByRole('link', { name: 'Which studies?' });
+    expect(related).toHaveAttribute(
+      'href',
+      '/?mode=physician&topic=exercise&context=sleep&care=treatment&edition=current&option=walk&area=pain&goal=treatment&catalog=&q=walk',
+    );
+    expect(screen.getByText('physicianFind.graph')).toHaveAttribute(
+      'href',
+      '/?topic=exercise&area=pain&goal=treatment&catalog=&q=walk',
+    );
+  });
   it('shows only cards whose topic and every selected relation match the context', async () => {
     const card = {
       id: 'public',

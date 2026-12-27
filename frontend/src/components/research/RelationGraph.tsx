@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { discoveryOrigin, publicReadingParams } from './discoveryLinks';
 import {
   Alert,
   Autocomplete,
@@ -242,7 +243,8 @@ interface Props {
 
 export function RelationGraph({ reading, claim, matches, current, trail, lead }: Props) {
   const { t, i18n } = useTranslation();
-  const [params, update] = useSearchParams();
+  const [query, update] = useSearchParams();
+  const params = publicReadingParams(query);
   const via = params.get('via') ?? '';
   const id = params.get('branch');
   const root = current.relation;
@@ -350,7 +352,13 @@ export function RelationGraph({ reading, claim, matches, current, trail, lead }:
             )}
             <Link
               component={RouterLink}
-              to={'?topic=' + encodeURIComponent(node.entity_slug || node.entity_id)}
+              to={
+                '?' +
+                new URLSearchParams({
+                  topic: node.entity_slug || node.entity_id,
+                  ...discoveryOrigin(params),
+                })
+              }
               sx={{ py: 1 }}
             >
               {t('research.allNode', { name: name(node, trail.members, i18n.language) })}
@@ -421,7 +429,8 @@ function Neighbour({
   via: string;
 }) {
   const { t } = useTranslation();
-  const [params, update] = useSearchParams();
+  const [query, update] = useSearchParams();
+  const params = publicReadingParams(query);
   const { claim, relation } = branch;
   if (request.loading || !request.data) return <ReadingState request={request} />;
   const row = bindEvidence(reading, claim, request.data)?.find(
