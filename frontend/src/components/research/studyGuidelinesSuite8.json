@@ -27,15 +27,15 @@
       "edition": "2025-06",
       "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
-      "locator": "§ 2.2.2 · R.32–33 · pp. 16–17",
-      "scope": "context",
+      "locator": "p. 16 · R.31",
+      "scope": "direct",
       "statement": {
-        "fr": "La HAS préconise une activité physique adaptée lorsque les niveaux d’activité sont insuffisants et que la pratique autonome en sécurité est difficile. Une évaluation médicale précède la prescription.",
-        "en": "HAS advises adapted physical activity when activity levels are insufficient and safe independent exercise is difficult. Medical assessment precedes prescription."
+        "fr": "Pour la fibromyalgie de l’adulte, la HAS recommande une activité physique progressive, choisie et bien tolérée. Elle décrit des bénéfices sur les capacités fonctionnelles, la fatigue et les activités quotidiennes.",
+        "en": "For adults with fibromyalgia, HAS recommends gradual, well-tolerated physical activity chosen by the person. It describes benefits for function, fatigue and everyday activities."
       },
       "limits": {
-        "fr": "Ces recommandations précisent le cadre de la prescription. Elles ne donnent pas ces estimations du retentissement à 12 ou 48 semaines.",
-        "en": "These recommendations address prescribing conditions. They do not provide these estimates of impact at 12 or 48 weeks."
+        "fr": "Le retentissement global mesuré par le FIQ à 12 ou 48 semaines relève de la revue. La HAS ne donne pas ces écarts.",
+        "en": "The review measures overall impact with the FIQ at 12 or 48 weeks. HAS does not provide these estimates."
       },
       "checked_on": "2026-12-27"
     }
