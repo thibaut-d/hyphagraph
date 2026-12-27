@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ArticlePassage } from './ArticlePassage';
 import { StudyAnchorNotice } from './StudyAnchorNotice';
 import { opposed } from './researchSelection';
-import { studyNotices, type StudyReading } from './studyReading';
+import { studyFlags, studyNotices, type StudyReading } from './studyReading';
 import fr from './studyHistory.fr.json';
 import en from './studyHistory.en.json';
 
@@ -95,6 +95,49 @@ function ReleaseHistory({ events, lang }: { events: Release[]; lang: Language })
   );
 }
 
+// Both surfaces use the same notices. Keep the archived wording and show
+// the notice URL once as a link. Its presence never determines attribution.
+export function StudyCautions({
+  study,
+  lang,
+  history = false,
+}: {
+  study: Reading['study'];
+  lang: Language;
+  history?: boolean;
+}) {
+  const { retracted, trialNote } = studyFlags(study);
+  const x = copy[lang];
+  const notice = pubmed('38393296');
+  return (
+    <>
+      {studyNotices(study, lang).map((text) => (
+        <Typography key={text} variant="body2">
+          {trialNote
+            ? text
+                .split(notice)
+                .map((part) => part.trim())
+                .join(' ')
+                .trim()
+            : text}
+        </Typography>
+      ))}
+      {trialNote && <Typography variant="body2">{x[trialNote]}</Typography>}
+      {retracted && history && <Typography variant="body2">{x.retraction}</Typography>}
+      {(trialNote || retracted) && (
+        <>
+          <Link {...external} href={pubmed('23328343')}>
+            {x.trial} · PMID 23328343
+          </Link>
+          <Link {...external} href={notice}>
+            {x.withdrawal} · {displayDate('2024-04-01', lang)} · PMID 38393296
+          </Link>
+        </>
+      )}
+    </>
+  );
+}
+
 // Public notices and checks for the exact documented findings. These are not changes to the graph.
 function DocumentaryNotes({ reading, lang }: { reading: Reading; lang: Language }) {
   const x = copy[lang];
@@ -124,16 +167,9 @@ function DocumentaryNotes({ reading, lang }: { reading: Reading; lang: Language 
         </Link>
       </>
     );
-  if (has('35345623') && has('35010319'))
+  if (studyFlags(reading.study).retracted)
     return (
       <>
-        <Typography variant="body2">{x.retraction}</Typography>
-        <Link {...external} href={pubmed('23328343')}>
-          {x.trial} · PMID 23328343
-        </Link>
-        <Link {...external} href={pubmed('38393296')}>
-          {x.withdrawal} · {displayDate('2024-04-01', lang)}
-        </Link>
         <Link {...external} href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8957446/#fig3">
           Yang · {x.figure} 3 · {(4.6).toLocaleString(lang)} %
         </Link>
@@ -333,11 +369,7 @@ function HistoryBody({
         <Typography component="h3" variant="subtitle1" fontWeight={700}>
           {x.notice}
         </Typography>
-        {studyNotices(study, lang).map((text) => (
-          <Typography key={text} variant="body2">
-            {text}
-          </Typography>
-        ))}
+        <StudyCautions study={study} lang={lang} history />
         <DocumentaryNotes reading={reading} lang={lang} />
       </Stack>
       <Stack gap={0.75}>
