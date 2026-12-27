@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-27`, after PAIN-MA-280) contains 2,895
-selected sources, 21,320 active relations, 643 sources with zero admitted
+The last verified snapshot (`2026-12-27`, after PAIN-MA-282) contains 2,895
+selected sources, 21,371 active relations, 626 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-280/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-282/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -5369,14 +5369,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,262 active relations, 658 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-281/verifie.csv`.
   - PMIDs: 22024145, 21389791, 21332036, 20467896, 20412064, 19602448, 19471254, 19364994, 19001059, 18465170.
-- [ ] PAIN-MA-282 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-282 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:29:08Z | Done: 2026-12-27T00:35:15Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-282/BRIEF.md` (irritable bowel syndrome brief as in
+    PAIN-MA-97, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all.
+  - group a: set to uncertain the tegaserod rows of the Cochrane review 17943807 (chronic constipation, or pooled with IBS-C) and the single-trial pizotifen and famotidine rows of the Cochrane paediatric drug review 18254013 (pub2, updated by 24532249). SERT polymorphism rows of 17877505 ('respectively' mapping, all neutral) and the neutral paediatric diet rows of 18254014 (pub2, updated by 19160214) are kept. 18095162 (single-centre percentages, bare P values) stays without relation. Unpaywall: five closed.
+  - group b: set to uncertain the placebo response row of 17640177 (placebo-arm proportion). Post-infectious rows of 17661757 and 16928253 are kept (two exposure slugs to check at resolution). 16842449 (narrative; Wiley answered a bot-check 403) and 16316880 (median response without interval) stay without relation. Unpaywall: four closed, one bronze.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (significance without estimate, narrative, implausible interval, medians, correlations).
+  - Admitted 21 of 21 under the ingestion lock, after a demo backup (`hyphagraph-20261227T003400Z-pre-pain-ma-282.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 21: 9 neutral, 6 supports, 6 uncertain.
+  - Entity resolution: abdominal-pain-frequency -> abdominal-pain (1). New slugs to watch: intestinal-infection, infectious-gastroenteritis (one concept? check), pizotifen, famotidine, recurrent-abdominal-pain, abdominal-migraine.
+  - Corpus after: 21,371 active relations, 626 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-282/verifie.csv`.
   - PMIDs: 18254014, 18254013, 18095162, 17943807, 17877505, 17661757, 17640177, 16928253, 16842449, 16316880.
-- [ ] PAIN-MA-283 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-283 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:29:11Z | Done: 2026-12-27T00:35:12Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-283/BRIEF.md` (low back pain brief as in
+    PAIN-MA-100, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all.
+  - group a: set to uncertain the booster-session row of 28087567 (accepted manuscript on ORA; osteoarthritis-only estimate). Network rows of 27831982 (direction stated in the abstract; asymmetric Bayesian intervals) are kept. 27723170 (accuracy ranges; Wiley answered 403), 27554077 (effect sizes without interval) and 27501800 (vote counts) stay without relation. Unpaywall: three closed, one green, one bronze.
+  - group b: set to uncertain the graded exposure vs graded activity rows of 26235368 (SMD sign reoriented from the wording, one bound at 0.003; Zenodo copy is a preliminary version, not read). Its graded activity vs control rows and the opioid row of 27213267 are kept. 27075679 (narrative; erratum not checked), 27042787 (within-arm change, no DOI) and 26406211 (no estimates) stay without relation. Unpaywall: three closed, one green, one not checked.
+  - Nine sources are abstract only (Europe PMC lists none in PMC; no other review versions found). Drafters' deferrals accepted: see disposition.csv (ranges, narrative, within-arm change, effect sizes without interval, rankings, moderator slopes).
+  - Admitted 12 of 12 under the ingestion lock, after a demo backup (`hyphagraph-20261227T003205Z-pre-pain-ma-283.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 12: 8 supports, 3 uncertain, 1 neutral.
+  - Entity resolution: pain-intensity -> pain (1). New slugs to watch: graded-activity, graded-exposure, total-disc-replacement, exercise-and-cognitive-behavioral-therapy, physiotherapist-booster-sessions, exercise-adherence.
+  - Corpus after: 21,332 active relations, 639 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-283/verifie.csv`.
   - PMIDs: 28087567, 27831982, 27723170, 27554077, 27501800, 27213267, 27075679, 27042787, 26406211, 26235368.
-- [ ] PAIN-MA-284 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-284 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:29:12Z | Done: 2026-12-27T00:35:13Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-284/BRIEF.md` (low back pain brief as in
+    PAIN-MA-100, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all.
+  - group a: set to uncertain the supporting rows of 25681408 (mixed comparator), 25575094 (another estimate outside its interval; ZHAW copy is a submitted version), 25503883 (erratum listed and not read) and the Cochrane ultrasound review 24627326 (pub2, updated by pub3 PMID 32623724, which is in the corpus). Neutral rows are kept. 24480940 (variance shares, narrative) stays without relation. Unpaywall: three closed, two green.
+  - group b: the drug therapy rows of 24284847 were already uncertain (SMDs above 3, comparator not stated; no DOI, so no Unpaywall check); its tramadol row and the lumbar fusion row of 23820296 are neutral and kept. 24138020 (cost model, statements without estimate), 23585633 and 23370072 (qualitative syntheses) stay without relation. Unpaywall: three closed, one green (submitted version, not read), one not checked.
+  - All ten sources are abstract only for their spans (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (values that differ between abstract and manuscript, estimates outside their interval, no estimate, cost models, qualitative themes, imputed values).
+  - Admitted 18 of 18 under the ingestion lock, after a demo backup (`hyphagraph-20261227T003305Z-pre-pain-ma-284.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 18: 11 uncertain, 7 neutral.
+  - Entity resolution: pain-intensity -> pain (8), withdrawal-due-to-lack-of-efficacy -> lack-of-efficacy-withdrawal (1). New slugs to watch: lumbar-reposition-absolute-error, lumbar-reposition-constant-error, therapeutic-ultrasound-plus-exercise, partial-opioid-agonists.
+  - Corpus after: 21,350 active relations, 633 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-284/verifie.csv`.
   - PMIDs: 25681408, 25575094, 25503883, 24627326, 24480940, 24284847, 24138020, 23820296, 23585633, 23370072.
 - [ ] PAIN-MA-285 Review 10 low back pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
   - Owner: unassigned
