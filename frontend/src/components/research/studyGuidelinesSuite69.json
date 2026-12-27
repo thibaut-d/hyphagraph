@@ -80,15 +80,15 @@
       "edition": "2019-03",
       "title": "Prise en charge du patient présentant une lombalgie commune",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
-      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
-      "scope": "context",
+      "locator": "p. 5 · Tableau 1 · Activités physiques adaptées · grade B",
+      "scope": "direct",
       "statement": {
-        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
-        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+        "fr": "Après diagnostic de lombalgie commune, la HAS place les activités physiques adaptées en première intention. L’activité est progressive, fractionnée et choisie selon les préférences de la personne.",
+        "en": "Once non-specific low back pain has been diagnosed, HAS places adapted physical activity in first-line care. Activity is gradual, spread over shorter periods and guided by the person’s preferences."
       },
       "limits": {
-        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
-        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+        "fr": "La recommandation est indépendante des résultats de la revue, qui inclut un essai rétracté. Elle ne confirme pas ses estimations.",
+        "en": "The guidance is independent of the review, which includes a retracted trial. It does not confirm the estimates."
       },
       "checked_on": "2026-12-27"
     },
@@ -98,15 +98,15 @@
       "edition": "2019-03",
       "title": "Prise en charge du patient présentant une lombalgie commune",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
-      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
-      "scope": "context",
+      "locator": "p. 5 · Tableau 1 · Réadaptation pluridisciplinaire · grade B",
+      "scope": "direct",
       "statement": {
-        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
-        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+        "fr": "La HAS envisage en troisième intention une réadaptation pluridisciplinaire pour une lombalgie ou une douleur radiculaire persistante, si des obstacles psychosociaux freinent le rétablissement ou après échec des soins actifs recommandés.",
+        "en": "HAS considers multidisciplinary rehabilitation as a third-line option for persistent low back or radicular pain when psychosocial barriers hinder recovery or recommended active care has failed."
       },
       "limits": {
-        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
-        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+        "fr": "Cette option est conditionnelle. La recommandation ne résout pas l’incertitude liée à l’essai rétracté inclus dans la revue.",
+        "en": "This option is conditional. The guidance does not resolve uncertainty about the retracted trial included in the review."
       },
       "checked_on": "2026-12-27"
     },

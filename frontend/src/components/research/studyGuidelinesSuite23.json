@@ -138,15 +138,15 @@
       "edition": "2019-03",
       "title": "Prise en charge du patient présentant une lombalgie commune",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
-      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
-      "scope": "context",
+      "locator": "p. 5 · Tableau 1 · Réadaptation pluridisciplinaire · grade B",
+      "scope": "direct",
       "statement": {
-        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
-        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+        "fr": "La HAS envisage en troisième intention une réadaptation pluridisciplinaire pour une lombalgie ou une douleur radiculaire persistante, si des obstacles psychosociaux freinent le rétablissement ou après échec des soins actifs recommandés.",
+        "en": "HAS considers multidisciplinary rehabilitation as a third-line option for persistent low back or radicular pain when psychosocial barriers hinder recovery or recommended active care has failed."
       },
       "limits": {
-        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
-        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+        "fr": "La HAS décrit le programme pluridisciplinaire dans son ensemble. Elle ne classe pas ses composantes ni leurs effets à court terme. L’alerte sur un essai rétracté concerne la revue.",
+        "en": "HAS discusses the multidisciplinary programme as a whole. It does not rank components or their short-term effects. The retracted-trial notice concerns the review."
       },
       "checked_on": "2026-12-27"
     },
@@ -156,15 +156,15 @@
       "edition": "2019-03",
       "title": "Prise en charge du patient présentant une lombalgie commune",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
-      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
-      "scope": "context",
+      "locator": "p. 5 · Tableau 1 · Réadaptation pluridisciplinaire · grade B",
+      "scope": "direct",
       "statement": {
-        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
-        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+        "fr": "La HAS envisage en troisième intention une réadaptation pluridisciplinaire pour une lombalgie ou une douleur radiculaire persistante, si des obstacles psychosociaux freinent le rétablissement ou après échec des soins actifs recommandés.",
+        "en": "HAS considers multidisciplinary rehabilitation as a third-line option for persistent low back or radicular pain when psychosocial barriers hinder recovery or recommended active care has failed."
       },
       "limits": {
-        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
-        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+        "fr": "La HAS décrit le programme pluridisciplinaire dans son ensemble. Elle ne classe pas ses composantes ni leurs effets à court terme. L’alerte sur un essai rétracté concerne la revue.",
+        "en": "HAS discusses the multidisciplinary programme as a whole. It does not rank components or their short-term effects. The retracted-trial notice concerns the review."
       },
       "checked_on": "2026-12-27"
     },
@@ -174,15 +174,15 @@
       "edition": "2019-03",
       "title": "Prise en charge du patient présentant une lombalgie commune",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
-      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
-      "scope": "context",
+      "locator": "p. 5 · Tableau 1 · Réadaptation pluridisciplinaire · grade B",
+      "scope": "direct",
       "statement": {
-        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
-        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+        "fr": "La HAS envisage en troisième intention une réadaptation pluridisciplinaire pour une lombalgie ou une douleur radiculaire persistante, si des obstacles psychosociaux freinent le rétablissement ou après échec des soins actifs recommandés.",
+        "en": "HAS considers multidisciplinary rehabilitation as a third-line option for persistent low back or radicular pain when psychosocial barriers hinder recovery or recommended active care has failed."
       },
       "limits": {
-        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
-        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+        "fr": "La HAS décrit le programme pluridisciplinaire dans son ensemble. Elle ne classe pas ses composantes ni leurs effets à court terme. L’alerte sur un essai rétracté concerne la revue.",
+        "en": "HAS discusses the multidisciplinary programme as a whole. It does not rank components or their short-term effects. The retracted-trial notice concerns the review."
       },
       "checked_on": "2026-12-27"
     }

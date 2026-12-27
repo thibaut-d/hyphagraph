@@ -43,16 +43,16 @@
       "source": "Haute Autorité de santé (HAS)",
       "edition": "2019-03",
       "title": "Prise en charge du patient présentant une lombalgie commune",
-      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
-      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=6",
+      "locator": "p. 6 · Tableau 2 · Gabapentinoïdes · notes c et d",
       "scope": "context",
       "statement": {
-        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
-        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+        "fr": "La HAS distingue une poussée aiguë, où les gabapentinoïdes ne sont pas indiqués, d’une radiculalgie chronique à composante neuropathique, où ils peuvent être envisagés après évaluation des bénéfices et des risques. Elle rappelle l’information sur les effets indésirables.",
+        "en": "HAS distinguishes an acute flare, for which gabapentinoids are not indicated, from chronic radicular pain with a neuropathic component, where they may be considered after weighing benefits and risks. It stresses discussing adverse effects."
       },
       "limits": {
-        "fr": "Le passage sur les thérapies cognitives ne traite pas des effets des gabapentinoïdes.",
-        "en": "The cognitive therapy passage does not address gabapentinoid effects."
+        "fr": "La fiche ne chiffre pas les événements étudiés et ne généralise pas cette indication à la lombalgie sans radiculalgie neuropathique.",
+        "en": "The guidance does not quantify the events studied or extend this indication to back pain without neuropathic radicular pain."
       },
       "checked_on": "2026-12-27"
     },
@@ -61,16 +61,16 @@
       "source": "Haute Autorité de santé (HAS)",
       "edition": "2019-03",
       "title": "Prise en charge du patient présentant une lombalgie commune",
-      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
-      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=6",
+      "locator": "p. 6 · Tableau 2 · Gabapentinoïdes · notes c et d",
       "scope": "context",
       "statement": {
-        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
-        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+        "fr": "La HAS distingue une poussée aiguë, où les gabapentinoïdes ne sont pas indiqués, d’une radiculalgie chronique à composante neuropathique, où ils peuvent être envisagés après évaluation des bénéfices et des risques. Elle rappelle l’information sur les effets indésirables.",
+        "en": "HAS distinguishes an acute flare, for which gabapentinoids are not indicated, from chronic radicular pain with a neuropathic component, where they may be considered after weighing benefits and risks. It stresses discussing adverse effects."
       },
       "limits": {
-        "fr": "Le passage sur les thérapies cognitives ne traite pas des effets des gabapentinoïdes.",
-        "en": "The cognitive therapy passage does not address gabapentinoid effects."
+        "fr": "La fiche ne chiffre pas les événements étudiés et ne généralise pas cette indication à la lombalgie sans radiculalgie neuropathique.",
+        "en": "The guidance does not quantify the events studied or extend this indication to back pain without neuropathic radicular pain."
       },
       "checked_on": "2026-12-27"
     },
@@ -134,15 +134,15 @@
       "edition": "2019-03",
       "title": "Prise en charge du patient présentant une lombalgie commune",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
-      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
-      "scope": "context",
+      "locator": "p. 5 · Tableau 1 · Éducation à la neurophysiologie de la douleur · accord d’experts",
+      "scope": "direct",
       "statement": {
-        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
-        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+        "fr": "La HAS situe l’éducation à la neurophysiologie de la douleur en deuxième intention pour une lombalgie chronique ou à risque de chronicité. Il s’agit d’un accord d’experts.",
+        "en": "HAS places pain neurophysiology education in second-line care for chronic low back pain or when chronicity is a risk. This is based on expert consensus."
       },
       "limits": {
-        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
-        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+        "fr": "La place de cette intervention ne quantifie ni la baisse de douleur ni sa durée. Les échéances regroupées dans la revue peuvent inclure les mêmes participants.",
+        "en": "The care pathway does not quantify pain relief or its duration. The pooled time points in the review may include the same participants."
       },
       "checked_on": "2026-12-27"
     },

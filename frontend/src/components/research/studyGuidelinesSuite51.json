@@ -4,91 +4,91 @@
   "entries": [
     {
       "slug": "emotional-well-being",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=9",
+      "locator": "p. 9 · Qualité de vie · EHP-30 et EHP-5 (NP3) · grade C",
       "scope": "context",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Le CNGOF et la HAS recommandent d’évaluer la qualité de vie en cas d’endométriose symptomatique. Ils citent l’EHP-30 et sa version courte, l’EHP-5, parmi les questionnaires spécifiques validés en français.",
+        "en": "CNGOF and HAS recommend assessing quality of life in symptomatic endometriosis. They identify the EHP-30 and its short version, the EHP-5, as disease-specific questionnaires validated in French."
       },
       "limits": {
-        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
-        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+        "fr": "La validation du questionnaire ne démontre pas l’effet du rélugolix sur ce domaine. La recommandation de 2017 concerne le choix de la mesure.",
+        "en": "Validation of the questionnaire does not establish the effect of relugolix on this domain. The 2017 recommendation concerns measurement."
       },
       "checked_on": "2026-12-27"
     },
     {
       "slug": "social-support",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=9",
+      "locator": "p. 9 · Qualité de vie · EHP-30 et EHP-5 (NP3) · grade C",
       "scope": "context",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Le CNGOF et la HAS recommandent d’évaluer la qualité de vie en cas d’endométriose symptomatique. Ils citent l’EHP-30 et sa version courte, l’EHP-5, parmi les questionnaires spécifiques validés en français.",
+        "en": "CNGOF and HAS recommend assessing quality of life in symptomatic endometriosis. They identify the EHP-30 and its short version, the EHP-5, as disease-specific questionnaires validated in French."
       },
       "limits": {
-        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
-        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+        "fr": "La validation du questionnaire ne démontre pas l’effet du rélugolix sur ce domaine. La recommandation de 2017 concerne le choix de la mesure.",
+        "en": "Validation of the questionnaire does not establish the effect of relugolix on this domain. The 2017 recommendation concerns measurement."
       },
       "checked_on": "2026-12-27"
     },
     {
       "slug": "ehp-30-pain-domain",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=9",
+      "locator": "p. 9 · Qualité de vie · EHP-30 et EHP-5 (NP3) · grade C",
       "scope": "context",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Le CNGOF et la HAS recommandent d’évaluer la qualité de vie en cas d’endométriose symptomatique. Ils citent l’EHP-30 et sa version courte, l’EHP-5, parmi les questionnaires spécifiques validés en français.",
+        "en": "CNGOF and HAS recommend assessing quality of life in symptomatic endometriosis. They identify the EHP-30 and its short version, the EHP-5, as disease-specific questionnaires validated in French."
       },
       "limits": {
-        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
-        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+        "fr": "La validation du questionnaire ne démontre pas l’effet du rélugolix sur ce domaine. La recommandation de 2017 concerne le choix de la mesure.",
+        "en": "Validation of the questionnaire does not establish the effect of relugolix on this domain. The 2017 recommendation concerns measurement."
       },
       "checked_on": "2026-12-27"
     },
     {
       "slug": "control-and-powerlessness",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=9",
+      "locator": "p. 9 · Qualité de vie · EHP-30 et EHP-5 (NP3) · grade C",
       "scope": "context",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Le CNGOF et la HAS recommandent d’évaluer la qualité de vie en cas d’endométriose symptomatique. Ils citent l’EHP-30 et sa version courte, l’EHP-5, parmi les questionnaires spécifiques validés en français.",
+        "en": "CNGOF and HAS recommend assessing quality of life in symptomatic endometriosis. They identify the EHP-30 and its short version, the EHP-5, as disease-specific questionnaires validated in French."
       },
       "limits": {
-        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
-        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+        "fr": "La validation du questionnaire ne démontre pas l’effet du rélugolix sur ce domaine. La recommandation de 2017 concerne le choix de la mesure.",
+        "en": "Validation of the questionnaire does not establish the effect of relugolix on this domain. The 2017 recommendation concerns measurement."
       },
       "checked_on": "2026-12-27"
     },
     {
       "slug": "self-image",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=9",
+      "locator": "p. 9 · Qualité de vie · EHP-30 et EHP-5 (NP3) · grade C",
       "scope": "context",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Le CNGOF et la HAS recommandent d’évaluer la qualité de vie en cas d’endométriose symptomatique. Ils citent l’EHP-30 et sa version courte, l’EHP-5, parmi les questionnaires spécifiques validés en français.",
+        "en": "CNGOF and HAS recommend assessing quality of life in symptomatic endometriosis. They identify the EHP-30 and its short version, the EHP-5, as disease-specific questionnaires validated in French."
       },
       "limits": {
-        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
-        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+        "fr": "La validation du questionnaire ne démontre pas l’effet du rélugolix sur ce domaine. La recommandation de 2017 concerne le choix de la mesure.",
+        "en": "Validation of the questionnaire does not establish the effect of relugolix on this domain. The 2017 recommendation concerns measurement."
       },
       "checked_on": "2026-12-27"
     },
@@ -166,19 +166,19 @@
     },
     {
       "slug": "acupuncture-or-moxibustion",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=23",
+      "locator": "p. 23 · Acupuncture · qualité de vie (NP4) · accord d’experts p. 24",
       "scope": "context",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Le CNGOF et la HAS mentionnent une amélioration possible de la qualité de vie avec l’acupuncture. Selon l’accord d’experts, ces approches peuvent être envisagées en complément de la prise en charge médicale.",
+        "en": "CNGOF and HAS note possible improvement in quality of life with acupuncture. Expert consensus allows such approaches to be considered alongside medical care."
       },
       "limits": {
-        "fr": "Repère clinique indépendant. Ce passage ne valide ni les valeurs ni les comparaisons de cette fiche.",
-        "en": "Separate clinical context. The passage does not validate this card’s values or contrasts."
+        "fr": "Ce texte concerne la qualité de vie. Il ne compare pas les douleurs sous acupuncture et moxibustion et ne couvre pas toutes les interventions du réseau.",
+        "en": "This text concerns quality of life. It does not compare pain under acupuncture and moxibustion or cover every intervention in the network."
       },
       "checked_on": "2026-12-27"
     },
