@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-27`, after PAIN-MA-289) contains 2,895
-selected sources, 21,461 active relations, 598 sources with zero admitted
+The last verified snapshot (`2026-12-27`, after PAIN-MA-292) contains 2,895
+selected sources, 21,534 active relations, 578 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-289/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-292/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -5486,14 +5486,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,417 active relations, 610 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-290/verifie.csv`.
   - PMIDs: 23835064, 23818412, 23235657, 23137770, 22760464, 22760463, 22760462, 22760461, 22760460, 22503162.
-- [ ] PAIN-MA-291 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-291 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:50:00Z | Done: 2026-12-27T00:55:32Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-291/BRIEF.md` (fibromyalgia brief as in
+    PAIN-MA-101, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 200k tokens in all.
+  - group a: set to uncertain the arm-proportion rows of 22336767, 22120916 and 21973313 (nocebo and placebo rates; 22336767 also prints an implausible interval for another arm). Meditative movement rows of 22350253 and the drug vs placebo responder rows of 22120916 are kept; the exercise well-being rows of 22032521 (no DOI) were already uncertain. Unpaywall: four closed, one not checked.
+  - group b: abuse rows of 20722042 and the verum vs sham acupuncture row of 20100789 are kept; the psychological treatment rows of 20727679 were already uncertain (comparator not named). 21078630 (indirect comparisons without estimates) and 20598442 (path-analysis split) stay without relation. Unpaywall: five closed.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (implausible intervals, derived shares, correlations as inequalities, statements without estimate).
+  - Admitted 31 of 31 under the ingestion lock, after a demo backup (`hyphagraph-20261227T005324Z-pre-pain-ma-291.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 31: 17 uncertain, 13 supports, 1 neutral.
+  - Entity resolution: pain-intensity -> pain (4), psychological-interventions -> psychological-treatments (6), sleep-disturbance -> sleep-disturbances (3), cognitive-behavioral-therapy -> cognitive-behavioural-therapy (1). New slugs to watch: meditative-movement-therapy, painful-diabetic-peripheral-neuropathy, functional-status.
+  - Corpus after: 21,512 active relations, 584 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-291/verifie.csv`.
   - PMIDs: 22350253, 22336767, 22120916, 22032521, 21973313, 21078630, 20727679, 20722042, 20598442, 20100789.
-- [ ] PAIN-MA-292 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-292 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:50:02Z | Done: 2026-12-27T00:55:33Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-292/BRIEF.md` (fibromyalgia brief as in
+    PAIN-MA-101, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 200k tokens in all.
+  - group a: set to uncertain the supporting rows of 19608724 (hydrotherapy), 19177530 (multicomponent treatment) and 18464301 (aerobic exercise; no DOI), whose comparators are not stated, and of 19539427 (gabapentinoids; its sleep estimate equals its own bound). Neutral rows are kept. 19542792 (P inequalities, interaction tests) stays without relation. Unpaywall: four closed, one not checked.
+  - group b: set to uncertain the duloxetine adverse event row of 17937567 (raw percentages, P as an inequality; two pooled trials). The cyclobenzaprine row of 14872449 is kept. 18423826 (qualitative), 17714117 (narrative; academic.oup.com answered a bot-check 403) and 12218504 (vote counts) stay without relation. Unpaywall: five closed.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (P inequalities, estimates at their bound, narrative, qualitative syntheses, vote counts).
+  - Admitted 22 of 22 under the ingestion lock, after a demo backup (`hyphagraph-20261227T005421Z-pre-pain-ma-292.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 22: 18 uncertain, 3 neutral, 1 supports.
+  - Entity resolution: global-well-being -> well-being (1), tender-point-count -> tender-points (1), gabapentinoid -> gabapentinoids (5). New slugs to watch: hydrotherapy, multicomponent-treatment.
+  - Corpus after: 21,534 active relations, 578 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-292/verifie.csv`.
   - PMIDs: 19608724, 19542792, 19539427, 19177530, 18464301, 18423826, 17937567, 17714117, 14872449, 12218504.
-- [ ] PAIN-MA-293 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-293 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:50:03Z | Done: 2026-12-27T00:55:30Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-293/BRIEF.md` (temporomandibular disorder brief as in
+    PAIN-MA-98, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 200k tokens in all.
+  - group a: set to uncertain the TMJ lavage pain rows of 28132759 (effect measure and sign not named); its mouth-opening rows are neutral. The clinical protocol accuracy rows of 27765328 are kept (poor validity per the authors). 27889535 (P inequalities, internally inconsistent), 27697824 (narrative) and 27644588 (no estimates) stay without relation. Unpaywall: five closed.
+  - group b: set to uncertain the otologic prevalence rows of 27511214 (intervals labelled SD), the pain row of 26144684 (scale and sign not given) and the null reankylosis row of 26054446. The manual therapy mouth-opening row is kept; the ankylosis surgery rows of 26433770 were already uncertain (within-arm change; biblio.ugent.be answered 404). 25924094 (best-evidence statements) stays without relation. Unpaywall: four closed, one green.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (P inequalities, narrative, accuracy without interval, ranges, rankings).
+  - Admitted 20 of 20 under the ingestion lock, after a demo backup (`hyphagraph-20261227T005213Z-pre-pain-ma-293.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 20: 14 uncertain, 4 neutral, 1 supports, 1 contradicts.
+  - Entity resolution: none. New slugs to watch: temporomandibular-joint-lavage, clinical-diagnostic-protocols-for-temporomandibular-disorders, reankylosis, maximum-incisal-opening, active-mouth-opening.
+  - Corpus after: 21,481 active relations, 592 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-293/verifie.csv`.
   - PMIDs: 28132759, 27889535, 27765328, 27697824, 27644588, 27511214, 26433770, 26144684, 26054446, 25924094.
 - [ ] PAIN-MA-294 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
   - Owner: unassigned
