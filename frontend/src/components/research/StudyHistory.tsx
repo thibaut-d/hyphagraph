@@ -1,0 +1,299 @@
+import { useState } from 'react';
+import { Box, Divider, Link, Stack, Typography } from '@mui/material';
+import Open from '@mui/icons-material/OpenInNewRounded';
+import { Link as RouterLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ArticlePassage } from './ArticlePassage';
+import { opposed } from './researchSelection';
+import type { StudyReading } from './studyReading';
+import selections from './studySelections.json';
+import fr from './studyHistory.fr.json';
+import en from './studyHistory.en.json';
+
+type Reading = Extract<StudyReading, { stale: false }>;
+type Language = 'fr' | 'en';
+const copy = { fr, en } satisfies Record<Language, typeof en>;
+const summary = {
+  cursor: 'pointer',
+  color: 'primary.main',
+  fontWeight: 700,
+  py: 1.25,
+  minHeight: 44,
+};
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+
+function displayDate(raw: string | undefined, lang: Language) {
+  if (!raw || Number.isNaN(Date.parse(raw))) return copy[lang].missing;
+  return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(raw),
+  );
+}
+
+function pubmed(id: string) {
+  return 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
+}
+
+// Public notices and checks for the exact documented findings. These are not changes to the graph.
+function DocumentaryNotes({ reading, lang }: { reading: Reading; lang: Language }) {
+  const x = copy[lang];
+  const has = (id: string) => reading.results.some(({ pin }) => pin.pmid === id);
+  if (has('35140516') && has('31534469'))
+    return (
+      <>
+        <Typography variant="body2">{x.timing}</Typography>
+        <Link {...external} href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8820460/#t0001">
+          {x.schedules}
+        </Link>
+        <Typography variant="body2">{x.correction}</Typography>
+        <Link {...external} href={pubmed('42577540')}>
+          {x.correctionLink} · {displayDate('2026-08-09', lang)}
+        </Link>
+      </>
+    );
+  if (has('35052296'))
+    return (
+      <>
+        <Typography variant="body2">{x.direction}</Typography>
+        <Link
+          {...external}
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8775656/#sec3dot3dot1-healthcare-10-00132"
+        >
+          {x.directionLink}
+        </Link>
+      </>
+    );
+  if (has('35345623') && has('35010319'))
+    return (
+      <>
+        <Typography variant="body2">{x.retraction}</Typography>
+        <Link {...external} href={pubmed('23328343')}>
+          {x.trial} · PMID 23328343
+        </Link>
+        <Link {...external} href={pubmed('38393296')}>
+          {x.withdrawal} · {displayDate('2024-04-01', lang)}
+        </Link>
+        <Link {...external} href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8957446/#fig3">
+          Yang · {x.figure} 3 · {(4.6).toLocaleString(lang)} %
+        </Link>
+        <Link
+          {...external}
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8751135/#ijerph-19-00060-f002"
+        >
+          Petrucci · {x.figure} 2 · {(7.7).toLocaleString(lang)} %
+        </Link>
+      </>
+    );
+  return null;
+}
+
+function TechnicalDetails({ reading, lang }: { reading: Reading; lang: Language }) {
+  const { t } = useTranslation();
+  const x = copy[lang];
+  return (
+    <Box component="details">
+      <Box component="summary" sx={summary}>
+        {x.versions}
+      </Box>
+      <Stack
+        gap={1.5}
+        typography="body2"
+        sx={{ '& code': { userSelect: 'all', display: 'block', color: 'text.secondary' } }}
+      >
+        <div>
+          {x.subject}
+          <code>{reading.study.entity}</code>
+        </div>
+        {reading.results.map(({ pin, row }, index) => (
+          <Stack key={pin.relation} gap={0.75}>
+            <strong>
+              {index + 1} · {pin.author} · PMID {pin.pmid} · {pin.pmcid}
+            </strong>
+            <div>
+              {x.source}
+              <code>{pin.source}</code>
+            </div>
+            <div>
+              {t('study.sourceVersion')}
+              <code>{pin.sourceRevision}</code>
+            </div>
+            <div>
+              {x.claim}
+              <code>{pin.claim}</code>
+            </div>
+            <div>
+              {x.relation}
+              <code>{pin.relation}</code>
+            </div>
+            <div>
+              {t('study.resultVersion')}
+              <code>{pin.revision}</code>
+            </div>
+            <div>
+              {x.recorded} <code>{row.created_at || x.missing}</code>
+            </div>
+            <div>
+              {x.revised} <code>{row.updated_at || x.missing}</code>
+            </div>
+            <div>
+              {x.article} · SHA-256<code>{pin.document}</code>
+            </div>
+            <div>
+              {t('study.excerpt')} · SHA-256<code>{pin.excerpt}</code>
+            </div>
+          </Stack>
+        ))}
+        <div>
+          {x.output} · SHA-256<code>{selections.outputSha256}</code>
+        </div>
+        <Typography variant="body2" color="text.secondary">
+          {x.archive}
+        </Typography>
+      </Stack>
+    </Box>
+  );
+}
+
+function HistoryBody({
+  reading,
+  lang,
+  samePaper,
+}: {
+  reading: Reading;
+  lang: Language;
+  samePaper: boolean;
+}) {
+  const { t } = useTranslation();
+  const { study, results } = reading;
+  const x = copy[lang];
+
+  return (
+    <Stack gap={2} sx={{ mt: 1, typography: 'body2', minWidth: 0 }}>
+      <Stack gap={0.75}>
+        <Typography component="h3" variant="subtitle1" fontWeight={700}>
+          {x.selection}
+        </Typography>
+        <Typography fontWeight={600}>{study.question[lang]}</Typography>
+        <Typography variant="body2">
+          {x.method} {samePaper ? x.shared : x.separate}
+        </Typography>
+      </Stack>
+      <Stack gap={1.5}>
+        <Typography component="h3" variant="subtitle1" fontWeight={700}>
+          {x.extraction}
+        </Typography>
+        {results.map(({ pin, row, claim, location }, i) => (
+          <Stack
+            key={pin.relation}
+            gap={0.5}
+            sx={{ minWidth: 0, pl: 1.5, borderLeft: 2, borderColor: 'divider' }}
+          >
+            <Typography component="h4" fontWeight={700}>
+              {i + 1} · {pin.author} ({pin.year}) · {pin.timeframe[lang]}
+            </Typography>
+            <Typography variant="body2">
+              {t('study.comparator')} {pin.comparator[lang]}
+            </Typography>
+            <Typography variant="body2">{pin.finding[lang]}</Typography>
+            {opposed(claim) && (
+              <Typography variant="body2" fontWeight={700}>
+                {t('study.divergence')}
+              </Typography>
+            )}
+            <Typography variant="body2" color="text.secondary">
+              {x.recorded} {displayDate(row.created_at, lang)}
+              {row.updated_at !== row.created_at && (
+                <>
+                  {' '}
+                  · {x.revised} {displayDate(row.updated_at, lang)}
+                </>
+              )}
+            </Typography>
+            <Typography variant="body2" color="text.secondary">
+              {row.created_with_llm ? x.model + ' ' + row.created_with_llm : x.missingModel}
+            </Typography>
+            <Stack direction="row" flexWrap="wrap" alignItems="center" columnGap={2}>
+              <Link {...external} href={pubmed(pin.pmid)} sx={{ py: 1.25 }}>
+                PMID {pin.pmid} <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
+              </Link>
+              <Link
+                component={RouterLink}
+                to={
+                  '/?' +
+                  new URLSearchParams({
+                    topic: study.slug,
+                    claim: pin.claim,
+                    relation: pin.relation,
+                  })
+                }
+                aria-label={x.graph + ' · ' + pin.author + ' ' + (i + 1)}
+                sx={{ py: 1.25 }}
+              >
+                {x.graph}
+              </Link>
+            </Stack>
+            <ArticlePassage article={location} relation={row} />
+          </Stack>
+        ))}
+      </Stack>
+      <Stack
+        gap={0.75}
+        sx={{
+          '& a': { display: 'flex', alignItems: 'center', minHeight: 44, width: 'fit-content' },
+        }}
+      >
+        <Typography component="h3" variant="subtitle1" fontWeight={700}>
+          {x.notice}
+        </Typography>
+        <Typography variant="body2">{study.limits[lang]}</Typography>
+        <DocumentaryNotes reading={reading} lang={lang} />
+      </Stack>
+      <Stack gap={0.75}>
+        <Typography component="h3" variant="subtitle1" fontWeight={700}>
+          {x.compilation}
+        </Typography>
+        <Typography fontWeight={600}>
+          {displayDate(selections.date, lang)} · {selections.model}
+        </Typography>
+        <Typography variant="body2">{x.compiled}</Typography>
+        <Typography variant="body2" fontWeight={700}>
+          {x.status}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {x.incomplete}
+        </Typography>
+      </Stack>
+      <Divider />
+      <TechnicalDetails reading={reading} lang={lang} />
+    </Stack>
+  );
+}
+
+export function StudyHistory({ selection }: { selection: StudyReading }) {
+  const { t, i18n } = useTranslation();
+  const [open, setOpen] = useState(false);
+  if (!selection) return null;
+  if (selection.stale) return <Typography role="status">{t('study.changed')}</Typography>;
+  const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
+  const x = copy[lang];
+  const samePaper = new Set(selection.results.map((r) => r.pin.pmid)).size === 1;
+  return (
+    <Box
+      component="details"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      sx={{ minWidth: 0, overflowWrap: 'anywhere' }}
+    >
+      <Box component="summary" sx={summary}>
+        {x.title}
+        <Typography
+          component="span"
+          variant="body2"
+          color="text.secondary"
+          sx={{ display: 'block', mt: 0.5 }}
+        >
+          {samePaper ? x.same : x.distinct} · {x.status}
+        </Typography>
+      </Box>
+      {open && <HistoryBody reading={selection} lang={lang} samePaper={samePaper} />}
+    </Box>
+  );
+}

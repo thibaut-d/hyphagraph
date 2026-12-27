@@ -1,3 +1,11 @@
+## LIB-H · Public history of AI readings
+
+- [x] Build an expandable bilingual StudyHistory from the existing checked StudyReading. Show the question, scope of selection, dated graph records, AI attribution, documentary warnings, compilation and limits of the available record. Keep source passages, article links, graph routes and technical references within reach.
+- [x] Test six topics in English and French, stale and missing records, known notices and identity links. Check narrow screens in Chrome with public snapshots. Hand off a tested commit, translations and verification notes to Integration.
+- Boundaries · No private requests or approvals, invented dates, inferred clinical sign-off, new runtime dependencies, integration edits or deployment. The verified pair is a snapshot, not an exhaustive audit log.
+
+Verified against the six public snapshots and the SHA-256 of the archived compilation. Targeted history and selection tests, TypeScript, ESLint and Chrome checks passed. All twelve locations opened on both languages, including technical revisions and the compilation digest. Chrome checked 390 and 1366 px in French and 320 px in English dark mode. Standalone component only. Integration owns the parent panel and public rollout.
+
 ## JAN-DATA-I · 27 December 2026
 
 - [x] ALG-CORE-35 (`70d0d82e`) joined at `065_join_field_checks`. PostgreSQL 16 isolated upgrades from 064 (40 tables) and 060 (36 tables) retained each set of 80 test rows, including a previous field check on 060. Matching schema, second upgrade and snapshot recovery verified. 1,376 server tests and 27 review UI tests passed. Logs under `.temp/pm-analgesia-20270112/integration/` in the shared workspace.
