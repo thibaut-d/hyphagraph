@@ -125,12 +125,34 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   routes, no API or web errors. Dev remained on 064. See the common folder
   `lib-i/22-lectures.md` and `lib-i/avancement.md`.
 
-- [ ] LIB-I5 · Integrate the API and UI of LIB-TERMS together. Check localized
+- [x] LIB-I5 · Integrate the API and UI of LIB-TERMS together. Check localized
   entity names and unchanged source, roles and links, centred R.106 and return
   navigation. Run isolated relation tests, frontend checks and public smoke
   tests. Combine compatible, delivered research or history changes only after
   verifying their routes. Preserve the 22 readings, scope and revision checks.
   Apply the same switch, backups, restore and write protection.
+
+  Public `984ec851`, VPS `demo-20261227-181504` on 27 December. RCH-UX-01
+  `b45a42ba` and `05a85b86`, RCH-UX-06 `e4e39201`, LIB-TERMS `619d4d87`
+  and `635fb807`, LIB-RETOUR `dca97463`, LIB-VERS-A `ee838188` and B
+  `53356a28`. Recomputed 35 events over 22 readings. Graph/list navigation,
+  history, source labels and links verified. Initial research suite 307 tests.
+  Final run 111 API and 139 frontend tests, TypeScript, lint and build passed.
+  Anonymous Chrome FR/EN, mobile and desktop. No published physician cards,
+  so previous publication dates tested with isolated data only.
+
+  First preparation stopped before deploying during concurrent API reads.
+  Automatic reopening confirmed on `a66acb6c`. New backup and bounded wait
+  for idle database, same safety checks. Public 19:16:12 Paris, writes restored
+  19:17:37. Two readable backups, isolated restore, all four 40-table digests
+  identical to LIB-I4. No editorial change, no migration, no dev switch.
+
+- [ ] LIB-I6 · Verify the 20 new questions from LIB-IMPORT against the
+  handoff hashes, both source paths, institutional scope and corrections.
+  Give peer sessions time for the previous production checks and confirm
+  no bulk reads before the switch. Deploy the content, then record only
+  the confirmed release hash and time in the public history registry,
+  reproduce it and deliver the trace. Keep the 100-topic work separate.
 
 ## LIB-H · Indexed guidance in the physician view
 
