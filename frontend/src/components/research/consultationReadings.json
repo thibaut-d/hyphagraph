@@ -696,5 +696,483 @@
       "fr": "Information américaine destinée au public sur les troubles temporomandibulaires. Elle ne permet pas de choisir une intervention.",
       "en": "US patient information on temporomandibular disorders. It cannot determine which procedure is appropriate."
     }
+  },
+  {
+    "id": "consultation-21",
+    "area": "jaw",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "TMD | NIDCR",
+        "issuer": "NIH · NIDCR",
+        "edition": 2026,
+        "url": "https://www.nidcr.nih.gov/health-info/tmd",
+        "grade": null,
+        "relation_id": "a1cffb58-01c8-4077-9539-153227bd35cc",
+        "source_id": "c329b48c-1882-40db-be24-da72e8e54880",
+        "relation_revision_id": "49ad7185-c59f-4dfb-8128-5c8146f8df26",
+        "source_revision_id": null,
+        "digest": "30b3e2aa8e5fbc50f7c89f649e60e1ce6c17ea30ea78e1f9312d046912d4af18",
+        "locator": "Premières mesures",
+        "basis": "document",
+        "span_sha256": "e4b0b697807064e7407a525336fca1e63da92ffc17fd4b295d48a83dd6d7b525",
+        "scope": "Information du public sur les troubles temporo-mandibulaires, révisée en septembre 2026. Inclut des formes transitoires. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Que demander quand la mâchoire commence à faire mal ?",
+      "en": "What should be discussed when jaw discomfort first appears?"
+    },
+    "answer": {
+      "fr": "Rechercher des habitudes répétées comme serrer les mâchoires, mâcher du chewing-gum ou se ronger les ongles. Le NIDCR propose de les réduire et cite les aliments faciles à mâcher parmi les premières options à discuter.",
+      "en": "Ask about repeated habits such as jaw clenching, chewing gum or biting nails. NIDCR suggests reducing these habits and lists soft foods among the first options to discuss."
+    },
+    "limits": {
+      "fr": "Identifier une habitude ne prouve pas qu’elle explique la douleur.",
+      "en": "Identifying a habit does not establish that it caused the pain."
+    }
+  },
+  {
+    "id": "consultation-22",
+    "area": "jaw",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "TMD | NIDCR",
+        "issuer": "NIH · NIDCR",
+        "edition": 2026,
+        "url": "https://www.nidcr.nih.gov/health-info/tmd",
+        "grade": null,
+        "relation_id": "efba622e-c81d-4791-a0a5-11a8f428cf99",
+        "source_id": "c329b48c-1882-40db-be24-da72e8e54880",
+        "relation_revision_id": "5c482a09-499b-498e-ab16-5a0055768897",
+        "source_revision_id": null,
+        "digest": "4c14f91db70b32cc9a3c322fb3142bb7b37fed1fc2373bc73376a482cc11079b",
+        "locator": "Autogestion",
+        "basis": "document",
+        "span_sha256": "ca7e143dfa473f3310f15a6cd6f0e6c042c8a2d7092d411af120025d718dc62c",
+        "scope": "Information du public sur les troubles temporo-mandibulaires, révisée en septembre 2026. Inclut des formes transitoires. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur de mâchoire : quel objectif concret suivre au prochain rendez-vous ?",
+      "en": "Jaw pain: what practical goal could be reviewed next time?"
+    },
+    "answer": {
+      "fr": "Choisir avec la personne une activité qui compte pour elle, par exemple partager un repas. Au rendez-vous suivant, demander ce qui est redevenu possible et dans quelles situations elle remarque encore qu’elle serre les mâchoires.",
+      "en": "Choose an activity that matters to the person, such as sharing a meal. At follow-up, ask what has become possible again and when they still notice jaw clenching."
+    },
+    "limits": {
+      "fr": "Le repas est un exemple de mise en pratique. Le document propose des objectifs personnels sans fixer de score ni de calendrier.",
+      "en": "The meal is an illustrative example. The source suggests personal goals without specifying a score or timetable."
+    }
+  },
+  {
+    "id": "consultation-23",
+    "area": "jaw",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "TMD | NIDCR",
+        "issuer": "NIH · NIDCR",
+        "edition": 2026,
+        "url": "https://www.nidcr.nih.gov/health-info/tmd",
+        "grade": null,
+        "relation_id": "29d8d63e-aefc-4839-b388-96228bf198d0",
+        "source_id": "c329b48c-1882-40db-be24-da72e8e54880",
+        "relation_revision_id": "ce4039e3-a6ec-47ba-9457-312b0d344176",
+        "source_revision_id": null,
+        "digest": "a296b0176b01f4a8a7b6493c2477399b5281c1f9fa52cfe5fa42957a9fa059f9",
+        "locator": "Gouttières",
+        "basis": "document",
+        "span_sha256": "2b81e536e9bcf7863a6e8f42d0ec550aef60c87458578f29fe1fa67595edf8da",
+        "scope": "Information du public sur les troubles temporo-mandibulaires, révisée en septembre 2026. Inclut des formes transitoires. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Une gouttière provoque une douleur : quand reprendre contact ?",
+      "en": "What if a dental splint causes pain?"
+    },
+    "answer": {
+      "fr": "Si la gouttière fait mal, le NIDCR conseille d’en arrêter l’usage et de consulter le dentiste ou le médecin. Il invite aussi à vérifier que le dispositif ne vise pas à modifier durablement la façon dont les dents se rencontrent.",
+      "en": "If a splint causes pain, NIDCR advises stopping its use and contacting the dentist or doctor. It also recommends checking that the device is not designed to change the bite permanently."
+    },
+    "limits": {
+      "fr": "Il s’agit de la tolérance d’une gouttière pour un trouble temporomandibulaire. Les preuves de soulagement restent limitées.",
+      "en": "This addresses splint tolerance in temporomandibular disorders. Evidence for pain relief is limited."
+    }
+  },
+  {
+    "id": "consultation-25",
+    "area": "pelvic",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Treatment of Interstitial Cystitis",
+        "issuer": "NIH · NIDDK",
+        "edition": 2024,
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/interstitial-cystitis-bladder-pain-syndrome/treatment",
+        "grade": null,
+        "relation_id": "0d2a2d4d-6242-4e01-8759-f0195787bbcb",
+        "source_id": "365b804f-b4a6-43ae-a2b0-d57e1642280a",
+        "relation_revision_id": "07d0ab56-eb37-4d6f-8f45-4b17af2df17d",
+        "source_revision_id": null,
+        "digest": "45b8ee877a625200d6a750352f03e8c2637884482fb72bb91b26cd0435702801",
+        "locator": "Alimentation",
+        "basis": "document",
+        "span_sha256": "31a7a517ec5660af5c4a2b8621cca0b92d587ce9c4eba1f8dadef6b1f2d973ee",
+        "scope": "Fiche pour les patients sur la cystite interstitielle ou syndrome de la vessie douloureuse, révisée en juillet 2024. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur vésicale : comment explorer le lien entre repas et poussées ?",
+      "en": "Bladder pain: how can a possible link between meals and flares be explored?"
+    },
+    "answer": {
+      "fr": "Dans la cystite interstitielle, un journal des aliments et boissons permet de rechercher ce qui précède les poussées chez cette personne. En consultation, reprendre les associations qui semblent se répéter.",
+      "en": "In interstitial cystitis, a food and drink diary can help identify what precedes a person’s flares. Review associations that seem to recur."
+    },
+    "limits": {
+      "fr": "Une association dans le journal ne démontre pas une cause et ne justifie pas une liste universelle d’aliments à supprimer.",
+      "en": "A diary association does not establish a cause or justify a universal list of foods to exclude."
+    }
+  },
+  {
+    "id": "consultation-26",
+    "area": "pelvic",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Treatment of Interstitial Cystitis",
+        "issuer": "NIH · NIDDK",
+        "edition": 2024,
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/interstitial-cystitis-bladder-pain-syndrome/treatment",
+        "grade": null,
+        "relation_id": "7df4b129-c9dc-4bbe-a0f0-83b4a0a0873c",
+        "source_id": "365b804f-b4a6-43ae-a2b0-d57e1642280a",
+        "relation_revision_id": "6b1a6187-f050-4c53-b0a7-bd6d813c6fab",
+        "source_revision_id": null,
+        "digest": "d330554d483a4cb19c382e93e4699a65c3c5fc3b6420a97ba82e096771a12e69",
+        "locator": "Plancher pelvien",
+        "basis": "document",
+        "span_sha256": "ba18b707cdac7d7064935ea86a1f6d44a2572af3f3a683a911ee9000a8144f40",
+        "scope": "Fiche pour les patients sur la cystite interstitielle ou syndrome de la vessie douloureuse, révisée en juillet 2024. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      },
+      {
+        "title": "Treatment of Interstitial Cystitis",
+        "issuer": "NIH · NIDDK",
+        "edition": 2024,
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/interstitial-cystitis-bladder-pain-syndrome/treatment",
+        "grade": null,
+        "relation_id": "63e62773-4791-4fc4-b335-e0890ca8982a",
+        "source_id": "365b804f-b4a6-43ae-a2b0-d57e1642280a",
+        "relation_revision_id": "5164ab44-2da9-43d4-bf11-380cee2ff0a6",
+        "source_revision_id": null,
+        "digest": "a0018fdec5d43b3818cec7f42a49c84100f54fc3632ebb033a957a3b51d4bd68",
+        "locator": "Renforcement",
+        "basis": "document",
+        "span_sha256": "4c7b581fd973b246ed729eaaa026bb7eecbe57bc407454d23b13039f67f4b9a4",
+        "scope": "Fiche pour les patients sur la cystite interstitielle ou syndrome de la vessie douloureuse, révisée en juillet 2024. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur vésicale et spasmes du périnée : à qui adresser la personne ?",
+      "en": "Bladder pain and pelvic floor spasms: who can help?"
+    },
+    "answer": {
+      "fr": "Le NIDDK évoque un kinésithérapeute spécialisé dans le plancher pelvien pour aider à étirer et relâcher les muscles tendus. En présence de symptômes de cystite interstitielle, le NIDDK déconseille les exercices de renforcement du plancher pelvien, comme les exercices de Kegel, sans l’accompagnement d’un kinésithérapeute.",
+      "en": "NIDDK describes referral to a pelvic floor physical therapist to help stretch and relax tight muscles. For people with interstitial cystitis symptoms, NIDDK advises against doing pelvic floor strengthening exercises such as Kegels unless they are working with a physical therapist."
+    },
+    "limits": {
+      "fr": "La distinction entre relâchement et renforcement concerne ici la cystite interstitielle. Elle ne s’étend pas à tous les troubles urinaires.",
+      "en": "This distinction between relaxation and strengthening concerns interstitial cystitis. It does not cover every urinary disorder."
+    }
+  },
+  {
+    "id": "consultation-27",
+    "area": "pelvic",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Treatment of Interstitial Cystitis",
+        "issuer": "NIH · NIDDK",
+        "edition": 2024,
+        "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/interstitial-cystitis-bladder-pain-syndrome/treatment",
+        "grade": null,
+        "relation_id": "c9d73249-833d-4814-becf-8e4b216d35e5",
+        "source_id": "365b804f-b4a6-43ae-a2b0-d57e1642280a",
+        "relation_revision_id": "5f02b5eb-fa9d-478a-91f8-870cf9266feb",
+        "source_revision_id": null,
+        "digest": "734977d97934aa2616e90020986bed22690c1279394b850b50190c2c4600f587",
+        "locator": "Rééducation vésicale",
+        "basis": "document",
+        "span_sha256": "c9b85c7acca8db99f6a688d19685df6bdadd2da3c2c2c74bca0bc7e5fdc6479b",
+        "scope": "Fiche pour les patients sur la cystite interstitielle ou syndrome de la vessie douloureuse, révisée en juillet 2024. Aucun grade clinique.",
+        "recorded": "2026-12-21T02:07:54.023392Z"
+      }
+    ],
+    "question": {
+      "fr": "Quels changements suivre pendant une rééducation vésicale ?",
+      "en": "What changes can be tracked during bladder training?"
+    },
+    "answer": {
+      "fr": "Dans la cystite interstitielle, demander séparément si les envies pressantes, la fréquence des passages aux toilettes et la douleur ont changé. Une amélioration sur un point peut ainsi être distinguée de l’évolution des deux autres.",
+      "en": "For interstitial cystitis, ask separately about changes in urgency, how often the person uses the toilet and pain. This distinguishes progress in one area from changes in the others."
+    },
+    "limits": {
+      "fr": "Ces questions reprennent les objectifs possibles de l’entraînement vésical. Elles ne fixent ni délai ni résultat attendu pour une personne.",
+      "en": "These questions reflect possible goals of bladder training. They set no individual timetable or expected result."
+    }
+  },
+  {
+    "id": "consultation-opioids-reassessment",
+    "area": "chronic-pain",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=28",
+        "grade": null,
+        "relation_id": "b09e1783-3cbc-4444-8478-5673dcf832ff",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "e4520a15-1ee1-4650-b4f7-a360856ef41b",
+        "source_revision_id": null,
+        "digest": "77a64c6094467a4baf8bc235ef57a97860106a2faa3f58e6862b07d226955d89",
+        "locator": "Objectifs",
+        "basis": "document",
+        "span_sha256": "a4a7c90b346894d45e1ee1d28f26b1c48ebb83dcbaed38d203c76b3c6d203a3f",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+        "grade": null,
+        "relation_id": "26122b4a-e493-49b3-8892-ade4a30de258",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "700a258b-87d3-4b27-9588-87ec51572b27",
+        "source_revision_id": null,
+        "digest": "7bdb4ae43f01ffcbd54835204fd0ed4d17e449f627ed4cf4fa751e5377342eee",
+        "locator": "Fréquence du suivi",
+        "basis": "document",
+        "span_sha256": "a6683d48c9a441f6ea5ef3a14c5833d6a51bc0746e9bbe25fca99bcff546f8b4",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+        "grade": null,
+        "relation_id": "2d3a57d4-e14d-4625-bb08-e0a3f3eea204",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "ad678328-dd9f-417c-a934-1c21e1662b79",
+        "source_revision_id": null,
+        "digest": "90be8b85746faabad697dfe2ad1cd99494593dc431dc9d234090ca66193e94d6",
+        "locator": "Suivi documenté",
+        "basis": "document",
+        "span_sha256": "54766d90ac5078ed80fb4528f6b5be0f55bb9c6f5422f27865b3c707d02e8f32",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=38",
+        "grade": null,
+        "relation_id": "338ee261-20e4-43ef-b030-1269c417cb34",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "46526b84-6e3e-43bc-9c22-8af95bc79665",
+        "source_revision_id": null,
+        "digest": "e1e010bdc4bf4693d0c9b9ddaec7c530d36ce188ac8282177e1dd3c938464924",
+        "locator": "Renouvellement",
+        "basis": "document",
+        "span_sha256": "08c2901e097011e112242b8ca1d73e3266aa36c8c0670073499760ea595219e4",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Opioïdes et douleur chronique non cancéreuse : comment suivre les bénéfices et les risques ?",
+      "en": "Opioids for chronic non-cancer pain: how can benefits and risks be tracked?"
+    },
+    "answer": {
+      "fr": "Pour un adulte suivi en ville pour une douleur chronique non cancéreuse, la HAS recommande une réévaluation au moins mensuelle pendant les six premiers mois. Comparer les activités, la douleur et la qualité de vie aux objectifs convenus. Rechercher les effets indésirables et les signes de trouble de l’usage. Documenter les bénéfices et revoir l’indication et les risques avant tout renouvellement.",
+      "en": "For adults in primary care with chronic non-cancer pain, HAS recommends reassessment at least monthly during the first six months. Compare daily function, pain and quality of life with agreed goals. Check for adverse effects and signs of opioid use disorder. Record benefits and review the indication and risks before renewing treatment."
+    },
+    "limits": {
+      "fr": "La fréquence indiquée concerne les six premiers mois. Aucun score ne décide à lui seul du renouvellement.",
+      "en": "This frequency applies to the first six months. No score alone determines whether to renew treatment."
+    }
+  },
+  {
+    "id": "consultation-opioids-misuse",
+    "area": "chronic-pain",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=28",
+        "grade": null,
+        "relation_id": "27031632-cbb8-48fc-b3d8-f74b759fd0e3",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "a1a2c56f-47be-43b0-b2b1-56d8d6a59042",
+        "source_revision_id": null,
+        "digest": "496599140a8dcb5c7b5f02c5c2c351209e766c38c02ad8f8abce3b1fb646d2ee",
+        "locator": "Facteurs de risque",
+        "basis": "document",
+        "span_sha256": "41e45e61f5aaba86733fbd91634b4c55306fcf85e5b86f7ecb0928fb379ae757",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=37",
+        "grade": null,
+        "relation_id": "c2acd69e-cd9d-40b7-bfad-7f50e3102213",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "c50b99cb-ee0e-452a-862d-99f829d06a02",
+        "source_revision_id": null,
+        "digest": "96433ef717b712ded4330bd3fbcedcc8a7e1ab7f0e14a9be62f814f82a16db81",
+        "locator": "Dépistage initial",
+        "basis": "document",
+        "span_sha256": "518ab6deff5e181cf36f85bcc6bb356c46466eb98df542c2228d4dcac6c32766",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=38",
+        "grade": null,
+        "relation_id": "f950231d-a1e8-4815-8333-775f41972cb0",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "11dc1c05-29ee-4e62-b95c-b589ceb49841",
+        "source_revision_id": null,
+        "digest": "b0d5923791d329bf5eaaeae50ffe0af822ffc019ed235fc993d086c79a6a09a6",
+        "locator": "Sevrage et mésusage",
+        "basis": "document",
+        "span_sha256": "dee0390c4129f59e0a9444b8c14e10a5c14affc25c9a65115e644ba728f1893a",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Grille d’évaluation médicale en soins primaires d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=3",
+        "grade": null,
+        "relation_id": "0400df53-e227-4332-8de8-6c9d66a8f4af",
+        "source_id": "3ae83c9c-73f1-437c-acbf-3e8e3d5f46ea",
+        "relation_revision_id": "a5679313-c3dc-4609-a67e-d09694421fb2",
+        "source_revision_id": null,
+        "digest": "cf4d0a9df1c529314af27b35f90538a68e7be3f2680874cd8ca553549df3b08a",
+        "locator": "p. 3",
+        "basis": "document",
+        "span_sha256": "9d6a2d2e12774333cee1458b950c6e543fc35e8d18e1f5d792eaa5a3923bddee",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Opioïdes : comment distinguer le risque initial d’un possible mésusage pendant le suivi ?",
+      "en": "Opioids: how does initial risk assessment differ from checking for possible misuse during follow-up?"
+    },
+    "answer": {
+      "fr": "Chez l’adulte avec une douleur chronique non cancéreuse, la HAS recommande avant traitement une évaluation des facteurs de risque et des médicaments associés. L’Opioid Risk Tool (ORT) peut aider à repérer un risque. Pendant le suivi, l’évaluation clinique répétée peut s’appuyer sur le Prescription Opioid Misuse Index (POMI) pour repérer un possible mésusage.",
+      "en": "For adults with chronic non-cancer pain, HAS recommends assessing risk factors and concurrent medicines before treatment. The Opioid Risk Tool (ORT) can help identify risk. During follow-up, the Prescription Opioid Misuse Index (POMI) can support repeated clinical assessment for possible misuse."
+    },
+    "limits": {
+      "fr": "Risque, mésusage, dépendance physique et trouble de l’usage sont distincts. Un score seul ne pose pas de diagnostic et ne décide pas de l’orientation.",
+      "en": "Risk, misuse, physical dependence and opioid use disorder are distinct. A score alone cannot establish a diagnosis or determine referral."
+    }
+  },
+  {
+    "id": "consultation-opioids-specialist",
+    "area": "chronic-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+        "grade": null,
+        "relation_id": "428b80a0-59e8-4403-8bde-d0b1b94b2f2d",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "54d42c86-b6e2-4db8-82c3-45f843c6beaf",
+        "source_revision_id": null,
+        "digest": "696b1abb52651eca97f989dd579561717f92da2f5867fefa97a114a26954acc7",
+        "locator": "Avis spécialisé",
+        "basis": "document",
+        "span_sha256": "d26448036d6d7183db6614c1918f736f11e6b19832c7fe2d11f1a96f61bcc152",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Bon usage des médicaments opioïdes : antalgie, prévention et prise en charge du trouble de l’usage et des surdoses – Recommandations",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+        "grade": null,
+        "relation_id": "2d3a57d4-e14d-4625-bb08-e0a3f3eea204",
+        "source_id": "1771eb78-e19a-4a02-8e05-18b34d654682",
+        "relation_revision_id": "ad678328-dd9f-417c-a934-1c21e1662b79",
+        "source_revision_id": null,
+        "digest": "90be8b85746faabad697dfe2ad1cd99494593dc431dc9d234090ca66193e94d6",
+        "locator": "Suivi documenté",
+        "basis": "document",
+        "span_sha256": "54766d90ac5078ed80fb4528f6b5be0f55bb9c6f5422f27865b3c707d02e8f32",
+        "scope": "Recommandation complète, mars 2022. Sélection sur la douleur chronique non cancéreuse, le suivi, le mésusage et les surdoses, en complément des indications de la fiche pratique. Les situations sous traitement de substitution nécessitent une prise en charge spécifique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Opioïdes et douleur chronique non cancéreuse : quand demander un avis spécialisé ?",
+      "en": "Opioids for chronic non-cancer pain: when should specialist advice be sought?"
+    },
+    "answer": {
+      "fr": "Chez l’adulte avec une douleur chronique non cancéreuse, la HAS cite les douleurs complexes, un trouble actuel ou passé de l’usage de substances, des troubles psychiques ou l’absence de bénéfice clinique après trois à six mois de traitement. Selon la situation, l’avis peut relever de la médecine de la douleur, de l’addictologie ou de la psychiatrie.",
+      "en": "For adults with chronic non-cancer pain, HAS lists complex pain, a current or previous substance use disorder, mental health conditions or no clinical benefit after three to six months of treatment. Depending on the situation, advice may come from pain medicine, addiction medicine or psychiatry."
+    },
+    "limits": {
+      "fr": "Le passage insiste sur le cas où une augmentation à forte dose est envisagée. Les trois à six mois concernent uniquement l’absence de bénéfice. Il n’y a pas de délai minimal pour les autres motifs.",
+      "en": "The passage highlights a possible increase to a high dose. Three to six months applies only to lack of benefit. It is not a minimum wait for the other reasons."
+    }
   }
 ]
