@@ -1,3 +1,12 @@
+export function focusQuestionPart(id: string, openPassage = false) {
+  const part = document.getElementById(id);
+  // A reader may have closed this passage since its last selection.
+  const passage = openPassage && part?.querySelector('details');
+  if (passage) passage.open = true;
+  part?.focus({ preventScroll: true });
+  part?.scrollIntoView?.({ block: 'start' });
+}
+
 // Only the public topic filters survive a detour through the concept record.
 // A selected result, private graph or editorial task has its own return path.
 export function topicQuery(topic: string, params: URLSearchParams) {

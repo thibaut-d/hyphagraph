@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { DocumentMemory, type Snapshot } from './documentMemory';
+import { QuestionGraph } from './QuestionGraph';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { physicianSelection } from './physicianLinks';
-import { topicQuery } from './topicNavigation';
+import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
@@ -118,11 +120,13 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
       {request.data && (
         <WorkingSelection entity={request.data.reading.entity_id}>
           {!request.loading && (
-            <Groups
-              reading={request.data.reading}
-              slug={request.data.entity.slug}
-              onOpen={request.reload}
-            />
+            <TopicDocuments context={params.get('context') ?? ''}>
+              <Groups
+                reading={request.data.reading}
+                slug={request.data.entity.slug}
+                onOpen={request.reload}
+              />
+            </TopicDocuments>
           )}
         </WorkingSelection>
       )}
@@ -130,10 +134,17 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   );
 }
 
+// Keep the typed filter local to this topic, without rebuilding the graph on each keystroke.
+function TopicDocuments({ context, children }: { context: string; children: ReactNode }) {
+  const [snapshot, save] = useState<Snapshot>();
+  const saved = snapshot?.context === context ? snapshot : undefined;
+  return (
+    <DocumentMemory.Provider value={{ context, saved, save }}>{children}</DocumentMemory.Provider>
+  );
+}
+
 function showStudy() {
-  const panel = document.getElementById('topic-study');
-  panel?.focus({ preventScroll: true });
-  panel?.scrollIntoView?.({ block: 'start' });
+  focusQuestionPart('topic-study');
 }
 
 function Groups({
@@ -157,6 +168,8 @@ function Groups({
   const { hash } = useLocation();
   const [limit, setLimit] = useState(12);
   const [filters, setFilters] = useState(false);
+
+  const [picked, setPicked] = useState<string>();
   const claims = reading.claim_inferences ?? [];
   const flagged = new Set(
     Object.values(reading.relations_by_kind)
@@ -177,6 +190,7 @@ function Groups({
   const matches = filterClaims(claims, context, conflicts);
   const outcome = params.get('outcome');
   const graph = graphView(params);
+  const questionView = params.get('view') === 'question';
   const outcomes =
     graph || active || params.get('mode') === 'physician' || params.get('work') === '1'
       ? []
@@ -204,7 +218,7 @@ function Groups({
   useEffect(() => {
     if (hash === '#topic-study' && document.getElementById('topic-study')) return showStudy();
     document.scrollingElement?.scrollTo?.(0, 0);
-  }, [active, comparing, outcome, relation, mode, graph, hash]);
+  }, [active, comparing, outcome, relation, mode, graph, hash, questionView]);
 
   if (params.get('mode') === 'physician')
     return (
@@ -223,6 +237,7 @@ function Groups({
   const mapOpen = !active && graph;
   const flags = study && !study.stale ? studyFlags(study.study) : undefined;
   const divergent = matches.filter(opposed).length;
+  const question = mapOpen && questionView && study && !study.stale ? study : null;
   return (
     <>
       <Stack
@@ -242,7 +257,23 @@ function Groups({
           <ReadingModes />
         </Box>
       </Stack>
-      {!active && (
+      {question && (
+        <>
+          <QuestionGraph
+            selection={question}
+            picked={picked}
+            onPick={setPicked}
+            onSummary={showStudy}
+          />
+          <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
+            <Button startIcon={<Hub />} onClick={() => change('view', 'graph')}>
+              {t('study.fullGraph')}
+            </Button>
+            <OpenSelection library />
+          </Stack>
+        </>
+      )}
+      {!active && !question && (
         <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
           <ToggleButtonGroup
             exclusive
@@ -275,6 +306,11 @@ function Groups({
             </Button>
           )}
           <OpenSelection library />
+          {mapOpen && study && !study.stale && !questionView && (
+            <Button onClick={() => change('view', 'question')} sx={{ minHeight: 42 }}>
+              {t('study.graph')}
+            </Button>
+          )}
           {mapOpen && study && !study.stale && (
             <Button
               sx={{ ml: { sm: 'auto' }, minHeight: 42 }}
@@ -322,7 +358,7 @@ function Groups({
         </>
       ) : (
         <>
-          {(!graph || filters) && (!outcome || outcome === 'all') && (
+          {!question && (!graph || filters) && (!outcome || outcome === 'all') && (
             <Stack direction={{ xs: 'column', sm: 'row' }} gap={1.5} alignItems={{ sm: 'center' }}>
               <Autocomplete
                 size="small"
@@ -352,20 +388,26 @@ function Groups({
           )}
           {graph ? (
             <>
-              <TopicGraph
-                reading={reading}
-                matches={matches}
-                title={title}
-                context={context}
-                flagged={flagged}
-                showAll={() => change('outcome', 'all')}
-                divergent={divergent}
-                setContext={(key) => change('context', key)}
-                toggleDivergent={() => change('opposed', conflicts ? null : '1')}
-              />
+              {!question && (
+                <TopicGraph
+                  reading={reading}
+                  matches={matches}
+                  title={title}
+                  context={context}
+                  flagged={flagged}
+                  showAll={() => change('outcome', 'all')}
+                  divergent={divergent}
+                  setContext={(key) => change('context', key)}
+                  toggleDivergent={() => change('opposed', conflicts ? null : '1')}
+                />
+              )}
               {study && !study.stale && (
                 <Box id="topic-study" tabIndex={-1} sx={{ scrollMarginTop: 96 }}>
-                  <StudyPanel selection={study} />
+                  <StudyPanel
+                    selection={study}
+                    questionGraph={!!question}
+                    picked={question ? picked : undefined}
+                  />
                 </Box>
               )}
             </>
