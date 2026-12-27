@@ -15,9 +15,9 @@ function openConcept(state?: unknown) {
 describe('Returning from a concept to the researcher reading', () => {
   it('carries the public filters across all four tabs and excludes unrelated actions', () => {
     const query = topicQuery('pain', new URLSearchParams({
-      topic: 'uuid', q: 'a & b', context: 'sleep', opposed: '1', prepare: 'private', work: '1',
+      topic: 'uuid', q: 'a & b', catalog: 'TMD', context: 'sleep', opposed: '1', prepare: 'private', work: '1',
     }));
-    expect(query).toBe('topic=pain&q=a+%26+b&context=sleep&opposed=1');
+    expect(query).toBe('topic=pain&q=a+%26+b&catalog=TMD&context=sleep&opposed=1');
     openConcept({ researchTopic: query + '&review=other' });
     for (const name of ['Synthesis', 'Disagreements', 'Evidence', 'Overview']) {
       fireEvent.click(screen.getByRole('tab', { name }));
