@@ -1,7 +1,7 @@
 {
   "model": "GPT-6 (Codex)",
   "date": "2026-12-27",
-  "outputSha256": "ccfc8527a65cec53ca604355669682be8fc548cb992e05c9451c813f55ad3b33",
+  "outputSha256": "55901ce6efc59bebfd90f1a0dd3c28212eb706d5b48cb70cc28a59e4c1033a8b",
   "topics": [
     {
       "slug": "lactobacillus-acidophilus-dds-1",
@@ -111,8 +111,8 @@
         "en": "IBS and BL + LR — what do trials show?"
       },
       "answer": {
-        "fr": "IBS-SSS — estimation plus basse. Douleur — estimation plus basse.",
-        "en": "IBS-SSS — lower estimate. Pain — lower estimate."
+        "fr": "IBS-SSS — estimation plus basse. Ballonnement — estimation plus basse.",
+        "en": "IBS-SSS — lower estimate. Bloating — lower estimate."
       },
       "limits": {
         "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques.",
@@ -196,8 +196,8 @@
             "en": "Time points varied across trials"
           },
           "finding": {
-            "fr": "Douleur · écart publié, unité à vérifier de −34,00 (IC à 95 % de −56,94 à −11,06) · I² non vérifié pour cette estimation",
-            "en": "Pain · reported difference, unit to check −34.00 (95% CI −56.94 to −11.06) · I² not verified for this estimate"
+            "fr": "Ballonnement · écart publié, unité à vérifier de −34,00 (IC à 95 % de −56,94 à −11,06) · I² non vérifié pour cette estimation",
+            "en": "Bloating · reported difference, unit to check −34.00 (95% CI −56.94 to −11.06) · I² not verified for this estimate"
           },
           "i2": null
         }
@@ -311,8 +311,8 @@
         "en": "IBS and B. bifidum MIMBb75 — what do trials show?"
       },
       "answer": {
-        "fr": "IBS-SSS — estimation plus basse. Douleur — estimation plus basse.",
-        "en": "IBS-SSS — lower estimate. Pain — lower estimate."
+        "fr": "IBS-SSS — estimation plus basse. Ballonnement — estimation plus basse.",
+        "en": "IBS-SSS — lower estimate. Bloating — lower estimate."
       },
       "limits": {
         "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques.",
@@ -396,8 +396,8 @@
             "en": "Time points varied across trials"
           },
           "finding": {
-            "fr": "Douleur · écart publié, unité à vérifier de −11,83 (IC à 95 % de −22,93 à −0,74) · I² non vérifié pour cette estimation",
-            "en": "Pain · reported difference, unit to check −11.83 (95% CI −22.93 to −0.74) · I² not verified for this estimate"
+            "fr": "Ballonnement · écart publié, unité à vérifier de −11,83 (IC à 95 % de −22,93 à −0,74) · I² non vérifié pour cette estimation",
+            "en": "Bloating · reported difference, unit to check −11.83 (95% CI −22.93 to −0.74) · I² not verified for this estimate"
           },
           "i2": null
         }
