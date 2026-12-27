@@ -1,0 +1,228 @@
+"""A prior public reading can narrow DB work, never the evidence behind the explanation."""
+
+import json
+import time
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+from httpx import ASGITransport, AsyncClient
+
+from app.api import explain, inferences
+from app.database import get_db
+from app.main import app
+from app.models.relation import Relation
+from app.schemas.entity import EntityWrite
+from app.schemas.inference import InferenceRead
+from app.schemas.relation import RelationWrite, RoleRevisionWrite
+from app.schemas.source import SourceWrite
+from app.services import inference_service
+from app.services.entity_service import EntityService
+from app.services.inference import response_cache
+from app.services.inference.response_cache import ReadingCache, reading_key
+from app.services.relation_service import RelationService
+from app.services.source_service import SourceService
+
+
+@pytest.fixture
+async def graph(db_session, monkeypatch, request):
+    with_reviews = getattr(request, "param", "pooled") == "pooled"
+    entities = EntityService(db_session)
+    agent, target, other = [
+        await entities.create(EntityWrite(slug=slug)) for slug in ("agent", "target", "other")
+    ]
+    relations = RelationService(db_session)
+    rows = []
+    for i, (direction, population) in enumerate(
+        [("supports", "a"), ("contradicts", "b"), ("neutral", "b"), ("supports", "a")]
+    ):
+        source = await SourceService(db_session).create(
+            SourceWrite(
+                kind="study",
+                title=f"Source {i}",
+                url=f"https://example.org/study/{i}",
+                year=2020 + i,
+                trust_level=0.8,
+                source_metadata={
+                    "study_design": "meta_analysis" if with_reviews and i < 2 else "trial"
+                },
+            )
+        )
+        value = RelationWrite(
+            source_id=source.id,
+            kind="treats",
+            confidence=0.9,
+            direction=direction,
+            scope={"population": population},
+            roles=[
+                RoleRevisionWrite(role_type="agent", entity_id=agent.id),
+                RoleRevisionWrite(role_type="target", entity_id=(other if i == 3 else target).id),
+            ],
+        )
+        rows.append((await relations.create(value), value))
+    await db_session.commit()
+    cache = ReadingCache()
+    graph_state = {"stamp": 12}
+
+    async def stamp(db):
+        return graph_state["stamp"]
+
+    async def session():
+        db_session.expunge_all()
+        yield db_session
+
+    loaded = []
+    read = inference_service.relation_reads
+
+    async def trace(db, relations):
+        loaded.append([r.id for r in relations])
+        return await read(db, relations)
+
+    monkeypatch.setattr(inference_service, "relation_reads", trace)
+    for module in (inferences, explain):
+        monkeypatch.setattr(module, "graph_stamp", stamp)
+        monkeypatch.setattr(module, "READINGS", cache)
+    monkeypatch.setitem(app.dependency_overrides, get_db, session)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        result = await client.get(f"/api/inferences/entity/{agent.id}")
+        assert result.status_code == 200
+        reading = InferenceRead.model_validate_json(result.content)
+        loaded.clear()
+        yield client, reading, cache, graph_state, rows, loaded
+
+
+def path(reading, count=3):
+    claim = next(c for c in reading.claim_inferences if len(c.relation_ids) == count)
+    return f"/api/explain/claim/{reading.entity_id}/{claim.claim_id}"
+
+
+@pytest.mark.parametrize("graph", ["pooled", "trials"], indirect=True)
+async def test_two_direct_explanations_keep_every_review_and_contradiction(graph, request):
+    client, reading, _, state, _, loaded = graph
+    results = []
+    for count in (3, 1):
+        response = await client.get(path(reading, count))
+        assert response.status_code == 200
+        assert [str(i) for i in loaded[-1]] == response.json()["claim"]["relation_ids"]
+        results.append(response)
+    assert [len(batch) for batch in loaded] == [3, 1]
+    primary = results[0].json()
+    assert primary["claim"]["contradicting_count"] == 1
+    assert len(primary["source_chain"]) == 3
+    assert {s["relation_direction"] for s in primary["source_chain"]} == {
+        "supports",
+        "neutral",
+        "contradicts",
+    }
+    if request.node.callspec.params["graph"] == "pooled":
+        assert primary["claim"]["review_count"] == 2
+        assert primary["claim"]["contested"]
+    else:
+        assert primary["contradictions"]["contradicting_sources"]
+    state["stamp"] = None
+    for count, indexed in zip((3, 1), results, strict=True):
+        assert (await client.get(path(reading, count))).content == indexed.content
+        assert len(loaded[-1]) == 4
+
+
+async def test_scope_and_graph_stamp_do_not_reuse_an_unfiltered_index(graph):
+    client, reading, cache, state, _, loaded = graph
+    query = {"scope": json.dumps({"population": "b"})}
+    response = await client.get(path(reading), params=query)
+    assert response.status_code == 200 and len(loaded[-1]) == 2
+    assert len(response.json()["source_chain"]) == 2
+    query = {"scope": json.dumps({"population": "missing"})}
+    assert (await client.get(path(reading), params=query)).status_code == 404
+    state["stamp"] += 1
+    assert (await client.get(path(reading))).status_code == 200
+    assert len(loaded[-1]) == 4
+    assert cache.direct_claim(reading.entity_id, path(reading).split("/")[-1], 12) is None
+
+
+@pytest.mark.parametrize("event", ["add", "revise", "reject"])
+async def test_membership_is_checked_even_before_graph_counters_advance(graph, db_session, event):
+    client, reading, _, state, rows, _ = graph
+    row, value = rows[3]
+    if event == "add":
+        await RelationService(db_session).create(
+            value.model_copy(update={"roles": rows[0][1].roles, "direction": "contradicts"})
+        )
+    elif event == "revise":
+        await RelationService(db_session).update(
+            row.id,
+            value.model_copy(update={"roles": rows[0][1].roles, "direction": "contradicts"}),
+        )
+    else:
+        old = await db_session.get(Relation, rows[1][0].id)
+        old.is_rejected = True
+    await db_session.commit()
+    fresh = await client.get(path(reading))
+    assert fresh.status_code == 200
+    assert fresh.json()["claim"]["contradicting_count"] == (0 if event == "reject" else 2)
+    state["stamp"] = None
+    assert fresh.content == (await client.get(path(reading))).content
+
+
+async def test_index_follows_cache_limits_and_never_uses_another_entity_or_rollup(
+    graph, monkeypatch
+):
+    _, reading, cache, _, _, _ = graph
+    entity = reading.entity_id
+    claim = reading.claim_inferences[0].claim_id
+    assert cache.direct_claim(entity, claim, 12)
+    assert cache.direct_claim(uuid4(), claim, 12) is None
+    assert cache.direct_claim(entity, "unknown", 12) is None
+    assert cache.direct_claim(entity, claim, None) is None
+    clock = SimpleNamespace(monotonic=lambda: time.monotonic() + 13 * 3600)
+    monkeypatch.setattr(response_cache, "time", clock)
+    assert cache.direct_claim(entity, claim, 12) is None
+    cache = ReadingCache(max_bytes=8)
+    key = reading_key("inference", entity, None)
+    cache.put(key, 1, b"body", reading=reading)
+    assert cache.get(key, 1) == b"body"
+    assert cache.direct_claim(entity, claim, 1) is None
+    cache = ReadingCache()
+    for key in [reading_key("inference", entity, {"a": 2}), reading_key("rollups", entity, None)]:
+        cache.put(key, 1, b"body", reading=reading)
+    assert cache.direct_claim(entity, claim, 1) is None
+
+
+async def test_error_on_selected_relations_is_not_replaced_or_cached(graph, monkeypatch):
+    client, reading, _, _, _, loaded = graph
+
+    async def unavailable(db, rows):
+        raise RuntimeError("Failure during source lookup")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(inference_service, "relation_reads", unavailable)
+        response = await client.get(path(reading))
+        assert response.status_code == 500
+    assert (await client.get(path(reading))).status_code == 200
+    assert len(loaded[-1]) == 3
+
+
+async def test_comparator_rename_can_move_a_contradiction_between_groups(graph, db_session):
+    client, reading, cache, state, rows, _ = graph
+    entities = EntityService(db_session)
+    placebo = await entities.create(EntityWrite(slug="placebo"))
+    active = await entities.create(EntityWrite(slug="treatment-b"))
+    for (row, value), comparator in zip(rows[:2], [active, placebo], strict=True):
+        control = RoleRevisionWrite(role_type="control_group", entity_id=comparator.id)
+        await RelationService(db_session).update(
+            row.id, value.model_copy(update={"roles": [*value.roles, control]})
+        )
+    await db_session.commit()
+    cache.clear()
+    response = await client.get(f"/api/inferences/entity/{reading.entity_id}")
+    direct = next(
+        c for c in response.json()["claim_inferences"] if c["comparator_category"] == "active"
+    )
+    assert len(direct["relation_ids"]) == 1
+    await entities.update(placebo.id, EntityWrite(slug="treatment-c"))
+    await db_session.commit()
+    url = f"/api/explain/claim/{reading.entity_id}/{direct['claim_id']}"
+    updated = await client.get(url)
+    assert updated.json()["claim"]["contradicting_count"] == 1
+    assert len(updated.json()["source_chain"]) == 2
+    state["stamp"] = None
+    assert updated.content == (await client.get(url)).content

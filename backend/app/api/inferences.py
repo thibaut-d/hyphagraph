@@ -1,5 +1,3 @@
-import json
-
 from fastapi import APIRouter, Depends, Response
 from pydantic import TypeAdapter
 
@@ -19,9 +17,9 @@ from app.schemas.inference import (
     InferenceDetailRead,
     InferenceRead,
 )
-from app.services.entity_service import EntityService
 from app.services.entity_ai_synthesis_service import EntityAISynthesisService
-from app.services.inference.response_cache import READINGS, graph_stamp
+from app.services.entity_service import EntityService
+from app.services.inference.response_cache import READINGS, graph_stamp, reading_key
 from app.services.inference_service import InferenceService
 from app.utils.errors import LLMServiceUnavailableException
 
@@ -38,12 +36,13 @@ _ADAPTERS = {
 async def _reading(kind: str, entity_id, scope_filter, service: InferenceService, compute) -> Response:
     """The serialized reading, from the cache while the graph is unchanged
     (services/inference/response_cache.py)."""
-    key = (kind, str(entity_id), json.dumps(scope_filter, sort_keys=True, default=str))
+    key = reading_key(kind, entity_id, scope_filter)
     stamp = await graph_stamp(service.db)
     body = READINGS.get(key, stamp)
     if body is None:
-        body = _ADAPTERS[kind].dump_json(await compute(), by_alias=True)
-        READINGS.put(key, stamp, body)
+        result = await compute()
+        body = _ADAPTERS[kind].dump_json(result, by_alias=True)
+        READINGS.put(key, stamp, body, reading=result if kind == "inference" else None)
     return Response(content=body, media_type="application/json")
 
 

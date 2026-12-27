@@ -4,6 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.repositories.relation_repo import RelationSelection
 from app.schemas.common_types import ScopeFilter
 from app.schemas.explanation import (
     ConfidenceFactor,
@@ -42,12 +43,16 @@ class ExplanationService:
         entity_id: UUID,
         claim_id: str,
         scope_filter: Optional[ScopeFilter] = None,
+        *,
+        selection: RelationSelection | None = None,
     ) -> ExplanationRead:
         """
         Raises:
             ValueError: If the entity takes part in no claim with this id
         """
-        claim = await self.inference_service.get_claim(entity_id, claim_id, scope_filter)
+        claim = await self.inference_service.get_claim(
+            entity_id, claim_id, scope_filter, selection=selection
+        )
         if claim is None:
             raise ValueError(f"Claim '{claim_id}' not found for this entity")
 
