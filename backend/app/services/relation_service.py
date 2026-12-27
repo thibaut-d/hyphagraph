@@ -22,7 +22,7 @@ from app.services.validation_service import validate_relation
 from app.services.query_predicates import canonical_entity_predicate, canonical_relation_predicate
 from app.utils.revision_helpers import get_current_revision, create_new_revision
 from app.utils.errors import RelationNotFoundException, ValidationException
-from app.services.inference.read_models import resolve_entity_slugs
+from app.services.inference.read_models import load_display_names, resolve_entity_slugs
 
 logger = logging.getLogger(__name__)
 
@@ -230,6 +230,10 @@ class RelationService:
             relation_to_read(relation, revision, entity_slug_map=entity_slug_map)
             for relation, revision in revisions
         ]
+        names = await load_display_names(self.db, entity_ids)
+        for item in items:
+            for role in item.roles:
+                role.display_names = names.get(role.entity_id, {})
         await attach_passages(self.db, items)
         return items
 

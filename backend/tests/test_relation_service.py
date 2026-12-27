@@ -10,6 +10,7 @@ from sqlalchemy import update
 from fastapi import HTTPException
 
 from app.models.entity import Entity
+from app.models.entity_term import EntityTerm
 from app.models.entity_revision import EntityRevision
 from app.services.relation_service import RelationService
 from app.services.source_service import SourceService
@@ -140,6 +141,13 @@ class TestRelationService:
         drug = await entity_service.create(EntityWrite(slug=ScientificEntities.DULOXETINE["slug"]))
         condition = await entity_service.create(EntityWrite(slug=ScientificEntities.WIDESPREAD_MUSCULOSKELETAL_PAIN["slug"]))
 
+        db_session.add_all([
+            EntityTerm(entity_id=drug.id, term="Duloxétine", language="fr", is_display_name=True),
+            EntityTerm(entity_id=drug.id, term="Duloxetine", language="en", is_display_name=True),
+            EntityTerm(entity_id=drug.id, term="Alias", language="fr", is_display_name=False),
+        ])
+        await db_session.flush()
+
         # Create relations for different sources
         await relation_service.create(
             RelationWrite(
@@ -184,6 +192,11 @@ class TestRelationService:
         # Assert
         assert len(result) == 2
         assert all(r.source_id == source1.id for r in result)
+        for relation in result:
+            roles = {role.entity_id: role for role in relation.roles}
+            assert roles[drug.id].display_names == {"fr": "Duloxétine", "en": "Duloxetine"}
+            assert roles[drug.id].entity_slug == ScientificEntities.DULOXETINE["slug"]
+            assert "display_names" not in roles[condition.id].model_dump()
 
     async def test_update_relation(self, db_session):
         """Test updating a relation."""
