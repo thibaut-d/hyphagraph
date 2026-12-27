@@ -10,6 +10,36 @@ from app.schemas.base import Schema
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 
 
+class ArticleCoordinate(Schema):
+    """One exact paragraph span, whole table row or figure caption in a pinned JATS edition."""
+
+    kind: Literal["paragraph", "row", "caption"]
+    block: str = Field(pattern=r"^[A-Za-z0-9._:-]+$")
+    position: PositiveInt
+    column: PositiveInt | None = None
+    label: str | None = None
+    column_label: str | None = None
+    preceding_label: str | None = None
+    start: int = Field(ge=0)
+    note_start: int = Field(ge=0)
+    length: PositiveInt
+    excerpt_sha256: Digest
+
+
+class ArticleIndex(Schema):
+    pmcid: str = Field(pattern=r"^PMC[1-9][0-9]{0,8}$")
+    doi: str
+    document_sha256: Digest
+    title_sha256: Digest
+    matches: dict[Digest, ArticleCoordinate]
+    ambiguous: list[Digest]
+
+
+class ArticleLocation(ArticleCoordinate):
+    document_sha256: Digest
+    excerpt: str
+
+
 class TranscriptionRef(Schema):
     """Pointer into an attributed working transcription, never a publisher quote."""
 
@@ -18,6 +48,8 @@ class TranscriptionRef(Schema):
     source_revision_id: UUID
     relation_revision_id: UUID
     line: PositiveInt
+    article: ArticleLocation | None = None
+    ambiguous: bool = False
 
 
 class AbstractMatch(Schema):

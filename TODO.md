@@ -1,3 +1,7 @@
+## Original article locations · implementation plan
+
+- [ ] ALG-CORE-15a · P1 · `backend/scripts/index_article_locations.py` and the existing publication reader. Test recovery from locally supplied publisher JATS without copying articles into the site. Bind each transcription to a unique passage by exact identifiers and text. Treat repeated or partial numerical matches, figures without readable data and unsupported structures as unresolved. Keep units, comparator and time available for separate review. Measure the live population, replay the index, run negative tests and inspect FR/EN mobile navigation. No inference, approval, export or database changes. Verify dev before promotion.
+
 ## Automatic PubMed abstract locations · 27 December 2026 UTC
 
 - [x] ALG-CORE-14 · P0 · [Publication locations](docs/product/UX.md#automatic-publication-locations). `backend/app/services/publication_passages.py`, `backend/app/services/abstract_location.py`, `frontend/src/components/research/OriginalPassage.tsx` and outcome navigation. Bind exact, unique text in known imports to both revisions. Preserve the five checked catalogue entries. A separate line pointer identifies a match in attributed working notes without certifying a publisher quote. No change to physician guidance, evidence weighting or transfer eligibility.

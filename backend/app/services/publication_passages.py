@@ -10,7 +10,13 @@ from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.source_revision import SourceRevision
-from app.schemas.passage import PassageIndexEntry, PassageRead
+from app.schemas.passage import (
+    ArticleIndex,
+    ArticleLocation,
+    PassageIndexEntry,
+    PassageRead,
+    TranscriptionRef,
+)
 from app.schemas.relation import RelationRead
 from app.services.abstract_location import (
     MAX_IMPORT_PREFIX,
@@ -20,6 +26,7 @@ from app.services.abstract_location import (
 )
 
 INDEX = Path(__file__).resolve().parents[2] / "data" / "publication_passages.json"
+ARTICLES = INDEX.with_name("article_locations.json")
 
 
 def digest(data: object) -> str:
@@ -29,15 +36,54 @@ def digest(data: object) -> str:
 
 def finding_key(relation: RelationRead) -> str:
     """IDs vary across imports. Require the exact scientific content and participant roles."""
-    return digest(
-        {
-            "kind": relation.kind,
-            "direction": relation.direction,
-            "scope": relation.scope,
-            "evidence_context": relation.evidence_context,
-            "roles": sorted((r.role_type, r.entity_slug or "") for r in relation.roles),
-        }
+    return scientific_key(
+        relation.kind,
+        relation.direction,
+        relation.scope,
+        relation.evidence_context,
+        [(r.role_type, r.entity_slug or "") for r in relation.roles],
     )
+
+
+def scientific_key(kind, direction, scope, context, roles: list[tuple[str, str]]) -> str:
+    return digest(
+        dict(
+            kind=kind,
+            direction=direction,
+            scope=scope,
+            evidence_context=context,
+            roles=sorted(roles),
+        )
+    )
+
+
+@lru_cache(maxsize=1)
+def article_index() -> dict[str, ArticleIndex]:
+    return TypeAdapter(dict[str, ArticleIndex]).validate_json(ARTICLES.read_bytes())
+
+
+def attach_article(ref: TranscriptionRef, key: str, title: str, doi: str, note: str) -> None:
+    if not ref.pmcid:
+        return
+    entry = article_index().get(ref.pmid)
+    if (
+        not entry
+        or entry.pmcid != ref.pmcid
+        or entry.doi != doi
+        or entry.title_sha256 != digest(title)
+    ):
+        return
+    if key in entry.ambiguous:
+        ref.ambiguous = True
+        return
+    if point := entry.matches.get(key):
+        text = " ".join(note.split())
+        excerpt = text[point.note_start : point.note_start + point.length]
+        if len(excerpt) != point.length or digest(excerpt) != point.excerpt_sha256:
+            raise ValueError("Invalid article coordinate")
+        ref.article = ArticleLocation(
+            **point.model_dump(), excerpt=excerpt, document_sha256=entry.document_sha256
+        )
 
 
 @lru_cache(maxsize=1)
@@ -124,3 +170,7 @@ async def attach_passages(db: AsyncSession, readings: list[RelationRead]) -> Non
             relation.abstract_match = abstract.locate(assertion, revision)
             if not relation.abstract_match:
                 relation.transcription_ref = abstract.transcription_ref(assertion, revision)
+                if ref := relation.transcription_ref:
+                    attach_article(
+                        ref, key, source.title, source.source_metadata.get("doi"), assertion
+                    )

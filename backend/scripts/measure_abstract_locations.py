@@ -19,6 +19,7 @@ async def measure():
     counts = Counter()
     sources: set[UUID] = set()
     matched: set[UUID] = set()
+    articles: set[UUID] = set()
     async with AsyncSessionLocal() as db:
         await db.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"))
         query = (
@@ -59,12 +60,25 @@ async def measure():
                     matched.add(record.source_id)
                     if record.evidence_context.get("statement_kind") == "finding":
                         counts["matched_findings"] += 1
-                elif record.transcription_ref:
-                    counts["transcriptions_only"] += 1
+                elif ref := record.transcription_ref:
+                    if hit := ref.article:
+                        articles.add(record.source_id)
+                        counts["xml_" + hit.kind] += 1
+                        if hit.column:
+                            counts["xml_exact_cell"] += 1
+                    elif ref.ambiguous:
+                        counts["ambiguous"] += 1
+                    else:
+                        counts["transcriptions_only"] += 1
                 else:
                     counts["unlocated"] += 1
         await db.rollback()
-    return dict(counts, sources_with_relations=len(sources), sources_with_matches=len(matched))
+    return dict(
+        counts,
+        sources_with_relations=len(sources),
+        sources_with_matches=len(matched),
+        sources_with_xml_matches=len(articles),
+    )
 
 
 if __name__ == "__main__":
