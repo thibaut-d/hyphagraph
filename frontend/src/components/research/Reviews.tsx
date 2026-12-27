@@ -35,6 +35,7 @@ import { ResolvedSummary } from './WorkSummary';
 import { PractitionerCard } from './PractitionerCard';
 import { ReviewCorrection } from './ReviewCorrection';
 import { ReusePanel } from './ReusePanel';
+import { FieldChanges } from './GraphField';
 import { Dossier, Dossiers, Requests } from './EditorialTasks';
 import { CorrectionDrafts } from './CorrectionDrafts';
 
@@ -212,7 +213,7 @@ function ReviewPage({ id }: { id: string }) {
   if (!request.data || request.loading) return <ReadingState request={request} />;
   const { item, reading } = request.data;
   const { version, decision } = item;
-  const eligible = !item.changed && item.action !== 'revise';
+  const eligible = !item.changed && item.action !== 'revise' && !version.field_edits?.length;
   if (eligible && params.has('reuse')) return <ReusePanel id={id} back={reviewPath(item)} />;
   const hasCard = item.cards.length > 0;
   const canOpen =
@@ -261,6 +262,10 @@ function ReviewPage({ id }: { id: string }) {
           </Stack>
         </SectionCard>
       )}
+      <FieldChanges
+        edits={version.field_edits}
+        accepted={item.action === 'ready' && !item.changed}
+      />
       <SelectionReadings
         snapshot={version}
         received={item.received}
@@ -316,6 +321,7 @@ function ReviewPage({ id }: { id: string }) {
       <ResolvedSummary
         reading={reading}
         pins={version.pins}
+        edits={version.field_edits}
         correction={item.changed ? null : item.correction}
       >
         {item.received && !decision && !item.changed && (
@@ -339,7 +345,16 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
     if (!action || !reason.trim() || busy) return;
     setBusy(true);
     try {
-      if (item.version.readings?.length && action === 'ready') {
+      if (item.version.field_edits?.length && action === 'ready') {
+        await researchReviews.decide(
+          item.id,
+          action,
+          reason.trim(),
+          item.correction?.parent_id,
+          item.version.readings?.map((r) => r.evidence.pin.relation),
+          item.version.field_edits.map((e) => e.evidence.pin.relation),
+        );
+      } else if (item.version.readings?.length && action === 'ready') {
         await researchReviews.decide(
           item.id,
           action,
@@ -382,11 +397,13 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
               value="ready"
               control={<Radio />}
               label={t(
-                item.version.readings?.length
-                  ? 'selectionReading.clear'
-                  : item.correction
-                    ? 'correction.accept'
-                    : 'reviewGraph.allow',
+                item.version.field_edits?.length
+                  ? 'graphEdit.accept'
+                  : item.version.readings?.length
+                    ? 'selectionReading.clear'
+                    : item.correction
+                      ? 'correction.accept'
+                      : 'reviewGraph.allow',
               )}
             />
           )}

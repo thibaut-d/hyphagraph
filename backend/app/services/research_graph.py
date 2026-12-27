@@ -16,6 +16,7 @@ from app.schemas.research_graph import (
     FindingRef,
     GraphAppend,
     GraphCreate,
+    GraphFieldEdit,
     GraphSnapshot,
     GraphVersion,
     Reassess,
@@ -63,7 +64,11 @@ def _version(
 
 
 def _snapshot(graph: Graph, revision: Revision) -> GraphSnapshot:
-    return GraphSnapshot(**_version(graph, revision).model_dump(), pins=revision.pins)
+    return GraphSnapshot(
+        **_version(graph, revision).model_dump(),
+        pins=revision.pins,
+        field_edits=revision.field_edits or [],
+    )
 
 
 class ResearchGraphService:
@@ -200,7 +205,9 @@ class ResearchGraphService:
         await self.db.commit()
         return result
 
-    async def reassess(self, graph_id: UUID, data: Reassess) -> GraphSnapshot:
+    async def reassess(
+        self, graph_id: UUID, data: Reassess, edit: GraphFieldEdit | None = None
+    ) -> GraphSnapshot:
         """Create a private successor only for the editions the owner actually inspected."""
         graph, base = await self.owned_version(graph_id, data.expected_version)
         if not base.is_current:
@@ -224,6 +231,13 @@ class ResearchGraphService:
                 drop_readings=[rid for c in snapshot.changes for rid in c.selected],
             ),
         )
+        if edit:
+            if edit.evidence.pin not in snapshot.pins or child.source_versions.get(
+                str(edit.evidence.pin.source)
+            ) != str(edit.evidence.source_revision):
+                raise ChangedEvidence()
+            child.field_edits = [*(child.field_edits or []), edit.model_dump(mode="json")]
+            await self.db.flush()
         # Recheck the whole boundary, including omitted publications, before committing.
         if (await changes_for(self.db, [base])).get(base.id, []) != snapshot.changes:
             raise ChangedEvidence()
@@ -264,6 +278,18 @@ class ResearchGraphService:
             for p in data.pins
             if p.relation not in data.drop_readings
         }
+        base = await self.db.scalar(
+            select(Revision).where(Revision.graph_id == graph.id, Revision.number == data.based_on)
+        )
+        if base and base.field_edits:
+            # Follow only unchanged pins on the same edition. Approvals never follow.
+            child.field_edits = [
+                edit
+                for edit in base.field_edits
+                if kept.get(UUID(edit["evidence"]["pin"]["relation"])) == edit["evidence"]["pin"]
+                and child.source_versions.get(edit["evidence"]["pin"]["source"])
+                == edit["evidence"]["source_revision"]
+            ]
         for link, original, evidence in rows:
             if (
                 kept.get(link.relation_id) in original

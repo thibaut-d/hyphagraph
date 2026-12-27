@@ -5,7 +5,7 @@ import { findings } from './comparison';
 import { getExplanation } from '../../api/explanations';
 import { bindEvidence } from './researchSelection';
 
-import type { FindingRef as Pin } from '../../api/researchGraphs';
+import type { FindingRef as Pin, GraphFieldEdit } from '../../api/researchGraphs';
 export type { FindingRef as Pin } from '../../api/researchGraphs';
 
 // Keep identifiers only. No cached text, scores or bibliographic data.
@@ -66,7 +66,11 @@ export function selectGroup(claim: ClaimInference, rows: Finding[], pins: Pin[])
 
 // The original claim boundary is kept even for apparently identical outcome labels.
 // Fetch once per claim, with bounded parallelism for larger selections.
-export async function resolveSelection(reading: InferenceRead, pins: Pin[]) {
+export async function resolveSelection(
+  reading: InferenceRead,
+  pins: Pin[],
+  edits: GraphFieldEdit[] = [],
+) {
   const groups: SelectionGroup[] = [];
   const ids = Array.from(new Set(pins.map((pin) => pin.claim)));
   const claims = reading.claim_inferences ?? [];
@@ -82,6 +86,21 @@ export async function resolveSelection(reading: InferenceRead, pins: Pin[]) {
       }),
     );
     for (const group of batch) if (group?.rows.length) groups.push(group);
+  }
+  for (const group of groups) {
+    group.rows = group.rows.map((row) => {
+      const edit = edits.find((e) => e.evidence.pin.relation === row.relation.id);
+      if (!edit) return row;
+      const pin = reference(group.claim.claim_id, row);
+      if (
+        !pin ||
+        edit.evidence.pin.revision !== pin.revision ||
+        edit.evidence.pin.claim !== pin.claim ||
+        edit.evidence.pin.source !== pin.source
+      )
+        throw new Error('Invalid graph field revision');
+      return { ...row, fieldEdit: edit };
+    });
   }
   const rows = groups.flatMap((group) => group.rows);
   const included = new Set(rows.map((row) => row.relation.id));

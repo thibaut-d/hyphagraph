@@ -4,7 +4,7 @@ from uuid import UUID
 from pydantic import Field, field_validator
 
 from app.schemas.base import Schema
-from app.schemas.finding_request import Evidence
+from app.schemas.finding_request import CorrectionField, Evidence, Message
 from app.schemas.finding_request import FindingRef as FindingRef
 
 
@@ -81,6 +81,31 @@ class Reassess(Schema):
     editions: dict[UUID, UUID | None] = Field(min_length=1)
 
 
+class FieldCorrection(Reassess):
+    relation: UUID
+    opinion_token: str = Field(pattern=r"^[a-f0-9]{64}$")
+    field: CorrectionField
+    value: Message
+    reason: Message
+    support: SupportingLocation
+
+
+class GraphFieldEdit(Schema):
+    evidence: Evidence
+    field: CorrectionField
+    original: str
+    value: Message
+    reason: Message
+    support: SupportingLocation
+    review_id: UUID
+    opinion_token: str
+    reviewer_id: UUID
+    author_id: UUID
+    based_on: int
+    created_at: datetime
+    previous_source: UUID
+
+
 class GraphVersion(Schema):
     changes: list[EvidenceChange] = Field(default_factory=list)
     can_reassess: bool = False
@@ -94,5 +119,6 @@ class GraphVersion(Schema):
 
 
 class GraphSnapshot(GraphVersion):
+    field_edits: list[GraphFieldEdit] = Field(default_factory=list)
     pins: list[FindingRef]
     readings: list[SelectedReading] = Field(default_factory=list)

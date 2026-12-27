@@ -15,6 +15,7 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { getInferenceForEntity } from '../../api/inferences';
 import { researchGraphs, type GraphVersion } from '../../api/researchGraphs';
 import { ImpactDetails } from './EvidenceImpact';
+import { FieldChanges } from './GraphField';
 import { researchReviews, reviewPath } from '../../api/researchReviews';
 import { findingRequests, type FindingRequest } from '../../api/findingRequests';
 import { SectionCard } from '../ui';
@@ -92,7 +93,7 @@ export function Dossier({ id }: { id: string }) {
       <Typography>
         {t('savedGraphs.version', { number: snapshot.number })} · {t('journeys.private')}
       </Typography>
-      {previous && (
+      {previous && !snapshot.field_edits?.length && (
         <Stack gap={0.75} sx={{ pl: 1.5, borderLeft: 3, borderColor: 'primary.main' }}>
           <Typography fontWeight={700}>{t('impact.reopened')}</Typography>
           <Typography variant="body2">{t('impact.next')}</Typography>
@@ -108,6 +109,7 @@ export function Dossier({ id }: { id: string }) {
         </Stack>
       )}
       <ImpactDetails snapshot={snapshot} reload={request.reload} />
+      <FieldChanges edits={snapshot.field_edits} />
       <SelectionReadings
         snapshot={snapshot}
         reload={snapshot.changes?.length ? undefined : request.reload}
@@ -121,6 +123,7 @@ export function Dossier({ id }: { id: string }) {
               number: snapshot.number,
               latest: snapshot.number,
               hasReadings: !!snapshot.readings?.length,
+              hasEdits: !!snapshot.field_edits?.length,
             }}
           />
         )}
@@ -131,7 +134,13 @@ export function Dossier({ id }: { id: string }) {
           {t('journeys.edit')}
         </Button>
       </Stack>
-      <ResolvedSummary reading={reading} pins={snapshot.pins} personalGraph={id} saved />
+      <ResolvedSummary
+        reading={reading}
+        pins={snapshot.pins}
+        edits={snapshot.field_edits}
+        personalGraph={id}
+        saved
+      />
     </>
   );
 }

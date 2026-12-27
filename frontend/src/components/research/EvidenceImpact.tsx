@@ -10,6 +10,7 @@ import {
 } from '../../api/researchGraphs';
 import { reviewPath, type ReviewEntry, type CardRevision } from '../../api/researchReviews';
 import { SectionCard } from '../ui';
+import { PrepareAmendment } from './GraphField';
 import type { ReviewDetail } from '../../api/researchReviews';
 import { CompareEditions, OpinionHistory } from './CompareEditions';
 
@@ -208,6 +209,7 @@ export function ImpactDetails({
           <Stack key={change.source_id} gap={0.75}>
             <Publication change={change} />
             <Dependency change={change} />
+            {detail && <PrepareAmendment item={detail} change={change} />}
             {detail && change.previous && change.current && (
               <CompareEditions item={detail} change={change} refresh={refresh} />
             )}

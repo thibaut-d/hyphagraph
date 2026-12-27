@@ -22,6 +22,7 @@ from app.schemas.finding_request import (
 )
 from app.schemas.research_graph import (
     ExistingSelection,
+    FieldCorrection,
     GraphAppend,
     GraphCreate,
     GraphSnapshot,
@@ -41,6 +42,7 @@ from app.schemas.research_review import (
 from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services.evidence_comparison import compare
 from app.services.finding_request import FindingRequests
+from app.services.graph_field import correct_field
 from app.services.research_graph import ResearchGraphService
 from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
@@ -291,6 +293,13 @@ async def assess(
     journal: ResearchReviewService = Depends(reviews),
 ) -> EvidenceComparison:
     return await compare(journal, review_id, source_id, data)
+
+
+@router.post("/reviews/{review_id}/field-corrections", status_code=201)
+async def correct_graph_field(
+    review_id: UUID, data: FieldCorrection, journal: ResearchReviewService = Depends(reviews)
+) -> GraphSnapshot:
+    return await correct_field(journal, review_id, data)
 
 
 @router.post("/reviews/{review_id}/corrections", status_code=201)

@@ -4,6 +4,12 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Working graph field edits (059)
+
+`research_graph_revisions.field_edits` is a nullable list. A field edit binds a single selected relation to its exact source and relation revisions, server-read qualifier, replacement, rationale, supporting location, timestamp, author, originating review, reviewer, earlier edition and opinion token. New private successors reference their parent. Ordinary selection revisions carry changes only on identical retained pins and editions. Reassessment leaves affected historical readings behind.
+
+`POST /research-graphs/reviews/{review_id}/field-corrections` takes the owner's displayed version and source editions, the revised finding and one qualifier. It locks the review, checks the latest revision opinion, re-reads current evidence and creates a successor using the existing compare-and-swap. It never writes to the shared relation or recomputes claims. The snapshot contains both the field edit and its original evidence. An active verified reviewer must be the same person who authored the opinion. Submission and drafting decisions recheck editions, evidence and opinions. Clearance requires explicit acceptance of all edited relations. The reuse package cannot yet encode these edits and is blocked on those versions. Preserve field edits before downgrade.
+
 ## Review comparison opinions (058)
 
 `evidence_opinions` is an append-only advisory journal. Each entry identifies the authorized review, actor, date, old and confirmed source revision IDs, paired old/current relation revision IDs, selection membership and latest submitted card ID if any. Authors and assigned reviewers can inspect the journal. Only the assigned active verified reviewer can append. The opinion and its reason apply to this publication within the submitted selection. The graph and card have separate dispositions. No opinion grants clearance, unblocks an obsolete draft or changes inference.

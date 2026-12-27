@@ -16,6 +16,7 @@ import { researchReviews, reviewPath } from '../../api/researchReviews';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { ReadingState } from './ReadingState';
 import type { Draft } from './selectionContext';
+import { researchGraphs } from '../../api/researchGraphs';
 
 type Props = { version: NonNullable<Draft['base']> };
 
@@ -25,7 +26,7 @@ export function RequestReview({ version }: Props) {
   return (
     <>
       <Button variant="contained" onClick={() => setOpen(true)}>
-        {t('reviewGraph.request')}
+        {t(version.hasEdits ? 'graphEdit.submit' : 'reviewGraph.request')}
       </Button>
       {open && <RequestDialog version={version} close={() => setOpen(false)} />}
     </>
@@ -36,7 +37,14 @@ function RequestDialog({ version, close }: Props & { close: () => void }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [code, setCode] = useState('');
-  const [question, setQuestion] = useState('');
+  const [question, setQuestion] = useState(version.hasEdits ? t('graphEdit.question') : '');
+  const snapshot = useAsyncResource({
+    enabled: !!version.hasEdits,
+    deps: [version.id, version.number],
+    load: () => researchGraphs.read(version.id, version.number),
+  });
+  const edits = snapshot.data?.field_edits;
+  const recipient = version.hasEdits ? edits?.[0]?.reviewer_id : code.trim();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const list = useAsyncResource({ deps: [], load: researchReviews.list });
@@ -53,7 +61,7 @@ function RequestDialog({ version, close }: Props & { close: () => void }) {
       const review = await researchReviews.submit(
         version.id,
         version.number,
-        code.trim(),
+        recipient ?? '',
         question.trim(),
       );
       navigate(reviewPath(review));
@@ -77,6 +85,7 @@ function RequestDialog({ version, close }: Props & { close: () => void }) {
             {version.name} · {t('savedGraphs.version', { number: version.number })}
           </Typography>
           <ReadingState request={list} />
+          {version.hasEdits && <ReadingState request={snapshot} />}
           {sent ? (
             <Button component={RouterLink} to={reviewPath(sent)}>
               {t('reviewGraph.open')}
@@ -93,13 +102,26 @@ function RequestDialog({ version, close }: Props & { close: () => void }) {
                     {t('reviewGraph.previous')}
                   </Button>
                 )}
-                <TextField
-                  label={t('reviewGraph.reviewer')}
-                  helperText={t('reviewGraph.codeHint')}
-                  value={code}
-                  disabled={busy}
-                  onChange={(e) => setCode(e.target.value)}
-                />
+                {version.hasEdits ? (
+                  <Stack gap={1}>
+                    <Typography fontWeight={700}>
+                      {t('graphEdit.recipient')} · {recipient?.slice(0, 8)}
+                    </Typography>
+                    {edits?.map((e) => (
+                      <Typography key={e.evidence.pin.relation} variant="body2">
+                        {t('graphEdit.' + e.field)} · {e.value}
+                      </Typography>
+                    ))}
+                  </Stack>
+                ) : (
+                  <TextField
+                    label={t('reviewGraph.reviewer')}
+                    helperText={t('reviewGraph.codeHint')}
+                    value={code}
+                    disabled={busy}
+                    onChange={(e) => setCode(e.target.value)}
+                  />
+                )}
                 <TextField
                   multiline
                   minRows={2}
@@ -122,7 +144,7 @@ function RequestDialog({ version, close }: Props & { close: () => void }) {
         {list.data && !sent && (
           <Button
             variant="contained"
-            disabled={busy || !code.trim() || !question.trim()}
+            disabled={busy || !recipient || !question.trim()}
             onClick={submit}
           >
             {t('reviewGraph.send')}

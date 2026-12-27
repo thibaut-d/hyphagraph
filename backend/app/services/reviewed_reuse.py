@@ -34,7 +34,7 @@ class Reuse:
 
     async def workspace(self, key: UUID) -> dict:
         detail = await self.journal.read(key)
-        if detail.changed or detail.action == "revise":
+        if detail.changed or detail.action == "revise" or detail.version.field_edits:
             raise ChangedEvidence()
         active = set(
             await self.db.scalars(

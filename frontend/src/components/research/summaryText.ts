@@ -60,6 +60,21 @@ export function summaryText(
     for (const row of rows) {
       const { relation, source } = row;
       const fields = comparisonFields(row, members, language);
+      if (row.fieldEdit) {
+        const e = row.fieldEdit;
+        lines.push(
+          t('graphEdit.proposed') + ' · ' + e.field + ' · ' + e.original + ' → ' + e.value,
+          e.reason,
+          e.support.label,
+          e.evidence.source_revision +
+            ' · ' +
+            e.evidence.pin.revision +
+            ' · ' +
+            e.review_id +
+            ' · ' +
+            e.opinion_token,
+        );
+      }
       const citation = [source.source_authors?.join(', '), source.source_title, source.source_year]
         .filter(Boolean)
         .join(' · ');

@@ -149,12 +149,14 @@ export const researchReviews = {
     reason: string,
     acceptCorrectionFor?: string,
     acceptReadings?: string[],
+    acceptFields?: string[],
   ) =>
     post(item(id) + '/decision', {
       action,
       reason,
       accept_correction_for: acceptCorrectionFor,
       accept_readings: acceptReadings,
+      accept_fields: acceptFields,
     }),
 };
 

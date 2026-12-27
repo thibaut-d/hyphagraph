@@ -474,6 +474,125 @@ def test_selection_reading_migration_preserves_cards():
         assert not sa.inspect(connection).has_table("selection_readings")
 
 
+def test_field_edit_migration_round_trip():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "059_graph_fields.py"
+    spec = spec_from_file_location(path.stem, path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        connection.execute(
+            sa.text("create table research_graph_revisions (id char(32) primary key)")
+        )
+        connection.execute(sa.text("insert into research_graph_revisions values ('prior')"))
+        migration.op = Operations(MigrationContext.configure(connection))
+        migration.upgrade()
+        assert (
+            connection.scalar(
+                sa.text("select id from research_graph_revisions where field_edits is null")
+            )
+            == "prior"
+        )
+        migration.downgrade()
+        assert connection.scalar(sa.text("select id from research_graph_revisions")) == "prior"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("drift", [False, True])
+async def test_field_edit_is_private_scoped_and_explicit(graph_case, db_session, drift):
+    from app.models.relation_revision import RelationRevision
+
+    client, owner, peer, other, data, actor = await _submit_case(graph_case, db_session)
+    _, _, body = graph_case
+    pin = body["pins"][0]
+    row = await db_session.get(RelationRevision, UUID(pin["revision"]))
+    row.scope = {**row.scope, "timeframe": "After treatment"}
+    await db_session.commit()
+    sent = (await client.post(REVIEWS, headers=owner, json=data)).json()
+    path = REVIEWS + "/" + sent["id"]
+    await SourceService(db_session).update(
+        UUID(pin["source"]),
+        SourceWrite(kind="study", title="Revised", url="https://example.org/new"),
+    )
+    route = path + "/comparisons/" + pin["source"]
+    result = (await client.get(route, headers=peer)).json()
+    opinion = dict(token=result["token"], graph="revise", reason="Check dates")
+    response = (await client.post(route, headers=peer, json=opinion)).json()
+    edit = dict(
+        expected_version=1,
+        editions={pin["source"]: result["boundary"]["current"]},
+        relation=pin["relation"],
+        opinion_token=response["opinion"]["token"],
+        field="timeframe",
+        value="After first visit",
+        reason="Different baseline",
+        support={"label": "Table 1"},
+    )
+    write = path + "/field-corrections"
+    for viewer in (peer, other):
+        assert (await client.post(write, headers=viewer, json=edit)).status_code == 404
+    assert (
+        await client.post(
+            write, headers=owner, json=dict(edit, relation=body["pins"][1]["relation"])
+        )
+    ).status_code == 404
+    assert (
+        await client.post(write, headers=owner, json=dict(edit, opinion_token="a" * 64))
+    ).status_code == 409
+    assert (
+        await client.post(write, headers=owner, json=dict(edit, value="After treatment"))
+    ).status_code == 422
+    assert (
+        await client.post(
+            write, headers=owner, json=dict(edit, support={"label": "X", "block": "t0001"})
+        )
+    ).status_code == 422
+    saved = await client.post(write, headers=owner, json=edit)
+    assert saved.status_code == 201, saved.text
+    graph = saved.json()
+    change = graph["field_edits"][0]
+    assert graph["number"] == 2 and graph["based_on"] == 1 and graph["pins"] == [pin]
+    assert change["author_id"] == actor and change["review_id"] == sent["id"]
+    assert change["original"] == "After treatment" and change["value"] == edit["value"]
+    assert change["evidence"]["source_revision"] == result["boundary"]["current"]
+    assert change["previous_source"] == result["boundary"]["previous"]
+    assert (await client.post(write, headers=owner, json=edit)).status_code == 409
+    assert (await client.get(path, headers=peer)).json()["version"]["field_edits"] == []
+    assert len((await client.get(REVIEWS, headers=peer)).json()) == 1
+    submit = dict(data, number=2)
+    outsider = decode_access_token_payload(other["Authorization"].split()[1])["sub"]
+    assert (
+        await client.post(REVIEWS, headers=owner, json=dict(submit, reviewer_id=outsider))
+    ).status_code == 409
+    if drift:
+        await SourceService(db_session).update(
+            UUID(pin["source"]),
+            SourceWrite(kind="study", title="Third", url="https://example.org/third"),
+        )
+        assert (await client.post(REVIEWS, headers=owner, json=submit)).status_code == 422
+        return
+    submitted = await client.post(REVIEWS, headers=owner, json=submit)
+    assert submitted.status_code == 201, submitted.text
+    fresh = REVIEWS + "/" + submitted.json()["id"]
+    reviewed = (await client.get(fresh, headers=peer)).json()
+    assert reviewed["version"]["field_edits"] == [change] and not reviewed["changed"]
+    assert not reviewed["cards"] and not reviewed["decision"]
+    decision = dict(action="ready", reason="Technical check")
+    assert (await client.post(fresh + "/decision", headers=peer, json=decision)).status_code == 422
+    assert (
+        await client.post(
+            fresh + "/decision", headers=peer, json=dict(decision, accept_fields=[pin["relation"]])
+        )
+    ).status_code == 201
+    await db_session.refresh(row)
+    assert row.scope["timeframe"] == "After treatment"
+    copied = await client.post(
+        URL + "/" + data["graph_id"] + "/versions",
+        headers=owner,
+        json=dict(expected_version=2, based_on=2, pins=body["pins"]),
+    )
+    assert copied.json()["field_edits"] == [change]
+
+
 def test_comparison_migration_round_trip():
     path = Path(__file__).parents[1] / "alembic" / "versions" / "058_evidence_opinions.py"
     spec = spec_from_file_location(path.stem, path)

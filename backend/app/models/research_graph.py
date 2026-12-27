@@ -50,6 +50,7 @@ class ResearchGraphRevision(Base, UUIDMixin, TimestampMixin):
     is_current: Mapped[bool] = mapped_column(Boolean)
     pins: Mapped[list[dict[str, str]]] = mapped_column(JSON)
     source_versions: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+    field_edits: Mapped[list[dict] | None] = mapped_column(JSON, nullable=True)
 
 
 class SelectionReading(Base):

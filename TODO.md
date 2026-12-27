@@ -1,3 +1,9 @@
+## Correcting a selected graph field after comparison · implementation plan
+
+- [ ] ALG-CORE-30 · Amend one evidence qualifier in the owner's private graph successor after a revision opinion. Bind to the exact reviewer, source, opinion, relation, earlier version and supporting locator. Preserve the extraction and block stale writes.
+- [ ] ALG-CORE-31 · Show the correction on the actual graph and summary, prefill the submission, and show a field-level diff to the assigned reviewer. Require explicit acknowledgement before drafting. Do not silently export original fields as corrected.
+- [ ] ALG-CORE-32 · Verify migration, reviewer visibility, concurrency, unchanged shared evidence and mobile private-to-submitted replay on development. Check public data preservation and read-only routes after promotion. Use .temp/ for the rehearsal.
+
 ## Comparing evidence editions in review · 27 December 2026 UTC
 
 - [x] ALG-CORE-27 · [Review-scoped comparison](docs/architecture/DATABASE_SCHEMA.md#review-comparison-opinions-058). Compare the imported text and the same original assertion in both editions. Bound the text preview to 800 characters per side, show extraction fields and retain omitted results. A missing literal match cannot establish absence of evidence.

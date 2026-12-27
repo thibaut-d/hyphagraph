@@ -3,7 +3,10 @@ import { participantName } from '../../utils/claimPresentation';
 import { recordedText } from './readingTrail';
 import type { bindEvidence } from './researchSelection';
 
-export type Finding = NonNullable<ReturnType<typeof bindEvidence>>[number];
+import type { GraphFieldEdit } from '../../api/researchGraphs';
+export type Finding = NonNullable<ReturnType<typeof bindEvidence>>[number] & {
+  fieldEdit?: GraphFieldEdit;
+};
 
 export function findings(rows: Finding[]) {
   return rows.filter(({ source }) => source.statement_kind === 'finding');
@@ -31,7 +34,10 @@ export function pairFor(rows: Finding[], left: string | null, right: string | nu
 
 export function comparisonFields(row: Finding, members: ClaimParticipant[], language?: string) {
   const { relation, source } = row;
-  const { scope, evidence_context: context } = relation;
+  const { evidence_context: context } = relation;
+  const scope = row.fieldEdit
+    ? { ...relation.scope, [row.fieldEdit.field]: row.fieldEdit.value }
+    : relation.scope;
   function names(...keys: string[]) {
     const labels = relation.roles
       .filter((r) => keys.includes(r.role_type))
