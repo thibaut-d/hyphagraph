@@ -60,7 +60,21 @@ export function Navbar({ user, onOpenMenu, onOpenSearch }: NavbarProps) {
   const crumbs: Array<{ label: string; to?: string }> = [];
   if (active) {
     crumbs.push({ label: t(active.section.labelKey, active.section.labelFallback) });
-    crumbs.push({ label: t(active.item.labelKey, active.item.labelFallback), to: active.item.path });
+    const home = location.pathname === "/" ? new URLSearchParams(location.search) : null;
+    if (home?.has("prepare") && !home.get("review")) {
+      crumbs.push({ label: t("journeys.prepare", "Prepare") });
+    } else if (home?.has("review")) {
+      crumbs.push({ label: t("journeys.review", "Review") });
+    } else if (home?.get("topic")) {
+      if (home.get("mode") === "physician") {
+        crumbs.push({ label: t("journeys.physician", "Physician") });
+      } else {
+        crumbs.push({ label: t("journeys.research", "Researcher") });
+        if (home.get("work") === "1") crumbs.push({ label: t("workGraph.title", "My graph") });
+      }
+    } else {
+      crumbs.push({ label: t(active.item.labelKey, active.item.labelFallback), to: active.item.path });
+    }
   } else if (secondary) {
     crumbs.push({ label: t(secondary.labelKey, secondary.labelFallback), to: secondary.path });
   }
