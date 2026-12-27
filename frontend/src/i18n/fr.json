@@ -362,6 +362,8 @@
     "stale": "Action indisponible. Actualisez le dossier et vérifiez les versions, les preuves et les droits d’accès."
   },
   "draftCorrection": {
+    "start": "Préparez une correction en privé ou envoyez-la à un relecteur.",
+    "continue": "Reprendre mon brouillon",
     "title": "Mes corrections en brouillon",
     "onlyMe": "Visible par vous seul. Aucune demande envoyée.",
     "save": "Garder en brouillon",

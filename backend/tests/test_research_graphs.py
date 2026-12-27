@@ -621,6 +621,11 @@ async def test_draft_private_until_exact_version_sent(graph_case, db_session):
     assert saved.status_code == 201 and "no-store" in saved.headers["cache-control"]
     first = saved.json()
     assert first["evidence"] == preview["evidence"] and first["number"] == 1
+    same = {"revision": target["pin"]["revision"]}
+    other_revision = {"revision": body["pins"][0]["revision"]}
+    assert (await client.get(path, headers=author, params=same)).json() == [first]
+    assert (await client.get(path, headers=reviewer, params=same)).json() == []
+    assert (await client.get(path, headers=author, params=other_revision)).json() == []
     assert (await client.post(path, headers=author, json=data)).status_code == 409
     assert (await client.get(inbox, headers=author)).json() == []
     history = f"{path}/{first['draft_id']}/history"

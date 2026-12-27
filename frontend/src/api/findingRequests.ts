@@ -57,7 +57,10 @@ const root = '/research-graphs/requests';
 const post = <T>(path: string, data: object) =>
   apiFetch<T>(root + path, { method: 'POST', body: JSON.stringify(data) });
 export const findingRequests = {
-  drafts: () => apiFetch<FindingDraft[]>(root + '/drafts'),
+  drafts: (revision?: string) =>
+    apiFetch<FindingDraft[]>(
+      root + '/drafts' + (revision ? '?revision=' + encodeURIComponent(revision) : ''),
+    ),
   history: (draftId: string) =>
     apiFetch<FindingDraft[]>(root + '/drafts/' + encodeURIComponent(draftId) + '/history'),
   save: (data: DraftWrite) => post<FindingDraft>('/drafts', data),

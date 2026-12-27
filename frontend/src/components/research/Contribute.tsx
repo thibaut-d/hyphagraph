@@ -86,17 +86,12 @@ export function Contribute({
               {mode === 'choose' ? (
                 <>
                   <Typography fontWeight={700}>{row.source.source_title}</Typography>
-                  <Typography variant="body2">{t('journeys.requestHint')}</Typography>
-                  <Button
-                    variant="contained"
-                    disabled={!assertionText(row.relation)}
-                    onClick={() => setMode('request')}
-                  >
-                    {t('journeys.request')}
-                  </Button>
-                  {!assertionText(row.relation) && (
-                    <Alert severity="info">{t('journeys.noText')}</Alert>
-                  )}
+                  <CorrectionChoice
+                    key={pin.revision}
+                    revision={account ? pin.revision : undefined}
+                    available={!!assertionText(row.relation)}
+                    start={() => setMode('request')}
+                  />
                   <Typography variant="body2">{t('journeys.dossierHint')}</Typography>
                   <Button variant="outlined" onClick={() => setMode('dossier')}>
                     {t('journeys.dossier')}
@@ -152,6 +147,45 @@ export function Contribute({
           </DialogContent>
         </Dialog>
       )}
+    </>
+  );
+}
+
+function CorrectionChoice({
+  revision,
+  available,
+  start,
+}: {
+  revision?: string;
+  available: boolean;
+  start: () => void;
+}) {
+  const { t } = useTranslation();
+  const lookup = useAsyncResource({
+    enabled: !!revision,
+    deps: [revision],
+    load: () => findingRequests.drafts(revision),
+  });
+  if (revision && (lookup.loading || !lookup.data)) return <ReadingState request={lookup} />;
+  const draft = revision && lookup.data?.find((row) => row.evidence.pin.revision === revision);
+  if (draft)
+    return (
+      <>
+        <Typography variant="body2">
+          {t('draftCorrection.saved', { number: draft.number })} · {t('draftCorrection.onlyMe')}
+        </Typography>
+        <Button component={RouterLink} variant="contained" to={'/?prepare=&draft=' + draft.id}>
+          {t('draftCorrection.continue')}
+        </Button>
+      </>
+    );
+  return (
+    <>
+      <Typography variant="body2">{t('draftCorrection.start')}</Typography>
+      <Button variant="contained" disabled={!available} onClick={start}>
+        {t('journeys.request')}
+      </Button>
+      {!available && <Alert severity="info">{t('journeys.noText')}</Alert>}
     </>
   );
 }

@@ -136,12 +136,13 @@ class FindingRequests:
             fingerprint=digest(original.model_dump(mode="json")),
         )
 
-    async def drafts(self) -> list[DraftRead]:
-        rows = await self.db.scalars(
-            select(FindingDraft)
-            .where(FindingDraft.author_id == self.actor, FindingDraft.is_current.is_(True))
-            .order_by(FindingDraft.created_at.desc())
+    async def drafts(self, revision: UUID | None = None) -> list[DraftRead]:
+        query = select(FindingDraft).where(
+            FindingDraft.author_id == self.actor, FindingDraft.is_current.is_(True)
         )
+        if revision is not None:
+            query = query.where(FindingDraft.revision_id == revision)
+        rows = await self.db.scalars(query.order_by(FindingDraft.created_at.desc()))
         return [self._draft(row) for row in rows]
 
     async def history(self, draft_id: UUID) -> list[DraftRead]:
