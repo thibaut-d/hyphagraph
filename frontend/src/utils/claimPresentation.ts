@@ -1,4 +1,5 @@
 import type { ClaimBreakdownItem, ClaimInference, ClaimParticipant } from "../types/inference";
+import graphConcepts from "../i18n/graphConcepts.json";
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
@@ -8,11 +9,17 @@ const SUBJECT_ROLES = ["agent", "biomarker", "measured_by"];
 const OBJECT_ROLES = ["target", "outcome"];
 const CONTEXT_ROLES = ["condition"];
 
-/** Name in the interface language, then English, then the slug. */
+// These captions name the concept itself. A study heading includes a
+// population or outcome that may not apply to other branches of the graph.
+const conceptNames: Record<string, {fr:string;en:string}> = graphConcepts;
+
 export function participantName(p: ClaimParticipant, language?: string): string {
   const names = p.display_names ?? {};
   const base = language?.split("-")[0];
-  return (base && names[base]) || names.en || p.entity_slug || p.entity_id;
+  const slug = p.entity_slug;
+  const caption = slug ? conceptNames[slug] : undefined;
+  return (base && names[base]) || names.en || caption?.[base === "fr" ? "fr" : "en"] ||
+    (slug ? humanize(slug) : p.entity_id);
 }
 
 function humanize(value: string): string {
