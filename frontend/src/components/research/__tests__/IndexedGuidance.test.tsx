@@ -195,6 +195,7 @@ describe('Indexed public guidance', () => {
       topic: p.slug,
       context: 'physical-activity',
       q: 'activité & fatigue',
+      catalog: 'fibromyalgie & exercice',
       care: 'treatment',
       option: 'exercise',
       edition: '2026',
@@ -297,6 +298,8 @@ describe('Indexed public guidance', () => {
     expect(physicianQuery('?topic=fibromyalgia&mode=research')).toBeUndefined();
     const publicCard = query + '&published=card&claim=first&relation=result';
     expect(physicianQuery('?' + publicCard + '&publication=private')).toBe(publicCard);
+    const catalogue = query + '&catalog=activit%C3%A9+physique';
+    expect(physicianQuery('?' + catalogue + '&review=other&filters=private')).toBe(catalogue);
     expect(physicianQuery('?' + query + '&review=other&prepare=&secret=token')).toBe(query);
     for (const state of [
       null,

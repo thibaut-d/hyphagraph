@@ -147,7 +147,7 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   19:17:37. Two readable backups, isolated restore, all four 40-table digests
   identical to LIB-I4. No editorial change, no migration, no dev switch.
 
-- [ ] LIB-I6 · Verify the 20 new questions from LIB-IMPORT against the
+- [x] LIB-I6 · Verify the 20 new questions from LIB-IMPORT against the
   handoff hashes, both source paths, institutional scope and corrections.
   Give peer sessions time for the previous production checks and confirm
   no bulk reads before the switch. Deploy the content, then record only
@@ -177,10 +177,25 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   assigned to the failed deployment. The verified time yields 55 events
   and preserves all 22 earlier histories in full.
 
-- [ ] LIB-FILTRE · `eea312f1`. Retain the document query and document type
+- [x] LIB-FILTRE · `eea312f1`. Retain the document query and document type
   on in-tab return from a source. Verify the back link and browser history
   with R.106. Direct visits must not invent an origin or reveal filter text.
   Deploy with the confirmed history after testing.
+
+  Public `3163ad74`, tag `demo-20261227-184213`, 19:43:19 Paris on 27
+  December. Writes resumed 19:44:51. 118 tests passed on this assembly.
+  55 public events for 42 readings, 22 prior histories unchanged. Filter
+  returns, direct links and contextual views tested in Chrome at 390 px FR
+  and 320 px EN. Verified eight public history and source paths on desktop.
+  Identical 40-table digests, health and private access verified. Independent
+  checks of both public modes scheduled in the shared handoff folder.
+
+- [ ] RCH-UX-07 · Test the catalogue filter in both modes. Keep catalogue
+  navigation separate from global search and in-tab document filters.
+  Two regression tests showed `guidanceNavigation.ts` stripped `catalog`
+  from the physician return link. Preserve only this extra public parameter.
+  Check stale context, keyboard and both forms of return before releasing
+  after the current public verification window.
 
 ## LIB-H · Indexed guidance in the physician view
 

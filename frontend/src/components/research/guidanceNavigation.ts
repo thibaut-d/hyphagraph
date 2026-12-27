@@ -28,6 +28,7 @@ export function physicianQuery(search: string) {
     'topic',
     'context',
     'q',
+    'catalog',
     'claim',
     'relation',
     ...Object.keys(physicianSelection(params)),
