@@ -788,6 +788,11 @@ async def test_publish_is_deliberate_and_revision_bound(graph_case, db_session, 
     response = await client.get(PUBLIC + entry)
     assert response.headers["cache-control"] == "no-store"
     [visible] = response.json()
+    topic_url = "/api/physician/publications?topic=" + visible["topic"]
+    assert (await client.get(topic_url)).json() == [visible]
+    assert (await client.get(topic_url + "&entry=" + entry)).status_code == 422
+    assert (await client.get("/api/physician/publications")).status_code == 422
+    assert (await client.get("/api/physician/publications?topic=" + str(uuid4()))).json() == []
     assert (
         visible["id"] == ref["id"]
         and visible["origin"] == "author"

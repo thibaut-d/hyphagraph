@@ -71,7 +71,9 @@ describe("Layout", () => {
     expect(screen.getByRole("note")).toHaveTextContent("care.warning");
     await act(async () => { await router.navigate("/?mode=physician&care=treatment&published=exact"); });
     expect(screen.queryByRole("note")).toBeNull();
-    for (const path of ["/?mode=physician&prepare=", "/?mode=physician&review=", "/?mode=physician&topic=other", "/"]) {
+    await act(async () => { await router.navigate("/?mode=physician&topic=other"); });
+    expect(screen.queryByRole("note")).toBeNull();
+    for (const path of ["/?mode=physician&prepare=", "/?mode=physician&review=", "/"]) {
       await act(async () => {
         await router.navigate(path);
       });

@@ -74,6 +74,10 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-03b · Project public text and permitted evidence only. Test
   private data isolation, anonymous links, obsolete evidence, AI revisions,
   withdrawal, migration reversal and one accurate notice on mobile and desktop.
+- [x] JAN-01b · Use the topic ID for public cards and match the actual
+  evidence when a second concept is selected. Reuse example metadata for
+  older links. Verify unknown topics, both topic orders, stale links,
+  omitted findings and round trips. Leave researcher navigation intact.
 - [x] JAN-04b · Use the existing fictional cases only. Compare the options
   and visits in place, bind each follow-up criterion to its HAS locator and
   verify the three FiRST states against the backend. No patient inputs.
@@ -83,6 +87,10 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-06 · Update the online guide in `frontend/src/views/about/` in
   both languages for decision-makers (scope and reuse), users (entries,
   warning and sources) and contributors (AI drafts and revision review).
+
+JAN-01b · 40 backend and 149 frontend tests passed. Replayed the local
+acupuncture graph and simulated publication at 375 and 1280 px in Chrome,
+including an unrelated migraine context and publication replacement.
 
 JAN-04b/05b/06 · 40 backend and 54 frontend tests passed. Checked both
 HAS PDF editions, all cited recommendation numbers, and links to the

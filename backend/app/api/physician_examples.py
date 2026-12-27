@@ -1,6 +1,8 @@
 """Anonymous read-only examples, separate from account-private research graphs."""
 
-from fastapi import APIRouter, Depends, Response
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -18,7 +20,12 @@ def examples() -> list[Example]:
 
 @router.get("/physician/publications")
 async def publications(
-    entry: Entry, response: Response, db: AsyncSession = Depends(get_db)
+    response: Response,
+    entry: Entry | None = None,
+    topic: UUID | None = None,
+    db: AsyncSession = Depends(get_db),
 ) -> list[PublishedCard]:
+    if (entry is None) == (topic is None):
+        raise HTTPException(422, "Specify one physician entry or one topic")
     response.headers["Cache-Control"] = "no-store"
-    return await published_cards(db, entry)
+    return await published_cards(db, entry=entry, topic=topic)

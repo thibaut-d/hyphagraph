@@ -7,6 +7,7 @@ import { Sidebar, SIDEBAR_WIDTH } from "./layout/Sidebar";
 import { Navbar } from "./layout/Navbar";
 import { MobileSearchDialog } from "./layout/MobileSearchDialog";
 import { BugReportDialog } from "./BugReportDialog";
+import { ReadingNotice } from "./research/ReadingNotice";
 import { useAuthContext } from "../auth/AuthContext";
 import { usePageErrorHandler } from "../hooks/usePageErrorHandler";
 import { getEntityFilterOptions } from "../api/entities";
@@ -20,8 +21,9 @@ import type { UICategoryOption } from "../api/entities";
 export function Layout() {
   const location = useLocation();
   const params = new URLSearchParams(location.search);
-  const physicianExamples = location.pathname === "/" && params.get("mode") === "physician"
-    && !params.get("topic") && !params.has("prepare") && !params.has("review");
+  const physician = location.pathname === "/" && params.get("mode") === "physician"
+    && !params.has("prepare") && !params.has("review");
+  const noticeInReader = physician && (params.has("published") || !!params.get("topic"));
   const { t } = useTranslation();
   const { user } = useAuthContext();
   const handlePageError = usePageErrorHandler();
@@ -138,18 +140,7 @@ export function Layout() {
             maxWidth: 1440,
           }}
         >
-          {!(physicianExamples && params.has("published")) && (
-            <Box role="note" sx={{ mb: 2, px: 1.75, py: 1.1, bgcolor: "background.paper", borderRadius: 2, borderLeft: 3, borderColor: "warning.main", fontSize: 14 }}>
-              {physicianExamples ? (
-                <Box component="strong">{t("care.warning")}</Box>
-              ) : (
-                <>
-                  <Box component="strong">{t("research.status")}</Box>{" "}
-                  <Box component="span" sx={{ color: "text.secondary" }}>{t("research.caution")}</Box>
-                </>
-              )}
-            </Box>
-          )}
+          {!noticeInReader && <ReadingNotice example={physician} />}
           <Outlet />
         </Box>
       </Box>

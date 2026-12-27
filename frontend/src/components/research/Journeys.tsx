@@ -8,9 +8,12 @@ import { SectionCard } from '../ui';
 import type { ClaimInference, InferenceRead } from '../../types/inference';
 import { originalPassage } from './readingTrail';
 import { physicianSelection } from './physicianLinks';
-
-const authority =
-  'https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_argumentaire.pdf#page=172';
+import { ReadingNotice } from './ReadingNotice';
+import { listPhysicianExamples, listTopicCards } from '../../api/physicianExamples';
+import { useAsyncResource } from '../../hooks/useAsyncResource';
+import { ReadingState } from './ReadingState';
+import { CardLinks } from './PublishedCards';
+import { ExampleSources } from './PhysicianPathways';
 
 export function ReadingModes() {
   const { t } = useTranslation();
@@ -68,9 +71,45 @@ export function Physician({
   const [params] = useSearchParams();
   const { t, i18n } = useTranslation();
   const context = params.get('context');
-  const supported =
-    (slug === 'acupuncture' && context === 'fibromyalgia') ||
-    (slug === 'fibromyalgia' && context === 'acupuncture');
+  const examples = useAsyncResource({ deps: [], load: listPhysicianExamples });
+  const publications = useAsyncResource({
+    deps: [reading.entity_id],
+    load: () => listTopicCards(reading.entity_id),
+  });
+  const relations = new Set(claims.flatMap((claim) => claim.relation_ids));
+  const cards =
+    publications.data?.filter(
+      (card) =>
+        card.topic === reading.entity_id &&
+        (!context ||
+          (card.evidence.length > 0 && card.evidence.every((e) => relations.has(e.relation)))),
+    ) ?? [];
+  const related = (examples.data ?? []).flatMap((card) =>
+    card.branches.flatMap((branch) => {
+      const pair = branch.studies;
+      if (!pair) return [];
+      const other = pair.topic === slug ? pair.context : pair.context === slug ? pair.topic : null;
+      if (!other || (context && other !== context)) return [];
+      const query = new URLSearchParams({
+        mode: 'physician',
+        topic: slug,
+        context: other,
+        care: card.entry,
+        edition: card.revision,
+        option: branch.id,
+        ...(params.has('q') ? { q: params.get('q')! } : {}),
+      });
+      return [{ card, branch, pair, href: '/?' + query }];
+    }),
+  );
+  const pinned = related.filter(
+    ({ card, branch }) =>
+      (!params.has('edition') || params.get('edition') === card.revision) &&
+      (!params.has('option') || params.get('option') === branch.id) &&
+      (!params.has('care') || params.get('care') === card.entry),
+  );
+  const stale = context && related.length > 0 && !pinned.length;
+  const example = context && pinned.length === 1 ? pinned[0] : null;
   const rows = new Map(
     Object.values(reading.relations_by_kind)
       .flat()
@@ -88,50 +127,45 @@ export function Physician({
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   return (
     <>
+      <ReadingNotice example={!!example} />
       <Typography
         variant="h4"
         component="h1"
         sx={{ fontSize: { xs: 21, sm: 30 }, textWrap: 'balance' }}
       >
-        {supported ? t('journeys.question') : title}
+        {example ? example.pair.question[lang] : title}
       </Typography>
       <ReadingModes />
-      <SectionCard>
-        <Stack gap={1.5}>
-          {supported ? (
-            <>
-              <Typography variant="body2" fontWeight={700} color="primary">
-                {t('journeys.authority')}
-              </Typography>
-              <Typography component="h2" fontSize={19} fontWeight={700}>
-                {t('journeys.position')}
-              </Typography>
-              <Typography>{t('journeys.limits')}</Typography>
-              <Link href={authority} target="_blank" rel="noopener noreferrer">
-                {t('journeys.readHAS')}
-              </Link>
-            </>
-          ) : (
-            <Typography fontWeight={700}>{t('journeys.unavailable')}</Typography>
-          )}
-          {!supported && !context && ['acupuncture', 'fibromyalgia'].includes(slug) && (
-            <Link
-              component={RouterLink}
-              to={
-                '/?' +
-                new URLSearchParams({
-                  ...physicianSelection(params),
-                  topic: 'acupuncture',
-                  context: 'fibromyalgia',
-                  mode: 'physician',
-                })
-              }
-            >
-              {t('journeys.question')}
-            </Link>
-          )}
-        </Stack>
-      </SectionCard>
+      <ReadingState request={publications} />
+      <CardLinks cards={cards} />
+      <ReadingState request={examples} />
+      {examples.data && (
+        <SectionCard>
+          <Stack gap={1.5}>
+            {example ? (
+              <>
+                <Typography>{example.card.context[lang]}</Typography>
+                <Typography fontWeight={700}>{example.branch.answer[lang]}</Typography>
+                <ExampleSources sources={example.branch.sources} lang={lang} />
+                <Link href={example.pair.background_url} target="_blank" rel="noopener noreferrer">
+                  {t('journeys.readHAS')}
+                </Link>
+              </>
+            ) : (
+              <>
+                <Typography fontWeight={700}>
+                  {t(stale ? 'care.stale' : 'journeys.unavailable')}
+                </Typography>
+                {related.map(({ pair, href }) => (
+                  <Link key={href} component={RouterLink} to={href}>
+                    {pair.question[lang]}
+                  </Link>
+                ))}
+              </>
+            )}
+          </Stack>
+        </SectionCard>
+      )}
       {!!located.length && (
         <SectionCard title={t('journeys.studies')} subtitle={t('journeys.studiesHint')}>
           <Stack divider={<Divider />}>

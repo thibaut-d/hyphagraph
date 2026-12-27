@@ -1,11 +1,36 @@
 import { Alert, Box, Divider, Link, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { listPublishedCards, type CareEntry } from '../../api/physicianExamples';
+import {
+  listPublishedCards,
+  type CareEntry,
+  type PublishedCard,
+} from '../../api/physicianExamples';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { DirectionBadge, SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 import { publicationPath } from './physicianLinks';
+
+export function CardLinks({ cards }: { cards: PublishedCard[] }) {
+  const { t } = useTranslation();
+  if (!cards.length) return null;
+  return (
+    <SectionCard title={t('publication.list')}>
+      <Stack divider={<Divider />}>
+        {cards.map((card) => (
+          <Stack key={card.id} sx={{ py: 1, overflowWrap: 'anywhere' }}>
+            <Link component={RouterLink} to={publicationPath(card)}>
+              {card.question}
+            </Link>
+            <Typography variant="caption" color="text.secondary">
+              {t('care.' + card.entry)} · {t('practitionerCard.revision', { number: card.number })}
+            </Typography>
+          </Stack>
+        ))}
+      </Stack>
+    </SectionCard>
+  );
+}
 
 export function PublishedCards({ entry, selected }: { entry: CareEntry; selected: string | null }) {
   const { t, i18n } = useTranslation();
@@ -15,32 +40,14 @@ export function PublishedCards({ entry, selected }: { entry: CareEntry; selected
   });
   if (!request.data || request.loading) return <ReadingState request={request} />;
   const cards = request.data.filter((card) => card.entry === entry);
-  if (selected === null) {
-    if (!cards.length) return null;
-    return (
-      <SectionCard title={t('publication.list')}>
-        <Stack divider={<Divider />}>
-          {cards.map((card) => (
-            <Link
-              component={RouterLink}
-              key={card.id}
-              to={publicationPath(card)}
-              sx={{ py: 1, overflowWrap: 'anywhere' }}
-            >
-              {card.question}
-            </Link>
-          ))}
-        </Stack>
-      </SectionCard>
-    );
-  }
+  if (selected === null) return <CardLinks cards={cards} />;
   const card = cards.find((c) => c.id === selected);
   if (!card) return <Typography role="status">{t('publication.unavailable')}</Typography>;
   const language = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const date = (value: string) =>
     new Date(value).toLocaleDateString(language, { dateStyle: 'medium' });
   return (
-    <Stack gap={1.5} sx={{ overflowWrap: 'anywhere' }}>
+    <Stack gap={1.5} sx={{ overflowWrap: 'anywhere', '& h2': { textWrap: 'balance' } }}>
       {card.origin === 'ai' && !card.validated_at && (
         <Alert severity="warning">{t('care.warning')}</Alert>
       )}

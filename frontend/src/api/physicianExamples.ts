@@ -21,7 +21,7 @@ export interface PhysicianExample {
     label: Wording;
     answer: Wording;
     score: number | null;
-    studies?: { topic: string; context: string } | null;
+    studies?: { topic: string; context: string; question: Wording; background_url: string } | null;
     form_url?: string | null;
     sources: {
       edition: string;
@@ -63,4 +63,10 @@ export interface PublishedCard extends PublicationRef, CardText {
 
 export function listPublishedCards(entry: CareEntry) {
   return apiFetch<PublishedCard[]>('/physician/publications?entry=' + entry, { cache: 'no-store' });
+}
+
+export function listTopicCards(topic: string) {
+  return apiFetch<PublishedCard[]>('/physician/publications?topic=' + encodeURIComponent(topic), {
+    cache: 'no-store',
+  });
 }

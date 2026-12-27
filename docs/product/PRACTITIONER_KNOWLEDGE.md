@@ -44,7 +44,9 @@ The authenticated `GET` and `POST` routes under `/api/research-graphs/{id}/versi
 3. AI versions without that confirmation display **Contenu généré par IA et non validé par un humain.** The public page shows the current wording, model when applicable, publication date, evidence links and limits. It hides the private graph name, review question, reviewer identities, notes and reasons. Source links open the relevant relation. Missing excerpts and omitted results remain visible.
 4. Saving an edit leaves the previous publication unchanged. Publishing the replacement gives it a new link and an independent validation state. A correction request removes the affected publication. The author can also withdraw it explicitly. An obsolete link cannot substitute a different card. Evidence drift hides the publication until the selection is reviewed again.
 
-The public reader uses `GET /api/physician/publications?entry=treatment` and the existing signed-in card commands handle publication and withdrawal. Apply [migration 056](../architecture/DATABASE_SCHEMA.md#physician-publications-056) before integration. No DoloClic data transfer occurs.
+The public reader uses `GET /api/physician/publications?entry=treatment` for one entry or `GET /api/physician/publications?topic=<entity UUID>` for one subject. Both queries run the same publication and evidence checks. When a second concept is selected, the reader only links cards whose cited relations all occur in that context. The question and version lead to the exact publication. Topic pairs for worked examples come from the example itself. Older links in either order remain usable, while a changed edition requires a new selection.
+
+The existing signed-in card commands handle publication and withdrawal. Apply [migration 056](../architecture/DATABASE_SCHEMA.md#physician-publications-056) before integration. No DoloClic data transfer occurs.
 
 ## People and responsibilities
 
