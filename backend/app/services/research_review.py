@@ -5,6 +5,7 @@ from uuid import UUID
 from sqlalchemy import or_, select
 
 from app.models.research_graph import (
+    EvidenceOpinion,
     ResearchCorrection,
     ResearchDecision,
     ResearchGraph,
@@ -16,6 +17,7 @@ from app.models.research_graph import (
 )
 from app.models.source_revision import SourceRevision
 from app.models.user import User
+from app.schemas.evidence_comparison import RecordedOpinion
 from app.schemas.relation import RelationRead
 from app.schemas.research_graph import GraphAppend, GraphSnapshot
 from app.schemas.research_review import (
@@ -378,6 +380,12 @@ class ResearchReviewService:
         except ChangedEvidence:
             current = None
         result = self._detail(review, snapshot, decision, current, graph.owner_id, correction)
+        opinions = await self.db.scalars(
+            select(EvidenceOpinion)
+            .where(EvidenceOpinion.review_id == review.id)
+            .order_by(EvidenceOpinion.created_at.desc(), EvidenceOpinion.id)
+        )
+        result.opinions = [RecordedOpinion.model_validate(row) for row in opinions]
         selected = {item.evidence.pin.relation for item in snapshot.readings}
         if command:
             accepted = selected if command.action == "ready" else set()

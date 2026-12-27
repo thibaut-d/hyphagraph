@@ -8,6 +8,14 @@ Prepare lists the signed-in user's graphs, submissions and outgoing requests. Re
 
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
+### Comparing an import and its consequences
+
+Open Compare versions from a shared review or its read-only card. Source compares the original assertion literally against two imported texts. Absence of an exact match does not imply absence of evidence. A bounded preview between the shared prefix and suffix can contain unchanged lines. Jump to the original article when a verified locator exists.
+
+Graph and card compares the recorded extraction with its current revision, including timing and effect estimate. Inspect the contributor's interpretation and supporting location separately. Expand omitted evidence. Inspect the latest submitted wording and cited limitations. The private author draft is outside this comparison.
+
+Opinion records separate keep, revise or unclear choices and a required reason. The reviewer can amend by adding another entry. The author sees the history and can prepare a new selection. The opinion cannot unlock or approve a card. Missing editions require manual inspection. This comparison concerns one publication and the findings in the submitted review boundary. It cannot determine a change in scientific consensus.
+
 ### Reassessing work after a publication changes
 
 Prepare and Review group affected work by publication at load or refresh. Each graph appears once per affected source in the queue, using the latest version visible to the viewer. An author's newer private selection does not disclose its existence to a prior reviewer. Counts include only visible cards and never count text revisions as separate cards. Older submissions remain available in the existing lists.

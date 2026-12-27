@@ -55,7 +55,57 @@ export interface ProposedReading {
   wording: string;
 }
 
+export type ImpactChoice = 'retain' | 'revise' | 'uncertain';
+export interface ImpactOpinion {
+  graph: ImpactChoice;
+  card: ImpactChoice | null;
+  reason: string;
+  token: string;
+}
+interface Pair {
+  relation: string;
+  previous: string;
+  current: string | null;
+  selected: boolean;
+}
+interface Boundary {
+  source: string;
+  previous: string;
+  current: string;
+  findings: Pair[];
+  draft: string | null;
+}
+export interface RecordedOpinion extends ImpactOpinion {
+  boundary: Boundary;
+  actor_id: string | null;
+  created_at: string;
+}
+type Fields = Record<
+  'statistic' | 'direction' | 'measure' | 'timeframe' | 'population' | 'comparator' | 'assertion',
+  string | null
+>;
+export interface FindingDiff extends Pair {
+  before: Fields | null;
+  after: Fields | null;
+  matched_before: boolean | null;
+  matched_after: boolean | null;
+}
+interface ImportSpan {
+  length: number | null;
+  changed_length: number;
+  excerpt: string;
+}
+export interface Comparison {
+  token: string;
+  boundary: Boundary;
+  before: ImportSpan;
+  after: ImportSpan;
+  findings: FindingDiff[];
+  opinion: RecordedOpinion | null;
+}
+
 export interface ReviewDetail extends ReviewEntry {
+  opinions?: RecordedOpinion[];
   can_correct?: boolean;
   resubmitted_id?: string | null;
   correction?: {
@@ -81,7 +131,12 @@ const item = (id: string) => root + '/' + encodeURIComponent(id);
 const post = (url: string, body: object) =>
   apiFetch<ReviewDetail>(url, { method: 'POST', body: JSON.stringify(body) });
 
+const comparison = (id: string, source: string) =>
+  item(id) + '/comparisons/' + encodeURIComponent(source);
 export const researchReviews = {
+  compare: (id: string, source: string) => apiFetch<Comparison>(comparison(id, source)),
+  assess: (id: string, source: string, opinion: ImpactOpinion) =>
+    apiFetch<Comparison>(comparison(id, source), { method: 'POST', body: JSON.stringify(opinion) }),
   list: () => apiFetch<ReviewEntry[]>(root),
   card: (id: string, command: CardCommand) => post(item(id) + '/cards', command),
   read: (id: string) => apiFetch<ReviewDetail>(item(id)),

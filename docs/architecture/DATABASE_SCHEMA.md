@@ -4,6 +4,12 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Review comparison opinions (058)
+
+`evidence_opinions` is an append-only advisory journal. Each entry identifies the authorized review, actor, date, old and confirmed source revision IDs, paired old/current relation revision IDs, selection membership and latest submitted card ID if any. Authors and assigned reviewers can inspect the journal. Only the assigned active verified reviewer can append. The opinion and its reason apply to this publication within the submitted selection. The graph and card have separate dispositions. No opinion grants clearance, unblocks an obsolete draft or changes inference.
+
+GET and POST `/research-graphs/reviews/{review_id}/comparisons/{source_id}` require a source with both editions available in the review change set. The write takes a review lock, checks the server-derived boundary against a token including the preceding opinion and rejects stale or incomplete choices. A later assessment creates a separate row. Preserve this table before downgrading. Imported text is compared on demand and is never copied into the journal.
+
 ## Selection source editions (057)
 
 `research_graph_revisions.source_versions` is a nullable map from source UUID to confirmed revision UUID. New private graph versions record one edition per pinned source. A submitted review's context supplies its wider boundary, including omitted findings. Legacy unsubmitted selections use the exact editions of attached requests when available. Without either baseline, the service can detect changed finding revisions and missing sources, but does not invent an earlier source edition.
