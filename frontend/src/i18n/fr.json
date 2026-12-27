@@ -312,6 +312,28 @@
     "send": "Soumettre la proposition",
     "stale": "Action indisponible. Actualisez le dossier et vérifiez les versions, les preuves et les droits d’accès."
   },
+  "preparation": {
+    "locate": "Repérer cette relation dans le graphe",
+    "title": "Préparer une fiche médecin",
+    "generate": "Préparer avec l’IA",
+    "busy": "Préparation en cours…",
+    "hint": "L’IA recevra la question et les extraits de la sélection ({{count}}). N’indiquez aucune donnée personnelle.",
+    "private": "Brouillon privé",
+    "graph": "Voir la sélection dans le graphe",
+    "apply": "Remplir les champs avec ce brouillon",
+    "omitted": "Autres résultats du graphe hors sélection ({{count}}). Vérifiez les éventuels désaccords avant de reprendre le texte.",
+    "conflict": "Une extraction contredit le passage original. Vérifiez la sélection ci-dessous avant de préparer la fiche.",
+    "missing": "Il manque un extrait vérifiable pour au moins un résultat. Modifiez la sélection pour ne garder que des résultats reliés à leur passage.",
+    "size": "Sélectionnez jusqu’à huit résultats pour une fiche courte et vérifiable.",
+    "changed": "Les preuves ont changé. Vérifiez la sélection avant de relancer la préparation.",
+    "unsupported": "Proposition écartée. La réponse est incomplète ou une citation ne correspond pas à son extrait.",
+    "unavailable": "Le service IA est indisponible. Vous pouvez toujours consulter le graphe.",
+    "limited": "Trop de demandes. Réessayez dans une minute.",
+    "failed": "Impossible de préparer la fiche. Vérifiez la sélection et réessayez.",
+    "run": "Génération IA",
+    "source": "Version de la source",
+    "relation": "Version de la relation"
+  },
   "care": {
     "form": "Ouvrir le formulaire HAS pour un adulte (PDF)",
     "back": "Retour à la fiche",

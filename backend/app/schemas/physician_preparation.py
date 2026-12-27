@@ -1,0 +1,53 @@
+"""Only the server can bind generated sentences to saved graph relations."""
+
+from datetime import datetime
+from typing import Literal
+from uuid import UUID
+
+from pydantic import Field
+
+from app.schemas.base import Schema
+from app.schemas.research_review import CardText, Text
+
+
+class PrepareQuestion(Schema):
+    question: Text = Field(max_length=240)
+    language: Literal["fr", "en"]
+
+
+class Sentence(Schema):
+    index: int = Field(strict=True, ge=1)
+    wording: Text = Field(max_length=500)
+    quote: Text = Field(min_length=12, max_length=400)
+
+
+class Generated(Schema):
+    entry: Literal["diagnosis", "treatment", "referral", "followup"]
+    scope: Text = Field(max_length=500)
+    limits: Text = Field(max_length=900)
+    findings: list[Sentence] = Field(min_length=1)
+
+
+class Citation(Sentence):
+    relation: UUID
+    revision: UUID
+    source: UUID
+    source_revision: UUID
+    locator: str
+    url: str
+
+
+class Proposal(Schema):
+    entry: Literal["diagnosis", "treatment", "referral", "followup"]
+    card: CardText
+    citations: list[Citation]
+
+
+class Preparation(Schema):
+    issue: Literal["conflict", "missing", "changed", "unsupported", "size"] | None = None
+    omitted: int = 0
+    run_id: UUID | None = None
+    created_at: datetime | None = None
+    model: str | None = None
+    question: str | None = None
+    proposal: Proposal | None = None

@@ -13,11 +13,12 @@ export interface CardText {
 
 export type EditorialAction = 'revise' | 'approve';
 export type CardCommand =
-  | (CardText & { action: 'save'; previous: string | null })
+  | (CardText & { action: 'save'; previous: string | null; ai_run_id?: string })
   | { action: 'submit'; draft_id: string }
   | { action: EditorialAction; draft_id: string; reason: string };
 
 export interface CardRevision extends CardText {
+  ai_run_id?: string | null;
   id: string;
   clearance_id: string;
   number: number;

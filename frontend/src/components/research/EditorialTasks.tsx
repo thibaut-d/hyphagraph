@@ -3,6 +3,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
+  Box,
   Button,
   Divider,
   ListItemButton,
@@ -19,6 +20,7 @@ import { ReadingState } from './ReadingState';
 import { FrozenEvidence } from './Contribute';
 import { ResolvedSummary } from './WorkSummary';
 import { RequestReview } from './RequestReview';
+import { GraphPreparation } from './GraphPreparation';
 
 export function Dossiers() {
   const { t } = useTranslation();
@@ -87,7 +89,12 @@ export function Dossier({ id }: { id: string }) {
           {t('journeys.edit')}
         </Button>
       </Stack>
-      <ResolvedSummary reading={reading} pins={snapshot.pins} personalGraph={id} saved />
+      <SectionCard>
+        <GraphPreparation version={snapshot} />
+      </SectionCard>
+      <Box id="selected-evidence" sx={{ scrollMarginTop: 10 }}>
+        <ResolvedSummary reading={reading} pins={snapshot.pins} personalGraph={id} saved />
+      </Box>
     </>
   );
 }

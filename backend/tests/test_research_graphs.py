@@ -1,7 +1,9 @@
 """Exercise authenticated graph storage on the test database, including real inference."""
 
+import json
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+from unittest.mock import AsyncMock
 from uuid import UUID, uuid4
 
 import pytest
@@ -14,12 +16,14 @@ from httpx import ASGITransport, AsyncClient
 
 from app.api.research_graphs import router
 from app.database import get_db
+from app.llm.base import LLMError, LLMResponse
+from app.models.research_graph import PhysicianRun
 from app.models.source_revision import SourceRevision
 from app.models.user import User
 from app.schemas.entity import EntityWrite
 from app.schemas.relation import RelationWrite, RoleRevisionWrite
 from app.schemas.source import SourceWrite
-from app.services import publication_passages
+from app.services import physician_preparation, publication_passages
 from app.services.entity_service import EntityService
 from app.services.inference_service import InferenceService
 from app.services.relation_service import RelationService
@@ -379,6 +383,32 @@ async def test_reuse_unlocated_is_ineligible(graph_case, db_session):
     ).status_code == 422
 
 
+def test_preparation_migration_round_trip():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "054_physician_runs.py"
+    spec = spec_from_file_location("preparation_migration", path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        migration.op = Operations(MigrationContext.configure(connection))
+        connection.exec_driver_sql(
+            "CREATE TABLE research_graph_revisions (id CHAR(32) PRIMARY KEY)"
+        )
+        connection.exec_driver_sql("CREATE TABLE users (id CHAR(32) PRIMARY KEY)")
+        connection.exec_driver_sql("CREATE TABLE practitioner_drafts (id INTEGER PRIMARY KEY)")
+        connection.exec_driver_sql("INSERT INTO practitioner_drafts VALUES (1)")
+        migration.upgrade()
+        assert connection.exec_driver_sql(
+            "SELECT id, ai_run_id FROM practitioner_drafts"
+        ).one() == (1, None)
+        migration.downgrade()
+        assert sa.inspect(connection).get_table_names() == [
+            "practitioner_drafts",
+            "research_graph_revisions",
+            "users",
+        ]
+        assert connection.exec_driver_sql("SELECT * FROM practitioner_drafts").one() == (1,)
+
+
 def test_migration_round_trip():
     path = Path(__file__).parents[1] / "alembic" / "versions" / "040_research_graphs.py"
     spec = spec_from_file_location("research_graph_migration", path)
@@ -700,6 +730,102 @@ CARD = dict(
     wording="According to the selected report, sleep was assessed.",
     limits="One source.",
 )
+
+
+async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
+    graph_case, db_session, monkeypatch
+):
+    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+    url = f"{URL}/{submission['graph_id']}/versions/1/preparation"
+    command = {"language": "fr", "question": "Quels effets sur le sommeil ?"}
+    provider = AsyncMock()
+    monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+    assert (await client.get(url)).status_code == 401
+    assert (await client.get(url, headers=reviewer)).status_code == 404
+    assert (await client.post(url, headers=owner, json=command)).json()["issue"] == "missing"
+    entry, relation, source = await _flag(graph_case, db_session, monkeypatch)
+    assert (await client.post(url, headers=owner, json=command)).json()["issue"] == "conflict"
+    provider.generate.assert_not_called()
+    entry.passage.assessment = "located"
+    entry.passage.excerpt = "Improvement in sleep was reported."
+    entry.passage.note = {"en": "Sleep", "fr": "Sommeil"}
+    raw = json.dumps(
+        dict(
+            entry="treatment",
+            scope="Exercice",
+            limits="Un seul extrait.",
+            findings=[dict(index=1, wording="Sommeil amélioré.", quote="Improvement in sleep")],
+        )
+    )
+    provider.generate.return_value = LLMResponse(content=raw, model="test-model", usage={})
+    result = await client.post(url, headers=owner, json=command)
+    assert result.status_code == 200 and result.headers["cache-control"] == "private, no-store"
+    run = result.json()
+    assert run["omitted"] == 1
+    assert "original" not in run
+    record = await db_session.get(PhysicianRun, UUID(run["run_id"]))
+    assert record.original == raw and record.model == "test-model"
+    citation = run["proposal"]["citations"][0]
+    assert citation["relation"] == str(relation.id) and citation["source_revision"] == str(
+        source.id
+    )
+    assert "Sleep review" not in provider.generate.call_args.kwargs["prompt"]
+    assert (await client.get(url, headers=owner)).json() == run
+    provider.generate.assert_awaited_once()
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    path = REVIEWS + "/" + sent.json()["id"]
+    assert (await client.get(url, headers=reviewer)).status_code == 404
+    card = dict(
+        run["proposal"]["card"],
+        action="save",
+        previous=None,
+        ai_run_id=run["run_id"],
+        wording="Texte modifié",
+    )
+    assert (await client.post(path + "/cards", headers=owner, json=card)).status_code == 409
+    await client.post(
+        path + "/decision", headers=reviewer, json=dict(action="ready", reason="Checked")
+    )
+    forged = dict(card, ai_run_id=str(uuid4()))
+    assert (await client.post(path + "/cards", headers=owner, json=forged)).status_code == 422
+    saved = (await client.post(path + "/cards", headers=owner, json=card)).json()["cards"][0]
+    assert saved["wording"] == "Texte modifié" and saved["ai_run_id"] == run["run_id"]
+    assert record.proposal["card"]["wording"] == "Sommeil amélioré."
+    await SourceService(db_session).update(
+        UUID(graph_case[2]["pins"][1]["source"]),
+        SourceWrite(kind="study", title="Revised", url="https://example.org/revised"),
+    )
+    stale = (await client.get(url, headers=owner)).json()
+    assert stale["issue"] == "changed" and stale["proposal"] is None
+
+
+async def test_ai_unlocated_quote_is_held(graph_case, db_session, monkeypatch):
+    client, owner, _, _, submission, _ = await _submit_case(graph_case, db_session)
+    entry, _, _ = await _flag(graph_case, db_session, monkeypatch)
+    entry.passage.assessment = "located"
+    provider = AsyncMock()
+    monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+    raw = json.dumps(
+        dict(
+            entry="treatment",
+            scope="Scope",
+            limits="Limits",
+            findings=[dict(index=1, wording="Text", quote="Invented quotation")],
+        )
+    )
+    provider.generate.return_value = LLMResponse(content=raw, model="test", usage={})
+    url = f"{URL}/{submission['graph_id']}/versions/1/preparation"
+    result = (
+        await client.post(url, headers=owner, json={"language": "en", "question": "Sleep?"})
+    ).json()
+    assert result["issue"] == "unsupported" and result["proposal"] is None
+    assert (await db_session.get(PhysicianRun, UUID(result["run_id"]))).original == raw
+    provider.generate.side_effect = LLMError("provider unavailable")
+    unavailable = await client.post(
+        url, headers=owner, json={"language": "en", "question": "Sleep?"}
+    )
+    assert unavailable.status_code == 503
+    assert (await client.get(url, headers=owner)).json() == result
 
 
 @pytest.mark.asyncio

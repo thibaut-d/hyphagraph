@@ -2,13 +2,14 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.finding_request import Preview, Reply, RequestRead, SendRequest, Target
+from app.schemas.physician_preparation import Preparation, PrepareQuestion
 from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
 from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
@@ -21,12 +22,14 @@ from app.schemas.research_review import (
 )
 from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services.finding_request import FindingRequests
+from app.services.physician_preparation import prepare
 from app.services.research_graph import ResearchGraphService
 from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
 from app.services.reuse_package import archive
 from app.services.reviewed_reuse import Reuse, conflict
 from app.services.trial_search import TrialSearch
+from app.utils.rate_limit import limiter
 
 router = APIRouter(prefix="/research-graphs", tags=["research graphs"])
 
@@ -38,6 +41,25 @@ def service(
 ) -> ResearchGraphService:
     response.headers["Cache-Control"] = "private, no-store"
     return ResearchGraphService(db, user.id)
+
+
+@router.get("/{graph_id}/versions/{number}/preparation")
+async def last_preparation(
+    graph_id: UUID, number: int, graphs: ResearchGraphService = Depends(service)
+) -> Preparation:
+    return await prepare(ResearchReviewService(graphs), graph_id, number)
+
+
+@router.post("/{graph_id}/versions/{number}/preparation")
+@limiter.limit("5/minute")
+async def prepare_card(
+    request: Request,
+    graph_id: UUID,
+    number: int,
+    data: PrepareQuestion,
+    graphs: ResearchGraphService = Depends(service),
+) -> Preparation:
+    return await prepare(ResearchReviewService(graphs), graph_id, number, data)
 
 
 @router.get("")

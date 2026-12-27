@@ -62,6 +62,7 @@ class CardText(Schema):
 
 
 class SaveCard(CardText):
+    ai_run_id: UUID | None = None
     action: Literal["save"]
     previous: UUID | None
 
@@ -87,6 +88,7 @@ class EditorialRecord(DecideCard):
 
 
 class CardRevision(CardText):
+    ai_run_id: UUID | None = None
     id: UUID
     number: int
     clearance_id: UUID

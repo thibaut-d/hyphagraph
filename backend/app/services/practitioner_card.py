@@ -62,6 +62,7 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             id=draft.id,
             number=draft.number,
             clearance_id=clearance,
+            ai_run_id=draft.ai_run_id,
             author_id=draft.author_id,
             question=draft.question,
             scope=draft.scope,

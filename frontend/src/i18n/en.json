@@ -312,6 +312,28 @@
     "send": "Submit proposal",
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
+  "preparation": {
+    "locate": "Locate this relation in the graph",
+    "title": "Prepare a physician card",
+    "generate": "Prepare with AI",
+    "busy": "Preparing…",
+    "hint": "AI will receive the question and selected excerpts ({{count}}). Do not include personal data.",
+    "private": "Private draft",
+    "graph": "View selection in graph",
+    "apply": "Fill fields with this draft",
+    "omitted": "Other graph findings outside the selection ({{count}}). Check for disagreements before using this text.",
+    "conflict": "An extraction conflicts with the original passage. Check the selection below before preparing the card.",
+    "missing": "At least one finding lacks a verifiable excerpt. Edit the selection to keep only findings linked to their passage.",
+    "size": "Select up to eight findings for a short, verifiable card.",
+    "changed": "Evidence has changed. Check the selection before preparing a new draft.",
+    "unsupported": "Proposal withheld. The response is incomplete or a citation does not match its excerpt.",
+    "unavailable": "The AI service is unavailable. The graph is still accessible.",
+    "limited": "Too many requests. Try again in a minute.",
+    "failed": "Could not prepare the card. Check the selection and try again.",
+    "run": "AI run",
+    "source": "Source revision",
+    "relation": "Relation revision"
+  },
   "care": {
     "form": "Open the HAS adult request form (PDF)",
     "back": "Back to the card",

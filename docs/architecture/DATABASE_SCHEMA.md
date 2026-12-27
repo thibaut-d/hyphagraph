@@ -4,6 +4,12 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Private physician preparations (054)
+
+`physician_runs` records each completed model response against one saved graph revision and its owner. It keeps the question, model, prompt digest, original response and exact evidence context, including unselected members of the same claims. An unusable response has no proposal. The owner can recover the latest result for an unchanged selection. The private journal is outside inference and public reading.
+
+`practitioner_drafts.ai_run_id` optionally traces edited wording to its original proposal. Saving verifies the author, graph revision, evidence context and existing clearance. Preserve the journal and links before downgrading to 052.
+
 ## Reviewed reuse events (052)
 
 `reuse_events` is an append-only sequence per named research review and relation. The server records the actor, time, current evidence snapshot, action, reason and structured proposal. A unique sequence constraint prevents competing actions on the same head. Review access is inherited from the submitted revision. Local actor IDs stay in this journal. The proposal and decision identifiers are external audit references. No scientific relation or private card is edited by a transfer decision. See [reviewed reuse](../product/REVIEWED_REUSE.md).

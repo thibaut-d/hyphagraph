@@ -1,0 +1,102 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { researchGraphs, type Preparation } from '../../../api/researchGraphs';
+import { GraphPreparation } from '../GraphPreparation';
+
+vi.mock('../../../api/researchGraphs', () => ({ researchGraphs: { preparation: vi.fn() } }));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (k: string) => k, i18n: { language: 'fr-FR' } }),
+}));
+const version = {
+  graph_id: 'graph',
+  number: 2,
+  entity_id: 'topic',
+  count: 1,
+  name: 'Private',
+  created_at: '2026-12-26',
+  based_on: 1,
+};
+const base: Preparation = {
+  issue: null,
+  omitted: 1,
+  proposal: null,
+  question: null,
+  run_id: null,
+  model: null,
+  created_at: null,
+};
+const question = 'Que retenir ?';
+const call = vi.mocked(researchGraphs.preparation);
+function Path() {
+  return <output>{useLocation().search}</output>;
+}
+function open() {
+  render(
+    <MemoryRouter initialEntries={['/?prepare=graph']}>
+      <GraphPreparation version={version} />
+      <Path />
+    </MemoryRouter>,
+  );
+}
+describe('AI preparation in the saved graph', () => {
+  beforeEach(() => call.mockReset());
+  it('only generates on request, reveals the original citation and opens the same graph', async () => {
+    call.mockResolvedValueOnce(base).mockResolvedValueOnce({
+      ...base,
+      run_id: 'id',
+      model: 'test',
+      question,
+      proposal: {
+        entry: 'treatment',
+        card: { question, wording: 'Sentence', limits: 'Limit', scope: 'Scope' },
+        citations: [
+          {
+            relation: 'row',
+            revision: 'rev',
+            source: 'article',
+            source_revision: 'edition',
+            wording: 'Sentence',
+            quote: 'The exact quotation',
+            locator: 'Table 2',
+            url: 'https://example.org/#table2',
+          },
+        ],
+      },
+    });
+    open();
+    const button = await screen.findByText('preparation.generate');
+    expect(button).toBeDisabled();
+    expect(call).toHaveBeenCalledTimes(1);
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: question } });
+    fireEvent.click(button);
+    expect(await screen.findByText('Sentence')).toBeVisible();
+    expect(call).toHaveBeenLastCalledWith(version, { language: 'fr', question });
+    expect(screen.getByText('preparation.omitted')).toBeVisible();
+    expect(screen.getByText('care.warning')).toBeVisible();
+    fireEvent.click(screen.getByText(/Table 2/));
+    expect(screen.getByText('The exact quotation')).toBeVisible();
+    expect(screen.getByText('passage.open')).toHaveAttribute('href', 'https://example.org/#table2');
+    fireEvent.click(screen.getByText('preparation.locate'));
+    expect(screen.getByRole('status')).toHaveTextContent('workNode=topic&evidenceRevision=rev');
+    fireEvent.click(screen.getByText('preparation.graph'));
+    expect(screen.getByRole('status')).toHaveTextContent('?prepare=graph&workNode=topic');
+  });
+  it.each(['missing', 'conflict', 'size'] as const)(
+    'explains why %s prevents generation',
+    async (issue) => {
+      call.mockResolvedValueOnce({ ...base, issue });
+      open();
+      expect(await screen.findByText('preparation.' + issue)).toBeVisible();
+      expect(screen.queryByText('preparation.generate')).toBeNull();
+    },
+  );
+  it('retains the question when the provider fails', async () => {
+    call.mockResolvedValueOnce(base).mockRejectedValueOnce({ statusCode: 503 });
+    open();
+    fireEvent.change(await screen.findByRole('textbox'), { target: { value: question } });
+    fireEvent.click(screen.getByText('preparation.generate'));
+    await waitFor(() => expect(screen.getByText('preparation.unavailable')).toBeVisible());
+    expect(screen.getByRole('textbox')).toHaveValue(question);
+  });
+});

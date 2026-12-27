@@ -5,6 +5,7 @@ from uuid import UUID
 from sqlalchemy import or_, select
 
 from app.models.research_graph import (
+    PhysicianRun,
     ResearchCorrection,
     ResearchDecision,
     ResearchGraph,
@@ -28,6 +29,7 @@ from app.schemas.research_review import (
     Resubmission,
     ReviewDetail,
     ReviewEntry,
+    SaveCard,
     Submission,
 )
 from app.services import practitioner_card
@@ -56,9 +58,9 @@ class ResearchReviewService:
         self.db = graphs.db
         self.actor = graphs.owner
 
-    async def _context(
+    async def evidence(
         self, snapshot: GraphSnapshot
-    ) -> tuple[list[dict[str, str]], dict[UUID, RelationRead]]:
+    ) -> tuple[list[dict[str, str]], dict[UUID, RelationRead], dict[UUID, RelationRead]]:
         # Freeze the IDs of omitted evidence too. A new counterexample changes the review.
         reading = await self.graphs.checked_reading(snapshot.entity_id, snapshot.pins)
         selected = {pin.claim for pin in snapshot.pins}
@@ -105,7 +107,7 @@ class ResearchReviewService:
                 context[-1]["assessment"] = passage.assessment
                 if rid in pins and passage.assessment == "conflict":
                     flagged[rid] = relation
-        return context, flagged
+        return context, flagged, {rid: relations[rid] for rid in pins}
 
     def _visible(self):
         return (
@@ -191,7 +193,7 @@ class ResearchReviewService:
             raise _conflict()
         await self.check_reviewer(data.reviewer_id)
         snapshot = _snapshot(graph, revision)
-        current, _ = await self._context(snapshot)
+        current, _, _ = await self.evidence(snapshot)
         review = ResearchReview(
             revision_id=revision.id,
             reviewer_id=data.reviewer_id,
@@ -265,7 +267,7 @@ class ResearchReviewService:
             raise _conflict()
         await self.check_reviewer(parent.reviewer_id)
         snapshot = _snapshot(graph, revision)
-        current, flagged = await self._context(snapshot)
+        current, flagged, _ = await self.evidence(snapshot)
         if current != parent.context:
             raise ChangedEvidence()
         proposals = {item.relation: item.wording for item in data.items}
@@ -358,7 +360,7 @@ class ResearchReviewService:
         stored = await self.db.get(ResearchCorrection, review.id)
         correction = Correction.model_validate(stored) if stored else None
         try:
-            current, _ = await self._context(snapshot)
+            current, _, _ = await self.evidence(snapshot)
         except ChangedEvidence:
             current = None
         result = self._detail(review, snapshot, decision, current, graph.owner_id, correction)
@@ -413,6 +415,16 @@ class ResearchReviewService:
                 or reviewer.id == graph.owner_id
             ):
                 raise _conflict()
+            if isinstance(card, SaveCard) and card.ai_run_id is not None:
+                run = await self.db.scalar(
+                    select(PhysicianRun).where(
+                        PhysicianRun.id == card.ai_run_id,
+                        PhysicianRun.revision_id == revision.id,
+                        PhysicianRun.author_id == self.actor,
+                    )
+                )
+                if not run or not run.proposal or run.context != current:
+                    raise ChangedEvidence()
             await practitioner_card.apply(self.db, self.actor, decision.id, card)
         if decision and decision.action == "ready":
             result.cards = await practitioner_card.history(self.db, self.actor, decision.id)

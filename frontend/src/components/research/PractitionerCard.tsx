@@ -29,6 +29,7 @@ import { SectionCard } from '../ui';
 import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { formatClaimStatement } from '../../utils/claimPresentation';
 import { ReadingState } from './ReadingState';
+import { GraphPreparation } from './GraphPreparation';
 import {
   directionSummary,
   firstUnseenDirection,
@@ -58,6 +59,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
   });
   const [latest, ...older] = item.cards;
   const [editing, setEditing] = useState(!latest);
+  const [aiRun, setAiRun] = useState(latest?.ai_run_id);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [text, setText] = useState<CardText>({
@@ -136,22 +138,41 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             </Typography>
             <Typography variant="body2">{t(key + 'hint')}</Typography>
             {fields.map(([name, maxLength]) => (
-              <TextField
-                key={name}
-                multiline
-                required
-                minRows={name === 'wording' ? 3 : 1}
-                label={t(key + name)}
-                value={text[name]}
-                disabled={busy}
-                slotProps={{ htmlInput: { maxLength } }}
-                onChange={(event) => setText({ ...text, [name]: event.target.value })}
-              />
+              <Stack key={name} gap={2}>
+                <TextField
+                  multiline
+                  required
+                  minRows={name === 'wording' ? 3 : 1}
+                  label={t(key + name)}
+                  value={text[name]}
+                  disabled={busy}
+                  slotProps={{ htmlInput: { maxLength } }}
+                  onChange={(event) => setText({ ...text, [name]: event.target.value })}
+                />
+                {name === 'question' && (
+                  <GraphPreparation
+                    version={item.version}
+                    editorQuestion={text.question}
+                    disabled={busy}
+                    onApply={(card, run) => {
+                      setText(card);
+                      setAiRun(run);
+                    }}
+                  />
+                )}
+              </Stack>
             ))}
             <Button
               variant="contained"
               disabled={busy || fields.some(([name]) => !text[name].trim())}
-              onClick={() => send({ ...text, action: 'save', previous: latest?.id ?? null })}
+              onClick={() =>
+                send({
+                  ...text,
+                  action: 'save',
+                  previous: latest?.id ?? null,
+                  ...(aiRun && { ai_run_id: aiRun }),
+                })
+              }
             >
               {t(key + 'save')}
             </Button>
@@ -187,6 +208,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             onClick={() => {
               const { question, scope, wording, limits } = latest;
               setText({ question, scope, wording, limits });
+              setAiRun(latest.ai_run_id);
               setEditing(true);
             }}
           >
@@ -276,6 +298,9 @@ function Wording({ card, historical = false }: { card: CardRevision; historical?
   const { t } = useTranslation();
   return (
     <Stack gap={1.25} sx={{ whiteSpace: 'pre-wrap' }}>
+      {card.ai_run_id && card.decision?.action !== 'approve' && (
+        <Alert severity="warning">{t('care.warning')}</Alert>
+      )}
       <Typography
         component={historical ? 'h3' : 'h1'}
         variant="h5"
@@ -307,6 +332,11 @@ function Attribution({ card }: { card: CardRevision }) {
         {t('reviewGraph.author')} · {date.format(new Date(card.created_at))} ·{' '}
         {card.author_id ?? t('reviewGraph.removed')}
       </Typography>
+      {card.ai_run_id && (
+        <Typography variant="body2">
+          {t('preparation.run')} · {card.ai_run_id}
+        </Typography>
+      )}
       {card.decision && (
         <Typography variant="body2">
           {t('reviewGraph.reviewer')} · {card.decision.actor_id ?? t('reviewGraph.removed')}

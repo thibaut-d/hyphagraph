@@ -1,7 +1,13 @@
+## Reviewed reuse · 26 December 2026
+
+ALG-CORE-07 below records the operator rehearsal and its limits. Protected dev and public deployment `demo-20261226-223327` run `8df6cf2054f20556ee8c7e4746da0a2f0943bbf8` from `codex/research-integration`, schema 052. Public promotion preserved the complete row fingerprints of all seven scientific tables including 3,430 sources and 25,905 relations. Recovery point `demo-20261226-215247`, schema 050, archive `hyphagraph-20261226T223329Z-pre-demo-20261226-223327.dump` fully read. Preserve subsequent corpus writes and review records before recovery.
+
+Verification included 34 backend and 73 frontend tests, TypeScript, targeted lint and image builds. Rechecked 11 frontend tests after the preview layout adjustment. Verified both authenticated journeys on dev, removed temporary records and checked anonymous denial of private reads, previews and downloads on the public site. Public Chrome checks covered French mobile, English narrow phone, tablet and desktop, five passage bindings, physician and researcher navigation, and contribution sign-in. No human or partner review was performed.
+
 ## Physician pilot · January meeting
 
 Scope for this branch from `d24d469`. The full JAN plan lives in the
-workbench TODO. Assume public documentary examples only, no patient input.
+workbench TODO. Use documentary examples and private graph selections only. No patient data.
 
 - [x] JAN-01/04 · Add four choices to the existing physician home and a
   single renderer for source-linked AI drafts. Generate paths and FiRST
@@ -14,23 +20,30 @@ workbench TODO. Assume public documentary examples only, no patient input.
   examples. Keep private review data out of the public responses.
 - [x] JAN-05 · Verify sources, missing answers, referral alternatives,
   browser navigation and narrow screens. Avoid implying clinical approval.
-- [ ] JAN-02/03 · Connect source selection in Prepare to draft generation,
-  shared graph assertions and revision-specific human decisions. Current
-  examples are public AI drafts only. Rehearse on the integrated graph
-  with recorded runs before the meeting.
+- [x] JAN-02a · Resolve the owner's saved graph in Prepare, reuse the
+  review evidence check and send the question and indexed evidence
+  to the configured model. Check citations per relation and preserve the
+  original run, suggestions and source revisions in a private journal.
+- [x] JAN-02b · Let the owner reuse the proposal in the existing editor
+  after clearance. Verify isolation, contradictory or stale passages,
+  model failures, provenance after edits and migration reversibility.
+  Exercise the real inference path with a local snapshot and a test model.
+- [ ] JAN-03 · Public examples remain separate. Connect deliberate
+  publication and revision-specific human decisions. Rehearse on the
+  integrated graph with recorded runs before the meeting.
 - [ ] JAN-06 · Update the online guide in `frontend/src/views/about/` in
   both languages for decision-makers (scope and reuse), users (entries,
   warning and sources) and contributors (AI drafts and revision review).
 
-Checks on this branch passed for 34 UI tests, 4 backend tests, TypeScript,
-the AlgiaGraph build and Chrome at 375 and 1280 px. Browser checks used
-the local API examples with simulated graph data. No live model or deployment.
-
-## Reviewed reuse · 26 December 2026
-
-ALG-CORE-07 below records the operator rehearsal and its limits. Protected dev and public deployment `demo-20261226-223327` run `8df6cf2054f20556ee8c7e4746da0a2f0943bbf8` from `codex/research-integration`, schema 052. Public promotion preserved the complete row fingerprints of all seven scientific tables including 3,430 sources and 25,905 relations. Recovery point `demo-20261226-215247`, schema 050, archive `hyphagraph-20261226T223329Z-pre-demo-20261226-223327.dump` fully read. Preserve subsequent corpus writes and review records before recovery.
-
-Verification included 34 backend and 73 frontend tests, TypeScript, targeted lint and image builds. Rechecked 11 frontend tests after the preview layout adjustment. Verified both authenticated journeys on dev, removed temporary records and checked anonymous denial of private reads, previews and downloads on the public site. Public Chrome checks covered French mobile, English narrow phone, tablet and desktop, five passage bindings, physician and researcher navigation, and contribution sign-in. No human or partner review was performed.
+JAN-02 verification used five actual acupuncture findings from a local
+snapshot. The inference service resolved all five in isolated SQLite.
+Four eligible findings linked to the exact source and relation revisions.
+One conflicting extraction was held. Replayed these API results in Chrome
+at 375 and 1280 px, including the link to the highlighted hypergraph relation.
+1,282 backend tests, 91 frontend tests, TypeScript, targeted lint and the
+AlgiaGraph build passed. The malformed relation test now supplies the
+expected RelationRead shape to the passage resolver.
+Migration 054 is required for integration. No live model or deployment.
 
 ## Four real-data journeys · 26 December 2026
 

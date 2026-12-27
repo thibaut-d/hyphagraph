@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { researchReviews, type ReviewDetail } from '../../../api/researchReviews';
+import { researchGraphs, type Preparation } from '../../../api/researchGraphs';
 import { Reviews } from '../Reviews';
 
 vi.mock('../../../auth/AuthContext', () => ({
@@ -30,6 +31,9 @@ vi.mock('../../../api/inferences', () => ({
       ],
     },
   }),
+}));
+vi.mock('../../../api/researchGraphs', () => ({
+  researchGraphs: { preparation: vi.fn().mockResolvedValue({ issue: 'missing', omitted: 0 }) },
 }));
 vi.mock('../../../api/researchReviews', () => ({
   researchReviews: { read: vi.fn(), decide: vi.fn(), card: vi.fn(), correct: vi.fn() },
@@ -229,6 +233,35 @@ async function cardPage(data: ReviewDetail) {
 
 describe('practitioner wording', () => {
   beforeEach(() => vi.clearAllMocks());
+  it('lets the author edit AI wording without detaching the original run', async () => {
+    const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
+    const card = { question: 'Sleep?', scope: 'Adults', wording: 'Initial', limits: 'One study' };
+    vi.mocked(researchGraphs.preparation).mockResolvedValueOnce({
+      issue: null,
+      run_id: 'run',
+      model: 'test',
+      omitted: 0,
+      question: card.question,
+      proposal: { entry: 'treatment', card, citations: [] },
+      created_at: item.submitted_at,
+    } satisfies Preparation);
+    await cardPage(author);
+    fireEvent.click(await screen.findByText('preparation.apply'));
+    const field = screen.getByLabelText(/practitionerCard.wording/);
+    expect(field).toHaveValue('Initial');
+    fireEvent.change(field, { target: { value: 'My correction' } });
+    vi.mocked(researchReviews.card).mockResolvedValue(author);
+    fireEvent.click(screen.getByText('practitionerCard.save'));
+    await waitFor(() =>
+      expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
+        action: 'save',
+        previous: null,
+        ...card,
+        wording: 'My correction',
+        ai_run_id: 'run',
+      }),
+    );
+  });
   it('requires all fields and stores a private proposal before sharing', async () => {
     const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
     await cardPage(author);

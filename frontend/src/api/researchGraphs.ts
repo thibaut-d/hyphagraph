@@ -1,4 +1,29 @@
 import { apiFetch } from './client';
+import type { CardText } from './researchReviews';
+import type { PhysicianExample } from './physicianExamples';
+
+export interface Preparation {
+  issue: 'conflict' | 'missing' | 'changed' | 'unsupported' | 'size' | null;
+  omitted: number;
+  model: string | null;
+  run_id: string | null;
+  question: string | null;
+  created_at: string | null;
+  proposal: {
+    entry: PhysicianExample['entry'];
+    card: CardText;
+    citations: {
+      relation: string;
+      revision: string;
+      source: string;
+      source_revision: string;
+      wording: string;
+      quote: string;
+      locator: string;
+      url: string;
+    }[];
+  } | null;
+}
 
 export interface FindingRef {
   claim: string;
@@ -27,6 +52,11 @@ const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
+  preparation: (version: GraphVersion, data?: { question: string; language: 'en' | 'fr' }) =>
+    apiFetch<Preparation>(
+      versions(version.graph_id) + '/' + version.number + '/preparation',
+      data ? { method: 'POST', body: JSON.stringify(data) } : {},
+    ),
   all: () => apiFetch<GraphVersion[]>(root),
   library: (topic: string) =>
     apiFetch<GraphVersion[]>(root + '?entity_id=' + encodeURIComponent(topic)),

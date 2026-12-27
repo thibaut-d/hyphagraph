@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { ReviewDetail } from '../../api/researchReviews';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
@@ -197,6 +197,7 @@ export function ResolvedSummary({
               value={graphical ? 'map' : 'summary'}
               onChange={(_, value) => {
                 const next = new URLSearchParams(params);
+                next.delete('evidenceRevision');
                 if (value === 'map') next.set('workNode', reading.entity_id);
                 else next.delete('workNode');
                 update(next, { replace: true });
@@ -412,6 +413,14 @@ function SummaryLine({
   const [params, update] = useSearchParams();
   const [inspect, setInspect] = useState(false);
   const { relation, source } = row;
+  const highlighted =
+    params.has('prepare') &&
+    params.has('workNode') &&
+    params.get('evidenceRevision') === relation.roles[0]?.relation_revision_id;
+  const target = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (highlighted) target.current?.focus();
+  }, [highlighted, params]);
   const members = [...claim.participants, ...claim.comparators];
   const fields = comparisonFields(row, members, i18n.language);
   const trail = {
@@ -514,8 +523,16 @@ function SummaryLine({
   }
   return (
     <Stack
+      ref={target}
+      tabIndex={highlighted ? -1 : undefined}
       gap={0.75}
       sx={{
+        ...(highlighted && {
+          outline: '2px solid',
+          outlineColor: 'primary.main',
+          outlineOffset: 5,
+          scrollMarginTop: 100,
+        }),
         position: 'relative',
         '&::before': {
           content: '""',
