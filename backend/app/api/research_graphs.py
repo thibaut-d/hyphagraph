@@ -9,6 +9,7 @@ from app.api.document_extraction_dependencies import require_llm
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
+from app.schemas.evidence_comparison import EvidenceComparison, Opinion
 from app.schemas.finding_request import (
     Activity,
     DraftRead,
@@ -46,6 +47,7 @@ from app.schemas.research_review import (
     Submission,
 )
 from app.schemas.reuse import Download, ReuseCommand, Selection
+from app.services.evidence_comparison import compare
 from app.services.finding_request import FindingRequests
 from app.services.physician_preparation import prepare
 from app.services.publication_preparation import (
@@ -339,6 +341,23 @@ async def review(
     review_id: UUID, journal: ResearchReviewService = Depends(reviews)
 ) -> ReviewDetail:
     return await journal.read(review_id)
+
+
+@router.get("/reviews/{review_id}/comparisons/{source_id}")
+async def comparison(
+    review_id: UUID, source_id: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> EvidenceComparison:
+    return await compare(journal, review_id, source_id)
+
+
+@router.post("/reviews/{review_id}/comparisons/{source_id}", status_code=201)
+async def assess(
+    review_id: UUID,
+    source_id: UUID,
+    data: Opinion,
+    journal: ResearchReviewService = Depends(reviews),
+) -> EvidenceComparison:
+    return await compare(journal, review_id, source_id, data)
 
 
 @router.post("/reviews/{review_id}/corrections", status_code=201)

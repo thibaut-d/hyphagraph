@@ -117,7 +117,13 @@ export function PractitionerCard({ item, reading, reload }: Props) {
         </Typography>
       </Stack>
       {item.version.changes?.length ? (
-        <ImpactDetails snapshot={item.version} card={latest} received={item.received} />
+        <ImpactDetails
+          snapshot={item.version}
+          detail={item}
+          refresh={reload}
+          card={latest}
+          received={item.received}
+        />
       ) : blocked ? (
         <Alert severity="warning">{t(key + 'blocked')}</Alert>
       ) : (

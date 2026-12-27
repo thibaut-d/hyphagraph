@@ -10,6 +10,8 @@ import {
 } from '../../api/researchGraphs';
 import { reviewPath, type ReviewEntry, type CardRevision } from '../../api/researchReviews';
 import { SectionCard } from '../ui';
+import type { ReviewDetail } from '../../api/researchReviews';
+import { CompareEditions, OpinionHistory } from './CompareEditions';
 
 const key = 'impact.';
 interface Affected {
@@ -156,12 +158,16 @@ export function ImpactQueue({ items, library }: { items: ReviewEntry[]; library:
 
 export function ImpactDetails({
   snapshot,
+  detail,
+  refresh,
   received,
   card,
   review,
   reload,
 }: {
   snapshot: GraphSnapshot;
+  detail?: ReviewDetail;
+  refresh?: () => Promise<void>;
   received?: boolean;
   card?: CardRevision;
   review?: ReviewEntry;
@@ -203,8 +209,12 @@ export function ImpactDetails({
           <Stack key={change.source_id} gap={0.75}>
             <Publication change={change} />
             <Dependency change={change} />
+            {detail && change.previous && change.current && (
+              <CompareEditions item={detail} change={change} refresh={refresh} />
+            )}
           </Stack>
         ))}
+        {detail && <OpinionHistory item={detail} />}
         {sections.length > 0 && (
           <Typography fontWeight={700}>
             {t(key + 'section', {

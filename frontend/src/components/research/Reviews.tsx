@@ -240,6 +240,8 @@ function ReviewPage({ id }: { id: string }) {
       {version.changes?.length ? (
         <ImpactDetails
           snapshot={version}
+          detail={item}
+          refresh={request.reload}
           received={item.received}
           card={item.cards[0]}
           review={item}

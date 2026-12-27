@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import Field, StringConstraints
 
 from app.schemas.base import Schema
+from app.schemas.evidence_comparison import RecordedOpinion
 from app.schemas.passage import PassageRead
 from app.schemas.research_graph import GraphSnapshot, GraphVersion
 
@@ -174,6 +175,7 @@ class ReviewEntry(Schema):
 class ReviewDetail(ReviewEntry):
     publication: PublicationRef | None = None
     publishable: bool = False
+    opinions: list[RecordedOpinion] = Field(default_factory=list)
     version: GraphSnapshot
     author_id: UUID | None
     reviewer_id: UUID | None

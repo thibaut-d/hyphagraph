@@ -248,6 +248,12 @@ reviewer's declaration for a qualification.
   Expiry, revocation, inactive accounts, old decisions and replacements
   cannot support a current validation. Requests for changes remain available.
 
+## Comparing evidence editions in review · implementation plan
+
+- [ ] ALG-CORE-27 · Compare only authorized review evidence, in the research review API. Show bounded changes to imported text and exact presence of stored assertions alongside old and current finding fields. An import is not a journal correction. Missing matches do not establish absence of the result.
+- [ ] ALG-CORE-28 · Give the named reviewer a mobile comparison of the selected and omitted findings and the cited card wording. Record separate graph and card opinions, rationale, actor and exact comparison boundary in an append-only journal. Reject stale or hidden targets. Never transfer clearance or edit evidence.
+- [ ] ALG-CORE-29 · Verify migration round trip, backend suite, UI and permission checks, then rehearse on mobile in protected dev with disposable accounts and the two stored acupuncture imports. Compare data before and after deployment and verify public reading. Keep artifacts in .temp/.
+
 ## Reassessment after a publication revision · 27 December 2026 UTC
 
 - [x] ALG-CORE-24 · [Source edition baseline](docs/architecture/DATABASE_SCHEMA.md#selection-source-editions-057). New private selections remember confirmed source versions. Review boundaries retain selected and omitted evidence. Batch the comparison by authorized revision and publication. Unknown historical baselines remain unknown.

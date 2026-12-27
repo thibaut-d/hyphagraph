@@ -153,6 +153,20 @@ class ResearchReview(Base, UUIDMixin, TimestampMixin):
     context: Mapped[list[dict[str, str]]] = mapped_column(JSON)
 
 
+class EvidenceOpinion(Base, UUIDMixin, TimestampMixin):
+    """Append-only advice on one compared publication, independent of clearance."""
+
+    __tablename__ = "evidence_opinions"
+
+    review_id: Mapped[UUID] = mapped_column(ForeignKey("research_reviews.id"), index=True)
+    actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    boundary: Mapped[dict] = mapped_column(JSON)
+    token: Mapped[str] = mapped_column(String(64), unique=True)
+    graph: Mapped[str] = mapped_column(String(16))
+    card: Mapped[str | None] = mapped_column(String(16))
+    reason: Mapped[str] = mapped_column(String(1200))
+
+
 class ResearchCorrection(Base):
     """Private interpretation attached to one resubmission, never to the public finding."""
 

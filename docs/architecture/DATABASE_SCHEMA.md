@@ -4,6 +4,13 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Joining comparison opinions and reviewed selections (062)
+
+`062_review_opinions` joins `061_selection_editions` and
+`058_evidence_opinions` without changing rows. Use complete names to
+distinguish this journal from `058_reviewer_checks`. Retaining a graph
+or its wording in an advisory comparison never authorizes publication.
+
 ## Joining source editions and reviewed readings (061)
 
 `061_selection_editions` joins `060_readings_checks` to `057_selection_sources`.
@@ -69,6 +76,12 @@ itself changes no rows, permissions, validation status or table definitions.
 `physician_runs` records each completed model response against one saved graph revision and its owner. It keeps the question, model, prompt digest, original response and exact evidence context, including unselected members of the same claims. An unusable response has no proposal. The owner can recover the latest result for an unchanged selection. The private journal is outside inference and public reading.
 
 `practitioner_drafts.ai_run_id` optionally traces edited wording to its original proposal. Saving verifies the author, graph revision, evidence context and existing clearance. Preserve the journal and links before downgrading to 052.
+
+## Review comparison opinions (058)
+
+`evidence_opinions` is an append-only advisory journal. Each entry identifies the authorized review, actor, date, old and confirmed source revision IDs, paired old/current relation revision IDs, selection membership and latest submitted card ID if any. Authors and assigned reviewers can inspect the journal. Only the assigned active verified reviewer can append. The opinion and its reason apply to this publication within the submitted selection. The graph and card have separate dispositions. No opinion grants clearance, unblocks an obsolete draft or changes inference.
+
+GET and POST `/research-graphs/reviews/{review_id}/comparisons/{source_id}` require a source with both editions available in the review change set. The write takes a review lock, checks the server-derived boundary against a token including the preceding opinion and rejects stale or incomplete choices. A later assessment creates a separate row. Preserve this table before downgrading. Imported text is compared on demand and is never copied into the journal.
 
 ## Selection source editions (057)
 

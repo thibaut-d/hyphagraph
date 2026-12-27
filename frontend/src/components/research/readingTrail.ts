@@ -97,6 +97,10 @@ export function transcriptionReference(relation: PassageSource) {
   return { ...ref, url };
 }
 
+export function articleUrl(pmcid?: string | null) {
+  return pmcid ? 'https://pmc.ncbi.nlm.nih.gov/articles/' + pmcid + '/#' : '';
+}
+
 export function articleLocation(relation: PassageSource) {
   const ref = transcriptionReference(relation);
   const a = ref?.article;
