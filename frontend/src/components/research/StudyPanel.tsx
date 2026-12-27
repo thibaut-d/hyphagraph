@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Divider, Link, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import Arrow from '@mui/icons-material/ArrowForwardRounded';
 import { Link as RouterLink } from 'react-router-dom';
@@ -9,6 +9,7 @@ import { opposed } from './researchSelection';
 import type { StudyReading } from './studyReading';
 import selections from './studySelections.json';
 import { StudyGuidance } from './StudyGuidance';
+import { StudyHistory } from './StudyHistory';
 
 export function StudyPanel({
   selection,
@@ -56,6 +57,7 @@ export function StudyPanel({
   const references = (
     <Stack gap={1} key={study.slug}>
       <StudyGuidance slug={study.slug} compilation={selections.outputSha256} />
+      <StudyHistory selection={selection} />
     </Stack>
   );
   if (focus >= 0 && !physician)
@@ -136,36 +138,6 @@ export function StudyPanel({
               </Stack>
             );
           })}
-        </Box>
-        <Divider />
-        <Box component="details">
-          <Box
-            component="summary"
-            sx={{ cursor: 'pointer', color: 'primary.main', py: 1, fontWeight: 600 }}
-          >
-            {t('study.trace')}
-          </Box>
-          <Typography variant="body2">{t('study.method')}</Typography>
-          {results.map(({ pin, row }) => (
-            <Box key={pin.relation} sx={{ my: 1 }}>
-              <Typography variant="body2" fontWeight={700}>
-                {pin.author} · PMID {pin.pmid}
-              </Typography>
-              <Typography variant="body2">{row.created_with_llm}</Typography>
-              <Typography variant="body2">
-                {t('study.sourceVersion')} · {pin.sourceRevision}
-              </Typography>
-              <Typography variant="body2">
-                {t('study.resultVersion')} · {pin.revision}
-              </Typography>
-              <Typography variant="body2">
-                {t('study.excerpt')} · SHA-256 · {pin.excerpt}
-              </Typography>
-            </Box>
-          ))}
-          <Typography variant="body2">
-            {t('study.output')} · SHA-256 · {selections.outputSha256}
-          </Typography>
         </Box>
         <Button component={RouterLink} to={base + '&outcome=all'} sx={{ alignSelf: 'start' }}>
           {t('study.all')}
