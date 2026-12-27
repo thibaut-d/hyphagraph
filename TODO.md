@@ -105,11 +105,32 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   An earlier isolated 502 on the endometriosis terms was not reproduced.
   All 21 API matches returned 200. No Caddy errors, access log unavailable.
 
-- [ ] LIB-I4 · Integrate LIB-NICE, LIB-EXT7 and LIB-EXT8. Check the original
+- [x] LIB-I4 · Integrate LIB-NICE, LIB-EXT7 and LIB-EXT8. Check the original
   source, exact Bookshelf anchors, dates and institutional scope. Keep both
   time windows and doses distinct. Verify 22 questions against public
   revisions in both modes. Keep homepage ranking and shared data intact.
   Check backups, restore, writes and private access before closing the switch.
+
+  Public `a66acb6c` · `demo-20261227-175425` on 27 December. 22 questions,
+  44 results, 26 publications, 9 independently fingerprinted batches.
+  139 tests passed, TypeScript, lint and build passed with a size warning.
+  Anonymous checks on all seven changed readings at 320 px EN, 390 px FR,
+  new queries at 390 px EN and 1366 px FR. Confirmed both revisions,
+  institutional links, warnings, history and graph navigation on the public
+  site at 390 px. Public at 18:55:30 Paris. Writes reopened at 18:56:45.
+  Restored `20261227T175355Z-pre-lib-i-a66acb6c` privately and read both
+  dumps including `20261227T175454Z-pre-demo-20261227-175425`. 40 tables,
+  identical SHA-256 `18b8c68bb580ba563ff5abb1240bee68984d9acfab1d856a55ee37d2d644364c`
+  at all four checks. Schema 065, 114 + 10 HAS references, 401 on private
+  routes, no API or web errors. Dev remained on 064. See the common folder
+  `lib-i/22-lectures.md` and `lib-i/avancement.md`.
+
+- [ ] LIB-I5 · Integrate the API and UI of LIB-TERMS together. Check localized
+  entity names and unchanged source, roles and links, centred R.106 and return
+  navigation. Run isolated relation tests, frontend checks and public smoke
+  tests. Combine compatible, delivered research or history changes only after
+  verifying their routes. Preserve the 22 readings, scope and revision checks.
+  Apply the same switch, backups, restore and write protection.
 
 ## LIB-H · Indexed guidance in the physician view
 
