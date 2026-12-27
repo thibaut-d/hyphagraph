@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-27`, after PAIN-MA-285) contains 2,895
-selected sources, 21,406 active relations, 614 sources with zero admitted
+The last verified snapshot (`2026-12-27`, after PAIN-MA-289) contains 2,895
+selected sources, 21,461 active relations, 598 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-285/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-289/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -5447,14 +5447,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,380 active relations, 621 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-287/verifie.csv`.
   - PMIDs: 16449365, 15867409, 15838072, 15674889, 14973958, 12779297, 11884907, 11753768, 11295917, 10941436.
-- [ ] PAIN-MA-288 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-288 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:41:04Z | Done: 2026-12-27T00:46:47Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-288/BRIEF.md` (fibromyalgia brief as in
+    PAIN-MA-101, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 205k tokens in all.
+  - group a: set to uncertain the supporting anodal M1 rows of the tDCS review 27983739 (version of record read; another section mislabels its comparison and participant counts). Neutral tDCS rows are kept; the rTMS rows of 27977465 were already uncertain (comparator only in the conclusion). 28084528 (commentary), 28034828 (guideline comparison) and 27989500 (coordinates only) stay without relation. Unpaywall: three closed, one bronze, one gold.
+  - group b: set to uncertain the lumbar bone density row of 27921150 (its femoral neck estimate sits on its interval bound). Guided imagery and hypnosis rows of 27896907 and the network rows of 27000046 ('respectively' mapping, Bayesian intervals) are kept; the brain stimulation rows of 27150193 were already uncertain (comparator and metric not stated). 26730713 (estimates only in images; Medwave version of record read) stays without relation. Unpaywall: four closed, one gold.
+  - Eight sources are abstract only (Europe PMC lists none in PMC; no other versions found). Drafters' deferrals accepted: see disposition.csv (coordinates only, mislabelled sections, images, rankings, narrative).
+  - Admitted 22 of 22 under the ingestion lock, after a demo backup (`hyphagraph-20261227T004421Z-pre-pain-ma-288.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 22: 11 uncertain, 7 supports, 4 neutral.
+  - Entity resolution: sleep-disturbance -> sleep-disturbances (1), tender-point-count -> tender-points (1), general-health -> health-status (1), psychological-distress -> psychological-issues (2), pain-intensity -> pain (5). New slugs to watch: guided-imagery-or-hypnosis, lumbar-spine-bone-mineral-density.
+  - Corpus after: 21,439 active relations, 604 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-288/verifie.csv`.
   - PMIDs: 28084528, 28034828, 27989500, 27983739, 27977465, 27921150, 27896907, 27150193, 27000046, 26730713.
-- [ ] PAIN-MA-289 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-289 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:41:06Z | Done: 2026-12-27T00:46:49Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-289/BRIEF.md` (fibromyalgia brief as in
+    PAIN-MA-101, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 205k tokens in all.
+  - group a: set to uncertain the body awareness rows of 25603742 (fibromyalgia pooled with chronic fatigue syndrome trials). The crude vitamin D row of 26431141 is kept (no DOI; the adjusted row was already uncertain). 26676810 (no estimates), 25457196 (effect-size categories) and 25185355 (statements; ScienceDirect answered 403) stay without relation. Unpaywall: three closed, one open, one not checked.
+  - group b: set to uncertain the oxycodone rows of the Cochrane review 24956205 (pub2, updated by 27465317; neuropathic pain only; two non-significant ratios had been drafted as contradicting) and the COMT rows of 24951880 (another estimate lies outside its interval). Homeopathy rows of 25146079 and MBSR rows of 24290038 are kept (both pool some non-randomised trials, noted). 25139817 (domain counts) stays without relation. Unpaywall: five closed.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (no estimates, effect-size categories, estimates outside their interval, case reports).
+  - Admitted 22 of 22 under the ingestion lock, after a demo backup (`hyphagraph-20261227T004517Z-pre-pain-ma-289.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 22: 12 uncertain, 8 supports, 2 neutral.
+  - Entity resolution: pain-intensity -> pain (3), neuropathic-pain -> neuropathic-pain-conditions (4), serious-adverse-events -> adverse-events (1), withdrawal-due-to-lack-of-efficacy -> lack-of-efficacy-withdrawal (1), tender-point-count -> tender-points (1), hypovitaminosis-d -> vitamin-d-deficiency (2). New slugs to watch: body-awareness-intervention.
+  - Corpus after: 21,461 active relations, 598 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-289/verifie.csv`.
   - PMIDs: 26676810, 26431141, 25603742, 25457196, 25185355, 25146079, 25139817, 24956205, 24951880, 24290038.
-- [ ] PAIN-MA-290 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-290 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:41:08Z | Done: 2026-12-27T00:46:46Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-290/BRIEF.md` (fibromyalgia brief as in
+    PAIN-MA-101, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 205k tokens in all.
+  - group a: set to uncertain the amitriptyline rows of the Cochrane review 23235657 (pub2, updated by 26146793; neuropathic pain pooled with fibromyalgia) and the placebo and nocebo rows of 23137770 (arm proportions; no DOI). Aquatic therapy rows of 23818412 are kept (FIQ supporting, two others already uncertain). 23835064 (significance without estimate) and 22760464 (guideline grades) stay without relation. Unpaywall: four closed, one not checked.
+  - group b: the pregabalin open-label extension counts of 22503162 are kept as uncertain (single-arm, no control). The four 2012 German guideline chapters 22760463, 22760462, 22760461 and 22760460 (graded recommendations, no estimates) stay without relation. Unpaywall: five closed.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (guideline grades, significance without estimate, raw counts, within-arm changes).
+  - Admitted 11 of 11 under the ingestion lock, after a demo backup (`hyphagraph-20261227T004322Z-pre-pain-ma-290.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 11: 10 uncertain, 1 supports.
+  - Entity resolution: somnolence -> drowsiness (1), aquatic-physical-therapy -> physical-therapy (3). New slugs to watch: none (aquatic qualifier kept in scope after aquatic-physical-therapy -> physical-therapy, checked in the database).
+  - Corpus after: 21,417 active relations, 610 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-290/verifie.csv`.
   - PMIDs: 23835064, 23818412, 23235657, 23137770, 22760464, 22760463, 22760462, 22760461, 22760460, 22503162.
 - [ ] PAIN-MA-291 Review 10 fibromyalgia sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
   - Owner: unassigned
