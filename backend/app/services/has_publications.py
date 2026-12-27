@@ -22,6 +22,7 @@ from app.schemas.research_review import Entry, PublicationRef
 from app.services.has_preparation import has_plan
 from app.services.long_running_job_service import utcnow
 from app.services.physician_preparation import Anchor, _checked
+from app.services.publication_history import with_publication_history
 from app.services.publication_passages import digest
 from app.services.research_graph import ChangedEvidence, ResearchGraphService, utc
 from app.services.research_review import ResearchReviewService
@@ -173,7 +174,7 @@ async def public_guidance(db: AsyncSession, entry: Entry) -> list[PublishedGuida
                 omitted_directions=[],
             )
         )
-    return cards
+    return await with_publication_history(db, cards, verified_study_decisions=None)
 
 
 async def tasks(db: AsyncSession, actor: User, preparing: bool) -> list[GuidanceTask]:

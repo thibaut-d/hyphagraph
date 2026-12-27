@@ -18,6 +18,7 @@ from app.models.research_graph import (
 )
 from app.schemas.research_review import Entry, PublishedCard, PublishedEvidence
 from app.services.practitioner_card import publishable
+from app.services.publication_history import with_publication_history
 from app.services.research_graph import ChangedEvidence, ResearchGraphService, utc
 from app.services.research_review import ResearchReviewService
 from app.services.reviewer_checks import current_checks
@@ -127,4 +128,4 @@ async def published_cards(
                 ],
             )
         )
-    return cards
+    return await with_publication_history(db, cards, verified_study_decisions=verified)

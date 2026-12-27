@@ -11,6 +11,7 @@ import { DirectionBadge, SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 import { publicationPath } from './physicianLinks';
 import { CitationDetails } from './GraphPreparation';
+import { PublicationEvidenceLink, PublishedCardHistory } from './PublishedCardHistory';
 
 export function CardLinks({ cards }: { cards: PublishedCard[] }) {
   const { t } = useTranslation();
@@ -81,6 +82,7 @@ export function PublishedCards({ entry, selected }: { entry: CareEntry; selected
           <Typography variant="caption" color="text.secondary">
             {t('publication.scope')}
           </Typography>
+          <PublishedCardHistory card={card} language={language} />
           {card.evidence.map((e) => (
             <Box component="details" key={e.revision}>
               <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
@@ -104,14 +106,9 @@ export function PublishedCards({ entry, selected }: { entry: CareEntry; selected
                     </Link>
                   </>
                 )}
-                <Link
-                  component={RouterLink}
-                  to={
-                    '/sources/' + e.source + '?relation=' + e.relation + '#relation-' + e.relation
-                  }
-                >
+                <PublicationEvidenceLink evidence={e}>
                   {t('publication.inspect')}
-                </Link>
+                </PublicationEvidenceLink>
                 <Typography variant="caption">
                   {t('preparation.source')} · {e.source_revision}
                   <br />

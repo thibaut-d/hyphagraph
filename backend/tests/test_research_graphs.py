@@ -239,6 +239,7 @@ async def test_guidance_publication_is_explicit_and_version_bound(has_case, entr
     (card,) = response.json()
     assert card["id"] == ref["id"] and card["entry"] == entry and card["origin"] == "ai"
     assert card["validated_at"] is None and card["topic"] is None
+    assert card["previous_publications"] == []
     assert card["citations"] == result["proposal"]["citations"]
     assert card["citations"][0]["revision"] == pin["revision"]
     assert not set(card) & {
@@ -257,11 +258,19 @@ async def test_guidance_publication_is_explicit_and_version_bound(has_case, entr
     assert (await client.get(public)).json() == []
     new = (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).json()
     assert new["id"] != ref["id"] and new["number"] == 2
+    republished = await client.get(public)
+    assert ref["id"] not in republished.text
+    assert republished.json()[0]["previous_publications"] == [
+        {"published_at": card["published_at"], "changes_in_next": []}
+    ]
     provider.generate.assert_awaited_once()
 
 
 @pytest.mark.asyncio
-async def test_guidance_independent_review_expiry_revocation_and_correction(has_case, db_session):
+@pytest.mark.parametrize("final_action", ["revise", "withdraw"])
+async def test_guidance_independent_review_expiry_revocation_and_correction(
+    has_case, db_session, final_action
+):
     from datetime import timedelta
 
     from app.models.has_publication import HasPublication
@@ -317,6 +326,17 @@ async def test_guidance_independent_review_expiry_revocation_and_correction(has_
     await db_session.commit()
     await act(admin, "revoke", reason="private note")
     assert not await validated()
+    if final_action == "withdraw":
+        await act(owner, "withdraw")
+        assert (await client.get(public)).json() == []
+        assert (
+            await client.post(HAS_PUBLICATIONS, headers=owner, json=publication)
+        ).status_code == 201
+        response = await client.get(public)
+        [current] = response.json()
+        assert current["previous_publications"] == [] and current["validated_at"] is None
+        assert ref["id"] not in response.text and "private note" not in response.text
+        return
     await act(peer, "revise", reason="Private correction")
     assert (await client.get(public)).json() == []
     assert (await client.post(HAS_PUBLICATIONS, headers=owner, json=publication)).status_code == 409
@@ -360,6 +380,53 @@ async def test_guidance_republication_does_not_inherit_review_or_publish_edited_
     assert (
         await client.post(HAS_PUBLICATIONS, headers=owner, json={**data, "run_id": held["run_id"]})
     ).status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_guidance_publication_history_is_scoped_to_one_run(has_case):
+    client, owner, _, _, _, path, command, _ = has_case
+
+    async def publish_question(question):
+        body = dict(command, question=question)
+        run = (await client.post(path + "/guidance", headers=owner, json=body)).json()
+        data = dict(run_id=run["run_id"], entry="diagnosis")
+        ref = (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).json()
+        return data, ref["id"]
+
+    data, first_id = await publish_question("First question?")
+    url = "/api/physician/publications?entry=diagnosis"
+    [first] = (await client.get(url)).json()
+    route = HAS_PUBLICATIONS + "/" + first_id
+    assert (await client.post(route, headers=owner, json={"action": "withdraw"})).status_code == 200
+    _, other_id = await publish_question("Second question?")
+    republished = (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).json()
+    response = await client.get(url)
+    history = {card["id"]: card["previous_publications"] for card in response.json()}
+    assert history == {
+        other_id: [],
+        republished["id"]: [{"published_at": first["published_at"], "changes_in_next": []}],
+    }
+
+
+@pytest.mark.asyncio
+async def test_guidance_publication_withdrawn_during_evidence_check(has_case, monkeypatch):
+    from app.services import has_publications
+
+    client, owner, _, _, _, path, command, _ = has_case
+    result = (await client.post(path + "/guidance", headers=owner, json=command)).json()
+    data = dict(run_id=result["run_id"], entry="diagnosis")
+    assert (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).status_code == 201
+    check = has_publications._proposal
+
+    async def withdraw_during_check(db, job, plans, pub):
+        proposal = await check(db, job, plans, pub)
+        pub.withdrawn_by = pub.publisher_id
+        pub.withdrawn_at = datetime.now(timezone.utc)
+        await db.flush()
+        return proposal
+
+    monkeypatch.setattr(has_publications, "_proposal", withdraw_during_check)
+    assert (await client.get("/api/physician/publications?entry=diagnosis")).json() == []
 
 
 @pytest.mark.asyncio
@@ -2222,6 +2289,82 @@ async def test_publish_is_deliberate_and_revision_bound(graph_case, db_session, 
     assert (await client.post(path, headers=other, json=withdraw)).status_code == 404
     assert (await client.post(path, headers=owner, json=withdraw)).status_code == 201
     assert (await client.get(PUBLIC + entry)).json() == []
+
+
+async def test_publication_history_compares_releases_without_restoring_old_content(
+    graph_case, db_session
+):
+    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    root = REVIEWS + "/" + sent.json()["id"]
+    path = root + "/cards"
+    await client.post(
+        root + "/decision", headers=reviewer, json=dict(action="ready", reason="Private clearance")
+    )
+
+    async def write(**values):
+        response = await client.post(path, headers=owner, json=values)
+        assert response.status_code == 201, response.text
+        return response.json()
+
+    private = (await write(**dict(CARD, wording="Private opening")))["cards"][0]
+    draft = (await write(**dict(CARD, previous=private["id"])))["cards"][0]
+    await write(action="publish", draft_id=draft["id"], entry="diagnosis", replaces=None)
+    [first] = (await client.get(PUBLIC + "diagnosis")).json()
+    assert first["number"] == 2 and first["previous_publications"] == []
+    await write(action="submit", draft_id=draft["id"])
+    admin_headers, check = await _verify(graph_case, db_session, submission, draft)
+    approve = dict(action="approve", draft_id=draft["id"], reason="Private approval")
+    assert (await client.post(path, headers=reviewer, json=approve)).status_code == 201
+
+    gap = (await write(**dict(CARD, previous=draft["id"], question="Private question")))["cards"][0]
+    edited = dict(CARD, previous=gap["id"], wording="Published update", scope="New scope")
+    second = (await write(**edited))["cards"][0]
+    await write(action="publish", draft_id=second["id"], entry="diagnosis", replaces=first["id"])
+    [replacement] = (await client.get(PUBLIC + "diagnosis")).json()
+    await write(
+        action="publish", draft_id=second["id"], entry="followup", replaces=replacement["id"]
+    )
+    assert (await client.get(PUBLIC + "diagnosis")).json() == []
+    response = await client.get(PUBLIC + "followup")
+    [current] = response.json()
+    topic = "/api/physician/publications?topic=" + current["topic"]
+    assert (await client.get(topic)).json() == [current]
+    assert current["previous_publications"] == [
+        {"published_at": first["published_at"], "changes_in_next": ["scope", "wording"]},
+        {"published_at": replacement["published_at"], "changes_in_next": ["entry"]},
+    ]
+    for secret in [
+        "Private",
+        CARD["wording"],
+        CARD["scope"],
+        draft["id"],
+        gap["id"],
+        first["id"],
+        replacement["id"],
+        check["id"],
+        submission["reviewer_id"],
+    ]:
+        assert secret not in response.text
+    revoke = f"{_check_path(submission)}/{check['id']}/revoke"
+    revoked = await client.post(revoke, headers=admin_headers, json={"reason": "Private reason"})
+    assert revoked.status_code == 200
+    assert (await client.get(topic)).json()[0]["previous_publications"] == [
+        {"published_at": replacement["published_at"], "changes_in_next": ["entry"]}
+    ]
+    await write(action="withdraw", publication_id=current["id"])
+    assert (await client.get(topic)).json() == []
+    assert (await client.get(PUBLIC + "followup")).json() == []
+
+    # A correction on the withdrawn draft excludes all its prior releases.
+    await write(action="submit", draft_id=second["id"])
+    revise = dict(action="revise", draft_id=second["id"], reason="Private correction")
+    assert (await client.post(path, headers=reviewer, json=revise)).status_code == 201
+    fresh = (await write(**dict(CARD, previous=second["id"], wording="New edition")))["cards"][0]
+    await write(action="publish", draft_id=fresh["id"], entry="diagnosis", replaces=None)
+    [latest] = (await client.get(topic)).json()
+    assert latest["previous_publications"] == []
+    assert latest["wording"] == "New edition"
 
 
 async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
