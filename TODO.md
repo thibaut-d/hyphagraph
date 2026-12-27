@@ -27,13 +27,30 @@
   Checked both languages at 320, 390 and 1280 px in offline Chrome with
   archived wording and simulated review. Returning to the original text
   clears the difference list. Later private runs stay private.
-- [ ] UX-DEC-14 · `backend/app/services/physician_preparation.py:196`.
+- [x] UX-DEC-14 · `backend/app/services/physician_preparation.py:196`.
   Integrate the physician session's committed `6e04170` on this branch
   only. Replay the final five responses under their exact prompt hashes
   with UX-DEC-13. Verify rejection of the old ambiguous quote, distinction
   between repeated endpoints, privacy after edits and scoped review, test
   the two clients and repeat the French presentation on simulated displays.
   A browser rehearsal cannot close JAN-05b on physical equipment.
+  Build a local French rehearsal file under `.temp/` from the guide and
+  reading components, public examples and one explicitly fictional card
+  only. No account or patient data, prompt, private card or external API.
+  Check both source destinations, navigation, warning and offline behavior
+  on three screen sizes. Source PDFs still require connectivity.
+  Result · Exact final prompts and original responses, 11 citations
+  from seven sources, conflict blocked, old shared comparator rejected.
+  Verified all three outcomes from one excerpt and two review cycles
+  through revocation, replacement and attribution. Three proposals held
+  private. No real approval. Passed 88 backend and 65 UI tests, TypeScript,
+  targeted lint and Vite with existing bundle warning. Chrome FR and EN
+  at 320, 390 and 1280 px on review history and anonymous reading. French
+  guide and ten branches at 375, 1024 and 1280 px. Portable exercise also
+  checked offline at 320 px. Both HAS URLs returned the expected PDFs.
+  No physical projector or phone test, live provider, deployment or write
+  to the research worktree. The deployed research history now extends to
+  056_reading_support, outside this rehearsal's 059 schema.
 
 ## Document originals and scoped review · 27 December 2026
 
@@ -242,8 +259,28 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-02g · Localized extraction labels and roles. Preserved original
   excerpts and selection keys. 19 tests passed. Replayed PMID 35885703
   at 375 and 1280 px and checked preview text wrapping at 320 px.
-- [ ] JAN-02e · Replay recorded physician draft generation on the integrated
-  corpus. Check wording, model, run and edits against the original passages.
+- [x] JAN-02e · Copied 363 confirmed relations from ten PubMed articles
+  under a read-only development transaction. Three runs of five French
+  treatment questions with gpt-6.2-sol. Replayed the final raw responses
+  by prompt hash on isolated SQLite, retaining the original evidence IDs.
+  Verified all 11 citations against exact XML or archived abstracts from
+  seven publications. Conflict blocked before generation. Checked private
+  edits on two drafts, automatic-match holds on three, stale sources on all.
+  Test accounts and decisions only. No human validation or publication.
+  Recheck comparator overlap and unexplained abbreviations before reuse.
+  Chrome 375/1280 px on five drafts, 123 backend tests, 50 UI tests,
+  TypeScript, targeted lint and build. Local replay under the main tree's
+  `.temp/jan26-check.py` with argument `final` from this worktree's backend.
+- [x] JAN-02i · `backend/app/services/physician_preparation.py:145` · Two
+  live drafts mislabelled article passages as abstracts. Supply the actual
+  source kind and locator. Distinguish study controls from care options.
+- [x] JAN-02j · `backend/app/services/physician_preparation.py:196` and
+  `frontend/src/components/research/GraphPreparation.tsx:143` · Two outcomes
+  shared a comparator-only quote. Require a distinguishing quote, display
+  its source passage and separate the context note from the original.
+- [x] JAN-02k · `backend/app/services/physician_preparation.py:168` · Live
+  drafts omitted an available scale and mentioned input indices. Preserve
+  supplied units and refer to outcomes in the reader's language.
 - [x] JAN-02h · Reused upload, extraction review and private drafts for
   text-based PDF, TXT, stored web text and indexed PMC passages. Bound exact
   excerpts to source and relation revisions, digest and offsets. Automatic

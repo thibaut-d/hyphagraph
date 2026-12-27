@@ -74,6 +74,8 @@ class DocumentSpan(Schema):
 class Citation(Sentence):
     origin: Literal["passage", "abstract", "document"] = "passage"
     document: DocumentSpan | None = None
+    excerpt: str | None = None
+    scope_note: str | None = None
     relation: UUID
     revision: UUID
     source: UUID

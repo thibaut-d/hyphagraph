@@ -440,6 +440,7 @@
     "document": "L’extrait a été retrouvé automatiquement. La proposition reste privée. Vérifiez le sens de la citation dans son contexte.",
     "original": "Voir le passage d’origine",
     "quoted": "Extrait cité par l’IA",
+    "scopeNote": "Note de contexte du graphe",
     "stored": "Texte enregistré · caractères {{start}} à {{end}} · empreinte du texte",
     "indexed": "Bloc de l’article PMC · caractères {{start}} à {{end}} · empreinte du document",
     "start": "Préparer une fiche à partir d’une publication",

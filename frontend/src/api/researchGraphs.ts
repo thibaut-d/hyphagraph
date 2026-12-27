@@ -36,6 +36,8 @@ export interface Preparation {
       source_revision: string;
       wording: string;
       origin?: 'abstract' | 'passage' | 'document';
+      excerpt?: string | null;
+      scope_note?: string | null;
       document?: {
         kind: 'pdf' | 'txt' | 'web' | 'pmc';
         sha256: string;

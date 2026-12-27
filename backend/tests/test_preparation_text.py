@@ -1,12 +1,56 @@
+import json
 from hashlib import sha256
 from uuid import uuid4
 
+import pytest
+
+from app.schemas.physician_preparation import PrepareQuestion
+from app.schemas.relation import RelationRead
 from app.schemas.source import SourceWrite
 from app.services.document_service import DocumentService
+from app.services.physician_preparation import Anchor, _checked
 from app.services.preparation_text import StoredText, preparation_texts
 from app.services.source_service import SourceService
 
 QUOTE = "Participants reported a difference of −2 points after four weeks."
+
+
+def test_quote_must_distinguish_outcomes_even_when_the_abstract_is_shared():
+    source, edition = uuid4(), uuid4()
+    data = PrepareQuestion(question="What changed?", language="en")
+
+    def passage(text):
+        row = RelationRead.model_construct(id=uuid4(), source_id=source)
+        return Anchor(row, uuid4(), edition, text, "¶1", "https://example.org/", True)
+
+    def generated(first, second):
+        return json.dumps(
+            dict(
+                entry="treatment",
+                scope="Trial",
+                limits="Abstract",
+                findings=[
+                    dict(index=i, wording="Finding", quote=q)
+                    for i, q in enumerate([first, second], 1)
+                ],
+            )
+        )
+
+    comparator = "compared with placebo"
+    pain = "Pain was unchanged"
+    sleep = "Sleep was unchanged"
+    rows = [passage(f"{outcome} {comparator}.") for outcome in [pain, sleep]]
+    with pytest.raises(ValueError, match="Unbound sentence"):
+        _checked(generated(comparator, sleep), data, rows)
+
+    # Distinct effects can be extracted from one multi-outcome sentence.
+    combined = f"{pain} and {sleep} {comparator}."
+    rows = [passage(combined), passage(combined)]
+    with pytest.raises(ValueError, match="Unbound sentence"):
+        _checked(generated(pain, pain), data, rows)
+    citations = _checked(generated(pain, sleep), data, rows).citations
+    assert [c.quote for c in citations] == [pain, sleep]
+    assert all(c.excerpt == combined and c.scope_note is None for c in citations)
 
 
 def locate(text: str):
