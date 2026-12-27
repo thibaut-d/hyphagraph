@@ -68,7 +68,16 @@ describe('JATS candidate passages in curated questions', () => {
         </MemoryRouter>
       </I18nextProvider>,
     );
-    await waitFor(() => expect(document.getElementById('topic-study')).toHaveFocus());
+    // Load the deferred study and verify the excerpt before timing the focus effect.
+    const anchor = await waitFor(
+      () => {
+        const element = document.getElementById('topic-study');
+        expect(element).toHaveAttribute('aria-busy', 'false');
+        return element;
+      },
+      { timeout: 5000 },
+    );
+    await waitFor(() => expect(anchor).toHaveFocus());
   });
   it('requires the digest of the short UTF-8 JSON string, not a match in the transcription', async () => {
     const { reading, row, candidate } = makeCandidate();
