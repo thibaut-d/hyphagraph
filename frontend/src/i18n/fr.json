@@ -783,7 +783,7 @@
     "assessmentScope": "Cet avis de la HAS précise la place du médicament. Les comparaisons chiffrées proviennent de la méta-analyse.",
     "added": "Repère ajouté le {{date}} après la compilation des études. Le contrôle porte sur l’édition citée.",
     "direct": "Recommandation sur l’intervention",
-    "context": "Recommandation de contexte",
+    "context": "Repère de contexte",
     "directScope": "Ce texte aborde l’intervention étudiée. Les estimations chiffrées proviennent des méta-analyses.",
     "contextScope": "Ce texte situe le sujet sans répondre directement à la question. Les estimations proviennent des méta-analyses.",
     "limits": "Portée et limites",
@@ -799,6 +799,8 @@
     "publisher": "L’éditeur peut demander une vérification du navigateur ou restreindre l’accès au texte intégral."
   },
   "study": {
+    "loadError": "Impossible de charger la fiche de cette question, ses résultats sélectionnés et ses repères.",
+    "reload": "Recharger la page",
     "scope": "Sélection de deux résultats par IA, sans validation humaine ni recommandation individuelle",
     "changed": "Les révisions ou les passages de cette sélection ont changé. La lecture IA est suspendue. Consultez les résultats actuels du graphe.",
     "pair": "Revoir les deux résultats",

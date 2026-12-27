@@ -152,5 +152,159 @@
       "en": "NICE edition of June 2017."
     },
     "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "traditional-chinese-herbal-medicine",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "book": "NBK579533",
+    "anchor": "cha.lt318",
+    "label": "NG206 · § 1.12.28–1.12.29",
+    "note": {
+      "fr": "Édition NICE du 29 octobre 2021, encadré 5.",
+      "en": "NICE edition of 29 October 2021, box 5."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "chalder-fatigue-scale-total-score",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "book": "NBK579533",
+    "anchor": "cha.lt318",
+    "label": "NG206 · § 1.12.28–1.12.29",
+    "note": {
+      "fr": "Édition NICE du 29 octobre 2021, encadré 5.",
+      "en": "NICE edition of 29 October 2021, box 5."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "cfs-clinical-symptom-score",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "book": "NBK579533",
+    "anchor": "cha.lt318",
+    "label": "NG206 · § 1.12.28–1.12.29",
+    "note": {
+      "fr": "Édition NICE du 29 octobre 2021, encadré 5.",
+      "en": "NICE edition of 29 October 2021, box 5."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "total-effective-rate",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "book": "NBK579533",
+    "anchor": "cha.lt318",
+    "label": "NG206 · § 1.12.28–1.12.29",
+    "note": {
+      "fr": "Édition NICE du 29 octobre 2021, encadré 5.",
+      "en": "NICE edition of 29 October 2021, box 5."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "alosetron",
+    "edition": "CG61 · 2015",
+    "original_url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+    "original_locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+    "book": "NBK553734",
+    "anchor": "cha.lt83",
+    "label": "CG61 · § 1.2.2.6–1.2.2.8",
+    "note": {
+      "fr": "L’édition NICE d’avril 2017 reprend ces trois recommandations de 2015.",
+      "en": "The April 2017 NICE edition includes these three recommendations from 2015."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "cilansetron",
+    "edition": "CG61 · 2015",
+    "original_url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+    "original_locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+    "book": "NBK553734",
+    "anchor": "cha.lt83",
+    "label": "CG61 · § 1.2.2.6–1.2.2.8",
+    "note": {
+      "fr": "L’édition NICE d’avril 2017 reprend ces trois recommandations de 2015.",
+      "en": "The April 2017 NICE edition includes these three recommendations from 2015."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "ramosetron",
+    "edition": "CG61 · 2015",
+    "original_url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+    "original_locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+    "book": "NBK553734",
+    "anchor": "cha.lt83",
+    "label": "CG61 · § 1.2.2.6–1.2.2.8",
+    "note": {
+      "fr": "L’édition NICE d’avril 2017 reprend ces trois recommandations de 2015.",
+      "en": "The April 2017 NICE edition includes these three recommendations from 2015."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "internet-based-self-help",
+    "edition": "CG61 · 2015",
+    "original_url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+    "original_locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+    "book": "NBK553734",
+    "anchor": "cha.lt83",
+    "label": "CG61 · § 1.2.2.6–1.2.2.8",
+    "note": {
+      "fr": "L’édition NICE d’avril 2017 reprend ces trois recommandations de 2015.",
+      "en": "The April 2017 NICE edition includes these three recommendations from 2015."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "visceral-sensitivity",
+    "edition": "CG61 · 2015",
+    "original_url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+    "original_locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+    "book": "NBK553734",
+    "anchor": "cha.lt83",
+    "label": "CG61 · § 1.2.2.6–1.2.2.8",
+    "note": {
+      "fr": "L’édition NICE d’avril 2017 reprend ces trois recommandations de 2015.",
+      "en": "The April 2017 NICE edition includes these three recommendations from 2015."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "antispasmodics",
+    "edition": "CG61 · 2015",
+    "original_url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+    "original_locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+    "book": "NBK553734",
+    "anchor": "cha.lt83",
+    "label": "CG61 · § 1.2.2.6–1.2.2.8",
+    "note": {
+      "fr": "L’édition NICE d’avril 2017 reprend ces trois recommandations de 2015.",
+      "en": "The April 2017 NICE edition includes these three recommendations from 2015."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "drotaverine",
+    "edition": "CG61 · 2015",
+    "original_url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=16",
+    "original_locator": "CG61 · 1.2.2.6–1.2.2.8 · 2015",
+    "book": "NBK553734",
+    "anchor": "cha.lt83",
+    "label": "CG61 · § 1.2.2.6–1.2.2.8",
+    "note": {
+      "fr": "L’édition NICE d’avril 2017 reprend ces trois recommandations de 2015.",
+      "en": "The April 2017 NICE edition includes these three recommendations from 2015."
+    },
+    "checked_on": "2026-12-27"
   }
 ]

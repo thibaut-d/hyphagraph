@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { StudyGuidance, type StudyGuideline } from '../StudyGuidance';
+import { StudyGuidance as Guidance, type StudyGuideline } from '../StudyGuidance';
 import selections from '../studySelections.json';
 import guidelines from '../studyGuidelines.json';
 import suite from '../studySelectionsSuite.json';
@@ -12,7 +12,27 @@ import batch12 from '../studyGuidelinesSuite12.json';
 import batch13 from '../studyGuidelinesSuite13.json';
 import access from '../guideAccess.json';
 import bookshelf from '../niceBookshelf.json';
-import { studyFor, studyTopics } from '../studyReading';
+import { studyFor, studyTopics } from './allStudies';
+
+function StudyGuidance({
+  slug,
+  compilation,
+  entries,
+}: {
+  slug: string;
+  compilation: string;
+  entries?: StudyGuideline[];
+}) {
+  const source = studyTopics().find((s) => s.slug === slug) ?? studyTopics()[0];
+  const batch = source.guidance;
+  return (
+    <Guidance
+      slug={slug}
+      compilation={compilation}
+      batch={entries ? { ...batch, entries } : batch}
+    />
+  );
+}
 
 const locale = vi.hoisted(() => ({ language: 'fr' }));
 vi.mock('react-i18next', () => ({

@@ -1,0 +1,1019 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "7b0da13a69577ac3d6a4e78eec41f0d50721753a502cab4dc8a588d191934a57",
+  "topics": [
+    {
+      "slug": "abdominal-pain",
+      "entity": "3da1562d-73fd-4b2c-a27f-be5b00d9f6ee",
+      "question": {
+        "fr": "Syndrome de l’intestin irritable — les probiotiques atténuent-ils la douleur abdominale selon la durée du suivi ?",
+        "en": "Probiotics in IBS — what does the review report for Abdominal pain?"
+      },
+      "answer": {
+        "fr": "La sévérité moyenne est moindre sous probiotiques jusqu’à huit semaines. Entre neuf et seize semaines, la différence reste incertaine.",
+        "en": "Average severity was lower with probiotics up to eight weeks. From nine to sixteen weeks the difference is uncertain."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ff669cbeeb2edd18",
+          "relation": "6f94c217-346b-4c46-9fd1-d6161d39cb7c",
+          "revision": "d74c122e-8f5d-43e3-8e32-4ce1ef0bb941",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 7,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "0da2493adf0e87aaca5a9df38b4287b4e58759b8fe65d9047d00fca5ea214820",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 7 · colonne 4",
+            "en": "Table 2 · row 7 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 8 semaines",
+            "en": "Up to 8 weeks"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −0,97 (IC à 95 % de −1,36 à −0,59) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −0.97 (95% CI −1.36 to −0.59) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "cbda00ec29843f62",
+          "relation": "30ab8287-2a4c-4928-a7e5-f2e61aaaf91e",
+          "revision": "60170725-6087-4bea-9e4d-891422cf2526",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 8,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "6f3672c68ded3bd530f20a523eec9f463cae0e1f8465211ecbc79fe8e5801d96",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8 · colonne 4",
+            "en": "Table 2 · row 8 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "9 à 16 semaines",
+            "en": "9 to 16 weeks"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −0,85 (IC à 95 % de −1,79 à 0,08) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −0.85 (95% CI −1.79 to 0.08) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "probiotics",
+      "entity": "4cfb268a-f430-472f-947e-f4c8a36a0f11",
+      "question": {
+        "fr": "Intestin irritable — les probiotiques réduisent-ils les symptômes globaux aux deux périodes étudiées ?",
+        "en": "Do probiotics reduce overall IBS symptoms in both assessment windows?"
+      },
+      "answer": {
+        "fr": "La sévérité moyenne est moindre sous probiotiques jusqu’à huit semaines. Entre neuf et seize semaines, la différence reste incertaine.",
+        "en": "Average severity was lower with probiotics up to eight weeks. From nine to sixteen weeks the difference is uncertain."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4052c2de57e5ac20",
+          "relation": "b0b342ae-43fe-446a-b1d0-e6365c3cd4cd",
+          "revision": "abb1e656-3851-4ab4-a189-7f0e5545368f",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 7,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "0da2493adf0e87aaca5a9df38b4287b4e58759b8fe65d9047d00fca5ea214820",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 7 · colonne 2",
+            "en": "Table 2 · row 7 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 8 semaines",
+            "en": "Up to 8 weeks"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,7 (IC à 95 % de −0,93 à −0,48) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.7 (95% CI −0.93 to −0.48) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b9a9b354fda4518f",
+          "relation": "0b0035dd-7721-41ad-b758-5f1f208e8173",
+          "revision": "8dcfc24f-6490-4b5f-8e0e-98628ea7aff8",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 8,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "6f3672c68ded3bd530f20a523eec9f463cae0e1f8465211ecbc79fe8e5801d96",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8 · colonne 2",
+            "en": "Table 2 · row 8 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "9 à 16 semaines",
+            "en": "9 to 16 weeks"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de 0,06 (IC à 95 % de −0,46 à 0,57) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference 0.06 (95% CI −0.46 to 0.57) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "bifidobacterium-probiotics",
+      "entity": "224c57a8-c9de-4765-8170-e3a7b385c8a5",
+      "question": {
+        "fr": "Bifidobacterium — quels résultats sur les symptômes et la douleur de l’intestin irritable ?",
+        "en": "Probiotics in IBS — what does the review report for Bifidobacterium?"
+      },
+      "answer": {
+        "fr": "La revue suggère une réduction des symptômes globaux. Le résultat sur la douleur reste incertain.",
+        "en": "The review suggests a reduction in global symptoms. Pain results are uncertain."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d1c2c692d818bcbd",
+          "relation": "25bcc945-bdfa-48d9-a3bf-62c4bb3faedf",
+          "revision": "ad5c766d-39d5-4bf5-b2b8-724732eb7ce4",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 36,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "4cc1946664ce0c3dab239859789f2dfe4db3fff5c8485b402b0fa84e937cc293",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 36 · colonne 2",
+            "en": "Table 2 · row 36 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,77 (IC à 95 % de −1,42 à −0,12) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.77 (95% CI −1.42 to −0.12) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1ff69028c162138a",
+          "relation": "aa45ef59-f3c7-4deb-b695-c3a25df4cde7",
+          "revision": "4fa65ee6-a8a6-496c-8827-854f5e02402c",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 36,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "4cc1946664ce0c3dab239859789f2dfe4db3fff5c8485b402b0fa84e937cc293",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 36 · colonne 4",
+            "en": "Table 2 · row 36 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −0,44 (IC à 95 % de −1,54 à 0,65) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −0.44 (95% CI −1.54 to 0.65) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "lactobacillus-probiotics",
+      "entity": "f830ab56-fd81-4d2e-8528-235a26dfcfa8",
+      "question": {
+        "fr": "Lactobacillus — quels résultats sur les symptômes et la douleur de l’intestin irritable ?",
+        "en": "Probiotics in IBS — what does the review report for Lactobacillus?"
+      },
+      "answer": {
+        "fr": "La revue rapporte des scores moyens plus bas que sous placebo pour les symptômes globaux et la douleur.",
+        "en": "The review reports lower average scores than placebo for both global symptoms and pain."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6ce6d826cde73139",
+          "relation": "23654c64-c5af-4c8a-a742-4f9a31984741",
+          "revision": "802154d9-e421-49fc-8dbc-58a734cf5ac5",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 40,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "b88c582430a16f1035659a07cf633aeeefc6508212469fb9ff120ddb184332a8",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 40 · colonne 2",
+            "en": "Table 2 · row 40 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,6 (IC à 95 % de −1,07 à −0,13) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.6 (95% CI −1.07 to −0.13) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "044a71193554c285",
+          "relation": "da1e51aa-938e-4724-b570-31a543a6e01f",
+          "revision": "a8b5b843-9c35-48e9-868a-0bcf72802979",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 40,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "b88c582430a16f1035659a07cf633aeeefc6508212469fb9ff120ddb184332a8",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 40 · colonne 4",
+            "en": "Table 2 · row 40 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −1,04 (IC à 95 % de −1,78 à −0,31) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −1.04 (95% CI −1.78 to −0.31) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "bacillus-probiotics",
+      "entity": "11e6317c-50ef-4832-bb10-61fe12340c48",
+      "question": {
+        "fr": "Bacillus — quels résultats sur les symptômes et la douleur de l’intestin irritable ?",
+        "en": "Probiotics in IBS — what does the review report for Bacillus?"
+      },
+      "answer": {
+        "fr": "Une réduction de la douleur est possible, avec une grande incertitude sur son ampleur. Le résultat global reste incertain.",
+        "en": "Pain may be lower but its magnitude is very uncertain. The overall symptom result is inconclusive."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8a7fd9e53b1bfb44",
+          "relation": "db1a37fe-636b-48cb-946f-f7217699566d",
+          "revision": "71ef2e81-ebd8-41f7-84fe-ec7ccfcda83e",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 35,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "1333dba6bcf85d4d95f49b8b54d02645204fd626947626075d82acff3bd13bde",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 35 · colonne 2",
+            "en": "Table 2 · row 35 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,58 (IC à 95 % de −1,62 à 0,46) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.58 (95% CI −1.62 to 0.46) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "319fd15e8e3393a1",
+          "relation": "8c1d0f2e-6eee-4b0c-a8b8-58ab1eb1f159",
+          "revision": "15230039-4d00-482b-bd09-d1cb1d1dffa5",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 35,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "1333dba6bcf85d4d95f49b8b54d02645204fd626947626075d82acff3bd13bde",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 35 · colonne 4",
+            "en": "Table 2 · row 35 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −2,23 (IC à 95 % de −4,31 à −0,14) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −2.23 (95% CI −4.31 to −0.14) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "probiotic-combinations",
+      "entity": "6516f34f-1af2-4b5c-b4a9-24f600f5f4a5",
+      "question": {
+        "fr": "Associations de probiotiques — quels résultats sur les symptômes et la douleur de l’intestin irritable ?",
+        "en": "Probiotics in IBS — what does the review report for Probiotic combinations?"
+      },
+      "answer": {
+        "fr": "La revue rapporte des scores moyens plus bas que sous placebo pour les symptômes globaux et la douleur.",
+        "en": "The review reports lower average scores than placebo for both global symptoms and pain."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ee1dbbf2b00b82ed",
+          "relation": "e07a902d-3942-4ff4-9ad1-40864f2ae388",
+          "revision": "4be45f88-0ca0-4fa0-8f6a-edb9b354ec89",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 37,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "778384cbda4c3bc7a8527f96ab760d4427a51df29c8f5fb086a494afd7b41c35",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 37 · colonne 2",
+            "en": "Table 2 · row 37 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,65 (IC à 95 % de −0,96 à −0,34) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.65 (95% CI −0.96 to −0.34) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "04f6f42a2f527e99",
+          "relation": "46f3a098-fd5a-4092-885e-8346298d6917",
+          "revision": "d9bc45fa-cd08-4985-9cca-8f425371bc7f",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 37,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "778384cbda4c3bc7a8527f96ab760d4427a51df29c8f5fb086a494afd7b41c35",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 37 · colonne 4",
+            "en": "Table 2 · row 37 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −1,24 (IC à 95 % de −1,85 à −0,63) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −1.24 (95% CI −1.85 to −0.63) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "enterococcus-probiotics",
+      "entity": "63f3387b-746d-4efa-b4ed-5823129738f2",
+      "question": {
+        "fr": "Enterococcus — quels résultats sur les symptômes et la douleur de l’intestin irritable ?",
+        "en": "Probiotics in IBS — what does the review report for Enterococcus?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Aucun écart net ne ressort pour les symptômes globaux ou la douleur.",
+        "en": "Both intervals include zero. Neither overall symptoms nor pain showed a clear difference."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "eeb7c5ec268ab497",
+          "relation": "b67ff7ea-5814-42d2-b38c-4cd56c2a4503",
+          "revision": "3be57eb6-23e4-498f-9f16-38565c58ce80",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 38,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "b11b98a46b809c6ee72b96d779bfee60ed4f674420279f658f2be25648a0d9c8",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 38 · colonne 2",
+            "en": "Table 2 · row 38 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,51 (IC à 95 % de −2,07 à 1,06) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.51 (95% CI −2.07 to 1.06) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b370db78af720c43",
+          "relation": "422d3bc5-93f5-475e-87da-c672f1bddd95",
+          "revision": "e3ec63b7-59e0-4d8b-860d-f5ff3c301048",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 38,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "b11b98a46b809c6ee72b96d779bfee60ed4f674420279f658f2be25648a0d9c8",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 38 · colonne 4",
+            "en": "Table 2 · row 38 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −1,38 (IC à 95 % de −4,44 à 1,69) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −1.38 (95% CI −4.44 to 1.69) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "escherichia-coli-probiotics",
+      "entity": "a6bb9cc4-f210-4070-a310-6e5d0e86a402",
+      "question": {
+        "fr": "Escherichia coli — quels résultats sur les symptômes et la douleur de l’intestin irritable ?",
+        "en": "Probiotics in IBS — what does the review report for Escherichia coli?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Aucun écart net ne ressort pour les symptômes globaux ou la douleur.",
+        "en": "Both intervals include zero. Neither overall symptoms nor pain showed a clear difference."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d571532e9122f6d2",
+          "relation": "40858a24-2854-4092-860a-d22fb180b836",
+          "revision": "b6c65756-70c9-42fe-b694-a30cd0602ded",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 39,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "f6dbb111972a59fcc883037414f7928f7f07d0c99ea8c67eae2a2c2d6bab471d",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 39 · colonne 2",
+            "en": "Table 2 · row 39 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,59 (IC à 95 % de −2,06 à 0,87) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.59 (95% CI −2.06 to 0.87) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "76ae0f38ef297434",
+          "relation": "8afddcaf-430b-4ad8-b91e-a1e90fd4807c",
+          "revision": "d9211876-2259-49ae-867a-ca75dd87f085",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 39,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "f6dbb111972a59fcc883037414f7928f7f07d0c99ea8c67eae2a2c2d6bab471d",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 39 · colonne 4",
+            "en": "Table 2 · row 39 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −0,65 (IC à 95 % de −3,97 à 2,67) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −0.65 (95% CI −3.97 to 2.67) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "saccharomyces-probiotics",
+      "entity": "115fcee5-8ac9-46c2-a5be-8fc434335c2c",
+      "question": {
+        "fr": "Saccharomyces — quels résultats sur les symptômes et la douleur de l’intestin irritable ?",
+        "en": "Probiotics in IBS — what does the review report for Saccharomyces?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Aucun écart net ne ressort pour les symptômes globaux ou la douleur.",
+        "en": "Both intervals include zero. Neither overall symptoms nor pain showed a clear difference."
+      },
+      "limits": {
+        "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+        "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+      },
+      "alerts": [
+        {
+          "fr": "La méta-régression regroupe des essais différents. Elle ne permet pas de choisir une souche ou une durée. Les écarts sont standardisés.",
+          "en": "The meta-regression groups different trials. It cannot select a strain or duration. Differences are standardised."
+        }
+      ],
+      "results": [
+        {
+          "claim": "34105177fb2619e3",
+          "relation": "ed3b480f-a978-494c-b600-648a568681b1",
+          "revision": "8ded3830-1ace-4c09-9d0d-e6ca8f0ff8a7",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 41,
+          "column": 2,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "305a4893a4f222ea81e6d887a7544571f2ef7add084841ca8cc4b743e12d8dca",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 41 · colonne 2",
+            "en": "Table 2 · row 41 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,09 (IC à 95 % de −1,21 à 1,03) · I² non rapporté pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.09 (95% CI −1.21 to 1.03) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "44b6b00e5912f89b",
+          "relation": "3c3ee67c-8a67-419d-9992-a55a9fec399c",
+          "revision": "131991d1-6747-4714-b292-359ca08844d6",
+          "source": "02d13bab-15ee-4ec5-8073-8b46f847f394",
+          "sourceRevision": "ec19bfa6-b15e-42fe-a6b5-54683c47d352",
+          "pmid": "37565634",
+          "pmcid": "PMC10651259",
+          "block": "T2",
+          "position": 41,
+          "column": 4,
+          "document": "ecaed35f6d05b93ee335042061785d3a27d0f7a38d94f29a5def73fe1cc7aa62",
+          "excerpt": "305a4893a4f222ea81e6d887a7544571f2ef7add084841ca8cc4b743e12d8dca",
+          "direction": "neutral",
+          "author": "Chen",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 41 · colonne 4",
+            "en": "Table 2 · row 41 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Assessment times varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de 0,41 (IC à 95 % de −0,93 à 1,75) · I² non rapporté pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference 0.41 (95% CI −0.93 to 1.75) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "bloating",
+      "entity": "e80a7a4c-073b-4ae1-ae5b-162ec1f59877",
+      "question": {
+        "fr": "Intestin irritable — le régime sans gluten réduit-il les ballonnements ?",
+        "en": "Does a gluten-free diet reduce bloating in IBS?"
+      },
+      "answer": {
+        "fr": "Aucune différence nette ne ressort pour les deux durées. Au-delà de quatre semaines, les résultats sont très hétérogènes.",
+        "en": "Neither duration shows a clear difference. Results beyond four weeks are highly heterogeneous."
+      },
+      "limits": {
+        "fr": "Trois essais par groupe de durée. Ces résultats ne démontrent pas qu’une durée est préférable.",
+        "en": "Three trials per duration group. These results do not establish a preferred duration."
+      },
+      "alerts": [
+        {
+          "fr": "Trois essais par groupe de durée. Ces résultats ne démontrent pas qu’une durée est préférable.",
+          "en": "Three trials per duration group. These results do not establish a preferred duration."
+        }
+      ],
+      "results": [
+        {
+          "claim": "68fb5b88e9cefdb1",
+          "relation": "84da2da0-7e26-41f5-8ccc-d5ee06300102",
+          "revision": "2e8080ab-3372-4ab0-8326-13db4222439d",
+          "source": "89ec770f-80d0-41ba-8d92-049284aa8816",
+          "sourceRevision": "e7b030aa-fd0c-46e0-920c-1c56f38c1064",
+          "pmid": "38024368",
+          "pmcid": "PMC10646307",
+          "block": "tab2",
+          "position": 17,
+          "column": 3,
+          "document": "d3c93b58345e992e796778f4219a13987bd0ea53e13fc5210cdbc9b44cb87a92",
+          "excerpt": "aa56f94de8c21e1179501ddc5f490441aad0f5ee33ef4faa6c450de4c1fe1eab",
+          "direction": "neutral",
+          "author": "Arabpour",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 17 · colonne 3",
+            "en": "Table 2 · row 17 · column 3"
+          },
+          "comparator": {
+            "fr": "Alimentation contenant du gluten",
+            "en": "Gluten-containing diet"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 4 semaines",
+            "en": "Up to 4 weeks"
+          },
+          "finding": {
+            "fr": "Ballonnements · différence moyenne standardisée de 0,12 (IC à 95 % de −0,26 à 0,50) · I² = 32,3 %",
+            "en": "Bloating · standardised mean difference 0.12 (95% CI −0.26 to 0.50) · I² = 32.3%"
+          },
+          "i2": 32.3
+        },
+        {
+          "claim": "4516602361794a4b",
+          "relation": "2d0a1ca3-ee3c-4675-af6d-99163fe67409",
+          "revision": "881a3392-305d-4bde-829a-d95078d9e41b",
+          "source": "89ec770f-80d0-41ba-8d92-049284aa8816",
+          "sourceRevision": "e7b030aa-fd0c-46e0-920c-1c56f38c1064",
+          "pmid": "38024368",
+          "pmcid": "PMC10646307",
+          "block": "tab2",
+          "position": 18,
+          "column": 3,
+          "document": "d3c93b58345e992e796778f4219a13987bd0ea53e13fc5210cdbc9b44cb87a92",
+          "excerpt": "297d47d235858e55206dd091b6391f55059bd48586125d9a3ee4adf58fbfe9cf",
+          "direction": "neutral",
+          "author": "Arabpour",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 18 · colonne 3",
+            "en": "Table 2 · row 18 · column 3"
+          },
+          "comparator": {
+            "fr": "Alimentation contenant du gluten",
+            "en": "Gluten-containing diet"
+          },
+          "timeframe": {
+            "fr": "Plus de 4 semaines",
+            "en": "Over 4 weeks"
+          },
+          "finding": {
+            "fr": "Ballonnements · différence moyenne standardisée de −0,88 (IC à 95 % de −2,31 à 0,54) · I² = 93 %",
+            "en": "Bloating · standardised mean difference −0.88 (95% CI −2.31 to 0.54) · I² = 93%"
+          },
+          "i2": 93
+        }
+      ]
+    },
+    {
+      "slug": "low-fodmap-diet",
+      "entity": "50207126-d58a-47f1-9ce6-dd5cf4dff360",
+      "question": {
+        "fr": "Intestin irritable — quel effet du régime pauvre en FODMAP sur le transit ressenti et la distension ?",
+        "en": "How does a low-FODMAP diet affect bowel satisfaction and distension in IBS?"
+      },
+      "answer": {
+        "fr": "Les scores d’insatisfaction et de distension sont en moyenne plus bas que sous alimentation standard.",
+        "en": "Dissatisfaction and distension scores averaged lower than with a standard diet."
+      },
+      "limits": {
+        "fr": "Ces scores ne mesurent pas la fréquence des selles. L’hétérogénéité est élevée pour la distension.",
+        "en": "These scores do not measure bowel frequency. Heterogeneity is high for distension."
+      },
+      "alerts": [
+        {
+          "fr": "Ces scores ne mesurent pas la fréquence des selles. L’hétérogénéité est élevée pour la distension.",
+          "en": "These scores do not measure bowel frequency. Heterogeneity is high for distension."
+        }
+      ],
+      "results": [
+        {
+          "claim": "54cc98e9de34e6b0",
+          "relation": "7fa08baa-a178-4774-9025-ace0aa4440e5",
+          "revision": "c507576a-c08f-4a56-92fd-59a5b33d0c12",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot1dot1-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "62bed0249fa68fa9d58e0b1ceb15d305327f9234e1d12ecd61428d674c0b16e0",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "Figure S1C",
+            "en": "Figure S1C"
+          },
+          "comparator": {
+            "fr": "Alimentation standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "Fin du régime, 3 à 12 semaines dans la revue",
+            "en": "Diet end, 3 to 12 weeks in review"
+          },
+          "finding": {
+            "fr": "Insatisfaction liée au transit · différence moyenne de −10,37 (IC à 95 % de −13,84 à −6,9) · I² = 32,26 %",
+            "en": "Bowel habit dissatisfaction · mean difference −10.37 (95% CI −13.84 to −6.9) · I² = 32.26%"
+          },
+          "i2": 32.26
+        },
+        {
+          "claim": "7b826b7e8f79beb7",
+          "relation": "f165d5a1-570b-4285-9ad0-acbc2c72b80d",
+          "revision": "0263589a-e1e9-48e1-bb35-4c06c40df4de",
+          "source": "8b7b8b95-035f-422b-b1ab-3bf95edd3d8d",
+          "sourceRevision": "9cc3f027-cbe0-4c77-a928-e092c579dee8",
+          "pmid": "39768453",
+          "pmcid": "PMC11728101",
+          "block": "sec3dot1dot1-jcm-13-07531",
+          "position": 1,
+          "column": null,
+          "document": "078559e67a957eae9bf50909f49338a1e73a4ab92f44920beb131bd76ec2ef55",
+          "excerpt": "62bed0249fa68fa9d58e0b1ceb15d305327f9234e1d12ecd61428d674c0b16e0",
+          "direction": "supports",
+          "author": "Haghbin",
+          "year": "2024",
+          "locator": {
+            "fr": "Figure S1D",
+            "en": "Figure S1D"
+          },
+          "comparator": {
+            "fr": "Alimentation standard",
+            "en": "Standard diet"
+          },
+          "timeframe": {
+            "fr": "Fin du régime, 3 à 12 semaines dans la revue",
+            "en": "Diet end, 3 to 12 weeks in review"
+          },
+          "finding": {
+            "fr": "Distension abdominale · différence moyenne de −10,82 (IC à 95 % de −16,35 à −5,3) · I² = 72,41 %",
+            "en": "Abdominal distension · mean difference −10.82 (95% CI −16.35 to −5.3) · I² = 72.41%"
+          },
+          "i2": 72.41
+        }
+      ]
+    }
+  ]
+}

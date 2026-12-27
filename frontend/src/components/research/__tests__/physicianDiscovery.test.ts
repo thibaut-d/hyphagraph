@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import type { CareEntry, PhysicianExample } from '../../../api/physicianExamples';
-import selections from '../studySelections.json';
 import { matchingExercises, matchingStudies } from '../physicianDiscovery';
 import { studyTopics } from '../studyReading';
 import { studySubject } from '../studySubject';
@@ -90,20 +89,20 @@ describe('public physician discovery', () => {
   });
   it('finds further selections by slug, question and suggestion UUID without a favourites list', () => {
     const extra = {
-      ...selections.topics[0],
+      ...studyTopics()[0],
       entity: 'fixture',
       slug: 'additional-topic',
       question: { fr: 'Essai supplémentaire', en: 'Extra paper' },
     };
-    selections.topics.push(extra);
+    studyTopics().push(extra);
     try {
       expect(slugs('additional topic')).toEqual([extra.slug]);
-      for (const study of selections.topics) {
+      for (const study of studyTopics()) {
         expect(slugs(study.question.fr)).toContain(study.slug);
         expect(matchingStudies('unknown synonym', [study.entity])).toEqual([study]);
       }
     } finally {
-      selections.topics.pop();
+      studyTopics().pop();
     }
   });
 

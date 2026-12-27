@@ -1,0 +1,935 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "ab220f9963b551b0fb4ebe1dd9415bce4687b3080bc40b0319fedbd6d278fcdc",
+  "topics": [
+    {
+      "slug": "relugolix",
+      "entity": "7c4a80ea-dfab-477f-aadd-a621b80d6bce",
+      "question": {
+        "fr": "Endométriose — que montrent les essais sur les événements indésirables sous rélugolix ?",
+        "en": "Endometriosis — what do trials report about adverse events with Relugolix?"
+      },
+      "answer": {
+        "fr": "Les événements apparus pendant le traitement, toutes sévérités confondues, sont plus fréquents aux deux doses que sous placebo.",
+        "en": "Treatment-emergent events of any severity were more frequent at both doses than with placebo."
+      },
+      "limits": {
+        "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+        "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+      },
+      "alerts": [
+        {
+          "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+          "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+        }
+      ],
+      "results": [
+        {
+          "claim": "36b88638d2f19e8b",
+          "relation": "64c83d80-9afc-4196-bfa3-8d4f24ccb62e",
+          "revision": "5d5b83b8-26fc-4fe4-b6a2-c9dcf9bf1a4d",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "7ba0ae94d616a0dca6020360cddef7f7e71f8399b72077957ed4ae3488f95cdb",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4A",
+            "en": "Figure 4A"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Rélugolix 40 mg · risque relatif de 1,30 (IC à 95 % de 1,20 à 1,50) · I² non rapporté pour cette estimation",
+            "en": "Relugolix 40 mg · risk ratio 1.30 (95% CI 1.20 to 1.50) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c588d3b435537f19",
+          "relation": "900a68fa-2a2e-48e1-99ac-146eef355eba",
+          "revision": "df8eda22-df45-4a53-ab36-2bc4f3831d69",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "7ba0ae94d616a0dca6020360cddef7f7e71f8399b72077957ed4ae3488f95cdb",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4A",
+            "en": "Figure 4A"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Rélugolix 20 mg · risque relatif de 1,30 (IC à 95 % de 1,10 à 1,50) · I² non rapporté pour cette estimation",
+            "en": "Relugolix 20 mg · risk ratio 1.30 (95% CI 1.10 to 1.50) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "hot-flushes",
+      "entity": "e4429c4c-e755-452a-91b6-370f7191e8e9",
+      "question": {
+        "fr": "Endométriose — que montrent les essais sur les bouffées de chaleur sous rélugolix ?",
+        "en": "Endometriosis — what do trials report about hot flushes with Relugolix?"
+      },
+      "answer": {
+        "fr": "Le réseau suggère davantage de bouffées de chaleur aux deux doses que sous placebo. Les intervalles sont larges.",
+        "en": "The network suggests more hot flushes at both doses than placebo. Intervals are wide."
+      },
+      "limits": {
+        "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+        "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+      },
+      "alerts": [
+        {
+          "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+          "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c6c4b80dcd959784",
+          "relation": "cf702a17-b00c-4314-ac1a-eca14826391f",
+          "revision": "32ae5714-2f80-42d8-9d0b-70108512feb4",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 3,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "23ff1f7c841d22b0e681630160e2515c6e7a8b4c941c110bc6b8e02481e7a4a0",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4C",
+            "en": "Figure 4C"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Rélugolix 40 mg · risque relatif de 6,60 (IC à 95 % de 3,50 à 15,0) · I² non rapporté pour cette estimation",
+            "en": "Relugolix 40 mg · risk ratio 6.60 (95% CI 3.50 to 15.0) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "98ed692d019ff33e",
+          "relation": "fd9d0739-f321-4860-a448-661cd811855c",
+          "revision": "bbc34376-9c38-49bf-b2ce-49a860e08832",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 3,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "23ff1f7c841d22b0e681630160e2515c6e7a8b4c941c110bc6b8e02481e7a4a0",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4C",
+            "en": "Figure 4C"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Rélugolix 20 mg · risque relatif de 2,40 (IC à 95 % de 1,10 à 5,70) · I² non rapporté pour cette estimation",
+            "en": "Relugolix 20 mg · risk ratio 2.40 (95% CI 1.10 to 5.70) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "linzagolix",
+      "entity": "f1519b52-a699-4ec2-8c16-4e75d34f33d0",
+      "question": {
+        "fr": "Endométriose — que montrent les essais sur les bouffées de chaleur sous linzagolix ?",
+        "en": "Endometriosis — what do trials report about hot flushes with Linzagolix?"
+      },
+      "answer": {
+        "fr": "Les bouffées sont plus fréquentes à 200 mg. À 100 mg, le texte conclut à une augmentation mais la borne publiée atteint 1,00.",
+        "en": "Flushes were more frequent at 200 mg. At 100 mg the text reports an increase but the published lower bound reaches 1.00."
+      },
+      "limits": {
+        "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+        "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+      },
+      "alerts": [
+        {
+          "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+          "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+        },
+        {
+          "fr": "Les bouffées sont plus fréquentes à 200 mg. À 100 mg, le texte conclut à une augmentation mais la borne publiée atteint 1,00.",
+          "en": "Flushes were more frequent at 200 mg. At 100 mg the text reports an increase but the published lower bound reaches 1.00."
+        }
+      ],
+      "results": [
+        {
+          "claim": "90fab89895c7d75d",
+          "relation": "b37112c2-e42e-48b3-9435-7c68d5561e50",
+          "revision": "0760bbfb-2ffe-49da-8765-db9573c07ba8",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 3,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "23ff1f7c841d22b0e681630160e2515c6e7a8b4c941c110bc6b8e02481e7a4a0",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4C",
+            "en": "Figure 4C"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Linzagolix 200 mg · risque relatif de 4,00 (IC à 95 % de 1,90 à 11,0) · I² non rapporté pour cette estimation",
+            "en": "Linzagolix 200 mg · risk ratio 4.00 (95% CI 1.90 to 11.0) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d372cbfe16404f2c",
+          "relation": "8c09103d-a653-4aae-89dc-061eee56f67e",
+          "revision": "9a721139-a551-4b05-b2e3-e0113f07cee3",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 3,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "23ff1f7c841d22b0e681630160e2515c6e7a8b4c941c110bc6b8e02481e7a4a0",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4C",
+            "en": "Figure 4C"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Linzagolix 100 mg · risque relatif de 2,40 (IC à 95 % de 1,00 à 6,70) · I² non rapporté pour cette estimation",
+            "en": "Linzagolix 100 mg · risk ratio 2.40 (95% CI 1.00 to 6.70) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "asp1707",
+      "entity": "dfe284ec-bece-47cd-90b1-01a328be0e7f",
+      "question": {
+        "fr": "Endométriose — que montrent les essais sur les bouffées de chaleur sous asp1707 ?",
+        "en": "Endometriosis — what do trials report about hot flushes with ASP1707?"
+      },
+      "answer": {
+        "fr": "Le réseau suggère davantage de bouffées de chaleur aux deux doses que sous placebo. Les intervalles sont larges.",
+        "en": "The network suggests more hot flushes at both doses than placebo. Intervals are wide."
+      },
+      "limits": {
+        "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+        "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+      },
+      "alerts": [
+        {
+          "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+          "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+        }
+      ],
+      "results": [
+        {
+          "claim": "012a0a4c1e0ef737",
+          "relation": "18c51f2c-e6f5-455c-b077-0f6c7c8322f0",
+          "revision": "d32d4c8a-1c49-4a5b-aa6b-1c1879332036",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 3,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "23ff1f7c841d22b0e681630160e2515c6e7a8b4c941c110bc6b8e02481e7a4a0",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4C",
+            "en": "Figure 4C"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "ASP1707 15 mg · risque relatif de 5,00 (IC à 95 % de 2,00 à 17,0) · I² non rapporté pour cette estimation",
+            "en": "ASP1707 15 mg · risk ratio 5.00 (95% CI 2.00 to 17.0) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "914a34fb522e8049",
+          "relation": "31bbe476-1b1e-4479-87dd-e1bba3df2178",
+          "revision": "862f9e8e-77ef-4fa0-a32a-647234301aff",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 3,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "23ff1f7c841d22b0e681630160e2515c6e7a8b4c941c110bc6b8e02481e7a4a0",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4C",
+            "en": "Figure 4C"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "ASP1707 5 mg · risque relatif de 4,10 (IC à 95 % de 1,50 à 14,0) · I² non rapporté pour cette estimation",
+            "en": "ASP1707 5 mg · risk ratio 4.10 (95% CI 1.50 to 14.0) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "elagolix",
+      "entity": "95895b84-5125-49a2-8213-73aa038e1acb",
+      "question": {
+        "fr": "Endométriose — que montrent les essais sur la densité osseuse lombaire sous élagolix ?",
+        "en": "Endometriosis — what do trials report about lumbar bone density with Elagolix?"
+      },
+      "answer": {
+        "fr": "La densité minérale osseuse lombaire diminue davantage qu’avec le placebo aux deux doses. L’écart est en points de pourcentage.",
+        "en": "Lumbar bone mineral density decreased more than with placebo at both doses. Differences are in percentage points."
+      },
+      "limits": {
+        "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+        "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+      },
+      "alerts": [
+        {
+          "fr": "Essais sans traitement hormonal de compensation. Ces résultats à court terme ne classent pas les doses et ne permettent pas de choisir un schéma thérapeutique.",
+          "en": "Trials did not use hormonal add-back. Short-term results cannot rank doses or guide regimen selection."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6414bb00837cf4ce",
+          "relation": "72d670ec-5929-4daf-9f93-594da6e92961",
+          "revision": "dfbdf3ac-9eba-4f94-b81e-d8b2033bfa3f",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 5,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "d3a38826b9139940d4a5e2370f0239a1bc123998f0bf0dc7783095c95c30fa2d",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4E",
+            "en": "Figure 4E"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Élagolix 150 mg · écart en points de pourcentage de −0,77 (IC à 95 % de −1,40 à −0,19) · I² non rapporté pour cette estimation",
+            "en": "Elagolix 150 mg · percentage point difference −0.77 (95% CI −1.40 to −0.19) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "30b19ef6aa0a3cef",
+          "relation": "d14a2e36-25a4-4cee-bf67-94ff853af8da",
+          "revision": "1360eb11-9234-4744-806a-87f602fb0d44",
+          "source": "4489810e-737a-4cb6-b3c7-a9c3c37da72c",
+          "sourceRevision": "e4aa360a-821f-4253-9cab-abd5b22c01af",
+          "pmid": "36656435",
+          "pmcid": "PMC10435625",
+          "block": "Sec15",
+          "position": 5,
+          "column": null,
+          "document": "768eb0a687e0ef89bbb9948b14da674ff46144e25b1858adb0344336ad3473b7",
+          "excerpt": "d3a38826b9139940d4a5e2370f0239a1bc123998f0bf0dc7783095c95c30fa2d",
+          "direction": "neutral",
+          "author": "Xin",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4E",
+            "en": "Figure 4E"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Élagolix 250 mg · écart en points de pourcentage de −1,10 (IC à 95 % de −1,70 à −0,44) · I² non rapporté pour cette estimation",
+            "en": "Elagolix 250 mg · percentage point difference −1.10 (95% CI −1.70 to −0.44) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "clinical-pregnancy",
+      "entity": "2d2e3d31-6b3e-4712-be5d-0f1a1aa6d2a4",
+      "question": {
+        "fr": "Endométriose et FIV — protocole ultra-long par agoniste de la GnRH, quel résultat pour le critère « Grossesse clinique » ?",
+        "en": "Endometriosis and IVF — how does an ultra-long GnRH agonist protocol affect clinical pregnancy?"
+      },
+      "answer": {
+        "fr": "La revue rapporte davantage de grossesses cliniques avec le protocole ultra-long, dans l’ensemble et dans le sous-groupe de stades III–IV.",
+        "en": "The review reports more clinical pregnancies with the ultra-long protocol overall and in the stage III–IV subgroup."
+      },
+      "limits": {
+        "fr": "Le sous-groupe est inclus dans le total. La grossesse clinique ne renseigne pas directement sur les naissances vivantes.",
+        "en": "The subgroup is part of the total. Clinical pregnancy does not directly measure live births."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe est inclus dans le total. La grossesse clinique ne renseigne pas directement sur les naissances vivantes.",
+          "en": "The subgroup is part of the total. Clinical pregnancy does not directly measure live births."
+        }
+      ],
+      "results": [
+        {
+          "claim": "699ef41658cd70ce",
+          "relation": "8c2fb42c-7c4d-4a9f-be9f-d4cbb4530d11",
+          "revision": "06489ec8-7ca8-4a84-b89f-a22b9da7c2dd",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "584eb27875dcfbf1798795abe866ee04bd0a333e511d278c9a01d7fc7f3a3ea1",
+          "direction": "supports",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 2C",
+            "en": "Figure 2C"
+          },
+          "comparator": {
+            "fr": "Protocole long",
+            "en": "Long protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Essais randomisés · risque relatif de 1,44 (IC à 95 % de 1,21 à 1,72) · I² = 16 %",
+            "en": "Randomised trials · risk ratio 1.44 (95% CI 1.21 to 1.72) · I² = 16%"
+          },
+          "i2": 16
+        },
+        {
+          "claim": "699ef41658cd70ce",
+          "relation": "89015c7b-fe7d-4693-ba23-7cce0e1023af",
+          "revision": "95c442ee-9cc9-4f84-80c0-3256cf057a70",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec18",
+          "position": 2,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "82ff8a3c5c49c5d260d4479b58fd42bde5179c268c884003b3cc2344839553a6",
+          "direction": "supports",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 5B",
+            "en": "Figure 5B"
+          },
+          "comparator": {
+            "fr": "Protocole long",
+            "en": "Long protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Essais randomisés, stades III–IV · risque relatif de 2,04 (IC à 95 % de 1,37 à 3,04) · I² = 0 %",
+            "en": "Randomised trials, stages III–IV · risk ratio 2.04 (95% CI 1.37 to 3.04) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "fertilization-rate",
+      "entity": "21810983-c678-4636-90d0-dccd3f1d8d01",
+      "question": {
+        "fr": "Endométriose et FIV — protocole ultra-long par agoniste de la GnRH, quel résultat pour le critère « Taux de fécondation » ?",
+        "en": "Endometriosis and IVF — how does an ultra-long GnRH agonist protocol affect fertilisation rate?"
+      },
+      "answer": {
+        "fr": "Un seul essai randomisé ne montre pas de différence nette. Les cohortes suggèrent un taux supérieur face au protocole court.",
+        "en": "One randomised trial shows no clear difference. Cohorts suggest a higher rate versus the short protocol."
+      },
+      "limits": {
+        "fr": "Les comparateurs et les plans d’étude changent. Ces résultats ne démontrent pas un gain de naissances vivantes.",
+        "en": "Comparators and designs differ. These results do not establish an increase in live births."
+      },
+      "alerts": [
+        {
+          "fr": "Un seul essai. Les effectifs de fécondation ne sont pas des nombres de patientes.",
+          "en": "One trial. Fertilisation counts are not patient counts."
+        },
+        {
+          "fr": "Les comparateurs et les plans d’étude changent. Ces résultats ne démontrent pas un gain de naissances vivantes.",
+          "en": "Comparators and designs differ. These results do not establish an increase in live births."
+        }
+      ],
+      "results": [
+        {
+          "claim": "90e11b589bbb8649",
+          "relation": "755e14cd-76d2-4571-881e-fe875b97dba7",
+          "revision": "ab504e1f-d123-41a9-bb2f-8baa62f322da",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "52fe82d6d50db8a78d1299b92cb0f8b19f9a347068391550e4df6535b4d0f39f",
+          "direction": "neutral",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 2B",
+            "en": "Figure 2B"
+          },
+          "comparator": {
+            "fr": "Protocole long",
+            "en": "Long protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Essais randomisés · risque relatif de 0,97 (IC à 95 % de 0,93 à 1,01) · I² non applicable",
+            "en": "Randomised trials · risk ratio 0.97 (95% CI 0.93 to 1.01) · I² not applicable"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9167264679b18bab",
+          "relation": "b5d6f654-4364-4fb9-82dc-b052fff7752c",
+          "revision": "dc354c62-6c99-4ec2-8687-1731e3f84d6f",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "4c0824c694977e969a4d5d127c30ae267c223599cc09b481bbc590a0e8cbfe94",
+          "direction": "supports",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 4B",
+            "en": "Figure 4B"
+          },
+          "comparator": {
+            "fr": "Protocole court",
+            "en": "Short protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Cohortes · risque relatif de 1,19 (IC à 95 % de 1,01 à 1,40) · I² = 83 %",
+            "en": "Cohorts · risk ratio 1.19 (95% CI 1.01 to 1.40) · I² = 83%"
+          },
+          "i2": 83
+        }
+      ]
+    },
+    {
+      "slug": "ovarian-stimulation-duration",
+      "entity": "ecf5766c-c073-46a0-b7e4-3ff411959ef5",
+      "question": {
+        "fr": "Endométriose et FIV — protocole ultra-long par agoniste de la GnRH, quel résultat pour le critère « Durée de stimulation ovarienne » ?",
+        "en": "Endometriosis and IVF — how does an ultra-long GnRH agonist protocol affect ovarian stimulation duration?"
+      },
+      "answer": {
+        "fr": "La durée reste incertaine face au protocole long. Elle est plus longue face au protocole court dans les cohortes.",
+        "en": "Duration differences versus the long protocol remain uncertain. Stimulation lasted longer versus the short protocol in cohorts."
+      },
+      "limits": {
+        "fr": "Les comparateurs et les plans d’étude changent. Ces résultats ne démontrent pas un gain de naissances vivantes.",
+        "en": "Comparators and designs differ. These results do not establish an increase in live births."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparateurs et les plans d’étude changent. Ces résultats ne démontrent pas un gain de naissances vivantes.",
+          "en": "Comparators and designs differ. These results do not establish an increase in live births."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bc161597d5efb532",
+          "relation": "6ffaa8cc-c0d6-4bc9-921a-e87a736d4e47",
+          "revision": "e1172ade-65cb-4fa3-ae4b-301774ccf9df",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "66391b78503d5cedb0db9764633d8369e1a1af252c4a2cac17477b226a2b9b16",
+          "direction": "neutral",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 2E",
+            "en": "Figure 2E"
+          },
+          "comparator": {
+            "fr": "Protocole long",
+            "en": "Long protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Essais randomisés · différence moyenne standardisée de 0,10 (IC à 95 % de −0,46 à 0,65) · I² = 79 %",
+            "en": "Randomised trials · standardised mean difference 0.10 (95% CI −0.46 to 0.65) · I² = 79%"
+          },
+          "i2": 79
+        },
+        {
+          "claim": "19c3d25239768ce5",
+          "relation": "e73f1844-304e-416b-95e9-c56c544a8ce5",
+          "revision": "59a7e1d3-c804-4a62-ae33-d10ec7a931f3",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "48411fdb40dd2e004f3f10b550cf61307ef2c155d8a51278930ba5560693199d",
+          "direction": "contradicts",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 4E",
+            "en": "Figure 4E"
+          },
+          "comparator": {
+            "fr": "Protocole court",
+            "en": "Short protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Cohortes · différence moyenne standardisée de 0,87 (IC à 95 % de 0,29 à 1,44) · I² = 86 %",
+            "en": "Cohorts · standardised mean difference 0.87 (95% CI 0.29 to 1.44) · I² = 86%"
+          },
+          "i2": 86
+        }
+      ]
+    },
+    {
+      "slug": "gonadotropin-dose",
+      "entity": "72a48269-d28d-4ddf-9980-afbfeaecd935",
+      "question": {
+        "fr": "Endométriose et FIV — protocole ultra-long par agoniste de la GnRH, quel résultat pour le critère « Dose de gonadotrophines » ?",
+        "en": "Endometriosis and IVF — how does an ultra-long GnRH agonist protocol affect gonadotropin dose?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Aucun écart net de dose ne ressort. Les écarts standardisés ne donnent pas des unités de médicament.",
+        "en": "Both intervals include zero. There is no clear dose difference. Standardised differences are not medication units."
+      },
+      "limits": {
+        "fr": "Les comparateurs et les plans d’étude changent. Ces résultats ne démontrent pas un gain de naissances vivantes.",
+        "en": "Comparators and designs differ. These results do not establish an increase in live births."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparateurs et les plans d’étude changent. Ces résultats ne démontrent pas un gain de naissances vivantes.",
+          "en": "Comparators and designs differ. These results do not establish an increase in live births."
+        }
+      ],
+      "results": [
+        {
+          "claim": "839fc0c6a121e100",
+          "relation": "91d8fb0c-e34a-40ab-97ee-caae31d31f20",
+          "revision": "d11eb30e-290c-4975-a101-1d43f64bba62",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "95534478edc3cdaf77a7c1758525fb1f6f013af6c4843522e236c1701cca3f4a",
+          "direction": "neutral",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 2F",
+            "en": "Figure 2F"
+          },
+          "comparator": {
+            "fr": "Protocole long",
+            "en": "Long protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Essais randomisés · différence moyenne standardisée de 0,06 (IC à 95 % de −0,35 à 0,47) · I² = 63 %",
+            "en": "Randomised trials · standardised mean difference 0.06 (95% CI −0.35 to 0.47) · I² = 63%"
+          },
+          "i2": 63
+        },
+        {
+          "claim": "9498d40f8163b7ca",
+          "relation": "533779bd-1334-411d-b3b9-b0e7f319fa75",
+          "revision": "efcde1d5-e6aa-4d82-9871-da721765743e",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "d1d596fbbad31b89a0c17e2ba3e26da000345a1db1e4a8fa883bfb91f528cbbd",
+          "direction": "neutral",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 4F",
+            "en": "Figure 4F"
+          },
+          "comparator": {
+            "fr": "Protocole court",
+            "en": "Short protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Cohortes · différence moyenne standardisée de 0,73 (IC à 95 % de −0,04 à 1,49) · I² = 88 %",
+            "en": "Cohorts · standardised mean difference 0.73 (95% CI −0.04 to 1.49) · I² = 88%"
+          },
+          "i2": 88
+        }
+      ]
+    },
+    {
+      "slug": "oocytes-retrieved",
+      "entity": "bac18b1a-9e11-4ad6-b257-41e1085fa3b0",
+      "question": {
+        "fr": "Endométriose et FIV — protocole ultra-long par agoniste de la GnRH, quel résultat pour le critère « Nombre d’ovocytes recueillis » ?",
+        "en": "Endometriosis and IVF — how does an ultra-long GnRH agonist protocol affect oocyte yield?"
+      },
+      "answer": {
+        "fr": "Aucun écart net face au protocole long. Les cohortes suggèrent davantage d’ovocytes face au protocole court.",
+        "en": "No clear difference versus the long protocol. Cohorts suggest more oocytes versus the short protocol."
+      },
+      "limits": {
+        "fr": "Les comparateurs et les plans d’étude changent. Ces résultats ne démontrent pas un gain de naissances vivantes.",
+        "en": "Comparators and designs differ. These results do not establish an increase in live births."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparateurs et les plans d’étude changent. Ces résultats ne démontrent pas un gain de naissances vivantes.",
+          "en": "Comparators and designs differ. These results do not establish an increase in live births."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6eb358b036df9c5d",
+          "relation": "e58c953b-ff91-4d2f-ab1b-974ee3431ebe",
+          "revision": "926c8920-cca9-4bb7-86f3-84f9178c1ab2",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec17",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "6f7b5c3d4b7948a940e548d9f259a60fd01789f22a2e8bffd9ded40e7d91f8af",
+          "direction": "neutral",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 2G",
+            "en": "Figure 2G"
+          },
+          "comparator": {
+            "fr": "Protocole long",
+            "en": "Long protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Essais randomisés · différence moyenne standardisée de −0,20 (IC à 95 % de −0,50 à 0,10) · I² = 46 %",
+            "en": "Randomised trials · standardised mean difference −0.20 (95% CI −0.50 to 0.10) · I² = 46%"
+          },
+          "i2": 46
+        },
+        {
+          "claim": "eea95102ac98dd0d",
+          "relation": "4c467087-25a5-45fb-96fb-aaad67e49ec9",
+          "revision": "bddc66c1-4e7d-4fb2-988c-ecdd109ca93b",
+          "source": "2b65d794-a3d6-46d3-834d-beb2ebb2907c",
+          "sourceRevision": "aaf9ac16-791b-402a-af8c-007c4c8d2880",
+          "pmid": "32113479",
+          "pmcid": "PMC7049222",
+          "block": "Sec17",
+          "position": 1,
+          "column": null,
+          "document": "b6c6824df54927e165b9a6101cab1d4e52c7a38a8820a4a95eebf71da6786f20",
+          "excerpt": "0bcaaf48076fadfa5d21dfdeb5ffc8c97ae88d8ee29b62a1fdfe4e0dcd520038",
+          "direction": "supports",
+          "author": "Cao",
+          "year": "2020",
+          "locator": {
+            "fr": "Figure 4G",
+            "en": "Figure 4G"
+          },
+          "comparator": {
+            "fr": "Protocole court",
+            "en": "Short protocol"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV ou ICSI",
+            "en": "IVF or ICSI cycle"
+          },
+          "finding": {
+            "fr": "Cohortes · différence moyenne standardisée de 0,50 (IC à 95 % de 0,27 à 0,74) · I² = 27 %",
+            "en": "Cohorts · standardised mean difference 0.50 (95% CI 0.27 to 0.74) · I² = 27%"
+          },
+          "i2": 27
+        }
+      ]
+    }
+  ]
+}

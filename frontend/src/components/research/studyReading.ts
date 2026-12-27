@@ -1,60 +1,64 @@
 import type { InferenceRead } from '../../types/inference';
 import { articleLocation } from './readingTrail';
-import selections from './studySelections.json';
-import suite from './studySelectionsSuite.json';
-import suite2 from './studySelectionsSuite2.json';
-import suite3 from './studySelectionsSuite3.json';
-import suite4 from './studySelectionsSuite4.json';
-import suite5 from './studySelectionsSuite5.json';
-import suite6 from './studySelectionsSuite6.json';
-import suite7 from './studySelectionsSuite7.json';
-import suite8 from './studySelectionsSuite8.json';
-import suite9 from './studySelectionsSuite9.json';
-import suite10 from './studySelectionsSuite10.json';
-import suite11 from './studySelectionsSuite11.json';
-import suite12 from './studySelectionsSuite12.json';
-import suite13 from './studySelectionsSuite13.json';
+import type selections from './studySelections.json';
+import type publicHistory from './studyPublicHistory.json';
+import type { GuidanceBatch } from './StudyGuidance';
+import { topics, loaders } from 'virtual:study-catalogue';
 
 type Study = (typeof selections.topics)[number];
 type Finding = Omit<Study['results'][number], 'i2'> & { i2: number | null };
-type Topic = Omit<Study, 'results'> & {
+export type Topic = Omit<Study, 'results'> & {
   results: Finding[];
   alerts?: { fr: string; en: string }[];
 };
-const batches: (Omit<typeof selections, 'topics'> & { topics: Topic[] })[] = [
-  selections,
-  suite,
-  suite2,
-  suite3,
-  suite4,
-  suite5,
-  suite6,
-  suite7,
-  suite8,
-  suite9,
-  suite10,
-  suite11,
-  suite12,
-  suite13,
-];
+type Compilation = Omit<typeof selections, 'topics'>;
+export type StudyEntry = Pick<Topic, 'slug' | 'entity' | 'question'> & { batch: number };
+export type StudyBatch = {
+  selection: Compilation & { topics: Topic[] };
+  guide: GuidanceBatch;
+  history: typeof publicHistory;
+};
+export type StudyDetail = Topic & {
+  compilation: Compilation;
+  guidance: GuidanceBatch;
+  history: typeof publicHistory;
+};
 
 export function studyTopics() {
-  return batches.flatMap(({ topics }) => topics);
+  return topics;
 }
 
 export function studyFor(slug: string, entity: string) {
-  for (const { topics, ...compilation } of batches) {
-    const topic = topics.find((item) => item.slug === slug && item.entity === entity);
-    if (topic) return { ...topic, compilation };
-  }
+  return topics.find((item) => item.slug === slug && item.entity === entity);
+}
+
+export async function loadStudy(entry: StudyEntry): Promise<StudyDetail> {
+  const {
+    default: { selection, guide, history },
+  } = await loaders[entry.batch]();
+  const { topics: members, ...compilation } = selection;
+  const found = members.filter((t) => t.slug === entry.slug && t.entity === entry.entity);
+  if (
+    found.length !== 1 ||
+    found[0].results.length !== 2 ||
+    found[0].question.fr !== entry.question.fr ||
+    found[0].question.en !== entry.question.en ||
+    guide.compilationSha256 !== compilation.outputSha256
+  )
+    throw new Error('Study catalogue mismatch: ' + entry.slug);
+  return { ...found[0], compilation, guidance: guide, history };
 }
 
 // Display two documented findings only when both still belong to the same reading.
 // A URL, matching title or matching paper alone cannot identify a result.
-export function studyReading(slug: string, reading: InferenceRead, params: URLSearchParams) {
-  const study = studyFor(slug, reading.entity_id);
+export function studyReading(
+  study: StudyDetail | null,
+  reading: InferenceRead,
+  params: URLSearchParams,
+) {
   if (
     !study ||
+    study.entity !== reading.entity_id ||
     ['context', 'opposed', 'outcome', 'layer', 'work', 'care', 'published', 'fromReview'].some(
       (key) => params.has(key),
     )
@@ -100,6 +104,14 @@ export function studyReading(slug: string, reading: InferenceRead, params: URLSe
 }
 
 export type StudyReading = ReturnType<typeof studyReading>;
+
+// A limitation may also serve as the alert for this question. Preserve the
+// alert in the data and on the graph while showing its wording only once.
+export function studyNotices(study: Topic, lang: 'fr' | 'en') {
+  return Array.from(
+    new Set([study.limits[lang], ...(study.alerts ?? []).map((alert) => alert[lang])]),
+  );
+}
 
 // A correction belongs to an article, never to every study on the same condition.
 const corrections = [

@@ -1,3 +1,4 @@
+import { extended } from 'virtual:study-catalogue';
 // The graph topic can be an intervention or an outcome. These catalogue
 // labels identify the population of the question, not a new graph term.
 const labels: Record<string, { fr: string; en: string }> = {
@@ -139,5 +140,5 @@ const labels: Record<string, { fr: string; en: string }> = {
 };
 
 export function studySubject(slug: string, language: string) {
-  return labels[slug]?.[language === 'fr' ? 'fr' : 'en'];
+  return (labels[slug] ?? extended[slug])?.[language === 'fr' ? 'fr' : 'en'];
 }

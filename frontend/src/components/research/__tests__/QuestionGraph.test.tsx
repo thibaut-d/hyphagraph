@@ -5,7 +5,7 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from '../../../i18n';
 import { getInferenceForEntity } from '../../../api/inferences';
 import { ResearchTopic } from '../ResearchTopic';
-import { studyTopics } from '../studyReading';
+import { studyTopics } from './allStudies';
 import { fixture } from './studyFixture';
 
 vi.unmock('react-i18next');

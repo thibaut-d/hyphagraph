@@ -1,6 +1,7 @@
 import type { InferenceRead } from '../../../types/inference';
-import { studyReading, type studyTopics } from '../studyReading';
-export function fixture(study: ReturnType<typeof studyTopics>[number]) {
+import { studyReading, type Topic } from '../studyReading';
+import { studyFor } from './allStudies';
+export function fixture(study: Topic) {
   const keys = new Set(study.results.map((r) => r.claim));
   const rows = study.results.map((pin) => ({
     id: pin.relation,
@@ -43,6 +44,7 @@ export function fixture(study: ReturnType<typeof studyTopics>[number]) {
   return {
     rows,
     reading,
-    resolve: (params = '') => studyReading(study.slug, reading, new URLSearchParams(params)),
+    resolve: (params = '') =>
+      studyReading(studyFor(study.slug, study.entity)!, reading, new URLSearchParams(params)),
   };
 }

@@ -2,22 +2,16 @@ import { Alert, Box, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import { useTranslation } from 'react-i18next';
 import { publicationUrl } from './readingTrail';
-import guidelines from './studyGuidelines.json';
-import suite from './studyGuidelinesSuite.json';
-import suite2 from './studyGuidelinesSuite2.json';
-import suite3 from './studyGuidelinesSuite3.json';
-import suite4 from './studyGuidelinesSuite4.json';
-import suite5 from './studyGuidelinesSuite5.json';
-import suite6 from './studyGuidelinesSuite6.json';
-import suite7 from './studyGuidelinesSuite7.json';
-import suite8 from './studyGuidelinesSuite8.json';
-import suite9 from './studyGuidelinesSuite9.json';
-import suite10 from './studyGuidelinesSuite10.json';
-import suite11 from './studyGuidelinesSuite11.json';
-import suite12 from './studyGuidelinesSuite12.json';
-import suite13 from './studyGuidelinesSuite13.json';
-import access from './guideAccess.json';
-import bookshelf from './niceBookshelf.json';
+import type access from './guideAccess.json';
+import type bookshelf from './niceBookshelf.json';
+
+export type GuidanceBatch = {
+  compilationSha256: string;
+  addedOn: string;
+  entries: StudyGuideline[];
+  access: typeof access;
+  bookshelf: typeof bookshelf;
+};
 
 type Localized = { fr: string; en: string };
 
@@ -49,9 +43,15 @@ function matchesReference(entry: Reference, item: StudyGuideline) {
   );
 }
 
-function AdditionalAccess({ item }: { item: StudyGuideline }) {
+function AdditionalAccess({
+  item,
+  entries,
+}: {
+  item: StudyGuideline;
+  entries: GuidanceBatch['access'];
+}) {
   const { t } = useTranslation();
-  const record = access.find((entry) => matchesReference(entry, item));
+  const record = entries.find((entry) => matchesReference(entry, item));
   if (!record) return null;
   const pdf = publicationUrl(record.url);
   if (!pdf?.startsWith('https://') || !pdf.endsWith('#page=' + record.page))
@@ -75,7 +75,8 @@ function AdditionalAccess({ item }: { item: StudyGuideline }) {
   );
 }
 
-function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string }) {
+function Guideline({ item, batch }: { item: StudyGuideline; batch: GuidanceBatch }) {
+  const { addedOn, bookshelf } = batch;
   const { t, i18n } = useTranslation();
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const copy = bookshelf.find((entry) => matchesReference(entry, item));
@@ -138,7 +139,7 @@ function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string })
           <Typography variant="body2" color="text.secondary">
             {t('studyGuidance.publisher')}
           </Typography>
-          <AdditionalAccess item={item} />
+          <AdditionalAccess item={item} entries={batch.access} />
           {copy && (
             <Stack>
               <Link
@@ -176,31 +177,16 @@ function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string })
 export function StudyGuidance({
   slug,
   compilation,
-  entries,
+  batch,
 }: {
   slug: string;
   compilation: string;
-  entries?: StudyGuideline[];
+  batch: GuidanceBatch;
 }) {
   const { t } = useTranslation();
-  const batch = [
-    guidelines,
-    suite,
-    suite2,
-    suite3,
-    suite4,
-    suite5,
-    suite6,
-    suite7,
-    suite8,
-    suite9,
-    suite10,
-    suite11,
-    suite12,
-    suite13,
-  ].find((record) => record.compilationSha256 === compilation);
-  if (!batch) return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
-  const items = (entries ?? batch.entries).filter((item) => item.slug === slug);
+  if (batch.compilationSha256 !== compilation)
+    return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
+  const items = batch.entries.filter((item) => item.slug === slug);
   if (!items.length) return <Typography variant="body2">{t('studyGuidance.missing')}</Typography>;
   return (
     <Stack gap={1}>
@@ -208,7 +194,7 @@ export function StudyGuidance({
         <Guideline
           key={[item.slug, item.url, item.edition, item.locator].join('|')}
           item={item}
-          addedOn={batch.addedOn}
+          batch={batch}
         />
       ))}
     </Stack>

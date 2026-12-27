@@ -6,10 +6,9 @@ import { topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import { ArticlePassage } from './ArticlePassage';
 import { opposed } from './researchSelection';
-import type { StudyReading } from './studyReading';
+import { studyNotices, type StudyReading } from './studyReading';
 import fr from './studyHistory.fr.json';
 import en from './studyHistory.en.json';
-import publicHistory from './studyPublicHistory.json';
 
 type Reading = Extract<StudyReading, { stale: false }>;
 type Language = 'fr' | 'en';
@@ -248,7 +247,7 @@ function HistoryBody({
   const base = '/?' + topicQuery(study.slug, params);
   const x = copy[lang];
   const events =
-    publicHistory.find(
+    study.history.find(
       (item) =>
         item.slug === study.slug &&
         item.entity === study.entity &&
@@ -327,10 +326,9 @@ function HistoryBody({
         <Typography component="h3" variant="subtitle1" fontWeight={700}>
           {x.notice}
         </Typography>
-        <Typography variant="body2">{study.limits[lang]}</Typography>
-        {study.alerts?.map((warning) => (
-          <Typography key={warning.fr} variant="body2">
-            {warning[lang]}
+        {studyNotices(study, lang).map((text) => (
+          <Typography key={text} variant="body2">
+            {text}
           </Typography>
         ))}
         <DocumentaryNotes reading={reading} lang={lang} />

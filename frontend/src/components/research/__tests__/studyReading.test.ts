@@ -1,17 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { fixture } from './studyFixture';
-import { studyFlags, studyFor, studyTopics } from '../studyReading';
+import { loadStudy, studyFlags, studyTopics as catalogue } from '../studyReading';
+import { studyFor, studyTopics } from './allStudies';
 import selections from '../studySelections.json';
-import suite from '../studySelectionsSuite.json';
-import suite2 from '../studySelectionsSuite2.json';
-import suite3 from '../studySelectionsSuite3.json';
-import suite4 from '../studySelectionsSuite4.json';
 import suite5 from '../studySelectionsSuite5.json';
-import suite6 from '../studySelectionsSuite6.json';
-import suite7 from '../studySelectionsSuite7.json';
-import suite8 from '../studySelectionsSuite8.json';
-import suite9 from '../studySelectionsSuite9.json';
-import suite10 from '../studySelectionsSuite10.json';
 import suite11 from '../studySelectionsSuite11.json';
 import suite12 from '../studySelectionsSuite12.json';
 import suite13 from '../studySelectionsSuite13.json';
@@ -56,15 +48,31 @@ describe('Documentary selections', () => {
       expect(results.every((pin) => pin.block === 'table1-1759720X251329696')).toBe(true);
     }
   });
+  it('indexes only the topic identity, question and batch, and rejects mismatched detail', async () => {
+    const entries = catalogue();
+    expect(entries).toHaveLength(studyTopics().length);
+    expect(new Set(entries.map((t) => t.slug)).size).toBe(entries.length);
+    expect(new Set(entries.map((t) => t.entity)).size).toBe(entries.length);
+    for (const entry of entries)
+      expect(Object.keys(entry).sort()).toEqual(['batch', 'entity', 'question', 'slug']);
+    const first = entries[0];
+    await expect(loadStudy({ ...first, entity: 'unrelated' })).rejects.toThrow('mismatch');
+    await expect(
+      loadStudy({ ...first, question: { ...first.question, en: 'different' } }),
+    ).rejects.toThrow('mismatch');
+    await expect(loadStudy({ ...first, batch: entries[entries.length - 1].batch })).rejects.toThrow(
+      'mismatch',
+    );
+  });
   it('keeps unique topics and the original six in order', () => {
-    const topics = studyTopics();
+    const topics = studyTopics().filter((_, i) => catalogue()[i].batch <= 13);
     expect(topics).toHaveLength(42);
     expect(new Set(topics.map((item) => item.slug)).size).toBe(42);
     expect(new Set(topics.map((item) => item.entity)).size).toBe(42);
     const pins = topics.flatMap((item) => item.results);
     expect(new Set(pins.map((r) => r.relation)).size).toBe(84);
     expect(new Set(pins.map((r) => r.pmid)).size).toBe(30);
-    expect(topics.slice(0, 6)).toEqual(selections.topics);
+    expect(topics.slice(0, 6)).toMatchObject(selections.topics);
     expect(topics.find((item) => item.slug === 'chronic-migraine')?.results[1].i2).toBeNull();
     expect(topics.find((item) => item.results[0].pmid === '36506258')?.alerts).toHaveLength(2);
   });
@@ -76,22 +84,7 @@ describe('Documentary selections', () => {
       const pair = resolve('claim=' + pin.claim + '&relation=' + pin.relation);
       expect(pair && !pair.stale && pair.focus).toBe(index);
       expect(pair && !pair.stale && pair.study.compilation.outputSha256).toBe(
-        [
-          selections,
-          suite,
-          suite2,
-          suite3,
-          suite4,
-          suite5,
-          suite6,
-          suite7,
-          suite8,
-          suite9,
-          suite10,
-          suite11,
-          suite12,
-          suite13,
-        ].find((batch) => batch.topics.some((topic) => topic.slug === study.slug))?.outputSha256,
+        study.guidance.compilationSha256,
       );
       expect(pair && !pair.stale && pair.results[index].location.url).toBe(
         'https://pmc.ncbi.nlm.nih.gov/articles/' + pin.pmcid + '/#' + pin.block,
