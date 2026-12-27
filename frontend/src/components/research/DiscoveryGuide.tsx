@@ -19,6 +19,7 @@ import {
 } from './discovery';
 import { discoveryCopy } from './discoveryCopy';
 import type { StudyEntry } from './studyReading';
+import { ConsultationGuide, ConsultationLink } from './ConsultationGuide';
 import styles from './DiscoveryGuide.module.css';
 
 const icons = { treatments: Therapy, impact: Trends, risks: Safety, understanding: Insights };
@@ -119,6 +120,9 @@ export function DiscoveryGuide({
       {body}
     </Box>
   );
+  if (goal === 'consultation')
+    return frame(<ConsultationGuide area={area} facet={facet} lang={lang} physician={physician} />);
+  const consult = <ConsultationLink area={area} physician={physician} lang={lang} />;
   if (invalid)
     return frame(
       <div role="status" className={styles.card}>
@@ -268,8 +272,18 @@ export function DiscoveryGuide({
             <h2>{x.needs}</h2>
             {themeJump}
           </div>
-          <div className={styles.lead}>{physician ? careCard : graphCard}</div>
+          <div className={styles.lead}>
+            {physician ? (
+              <>
+                {consult}
+                {careCard}
+              </>
+            ) : (
+              graphCard
+            )}
+          </div>
           {needLinks}
+          {!physician && consult}
         </div>
         <div>
           <div className={styles.sectionTitle}>
@@ -345,6 +359,7 @@ export function DiscoveryGuide({
                 </div>
               </>
             )}
+            {consult}
             {physician && area === 'fibromyalgia' ? careCard : shortcut}
           </div>
         </div>
@@ -353,6 +368,7 @@ export function DiscoveryGuide({
   return frame(
     <>
       {trail}
+      {!goal && !facet && consult}
       <div className={styles.sectionTitle}>
         <h3>{grouping ? x.refine : x.results}</h3>
       </div>

@@ -158,6 +158,21 @@ describe("HomeView", () => {
     expect(entitiesApi.listEntities).toHaveBeenCalledTimes(requests);
   });
 
+  it("keeps a topic selected before search debounce completes", async () => {
+    const {slug,entity}=studyTopics()[0];
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+      items:[{slug, id:entity,status:"confirmed",created_at:"",updated_at:""}],
+      total:1,limit:6,offset:0,
+    });
+    const {container}=renderView("/?area=fibromyalgia");
+    await screen.findByText("Starting questions");
+    const box=screen.getByRole("searchbox");
+    fireEvent.change(box,{target:{value:"migraine"}});
+    fireEvent.click(container.querySelector('a[href*="area=migraine"]')!);
+    expect(box).toHaveValue("");
+    expect(container.querySelector('a[href*="area=migraine"][href*="goal=treatments"]')).toBeVisible();
+  });
+
   it("does not advertise local questions on an empty physician graph", async () => {
     renderView("/?mode=physician");
     expect(await screen.findByText(/No data yet/)).toBeVisible();
