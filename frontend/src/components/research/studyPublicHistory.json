@@ -1,0 +1,384 @@
+[
+  {
+    "entity": "e5c4dd57-6d94-4ba3-8e4d-a9d7cd4c099f",
+    "slug": "fibromyalgia",
+    "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+    "events": [
+      {
+        "commit": "677018cccfd5ff763c637a90ec6a4da0012f6536",
+        "at": "2026-12-27T17:33:44+01:00",
+        "fields": ["first"]
+      },
+      {
+        "commit": "5479825728f372e997c04c436214abfabcd7d7b5",
+        "at": "2026-12-27T18:08:01+01:00",
+        "fields": ["guideAdded"],
+        "kind": "direct",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "7fbfa77d-f5be-4055-a78d-e2d86aea7989",
+    "slug": "pain",
+    "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+    "events": [
+      {
+        "commit": "677018cccfd5ff763c637a90ec6a4da0012f6536",
+        "at": "2026-12-27T17:33:44+01:00",
+        "fields": ["first"]
+      },
+      {
+        "commit": "5479825728f372e997c04c436214abfabcd7d7b5",
+        "at": "2026-12-27T18:08:01+01:00",
+        "fields": ["guideAdded"],
+        "kind": "direct",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "bab04eba-0572-42aa-b3b0-47048c678169",
+    "slug": "endometriosis",
+    "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+    "events": [
+      {
+        "commit": "677018cccfd5ff763c637a90ec6a4da0012f6536",
+        "at": "2026-12-27T17:33:44+01:00",
+        "fields": ["first"]
+      },
+      {
+        "commit": "5479825728f372e997c04c436214abfabcd7d7b5",
+        "at": "2026-12-27T18:08:01+01:00",
+        "fields": ["guideAdded"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "8d4bea9b-23c3-44ee-80e0-35e3dde70613",
+    "slug": "irritable-bowel-syndrome",
+    "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+    "events": [
+      {
+        "commit": "677018cccfd5ff763c637a90ec6a4da0012f6536",
+        "at": "2026-12-27T17:33:44+01:00",
+        "fields": ["first"]
+      },
+      {
+        "commit": "5479825728f372e997c04c436214abfabcd7d7b5",
+        "at": "2026-12-27T18:08:01+01:00",
+        "fields": ["guideAdded"],
+        "kind": "direct",
+        "guide": "British Society of Gastroenterology (BSG) · 2021"
+      },
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["pdf"],
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "b338e907-9201-43f4-9523-4e6a335842c8",
+    "slug": "ankylosing-spondylitis",
+    "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+    "events": [
+      {
+        "commit": "677018cccfd5ff763c637a90ec6a4da0012f6536",
+        "at": "2026-12-27T17:33:44+01:00",
+        "fields": ["first"]
+      },
+      {
+        "commit": "5479825728f372e997c04c436214abfabcd7d7b5",
+        "at": "2026-12-27T18:08:01+01:00",
+        "fields": ["guideAdded"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022"
+      },
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["pdf"],
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "3a8b48b7-c9bd-4e79-ada3-0afb8ae2c759",
+    "slug": "chronic-low-back-pain",
+    "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
+    "events": [
+      {
+        "commit": "677018cccfd5ff763c637a90ec6a4da0012f6536",
+        "at": "2026-12-27T17:33:44+01:00",
+        "fields": ["first"]
+      },
+      {
+        "commit": "5479825728f372e997c04c436214abfabcd7d7b5",
+        "at": "2026-12-27T18:08:01+01:00",
+        "fields": ["guideAdded"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "812246b3-9264-4502-82d5-c551e66e4f3e",
+    "slug": "migraine",
+    "compilation": "fc5ca4483380159ae86fc6739a4d134291e726ea58fd39670b4352a0335c2e83",
+    "events": [
+      {
+        "commit": "5479825728f372e997c04c436214abfabcd7d7b5",
+        "at": "2026-12-27T18:08:01+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "Agence européenne des médicaments (EMA) · RCP consulté le 27 décembre 2026"
+      }
+    ]
+  },
+  {
+    "entity": "971ca113-e975-4d43-b596-c3a6688d5894",
+    "slug": "temporomandibular-disorder",
+    "compilation": "fc5ca4483380159ae86fc6739a4d134291e726ea58fd39670b4352a0335c2e83",
+    "events": [
+      {
+        "commit": "5479825728f372e997c04c436214abfabcd7d7b5",
+        "at": "2026-12-27T18:08:01+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "44d43af3-3422-4b93-873d-9f65c22525f9",
+    "slug": "myalgic-encephalomyelitis-chronic-fatigue-syndrome",
+    "compilation": "e7ae6d87e6dbf05528f69068037b486a47838436e6bbd48f91945f233ef4616e",
+    "events": [
+      {
+        "commit": "49b1c6f13bf03e594f6482201fde25451fc67599",
+        "at": "2026-12-27T18:20:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2021-10-29"
+      },
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["pdf"],
+        "page": 42
+      },
+      {
+        "commit": "a66acb6cf43d2b827c8cd96cfc11a4d11d5a050e",
+        "at": "2026-12-27T18:55:30+01:00",
+        "fields": ["book"],
+        "book": "NG206 · § 1.12.28–1.12.29"
+      }
+    ]
+  },
+  {
+    "entity": "643292ba-569e-454f-ab45-6e4a90a84886",
+    "slug": "chronic-migraine",
+    "compilation": "e7ae6d87e6dbf05528f69068037b486a47838436e6bbd48f91945f233ef4616e",
+    "events": [
+      {
+        "commit": "49b1c6f13bf03e594f6482201fde25451fc67599",
+        "at": "2026-12-27T18:20:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "afad8506-eda8-49eb-9378-b9f85f70dba8",
+    "slug": "chronic-prostatitis-chronic-pelvic-pain-syndrome",
+    "compilation": "89681b0ee0baa19d3babb46fc70a7bab2496aeda413d46490a4e60457141715b",
+    "events": [
+      {
+        "commit": "49b1c6f13bf03e594f6482201fde25451fc67599",
+        "at": "2026-12-27T18:20:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "direct",
+        "guide": "European Association of Urology (EAU) · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "708b1c77-411e-4b19-b282-e9d441e44d8e",
+    "slug": "complex-regional-pain-syndrome",
+    "compilation": "89681b0ee0baa19d3babb46fc70a7bab2496aeda413d46490a4e60457141715b",
+    "events": [
+      {
+        "commit": "49b1c6f13bf03e594f6482201fde25451fc67599",
+        "at": "2026-12-27T18:20:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Canadian Stroke Best Practices · Heart & Stroke · 2025 · 7"
+      }
+    ]
+  },
+  {
+    "entity": "25814c73-c969-44cf-8f93-e05b40ae351c",
+    "slug": "chronic-non-specific-low-back-pain",
+    "compilation": "7aa779a49156bcd0bcf28ea25958c798b1f045fd06483e3cf1da65f5b181370f",
+    "events": [
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "f11374fa-e629-4d57-920d-a870d587e09d",
+    "slug": "axial-spondyloarthritis",
+    "compilation": "7aa779a49156bcd0bcf28ea25958c798b1f045fd06483e3cf1da65f5b181370f",
+    "events": [
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2017 · NG65"
+      },
+      {
+        "commit": "94a99ffd40e7af7c74a446635cf4df962622bd49",
+        "at": "2026-12-27T18:44:57+01:00",
+        "fields": ["pdf"],
+        "page": 20
+      },
+      {
+        "commit": "a66acb6cf43d2b827c8cd96cfc11a4d11d5a050e",
+        "at": "2026-12-27T18:55:30+01:00",
+        "fields": ["book"],
+        "book": "NG65 · § 1.5.1"
+      }
+    ]
+  },
+  {
+    "entity": "c64550ba-637e-47c2-9edf-21a203ed205b",
+    "slug": "depression",
+    "compilation": "8f7ba8f23a6df39fdeb48fab8cab6222c8ea9bde7de0af4b6bc2276457dacc2d",
+    "events": [
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "9e3980ac-7ca4-46e7-a2e3-29b8b2bbf4ad",
+    "slug": "acupuncture",
+    "compilation": "8f7ba8f23a6df39fdeb48fab8cab6222c8ea9bde7de0af4b6bc2276457dacc2d",
+    "events": [
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
+      }
+    ]
+  },
+  {
+    "entity": "88eb2782-f1f1-4a65-a88a-14278c98a8e3",
+    "slug": "quality-of-life",
+    "compilation": "031e8951b90279248e6d5e21e1fa50872bc0d3875404d9d3c442e5cae9929e88",
+    "events": [
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "e12a5375-a2bc-4ca4-b22b-ae3caae40b04",
+    "slug": "ibs-global-symptoms",
+    "compilation": "031e8951b90279248e6d5e21e1fa50872bc0d3875404d9d3c442e5cae9929e88",
+    "events": [
+      {
+        "commit": "c3dd24ea66a9e6b08585277e207021e89930cc56",
+        "at": "2026-12-27T18:34:10+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "direct",
+        "guide": "National Institute for Health and Care Excellence (NICE) · CG61 · 2015"
+      },
+      {
+        "commit": "a66acb6cf43d2b827c8cd96cfc11a4d11d5a050e",
+        "at": "2026-12-27T18:55:30+01:00",
+        "fields": ["book"],
+        "book": "CG61 · § 1.2.2.6–1.2.2.8"
+      }
+    ]
+  },
+  {
+    "entity": "826a49aa-bf0f-4d54-bce1-e81dab95d52e",
+    "slug": "disability",
+    "compilation": "358679a2188a09a5fe9a0b4f0a6c4cd5e9e9e9ca999ed473ad60b891dcbacaa0",
+    "events": [
+      {
+        "commit": "a66acb6cf43d2b827c8cd96cfc11a4d11d5a050e",
+        "at": "2026-12-27T18:55:30+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "direct",
+        "guide": "National Institute for Health and Care Excellence (NICE) · NG59 · 2016",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "entity": "910c5db0-b34f-4c30-b882-28b3e7bf9e11",
+    "slug": "maximum-mouth-opening",
+    "compilation": "358679a2188a09a5fe9a0b4f0a6c4cd5e9e9e9ca999ed473ad60b891dcbacaa0",
+    "events": [
+      {
+        "commit": "a66acb6cf43d2b827c8cd96cfc11a4d11d5a050e",
+        "at": "2026-12-27T18:55:30+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "caa25ea3-f6d4-44b9-83dd-256baa02d1f0",
+    "slug": "adverse-events",
+    "compilation": "30f40678414642b92e875dae2e6357fde9e62970f7e2c6d1a64e3b7598bccf12",
+    "events": [
+      {
+        "commit": "a66acb6cf43d2b827c8cd96cfc11a4d11d5a050e",
+        "at": "2026-12-27T18:55:30+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · EPAR · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "e348d094-b3fd-472f-bb8e-623ae9ba3d4a",
+    "slug": "exercise-therapy",
+    "compilation": "30f40678414642b92e875dae2e6357fde9e62970f7e2c6d1a64e3b7598bccf12",
+    "events": [
+      {
+        "commit": "a66acb6cf43d2b827c8cd96cfc11a4d11d5a050e",
+        "at": "2026-12-27T18:55:30+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  }
+]
