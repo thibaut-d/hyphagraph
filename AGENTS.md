@@ -6,6 +6,8 @@ Work toward changes that are correct, explicit, auditable, maintainable, and ali
 
 Read policy:
 
+- HyphaGraph is the shared software. AlgiaGraph is a deployed instance. Identify the target, revision and data scope before applying an instance-specific decision to another environment.
+- Use the [handoff index](docs/PLANNING_GUIDE.md#resume-an-assignment) to locate the relevant TODO entries. For a disputed result or a missing source, follow [trace-evidence](.agents/skills/trace-evidence/SKILL.md).
 - Do not load all docs by default.
 - Start with the smallest relevant context set.
 - Use `docs/` as the detailed source of truth.
@@ -43,14 +45,17 @@ Use these detailed references by task:
 | E2E changes | `docs/development/CODE_GUIDE.md`, `docs/development/E2E_TESTING_GUIDE.md`, `e2e/README.md` |
 | Audit or review work | `docs/audit.md`, `TODO.md` |
 
-Command workflows:
+## Project skills
 
-- `docs/commands/bootstrap.md` for session setup
-- `docs/commands/implement.md` for feature work
-- `docs/commands/refactor.md` for behavior-preserving cleanup
-- `docs/commands/debug.md` for investigation and fixes
-- `docs/commands/review.md` for review work
-- `docs/commands/audit.md` for structured audits
+Use `$name` in Codex or `/name` in Claude Code. The [Codex](.agents/skills/) and [Claude Code](.claude/skills/) entries share the procedures below. If a client cannot discover a skill, open its procedure directly.
+
+- `trace-evidence` to [trace a result to its sources](.agents/skills/trace-evidence/SKILL.md)
+- `bootstrap` for [session setup](docs/commands/bootstrap.md)
+- `implement` for [feature work](docs/commands/implement.md)
+- `refactor` for [behavior-preserving cleanup](docs/commands/refactor.md)
+- `debug` for [investigation and fixes](docs/commands/debug.md)
+- `review` for [review work](docs/commands/review.md)
+- `audit` for [structured audits](docs/commands/audit.md)
 
 Release gates (non-negotiable):
 
