@@ -123,7 +123,7 @@ describe("HomeView", () => {
     const list = within(panel);
     const input = list.getByRole("textbox");
     const filter = (value: string) => fireEvent.change(input, { target: { value } });
-    const slugs = () => list.queryAllByRole("link").map((link) =>
+    const slugs = () => Array.from(panel.querySelectorAll("a[href]"),(link) =>
       new URL(link.getAttribute("href")!, "https://example.test").searchParams.get("topic"));
     expect(panel.open).toBe(true);
     expect(input).toHaveValue("migraine");

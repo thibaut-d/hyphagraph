@@ -1,12 +1,19 @@
 import type { InferenceRead } from '../../types/inference';
-import { articleLocation } from './readingTrail';
+import { articleLocation, transcriptionReference, type PassageSource } from './readingTrail';
 import type selections from './studySelections.json';
 import type publicHistory from './studyPublicHistory.json';
 import type { GuidanceBatch } from './StudyGuidance';
 import { topics, loaders } from 'virtual:study-catalogue';
 
 type Study = (typeof selections.topics)[number];
-type Finding = Omit<Study['results'][number], 'i2'> & { i2: number | null };
+export type AnchorOrigin = 'snapshot' | 'local_jats_numeric_match';
+type Finding = Omit<Study['results'][number], 'i2'> & {
+  i2: number | null;
+  anchorOrigin?: AnchorOrigin;
+  contextKind?: 'row' | 'paragraph';
+  contextStart?: number;
+  contextLength?: number;
+};
 export type Topic = Omit<Study, 'results'> & {
   results: Finding[];
   alerts?: { fr: string; en: string }[];
@@ -49,12 +56,101 @@ export async function loadStudy(entry: StudyEntry): Promise<StudyDetail> {
   return { ...found[0], compilation, guidance: guide, history };
 }
 
+// The server hashes JSON strings, not bare text. Hash only this pair's
+// proposed excerpts, once per reading even when changing graph branches.
+export async function excerptDigests(study: StudyDetail, reading: InferenceRead) {
+  const wanted = new Set(
+    study.results
+      .filter((p) => p.anchorOrigin === 'local_jats_numeric_match')
+      .map((p) => p.relation),
+  );
+  const texts = new Set<string>();
+  for (const rows of Object.values(reading.relations_by_kind)) {
+    for (const row of rows) {
+      if (!wanted.has(row.id)) continue;
+      const text = row.transcription_ref?.article_candidate?.excerpt;
+      if (typeof text === 'string' && text.trim()) texts.add(text);
+    }
+  }
+  const digests = new Map<string, string>();
+  await Promise.all(
+    [...texts].map(async (text) => {
+      const bytes = new TextEncoder().encode(JSON.stringify(text));
+      const hash = await crypto.subtle.digest('SHA-256', bytes);
+      digests.set(
+        text,
+        Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join(''),
+      );
+    }),
+  );
+  return digests;
+}
+
+// A numeric match may only be shown with its own JATS candidate. Neither
+// the candidate nor a link to PMC is a replacement for a missing quotation.
+function candidateLocation(
+  row: PassageSource,
+  pin: Finding,
+  digests?: ReadonlyMap<string, string>,
+) {
+  const ref = transcriptionReference(row);
+  const a = ref?.article_candidate;
+  const { contextStart, contextLength } = pin;
+  if (
+    !ref?.pmcid ||
+    ref.ambiguous ||
+    ref.article != null ||
+    !a ||
+    a.status !== 'candidate' ||
+    a.human_reviewed !== false ||
+    typeof a.model !== 'string' ||
+    !a.model.trim() ||
+    typeof a.checked_on !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(a.checked_on) ||
+    !Number.isFinite(Date.parse(a.checked_on)) ||
+    new Date(a.checked_on).toISOString().slice(0, 10) !== a.checked_on ||
+    (a.kind !== 'row' && a.kind !== 'paragraph') ||
+    a.kind !== pin.contextKind ||
+    a.column !== null ||
+    'note_start' in a ||
+    !/^[A-Za-z0-9._:-]+$/.test(a.block) ||
+    !Number.isSafeInteger(a.position) ||
+    a.position < 1 ||
+    ![a.document_sha256, a.context_sha256, a.excerpt_sha256].every(
+      (hash) => typeof hash === 'string' && /^[a-f0-9]{64}$/.test(hash),
+    ) ||
+    typeof a.excerpt !== 'string' ||
+    !a.excerpt.trim() ||
+    Array.from(a.excerpt).length !== a.length ||
+    a.context_sha256 !== pin.excerpt ||
+    digests?.get(a.excerpt) !== a.excerpt_sha256 ||
+    contextStart === undefined ||
+    contextLength === undefined ||
+    !Number.isSafeInteger(contextStart) ||
+    contextStart < 0 ||
+    !Number.isSafeInteger(contextLength) ||
+    contextLength <= 0 ||
+    !Number.isSafeInteger(contextStart + contextLength) ||
+    !Number.isSafeInteger(a.start) ||
+    a.start < contextStart ||
+    a.start + a.length > contextStart + contextLength ||
+    (a.length === contextLength && a.excerpt_sha256 !== a.context_sha256)
+  )
+    return;
+  return { ...a, ref, url: ref.url + '#' + a.block };
+}
+
+export type StudyLocation = NonNullable<
+  ReturnType<typeof articleLocation> | ReturnType<typeof candidateLocation>
+>;
+
 // Display two documented findings only when both still belong to the same reading.
 // A URL, matching title or matching paper alone cannot identify a result.
 export function studyReading(
   study: StudyDetail | null,
   reading: InferenceRead,
   params: URLSearchParams,
+  digests?: ReadonlyMap<string, string>,
 ) {
   if (
     !study ||
@@ -80,7 +176,13 @@ export function studyReading(
     )
       return { stale: true } as const;
     const row = matches[0];
-    const location = articleLocation(row);
+    // The initial locator is only metadata. A candidate in the catalogue
+    // cannot supply a missing article or replace the live provenance checks.
+    const numeric = pin.anchorOrigin === 'local_jats_numeric_match';
+    const ref = row.transcription_ref;
+    if (!ref?.article && !ref?.article_candidate)
+      return { stale: true, missingPassage: true } as const;
+    const location = numeric ? candidateLocation(row, pin, digests) : articleLocation(row);
     if (
       row.status !== 'confirmed' ||
       !row.created_with_llm ||
@@ -95,7 +197,7 @@ export function studyReading(
       location.position !== pin.position ||
       (location.column ?? null) !== pin.column ||
       location.document_sha256 !== pin.document ||
-      location.excerpt_sha256 !== pin.excerpt
+      (!numeric && location.excerpt_sha256 !== pin.excerpt)
     )
       return { stale: true } as const;
     results.push({ pin, location, row, claim: claims[0] });
@@ -103,14 +205,21 @@ export function studyReading(
   return { stale: false, study, results, focus } as const;
 }
 
-export type StudyReading = ReturnType<typeof studyReading>;
+export type StudyReading =
+  | ReturnType<typeof studyReading>
+  | { stale: true; verificationFailed: true };
 
 // A limitation may also serve as the alert for this question. Preserve the
 // alert in the data and on the graph while showing its wording only once.
 export function studyNotices(study: Topic, lang: 'fr' | 'en') {
-  return Array.from(
-    new Set([study.limits[lang], ...(study.alerts ?? []).map((alert) => alert[lang])]),
-  );
+  const limit = study.limits[lang];
+  const alerts = new Set(study.alerts?.map((alert) => alert[lang]));
+  alerts.delete(limit);
+  // The numeric locator warning may append a sentence to the entire
+  // limitation. Keep that warning verbatim instead of repeating its prefix.
+  const extended = [...alerts].find((text) => text.startsWith(limit + ' '));
+  if (extended) alerts.delete(extended);
+  return [extended ?? limit, ...alerts];
 }
 
 // A correction belongs to an article, never to every study on the same condition.

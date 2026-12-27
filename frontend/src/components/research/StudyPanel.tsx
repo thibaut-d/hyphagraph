@@ -10,6 +10,7 @@ import { opposed } from './researchSelection';
 import { studyFlags, studyNotices, type StudyReading } from './studyReading';
 import { StudyGuidance } from './StudyGuidance';
 import { StudyHistory } from './StudyHistory';
+import { StudyAnchorNotice } from './StudyAnchorNotice';
 
 export function StudyPanel({
   selection,
@@ -25,7 +26,15 @@ export function StudyPanel({
   const { t, i18n } = useTranslation();
   const [params] = useSearchParams();
   if (!selection) return null;
-  if (selection.stale) return <Alert severity="warning">{t('study.changed')}</Alert>;
+  if (selection.stale) {
+    const message =
+      'verificationFailed' in selection
+        ? 'study.verificationFailed'
+        : selection.missingPassage
+          ? 'study.passageMissing'
+          : 'study.changed';
+    return <Alert severity="warning">{t(message)}</Alert>;
+  }
   const { study, results, focus } = selection;
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const base = '/?' + topicQuery(study.slug, params);
@@ -77,6 +86,10 @@ export function StudyPanel({
     return (
       <Stack gap={1}>
         {(flagged || retracted) && limitation}
+        <StudyAnchorNotice origin={results[focus].pin.anchorOrigin} />
+        {results[focus].pin.anchorOrigin === 'local_jats_numeric_match' && (
+          <ArticlePassage article={results[focus].location} relation={results[focus].row} />
+        )}
         <Link component={RouterLink} to={base + '#topic-study'} sx={{ fontWeight: 600, py: 1 }}>
           {t('study.pair')} · {study.question[lang]}
         </Link>
@@ -136,6 +149,7 @@ export function StudyPanel({
                   {t('study.comparator')} {pin.comparator[lang]}
                 </Typography>
                 <Typography fontWeight={600}>{pin.finding[lang]}</Typography>
+                <StudyAnchorNotice origin={pin.anchorOrigin} />
                 {!physician && pin.i2 !== null && !pin.finding[lang].includes('I²') && (
                   <Typography variant="body2">
                     {t('study.heterogeneity')} I² = {pin.i2.toLocaleString(lang)} %
@@ -148,7 +162,7 @@ export function StudyPanel({
                   {t('study.article')} · {pin.locator[lang]}{' '}
                   <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
                 </Link>
-                {!physician && (
+                {(!physician || pin.anchorOrigin === 'local_jats_numeric_match') && (
                   <ArticlePassage
                     article={location}
                     relation={row}
