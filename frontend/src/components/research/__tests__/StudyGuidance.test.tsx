@@ -6,6 +6,7 @@ import guidelines from '../studyGuidelines.json';
 import suite from '../studySelectionsSuite.json';
 import sources from '../studyGuidelinesSuite.json';
 import access from '../guideAccess.json';
+import bookshelf from '../niceBookshelf.json';
 import { studyFor, studyTopics } from '../studyReading';
 
 const locale = vi.hoisted(() => ({ language: 'fr' }));
@@ -41,7 +42,7 @@ describe('Guidance alongside study results', () => {
         'href',
         'https://pubmed.ncbi.nlm.nih.gov/' + item.pmid + '/',
       );
-    } else expect(links).toHaveLength(2);
+    } else expect(links).toHaveLength(bookshelf.some((copy) => copy.slug === item.slug) ? 3 : 2);
     view.rerender(
       <StudyGuidance
         slug={item.slug}
@@ -50,6 +51,48 @@ describe('Guidance alongside study results', () => {
       />,
     );
     expect(view.container.querySelectorAll('a')).toHaveLength(1);
+  });
+  it.each(bookshelf)('keeps the original and opens the exact NICE passage for $slug', (copy) => {
+    const topic = studyTopics().find((study) => study.slug === copy.slug)!;
+    const digest = studyFor(topic.slug, topic.entity)!.compilation.outputSha256;
+    locale.language = 'fr-FR';
+    const view = render(<StudyGuidance slug={copy.slug} compilation={digest} />);
+    fireEvent.click(view.container.querySelector('summary')!);
+    expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', copy.original_url);
+    const link = screen.getByRole('link', { name: /NCBI Bookshelf/ });
+    expect(link).toHaveAttribute(
+      'href',
+      `https://www.ncbi.nlm.nih.gov/sites/books/${copy.book}/#${copy.anchor}`,
+    );
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(link).toHaveTextContent(copy.label);
+    expect(view.container).toHaveTextContent(copy.note.fr);
+    locale.language = 'en';
+    view.rerender(<StudyGuidance slug={copy.slug} compilation={digest} />);
+    expect(view.container).toHaveTextContent(copy.note.en);
+    const original = {
+      ...example,
+      slug: copy.slug,
+      url: copy.original_url,
+      edition: copy.edition,
+      locator: copy.original_locator,
+    };
+    for (const change of [
+      { edition: 'other' },
+      { locator: 'changed' },
+      { url: 'https://example.org/new' },
+    ]) {
+      view.rerender(
+        <StudyGuidance
+          slug={copy.slug}
+          compilation={digest}
+          entries={[{ ...original, ...change }]}
+        />,
+      );
+      expect(screen.queryByText(/NCBI Bookshelf/)).toBeNull();
+    }
+    view.rerender(<StudyGuidance slug={copy.slug} compilation={'0'.repeat(64)} />);
+    expect(screen.queryByText(/NCBI Bookshelf/)).toBeNull();
   });
   it.each(sources.entries)('uses the specific institutional source for $slug', (item) => {
     expect(suite.outputSha256).not.toBe(compilation);

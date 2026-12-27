@@ -10,6 +10,7 @@ import suite4 from './studyGuidelinesSuite4.json';
 import suite5 from './studyGuidelinesSuite5.json';
 import suite6 from './studyGuidelinesSuite6.json';
 import access from './guideAccess.json';
+import bookshelf from './niceBookshelf.json';
 
 type Localized = { fr: string; en: string };
 
@@ -27,15 +28,23 @@ export type StudyGuideline = {
   checked_on: string;
 };
 
+type Reference = Pick<
+  (typeof access)[number],
+  'slug' | 'edition' | 'original_url' | 'original_locator'
+>;
+
+function matchesReference(entry: Reference, item: StudyGuideline) {
+  return (
+    entry.slug === item.slug &&
+    entry.edition === item.edition &&
+    entry.original_url === item.url &&
+    entry.original_locator === item.locator
+  );
+}
+
 function AdditionalAccess({ item }: { item: StudyGuideline }) {
   const { t } = useTranslation();
-  const record = access.find(
-    (entry) =>
-      entry.slug === item.slug &&
-      entry.edition === item.edition &&
-      entry.original_url === item.url &&
-      entry.original_locator === item.locator,
-  );
+  const record = access.find((entry) => matchesReference(entry, item));
   if (!record) return null;
   const pdf = publicationUrl(record.url);
   if (!pdf?.startsWith('https://') || !pdf.endsWith('#page=' + record.page))
@@ -62,6 +71,7 @@ function AdditionalAccess({ item }: { item: StudyGuideline }) {
 function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
+  const copy = bookshelf.find((entry) => matchesReference(entry, item));
   const url = publicationUrl(item.url);
   if (!url?.startsWith('https://') || !['direct', 'context'].includes(item.scope)) {
     return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
@@ -122,6 +132,22 @@ function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string })
             {t('studyGuidance.publisher')}
           </Typography>
           <AdditionalAccess item={item} />
+          {copy && (
+            <Stack>
+              <Link
+                href={`https://www.ncbi.nlm.nih.gov/sites/books/${copy.book}/#${copy.anchor}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{ py: 1.25, minHeight: 44, alignSelf: 'start' }}
+              >
+                NCBI Bookshelf · {copy.label}
+              </Link>
+              <Typography variant="caption" color="text.secondary">
+                {copy.note[lang]} {copy.book} · {t('studyGuidance.checked')}{' '}
+                <time dateTime={copy.checked_on}>{copy.checked_on}</time>
+              </Typography>
+            </Stack>
+          )}
         </Box>
         <Box>
           <Typography variant="body2">{t('studyGuidance.added', { date: addedOn })}</Typography>
