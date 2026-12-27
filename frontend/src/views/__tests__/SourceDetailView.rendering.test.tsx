@@ -170,15 +170,15 @@ describe("SourceDetailView rendering", () => {
         fireEvent.click(mechanismGroup);
       }
 
-      expect(await screen.findByRole("link", { name: "aspirin" })).toHaveAttribute(
+      expect(await screen.findByRole("link", { name: "Aspirin" })).toHaveAttribute(
         "href",
         "/entities/aspirin",
       );
-      expect(screen.getByRole("link", { name: "platelets" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Platelets" })).toHaveAttribute(
         "href",
         "/entities/platelets",
       );
-      expect(screen.getAllByText("(Drug)")).toHaveLength(2);
+      expect(screen.getAllByText("Drug")).toHaveLength(2);
     });
 
     it("highlights and anchors the requested relation from evidence navigation", async () => {

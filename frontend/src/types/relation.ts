@@ -6,6 +6,7 @@ export interface RoleRead {
   weight?: number | null;
   coverage?: number | null;
   entity_slug?: string | null;
+  display_names?: Record<string, string>;
   disagreement?: number | null;
 }
 

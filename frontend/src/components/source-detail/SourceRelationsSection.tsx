@@ -25,6 +25,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import type { RelationRead } from "../../types/relation";
 import { sourceRelationKind } from "./sourceRelationKind";
+import { SourceParticipants } from "./SourceParticipants";
 
 interface SourceRelationsSectionProps {
   relations: RelationRead[];
@@ -61,11 +62,6 @@ export function SourceRelationsSection({
     return notes.en || Object.values(notes)[0] || null;
   };
 
-  const formatRoleTypeLabel = (roleType: string) =>
-    roleType
-      .split(/[_-]+/)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(" ");
 
   const getDirectionBucket = (relation: RelationRead): "supports" | "contradicts" | "other" => {
     if (relation.direction === "supports") {
@@ -304,12 +300,14 @@ export function SourceRelationsSection({
                                   >
                                     {sourceRelationKind(relation.kind, t) || unknownKind}
                                   </Link>
-                                  <Chip
-                                    label={relation.direction}
-                                    size="small"
-                                    color={relation.direction === "supports" ? "success" : relation.direction === "contradicts" ? "error" : "default"}
-                                    sx={{ fontSize: "0.7rem" }}
-                                  />
+                                  {relation.direction && (
+                                    <Chip
+                                      label={relation.direction}
+                                      size="small"
+                                      color={relation.direction === "supports" ? "success" : relation.direction === "contradicts" ? "error" : "default"}
+                                      sx={{ fontSize: "0.7rem" }}
+                                    />
+                                  )}
                                 </Box>
                               }
                               secondary={
@@ -336,26 +334,7 @@ export function SourceRelationsSection({
                                       )}
                                     </>
                                   )}
-                                  <Box component="span" sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                                    {relation.roles.map((role, index) => {
-                                      const entityLabel = role.entity_slug || role.entity_id;
-
-                                      return (
-                                        <Box
-                                          key={index}
-                                          component="span"
-                                          sx={{ display: "inline-flex", alignItems: "baseline", gap: 0.5 }}
-                                        >
-                                          <Link component={RouterLink} to={`/entities/${role.entity_slug || role.entity_id}`}>
-                                            {entityLabel}
-                                          </Link>
-                                          <Typography component="span" variant="caption" color="text.secondary">
-                                            ({formatRoleTypeLabel(role.role_type)})
-                                          </Typography>
-                                        </Box>
-                                      );
-                                    })}
-                                  </Box>
+                                  <SourceParticipants roles={relation.roles} />
                                 </>
                               }
                             />
