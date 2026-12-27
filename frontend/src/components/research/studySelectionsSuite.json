@@ -18,10 +18,12 @@
         "fr": "Les deux résultats proviennent de la même revue et des mêmes essais. Ces rapports ne donnent pas le nombre de cas supplémentaires pour 100 personnes ni le risque à une autre dose.",
         "en": "Both findings come from the same review and trials. These ratios do not give extra cases per 100 people or the risk at another dose."
       },
-      "alert": {
-        "fr": "Le tableau 2 indique 1 654 participants pour chaque comparaison à 60 mg une fois par jour. Ne pas additionner ces effectifs.",
-        "en": "Table 2 reports 1,654 participants for each comparison at 60 mg once daily. Do not add these counts."
-      },
+      "alerts": [
+        {
+          "fr": "Le tableau 2 indique 1 654 participants pour chaque comparaison à 60 mg une fois par jour. Ne pas additionner ces effectifs.",
+          "en": "Table 2 reports 1,654 participants for each comparison at 60 mg once daily. Do not add these counts."
+        }
+      ],
       "results": [
         {
           "claim": "61c366c272e2f7b0",
@@ -108,10 +110,12 @@
         "fr": "La même revue regroupe 15 études à court terme et 7 à plus long terme. Les comparateurs et les échelles varient. Les auteurs jugent les preuves de faible qualité aux deux échéances.",
         "en": "The same review pooled 15 short-term studies and 7 longer-term studies. Controls and scales varied. The authors rated the evidence as low quality at both time points."
       },
-      "alert": {
-        "fr": "Les deux analyses ne suivent pas nécessairement les mêmes personnes. Elles ne démontrent pas que le bénéfice disparaît à trois mois.",
-        "en": "The analyses may include different people. They do not establish that benefit disappears at three months."
-      },
+      "alerts": [
+        {
+          "fr": "Les deux analyses ne suivent pas nécessairement les mêmes personnes. Elles ne démontrent pas que le bénéfice disparaît à trois mois.",
+          "en": "The analyses may include different people. They do not establish that benefit disappears at three months."
+        }
+      ],
       "results": [
         {
           "claim": "3dda6421cdaad68c",

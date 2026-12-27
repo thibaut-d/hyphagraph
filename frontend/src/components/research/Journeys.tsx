@@ -161,7 +161,7 @@ export function Physician({
               </>
             ) : (
               <>
-                {!selection && (
+                {!selection && (stale || related.length === 0) && (
                   <Typography fontWeight={700}>
                     {t(stale ? 'care.stale' : 'journeys.unavailable')}
                   </Typography>

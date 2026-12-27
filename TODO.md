@@ -5,15 +5,34 @@ the meeting, physicians and researchers should be able to explore independently,
 find a question, follow how a reading was built and inspect study results
 and relevant guidance. Other work can proceed in parallel.
 
-- [ ] Integrate Extraction, Research and Physician deliveries from `aa2fcf58`.
+- [x] Integrate Extraction, Research and Physician deliveries from `aa2fcf58`.
   Preserve the public version `677018cc`, live ranking and full graph access.
-- [ ] Add dated guidance by subject alongside the study history in each mode
+- [x] Add dated guidance by subject alongside the study history in each mode
   and on the selected finding. Distinguish direct guidance, related context
   and meta-analyses. Exclude stale selections and unsafe links.
-- [ ] Test French and English, desktop and mobile, both modes, evidence links,
+- [x] Test French and English, desktop and mobile, both modes, evidence links,
   correction and retraction notes, study history and graph navigation. Deploy
   verified changes, check public access, backups and private routes. Record
   results here and in the common folder. No editorial act or shared data edits.
+
+First deployment from `677018cc` to `54798257`, VPS tag `demo-20261227-170655`
+on 27 December. Online 18:08:01 Paris, writes restored at 18:09:34, locks free.
+LIB-H `6f6b3294`, LIB-M `8e25f4a3` and the Extraction deliveries for 8
+readings. Original six remain first. The supplementary pair has its own
+compilation digest `fc5ca4483380159ae86fc6739a4d134291e726ea58fd39670b4352a0335c2e83`.
+The original and supplementary institutional inputs had SHA-256 digests
+`426cbc15d9bbcd026d76cc82fea5a584cd682e4198e9b39cb04d97d61adad027`
+and `1d9ade7bfc644db29412f9e51018cfbba87e2b468012cd8a3a0b3d14586d1b94`.
+227 tests passed, TypeScript, lint and build passed. Chrome checked eight
+questions locally at 1366 and 320 px, then on the public site at 390 px.
+Backups `20261227T170619Z-pre-lib-i-54798257` and `20261227T170724Z-pre-demo-20261227-170655`
+readable. Isolated restore, before, after and final digests match on all
+40 tables at 065. 124 HAS passages, private access 401, zero API/web errors.
+Shared evidence under `.temp/pm-analgesia-20270112/lib-i/avancement.md` in the main tree.
+
+- [ ] LIB-I2 · Check and deploy the independent guidance index, four task
+  links, topic returns and 12 readings with explicit source scopes and
+  independent digests. Preserve current ranking, filters and full graph access.
 
 ## LIB-H · Indexed guidance in the physician view
 

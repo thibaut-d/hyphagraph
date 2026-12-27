@@ -65,6 +65,11 @@ function Location() {
   return <output>{useLocation().search}</output>;
 }
 describe('Research and clinical reading', () => {
+  it('does not announce an absent exercise while listing a matching branch', async () => {
+    topic('exercise', '');
+    expect(await screen.findByRole('link', { name: 'Which studies?' })).toBeVisible();
+    expect(screen.queryByText('journeys.unavailable')).toBeNull();
+  });
   it('uses the question title only for the exact graph pair', async () => {
     topic('fibromyalgia', '&context=fibromyalgia-rapid-screening-tool');
     expect(await screen.findByRole('heading', { name: 'physicianNeeds.diagnosis' })).toBeVisible();

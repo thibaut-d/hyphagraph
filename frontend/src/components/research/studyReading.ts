@@ -2,9 +2,21 @@ import type { InferenceRead } from '../../types/inference';
 import { articleLocation } from './readingTrail';
 import selections from './studySelections.json';
 import suite from './studySelectionsSuite.json';
+import suite2 from './studySelectionsSuite2.json';
+import suite3 from './studySelectionsSuite3.json';
 
-type Topic = (typeof selections.topics)[number] & { alert?: { fr: string; en: string } };
-const batches: (Omit<typeof selections, 'topics'> & { topics: Topic[] })[] = [selections, suite];
+type Study = (typeof selections.topics)[number];
+type Finding = Omit<Study['results'][number], 'i2'> & { i2: number | null };
+type Topic = Omit<Study, 'results'> & {
+  results: Finding[];
+  alerts?: { fr: string; en: string }[];
+};
+const batches: (Omit<typeof selections, 'topics'> & { topics: Topic[] })[] = [
+  selections,
+  suite,
+  suite2,
+  suite3,
+];
 
 export function studyTopics() {
   return batches.flatMap(({ topics }) => topics);

@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { publicationUrl } from './readingTrail';
 import guidelines from './studyGuidelines.json';
 import suite from './studyGuidelinesSuite.json';
+import suite2 from './studyGuidelinesSuite2.json';
+import suite3 from './studyGuidelinesSuite3.json';
 
 type Localized = { fr: string; en: string };
 
@@ -29,7 +31,7 @@ function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string })
     return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
   }
   const kind = item.kind ?? item.scope;
-  if (!['direct', 'context', 'regulatory', 'information'].includes(kind))
+  if (!['direct', 'context', 'regulatory', 'information', 'assessment'].includes(kind))
     return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
   return (
     <Box
@@ -105,7 +107,9 @@ export function StudyGuidance({
   entries?: StudyGuideline[];
 }) {
   const { t } = useTranslation();
-  const batch = [guidelines, suite].find((record) => record.compilationSha256 === compilation);
+  const batch = [guidelines, suite, suite2, suite3].find(
+    (record) => record.compilationSha256 === compilation,
+  );
   if (!batch) return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
   const items = (entries ?? batch.entries).filter((item) => item.slug === slug);
   if (!items.length) return <Typography variant="body2">{t('studyGuidance.missing')}</Typography>;

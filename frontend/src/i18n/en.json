@@ -745,6 +745,7 @@
     "followup": "Which tools can be shared with a patient to monitor fibromyalgia?"
   },
   "physicianFind": {
+    "browseMore": "Browse other study questions",
     "label": "Search by topic or clinical task",
     "example": "Back pain, IBS, referral…",
     "intro": "Explore guidance by clinical task and studies by topic. These readings cannot guide individual care.",
@@ -761,11 +762,13 @@
     "graph": "See topic results in Researcher mode",
     "guideTitle": "Find a reading by topic",
     "guideText": "On the Physician home page, search for “IBS” or “low back pain”. Under the question, check the scope of the institutional source, then open “How this reading was built” to see the versions. Each result links to the article and the full Researcher view.",
-    "guideMore": "The four tasks below open HAS exercises with fictional cases. If your topic has no card, you can still explore results in Researcher mode.",
+    "guideMore": "The four clinical tasks open indexed HAS guidance. Fictional exercises are listed separately. To explore more studies, open “Browse other study questions” on the Physician home page.",
     "open": "Search the Physician space",
     "cases": "HAS exercise with a fictional case"
   },
   "studyGuidance": {
+    "assessment": "Transparency Committee assessment",
+    "assessmentScope": "This HAS assessment describes the role of the medicine. The numerical comparisons come from the meta-analysis.",
     "added": "Reference added on {{date}} after the studies were compiled. The check applies to the cited edition.",
     "direct": "Guidance on the intervention",
     "context": "Related guidance",
@@ -818,7 +821,7 @@
     "physicianHint": "Choose a question to compare study findings and open the original articles. These readings cannot guide individual care.",
     "readHAS": "Read the HAS position · Expert consensus, p. 172 (French)",
     "status": "Research material without clinical sign-off by the team. No individual treatment advice.",
-    "unavailable": "No institutional guidance linked to this selection.",
+    "unavailable": "No fictional HAS exercise matches this selection.",
     "studies": "Published findings",
     "studiesHint": "Graph findings with located excerpts. Comparators, time points and scales may differ.",
     "explore": "Explore in the graph",

@@ -745,6 +745,7 @@
     "followup": "Quels outils de suivi partager avec une personne atteinte de fibromyalgie ?"
   },
   "physicianFind": {
+    "browseMore": "Parcourir les autres questions étudiées",
     "label": "Rechercher un sujet ou un besoin",
     "example": "Lombalgie, SII, orienter…",
     "intro": "Explorez les recommandations par besoin et les études par sujet. Ces lectures ne permettent pas de décider de soins individuels.",
@@ -761,11 +762,13 @@
     "graph": "Voir les résultats du sujet en mode Chercheur",
     "guideTitle": "Retrouver une lecture par sujet",
     "guideText": "Sur l’accueil Médecin, recherchez « SII » ou « lombalgie ». Sous la question, ouvrez le repère institutionnel pour connaître sa portée, puis « Comment cette lecture a été construite » pour consulter les versions. Chaque résultat donne accès à l’article et au détail en mode Chercheur.",
-    "guideMore": "Les quatre entrées ci-dessous ouvrent des exercices HAS sur des cas fictifs. Si votre sujet n’a pas de fiche, vous pouvez consulter les résultats du graphe en mode Chercheur.",
+    "guideMore": "Les quatre besoins ouvrent les passages indexés des recommandations HAS. Les exercices sur cas fictifs sont séparés. Pour les autres études, ouvrez « Parcourir les autres questions étudiées » sur l’accueil Médecin.",
     "open": "Rechercher dans l’espace Médecin",
     "cases": "Exercice HAS sur un cas fictif"
   },
   "studyGuidance": {
+    "assessment": "Avis de la Commission de la transparence",
+    "assessmentScope": "Cet avis de la HAS précise la place du médicament. Les comparaisons chiffrées proviennent de la méta-analyse.",
     "added": "Repère ajouté le {{date}} après la compilation des études. Le contrôle porte sur l’édition citée.",
     "direct": "Recommandation sur l’intervention",
     "context": "Recommandation de contexte",
@@ -818,7 +821,7 @@
     "physicianHint": "Choisissez une question pour comparer les résultats et lire les articles. Ces lectures ne permettent pas de décider de soins individuels.",
     "readHAS": "Lire la position de la HAS · Accord d’experts, p. 172",
     "status": "Document de recherche sans validation clinique par l’équipe. Aucune décision individuelle.",
-    "unavailable": "Aucune fiche institutionnelle reliée à cette sélection.",
+    "unavailable": "Aucun exercice HAS sur cas fictif ne correspond à cette sélection.",
     "studies": "Résultats des publications",
     "studiesHint": "Sélection du graphe avec extraits localisés. Les comparateurs, délais et échelles peuvent varier.",
     "explore": "Explorer dans le graphe",

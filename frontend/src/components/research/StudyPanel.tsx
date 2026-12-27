@@ -27,16 +27,16 @@ export function StudyPanel({
   const base = '/?' + topicQuery(study.slug, params);
   const retracted = study.slug === 'chronic-low-back-pain';
   const corrected = study.slug === 'fibromyalgia';
-  const flagged = corrected || study.slug === 'ankylosing-spondylitis' || !!study.alert;
+  const flagged = corrected || study.slug === 'ankylosing-spondylitis' || !!study.alerts?.length;
   const limitation = (
     <Alert severity={retracted ? 'error' : 'warning'} role="note">
       {retracted && <Typography fontWeight={700}>{study.answer[lang]}</Typography>}
       {study.limits[lang]}
-      {study.alert && (
-        <Typography variant="body2" mt={1}>
-          {study.alert[lang]}
+      {study.alerts?.map((warning) => (
+        <Typography variant="body2" mt={1} key={warning.fr}>
+          {warning[lang]}
         </Typography>
-      )}
+      ))}
       {retracted && (
         <Link
           sx={{ display: 'block', mt: 1 }}
@@ -118,7 +118,7 @@ export function StudyPanel({
                   {t('study.comparator')} {pin.comparator[lang]}
                 </Typography>
                 <Typography fontWeight={600}>{pin.finding[lang]}</Typography>
-                {!physician && !pin.finding[lang].includes('I²') && (
+                {!physician && pin.i2 !== null && !pin.finding[lang].includes('I²') && (
                   <Typography variant="body2">
                     {t('study.heterogeneity')} I² = {pin.i2.toLocaleString(lang)} %
                   </Typography>

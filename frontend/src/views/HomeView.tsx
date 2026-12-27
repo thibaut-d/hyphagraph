@@ -30,7 +30,7 @@ import { ReadingModes, EditorialLinks } from '../components/research/Journeys';
 import { ReadingState } from '../components/research/ReadingState';
 import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
-import { studyFor } from '../components/research/studyReading';
+import { studyFor, studyTopics } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
 import { PhysicianNeeds } from '../components/research/PhysicianNeeds';
 
@@ -137,6 +137,12 @@ function ResearchHome() {
   const concepts = suggestions.filter(
     (item) => !questions.some((study) => study.entity === item.id),
   );
+  const otherQuestions =
+    physician && !term && ready && concepts.length && !emptyGraph
+      ? studyTopics().filter(
+          (study) => !concepts.some((item) => item.id === study.entity || item.slug === study.slug),
+        )
+      : [];
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 1000, mx: 'auto', overflowWrap: 'anywhere' }}>
       <Stack spacing={1}>
@@ -182,6 +188,31 @@ function ResearchHome() {
           }}
         />
       </Box>
+      {otherQuestions.length > 0 && (
+        <Box component="details" sx={{ bgcolor: 'background.paper', borderRadius: 2, px: 2 }}>
+          <Box
+            component="summary"
+            sx={{ cursor: 'pointer', color: 'primary.main', fontWeight: 700, py: 1.5 }}
+          >
+            {t('physicianFind.browseMore')} ({otherQuestions.length})
+          </Box>
+          <Stack divider={<Divider />}>
+            {otherQuestions.map((study) => (
+              <ListItemButton
+                key={study.slug}
+                component={RouterLink}
+                to={'/?' + new URLSearchParams({ mode: 'physician', topic: study.slug })}
+                sx={{ px: 0, minHeight: 48, gap: 1 }}
+              >
+                <Typography color="primary" variant="body2" flex={1}>
+                  {study.question[language === 'fr' ? 'fr' : 'en']}
+                </Typography>
+                <Next color="primary" />
+              </ListItemButton>
+            ))}
+          </Stack>
+        </Box>
+      )}
       {physician && (term || inPathway) && (
         <Link
           component={RouterLink}

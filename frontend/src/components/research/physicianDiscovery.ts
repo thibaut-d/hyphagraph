@@ -4,6 +4,13 @@ import { studyTopics } from './studyReading';
 // These terms only link to a question. studyReading still checks the exact
 // graph identity, revisions and excerpts before displaying either result.
 const topics: Record<string, string> = {
+  'chronic-migraine': 'migraine chronique botox',
+  'myalgic-encephalomyelitis-chronic-fatigue-syndrome':
+    'encéphalomyélite myalgique syndrome de fatigue chronique EM SFC ME CFS',
+  'chronic-prostatitis-chronic-pelvic-pain-syndrome':
+    'prostatite chronique syndrome de douleur pelvienne chronique CPPS',
+  'complex-regional-pain-syndrome':
+    'syndrome douloureux régional complexe SDRC algodystrophie CRPS',
   fibromyalgia: 'fibromyalgie fibromyalgia fibro acupuncture',
   pain: 'douleur pain rTMS stimulation magnétique transcrânienne',
   endometriosis: 'endométriose endometriosis compléments alimentaires supplements',

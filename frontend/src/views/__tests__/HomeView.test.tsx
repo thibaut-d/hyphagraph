@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 import { HomeView } from "../HomeView";
+import { studyTopics } from "../../components/research/studyReading";
 import * as entitiesApi from "../../api/entities";
 import * as sourcesApi from "../../api/sources";
 import * as relationsApi from "../../api/relations";
@@ -10,6 +11,8 @@ import * as relationsApi from "../../api/relations";
 vi.mock("../../api/entities");
 vi.mock("../../api/sources");
 vi.mock("../../api/relations");
+vi.mock("../../api/entityTerms", () => ({ listEntityTerms: async () => [] }));
+vi.mock("../../api/physicianExamples", () => ({ listPhysicianExamples: async () => [] }));
 const authState = vi.hoisted(() => ({ user: null as null | { is_superuser: boolean } }));
 vi.mock("../../auth/AuthContext", () => ({ useAuthContext: () => ({ user: authState.user }) }));
 vi.mock("../../notifications/NotificationContext", () => ({
@@ -25,6 +28,7 @@ vi.mock("react-i18next", async (importOriginal) => {
   return {
     ...actual,
     useTranslation: () => ({
+      i18n: { language: "en" },
       t: (_key: string, fallback?: string | Record<string, unknown>) => {
         if (typeof fallback === "string") {
           return fallback;
@@ -35,9 +39,9 @@ vi.mock("react-i18next", async (importOriginal) => {
   };
 });
 
-function renderView() {
+function renderView(path = "/") {
   return render(
-    <MemoryRouter initialEntries={["/"]}>
+    <MemoryRouter initialEntries={[path]}>
       <HomeView />
     </MemoryRouter>,
   );
@@ -64,6 +68,43 @@ describe("HomeView", () => {
       limit: 1,
       offset: 0,
     });
+  });
+
+  it("shows only the questions outside the current six favourites and keeps search separate", async () => {
+    const studies = studyTopics();
+    // Popularity differs from the compilation order, including a newer topic in the six.
+    const favourites = studies.slice(-6);
+    const others = studies.slice(0, -6);
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+      items: favourites.map(({ slug, entity }) => ({
+        slug, id: entity, status: "confirmed", created_at: "", updated_at: "",
+      })),
+      total: studies.length, limit: 6, offset: 0,
+    });
+    renderView("/?mode=physician");
+    const toggle = await screen.findByText(/physicianFind.browseMore/);
+    const panel = toggle.closest("details")!;
+    expect(panel.open).toBe(false);
+    fireEvent.click(toggle);
+    expect(panel.open).toBe(true);
+    expect(within(panel).getAllByRole("link")).toHaveLength(others.length);
+    for (const study of others) {
+      expect(within(panel).getByText(study.question.en).closest("a")).toHaveAttribute(
+        "href", "/?mode=physician&topic=" + study.slug,
+      );
+    }
+    for (const study of favourites) {
+      expect(screen.getAllByText(study.question.en)).toHaveLength(1);
+      expect(within(panel).queryByText(study.question.en)).toBeNull();
+    }
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "migraine" } });
+    expect(screen.queryByText(/physicianFind.browseMore/)).toBeNull();
+  });
+
+  it("does not advertise local questions on an empty physician graph", async () => {
+    renderView("/?mode=physician");
+    expect(await screen.findByText(/No data yet/)).toBeVisible();
+    expect(screen.queryByText(/physicianFind.browseMore/)).toBeNull();
   });
 
   it("shows an empty-state message when no entities or sources exist", async () => {
