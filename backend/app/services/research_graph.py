@@ -12,15 +12,18 @@ from app.models.research_graph import ResearchGraphRevision as Revision
 from app.schemas.finding_request import Evidence
 from app.schemas.inference import InferenceRead
 from app.schemas.research_graph import (
+    EvidenceChange,
     FindingRef,
     GraphAppend,
     GraphCreate,
     GraphSnapshot,
     GraphVersion,
+    Reassess,
     SelectedReading,
 )
 from app.services.inference.claims import statement_kind
 from app.services.inference_service import InferenceService
+from app.services.research_impact import changes_for, source_versions
 from app.utils.errors import AppException, ErrorCode
 
 
@@ -38,7 +41,12 @@ def _missing() -> AppException:
     return AppException(404, ErrorCode.NOT_FOUND, "Research graph or version not found")
 
 
-def _version(graph: Graph, revision: Revision) -> GraphVersion:
+def _version(
+    graph: Graph,
+    revision: Revision,
+    changes: list[EvidenceChange] | None = None,
+    actor: UUID | None = None,
+) -> GraphVersion:
     if graph.entity_id is None:
         raise _missing()
     return GraphVersion(
@@ -49,6 +57,8 @@ def _version(graph: Graph, revision: Revision) -> GraphVersion:
         based_on=revision.based_on,
         created_at=utc(revision.created_at),
         count=len(revision.pins),
+        changes=changes or [],
+        can_reassess=bool(changes and revision.is_current and actor == graph.owner_id),
     )
 
 
@@ -73,7 +83,12 @@ class ResearchGraphService:
         if entity_id is not None:
             query = query.where(Graph.entity_id == entity_id)
         rows = await self.db.execute(query.order_by(Revision.created_at.desc(), Graph.id))
-        return [_version(graph, revision) for graph, revision in rows]
+        entries = rows.all()
+        changes = await changes_for(self.db, [r for _, r in entries])
+        return [
+            _version(graph, revision, changes.get(revision.id), self.owner)
+            for graph, revision in entries
+        ]
 
     async def history(self, graph_id: UUID) -> list[GraphVersion]:
         rows = await self.db.execute(
@@ -99,6 +114,10 @@ class ResearchGraphService:
     async def snapshot(self, graph: Graph, revision: Revision) -> GraphSnapshot:
         """Caller authorizes the graph revision. A separate grant controls exchange links."""
         snapshot = _snapshot(graph, revision)
+        snapshot.changes = (await changes_for(self.db, [revision])).get(revision.id, [])
+        snapshot.can_reassess = bool(
+            snapshot.changes and revision.is_current and self.owner == graph.owner_id
+        )
         rows = await self.db.execute(
             select(SelectionReading, FindingRequest)
             .join(FindingRequest, FindingRequest.id == SelectionReading.request_id)
@@ -181,6 +200,39 @@ class ResearchGraphService:
         await self.db.commit()
         return result
 
+    async def reassess(self, graph_id: UUID, data: Reassess) -> GraphSnapshot:
+        """Create a private successor only for the editions the owner actually inspected."""
+        graph, base = await self.owned_version(graph_id, data.expected_version)
+        if not base.is_current:
+            raise AppException(
+                409, ErrorCode.DATABASE_CONSTRAINT_VIOLATION, "A newer version exists"
+            )
+        snapshot = await self.snapshot(graph, base)
+        if (
+            not snapshot.can_reassess
+            or any(c.reselect for c in snapshot.changes)
+            or data.editions != {c.source_id: c.current for c in snapshot.changes}
+        ):
+            raise ChangedEvidence()
+        await self.checked_reading(snapshot.entity_id, snapshot.pins)
+        child = await self.stage_revision(
+            graph,
+            GraphAppend(
+                expected_version=base.number,
+                based_on=base.number,
+                pins=snapshot.pins,
+                drop_readings=[rid for c in snapshot.changes for rid in c.selected],
+            ),
+        )
+        # Recheck the whole boundary, including omitted publications, before committing.
+        if (await changes_for(self.db, [base])).get(base.id, []) != snapshot.changes:
+            raise ChangedEvidence()
+        result = await self.snapshot(graph, child)
+        if result.changes:
+            raise ChangedEvidence()
+        await self.db.commit()
+        return result
+
     async def stage_revision(self, graph: Graph, data: GraphAppend) -> Revision:
         """Append already checked pins. The caller commits all related changes together."""
         # Compare-and-swap the current pointer in the same transaction as the insert.
@@ -202,7 +254,8 @@ class ResearchGraphService:
         child = await self._store(graph, data.pins, data.expected_version + 1, data.based_on)
         # Restore from the chosen base, never from a later revision or a different graph.
         rows = await self.db.execute(
-            select(SelectionReading, Revision.pins)
+            select(SelectionReading, Revision.pins, FindingRequest.evidence)
+            .join(FindingRequest, FindingRequest.id == SelectionReading.request_id)
             .join(Revision, Revision.id == SelectionReading.revision_id)
             .where(Revision.graph_id == graph.id, Revision.number == data.based_on)
         )
@@ -211,8 +264,12 @@ class ResearchGraphService:
             for p in data.pins
             if p.relation not in data.drop_readings
         }
-        for link, original in rows:
-            if kept.get(link.relation_id) in original:
+        for link, original, evidence in rows:
+            if (
+                kept.get(link.relation_id) in original
+                and child.source_versions.get(evidence["pin"]["source"])
+                == evidence["source_revision"]
+            ):
                 self.db.add(
                     SelectionReading(
                         revision_id=child.id,
@@ -231,7 +288,12 @@ class ResearchGraphService:
         number: int,
         based_on: int | None,
     ) -> Revision:
+        sources = {pin.source for pin in pins}
+        editions = await source_versions(self.db, sources)
+        if len(editions) != len(sources):
+            raise ChangedEvidence()
         revision = Revision(
+            source_versions=editions,
             graph_id=graph.id,
             created_by_user_id=self.owner,
             number=number,

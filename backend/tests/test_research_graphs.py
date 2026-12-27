@@ -474,6 +474,28 @@ def test_selection_reading_migration_preserves_cards():
         assert not sa.inspect(connection).has_table("selection_readings")
 
 
+def test_source_baseline_migration_preserves_legacy_selections():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "057_selection_sources.py"
+    spec = spec_from_file_location(path.stem, path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        connection.execute(
+            sa.text("create table research_graph_revisions (id char(32) primary key)")
+        )
+        connection.execute(sa.text("insert into research_graph_revisions values ('saved')"))
+        migration.op = Operations(MigrationContext.configure(connection))
+        migration.upgrade()
+        assert (
+            connection.scalar(
+                sa.text("select id from research_graph_revisions where source_versions is null")
+            )
+            == "saved"
+        )
+        migration.downgrade()
+        assert connection.scalar(sa.text("select id from research_graph_revisions")) == "saved"
+
+
 REVIEWS = URL + "/reviews"
 
 
@@ -889,6 +911,175 @@ async def test_reading_from_answer_to_cited_card(graph_case, db_session, switch)
     assert (
         await client.post(
             cards, headers=author, json=dict(action="submit", draft_id=history[0]["id"])
+        )
+    ).status_code == 422
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("index", [0, 1])
+async def test_impact_reassessment_is_private_versioned_and_scoped(graph_case, db_session, index):
+    client, owner, peer, other, data, _ = await _submit_case(graph_case, db_session)
+    _, _, body = graph_case
+    sent = (await client.post(REVIEWS, headers=owner, json=data)).json()
+    path = REVIEWS + "/" + sent["id"]
+    await client.post(path + "/decision", headers=peer, json={"action": "ready", "reason": "Test"})
+    card = (await client.post(path + "/cards", headers=owner, json=CARD)).json()["cards"][0]
+    pin = body["pins"][index]
+    private = (
+        await client.post(
+            URL, headers=owner, json={**body, "name": "Other selection", "pins": [pin]}
+        )
+    ).json()
+    assert (await client.get(REVIEWS, headers=peer)).json()[0]["version"]["changes"] == []
+    await SourceService(db_session).update(
+        UUID(pin["source"]),
+        SourceWrite(kind="study", title="Revised", url="https://example.org/revised"),
+    )
+    library = (await client.get(URL, headers=owner)).json()
+    assert len(library) == 2 and all(len(g["changes"]) == 1 for g in library)
+    assert (await client.get(URL, headers=peer)).json() == []
+    assert (await client.get(REVIEWS, headers=other)).json() == []
+    own = (await client.get(REVIEWS, headers=owner)).json()[0]
+    review = (await client.get(REVIEWS, headers=peer)).json()[0]
+    assert own["has_card"] and not review["has_card"]
+    assert own["card_stage"] is None and review["card_stage"] is None
+    assert own["version"]["can_reassess"] and not review["version"]["can_reassess"]
+    change = own["version"]["changes"][0]
+    assert change["previous"] != change["current"] and change["source_id"] == pin["source"]
+    assert "bibliography" in change["fields"]
+    assert change["selected" if index == 0 else "omitted"] == [pin["relation"]]
+    assert not change["finding_changed"]
+    assert (
+        await client.post(REVIEWS, headers=owner, json=dict(data, graph_id=private["graph_id"]))
+    ).status_code == 422
+    route = URL + "/" + data["graph_id"] + "/reassess"
+    action = {"expected_version": 1, "editions": {pin["source"]: change["current"]}}
+    assert (await client.post(route, headers=peer, json=action)).status_code == 404
+    assert (
+        await client.post(
+            route, headers=owner, json=dict(action, editions={pin["source"]: change["previous"]})
+        )
+    ).status_code == 422
+    response = await client.post(route, headers=owner, json=action)
+    assert response.status_code == 201, response.text
+    successor = response.json()
+    assert successor["based_on"] == 1 and successor["number"] == 2
+    assert not successor["changes"] and successor["pins"] == sent["version"]["pins"]
+    assert (await client.post(route, headers=owner, json=action)).status_code == 409
+    historical = (await client.get(path, headers=owner)).json()
+    assert historical["changed"] and not historical["version"]["can_reassess"]
+    assert historical["cards"] == [card]
+    assert len((await client.get(REVIEWS, headers=peer)).json()) == 1
+    fresh = (await client.post(REVIEWS, headers=owner, json=dict(data, number=2))).json()
+    assert not fresh["changed"] and not fresh["cards"] and fresh["decision"] is None
+
+
+@pytest.mark.asyncio
+async def test_document_only_update_keeps_old_citation_out_of_successor(graph_case, db_session):
+    client, author, peer, _, submission, _ = await _submit_case(graph_case, db_session)
+    _, _, body = graph_case
+    pin = body["pins"][1]
+    inbox = URL + "/requests"
+    target = {"entity_id": body["entity_id"], "pin": pin}
+    preview = (await client.post(inbox + "/preview", headers=author, json=target)).json()
+    sent = (
+        await client.post(
+            inbox,
+            headers=author,
+            json=dict(
+                target,
+                reason="Timing",
+                proposal="Final visit",
+                reviewer_id=submission["reviewer_id"],
+                fingerprint=preview["fingerprint"],
+            ),
+        )
+    ).json()
+    request = inbox + "/" + sent["id"]
+    await client.post(request + "/reply", headers=peer, json={"response": "Check the source"})
+    graph = (
+        await client.post(request + "/select", headers=author, json={"name": "Follow-up"})
+    ).json()
+    review = (
+        await client.post(
+            REVIEWS, headers=author, json=dict(submission, graph_id=graph["graph_id"])
+        )
+    ).json()
+    path = REVIEWS + "/" + review["id"]
+    await client.post(
+        path + "/decision",
+        headers=peer,
+        json=dict(action="ready", reason="Drafting only", accept_readings=[pin["relation"]]),
+    )
+    citation = {"field": "limits", "relation": pin["relation"]}
+    saved = (
+        await client.post(path + "/cards", headers=author, json=dict(CARD, citations=[citation]))
+    ).json()["cards"][0]
+    await client.post(
+        path + "/cards", headers=author, json=dict(action="submit", draft_id=saved["id"])
+    )
+    old = await db_session.get(SourceRevision, UUID(sent["evidence"]["source_revision"]))
+    old.is_current = False
+    await db_session.flush()
+    current = SourceRevision(
+        source_id=old.source_id,
+        title=old.title,
+        url=old.url,
+        kind=old.kind,
+        year=old.year,
+        authors=old.authors,
+        summary=old.summary,
+        trust_level=old.trust_level,
+        calculated_trust_level=old.calculated_trust_level,
+        document_text="Expanded full text",
+        status="confirmed",
+        is_current=True,
+    )
+    db_session.add(current)
+    await db_session.commit()
+    for actor in (author, peer):
+        item = (await client.get(REVIEWS, headers=actor)).json()[0]
+        assert item["has_card"] and item["card_stage"] is None
+        change = item["version"]["changes"][0]
+        assert change["fields"] == ["document"] and not change["finding_changed"]
+        assert change["previous"] == str(old.id) and change["current"] == str(current.id)
+    assert (
+        await client.post(
+            path + "/cards",
+            headers=peer,
+            json=dict(action="approve", reason="Check", draft_id=saved["id"]),
+        )
+    ).status_code == 422
+    renewed = await client.post(
+        URL + "/" + graph["graph_id"] + "/reassess",
+        headers=author,
+        json=dict(expected_version=1, editions={pin["source"]: str(current.id)}),
+    )
+    assert renewed.status_code == 201, renewed.text
+    assert not renewed.json()["readings"] and not renewed.json()["changes"]
+    previous = (await client.get(path, headers=peer)).json()
+    assert previous["version"]["readings"][0]["request_id"] == sent["id"]
+    assert previous["cards"][0]["citations"] == [citation] and previous["changed"]
+
+
+@pytest.mark.asyncio
+async def test_missing_edition_requires_reselection(graph_case, db_session):
+    client, (author, _), body = graph_case
+    saved = (await client.post(URL, headers=author, json=body)).json()
+    source = body["pins"][0]["source"]
+    await db_session.execute(
+        sa.update(SourceRevision)
+        .where(SourceRevision.source_id == UUID(source))
+        .values(is_current=False)
+    )
+    await db_session.commit()
+    change = (await client.get(URL, headers=author)).json()[0]["changes"][0]
+    assert change["current"] is None and change["reselect"]
+    assert (
+        await client.post(
+            URL + "/" + saved["graph_id"] + "/reassess",
+            headers=author,
+            json={"expected_version": 1, "editions": {source: None}},
         )
     ).status_code == 422
 

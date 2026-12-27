@@ -8,7 +8,24 @@ export interface FindingRef {
   revision: string;
 }
 
+export interface EvidenceChange {
+  source_id: string;
+  previous: string | null;
+  current: string | null;
+  title: string | null;
+  year: number | null;
+  previous_date: string | null;
+  current_date: string | null;
+  fields: string[];
+  selected: string[];
+  omitted: string[];
+  finding_changed: boolean;
+  reselect: boolean;
+}
+
 export interface GraphVersion {
+  changes?: EvidenceChange[];
+  can_reassess?: boolean;
   graph_id: string;
   entity_id: string;
   name: string;
@@ -39,6 +56,11 @@ const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
+  reassess: (snapshot: GraphSnapshot) =>
+    post(root + '/' + encodeURIComponent(snapshot.graph_id) + '/reassess', {
+      expected_version: snapshot.number,
+      editions: Object.fromEntries((snapshot.changes ?? []).map((c) => [c.source_id, c.current])),
+    }),
   selectProposal: (
     id: string,
     target: ({ name: string } | { graph_id: string; expected_version: number }) & {

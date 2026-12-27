@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ImpactDetails } from './EvidenceImpact';
 import { CitationEditor, ReadingSources } from './SelectionReadings';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -103,7 +104,9 @@ export function PractitionerCard({ item, reading, reload }: Props) {
           {latest && ' · ' + t(key + 'revision', { number: latest.number })}
         </Typography>
       </Stack>
-      {blocked ? (
+      {item.version.changes?.length ? (
+        <ImpactDetails snapshot={item.version} card={latest} received={item.received} />
+      ) : blocked ? (
         <Alert severity="warning">{t(key + 'blocked')}</Alert>
       ) : (
         <Typography

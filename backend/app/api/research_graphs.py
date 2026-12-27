@@ -26,6 +26,7 @@ from app.schemas.research_graph import (
     GraphSnapshot,
     GraphVersion,
     NewSelection,
+    Reassess,
 )
 from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
@@ -85,6 +86,13 @@ async def read(
     graphs: ResearchGraphService = Depends(service),
 ) -> GraphSnapshot:
     return await graphs.read(graph_id, number)
+
+
+@router.post("/{graph_id}/reassess", status_code=201)
+async def reassess(
+    graph_id: UUID, data: Reassess, graphs: ResearchGraphService = Depends(service)
+) -> GraphSnapshot:
+    return await graphs.reassess(graph_id, data)
 
 
 @router.post("/{graph_id}/versions", status_code=201)

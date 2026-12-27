@@ -40,6 +40,7 @@ from app.services.research_graph import (
     _version,
     utc,
 )
+from app.services.research_impact import changes_for
 from app.utils.errors import AppException, ErrorCode
 
 
@@ -60,6 +61,8 @@ class ResearchReviewService:
     async def _context(
         self, snapshot: GraphSnapshot
     ) -> tuple[list[dict[str, str]], dict[UUID, RelationRead]]:
+        if snapshot.changes:
+            raise ChangedEvidence()
         # Freeze the IDs of omitted evidence too. A new counterexample changes the review.
         reading = await self.graphs.checked_reading(snapshot.entity_id, snapshot.pins)
         selected = {pin.claim for pin in snapshot.pins}
@@ -133,6 +136,7 @@ class ResearchReviewService:
             .order_by(ResearchDecision.action.is_not(None), ResearchReview.created_at.desc())
         )
         entries = rows.all()
+        changes = await changes_for(self.db, [r for _, _, r, _, _ in entries])
         stages = await practitioner_card.stages(
             self.db, self.actor, [key for *_, key in entries if key is not None]
         )
@@ -152,15 +156,16 @@ class ResearchReviewService:
                         state == ("propose" if review.reviewer_id == self.actor else "return")
                         for state in pending.get(review.id, {}).values()
                     )
-                    if revision.is_current and action != "revise"
+                    if revision.is_current and action != "revise" and revision.id not in changes
                     else 0
                 ),
-                card_stage=stages.get(key),
+                has_card=key in stages,
+                card_stage=stages.get(key) if revision.id not in changes else None,
                 id=review.id,
                 received=review.reviewer_id == self.actor,
                 submitted_at=utc(review.created_at),
                 question=review.question,
-                version=_version(graph, revision),
+                version=_version(graph, revision, changes.get(revision.id), self.actor),
                 action=action,
             )
             for review, graph, revision, action, key in entries
@@ -441,6 +446,7 @@ class ResearchReviewService:
             await practitioner_card.apply(self.db, self.actor, decision.id, card)
         if decision and decision.action == "ready":
             result.cards = await practitioner_card.history(self.db, self.actor, decision.id)
+            result.has_card = bool(result.cards)
             if not result.changed and not result.passage_hold:
                 result.card_stage = practitioner_card.current_stage(result.cards)
         if command or card:

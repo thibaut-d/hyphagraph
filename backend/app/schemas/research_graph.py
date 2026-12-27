@@ -61,7 +61,29 @@ class GraphAppend(SelectionWrite):
     based_on: int = Field(ge=1)
 
 
+class EvidenceChange(Schema):
+    source_id: UUID
+    previous: UUID | None
+    current: UUID | None
+    previous_date: datetime | None = None
+    current_date: datetime | None = None
+    title: str | None = None
+    year: int | None = None
+    selected: list[UUID] = Field(default_factory=list)
+    omitted: list[UUID] = Field(default_factory=list)
+    finding_changed: bool = False
+    reselect: bool = False
+    fields: list[str] = Field(default_factory=list)
+
+
+class Reassess(Schema):
+    expected_version: int = Field(ge=1)
+    editions: dict[UUID, UUID | None] = Field(min_length=1)
+
+
 class GraphVersion(Schema):
+    changes: list[EvidenceChange] = Field(default_factory=list)
+    can_reassess: bool = False
     graph_id: UUID
     entity_id: UUID
     name: str

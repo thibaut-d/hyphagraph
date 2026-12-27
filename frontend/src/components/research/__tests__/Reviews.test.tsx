@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { researchReviews, type ReviewDetail } from '../../../api/researchReviews';
 import { Reviews } from '../Reviews';
+import { ImpactQueue } from '../EvidenceImpact';
+import { researchGraphs } from '../../../api/researchGraphs';
 
 vi.mock('../../../auth/AuthContext', () => ({
   useAuthContext: () => ({ user: { id: 'viewer' }, loading: false }),
@@ -70,6 +72,26 @@ const item: ReviewDetail = {
   },
 };
 
+const changedVersion = {
+  ...item.version,
+  changes: [
+    {
+      source_id: 's',
+      title: 'Revised review',
+      year: 2022,
+      previous_date: '2026-01-01',
+      current_date: '2026-01-02',
+      previous: 'old',
+      current: 'new',
+      fields: ['document'],
+      finding_changed: false,
+      reselect: false,
+      selected: ['r'],
+      omitted: [],
+    },
+  ],
+};
+
 const linkedVersion = {
   ...item.version,
   readings: [
@@ -119,6 +141,32 @@ describe('reviewing a submitted version', () => {
         ['r'],
       ),
     );
+  });
+  it('counts each selection once and only exposes a visible card', () => {
+    const second = { ...changedVersion, graph_id: 'other', name: 'Another graph' };
+    render(
+      <MemoryRouter>
+        <ImpactQueue
+          library={[changedVersion, second]}
+          items={[{ ...item, version: changedVersion, has_card: true }]}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByText(/Revised review/)).toHaveLength(1);
+    expect(screen.getAllByText('impact.inspect')).toHaveLength(2);
+    expect(screen.getAllByText('impact.card')).toHaveLength(1);
+  });
+  it('requires an explicit owner action before creating the successor', async () => {
+    const start = vi
+      .spyOn(researchGraphs, 'reassess')
+      .mockResolvedValue({ ...item.version, number: 2 });
+    const version = { ...changedVersion, can_reassess: true };
+    await open({ ...item, version, received: false, changed: true });
+    fireEvent.click(screen.getByText('impact.start'));
+    expect(start).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('impact.create'));
+    await waitFor(() => expect(start).toHaveBeenCalledWith(version));
+    start.mockRestore();
   });
   it('only offers correction when the selected passage conflicts', async () => {
     await open({ ...item, passage_hold: true });
@@ -355,6 +403,20 @@ describe('practitioner wording', () => {
         reason: 'Wording checked',
       }),
     );
+  });
+  it('connects the changed publication to the cited section and blocks editorial actions', async () => {
+    await cardPage({
+      ...clearance,
+      version: { ...linkedVersion, changes: changedVersion.changes },
+      changed: true,
+      cards: [{ ...draft, citations: [{ relation: 'r', field: 'limits' }] }],
+    });
+    expect(screen.getByText('impact.cardHold')).toBeVisible();
+    expect(screen.getByText('impact.section')).toBeVisible();
+    expect(screen.getByText('impact.wait')).toBeVisible();
+    expect(screen.queryByText('impact.start')).toBeNull();
+    expect(screen.queryByText('practitionerCard.record')).toBeNull();
+    expect(screen.queryByText('practitionerCard.edit')).toBeNull();
   });
   it('shows only history after drift and suppresses active approval', async () => {
     await cardPage({

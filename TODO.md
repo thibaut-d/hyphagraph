@@ -1,3 +1,9 @@
+## Reassessment after a publication revision · implementation plan
+
+- [ ] ALG-CORE-24 · Track the source editions of new private selections. Compare the retained and omitted evidence of submitted reviews against current revisions in batches. Respect private draft visibility, distinguish changed records from scientific conclusions, and keep the original evidence inspectable.
+- [ ] ALG-CORE-25 · Group work by publication in Prepare and Review. Show affected selections, accessible card versions and cited sections. Prevent reuse of stale decisions. Let the owner start a new private revision for a fresh review while preserving the original and leaving outdated interpretations behind.
+- [ ] ALG-CORE-26 · Test new editions, missing evidence, permissions, concurrency, immutable history and a mobile rehearsal on real acupuncture material. Simulate the change outside the public corpus. Verify dev before promotion and perform read-only checks on the public site.
+
 ## From a reviewed suggestion to a cited practitioner draft · 27 December 2026 UTC
 
 - [x] ALG-CORE-21 · [Private selection](docs/product/UX.md#using-a-reviewed-suggestion-in-a-practitioner-draft). Only the author can attach the latest answered proposal. Add to a new or existing selection. Carry links on identical pins when editing or restoring. Removing the proposal keeps the original finding. Preserve the request and previous revisions.
