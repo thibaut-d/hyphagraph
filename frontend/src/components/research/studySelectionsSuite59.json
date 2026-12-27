@@ -1,7 +1,7 @@
 {
   "model": "GPT-6 (Codex)",
   "date": "2026-12-27",
-  "outputSha256": "7b4f467592e8b86ba0eb7c13fbd15b671c382063f857021b2bee5040c1084059",
+  "outputSha256": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
   "topics": [
     {
       "slug": "probiotics-plus-routine-pharmacotherapy",
@@ -11,17 +11,17 @@
         "en": "IBS · probiotics combined with usual drugs — what did the review find?"
       },
       "answer": {
-        "fr": "Le réseau indique plus de réponses sous traitement combiné. Les rapports sont présentés dans le sens inverse.",
-        "en": "The network suggests more responses on combination therapy. Ratios are shown in reverse order."
+        "fr": "Les auteurs décrivent plus de réponses sous traitement combiné. Le sens des rapports du tableau reste à vérifier.",
+        "en": "The authors describe more responses with combined treatment. The direction of the tabulated ratios needs checking."
       },
       "limits": {
-        "fr": "Les rapports publiés divisent la réponse du groupe témoin par celle du groupe combiné.",
-        "en": "Published ratios divide the control response by the combination response."
+        "fr": "Le tableau 2 ne précise pas le sens des rapports. La lecture témoin sur association est déduite du texte. Comparaisons de réseau de faible certitude.",
+        "en": "Table 2 does not state the ratio direction. Control over combination is inferred from the text. Low-certainty network comparisons."
       },
       "alerts": [
         {
-          "fr": "Les rapports publiés divisent la réponse du groupe témoin par celle du groupe combiné. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
-          "en": "Published ratios divide the control response by the combination response. AI-suggested location based on the numbers. Check the full text."
+          "fr": "Le tableau 2 ne précise pas le sens des rapports. La lecture témoin sur association est déduite du texte. Comparaisons de réseau de faible certitude. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Table 2 does not state the ratio direction. Control over combination is inferred from the text. Low-certainty network comparisons. AI-suggested location based on the numbers. Check the full text."
         }
       ],
       "results": [

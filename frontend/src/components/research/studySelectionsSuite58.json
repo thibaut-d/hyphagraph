@@ -1,7 +1,7 @@
 {
   "model": "GPT-6 (Codex)",
   "date": "2026-12-27",
-  "outputSha256": "a6d39e9d0a1f3a7794c5f18eb071239484605a688247c85ede17bdedbd64837b",
+  "outputSha256": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
   "topics": [
     {
       "slug": "complete-spontaneous-bowel-movements",
@@ -515,13 +515,13 @@
         "en": "Global improvement — higher estimate. Constipation — higher estimate."
       },
       "limits": {
-        "fr": "Les témoins varient entre le critère de bénéfice et celui de tolérance.",
-        "en": "Controls differ between benefit and safety outcomes."
+        "fr": "Le résumé donne I² = 0 % pour l’amélioration globale et 22 % pour la douleur. La transcription signale aussi 22 % au tableau 3 pour le premier critère. La fiche suit le résumé.",
+        "en": "The abstract gives I² = 0% for global improvement and 22% for pain. The transcription also flags 22% in Table 3 for the first outcome. This summary follows the abstract."
       },
       "alerts": [
         {
-          "fr": "Les témoins varient entre le critère de bénéfice et celui de tolérance. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
-          "en": "Controls differ between benefit and safety outcomes. AI-suggested location based on the numbers. Check the full text."
+          "fr": "Le résumé donne I² = 0 % pour l’amélioration globale et 22 % pour la douleur. La transcription signale aussi 22 % au tableau 3 pour le premier critère. La fiche suit le résumé. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The abstract gives I² = 0% for global improvement and 22% for pain. The transcription also flags 22% in Table 3 for the first outcome. This summary follows the abstract. AI-suggested location based on the numbers. Check the full text."
         }
       ],
       "results": [
@@ -558,10 +558,10 @@
             "en": "12–48 weeks"
           },
           "finding": {
-            "fr": "Amélioration globale · risque relatif de 1,60 (IC à 95 % de 1,49 à 1,72) · I² = 22,0 %",
-            "en": "Global improvement · risk ratio 1.60 (95% CI 1.49 to 1.72) · I² = 22.0%"
+            "fr": "Amélioration globale · risque relatif de 1,60 (IC à 95 % de 1,49 à 1,72) · I² = 0 %",
+            "en": "Global improvement · risk ratio 1.60 (95% CI 1.49 to 1.72) · I² = 0%"
           },
-          "i2": 22
+          "i2": 0
         },
         {
           "claim": "262038ac0d6d2b37",
@@ -596,10 +596,10 @@
             "en": "12–48 weeks"
           },
           "finding": {
-            "fr": "Constipation · risque relatif de 4,28 (IC à 95 % de 3,28 à 5,60) · I² non vérifié pour cette estimation",
-            "en": "Constipation · risk ratio 4.28 (95% CI 3.28 to 5.60) · I² not verified for this estimate"
+            "fr": "Constipation · risque relatif de 4,28 (IC à 95 % de 3,28 à 5,60) · I² = 65 %",
+            "en": "Constipation · risk ratio 4.28 (95% CI 3.28 to 5.60) · I² = 65%"
           },
-          "i2": null
+          "i2": 65
         }
       ]
     },
