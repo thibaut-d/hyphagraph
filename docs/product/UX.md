@@ -18,15 +18,24 @@ Use the existing graph and publication comparison routes. The two-publication sh
 
 ### Automatic publication locations
 
-In Researcher, comparison and the working graph, expose three distinct levels of provenance in priority order.
+In Researcher, comparison and the working graph, expose four distinct locations in priority order.
 
 1. Checked catalogue entries retain the edition, original excerpt and any scope or conflict warnings. The five existing publication anchors are unchanged.
 2. An automatic PubMed location points to a single exact occurrence of the recorded assertion in a recognized imported abstract. The service requires a matching title header, PMID, canonical URL, import method and known document boundaries. Text must have 55–1,200 characters, at least six words of two or more letters, and sentence boundaries. Only outer whitespace is trimmed. The stored abstract digest, one-based paragraph and zero-based Unicode character range with exclusive end refer to the imported edition. PubMed may subsequently change the text or render it differently. Browser highlighting is optional.
-3. An attributed transcription identifies one exact line of working notes appended after the abstract. The line number is one-based, relative to the notes after their attribution URL. Its cited PubMed or PMC link is a lead. The assertion can be inspected separately from the publication. This cannot establish a quotation or confirm the cited article's contents.
+3. A publisher XML location ties an attributed working note to a sentence in a paragraph, a physical table row or a figure caption in a pinned PMC edition. Open the excerpt from the outcome, then follow the PMC link to its section, table or figure. The current web edition can move or remove anchors. Keep extracted measure, comparator and time in a separate disclosure for inspection. Expand provenance for both revisions, the block offset and digests. The matching sentence may omit qualifications elsewhere in the paragraph.
+4. An attributed transcription identifies one exact line of working notes appended after the abstract. The line number is one-based, relative to the notes after their attribution URL. Its cited PubMed or PMC link is a lead. The assertion can be inspected separately from the publication. This cannot establish a quotation or confirm the cited article's contents. Explicitly flag ambiguous matches.
 
 An unknown layout, duplicate occurrence, incomplete identity or missing original does not justify an automatic quote. Use only the text already present on a reading. No approximate matching, numeric inference, new document exposure, human validation, evidence weight changes or new permissions to transfer a statement. Only the catalogue can populate the existing publication passage field. A location can apply to context as well as a finding. Counts refer to relation records, including multiple records that share a source.
 
 Run `uv run python -m scripts.measure_abstract_locations` in the backend to measure the current corpus using the API read model and a read-only PostgreSQL snapshot. The population is non-rejected relations with current confirmed source and relation revisions. Confirmation is a storage status. The report separates findings, context, working transcriptions and unlocated records.
+
+#### Replaying full-text locations
+
+From `backend/`, run `uv run python -m scripts.index_article_locations SNAPSHOT.jsonl TRUSTED_XML_DIR [ADDITIONAL_XML ...]`. The December build used the PAIN-MA-294 post-import snapshot, the local PAIN-MA XML archive and the separately retained PMC4105202 edition. Default replay compares against `data/article_locations.json`. Use `--write PATH` only for an intentional rebuild. Review the diff and exceptions before deployment. An archive change can affect replay. The API does no remote fetching and the pointer file excludes article bodies.
+
+Require matching PMID, PMCID, DOI and title, a unique edition and a matching scientific key including direction, scope, evidence and participant roles. Match the statistic and excerpt after whitespace normalization. Number paragraphs directly under their section and rows within the table body from one, including group headings. The row reproduces physical cells joined by pipes. A column requires a unique whole-cell match and a usable grid adjusted for row and column spans. Its heading describes that cell. A preceding label is only the immediately previous single-label row. No graph pixels are interpreted. A caption location concerns the caption alone.
+
+Document SHA-256 covers raw XML bytes. The excerpt digest uses the service's compact UTF-8 JSON string encoding. Offsets count Unicode characters after normalization. The coverage report counts cells within rows and separates ambiguous records from remaining unmatched notes. Counts measure traceability only. Check comparator arms, measurement and timing against the full methods and tables before drawing any conclusion.
 
 ## 0. Content overview
 
