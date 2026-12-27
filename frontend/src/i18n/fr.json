@@ -790,7 +790,7 @@
     "unavailable": "Le lien ou la portée de cette source doit être vérifié avant affichage.",
     "missing": "Aucune source institutionnelle reliée à cette lecture.",
     "results": "Résultats des méta-analyses",
-    "publisher": "L’accès au texte intégral dépend de l’éditeur."
+    "publisher": "L’éditeur peut demander une vérification du navigateur ou restreindre l’accès au texte intégral."
   },
   "study": {
     "scope": "Sélection de deux résultats par IA, sans validation humaine ni recommandation individuelle",

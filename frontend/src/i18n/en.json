@@ -790,7 +790,7 @@
     "unavailable": "The link or scope of this source needs verification before display.",
     "missing": "No institutional source is linked to this reading.",
     "results": "Meta-analysis findings",
-    "publisher": "Full-text access depends on the publisher."
+    "publisher": "The publisher may require a browser check or restrict access to the full text."
   },
   "study": {
     "scope": "Two findings selected by AI without human validation or individual advice",

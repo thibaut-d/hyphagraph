@@ -100,7 +100,9 @@ export function SourceDetailView() {
       return;
     }
 
-    const relationExists = relations.some((relation) => relation.id === highlightedRelationId);
+    const relationExists = relations.some(
+      (relation) => relation.id === highlightedRelationId && relation.source_id === source.id,
+    );
     if (!relationExists) {
       return;
     }
@@ -110,7 +112,7 @@ export function SourceDetailView() {
       return;
     }
 
-    row.scrollIntoView({ behavior: "smooth", block: "center" });
+    row.scrollIntoView({ behavior: "instant", block: "center" });
     lastScrolledRelationIdRef.current = highlightedRelationId;
   }, [highlightedRelationId, relations, loading, source]);
 

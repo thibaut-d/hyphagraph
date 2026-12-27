@@ -156,8 +156,8 @@ describe("SourceDetailView rendering", () => {
         // Two per-relation icon buttons, plus labelled buttons in the page header
         expect(screen.getAllByTitle(/edit/i).length).toBeGreaterThanOrEqual(2);
         expect(screen.getAllByTitle(/delete/i).length).toBeGreaterThanOrEqual(2);
-        expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute("href", expect.stringMatching(/\/edit$/));
-        expect(screen.getByRole("button", { name: "Delete" })).toBeInTheDocument();
+        expect(screen.getByText("Edit", { selector: "a" })).toHaveAttribute("href", `/sources/${mockSource.id}/edit`);
+        expect(screen.getByText("Delete", { selector: "button" })).toBeInTheDocument();
       });
 
       const effectGroup = await screen.findByRole("button", { name: /effect 1 1 neutral/i });
@@ -182,7 +182,11 @@ describe("SourceDetailView rendering", () => {
     });
 
     it("highlights and anchors the requested relation from evidence navigation", async () => {
-      window.HTMLElement.prototype.scrollIntoView = vi.fn();
+      const positions: string[] = [];
+      window.HTMLElement.prototype.scrollIntoView = vi.fn(function (this: HTMLElement) {
+        const group = this.closest(".MuiAccordion-root");
+        positions.push(group?.querySelector("[aria-expanded]")?.getAttribute("aria-expanded") ?? "missing");
+      });
 
       renderSourceDetailViewAt(`/sources/${mockSource.id}?relation=rel-2#relation-rel-2`);
 
@@ -196,8 +200,12 @@ describe("SourceDetailView rendering", () => {
       expect(screen.getByText("Aspirin inhibits cyclooxygenase in platelets.")).toBeInTheDocument();
 
       await waitFor(() => {
-        expect(window.HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+        expect(window.HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith({
+          behavior: "instant",
+          block: "center",
+        });
       });
+      expect(positions).toEqual(["true"]);
     });
   });
 

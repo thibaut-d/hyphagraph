@@ -44,7 +44,6 @@ export function SourceRelationsSection({
   const { t } = useTranslation();
   const unknownKind = t("sources.unknown_relation_kind", "Uncategorized");
   const [directionFilter, setDirectionFilter] = useState<"all" | "supports" | "contradicts" | "other">("all");
-  const [expandedKinds, setExpandedKinds] = useState<string[]>([]);
   const hasRelations = relations.length > 0;
   const highlightedRelation = highlightedRelationId
     ? relations.find((relation) => relation.id === highlightedRelationId) ?? null
@@ -95,6 +94,9 @@ export function SourceRelationsSection({
   }, {});
 
   const orderedKinds = Object.keys(groupedRelations).sort((a, b) => a.localeCompare(b));
+  // The parent anchors a requested row on mount. A collapsed first frame
+  // would clamp the scroll position to the height of the closed groups.
+  const [expandedKinds, setExpandedKinds] = useState(orderedKinds);
 
   useEffect(() => {
     if (relations.length === 0) {

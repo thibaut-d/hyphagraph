@@ -47,9 +47,56 @@ Isolated restoration and all four comparisons identical across 40 tables.
 All locks free, 124 HAS passages, public 200 and anonymous private requests
 401 after reopening. Zero API, web or prewarming errors. Dev stays on 064.
 
-- [ ] LIB-I3 · Verify and publish the next six readings, keep the 6 home
+- [x] LIB-I3 · Verify and publish the next six readings, keep the 6 home
   ranks, separate the different acupuncture populations and check alternate
   access to 4 guidance passages. Keep the original URL and label each PDF.
+
+Third deployment on 27 December 2026 from `49b1c6f1` to
+`c3dd24ea66a9e6b08585277e207021e89930cc56`, local server tag
+`demo-20261227-173302`. Protected writes at 18:32:29 Paris, published
+18:34:10, reopened 18:35:10. The public host serves the tested revision.
+Development stayed on `b6f58e81` and schema 064 behind authentication.
+
+- LIB-EXT4–6 and LIB-ACC at `5f8a7119`, then LIB-LABEL `fe1790b1` and
+  LIB-KIND `9e49776f`. 18 questions, 36 distinct results and 22 papers.
+  Keep the 7 original output fingerprints in the study batches. Each PDF
+  link is matched by slug, edition, original URL and passage. The limited
+  display projection of `acces-guides.json` excludes browser logs.
+  Its input digest was `d52a9addf2aa4e73f1f101640278692f0bda88acf0bcfd9bea10cce7eb416d0a`.
+- Local tests passed in overlapping groups of 117, 47 and 8. TypeScript,
+  ESLint and Vite passed with the existing bundle size warning. Chrome
+  checked all 18 searches in French and English. Mobile checks covered
+  three distinct acupuncture labels, the filtered fibromyalgia context,
+  the two follow-up groups, the four HAS tasks and R.106.
+- Private backups `20261227T173234Z-pre-lib-i-c3dd24ea` and
+  `20261227T173334Z-pre-demo-20261227-173302` readable. Full isolated restore,
+  pre-deploy, deployed and pre-reopening digests identical across all 40
+  tables on `065_join_field_checks`, including existing field checks.
+  SHA-256 of each report `18b8c68bb580ba563ff5abb1240bee68984d9acfab1d856a55ee37d2d644364c`.
+  Same 3,430 sources and 27,140 relations. Both HAS editions available
+  (114 + 10 anchors), four examples, ten branches and no published cards.
+  Seven anonymous private reads returned 401. Three anonymous private
+  POSTs changed from maintenance 503 to 401. All locks free, API and web
+  healthy, no errors logged on reopening. No data migration or authoring.
+- [Physician home](https://algiagraph.com/?mode=physician),
+  [three populations](https://algiagraph.com/?mode=physician&q=acupuncture),
+  [filtered HAS reading](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia&mode=physician),
+  [quality of life](https://algiagraph.com/?topic=quality-of-life&mode=physician).
+  Full catalogue, report and captures under
+  `.temp/pm-analgesia-20270112/lib-i/` in the main worktree.
+  On `c3dd24ea`, all 18 anonymous Chrome journeys at 1366 px passed
+  including the links to both results, document and revision fingerprints,
+  the initial article, focus on result 2, the four secondary PDF links and
+  access to the full graph. The public mobile check found an off-screen
+  selected relation after accordion expansion. See LIB-ANCHOR below.
+
+- [ ] LIB-ANCHOR · `frontend/src/views/SourceDetailView.tsx:113` and
+  `frontend/src/components/source-detail/SourceRelationsSection.tsx:97`.
+  The source page measured a collapsed group, placing R.106 over 12,000 px
+  below the viewport after expansion. Start with the loaded groups open,
+  centre the specific row without animation and check direct links and
+  index navigation at 375 and 390 px without manual positioning. Add the
+  NG65 PDF p. 20 with the HTML original, then verify both on the public site.
 
 ## LIB-H · Indexed guidance in the physician view
 
