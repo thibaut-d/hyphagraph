@@ -41,6 +41,8 @@ def checked_draft(card: Example, pages: dict[int, str], raw: str) -> Example:
     if [p.id for p in proposals] != [b.id for b in card.branches]:
         raise ValueError("Missing or unexpected option")
     draft = card.model_copy(deep=True)
+    # A new generation is independent of the historical referral extraction.
+    draft.replay = None
     for branch, proposal in zip(draft.branches, proposals, strict=True):
         if not any(s.url.endswith(f"#page={proposal.page}") for s in branch.sources):
             raise ValueError("Citation outside the selected pages")

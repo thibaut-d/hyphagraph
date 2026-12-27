@@ -19,7 +19,16 @@ def test_public_examples_are_read_only_and_sourced():
     cards = response.json()
     assert [card["entry"] for card in cards] == ["diagnosis", "treatment", "referral", "followup"]
     for card in cards:
-        assert set(card) == {"entry", "question", "context", "branches", "revision", "origin"}
+        assert set(card) == {
+            "entry",
+            "question",
+            "context",
+            "branches",
+            "revision",
+            "origin",
+            "replay",
+        }
+        assert (card["replay"] is not None) == (card["entry"] == "referral")
         assert card["origin"] == "ai_draft"
         assert len(card["revision"]) == 64
         assert len(set(b["id"] for b in card["branches"])) == len(card["branches"])
@@ -39,6 +48,27 @@ def test_screening_is_only_a_fictional_threshold_exercise():
     assert "missing" in missing.answer.en
 
 
+def test_treatment_and_followup_sources_distinguish_timing_from_criteria():
+    _, treatment, _, followup = physician_examples()
+    assert [b.sources[0].locator for b in treatment.branches] == [
+        "R.30 · p. 16",
+        "R.61 · p. 24",
+        "R.106 · p. 30",
+    ]
+    assert treatment.branches[2].studies.topic == "acupuncture"
+    initial, later = followup.branches
+    assert "sans fixer" in initial.answer.fr and "3 à 6 mois" not in initial.answer.fr
+    assert "3 à 6 mois" in later.answer.fr and "3 to 6 months" in later.answer.en
+    assert initial.sources == later.sources[:3]
+    assert [s.locator for s in later.sources] == [
+        "R.23 · p. 13",
+        "R.25 · p. 13",
+        "R.27 · p. 14",
+        "Stratégie thérapeutique · p. 15",
+    ]
+    assert all(s.supports.fr and s.supports.en for s in later.sources)
+
+
 def test_referral_documents_and_revision_binding():
     example = physician_examples()[2]
     centre, hospital = example.branches
@@ -48,6 +78,14 @@ def test_referral_documents_and_revision_binding():
     assert centre.sources == hospital.sources
     assert centre.sources[0].locator.endswith("p. 6")
     before = example.revision
+    assert example.replay.hold == "missing_separate_evidence"
+    assert set(example.replay.model_dump()) == {
+        "model",
+        "output_sha256",
+        "exclusivity_anchor_id",
+        "hold",
+    }
+    assert example.model_copy(update={"replay": None}).revision != before
     hospital.answer.en += " Changed."
     assert before != example.revision
     assert before == physician_examples()[2].revision
@@ -78,6 +116,7 @@ async def test_preparation_preserves_sources_and_holds_invalid_ai_outputs(monkey
         assert record["raw"] == raw and record["model"] == "test"
         assert record["base_revision"] == physician_examples()[2].revision
         if data == proposals:
+            assert record["draft"]["replay"] is None
             assert record["draft"]["revision"] != record["base_revision"]
             assert (
                 record["draft"]["branches"][0]["sources"]

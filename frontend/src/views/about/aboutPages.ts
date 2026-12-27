@@ -16,6 +16,7 @@ export interface AboutPage {
 export const ABOUT_PAGES: AboutPage[] = [
   { slug: "", labelKey: "about.pages.why", labelFallback: "Why", group: "basics" },
   { slug: "how-it-works", labelKey: "about.pages.how", labelFallback: "How it works", group: "basics" },
+  { slug: "physician", labelKey: "about.pages.physician", labelFallback: "Physician space", group: "basics" },
   { slug: "reading", labelKey: "about.pages.reading", labelFallback: "Reading a page", group: "basics" },
   { slug: "scores", labelKey: "about.pages.scores", labelFallback: "Scores", group: "basics" },
   { slug: "data", labelKey: "about.pages.data", labelFallback: "Data", group: "basics" },

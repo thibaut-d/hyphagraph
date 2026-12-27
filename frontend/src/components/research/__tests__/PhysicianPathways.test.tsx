@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { ReadingModes } from '../Journeys';
@@ -44,8 +44,8 @@ function Path() {
   return <div data-testid="path">{search}</div>;
 }
 
-function show(extra = '') {
-  vi.mocked(listPhysicianExamples).mockResolvedValue(cards);
+function show(extra = '', examples = cards) {
+  vi.mocked(listPhysicianExamples).mockResolvedValue(examples);
   render(
     <MemoryRouter initialEntries={['/?mode=physician&q=pain' + extra]}>
       <ReadingModes />
@@ -124,6 +124,7 @@ describe('Physician examples', () => {
   it('links all four entries and keeps the selected answer, search and revision across modes', async () => {
     show();
     const nav = await screen.findByRole('navigation');
+    expect(screen.getByText('care.guide')).toHaveAttribute('href', '/about/physician');
     expect(
       Array.from(nav.querySelectorAll('a')).map((a) => new URL(a.href).searchParams.get('care')),
     ).toEqual(['diagnosis', 'treatment', 'referral', 'followup']);
@@ -143,6 +144,49 @@ describe('Physician examples', () => {
       edition: 'abc',
       option: 'hospital',
     });
+  });
+
+  it.each(['treatment', 'followup'])(
+    'compares sourced alternatives without changing the selected %s branch',
+    async (entry) => {
+      show('&care=' + entry + '&option=hospital');
+      fireEvent.click(
+        await screen.findByText(
+          entry === 'treatment' ? 'care.compareOptions' : 'care.compareVisits',
+        ),
+      );
+      expect(screen.getByText('Answer for centre')).toBeVisible();
+      expect(screen.getByText('Answer for hospital')).toBeVisible();
+      expect(screen.getAllByText(/care.source/)).toHaveLength(2);
+      expect(screen.getByTestId('path')).toHaveTextContent('option=hospital');
+    },
+  );
+
+  it('keeps the recorded field and updates the correction with the selected destination', async () => {
+    show(
+      '&care=referral',
+      cards.map((card) =>
+        card.entry !== 'referral'
+          ? card
+          : {
+              ...card,
+              replay: {
+                model: 'example',
+                output_sha256: 'abc',
+                exclusivity_anchor_id: 'kw11:has.pdf:1',
+                hold: 'missing_separate_evidence',
+              },
+            },
+      ),
+    );
+    const summary = await screen.findByText('care.construction');
+    fireEvent.click(summary);
+    const history = within(summary.parentElement!);
+    expect(history.getByText(/exclusivity_anchor_id = kw11:has.pdf:1/)).toBeVisible();
+    expect(history.getByText('Answer for centre')).toBeVisible();
+    fireEvent.click(screen.getByRole('link', { name: 'hospital' }));
+    expect(history.queryByText('Answer for centre')).toBeNull();
+    expect(history.getByText('Answer for hospital')).toBeVisible();
   });
 
   it.each(['&care=referral&edition=old', '&care=referral&option=other', '&care=unknown'])(

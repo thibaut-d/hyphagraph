@@ -5,13 +5,57 @@ import Refer from '@mui/icons-material/AltRouteRounded';
 import Follow from '@mui/icons-material/EventRepeatRounded';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { listPhysicianExamples } from '../../api/physicianExamples';
+import { listPhysicianExamples, type PhysicianExample } from '../../api/physicianExamples';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 import { PublishedCards } from './PublishedCards';
 
 const icons = { diagnosis: Diagnose, treatment: Treat, referral: Refer, followup: Follow };
+
+type Choice = PhysicianExample['branches'][number];
+
+function Sources({ sources, lang }: { sources: Choice['sources']; lang: 'fr' | 'en' }) {
+  const { t } = useTranslation();
+  return (
+    <Stack gap={0.75}>
+      {sources.map((source) => (
+        <Link key={source.locator} href={source.url} target="_blank" rel="noopener noreferrer">
+          {source.supports?.[lang] ?? t('care.source')} · HAS {source.edition} · {source.locator}
+        </Link>
+      ))}
+    </Stack>
+  );
+}
+
+function ReferralReplay({
+  replay,
+  answer,
+}: {
+  replay: NonNullable<PhysicianExample['replay']>;
+  answer: string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Stack spacing={1.25} sx={{ borderLeft: 3, borderColor: 'divider', pl: 2 }}>
+      <Typography variant="subtitle2">{t('care.replay', { model: replay.model })}</Typography>
+      <Typography variant="body2">{t('care.proposal')}</Typography>
+      <Typography variant="body2" component="code">
+        exclusivity_anchor_id = {replay.exclusivity_anchor_id}
+      </Typography>
+      <Typography variant="body2">
+        <strong>{t('care.hold')}</strong> {t('care.exclusivity')}
+      </Typography>
+      <Box>
+        <Typography variant="subtitle2">{t('care.correction')}</Typography>
+        <Typography variant="body2">{answer}</Typography>
+      </Box>
+      <Typography variant="caption" color="text.secondary">
+        {t('care.output')} · SHA-256 · {replay.output_sha256}
+      </Typography>
+    </Stack>
+  );
+}
 
 export function PhysicianPathways() {
   const [params] = useSearchParams();
@@ -79,6 +123,11 @@ export function PhysicianPathways() {
           );
         })}
       </Box>
+      {!card && (
+        <Link component={RouterLink} to="/about/physician" sx={{ alignSelf: 'start' }}>
+          {t('care.guide')}
+        </Link>
+      )}
       {card && <PublishedCards key={card.entry} entry={card.entry} selected={published} />}
       {published !== null ? (
         !card && <Typography role="status">{t('publication.unavailable')}</Typography>
@@ -118,17 +167,7 @@ export function PhysicianPathways() {
               )}
               <Typography>{branch.answer[lang]}</Typography>
             </Box>
-            {branch.sources.map((source) => (
-              <Link
-                key={source.url}
-                href={source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={{ textWrap: 'balance' }}
-              >
-                {t('care.source')} · HAS {source.edition} · {source.locator}
-              </Link>
-            ))}
+            <Sources sources={branch.sources} lang={lang} />
             {branch.form_url && (
               <Link href={branch.form_url} target="_blank" rel="noopener noreferrer">
                 {t('care.form')}
@@ -139,6 +178,28 @@ export function PhysicianPathways() {
                 {t('care.studies')}
               </Link>
             )}
+            {(card.entry === 'treatment' || card.entry === 'followup') && (
+              <Box
+                component="details"
+                key={card.entry + '-compare'}
+                sx={{ '& summary': { cursor: 'pointer', fontWeight: 700, py: 1 } }}
+              >
+                <summary>
+                  {t(card.entry === 'treatment' ? 'care.compareOptions' : 'care.compareVisits')}
+                </summary>
+                <Stack gap={1.5} divider={<Divider />}>
+                  {card.branches
+                    .filter((other) => other !== branch)
+                    .map((other) => (
+                      <Stack key={other.id} gap={0.75}>
+                        <Typography variant="subtitle2">{other.label[lang]}</Typography>
+                        <Typography>{other.answer[lang]}</Typography>
+                        <Sources sources={other.sources} lang={lang} />
+                      </Stack>
+                    ))}
+                </Stack>
+              </Box>
+            )}
             <Divider />
             <Box
               component="details"
@@ -148,8 +209,8 @@ export function PhysicianPathways() {
               <summary>{t('care.construction')}</summary>
               <Stack gap={1} sx={{ overflowWrap: 'anywhere' }}>
                 <Typography variant="body2">{t('care.method')}</Typography>
-                {card.entry === 'referral' && (
-                  <Typography variant="body2">{t('care.exclusivity')}</Typography>
+                {card.entry === 'referral' && card.replay && (
+                  <ReferralReplay replay={card.replay} answer={branch.answer[lang]} />
                 )}
                 <Typography variant="body2">
                   {t('care.revision')} · {card.revision}

@@ -10,6 +10,12 @@ export interface PhysicianExample {
   revision: string;
   question: Wording;
   context: Wording;
+  replay?: {
+    model: string;
+    output_sha256: string;
+    exclusivity_anchor_id: string;
+    hold: 'missing_separate_evidence';
+  } | null;
   branches: {
     id: string;
     label: Wording;
@@ -22,6 +28,7 @@ export interface PhysicianExample {
       locator: string;
       url: string;
       document_sha256: string;
+      supports?: Wording | null;
     }[];
   }[];
 }

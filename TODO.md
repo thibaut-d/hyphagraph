@@ -74,9 +74,21 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-03b · Project public text and permitted evidence only. Test
   private data isolation, anonymous links, obsolete evidence, AI revisions,
   withdrawal, migration reversal and one accurate notice on mobile and desktop.
-- [ ] JAN-06 · Update the online guide in `frontend/src/views/about/` in
+- [x] JAN-04b · Use the existing fictional cases only. Compare the options
+  and visits in place, bind each follow-up criterion to its HAS locator and
+  verify the three FiRST states against the backend. No patient inputs.
+- [x] JAN-05b · Recheck the six archived referral outputs on a local copy.
+  Show a labelled reconstruction, the unsupported inference and the selected
+  correction. Exclude private records. Verify links and obsolete revisions.
+- [x] JAN-06 · Update the online guide in `frontend/src/views/about/` in
   both languages for decision-makers (scope and reuse), users (entries,
   warning and sources) and contributors (AI drafts and revision review).
+
+JAN-04b/05b/06 · 40 backend and 54 frontend tests passed. Checked both
+HAS PDF editions, all cited recommendation numbers, and links to the
+referral page and form. Replayed all six HAS outputs offline, then
+verified that the added exclusivity was held. Chrome at 375 and 1280 px
+used API examples and simulated graph results. Physical rehearsal pending.
 
 JAN-03 passed 1,306 backend tests and 115 targeted frontend tests.
 Checked publication, source access, replacement and the warning at 375

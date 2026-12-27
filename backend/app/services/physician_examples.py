@@ -23,14 +23,16 @@ class Source(BaseModel):
     locator: str
     url: str
     document_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    supports: Text | None = None
 
 
-def guideline(page: int, section: str) -> Source:
+def guideline(page: int, section: str, supports: Text | None = None) -> Source:
     return Source(
         edition=HAS["edition"],
         locator=f"{section} · p. {page}",
         url=f"{HAS['url'].split('#')[0]}#page={page}",
         document_sha256=HAS["document_sha256"],
+        supports=supports,
     )
 
 
@@ -58,12 +60,22 @@ class Branch(BaseModel):
     form_url: str | None = None
 
 
+class ReferralReplay(BaseModel):
+    """Public fields from one recorded extraction. Never include a private receipt."""
+
+    model: str
+    output_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    exclusivity_anchor_id: str
+    hold: Literal["missing_separate_evidence"]
+
+
 class Example(BaseModel):
     entry: Literal["diagnosis", "treatment", "referral", "followup"]
     question: Text
     context: Text
     branches: list[Branch] = Field(min_length=1)
     origin: Literal["ai_draft"] = "ai_draft"
+    replay: ReferralReplay | None = None
 
     @computed_field
     @property
@@ -97,6 +109,11 @@ def screening(last: bool | None, key: str, label: Text) -> Branch:
 
 
 def physician_examples() -> list[Example]:
+    followup = [
+        guideline(13, "R.23", wording("Coordination", "Coordination")),
+        guideline(13, "R.25", wording("Rythme des consultations", "Visit timing")),
+        guideline(14, "R.27", wording("Critères à comparer", "What to compare")),
+    ]
     return [
         Example(
             entry="diagnosis",
@@ -104,8 +121,8 @@ def physician_examples() -> list[Example]:
                 "Que peut indiquer le score FiRST ?", "What can a FiRST score indicate?"
             ),
             context=wording(
-                "Douleurs diffuses depuis plus de trois mois chez un adulte. En soins primaires, le FiRST complète l’examen sans établir de diagnostic. Quatre des cinq premières réponses sont positives. Changez la sixième.",
-                "An adult has widespread pain lasting over three months. In primary care, FiRST complements examination and cannot establish a diagnosis. Four of the first five answers are positive. Change the sixth.",
+                "Cas fictif en soins primaires. Un adulte décrit des douleurs diffuses depuis plus de trois mois. La HAS propose le FiRST pour aider au dépistage de la fibromyalgie. Le score ne pose pas de diagnostic. Quatre des cinq premières réponses sont positives. Changez la sixième.",
+                "Fictional primary care case. An adult reports widespread pain lasting over three months. HAS suggests FiRST to help screen for fibromyalgia. The score cannot establish a diagnosis. Four of the first five answers are positive. Change the sixth.",
             ),
             branches=[
                 screening(True, "yes", wording("Oui", "Yes")),
@@ -156,6 +173,14 @@ def physician_examples() -> list[Example]:
         ),
         Example(
             entry="referral",
+            # KW-11, HAS p. 6, first Sol reading. The newer check flags the
+            # original field. It does not certify the revised wording.
+            replay=ReferralReplay(
+                model="gpt-6.2-sol",
+                output_sha256="b72eb5cbcf910061b54e8166e8142e01d408f8e6396373d3e96dfebe421afa81",
+                exclusivity_anchor_id="kw11:has.pdf:1",
+                hold="missing_separate_evidence",
+            ),
             question=wording(
                 "Quand demander un avis spécialisé ?", "When might specialist advice be sought?"
             ),
@@ -191,18 +216,18 @@ def physician_examples() -> list[Example]:
             entry="followup",
             question=wording("Que réévaluer et quand ?", "What should be reassessed and when?"),
             context=wording(
-                "Fibromyalgie de l’adulte. Le généraliste coordonne le suivi, éventuellement avec un autre professionnel. L’objectif fictif est de reprendre la marche quotidienne.",
-                "Adult fibromyalgia. The GP coordinates care, potentially with another professional. The fictional goal is to resume daily walks.",
+                "Fibromyalgie de l’adulte. Le généraliste coordonne le suivi. Avec la personne, il réévalue la douleur, les activités, l’humeur et la qualité de vie. Dans ce cas fictif, l’objectif est de reprendre la marche quotidienne.",
+                "Adult fibromyalgia. The GP coordinates follow-up and reviews pain, activities, mood and quality of life with the person. The goal in this fictional case is to resume daily walks.",
             ),
             branches=[
                 Branch(
                     id="initial",
                     label=wording("Première visite", "First visit"),
                     answer=wording(
-                        "Dans cet exemple, la douleur limite encore la marche. Le suivi est rapproché jusqu’à stabilisation. Les points à comparer incluent les activités, la douleur, l’humeur et la qualité de vie.",
-                        "In this example, pain still limits walking. Follow-up is closer until symptoms stabilise. Compare daily activities, pain, mood and quality of life.",
+                        "La douleur limite encore la marche. La HAS prévoit des consultations rapprochées jusqu’à stabilisation des symptômes, sans fixer de délai pour cette première phase.",
+                        "Pain still limits walking. HAS recommends closer follow-up until symptoms stabilise, without specifying an interval for this initial phase.",
                     ),
-                    sources=[guideline(13, "R.23"), guideline(15, "Stratégie thérapeutique")],
+                    sources=followup,
                 ),
                 Branch(
                     id="next",
@@ -211,7 +236,14 @@ def physician_examples() -> list[Example]:
                         "Dans cet exemple, la marche a repris et les symptômes sont stabilisés. Si l’évolution reste favorable, la HAS indique un suivi tous les 3 à 6 mois. En cas de traitement médicamenteux, réévaluer le bénéfice ressenti, la tolérance et les effets indésirables.",
                         "In this example, daily walks have resumed and symptoms have stabilised. If progress remains favourable, HAS suggests follow-up every 3 to 6 months. For medication, reassess perceived benefit, tolerability and adverse effects.",
                     ),
-                    sources=[guideline(13, "R.23"), guideline(15, "Stratégie thérapeutique")],
+                    sources=[
+                        *followup,
+                        guideline(
+                            15,
+                            "Stratégie thérapeutique",
+                            wording("Bilan des médicaments", "Medication review"),
+                        ),
+                    ],
                 ),
             ],
         ),
