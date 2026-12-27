@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
 const catalogue = 'virtual:study-catalogue';
@@ -49,6 +50,19 @@ export function studyCataloguePlugin() {
       const access: Label[] = read('guideAccess.json');
       const bookshelf: Label[] = read('niceBookshelf.json');
       const history: Label[] = read('studyPublicHistory.json');
+      // Physician wording is separate from signed study compilations. Do not
+      // publish it after a change of wording, population, evidence or revision
+      // without rechecking the exact pair and the corresponding explanation.
+      const readings = new Map(Object.entries(read('physicianReadings.json').readings)) as Map<
+        string,
+        {
+          compilation: string;
+          version: string;
+          question: unknown;
+          answer: unknown;
+          limits: unknown;
+        }
+      >;
       const names = files
         .filter((name) => /^studySelections(?:Suite\d*)?\.json$/.test(name))
         .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
@@ -68,7 +82,18 @@ export function studyCataloguePlugin() {
         const key = batchPrefix + number;
         if (batches.has(key)) throw new Error('Duplicate study batch ' + name);
         const members = new Set<string>();
-        for (const { slug, entity, question, results } of selection.topics as Topic[]) {
+        for (const topic of selection.topics as Topic[]) {
+          const { slug, entity, question, results } = topic;
+          const reading = readings.get(slug);
+          if (reading) {
+            const { compilation, version, ...text } = reading;
+            const digest = createHash('sha256')
+              .update(JSON.stringify([selection.outputSha256, topic, text]))
+              .digest('hex');
+            if (compilation !== selection.outputSha256 || version !== digest)
+              throw new Error('Review physician explanation for changed study ' + slug);
+            readings.delete(slug);
+          }
           if (
             results.length !== 2 ||
             results.some((pin) => {
@@ -123,6 +148,8 @@ export function studyCataloguePlugin() {
         );
         loaders.push(number + ':()=>import(' + JSON.stringify(key) + ')');
       }
+      if (readings.size)
+        throw new Error('Unknown physician studies: ' + [...readings.keys()].join(', '));
       for (const slug of Object.keys(extended)) {
         if (!slugs.has(slug)) throw new Error('Unlisted study subject ' + slug);
       }

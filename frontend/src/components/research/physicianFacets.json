@@ -1,0 +1,374 @@
+{
+  "activity-score": {
+    "fr": "Comment mesurer l’activité de la maladie et la réponse au traitement ?",
+    "en": "How are disease activity and treatment response measured?"
+  },
+  "acupuncture": {
+    "fr": "Quels effets sont rapportés avec l’acupuncture et les techniques associées ?",
+    "en": "What effects are reported with acupuncture and related techniques?"
+  },
+  "alpha-combinations": {
+    "fr": "Que change l’ajout d’un autre soin à un alpha-bloquant ?",
+    "en": "What changes when another treatment is added to an alpha blocker?"
+  },
+  "antidepressants": {
+    "fr": "Les antidépresseurs modifient-ils les symptômes intestinaux ?",
+    "en": "Do antidepressants affect bowel symptoms?"
+  },
+  "antispasmodics": {
+    "fr": "Quel effet ont les antispasmodiques sur les symptômes et le transit ?",
+    "en": "How do antispasmodics affect symptoms and bowel habits?"
+  },
+  "arthrocentesis": {
+    "fr": "Quels résultats attendre d’un lavage de l’articulation de la mâchoire ?",
+    "en": "What outcomes are reported after jaw joint lavage?"
+  },
+  "atogepant": {
+    "fr": "Quels effets indésirables sont signalés sous atogépant ?",
+    "en": "What adverse effects are reported with atogepant?"
+  },
+  "biofeedback": {
+    "fr": "Que change le biofeedback pour les patients ?",
+    "en": "How does biofeedback affect patients?"
+  },
+  "biologics": {
+    "fr": "Quels résultats les études rapportent-elles sous biothérapie ?",
+    "en": "What outcomes do studies report with biologic therapies?"
+  },
+  "biomarkers": {
+    "fr": "Quels marqueurs biologiques ont été étudiés et que mesurent-ils ?",
+    "en": "Which biomarkers have been studied and what do they measure?"
+  },
+  "birth": {
+    "fr": "Comment se passent l’accouchement et les premiers jours du nouveau-né ?",
+    "en": "What outcomes are reported at delivery and for the newborn?"
+  },
+  "bladder": {
+    "fr": "Quels effets ont les traitements administrés dans la vessie ?",
+    "en": "What effects are reported with treatments given into the bladder?"
+  },
+  "body-weight": {
+    "fr": "Quelle association observe-t-on entre corpulence et migraine ?",
+    "en": "How is body weight associated with migraine?"
+  },
+  "botulinum": {
+    "fr": "Que change la toxine botulique sur les céphalées et les migraines ?",
+    "en": "How does botulinum toxin affect headaches and migraine?"
+  },
+  "brain": {
+    "fr": "Comment les études mesurent-elles l’excitabilité du cortex moteur ?",
+    "en": "How do studies measure motor cortex excitability?"
+  },
+  "cancer": {
+    "fr": "Quels liens observe-t-on avec les cancers du sein et de l’endomètre ?",
+    "en": "What associations are reported with breast and endometrial cancer?"
+  },
+  "cancer-prognosis": {
+    "fr": "En cas de cancer de l’ovaire, que sait-on de la survie ?",
+    "en": "What is known about survival in ovarian cancer?"
+  },
+  "cardiovascular": {
+    "fr": "Quels risques cardiovasculaires les études ont-elles évalués ?",
+    "en": "Which cardiovascular risks have studies assessed?"
+  },
+  "cgrp": {
+    "fr": "Que changent les traitements préventifs ciblant le CGRP ?",
+    "en": "What changes with preventive treatments targeting CGRP?"
+  },
+  "comorbidities": {
+    "fr": "Quelles autres maladies sont plus ou moins fréquentes chez ces patients ?",
+    "en": "Which other conditions are more or less common in these patients?"
+  },
+  "complementary": {
+    "fr": "Quels effets sont rapportés avec les approches complémentaires ?",
+    "en": "What effects are reported with complementary approaches?"
+  },
+  "devices": {
+    "fr": "Que changent la stimulation, le laser ou les ultrasons pour la mâchoire ?",
+    "en": "How do stimulation, laser or ultrasound affect jaw symptoms?"
+  },
+  "diet": {
+    "fr": "Quel rôle de l’alimentation ou des compléments les études explorent-elles ?",
+    "en": "What role do studies explore for diet or supplements?"
+  },
+  "digestive-symptoms": {
+    "fr": "Comment évoluent les symptômes digestifs et le transit ?",
+    "en": "How do digestive symptoms and bowel habits change?"
+  },
+  "environment": {
+    "fr": "Quelles expositions environnementales ont été étudiées ?",
+    "en": "Which environmental exposures have been studied?"
+  },
+  "epidemiology": {
+    "fr": "Quelle est la fréquence du syndrome et quels facteurs lui sont associés ?",
+    "en": "How common is the syndrome and which factors are associated with it?"
+  },
+  "exercise": {
+    "fr": "Quels effets les études rapportent-elles selon le type d’exercice ?",
+    "en": "What effects are reported for different types of exercise?"
+  },
+  "exercise-tolerance": {
+    "fr": "Comment la tolérance à l’effort a-t-elle été évaluée ?",
+    "en": "How was exercise tolerance assessed?"
+  },
+  "fatigue-sleep": {
+    "fr": "Comment évoluent la fatigue physique, la fatigue mentale et le sommeil ?",
+    "en": "How do physical fatigue, mental fatigue and sleep change?"
+  },
+  "fertility": {
+    "fr": "Quels sont les taux de grossesse et de naissance vivante rapportés ?",
+    "en": "What pregnancy and live birth rates are reported?"
+  },
+  "genetics": {
+    "fr": "Quels liens les études trouvent-elles avec la prédisposition génétique ?",
+    "en": "What associations with genetic susceptibility have studies found?"
+  },
+  "herbal": {
+    "fr": "Quels effets les études rapportent-elles pour les préparations à base de plantes ?",
+    "en": "What effects do studies report for herbal preparations?"
+  },
+  "hormones": {
+    "fr": "Quels résultats observe-t-on avec les traitements hormonaux ?",
+    "en": "What outcomes are reported with hormonal treatments?"
+  },
+  "infection-risk": {
+    "fr": "Quelles infections sont rapportées sous traitement ?",
+    "en": "What infections are reported during treatment?"
+  },
+  "infections": {
+    "fr": "Quels antécédents infectieux sont associés à la maladie ?",
+    "en": "Which previous infections are associated with the disease?"
+  },
+  "inflammation": {
+    "fr": "Comment évoluent les marqueurs de l’inflammation ?",
+    "en": "How do inflammatory markers change?"
+  },
+  "injection-reactions": {
+    "fr": "Quelles réactions locales observe-t-on après l’injection de galcanézumab ?",
+    "en": "What local reactions are reported after galcanezumab injection?"
+  },
+  "injections": {
+    "fr": "Quels résultats sont rapportés après injection ou radiofréquence ?",
+    "en": "What outcomes are reported after injections or radiofrequency treatment?"
+  },
+  "ivf": {
+    "fr": "Quels résultats observe-t-on pendant la stimulation ovarienne et la FIV ?",
+    "en": "What outcomes are reported during ovarian stimulation and IVF?"
+  },
+  "jaw-function": {
+    "fr": "Comment évoluent la douleur, l’ouverture de la bouche et la fonction de la mâchoire ?",
+    "en": "How do pain, mouth opening and jaw function change?"
+  },
+  "lifestyle": {
+    "fr": "Quels liens observe-t-on avec le mode de vie et la corpulence ?",
+    "en": "How are lifestyle and body weight associated with the condition?"
+  },
+  "medicine-safety": {
+    "fr": "Quels effets indésirables les études rapportent-elles selon le médicament ?",
+    "en": "Which adverse effects are reported for each medication?"
+  },
+  "medicines": {
+    "fr": "Quels médicaments ont été comparés et sur quels critères ?",
+    "en": "Which medicines have been compared and on which outcomes?"
+  },
+  "mental-health": {
+    "fr": "Que sait-on de l’anxiété et de la dépression chez ces patients ?",
+    "en": "What is known about anxiety and depression in these patients?"
+  },
+  "microbiota": {
+    "fr": "Que changent les interventions qui ciblent le microbiote intestinal ?",
+    "en": "What changes with interventions targeting the gut microbiome?"
+  },
+  "migraine-child": {
+    "fr": "Quels résultats observe-t-on pour le traitement des crises avant 18 ans ?",
+    "en": "What outcomes are reported for acute treatment in patients under 18?"
+  },
+  "migraine-frequency": {
+    "fr": "Comment évoluent les crises, les heures de céphalée et les jours de prise d’un traitement ?",
+    "en": "How do attacks, headache hours and days of acute treatment use change?"
+  },
+  "mind-body": {
+    "fr": "Quels effets sont rapportés avec le yoga, le tai-chi ou le qi gong ?",
+    "en": "What effects are reported with yoga, tai chi or qigong?"
+  },
+  "mood-sleep": {
+    "fr": "Comment évoluent le sommeil et la santé mentale ?",
+    "en": "How do sleep and mental health change?"
+  },
+  "multidisciplinary": {
+    "fr": "Que change une réadaptation associant plusieurs disciplines ?",
+    "en": "What changes with multidisciplinary rehabilitation?"
+  },
+  "muscle-imaging": {
+    "fr": "Que montre l’imagerie sur l’infiltration graisseuse du muscle multifide ?",
+    "en": "What does imaging show about fatty infiltration of the multifidus muscle?"
+  },
+  "needles-injections": {
+    "fr": "Quels effets ont les punctures et les injections sur les douleurs de la mâchoire ?",
+    "en": "How do needling and injections affect jaw pain?"
+  },
+  "occipital-block": {
+    "fr": "Que change le bloc du nerf occipital sur les céphalées et la prise d’antalgiques ?",
+    "en": "How does an occipital nerve block affect headaches and analgesic use?"
+  },
+  "omega-3": {
+    "fr": "Que sait-on des oméga-3 pour prévenir les migraines ?",
+    "en": "What is known about omega-3s for migraine prevention?"
+  },
+  "oral-prevention": {
+    "fr": "Quels bénéfices et effets indésirables sont rapportés en prévention orale ?",
+    "en": "What benefits and adverse effects are reported with oral prevention?"
+  },
+  "ovarian-subtypes": {
+    "fr": "Quels types et stades de cancer de l’ovaire sont étudiés ?",
+    "en": "Which ovarian cancer types and stages have been studied?"
+  },
+  "pain-coping": {
+    "fr": "Comment évoluent la peur de bouger et les pensées catastrophiques liées à la douleur ?",
+    "en": "How do fear of movement and pain catastrophising change?"
+  },
+  "pain-impact": {
+    "fr": "Dans quelle mesure la douleur gêne-t-elle les activités quotidiennes ?",
+    "en": "How much does pain interfere with daily activities?"
+  },
+  "pelvic-pain": {
+    "fr": "Comment évoluent les douleurs pelviennes, pendant les règles ou lors des rapports ?",
+    "en": "How do pelvic pain, period pain and pain during intercourse change?"
+  },
+  "physical-function": {
+    "fr": "Comment évoluent la force, la mobilité et les capacités physiques ?",
+    "en": "How do strength, mobility and physical function change?"
+  },
+  "physical-therapy": {
+    "fr": "Que changent la rééducation et les thérapies physiques ?",
+    "en": "What changes with rehabilitation and physical therapies?"
+  },
+  "placebo": {
+    "fr": "Quelle amélioration les participants rapportent-ils sous placebo ?",
+    "en": "What improvement do participants report on placebo?"
+  },
+  "placebo-events": {
+    "fr": "Quels événements indésirables sont signalés sous placebo ?",
+    "en": "What adverse events are reported on placebo?"
+  },
+  "post-stroke": {
+    "fr": "Quels facteurs sont associés au syndrome douloureux régional complexe après un AVC ?",
+    "en": "Which factors are associated with complex regional pain syndrome after stroke?"
+  },
+  "pregnancy": {
+    "fr": "Quelles complications de grossesse les études ont-elles examinées ?",
+    "en": "Which pregnancy complications have studies examined?"
+  },
+  "probiotic-groups": {
+    "fr": "Quels résultats sont rapportés selon la famille de probiotiques ?",
+    "en": "How do reported outcomes vary across probiotic groups?"
+  },
+  "probiotic-strains": {
+    "fr": "Quelles souches ou associations de probiotiques ont été évaluées ?",
+    "en": "Which probiotic strains or combinations have been assessed?"
+  },
+  "probiotics": {
+    "fr": "Quel effet ont les probiotiques sur les symptômes intestinaux ?",
+    "en": "How do probiotics affect bowel symptoms?"
+  },
+  "prognosis": {
+    "fr": "Quels facteurs sont associés à l’évolution des symptômes ou à la réponse au traitement ?",
+    "en": "Which factors are associated with symptom progression or treatment response?"
+  },
+  "progression": {
+    "fr": "Que montre l’imagerie sur l’évolution des atteintes du rachis ?",
+    "en": "What does imaging show about changes in the spine?"
+  },
+  "psychological": {
+    "fr": "Que changent les interventions psychologiques ou éducatives ?",
+    "en": "What changes with psychological or educational interventions?"
+  },
+  "quality-life": {
+    "fr": "Comment évolue la qualité de vie au quotidien ?",
+    "en": "How does quality of life change in daily life?"
+  },
+  "recurrence": {
+    "fr": "Que sait-on des récidives après chirurgie ?",
+    "en": "What is known about recurrence after surgery?"
+  },
+  "reproductive-health": {
+    "fr": "Quelles affections ou modifications de l’utérus et des ovaires sont étudiées ?",
+    "en": "Which uterine and ovarian conditions or changes are studied?"
+  },
+  "retracted-trial": {
+    "fr": "Quelles revues sur la lombalgie ont repris un essai rétracté ?",
+    "en": "Which reviews on low back pain included a retracted trial?"
+  },
+  "self-care": {
+    "fr": "Que changent l’éducation et l’autogestion des symptômes de la mâchoire ?",
+    "en": "How do education and self-management affect jaw symptoms?"
+  },
+  "serotonin": {
+    "fr": "Quels effets sont rapportés avec les antagonistes des récepteurs 5-HT3 ?",
+    "en": "What effects are reported with 5-HT3 receptor antagonists?"
+  },
+  "shock-waves": {
+    "fr": "Quels effets ont les ondes de choc sur les symptômes pelviens ?",
+    "en": "How does shock wave therapy affect pelvic symptoms?"
+  },
+  "splints": {
+    "fr": "Que change le port d’une gouttière occlusale ?",
+    "en": "What changes with an occlusal splint?"
+  },
+  "stimulation": {
+    "fr": "Quels effets sont rapportés selon la technique de neurostimulation ?",
+    "en": "What effects are reported for different neurostimulation techniques?"
+  },
+  "suicide": {
+    "fr": "Que sait-on des idées suicidaires, des tentatives et du risque de suicide ?",
+    "en": "What is known about suicidal thoughts, attempts and suicide risk?"
+  },
+  "surgery": {
+    "fr": "Quels résultats observe-t-on après une intervention pour endométriose ?",
+    "en": "What outcomes are reported after procedures for endometriosis?"
+  },
+  "surgery-fertility": {
+    "fr": "Quel lien observe-t-on entre chirurgie de l’endométriose et fertilité ?",
+    "en": "What association is reported between endometriosis surgery and fertility?"
+  },
+  "surgery-risk": {
+    "fr": "Quelles complications sont rapportées après neurectomie présacrée ?",
+    "en": "What complications are reported after presacral neurectomy?"
+  },
+  "targeted": {
+    "fr": "Quels résultats sont rapportés avec les inhibiteurs de JAK ?",
+    "en": "What outcomes are reported with JAK inhibitors?"
+  },
+  "tens": {
+    "fr": "Que changent la stimulation électrique transcutanée et les courants interférentiels ?",
+    "en": "What changes with TENS or interferential currents?"
+  },
+  "traditional-therapies": {
+    "fr": "Que rapportent les études sur les pratiques manuelles et traditionnelles ?",
+    "en": "What do studies report about manual and traditional therapies?"
+  },
+  "urinary": {
+    "fr": "Comment évoluent les symptômes urinaires et les scores cliniques ?",
+    "en": "How do urinary symptoms and clinical scores change?"
+  },
+  "uveitis": {
+    "fr": "Que sait-on du risque d’uvéite et de ses récidives ?",
+    "en": "What is known about the risk of uveitis and recurrence?"
+  },
+  "viral-detection": {
+    "fr": "Quels virus ont été recherchés et à quelle fréquence ont-ils été détectés ?",
+    "en": "Which viruses were investigated and how often were they detected?"
+  },
+  "vitamins": {
+    "fr": "Que montrent les études sur les vitamines et les antioxydants ?",
+    "en": "What do studies show about vitamins and antioxidants?"
+  },
+  "withdrawals": {
+    "fr": "Combien de participants interrompent le traitement ou quittent l’étude ?",
+    "en": "How many participants stop treatment or leave the study?"
+  },
+  "work": {
+    "fr": "Quel retentissement sur le travail et les activités quotidiennes est rapporté ?",
+    "en": "What impact on work and daily activities is reported?"
+  }
+}

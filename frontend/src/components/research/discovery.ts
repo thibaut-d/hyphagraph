@@ -81,7 +81,7 @@ export function discoveryPath(physician: boolean, selection: Selection = {}, top
   return params.size ? '/?' + params : '/';
 }
 
-export function tagged(entry: StudyEntry) {
+export function tagged(entry: Pick<StudyEntry, 'slug'>) {
   const index: Record<string, string[]> = map;
   const [area, goal, facet] = index[entry.slug];
   return { area, goal, facet };

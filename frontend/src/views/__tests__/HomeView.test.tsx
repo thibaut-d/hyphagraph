@@ -86,7 +86,7 @@ describe("HomeView", () => {
       total: studies.length, limit: 6, offset: 0,
     });
     renderView(path);
-    const toggle = await screen.findByText(/physicianFind.browseMore/);
+    const toggle = await screen.findByText(path === "/" ? /physicianFind.browseMore/ : /Detailed study catalogue/);
     const panel = toggle.closest("details")!;
     expect(panel.open).toBe(false);
     expect(screen.getByText("By topic")).toBeVisible();
@@ -128,7 +128,7 @@ describe("HomeView", () => {
     });
     const base = path + (path === "/" ? "?" : "&");
     renderView(base + "catalog=migraine");
-    const panel = (await screen.findByText(/physicianFind.browseMore/)).closest("details")!;
+    const panel = (await screen.findByText(path === "/" ? /physicianFind.browseMore/ : /Detailed study catalogue/)).closest("details")!;
     const list = within(panel);
     const input = list.getByRole("textbox");
     const filter = (value: string) => fireEvent.change(input, { target: { value } });
@@ -198,6 +198,24 @@ describe("HomeView", () => {
     fireEvent.click(container.querySelector('a[href*="area=migraine"]')!);
     expect(box).toHaveValue("");
     expect(container.querySelector('a[href*="area=migraine"][href*="goal=treatments"]')).toBeVisible();
+  });
+
+  it("offers a clinical question before instrument-specific outcomes and keeps each result accessible", async () => {
+    const { slug, entity } = studyTopics()[0];
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+      items: [{ slug, id: entity, status: "confirmed", created_at: "", updated_at: "" }],
+      total: 1, limit: 6, offset: 0,
+    });
+    const {container} = renderView("/?mode=physician&area=fibromyalgia&goal=impact&facet=physical-function");
+    const question = await screen.findByText(/What can a woman with fibromyalgia expect/);
+    expect(question).toBeVisible();
+    expect(question.closest("a")).toHaveAttribute("href", "/?mode=physician&topic=maximal-strength&area=fibromyalgia&goal=impact&facet=physical-function");
+    expect(container.textContent).not.toContain("maximum strength in women");
+    const detail = container.querySelector("details[data-study-details]")!;
+    const precise = detail.querySelector("a[href*='topic=center-of-pressure-mediolateral-sway']")!;
+    expect(precise).not.toBeVisible();
+    fireEvent.click(detail.querySelector("summary")!);
+    expect(precise).toBeVisible();
   });
 
   const firstPath = "/?mode=physician&goal=consultation&facet=consultation-08";

@@ -48,9 +48,27 @@ export function discoveryCopy(lang: Language, doctor: boolean) {
     refine: fr ? 'Préciser ma recherche' : 'Narrow my search',
     chooseSubject: fr ? 'Quel thème vous intéresse ?' : 'Which topic interests you?',
     highlights: fr ? 'Questions de départ' : 'Starting questions',
-    all: fr ? 'Toutes les questions' : 'All questions',
-    allInTopic: fr ? 'Toutes les questions de ce thème' : 'All questions on this topic',
-    results: fr ? 'Questions étudiées' : 'Study questions',
+    all: doctor
+      ? fr
+        ? 'Toutes les lectures'
+        : 'All readings'
+      : fr
+        ? 'Toutes les questions'
+        : 'All questions',
+    allInTopic: doctor
+      ? fr
+        ? 'Toutes les lectures du thème'
+        : 'All readings on this topic'
+      : fr
+        ? 'Toutes les questions de ce thème'
+        : 'All questions on this topic',
+    results: doctor
+      ? fr
+        ? 'Pour la consultation'
+        : 'For the consultation'
+      : fr
+        ? 'Questions étudiées'
+        : 'Study questions',
     care: fr ? 'Consulter les recommandations HAS' : 'Read French HAS guidance',
     careInfo: fr
       ? 'Diagnostic, traitement, orientation et suivi'
@@ -66,7 +84,9 @@ export function discoveryCopy(lang: Language, doctor: boolean) {
       ? 'Ce parcours est introuvable. Choisissez un autre thème ou un autre besoin.'
       : 'This path is unavailable. Choose a different topic or need.',
     count: (n: number) =>
-      fr ? n + ' question' + (n > 1 ? 's' : '') : n + ' question' + (n === 1 ? '' : 's'),
+      doctor
+        ? n + (fr ? ' lecture' : ' reading') + (n === 1 ? '' : 's')
+        : n + ' question' + (n === 1 ? '' : 's'),
     graphOnly: fr ? 'Passer en mode Chercheur' : 'Switch to researcher mode',
     doctorOnly: fr ? 'Passer en mode Médecin' : 'Switch to physician mode',
     change: fr ? 'Recommencer' : 'Start over',
