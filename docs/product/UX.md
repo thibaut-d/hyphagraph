@@ -2,6 +2,26 @@
 
 ## Four journeys on the research site
 
+### Reading a pair of published results
+
+The six featured topics use the existing public reading in each mode. The
+home list remains ranked by the live API. The question is attached by topic
+ID and slug. The reader checks both claim memberships, relation and source
+revisions, original extraction, article locations and indexed hashes. A
+changed selection hides the entire response, leaving the full graph available.
+
+The bilingual [AI selections](../../frontend/src/components/research/studySelections.json)
+are a dated documentary reading of two results per question. They include
+the extraction model in the live trace and the digest of the archived AI
+compilation. They do not create publications, private drafts, approvals or
+graph decisions. Keep estimates as reported and give direct access to
+the full study and other findings. The fibromyalgia timing issue and
+the BASDAI direction discrepancy remain visible. The low-back-pain reading
+traces [a retracted trial](https://pubmed.ncbi.nlm.nih.gov/38393296/) in
+two reviews and draws no efficacy conclusion. Keep HAS exercises separate.
+
+### Switching modes and contributing
+
 Physician and Researcher are public reading modes. Changing the mode preserves the question, claim, relation and filters. The first physician question pairs the French HAS guidance for adult fibromyalgia (June 2025, section 10.4.5, page 172) with separately labelled evidence retrieved by exact graph identity. Without linked guidance, show the gap. Never use private editorial text as public guidance.
 
 Prepare lists the signed-in user's graphs, submissions and outgoing requests. Review lists assignments and the user's reviewer identifier. A named, verified account is required for review. These are functions, not registration profiles or evidence of clinical qualification. A private editorial agreement never confers clinical validation.

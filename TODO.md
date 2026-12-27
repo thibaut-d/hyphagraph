@@ -1,7 +1,7 @@
 ## JAN-DATA-I · 27 December 2026
 
 - [x] ALG-CORE-35 (`70d0d82e`) joined at `065_join_field_checks`. PostgreSQL 16 isolated upgrades from 064 (40 tables) and 060 (36 tables) retained each set of 80 test rows, including a previous field check on 060. Matching schema, second upgrade and snapshot recovery verified. 1,376 server tests and 27 review UI tests passed. Logs under `.temp/pm-analgesia-20270112/integration/` in the shared workspace.
-- [ ] Link the six current home topics to a documented AI reading and the same research results. Verify each claim, source and relation revision against public data. A stale selection must never present the old answer. Retain the graph, contrary results and separate HAS examples.
+- [x] Linked six home topics to ten papers and twelve pinned results. `studySelections.json` contains only the public bilingual reading and its reference data. Read the original model and extraction provenance in the panel. Twelve live article passages, both modes and the return to all results verified in Chrome at 390 and 1,366 px in French and 320 px in English. All 185 targeted UI tests passed, including revision drift. Vite reported the existing large chunks.
 - [ ] Verify desktop and phone journeys in isolation. For one shared deployment, protect writes, test recovery, compare data, check private routes and record the public tag and links. No editorial act or shared business-data write.
 
 ## Mise en production · 27 décembre 2026

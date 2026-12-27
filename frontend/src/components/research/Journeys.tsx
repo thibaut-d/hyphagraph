@@ -14,6 +14,8 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { ReadingState } from './ReadingState';
 import { CardLinks } from './PublishedCards';
 import { ExampleSources } from './PhysicianPathways';
+import { StudyPanel } from './StudyPanel';
+import { studyReading } from './studyReading';
 
 export function ReadingModes() {
   const { t } = useTranslation();
@@ -71,6 +73,7 @@ export function Physician({
   const [params] = useSearchParams();
   const { t, i18n } = useTranslation();
   const context = params.get('context');
+  const selection = studyReading(slug, reading, params);
   const examples = useAsyncResource({ deps: [], load: listPhysicianExamples });
   const publications = useAsyncResource({
     deps: [reading.entity_id],
@@ -127,7 +130,7 @@ export function Physician({
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   return (
     <>
-      <ReadingNotice example={!!example} />
+      <ReadingNotice example={!!example || !!(selection && !selection.stale)} />
       <Typography
         variant="h4"
         component="h1"
@@ -136,11 +139,12 @@ export function Physician({
         {example ? example.pair.question[lang] : title}
       </Typography>
       <ReadingModes />
+      <StudyPanel selection={selection} physician />
       <ReadingState request={publications} />
       <CardLinks cards={cards} />
       <ReadingState request={examples} />
-      {examples.data && (
-        <SectionCard>
+      {examples.data && (!selection || related.length > 0) && (
+        <SectionCard title={selection ? t('study.guidance') : undefined}>
           <Stack gap={1.5}>
             {example ? (
               <>
@@ -153,9 +157,11 @@ export function Physician({
               </>
             ) : (
               <>
-                <Typography fontWeight={700}>
-                  {t(stale ? 'care.stale' : 'journeys.unavailable')}
-                </Typography>
+                {!selection && (
+                  <Typography fontWeight={700}>
+                    {t(stale ? 'care.stale' : 'journeys.unavailable')}
+                  </Typography>
+                )}
                 {related.map(({ pair, href }) => (
                   <Link key={href} component={RouterLink} to={href}>
                     {pair.question[lang]}

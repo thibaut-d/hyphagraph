@@ -33,6 +33,8 @@ import { OutcomeSummary } from './OutcomeSummary';
 import { WorkingSelection, OpenSelection } from './WorkingSelection';
 import { WorkSummary } from './WorkSummary';
 import { Physician, ReadingModes } from './Journeys';
+import { StudyPanel } from './StudyPanel';
+import { studyReading } from './studyReading';
 
 export function ResearchTopic({ topic }: { topic: string }) {
   const [params] = useSearchParams();
@@ -128,6 +130,8 @@ function Groups({
   const context = params.get('context') ?? '';
   const conflicts = params.get('opposed') === '1';
   const active = params.get('claim');
+  const relation = params.get('relation');
+  const mode = params.get('mode');
   const comparing = params.get('layer') === 'compare';
   const [limit, setLimit] = useState(12);
   const claims = reading.claim_inferences ?? [];
@@ -170,7 +174,7 @@ function Groups({
   };
   useEffect(() => {
     document.scrollingElement?.scrollTo?.(0, 0);
-  }, [active, comparing, outcome]);
+  }, [active, comparing, outcome, relation, mode]);
 
   if (params.get('mode') === 'physician')
     return (
@@ -195,6 +199,7 @@ function Groups({
         {context && ' × ' + name(context)}
       </Typography>
       <ReadingModes />
+      <StudyPanel selection={studyReading(slug, reading, params)} />
       <OpenSelection library />
       {active ? (
         <>

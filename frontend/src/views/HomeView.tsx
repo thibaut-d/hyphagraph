@@ -30,6 +30,7 @@ import { ReadingModes, EditorialLinks } from '../components/research/Journeys';
 import { ReadingState } from '../components/research/ReadingState';
 import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
+import { studyFor } from '../components/research/studyReading';
 
 export function HomeView() {
   const [params] = useSearchParams();
@@ -47,6 +48,7 @@ function ResearchHome() {
   const [params, setParams] = useSearchParams();
   const query = params.get('q') ?? '';
   const physician = params.get('mode') === 'physician';
+  const inPathway = params.has('care') || params.has('published');
   const [input, setInput] = useState(query);
   useEffect(() => setInput(query), [query]);
   useEffect(() => {
@@ -132,7 +134,7 @@ function ResearchHome() {
           {t(physician ? 'journeys.physicianHint' : 'research.hint')}
         </Typography>
       </Stack>
-      {physician && <PhysicianPathways />}
+      {physician && inPathway && <PhysicianPathways />}
       <Box
         component="form"
         role="search"
@@ -195,35 +197,52 @@ function ResearchHome() {
               {entities.data.namesMissing && (
                 <Alert severity="warning">{t('research.namesMissing')}</Alert>
               )}
-              {entities.data.items.map((item) => (
-                <ListItemButton
-                  component={RouterLink}
-                  to={
-                    '?' +
-                    new URLSearchParams({
-                      topic: item.slug,
-                      ...physicianSelection(params),
-                      ...(query ? { q: query } : {}),
-                      ...(physician ? { mode: 'physician' } : {}),
-                    })
-                  }
-                  key={item.id}
-                  sx={{ gap: 1, px: 0, py: 1.3 }}
-                >
-                  <Typography
-                    fontWeight={700}
-                    sx={{ flex: 1, '&::first-letter': { textTransform: 'uppercase' } }}
+              {entities.data.items.map((item) => {
+                const study = !query && studyFor(item.slug, item.id);
+                return (
+                  <ListItemButton
+                    component={RouterLink}
+                    to={
+                      '?' +
+                      new URLSearchParams({
+                        topic: item.slug,
+                        ...(!study ? physicianSelection(params) : {}),
+                        ...(query ? { q: query } : {}),
+                        ...(physician ? { mode: 'physician' } : {}),
+                      })
+                    }
+                    key={item.id}
+                    sx={{ gap: 1, px: 0, py: 1.3 }}
                   >
-                    {item.label}
-                  </Typography>
-                  {item.relation_count != null && (
-                    <Typography variant="body2" color="text.secondary">
-                      {t('research.counts', { count: item.relation_count })}
-                    </Typography>
-                  )}
-                  <Next color="primary" />
-                </ListItemButton>
-              ))}
+                    <Stack flex={1} gap={0.5}>
+                      <Stack
+                        direction="row"
+                        flexWrap="wrap"
+                        justifyContent="space-between"
+                        columnGap={1}
+                      >
+                        <Typography
+                          fontWeight={700}
+                          sx={{ '&::first-letter': { textTransform: 'uppercase' } }}
+                        >
+                          {item.label}
+                        </Typography>
+                        {item.relation_count != null && (
+                          <Typography variant="body2" color="text.secondary">
+                            {t('research.counts', { count: item.relation_count })}
+                          </Typography>
+                        )}
+                      </Stack>
+                      {study && (
+                        <Typography variant="body2" color="primary.main">
+                          {study.question[language === 'fr' ? 'fr' : 'en']}
+                        </Typography>
+                      )}
+                    </Stack>
+                    <Next color="primary" />
+                  </ListItemButton>
+                );
+              })}
               {!entities.data.items.length && (
                 <Typography>
                   {emptyGraph
@@ -241,6 +260,11 @@ function ResearchHome() {
           </Button>
         </SectionCard>
         <Stack gap={2}>
+          {physician && !inPathway && (
+            <SectionCard title={t('study.guidance')} subtitle={t('study.guidanceHint')}>
+              <PhysicianPathways />
+            </SectionCard>
+          )}
           <SectionCard title={t('research.corpus')}>
             <Stack divider={<Divider />}>
               {['entities', 'sources', 'relations'].map((key, i) => {
