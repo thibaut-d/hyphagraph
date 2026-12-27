@@ -67,6 +67,7 @@ export function GraphPreparation({ version, editorQuestion, disabled, onApply }:
         <Alert severity="info">{t('preparation.omitted', { count: result.omitted })}</Alert>
       )}
       {issue && <Alert severity="warning">{t('preparation.' + issue)}</Alert>}
+      {result.abstract_only && <Alert severity="info">{t('publicationDraft.abstract')}</Alert>}
       {!blocked && (
         <>
           {onApply ? (
@@ -113,12 +114,23 @@ export function GraphPreparation({ version, editorQuestion, disabled, onApply }:
           {proposal.citations.map((c) => (
             <Stack key={c.relation} gap={0.75}>
               <Typography>{c.wording}</Typography>
+              {c.condition && (
+                <Typography variant="body2">
+                  <strong>{t('publicationDraft.condition')}</strong> · {c.condition}
+                </Typography>
+              )}
+              {c.alternative && (
+                <Typography variant="body2">
+                  <strong>{t('publicationDraft.alternative')}</strong> · {c.alternative}
+                </Typography>
+              )}
               <Box component="details">
                 <Box
                   component="summary"
                   sx={{ cursor: 'pointer', color: 'primary.main', py: 0.75 }}
                 >
-                  {t('care.source')} · {c.locator}
+                  {t(c.origin === 'abstract' ? 'publicationDraft.viewAbstract' : 'care.source')} ·{' '}
+                  {c.locator}
                 </Box>
                 <Typography
                   component="blockquote"
@@ -149,7 +161,7 @@ export function GraphPreparation({ version, editorQuestion, disabled, onApply }:
             <Typography variant="caption" color="text.secondary">
               {t('preparation.run')} · {result.model} · {run_id}
             </Typography>
-            {onApply && (
+            {onApply && !result.abstract_only && (
               <Button
                 disabled={disabled}
                 variant="outlined"

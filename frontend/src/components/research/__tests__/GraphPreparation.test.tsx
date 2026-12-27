@@ -91,6 +91,44 @@ describe('AI preparation in the saved graph', () => {
       expect(screen.queryByText('preparation.generate')).toBeNull();
     },
   );
+  it('distinguishes an abstract-only suggestion and preserves the editing boundary', async () => {
+    call.mockResolvedValueOnce({
+      ...base,
+      abstract_only: true,
+      run_id: 'private-run',
+      question,
+      proposal: {
+        entry: 'referral',
+        card: { question, wording: 'Finding', scope: 'Scope', limits: 'Limit' },
+        citations: [
+          {
+            origin: 'abstract',
+            relation: 'row',
+            revision: 'rev',
+            source: 'article',
+            source_revision: 'edition',
+            wording: 'Finding',
+            condition: 'Condition A',
+            alternative: 'Option B',
+            quote: 'An exact statement',
+            locator: 'PubMed 123',
+            url: 'https://pubmed.ncbi.nlm.nih.gov/123/#abstract',
+          },
+        ],
+      },
+    });
+    render(
+      <MemoryRouter>
+        <GraphPreparation version={version} editorQuestion={question} onApply={vi.fn()} />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('publicationDraft.abstract')).toBeVisible();
+    expect(screen.getByText(/publicationDraft.viewAbstract/)).toBeVisible();
+    expect(screen.getByText(/Condition A/)).toBeVisible();
+    expect(screen.getByText(/Option B/)).toBeVisible();
+    expect(screen.queryByText('preparation.apply')).toBeNull();
+  });
+
   it('retains the question when the provider fails', async () => {
     call.mockResolvedValueOnce(base).mockRejectedValueOnce({ statusCode: 503 });
     open();

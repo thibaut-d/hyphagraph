@@ -15,10 +15,33 @@ class PrepareQuestion(Schema):
     language: Literal["fr", "en"]
 
 
+class PublicationQuestion(PrepareQuestion):
+    fingerprint: str = Field(pattern=r"^[a-f0-9]{64}$")
+    topic: UUID
+
+
+class TopicChoice(Schema):
+    id: UUID
+    label: str
+    count: int
+
+
+class PublicationPlan(Schema):
+    title: str
+    fingerprint: str
+    topics: list[TopicChoice]
+    missing: int
+    conflicts: int
+    passages: int
+    abstracts: int
+
+
 class Sentence(Schema):
     index: int = Field(strict=True, ge=1)
     wording: Text = Field(max_length=500)
     quote: Text = Field(min_length=12, max_length=400)
+    condition: Text | None = Field(default=None, max_length=200)
+    alternative: Text | None = Field(default=None, max_length=200)
 
 
 class Generated(Schema):
@@ -29,6 +52,7 @@ class Generated(Schema):
 
 
 class Citation(Sentence):
+    origin: Literal["passage", "abstract"] = "passage"
     relation: UUID
     revision: UUID
     source: UUID
@@ -44,6 +68,7 @@ class Proposal(Schema):
 
 
 class Preparation(Schema):
+    abstract_only: bool = False
     issue: Literal["conflict", "missing", "changed", "unsupported", "size"] | None = None
     omitted: int = 0
     run_id: UUID | None = None

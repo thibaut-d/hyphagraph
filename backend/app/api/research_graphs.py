@@ -9,7 +9,12 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.finding_request import Preview, Reply, RequestRead, SendRequest, Target
-from app.schemas.physician_preparation import Preparation, PrepareQuestion
+from app.schemas.physician_preparation import (
+    Preparation,
+    PrepareQuestion,
+    PublicationPlan,
+    PublicationQuestion,
+)
 from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
 from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
@@ -23,6 +28,7 @@ from app.schemas.research_review import (
 from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services.finding_request import FindingRequests
 from app.services.physician_preparation import prepare
+from app.services.publication_preparation import publication_plan, start_from_publication
 from app.services.research_graph import ResearchGraphService
 from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
@@ -41,6 +47,25 @@ def service(
 ) -> ResearchGraphService:
     response.headers["Cache-Control"] = "private, no-store"
     return ResearchGraphService(db, user.id)
+
+
+@router.get("/publications/{source_id}/preparation")
+async def inspect_publication(
+    source_id: UUID, graphs: ResearchGraphService = Depends(service)
+) -> PublicationPlan:
+    plan, _ = await publication_plan(ResearchReviewService(graphs), source_id)
+    return plan
+
+
+@router.post("/publications/{source_id}/preparation", status_code=201)
+@limiter.limit("5/minute")
+async def prepare_publication(
+    request: Request,
+    source_id: UUID,
+    data: PublicationQuestion,
+    graphs: ResearchGraphService = Depends(service),
+) -> GraphSnapshot:
+    return await start_from_publication(ResearchReviewService(graphs), source_id, data)
 
 
 @router.get("/{graph_id}/versions/{number}/preparation")

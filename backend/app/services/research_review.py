@@ -423,7 +423,12 @@ class ResearchReviewService:
                         PhysicianRun.author_id == self.actor,
                     )
                 )
-                if not run or not run.proposal or run.context != current:
+                if (
+                    not run
+                    or not run.proposal
+                    or run.context != current
+                    or any(c.get("origin") == "abstract" for c in run.proposal["citations"])
+                ):
                     raise ChangedEvidence()
             await practitioner_card.apply(self.db, self.actor, decision.id, card)
         if decision and decision.action == "ready":

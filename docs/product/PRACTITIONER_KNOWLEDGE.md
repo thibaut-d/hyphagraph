@@ -14,9 +14,15 @@ The public endpoint `GET /api/physician/examples` serves only the examples in [p
 
 From `backend/`, run `python -m scripts.prepare_physician referral PATH_TO_PDF` to check the pinned HAS document locally. Use `diagnosis`, `treatment` or `followup` with the adult fibromyalgia guideline. Adding `--generate` sends the selected pages and example to the configured model and may incur costs. Save stdout to a new file under `.temp/` for the run, model, input revision, prompt digest and original proposal. A missing option or unmatched citation produces a held record and a nonzero exit. Matching text alone cannot establish clinical meaning. The command never publishes or approves a revision.
 
+## Start with a publication
+
+Open **Préparer** and search for a title, or open a confirmed publication and select **Préparer une fiche à partir d’une publication**. For new material, use the existing import and extraction flow first. The preview counts checked passages, exact PubMed abstract matches and unlocated findings. Only confirmed findings enter a graph. Transcriptions alone do not qualify. A conflict with the original passage stops preparation.
+
+The suggested topic groups as many eligible results from the publication as possible. Choose a narrower topic when needed. Enter a question and select **Préparer avec l’IA** to create a private graph and its draft in one action. Each proposed sentence, condition or alternative links to its evidence. Check the original wording before reuse. A provider outage or changed source leaves no empty dossier. A response with an invalid quotation stays in the private journal for inspection and cannot fill the card.
+
 ## Prepare from a saved graph
 
-1. Sign in, open **Préparer** and select a saved graph. In the first iteration, use up to eight confirmed findings with indexed publication passages. A missing passage or an extraction that conflicts with the original stops generation. Other results outside the selection are counted and stay available in the evidence reader.
+1. Sign in, open **Préparer** and select a saved graph. Use up to eight confirmed findings. Exact abstract matches can support private exploration only. The existing card editor accepts AI proposals based entirely on checked publication passages. A missing excerpt or an extraction that conflicts with the original stops generation. Other results outside the selection are counted and stay available in the evidence reader.
 2. Enter a documentary question and choose **Préparer avec l’IA**. This sends the question, language and the selected excerpts with their direction and scope notes to the configured provider. Keep personal data out of the question. Opening the dossier again retrieves the latest run without another model call.
 3. Check the proposed entry, sentences and limits. Expand **Voir la source** to compare a quote with the publication or locate its exact revision in the hypergraph. Matching a quotation checks its origin only. It cannot certify the proposed interpretation.
 4. After the existing evidence clearance, use **Remplir les champs avec ce brouillon** in the editor. Edits create private revisions linked to the original run. Sharing still requires explicit submission. Neither generation nor a review decision publishes the card.

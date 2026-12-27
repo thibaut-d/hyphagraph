@@ -48,6 +48,17 @@ workbench TODO. Use documentary examples and private graph selections only. No p
   after clearance. Verify isolation, contradictory or stale passages,
   model failures, provenance after edits and migration reversibility.
   Exercise the real inference path with a local snapshot and a test model.
+- [x] JAN-02c · Start a private graph in Prepare from an imported
+  publication and a question. Reuse the existing publication resolver,
+  inference service, model and card renderer. Preview coverage and block
+  conflicts, stale selections and notes without an original passage.
+- [x] JAN-02d · Distinguish imported abstract matches from checked passages
+  throughout the draft. Keep abstract-only suggestions out of reviewed
+  cards. Test provider failure, revision changes, source binding, navigation
+  and the French mobile layout with local data. No shared database writes.
+- [ ] JAN-02e · Continue from import and extraction for new documents
+  without confirmed findings. Rehearse with recorded model output on
+  the integrated corpus. Keep working notes out of the evidence.
 - [ ] JAN-03 · Public examples remain separate. Connect deliberate
   publication and revision-specific human decisions. Rehearse on the
   integrated graph with recorded runs before the meeting.
@@ -55,7 +66,18 @@ workbench TODO. Use documentary examples and private graph selections only. No p
   both languages for decision-makers (scope and reuse), users (entries,
   warning and sources) and contributors (AI drafts and revision review).
 
-JAN-02 verification used five actual acupuncture findings from a local
+JAN-02c/d verification on integration base `69385a1` reimported five
+acupuncture publications in isolated SQLite. Four generated private
+graphs with exact passage links and one extraction conflict was blocked.
+Chrome replay at 375 and 1280 px covered search, draft, graph focus and
+reload with a simulated provider. Fixed source navigation when relations
+arrive before the source and kept accordion updates independent of the
+translation function identity. Passed 1,300 backend tests, 119 frontend
+tests, TypeScript, targeted lint and the AlgiaGraph build. Reran 18 tests
+after completing a typed publication fixture. No shared database writes
+or deployment.
+
+JAN-02a/b verification used five actual acupuncture findings from a local
 snapshot. The inference service resolved all five in isolated SQLite.
 Four eligible findings linked to the exact source and relation revisions.
 One conflicting extraction was held. Replayed these API results in Chrome

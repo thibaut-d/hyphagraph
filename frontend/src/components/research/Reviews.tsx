@@ -33,6 +33,7 @@ import { PractitionerCard } from './PractitionerCard';
 import { ReviewCorrection } from './ReviewCorrection';
 import { ReusePanel } from './ReusePanel';
 import { Dossier, Dossiers, Requests } from './EditorialTasks';
+import { PublicationPreparation } from './PublicationPreparation';
 
 export function Reviews({ id }: { id: string }) {
   const [params] = useSearchParams();
@@ -114,7 +115,10 @@ function Inbox({ account, preparing }: { account: string; preparing: boolean }) 
         {t(preparing ? 'journeys.review' : 'journeys.prepare')}
       </Button>
       {preparing ? (
-        <Dossiers />
+        <>
+          <PublicationPreparation />
+          <Dossiers />
+        </>
       ) : (
         <Box component="details">
           <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>

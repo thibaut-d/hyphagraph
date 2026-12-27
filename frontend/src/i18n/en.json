@@ -324,6 +324,22 @@
     "send": "Submit proposal",
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
+  "publicationDraft": {
+    "start": "Prepare a card from a publication",
+    "search": "Search publications in the corpus",
+    "min": "Enter at least three characters.",
+    "empty": "No publications found.",
+    "browse": "Browse sources or import a publication",
+    "change": "Change publication",
+    "topic": "Card topic and number of findings",
+    "coverage": "Checked passages ({{passages}}) · Abstract excerpts ({{abstracts}}) · Findings excluded without excerpts ({{missing}})",
+    "none": "No confirmed finding with a usable excerpt. Open the source to inspect findings or start extraction.",
+    "conflict": "An extraction conflicts with the original passage. Open the publication to inspect the discrepancy before preparing a card.",
+    "abstract": "PubMed abstract excerpts are matched automatically. Any proposal using them stays private and cannot be transferred into the reviewed card.",
+    "viewAbstract": "View PubMed abstract",
+    "condition": "Condition",
+    "alternative": "Alternative"
+  },
   "preparation": {
     "locate": "Locate this relation in the graph",
     "title": "Prepare a physician card",
@@ -381,7 +397,7 @@
     "studies": "Published findings",
     "studiesHint": "Graph findings with located excerpts. Comparators, time points and scales may differ.",
     "explore": "Explore in the graph",
-    "prepareHint": "Open a private selection, refine its contents and choose a version to submit.",
+    "prepareHint": "Choose a publication or reopen a private selection. You can check each AI suggestion against its source.",
     "reviewHint": "Check the sources behind requests assigned to you. Responses and editorial decisions remain private.",
     "contribute": "Contribute",
     "request": "Suggest a correction",

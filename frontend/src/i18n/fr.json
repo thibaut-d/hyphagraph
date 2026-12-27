@@ -324,6 +324,22 @@
     "send": "Soumettre la proposition",
     "stale": "Action indisponible. Actualisez le dossier et vérifiez les versions, les preuves et les droits d’accès."
   },
+  "publicationDraft": {
+    "start": "Préparer une fiche à partir d’une publication",
+    "search": "Rechercher une publication du corpus",
+    "min": "Saisissez au moins trois caractères.",
+    "empty": "Aucune publication trouvée.",
+    "browse": "Parcourir les sources ou importer une publication",
+    "change": "Changer de publication",
+    "topic": "Sujet de la fiche et nombre de résultats",
+    "coverage": "Passages vérifiés ({{passages}}) · Extraits du résumé ({{abstracts}}) · Sans extrait exploitable ({{missing}})",
+    "none": "Aucun résultat confirmé avec un extrait exploitable. Ouvrez la source pour vérifier les résultats ou lancer l’extraction.",
+    "conflict": "Une extraction contredit le passage original. Ouvrez la publication pour examiner cet écart avant de préparer une fiche.",
+    "abstract": "Les extraits du résumé PubMed sont repérés automatiquement. Toute proposition qui en utilise reste un brouillon privé, sans transfert vers la fiche relue.",
+    "viewAbstract": "Voir le résumé PubMed",
+    "condition": "Condition",
+    "alternative": "Autre possibilité"
+  },
   "preparation": {
     "locate": "Repérer cette relation dans le graphe",
     "title": "Préparer une fiche médecin",
@@ -381,7 +397,7 @@
     "studies": "Résultats des publications",
     "studiesHint": "Sélection du graphe avec extraits localisés. Les comparateurs, délais et échelles peuvent varier.",
     "explore": "Explorer dans le graphe",
-    "prepareHint": "Reprenez une sélection privée, ajustez son contenu et choisissez une version à soumettre.",
+    "prepareHint": "Choisissez une publication ou reprenez un dossier privé. Vous pourrez vérifier chaque proposition de l’IA dans sa source.",
     "reviewHint": "Vérifiez les sources des demandes qui vous sont adressées. Une réponse ou un accord éditorial ne publie rien.",
     "contribute": "Contribuer",
     "request": "Proposer une correction",

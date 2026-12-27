@@ -2,7 +2,18 @@ import { apiFetch } from './client';
 import type { CardText } from './researchReviews';
 import type { PhysicianExample } from './physicianExamples';
 
+export interface PublicationPlan {
+  title: string;
+  fingerprint: string;
+  topics: { id: string; label: string; count: number }[];
+  missing: number;
+  conflicts: number;
+  passages: number;
+  abstracts: number;
+}
+
 export interface Preparation {
+  abstract_only?: boolean;
   issue: 'conflict' | 'missing' | 'changed' | 'unsupported' | 'size' | null;
   omitted: number;
   model: string | null;
@@ -18,6 +29,9 @@ export interface Preparation {
       source: string;
       source_revision: string;
       wording: string;
+      origin?: 'abstract' | 'passage';
+      condition?: string | null;
+      alternative?: string | null;
       quote: string;
       locator: string;
       url: string;
@@ -47,11 +61,18 @@ export interface GraphSnapshot extends GraphVersion {
 }
 
 const root = '/research-graphs';
+const publication = (source: string) =>
+  root + '/publications/' + encodeURIComponent(source) + '/preparation';
 const versions = (graph: string) => root + '/' + encodeURIComponent(graph) + '/versions';
 const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
+  inspectPublication: (source: string) => apiFetch<PublicationPlan>(publication(source)),
+  preparePublication: (
+    source: string,
+    data: { topic: string; fingerprint: string; question: string; language: 'fr' | 'en' },
+  ) => post(publication(source), data),
   preparation: (version: GraphVersion, data?: { question: string; language: 'en' | 'fr' }) =>
     apiFetch<Preparation>(
       versions(version.graph_id) + '/' + version.number + '/preparation',
