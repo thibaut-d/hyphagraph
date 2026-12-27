@@ -1,0 +1,908 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "72fa8daaa4c91ebdb9ba27de4fc3b8db6f1f3fee8479f37c2efbd66b930c21ed",
+  "topics": [
+    {
+      "slug": "shuangshi-tonglin-capsules",
+      "entity": "445fb4e5-8203-4d9a-acba-fadfe99176c8",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et Shuangshi Tonglin — quels résultats ?",
+        "en": "Male chronic pelvic pain and Shuangshi Tonglin — what did studies find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Qualité de vie — estimation plus basse.",
+        "en": "Pain — lower estimate. Quality of life — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables.",
+        "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables.",
+          "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary."
+        },
+        {
+          "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9a1ab599b5e32f36",
+          "relation": "0ebedcd1-901b-4803-aa32-2143e6d914ed",
+          "revision": "ee6096a2-cff6-4a56-baae-03d18cd72d70",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "snapshot",
+          "block": "s0003-s2004",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "379784a8348f7e21a1ca8b1825ceb10b8bcd765570843bac3cb05960a6d070b2",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "Pain Symptom Score · ¶ 1",
+            "en": "Pain Symptom Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −5,4 (IC à 95 % de −8,0 à −2,8) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −5.4 (95% CI −8.0 to −2.8) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d3b989e9b6ac9f12",
+          "relation": "d396afdb-73b8-432e-9e6b-7a1558ecf568",
+          "revision": "ae3759b5-6ddd-4311-a21b-86557c1381bc",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 538,
+          "contextKind": "paragraph",
+          "block": "s0003-s2006",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "304f687d7864f0e81beff002f4119a1489a80f6c7b6749db7a86197b4ee6de31",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "Quality of Life Score · ¶ 1",
+            "en": "Quality of Life Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne de −4,3 (IC à 95 % de −5,7 à −2,9) · I² non vérifié pour cette estimation",
+            "en": "Quality of life · mean difference −4.3 (95% CI −5.7 to −2.9) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "qianlie-shutong-capsules",
+      "entity": "bcb14418-8c6b-427e-ab45-c952c052b4ab",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et Qianlie Shutong — quels résultats ?",
+        "en": "Male chronic pelvic pain and Qianlie Shutong — what did studies find?"
+      },
+      "answer": {
+        "fr": "Score urinaire — estimation plus basse. Réponse clinique — fréquence supérieure.",
+        "en": "Urinary score — lower estimate. Clinical response — higher frequency."
+      },
+      "limits": {
+        "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables.",
+        "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "eccdd96907e7f5bf",
+          "relation": "b3241d11-d101-4229-b409-9c8b554ed8fd",
+          "revision": "5bdb119b-dcb7-42d1-ae47-06a9862f9d71",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 587,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "951a93cbcb595c7a3e0bfeb6c8d9e7efec7da47bf63537ea5caf1d3d187af897",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "Urination Disorder Score · ¶ 1",
+            "en": "Urination Disorder Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Score urinaire · différence moyenne de −1,8 (IC à 95 % de −2,3 à −1,4) · I² non vérifié pour cette estimation",
+            "en": "Urinary score · mean difference −1.8 (95% CI −2.3 to −1.4) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "ea1432f889a69693",
+          "relation": "7606550d-5b8d-4ee2-8992-2b6fc9a86aac",
+          "revision": "a2e5c1db-83ae-4e90-8317-da47b3aa554a",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1196,
+          "contextKind": "paragraph",
+          "block": "s0003-s2003",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "ba754547aca0f6c493b3421b75c98a264ba00b037b85a88e51172158ffd2a8e0",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "Total Effective Rate · ¶ 1",
+            "en": "Total Effective Rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Réponse clinique · rapport de cotes de 4,8 (IC à 95 % de 3,7 à 6,1) · I² non vérifié pour cette estimation",
+            "en": "Clinical response · odds ratio 4.8 (95% CI 3.7 to 6.1) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ningmitai-capsules",
+      "entity": "52d956dd-250c-410c-9fa3-9ad7e2b85e5f",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et Ningmitai — quels résultats ?",
+        "en": "Male chronic pelvic pain and Ningmitai — what did studies find?"
+      },
+      "answer": {
+        "fr": "Score urinaire — estimation plus basse. Leucocytes des sécrétions prostatiques — estimation plus basse.",
+        "en": "Urinary score — lower estimate. Prostatic secretion white cells — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables.",
+        "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5d5e394895d6a145",
+          "relation": "811105ad-c657-4779-a6f5-9f53645c2e2e",
+          "revision": "e4a6c792-e9be-4ea0-b82b-3f51585ab196",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 587,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "951a93cbcb595c7a3e0bfeb6c8d9e7efec7da47bf63537ea5caf1d3d187af897",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "Urination Disorder Score · ¶ 1",
+            "en": "Urination Disorder Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Score urinaire · différence moyenne de −1,2 (IC à 95 % de −1,7 à −0,68) · I² non vérifié pour cette estimation",
+            "en": "Urinary score · mean difference −1.2 (95% CI −1.7 to −0.68) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "514d5bd6c14e5049",
+          "relation": "6b68c2a2-5b4f-4dc3-b84b-df5594187116",
+          "revision": "c70fb3b0-a35c-4b52-99a2-66e1c56c66f1",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 530,
+          "contextKind": "paragraph",
+          "block": "s0003-s2008",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "89053111ff3b26fdc484223168548ae6f5d438fdd467ee9b63e308e1630844d8",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "EPS White Blood Cell Counts · ¶ 1",
+            "en": "EPS White Blood Cell Counts · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Leucocytes des sécrétions prostatiques · différence moyenne de −5,67 (IC à 95 % de −9,12 à −2,22) · I² non vérifié pour cette estimation",
+            "en": "Prostatic secretion white cells · mean difference −5.67 (95% CI −9.12 to −2.22) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "qianlie-jiedu-capsules",
+      "entity": "b1bb3970-5de9-496e-8ae3-2ec877b0ff95",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et Qianlie Jiedu — quels résultats ?",
+        "en": "Male chronic pelvic pain and Qianlie Jiedu — what did studies find?"
+      },
+      "answer": {
+        "fr": "Score urinaire — estimation plus basse. Leucocytes des sécrétions prostatiques — estimation plus basse.",
+        "en": "Urinary score — lower estimate. Prostatic secretion white cells — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables.",
+        "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9253d98a9981a927",
+          "relation": "5bce5694-86e9-4a0c-960f-19fa0e3f9c7c",
+          "revision": "5768fcc6-4d9e-4c24-a78d-698e00172d2d",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 587,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "951a93cbcb595c7a3e0bfeb6c8d9e7efec7da47bf63537ea5caf1d3d187af897",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "Urination Disorder Score · ¶ 1",
+            "en": "Urination Disorder Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Score urinaire · différence moyenne de −1,3 (IC à 95 % de −2,1 à −0,46) · I² non vérifié pour cette estimation",
+            "en": "Urinary score · mean difference −1.3 (95% CI −2.1 to −0.46) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "17ecc35579fc401f",
+          "relation": "d03d4008-c6c5-4184-927e-b6c2c1b47936",
+          "revision": "9db1be33-5b54-40a2-85b1-83bc0dd48d8a",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 530,
+          "contextKind": "paragraph",
+          "block": "s0003-s2008",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "89053111ff3b26fdc484223168548ae6f5d438fdd467ee9b63e308e1630844d8",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "EPS White Blood Cell Counts · ¶ 1",
+            "en": "EPS White Blood Cell Counts · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Leucocytes des sécrétions prostatiques · différence moyenne de −8,91 (IC à 95 % de −13,54 à −4,46) · I² non vérifié pour cette estimation",
+            "en": "Prostatic secretion white cells · mean difference −8.91 (95% CI −13.54 to −4.46) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "qianlie-beixi-capsules",
+      "entity": "5f7fd617-5997-4733-ad3f-28fd94f436fb",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et Qianlie Beixi — quels résultats ?",
+        "en": "Male chronic pelvic pain and Qianlie Beixi — what did studies find?"
+      },
+      "answer": {
+        "fr": "NIH-CPSI total — estimation plus basse. Leucocytes des sécrétions prostatiques — estimation plus basse.",
+        "en": "NIH-CPSI total — lower estimate. Prostatic secretion white cells — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables.",
+        "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "55547b09c0474e57",
+          "relation": "f85f7e3c-70a2-4fdd-8733-1acc2d1844b4",
+          "revision": "62d3ff5f-2f04-472b-9c33-47ea7ba2ec03",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 874,
+          "contextKind": "paragraph",
+          "block": "s0003-s2007",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "fe34b432c46aa4e010fbc8a5fa1da1560f2936078b705196d5faf47169036b4d",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Score · ¶ 1",
+            "en": "NIH-CPSI Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "NIH-CPSI total · différence moyenne de −6,2 (IC à 95 % de −8,5 à −3,9) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI total · mean difference −6.2 (95% CI −8.5 to −3.9) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6411f3aa51ba8165",
+          "relation": "3aea629d-7763-4e42-a86b-d6a335208a7a",
+          "revision": "49142098-af88-4274-a922-8ee694f013aa",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 530,
+          "contextKind": "paragraph",
+          "block": "s0003-s2008",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "89053111ff3b26fdc484223168548ae6f5d438fdd467ee9b63e308e1630844d8",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "EPS White Blood Cell Counts · ¶ 1",
+            "en": "EPS White Blood Cell Counts · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Leucocytes des sécrétions prostatiques · différence moyenne de −6,34 (IC à 95 % de −10,27 à −2,40) · I² non vérifié pour cette estimation",
+            "en": "Prostatic secretion white cells · mean difference −6.34 (95% CI −10.27 to −2.40) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "sanjin-tablets",
+      "entity": "0ca3f6a8-0fe9-48e5-91ba-ab857eeab6f3",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et Sanjin — quels résultats ?",
+        "en": "Male chronic pelvic pain and Sanjin — what did studies find?"
+      },
+      "answer": {
+        "fr": "NIH-CPSI total — estimation plus basse. Leucocytes des sécrétions prostatiques — estimation plus basse.",
+        "en": "NIH-CPSI total — lower estimate. Prostatic secretion white cells — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables.",
+        "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien d’essais chinois avec intervalles appelés IC par les auteurs. Le nombre de leucocytes ne mesure pas directement le soulagement. Protocoles variables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Bayesian network of Chinese trials with intervals labelled CI by authors. White cell counts do not directly measure relief. Regimens vary. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3202869b20f333a2",
+          "relation": "5ef3a22f-c85d-46ea-99d8-4a7b6a8980c0",
+          "revision": "0a868d5f-0037-4058-8d1e-b6699f1123a1",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 874,
+          "contextKind": "paragraph",
+          "block": "s0003-s2007",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "fe34b432c46aa4e010fbc8a5fa1da1560f2936078b705196d5faf47169036b4d",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Score · ¶ 1",
+            "en": "NIH-CPSI Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "NIH-CPSI total · différence moyenne de −6,1 (IC à 95 % de −8,8 à −3,3) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI total · mean difference −6.1 (95% CI −8.8 to −3.3) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6fd957754170cc90",
+          "relation": "21243b37-d096-44d3-b129-c9de20e39bb4",
+          "revision": "01501400-dbb1-4763-90c1-f366c031819a",
+          "source": "0bdb90f8-3257-4b15-b252-044861d6220d",
+          "sourceRevision": "2b5a5d69-8dda-4b56-9750-e3d830415877",
+          "pmid": "41858811",
+          "pmcid": "PMC12998932",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 530,
+          "contextKind": "paragraph",
+          "block": "s0003-s2008",
+          "position": 1,
+          "column": null,
+          "document": "1a9e37be5df644145d0052d339fc0b0ace122acc277acbf3c7661166322c56fa",
+          "excerpt": "89053111ff3b26fdc484223168548ae6f5d438fdd467ee9b63e308e1630844d8",
+          "direction": "supports",
+          "author": "Lin",
+          "year": "2026",
+          "locator": {
+            "fr": "EPS White Blood Cell Counts · ¶ 1",
+            "en": "EPS White Blood Cell Counts · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel",
+            "en": "Conventional therapy"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Leucocytes des sécrétions prostatiques · différence moyenne de −8,33 (IC à 95 % de −14,88 à −1,92) · I² non vérifié pour cette estimation",
+            "en": "Prostatic secretion white cells · mean difference −8.33 (95% CI −14.88 to −1.92) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "placebo",
+      "entity": "df073833-288a-43aa-add7-1a346ecf0d52",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et placebo — quels résultats ?",
+        "en": "Male chronic pelvic pain and placebo — what did studies find?"
+      },
+      "answer": {
+        "fr": "Amélioration de la douleur — estimation plus haute. Amélioration de la qualité de vie — estimation plus haute.",
+        "en": "Pain improvement — higher estimate. Quality of life improvement — higher estimate."
+      },
+      "limits": {
+        "fr": "Les variations au sein du bras placebo incluent le temps et d’autres effets. Elles n’isolent pas un effet propre du placebo.",
+        "en": "Within-placebo change includes time and other effects. It cannot isolate a placebo effect."
+      },
+      "alerts": [
+        {
+          "fr": "Les variations au sein du bras placebo incluent le temps et d’autres effets. Elles n’isolent pas un effet propre du placebo. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Within-placebo change includes time and other effects. It cannot isolate a placebo effect. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8697db0f1e3e4578",
+          "relation": "15dacf9f-d37b-4d9a-91b7-3a43a003ea4c",
+          "revision": "9f78bce1-10d5-4492-b6f3-7c81ab155e23",
+          "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
+          "sourceRevision": "59b13c8f-b33b-4ac5-87eb-1832fb09fb0a",
+          "pmid": "22870266",
+          "pmcid": "PMC3411608",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 409,
+          "contextKind": "paragraph",
+          "block": "s3f",
+          "position": 1,
+          "column": null,
+          "document": "70b42e22f1a0e6a394ec3fb799d775b40035ac3374ab8aa52c031e052f9e49e5",
+          "excerpt": "8a6e032022043028a1da35975322af7ddb32594d961328a5f29aad495098e93f",
+          "direction": "neutral",
+          "author": "Cohen",
+          "year": "2012",
+          "locator": {
+            "fr": "Placebo Effect · ¶ 1",
+            "en": "Placebo Effect · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Amélioration de la douleur · différence moyenne pondérée de 1,34 (IC à 95 % de 0,88 à 1,79) · I² non vérifié pour cette estimation",
+            "en": "Pain improvement · weighted mean difference 1.34 (95% CI 0.88 to 1.79) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1557694bdd248bb2",
+          "relation": "0c7a35db-4a85-42d8-a039-d6c62a01b910",
+          "revision": "5413bcbd-084b-493f-831c-7d3c157759d9",
+          "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
+          "sourceRevision": "59b13c8f-b33b-4ac5-87eb-1832fb09fb0a",
+          "pmid": "22870266",
+          "pmcid": "PMC3411608",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 409,
+          "contextKind": "paragraph",
+          "block": "s3f",
+          "position": 1,
+          "column": null,
+          "document": "70b42e22f1a0e6a394ec3fb799d775b40035ac3374ab8aa52c031e052f9e49e5",
+          "excerpt": "8a6e032022043028a1da35975322af7ddb32594d961328a5f29aad495098e93f",
+          "direction": "neutral",
+          "author": "Cohen",
+          "year": "2012",
+          "locator": {
+            "fr": "Placebo Effect · ¶ 1",
+            "en": "Placebo Effect · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Amélioration de la qualité de vie · différence moyenne pondérée de 0,95 (IC à 95 % de 0,62 à 1,27) · I² non vérifié pour cette estimation",
+            "en": "Quality of life improvement · weighted mean difference 0.95 (95% CI 0.62 to 1.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "antibiotics",
+      "entity": "185e5aee-c53e-43c2-8a0e-686442642aa6",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et antibiotiques — quels résultats ?",
+        "en": "Male chronic pelvic pain and antibiotics — what did studies find?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Douleur et Qualité de vie), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Pain and Quality of life), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Les variations au sein du bras placebo incluent le temps et d’autres effets. Elles n’isolent pas un effet propre du placebo.",
+        "en": "Within-placebo change includes time and other effects. It cannot isolate a placebo effect."
+      },
+      "alerts": [
+        {
+          "fr": "Les variations au sein du bras placebo incluent le temps et d’autres effets. Elles n’isolent pas un effet propre du placebo. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Within-placebo change includes time and other effects. It cannot isolate a placebo effect. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "62644144eb72a477",
+          "relation": "9263bbcc-80b3-49c6-8ea7-fec2ce3b1f31",
+          "revision": "68d7369b-908b-4f9c-a6e6-7170ae619b25",
+          "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
+          "sourceRevision": "59b13c8f-b33b-4ac5-87eb-1832fb09fb0a",
+          "pmid": "22870266",
+          "pmcid": "PMC3411608",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 668,
+          "contextKind": "paragraph",
+          "block": "s3d2",
+          "position": 1,
+          "column": null,
+          "document": "70b42e22f1a0e6a394ec3fb799d775b40035ac3374ab8aa52c031e052f9e49e5",
+          "excerpt": "0ca9d823292d2d78b065c2c070df1bcdacadc89fce3e470d8f283207d7974e2d",
+          "direction": "neutral",
+          "author": "Cohen",
+          "year": "2012",
+          "locator": {
+            "fr": "NIH-CPSI pain domain subscore · ¶ 1",
+            "en": "NIH-CPSI pain domain subscore · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne pondérée de −0,38 (IC à 95 % de −3,5 à 2,8) · I² = 81,7 %",
+            "en": "Pain · weighted mean difference −0.38 (95% CI −3.5 to 2.8) · I² = 81.7%"
+          },
+          "i2": 81.7
+        },
+        {
+          "claim": "ed8a2bc27385206d",
+          "relation": "c0d451ae-0132-4f80-9f08-c2ff1da97eba",
+          "revision": "c4da01ce-559d-44ce-9a82-6d2290e9c4bf",
+          "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
+          "sourceRevision": "59b13c8f-b33b-4ac5-87eb-1832fb09fb0a",
+          "pmid": "22870266",
+          "pmcid": "PMC3411608",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 506,
+          "contextKind": "paragraph",
+          "block": "s3d4",
+          "position": 1,
+          "column": null,
+          "document": "70b42e22f1a0e6a394ec3fb799d775b40035ac3374ab8aa52c031e052f9e49e5",
+          "excerpt": "0a104f3bca8417d971e1dc499d77685cd241f3d355ded2a6edf35554ca3f96e2",
+          "direction": "neutral",
+          "author": "Cohen",
+          "year": "2012",
+          "locator": {
+            "fr": "NIH-CPSI quality of life domain subscore · ¶ 1",
+            "en": "NIH-CPSI quality of life domain subscore · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne pondérée de −0,7 (IC à 95 % de −1,9 à 0,5) · I² = 76,3 %",
+            "en": "Quality of life · weighted mean difference −0.7 (95% CI −1.9 to 0.5) · I² = 76.3%"
+          },
+          "i2": 76.3
+        }
+      ]
+    },
+    {
+      "slug": "nih-cpsi-score",
+      "entity": "5e5e38cd-16fe-4bfc-83be-b0e0a771cdf1",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et score NIH-CPSI — quels résultats ?",
+        "en": "Male chronic pelvic pain and NIH-CPSI score — what did studies find?"
+      },
+      "answer": {
+        "fr": "Antibiotiques — écart incertain. Placebo — estimation plus haute.",
+        "en": "Antibiotics — uncertain difference. Placebo — higher estimate."
+      },
+      "limits": {
+        "fr": "Les variations au sein du bras placebo incluent le temps et d’autres effets. Elles n’isolent pas un effet propre du placebo.",
+        "en": "Within-placebo change includes time and other effects. It cannot isolate a placebo effect."
+      },
+      "alerts": [
+        {
+          "fr": "Les variations au sein du bras placebo incluent le temps et d’autres effets. Elles n’isolent pas un effet propre du placebo. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Within-placebo change includes time and other effects. It cannot isolate a placebo effect. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b0c94627e056b7de",
+          "relation": "9d31fa3e-70fa-49e0-84f4-35d12526e1f4",
+          "revision": "570cb89c-9809-4037-ab73-38c07cfb3bf0",
+          "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
+          "sourceRevision": "59b13c8f-b33b-4ac5-87eb-1832fb09fb0a",
+          "pmid": "22870266",
+          "pmcid": "PMC3411608",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 802,
+          "contextKind": "paragraph",
+          "block": "s3d1",
+          "position": 1,
+          "column": null,
+          "document": "70b42e22f1a0e6a394ec3fb799d775b40035ac3374ab8aa52c031e052f9e49e5",
+          "excerpt": "c41f4828d3311779d24d062b97967700bcb72730e9339bcf8ef5b221923f16b1",
+          "direction": "neutral",
+          "author": "Cohen",
+          "year": "2012",
+          "locator": {
+            "fr": "NIH-CPSI total score · ¶ 1",
+            "en": "NIH-CPSI total score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Antibiotiques · différence moyenne pondérée de −1,8 (IC à 95 % de −5,9 à 2,3) · I² = 64,9 %",
+            "en": "Antibiotics · weighted mean difference −1.8 (95% CI −5.9 to 2.3) · I² = 64.9%"
+          },
+          "i2": 64.9
+        },
+        {
+          "claim": "dcc6fd42c5d76905",
+          "relation": "d2487799-e1ed-44e2-8db8-f1f6a1bac75c",
+          "revision": "93b8adb2-3c69-46ce-811b-0c008e0abb59",
+          "source": "44e56a74-1ddd-416d-bab9-d400744327bc",
+          "sourceRevision": "59b13c8f-b33b-4ac5-87eb-1832fb09fb0a",
+          "pmid": "22870266",
+          "pmcid": "PMC3411608",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 409,
+          "contextKind": "paragraph",
+          "block": "s3f",
+          "position": 1,
+          "column": null,
+          "document": "70b42e22f1a0e6a394ec3fb799d775b40035ac3374ab8aa52c031e052f9e49e5",
+          "excerpt": "8a6e032022043028a1da35975322af7ddb32594d961328a5f29aad495098e93f",
+          "direction": "neutral",
+          "author": "Cohen",
+          "year": "2012",
+          "locator": {
+            "fr": "Placebo Effect · ¶ 1",
+            "en": "Placebo Effect · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Placebo · différence moyenne pondérée de 2,4 (IC à 95 % de 1,7 à 3,2) · I² non vérifié pour cette estimation",
+            "en": "Placebo · weighted mean difference 2.4 (95% CI 1.7 to 3.2) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

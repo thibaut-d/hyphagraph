@@ -60,8 +60,21 @@ export interface ArticleLocation {
   document_sha256: string;
 }
 
+// A proposed passage in the source XML is not a substring of the
+// transcribed assertion and has no offset in the import note.
+export interface ArticleCandidate extends Omit<ArticleLocation, "kind" | "column" | "note_start" | "column_label"> {
+  kind: "row" | "paragraph";
+  column: null;
+  context_sha256: string;
+  status: "candidate";
+  model: string;
+  checked_on: string;
+  human_reviewed: false;
+}
+
 export interface TranscriptionRef {
   article?: ArticleLocation | null;
+  article_candidate?: ArticleCandidate | null;
   ambiguous?: boolean;
   pmid: string;
   pmcid?: string | null;

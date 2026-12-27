@@ -4,7 +4,17 @@ import { join } from 'node:path';
 const catalogue = 'virtual:study-catalogue';
 const batchPrefix = 'virtual:study-lot-';
 type Label = { slug: string };
-type Topic = Label & { entity: string; question: { fr: string; en: string } };
+type Topic = Label & {
+  entity: string;
+  question: { fr: string; en: string };
+  results: {
+    anchorOrigin?: string;
+    contextKind?: string;
+    contextStart?: number;
+    contextLength?: number;
+    column: number | null;
+  }[];
+};
 
 // Derive the public search index from the same files as the detailed readings.
 // Each dynamic import receives a content hash from Rollup. No second catalogue
@@ -58,7 +68,24 @@ export function studyCataloguePlugin() {
         const key = batchPrefix + number;
         if (batches.has(key)) throw new Error('Duplicate study batch ' + name);
         const members = new Set<string>();
-        for (const { slug, entity, question } of selection.topics as Topic[]) {
+        for (const { slug, entity, question, results } of selection.topics as Topic[]) {
+          if (
+            results.length !== 2 ||
+            results.some((pin) => {
+              if (number < 34) return pin.anchorOrigin !== undefined;
+              if (pin.anchorOrigin === 'snapshot') return false;
+              return (
+                pin.anchorOrigin !== 'local_jats_numeric_match' ||
+                !['row', 'paragraph'].includes(pin.contextKind ?? '') ||
+                pin.column !== null ||
+                !Number.isSafeInteger(pin.contextStart) ||
+                (pin.contextStart ?? -1) < 0 ||
+                !Number.isSafeInteger(pin.contextLength) ||
+                (pin.contextLength ?? 0) < 1
+              );
+            })
+          )
+            throw new Error('Invalid finding count or anchor origin in ' + name + ': ' + slug);
           if (
             !slug ||
             !entity ||

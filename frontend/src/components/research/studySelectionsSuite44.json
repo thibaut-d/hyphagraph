@@ -1,0 +1,901 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "75ce6e2128c12349febbf7b726e604d9c961275ca186ac276694fcc00eab4ae7",
+  "topics": [
+    {
+      "slug": "non-selective-nsaids",
+      "entity": "0bdbca29-4010-48dc-9a5f-e9d67b1e6a30",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et AINS non sélectifs — quelles associations cardiovasculaires ?",
+        "en": "Ankylosing spondylitis and non-selective NSAIDs — what cardiovascular associations were seen?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. Ces données ne permettent pas de trancher sur une hausse ou une baisse du risque.",
+        "en": "Both intervals include 1. Increased and decreased risk remain possible."
+      },
+      "limits": {
+        "fr": "Études observationnelles, faible certitude. Les sous-classes recoupent la classe entière. Pas de preuve de protection cardiovasculaire.",
+        "en": "Low-certainty observational evidence. Subclasses overlap the full class. Cardiovascular protection is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles, faible certitude. Les sous-classes recoupent la classe entière. Pas de preuve de protection cardiovasculaire. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Low-certainty observational evidence. Subclasses overlap the full class. Cardiovascular protection is unproven. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "897c5dd66f5cacee",
+          "relation": "17300284-d779-47ef-a8fe-6fab3b5400ac",
+          "revision": "46a5eefc-a65d-4c28-a460-6a64b19f8d1a",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 668,
+          "contextKind": "paragraph",
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "0cd3cf79b131a2b95785572f08b6ad7648b153d6ac489cbf42ae668e0d366858",
+          "direction": "contradicts",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "All Cardiovascular Events · ¶ 1",
+            "en": "All Cardiovascular Events · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Événements cardiovasculaires · risque relatif de 0,93 (IC à 95 % de 0,41 à 2,11) · I² = 81,0 %",
+            "en": "Cardiovascular events · risk ratio 0.93 (95% CI 0.41 to 2.11) · I² = 81.0%"
+          },
+          "i2": 81
+        },
+        {
+          "claim": "0912a9a56fca5168",
+          "relation": "70a9ba1c-b85f-4248-976a-5ed8959ceb8f",
+          "revision": "48374487-6503-4825-8907-8dadfb6d98fb",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1045,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "cbd457a527c7a18f69546254180920aae071c44152ecbc68881eb0d3508815c3",
+          "direction": "contradicts",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Acute Coronary Syndrome/Ischemic Heart Disease (ACS/IHD) · ¶ 1",
+            "en": "Acute Coronary Syndrome/Ischemic Heart Disease (ACS/IHD) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Syndrome coronarien aigu ou cardiopathie ischémique · risque relatif de 1,18 (IC à 95 % de 0,83 à 1,69) · I² = 83,0 %",
+            "en": "Acute coronary syndrome or ischaemic heart disease · risk ratio 1.18 (95% CI 0.83 to 1.69) · I² = 83.0%"
+          },
+          "i2": 83
+        }
+      ]
+    },
+    {
+      "slug": "non-steroidal-anti-inflammatory-drugs",
+      "entity": "f02da330-eeae-48de-81db-0e03728432fd",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et AINS — quelles associations cardiovasculaires ?",
+        "en": "Ankylosing spondylitis and NSAIDs — what cardiovascular associations were seen?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. Ces données ne permettent pas de trancher sur une hausse ou une baisse du risque.",
+        "en": "Both intervals include 1. Increased and decreased risk remain possible."
+      },
+      "limits": {
+        "fr": "Études observationnelles, faible certitude. Les sous-classes recoupent la classe entière. Pas de preuve de protection cardiovasculaire.",
+        "en": "Low-certainty observational evidence. Subclasses overlap the full class. Cardiovascular protection is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles, faible certitude. Les sous-classes recoupent la classe entière. Pas de preuve de protection cardiovasculaire. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Low-certainty observational evidence. Subclasses overlap the full class. Cardiovascular protection is unproven. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ac264c979072b669",
+          "relation": "b54d11df-faf6-48ad-b967-005892f6e0cb",
+          "revision": "923ce6e9-fee0-431a-8cc5-8c0fc894b7ea",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 668,
+          "contextKind": "paragraph",
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "0cd3cf79b131a2b95785572f08b6ad7648b153d6ac489cbf42ae668e0d366858",
+          "direction": "contradicts",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "All Cardiovascular Events · ¶ 1",
+            "en": "All Cardiovascular Events · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Événements cardiovasculaires · risque relatif de 0,96 (IC à 95 % de 0,51 à 1,81) · I² = 95,0 %",
+            "en": "Cardiovascular events · risk ratio 0.96 (95% CI 0.51 to 1.81) · I² = 95.0%"
+          },
+          "i2": 95
+        },
+        {
+          "claim": "6012ad4b3a384977",
+          "relation": "25cfa540-bb05-487f-9224-67583f936c74",
+          "revision": "dba1d8ae-42b5-4351-9fec-73ee78a23db7",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1045,
+          "contextKind": "paragraph",
+          "block": "Sec11",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "cbd457a527c7a18f69546254180920aae071c44152ecbc68881eb0d3508815c3",
+          "direction": "contradicts",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Acute Coronary Syndrome/Ischemic Heart Disease (ACS/IHD) · ¶ 1",
+            "en": "Acute Coronary Syndrome/Ischemic Heart Disease (ACS/IHD) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Syndrome coronarien aigu ou cardiopathie ischémique · risque relatif de 1,11 (IC à 95 % de 0,81 à 1,53) · I² = 80,0 %",
+            "en": "Acute coronary syndrome or ischaemic heart disease · risk ratio 1.11 (95% CI 0.81 to 1.53) · I² = 80.0%"
+          },
+          "i2": 80
+        }
+      ]
+    },
+    {
+      "slug": "stroke",
+      "entity": "07bd2a4e-260b-43fe-892d-11ebeafc6613",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et accident vasculaire cérébral — quelles associations cardiovasculaires ?",
+        "en": "Ankylosing spondylitis and stroke — what cardiovascular associations were seen?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. Ces données ne permettent pas de trancher sur une hausse ou une baisse du risque.",
+        "en": "Both intervals include 1. Increased and decreased risk remain possible."
+      },
+      "limits": {
+        "fr": "Études observationnelles, faible certitude. Les sous-classes recoupent la classe entière. Pas de preuve de protection cardiovasculaire.",
+        "en": "Low-certainty observational evidence. Subclasses overlap the full class. Cardiovascular protection is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Études observationnelles, faible certitude. Les sous-classes recoupent la classe entière. Pas de preuve de protection cardiovasculaire. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Low-certainty observational evidence. Subclasses overlap the full class. Cardiovascular protection is unproven. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "13b5f7f739dca8d6",
+          "relation": "a884e4d9-8bc4-408e-9080-d0101ae8ee6c",
+          "revision": "7418e3be-fad0-4537-88ca-ad6c48cb3d10",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 426,
+          "contextKind": "paragraph",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "9b4d0d5d39d809c661efc73b7969c9e782bcc7aa3846d7edc2eb40e4594c38e7",
+          "direction": "contradicts",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Cerebrovascular Events (CVA) · ¶ 1",
+            "en": "Cerebrovascular Events (CVA) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Inhibiteurs de COX-2 · risque relatif de 0,59 (IC à 95 % de 0,33 à 1,08) · I² = 0,0 %",
+            "en": "COX-2 inhibitors · risk ratio 0.59 (95% CI 0.33 to 1.08) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "174500453da408e7",
+          "relation": "110bfd83-dae4-4454-93f6-775e68c95ee4",
+          "revision": "9bb8ee0d-bc89-4ef0-be5f-a76b4a987167",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 426,
+          "contextKind": "paragraph",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "9b4d0d5d39d809c661efc73b7969c9e782bcc7aa3846d7edc2eb40e4594c38e7",
+          "direction": "contradicts",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Cerebrovascular Events (CVA) · ¶ 1",
+            "en": "Cerebrovascular Events (CVA) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "AINS non sélectifs · risque relatif de 0,65 (IC à 95 % de 0,26 à 1,64) · I² = 95,0 %",
+            "en": "Non-selective NSAIDs · risk ratio 0.65 (95% CI 0.26 to 1.64) · I² = 95.0%"
+          },
+          "i2": 95
+        }
+      ]
+    },
+    {
+      "slug": "major-adverse-cardiovascular-events",
+      "entity": "0351429a-282b-4d7e-a9bc-e64a5d2a611a",
+      "question": {
+        "fr": "Spondylarthrite ankylosante et événements cardiovasculaires majeurs — quelles associations cardiovasculaires ?",
+        "en": "Ankylosing spondylitis and major cardiovascular events — what cardiovascular associations were seen?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. Ces données ne permettent pas de trancher sur une hausse ou une baisse du risque.",
+        "en": "Both intervals include 1. Increased and decreased risk remain possible."
+      },
+      "limits": {
+        "fr": "Une étude seulement. Le rapport global est inférieur aux rapports par sous-type et les intervalles sont larges. Vérification nécessaire.",
+        "en": "One study only. Overall ratio below the subtype ratios with wide intervals. Verification needed."
+      },
+      "alerts": [
+        {
+          "fr": "Une étude seulement. Le rapport global est inférieur aux rapports par sous-type et les intervalles sont larges. Vérification nécessaire.",
+          "en": "One study only. Overall ratio below the subtype ratios with wide intervals. Verification needed."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b2524a841e0dcb7a",
+          "relation": "cd572d6f-c478-48e1-ba69-c427b2360236",
+          "revision": "416ac6cc-1394-4418-a067-46635e0a4134",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "snapshot",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "bb6ee07989dc546223ebc7b3515d65d5199772ce676da4d061a03bc9b77eca46",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Other Cardiac Outcomes · ¶ 1",
+            "en": "Other Cardiac Outcomes · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "Tous AINS · risque relatif de 0,52 (IC à 95 % de 0,13 à 2,10) · I² non vérifié pour cette estimation",
+            "en": "All NSAIDs · risk ratio 0.52 (95% CI 0.13 to 2.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d821841bee27b4e5",
+          "relation": "ff88797a-52ff-403e-ac14-f707fb18b293",
+          "revision": "c874aab9-8f46-4e5e-90ba-98a2098142f1",
+          "source": "d4001e68-e39f-49b0-a5a6-46c6d6874d35",
+          "sourceRevision": "6a220ad1-e7aa-4e89-8a03-c574f9a28cf0",
+          "pmid": "33170493",
+          "pmcid": "PMC7695658",
+          "anchorOrigin": "snapshot",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "928d8e5247fbabd9ac6676c60ec3fe5d186d0a6a473b523b06f9c746706ba662",
+          "excerpt": "bb6ee07989dc546223ebc7b3515d65d5199772ce676da4d061a03bc9b77eca46",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Other Cardiac Outcomes · ¶ 1",
+            "en": "Other Cardiac Outcomes · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans AINS",
+            "en": "No NSAIDs"
+          },
+          "timeframe": {
+            "fr": "Au moins un an",
+            "en": "At least one year"
+          },
+          "finding": {
+            "fr": "AINS non sélectifs · risque relatif de 1,38 (IC à 95 % de 0,23 à 8,45) · I² non vérifié pour cette estimation",
+            "en": "Non-selective NSAIDs · risk ratio 1.38 (95% CI 0.23 to 8.45) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "msasss",
+      "entity": "d7960967-960c-49c0-b52e-45b3e9c1a907",
+      "question": {
+        "fr": "Spondylarthrite et progression du mSASSS — que montrent les radiographies ?",
+        "en": "Ankylosing spondylitis and mSASSS progression — what do radiographs show?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Anti-TNF ».",
+        "en": "Neither analysis shows a clear difference for TNF inhibitors."
+      },
+      "limits": {
+        "fr": "Cohortes et prolongations ouvertes avec témoins parfois historiques. Faible certitude, les analyses ne prouvent pas un effet structurel.",
+        "en": "Cohorts and open extensions with some historical controls. Low certainty and no established structural effect."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes et prolongations ouvertes avec témoins parfois historiques. Faible certitude, les analyses ne prouvent pas un effet structurel. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Cohorts and open extensions with some historical controls. Low certainty and no established structural effect. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f8fdc2369e090838",
+          "relation": "c8694a87-95e9-4d6d-a5ee-494bb89494c5",
+          "revision": "c9f2cbde-8dc9-4e5e-a442-8eb9a8d62f21",
+          "source": "751f96dc-cb7e-4373-ac49-37da9c2661fb",
+          "sourceRevision": "de803c8f-8ee1-4f68-9619-e09057b778d8",
+          "pmid": "31960614",
+          "pmcid": "PMC7218689",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 862,
+          "contextKind": "paragraph",
+          "block": "S3",
+          "position": 1,
+          "column": null,
+          "document": "c6a576f3c99aaf33bbfc7235e6557b16677a6d24ed841fcf3b392dec51b2ffcc",
+          "excerpt": "a13ab0b635e5553f567dddb31ed8ffc998e853a06ef0122cf0241e855bb00069",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Results: · ¶ 1",
+            "en": "Results: · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Patients sans antécédent de biothérapie",
+            "en": "Biologic-naive patients"
+          },
+          "timeframe": {
+            "fr": "2 ans",
+            "en": "2 years"
+          },
+          "finding": {
+            "fr": "Anti-TNF · différence moyenne de −0,73 (IC à 95 % de −1,52 à 0,12) · I² = 28,0 %",
+            "en": "TNF inhibitors · mean difference −0.73 (95% CI −1.52 to 0.12) · I² = 28.0%"
+          },
+          "i2": 28
+        },
+        {
+          "claim": "f8fdc2369e090838",
+          "relation": "37b854a0-ab3d-4b57-b210-2a328e8e6b79",
+          "revision": "4b7e9d46-7930-4997-803d-d54595c90b26",
+          "source": "751f96dc-cb7e-4373-ac49-37da9c2661fb",
+          "sourceRevision": "de803c8f-8ee1-4f68-9619-e09057b778d8",
+          "pmid": "31960614",
+          "pmcid": "PMC7218689",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 862,
+          "contextKind": "paragraph",
+          "block": "S3",
+          "position": 1,
+          "column": null,
+          "document": "c6a576f3c99aaf33bbfc7235e6557b16677a6d24ed841fcf3b392dec51b2ffcc",
+          "excerpt": "a13ab0b635e5553f567dddb31ed8ffc998e853a06ef0122cf0241e855bb00069",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Results: · ¶ 1",
+            "en": "Results: · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Patients sans antécédent de biothérapie",
+            "en": "Biologic-naive patients"
+          },
+          "timeframe": {
+            "fr": "Au moins 4 ans",
+            "en": "At least 4 years"
+          },
+          "finding": {
+            "fr": "Anti-TNF · différence moyenne de −2,03 (IC à 95 % de −4,63 à 0,72) · I² = 63,0 %",
+            "en": "TNF inhibitors · mean difference −2.03 (95% CI −4.63 to 0.72) · I² = 63.0%"
+          },
+          "i2": 63
+        }
+      ]
+    },
+    {
+      "slug": "number-of-syndesmophytes",
+      "entity": "c109bf8e-f3b2-4d7e-bbef-69dc56d8dc75",
+      "question": {
+        "fr": "Spondylarthrite et nombre de syndesmophytes — que montrent les radiographies ?",
+        "en": "Ankylosing spondylitis and syndesmophyte count — what do radiographs show?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Anti-TNF ».",
+        "en": "Neither analysis shows a clear difference for TNF inhibitors."
+      },
+      "limits": {
+        "fr": "Cohortes et prolongations ouvertes avec témoins parfois historiques. Faible certitude, les analyses ne prouvent pas un effet structurel.",
+        "en": "Cohorts and open extensions with some historical controls. Low certainty and no established structural effect."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes et prolongations ouvertes avec témoins parfois historiques. Faible certitude, les analyses ne prouvent pas un effet structurel. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Cohorts and open extensions with some historical controls. Low certainty and no established structural effect. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ca14bf9c11613378",
+          "relation": "64843cbe-eebc-48e0-ae09-46d1f822205f",
+          "revision": "b142b102-778e-47b9-b40b-1826d30a9f2b",
+          "source": "751f96dc-cb7e-4373-ac49-37da9c2661fb",
+          "sourceRevision": "de803c8f-8ee1-4f68-9619-e09057b778d8",
+          "pmid": "31960614",
+          "pmcid": "PMC7218689",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1334,
+          "contextKind": "paragraph",
+          "block": "S14",
+          "position": 2,
+          "column": null,
+          "document": "c6a576f3c99aaf33bbfc7235e6557b16677a6d24ed841fcf3b392dec51b2ffcc",
+          "excerpt": "cda164ed25cac764a2c24fca6c6328c5d9dfaed2e7ee6d7b49920eae045b2b3f",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Radiographic outcomes- TNFi · ¶ 2",
+            "en": "Radiographic outcomes- TNFi · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Patients sans antécédent de biothérapie",
+            "en": "Biologic-naive patients"
+          },
+          "timeframe": {
+            "fr": "2 ans",
+            "en": "2 years"
+          },
+          "finding": {
+            "fr": "Anti-TNF · différence moyenne standardisée de −0,04 (IC à 95 % de −0,51 à 0,43) · I² = 69,0 %",
+            "en": "TNF inhibitors · standardised mean difference −0.04 (95% CI −0.51 to 0.43) · I² = 69.0%"
+          },
+          "i2": 69
+        },
+        {
+          "claim": "ca14bf9c11613378",
+          "relation": "bd5e144b-fce7-40a7-8283-112bccd4ceb8",
+          "revision": "0402ced1-b6a7-4fea-b5d1-0757d10057fb",
+          "source": "751f96dc-cb7e-4373-ac49-37da9c2661fb",
+          "sourceRevision": "de803c8f-8ee1-4f68-9619-e09057b778d8",
+          "pmid": "31960614",
+          "pmcid": "PMC7218689",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1334,
+          "contextKind": "paragraph",
+          "block": "S14",
+          "position": 2,
+          "column": null,
+          "document": "c6a576f3c99aaf33bbfc7235e6557b16677a6d24ed841fcf3b392dec51b2ffcc",
+          "excerpt": "cda164ed25cac764a2c24fca6c6328c5d9dfaed2e7ee6d7b49920eae045b2b3f",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Radiographic outcomes- TNFi · ¶ 2",
+            "en": "Radiographic outcomes- TNFi · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Patients sans antécédent de biothérapie",
+            "en": "Biologic-naive patients"
+          },
+          "timeframe": {
+            "fr": "8 ans",
+            "en": "8 years"
+          },
+          "finding": {
+            "fr": "Anti-TNF · différence moyenne standardisée de 0,34 (IC à 95 % de −0,86 à 1,55) · I² = 83,0 %",
+            "en": "TNF inhibitors · standardised mean difference 0.34 (95% CI −0.86 to 1.55) · I² = 83.0%"
+          },
+          "i2": 83
+        }
+      ]
+    },
+    {
+      "slug": "nsaids",
+      "entity": "419aabb4-12d5-47cc-8d2d-fd06c2a89f6b",
+      "question": {
+        "fr": "Spondylarthrite et anti-inflammatoires non stéroïdiens — que montrent les radiographies ?",
+        "en": "Ankylosing spondylitis and non-steroidal anti-inflammatory drugs — what do radiographs show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (mSASSS et BASRI-SIJ), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (mSASSS and BASRI-SIJ), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Cohortes et prolongations ouvertes avec témoins parfois historiques. Faible certitude, les analyses ne prouvent pas un effet structurel.",
+        "en": "Cohorts and open extensions with some historical controls. Low certainty and no established structural effect."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes et prolongations ouvertes avec témoins parfois historiques. Faible certitude, les analyses ne prouvent pas un effet structurel. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Cohorts and open extensions with some historical controls. Low certainty and no established structural effect. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e0b8226aa10c5673",
+          "relation": "8dce4118-3b0f-4acb-be16-6f23dce19478",
+          "revision": "bda47b7d-7e4d-42c4-ac11-7cd10d8c9ee1",
+          "source": "751f96dc-cb7e-4373-ac49-37da9c2661fb",
+          "sourceRevision": "de803c8f-8ee1-4f68-9619-e09057b778d8",
+          "pmid": "31960614",
+          "pmcid": "PMC7218689",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1117,
+          "contextKind": "paragraph",
+          "block": "S15",
+          "position": 1,
+          "column": null,
+          "document": "c6a576f3c99aaf33bbfc7235e6557b16677a6d24ed841fcf3b392dec51b2ffcc",
+          "excerpt": "533803cf53008825790b07e6b5f173933a2ad56de267e83bb2892d6e71003b7b",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Radiographic outcomes- NSAIDs · ¶ 1",
+            "en": "Radiographic outcomes- NSAIDs · ¶ 1"
+          },
+          "comparator": {
+            "fr": "AINS à la demande ou contrôle",
+            "en": "On-demand NSAIDs or control"
+          },
+          "timeframe": {
+            "fr": "2 ans",
+            "en": "2 years"
+          },
+          "finding": {
+            "fr": "mSASSS · différence moyenne standardisée de −0,08 (IC à 95 % de −0,32 à 0,16) · I² = 71,0 %",
+            "en": "mSASSS · standardised mean difference −0.08 (95% CI −0.32 to 0.16) · I² = 71.0%"
+          },
+          "i2": 71
+        },
+        {
+          "claim": "be797953d2f5a77d",
+          "relation": "15c6215d-ee28-4023-bdbb-aafad39f4c47",
+          "revision": "6adcfbea-ee91-4567-a873-97d8a7ddf971",
+          "source": "751f96dc-cb7e-4373-ac49-37da9c2661fb",
+          "sourceRevision": "de803c8f-8ee1-4f68-9619-e09057b778d8",
+          "pmid": "31960614",
+          "pmcid": "PMC7218689",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 298,
+          "contextKind": "paragraph",
+          "block": "S15",
+          "position": 2,
+          "column": null,
+          "document": "c6a576f3c99aaf33bbfc7235e6557b16677a6d24ed841fcf3b392dec51b2ffcc",
+          "excerpt": "d8eb6608adecc877b7e8d2de39b6abb516df5ed92ec387367df798d13d0d314e",
+          "direction": "neutral",
+          "author": "Karmacharya",
+          "year": "2020",
+          "locator": {
+            "fr": "Radiographic outcomes- NSAIDs · ¶ 2",
+            "en": "Radiographic outcomes- NSAIDs · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Exposition faible ou contrôle",
+            "en": "Low exposure or control"
+          },
+          "timeframe": {
+            "fr": "Deux ans ou plus",
+            "en": "Two years or longer"
+          },
+          "finding": {
+            "fr": "BASRI-SIJ · différence moyenne standardisée de −0,18 (IC à 95 % de −0,65 à 0,29) · I² = 0,0 %",
+            "en": "BASRI-SIJ · standardised mean difference −0.18 (95% CI −0.65 to 0.29) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "infection",
+      "entity": "c4794fbf-a8df-45e3-97df-2e2ff3d07e69",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — quelle association avec un antécédent infectieux ?",
+        "en": "Ankylosing spondylitis — what association was observed with previous infection?"
+      },
+      "answer": {
+        "fr": "Cas-témoins — fréquence supérieure. Cohortes — fréquence supérieure.",
+        "en": "Case–control — higher frequency. Cohorts — higher frequency."
+      },
+      "limits": {
+        "fr": "Forte hétérogénéité et facteurs de confusion possibles. Les rapports de cotes et de risques proviennent de plans différents. Aucune causalité établie.",
+        "en": "High heterogeneity and possible confounding. Odds and risk ratios come from different designs. Causation is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Forte hétérogénéité et facteurs de confusion possibles. Les rapports de cotes et de risques proviennent de plans différents. Aucune causalité établie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "High heterogeneity and possible confounding. Odds and risk ratios come from different designs. Causation is unproven. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5e4278d602d04452",
+          "relation": "e5750c78-bc1b-472f-b6a7-ff5ecb070a07",
+          "revision": "984fe1eb-83fd-4e11-ad6d-dbc2a7cadf97",
+          "source": "a0da299e-b6ff-40e8-982e-8fa658b71376",
+          "sourceRevision": "b3f2fd08-5c79-485b-967d-8d66698bc67f",
+          "pmid": "34745144",
+          "pmcid": "PMC8569302",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 738,
+          "contextKind": "paragraph",
+          "block": "s3_3",
+          "position": 1,
+          "column": null,
+          "document": "f209c8856977e88c49af4775cb22af1c4063d22975f23f19dc35592daa2f4178",
+          "excerpt": "e922e1ffc828f0df9e1012e10ce16cfcc4b9440b4f4c4a8d12e0f0a3724030f1",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "Infection and the Risk of AS · ¶ 1",
+            "en": "Infection and the Risk of AS · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Absence de l’infection étudiée",
+            "en": "No corresponding infection"
+          },
+          "timeframe": {
+            "fr": "Études cas-témoins",
+            "en": "Case–control studies"
+          },
+          "finding": {
+            "fr": "Cas-témoins · rapport de cotes de 1,46 (IC à 95 % de 1,23 à 1,73) · I² = 88,9 %",
+            "en": "Case–control · odds ratio 1.46 (95% CI 1.23 to 1.73) · I² = 88.9%"
+          },
+          "i2": 88.9
+        },
+        {
+          "claim": "5e4278d602d04452",
+          "relation": "d5945991-12e4-4cf0-ac6e-2d6d4759dce7",
+          "revision": "e11fa85f-631e-47a1-8cef-55351684da93",
+          "source": "a0da299e-b6ff-40e8-982e-8fa658b71376",
+          "sourceRevision": "b3f2fd08-5c79-485b-967d-8d66698bc67f",
+          "pmid": "34745144",
+          "pmcid": "PMC8569302",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 738,
+          "contextKind": "paragraph",
+          "block": "s3_3",
+          "position": 1,
+          "column": null,
+          "document": "f209c8856977e88c49af4775cb22af1c4063d22975f23f19dc35592daa2f4178",
+          "excerpt": "e922e1ffc828f0df9e1012e10ce16cfcc4b9440b4f4c4a8d12e0f0a3724030f1",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "Infection and the Risk of AS · ¶ 1",
+            "en": "Infection and the Risk of AS · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Absence de l’infection étudiée",
+            "en": "No corresponding infection"
+          },
+          "timeframe": {
+            "fr": "Cohortes de la revue, 3,6 à 34 ans",
+            "en": "Review cohorts, 3.6 to 34 years"
+          },
+          "finding": {
+            "fr": "Cohortes · risque relatif de 1,35 (IC à 95 % de 1,12 à 1,63) · I² = 70,5 %",
+            "en": "Cohorts · risk ratio 1.35 (95% CI 1.12 to 1.63) · I² = 70.5%"
+          },
+          "i2": 70.5
+        }
+      ]
+    },
+    {
+      "slug": "fungal-chlamydial-or-mycoplasma-infection",
+      "entity": "54c59e66-3d58-46d9-82cc-e083e409aaa3",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — quelle association avec les infections fongiques, à chlamydia ou à mycoplasme regroupées ?",
+        "en": "Ankylosing spondylitis — what association was observed with pooled fungal, chlamydial or mycoplasma infections?"
+      },
+      "answer": {
+        "fr": "Cas-témoins — fréquence supérieure. Cohortes — fréquence supérieure.",
+        "en": "Case–control — higher frequency. Cohorts — higher frequency."
+      },
+      "limits": {
+        "fr": "Forte hétérogénéité et facteurs de confusion possibles. Les rapports de cotes et de risques proviennent de plans différents. Aucune causalité établie.",
+        "en": "High heterogeneity and possible confounding. Odds and risk ratios come from different designs. Causation is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Forte hétérogénéité et facteurs de confusion possibles. Les rapports de cotes et de risques proviennent de plans différents. Aucune causalité établie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "High heterogeneity and possible confounding. Odds and risk ratios come from different designs. Causation is unproven. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "db0a6ce9279a3edb",
+          "relation": "edf07d03-b6c8-4f72-8c96-a5063e40834b",
+          "revision": "e524d2b4-6daa-4810-96e1-75740600cfe5",
+          "source": "a0da299e-b6ff-40e8-982e-8fa658b71376",
+          "sourceRevision": "b3f2fd08-5c79-485b-967d-8d66698bc67f",
+          "pmid": "34745144",
+          "pmcid": "PMC8569302",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 38,
+          "contextKind": "row",
+          "block": "T1",
+          "position": 7,
+          "column": null,
+          "document": "f209c8856977e88c49af4775cb22af1c4063d22975f23f19dc35592daa2f4178",
+          "excerpt": "589d3d4aaf6e9a24e1cd9134a22cd3eb2db653b2d91ba7fd1695aa20cf4a6702",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 1 · ligne 7",
+            "en": "Table 1 · row 7"
+          },
+          "comparator": {
+            "fr": "Absence de l’infection étudiée",
+            "en": "No corresponding infection"
+          },
+          "timeframe": {
+            "fr": "Études cas-témoins",
+            "en": "Case–control studies"
+          },
+          "finding": {
+            "fr": "Cas-témoins · rapport de cotes de 1,40 (IC à 95 % de 1,15 à 1,70) · I² = 82,7 %",
+            "en": "Case–control · odds ratio 1.40 (95% CI 1.15 to 1.70) · I² = 82.7%"
+          },
+          "i2": 82.7
+        },
+        {
+          "claim": "db0a6ce9279a3edb",
+          "relation": "0db1fd43-dc5f-41d2-a479-f044317842f1",
+          "revision": "be9604c0-84a6-422e-9538-93ede466a95b",
+          "source": "a0da299e-b6ff-40e8-982e-8fa658b71376",
+          "sourceRevision": "b3f2fd08-5c79-485b-967d-8d66698bc67f",
+          "pmid": "34745144",
+          "pmcid": "PMC8569302",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 38,
+          "contextKind": "row",
+          "block": "T1",
+          "position": 18,
+          "column": null,
+          "document": "f209c8856977e88c49af4775cb22af1c4063d22975f23f19dc35592daa2f4178",
+          "excerpt": "23182f6bfedf244f0df4585cb336d99406fae1af9ad58eeda629b33a00365001",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 1 · ligne 18",
+            "en": "Table 1 · row 18"
+          },
+          "comparator": {
+            "fr": "Absence de l’infection étudiée",
+            "en": "No corresponding infection"
+          },
+          "timeframe": {
+            "fr": "Cohortes de la revue, 3,6 à 34 ans",
+            "en": "Review cohorts, 3.6 to 34 years"
+          },
+          "finding": {
+            "fr": "Cohortes · risque relatif de 1,44 (IC à 95 % de 1,12 à 1,86) · I² = 74 %",
+            "en": "Cohorts · risk ratio 1.44 (95% CI 1.12 to 1.86) · I² = 74%"
+          },
+          "i2": 74
+        }
+      ]
+    }
+  ]
+}

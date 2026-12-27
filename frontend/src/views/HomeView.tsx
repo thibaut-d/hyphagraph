@@ -10,6 +10,7 @@ import {
   InputAdornment,
   Link,
   ListItemButton,
+  styled,
   Stack,
   TextField,
   Typography,
@@ -37,6 +38,32 @@ import { studyFor, studyTopics } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
 import { studySubject } from '../components/research/studySubject';
 import { PhysicianNeeds } from '../components/research/PhysicianNeeds';
+
+// A single rule set for the whole catalogue keeps hundreds of real,
+// keyboard-accessible links inexpensive to render when the filter changes.
+const QuestionLinks = styled('div')(({ theme }) => ({
+  '& > a': {
+    display: 'flex',
+    alignItems: 'center',
+    gap: theme.spacing(1),
+    paddingBlock: theme.spacing(1),
+    minHeight: 48,
+    textDecoration: 'none',
+    color: theme.palette.primary.main,
+    ...theme.typography.body2,
+    '& + a': { borderTop: '1px solid ' + theme.palette.divider },
+    '&:hover': { backgroundColor: theme.palette.action.hover },
+    '&:focus-visible': { outline: '2px solid currentColor', outlineOffset: 2 },
+    '& > span': { flex: 1, minWidth: 0 },
+    '& strong': {
+      display: 'block',
+      ...theme.typography.body1,
+      color: theme.palette.text.primary,
+      fontWeight: 700,
+      '&::first-letter': { textTransform: 'uppercase' },
+    },
+  },
+}));
 
 export function HomeView() {
   const [params] = useSearchParams();
@@ -175,24 +202,13 @@ function ResearchHome() {
       ...(filter ? { catalog: filter } : {}),
     });
     return (
-      <ListItemButton
-        key={study.slug}
-        component={RouterLink}
-        to={'/?' + params}
-        sx={{ px: 0, minHeight: 48, gap: 1 }}
-      >
-        <Stack flex={1}>
-          {subject && (
-            <Typography fontWeight={700} sx={{ '&::first-letter': { textTransform: 'uppercase' } }}>
-              {subject}
-            </Typography>
-          )}
-          <Typography color="primary" variant="body2">
-            {study.question[language === 'fr' ? 'fr' : 'en']}
-          </Typography>
-        </Stack>
-        <Next color="primary" />
-      </ListItemButton>
+      <RouterLink key={study.slug} to={'/?' + params}>
+        <span>
+          {subject && <strong>{subject}</strong>}
+          <span>{study.question[language === 'fr' ? 'fr' : 'en']}</span>
+        </span>
+        <Next />
+      </RouterLink>
     );
   }
   return (
@@ -306,7 +322,7 @@ function ResearchHome() {
                     })
                   : t('physicianFind.noneFiltered')}
               </Typography>
-              <Stack divider={<Divider />}>{visibleQuestions.map(questionLink)}</Stack>
+              <QuestionLinks>{visibleQuestions.map(questionLink)}</QuestionLinks>
             </Stack>
           )}
         </Box>
@@ -324,7 +340,7 @@ function ResearchHome() {
       {physician && !emptyGraph && <PhysicianNeeds query={term} />}
       {questions.length > 0 && (
         <SectionCard title={t('physicianFind.questions')} subtitle={t('physicianFind.hint')}>
-          <Stack divider={<Divider />}>{questions.map(questionLink)}</Stack>
+          <QuestionLinks>{questions.map(questionLink)}</QuestionLinks>
         </SectionCard>
       )}
       {!query && !emptyGraph && !physician && (

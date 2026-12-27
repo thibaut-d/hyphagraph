@@ -2,11 +2,12 @@ import { Box, Button, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import { useTranslation } from 'react-i18next';
 import type { PassageSource } from './readingTrail';
-import { type articleLocation, recordedText } from './readingTrail';
+import { recordedText } from './readingTrail';
+import type { StudyLocation } from './studyReading';
 
 type Props = {
   relation: PassageSource;
-  article: NonNullable<ReturnType<typeof articleLocation>>;
+  article: StudyLocation;
   expanded?: boolean;
   onInspect?: () => void;
 };
@@ -44,14 +45,16 @@ export function ArticlePassage({ relation, article: a, expanded, onInspect }: Pr
         </Typography>
       </Box>
       <Stack gap={0.75}>
-        <Typography variant="body2">{t('articleMatch.limit')}</Typography>
+        <Typography variant="body2">
+          {t('status' in a ? 'study.candidateLimit' : 'articleMatch.limit')}
+        </Typography>
         <Box component="blockquote" sx={{ m: 0, p: 1.5, bgcolor: 'action.hover', borderRadius: 2 }}>
           {a.preceding_label && (
             <Typography variant="body2" mb={1}>
               {t('articleMatch.preceding')} · {a.preceding_label}
             </Typography>
           )}
-          {a.column_label && (
+          {'column_label' in a && a.column_label && (
             <Typography variant="body2" fontWeight={700} mb={0.5}>
               {a.column_label}
             </Typography>
@@ -102,6 +105,16 @@ export function ArticlePassage({ relation, article: a, expanded, onInspect }: Pr
             {t('articleMatch.versions')}
           </Box>
           <Stack gap={1} typography="body2">
+            {'status' in a && (
+              <span>
+                {t('study.candidateModel')} · {a.model} · {a.checked_on}
+              </span>
+            )}
+            {'status' in a && (
+              <span>
+                {t('study.candidateContext')} · SHA-256 · {a.context_sha256}
+              </span>
+            )}
             <span>
               {t('abstractMatch.transcript', { line: ref.line })} · PMID {ref.pmid}
             </span>

@@ -31,6 +31,38 @@ export function fixture(study: Topic) {
       },
     },
   }));
+  // Synthetic short text, with the SHA-256 of JSON.stringify("sample").
+  // Verify the actual Web Crypto and bounds separately in candidate tests.
+  const hash = 'efaa9d1b2193174ba24d21a8594b9f7a3fac82944b6327067cc1003b6d101e0b';
+  const findings = study.results.some((pin) => pin.anchorOrigin === 'local_jats_numeric_match')
+    ? rows.map((row, index) => {
+        const pin = study.results[index];
+        if (pin.anchorOrigin !== 'local_jats_numeric_match') return row;
+        const { article, ...ref } = row.transcription_ref;
+        return {
+          ...row,
+          transcription_ref: {
+            ...ref,
+            article_candidate: {
+              kind: pin.contextKind,
+              block: pin.block,
+              position: pin.position,
+              column: null,
+              excerpt: article.excerpt,
+              excerpt_sha256: hash,
+              context_sha256: pin.excerpt,
+              document_sha256: pin.document,
+              start: pin.contextStart,
+              length: article.length,
+              status: 'candidate',
+              model: 'fixture',
+              checked_on: '2026-12-27',
+              human_reviewed: false,
+            },
+          },
+        };
+      })
+    : rows;
   const reading = {
     entity_id: study.entity,
     claim_inferences: [...keys].map((claim_id) => ({
@@ -39,12 +71,17 @@ export function fixture(study: Topic) {
       comparators: [],
       relation_ids: study.results.filter((r) => r.claim === claim_id).map((r) => r.relation),
     })),
-    relations_by_kind: { findings: rows },
+    relations_by_kind: { findings },
   } as unknown as InferenceRead;
   return {
     rows,
     reading,
     resolve: (params = '') =>
-      studyReading(studyFor(study.slug, study.entity)!, reading, new URLSearchParams(params)),
+      studyReading(
+        studyFor(study.slug, study.entity)!,
+        reading,
+        new URLSearchParams(params),
+        new Map([['sample', hash]]),
+      ),
   };
 }

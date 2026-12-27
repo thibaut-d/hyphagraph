@@ -1,0 +1,1202 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "ccfc8527a65cec53ca604355669682be8fc548cb992e05c9451c813f55ad3b33",
+  "topics": [
+    {
+      "slug": "lactobacillus-acidophilus-dds-1",
+      "entity": "eee95f6d-def4-4680-a9bb-9bafa32726b4",
+      "question": {
+        "fr": "Intestin irritable et L. acidophilus DDS-1 — que montrent les essais ?",
+        "en": "IBS and L. acidophilus DDS-1 — what do trials show?"
+      },
+      "answer": {
+        "fr": "IBS-SSS — estimation plus basse. Douleur — estimation plus basse.",
+        "en": "IBS-SSS — lower estimate. Pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques.",
+        "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "71805c2cd59e931c",
+          "relation": "1f520429-611a-4b80-9081-eb0e5a03ef54",
+          "revision": "ab0500c6-82fa-46c2-83e2-fa16316bd744",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 257,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t001",
+          "position": 1,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "6bc827c62a010eeffa52690d5b9ff55e2e00a3323dffb32f2a1ea5926aab9a1f",
+          "direction": "supports",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 1 · ligne 1",
+            "en": "Table 1 · row 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "IBS-SSS · différence moyenne de −77,70 (IC à 95 % de −101,72 à −53,68) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS · mean difference −77.70 (95% CI −101.72 to −53.68) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d20a9791a6409a06",
+          "relation": "0bc0328d-99f2-4925-914b-e0550ae1efb7",
+          "revision": "04b29d37-e847-42b2-80cf-dd96e0eb894c",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 55,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t002",
+          "position": 3,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "33dbf4c6103617d94f30ecb193d98521cb0ad66f049d1a7f69de0ed09dbc77db",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · écart publié, unité à vérifier de −19,53 (IC à 95 % de −33,49 à −5,57) · I² non vérifié pour cette estimation",
+            "en": "Pain · reported difference, unit to check −19.53 (95% CI −33.49 to −5.57) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "probiotic-mixture-bl-lr",
+      "entity": "2283c74c-5ba6-4353-a407-aff0be2b625c",
+      "question": {
+        "fr": "Intestin irritable et BL + LR — que montrent les essais ?",
+        "en": "IBS and BL + LR — what do trials show?"
+      },
+      "answer": {
+        "fr": "IBS-SSS — estimation plus basse. Douleur — estimation plus basse.",
+        "en": "IBS-SSS — lower estimate. Pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques.",
+        "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "38d70738ee5b8660",
+          "relation": "99f7e0ad-0f96-452d-90b7-ae2f087787c5",
+          "revision": "a49e4c38-5aac-4d88-baaf-8b778d7f7f06",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 89,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t001",
+          "position": 2,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "530eb141d46b777298c98281c3bc2edf800c4414b0440eed062de7764c2a9e39",
+          "direction": "supports",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 1 · ligne 2",
+            "en": "Table 1 · row 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "IBS-SSS · différence moyenne de −80,99 (IC à 95 % de −130,73 à −31,26) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS · mean difference −80.99 (95% CI −130.73 to −31.26) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "27762ccac71b1985",
+          "relation": "8f4d00ba-a221-4fbc-8182-74da46ff0946",
+          "revision": "a43b4d25-f3f4-4851-8b81-39bfd00ab745",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 483,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t002",
+          "position": 9,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "228c5c10e4d0e204fb455c94f96fe76d19622ad8c65e05a7bbe0456fdeb0a8bb",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9",
+            "en": "Table 2 · row 9"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · écart publié, unité à vérifier de −34,00 (IC à 95 % de −56,94 à −11,06) · I² non vérifié pour cette estimation",
+            "en": "Pain · reported difference, unit to check −34.00 (95% CI −56.94 to −11.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "probiotic-mixture-ef-la-x",
+      "entity": "ff6d3a50-c3b7-4bb4-aca9-04a3a5221db3",
+      "question": {
+        "fr": "Intestin irritable et EF + LA + X — que montrent les essais ?",
+        "en": "IBS and EF + LA + X — what do trials show?"
+      },
+      "answer": {
+        "fr": "IBS-SSS — estimation plus basse. Douleur — estimation plus basse.",
+        "en": "IBS-SSS — lower estimate. Pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques.",
+        "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "367e1e4edf4b1c13",
+          "relation": "dca2d3db-bc35-4de9-a5bf-9ea45ca1e9a8",
+          "revision": "2df8b7e6-d5b1-4ba3-8f56-456143fa0e8c",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 257,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t001",
+          "position": 1,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "6bc827c62a010eeffa52690d5b9ff55e2e00a3323dffb32f2a1ea5926aab9a1f",
+          "direction": "supports",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 1 · ligne 1",
+            "en": "Table 1 · row 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "IBS-SSS · différence moyenne de −35,00 (IC à 95 % de −60,44 à −9,56) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS · mean difference −35.00 (95% CI −60.44 to −9.56) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b2a441c8bd5a55e3",
+          "relation": "cef791d2-52f9-40fb-82f0-a2dfeb43c2fb",
+          "revision": "42ebf447-bcbf-47c2-8238-d6c0a8370dc5",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 46,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t002",
+          "position": 7,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "d65c1599a135d87e96b5a3186ab10d3fdb72a6873c83ec0bd84c2bc8b9595bae",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 7",
+            "en": "Table 2 · row 7"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · écart publié, unité à vérifier de −11,37 (IC à 95 % de −21,68 à −1,06) · I² non vérifié pour cette estimation",
+            "en": "Pain · reported difference, unit to check −11.37 (95% CI −21.68 to −1.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "bifidobacterium-bifidum-mimbb75",
+      "entity": "021dd9cd-c10a-4c81-9b53-83bd8fb54b6a",
+      "question": {
+        "fr": "Intestin irritable et B. bifidum MIMBb75 — que montrent les essais ?",
+        "en": "IBS and B. bifidum MIMBb75 — what do trials show?"
+      },
+      "answer": {
+        "fr": "IBS-SSS — estimation plus basse. Douleur — estimation plus basse.",
+        "en": "IBS-SSS — lower estimate. Pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques.",
+        "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f1c5398a5bcbc603",
+          "relation": "6461a98c-0025-4174-aa75-c064d76af1f5",
+          "revision": "08fc2a92-7b63-48df-be10-a0777eb95f3f",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 89,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t001",
+          "position": 2,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "530eb141d46b777298c98281c3bc2edf800c4414b0440eed062de7764c2a9e39",
+          "direction": "supports",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 1 · ligne 2",
+            "en": "Table 1 · row 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "IBS-SSS · différence moyenne de −29,83 (IC à 95 % de −48,24 à −11,42) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS · mean difference −29.83 (95% CI −48.24 to −11.42) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7b08fba010b94c9b",
+          "relation": "b085fc33-f203-4fd5-9352-af786080ac81",
+          "revision": "68e44a64-3f05-44e0-b1ec-b84927fb6acb",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 46,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t002",
+          "position": 13,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "1f3a0790cd0987de6fcd6a18b6efaf8f06838ca3a812a6400f88b1c758d259f7",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 13",
+            "en": "Table 2 · row 13"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · écart publié, unité à vérifier de −11,83 (IC à 95 % de −22,93 à −0,74) · I² non vérifié pour cette estimation",
+            "en": "Pain · reported difference, unit to check −11.83 (95% CI −22.93 to −0.74) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "clostridium-butyricum-cgmcc0313-1",
+      "entity": "78243dba-ead2-4370-b474-61a284fad708",
+      "question": {
+        "fr": "Intestin irritable et C. butyricum CGMCC0313.1 — que montrent les essais ?",
+        "en": "IBS and C. butyricum CGMCC0313.1 — what do trials show?"
+      },
+      "answer": {
+        "fr": "IBS-SSS — estimation plus basse. IBS-QOL — estimation plus haute.",
+        "en": "IBS-SSS — lower estimate. IBS-QOL — higher estimate."
+      },
+      "limits": {
+        "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques.",
+        "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3654c41cc1e7dd2c",
+          "relation": "42b1e65b-0c0a-428d-a228-f7bbc8026a3b",
+          "revision": "672839cb-9454-431b-b84e-12a10d6436f8",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 100,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t001",
+          "position": 3,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "c2cdef3a8fe1eb38fb3c6f25b79918ba04f6592c34f67d802be417a793484a19",
+          "direction": "supports",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 1 · ligne 3",
+            "en": "Table 1 · row 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "IBS-SSS · différence moyenne de −21,38 (IC à 95 % de −40,47 à −2,29) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS · mean difference −21.38 (95% CI −40.47 to −2.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "381f12e0fca2b07c",
+          "relation": "173742ff-a972-4470-afaa-7f5dcb743c77",
+          "revision": "16814136-cf36-412e-bfdc-56e200d4600d",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 284,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t001",
+          "position": 6,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "c627fda056cb64ece1dc2c7bb30604851d6fad6df327fbe8dbcd0154441ec37b",
+          "direction": "supports",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 1 · ligne 6",
+            "en": "Table 1 · row 6"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "IBS-QOL · différence moyenne de 4,07 (IC à 95 % de 0,50 à 7,65) · I² non vérifié pour cette estimation",
+            "en": "IBS-QOL · mean difference 4.07 (95% CI 0.50 to 7.65) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "vsl-3",
+      "entity": "66b1212d-5a1d-473f-af38-4d30c2ec2f26",
+      "question": {
+        "fr": "Intestin irritable et VSL#3 — que montrent les essais ?",
+        "en": "IBS and VSL#3 — what do trials show?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Ballonnement — estimation plus basse.",
+        "en": "Pain — lower estimate. Bloating — lower estimate."
+      },
+      "limits": {
+        "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques.",
+        "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points."
+      },
+      "alerts": [
+        {
+          "fr": "Les résultats concernent les préparations étudiées. Pour douleur et ballonnement, les méthodes et les notes de tableau divergent sur la standardisation. Ne pas lire ces écarts en points cliniques. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Findings apply to study preparations. For pain and bloating, methods and table footnotes disagree about standardisation. Do not interpret these as clinical points. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "33f0e8f51cfe47b7",
+          "relation": "5fe62d16-bc41-4fa8-85fe-96d33ec280f9",
+          "revision": "d3f4c8fc-c9ae-4b72-b4e1-a68b6a33392e",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 40,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t002",
+          "position": 6,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "0fd63e1828c0b9743b473abd9fc4c772b15f0c3f1c852ab0c66a2966ff004a4f",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6",
+            "en": "Table 2 · row 6"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · écart publié, unité à vérifier de −12,93 (IC à 95 % de −25,59 à −0,26) · I² non vérifié pour cette estimation",
+            "en": "Pain · reported difference, unit to check −12.93 (95% CI −25.59 to −0.26) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "99c1b1187ced2745",
+          "relation": "8eddc135-62bc-41dc-b1ae-d8cc50f17db0",
+          "revision": "cee2e4cd-86d1-447e-8e6d-a81206a8f495",
+          "source": "07b2ee45-8b15-437b-a76b-d608aee57e10",
+          "sourceRevision": "5f112ee6-f8a3-4c1d-86f0-3b6f1addcc54",
+          "pmid": "37686889",
+          "pmcid": "PMC10490209",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 34,
+          "contextKind": "row",
+          "block": "nutrients-15-03856-t002",
+          "position": 12,
+          "column": null,
+          "document": "0937a78206ca031f64dabccf70834488c805663e435e24bb15e20626a052a7f8",
+          "excerpt": "e752f2d065a5fa7f1ce23011c852e29739e29ee2b18fc44a6e27ab13a4d955ec",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Ballonnement · écart publié, unité à vérifier de −13,71 (IC à 95 % de −22,12 à −5,30) · I² non vérifié pour cette estimation",
+            "en": "Bloating · reported difference, unit to check −13.71 (95% CI −22.12 to −5.30) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "bacillus-coagulans-unique-is2",
+      "entity": "dd75a475-cd47-4cdf-947f-18388ccc557f",
+      "question": {
+        "fr": "Intestin irritable et B. coagulans Unique IS2 — que montrent les essais ?",
+        "en": "IBS and B. coagulans Unique IS2 — what do trials show?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Soulagement — fréquence supérieure.",
+        "en": "Pain — lower estimate. Relief — higher frequency."
+      },
+      "limits": {
+        "fr": "Peu d’essais par préparation. Certains essais sont repris dans d’autres réseaux. Amplitude et standardisation des scores à vérifier. La formulation du résumé sur le soulagement est inversée par rapport au critère de réponse.",
+        "en": "Few trials per preparation. Some trials appear in other networks. Magnitude and standardisation need checking. Abstract wording on relief reverses the response endpoint."
+      },
+      "alerts": [
+        {
+          "fr": "Peu d’essais par préparation. Certains essais sont repris dans d’autres réseaux. Amplitude et standardisation des scores à vérifier. La formulation du résumé sur le soulagement est inversée par rapport au critère de réponse. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Few trials per preparation. Some trials appear in other networks. Magnitude and standardisation need checking. Abstract wording on relief reverses the response endpoint. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0cb31e275fe1d3e2",
+          "relation": "e91de2b2-141a-4a31-bb6d-37407c82c4c7",
+          "revision": "4b03dac7-c5ee-4706-acf8-f94cc7e25397",
+          "source": "0dc7c270-6e8e-4bb1-b471-51fde52adc0a",
+          "sourceRevision": "e58ecdf5-d805-4ee3-bb20-7abd006e6a6b",
+          "pmid": "34712929",
+          "pmcid": "PMC8529205",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 955,
+          "contextKind": "paragraph",
+          "block": "sec0018",
+          "position": 1,
+          "column": null,
+          "document": "2d1f74f7b7e448f61e1416b6cec16f64e92d789750ba37399019ec5443a3e21c",
+          "excerpt": "1f920591c4310a5fc54ad043a32d40fb477b49892bfb474afb9693fd798ec88a",
+          "direction": "supports",
+          "author": "McFarland",
+          "year": "2021",
+          "locator": {
+            "fr": "3.6.3 · ¶ 1",
+            "en": "3.6.3 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou témoin ouvert",
+            "en": "Placebo or open control"
+          },
+          "timeframe": {
+            "fr": "Fin d’étude",
+            "en": "Study end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −1,7 (IC à 95 % de −2,3 à −1,1) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −1.7 (95% CI −2.3 to −1.1) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "39d057d9902894e8",
+          "relation": "898ee241-67ae-4dbf-a548-b928f030233f",
+          "revision": "2dcf226a-c76a-41e7-ad44-d71c93dd979a",
+          "source": "0dc7c270-6e8e-4bb1-b471-51fde52adc0a",
+          "sourceRevision": "e58ecdf5-d805-4ee3-bb20-7abd006e6a6b",
+          "pmid": "34712929",
+          "pmcid": "PMC8529205",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1225,
+          "contextKind": "paragraph",
+          "block": "sec0019",
+          "position": 1,
+          "column": null,
+          "document": "2d1f74f7b7e448f61e1416b6cec16f64e92d789750ba37399019ec5443a3e21c",
+          "excerpt": "a0db48dc0bd6b02d486c624bc2a0155e7d847a6b15cd882b33bfd00e43ba0bf9",
+          "direction": "supports",
+          "author": "McFarland",
+          "year": "2021",
+          "locator": {
+            "fr": "3.6.4 · ¶ 1",
+            "en": "3.6.4 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou témoin ouvert",
+            "en": "Placebo or open control"
+          },
+          "timeframe": {
+            "fr": "Fin d’étude",
+            "en": "Study end"
+          },
+          "finding": {
+            "fr": "Soulagement · risque relatif de 4,9 (IC à 95 % de 3,3 à 7,3) · I² non vérifié pour cette estimation",
+            "en": "Relief · risk ratio 4.9 (95% CI 3.3 to 7.3) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "probiotic-mixture-duolac-7-strain",
+      "entity": "677f38df-4487-4d89-b305-3a8df30fb01f",
+      "question": {
+        "fr": "Intestin irritable et Duolac à sept souches — que montrent les essais ?",
+        "en": "IBS and seven-strain Duolac — what do trials show?"
+      },
+      "answer": {
+        "fr": "IBS-SSS — estimation plus basse. Douleur — estimation plus basse.",
+        "en": "IBS-SSS — lower estimate. Pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Peu d’essais par préparation. Certains essais sont repris dans d’autres réseaux. Amplitude et standardisation des scores à vérifier.",
+        "en": "Few trials per preparation. Some trials appear in other networks. Magnitude and standardisation need checking."
+      },
+      "alerts": [
+        {
+          "fr": "Peu d’essais par préparation. Certains essais sont repris dans d’autres réseaux. Amplitude et standardisation des scores à vérifier. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Few trials per preparation. Some trials appear in other networks. Magnitude and standardisation need checking. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "23e1a0e1f788ce11",
+          "relation": "c5ae9227-b4af-43e7-9697-52805755e14c",
+          "revision": "01af275f-344e-4d6a-a95b-2c2f2bbe4336",
+          "source": "0dc7c270-6e8e-4bb1-b471-51fde52adc0a",
+          "sourceRevision": "e58ecdf5-d805-4ee3-bb20-7abd006e6a6b",
+          "pmid": "34712929",
+          "pmcid": "PMC8529205",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 832,
+          "contextKind": "paragraph",
+          "block": "sec0016",
+          "position": 1,
+          "column": null,
+          "document": "2d1f74f7b7e448f61e1416b6cec16f64e92d789750ba37399019ec5443a3e21c",
+          "excerpt": "422068baebeb666a6e0ca94cb7696f03f061ebe724557af0978ce07bb08018b3",
+          "direction": "neutral",
+          "author": "McFarland",
+          "year": "2021",
+          "locator": {
+            "fr": "3.6.1 · ¶ 1",
+            "en": "3.6.1 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou témoin ouvert",
+            "en": "Placebo or open control"
+          },
+          "timeframe": {
+            "fr": "Fin d’étude",
+            "en": "Study end"
+          },
+          "finding": {
+            "fr": "IBS-SSS · différence moyenne standardisée de −4,9 (IC à 95 % de −7,2 à −2,5) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS · standardised mean difference −4.9 (95% CI −7.2 to −2.5) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "015013418acf4d4c",
+          "relation": "add35973-5833-4b11-ab6c-d2153025c596",
+          "revision": "d6ef97b0-2b90-47c0-9d39-873d834ca837",
+          "source": "0dc7c270-6e8e-4bb1-b471-51fde52adc0a",
+          "sourceRevision": "e58ecdf5-d805-4ee3-bb20-7abd006e6a6b",
+          "pmid": "34712929",
+          "pmcid": "PMC8529205",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 955,
+          "contextKind": "paragraph",
+          "block": "sec0018",
+          "position": 1,
+          "column": null,
+          "document": "2d1f74f7b7e448f61e1416b6cec16f64e92d789750ba37399019ec5443a3e21c",
+          "excerpt": "1f920591c4310a5fc54ad043a32d40fb477b49892bfb474afb9693fd798ec88a",
+          "direction": "neutral",
+          "author": "McFarland",
+          "year": "2021",
+          "locator": {
+            "fr": "3.6.3 · ¶ 1",
+            "en": "3.6.3 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou témoin ouvert",
+            "en": "Placebo or open control"
+          },
+          "timeframe": {
+            "fr": "Fin d’étude",
+            "en": "Study end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −5,4 (IC à 95 % de −8,9 à −1,8) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −5.4 (95% CI −8.9 to −1.8) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-symptom-response",
+      "entity": "e156cbb8-9523-46d4-be7f-cdb34bf07961",
+      "question": {
+        "fr": "Intestin irritable et réponse symptomatique aux probiotiques — que montrent les essais ?",
+        "en": "IBS and symptom response to probiotics — what do trials show?"
+      },
+      "answer": {
+        "fr": "Ensemble — fréquence supérieure. Sous-groupe — fréquence supérieure.",
+        "en": "Overall — higher frequency. Subgroup — higher frequency."
+      },
+      "limits": {
+        "fr": "Les définitions de réponse varient. Un intervalle du score global sous souche unique inclut zéro malgré le commentaire favorable du texte.",
+        "en": "Response definitions vary. The single-strain global score interval includes zero despite favourable wording in the text."
+      },
+      "alerts": [
+        {
+          "fr": "Les définitions de réponse varient. Un intervalle du score global sous souche unique inclut zéro malgré le commentaire favorable du texte.",
+          "en": "Response definitions vary. The single-strain global score interval includes zero despite favourable wording in the text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0d0bfa8c524a2da3",
+          "relation": "a48ffb8c-17ad-471f-ac37-f9de247f579d",
+          "revision": "320efb55-2953-49f1-81e7-bdd86285f5b7",
+          "source": "47ea51f9-c0f3-4192-afe5-33b2317e0cb6",
+          "sourceRevision": "32f0d88a-5380-40ef-b303-03b206481f06",
+          "pmid": "32317962",
+          "pmcid": "PMC7147251",
+          "anchorOrigin": "snapshot",
+          "block": "s3_1",
+          "position": 1,
+          "column": null,
+          "document": "8f4acb984011315d29dfb904a39562fe9c668e2f2f0d838857ddccc6a152f88d",
+          "excerpt": "dc494ee940382bbe25a8c3f4f3dc6736b7f72e2f34c29466a589c27180904d4a",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2020",
+          "locator": {
+            "fr": "Efficacy of Probiotics on IBS Symptoms Improvement or Response · ¶ 1",
+            "en": "Efficacy of Probiotics on IBS Symptoms Improvement or Response · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 6 mois",
+            "en": "2 weeks to 6 months"
+          },
+          "finding": {
+            "fr": "Ensemble · risque relatif de 1,52 (IC à 95 % de 1,32 à 1,76) · I² = 71,0 %",
+            "en": "Overall · risk ratio 1.52 (95% CI 1.32 to 1.76) · I² = 71.0%"
+          },
+          "i2": 71
+        },
+        {
+          "claim": "77af64b68491e779",
+          "relation": "b0d142d3-921a-44dd-a328-e19495356f44",
+          "revision": "63b3b5de-dfae-43f3-9e3e-7b1926313709",
+          "source": "47ea51f9-c0f3-4192-afe5-33b2317e0cb6",
+          "sourceRevision": "32f0d88a-5380-40ef-b303-03b206481f06",
+          "pmid": "32317962",
+          "pmcid": "PMC7147251",
+          "anchorOrigin": "snapshot",
+          "block": "s3_1",
+          "position": 2,
+          "column": null,
+          "document": "8f4acb984011315d29dfb904a39562fe9c668e2f2f0d838857ddccc6a152f88d",
+          "excerpt": "480fa35bd9357c12cd975259f11f8ec03a2e511855e0b79cded35d9503fe1126",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2020",
+          "locator": {
+            "fr": "Efficacy of Probiotics on IBS Symptoms Improvement or Response · ¶ 2",
+            "en": "Efficacy of Probiotics on IBS Symptoms Improvement or Response · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Moins de 8 semaines",
+            "en": "Under 8 weeks"
+          },
+          "finding": {
+            "fr": "Sous-groupe · risque relatif de 1,55 (IC à 95 % de 1,27 à 1,89) · I² non vérifié pour cette estimation",
+            "en": "Subgroup · risk ratio 1.55 (95% CI 1.27 to 1.89) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "single-strain-probiotics",
+      "entity": "bbb744a7-81db-4d21-8de0-baaa139f2e71",
+      "question": {
+        "fr": "Intestin irritable et probiotiques à souche unique — que montrent les essais ?",
+        "en": "IBS and single-strain probiotics — what do trials show?"
+      },
+      "answer": {
+        "fr": "Réponse clinique — fréquence supérieure. Score global — écart incertain.",
+        "en": "Clinical response — higher frequency. Global score — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les définitions de réponse varient. Un intervalle du score global sous souche unique inclut zéro malgré le commentaire favorable du texte.",
+        "en": "Response definitions vary. The single-strain global score interval includes zero despite favourable wording in the text."
+      },
+      "alerts": [
+        {
+          "fr": "Les définitions de réponse varient. Un intervalle du score global sous souche unique inclut zéro malgré le commentaire favorable du texte.",
+          "en": "Response definitions vary. The single-strain global score interval includes zero despite favourable wording in the text."
+        },
+        {
+          "fr": "Les définitions de réponse varient. Un intervalle du score global sous souche unique inclut zéro malgré le commentaire favorable du texte. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Response definitions vary. The single-strain global score interval includes zero despite favourable wording in the text. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "204c37920f8207a7",
+          "relation": "8953df3b-6bec-4153-ba81-52c118ed3f6a",
+          "revision": "824ccc4b-f185-473a-9b46-410696fa1213",
+          "source": "47ea51f9-c0f3-4192-afe5-33b2317e0cb6",
+          "sourceRevision": "32f0d88a-5380-40ef-b303-03b206481f06",
+          "pmid": "32317962",
+          "pmcid": "PMC7147251",
+          "anchorOrigin": "snapshot",
+          "block": "s3_1",
+          "position": 2,
+          "column": null,
+          "document": "8f4acb984011315d29dfb904a39562fe9c668e2f2f0d838857ddccc6a152f88d",
+          "excerpt": "7bc6ffc3d34b1e8cfc8ca9039e0325bf86cfdae98fcacfa216999cb625a82a33",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2020",
+          "locator": {
+            "fr": "Efficacy of Probiotics on IBS Symptoms Improvement or Response · ¶ 2",
+            "en": "Efficacy of Probiotics on IBS Symptoms Improvement or Response · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 6 mois",
+            "en": "2 weeks to 6 months"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,76 (IC à 95 % de 1,37 à 2,25) · I² = 69 %",
+            "en": "Clinical response · risk ratio 1.76 (95% CI 1.37 to 2.25) · I² = 69%"
+          },
+          "i2": 69
+        },
+        {
+          "claim": "42d449a7371c46b0",
+          "relation": "acd42e03-5b48-4d94-aeb2-53d88e09a82e",
+          "revision": "ec86e553-cbae-4877-b612-821ed2367f35",
+          "source": "47ea51f9-c0f3-4192-afe5-33b2317e0cb6",
+          "sourceRevision": "32f0d88a-5380-40ef-b303-03b206481f06",
+          "pmid": "32317962",
+          "pmcid": "PMC7147251",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2902,
+          "contextKind": "paragraph",
+          "block": "s3_2",
+          "position": 2,
+          "column": null,
+          "document": "8f4acb984011315d29dfb904a39562fe9c668e2f2f0d838857ddccc6a152f88d",
+          "excerpt": "87415fa63d14766e24a3fd761405df94fb221e219bbd12fef9f34b0eb1a32c23",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2020",
+          "locator": {
+            "fr": "Efficacy of Probiotics on Global IBS Symptoms Scores · ¶ 2",
+            "en": "Efficacy of Probiotics on Global IBS Symptoms Scores · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 6 mois",
+            "en": "2 weeks to 6 months"
+          },
+          "finding": {
+            "fr": "Score global · différence moyenne standardisée de −0,06 (IC à 95 % de −0,16 à 0,14) · I² = 33 %",
+            "en": "Global score · standardised mean difference −0.06 (95% CI −0.16 to 0.14) · I² = 33%"
+          },
+          "i2": 33
+        }
+      ]
+    },
+    {
+      "slug": "prebiotics",
+      "entity": "90f173a7-1807-4311-bd78-abc5603669fc",
+      "question": {
+        "fr": "Intestin irritable et prébiotiques — que montrent les essais ?",
+        "en": "IBS and prebiotics — what do trials show?"
+      },
+      "answer": {
+        "fr": "Aucun écart net avec le placebo sur le score global ou la douleur abdominale.",
+        "en": "No clear difference from placebo on global score or abdominal pain."
+      },
+      "limits": {
+        "fr": "Peu d’essais, formulations diverses. L’intervalle de douleur des synbiotiques est particulièrement large, unité à vérifier. Le repère sur les probiotiques ne couvre pas ces produits.",
+        "en": "Few trials and different formulations. The synbiotic pain interval is particularly wide and the unit needs checking. Probiotic guidance does not cover these products."
+      },
+      "alerts": [
+        {
+          "fr": "Peu d’essais, formulations diverses. L’intervalle de douleur des synbiotiques est particulièrement large, unité à vérifier. Le repère sur les probiotiques ne couvre pas ces produits. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Few trials and different formulations. The synbiotic pain interval is particularly wide and the unit needs checking. Probiotic guidance does not cover these products. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "65b188f930f3a2f0",
+          "relation": "d689989e-22b7-43f1-893b-a860c22cf472",
+          "revision": "b383be30-0820-4667-bd6d-d08796903ad3",
+          "source": "6b5aabff-0ed9-4c30-a457-bb576946eff1",
+          "sourceRevision": "d4ce0133-a395-455f-a329-e0c75a7875fb",
+          "pmid": "38999862",
+          "pmcid": "PMC11243554",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1059,
+          "contextKind": "paragraph",
+          "block": "sec3dot2-nutrients-16-02114",
+          "position": 2,
+          "column": null,
+          "document": "60fdbcae2804274932861fbf0dd102e7729a2d500796871bc04bc27be1bd60a6",
+          "excerpt": "b8b39b0094885a1e8ec12900d5e9c86f34b75f1585d4d40a9f9125809c12828a",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2. Efficacy and Safety of Prebiotics · ¶ 2",
+            "en": "3.2. Efficacy and Safety of Prebiotics · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,18 (IC à 95 % de −0,39 à 0,04) · I² non vérifié pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.18 (95% CI −0.39 to 0.04) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "c68cf7143c3741f4",
+          "relation": "30acd1af-1ce3-4d8e-b6dd-3b9a1af11f3a",
+          "revision": "51cc0b75-a1f1-4dc7-9416-b3f69b6a9eb4",
+          "source": "6b5aabff-0ed9-4c30-a457-bb576946eff1",
+          "sourceRevision": "d4ce0133-a395-455f-a329-e0c75a7875fb",
+          "pmid": "38999862",
+          "pmcid": "PMC11243554",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1059,
+          "contextKind": "paragraph",
+          "block": "sec3dot2-nutrients-16-02114",
+          "position": 2,
+          "column": null,
+          "document": "60fdbcae2804274932861fbf0dd102e7729a2d500796871bc04bc27be1bd60a6",
+          "excerpt": "b8b39b0094885a1e8ec12900d5e9c86f34b75f1585d4d40a9f9125809c12828a",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2024",
+          "locator": {
+            "fr": "3.2. Efficacy and Safety of Prebiotics · ¶ 2",
+            "en": "3.2. Efficacy and Safety of Prebiotics · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de 0,42 (IC à 95 % de −2,07 à 2,91) · I² non vérifié pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference 0.42 (95% CI −2.07 to 2.91) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "synbiotics",
+      "entity": "69fefc97-0fd5-47dd-80d7-ba28bb8128cd",
+      "question": {
+        "fr": "Intestin irritable et synbiotiques — que montrent les essais ?",
+        "en": "IBS and synbiotics — what do trials show?"
+      },
+      "answer": {
+        "fr": "Aucun écart net avec le placebo sur le score global ou la douleur abdominale.",
+        "en": "No clear difference from placebo on global score or abdominal pain."
+      },
+      "limits": {
+        "fr": "Peu d’essais, formulations diverses. L’intervalle de douleur des synbiotiques est particulièrement large, unité à vérifier. Le repère sur les probiotiques ne couvre pas ces produits.",
+        "en": "Few trials and different formulations. The synbiotic pain interval is particularly wide and the unit needs checking. Probiotic guidance does not cover these products."
+      },
+      "alerts": [
+        {
+          "fr": "Peu d’essais, formulations diverses. L’intervalle de douleur des synbiotiques est particulièrement large, unité à vérifier. Le repère sur les probiotiques ne couvre pas ces produits. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Few trials and different formulations. The synbiotic pain interval is particularly wide and the unit needs checking. Probiotic guidance does not cover these products. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f46e7bc53bb5a539",
+          "relation": "12ed2e34-1b43-4b85-b5ff-f70b56741db7",
+          "revision": "847f079d-65ce-4625-9e5e-b0ecd53dd8c7",
+          "source": "6b5aabff-0ed9-4c30-a457-bb576946eff1",
+          "sourceRevision": "d4ce0133-a395-455f-a329-e0c75a7875fb",
+          "pmid": "38999862",
+          "pmcid": "PMC11243554",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 964,
+          "contextKind": "paragraph",
+          "block": "sec3dot3-nutrients-16-02114",
+          "position": 2,
+          "column": null,
+          "document": "60fdbcae2804274932861fbf0dd102e7729a2d500796871bc04bc27be1bd60a6",
+          "excerpt": "4e144678f56551bed089718f8480c3256a630c9f29773245829e7ddea934927d",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2024",
+          "locator": {
+            "fr": "3.3. Efficacy and Safety of Synbiotics · ¶ 2",
+            "en": "3.3. Efficacy and Safety of Synbiotics · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,01 (IC à 95 % de −0,36 à 0,34) · I² non vérifié pour cette estimation",
+            "en": "Global symptoms · standardised mean difference −0.01 (95% CI −0.36 to 0.34) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f2434b62d3578b6c",
+          "relation": "10c8082a-eb7d-4e51-8804-647745783b36",
+          "revision": "f587ab6f-4a11-4e74-9155-bc39002e4791",
+          "source": "6b5aabff-0ed9-4c30-a457-bb576946eff1",
+          "sourceRevision": "d4ce0133-a395-455f-a329-e0c75a7875fb",
+          "pmid": "38999862",
+          "pmcid": "PMC11243554",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 964,
+          "contextKind": "paragraph",
+          "block": "sec3dot3-nutrients-16-02114",
+          "position": 2,
+          "column": null,
+          "document": "60fdbcae2804274932861fbf0dd102e7729a2d500796871bc04bc27be1bd60a6",
+          "excerpt": "4e144678f56551bed089718f8480c3256a630c9f29773245829e7ddea934927d",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2024",
+          "locator": {
+            "fr": "3.3. Efficacy and Safety of Synbiotics · ¶ 2",
+            "en": "3.3. Efficacy and Safety of Synbiotics · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne standardisée de −0,93 (IC à 95 % de −3,53 à 1,68) · I² non vérifié pour cette estimation",
+            "en": "Abdominal pain · standardised mean difference −0.93 (95% CI −3.53 to 1.68) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

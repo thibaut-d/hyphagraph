@@ -5,6 +5,7 @@ import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import { ArticlePassage } from './ArticlePassage';
+import { StudyAnchorNotice } from './StudyAnchorNotice';
 import { opposed } from './researchSelection';
 import { studyNotices, type StudyReading } from './studyReading';
 import fr from './studyHistory.fr.json';
@@ -207,7 +208,12 @@ function TechnicalDetails({
               {x.article} · SHA-256<code>{pin.document}</code>
             </div>
             <div>
-              {t('study.excerpt')} · SHA-256<code>{pin.excerpt}</code>
+              {t(
+                pin.anchorOrigin === 'local_jats_numeric_match'
+                  ? 'study.candidateContext'
+                  : 'study.excerpt',
+              )}{' '}
+              · SHA-256<code>{pin.excerpt}</code>
             </div>
           </Stack>
         ))}
@@ -283,6 +289,7 @@ function HistoryBody({
               {t('study.comparator')} {pin.comparator[lang]}
             </Typography>
             <Typography variant="body2">{pin.finding[lang]}</Typography>
+            <StudyAnchorNotice origin={pin.anchorOrigin} />
             {opposed(claim) && (
               <Typography variant="body2" fontWeight={700}>
                 {t('study.divergence')}

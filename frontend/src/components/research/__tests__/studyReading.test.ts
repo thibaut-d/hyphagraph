@@ -102,6 +102,36 @@ describe('Documentary selections', () => {
       expect(studyNotices(changed, lang)).toHaveLength(lang === 'fr' ? 1 : 2);
     },
   );
+  it('keeps 54 compilations, their distinct findings and both anchor origins', () => {
+    const entries = catalogue().filter((item) => item.batch <= 53);
+    expect(new Set(entries.map((t) => t.batch)).size).toBe(54);
+    expect(entries).toHaveLength(442);
+    const studies = studyTopics().slice(0, entries.length);
+    const pins = studies.flatMap((t) => t.results);
+    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(884);
+    expect(new Set(pins.map((pin) => pin.pmid)).size).toBe(127);
+    expect(new Set(pins.map((pin) => pin.pmcid + '#' + pin.block)).size).toBe(307);
+    const added = studies.slice(242);
+    expect(added).toHaveLength(200);
+    const newPins = added.flatMap((s) => s.results);
+    expect(newPins.filter((pin) => pin.anchorOrigin === 'snapshot')).toHaveLength(30);
+    expect(newPins.filter((pin) => pin.anchorOrigin === 'local_jats_numeric_match')).toHaveLength(
+      370,
+    );
+    expect(added.flatMap((s) => s.alerts ?? [])).toHaveLength(212);
+    for (const study of added) {
+      expect(study.guidance.entries.filter((e) => e.slug === study.slug)).toMatchObject([
+        { scope: 'context' },
+      ]);
+      expect(studyFlags(study).flagged).toBe(true);
+      for (const lang of ['fr', 'en'] as const) {
+        const notices = studyNotices(study, lang);
+        expect(notices.join(' ').split(study.limits[lang])).toHaveLength(2);
+        for (const alert of study.alerts!)
+          expect(notices.filter((text) => text.includes(alert[lang]))).toHaveLength(1);
+      }
+    }
+  });
   it('keeps unique topics and the original six in order', () => {
     const topics = studyTopics().filter((_, i) => catalogue()[i].batch <= 13);
     expect(topics).toHaveLength(42);

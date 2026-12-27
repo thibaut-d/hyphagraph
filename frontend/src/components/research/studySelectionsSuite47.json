@@ -1,0 +1,807 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "e5e0dfba876709b18ab511cc5f013eb80d68495e7585a8a3e876e651a138ecc1",
+  "topics": [
+    {
+      "slug": "warm-acupuncture",
+      "entity": "cc8e5d05-0ceb-4776-9938-8c60d863f9a3",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et acupuncture chauffée — quels résultats ?",
+        "en": "Male chronic pelvic pain and warm acupuncture — what did studies find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. NIH-CPSI total — estimation plus basse.",
+        "en": "Pain — lower estimate. NIH-CPSI total — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère.",
+        "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a6defbb4c5495798",
+          "relation": "2055ae8a-289b-4c58-b804-769b92b13159",
+          "revision": "1c2aa85f-0035-4797-9f1e-00ef2deed4a5",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1417,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 2,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "80f0ee7f8d2544e94b3cd377c9403b03e0498dece23d12ac767fb8828cf3fbea",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Pain Subscore · ¶ 2",
+            "en": "NIH-CPSI Pain Subscore · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −2,37 (IC à 95 % de −4,51 à −0,23) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −2.37 (95% CI −4.51 to −0.23) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "5a77df3ade6e42b1",
+          "relation": "1cf8af17-5eec-46eb-a868-6d880d14a38f",
+          "revision": "812c6228-4c75-43c3-8c0c-fff288a4709e",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2809,
+          "contextKind": "paragraph",
+          "block": "s0003-s2004",
+          "position": 1,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "df66eb3d2a377ff3cc34496524f627332d509bec470aab03ee44dce966f1f5e4",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Total Score · ¶ 1",
+            "en": "NIH-CPSI Total Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "NIH-CPSI total · différence moyenne de −5,55 (IC à 95 % de −7,27 à −3,83) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI total · mean difference −5.55 (95% CI −7.27 to −3.83) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "electroacupuncture",
+      "entity": "4b620e9c-e2c7-467c-b9df-d60ac50d59fc",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et électroacupuncture — quels résultats ?",
+        "en": "Male chronic pelvic pain and electroacupuncture — what did studies find?"
+      },
+      "answer": {
+        "fr": "Douleur face à Phytothérapie chinoise — estimation plus basse. Douleur face à Médecine occidentale — estimation plus basse.",
+        "en": "Pain vs Chinese herbal medicine — lower estimate. Pain vs Western medicine — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère.",
+        "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "73ac765ac95344d0",
+          "relation": "da5cf487-0f42-4c33-af29-9fe0711ac958",
+          "revision": "83ec0c46-b9f6-47e0-b270-7bf55095ce5e",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 541,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 1,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "84818fab74e061c1fde2948ac2bcf84cab0b75f5072914f399eae0bab7cbdf43",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Pain Subscore · ¶ 1",
+            "en": "NIH-CPSI Pain Subscore · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise",
+            "en": "Chinese herbal medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −2,07 (IC à 95 % de −3,90 à −0,25) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −2.07 (95% CI −3.90 to −0.25) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "73ac765ac95344d0",
+          "relation": "dac5101e-d9c5-443e-8686-4c305a7919af",
+          "revision": "de4985ca-6305-42fc-9169-0abc69a00d3d",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1417,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 2,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "80f0ee7f8d2544e94b3cd377c9403b03e0498dece23d12ac767fb8828cf3fbea",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Pain Subscore · ¶ 2",
+            "en": "NIH-CPSI Pain Subscore · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −2,78 (IC à 95 % de −3,82 à −1,75) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −2.78 (95% CI −3.82 to −1.75) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "manual-acupuncture-plus-chinese-herbal-medicine",
+      "entity": "05e3e294-5c9f-4b70-b263-e4a9e9ed81f7",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et acupuncture manuelle et plantes — quels résultats ?",
+        "en": "Male chronic pelvic pain and manual acupuncture and herbs — what did studies find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Retentissement — estimation plus basse.",
+        "en": "Pain — lower estimate. Impact — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère.",
+        "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9d9090144a22454c",
+          "relation": "89cce72d-b9fd-4072-bc98-86f85234789e",
+          "revision": "2e999262-d00a-40b4-8e80-3c0dd457f0a4",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 541,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 1,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "84818fab74e061c1fde2948ac2bcf84cab0b75f5072914f399eae0bab7cbdf43",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Pain Subscore · ¶ 1",
+            "en": "NIH-CPSI Pain Subscore · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise",
+            "en": "Chinese herbal medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −2,06 (IC à 95 % de −3,41 à −0,72) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −2.06 (95% CI −3.41 to −0.72) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f2f0af41e684f1d6",
+          "relation": "4f796d0f-8e46-42c5-a1b8-7701ae6e7753",
+          "revision": "2489fea0-3c34-4f18-b426-1f6d0acb3e82",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1606,
+          "contextKind": "paragraph",
+          "block": "s0003-s2007",
+          "position": 1,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "e22aac7654babab708ee48e3cb2244dc26619547f3afb8ece90300659fbabeb5",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Quality of Life Subscore · ¶ 1",
+            "en": "NIH-CPSI Quality of Life Subscore · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise",
+            "en": "Chinese herbal medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Retentissement · différence moyenne de −1,79 (IC à 95 % de −2,93 à −0,66) · I² non vérifié pour cette estimation",
+            "en": "Impact · mean difference −1.79 (95% CI −2.93 to −0.66) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "electroacupuncture-plus-western-medicine",
+      "entity": "64983c51-2596-4f41-8938-b74331e54bc9",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et électroacupuncture et médicaments occidentaux — quels résultats ?",
+        "en": "Male chronic pelvic pain and electroacupuncture and Western medication — what did studies find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Retentissement — estimation plus basse.",
+        "en": "Pain — lower estimate. Impact — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère.",
+        "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "609fa5d7ef3722cc",
+          "relation": "cecfde09-6a14-4e00-b727-51ebe37c2988",
+          "revision": "5b334527-5039-4de9-bccb-776a228e5d19",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1417,
+          "contextKind": "paragraph",
+          "block": "s0003-s2005",
+          "position": 2,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "80f0ee7f8d2544e94b3cd377c9403b03e0498dece23d12ac767fb8828cf3fbea",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Pain Subscore · ¶ 2",
+            "en": "NIH-CPSI Pain Subscore · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −3,28 (IC à 95 % de −5,02 à −1,55) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −3.28 (95% CI −5.02 to −1.55) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d2e86653327e640e",
+          "relation": "ce7bb526-0600-4e27-98fe-fb3a337aa563",
+          "revision": "a5d0b905-5c08-4287-88bb-197ce69228e6",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 369,
+          "contextKind": "paragraph",
+          "block": "s0003-s2007",
+          "position": 2,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "c44e8ecab5dc2e86f38050bb8d5cf8c9fa44ecf08c6b57856fff928e17862643",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Quality of Life Subscore · ¶ 2",
+            "en": "NIH-CPSI Quality of Life Subscore · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Retentissement · différence moyenne de −1,72 (IC à 95 % de −3,14 à −0,30) · I² non vérifié pour cette estimation",
+            "en": "Impact · mean difference −1.72 (95% CI −3.14 to −0.30) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "electroacupuncture-plus-chinese-herbal-medicine",
+      "entity": "f9c8849e-e297-4658-bf32-d0eb9d540e1a",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et électroacupuncture et plantes — quels résultats ?",
+        "en": "Male chronic pelvic pain and electroacupuncture and herbs — what did studies find?"
+      },
+      "answer": {
+        "fr": "Score urinaire face à Phytothérapie chinoise — estimation plus basse. Score urinaire face à Médecine occidentale — estimation plus basse.",
+        "en": "Urinary score vs Chinese herbal medicine — lower estimate. Urinary score vs Western medicine — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère.",
+        "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ccc59ff0a2975d71",
+          "relation": "e0e3018a-293d-40bc-98ea-3fca47757c4d",
+          "revision": "6cb2c670-1f07-4d4c-a5f6-47afa770029a",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1680,
+          "contextKind": "paragraph",
+          "block": "s0003-s2006",
+          "position": 1,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "50256e9330b03729d71a0e75fb8ba876ceb8767cc6e522d9abfb76db55255da6",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Urinary Subscore · ¶ 1",
+            "en": "NIH-CPSI Urinary Subscore · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise",
+            "en": "Chinese herbal medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Score urinaire · différence moyenne de −1,16 (IC à 95 % de −2,13 à −0,19) · I² non vérifié pour cette estimation",
+            "en": "Urinary score · mean difference −1.16 (95% CI −2.13 to −0.19) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "ccc59ff0a2975d71",
+          "relation": "4ca26508-8592-40cd-b762-0c9ea69584dd",
+          "revision": "cada9871-71aa-4bcd-9bf3-eb881fdb5499",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 428,
+          "contextKind": "paragraph",
+          "block": "s0003-s2006",
+          "position": 2,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "662235daf7854aef7c2b327629e14fc5845a3bd3a5fc23ac29d06b93388a6143",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "NIH-CPSI Urinary Subscore · ¶ 2",
+            "en": "NIH-CPSI Urinary Subscore · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Score urinaire · différence moyenne de −2,27 (IC à 95 % de −4,25 à −0,29) · I² non vérifié pour cette estimation",
+            "en": "Urinary score · mean difference −2.27 (95% CI −4.25 to −0.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "heat-sensitive-moxibustion",
+      "entity": "c4a6e2ab-57f6-43e2-ab4f-856f662b58a6",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et moxibustion thermosensible — quels résultats ?",
+        "en": "Male chronic pelvic pain and heat-sensitive moxibustion — what did studies find?"
+      },
+      "answer": {
+        "fr": "Réponse clinique face à Phytothérapie chinoise — fréquence supérieure. Réponse clinique face à Médecine occidentale — fréquence supérieure.",
+        "en": "Clinical response vs Chinese herbal medicine — higher frequency. Clinical response vs Western medicine — higher frequency."
+      },
+      "limits": {
+        "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère.",
+        "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau principalement chinois avec comparateurs actifs. Une baisse des sous-scores NIH-CPSI correspond à une gêne moindre. Les taux de réponse utilisent un autre critère. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mostly Chinese network with active controls. Lower NIH-CPSI subscores mean less burden. Response rates use a different endpoint. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "86e3e36ecc7fdec5",
+          "relation": "9a2329cd-0a4f-4905-8050-c2a37dc8a406",
+          "revision": "83695a14-631e-436b-801d-402f94d988c1",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 3372,
+          "contextKind": "paragraph",
+          "block": "s0003-s2008",
+          "position": 1,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "6c6338f548423338fb3cae503f8e5f8c7318196e5c320dbb2cceba7df31003c1",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "Response Rate · ¶ 1",
+            "en": "Response Rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Phytothérapie chinoise",
+            "en": "Chinese herbal medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,18 (IC à 95 % de 1,01 à 1,38) · I² non vérifié pour cette estimation",
+            "en": "Clinical response · risk ratio 1.18 (95% CI 1.01 to 1.38) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "86e3e36ecc7fdec5",
+          "relation": "2d2988ff-9625-4690-a8c9-02a8415042c0",
+          "revision": "0f0156f2-0c4a-4a19-ad98-84f48c48e4fe",
+          "source": "5e1401b7-25c4-4270-93fb-df85ae01a7db",
+          "sourceRevision": "b08a200c-57b4-44ba-aba3-23fd8254356d",
+          "pmid": "42294361",
+          "pmcid": "PMC13264311",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 3372,
+          "contextKind": "paragraph",
+          "block": "s0003-s2008",
+          "position": 1,
+          "column": null,
+          "document": "708abe927a6a64ae8f6ad64f3d0801727187e7d2a95edc1e840dc91d7b3588a8",
+          "excerpt": "6c6338f548423338fb3cae503f8e5f8c7318196e5c320dbb2cceba7df31003c1",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "Response Rate · ¶ 1",
+            "en": "Response Rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,19 (IC à 95 % de 1,01 à 1,39) · I² non vérifié pour cette estimation",
+            "en": "Clinical response · risk ratio 1.19 (95% CI 1.01 to 1.39) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "long-needle-acupuncture",
+      "entity": "332e22b2-021a-450d-a8c9-281758a9f26e",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et acupuncture à aiguille longue — quels résultats ?",
+        "en": "Male chronic pelvic pain and long-needle acupuncture — what did studies find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Score urinaire — estimation plus basse.",
+        "en": "Pain — lower estimate. Urinary score — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau bayésien avec intervalles appelés IC dans le texte. Instrument de douleur imprécis et effectifs différents entre résumé et résultats.",
+        "en": "Bayesian network with intervals labelled CI in the text. Pain instrument unclear and counts differ between abstract and results."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien avec intervalles appelés IC dans le texte. Instrument de douleur imprécis et effectifs différents entre résumé et résultats. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Bayesian network with intervals labelled CI in the text. Pain instrument unclear and counts differ between abstract and results. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5861180afd1fc1ce",
+          "relation": "068f0a08-f8e3-4986-89d1-1fd1a9370419",
+          "revision": "22ec131e-dec5-48c6-a495-e9e63a6a9754",
+          "source": "ce63fd3b-0c67-4338-8b70-01b6844905e4",
+          "sourceRevision": "6d1231e8-291a-4211-82f1-d90a9386b02b",
+          "pmid": "40693196",
+          "pmcid": "PMC12278984",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1074,
+          "contextKind": "paragraph",
+          "block": "s0003-s2003-s3003",
+          "position": 1,
+          "column": null,
+          "document": "d6018e1f0237400d0ebd79eca9c87b8075c9e1d2aec4cc60f27c12a915dcd08d",
+          "excerpt": "b98db230ee14698ef12ad8570a0a841af8f01d9a00736265b6068a3cd4980959",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2025",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −2,4 (IC à 95 % de −4,4 à −0,49) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −2.4 (95% CI −4.4 to −0.49) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d7c1121a92fdb445",
+          "relation": "3c456ee0-27b9-4301-adb5-aee865932c46",
+          "revision": "aa187131-2293-465a-bf5c-0bbf8ebb59cb",
+          "source": "ce63fd3b-0c67-4338-8b70-01b6844905e4",
+          "sourceRevision": "6d1231e8-291a-4211-82f1-d90a9386b02b",
+          "pmid": "40693196",
+          "pmcid": "PMC12278984",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 780,
+          "contextKind": "paragraph",
+          "block": "s0003-s2003-s3004",
+          "position": 1,
+          "column": null,
+          "document": "d6018e1f0237400d0ebd79eca9c87b8075c9e1d2aec4cc60f27c12a915dcd08d",
+          "excerpt": "14511ab7a3fc9fe80b54d943beed70179e67ec0b5fda23e4b76825bd703e073b",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2025",
+          "locator": {
+            "fr": "Urination Symptoms · ¶ 1",
+            "en": "Urination Symptoms · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Score urinaire · différence moyenne de −2,1 (IC à 95 % de −3,8 à −0,29) · I² non vérifié pour cette estimation",
+            "en": "Urinary score · mean difference −2.1 (95% CI −3.8 to −0.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "thumb-tack-needle",
+      "entity": "571b582b-f279-47e0-9dcc-030d34b96000",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et aiguilles à demeure — quels résultats ?",
+        "en": "Male chronic pelvic pain and thumb-tack needles — what did studies find?"
+      },
+      "answer": {
+        "fr": "Douleur — estimation plus basse. Qualité de vie — écart incertain.",
+        "en": "Pain — lower estimate. Quality of life — uncertain difference."
+      },
+      "limits": {
+        "fr": "Réseau bayésien avec intervalles appelés IC dans le texte. Instrument de douleur imprécis et effectifs différents entre résumé et résultats.",
+        "en": "Bayesian network with intervals labelled CI in the text. Pain instrument unclear and counts differ between abstract and results."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien avec intervalles appelés IC dans le texte. Instrument de douleur imprécis et effectifs différents entre résumé et résultats. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Bayesian network with intervals labelled CI in the text. Pain instrument unclear and counts differ between abstract and results. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4bae95736e12ef49",
+          "relation": "ee4f0cc6-de75-43f3-a655-44fd8b0ea35d",
+          "revision": "b01594dd-59a9-4be5-9b97-381f119181ca",
+          "source": "ce63fd3b-0c67-4338-8b70-01b6844905e4",
+          "sourceRevision": "6d1231e8-291a-4211-82f1-d90a9386b02b",
+          "pmid": "40693196",
+          "pmcid": "PMC12278984",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1074,
+          "contextKind": "paragraph",
+          "block": "s0003-s2003-s3003",
+          "position": 1,
+          "column": null,
+          "document": "d6018e1f0237400d0ebd79eca9c87b8075c9e1d2aec4cc60f27c12a915dcd08d",
+          "excerpt": "b98db230ee14698ef12ad8570a0a841af8f01d9a00736265b6068a3cd4980959",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2025",
+          "locator": {
+            "fr": "Pain · ¶ 1",
+            "en": "Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −2,0 (IC à 95 % de −3,9 à −0,085) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −2.0 (95% CI −3.9 to −0.085) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a2d04be45f9ba953",
+          "relation": "6fa60d35-5a76-4608-b38b-ad8ccf4caf17",
+          "revision": "7644d4ae-e5f6-4472-b94a-e954d1353f25",
+          "source": "ce63fd3b-0c67-4338-8b70-01b6844905e4",
+          "sourceRevision": "6d1231e8-291a-4211-82f1-d90a9386b02b",
+          "pmid": "40693196",
+          "pmcid": "PMC12278984",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1326,
+          "contextKind": "paragraph",
+          "block": "s0003-s2003-s3005",
+          "position": 1,
+          "column": null,
+          "document": "d6018e1f0237400d0ebd79eca9c87b8075c9e1d2aec4cc60f27c12a915dcd08d",
+          "excerpt": "c73741f6a4fd20fc14097e906c7311cc1d1d5950ab1ee27d26ea85eaab9deb2c",
+          "direction": "neutral",
+          "author": "Qin",
+          "year": "2025",
+          "locator": {
+            "fr": "QOL · ¶ 1",
+            "en": "QOL · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Échéances variables selon les essais",
+            "en": "Time points varied across trials"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne de −2,1 (IC à 95 % de −5,5 à 1,2) · I² non vérifié pour cette estimation",
+            "en": "Quality of life · mean difference −2.1 (95% CI −5.5 to 1.2) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

@@ -46,7 +46,8 @@ import { WorkingSelection, OpenSelection } from './WorkingSelection';
 import { WorkSummary } from './WorkSummary';
 import { Physician, ReadingModes } from './Journeys';
 import { StudyPanel } from './StudyPanel';
-import { loadStudy, studyFlags, studyReading, studyTopics, type StudyDetail } from './studyReading';
+import { loadStudy, studyFlags, studyTopics, type StudyDetail } from './studyReading';
+import { useStudyReading } from './useStudyReading';
 
 export function ResearchTopic({ topic }: { topic: string }) {
   const [params] = useSearchParams();
@@ -261,7 +262,7 @@ function Groups({
     document.scrollingElement?.scrollTo?.(0, 0);
   }, [active, comparing, outcome, relation, mode, graph, hash, questionView, studyAnchor]);
 
-  const study = studyReading(detail, reading, params);
+  const study = useStudyReading(detail, reading, params);
   if (params.get('mode') === 'physician')
     return (
       <Physician

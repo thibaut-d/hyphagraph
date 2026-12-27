@@ -106,6 +106,7 @@ export function articleLocation(relation: PassageSource) {
   const a = ref?.article;
   if (
     !ref?.pmcid ||
+    ref.article_candidate != null ||
     ref.ambiguous ||
     !a ||
     !['paragraph', 'row', 'caption'].includes(a.kind) ||

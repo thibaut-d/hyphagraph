@@ -100,8 +100,24 @@ describe('public physician discovery', () => {
       'international-prostate-symptom-score',
       'nih-cpsi-pain-subscore',
       'nih-cpsi-urinary-subscore',
+      'acupuncture-plus-moxibustion',
+      'manual-acupuncture',
+      'warm-acupuncture',
+      'electroacupuncture',
+      'manual-acupuncture-plus-chinese-herbal-medicine',
+      'electroacupuncture-plus-western-medicine',
+      'electroacupuncture-plus-chinese-herbal-medicine',
+      'heat-sensitive-moxibustion',
+      'long-needle-acupuncture',
+      'thumb-tack-needle',
+      'acupuncture-or-moxibustion',
+      'well-being',
+      'function',
+      'sham-acupuncture',
+      'dropout-rate',
+      'analgesic-use',
     ]);
-    expect(slugs('acupuncture fibromyalgie')).toEqual(['fibromyalgia']);
+    expect(slugs('acupuncture fibromyalgie')).toEqual(['fibromyalgia', 'well-being']);
   });
   it('finds further selections by slug, question and suggestion UUID without a favourites list', () => {
     const extra = {
