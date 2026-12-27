@@ -35,6 +35,7 @@ export interface FindingRequest extends Omit<
 > {
   id: string;
   received: boolean;
+  previous_request_id?: string | null;
   author_id: string | null;
   reviewer_id: string | null;
   created_at: string;
@@ -49,14 +50,25 @@ export interface FindingDraft extends Pick<
   'id' | 'reason' | 'proposal' | 'created_at' | 'evidence'
 > {
   draft_id: string;
+  based_on_request_id?: string | null;
   number: number;
   fingerprint: string;
+}
+
+interface CorrectionActivity {
+  draft_version: string | null;
+  draft_number: number | null;
+  request_id: string | null;
+  answered: boolean;
 }
 
 const root = '/research-graphs/requests';
 const post = <T>(path: string, data: object) =>
   apiFetch<T>(root + path, { method: 'POST', body: JSON.stringify(data) });
 export const findingRequests = {
+  activity: (revision: string) =>
+    apiFetch<CorrectionActivity>(root + '/activity/' + encodeURIComponent(revision)),
+  revise: (id: string) => post<FindingDraft>('/' + encodeURIComponent(id) + '/revise', {}),
   drafts: (revision?: string) =>
     apiFetch<FindingDraft[]>(
       root + '/drafts' + (revision ? '?revision=' + encodeURIComponent(revision) : ''),

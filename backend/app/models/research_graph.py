@@ -49,6 +49,19 @@ class ResearchGraphRevision(Base, UUIDMixin, TimestampMixin):
     based_on: Mapped[int | None] = mapped_column(Integer)
     is_current: Mapped[bool] = mapped_column(Boolean)
     pins: Mapped[list[dict[str, str]]] = mapped_column(JSON)
+    source_versions: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
+
+
+class SelectionReading(Base):
+    """The immutable proposal belongs to an exact graph revision and selected relation."""
+
+    __tablename__ = "selection_readings"
+    revision_id: Mapped[UUID] = mapped_column(
+        ForeignKey("research_graph_revisions.id"), primary_key=True
+    )
+    relation_id: Mapped[UUID] = mapped_column(primary_key=True)
+    request_id: Mapped[UUID] = mapped_column(ForeignKey("finding_requests.id"))
+    support: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class ResearchQuestion(Base, UUIDMixin, TimestampMixin):
@@ -72,6 +85,7 @@ class FindingDraft(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "finding_drafts"
     __table_args__ = (
         UniqueConstraint("draft_id", "number", name="uq_finding_draft_version"),
+        Index("ix_finding_draft_submission", "request_id", unique=True),
         Index(
             "uq_current_finding_draft",
             "author_id",
@@ -92,6 +106,7 @@ class FindingDraft(Base, UUIDMixin, TimestampMixin):
     request_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("finding_requests.id", ondelete="SET NULL")
     )
+    based_on_request_id: Mapped[UUID | None] = mapped_column(ForeignKey("finding_requests.id"))
 
 
 class FindingRequest(Base, UUIDMixin, TimestampMixin):
@@ -206,6 +221,7 @@ class PractitionerDraft(Base, UUIDMixin, TimestampMixin):
     scope: Mapped[str] = mapped_column(String(500))
     wording: Mapped[str] = mapped_column(String(1200))
     limits: Mapped[str] = mapped_column(String(900))
+    citations: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
     submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
@@ -219,6 +235,33 @@ class EditorialDecision(Base, UUIDMixin, TimestampMixin):
     actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     action: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str] = mapped_column(String(2000))
+
+
+class ReviewerCheck(Base, UUIDMixin, TimestampMixin):
+    """Private verification of a document for one submitted wording. Never a user role."""
+
+    __tablename__ = "reviewer_checks"
+    __table_args__ = (
+        Index(
+            "uq_review_check_open",
+            "draft_id",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL"),
+            sqlite_where=text("revoked_at IS NULL"),
+        ),
+    )
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("practitioner_drafts.id"))
+    topic_id: Mapped[UUID]
+    reviewer_id: Mapped[UUID] = mapped_column(index=True)
+    verified_by: Mapped[UUID]
+    reference: Mapped[str] = mapped_column(String(240))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    decision_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("editorial_decisions.id"), unique=True
+    )
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_by: Mapped[UUID | None]
+    revocation_reason: Mapped[str | None] = mapped_column(String(500))
 
 
 class PhysicianPublication(Base, UUIDMixin, TimestampMixin):

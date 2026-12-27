@@ -6,7 +6,23 @@ Physician and Researcher are public reading modes. Changing the mode preserves t
 
 Prepare lists the signed-in user's graphs, submissions and outgoing requests. Review lists assignments and the user's reviewer identifier. A named, verified account is required for review. These are functions, not registration profiles or evidence of clinical qualification. A private editorial agreement never confers clinical validation.
 
+To approve the wording of a physician card, the assigned reviewer needs
+[documented expertise for that subject and version](PRACTITIONER_KNOWLEDGE.md#verify-a-reviewer).
+Without it, Review still allows a request for changes. The public AI warning
+returns on the next read when the check expires or is withdrawn.
+
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
+
+### Reassessing work after a publication changes
+
+Prepare and Review group affected work by publication at load or refresh. Each graph appears once per affected source in the queue, using the latest version visible to the viewer. An author's newer private selection does not disclose its existence to a prior reviewer. Counts include only visible cards and never count text revisions as separate cards. Older submissions remain available in the existing lists.
+
+1. Inspect the cause. The imported text, abstract, bibliographic reference, quality assessment and extraction may change independently. A new source record can warrant checking the interpretation even when the extracted finding has the same revision. An import date is not a new journal publication date.
+2. Open one selection or its read-only card. Distinguish retained findings from context outside the selection. For cited corrections, identify which fields of the latest accessible card depend on the affected findings. The rest of the selection remains part of the review boundary. An omitted result may still affect the conclusion.
+3. Only the owner can start a private successor. Inspect the edition references and confirm creation. Changed or unavailable selected findings require manual reselection. For unchanged pins, use the new source editions and leave affected proposals in history. Submit the new revision explicitly. The earlier reading, card, decisions and citations remain accessible on their own version.
+4. A reviewer can inspect the blocked card but cannot edit or approve it. A new submission needs its own drafting decision. The system never infers a new clinical position from a document change.
+
+This is an on-demand work queue. It does not send notifications or monitor external publishers. Refreshing compares recorded revision IDs. Opening a review and each write additionally check the full current claim group, including new results, source locations and conflicts.
 
 ### Keeping an unsent correction
 
@@ -19,6 +35,25 @@ Save edits before sending a specific version. Submission requires an explicitly 
 1. Open the [pain finding](https://dev.algiagraph.com/?topic=acupuncture&context=fibromyalgia&claim=282437f2171d1406&relation=58b10d30-f3d4-40ba-b533-f1a4ee025d48) as a preparer. Select the time point, enter a question and a proposal, then save without a reviewer. Check Prepare and the shortcut on the original relation.
 2. Open the same result with a different account. Confirm that neither the shortcut nor the draft appears. Return as the author in a fresh session. Edit the wording, save and reload. Check the first wording under Previous versions.
 3. Send the second version to the other test account. Inspect table 2, row 9, column 4 and compare the extracted timing with the proposal. Only the submitted wording and original evidence should reach the reviewer. Reply with an explicit test label, confirm receipt in Prepare and verify the live result remains unchanged.
+
+### Revising a proposal after feedback
+
+1. Return to the same finding and choose Contribute. A pending request opens directly. After a reply, the author can read the response or start an independent correction. A current private draft takes priority. Prepare retains the earlier exchanges.
+2. Open the response and choose Revise my suggestion. The private draft retains the field, evidence, question and proposed wording. The reviewer feedback is separate and the recipient starts empty. A superseded response links to the latest request.
+3. Edit the question or proposed wording, save and explicitly choose a reviewer. Changing just the selected field is insufficient. A change to the recorded evidence blocks resubmission. Use the current result to start a fresh assessment.
+4. Review shows the extracted value, earlier and revised wording where different, and a link to the previous exchange. The server exposes the link only to participants in both rounds. A new recipient sees the new request and its evidence alone. Authors must still check any text they choose to paste.
+
+A reply closes one request. It cannot change a scientific assertion, validate a clinical card or authorize reuse. Test on protected dev with disposable accounts. Public checks are read-only.
+
+### Using a reviewed suggestion in a practitioner draft
+
+1. Open a reply in Prepare. For the latest answered suggestion with no active draft, choose Add to a selection. The author can name a new private selection or append to one on the same topic. Review the reply first. It may disagree with the author's wording. A question without proposed wording can be revised first.
+2. Inspect the proposal next to the selection. Check the original extraction and publication. Removing the proposal keeps the documentary finding in a new revision. A separate copy of the pins starts without private proposals.
+3. Submit the exact selection to a named reviewer. The reviewer can return it or explicitly accept the attached readings for drafting. Opening the private exchange still requires original participation. The common graph and research synthesis retain the extracted findings, including contradictions.
+4. In the practitioner draft, cite a cleared proposal in the message or limitations. The editor inserts the wording when it fits. Longer wording can be paraphrased with the reference attached. Check the meaning before saving. Removing a reference keeps the author's text. Each saved version retains its own citations.
+5. The editorial reviewer sees only submitted versions. Open the cited correction to inspect the frozen source, selected field and original extraction, then return to the exchange if authorized. The graph decision and the editorial decision have separate actors, timestamps and reasons. Nothing in this workflow publishes guidance or certifies clinical validity.
+
+The optional supporting location is shared with the proposal. For a table result, identify a supplementary figure or a different table that clarifies the interpretation. The editor accepts a section link only for the same recorded PMC article. The author-supplied location appears separately from the extraction, including on historical cards. In the acupuncture example, compare the trials from supplementary figure 1B with table 1 for timing and table 2 for the pooled value.
 
 ### Checking one extracted field
 

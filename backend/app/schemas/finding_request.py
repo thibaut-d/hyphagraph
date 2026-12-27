@@ -4,11 +4,18 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import StringConstraints
+from pydantic import Field, StringConstraints
 
 from app.schemas.base import Schema
 from app.schemas.passage import AbstractMatch, Digest, PassageRead, TranscriptionRef
-from app.schemas.research_graph import FindingRef
+
+
+class FindingRef(Schema):
+    claim: str = Field(pattern=r"^[a-f0-9]{16}$")
+    relation: UUID
+    source: UUID
+    revision: UUID
+
 
 Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1500)]
 
@@ -64,7 +71,15 @@ class DraftSend(Schema):
     reviewer_id: UUID
 
 
+class Activity(Schema):
+    draft_version: UUID | None
+    draft_number: int | None
+    request_id: UUID | None
+    answered: bool
+
+
 class DraftRead(Schema):
+    based_on_request_id: UUID | None = None
     id: UUID
     draft_id: UUID
     number: int
@@ -80,6 +95,7 @@ class Reply(Schema):
 
 
 class RequestRead(Schema):
+    previous_request_id: UUID | None = None
     id: UUID
     author_id: UUID | None
     reviewer_id: UUID | None

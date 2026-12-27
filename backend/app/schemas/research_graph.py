@@ -4,13 +4,32 @@ from uuid import UUID
 from pydantic import Field, field_validator
 
 from app.schemas.base import Schema
+from app.schemas.finding_request import Evidence
+from app.schemas.finding_request import FindingRef as FindingRef
 
 
-class FindingRef(Schema):
-    claim: str = Field(pattern=r"^[a-f0-9]{16}$")
-    relation: UUID
-    source: UUID
-    revision: UUID
+class SupportingLocation(Schema):
+    label: str = Field(min_length=1, max_length=360, pattern=r"\S")
+    block: str | None = Field(default=None, max_length=160, pattern=r"^[a-zA-Z0-9._:-]+$")
+
+
+class LocatedReading(Schema):
+    support: SupportingLocation | None = None
+
+
+class SelectedReading(LocatedReading):
+    evidence: Evidence
+    wording: str
+    request_id: UUID | None
+
+
+class NewSelection(LocatedReading):
+    name: str = Field(min_length=1, max_length=120, pattern=r"\S")
+
+
+class ExistingSelection(LocatedReading):
+    graph_id: UUID
+    expected_version: int = Field(ge=1)
 
 
 class SelectionWrite(Schema):
@@ -37,11 +56,34 @@ class GraphCreate(SelectionWrite):
 
 
 class GraphAppend(SelectionWrite):
+    drop_readings: list[UUID] = Field(default_factory=list)
     expected_version: int = Field(ge=1)
     based_on: int = Field(ge=1)
 
 
+class EvidenceChange(Schema):
+    source_id: UUID
+    previous: UUID | None
+    current: UUID | None
+    previous_date: datetime | None = None
+    current_date: datetime | None = None
+    title: str | None = None
+    year: int | None = None
+    selected: list[UUID] = Field(default_factory=list)
+    omitted: list[UUID] = Field(default_factory=list)
+    finding_changed: bool = False
+    reselect: bool = False
+    fields: list[str] = Field(default_factory=list)
+
+
+class Reassess(Schema):
+    expected_version: int = Field(ge=1)
+    editions: dict[UUID, UUID | None] = Field(min_length=1)
+
+
 class GraphVersion(Schema):
+    changes: list[EvidenceChange] = Field(default_factory=list)
+    can_reassess: bool = False
     graph_id: UUID
     entity_id: UUID
     name: str
@@ -53,3 +95,4 @@ class GraphVersion(Schema):
 
 class GraphSnapshot(GraphVersion):
     pins: list[FindingRef]
+    readings: list[SelectedReading] = Field(default_factory=list)

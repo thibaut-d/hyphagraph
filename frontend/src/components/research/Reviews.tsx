@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { SelectionReadings } from './SelectionReadings';
+import { ImpactDetails, ImpactQueue } from './EvidenceImpact';
+import { researchGraphs } from '../../api/researchGraphs';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -90,11 +93,15 @@ function Stamp({ item }: { item: ReviewEntry }) {
       <Typography
         variant="body2"
         fontWeight={700}
-        color={item.action === 'revise' ? 'warning.main' : 'primary.main'}
+        color={
+          item.version.changes?.length || item.action === 'revise' ? 'warning.main' : 'primary.main'
+        }
       >
-        {item.card_stage
-          ? t('practitionerCard.inbox.' + item.card_stage)
-          : t('reviewGraph.' + (item.action ?? (item.received ? 'pending' : 'waiting')))}
+        {item.version.changes?.length
+          ? t('impact.archived')
+          : item.card_stage
+            ? t('practitionerCard.inbox.' + item.card_stage)
+            : t('reviewGraph.' + (item.action ?? (item.received ? 'pending' : 'waiting')))}
       </Typography>
     </Stack>
   );
@@ -103,6 +110,11 @@ function Stamp({ item }: { item: ReviewEntry }) {
 function Inbox({ account, preparing }: { account: string; preparing: boolean }) {
   const { t } = useTranslation();
   const list = useAsyncResource({ deps: [account], load: researchReviews.list });
+  const library = useAsyncResource({
+    deps: [account],
+    enabled: preparing,
+    load: researchGraphs.all,
+  });
   const items = list.data?.filter((item) => item.received !== preparing);
   return (
     <>
@@ -119,11 +131,14 @@ function Inbox({ account, preparing }: { account: string; preparing: boolean }) 
       >
         {t(preparing ? 'journeys.review' : 'journeys.prepare')}
       </Button>
+      <ReadingState request={list} />
+      {preparing && <ReadingState request={library} />}
+      {items && <ImpactQueue items={items} library={preparing ? (library.data ?? []) : []} />}
       {preparing ? (
         <>
           <CorrectionDrafts />
           <PublicationPreparation />
-          <Dossiers />
+          {library.data && <Dossiers versions={library.data} />}
         </>
       ) : (
         <Box component="details">
@@ -143,7 +158,6 @@ function Inbox({ account, preparing }: { account: string; preparing: boolean }) 
         </Box>
       )}
       <Requests preparing={preparing} />
-      <ReadingState request={list} />
       {items?.length === 0 && (
         <Typography variant="body2">
           {t(preparing ? 'journeys.noSent' : 'journeys.noReceived')}
@@ -223,7 +237,16 @@ function ReviewPage({ id }: { id: string }) {
       >
         {t(item.received ? 'journeys.review' : 'journeys.prepare')}
       </Button>
-      {item.changed && <Alert severity="warning">{t('reviewGraph.changed')}</Alert>}
+      {version.changes?.length ? (
+        <ImpactDetails
+          snapshot={version}
+          received={item.received}
+          card={item.cards[0]}
+          review={item}
+        />
+      ) : (
+        item.changed && <Alert severity="warning">{t('reviewGraph.changed')}</Alert>
+      )}
       {item.passage_hold && !decision && <Alert severity="warning">{t('passage.hold')}</Alert>}
       {decision && (
         <SectionCard>
@@ -238,6 +261,11 @@ function ReviewPage({ id }: { id: string }) {
           </Stack>
         </SectionCard>
       )}
+      <SelectionReadings
+        snapshot={version}
+        received={item.received}
+        accepted={item.action === 'ready' && !item.changed}
+      />
       <ReviewCorrection item={item} reading={reading} reload={request.reload} />
       {eligible && (
         <Button
@@ -249,7 +277,7 @@ function ReviewPage({ id }: { id: string }) {
           {t(item.received ? 'reuse.reviewEntry' : 'reuse.entry')}
         </Button>
       )}
-      {canOpen && (
+      {canOpen && !version.changes?.length && (
         <Button
           variant="contained"
           component={RouterLink}
@@ -311,7 +339,15 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
     if (!action || !reason.trim() || busy) return;
     setBusy(true);
     try {
-      if (item.correction && action === 'ready') {
+      if (item.version.readings?.length && action === 'ready') {
+        await researchReviews.decide(
+          item.id,
+          action,
+          reason.trim(),
+          item.correction?.parent_id,
+          item.version.readings.map((r) => r.evidence.pin.relation),
+        );
+      } else if (item.correction && action === 'ready') {
         await researchReviews.decide(item.id, action, reason.trim(), item.correction.parent_id);
       } else {
         await researchReviews.decide(item.id, action, reason.trim());
@@ -345,7 +381,13 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
               disabled={busy}
               value="ready"
               control={<Radio />}
-              label={t(item.correction ? 'correction.accept' : 'reviewGraph.allow')}
+              label={t(
+                item.version.readings?.length
+                  ? 'selectionReading.clear'
+                  : item.correction
+                    ? 'correction.accept'
+                    : 'reviewGraph.allow',
+              )}
             />
           )}
         </RadioGroup>

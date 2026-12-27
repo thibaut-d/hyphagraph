@@ -1,3 +1,190 @@
+## Integrate the research migrations · 27 December 2026
+
+UX-DEC-16 · Work only on `codex/december-ux-integration` from
+`09d97cc`. Research snapshot `f9ba53f` contains 055_selection_readings and
+056_reading_support. Join these to 059 without changing either ancestry.
+Reconcile service, API, reviewer UI and translations. Check the research
+branch again for a committed 057_selection_sources before the final pass.
+Use only committed snapshots, never another session's working files.
+Risks · Private proposals crossing into a public response or model prompt,
+lost source attribution, stale eligibility, ambiguous revision prefixes
+and accidentally granting approval when accepting a selection.
+Verification · Upgrade disposable SQLite and PostgreSQL from both sides,
+check existing citations, origins, decisions and qualification links,
+test explicit acceptance, independent review, re-opening and withdrawal.
+Run backend suite, related UI tests, build, type and lint checks and replay
+the recorded examples locally. No live model, deployment or shared DB.
+First pass · Joined `f9ba53f` at 060. Eleven migration, citation and
+AI provenance cases passed along with TypeScript. Research now has
+`c0ab420` with 057_selection_sources. Integrate its committed snapshot,
+then verify the latest head from the previous join and the research path.
+Second pass · Joined `c0ab420` at 061. Four isolated PostgreSQL 16 runs
+from 056_reading_support, 059_checks_corrections, 060_readings_checks and
+057_selection_sources produced matching columns, indexes and constraints.
+Per-database exercises covered citation visibility, independent validation,
+reassessment and withdrawal. All servers stopped. 101 backend tests and
+24 review UI tests passed after adding the missing reassessment client mock.
+The five archived preparations replayed with the same hashes even after
+adding private suggestions to two selections. No new generation.
+
+## Keep private annotations separate from wording · 27 December 2026
+
+- [x] UX-DEC-15 · `backend/app/services/practitioner_card.py:95` and
+  `frontend/src/api/researchReviews.ts:28`. The research branch added
+  citations to CardText after the first replay. Enumerating all members
+  would compare these annotations with old proposals without that key.
+  Restrict the comparison to question, scope, wording and limits on both
+  sides. Replay an old proposal in isolation with the extra field on the
+  draft. Test private visibility, anonymous reading and TypeScript again.
+  Result · Replayed the final archive again. The isolated SQLite test
+  added a nullable annotation column and extended the list of schema
+  fields in memory. Both saved proposals still showed only the edited
+  limits and their originals showed no differences. 88 backend tests,
+  TypeScript, targeted ESLint and Ruff passed. This compatibility check
+  neither runs the other branch's migration nor integrates its API.
+- [x] UX-DEC-16 · `backend/alembic/versions/059_checks_corrections.py:4`
+  and `backend/app/services/research_review.py:426`. Research at `8aecf3f`
+  now has another migration head, `056_reading_support`. Reconcile cleared
+  reading citations with archived AI provenance and scoped review, retaining
+  the private boundary. Test both migration paths, source changes and the
+  anonymous response before any rollout. Coordinate with ALG-CORE-24,
+  which is changing those same review and revision contracts.
+  Result · `d8ccff9`, `b84ce67` and `3f9129f` bring the integration to
+  061_selection_editions with the committed source tracking and the prior
+  review link. 1,347 backend tests, 139 UI tests, TypeScript, targeted
+  ESLint and Vite passed with the existing bundle warning. The edited
+  version retains both its source run and a private citation. Verified
+  anonymous reading and reviewer attribution in FR and EN at 320, 390
+  and 1280 px in Chrome. The Research deployment described below applies
+  only to its own 057 schema. This combined branch is local.
+  Data preservation · Populated four fresh PostgreSQL databases with
+  their own earlier code at `f9ba53f`, `09d97cc`, `d8ccff9` and `c0ab420`.
+  Ordered fingerprints of every original application column matched
+  after upgrading all 341 fixture rows. Identical 378 columns, 131 indexes
+  and 136 constraints on each path. The temporary server was stopped.
+- [x] UX-DEC-17 · `backend/scripts/prepare_physician.py:39`. Integrate
+  the physician session's recorded `e534eb54` only. Recheck all six HAS
+  responses and three bilingual examples against their archived prompts
+  and PDF editions on 061. Keep background evidence outside the research
+  vote and public approval. Use disposable files and the existing mock
+  provider. Leave the ongoing JAN-02n picker in its owner's worktree.
+  Verified on 061 · 124 excerpts checked against both archived HAS PDFs,
+  six recorded responses with 11 citations, three bilingual examples with
+  seven options. The full backend suite passed (1,347 tests). All checks
+  used disposable local data, without provider calls or publication.
+
+## Recorded proposals and scoped review · 27 December 2026
+
+- [x] UX-DEC-12 · `backend/app/services/physician_preparation.py:254` and
+  `backend/app/services/research_review.py:426`. Check JAN-02e independently
+  with the integrated reviewer rules. Copy the archived outputs and scientific
+  snapshot read-only. Rebuild selections and match prompts, exact passages,
+  source revisions and generated text. Check the original after an edit and
+  qualification, withdrawal and replacement on disposable accounts. Keep
+  automatic and abstract-only matches private. Check for ambiguous quotations
+  and lost run attribution. Verify targeted tests and repeat the offline run
+  after fixes. No provider, deployment, human verification or shared writes.
+  The physician branch owns the corpus run and its preparation changes.
+  First archive on the prompt of `67cf089` · Five exact request hashes and
+  responses, 11 citations against original texts. Three private holds and
+  two simulated review cycles with revocation and replacement. The first
+  abstract gave the same comparator for two findings. See JAN-02j below.
+  Separate KW-11 replay on a private copy matched all 18 archived rows.
+- [x] UX-DEC-13 · `frontend/src/components/research/PractitionerCard.tsx:470`
+  and `backend/app/services/practitioner_card.py:65`. Trace currently gives
+  only an ID. Show the recorded model and changed field names on each visible
+  revision. Compare with that revision's linked proposal, even after a later
+  generation. Test private visibility, submissions, unchanged text and edits,
+  legacy and manual cards, FR/EN wrapping and unchanged anonymous responses.
+  Never share raw generation, private wording or prior unsubmitted versions.
+  Result · Two API scenarios and 17 review UI tests passed, TypeScript,
+  ESLint, Ruff and Vite passed with existing tooling and bundle warnings.
+  Checked both languages at 320, 390 and 1280 px in offline Chrome with
+  archived wording and simulated review. Returning to the original text
+  clears the difference list. Later private runs stay private.
+- [x] UX-DEC-14 · `backend/app/services/physician_preparation.py:196`.
+  Integrate the physician session's committed `6e04170` on this branch
+  only. Replay the final five responses under their exact prompt hashes
+  with UX-DEC-13. Verify rejection of the old ambiguous quote, distinction
+  between repeated endpoints, privacy after edits and scoped review, test
+  the two clients and repeat the French presentation on simulated displays.
+  A browser rehearsal cannot close JAN-05b on physical equipment.
+  Build a local French rehearsal file under `.temp/` from the guide and
+  reading components, public examples and one explicitly fictional card
+  only. No account or patient data, prompt, private card or external API.
+  Check both source destinations, navigation, warning and offline behavior
+  on three screen sizes. Source PDFs still require connectivity.
+  Result · Exact final prompts and original responses, 11 citations
+  from seven sources, conflict blocked, old shared comparator rejected.
+  Verified all three outcomes from one excerpt and two review cycles
+  through revocation, replacement and attribution. Three proposals held
+  private. No real approval. Passed 88 backend and 65 UI tests, TypeScript,
+  targeted lint and Vite with existing bundle warning. Chrome FR and EN
+  at 320, 390 and 1280 px on review history and anonymous reading. French
+  guide and ten branches at 375, 1024 and 1280 px. Portable exercise also
+  checked offline at 320 px. Both HAS URLs returned the expected PDFs.
+  No physical projector or phone test, live provider, deployment or write
+  to the research worktree. The deployed research history now extends to
+  056_reading_support, outside this rehearsal's 059 schema.
+
+## Document originals and scoped review · 27 December 2026
+
+- [x] UX-DEC-11 · `backend/app/services/research_review.py:438`. Integrate
+  `aa52953` with 059. Test the transition from automatically located passages
+  to the editor. An approval of another revision and graph clearance must
+  never elevate a private PDF, TXT or web match. Recheck exact quotes, stale
+  sources, review decisions, bilingual displays and migration head. Isolated
+  data and recorded fixtures only. No live model or deployment.
+  Result · Automatic matches stayed private for all three types after
+  graph clearance. Verified the full backend (1,333 passed), 189 UI tests,
+  TypeScript, targeted lint and Vite. Rechecked Chrome administration and
+  anonymous reading in FR and EN, 320, 390 and 1280 px. No schema change.
+  Five reimported findings gave four located passages and one held conflict.
+  Replayed the archived Fig. 3A test proposal on its exact quotation. Checked
+  stored output, source locator, model, same-run reopening, edited limits,
+  approval and replacement. This simulation does not close JAN-02e.
+
+## Integrate revised corrections · 27 December 2026
+
+- [x] UX-DEC-10 · `backend/alembic/versions/059_checks_corrections.py:3`.
+  Join the 058 verification branch with correction history at `7a6424c`.
+  Preserve private correction ancestry and scoped verification separately.
+  Risk · Ambiguous 054 prefixes and exposing another reviewer's prior exchange.
+  Verify upgrades from both heads, the author and reviewer paths, shared
+  translations and the combined build. Use only disposable local data.
+  PostgreSQL 16 from both heads and 057 reached 059 with identical 372
+  columns and 130 indexes. Six pairs of concurrent checks produced one
+  record each. Both approval and withdrawal orders left no current public
+  validation after withdrawal. All temporary servers stopped. 1,327 backend
+  tests, 184 UI tests, TypeScript, targeted lint and Vite passed with the
+  known chunk-size warning. Offline FR and EN administration and public
+  checks passed at 320, 390 and 1280 px. Research deployment record from
+  `0c58852` below applies to `7a6424c` alone. No integration deployment.
+
+## Qualification for a submitted physician text · 27 December 2026
+
+Objective · UX-DEC-01. Keep documentary corrections available and check
+independent evidence of expertise before approving a particular wording.
+Scope · Local integration branch, migration 058, research review and
+publication services, admin and editorial screens. No deployed changes.
+Assumptions · An active verified administrator outside the author/reviewer
+pair records an external verification reference, topic, submitted draft
+and expiry. No role, account status or prior decision suffices by itself.
+Plan · Store the verification and its withdrawal, enforce it when deciding
+and reading, show only the resulting state to readers, then update the guides.
+Risks · Self-certification, stale or concurrent decisions, accidental disclosure
+of private evidence, retroactive approval and lost review history.
+Validation · Test negative and positive API paths, expiry, withdrawal,
+replacement and legacy decisions. Exercise both languages, migration up/down,
+PostgreSQL and the backend suite on isolated data only.
+Status · Implemented in this local worktree. No real verification or deployment.
+1,321 backend tests and 181 selected UI tests passed. TypeScript, targeted
+Ruff and ESLint passed with old tool configuration and AdminView hook warnings.
+The build reported large chunks. Tested 058 upgrade and downgrade on three
+new PostgreSQL 16 databases and SQLite. Tested the verification workflow
+against PostgreSQL and the interfaces offline in Chrome, both languages
+at 320, 390 and 1280 px. No patient data or real document reference.
+
 ## December UI integration rehearsal · 27 December 2026
 
 Local branch only. Combine research `aa98570` with physician `1b5e751`.
@@ -36,10 +223,41 @@ reviewer's declaration for a qualification.
   keeps both entry points in Prepare. Check that Review never loads
   private drafts. All 17 correction and review tests passed.
   TypeScript and targeted lint checks passed.
-- [ ] UX-DEC-01 · Major · `backend/app/services/physician_publications.py:77`.
-  The assigned reviewer attests to checking the text personally. Before
-  treating that as qualified approval, verify authority for this subject
-  and revision and keep personal attestation distinct from clinical sign-off.
+- [x] UX-DEC-01 · Major · `backend/app/services/reviewer_checks.py:48`.
+  [Verify the reviewer](docs/product/PRACTITIONER_KNOWLEDGE.md#verify-a-reviewer)
+  for one topic and immutable submitted draft. Approval requires documented
+  expertise. Remove the AI warning only with a personal declaration too.
+  Expiry, revocation, inactive accounts, old decisions and replacements
+  cannot support a current validation. Requests for changes remain available.
+
+## Reassessment after a publication revision · 27 December 2026 UTC
+
+- [x] ALG-CORE-24 · [Source edition baseline](docs/architecture/DATABASE_SCHEMA.md#selection-source-editions-057). New private selections remember confirmed source versions. Review boundaries retain selected and omitted evidence. Batch the comparison by authorized revision and publication. Unknown historical baselines remain unknown.
+- [x] ALG-CORE-25 · [Reassessment](docs/product/UX.md#reassessing-work-after-a-publication-changes). Group affected work in Prepare and Review. Count the latest visible selection once, limit cards to the viewer's grants, mark affected citations and keep prior decisions read-only. Recheck the editions before starting an owner-only private successor. Leave changed interpretations and all decisions in history. Require manual selection if selected findings change or sources are unavailable.
+- [x] ALG-CORE-26 · 1,311 backend tests, including actual source revision changes, a pinned correction, omitted context, concurrent versions and reversible migration. 89 research UI tests, targeted ESLint, TypeScript, Vite (large chunk warning) and Ruff. Mobile rehearsal caught the French zero-card pluralization issue. The corrected label is covered for counts zero, one and two in both languages.
+
+Protected dev · Replayed the stored 21 to 24 December import change for Zheng et al. (2022), PMID 35140516, only in disposable users' private baselines. No change to scientific rows or external publishers. The imported text changed from 1,797 to 5,489 characters. The pain extraction revision remained identical. The author's two selections (sleep and pain) included one submitted card. The reviewer saw only the pain selection. Checked the affected limitations, read-only state, private successor, access to the old citation, queue counts and fresh submission for review. Removed all temporary accounts and records. No human or clinical validation.
+
+Deployment · Protected dev then public `demo-20261227-145144` at `6a92e6b25609b79172cb3258c54e50b9c78399ce` on `codex/research-integration`, schema 056 → 057. Compared row counts and content fingerprints across seven scientific and eight research/editorial tables, excluding only the new nullable column. No changes to existing rows (3,430 sources, 8,524 source revisions, 27,140 relations). All eight workflow tables empty before and after. Public containers healthy. Read the full archive `hyphagraph-20261227T145215Z-pre-demo-20261227-145144.dump` with pg_restore. Previous deployment `demo-20261227-142740`. Preserve subsequent writes and edition baselines before any downgrade. Public Chrome checks were read-only in FR/EN at 320, 390, 820 and 1366 px. Verified pain and sleep coordinates, return to graph, login and HTTP 401 on private resources.
+
+## From a reviewed suggestion to a cited practitioner draft · 27 December 2026 UTC
+
+- [x] ALG-CORE-21 · [Private selection](docs/product/UX.md#using-a-reviewed-suggestion-in-a-practitioner-draft). Only the author can attach the latest answered proposal. Add to a new or existing selection. Carry links on identical pins when editing or restoring. Removing the proposal keeps the original finding. Preserve the request and previous revisions.
+- [x] ALG-CORE-22 · [Selection readings](docs/architecture/DATABASE_SCHEMA.md#selection-readings-and-card-citations-055). Require explicit drafting clearance of the attached readings. Keep citations per card version and field, including paraphrases. A reply is never a clearance. Unrelated recipients cannot see the earlier request ID or correspondence. No common graph update, automatic export, publication or clinical validation.
+- [x] ALG-CORE-22a · [Supporting location](docs/architecture/DATABASE_SCHEMA.md#supporting-locations-056). Store the author's optional pointer on the selection. Only a fragment of the same identified PMC article can become a link. Distinguish it from the frozen extraction. The target and interpretation still require inspection.
+- [x] ALG-CORE-23 · Ruff, 1,306 backend tests including reversible migrations, ownership and changes in evidence. 85 research UI tests, targeted ESLint, TypeScript and Vite (large chunk warning). Protected dev in Chrome with disposable accounts at 390 and 320 px. Rehearsed the technical drafting gate with an explicit automated reason. Saved, reloaded and submitted a paraphrased limitation, then returned to the original request. A browser assertion now targets the visible timing field separately from the folded table context. Verified separate pointers for PMID 35140516, table 1 for timing alongside supplementary figure 1B and table 2 row 9 column 4 for the pooled value. No editorial approval. All temporary accounts and records removed. Public Chrome checks were read-only in FR/EN at 320, 390, 820 and 1366 px. Verified pain and sleep article coordinates, graph navigation, login and HTTP 401 on private routes, including selection versions and reviews.
+
+Deployment · Protected dev then public `demo-20261227-142740` at `8aecf3f0e74a6be3cea143790b26efb2de34329d` on `codex/research-integration`, schema 054 → 056. Both public services healthy. Verified selection link constraints, matching row fingerprints across seven scientific tables (27,140 relations and 3,430 sources) and eight private research and editorial tables. No private test records in public. Backup `hyphagraph-20261227T142813Z-pre-demo-20261227-142740.dump` read fully. Previous deployment `demo-20261227-140600`. Preserve proposal links, supporting locations, citations and later writes before any downgrade.
+
+## From a reply to a revised proposal · 27 December 2026 UTC
+
+- [x] ALG-CORE-18 · `frontend/src/components/research/Contribute.tsx` and `backend/app/services/finding_request.py`. Return from the exact finding to the sender's active draft, pending request or most recent reply. Keep the independent correction option after a reply. Only the authenticated sender gets these navigation targets.
+- [x] ALG-CORE-19 · [Private revision](docs/product/UX.md#revising-a-proposal-after-feedback) and [migration 054](docs/architecture/DATABASE_SCHEMA.md#correction-history-054). Retain the evidence, field and author's wording. Keep feedback separate. Require a changed question or proposal, explicit save and explicit recipient. Reject stale evidence and superseded requests. The prior exchange is immutable.
+- [x] ALG-CORE-20 · `frontend/src/components/research/EditorialTasks.tsx`. Compare wording, questions and any change of focus. Expose history only to participants already authorized on both requests. Switching reviewer discloses no earlier reply or link. No clinical decision, graph update or validation.
+
+Verification · 1,303 backend tests including reversible migration, account boundaries and stale evidence. 82 research UI tests, Ruff, targeted ESLint, TypeScript and Vite (large chunk warning). In protected dev, two temporary accounts used the real PMID 35140516 pain result on mobile. Checked pending and answered states, prefilled draft, unchanged submission guard, saved revision after reload, comparison at 390 and 320 px, table 2 row 9 column 4 and navigation in both directions. Repeated after improving request labels. Both runs removed all temporary records. These were automated exchanges with no human review. Public Chrome checks were read-only in FR/EN at 320, 390, 820 and 1366 px. Checked the original pain and sleep article links, return to the exact finding, anonymous login prompt and HTTP 401 on activity, drafts, requests, reviews and private graphs.
+
+Deployment · Protected dev then public `demo-20261227-140600` at `7a6424c986917200d5992b0e46f523f3fe5e00ff` on `codex/research-integration`, schema 053 → 054. Verified indexes and matching row fingerprints across seven scientific tables (27,140 relations and 3,430 sources), correction requests and existing draft fields. Both public services healthy. Backup `hyphagraph-20261227T140632Z-pre-demo-20261227-140600.dump` read fully. Previous deployment `demo-20261227-133442`. Preserve origin links and subsequent writes before any downgrade.
 
 ## Private correction drafts · 27 December 2026 UTC
 

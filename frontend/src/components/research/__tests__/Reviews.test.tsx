@@ -5,6 +5,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { researchReviews, type ReviewDetail } from '../../../api/researchReviews';
 import { researchGraphs, type Preparation } from '../../../api/researchGraphs';
 import { Reviews } from '../Reviews';
+import { ImpactQueue } from '../EvidenceImpact';
+import { Dossier } from '../EditorialTasks';
 
 vi.mock('../../../auth/AuthContext', () => ({
   useAuthContext: () => ({ user: { id: 'viewer' }, loading: false }),
@@ -33,7 +35,12 @@ vi.mock('../../../api/inferences', () => ({
   }),
 }));
 vi.mock('../../../api/researchGraphs', () => ({
-  researchGraphs: { preparation: vi.fn().mockResolvedValue({ issue: 'missing', omitted: 0 }) },
+  researchGraphs: {
+    preparation: vi.fn().mockResolvedValue({ issue: 'missing', omitted: 0 }),
+    reassess: vi.fn(),
+    history: vi.fn(),
+    read: vi.fn(),
+  },
 }));
 vi.mock('../../../api/researchReviews', () => ({
   researchReviews: { read: vi.fn(), decide: vi.fn(), card: vi.fn(), correct: vi.fn() },
@@ -74,6 +81,45 @@ const item: ReviewDetail = {
   },
 };
 
+const changedVersion = {
+  ...item.version,
+  changes: [
+    {
+      source_id: 's',
+      title: 'Revised review',
+      year: 2022,
+      previous_date: '2026-01-01',
+      current_date: '2026-01-02',
+      previous: 'old',
+      current: 'new',
+      fields: ['document'],
+      finding_changed: false,
+      reselect: false,
+      selected: ['r'],
+      omitted: [],
+    },
+  ],
+};
+
+const linkedVersion = {
+  ...item.version,
+  readings: [
+    {
+      request_id: null,
+      wording: 'Last visit per trial',
+      support: { label: 'Table 1 and supplement' },
+      evidence: {
+        entity_id: 'topic',
+        pin: item.version.pins[0],
+        source_revision: 'edition',
+        title: 'Study report',
+        original: 'Original value',
+        passage: null,
+      },
+    },
+  ],
+};
+
 async function open(data: ReviewDetail) {
   vi.mocked(researchReviews.read).mockResolvedValue(data);
   render(
@@ -86,6 +132,63 @@ async function open(data: ReviewDetail) {
 
 describe('reviewing a submitted version', () => {
   beforeEach(() => vi.clearAllMocks());
+  it('asks the reviewer to explicitly clear a reading without disclosing unrelated exchanges', async () => {
+    await open({ ...item, version: linkedVersion });
+    expect(screen.getByText('Last visit per trial')).toBeVisible();
+    expect(screen.queryByText('selectionReading.exchange')).toBeNull();
+    fireEvent.click(screen.getByLabelText('selectionReading.clear'));
+    fireEvent.change(screen.getByLabelText('reviewGraph.reason'), {
+      target: { value: 'Checked the source' },
+    });
+    fireEvent.click(screen.getByText('reviewGraph.record'));
+    await waitFor(() =>
+      expect(researchReviews.decide).toHaveBeenCalledWith(
+        item.id,
+        'ready',
+        'Checked the source',
+        undefined,
+        ['r'],
+      ),
+    );
+  });
+  it('counts each selection once and only exposes a visible card', () => {
+    const second = { ...changedVersion, graph_id: 'other', name: 'Another graph' };
+    render(
+      <MemoryRouter>
+        <ImpactQueue
+          library={[changedVersion, second]}
+          items={[{ ...item, version: changedVersion, has_card: true }]}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByText(/Revised review/)).toHaveLength(1);
+    expect(screen.getAllByText('impact.inspect')).toHaveLength(2);
+    expect(screen.getAllByText('impact.card')).toHaveLength(1);
+  });
+  it('keeps generation closed for an outdated private dossier', async () => {
+    const snapshot = { ...changedVersion, can_reassess: true };
+    vi.mocked(researchGraphs.history).mockResolvedValueOnce([snapshot]);
+    vi.mocked(researchGraphs.read).mockResolvedValueOnce(snapshot);
+    render(
+      <MemoryRouter>
+        <Dossier id={snapshot.graph_id} />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('impact.start')).toBeVisible();
+    expect(researchGraphs.preparation).not.toHaveBeenCalled();
+  });
+  it('requires an explicit owner action before creating the successor', async () => {
+    const start = vi.mocked(researchGraphs.reassess).mockResolvedValueOnce({
+      ...item.version,
+      number: 2,
+    });
+    const version = { ...changedVersion, can_reassess: true };
+    await open({ ...item, version, received: false, changed: true });
+    fireEvent.click(screen.getByText('impact.start'));
+    expect(start).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('impact.create'));
+    await waitFor(() => expect(start).toHaveBeenCalledWith(version));
+  });
   it('only offers correction when the selected passage conflicts', async () => {
     await open({ ...item, passage_hold: true });
     expect(screen.getByText('passage.hold')).toBeVisible();
@@ -233,8 +336,45 @@ async function cardPage(data: ReviewDetail) {
 
 describe('practitioner wording', () => {
   beforeEach(() => vi.clearAllMocks());
-  it('lets the author edit AI wording without detaching the original run', async () => {
-    const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
+  it('shows the linked model and edited field names without fetching a private proposal', async () => {
+    await cardPage({
+      ...clearance,
+      card_stage: 'submitted',
+      cards: [
+        {
+          ...draft,
+          ai_run_id: 'first-run',
+          ai_model: 'recorded-model',
+          ai_changed_fields: ['wording', 'limits'],
+        },
+      ],
+    });
+    fireEvent.click(screen.getByText('reviewGraph.trace', { selector: 'summary' }));
+    expect(screen.getByText(/recorded-model · first-run/)).toBeVisible();
+    expect(
+      screen.getByText(
+        'practitionerCard.changedFields · practitionerCard.wording, practitionerCard.limits',
+      ),
+    ).toBeVisible();
+    expect(researchGraphs.preparation).not.toHaveBeenCalled();
+  });
+  it('distinguishes unchanged AI wording from an unavailable comparison', async () => {
+    await cardPage({
+      ...clearance,
+      card_stage: 'submitted',
+      cards: [{ ...draft, ai_run_id: 'run', ai_model: 'recorded-model', ai_changed_fields: [] }],
+    });
+    fireEvent.click(screen.getByText('reviewGraph.trace', { selector: 'summary' }));
+    expect(screen.getByText('practitionerCard.unchanged')).toBeVisible();
+  });
+  it('keeps the original AI run when the author edits and cites a cleared reading', async () => {
+    const author = {
+      ...clearance,
+      version: linkedVersion,
+      received: false,
+      author_id: 'viewer',
+      reviewer_id: 'peer',
+    };
     const card = { question: 'Sleep?', scope: 'Adults', wording: 'Initial', limits: 'One study' };
     vi.mocked(researchGraphs.preparation).mockResolvedValueOnce({
       issue: null,
@@ -250,6 +390,7 @@ describe('practitioner wording', () => {
     const field = screen.getByLabelText(/practitionerCard.wording/);
     expect(field).toHaveValue('Initial');
     fireEvent.change(field, { target: { value: 'My correction' } });
+    fireEvent.click(screen.getByText('selectionReading.limits'));
     vi.mocked(researchReviews.card).mockResolvedValue(author);
     fireEvent.click(screen.getByText('practitionerCard.save'));
     await waitFor(() =>
@@ -258,9 +399,54 @@ describe('practitioner wording', () => {
         previous: null,
         ...card,
         wording: 'My correction',
+        limits: 'One study\nLast visit per trial',
+        citations: [{ relation: 'r', field: 'limits' }],
         ai_run_id: 'run',
       }),
     );
+  });
+
+  it('keeps the exact citation on a paraphrased limitation and shows the original in history', async () => {
+    const author = { ...clearance, received: false, version: linkedVersion };
+    await cardPage(author);
+    fireEvent.click(screen.getByText('selectionReading.limits'));
+    expect(screen.getByDisplayValue('Last visit per trial')).toBeVisible();
+    for (const [name, value] of Object.entries({
+      question: 'Timing?',
+      wording: 'From this report',
+      scope: 'Adults',
+      limits: 'Final assessment',
+    })) {
+      fireEvent.change(screen.getByLabelText(new RegExp('practitionerCard.' + name)), {
+        target: { value },
+      });
+    }
+    expect(screen.getByText('selectionReading.adapt')).toBeVisible();
+    fireEvent.click(screen.getByText('practitionerCard.save'));
+    await waitFor(() =>
+      expect(researchReviews.card).toHaveBeenCalledWith(
+        item.id,
+        expect.objectContaining({
+          limits: 'Final assessment',
+          citations: [{ relation: 'r', field: 'limits' }],
+        }),
+      ),
+    );
+  });
+  it('resolves a historical citation against the cleared selection', async () => {
+    await cardPage({
+      ...clearance,
+      version: linkedVersion,
+      cards: [
+        { ...draft, id: 'next', number: 2 },
+        { ...draft, citations: [{ relation: 'r', field: 'limits' }] },
+      ],
+    });
+    fireEvent.click(screen.getByText('practitionerCard.history'));
+    expect(screen.getByText('Last visit per trial')).toBeVisible();
+    fireEvent.click(screen.getByText('selectionReading.trace'));
+    expect(screen.getByText('Original value')).toBeVisible();
+    expect(screen.getByText('Table 1 and supplement')).toBeVisible();
   });
   it('requires all fields and stores a private proposal before sharing', async () => {
     const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
@@ -333,10 +519,49 @@ describe('practitioner wording', () => {
       }),
     );
   });
+  it('keeps corrections available while approval lacks an independent check', async () => {
+    await cardPage({ ...clearance, cards: [draft], card_stage: 'submitted' });
+    expect(screen.getByText('qualification.required')).toBeVisible();
+    expect(screen.getByLabelText('practitionerCard.approve')).toBeDisabled();
+    expect(screen.queryByLabelText('publication.confirmHuman')).toBeNull();
+    fireEvent.click(screen.getByLabelText('practitionerCard.revise'));
+    fireEvent.change(screen.getByLabelText('reviewGraph.reason'), { target: { value: 'Scope?' } });
+    expect(screen.getByText('practitionerCard.record')).toBeEnabled();
+  });
+  it('preserves the prior decision but restores the warning when verification lapses', async () => {
+    await cardPage({
+      ...clearance,
+      card_stage: 'approve',
+      cards: [
+        {
+          ...draft,
+          ai_run_id: 'run',
+          qualification_current: false,
+          decision: {
+            draft_id: draft.id,
+            action: 'approve',
+            human_confirmed: true,
+            reason: 'Document checked',
+            actor_id: 'viewer',
+            created_at: item.submitted_at,
+          },
+        },
+      ],
+    });
+    expect(screen.getByText('qualification.historical')).toBeVisible();
+    expect(screen.queryByText('practitionerCard.unchanged')).toBeNull();
+    expect(screen.queryByText(/practitionerCard.changedFields/)).toBeNull();
+    expect(screen.getByText('care.warning')).toBeVisible();
+    expect(screen.getByText('Document checked')).toBeVisible();
+  });
   it.each([false, true])(
     'requires a distinct reason for the exact submitted text with confirmation %s',
     async (human) => {
-      const review = { ...clearance, cards: [draft], card_stage: 'submitted' as const };
+      const review = {
+        ...clearance,
+        cards: [{ ...draft, qualification_current: true }],
+        card_stage: 'submitted' as const,
+      };
       await cardPage(review);
       const record = screen.getByText('practitionerCard.record');
       expect(record).toBeDisabled();
@@ -360,6 +585,21 @@ describe('practitioner wording', () => {
       );
     },
   );
+
+  it('connects the changed publication to the cited section and blocks editorial actions', async () => {
+    await cardPage({
+      ...clearance,
+      version: { ...linkedVersion, changes: changedVersion.changes },
+      changed: true,
+      cards: [{ ...draft, citations: [{ relation: 'r', field: 'limits' }] }],
+    });
+    expect(screen.getByText('impact.cardHold')).toBeVisible();
+    expect(screen.getByText('impact.section')).toBeVisible();
+    expect(screen.getByText('impact.wait')).toBeVisible();
+    expect(screen.queryByText('impact.start')).toBeNull();
+    expect(screen.queryByText('practitionerCard.record')).toBeNull();
+    expect(screen.queryByText('practitionerCard.edit')).toBeNull();
+  });
   it('shows only history after drift and suppresses active approval', async () => {
     await cardPage({
       ...clearance,

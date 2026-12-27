@@ -85,6 +85,9 @@ function RequestDialog({ version, close }: Props & { close: () => void }) {
             list.data && (
               <>
                 <Typography variant="body2">{t('reviewGraph.grant')}</Typography>
+                {version.hasReadings && (
+                  <Typography variant="body2">{t('selectionReading.grant')}</Typography>
+                )}
                 {previous && (
                   <Button component={RouterLink} to={reviewPath(previous)}>
                     {t('reviewGraph.previous')}

@@ -35,14 +35,15 @@ from app.schemas.research_review import (
     WithdrawCard,
 )
 from app.services import practitioner_card
+from app.services.finding_evidence import current_evidence
 from app.services.publication_passages import digest
 from app.services.research_graph import (
     ChangedEvidence,
     ResearchGraphService,
-    _snapshot,
     _version,
     utc,
 )
+from app.services.research_impact import changes_for
 from app.utils.errors import AppException, ErrorCode
 
 
@@ -63,6 +64,8 @@ class ResearchReviewService:
     async def evidence(
         self, snapshot: GraphSnapshot, *, include_omitted: bool = False
     ) -> tuple[list[dict[str, str]], dict[UUID, RelationRead], dict[UUID, RelationRead]]:
+        if snapshot.changes:
+            raise ChangedEvidence()
         # Freeze the IDs of omitted evidence too. A new counterexample changes the review.
         reading = await self.graphs.checked_reading(snapshot.entity_id, snapshot.pins)
         selected = {pin.claim for pin in snapshot.pins}
@@ -73,6 +76,11 @@ class ResearchReviewService:
             for rid in claim.relation_ids
         )
         relations = {r.id: r for group in reading.relations_by_kind.values() for r in group}
+        for proposal in snapshot.readings:
+            evidence = proposal.evidence
+            actual = await current_evidence(self.db, evidence, relations[evidence.pin.relation])
+            if actual != evidence.model_copy(update={"focus": None}):
+                raise ChangedEvidence()
         sources = {relations[rid].source_id for _, rid in members if rid in relations}
         rows = await self.db.execute(
             select(SourceRevision.source_id, SourceRevision.id).where(
@@ -132,6 +140,7 @@ class ResearchReviewService:
             .order_by(ResearchDecision.action.is_not(None), ResearchReview.created_at.desc())
         )
         entries = rows.all()
+        changes = await changes_for(self.db, [r for _, _, r, _, _ in entries])
         stages = await practitioner_card.stages(
             self.db, self.actor, [key for *_, key in entries if key is not None]
         )
@@ -151,15 +160,16 @@ class ResearchReviewService:
                         state == ("propose" if review.reviewer_id == self.actor else "return")
                         for state in pending.get(review.id, {}).values()
                     )
-                    if revision.is_current and action != "revise"
+                    if revision.is_current and action != "revise" and revision.id not in changes
                     else 0
                 ),
-                card_stage=stages.get(key),
+                has_card=key in stages,
+                card_stage=stages.get(key) if revision.id not in changes else None,
                 id=review.id,
                 received=review.reviewer_id == self.actor,
                 submitted_at=utc(review.created_at),
                 question=review.question,
-                version=_version(graph, revision),
+                version=_version(graph, revision, changes.get(revision.id), self.actor),
                 action=action,
             )
             for review, graph, revision, action, key in entries
@@ -195,7 +205,7 @@ class ResearchReviewService:
         ):
             raise _conflict()
         await self.check_reviewer(data.reviewer_id)
-        snapshot = _snapshot(graph, revision)
+        snapshot = await self.graphs.snapshot(graph, revision)
         current, _, _ = await self.evidence(snapshot)
         review = ResearchReview(
             revision_id=revision.id,
@@ -269,7 +279,7 @@ class ResearchReviewService:
         ):
             raise _conflict()
         await self.check_reviewer(parent.reviewer_id)
-        snapshot = _snapshot(graph, revision)
+        snapshot = await self.graphs.snapshot(graph, revision)
         current, flagged, _ = await self.evidence(snapshot)
         if current != parent.context:
             raise ChangedEvidence()
@@ -325,7 +335,12 @@ class ResearchReviewService:
             )
         )
         result = self._detail(
-            review, _snapshot(graph, child), None, current, graph.owner_id, correction
+            review,
+            await self.graphs.snapshot(graph, child),
+            None,
+            current,
+            graph.owner_id,
+            correction,
         )
         await self.db.commit()
         return result
@@ -359,7 +374,7 @@ class ResearchReviewService:
         )
         if command and decision:
             raise _conflict()
-        snapshot = _snapshot(graph, revision)
+        snapshot = await self.graphs.snapshot(graph, revision)
         stored = await self.db.get(ResearchCorrection, review.id)
         correction = Correction.model_validate(stored) if stored else None
         try:
@@ -368,7 +383,15 @@ class ResearchReviewService:
             current = None
             selected = {}
         result = self._detail(review, snapshot, decision, current, graph.owner_id, correction)
+        attached = {item.evidence.pin.relation for item in snapshot.readings}
         if command:
+            accepted = attached if command.action == "ready" else set()
+            if set(command.accept_readings) != accepted or len(command.accept_readings) != len(
+                accepted
+            ):
+                raise AppException(
+                    422, ErrorCode.VALIDATION_ERROR, "Explicit reading decision required"
+                )
             expected = correction.parent_id if correction and command.action == "ready" else None
             if command.accept_correction_for != expected:
                 raise AppException(
@@ -421,6 +444,12 @@ class ResearchReviewService:
                 or reviewer.id == graph.owner_id
             ):
                 raise _conflict()
+            if isinstance(card, SaveCard):
+                cited = {c.relation for c in card.citations}
+                if not cited.issubset(attached) or len(cited) != len(card.citations):
+                    raise AppException(
+                        422, ErrorCode.VALIDATION_ERROR, "Cite each cleared reading at most once"
+                    )
             if isinstance(card, PublishCard) and not result.publishable:
                 raise ChangedEvidence()
             if isinstance(card, SaveCard) and card.ai_run_id is not None:
@@ -435,12 +464,15 @@ class ResearchReviewService:
                     not run
                     or not run.proposal
                     or run.context != current
-                    or any(c.get("origin", "passage") != "passage" for c in run.proposal["citations"])
+                    or any(
+                        c.get("origin", "passage") != "passage" for c in run.proposal["citations"]
+                    )
                 ):
                     raise ChangedEvidence()
             await practitioner_card.apply(self.db, self.actor, decision.id, card)
         if decision and decision.action == "ready":
             result.cards = await practitioner_card.history(self.db, self.actor, decision.id)
+            result.has_card = bool(result.cards)
             if not result.received:
                 result.publication = await practitioner_card.publication(self.db, decision.id)
             if not result.changed and not result.passage_hold:

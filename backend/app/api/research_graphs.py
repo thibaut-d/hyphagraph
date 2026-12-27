@@ -10,6 +10,7 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.finding_request import (
+    Activity,
     DraftRead,
     DraftSend,
     DraftWrite,
@@ -28,7 +29,15 @@ from app.schemas.physician_preparation import (
     PublicationPlan,
     PublicationQuestion,
 )
-from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
+from app.schemas.research_graph import (
+    ExistingSelection,
+    GraphAppend,
+    GraphCreate,
+    GraphSnapshot,
+    GraphVersion,
+    NewSelection,
+    Reassess,
+)
 from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
     CardCommand,
@@ -165,6 +174,13 @@ async def read(
     return await graphs.read(graph_id, number)
 
 
+@router.post("/{graph_id}/reassess", status_code=201)
+async def reassess(
+    graph_id: UUID, data: Reassess, graphs: ResearchGraphService = Depends(service)
+) -> GraphSnapshot:
+    return await graphs.reassess(graph_id, data)
+
+
 @router.post("/{graph_id}/versions", status_code=201)
 async def append(
     graph_id: UUID,
@@ -204,9 +220,32 @@ def reviews(graphs: ResearchGraphService = Depends(service)) -> ResearchReviewSe
     return ResearchReviewService(graphs)
 
 
+@router.post("/requests/{request_id}/select", status_code=201)
+async def select_proposal(
+    request_id: UUID,
+    data: NewSelection | ExistingSelection,
+    journal: ResearchReviewService = Depends(reviews),
+) -> GraphSnapshot:
+    return await FindingRequests(journal).select_proposal(request_id, data)
+
+
 @router.post("/requests/preview")
 async def preview(data: Target, journal: ResearchReviewService = Depends(reviews)) -> Preview:
     return await FindingRequests(journal).preview(data)
+
+
+@router.get("/requests/activity/{revision}")
+async def correction_activity(
+    revision: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> Activity:
+    return await FindingRequests(journal).activity(revision)
+
+
+@router.post("/requests/{request_id}/revise", status_code=201)
+async def revise_request(
+    request_id: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> DraftRead:
+    return await FindingRequests(journal).revise(request_id)
 
 
 @router.get("/requests/drafts")

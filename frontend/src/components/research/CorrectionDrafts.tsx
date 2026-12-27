@@ -64,6 +64,17 @@ function EditDraft({ draft }: { draft: FindingDraft }) {
   const [confirm, setConfirm] = useState(false);
   const [failed, setFailed] = useState(false);
   const { entity_id, pin } = draft.evidence;
+  const origin = useAsyncResource({
+    enabled: !!draft.based_on_request_id,
+    deps: [draft.based_on_request_id],
+    load: async () => {
+      const item = (await findingRequests.list()).find(
+        (r) => r.id === draft.based_on_request_id && !r.received,
+      );
+      if (!item?.response) throw new Error('Prior request unavailable');
+      return item;
+    },
+  });
   const check = useAsyncResource({
     deps: [draft.id],
     load: async () => {
@@ -100,9 +111,33 @@ function EditDraft({ draft }: { draft: FindingDraft }) {
       subtitle={t('draftCorrection.onlyMe')}
     >
       <Stack gap={2}>
+        <ReadingState request={origin} />
+        {origin.data && (
+          <Stack gap={0.75} sx={{ pl: 1.5, borderLeft: 3, borderColor: 'primary.main' }}>
+            <Typography variant="body2" color="primary" fontWeight={700}>
+              {t('correctionReply.feedback')}
+            </Typography>
+            <Typography sx={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>
+              {origin.data.response}
+            </Typography>
+            <Button
+              component={RouterLink}
+              sx={{ alignSelf: 'start' }}
+              to={'/?prepare=&request=' + origin.data.id}
+            >
+              {t('correctionReply.exchange')}
+            </Button>
+          </Stack>
+        )}
         <ReadingState request={check} />
-        {check.data === true ? (
-          <CorrectionForm draft={draft} snapshot={draft} busy={busy} setBusy={setBusy} />
+        {check.data === true && (!draft.based_on_request_id || origin.data) ? (
+          <CorrectionForm
+            draft={draft}
+            snapshot={draft}
+            previous={origin.data ?? undefined}
+            busy={busy}
+            setBusy={setBusy}
+          />
         ) : (
           <>
             {check.data === false && (

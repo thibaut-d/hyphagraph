@@ -5,6 +5,10 @@ import type { CareEntry, PublicationRef } from './physicianExamples';
 
 export type ReviewAction = 'ready' | 'revise';
 
+export interface Citation {
+  relation: string;
+  field: 'wording' | 'limits';
+}
 export interface CardText {
   question: string;
   scope: string;
@@ -12,17 +16,24 @@ export interface CardText {
   limits: string;
 }
 
+export interface CitedCardText extends CardText {
+  citations?: Citation[];
+}
+
 export type EditorialAction = 'revise' | 'approve';
 export type CardCommand =
-  | (CardText & { action: 'save'; previous: string | null; ai_run_id?: string })
+  | (CitedCardText & { action: 'save'; previous: string | null; ai_run_id?: string })
   | { action: 'submit'; draft_id: string }
   | { action: EditorialAction; draft_id: string; reason: string; human_confirmed?: boolean }
   | { action: 'publish'; draft_id: string; entry: CareEntry; replaces: string | null }
   | { action: 'withdraw'; publication_id: string };
 
-export interface CardRevision extends CardText {
+export interface CardRevision extends CitedCardText {
+  qualification_current?: boolean;
   suggested_entry?: CareEntry | null;
   ai_run_id?: string | null;
+  ai_model?: string | null;
+  ai_changed_fields?: ('question' | 'scope' | 'wording' | 'limits')[] | null;
   id: string;
   clearance_id: string;
   number: number;
@@ -40,6 +51,7 @@ export interface CardRevision extends CardText {
 }
 
 export interface ReviewEntry {
+  has_card?: boolean;
   reuse_pending?: number;
   card_stage: 'private' | 'submitted' | EditorialAction | null;
   id: string;
@@ -90,8 +102,19 @@ export const researchReviews = {
   submit: (graph_id: string, number: number, reviewer_id: string, question: string) =>
     post(root, { graph_id, number, reviewer_id, question }),
   correct: (id: string, items: ProposedReading[]) => post(item(id) + '/corrections', { items }),
-  decide: (id: string, action: ReviewAction, reason: string, acceptCorrectionFor?: string) =>
-    post(item(id) + '/decision', { action, reason, accept_correction_for: acceptCorrectionFor }),
+  decide: (
+    id: string,
+    action: ReviewAction,
+    reason: string,
+    acceptCorrectionFor?: string,
+    acceptReadings?: string[],
+  ) =>
+    post(item(id) + '/decision', {
+      action,
+      reason,
+      accept_correction_for: acceptCorrectionFor,
+      accept_readings: acceptReadings,
+    }),
 };
 
 export function reviewPath(review: ReviewEntry) {

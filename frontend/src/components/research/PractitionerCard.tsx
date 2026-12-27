@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ImpactDetails } from './EvidenceImpact';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -21,7 +22,7 @@ import {
   reviewPath,
   type ReviewDetail,
   type CardRevision,
-  type CardText,
+  type CitedCardText,
   type CardCommand,
   type EditorialAction,
 } from '../../api/researchReviews';
@@ -32,6 +33,7 @@ import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { formatClaimStatement } from '../../utils/claimPresentation';
 import { ReadingState } from './ReadingState';
 import { GraphPreparation } from './GraphPreparation';
+import { CitationEditor, ReadingSources } from './SelectionReadings';
 import { publicationPath } from './physicianLinks';
 import type { CareEntry } from '../../api/physicianExamples';
 import {
@@ -66,11 +68,12 @@ export function PractitionerCard({ item, reading, reload }: Props) {
   const [aiRun, setAiRun] = useState(latest?.ai_run_id);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [text, setText] = useState<CardText>({
+  const [text, setText] = useState<CitedCardText>({
     question: latest?.question ?? '',
     scope: latest?.scope ?? '',
     wording: latest?.wording ?? '',
     limits: latest?.limits ?? '',
+    citations: latest?.citations,
   });
   const [action, setAction] = useState<EditorialAction | ''>('');
   const [human, setHuman] = useState(false);
@@ -99,6 +102,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
     evidence.data.stale.length > 0 ||
     !evidence.data.rows.length;
   const pending = !!latest?.submitted_at && !latest.decision;
+  const canApprove = pending && latest.qualification_current === true;
   const canEdit = !item.received && !pending && !blocked;
   const writing = editing && canEdit;
   return (
@@ -112,7 +116,9 @@ export function PractitionerCard({ item, reading, reload }: Props) {
           {latest && ' · ' + t(key + 'revision', { number: latest.number })}
         </Typography>
       </Stack>
-      {blocked ? (
+      {item.version.changes?.length ? (
+        <ImpactDetails snapshot={item.version} card={latest} received={item.received} />
+      ) : blocked ? (
         <Alert severity="warning">{t(key + 'blocked')}</Alert>
       ) : (
         <Typography
@@ -144,6 +150,9 @@ export function PractitionerCard({ item, reading, reload }: Props) {
         </SectionCard>
       )}
       {latest?.decision?.action === 'revise' && <Rationale card={latest} />}
+      {latest?.decision?.action === 'approve' && !latest.qualification_current && (
+        <Alert severity="warning">{t('qualification.historical')}</Alert>
+      )}
       {writing ? (
         <SectionCard>
           <Stack gap={2}>
@@ -151,6 +160,12 @@ export function PractitionerCard({ item, reading, reload }: Props) {
               {t(key + (latest ? 'edit' : 'start'))}
             </Typography>
             <Typography variant="body2">{t(key + 'hint')}</Typography>
+            <CitationEditor
+              readings={item.version.readings}
+              text={text}
+              setText={setText}
+              busy={busy}
+            />
             {fields.map(([name, maxLength]) => (
               <Stack key={name} gap={2}>
                 <TextField
@@ -201,6 +216,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
         latest && (
           <SectionCard>
             <Wording card={latest} />
+            <ReadingSources card={latest} item={item} />
           </SectionCard>
         )
       )}
@@ -302,7 +318,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             disabled={busy}
             onClick={() => {
               const { question, scope, wording, limits } = latest;
-              setText({ question, scope, wording, limits });
+              setText({ question, scope, wording, limits, citations: latest.citations });
               setAiRun(latest.ai_run_id);
               setEditing(true);
             }}
@@ -335,6 +351,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
                 </Typography>
                 <Rationale card={card} />
                 <Wording card={card} historical />
+                <ReadingSources card={card} item={item} />
                 <Attribution card={card} />
               </Stack>
             ))}
@@ -347,6 +364,22 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             <Typography component="h2" fontWeight={700} id="editorial-choice">
               {t(key + 'decision', { number: latest.number })}
             </Typography>
+            {canApprove ? (
+              <Typography variant="body2">{t('qualification.available')}</Typography>
+            ) : (
+              <Alert severity="info" sx={{ overflowWrap: 'anywhere' }}>
+                {t('qualification.required')}
+                <Typography variant="body2">
+                  {t('qualification.topic')} · {item.version.entity_id}
+                </Typography>
+                <Typography variant="body2">
+                  {t('qualification.draft')} · {latest.id}
+                </Typography>
+                <Button onClick={reload} disabled={busy}>
+                  {t('reviewGraph.refresh')}
+                </Button>
+              </Alert>
+            )}
             <RadioGroup
               aria-labelledby="editorial-choice"
               value={action}
@@ -359,13 +392,13 @@ export function PractitionerCard({ item, reading, reload }: Props) {
                 label={t(key + 'revise')}
               />
               <FormControlLabel
-                disabled={busy}
+                disabled={busy || !canApprove}
                 value="approve"
                 control={<Radio />}
                 label={t(key + 'approve')}
               />
             </RadioGroup>
-            {action === 'approve' && (
+            {canApprove && action === 'approve' && (
               <FormControlLabel
                 label={t('publication.confirmHuman', { number: latest.number })}
                 control={
@@ -389,7 +422,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             />
             <Button
               variant="contained"
-              disabled={busy || !action || !reason.trim()}
+              disabled={busy || !action || !reason.trim() || (action === 'approve' && !canApprove)}
               onClick={() =>
                 action &&
                 send({
@@ -413,7 +446,7 @@ function Wording({ card, historical = false }: { card: CardRevision; historical?
   const { t } = useTranslation();
   return (
     <Stack gap={1.25} sx={{ whiteSpace: 'pre-wrap' }}>
-      {card.ai_run_id && !card.decision?.human_confirmed && (
+      {card.ai_run_id && !(card.decision?.human_confirmed && card.qualification_current) && (
         <Alert severity="warning">{t('care.warning')}</Alert>
       )}
       <Typography
@@ -439,7 +472,7 @@ function Attribution({ card }: { card: CardRevision }) {
   const { t, i18n } = useTranslation();
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
   return (
-    <Box component="details">
+    <Box component="details" sx={{ overflowWrap: 'anywhere' }}>
       <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
         {t('reviewGraph.trace')}
       </Box>
@@ -448,9 +481,21 @@ function Attribution({ card }: { card: CardRevision }) {
         {card.author_id ?? t('reviewGraph.removed')}
       </Typography>
       {card.ai_run_id && (
-        <Typography variant="body2">
-          {t('preparation.run')} · {card.ai_run_id}
-        </Typography>
+        <>
+          <Typography variant="body2">
+            {t('preparation.run')} · {card.ai_model && `${card.ai_model} · `}
+            {card.ai_run_id}
+          </Typography>
+          {card.ai_changed_fields && (
+            <Typography variant="body2">
+              {card.ai_changed_fields.length
+                ? t(key + 'changedFields') +
+                  ' · ' +
+                  card.ai_changed_fields.map((field) => t(key + field)).join(', ')
+                : t(key + 'unchanged')}
+            </Typography>
+          )}
+        </>
       )}
       {card.decision && (
         <Typography variant="body2">

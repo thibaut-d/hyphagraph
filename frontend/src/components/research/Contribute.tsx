@@ -164,27 +164,52 @@ function CorrectionChoice({
   const lookup = useAsyncResource({
     enabled: !!revision,
     deps: [revision],
-    load: () => findingRequests.drafts(revision),
+    load: () => (revision ? findingRequests.activity(revision) : Promise.resolve(null)),
   });
   if (revision && (lookup.loading || !lookup.data)) return <ReadingState request={lookup} />;
-  const draft = revision && lookup.data?.find((row) => row.evidence.pin.revision === revision);
-  if (draft)
+  const activity = revision ? lookup.data : null;
+  if (activity?.draft_version)
     return (
       <>
         <Typography variant="body2">
-          {t('draftCorrection.saved', { number: draft.number })} · {t('draftCorrection.onlyMe')}
+          {t('draftCorrection.saved', { number: activity.draft_number })} ·{' '}
+          {t('draftCorrection.onlyMe')}
         </Typography>
-        <Button component={RouterLink} variant="contained" to={'/?prepare=&draft=' + draft.id}>
+        <Button
+          component={RouterLink}
+          variant="contained"
+          to={'/?prepare=&draft=' + activity.draft_version}
+        >
           {t('draftCorrection.continue')}
         </Button>
       </>
     );
   return (
     <>
-      <Typography variant="body2">{t('draftCorrection.start')}</Typography>
-      <Button variant="contained" disabled={!available} onClick={start}>
-        {t('journeys.request')}
-      </Button>
+      {activity?.request_id ? (
+        <>
+          <Typography variant="body2">
+            {t(activity.answered ? 'correctionReply.received' : 'reviewGraph.waiting')}
+          </Typography>
+          <Button
+            component={RouterLink}
+            variant="contained"
+            to={'/?prepare=&request=' + activity.request_id}
+          >
+            {t(activity.answered ? 'correctionReply.read' : 'correctionReply.pending')}
+          </Button>
+          {activity.answered && available && (
+            <Button onClick={start}>{t('correctionReply.independent')}</Button>
+          )}
+        </>
+      ) : (
+        <>
+          <Typography variant="body2">{t('draftCorrection.start')}</Typography>
+          <Button variant="contained" disabled={!available} onClick={start}>
+            {t('journeys.request')}
+          </Button>
+        </>
+      )}
       {!available && <Alert severity="info">{t('journeys.noText')}</Alert>}
     </>
   );
@@ -197,6 +222,25 @@ const fields = {
 } as const;
 
 type Evidence = FindingRequest['evidence'];
+
+export function ChangedFocus({
+  before,
+  after,
+}: {
+  before: Evidence['focus'];
+  after: Evidence['focus'];
+}) {
+  const { t } = useTranslation();
+  if ((before ?? null) === (after ?? null)) return null;
+  return (
+    <Typography variant="body2">
+      {t('correctionReply.focusChange', {
+        before: t(before ? fields[before] : 'journeys.whole'),
+        after: t(after ? fields[after] : 'journeys.whole'),
+      })}
+    </Typography>
+  );
+}
 
 export function RecordedField({
   evidence,
@@ -274,11 +318,13 @@ function Send({
 export function CorrectionForm({
   snapshot,
   draft,
+  previous,
   busy,
   setBusy,
 }: {
   snapshot: Preview;
   draft?: FindingDraft;
+  previous?: FindingRequest;
   busy: boolean;
   setBusy: (v: boolean) => void;
 }) {
@@ -295,8 +341,13 @@ export function CorrectionForm({
     focus !== (draft.evidence.focus ?? '') ||
     reason.trim() !== draft.reason ||
     proposal.trim() !== (draft.proposal ?? '');
+  const unchanged =
+    !!previous &&
+    previous.reason === reason.trim() &&
+    (previous.proposal ?? '') === proposal.trim();
+  const canSend = !unchanged && (!draft || !changed);
   async function submit(save: boolean) {
-    if (busy) return;
+    if (busy || (!save && !canSend)) return;
     setBusy(true);
     setError('');
     const data = {
@@ -378,17 +429,25 @@ export function CorrectionForm({
         slotProps={{ htmlInput: { maxLength: 1500 } }}
       />
       <Button
-        disabled={busy || !reason.trim() || !changed}
+        disabled={busy || !reason.trim() || !changed || unchanged}
         variant={changed ? 'contained' : 'outlined'}
         onClick={() => submit(true)}
       >
         {t(draft ? 'draftCorrection.update' : 'draftCorrection.save')}
       </Button>
       <Typography variant="body2" color="text.secondary">
-        {t(draft && changed ? 'draftCorrection.unsaved' : 'draftCorrection.private')}
+        {t(
+          unchanged
+            ? 'correctionReply.editFirst'
+            : draft && changed
+              ? 'draftCorrection.unsaved'
+              : previous
+                ? 'correctionReply.private'
+                : 'draftCorrection.private',
+        )}
       </Typography>
       <TextField
-        disabled={busy || (!!draft && changed)}
+        disabled={busy || !canSend}
         label={t('reviewGraph.reviewer')}
         helperText={t('journeys.code')}
         value={code}
@@ -404,7 +463,7 @@ export function CorrectionForm({
         </Alert>
       )}
       <Button
-        disabled={busy || !code.trim() || !reason.trim() || (!!draft && changed)}
+        disabled={busy || !code.trim() || !reason.trim() || !canSend}
         variant="contained"
         onClick={() => submit(false)}
       >
