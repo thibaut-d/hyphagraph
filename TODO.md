@@ -187,15 +187,40 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   55 public events for 42 readings, 22 prior histories unchanged. Filter
   returns, direct links and contextual views tested in Chrome at 390 px FR
   and 320 px EN. Verified eight public history and source paths on desktop.
-  Identical 40-table digests, health and private access verified. Independent
-  checks of both public modes scheduled in the shared handoff folder.
+  Identical 40-table digests, health and private access verified. All 84
+  anonymous journeys passed on this release from 19:45:14 to 19:51:24
+  Paris. Both spaces agreed on all 55 events. 168 digest comparisons,
+  84 passages in 30 papers, 42 distinct article anchors, first 22 links
+  unchanged. See lib-42-verification/LIB-42-PROD.md in the shared folder.
 
-- [ ] RCH-UX-07 · Test the catalogue filter in both modes. Keep catalogue
+- [x] RCH-UX-07 · Test the catalogue filter in both modes. Keep catalogue
   navigation separate from global search and in-tab document filters.
   Two regression tests showed `guidanceNavigation.ts` stripped `catalog`
   from the physician return link. Preserve only this extra public parameter.
   Check stale context, keyboard and both forms of return before releasing
   after the current public verification window.
+
+  Production `34e40194` · VPS tag `demo-20261227-185340` · 27 December 2026.
+  Published 19:54:47 Paris, writes restored 19:56:43. UI only. 113 tests,
+  TypeScript, lint, history regeneration check and Vite passed. Chrome
+  FR and EN at 320, 390 and 1366 px locally. Live mobile checks in both
+  modes included 36 other questions, 10 migraine results, 3 TMD matches,
+  empty state, keyboard, both return paths and eight history/source checks.
+  The R.106 source link and browser Back both kept the catalogue and four
+  filtered guides at 390 px. The document query stayed out of both URLs.
+  Both backups readable, isolated restore and all four 40-table digest
+  sets equal. Schema 065 unchanged. Anonymous private GET and POST return
+  401, all locks free. No new editorial or clinical history event.
+
+- [x] LIB-EXT14–33 · Check the handoffs offline and share the sequence with
+  Extraction and project coordination in lib-i/reprise-14-33.md. Verified
+  60 handoff hashes, 400 distinct links and 69 exact-topic pairs. The
+  other 131 topics still require their own snapshots. No bulk deployment.
+- [ ] LIB-EXT14–33 · Start with the 13 subjects of batch 14, then the
+  other confirmed pairs. Preserve both revisions, shared article and all
+  warnings. Measure initial loading with deferred text, rehearse a web-only
+  switch and rollback with continuous reads off site before scaling up.
+  Record first availability only after a successful publication.
 
 ## LIB-H · Indexed guidance in the physician view
 
