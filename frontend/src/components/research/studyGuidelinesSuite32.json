@@ -22,19 +22,19 @@
     },
     {
       "slug": "vitamin-supplementation",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
-      "scope": "context",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=23",
+      "locator": "p. 23 · Endométriose douloureuse · suppléments vitaminiques · accord d’experts",
+      "scope": "direct",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Dans l’endométriose douloureuse, le CNGOF et la HAS estiment les données insuffisantes pour recommander des suppléments vitaminiques. Cette position de 2017 relève d’un accord d’experts.",
+        "en": "In painful endometriosis, CNGOF and HAS found insufficient evidence to recommend vitamin supplements. This 2017 position is based on expert consensus."
       },
       "limits": {
-        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
-        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+        "fr": "Le texte porte sur la classe des vitamines. Il ne compare ni les produits ni leurs doses et ne quantifie pas séparément douleurs pelviennes et menstruelles.",
+        "en": "The guidance addresses vitamins as a class. It does not compare products or doses or quantify pelvic and menstrual pain separately."
       },
       "checked_on": "2026-12-27"
     },
@@ -58,37 +58,37 @@
     },
     {
       "slug": "vitamin-e",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
-      "scope": "context",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=23",
+      "locator": "p. 23 · Endométriose douloureuse · suppléments vitaminiques · accord d’experts",
+      "scope": "direct",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Dans l’endométriose douloureuse, le CNGOF et la HAS estiment les données insuffisantes pour recommander des suppléments vitaminiques. Cette position de 2017 relève d’un accord d’experts.",
+        "en": "In painful endometriosis, CNGOF and HAS found insufficient evidence to recommend vitamin supplements. This 2017 position is based on expert consensus."
       },
       "limits": {
-        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
-        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+        "fr": "Le texte porte sur la classe des vitamines. Il ne compare ni les produits ni leurs doses et ne quantifie pas séparément douleurs pelviennes et menstruelles.",
+        "en": "The guidance addresses vitamins as a class. It does not compare products or doses or quantify pelvic and menstrual pain separately."
       },
       "checked_on": "2026-12-27"
     },
     {
       "slug": "vitamin-d",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
-      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
-      "scope": "context",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=23",
+      "locator": "p. 23 · Endométriose douloureuse · suppléments vitaminiques · accord d’experts",
+      "scope": "direct",
       "statement": {
-        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
-        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+        "fr": "Dans l’endométriose douloureuse, le CNGOF et la HAS estiment les données insuffisantes pour recommander des suppléments vitaminiques. Cette position de 2017 relève d’un accord d’experts.",
+        "en": "In painful endometriosis, CNGOF and HAS found insufficient evidence to recommend vitamin supplements. This 2017 position is based on expert consensus."
       },
       "limits": {
-        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
-        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+        "fr": "Le texte porte sur la classe des vitamines. Il ne compare ni les produits ni leurs doses et ne quantifie pas séparément douleurs pelviennes et menstruelles.",
+        "en": "The guidance addresses vitamins as a class. It does not compare products or doses or quantify pelvic and menstrual pain separately."
       },
       "checked_on": "2026-12-27"
     },

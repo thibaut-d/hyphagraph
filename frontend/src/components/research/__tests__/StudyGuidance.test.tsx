@@ -60,35 +60,40 @@ describe('Guidance alongside study results', () => {
     ...batch13.entries,
   ];
   it.each([
-    ['exercise-therapy', 'direct', 16, 31],
-    ['insomnia', 'context', 22, 55],
-    ['obstructive-sleep-apnea-hypopnea-syndrome', 'context', 22, 55],
-    ['anxiety-depression-symptoms', 'context', 14, 27],
-    ['fibromyalgia-impact-questionnaire', 'context', 14, 28],
-    ['six-minute-walk-test', 'direct', 17, 35],
-    ['balneotherapy', 'context', 28, 95],
-    ['low-dose-naltrexone', 'direct', 27, 85],
-  ] as const)(
-    'shows the scoped HAS passage and limitations for %s',
-    (slug, scope, page, number) => {
-      const topic = studyTopics().find((s) => s.slug === slug)!;
-      const item = topic.guidance.entries.find((s) => s.slug === slug)!;
-      expect(item.locator).toContain('R.' + number);
-      expect(item.url).toMatch(new RegExp('#page=' + page + '$'));
-      for (const language of ['fr', 'en'] as const) {
-        locale.language = language;
-        const view = render(
-          <StudyGuidance slug={slug} compilation={topic.compilation.outputSha256} />,
-        );
-        expect(view.container.querySelector('summary')).toHaveTextContent('studyGuidance.' + scope);
-        expect(view.container).toHaveTextContent(item.statement[language]);
-        expect(view.container).toHaveTextContent(item.limits[language]);
-        expect(view.container.querySelector('a')).toHaveAttribute('href', item.url);
-        view.unmount();
-      }
-      locale.language = 'fr';
-    },
-  );
+    ['exercise-therapy', 'direct', 16, 'R.31'],
+    ['insomnia', 'context', 22, 'R.55'],
+    ['obstructive-sleep-apnea-hypopnea-syndrome', 'context', 22, 'R.55'],
+    ['anxiety-depression-symptoms', 'context', 14, 'R.27'],
+    ['fibromyalgia-impact-questionnaire', 'context', 14, 'R.28'],
+    ['six-minute-walk-test', 'direct', 17, 'R.35'],
+    ['balneotherapy', 'context', 28, 'R.95'],
+    ['low-dose-naltrexone', 'direct', 27, 'R.85'],
+    ['gabapentin', 'context', 6, 'Gabapentinoïdes'],
+    ['spinal-manipulation', 'direct', 5, 'Techniques manuelles'],
+    ['mbr-work-conditioning', 'direct', 5, 'Réadaptation pluridisciplinaire'],
+    ['auricular-acupressure', 'context', 7, 'acupression'],
+    ['vitamin-d', 'direct', 23, 'suppléments vitaminiques'],
+    ['japanese-style-acupuncture', 'context', 23, 'Acupuncture'],
+    ['ehp-30-pain-domain', 'context', 9, 'EHP-30'],
+  ] as const)('keeps the clinical scope and source page for %s', (slug, scope, page, section) => {
+    const topic = studyTopics().find((s) => s.slug === slug)!;
+    const item = topic.guidance.entries.find((s) => s.slug === slug)!;
+    expect(item.locator).toContain(section);
+    expect(new URL(item.url).hostname).toBe('www.has-sante.fr');
+    expect(new URL(item.url).hash).toBe('#page=' + page);
+    for (const language of ['fr', 'en'] as const) {
+      locale.language = language;
+      const view = render(
+        <StudyGuidance slug={slug} compilation={topic.compilation.outputSha256} />,
+      );
+      expect(view.container.querySelector('summary')).toHaveTextContent('studyGuidance.' + scope);
+      expect(view.container).toHaveTextContent(item.statement[language]);
+      expect(view.container).toHaveTextContent(item.limits[language]);
+      expect(view.container.querySelector('a')).toHaveAttribute('href', item.url);
+      view.unmount();
+    }
+    locale.language = 'fr';
+  });
   it('separates direct guidance from regulatory, public and context sources', () => {
     expect(added).toHaveLength(20);
     expect(added.filter((it) => it.scope === 'direct').map((it) => it.slug)).toEqual([

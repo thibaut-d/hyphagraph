@@ -20,7 +20,35 @@ const exerciseGuidance = new Map([
   ['six-minute-walk-test', 35],
   ['active-therapy-based-training', 35],
 ]);
+const lowBackGuidance = new Map([
+  ['mbr-work-conditioning', 'Réadaptation pluridisciplinaire'],
+  ['mbr-behavioral', 'Réadaptation pluridisciplinaire'],
+  ['mbr-education', 'Réadaptation pluridisciplinaire'],
+  ['multidisciplinary-treatment', 'Réadaptation pluridisciplinaire'],
+  ['multidisciplinary-biopsychosocial-rehabilitation', 'Réadaptation pluridisciplinaire'],
+  ['adapted-physical-exercise', 'Activités physiques adaptées'],
+  ['pain-neuroscience-education', 'Éducation à la neurophysiologie'],
+  ['active-physical-therapy', 'Kinésithérapie'],
+  ['spinal-manipulation', 'Techniques manuelles'],
+  ['intra-articular-facet-joint-injection-of-active-substances', 'Infiltrations rachidiennes'],
+]);
+
 function expectedGuidance(slug: string) {
+  const section = lowBackGuidance.get(slug);
+  if (section)
+    return {
+      scope: 'direct',
+      locator: expect.stringContaining(section),
+      url: expect.stringMatching(/fm_lombalgie_v2_2\.pdf#page=[57]$/),
+    };
+  if (['vitamin-supplementation', 'vitamin-d', 'vitamin-e'].includes(slug))
+    return {
+      scope: 'direct',
+      locator: expect.stringContaining('suppléments vitaminiques'),
+      url: expect.stringMatching(
+        /prise_en_charge_de_lendometriose_-_recommandations\.pdf#page=23$/,
+      ),
+    };
   const number = slug === 'low-dose-naltrexone' ? 85 : exerciseGuidance.get(slug);
   if (!number) return { scope: 'context' };
   const page = number === 85 ? 27 : number === 31 ? 16 : 17;

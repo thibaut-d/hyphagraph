@@ -130,19 +130,19 @@
     },
     {
       "slug": "japanese-style-acupuncture",
-      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
-      "edition": "2022",
-      "title": "ESHRE Guideline: Endometriosis",
-      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=10",
-      "locator": "№ 21 · p. 10",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=23",
+      "locator": "p. 23 · Acupuncture · qualité de vie (NP4) · accord d’experts p. 24",
       "scope": "context",
       "statement": {
-        "fr": "L’ESHRE envisage les antagonistes de la GnRH pour la douleur et relève des incertitudes sur la dose et la durée.",
-        "en": "ESHRE considers GnRH antagonists for pain and notes uncertainty about dose and duration."
+        "fr": "Le CNGOF et la HAS mentionnent une amélioration possible de la qualité de vie avec l’acupuncture. Selon l’accord d’experts, ces approches peuvent être envisagées en complément de la prise en charge médicale.",
+        "en": "CNGOF and HAS note possible improvement in quality of life with acupuncture. Expert consensus allows such approaches to be considered alongside medical care."
       },
       "limits": {
-        "fr": "Ce passage sur la douleur liée à l’endométriose se limite aux antagonistes de la GnRH. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
-        "en": "This passage on endometriosis-related pain is limited to GnRH antagonists. Independent context. This passage does not validate the comparisons or estimates in this review."
+        "fr": "La recommandation ne distingue pas l’acupuncture japonaise ni les participantes de 13 à 22 ans. Le résultat de ce petit essai reste très incertain.",
+        "en": "The guidance does not single out Japanese acupuncture or participants aged 13 to 22. The finding from this small trial remains very uncertain."
       },
       "checked_on": "2026-12-27"
     },
