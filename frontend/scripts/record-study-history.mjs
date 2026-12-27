@@ -23,6 +23,7 @@ const releases = [
   ['1f952a1b207e8ed17586bb10922bf3be66bacfe7', '2026-12-27T21:36:13+01:00'],
   ['0e17f6d7e6289554e8bf8108140d5a7d80163f69', '2026-12-27T22:59:52+01:00'],
   ['b43577ac24901e8b255efa7e44f02134d076e3ff', '2026-12-27T23:51:41+01:00'],
+  ['55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f', '2026-12-28T00:06:28+01:00'],
 ];
 
 const root = fileURLToPath(new URL('../../', import.meta.url));

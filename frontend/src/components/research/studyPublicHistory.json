@@ -431,6 +431,13 @@
         "fields": ["first", "withGuide"],
         "kind": "regulatory",
         "guide": "European Medicines Agency (EMA) · RCP · § 5.1"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2023-12-06"
       }
     ]
   },
@@ -487,6 +494,13 @@
         "fields": ["first", "withGuide"],
         "kind": "regulatory",
         "guide": "European Medicines Agency (EMA) · EPAR"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2019-02-27 · avis modifié le 15/01/2020"
       }
     ]
   },
@@ -501,6 +515,13 @@
         "fields": ["first", "withGuide"],
         "kind": "regulatory",
         "guide": "European Medicines Agency (EMA) · EPAR"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2019-02-27 · avis modifié le 15/01/2020"
       }
     ]
   },
@@ -515,6 +536,13 @@
         "fields": ["first", "withGuide"],
         "kind": "regulatory",
         "guide": "European Medicines Agency (EMA) · EPAR"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2019-02-27 · avis modifié le 15/01/2020"
       }
     ]
   },
@@ -2081,6 +2109,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -2095,6 +2130,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -2108,6 +2150,13 @@
         "at": "2026-12-27T20:37:53+01:00",
         "fields": ["first", "withGuide"],
         "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
@@ -3275,6 +3324,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -3303,6 +3359,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -3317,6 +3380,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -3459,6 +3529,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -3471,6 +3548,13 @@
         "commit": "640d44f50f9d327e21108c5c8da7ed72e6b0d480",
         "at": "2026-12-27T20:37:53+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -3529,6 +3613,13 @@
         "at": "2026-12-27T20:37:53+01:00",
         "fields": ["first", "withGuide"],
         "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
@@ -5943,6 +6034,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -5957,6 +6055,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -5971,6 +6076,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -5985,6 +6097,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -5999,6 +6118,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -6069,6 +6195,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -6258,6 +6391,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -6270,6 +6410,13 @@
         "commit": "1f952a1b207e8ed17586bb10922bf3be66bacfe7",
         "at": "2026-12-27T21:36:13+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -6286,6 +6433,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -6300,6 +6454,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -6312,6 +6473,13 @@
         "commit": "1f952a1b207e8ed17586bb10922bf3be66bacfe7",
         "at": "2026-12-27T21:36:13+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -6412,6 +6580,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -6424,6 +6599,13 @@
         "commit": "1f952a1b207e8ed17586bb10922bf3be66bacfe7",
         "at": "2026-12-27T21:36:13+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -6468,6 +6650,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -6480,6 +6669,13 @@
         "commit": "1f952a1b207e8ed17586bb10922bf3be66bacfe7",
         "at": "2026-12-27T21:36:13+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -6496,6 +6692,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -6508,6 +6711,13 @@
         "commit": "1f952a1b207e8ed17586bb10922bf3be66bacfe7",
         "at": "2026-12-27T21:36:13+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -8422,6 +8632,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "CNGOF et Haute Autorité de santé (HAS) · 2017-12"
       }
     ]
   },
@@ -8899,6 +9116,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -8912,6 +9136,13 @@
         "at": "2026-12-27T22:59:52+01:00",
         "fields": ["first", "withGuide"],
         "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
@@ -9153,6 +9384,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -9181,6 +9419,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -9193,6 +9438,13 @@
         "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
         "at": "2026-12-27T22:59:52+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -9209,6 +9461,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -9223,6 +9482,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -9235,6 +9501,13 @@
         "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
         "at": "2026-12-27T22:59:52+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -9251,6 +9524,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -9265,6 +9545,13 @@
         "fields": ["first", "withGuide"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
   },
@@ -9277,6 +9564,13 @@
         "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
         "at": "2026-12-27T22:59:52+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
@@ -9334,6 +9628,13 @@
         "at": "2026-12-27T22:59:52+01:00",
         "fields": ["first", "withGuide"],
         "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
+        "kind": "direct",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
@@ -9424,6 +9725,13 @@
         "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
         "at": "2026-12-27T22:59:52+01:00",
         "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "55f92aafa3b37036ca14aa0f8d2f4d60b9cab08f",
+        "at": "2026-12-28T00:06:28+01:00",
+        "fields": ["guideChanged"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
