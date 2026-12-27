@@ -7,13 +7,33 @@
   Vite required basic authentication and the private APIs rejected anonymous
   requests. Chrome checked the ten branches across five language/width
   combinations, referral history, anonymous warning, research and sign-in.
-- [ ] UX-DEC-21 · `backend/alembic/versions/063_has_publications.py:7`.
-  Join the HAS publication journal at `53f62371` with private research field
-  edits at `b9d3f12a`. Verify three upgrades from 062, 063 and 059_graph_fields
-  and preserve the original evidence, prior approvals and private drafts.
-  Exercise the integrated backend and UI, rehearsal with archived responses
-  and a protected dev switch only after checking for other sessions again.
-  Keep the frozen demo and existing scientific data unchanged.
+- [x] UX-DEC-21 · `backend/alembic/versions/064_fields_has.py:4`.
+  [Protected dev](https://dev.algiagraph.com/about/physician) serves
+  `b6f58e81bb1452134ed4cb435066814a7172ebfc` on
+  `codex/december-ux-integration` (parents `53f62371` and `b9d3f12a`).
+  Deployed at 15:36 UTC on 27 December. Rechecked at 15:38 UTC.
+  No concurrent edits or active jobs at the switch. Verified both private
+  archives in `/srv/backups/dev-20261227-before-064-b6f58e81`. All 39
+  prior tables matched before and after the migration and again after
+  Chrome, including 3,430 sources and 25,488 relations. New HAS journal
+  empty. The frozen demo and its database were not touched.
+  HTTPS verified the protected frontend and ten private API denials (401).
+  Both HAS editions were available (114 + 10 passages). Checked all ten
+  illustrative paths in Chrome, FR at 320/390/1366 px, EN at 390/1366 px,
+  anonymous warning, archived referral trace, missing card and login gates.
+  Local evidence under `.temp/releve-decembre-2026/dev-064/` includes
+  `fr-390-guide.png`, `fr-390-trace-centre.png` and `fr-390-unavailable.png`.
+  Isolated checks · 1,369 backend and 152 UI tests passed, with TypeScript,
+  lint and build. Three PostgreSQL 16 rehearsal paths (062, 063 and Research
+  059_graph_fields) preserved 245 fixture rows. Six archived HAS responses
+  exercised publication, qualification and withdrawal on disposable data.
+  Chrome verified R.23/R.25 PDF passages, page links, revisions and digest,
+  restoration of the AI warning after revocation and no private reason after
+  withdrawal. See `hp-published-375.png`, `hp-withdrawn-375.png` and
+  `pg-results.log` in the same folder. No provider call or real validation.
+  No deployment blocker. No actual publication on dev. Research owns its
+  isolated correction exercise. Meeting choice and physical rehearsal remain
+  separate under JAN-PM-03 and JAN-05b.
 
 ## Integrate the research migrations · 27 December 2026
 
