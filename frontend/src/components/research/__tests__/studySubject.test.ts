@@ -46,4 +46,27 @@ describe('Shared catalogue headings', () => {
   it('never infers a population from an unknown slug', () => {
     expect(studySubject('other-acupuncture-question', 'fr')).toBeUndefined();
   });
+
+  it.each([
+    ['sex', /temporo-?mandibulaires/i, /temporomandibular disorders/i],
+    [
+      'placebo-response',
+      /intestin irritable.*placebo.*phytothérapie/i,
+      /(?:irritable bowel syndrome|IBS).*placebo.*herbal/i,
+    ],
+    [
+      'general-population',
+      /intestin irritable.*prévalence/i,
+      /(?:irritable bowel syndrome|IBS).*prevalence/i,
+    ],
+  ] as const)('keeps the study context in headings and questions about %s', (slug, fr, en) => {
+    const entry = studyTopics().find((item) => item.slug === slug)!;
+    for (const [lang, context] of [
+      ['fr', fr],
+      ['en', en],
+    ] as const) {
+      expect(studySubject(slug, lang)).toMatch(context);
+      expect(entry.question[lang]).toMatch(context);
+    }
+  });
 });

@@ -232,11 +232,44 @@ const corrections = [
   { slug: 'galcanezumab', article: '32006159', pmid: '33555421', label: 'study.correctionZhao' },
 ];
 
+// PMID 23328343 is the retracted trial. These are reviews that cite it.
+// Only the original two figures establish weights for the selected results.
+const trialReferences = [
+  {
+    subjects: ['mbr-work-conditioning', 'mbr-behavioral', 'mbr-education'],
+    pmid: '38068539',
+    pmcid: 'PMC10707228',
+    note: 'monticoneIncluded',
+  },
+  {
+    subjects: ['adapted-physical-exercise', 'multidisciplinary-treatment'],
+    pmid: '38773302',
+    pmcid: 'PMC11109223',
+    note: 'monticoneTable1',
+  },
+  {
+    subjects: ['active-physical-therapy'],
+    pmid: '41042338',
+    pmcid: 'PMC12494532',
+    note: 'monticoneTable2',
+  },
+] as const;
+
 export function studyFlags(study: Extract<StudyReading, { stale: false }>['study']) {
-  const retracted = study.slug === 'chronic-low-back-pain';
+  const retracted =
+    study.slug === 'chronic-low-back-pain' &&
+    study.results.length === 2 &&
+    ['35345623', '35010319'].every((pmid) => study.results.some((pin) => pin.pmid === pmid));
+  const trialNote = trialReferences.find(
+    ({ subjects, pmid, pmcid }) =>
+      subjects.some((slug) => slug === study.slug) &&
+      study.results.length === 2 &&
+      study.results.every((pin) => pin.pmid === pmid && pin.pmcid === pmcid),
+  )?.note;
   const correction = corrections.find(
     ({ slug, article }) => study.slug === slug && study.results.some((pin) => pin.pmid === article),
   );
-  const flagged = !!correction || study.slug === 'ankylosing-spondylitis' || !!study.alerts?.length;
-  return { retracted, correction, flagged };
+  const flagged =
+    !!trialNote || !!correction || study.slug === 'ankylosing-spondylitis' || !!study.alerts?.length;
+  return { retracted, trialNote, correction, flagged };
 }
