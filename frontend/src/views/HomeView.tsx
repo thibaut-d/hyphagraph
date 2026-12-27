@@ -232,7 +232,9 @@ function ResearchHome() {
       topic: study.slug,
       ...(term ? { q: term } : {}),
       ...(!term ? discoverySelection(params) : {}),
-      ...(!term && browsing && !physician ? { view: 'question' } : {}),
+      // The leading branch of a broad concept can concern another condition.
+      // Only a link labelled with a study question requests its verified graph.
+      ...(!physician ? { view: 'question' } : {}),
     });
     return (
       <RouterLink key={study.slug} to={'/?' + link}>

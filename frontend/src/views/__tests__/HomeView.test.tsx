@@ -8,10 +8,12 @@ import { studySubject } from "../../components/research/studySubject";
 import * as entitiesApi from "../../api/entities";
 import * as sourcesApi from "../../api/sources";
 import * as relationsApi from "../../api/relations";
+import { getSuggestions } from "../../api/search";
 
 vi.mock("../../api/entities");
 vi.mock("../../api/sources");
 vi.mock("../../api/relations");
+vi.mock("../../api/search");
 vi.mock("../../api/entityTerms", () => ({ listEntityTerms: async () => [] }));
 vi.mock("../../api/physicianExamples", () => ({ listPhysicianExamples: async () => [] }));
 const authState = vi.hoisted(() => ({ user: null as null | { is_superuser: boolean } }));
@@ -95,7 +97,9 @@ describe("HomeView", () => {
     expect(links).toHaveLength(studies.length);
     for (const [index, study] of studies.entries()) {
       const link = links[index];
-      expect(link).toHaveAttribute("href", path + (path === "/" ? "?" : "&") + "topic=" + study.slug + "&catalog=");
+      const target = path === "/" ? "/?topic=" + study.slug + "&catalog=&view=question"
+        : "/?mode=physician&topic=" + study.slug + "&catalog=";
+      expect(link).toHaveAttribute("href", target);
       const label = studySubject(study.slug, "en")!;
       expect(link).toHaveTextContent(label);
       expect(link).toHaveTextContent(study.question.en);
@@ -144,7 +148,7 @@ describe("HomeView", () => {
     expect(slugs()).toEqual(expect.arrayContaining(["temporomandibular-disorder", "maximum-mouth-opening", "occlusal-splints"]));
     const question = studies.find((s) => s.slug === "occlusal-splints")!;
     expect(list.getByText(question.question.en).closest("a")).toHaveAttribute("href",
-      base + "topic=occlusal-splints&catalog=TMD");
+      base + "topic=occlusal-splints&catalog=TMD" + (path === "/" ? "&view=question" : ""));
     filter("zzzzzz");
     expect(list.getByRole("status")).toHaveTextContent("physicianFind.noneFiltered");
     expect(slugs()).toEqual([]);
@@ -157,6 +161,28 @@ describe("HomeView", () => {
     expect(screen.queryByRole("searchbox")).toBeNull();
     expect(entitiesApi.listEntities).toHaveBeenCalledTimes(requests);
   });
+
+  it.each(["catalog=SII+pr%C3%A9valence", "area=bowel&goal=understanding&facet=epidemiology", "q=SII+pr%C3%A9valence"])(
+    "keeps the IBS question distinct from the broader general population concept via %s",
+    async (origin) => {
+      const study = studyTopics().find(({ slug }) => slug === "general-population")!;
+      vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+        items: [{ slug: study.slug, id: study.entity, status: "confirmed", created_at: "", updated_at: "" }],
+        total: 1, limit: 6, offset: 0,
+      });
+      vi.mocked(getSuggestions).mockResolvedValue({
+        query: "SII prévalence",
+        suggestions: [{ id: study.entity, type: "entity", label: "General population concept" }],
+      });
+      renderView("/?" + origin);
+      const question = await screen.findByText(study.question.en);
+      expect(question.closest("a")).toHaveAttribute("href", "/?topic=general-population&" + origin + "&view=question");
+      if (origin.startsWith("q=")) {
+        const concept = await screen.findByText("General population concept");
+        expect(concept.closest("a")).toHaveAttribute("href", "/?topic=" + study.entity + "&" + origin);
+      }
+    },
+  );
 
   it("keeps a topic selected before search debounce completes", async () => {
     const {slug,entity}=studyTopics()[0];
