@@ -63,7 +63,9 @@ function Finding({ row, item, source }: { row: FindingDiff; item: ReviewDetail; 
   ] as const;
   return (
     <Stack gap={1}>
-      <Typography fontWeight={700}>{t(key + (row.selected ? 'selected' : 'omitted'))}</Typography>
+      {source && (
+        <Typography fontWeight={700}>{t(key + (row.selected ? 'selected' : 'omitted'))}</Typography>
+      )}
       {source ? (
         <>
           <Stack sx={inset} gap={0.75}>
@@ -110,7 +112,12 @@ function Finding({ row, item, source }: { row: FindingDiff; item: ReviewDetail; 
             );
           })}
           {row.before?.statistic && row.before.statistic === row.after?.statistic && (
-            <Typography fontWeight={700}>{row.before.statistic}</Typography>
+            <Stack gap={0.25}>
+              {row.before.measure && row.before.measure === row.after?.measure && (
+                <Typography variant="body2">{row.before.measure}</Typography>
+              )}
+              <Typography fontWeight={700}>{row.before.statistic}</Typography>
+            </Stack>
           )}
           {row.before?.timeframe && row.before.timeframe === row.after?.timeframe && (
             <Typography variant="body2">
@@ -180,7 +187,7 @@ function Results({
           <Box component="details" key={row.relation}>
             <Box component="summary" sx={summary}>
               {t(key + 'omitted')} ·{' '}
-              {row.before?.measure || row.before?.statistic || row.relation.slice(0, 8)}
+              {row.before?.statistic || row.before?.measure || row.relation.slice(0, 8)}
             </Box>
             {body}
           </Box>
@@ -266,16 +273,19 @@ function Consequences({ item, data }: Loaded) {
     <Stack gap={1.25}>
       <Results item={item} data={data} source={false} />
       <Divider />
-      <Typography variant="h6">{t(key + 'card')}</Typography>
       {card ? (
         <>
-          <Typography fontWeight={700}>{card.question}</Typography>
+          <Typography fontWeight={700}>
+            {t(key + 'card')} · {card.question}
+          </Typography>
           {(['wording', 'limits'] as const).map((f) => (
             <Stack key={f} gap={0.5} sx={fields.has(f) ? inset : {}}>
-              <Typography variant="body2" fontWeight={700}>
-                {t('practitionerCard.' + f)}
-                {fields.has(f) && ' · ' + t(key + 'cited')}
-              </Typography>
+              {(f === 'limits' || fields.has(f)) && (
+                <Typography variant="body2" fontWeight={700}>
+                  {t('practitionerCard.' + f)}
+                  {fields.has(f) && ' · ' + t(key + 'cited')}
+                </Typography>
+              )}
               <Typography variant="body2">{card[f]}</Typography>
             </Stack>
           ))}
@@ -499,7 +509,7 @@ function CompareBody({ item, change, data, close }: { close: (saved: boolean) =>
         )}
         {step < 2 && (
           <Button sx={{ mt: 2 }} fullWidth variant="outlined" onClick={() => setStep(step + 1)}>
-            {t(key + (step ? 'next' : 'check'))}
+            {t(key + (step ? (item.received && !data.opinion ? 'give' : 'next') : 'check'))}
           </Button>
         )}
       </DialogContent>
