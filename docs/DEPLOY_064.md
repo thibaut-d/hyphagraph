@@ -1,14 +1,26 @@
 # Mise en ligne d’AlgiaGraph · Recherche et Médecin
 
-**Préparation uniquement · 27 décembre 2026.** La production reste sur `demo-20261227-151455`. Aucun déclenchement programmé. [Suivi UX-DEC-22 et 23](../TODO.md#mise-en-production--27-décembre-2026).
+**Mise en ligne vérifiée le 27 décembre 2026.** [Suivi UX-DEC-22 et 23](../TODO.md#mise-en-production--27-décembre-2026). Cette opération est terminée. Ne pas la relancer.
 
-La cible est le commit contrôlé sur [dev](https://dev.algiagraph.com/about/physician), `b6f58e81bb1452134ed4cb435066814a7172ebfc`. Elle réunit Médecin `53f62371` et Recherche `b9d3f12a`. Le serveur sert [algiagraph.com](https://algiagraph.com) avec la pile Docker `hyphagraph-demo`. La procédure est celle du [guide du VPS](DEPLOY.md#0-demo-and-dev-on-the-ovh-vps-current-setup).
+Le tag `demo-20261227-160205` du VPS pointe sur le commit contrôlé sur [dev](https://dev.algiagraph.com/about/physician), `b6f58e81bb1452134ed4cb435066814a7172ebfc`. Il réunit Médecin `53f62371` et Recherche `b9d3f12a`. Le serveur sert [algiagraph.com](https://algiagraph.com) avec la pile Docker `hyphagraph-demo`. La procédure est celle du [guide du VPS](DEPLOY.md#0-demo-and-dev-on-the-ovh-vps-current-setup).
 
-## Décision proposée
+## Résultat de la bascule
 
-Réserver 45 minutes le **13 janvier 2027 de 10 h à 10 h 45, heure de Paris**, après la rencontre ANALGESIA du 12. Créneau indicatif, à confirmer avec Thibaut. La répétition du 7 et la rencontre disposent déjà de la version commune sur dev. Un changement de candidat ou de version publique exige de refaire la comparaison des migrations.
+| Le 27 décembre, heure de Paris | Contrôle |
+|---|---|
+| 17 h 01 min 29 s | Début de la protection des écritures sur le seul hôte public. Lectures disponibles, POST bloqués (503), traitements et déploiements verrouillés. |
+| 17 h 01 min 34 s | Première sauvegarde 058. Relecture complète et restauration dans un PostgreSQL 16 sans réseau. Les 36 empreintes correspondent à la base publique. Conteneur jetable supprimé. |
+| 17 h 03 min 28 s | Deuxième sauvegarde 058 par le script de déploiement, avant démarrage des nouvelles images. Relecture intégrale vérifiée. |
+| 17 h 04 min 04 s | Publication vérifiée sur le VPS. Le précédent tag est `demo-20261227-151455`. La base publique passe de `058_evidence_opinions` à `064_fields_has` sans changement de conteneur. |
+| 17 h 05 min 17 s | Dernière comparaison identique. Écritures rétablies, configuration initiale du proxy vérifiée, quatre verrous libérés. Les sept lectures et trois actions privées exigent une connexion (401). Les conteneurs sont sains et dev reste protégé. |
 
-## Ce qui a été vérifié
+Les deux archives privées du VPS (mode 0600) sont `/srv/backups/hyphagraph/hyphagraph-20261227T160134Z-pre-common-064.dump` et `/srv/backups/hyphagraph/hyphagraph-20261227T160328Z-pre-demo-20261227-160205.dump`. **Les écritures ont repris. Toute restauration doit tenir compte des modifications ultérieures.**
+
+Les quatre relevés des 36 tables, avant, après restauration isolée, après migration et juste avant réouverture, ont la même empreinte SHA-256 `838b90fb4fcf9d2a331ec8193b9fd437d202a64c5c5f03d6608051cb535e178a`. Les 3 430 sources, 8 524 révisions de sources, 27 140 relations et 27 697 révisions de relations sont conservées. Le compteur public de 26 713 relations correspond au [filtre des révisions courantes, confirmées et non rejetées](../backend/app/services/query_predicates.py#L19).
+
+Essayer le [guide Médecin](https://algiagraph.com/about/physician), [Orienter](https://algiagraph.com/?mode=physician&care=referral) et [l’article sur l’acupuncture](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia&claim=282437f2171d1406&relation=58b10d30-f3d4-40ba-b533-f1a4ee025d48). Chrome a vérifié dix variantes en français à 320, 390 et 1 366 px et en anglais à 390 et 1 366 px. Les liens de citation, le bandeau IA, la trace de correction et l’avertissement d’édition périmée ont été contrôlés. Les 124 passages HAS sont disponibles. Recherche retrouve le tableau 2, ligne 9, colonne 4 et demande une connexion pour proposer une correction. Aucune habilitation ni publication créée sur le site.
+
+## État de départ et répétition avant migration
 
 | Contrôle du 27 décembre | Production | Développement |
 |---|---|---|
@@ -25,7 +37,9 @@ Réserver 45 minutes le **13 janvier 2027 de 10 h à 10 h 45, heure de Paris**, 
 - La dernière archive observée, `hyphagraph-20261227T151527Z-pre-demo-20261227-151455.dump`, a été lue intégralement. Elle précède le passage à 058. Elle ne constitue pas le point de retour de cette opération.
 - Le [contrôle SQL en lecture seule](../scripts/verify-058-to-064.sql) a produit 36 empreintes sur chaque schéma. Avec la version candidate, les 1 369 tests serveur et 152 tests d’interface passent. Le parcours de publication et de retrait a été vérifié sur des comptes fictifs isolés. Aucune validation clinique ne découle de ces essais.
 
-## Déroulement le jour retenu
+## Procédure archivée du passage de 058 à 064
+
+Les consignes ci-dessous documentent les contrôles de cette opération. Elles ne s’appliquent qu’à son état de départ, avant la reprise des écritures.
 
 1. **Avant de lancer quoi que ce soit**, confirmer le créneau et le responsable avec les sessions en cours. Depuis `/srv/hyphagraph`, relever `bash scripts/demo.sh status`, `git status -sb`, le commit du candidat, la version publique et la révision unique de sa base. Vérifier les images précédentes et l’espace libre. Suspendre si la référence publique a changé, si le dépôt a des changements concurrents, si un traitement est actif ou si un contrôle échoue.
 2. **Protéger les écritures.** Réserver une fenêtre de maintenance avec fermeture effective des écritures publiques et des traitements automatiques. Laisser accessibles les lectures requises par la sonde. Contrôler les sessions et les travaux `PENDING` ou `RUNNING` avant la sauvegarde et jusqu’à la fin des vérifications. Le script de déploiement ne garantit pas cette protection. En particulier, il traite un échec de lecture des travaux comme zéro. Ne pas forcer.

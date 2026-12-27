@@ -11,14 +11,23 @@
   Lectures seules sur le VPS. Empreintes des deux guides HAS et des
   124 révisions associées concordantes. Conserver les 27 140 relations
   publiques, sans remplacer la base par les 25 488 relations de dev.
-  Le dernier dump vérifié précède 058. Aucun déploiement programmé.
-- [ ] UX-DEC-23 · `scripts/demo.sh:89` · Créneau proposé le 13 janvier
-  2027 de 10 h à 10 h 45 à Paris, à confirmer avec Thibaut. Avant mise en
-  ligne, vérifier la référence active et l’absence de traitements, garantir
-  une fenêtre sans écritures, sauvegarder 058 et tester sa restauration
-  sur une base jetable. Le retour automatique peut écraser les nouvelles
-  écritures. Reporter si elles ne sont pas protégées. Vérifier les 36
-  empreintes, les accès anonymes et les deux parcours avant réouverture.
+  Au moment de cette préparation, la dernière archive précédait 058.
+- [x] UX-DEC-23 · `scripts/demo.sh:89` · En ligne le 27 décembre 2026 à
+  17 h 04 min 04 s à Paris (16 h 04 min 04 s UTC). Tag sur le VPS
+  `demo-20261227-160205`, commit `b6f58e81bb1452134ed4cb435066814a7172ebfc`.
+  Passage de `demo-20261227-151455` à `064_fields_has` sur la base publique.
+  Deux sauvegardes 058 relues dont une restaurée en isolation. Empreintes
+  des 36 tables identiques avant, sur la copie, après et avant réouverture.
+  Les 3 430 sources et 27 140 relations en base sont conservées. Dev inchangé.
+  **Écritures rétablies à 17 h 05 min 17 s à Paris.** Verrous libérés,
+  proxy rétabli, services sains. Les sept lectures et trois actions privées
+  exigent une connexion (401). Les 124 passages HAS sont disponibles.
+  Chrome FR/EN, 50 essais sur 10 variantes, citations, bandeau IA, trace de
+  correction et retour à l’article vérifiés. Aucune fiche publiée. Le retrait
+  a été testé en isolation. Captures dans `.temp/releve-decembre-2026/prod-064/release/`.
+  Essayer le [guide](https://algiagraph.com/about/physician),
+  [Orienter](https://algiagraph.com/?mode=physician&care=referral) et
+  [Recherche · tableau 2, ligne 9, colonne 4](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia&claim=282437f2171d1406&relation=58b10d30-f3d4-40ba-b533-f1a4ee025d48).
 
 ## Common development deployment · 27 December 2026 UTC
 
