@@ -212,6 +212,18 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   sets equal. Schema 065 unchanged. Anonymous private GET and POST return
   401, all locks free. No new editorial or clinical history event.
 
+- [ ] LIB-PERF · Integrate the tested graph/API delivery with LIB-PASSAGE
+  first, then the light index, verified batches 14–33 and dated histories.
+  Extraction owns the sequential snapshot window. Announce pauses and
+  openings in lib-i/avancement.md. Preserve the private dev tree and
+  the 42 published URLs. Check source pairs, graph, filters and both
+  modes, and confirm the 40 tables, write protection and rollback at
+  every switch. Dates must come from the actual public release.
+- [ ] LIB-WEB · Rehearse a temporary web upstream on an isolated network.
+  Keep the API unchanged only when its files and deployment settings match.
+  Check continuous reads, assets of already open tabs, gate and rollback.
+  Use the full versioned release if this cannot be verified in time.
+
 - [ ] LIB-PASSAGE · Next integration window. Commit `d145669c` on public
   `34e40194` applies cleanly to `33926063` in a dry run. Verify the question
   graph, both exact claim and relation anchors, source excerpts, full graph
