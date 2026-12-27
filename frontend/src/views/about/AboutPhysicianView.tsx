@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router-dom';
 import type { CareEntry } from '../../api/physicianExamples';
 import { AboutTitle, SectionTitle } from '../../components/about/AboutBlocks';
+import { PhysicianNeeds } from '../../components/research/PhysicianNeeds';
 
 const entries: CareEntry[] = ['diagnosis', 'treatment', 'referral', 'followup'];
 
@@ -11,6 +12,7 @@ export function AboutPhysicianView() {
   return (
     <Stack gap={4} sx={{ maxWidth: 860 }}>
       <AboutTitle lead={t('about.physician.lead')}>{t('about.physician.title')}</AboutTitle>
+      <PhysicianNeeds />
       <Box component="section">
         <SectionTitle>{t('physicianFind.guideTitle')}</SectionTitle>
         <Typography sx={{ mb: 1.5 }}>{t('physicianFind.guideText')}</Typography>

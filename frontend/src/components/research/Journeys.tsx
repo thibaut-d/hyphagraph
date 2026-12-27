@@ -16,6 +16,7 @@ import { CardLinks } from './PublishedCards';
 import { ExampleSources } from './PhysicianPathways';
 import { StudyPanel } from './StudyPanel';
 import { studyReading } from './studyReading';
+import { physicianNeed } from './physicianDiscovery';
 
 export function ReadingModes() {
   const { t } = useTranslation();
@@ -73,6 +74,7 @@ export function Physician({
   const [params] = useSearchParams();
   const { t, i18n } = useTranslation();
   const context = params.get('context');
+  const need = physicianNeed(slug, context);
   const selection = studyReading(slug, reading, params);
   const examples = useAsyncResource({ deps: [], load: listPhysicianExamples });
   const publications = useAsyncResource({
@@ -136,7 +138,7 @@ export function Physician({
         component="h1"
         sx={{ fontSize: { xs: 21, sm: 30 }, textWrap: 'balance' }}
       >
-        {example ? example.pair.question[lang] : title}
+        {example ? example.pair.question[lang] : need ? t('physicianNeeds.' + need) : title}
       </Typography>
       <ReadingModes />
       <StudyPanel selection={selection} physician />

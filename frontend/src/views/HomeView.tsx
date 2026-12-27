@@ -32,6 +32,7 @@ import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
 import { studyFor } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
+import { PhysicianNeeds } from '../components/research/PhysicianNeeds';
 
 export function HomeView() {
   const [params] = useSearchParams();
@@ -191,6 +192,7 @@ function ResearchHome() {
           {t('physicianFind.reset')}
         </Link>
       )}
+      {physician && !emptyGraph && <PhysicianNeeds query={term} />}
       {questions.length > 0 && (
         <SectionCard title={t('physicianFind.questions')} subtitle={t('physicianFind.hint')}>
           <Stack divider={<Divider />}>
@@ -216,11 +218,6 @@ function ResearchHome() {
               </ListItemButton>
             ))}
           </Stack>
-        </SectionCard>
-      )}
-      {physician && !inPathway && (
-        <SectionCard title={t('physicianFind.paths')} subtitle={t('physicianFind.pathInfo')}>
-          <PhysicianPathways query={term} />
         </SectionCard>
       )}
       {!query && !emptyGraph && !physician && (
@@ -334,6 +331,11 @@ function ResearchHome() {
           </Button>
         </SectionCard>
         <Stack gap={2}>
+          {physician && !inPathway && (
+            <SectionCard title={t('physicianFind.paths')} subtitle={t('physicianFind.pathInfo')}>
+              <PhysicianPathways query={term} />
+            </SectionCard>
+          )}
           <SectionCard title={t('research.corpus')}>
             <Stack divider={<Divider />}>
               {['entities', 'sources', 'relations'].map((key, i) => {
