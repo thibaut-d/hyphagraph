@@ -196,7 +196,7 @@ describe("SourceDetailView rendering", () => {
 
       const highlightedRow = document.getElementById("relation-rel-2");
       expect(highlightedRow).toHaveAttribute("data-highlighted", "true");
-      expect(screen.getByText("Requested from evidence trace")).toBeInTheDocument();
+      expect(screen.getByText("Your selection")).toBeInTheDocument();
       expect(screen.getByText("Aspirin inhibits cyclooxygenase in platelets.")).toBeInTheDocument();
 
       await waitFor(() => {

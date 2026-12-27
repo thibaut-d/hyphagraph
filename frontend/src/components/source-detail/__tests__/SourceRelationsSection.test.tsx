@@ -42,8 +42,8 @@ describe("SourceRelationsSection", () => {
   });
 
   it.each([
-    ["fr", "Autre relation", "Élément de preuve mis en évidence : Autre relation", "Soutient", "Neutre"],
-    ["en", "Other relation", "Highlighted evidence target: Other relation", "Supports", "Neutral"],
+    ["fr", "Énoncé", "Votre sélection · Énoncé", "Soutient", "Neutre"],
+    ["en", "Statement", "Your selection · Statement", "Supports", "Neutral"],
   ])("localizes the other kind without changing targets or filters in %s", async (language, label, title, supports, neutral) => {
     await i18n.changeLanguage(language);
     const target = makeRelation({ kind: "other", direction: null, notes: "HAS · R.106" });
@@ -72,6 +72,29 @@ describe("SourceRelationsSection", () => {
     expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", "/relations/relation-1");
     expect(target.kind).toBe("other");
   });
+
+  it.each([["fr", "Votre sélection"], ["en", "Your selection"]])(
+    "links to the indexed locator and preserves the verification note in %s",
+    async (language, selected) => {
+      await i18n.changeLanguage(language);
+      const locator = "HAS 2025 · R.106 · p. 30 · AE";
+      const assertion = locator + " — Texte indexé — seconde partie.";
+      const target = makeRelation({
+        kind: "other", direction: null, scope: { guidance_key: "fm/R.106" },
+        evidence_context: { assertion_text: assertion },
+        notes: assertion + " · Indexation automatique à vérifier.",
+      });
+      render(
+        <MemoryRouter>
+          <SourceRelationsSection relations={[target]} relationsError={null} highlightedRelationId={target.id} />
+        </MemoryRouter>,
+      );
+      expect(screen.getByText(selected)).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: locator })).toHaveAttribute("href", "/relations/relation-1");
+      expect(screen.getByText("Texte indexé — seconde partie. · Indexation automatique à vérifier.")).toBeInTheDocument();
+      expect(screen.queryByText(/Autre relation|Other relation|evidence trace|trace des preuves/)).toBeNull();
+    },
+  );
 
   it("links relation rows to the relation detail page", () => {
     render(
@@ -102,7 +125,7 @@ describe("SourceRelationsSection", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("Requested from evidence trace")).toBeInTheDocument();
+    expect(screen.getByText("Your selection")).toBeInTheDocument();
     expect(screen.getByText("A highlighted passage from the source.")).toBeInTheDocument();
   });
 
