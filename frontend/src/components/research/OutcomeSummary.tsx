@@ -198,17 +198,9 @@ export function OutcomeSummary({
                 ) : (
                   <DirectionCounts claim={claim} compact />
                 )}
-                {located.map((r) => (
+                {[...located, ...abstracts].map((r) => (
                   <Stack key={r.id}>
                     <OriginalPassage relation={r} showNote />
-                    <Button sx={{ alignSelf: 'start' }} onClick={() => open(claim, r.id)}>
-                      {t('outcomes.audit')}
-                    </Button>
-                  </Stack>
-                ))}
-                {abstracts.map((r) => (
-                  <Stack key={r.id}>
-                    <OriginalPassage relation={r} />
                     <Button sx={{ alignSelf: 'start' }} onClick={() => open(claim, r.id)}>
                       {t('outcomes.audit')}
                     </Button>

@@ -3,7 +3,12 @@ import Open from '@mui/icons-material/OpenInNewRounded';
 import { useTranslation } from 'react-i18next';
 import type { RelationRead } from '../../types/relation';
 import { DirectionBadge } from '../ui';
-import { abstractLocation, originalPassage, transcriptionReference } from './readingTrail';
+import {
+  abstractLocation,
+  assertionText,
+  originalPassage,
+  transcriptionReference,
+} from './readingTrail';
 
 type Props = { relation: RelationRead };
 
@@ -31,10 +36,18 @@ export function OriginalPassage({
         gap={0.75}
         sx={{ borderLeft: 3, borderColor: 'divider', pl: 1.5, overflowWrap: 'anywhere' }}
       >
-        <Typography variant="body2" fontWeight={700}>
-          {t('abstractMatch.transcript', { line: ref.line })}
-        </Typography>
         <Typography variant="body2">{t('abstractMatch.transcriptLimit')}</Typography>
+        <Box component="details" open={expanded} key={ref.relation_revision_id}>
+          <Box
+            component="summary"
+            sx={{ cursor: 'pointer', color: 'primary.main', fontWeight: 700, py: 1.25 }}
+          >
+            {t('abstractMatch.transcript', { line: ref.line })}
+          </Box>
+          <Typography variant="body2" sx={{ lineHeight: 1.65 }}>
+            {assertionText(relation)}
+          </Typography>
+        </Box>
         <Link
           href={ref.url}
           target="_blank"

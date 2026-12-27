@@ -211,7 +211,7 @@
     "offset": "Caractères {{start}} à {{end}} du résumé importé, début à zéro et fin exclue",
     "open": "Vérifier sur PubMed",
     "transcript": "Transcription · ligne {{line}}",
-    "transcriptLimit": "Cette ligne provient des notes d’import. Le passage original reste à retrouver dans la publication citée.",
+    "transcriptLimit": "Cette transcription provient des notes d’import. Le passage original reste à retrouver dans la publication citée.",
     "reported": "Ouvrir la publication citée",
     "inspect": "Vérifier la transcription",
     "count_one": "{{count}} extrait retrouvé dans un résumé",

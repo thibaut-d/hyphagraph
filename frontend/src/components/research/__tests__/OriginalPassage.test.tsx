@@ -66,7 +66,9 @@ describe('reading a passage', () => {
       'href',
       'https://pmc.ncbi.nlm.nih.gov/articles/PMC987/',
     );
-    expect(screen.queryByText('Extracted claim')).toBeNull();
+    fireEvent.click(screen.getByText('abstractMatch.transcript'));
+    expect(screen.getByText('Extracted claim')).toBeVisible();
+    expect(screen.getByText('Extracted claim').tagName).not.toBe('BLOCKQUOTE');
     expect(transcriptionReference({ ...extract, transcription_ref: ref })).toBeUndefined();
     expect(
       transcriptionReference({
