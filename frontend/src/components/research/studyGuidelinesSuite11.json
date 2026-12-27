@@ -3,23 +3,23 @@
   "addedOn": "2026-12-27",
   "entries": [
     {
-      "source": "European Medicines Agency (EMA)",
-      "edition": "RCP · § 5.1",
-      "title": "AQUIPTA (atogepant)",
-      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
-      "locator": "§ 5.1 · ELEVATE · 12 weeks",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2023-12-06",
+      "title": "AQUIPTA (atogépant) · CT-20443",
+      "url": "https://www.has-sante.fr/upload/docs/evamed/CT-20443_AQUIPTA_PIC_INS_AvisDef_CT20443.pdf#page=12",
+      "locator": "CT-20443 · p. 12 · ELEVATE · critère principal et critères secondaires 1 à 3",
       "statement": {
-        "fr": "Le RCP décrit l’essai ELEVATE sur 12 semaines chez des adultes avec migraine épisodique et échecs préventifs antérieurs.",
-        "en": "Product information describes the 12-week ELEVATE trial in adults with episodic migraine and prior preventive treatment failures."
+        "fr": "Sur douze semaines, ELEVATE distingue les jours mensuels de migraine, les jours mensuels de céphalée et les jours de prise d’un traitement de crise. Les jours de migraine constituent le critère principal.",
+        "en": "Over twelve weeks, ELEVATE distinguishes monthly migraine days, monthly headache days and days of acute treatment use. Monthly migraine days are the primary outcome."
       },
       "slug": "atogepant",
       "checked_on": "2026-12-27",
       "scope": "context",
       "limits": {
-        "fr": "Cet essai porte sur une population particulière et ne représente pas toutes les doses de la revue.",
-        "en": "This trial concerns a specific population and does not represent every dose in the review."
+        "fr": "L’essai concerne des adultes après échec de deux à quatre classes de traitements préventifs oraux. Sa moyenne sur douze semaines ne donne pas les écarts standardisés de la revue aux semaines 1 à 4 et 9 à 12.",
+        "en": "The trial enrolled adults after two to four oral preventive treatment classes had failed. Its twelve-week average does not give the review’s standardised differences for weeks 1–4 and 9–12."
       },
-      "kind": "regulatory"
+      "kind": "assessment"
     },
     {
       "source": "European Medicines Agency (EMA)",

@@ -75,33 +75,47 @@ describe('Guidance alongside study results', () => {
     ['vitamin-d', 'direct', 23, 'suppléments vitaminiques'],
     ['japanese-style-acupuncture', 'context', 23, 'Acupuncture'],
     ['ehp-30-pain-domain', 'context', 9, 'EHP-30'],
-  ] as const)('keeps the clinical scope and source page for %s', (slug, scope, page, section) => {
-    const topic = studyTopics().find((s) => s.slug === slug)!;
-    const item = topic.guidance.entries.find((s) => s.slug === slug)!;
-    expect(item.locator).toContain(section);
-    expect(new URL(item.url).hostname).toBe('www.has-sante.fr');
-    expect(new URL(item.url).hash).toBe('#page=' + page);
-    for (const language of ['fr', 'en'] as const) {
-      locale.language = language;
-      const view = render(
-        <StudyGuidance slug={slug} compilation={topic.compilation.outputSha256} />,
-      );
-      expect(view.container.querySelector('summary')).toHaveTextContent('studyGuidance.' + scope);
-      expect(view.container).toHaveTextContent(item.statement[language]);
-      expect(view.container).toHaveTextContent(item.limits[language]);
-      expect(view.container.querySelector('a')).toHaveAttribute('href', item.url);
-      view.unmount();
-    }
-    locale.language = 'fr';
-  });
+    ['erenumab', 'direct', 28, 'tableau 12', 'assessment'],
+    ['migraine-treatment-response', 'direct', 28, 'tableau 13', 'assessment'],
+    ['acute-migraine-specific-medication-days', 'direct', 28, 'tableau 13', 'assessment'],
+    ['atogepant', 'context', 12, 'ELEVATE', 'assessment'],
+  ] as const)(
+    'keeps the clinical scope and source page for %s',
+    (slug, scope, page, section, kind) => {
+      const topic = studyTopics().find((s) => s.slug === slug)!;
+      const item = topic.guidance.entries.find((s) => s.slug === slug)!;
+      expect(item.locator).toContain(section);
+      expect(new URL(item.url).hostname).toBe('www.has-sante.fr');
+      expect(new URL(item.url).hash).toBe('#page=' + page);
+      for (const language of ['fr', 'en'] as const) {
+        locale.language = language;
+        const view = render(
+          <StudyGuidance slug={slug} compilation={topic.compilation.outputSha256} />,
+        );
+        expect(item.scope).toBe(scope);
+        expect(view.container.querySelector('summary')).toHaveTextContent(
+          'studyGuidance.' + (kind ?? scope),
+        );
+        expect(view.container).toHaveTextContent(item.statement[language]);
+        expect(view.container).toHaveTextContent(item.limits[language]);
+        expect(view.container.querySelector('a')).toHaveAttribute('href', item.url);
+        view.unmount();
+      }
+      locale.language = 'fr';
+    },
+  );
   it('separates direct guidance from regulatory, public and context sources', () => {
     expect(added).toHaveLength(20);
     expect(added.filter((it) => it.scope === 'direct').map((it) => it.slug)).toEqual([
       'fecal-microbiota-transplantation',
       'gluten-free-diet',
+      'erenumab',
+      'migraine-treatment-response',
+      'acute-migraine-specific-medication-days',
     ]);
-    expect(added.filter((it) => it.scope === 'context')).toHaveLength(18);
-    expect(added.filter((it) => it.kind === 'regulatory')).toHaveLength(8);
+    expect(added.filter((it) => it.scope === 'context')).toHaveLength(15);
+    expect(added.filter((it) => it.kind === 'regulatory')).toHaveLength(4);
+    expect(added.filter((it) => it.kind === 'assessment')).toHaveLength(4);
     expect(added.find((it) => it.slug === 'occlusal-splints')?.kind).toBe('information');
   });
   it.each(added)(
