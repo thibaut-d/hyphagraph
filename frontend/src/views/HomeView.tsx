@@ -1,3 +1,4 @@
+import { ConsultationMatches } from '../components/research/ConsultationGuide';
 import { useEffect, useRef, useState } from 'react';
 import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -88,9 +89,16 @@ function ResearchHome() {
   const browsing = ['area', 'goal', 'facet'].some((key) => params.has(key));
   const isFrench = language === 'fr';
   const [input, setInput] = useState(query);
+  const pendingSearch = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function chooseLocalResult() {
+    // Cancel synchronously, before React Router commits the selected link.
+    if (pendingSearch.current !== null) clearTimeout(pendingSearch.current);
+  }
   const [catalogueText, setCatalogueText] = useState(() => params.get('catalog') ?? '');
   const catalogueInput = useRef<HTMLInputElement>(null);
-  useEffect(() => setInput(query), [query]);
+  // A local result can be chosen before the debounced search reaches the URL.
+  // Stop the pending query from replacing the visitor's new destination.
+  useEffect(() => setInput(query), [query, params]);
   const catalogParam = params.get('catalog');
   useEffect(() => setCatalogueText(catalogParam ?? ''), [catalogParam]);
   useEffect(() => {
@@ -107,7 +115,11 @@ function ResearchHome() {
         ),
       300,
     );
-    return () => clearTimeout(token);
+    pendingSearch.current = token;
+    return () => {
+      clearTimeout(token);
+      pendingSearch.current = null;
+    };
   }, [input, query, setParams, physician, params, inPathway]);
   const entities = useAsyncResource({
     deps: [query, language],
@@ -413,6 +425,14 @@ function ResearchHome() {
           {isFrench ? 'Explorer le thème' : 'Explore topic'} · {a[isFrench ? 'fr' : 'en']}
         </Button>
       ))}
+      {term && !emptyGraph && (
+        <ConsultationMatches
+          onChoose={chooseLocalResult}
+          term={term}
+          lang={isFrench ? 'fr' : 'en'}
+          physician={physician}
+        />
+      )}
       {questions.length > 0 && (
         <SectionCard title={t('physicianFind.questions')} subtitle={t('physicianFind.hint')}>
           <QuestionLinks>{questions.slice(0, 8).map(questionLink)}</QuestionLinks>
