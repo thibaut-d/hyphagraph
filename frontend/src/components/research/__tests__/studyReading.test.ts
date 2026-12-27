@@ -102,23 +102,44 @@ describe('Documentary selections', () => {
       expect(studyNotices(changed, lang)).toHaveLength(lang === 'fr' ? 1 : 2);
     },
   );
-  it('keeps 54 compilations, their distinct findings and both anchor origins', () => {
-    const entries = catalogue().filter((item) => item.batch <= 53);
-    expect(new Set(entries.map((t) => t.batch)).size).toBe(54);
-    expect(entries).toHaveLength(442);
+  it.each([
+    {
+      last: 53,
+      size: 442,
+      articles: 127,
+      blocks: 307,
+      snapshots: 30,
+      candidates: 370,
+      alerts: 212,
+    },
+    {
+      last: 73,
+      size: 642,
+      articles: 275,
+      blocks: 545,
+      snapshots: 140,
+      candidates: 260,
+      alerts: 220,
+    },
+  ])('keeps the readings and their origins through batch $last', (expected) => {
+    const entries = catalogue().filter((item) => item.batch <= expected.last);
+    expect(new Set(entries.map((t) => t.batch)).size).toBe(expected.last + 1);
+    expect(entries).toHaveLength(expected.size);
     const studies = studyTopics().slice(0, entries.length);
     const pins = studies.flatMap((t) => t.results);
-    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(884);
-    expect(new Set(pins.map((pin) => pin.pmid)).size).toBe(127);
-    expect(new Set(pins.map((pin) => pin.pmcid + '#' + pin.block)).size).toBe(307);
-    const added = studies.slice(242);
+    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(expected.size * 2);
+    expect(new Set(pins.map((pin) => pin.pmid)).size).toBe(expected.articles);
+    expect(new Set(pins.map((pin) => pin.pmcid + '#' + pin.block)).size).toBe(expected.blocks);
+    const added = studies.filter((_, i) => entries[i].batch > expected.last - 20);
     expect(added).toHaveLength(200);
     const newPins = added.flatMap((s) => s.results);
-    expect(newPins.filter((pin) => pin.anchorOrigin === 'snapshot')).toHaveLength(30);
-    expect(newPins.filter((pin) => pin.anchorOrigin === 'local_jats_numeric_match')).toHaveLength(
-      370,
+    expect(newPins.filter((pin) => pin.anchorOrigin === 'snapshot')).toHaveLength(
+      expected.snapshots,
     );
-    expect(added.flatMap((s) => s.alerts ?? [])).toHaveLength(212);
+    expect(newPins.filter((pin) => pin.anchorOrigin === 'local_jats_numeric_match')).toHaveLength(
+      expected.candidates,
+    );
+    expect(added.flatMap((s) => s.alerts ?? [])).toHaveLength(expected.alerts);
     for (const study of added) {
       expect(study.guidance.entries.filter((e) => e.slug === study.slug)).toMatchObject([
         { scope: 'context' },

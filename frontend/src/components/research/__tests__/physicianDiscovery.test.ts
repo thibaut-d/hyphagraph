@@ -37,12 +37,19 @@ describe('public physician discovery', () => {
       'pain-interference',
       'mcgill-pain-questionnaire',
       'tender-points',
+      'peripheral-magnetic-stimulation',
     ]);
     expect(slugs('BASFI')).toContain('axial-spondyloarthritis');
     expect(slugs('BASFI')).toContain('basfi');
   });
   it.each([
     ['SII TMF', 'fecal-microbiota-transplantation'],
+    ['ATM sexe', 'sex'],
+    ['TMD prognosis', 'sex'],
+    ['SII placebo Rome I', 'placebo-response'],
+    ['IBS herbal placebo', 'placebo-response'],
+    ['SII prévalence', 'general-population'],
+    ['IBS population prevalence', 'general-population'],
     ['IBS gluten-free', 'gluten-free-diet'],
     ['ATM gouttières occlusales', 'occlusal-splints'],
     ['kiné axSpA', 'physical-therapy'],
@@ -116,8 +123,21 @@ describe('public physician discovery', () => {
       'sham-acupuncture',
       'dropout-rate',
       'analgesic-use',
+      'acupuncture-based-combined-therapy',
+      'diarrhea-predominant-irritable-bowel-syndrome',
+      'japanese-style-acupuncture',
+      'combined-acupuncture-and-moxibustion',
+      'acupuncture-related-therapies',
+      'acupuncture-plus-massage',
+      'acupuncture-with-chinese-herbal-medicine',
+      'chronic-neck-pain',
+      'simple-needling-therapy',
     ]);
-    expect(slugs('acupuncture fibromyalgie')).toEqual(['fibromyalgia', 'well-being']);
+    expect(slugs('acupuncture fibromyalgie')).toEqual([
+      'fibromyalgia',
+      'well-being',
+      'acupuncture-plus-massage',
+    ]);
   });
   it('finds further selections by slug, question and suggestion UUID without a favourites list', () => {
     const extra = {
@@ -131,6 +151,7 @@ describe('public physician discovery', () => {
       expect(slugs('additional topic')).toEqual([extra.slug]);
       for (const study of studyTopics()) {
         expect(slugs(study.question.fr)).toContain(study.slug);
+        expect(slugs(study.question.en)).toContain(study.slug);
         expect(matchingStudies('unknown synonym', [study.entity])).toEqual([study]);
       }
     } finally {
