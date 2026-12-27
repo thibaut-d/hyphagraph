@@ -1,7 +1,7 @@
 {
   "model": "GPT-6 (Codex)",
   "date": "2026-12-27",
-  "outputSha256": "f231e6af13c14a098f3a98cd057ea71e76a75a29f6cbea18ffbcabd73adcd5b9",
+  "outputSha256": "4fd0190fb6538748e43dd1b03c4d05469aa3ad1185ef04364cfc249cd77d8405",
   "topics": [
     {
       "slug": "sling-exercise-therapy",
@@ -1506,8 +1506,8 @@
         "en": "Acupuncture in chronic low back pain — what happened to dropout?"
       },
       "answer": {
-        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Acupuncture ».",
-        "en": "Neither analysis shows a clear difference for Acupuncture."
+        "fr": "Les deux comparaisons ne montrent pas d’écart net sur les abandons du traitement entre l’acupuncture seule et les traitements médicamenteux ou non médicamenteux. Les estimations sont très imprécises.",
+        "en": "Neither comparison shows a clear difference in treatment dropout between acupuncture alone and drug or non-drug therapy. Both estimates are very imprecise."
       },
       "limits": {
         "fr": "Certaines comparaisons reposent sur un seul essai. Les intervalles ne permettent pas d’établir l’équivalence.",
@@ -1568,19 +1568,19 @@
           "pmcid": "PMC10448023",
           "anchorOrigin": "local_jats_numeric_match",
           "contextStart": 0,
-          "contextLength": 64,
+          "contextLength": 65,
           "contextKind": "row",
           "block": "tbl0002",
-          "position": 31,
+          "position": 11,
           "column": null,
           "document": "515cf271a8db6d04ca64da4222a285e05fd278c70e2bb9ad86f11e3d1a684ddb",
-          "excerpt": "3b68a1472401e4c8a0e86a875a3974b1c08e3829ab8369f35fcf9d939109ba00",
+          "excerpt": "ce6878162f543baed352663e4a8800853402e0d5a004e7cdff8cbcf0c31a97ed",
           "direction": "contradicts",
           "author": "Giovanardi",
           "year": "2023",
           "locator": {
-            "fr": "Tableau 2 · ligne 31",
-            "en": "Table 2 · row 31"
+            "fr": "Tableau 2 · ligne 11",
+            "en": "Table 2 · row 11"
           },
           "comparator": {
             "fr": "Traitement médicamenteux",

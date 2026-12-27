@@ -1,7 +1,7 @@
 {
   "model": "GPT-6 (Codex)",
   "date": "2026-12-27",
-  "outputSha256": "75ce6e2128c12349febbf7b726e604d9c961275ca186ac276694fcc00eab4ae7",
+  "outputSha256": "a33ae44409cf729da61e0dcc0b97529501a397c494c7480c29c44478b4981309",
   "topics": [
     {
       "slug": "non-selective-nsaids",
@@ -405,8 +405,8 @@
         "en": "Ankylosing spondylitis and mSASSS progression — what do radiographs show?"
       },
       "answer": {
-        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Anti-TNF ».",
-        "en": "Neither analysis shows a clear difference for TNF inhibitors."
+        "fr": "À 2 ans et à 4 ans ou plus, les analyses principales ne montrent pas d’écart net de progression du score mSASSS entre les patients sous anti-TNF et ceux sans biothérapie antérieure.",
+        "en": "At 2 years and at 4 years or more, the main analyses show no clear difference in mSASSS progression between patients on TNF inhibitors and biologic-naive patients."
       },
       "limits": {
         "fr": "Cohortes et prolongations ouvertes avec témoins parfois historiques. Faible certitude, les analyses ne prouvent pas un effet structurel.",
@@ -505,8 +505,8 @@
         "en": "Ankylosing spondylitis and syndesmophyte count — what do radiographs show?"
       },
       "answer": {
-        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Anti-TNF ».",
-        "en": "Neither analysis shows a clear difference for TNF inhibitors."
+        "fr": "À 2 et 8 ans, les analyses ne montrent pas d’écart net dans l’évolution du nombre de syndesmophytes entre les patients sous anti-TNF et ceux sans biothérapie antérieure.",
+        "en": "At 2 and 8 years, the analyses show no clear difference in the change in syndesmophyte count between patients on TNF inhibitors and biologic-naive patients."
       },
       "limits": {
         "fr": "Cohortes et prolongations ouvertes avec témoins parfois historiques. Faible certitude, les analyses ne prouvent pas un effet structurel.",
