@@ -4,6 +4,7 @@ import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
+from uuid import UUID
 
 from pydantic import TypeAdapter
 from sqlalchemy import and_, case, func, or_, select
@@ -11,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.source_revision import SourceRevision
 from app.schemas.passage import (
+    ArticleCandidateEntry,
     ArticleIndex,
     ArticleLocation,
     PassageIndexEntry,
@@ -27,6 +29,7 @@ from app.services.abstract_location import (
 
 INDEX = Path(__file__).resolve().parents[2] / "data" / "publication_passages.json"
 ARTICLES = INDEX.with_name("article_locations.json")
+CANDIDATES = INDEX.with_name("article_candidates.json")
 
 
 def digest(data: object) -> str:
@@ -84,6 +87,59 @@ def attach_article(ref: TranscriptionRef, key: str, title: str, doi: str, note: 
         ref.article = ArticleLocation(
             **point.model_dump(), excerpt=excerpt, document_sha256=entry.document_sha256
         )
+
+
+@lru_cache(maxsize=1)
+def candidate_index() -> dict[UUID, ArticleCandidateEntry]:
+    entries = TypeAdapter(list[ArticleCandidateEntry]).validate_json(CANDIDATES.read_bytes())
+    index = {entry.relation_id: entry for entry in entries}
+    if len(index) != len(entries):
+        raise ValueError("Ambiguous relation in JATS candidate index")
+    for entry in entries:
+        point = entry.candidate
+        if digest(point.excerpt) != point.excerpt_sha256:
+            raise ValueError("Invalid JATS candidate excerpt")
+    return index
+
+
+def attach_candidate(
+    ref: TranscriptionRef, relation: RelationRead, key: str, title: str, doi: str | None
+) -> None:
+    """Resolve an independently selected JATS span. Never infer a match from statistics."""
+    if (
+        ref.ambiguous
+        or ref.article
+        or not ref.pmcid
+        or not relation.created_with_llm
+        or relation.status != "confirmed"
+        or {role.relation_revision_id for role in relation.roles} != {ref.relation_revision_id}
+    ):
+        return
+    entry = candidate_index().get(relation.id)
+    if (
+        not entry
+        or entry.source_id != relation.source_id
+        or entry.source_revision_id != ref.source_revision_id
+        or entry.relation_revision_id != ref.relation_revision_id
+        or entry.line != ref.line
+        or entry.pmid != ref.pmid
+        or entry.pmcid != ref.pmcid
+        or entry.doi != doi
+        or entry.title_sha256 != digest(title)
+        or entry.finding_sha256 != key
+        or not any(role.entity_slug == entry.subject for role in relation.roles)
+    ):
+        return
+    edition = article_index().get(ref.pmid)
+    if edition and (
+        edition.pmcid != ref.pmcid
+        or edition.doi != doi
+        or edition.document_sha256 != entry.candidate.document_sha256
+        or key in edition.ambiguous
+        or key in edition.matches
+    ):
+        return
+    ref.article_candidate = entry.candidate.model_copy()
 
 
 @lru_cache(maxsize=1)
@@ -171,6 +227,6 @@ async def attach_passages(db: AsyncSession, readings: list[RelationRead]) -> Non
             if not relation.abstract_match:
                 relation.transcription_ref = abstract.transcription_ref(assertion, revision)
                 if ref := relation.transcription_ref:
-                    attach_article(
-                        ref, key, source.title, source.source_metadata.get("doi"), assertion
-                    )
+                    doi = source.source_metadata.get("doi")
+                    attach_article(ref, key, source.title, doi, assertion)
+                    attach_candidate(ref, relation, key, source.title, doi)
