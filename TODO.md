@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-27`, after PAIN-MA-272) contains 2,895
-selected sources, 21,100 active relations, 701 sources with zero admitted
+The last verified snapshot (`2026-12-27`, after PAIN-MA-274) contains 2,895
+selected sources, 21,154 active relations, 684 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-272/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-274/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -5252,14 +5252,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,100 active relations, 701 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-272/verifie.csv`.
   - PMIDs: 25418272, 25401226, 25388909, 25351868, 25270018, 25213130, 25199851, 25060517, 24942602, 24909809.
-- [ ] PAIN-MA-273 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-273 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:03:28Z | Done: 2026-12-27T00:09:58Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-273/BRIEF.md` (axial spondyloarthritis brief as in
+    PAIN-MA-99, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 200k tokens in all.
+  - group a: the diastolic function rows of 24655534 are kept. 24718959 (effect sizes without interval), 24673577, 24618070 and 24506823 (no estimates printed) stay without relation. Unpaywall: five closed; a CommentIn on 24506823 (24576268) is a comment, not an update.
+  - group b: set to uncertain the Caucasian -238AA row of 23831259 (identical to the overall estimate) and the IL-1RN row of 23765978 (odds ratios not attributed to contrasts; bronze PDF answered 404). The other TNF-alpha rows and the anti-TNF response rows of 23715113 are kept. 24261772 (no estimates) and 23803306 (no estimates; the gold SAGE PDF answered a Cloudflare 403) stay without relation. Unpaywall: three closed, one gold, one bronze.
+  - All ten sources are abstract only (Europe PMC lists none in PMC; no other review versions found). Drafters' deferrals accepted: see disposition.csv (no estimates, effect sizes without interval, per-study prevalences, unattributed odds ratios, heterogeneity).
+  - Admitted 19 of 19 under the ingestion lock, after a demo backup (`hyphagraph-20261227T000715Z-pre-pain-ma-273.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 19: 17 supporting, 2 uncertain.
+  - Entity resolution: none. New slugs to watch: tnf-alpha-863-c-a-polymorphism, il1rn-rs315952.
+  - Corpus after: 21,143 active relations, 688 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-273/verifie.csv`.
   - PMIDs: 24718959, 24673577, 24655534, 24618070, 24506823, 24261772, 23831259, 23803306, 23765978, 23715113.
-- [ ] PAIN-MA-274 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-274 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:03:31Z | Done: 2026-12-27T00:10:00Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-274/BRIEF.md` (axial spondyloarthritis brief as in
+    PAIN-MA-99, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 200k tokens in all.
+  - group a: set to uncertain the cohort rows of 22887649 (single case-control cohort; reference group read by the drafter); its meta-analysis HLA-B60 row is kept. Anti-TNF ASAS20 rows of 23686218 are kept (green copy on arca.fiocruz.br answered 502). 23412168, 22717291 and 22661255 (no estimates; 22661255's indexed title names the wrong cytokine) stay without relation. Unpaywall: four closed, one green.
+  - group b: set to uncertain the HLA-B*2706 row of 22324941 (comparison group inferred). IL-23R rows of 22089529 are kept (risk allele and effects model not stated, noted). 22272576 and 22128865 (bare P values, primary studies; 22128865 has an unread erratum) and the Cochrane review 22071858 (rheumatoid arthritis only, no pooled estimate; cochranelibrary.com answered 419) stay without relation. Unpaywall: four closed, one without DOI.
+  - All ten sources are abstract only (Europe PMC lists none in PMC; no other review versions found). Drafters' deferrals accepted: see disposition.csv (no estimates, bare P values, raw proportions, interaction statistics without interval, primary studies).
+  - Admitted 11 of 11 under the ingestion lock, after a demo backup (`hyphagraph-20261227T000855Z-pre-pain-ma-274.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 11: 5 supporting, 4 uncertain, 2 neutral.
+  - Entity resolution: none. New slugs to watch: hla-b60, hla-b27-hla-b60-double-positivity.
+  - Corpus after: 21,154 active relations, 684 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-274/verifie.csv`.
   - PMIDs: 23686218, 23412168, 22887649, 22717291, 22661255, 22324941, 22272576, 22128865, 22089529, 22071858.
-- [ ] PAIN-MA-275 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-275 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:03:33Z | Done: 2026-12-27T00:09:57Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-275/BRIEF.md` (axial spondyloarthritis brief as in
+    PAIN-MA-99, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 200k tokens in all.
+  - group a: rows kept as drafted (IL-1 rows of 21962386, ERAP1 rows of 21877190 with the protective allele not named, the anti-TNF ASAS20 row of 21794432, the HLA-B*27 subtype rows of 21418777 scoped as carriage, the IL-23R rows of 21253733). Unpaywall: four closed, one without DOI.
+  - group b: set to uncertain the TNF-alpha rows of 19720680 (-308 estimate off the centre of its interval), the HLA-B27-positive -308 row of 20535510 (not robust, authors conclude no association) and the TNF blocker acute-phase row of 20360041 (garbled interval label). The cardiovascular rows of 20890982 and the NSAID row are kept. 21229357 (odds ratios without interval) stays without relation. Unpaywall: five closed.
+  - All ten sources are abstract only (Europe PMC lists none in PMC; no other review versions found). Drafters' deferrals accepted: see disposition.csv (odds ratios without interval, no estimates, sensitivity analyses, derived NNT, heterogeneity).
+  - Admitted 24 of 24 under the ingestion lock, after a demo backup (`hyphagraph-20261227T000615Z-pre-pain-ma-275.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 24: 18 supporting, 4 uncertain, 2 neutral.
+  - Entity resolution: none. New slugs to watch: il1f10-rs3811581, hla-b-2705, hla-b-2706, hla-b-2707, il23r-rs1004819, acute-phase-reactants.
+  - Corpus after: 21,124 active relations, 692 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-275/verifie.csv`.
   - PMIDs: 21962386, 21877190, 21794432, 21418777, 21253733, 21229357, 20890982, 20535510, 20360041, 19720680.
 - [ ] PAIN-MA-276 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
   - Owner: unassigned
