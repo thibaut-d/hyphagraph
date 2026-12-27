@@ -56,10 +56,12 @@ workbench TODO. Use documentary examples and private graph selections only. No p
   throughout the draft. Keep abstract-only suggestions out of reviewed
   cards. Test provider failure, revision changes, source binding, navigation
   and the French mobile layout with local data. No shared database writes.
+- [x] JAN-02g · Localized extraction labels and roles. Preserved original
+  excerpts and selection keys. 19 tests passed. Replayed PMID 35885703
+  at 375 and 1280 px and checked preview text wrapping at 320 px.
 - [ ] JAN-02e · Remaining work covers other document formats, original
   passages and recorded generation on the integrated corpus. Preserve
-  the boundary between working notes and evidence. Localize the remaining
-  English relation labels in the contributor preview for the French demo.
+  the boundary between working notes and evidence.
 - [x] JAN-02f · First support one PMID in Prepare. Use the existing
   PubMed importer and extraction preview, match statements to the stored
   abstract and require an explicit shared graph save. Test a new import,

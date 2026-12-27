@@ -1698,6 +1698,99 @@
     "error_role_fields_required": "Chaque rôle doit avoir une entité et un type de rôle"
   },
   "extraction_preview": {
+    "relation": {
+      "relationType": {
+        "treats": "Effet thérapeutique étudié",
+        "causes": "Cause",
+        "prevents": "Prévention",
+        "increases_risk": "Hausse du risque",
+        "decreases_risk": "Baisse du risque",
+        "associated_with": "Association",
+        "prevalence_in": "Prévalence",
+        "mechanism": "Mécanisme",
+        "contraindicated": "Contre-indication",
+        "interacts_with": "Interaction",
+        "metabolized_by": "Métabolisme",
+        "biomarker_for": "Biomarqueur",
+        "affects_population": "Population concernée",
+        "measures": "Mesure",
+        "diagnoses": "Diagnostic",
+        "predicts": "Prédiction",
+        "other": "Autre"
+      },
+      "statementKind": {
+        "finding": "Résultat",
+        "background": "Contexte",
+        "hypothesis": "Hypothèse",
+        "methodology": "Méthode"
+      },
+      "findingPolarity": {
+        "supports": "Soutient",
+        "contradicts": "Contredit",
+        "mixed": "Résultats mixtes",
+        "neutral": "Neutre",
+        "uncertain": "Incertain"
+      },
+      "studyDesign": {
+        "meta_analysis": "Méta-analyse",
+        "systematic_review": "Revue systématique",
+        "randomized_controlled_trial": "Essai randomisé",
+        "nonrandomized_trial": "Essai non randomisé",
+        "cohort_study": "Étude de cohorte",
+        "case_control_study": "Étude cas-témoins",
+        "cross_sectional_study": "Étude transversale",
+        "case_series": "Série de cas",
+        "case_report": "Rapport de cas",
+        "guideline": "Recommandation",
+        "review": "Revue",
+        "animal_study": "Étude animale",
+        "in_vitro": "In vitro",
+        "background": "Contexte",
+        "unknown": "Type d’étude inconnu"
+      },
+      "role": {
+        "agent": "Agent",
+        "target": "Cible",
+        "outcome": "Critère de jugement",
+        "mechanism": "Mécanisme",
+        "population": "Population",
+        "condition": "Contexte clinique",
+        "biomarker": "Biomarqueur",
+        "measured_by": "Instrument de mesure",
+        "control_group": "Groupe témoin",
+        "study_group": "Groupe étudié",
+        "location": "Localisation"
+      },
+      "scope": {
+        "duration": "Durée",
+        "timeframe": "Période",
+        "population": "Population",
+        "severity": "Sévérité",
+        "setting": "Cadre",
+        "route": "Voie",
+        "dosage": "Dose",
+        "frequency": "Fréquence",
+        "location": "Localisation"
+      },
+      "confidence": {
+        "high": "Confiance élevée",
+        "medium": "Confiance moyenne",
+        "low": "Confiance faible"
+      },
+      "strength": {
+        "strong": "fort",
+        "moderate": "modéré",
+        "weak": "faible",
+        "anecdotal": "anecdotique"
+      },
+      "evidence": "Niveau de preuve · {{value}}",
+      "note": "Note",
+      "core": "Énoncé principal",
+      "methods": "Données et méthode",
+      "statistics": "Résultats statistiques",
+      "empty": "Aucune relation extraite du document.",
+      "select": "Sélectionner la relation {{number}}"
+    },
     "title": "Extraction terminée !",
     "empty_msg": "L'extraction est terminée, mais aucune entité ni relation n'a été trouvée dans le texte sélectionné.",
     "empty_title": "Aucune connaissance extractible trouvée",
