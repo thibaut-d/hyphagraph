@@ -251,11 +251,43 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   remaining 131 subjects subsequently matched their own snapshots. All
   400 exact links, claims, source and relation revisions, PMC anchors and
   excerpt hashes checked in lib-i/controle-direct-14-33.cjs.
-- [ ] LIB-EXT14–33 · Start with the 13 subjects of batch 14, then the
+- [x] LIB-EXT14–33 · Start with the 13 subjects of batch 14, then the
   other confirmed pairs. Preserve both revisions, shared article and all
   warnings. Measure initial loading with deferred text, rehearse a web-only
   switch and rollback with continuous reads off site before scaling up.
   Record first availability only after a successful publication.
+
+  27 December 2026, Paris. First confirmed delivery of the 200 additions
+  from `640d44f5` at 20:37:53, VPS tag `demo-20261227-193645`, writes
+  reopened at 20:39:04. An earlier preflight saw a concurrent query
+  between samples, reopened writes automatically and published nothing.
+  Verified HTTP 200 on the previous release, then repeated the two idle
+  checks together within a bounded loop, without cancelling any query.
+  A fresh isolated restore and backup comparisons passed before release.
+  493 tests, 242 links per public mode and the two branches of the
+  preeclampsia question checked. CG61 section 1.1.1.4 points to page 12.
+
+  Public dated build `dc30de3a` with graph labels `2d63f2a1`, VPS tag
+  `demo-20261227-194216`. Published 20:43:23, writes reopened 20:44:27.
+  The reproducible ledger has 255 events for 242 topics, including 42
+  untouched histories. 484 relations, 75 publications and 164 article
+  anchors. No fictitious publication time or editorial change. 447 tests,
+  TypeScript, lint, build and registry check passed. All 34 on-demand
+  JS files in the server image are byte-identical to the local build.
+  Initial compressed JS locally dropped from 633907 to 612519 bytes.
+  Checked both live catalogues, histories, source and relation revisions,
+  graph controls and article links in mobile Chrome FR and EN. All eight
+  priority requests succeeded in 20 s. Web, API and DB healthy. Anonymous
+  private GET and POST refused, four locks free and both backups readable.
+  The 40-table digest remained identical through all three deliveries.
+  Final public measurements of the same fibromyalgia path via pain were
+  1.18 s on first opening and 0.30 s on repeat, with readings prewarmed.
+  Independent checks completed at 20:47:53 Paris. All 484 paths passed
+  offline on the dated build. Live Chrome checked 242 links per mode and
+  opened one question per batch in each mode, 34 desktop physician and
+  34 mobile researcher paths, without error. The 34 module hashes matched
+  in both modes. See lib-242-verification/report-sample-live-dc30de3a.json.
+  Detailed evidence in lib-i/avancement.md and LIB-RAPIDE-PROD.md.
 
 ## LIB-H · Indexed guidance in the physician view
 
