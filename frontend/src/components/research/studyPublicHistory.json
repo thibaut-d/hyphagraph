@@ -6386,5 +6386,2880 @@
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
       }
     ]
+  },
+  {
+    "entity": "88b21cb2-d406-48d6-9801-ecd1198d7bee",
+    "slug": "doxazosin-plus-ibuprofen-plus-thiocolchicoside",
+    "compilation": "e1f3f6737fb9fa9e934fa4f8005dd513dd0bdebf3ae87e43b65db517e7d4d5e0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Association of Urology (EAU) · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "6201b648-e022-4a13-ae5e-94c7845051f3",
+    "slug": "tamsulosin-plus-levofloxacin",
+    "compilation": "e1f3f6737fb9fa9e934fa4f8005dd513dd0bdebf3ae87e43b65db517e7d4d5e0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Association of Urology (EAU) · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "44f41a89-8a6c-419e-8fae-ab50f82e3894",
+    "slug": "doxazosin",
+    "compilation": "e1f3f6737fb9fa9e934fa4f8005dd513dd0bdebf3ae87e43b65db517e7d4d5e0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Association of Urology (EAU) · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "f19bcf24-e5b2-4ddc-a421-60630bd59269",
+    "slug": "shugan-jieyu-capsules",
+    "compilation": "e1f3f6737fb9fa9e934fa4f8005dd513dd0bdebf3ae87e43b65db517e7d4d5e0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Association of Urology (EAU) · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "6f77a2c1-87ee-4276-8bc9-5c9ef97758ad",
+    "slug": "longqing-tablets",
+    "compilation": "e1f3f6737fb9fa9e934fa4f8005dd513dd0bdebf3ae87e43b65db517e7d4d5e0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Association of Urology (EAU) · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "2f2bc719-5e05-4dc5-a24e-373ab3f91a43",
+    "slug": "interstitial-cystitis-bladder-pain-syndrome",
+    "compilation": "e1f3f6737fb9fa9e934fa4f8005dd513dd0bdebf3ae87e43b65db517e7d4d5e0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Association of Urology (EAU) · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "1aa75e59-18a7-4ec5-9359-3cf9c29be5ae",
+    "slug": "resiniferatoxin",
+    "compilation": "e1f3f6737fb9fa9e934fa4f8005dd513dd0bdebf3ae87e43b65db517e7d4d5e0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Association of Urology (EAU) · 2026"
+      }
+    ]
+  },
+  {
+    "entity": "e5f86baa-79fa-49f5-965a-089f7f18f1fe",
+    "slug": "sex",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "09a766c0-cfe2-4196-9861-0e4fa238b1d2",
+    "slug": "pain-on-movement",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "8f223806-2475-46ca-9fc3-766a4b458251",
+    "slug": "jaw-function",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "d61101f6-099e-4767-9b71-e0e7e5015073",
+    "slug": "myogenic-temporomandibular-disorders",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "520e1a84-ca07-471e-8b3f-34aa294a8343",
+    "slug": "temporomandibular-myofascial-pain-syndrome",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "0de39275-aa9a-4d0d-a215-ded8405d317d",
+    "slug": "therapeutic-ultrasound",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "f4bda9e3-d29c-4e67-bea3-2752a84c3941",
+    "slug": "home-based-rehabilitation-plus-manual-therapy",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "2265d5cd-8748-496b-a2fe-f920fdf2ba45",
+    "slug": "rehabilitation",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "2cc5d8b7-7eb2-436c-92e3-592535ac3732",
+    "slug": "depressive-symptoms",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "12dc23c2-c52c-456a-81ea-4b3359a12d22",
+    "slug": "non-surgical-interventions-other-than-education-and-self-management",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "93a2eea8-d53c-4e78-b00e-5360e2f9b50a",
+    "slug": "education-and-self-management-combined-with-other-non-surgical-interventions",
+    "compilation": "919cd03d41c3fcaf993299974d993e5ceeb724e4257c523d6e8abf7f0b093ee0",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "9f9bec9f-8d09-40bf-81b9-89dc15d3f67d",
+    "slug": "arthrocentesis-with-injectable-platelet-rich-fibrin",
+    "compilation": "55668fc048f76e6034478a047e34e9eceb3bb08e67e770740fdf55d05536c589",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "1d84e412-5cdc-4e62-9ba3-d8b26bbebcab",
+    "slug": "arthrocentesis",
+    "compilation": "55668fc048f76e6034478a047e34e9eceb3bb08e67e770740fdf55d05536c589",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "be5c56f6-e3ef-4582-a5a0-81bb89f39e52",
+    "slug": "arthrocentesis-with-platelet-rich-plasma",
+    "compilation": "55668fc048f76e6034478a047e34e9eceb3bb08e67e770740fdf55d05536c589",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "1aa34dcb-fc5a-455e-a32a-29787a579c38",
+    "slug": "temporomandibular-joint-mobilization",
+    "compilation": "55668fc048f76e6034478a047e34e9eceb3bb08e67e770740fdf55d05536c589",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "ccf272ad-40c6-4961-b33a-ffe03024baa2",
+    "slug": "arthrocentesis-with-ozonated-water",
+    "compilation": "55668fc048f76e6034478a047e34e9eceb3bb08e67e770740fdf55d05536c589",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "b1259a84-5be6-4f99-8a5a-847db08a5667",
+    "slug": "anterior-repositioning-splint",
+    "compilation": "55668fc048f76e6034478a047e34e9eceb3bb08e67e770740fdf55d05536c589",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "3c22ee4b-c508-453d-98b5-43415a6acef2",
+    "slug": "temporomandibular-joint-ankylosis",
+    "compilation": "55668fc048f76e6034478a047e34e9eceb3bb08e67e770740fdf55d05536c589",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "4e4ba4fb-9134-4687-b7db-d50b2d4b62a5",
+    "slug": "pain-freedom-at-2-hours",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "e3d8ba0b-e413-4196-9161-c3223fd5abcf",
+    "slug": "migraine-attack-severity",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "cad0374a-2f15-447a-8fcd-dec1239cd3ee",
+    "slug": "migraine-specific-quality-of-life-preventive-role",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "f479de68-b598-4d4f-b5ea-6666169ccc25",
+    "slug": "migraine-specific-quality-of-life-emotional-function",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "90556792-aab5-4aa2-b02f-31bb558bfc93",
+    "slug": "anodal-tdcs-over-oz-with-cathode-over-cz",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "05093720-71a9-4164-a9aa-c663b4c0c0f5",
+    "slug": "alternating-frequency-transcutaneous-occipital-nerve-stimulation",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "911521fb-f784-4206-89b3-10e2677501e5",
+    "slug": "underweight",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "169a5cbf-6c64-489b-885a-6a502b2fedc1",
+    "slug": "overweight",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "375341af-eb77-49ec-be83-0f2116e91414",
+    "slug": "obesity",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "c068702b-5b4f-4f5b-a83d-f219ccd0f053",
+    "slug": "episodic-migraine",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "9b9e9578-4640-4227-82d8-c27e28b23a9d",
+    "slug": "onabotulinumtoxina",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "51f32338-8d71-4740-bbc9-3340b2157603",
+    "slug": "occipital-nerve-stimulation",
+    "compilation": "19a1b228af3fef0823d1bbffa58f5ccacba2e25a0d9eb4ed3822bdcfb8d01ae7",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "assessment",
+        "guide": "Haute Autorité de santé (HAS) · 2021-11-17"
+      }
+    ]
+  },
+  {
+    "entity": "c34d9fe3-7f55-46c0-81ab-66c568ee8eb8",
+    "slug": "complete-spontaneous-bowel-movements",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "0e1fd14f-3176-4f5d-b570-cb875c0039f2",
+    "slug": "spontaneous-bowel-movements",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "eabf3e81-7415-4fc0-82a8-d0169bebcce1",
+    "slug": "plecanatide",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "f6e76aae-998f-41fa-982f-edb4188d6edb",
+    "slug": "stool-frequency-and-consistency",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "a072a895-f020-4c92-ba7a-085338eb892c",
+    "slug": "pinaverium-bromide",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "88007caa-56ec-4631-8e2c-4cd3c69c2924",
+    "slug": "item-5-ht3-receptor-antagonists",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "e23be380-f0e6-4d71-a0b8-bb3df3cdb9b3",
+    "slug": "renzapride",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "772ba3a4-92a0-4373-8e7f-fb7db67c0c89",
+    "slug": "eluxadoline",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "ad31c831-daae-45f8-8804-72b563135670",
+    "slug": "non-constipated-irritable-bowel-syndrome",
+    "compilation": "4bd434d023553149a18370f47cb7abcfc040e7febe258a94bcd0c6541ae70d81",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "c24da913-b323-407d-a2b5-8ac1297fcb26",
+    "slug": "probiotics-plus-routine-pharmacotherapy",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "760e9eb2-c93a-44f7-b9e6-01b95b04dc2b",
+    "slug": "routine-pharmacotherapy",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "e00724fd-2cf2-4b16-9119-a2270b83d5ef",
+    "slug": "wenshen-jianpi-therapy",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "16ef9d80-889b-481c-93b7-2d3bdf793982",
+    "slug": "jianpi-chushi-therapy",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "74335d89-f87a-4bc9-901b-95bcf9acd5cb",
+    "slug": "shugan-jianpi-therapy",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "5d0340a5-d864-49ac-a902-758b40b0e043",
+    "slug": "ibs-symptom-severity-score",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "93a6abb1-cc91-453f-89d4-49d60d04b24b",
+    "slug": "acupuncture-based-combined-therapy",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "57874505-cf51-4ee8-a761-be623d1f5778",
+    "slug": "diarrhea-predominant-irritable-bowel-syndrome",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "40ba72e2-6028-41ed-aa99-7850b3d9a79d",
+    "slug": "si-shen-wan",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "8b67e83a-7fd1-4f3d-9af4-b9a07fc314ab",
+    "slug": "standard-tongxie-yaofang",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "7b4ee55d-0420-4496-8480-cb744a4dad96",
+    "slug": "shugan-jianpi-zhixie-therapy",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "939372a7-d6ca-45b8-8b10-8dc97807dae8",
+    "slug": "atractylodes-macrocephala-paeonia-lactiflora-formula",
+    "compilation": "460a50cf0e79c3da6fa577cb4ff252e32a6e3a3adecc24f91ca7443bbcac9018",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "b18785cf-c9f7-4d66-b101-43fe4e2d6b5a",
+    "slug": "mindfulness",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "5d919765-1fc2-4d35-b7aa-3951264dc721",
+    "slug": "placebo-response",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "cd417a9f-95e1-4fb9-a324-5609f8f6cca1",
+    "slug": "herbal-placebo",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "9d2693b3-5827-4255-a3a4-3dfa8640a659",
+    "slug": "heart-rate-variability",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "ff8ae5a5-c25f-4a4f-a98e-911d6fa10fc5",
+    "slug": "transcutaneous-nerve-stimulation",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "9a11a8c1-b961-4044-b878-6e0c551059c3",
+    "slug": "biophenol-rich-nutraceuticals",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "37ac6f8d-e1a8-44ec-b0da-862b402a6563",
+    "slug": "heart-rate-variability-hf-power",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "7a06758d-8dcf-403f-b9e7-7ba646f9cf7c",
+    "slug": "antidepressants",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "0f9de6b7-11be-4e65-b151-5a07a4d91f9f",
+    "slug": "nocebo-response",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "78164d26-977c-4982-813a-06b53d22766d",
+    "slug": "peppermint-oil",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "5ad1d677-400a-4540-a5e7-59a50e67a3bc",
+    "slug": "digital-cognitive-behavioral-therapy",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "9279fe9e-b054-405c-a542-ca881b8d1cbb",
+    "slug": "osteopathic-manipulative-treatment",
+    "compilation": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "871ee20d-6565-45b8-9ebf-d18247723d94",
+    "slug": "general-population",
+    "compilation": "813e561496e2ea717f347e6649aafa6550206829aab0f1b598ae9adf8adea7dc",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "cd0cb0d8-3ca4-4bb7-90d2-587b9f8d5066",
+    "slug": "fecal-propionate",
+    "compilation": "813e561496e2ea717f347e6649aafa6550206829aab0f1b598ae9adf8adea7dc",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "ff384bc0-bcca-436e-87d5-a7b068108304",
+    "slug": "ultra-processed-food",
+    "compilation": "813e561496e2ea717f347e6649aafa6550206829aab0f1b598ae9adf8adea7dc",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "6e7af88b-e124-4922-acdd-164143e4160b",
+    "slug": "chromogranin-a-cell-density",
+    "compilation": "813e561496e2ea717f347e6649aafa6550206829aab0f1b598ae9adf8adea7dc",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "1aa1381c-a2ee-40fa-92e3-7c5c1d4ea8d7",
+    "slug": "parkinsons-disease",
+    "compilation": "813e561496e2ea717f347e6649aafa6550206829aab0f1b598ae9adf8adea7dc",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "7f38e40e-feae-4f38-bedd-a9610afa3549",
+    "slug": "helicobacter-pylori-infection",
+    "compilation": "813e561496e2ea717f347e6649aafa6550206829aab0f1b598ae9adf8adea7dc",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "2bc22e38-401a-48d6-be67-763035bb3cd6",
+    "slug": "major-depression",
+    "compilation": "813e561496e2ea717f347e6649aafa6550206829aab0f1b598ae9adf8adea7dc",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "British Society of Gastroenterology (BSG) · 2021",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "entity": "4a4b14f7-ec34-4e35-8fcd-66904f920df2",
+    "slug": "chest-expansion",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "f7aa935f-e098-4495-b712-114f2b12e392",
+    "slug": "ixekizumab",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "e41ea30d-26c2-4778-891b-1ad117e9baa7",
+    "slug": "basdai50-response",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "18fa8126-d28f-4e19-933f-8be7204b7179",
+    "slug": "certolizumab-pegol",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "da6a0e30-e15e-4b56-8ca8-53a20253855a",
+    "slug": "curcumin-or-curcuma-longa-extract",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "NICE · NG130 · 2019",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "entity": "49377f8a-ac51-491d-a96a-76579dbcb10e",
+    "slug": "spinal-mri-disease-activity-score",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "235b7910-ac3e-4739-b54a-ce5bb2557493",
+    "slug": "total-glucosides-of-paeony",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "99d1d5b2-32ff-4198-abb2-15af16d4eaa0",
+    "slug": "supervised-physiotherapy",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "50bebfd6-e360-422e-b2ce-c959615e21ca",
+    "slug": "etoricoxib",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "8277f217-63b0-4994-9529-4db4854c3103",
+    "slug": "acute-coronary-syndrome-or-ischemic-heart-disease",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "f242deb4-4ed2-49ae-abe4-4ddc2ce99aaf",
+    "slug": "male-sex",
+    "compilation": "950c43f7f6b34aa8b923ba9db537f5a261ffd621389655ebba2d33e8f528085e",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "70d97bc7-f5f4-471d-8b4b-683900870bb6",
+    "slug": "inflammatory-bowel-disease",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "126ea2e5-6298-42b9-ad8b-1fb2c0d97eb7",
+    "slug": "anterior-uveitis",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "9ce38bf9-778c-4a19-9349-0a28cca57e0c",
+    "slug": "gut-microbiota-diversity",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "d77d5d8e-1e46-4e17-be19-942a57cd1c65",
+    "slug": "mthfr-rs1801133",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "69f5c74d-ebe9-46fe-b412-b77f7db9062a",
+    "slug": "item-25-hydroxyvitamin-d",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "c978898b-0359-404f-85c1-23a4e821b059",
+    "slug": "antxr2-rs4389526",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "108ff188-84ee-4e77-89a4-769f273f5d11",
+    "slug": "serum-rankl",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "f1b581a8-3cea-45f7-8064-542b3146f67a",
+    "slug": "carotid-intima-media-thickness",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "1deaf2ae-828e-4870-ad1e-0b7df3a9a6c8",
+    "slug": "erap1-rs30187",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "d8f6acdd-0f3c-4227-ad43-8e1dcfa1e16e",
+    "slug": "tnf-alpha-857-c-t-polymorphism",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "215b9b2e-14ff-401f-9a39-4a59e73df7b4",
+    "slug": "ulcerative-colitis",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "NICE · NG130 · 2019",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "entity": "f59c6558-966f-4d3f-ac26-963488b7556a",
+    "slug": "bone-mineral-density",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "ef3db178-914c-4b5a-b1a1-15682e0159f4",
+    "slug": "lung-cancer",
+    "compilation": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "80fc8793-7f87-4cb2-bee8-a6ac0cea0699",
+    "slug": "ivf-general-protocol-without-pretreatment",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "a51a8961-1397-4d28-9e49-103c6647f0af",
+    "slug": "leuprolide",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "eeedb600-5ba3-409c-a27a-d210b6032119",
+    "slug": "salvia-miltiorrhiza-chm-plus-gnrh-agonist",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "d3ed2f36-7d1d-431a-aff8-5ff76e80eecb",
+    "slug": "prior-surgery-for-endometriosis-before-art",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "93e06e16-2c60-4dde-a27f-b5b0280e026e",
+    "slug": "ultra-long-gnrh-agonist-ivf-protocol",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "6741d465-ee15-41c2-b6ed-1d53f94c0095",
+    "slug": "dane-fukang-soft-extract",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "122fc39e-8f71-4c77-8ae2-75fba4b68a20",
+    "slug": "adenomyosis",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "4e2ee5d3-5e9f-4501-aa11-cf2d2fa209d4",
+    "slug": "uterine-contraction-frequency",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "b9d0cfc0-96aa-406a-a451-25bb9b59c8aa",
+    "slug": "freeze-all-embryo-transfer",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "d076b860-af0f-43d8-89a1-cb36346d9c17",
+    "slug": "assisted-reproductive-technology",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "c28b2f23-fb04-4db4-aac9-62105f44f3d8",
+    "slug": "endometrioma-cystectomy",
+    "compilation": "fbc66fa1bc0f9194dd0953d07dd210e4d7982acba14c2ec8feff09fb919b555c",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "c2e410f0-1e1d-4d34-b0d5-f6bb93aae1a9",
+    "slug": "ischemic-heart-disease",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "ead35334-7f10-4302-8b38-747fcc046c34",
+    "slug": "cardiovascular-disease",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "a5e4a23f-c16b-4093-b922-9dcf43dacbff",
+    "slug": "low-grade-serous-ovarian-cancer",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "7d608fde-71db-4121-8b97-f8663dc71b6f",
+    "slug": "low-malignant-potential-serous-ovarian-tumor",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "bfd85565-4906-42ad-b601-a48243506fb5",
+    "slug": "systemic-lupus-erythematosus",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "e3e85638-f3c2-49b5-9a54-dac6e9d6608c",
+    "slug": "perfluorohexanesulfonic-acid",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "6edffcf6-f9b0-48f6-ae04-2b3dae890cb5",
+    "slug": "perfluorooctanesulfonic-acid",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "7ca9ca13-9dd3-4f32-b97a-f95366e1c359",
+    "slug": "breast-cancer",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "4f8208e6-2d1b-45eb-b635-40a8acbe7bc8",
+    "slug": "endometrial-cancer",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "451eb31e-17fe-47e7-a867-08b3444db30b",
+    "slug": "rheumatoid-arthritis",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "594e065c-6ae9-4384-b6db-ffd7d4bb1744",
+    "slug": "bisphenol-a",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "9bec6ae8-51f1-414d-bfe4-3d4bb50c0730",
+    "slug": "human-papillomavirus-infection",
+    "compilation": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "0a26f753-6439-4046-b8b9-832a998be240",
+    "slug": "robotic-assisted-endometriosis-surgery",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "a48fe7d4-c7c5-4d96-a75f-de1f08708cd3",
+    "slug": "salvia-miltiorrhiza-containing-preparations",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "bfb13989-9758-4ae5-a94e-9ca9d0691c2c",
+    "slug": "uterine-artery-embolization",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "4ee78ae6-f6b2-48a2-9dbf-d0687bf5c31f",
+    "slug": "letrozole-plus-dydrogesterone",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "43cca4f9-04b6-4344-b412-03a84f76b420",
+    "slug": "shaofu-zhuyu-decoction-plus-conventional-therapy",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "bf87356b-e1d4-4c89-8162-f355115dbf72",
+    "slug": "guizhi-fuling-pill-capsule-plus-dienogest",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "24cd67e0-cb3b-43ac-9386-ec960da2bdca",
+    "slug": "hormonal-suppression",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "286a6ebe-e803-4ebb-bb4f-d36430c9ad69",
+    "slug": "japanese-style-acupuncture",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "374062fa-3a29-462e-9639-911a4edd1aa3",
+    "slug": "serum-matrix-metalloproteinase-9",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "f79abf9e-08d2-43f8-8671-a53867c8adbe",
+    "slug": "tp53-rs1042522",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "6e27c2a8-845c-4916-a4af-187e95c01262",
+    "slug": "esr2-rs4986938",
+    "compilation": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "72b0b033-0add-44fd-9e72-1c20e0c1f8d2",
+    "slug": "mayer-rokitansky-kuster-hauser-syndrome",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "c247885c-4786-43a7-aa3c-7ebaccf1361e",
+    "slug": "sars-cov-2-infection",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "a3a98d67-a435-41b7-9913-12aa18f8286e",
+    "slug": "polycystic-ovary-syndrome",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "5e644d96-4540-4c4d-85e7-61fc35638a5a",
+    "slug": "body-mass-index",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "353787ca-1503-475e-997a-943902e3a760",
+    "slug": "physical-activity",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "f3aba884-d240-48ee-9fd4-049fec6bb254",
+    "slug": "gestational-hypertension",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "c78d1696-7346-4d57-9232-bf6a0f2a73fb",
+    "slug": "uterine-leiomyoma",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "a2c26cd4-b1ff-4c40-b7a0-6c9c7e0b6e08",
+    "slug": "alcohol-consumption",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "bd0dc4af-5eca-4d03-814f-57c15cee74e1",
+    "slug": "instrumental-delivery",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "74eca1f3-88ea-44f6-b6f2-c0b439919c79",
+    "slug": "caffeine-intake",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "94db43a7-addc-4e55-afb8-bf91074c036b",
+    "slug": "smoking",
+    "compilation": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "aed09700-508f-4340-9970-2aa2258c70a6",
+    "slug": "insomnia",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "7ca2f267-224f-4c7f-a703-2aceaa42a0dd",
+    "slug": "anxiety-depression-symptoms",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "a936b8fe-6386-4f5c-80a5-61b61546a7b7",
+    "slug": "suicidal-ideation",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "001a9f52-fed0-4358-879e-30fd3bdd2784",
+    "slug": "suicide-attempt",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "c0cffb7b-d48f-4b99-b497-82fda8672b02",
+    "slug": "suicide-risk",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "6cc079bb-835f-43d0-a554-a3af89246917",
+    "slug": "treatment-non-completion",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2021-10-29",
+        "page": 42,
+        "book": "NG206 · § 1.12.28–1.12.29"
+      }
+    ]
+  },
+  {
+    "entity": "53c8cc59-31e4-4498-9fbe-bad93c8a6e2b",
+    "slug": "maximal-strength",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "58df20ad-a439-4c1c-bfe4-3eaab5e316b5",
+    "slug": "physical-fitness",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "6cd64eb8-704c-4407-a72f-cafb5f900931",
+    "slug": "obstructive-sleep-apnea-hypopnea-syndrome",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "a2d73292-261d-4788-a590-66a301f734ea",
+    "slug": "six-minute-walk-test",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "057ad67d-07e1-4db2-9d16-604c3635b503",
+    "slug": "spouse-of-fibromyalgia-patient",
+    "compilation": "a3cc794f7edaa33c426e3f4f8adcc49214c5ec031242c99bcf62052dcfe0bbdd",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "a2c5b50a-0a54-4df9-ab73-4196039a593d",
+    "slug": "combined-acupuncture-and-moxibustion",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2021-10-29",
+        "page": 42,
+        "book": "NG206 · § 1.12.28–1.12.29"
+      }
+    ]
+  },
+  {
+    "entity": "d06b2515-3466-4acd-8565-4c1d1cd38954",
+    "slug": "rating-of-perceived-exertion",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2021-10-29",
+        "page": 42,
+        "book": "NG206 · § 1.12.28–1.12.29"
+      }
+    ]
+  },
+  {
+    "entity": "eec118fc-afda-4282-be5e-daaeeaa6d3a1",
+    "slug": "natural-killer-cell-cytotoxicity",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2021-10-29",
+        "page": 42,
+        "book": "NG206 · § 1.12.28–1.12.29"
+      }
+    ]
+  },
+  {
+    "entity": "6162cf94-f08c-4915-9d1d-3af35e513e5d",
+    "slug": "monoamine-oxidase-inhibitors",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "2e7bc9c4-cdf6-4e3b-8538-4992c9d880d1",
+    "slug": "adapted-physical-exercise",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "3037661c-fe93-4780-9980-580f90880fb5",
+    "slug": "multidisciplinary-treatment",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "1b9ff75a-f933-4e38-9793-f3f4c11bcc2a",
+    "slug": "omega-3-polyunsaturated-fatty-acids",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "4bff0674-3182-4b95-a352-1727c8cab502",
+    "slug": "low-dose-naltrexone",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "c975d096-1682-4480-9d9a-f751a96d7803",
+    "slug": "balneotherapy",
+    "compilation": "df824b356209877226a5785049da99d52a021499db7c480081a9b17f7ba1d334",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "624c9700-3a01-478f-844b-3c33342228d5",
+    "slug": "peripheral-magnetic-stimulation",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "327f626b-4d94-4a06-bd76-b6f5412e8be6",
+    "slug": "pulsed-electromagnetic-field-therapy",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "a5c6f1a0-7cec-4632-abdf-5ad63a328812",
+    "slug": "sensorimotor-exercise",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "a9ff7c9c-30bd-45cd-a3ad-1ca2977dfb5a",
+    "slug": "acupuncture-related-therapies",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "2f63dc5d-5295-49b3-8b87-ad1f9431b2ab",
+    "slug": "hands-off-plus-hands-on-physiotherapy",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "5c72d82b-6d85-4ef3-b01a-534f0fd4d5e9",
+    "slug": "transcranial-direct-current-stimulation",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "ba1fc033-01b8-46e2-87e2-20d6d3ea3f5b",
+    "slug": "tens-plus-co-intervention",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "ab122607-37b9-46ad-813b-f7ee5413a219",
+    "slug": "kinesio-taping",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "a10bbfa7-79b3-4e2c-a36f-a8c960354acd",
+    "slug": "long-noncoding-rnas",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "b6fec6bb-81ab-4558-92eb-e1df12ee386d",
+    "slug": "mirnas",
+    "compilation": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "entity": "d7ba73df-1b43-4cfd-81db-7cc51563a055",
+    "slug": "hydrotherapy",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "4ef13c80-cac2-4c7a-ba30-10132f2afb4b",
+    "slug": "core-muscle-training",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "030c53a0-d9ea-485c-bb83-3b37d4224c3e",
+    "slug": "kinesiophobia",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "81c4cd82-c146-4345-b2c0-4369f5b00c69",
+    "slug": "active-physical-therapy",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "0513ecd2-ae25-4dc1-b3d6-63eb56061db8",
+    "slug": "stabilization-exercise",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "f876899d-cc11-48ce-b96e-30e8d7bc7b3e",
+    "slug": "qigong-and-tai-chi",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "134c7146-944e-4fa4-ba76-7558ab68ae15",
+    "slug": "multidisciplinary-biopsychosocial-rehabilitation",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "0f32f623-3258-4893-b9fc-9b823e03bbdc",
+    "slug": "proprioceptive-neuromuscular-facilitation",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "51415fb3-55fb-4799-8d87-f244c5b9418f",
+    "slug": "spinal-manipulation",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "d3ae73dc-9eb4-4a02-8783-76792a0192ed",
+    "slug": "mhealth-based-physiotherapy",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "20f866d5-3294-4f5f-b346-7ba83347803e",
+    "slug": "core-training",
+    "compilation": "10529f33d3a3fdd90d88132aa5a9ea51f7dfb8237d21bed1a0d555265bc5d40d",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "845ae636-193e-4078-b9c5-086c152a245b",
+    "slug": "central-nervous-system-depressant",
+    "compilation": "ecfed2a41e68f5b90cf431ec7d1e71a601ddfd5124c747361fa642098392205f",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "307ad8c8-4c23-4543-86b0-6d2a29492c20",
+    "slug": "facet-thermal-radiofrequency-denervation",
+    "compilation": "ecfed2a41e68f5b90cf431ec7d1e71a601ddfd5124c747361fa642098392205f",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "94653b1d-1c40-4fb3-a113-b838f7977f43",
+    "slug": "somatic-cell-therapy",
+    "compilation": "ecfed2a41e68f5b90cf431ec7d1e71a601ddfd5124c747361fa642098392205f",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "b24645b1-8b7d-4cfe-b741-3dc8167e8930",
+    "slug": "intra-articular-facet-joint-injection-of-active-substances",
+    "compilation": "ecfed2a41e68f5b90cf431ec7d1e71a601ddfd5124c747361fa642098392205f",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "9f8086cd-ae0a-4008-9db7-d228970e4a04",
+    "slug": "pharmacological-intervention",
+    "compilation": "ecfed2a41e68f5b90cf431ec7d1e71a601ddfd5124c747361fa642098392205f",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "2b238c26-7857-4586-a9e7-0a6ba054d5be",
+    "slug": "multifidus-fat-infiltration",
+    "compilation": "ecfed2a41e68f5b90cf431ec7d1e71a601ddfd5124c747361fa642098392205f",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "1854fb58-8dac-4c20-95fc-96c542e15594",
+    "slug": "intradiscal-glucocorticoid-injection",
+    "compilation": "ecfed2a41e68f5b90cf431ec7d1e71a601ddfd5124c747361fa642098392205f",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "71742961-64c6-40ca-9d21-ab57af551828",
+    "slug": "acupuncture-plus-massage",
+    "compilation": "8ce9d0f1a29ce16250a3d25131559e46fc341aa5ecbe2f85c3181a4900a729e5",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "51372cb0-8ba1-46e4-8532-8ec7da02c855",
+    "slug": "acupuncture-with-chinese-herbal-medicine",
+    "compilation": "8ce9d0f1a29ce16250a3d25131559e46fc341aa5ecbe2f85c3181a4900a729e5",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "European Society of Human Reproduction and Embryology (ESHRE) · 2022"
+      }
+    ]
+  },
+  {
+    "entity": "559eead5-4698-4893-ab6c-91c1d3ea7a9f",
+    "slug": "auricular-acupressure",
+    "compilation": "8ce9d0f1a29ce16250a3d25131559e46fc341aa5ecbe2f85c3181a4900a729e5",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "836e7030-6b4e-41e5-bd26-a50864fd5c67",
+    "slug": "interferential-current-therapy",
+    "compilation": "8ce9d0f1a29ce16250a3d25131559e46fc341aa5ecbe2f85c3181a4900a729e5",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "75a37a59-7f9a-4ea7-a9c5-d4831e78d24d",
+    "slug": "chronic-neck-pain",
+    "compilation": "8ce9d0f1a29ce16250a3d25131559e46fc341aa5ecbe2f85c3181a4900a729e5",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      }
+    ]
+  },
+  {
+    "entity": "8970026a-601f-4c02-bf00-0687fa00812c",
+    "slug": "simple-needling-therapy",
+    "compilation": "8ce9d0f1a29ce16250a3d25131559e46fc341aa5ecbe2f85c3181a4900a729e5",
+    "events": [
+      {
+        "commit": "0e17f6d7e6289554e8bf8108140d5a7d80163f69",
+        "at": "2026-12-27T22:59:52+01:00",
+        "fields": ["first", "withGuide", "pdf"],
+        "kind": "context",
+        "guide": "ASAS–EULAR · 2022",
+        "page": 11
+      }
+    ]
   }
 ]
