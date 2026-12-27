@@ -1,4 +1,4 @@
-import type { ReadingTrail } from "../research/readingTrail";
+import { assertionText, recordedText, type ReadingTrail } from "../research/readingTrail";
 import { useEffect, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -26,6 +26,15 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import type { RelationRead } from "../../types/relation";
 import { sourceRelationKind } from "./sourceRelationKind";
 import { SourceParticipants } from "./SourceParticipants";
+
+// Only indexed guidance uses the documented "locator — statement" format.
+function guidanceLocator(relation: RelationRead) {
+  if (relation.kind !== "other" || !recordedText(relation.scope?.guidance_key)) return;
+  const text = assertionText(relation);
+  if (!text) return;
+  const split = text.indexOf(" — ");
+  if (split > 0) return text.slice(0, split);
+}
 
 interface SourceRelationsSectionProps {
   relations: RelationRead[];
@@ -157,8 +166,8 @@ export function SourceRelationsSection({
           {t(
             "sources.highlighted_relation",
             {
-              defaultValue: "Highlighted evidence target: {{kind}}",
-              kind: sourceRelationKind(highlightedRelation.kind, t) || highlightedRelation.id,
+              defaultValue: "Your selection · {{kind}}",
+              kind: guidanceLocator(highlightedRelation) || sourceRelationKind(highlightedRelation.kind, t) || unknownKind,
             },
           )}
         </Alert>
@@ -244,7 +253,12 @@ export function SourceRelationsSection({
                     <List sx={{ pt: 0 }}>
                       {relationsInGroup.map((relation) => {
                         const isHighlighted = relation.id === highlightedRelationId;
-                        const resolvedNotes = resolveNotes(relation.notes);
+                        const locator = guidanceLocator(relation);
+                        const notes = resolveNotes(relation.notes);
+                        const prefix = locator && locator + " — ";
+                        const resolvedNotes = prefix && notes?.startsWith(prefix)
+                          ? notes.slice(prefix.length)
+                          : notes;
 
                         return (
                           <ListItem
@@ -296,9 +310,9 @@ export function SourceRelationsSection({
                                     state={trail ? { reading: { ...trail, focusId: relation.id } } : undefined}
                                     underline="hover"
                                     color="inherit"
-                                    sx={{ fontWeight: 500 }}
+                                    sx={{ fontWeight: locator ? 700 : 500, overflowWrap: "anywhere" }}
                                   >
-                                    {sourceRelationKind(relation.kind, t) || unknownKind}
+                                    {locator || sourceRelationKind(relation.kind, t) || unknownKind}
                                   </Link>
                                   {relation.direction && (
                                     <Chip
@@ -320,7 +334,7 @@ export function SourceRelationsSection({
                                         color="primary.main"
                                         sx={{ display: "block", mb: 0.5, fontWeight: 600 }}
                                       >
-                                        {t("sources.highlighted_relation_row", "Requested from evidence trace")}
+                                        {t("sources.highlighted_relation_row", "Your selection")}
                                       </Typography>
                                       {resolvedNotes && (
                                         <Typography
@@ -329,7 +343,8 @@ export function SourceRelationsSection({
                                           color="text.primary"
                                           sx={{ display: "block", mb: 0.75 }}
                                         >
-                                          <strong>{t("evidence.table.notes", "Notes")} · </strong><span>{resolvedNotes}</span>
+                                          {!locator && <strong>{t("evidence.table.notes", "Notes")} · </strong>}
+                                          <span>{resolvedNotes}</span>
                                         </Typography>
                                       )}
                                     </>
