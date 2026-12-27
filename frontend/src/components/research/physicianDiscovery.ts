@@ -4,6 +4,11 @@ import { studyTopics } from './studyReading';
 // These terms only link to a question. studyReading still checks the exact
 // graph identity, revisions and excerpts before displaying either result.
 const topics: Record<string, string> = {
+  'adverse-events': 'sécukinumab effets indésirables tolérance sécurité safety side effects',
+  'exercise-therapy': 'exercice thérapeutique activité physique fibromyalgie FIQ physical activity',
+  disability:
+    'TENS lombalgie chronique limitations fonctionnelles handicap incapacité fonctionnelle',
+  'maximum-mouth-opening': 'ouverture buccale ATM TMD troubles temporomandibulaires gouttières',
   'quality-of-life': 'SII IBS qualité de vie FODMAP gluten',
   'ibs-global-symptoms': 'SII IBS symptômes globaux tricycliques ISRS antidépresseurs',
   'chronic-non-specific-low-back-pain': 'lombalgie chronique non spécifique exercice charge',

@@ -8,6 +8,8 @@ import suite3 from '../studySelectionsSuite3.json';
 import suite4 from '../studySelectionsSuite4.json';
 import suite5 from '../studySelectionsSuite5.json';
 import suite6 from '../studySelectionsSuite6.json';
+import suite7 from '../studySelectionsSuite7.json';
+import suite8 from '../studySelectionsSuite8.json';
 
 function fixture(study: ReturnType<typeof studyTopics>[number]) {
   const keys = new Set(study.results.map((r) => r.claim));
@@ -57,7 +59,7 @@ function fixture(study: ReturnType<typeof studyTopics>[number]) {
 describe('Documentary selections', () => {
   it('keeps unique topics and the original six in order', () => {
     const topics = studyTopics();
-    expect(new Set(topics.map((item) => item.slug)).size).toBe(18);
+    expect(new Set(topics.map((item) => item.slug)).size).toBe(22);
     expect(topics.slice(0, 6)).toEqual(selections.topics);
     expect(topics.find((item) => item.slug === 'chronic-migraine')?.results[1].i2).toBeNull();
     expect(topics.find((item) => item.results[0].pmid === '36506258')?.alerts).toHaveLength(2);
@@ -70,7 +72,7 @@ describe('Documentary selections', () => {
       const pair = resolve('claim=' + pin.claim + '&relation=' + pin.relation);
       expect(pair && !pair.stale && pair.focus).toBe(index);
       expect(pair && !pair.stale && pair.study.compilation.outputSha256).toBe(
-        [selections, suite, suite2, suite3, suite4, suite5, suite6].find((batch) =>
+        [selections, suite, suite2, suite3, suite4, suite5, suite6, suite7, suite8].find((batch) =>
           batch.topics.some((topic) => topic.slug === study.slug),
         )?.outputSha256,
       );

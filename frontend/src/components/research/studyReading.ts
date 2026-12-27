@@ -7,6 +7,8 @@ import suite3 from './studySelectionsSuite3.json';
 import suite4 from './studySelectionsSuite4.json';
 import suite5 from './studySelectionsSuite5.json';
 import suite6 from './studySelectionsSuite6.json';
+import suite7 from './studySelectionsSuite7.json';
+import suite8 from './studySelectionsSuite8.json';
 
 type Study = (typeof selections.topics)[number];
 type Finding = Omit<Study['results'][number], 'i2'> & { i2: number | null };
@@ -22,6 +24,8 @@ const batches: (Omit<typeof selections, 'topics'> & { topics: Topic[] })[] = [
   suite4,
   suite5,
   suite6,
+  suite7,
+  suite8,
 ];
 
 export function studyTopics() {

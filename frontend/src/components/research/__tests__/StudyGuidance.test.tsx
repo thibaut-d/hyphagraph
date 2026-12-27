@@ -78,6 +78,11 @@ describe('Guidance alongside study results', () => {
       edition: copy.edition,
       locator: copy.original_locator,
     };
+    const earlier = { ...original, checked_on: '2026-12-01' };
+    view.rerender(<StudyGuidance slug={copy.slug} compilation={digest} entries={[earlier]} />);
+    expect(Array.from(view.container.querySelectorAll('time'), (date) => date.dateTime)).toEqual(
+      expect.arrayContaining([earlier.checked_on, copy.checked_on]),
+    );
     for (const change of [
       { edition: 'other' },
       { locator: 'changed' },

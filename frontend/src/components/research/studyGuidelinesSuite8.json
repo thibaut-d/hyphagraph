@@ -1,0 +1,43 @@
+{
+  "compilationSha256": "30f40678414642b92e875dae2e6357fde9e62970f7e2c6d1a64e3b7598bccf12",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "adverse-events",
+      "source": "European Medicines Agency (EMA)",
+      "edition": "EPAR · 2026",
+      "title": "Cosentyx (secukinumab)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/cosentyx",
+      "locator": "Overview · Risks · upper respiratory tract infections",
+      "scope": "context",
+      "statement": {
+        "fr": "L’EMA signale notamment des infections des voies respiratoires supérieures parmi les effets indésirables les plus fréquents du sécukinumab.",
+        "en": "The EMA lists upper respiratory tract infections among the most common side effects of secukinumab."
+      },
+      "limits": {
+        "fr": "Ce résumé réglementaire porte sur plusieurs indications. Il ne chiffre pas le risque de tout événement à 16 semaines dans ces deux comparaisons.",
+        "en": "This regulatory overview spans several indications. It does not quantify the risk of any event at 16 weeks in these two comparisons."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "regulatory"
+    },
+    {
+      "slug": "exercise-therapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+      "locator": "§ 2.2.2 · R.32–33 · pp. 16–17",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS préconise une activité physique adaptée lorsque les niveaux d’activité sont insuffisants et que la pratique autonome en sécurité est difficile. Une évaluation médicale précède la prescription.",
+        "en": "HAS advises adapted physical activity when activity levels are insufficient and safe independent exercise is difficult. Medical assessment precedes prescription."
+      },
+      "limits": {
+        "fr": "Ces recommandations précisent le cadre de la prescription. Elles ne donnent pas ces estimations du retentissement à 12 ou 48 semaines.",
+        "en": "These recommendations address prescribing conditions. They do not provide these estimates of impact at 12 or 48 weeks."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

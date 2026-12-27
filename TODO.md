@@ -90,13 +90,26 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   access to the full graph. The public mobile check found an off-screen
   selected relation after accordion expansion. See LIB-ANCHOR below.
 
-- [ ] LIB-ANCHOR · `frontend/src/views/SourceDetailView.tsx:113` and
+- [x] LIB-ANCHOR · `frontend/src/views/SourceDetailView.tsx:113` and
   `frontend/src/components/source-detail/SourceRelationsSection.tsx:97`.
   The source page measured a collapsed group, placing R.106 over 12,000 px
   below the viewport after expansion. Start with the loaded groups open,
   centre the specific row without animation and check direct links and
   index navigation at 375 and 390 px without manual positioning. Add the
   NG65 PDF p. 20 with the HTML original, then verify both on the public site.
+
+  Public `94a99ffd` · `demo-20261227-174252` on 27 December. Writes resumed
+  at 18:44:57 Paris. 38 tests, typecheck, lint and build passed. R.106
+  centred on arrival at 375 px FR and 390 px EN, also via the index.
+  Verified the PDF, four filtered needs and the 40-table restore and digests.
+  An earlier isolated 502 on the endometriosis terms was not reproduced.
+  All 21 API matches returned 200. No Caddy errors, access log unavailable.
+
+- [ ] LIB-I4 · Integrate LIB-NICE, LIB-EXT7 and LIB-EXT8. Check the original
+  source, exact Bookshelf anchors, dates and institutional scope. Keep both
+  time windows and doses distinct. Verify 22 questions against public
+  revisions in both modes. Keep homepage ranking and shared data intact.
+  Check backups, restore, writes and private access before closing the switch.
 
 ## LIB-H · Indexed guidance in the physician view
 

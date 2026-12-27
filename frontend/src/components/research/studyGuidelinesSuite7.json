@@ -1,0 +1,43 @@
+{
+  "compilationSha256": "358679a2188a09a5fe9a0b4f0a6c4cd5e9e9e9ca999ed473ad60b891dcbacaa0",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "disability",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "NG59 · 2016",
+      "title": "Low back pain and sciatica in over 16s: assessment and management",
+      "url": "https://www.nice.org.uk/guidance/NG59/chapter/Recommendations",
+      "locator": "NG59 · 1.2.11 · Electrotherapies · 2016",
+      "scope": "direct",
+      "statement": {
+        "fr": "Le NICE recommande de ne pas proposer la TENS pour la lombalgie, avec ou sans sciatique.",
+        "en": "NICE recommends against offering TENS for low back pain with or without sciatica."
+      },
+      "limits": {
+        "fr": "Cette recommandation britannique précède la revue. Son périmètre est plus large que les limitations fonctionnelles en fin de traitement chez les adultes lombalgiques chroniques.",
+        "en": "This UK recommendation predates the review. Its scope extends beyond disability at treatment end in adults with chronic low back pain."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "maximum-mouth-opening",
+      "source": "National Institute of Dental and Craniofacial Research (NIH/NIDCR)",
+      "edition": "2026-09",
+      "title": "TMD",
+      "url": "https://www.nidcr.nih.gov/health-info/tmd",
+      "locator": "Treatment · Intraoral Appliances",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NIDCR décrit les gouttières parmi les dispositifs intra-oraux et rappelle que ces dispositifs ne doivent pas modifier durablement l’occlusion dentaire.",
+        "en": "NIDCR lists splints among intraoral appliances and cautions against devices designed to permanently change the bite."
+      },
+      "limits": {
+        "fr": "Cette fiche traite notamment de la douleur. Elle ne quantifie pas le gain d’ouverture buccale et ne propose pas de seuil à 45 mm.",
+        "en": "This information addresses pain among other issues. It does not quantify gains in mouth opening or propose a 45 mm threshold."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "information"
+    }
+  ]
+}

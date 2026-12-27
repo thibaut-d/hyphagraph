@@ -1,6 +1,22 @@
 // The graph topic can be an intervention or an outcome. These catalogue
 // labels identify the population of the question, not a new graph term.
 const labels: Record<string, { fr: string; en: string }> = {
+  'adverse-events': {
+    fr: 'Spondylarthrite ankylosante · Événements indésirables',
+    en: 'Ankylosing spondylitis · Adverse events',
+  },
+  'exercise-therapy': {
+    fr: 'Fibromyalgie · Exercice et retentissement au quotidien',
+    en: 'Fibromyalgia · Exercise and daily impact',
+  },
+  disability: {
+    fr: 'Lombalgie chronique · Limitations fonctionnelles',
+    en: 'Chronic low back pain · Functional limitations',
+  },
+  'maximum-mouth-opening': {
+    fr: 'Troubles temporomandibulaires · Ouverture de la bouche',
+    en: 'Temporomandibular disorders · Mouth opening',
+  },
   fibromyalgia: { fr: 'Fibromyalgie', en: 'Fibromyalgia' },
   pain: { fr: 'Fibromyalgie · Douleur', en: 'Fibromyalgia · Pain' },
   endometriosis: { fr: 'Endométriose', en: 'Endometriosis' },
