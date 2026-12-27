@@ -13,6 +13,17 @@ returns on the next read when the check expires or is withdrawn.
 
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
+### Reassessing work after a publication changes
+
+Prepare and Review group affected work by publication at load or refresh. Each graph appears once per affected source in the queue, using the latest version visible to the viewer. An author's newer private selection does not disclose its existence to a prior reviewer. Counts include only visible cards and never count text revisions as separate cards. Older submissions remain available in the existing lists.
+
+1. Inspect the cause. The imported text, abstract, bibliographic reference, quality assessment and extraction may change independently. A new source record can warrant checking the interpretation even when the extracted finding has the same revision. An import date is not a new journal publication date.
+2. Open one selection or its read-only card. Distinguish retained findings from context outside the selection. For cited corrections, identify which fields of the latest accessible card depend on the affected findings. The rest of the selection remains part of the review boundary. An omitted result may still affect the conclusion.
+3. Only the owner can start a private successor. Inspect the edition references and confirm creation. Changed or unavailable selected findings require manual reselection. For unchanged pins, use the new source editions and leave affected proposals in history. Submit the new revision explicitly. The earlier reading, card, decisions and citations remain accessible on their own version.
+4. A reviewer can inspect the blocked card but cannot edit or approve it. A new submission needs its own drafting decision. The system never infers a new clinical position from a document change.
+
+This is an on-demand work queue. It does not send notifications or monitor external publishers. Refreshing compares recorded revision IDs. Opening a review and each write additionally check the full current claim group, including new results, source locations and conflicts.
+
 ### Keeping an unsent correction
 
 From a finding, choose Contribute and Propose a correction. Give a reason and save privately without a reviewer. Prepare shows active drafts before dossiers. On the same relation revision, Contribute offers the author's current draft directly. A different user gets their own entry point. Resume on another device with the same account. Earlier versions are available in the active draft. The reviewer field starts empty and is never saved.

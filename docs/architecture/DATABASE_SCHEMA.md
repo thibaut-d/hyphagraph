@@ -70,6 +70,14 @@ itself changes no rows, permissions, validation status or table definitions.
 
 `practitioner_drafts.ai_run_id` optionally traces edited wording to its original proposal. Saving verifies the author, graph revision, evidence context and existing clearance. Preserve the journal and links before downgrading to 052.
 
+## Selection source editions (057)
+
+`research_graph_revisions.source_versions` is a nullable map from source UUID to confirmed revision UUID. New private graph versions record one edition per pinned source. A submitted review's context supplies its wider boundary, including omitted findings. Legacy unsubmitted selections use the exact editions of attached requests when available. Without either baseline, the service can detect changed finding revisions and missing sources, but does not invent an earlier source edition.
+
+`research_impact.changes_for` compares authorized versions in batches and projects field differences without returning either document body. Visibility of pending and historical cards follows the existing editorial grants. The queue is derived from these records. There is no separate alert or approval table.
+
+`POST /research-graphs/{graph_id}/reassess` requires the owner's current version and the source editions displayed for all changes. The service rechecks the boundary, validates pins, advances the graph by compare-and-swap and leaves affected readings on the predecessor. No grant, card or decision is copied. Preserve the map before a downgrade. Older reviews retain their frozen context.
+
 ## Supporting locations (056)
 
 The optional `selection_readings.support` records a contributor's label and an optional block in the same PMC article. The server requires an existing PMCID for a block. The client builds the link from that recorded PMCID. The location is an author annotation and the existence and meaning of the target block still require inspection. The selection version identifies the contributor and date. A new location creates a new revision. Restoring a base revision keeps its original location for the same pin. Preserve these annotations before downgrading.

@@ -16,6 +16,7 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { getInferenceForEntity } from '../../api/inferences';
 import { researchGraphs, type GraphVersion } from '../../api/researchGraphs';
 import { ImpactDetails } from './EvidenceImpact';
+import { researchReviews, reviewPath } from '../../api/researchReviews';
 import { findingRequests, type FindingRequest } from '../../api/findingRequests';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
@@ -60,17 +61,31 @@ export function Dossier({ id }: { id: string }) {
     deps: [id],
     load: async () => {
       const [version] = await researchGraphs.history(id);
-      const [snapshot, reading] = await Promise.all([
+      const [snapshot, reading, reviews] = await Promise.all([
         researchGraphs.read(id, version.number),
         getInferenceForEntity(version.entity_id),
+        version.based_on ? researchReviews.list() : Promise.resolve([]),
       ]);
       if (snapshot.entity_id !== reading.entity_id || snapshot.graph_id !== id)
         throw new Error('Dossier mismatch');
-      return { snapshot, reading };
+      const previous = reviews.find(
+        (r) =>
+          r.version.graph_id === id &&
+          r.version.number === snapshot.based_on &&
+          r.version.changes?.length,
+      );
+      const submitted = reviews.some(
+        (r) => r.version.graph_id === id && r.version.number === snapshot.number,
+      );
+      return {
+        snapshot,
+        reading,
+        previous: submitted || snapshot.changes?.length ? undefined : previous,
+      };
     },
   });
   if (!request.data || request.loading) return <ReadingState request={request} />;
-  const { snapshot, reading } = request.data;
+  const { snapshot, reading, previous } = request.data;
   return (
     <>
       <Typography variant="h4" component="h1">
@@ -79,6 +94,21 @@ export function Dossier({ id }: { id: string }) {
       <Typography>
         {t('savedGraphs.version', { number: snapshot.number })} · {t('journeys.private')}
       </Typography>
+      {previous && (
+        <Stack gap={0.75} sx={{ pl: 1.5, borderLeft: 3, borderColor: 'primary.main' }}>
+          <Typography fontWeight={700}>{t('impact.reopened')}</Typography>
+          <Typography variant="body2">{t('impact.next')}</Typography>
+          <Button
+            sx={{ alignSelf: 'start' }}
+            component={RouterLink}
+            to={reviewPath(previous) + (previous.has_card ? '&card=1' : '')}
+          >
+            {t(previous.has_card ? 'impact.priorCard' : 'impact.priorReview', {
+              number: previous.version.number,
+            })}
+          </Button>
+        </Stack>
+      )}
       <ImpactDetails snapshot={snapshot} reload={request.reload} />
       <SelectionReadings
         snapshot={snapshot}
