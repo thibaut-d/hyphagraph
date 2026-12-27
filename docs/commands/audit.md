@@ -4,8 +4,9 @@ Use this command to evaluate a repository area against HyphaGraph's architecture
 
 ## Steps
 
-1. Read `docs/audit.md` for the full checklist and search patterns.
-3. Define the audit scope explicitly.
+1. Read [the checklist](../audit.md) for audit categories and search patterns.
+2. Define the scope, target revision and expected cases independently of the output under review.
+3. For a question about a computed result, follow [trace-evidence](../../.agents/skills/trace-evidence/SKILL.md). Record any cases that could not be checked.
 4. Run only the most relevant audit categories for that scope.
 5. Classify findings as Critical, Major, or Minor.
 6. Prefer concrete file-level findings over general commentary.
