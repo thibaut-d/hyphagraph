@@ -1,7 +1,7 @@
 {
   "model": "GPT-6 (Codex)",
   "date": "2026-12-27",
-  "outputSha256": "dbb572632b4da72e22187dee582bc39540312dce0648ae1e97e6e4315b8e072c",
+  "outputSha256": "f492e6682f35ec1d516fa1c65ec9508af833d5df3d0f6e497579cb92a431e9ae",
   "topics": [
     {
       "slug": "relaxation-therapy",
@@ -455,8 +455,8 @@
             "en": "Treatment end, median 4 weeks"
           },
           "finding": {
-            "fr": "Acupuncture · différence moyenne de 0,86 (IC à 95 % de 0,094 à 1,6) · I² non vérifié pour cette estimation",
-            "en": "Acupuncture · mean difference 0.86 (95% CI 0.094 to 1.6) · I² not verified for this estimate"
+            "fr": "Acupuncture · différence moyenne de 0,86 (intervalle de crédibilité à 95 % de 0,094 à 1,6) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture · mean difference 0.86 (95% credible interval 0.094 to 1.6) · I² not verified for this estimate"
           },
           "i2": null
         },
@@ -490,8 +490,8 @@
             "en": "Treatment end, median 4 weeks"
           },
           "finding": {
-            "fr": "Médecine occidentale · différence moyenne de −0,21 (IC à 95 % de −1,9 à 1,4) · I² non vérifié pour cette estimation",
-            "en": "Western medicine · mean difference −0.21 (95% CI −1.9 to 1.4) · I² not verified for this estimate"
+            "fr": "Médecine occidentale · différence moyenne de −0,21 (intervalle de crédibilité à 95 % de −1,9 à 1,4) · I² non vérifié pour cette estimation",
+            "en": "Western medicine · mean difference −0.21 (95% credible interval −1.9 to 1.4) · I² not verified for this estimate"
           },
           "i2": null
         }
@@ -549,8 +549,8 @@
             "en": "Treatment end, median 4 weeks"
           },
           "finding": {
-            "fr": "Acupuncture · différence moyenne de 0,94 (IC à 95 % de 0,13 à 1,7) · I² non vérifié pour cette estimation",
-            "en": "Acupuncture · mean difference 0.94 (95% CI 0.13 to 1.7) · I² not verified for this estimate"
+            "fr": "Acupuncture · différence moyenne de 0,94 (intervalle de crédibilité à 95 % de 0,13 à 1,7) · I² non vérifié pour cette estimation",
+            "en": "Acupuncture · mean difference 0.94 (95% credible interval 0.13 to 1.7) · I² not verified for this estimate"
           },
           "i2": null
         },
@@ -584,8 +584,8 @@
             "en": "Treatment end, median 4 weeks"
           },
           "finding": {
-            "fr": "Moxibustion · différence moyenne de 1,7 (IC à 95 % de 0,27 à 3,2) · I² non vérifié pour cette estimation",
-            "en": "Moxibustion · mean difference 1.7 (95% CI 0.27 to 3.2) · I² not verified for this estimate"
+            "fr": "Moxibustion · différence moyenne de 1,7 (intervalle de crédibilité à 95 % de 0,27 à 3,2) · I² non vérifié pour cette estimation",
+            "en": "Moxibustion · mean difference 1.7 (95% credible interval 0.27 to 3.2) · I² not verified for this estimate"
           },
           "i2": null
         }
