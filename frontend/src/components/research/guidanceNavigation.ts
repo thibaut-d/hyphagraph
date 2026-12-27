@@ -3,8 +3,22 @@ import type { SourceRead } from '../../types/source';
 import { physicianSelection } from './physicianLinks';
 import { selectedRelation } from './readingTrail';
 
-// Keep only the public physician selection. Neither a return URL nor the document
-// search box, source content or any other location state travels with the link.
+export type DocumentFilters = { search: string; kind: string };
+
+// History state is not trusted. Copy only plain filter values, never a URL or source text.
+export function documentFilters(value: unknown): DocumentFilters | undefined {
+  if (
+    value &&
+    typeof value === 'object' &&
+    'search' in value &&
+    typeof value.search === 'string' &&
+    'kind' in value &&
+    typeof value.kind === 'string'
+  )
+    return { search: value.search, kind: value.kind };
+}
+
+// Document filters stay out of both URLs. Only the public physician selection belongs here.
 export function physicianQuery(search: string) {
   const params = new URLSearchParams(search);
   if (params.get('mode') !== 'physician' || !/^[\w-]+$/.test(params.get('topic') ?? '')) return;
@@ -48,5 +62,11 @@ export function guidanceReturn(
     return;
   const query = physicianQuery(origin.query);
   if (query && query === origin.query)
-    return { to: '/?' + query, state: { guidanceFocus: highlightedId } };
+    return {
+      to: '/?' + query,
+      state: {
+        guidanceFocus: highlightedId,
+        guidanceFilters: documentFilters('filters' in origin ? origin.filters : undefined),
+      },
+    };
 }
