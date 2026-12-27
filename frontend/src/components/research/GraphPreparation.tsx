@@ -150,15 +150,20 @@ export function GraphPreparation({ version, editorQuestion, disabled, onApply }:
                     overflowWrap: 'anywhere',
                   }}
                 >
-                  {c.document?.excerpt ?? c.quote}
+                  {c.document?.excerpt ?? c.excerpt ?? c.quote}
                 </Typography>
+                {(c.document?.excerpt ?? c.excerpt ?? c.quote) !== c.quote && (
+                  <Typography variant="body2" sx={{ mt: 1, overflowWrap: 'anywhere' }}>
+                    {t('publicationDraft.quoted')} · {c.quote}
+                  </Typography>
+                )}
+                {c.scope_note && (
+                  <Typography variant="body2" sx={{ mt: 1 }}>
+                    <strong>{t('publicationDraft.scopeNote')}</strong> · {c.scope_note}
+                  </Typography>
+                )}
                 {c.document && (
                   <Stack gap={0.75} sx={{ mt: 1, overflowWrap: 'anywhere' }}>
-                    {c.document.excerpt !== c.quote && (
-                      <Typography variant="body2">
-                        {t('publicationDraft.quoted')} · {c.quote}
-                      </Typography>
-                    )}
                     <Typography variant="caption" color="text.secondary">
                       {t(
                         c.document.kind === 'pmc'

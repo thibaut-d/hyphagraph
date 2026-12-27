@@ -389,6 +389,7 @@
     "document": "The passage was matched automatically. The proposal stays private. Check the meaning of the quote in context.",
     "original": "View original passage",
     "quoted": "Excerpt quoted by AI",
+    "scopeNote": "Context note from the graph",
     "stored": "Stored text · characters {{start}} to {{end}} · text digest",
     "indexed": "PMC article block · characters {{start}} to {{end}} · document digest",
     "start": "Prepare a card from a publication",

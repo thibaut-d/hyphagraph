@@ -58,6 +58,8 @@ describe('AI preparation in the saved graph', () => {
             source_revision: 'edition',
             wording: 'Sentence',
             quote: 'The exact quotation',
+            excerpt: 'The exact quotation with a qualifier.',
+            scope_note: 'Table heading provides context.',
             locator: 'Table 2',
             url: 'https://example.org/#table2',
           },
@@ -75,7 +77,13 @@ describe('AI preparation in the saved graph', () => {
     expect(screen.getByText('preparation.omitted')).toBeVisible();
     expect(screen.getByText('care.warning')).toBeVisible();
     fireEvent.click(screen.getByText(/Table 2/));
-    expect(screen.getByText('The exact quotation')).toBeVisible();
+    expect(screen.getByRole('blockquote')).toHaveTextContent(
+      'The exact quotation with a qualifier.',
+    );
+    expect(screen.getByText(/publicationDraft.quoted/)).toHaveTextContent('The exact quotation');
+    expect(screen.getByText(/Table heading provides context/)).toHaveTextContent(
+      'publicationDraft.scopeNote',
+    );
     expect(screen.getByText('passage.open')).toHaveAttribute('href', 'https://example.org/#table2');
     fireEvent.click(screen.getByText('preparation.locate'));
     expect(screen.getByRole('status')).toHaveTextContent('workNode=topic&evidenceRevision=rev');
@@ -159,6 +167,7 @@ describe('AI preparation in the saved graph', () => {
             condition: 'Condition A',
             alternative: 'Option B',
             quote: 'An exact statement',
+            excerpt: 'An exact statement in its full abstract sentence.',
             locator: 'PubMed 123',
             url: 'https://pubmed.ncbi.nlm.nih.gov/123/#abstract',
           },
@@ -172,6 +181,8 @@ describe('AI preparation in the saved graph', () => {
     );
     expect(await screen.findByText('publicationDraft.abstract')).toBeVisible();
     expect(screen.getByText(/publicationDraft.viewAbstract/)).toBeVisible();
+    fireEvent.click(screen.getByText(/publicationDraft.viewAbstract/));
+    expect(screen.getByRole('blockquote')).toHaveTextContent('in its full abstract sentence');
     expect(screen.getByText(/Condition A/)).toBeVisible();
     expect(screen.getByText(/Option B/)).toBeVisible();
     expect(screen.queryByText('preparation.apply')).toBeNull();

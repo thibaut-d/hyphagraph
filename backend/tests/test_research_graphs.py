@@ -1164,6 +1164,11 @@ async def test_publication_creates_private_graph_from_checked_source(
     assert (await client.get(url, headers=other)).status_code == 404
     draft = (await client.get(url, headers=owner)).json()
     assert draft["proposal"]["card"]["wording"].endswith("À quatre semaines.")
+    assert draft["proposal"]["citations"][0]["excerpt"] == entry.passage.excerpt
+    assert draft["proposal"]["citations"][0]["scope_note"] == entry.passage.note["fr"]
+    prompt = provider.generate.call_args.kwargs["prompt"]
+    [item] = json.loads(prompt.splitlines()[-1])["passages"]
+    assert item["source_kind"] == "document passage" and item["location"] == entry.passage.locator
     assert draft["proposal"]["citations"][0]["source_revision"] == str(source.id)
     assert "fingerprint" not in provider.generate.call_args.kwargs["prompt"]
 
@@ -1442,6 +1447,9 @@ async def test_imported_abstract_stays_private_and_never_uses_notes(
     url = f"{URL}/{snapshot['graph_id']}/versions/1/preparation"
     draft = (await client.get(url, headers=owner)).json()
     assert draft["abstract_only"] and draft["proposal"]["citations"][0]["origin"] == "abstract"
+    assert draft["proposal"]["citations"][0]["excerpt"] == quote
+    prompt = provider.generate.call_args.kwargs["prompt"]
+    assert json.loads(prompt.splitlines()[-1])["passages"][0]["source_kind"] == "abstract"
     reviewer_id = decode_access_token_payload(reviewer["Authorization"].split()[1])["sub"]
     review = (
         await client.post(
