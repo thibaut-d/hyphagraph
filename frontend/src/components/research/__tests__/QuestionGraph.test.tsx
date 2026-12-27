@@ -5,6 +5,10 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from '../../../i18n';
 import { getInferenceForEntity } from '../../../api/inferences';
 import { ResearchTopic } from '../ResearchTopic';
+import { StudyPanel } from '../StudyPanel';
+import * as readings from '../studyReading';
+import fr from '../studyHistory.fr.json';
+import en from '../studyHistory.en.json';
 import { studyTopics } from './allStudies';
 import { fixture } from './studyFixture';
 
@@ -49,6 +53,69 @@ function open(lang: 'fr' | 'en', extra = '', stale = false) {
 }
 afterEach(() => vi.unstubAllGlobals());
 describe('From a physician question to the evidence graph', () => {
+  it.each(['fr', 'en'] as const)(
+    'reports an unavailable batch without replacing the question with other findings (%s)',
+    async (lang) => {
+      const failure = vi
+        .spyOn(readings, 'loadStudy')
+        .mockRejectedValueOnce(new Error('Unavailable batch'));
+      try {
+        open(lang);
+        const translate = i18n.getFixedT(lang);
+        expect(await screen.findByText(translate('study.loadError'))).toBeVisible();
+        expect(screen.getByRole('button', { name: translate('study.reload') })).toBeVisible();
+        expect(screen.queryByText(topic.question[lang])).toBeNull();
+        expect(screen.getByTestId('query')).toHaveTextContent('catalog=fibro');
+      } finally {
+        failure.mockRestore();
+      }
+    },
+  );
+  it.each(['fr', 'en'] as const)(
+    'keeps the conflicting review visible once in the note and once in the history (%s)',
+    async (lang) => {
+      const study = studyTopics().find((s) => s.slug === 'pain-response')!;
+      const { container } = render(
+        <I18nextProvider i18n={i18n.cloneInstance({ lng: lang })}>
+          <MemoryRouter>
+            <StudyPanel selection={fixture(study).resolve()} />
+          </MemoryRouter>
+        </I18nextProvider>,
+      );
+      const caution = study.limits[lang];
+      expect(caution).toContain('32364348');
+      expect(screen.getAllByText(caution)).toHaveLength(1);
+      expect(container.querySelector('a[href*="32364348"]')).toBeNull();
+      expect(
+        screen.getByText(
+          lang === 'fr' ? /Fiche d’information de contexte/ : /Background information sheet/,
+        ),
+      ).toBeInTheDocument();
+      const history = screen.getByText((lang === 'fr' ? fr : en).title).closest('details')!;
+      fireEvent.click(history.querySelector('summary')!);
+      expect(await within(history).findByText(caution)).toBeVisible();
+      expect(screen.getAllByText(caution)).toHaveLength(2);
+    },
+  );
+  it.each(['fr', 'en'] as const)(
+    'distinguishes the NICE contextual reference from direct guidance (%s)',
+    (lang) => {
+      const study = studyTopics().find((s) => s.slug === 'comt-rs4680')!;
+      render(
+        <I18nextProvider i18n={i18n.cloneInstance({ lng: lang })}>
+          <MemoryRouter>
+            <StudyPanel selection={fixture(study).resolve()} />
+          </MemoryRouter>
+        </I18nextProvider>,
+      );
+      const reference = screen.getByText(
+        lang === 'fr' ? /Repère de contexte/ : /Contextual reference/,
+      );
+      fireEvent.click(reference);
+      expect(screen.getByText('CG61 · p. 12 · 1.1.1.4')).toBeVisible();
+      expect(reference.closest('details')!.querySelector('a')!.href).toMatch(/#page=12$/);
+    },
+  );
   it.each(['fr', 'en'] as const)(
     'keeps the question, both exact findings and the chosen source (%s)',
     async (lang) => {

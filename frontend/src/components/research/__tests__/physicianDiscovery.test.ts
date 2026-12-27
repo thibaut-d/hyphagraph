@@ -21,6 +21,10 @@ describe('public physician discovery', () => {
       'nausea',
       'constipation',
       'fatigue',
+      'treatment-related-adverse-events',
+      'urinary-tract-infection',
+      'nasopharyngitis',
+      'upper-respiratory-tract-infection',
     ]);
     expect(slugs('fatigue migraine')).toEqual(['fatigue']);
     expect(slugs('fatigue chronique')).not.toContain('fatigue');
@@ -29,6 +33,10 @@ describe('public physician discovery', () => {
     expect(slugs('stimulation magnétique')).toEqual([
       'pain',
       'repetitive-transcranial-magnetic-stimulation',
+      'fibromyalgia-impact-questionnaire',
+      'pain-interference',
+      'mcgill-pain-questionnaire',
+      'tender-points',
     ]);
     expect(slugs('BASFI')).toContain('axial-spondyloarthritis');
     expect(slugs('BASFI')).toContain('basfi');
@@ -67,6 +75,9 @@ describe('public physician discovery', () => {
     ['spondyloarthrite axiale', 'axial-spondyloarthritis'],
     ['biofeedback', 'depression'],
     ['acupuncture endométriose', 'acupuncture'],
+    ['HTA grossesse', 'hypertensive-disorders-of-pregnancy'],
+    ['IBS rs4680', 'comt-rs4680'],
+    ['TENS CLBP endurance', 'trunk-flexor-endurance'],
     ['migraine chronique', 'chronic-migraine'],
     ['fatigue chronique', 'myalgic-encephalomyelitis-chronic-fatigue-syndrome'],
     ['EM/SFC', 'myalgic-encephalomyelitis-chronic-fatigue-syndrome'],
@@ -84,6 +95,11 @@ describe('public physician discovery', () => {
       'fibromyalgia',
       'chronic-prostatitis-chronic-pelvic-pain-syndrome',
       'acupuncture',
+      'acupoint-application',
+      'nih-cpsi-quality-of-life-subscore',
+      'international-prostate-symptom-score',
+      'nih-cpsi-pain-subscore',
+      'nih-cpsi-urinary-subscore',
     ]);
     expect(slugs('acupuncture fibromyalgie')).toEqual(['fibromyalgia']);
   });
