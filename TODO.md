@@ -212,6 +212,28 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   sets equal. Schema 065 unchanged. Anonymous private GET and POST return
   401, all locks free. No new editorial or clinical history event.
 
+- [ ] LIB-442-PROD · Start from public `dc30de3a`. Reserve the direct read
+  window for Extraction. Check the graph improvement separately on the same
+  pairs and verify private access, backups, restore, writes and all 40 tables.
+  Keep the existing deployment and recovery procedure and leave dev alone.
+  Verify all 200 new topics against direct snapshots, 400 claims and relations,
+  both revisions, publication anchors, excerpts, warnings and initial origins.
+  An inferred numeric match alone cannot establish the correct intervention.
+  Keep all 242 prior URLs and histories. Check both modes and deferred loading
+  before publication. Record the observed first publication time afterwards.
+  Coordinate public performance checks first, then physician tests after
+  dating, in lib-i/avancement.md. No edits to user content or approval state.
+
+  27 December, rapid graph candidate. UI `b5311d9b` and API `33b8b57d`.
+  Integrated checks passed on 623 frontend and 123 backend tests, lint,
+  TypeScript and build. Chrome replay using two complete topic responses
+  and three explanations archived from dc30de3a, at 300 ms simulated
+  delay, showed only the two expected branch requests, 1 ms apart versus
+  470 ms. This is a local concurrency check. The first public comparison
+  belongs to Pilotage. The initial 200 direct topic snapshots agree on
+  400 relations and revisions. Only 30 of those have transcription excerpts,
+  with 370 candidate matches to check separately before the next release.
+
 - [x] LIB-PERF · Integrate the tested graph/API delivery with LIB-PASSAGE
   first, then the light index, verified batches 14–33 and dated histories.
   Extraction owns the sequential snapshot window. Announce pauses and
