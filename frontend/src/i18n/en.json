@@ -205,6 +205,18 @@
     "compare": "Compare with original extraction",
     "same": "Change the wording to submit a new version."
   },
+  "abstractMatch": {
+    "title": "PubMed abstract",
+    "limit": "Text matched automatically in the imported abstract. The meaning of the relation still needs checking.",
+    "offset": "Characters {{start}} to {{end}} in the imported abstract, zero-based with an exclusive end",
+    "open": "Check on PubMed",
+    "transcript": "Transcription · line {{line}}",
+    "transcriptLimit": "This line comes from import notes. Locate the original passage in the cited publication.",
+    "reported": "Open cited publication",
+    "inspect": "Check transcription",
+    "count_one": "{{count}} extract matched in an abstract",
+    "count_other": "{{count}} extracts matched in abstracts"
+  },
   "passage": {
     "original": "Original passage",
     "open": "Read in publication",

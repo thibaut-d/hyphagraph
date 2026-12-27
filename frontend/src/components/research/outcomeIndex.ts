@@ -1,13 +1,19 @@
 import type { ClaimInference, ClaimParticipant, InferenceRead } from '../../types/inference';
 import type { RelationRead } from '../../types/relation';
-import { originalPassage } from './readingTrail';
+import { originalPassage, abstractLocation, transcriptionReference } from './readingTrail';
 import { opposed } from './researchSelection';
 
 export interface OutcomeRow {
   key: string;
   kind: string;
   target: ClaimParticipant;
-  groups: { claim: ClaimInference; located: RelationRead[]; conflict: boolean }[];
+  groups: {
+    claim: ClaimInference;
+    located: RelationRead[];
+    abstracts: RelationRead[];
+    transcript?: RelationRead;
+    conflict: boolean;
+  }[];
   sources: Set<string>;
   findings: number;
   disputed: boolean;
@@ -67,7 +73,9 @@ export function outcomeIndex(
     };
     const located = records.filter((r) => originalPassage(r));
     const conflict = records.some((r) => r.passage?.assessment === 'conflict');
-    row.groups.push({ claim, located, conflict });
+    const abstracts = records.filter((r) => abstractLocation(r));
+    const transcript = records.find((r) => transcriptionReference(r));
+    row.groups.push({ claim, located, conflict, abstracts, transcript });
     for (const r of records) row.sources.add(r.source_id);
     row.findings += claim.finding_count;
     row.disputed ||= opposed(claim);

@@ -66,6 +66,7 @@ export function OutcomeSummary({
         <Stack divider={<Divider />}>
           {rows.map((row) => {
             const located = row.groups.reduce((n, g) => n + g.located.length, 0);
+            const abstracts = row.groups.reduce((n, g) => n + g.abstracts.length, 0);
             return (
               <ListItemButton
                 key={row.key}
@@ -89,6 +90,11 @@ export function OutcomeSummary({
                   {!!located && (
                     <Typography variant="body2" color="primary">
                       {t('outcomes.located', { count: located })}
+                    </Typography>
+                  )}
+                  {!!abstracts && (
+                    <Typography variant="body2">
+                      {t('abstractMatch.count', { count: abstracts })}
                     </Typography>
                   )}
                 </Stack>
@@ -117,7 +123,7 @@ export function OutcomeSummary({
     }
     update(next);
   };
-  const hasPassages = current.groups.some((g) => g.located.length);
+  const hasPassages = current.groups.some((g) => g.located.length || g.abstracts.length);
   return (
     <>
       {back}
@@ -132,7 +138,7 @@ export function OutcomeSummary({
           </Typography>
         </Box>
         <Stack divider={<Divider />}>
-          {current.groups.map(({ claim, located, conflict: flags }) => {
+          {current.groups.map(({ claim, located, abstracts, transcript, conflict: flags }) => {
             const multiple =
               claim.comparators.length > 1 || (claim.comparator_texts?.length ?? 0) > 1;
             const comparator = formatClaimComparators(claim, t, i18n.language);
@@ -200,6 +206,14 @@ export function OutcomeSummary({
                     </Button>
                   </Stack>
                 ))}
+                {abstracts.map((r) => (
+                  <Stack key={r.id}>
+                    <OriginalPassage relation={r} />
+                    <Button sx={{ alignSelf: 'start' }} onClick={() => open(claim, r.id)}>
+                      {t('outcomes.audit')}
+                    </Button>
+                  </Stack>
+                ))}
                 {canCompare && (
                   <Button
                     variant="outlined"
@@ -209,13 +223,13 @@ export function OutcomeSummary({
                     {t('outcomes.compare')}
                   </Button>
                 )}
-                {!located.length && (
+                {!located.length && !abstracts.length && (
                   <Button
                     sx={{ alignSelf: 'start' }}
                     endIcon={<Next />}
-                    onClick={() => open(claim)}
+                    onClick={() => open(claim, transcript?.id)}
                   >
-                    {t('outcomes.evidence')}
+                    {t(transcript ? 'abstractMatch.inspect' : 'outcomes.evidence')}
                   </Button>
                 )}
               </Stack>

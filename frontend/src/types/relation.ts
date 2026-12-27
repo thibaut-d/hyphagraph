@@ -43,7 +43,27 @@ export interface PassageRead {
   note: Record<"en" | "fr", string>;
 }
 
+export interface TranscriptionRef {
+  pmid: string;
+  pmcid?: string | null;
+  source_revision_id: string;
+  relation_revision_id: string;
+  line: number;
+}
+
+export interface AbstractMatch {
+  pmid: string;
+  source_revision_id: string;
+  relation_revision_id: string;
+  abstract_sha256: string;
+  paragraph: number;
+  start: number;
+  end: number;
+}
+
 export interface RelationRead {
+  abstract_match?: AbstractMatch | null;
+  transcription_ref?: TranscriptionRef | null;
   passage?: PassageRead | null;
   id: string;
   created_at: string;

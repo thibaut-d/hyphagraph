@@ -43,6 +43,61 @@ export function readingTrail(state: unknown, sourceId: string): ReadingTrail | u
   return trail;
 }
 
+function boundToImport(
+  relation: RelationRead,
+  match: { pmid: string; source_revision_id: string; relation_revision_id: string },
+) {
+  return (
+    !relation.passage &&
+    /^[1-9][0-9]{0,8}$/.test(match.pmid) &&
+    !!match.source_revision_id &&
+    !!match.relation_revision_id &&
+    relation.roles.length > 0 &&
+    relation.roles.every((role) => role.relation_revision_id === match.relation_revision_id)
+  );
+}
+
+export function transcriptionReference(relation: RelationRead) {
+  const ref = relation.transcription_ref;
+  if (
+    !ref ||
+    relation.abstract_match ||
+    !boundToImport(relation, ref) ||
+    !Number.isInteger(ref.line) ||
+    ref.line < 1 ||
+    !assertionText(relation) ||
+    (ref.pmcid != null && !/^PMC[1-9][0-9]{0,8}$/.test(ref.pmcid))
+  )
+    return;
+  const url = ref.pmcid
+    ? 'https://pmc.ncbi.nlm.nih.gov/articles/' + ref.pmcid + '/'
+    : 'https://pubmed.ncbi.nlm.nih.gov/' + ref.pmid + '/';
+  return { ...ref, url };
+}
+
+// Reuse only the assertion already present in this record. No extra document text.
+export function abstractLocation(relation: RelationRead) {
+  const match = relation.abstract_match;
+  const text = assertionText(relation);
+  if (
+    !match ||
+    !text ||
+    !boundToImport(relation, match) ||
+    !Number.isInteger(match.paragraph) ||
+    match.paragraph < 1 ||
+    !Number.isInteger(match.start) ||
+    match.start < 0 ||
+    match.end - match.start !== Array.from(text).length
+  )
+    return;
+  const fragment = encodeURIComponent(text).replace(/-/g, '%2D');
+  return {
+    ...match,
+    text,
+    url: 'https://pubmed.ncbi.nlm.nih.gov/' + match.pmid + '/#abstract:~:text=' + fragment,
+  };
+}
+
 export function originalPassage(relation: RelationRead) {
   const p = relation.passage;
   if (
