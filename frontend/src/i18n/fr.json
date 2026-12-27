@@ -1469,6 +1469,7 @@
     "extract_from_url": "Autre URL",
     "uploaded_file": "Téléversé : {{name}}",
     "unknown_relation_kind": "Sans catégorie",
+    "other_relation_kind": "Autre relation",
     "evidence_statements": "Publication et extractions",
     "evidence_statements_description": "Les assertions extraites sont des reformulations à vérifier dans le document.",
     "no_evidence_statements": "Aucun résumé ni aucune assertion extraite disponible.",

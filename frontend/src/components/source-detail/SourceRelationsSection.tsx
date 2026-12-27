@@ -24,6 +24,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import type { RelationRead } from "../../types/relation";
+import { sourceRelationKind } from "./sourceRelationKind";
 
 interface SourceRelationsSectionProps {
   relations: RelationRead[];
@@ -159,7 +160,7 @@ export function SourceRelationsSection({
             "sources.highlighted_relation",
             {
               defaultValue: "Highlighted evidence target: {{kind}}",
-              kind: highlightedRelation.kind || highlightedRelation.id,
+              kind: sourceRelationKind(highlightedRelation.kind, t) || highlightedRelation.id,
             },
           )}
         </Alert>
@@ -234,7 +235,7 @@ export function SourceRelationsSection({
                 >
                   <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1, width: "100%" }}>
-                      <Typography sx={{ fontWeight: 600 }}>{kind}</Typography>
+                      <Typography sx={{ fontWeight: 600 }}>{sourceRelationKind(kind, t)}</Typography>
                       <Chip label={`${relationsInGroup.length}`} size="small" color="primary" />
                       {supportsInGroup > 0 && <Chip label={`${supportsInGroup} ${t("evidence.supports", "Supports")}`} size="small" color="success" />}
                       {contradictsInGroup > 0 && <Chip label={`${contradictsInGroup} ${t("evidence.contradicts", "Contradicts")}`} size="small" color="error" />}
@@ -299,7 +300,7 @@ export function SourceRelationsSection({
                                     color="inherit"
                                     sx={{ fontWeight: 500 }}
                                   >
-                                    {relation.kind}
+                                    {sourceRelationKind(relation.kind, t) || unknownKind}
                                   </Link>
                                   <Chip
                                     label={relation.direction}
