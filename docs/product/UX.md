@@ -8,6 +8,27 @@ Prepare lists the signed-in user's graphs, submissions and outgoing requests. Re
 
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
+### Checking one extracted field
+
+The sender chooses the whole result or an available measure, comparator or time point. Display the selected value unchanged beside the proposal in the private exchange. Preserve the source and relation revision IDs, source title, original assertion, the three context strings, statistical support and the available evidence pointer in the same request. The server rebuilds the preview before sending and rejects drift. Only the sender chooses the field and the proposed change. Missing fields are unavailable as targets. A general request remains possible.
+
+Use the same passage reader on both sides. Resolve the saved pointer against both frozen revisions. Older requests can lack this context. Never fill gaps from a newer edition. Keep a separate link to the current graph. The proposal and reply do not update a statement or certify its meaning.
+
+#### Example for research review
+
+[Acupuncture and fibromyalgia, pain at latest follow-up](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia&claim=282437f2171d1406&relation=58b10d30-f3d4-40ba-b533-f1a4ee025d48). The extracted timeframe says “Latest follow-up (1 to 12 months after treatment, varies by trial)”. Proposed wording pending human review is “Last available follow-up in each contributing trial. Timing and reference points varied.”
+
+[Table 2 of the review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8820460/#t0002), body row 9, column 4 reports the standardized mean difference for pain. [Supplementary figure 1B](https://www.dovepress.com/get_supplementary_file.php?f=351320.zip) identifies four contributions, with 154 and 202 participants respectively in the two pooled groups. Match those studies to [Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8820460/#t0001) before interpreting the time origin.
+
+| Contributing trial | Experimental / control counts in figure 1B | Control information | Last scheduled assessment in Table 1 |
+| --- | --- | --- | --- |
+| [Assefi 2005](https://pubmed.ncbi.nlm.nih.gov/15998750/) | 25 / 71 | Three pooled control arms | Six months after treatment |
+| [Karatay 2018](https://pubmed.ncbi.nlm.nih.gov/29220534/) | 24 / 25 | The review lists two controls. The count matches the sham group. Confirm arm coding separately. | Three months after treatment |
+| [Martin 2006](https://pubmed.ncbi.nlm.nih.gov/16770975/) | 25 / 24 | Simulated acupuncture | Seven months after treatment |
+| [Vas 2016](https://pubmed.ncbi.nlm.nih.gov/26879181/) | 80 / 82 | Sham acupuncture | Twelve months from the first session |
+
+The dates come from the schedules and the review's last-visit rule. Figure 1B provides study identities and sample sizes. Its rows do not independently establish the visit date or identify every control arm. Preserve the effect estimate, comparator and original extraction during this timing check. This example records an AI-assisted review proposal only.
+
 ### Research synthesis by outcome
 
 The Researcher view indexes the existing claim groups for a selected pair in either order. Include one agent, one condition and one target or outcome, at least one finding, and an unambiguous join to the recorded relations and sources. Group by agent, relation kind, target role and target slug for navigation only. Each comparator and qualifier stays on its original claim. The full list retains contextual claims, combinations, other roles and groups with incomplete links. The disagreement filter applies before indexing.
