@@ -29,6 +29,7 @@ class Decision(Schema):
 
 
 class DecisionCommand(Decision):
+    accept_fields: list[UUID] = Field(default_factory=list)
     accept_readings: list[UUID] = Field(default_factory=list)
     accept_correction_for: UUID | None = None
 

@@ -33,6 +33,7 @@ from app.schemas.physician_preparation import (
 )
 from app.schemas.research_graph import (
     ExistingSelection,
+    FieldCorrection,
     GraphAppend,
     GraphCreate,
     GraphSnapshot,
@@ -54,6 +55,7 @@ from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services import has_publications
 from app.services.evidence_comparison import compare
 from app.services.finding_request import FindingRequests
+from app.services.graph_field import correct_field
 from app.services.has_preparation import has_sources, prepare_guidance
 from app.services.physician_preparation import prepare
 from app.services.publication_preparation import (
@@ -408,6 +410,13 @@ async def assess(
     journal: ResearchReviewService = Depends(reviews),
 ) -> EvidenceComparison:
     return await compare(journal, review_id, source_id, data)
+
+
+@router.post("/reviews/{review_id}/field-corrections", status_code=201)
+async def correct_graph_field(
+    review_id: UUID, data: FieldCorrection, journal: ResearchReviewService = Depends(reviews)
+) -> GraphSnapshot:
+    return await correct_field(journal, review_id, data)
 
 
 @router.post("/reviews/{review_id}/corrections", status_code=201)

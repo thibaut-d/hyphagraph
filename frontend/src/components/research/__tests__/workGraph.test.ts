@@ -3,7 +3,8 @@ import type { TFunction } from 'i18next';
 import { summaryText, synthesisLine } from '../summaryText';
 import { getExplanation, type ExplanationRead } from '../../../api/explanations';
 import type { ClaimInference, InferenceRead } from '../../../types/inference';
-import type { Finding } from '../comparison';
+import { comparisonFields, type Finding } from '../comparison';
+import type { GraphFieldEdit } from '../../../api/researchGraphs';
 import {
   citationPins,
   directionSummary,
@@ -62,6 +63,44 @@ const explanation = {
 const pin = (row: Finding) => reference('pain', row)!;
 
 describe('working selection', () => {
+  it('applies the amended field only to the pinned working result and keeps the original and omissions', async () => {
+    const edit = {
+      field: 'timeframe',
+      value: 'Last visit per trial',
+      original: 'After treatment',
+      evidence: {
+        pin: pin(a),
+        entity_id: 't',
+        source_revision: 'edition',
+        title: 'Report',
+        original: 'Finding',
+        passage: null,
+      },
+      support: { label: 'Table 1' },
+      reviewer_id: 'peer',
+      review_id: 'review',
+      author_id: 'author',
+      opinion_token: 'opinion',
+      based_on: 1,
+      previous_source: 'old',
+      created_at: '2026-01-01',
+      reason: 'Different origins',
+    } satisfies GraphFieldEdit;
+    vi.mocked(getExplanation).mockResolvedValueOnce(explanation);
+    const amended = await resolveSelection(reading, [pin(a)], [edit]);
+    expect(comparisonFields(amended.rows[0], []).timeframe).toBe(edit.value);
+    expect(amended.groups[0].omitted).toEqual([b, c]);
+    expect(comparisonFields(a, []).timeframe).toBeUndefined();
+    expect(amended.rows[0].relation).toEqual(a.relation);
+    vi.mocked(getExplanation).mockResolvedValueOnce(explanation);
+    await expect(
+      resolveSelection(
+        reading,
+        [pin(a)],
+        [{ ...edit, evidence: { ...edit.evidence, pin: { ...pin(a), revision: 'wrong' } } }],
+      ),
+    ).rejects.toThrow();
+  });
   it('serializes only stable IDs and rejects invalid or duplicate records', () => {
     const saved = pin(a);
     expect(saved).toEqual({ relation: 'a', source: 'one', revision: 'rev-a', claim: 'pain' });

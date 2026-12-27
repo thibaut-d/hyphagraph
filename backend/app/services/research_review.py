@@ -83,6 +83,29 @@ class ResearchReviewService:
             actual = await current_evidence(self.db, evidence, relations[evidence.pin.relation])
             if actual != evidence.model_copy(update={"focus": None}):
                 raise ChangedEvidence()
+        for edit in snapshot.field_edits:
+            evidence = edit.evidence
+            if (
+                evidence.pin not in snapshot.pins
+                or await current_evidence(self.db, evidence, relations[evidence.pin.relation])
+                != evidence
+            ):
+                raise ChangedEvidence()
+            latest = await self.db.scalar(
+                select(EvidenceOpinion)
+                .where(
+                    EvidenceOpinion.review_id == edit.review_id,
+                    EvidenceOpinion.boundary["source"].as_string() == str(evidence.pin.source),
+                )
+                .order_by(EvidenceOpinion.created_at.desc(), EvidenceOpinion.id)
+                .limit(1)
+            )
+            if (
+                not latest
+                or latest.token != edit.opinion_token
+                or latest.actor_id != edit.reviewer_id
+            ):
+                raise ChangedEvidence()
         sources = {relations[rid].source_id for _, rid in members if rid in relations}
         rows = await self.db.execute(
             select(SourceRevision.source_id, SourceRevision.id).where(
@@ -208,6 +231,8 @@ class ResearchReviewService:
             raise _conflict()
         await self.check_reviewer(data.reviewer_id)
         snapshot = await self.graphs.snapshot(graph, revision)
+        if any(edit.reviewer_id != data.reviewer_id for edit in snapshot.field_edits):
+            raise _conflict()
         current, _, _ = await self.evidence(snapshot)
         review = ResearchReview(
             revision_id=revision.id,
@@ -393,6 +418,15 @@ class ResearchReviewService:
         result.opinions = [RecordedOpinion.model_validate(row) for row in opinions]
         attached = {item.evidence.pin.relation for item in snapshot.readings}
         if command:
+            fields = (
+                [edit.evidence.pin.relation for edit in snapshot.field_edits]
+                if command.action == "ready"
+                else []
+            )
+            if sorted(command.accept_fields) != sorted(fields):
+                raise AppException(
+                    422, ErrorCode.VALIDATION_ERROR, "Explicit field decision required"
+                )
             accepted = attached if command.action == "ready" else set()
             if set(command.accept_readings) != accepted or len(command.accept_readings) != len(
                 accepted

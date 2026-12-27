@@ -29,7 +29,7 @@ import { ReadingState } from './ReadingState';
 import { RelationContour, ResultSummary } from './RelationGraph';
 import { useSelection } from './selectionContext';
 import { SavedGraphs } from './SavedGraphs';
-import { researchGraphs } from '../../api/researchGraphs';
+import { researchGraphs, type GraphFieldEdit } from '../../api/researchGraphs';
 import { PairActions } from './PairActions';
 import {
   comparisonLine,
@@ -72,6 +72,13 @@ export function WorkSummary({
       return researchGraphs.read(head.graph_id, head.number);
     },
   });
+  const amendments = useAsyncResource({
+    deps: [base?.id, base?.number, base?.hasEdits],
+    enabled: !!base?.hasEdits,
+    load: () => researchGraphs.read(base!.id, base!.number),
+  });
+  if (base?.hasEdits && (amendments.loading || !amendments.data))
+    return <ReadingState request={amendments} />;
   if (resume)
     return (
       <SectionCard title={t('journeys.edit')}>
@@ -128,6 +135,7 @@ export function WorkSummary({
           remove={remove}
           saved={!!base && !dirty}
           personalGraph={base?.id}
+          edits={base?.hasEdits ? amendments.data?.field_edits : undefined}
         />
       )}
     </Stack>
@@ -142,6 +150,7 @@ export function ResolvedSummary({
   remove,
   saved,
   personalGraph,
+  edits,
   correction,
   children,
 }: {
@@ -150,6 +159,7 @@ export function ResolvedSummary({
   remove?: Remove;
   saved?: boolean;
   personalGraph?: string;
+  edits?: GraphFieldEdit[];
   correction?: ReviewDetail['correction'];
   children?: ReactNode;
 }) {
@@ -157,8 +167,8 @@ export function ResolvedSummary({
   const graphical = params.has('workNode');
   const { t, i18n } = useTranslation();
   const request = useAsyncResource({
-    deps: [reading, pins],
-    load: () => resolveSelection(reading, pins),
+    deps: [reading, pins, edits],
+    load: () => resolveSelection(reading, pins, edits),
   });
   if (!request.data || request.loading)
     return (
@@ -464,6 +474,11 @@ function SummaryLine({
           </Box>
         )}
         <Typography sx={{ lineHeight: 1.6 }}>{synthesisLine(row, i18n.language, t)}</Typography>
+        {row.fieldEdit && (
+          <Typography variant="body2">
+            {t('graphEdit.' + row.fieldEdit.field)} · {row.fieldEdit.value}
+          </Typography>
+        )}
         <Dialog
           open={inspect}
           onClose={() => setInspect(false)}
@@ -568,6 +583,14 @@ function SummaryLine({
           </Box>
           <Typography sx={{ whiteSpace: 'pre-wrap' }}>{wording}</Typography>
         </Box>
+      )}
+      {row.fieldEdit && (
+        <Stack sx={{ borderLeft: 3, borderColor: 'primary.main', pl: 1.5 }}>
+          <Typography variant="body2" fontWeight={700}>
+            {t('graphEdit.' + row.fieldEdit.field)} · {t('graphEdit.proposed')}
+          </Typography>
+          <Typography>{row.fieldEdit.value}</Typography>
+        </Stack>
       )}
       <OriginalPassage relation={relation} />
       {params.has('workNode') ? (

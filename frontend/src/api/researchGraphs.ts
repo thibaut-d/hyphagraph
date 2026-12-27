@@ -1,5 +1,5 @@
 import { apiFetch } from './client';
-import type { FindingRequest } from './findingRequests';
+import type { CorrectionField, FindingRequest } from './findingRequests';
 import type { DocumentExtractionPreview } from '../types/extraction';
 import type { CardText } from './researchReviews';
 import type { PhysicianExample, PublicationRef } from './physicianExamples';
@@ -113,7 +113,25 @@ export interface SelectedReading {
   wording: string;
   evidence: FindingRequest['evidence'];
 }
+export interface EditInput {
+  field: CorrectionField;
+  value: string;
+  reason: string;
+  support: SupportingLocation;
+  opinion_token: string;
+}
+export interface GraphFieldEdit extends EditInput {
+  evidence: FindingRequest['evidence'];
+  original: string;
+  review_id: string;
+  reviewer_id: string;
+  author_id: string;
+  based_on: number;
+  created_at: string;
+  previous_source: string;
+}
 export interface GraphSnapshot extends GraphVersion {
+  field_edits?: GraphFieldEdit[];
   readings?: SelectedReading[];
   pins: FindingRef[];
 }
@@ -125,6 +143,10 @@ const versions = (graph: string) => root + '/' + encodeURIComponent(graph) + '/v
 const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
+const boundary = (snapshot: GraphSnapshot) => ({
+  expected_version: snapshot.number,
+  editions: Object.fromEntries((snapshot.changes ?? []).map((c) => [c.source_id, c.current])),
+});
 export const researchGraphs = {
   guidanceSources: () =>
     apiFetch<{ id: string; title: string; edition: string }[]>(root + '/guidance'),
@@ -151,11 +173,14 @@ export const researchGraphs = {
       versions(version.graph_id) + '/' + version.number + '/preparation',
       data ? { method: 'POST', body: JSON.stringify(data) } : {},
     ),
-  reassess: (snapshot: GraphSnapshot) =>
-    post(root + '/' + encodeURIComponent(snapshot.graph_id) + '/reassess', {
-      expected_version: snapshot.number,
-      editions: Object.fromEntries((snapshot.changes ?? []).map((c) => [c.source_id, c.current])),
+  correctField: (review: string, snapshot: GraphSnapshot, relation: string, edit: EditInput) =>
+    post(root + '/reviews/' + encodeURIComponent(review) + '/field-corrections', {
+      ...boundary(snapshot),
+      relation,
+      ...edit,
     }),
+  reassess: (snapshot: GraphSnapshot) =>
+    post(root + '/' + encodeURIComponent(snapshot.graph_id) + '/reassess', boundary(snapshot)),
   selectProposal: (
     id: string,
     target: ({ name: string } | { graph_id: string; expected_version: number }) & {

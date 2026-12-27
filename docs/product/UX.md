@@ -13,6 +13,12 @@ returns on the next read when the check expires or is withdrawn.
 
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
+### Correcting a working graph after a comparison
+
+When a reviewer requests a graph revision, Prepare offers Correct graph on the affected shared review. Choose a retained result and edit its time point, comparator or outcome measure. The original value remains visible. A prior wording on the same field and supporting location can prefill the form. Check the paper and record a reason. The locator is an author annotation.
+
+Saving creates a private successor. The qualified value appears in the working graph, summary and text export. The source assertion remains unchanged. The review handoff includes the full selection for context, highlights the changed field and addresses the prior reviewer. A new review starts without earlier drafting permission or card approval. Inspect the old opinion via Evidence and history. No corrected version is applied to public graph data by this flow.
+
 ### Comparing an import and its consequences
 
 Open Compare versions from a shared review or its read-only card. Source compares the original assertion literally against two imported texts. Absence of an exact match does not imply absence of evidence. A bounded preview between the shared prefix and suffix can contain unchanged lines. Jump to the original article when a verified locator exists.

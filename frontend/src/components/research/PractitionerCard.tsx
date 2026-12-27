@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ImpactDetails } from './EvidenceImpact';
+import { FieldChanges } from './GraphField';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -60,8 +61,8 @@ const key = 'practitionerCard.';
 export function PractitionerCard({ item, reading, reload }: Props) {
   const { t } = useTranslation();
   const evidence = useAsyncResource({
-    deps: [reading, item.version.pins],
-    load: () => resolveSelection(reading, item.version.pins),
+    deps: [reading, item.version.pins, item.version.field_edits],
+    load: () => resolveSelection(reading, item.version.pins, item.version.field_edits),
   });
   const [latest, ...older] = item.cards;
   const [editing, setEditing] = useState(!latest);
@@ -140,6 +141,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             : t(key + 'status.' + (item.card_stage ?? 'private'))}
         </Typography>
       )}
+      <FieldChanges edits={item.version.field_edits} accepted={!item.changed} />
       {item.correction && (
         <SectionCard>
           <Stack gap={1}>

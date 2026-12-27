@@ -23,7 +23,10 @@ REVIEWED = "060_readings_checks"
 SOURCES = "057_selection_sources"
 EDITIONS = "061_selection_editions"
 OPINIONS = "058_evidence_opinions"
-INTEGRATED = "063_has_publications"
+JOURNAL = "062_review_opinions"
+HAS = "063_has_publications"
+FIELDS = "059_graph_fields"
+INTEGRATED = "064_fields_has"
 
 
 @pytest.mark.parametrize(
@@ -41,6 +44,9 @@ INTEGRATED = "063_has_publications"
         SOURCES,
         EDITIONS,
         OPINIONS,
+        JOURNAL,
+        HAS,
+        FIELDS,
     ],
 )
 def test_merge_keeps_existing_revisions(
@@ -60,6 +66,7 @@ def test_merge_keeps_existing_revisions(
         for table in (
             "users",
             "research_reviews",
+            "long_running_jobs",
             "research_graph_revisions",
             "research_decisions",
             "finding_requests",
@@ -71,7 +78,7 @@ def test_merge_keeps_existing_revisions(
         db.exec_driver_sql("INSERT INTO editorial_decisions VALUES ('approve')")
     command.stamp(config, BASE)
     command.upgrade(config, start)
-    if start in (READINGS, SUPPORT, COMBINED, REVIEWED, SOURCES, EDITIONS, OPINIONS):
+    if start not in (BASE, DRAFTS, PUBLICATIONS, CHECKS, CORRECTIONS):
         _check_reading_join(engine, config, start)
         return
     if start in (CHECKS, CORRECTIONS):
@@ -144,10 +151,21 @@ def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
     citation = '[{"relation":"r","field":"limits"}]'
     support = '{"label":"Table 1"}'
     editions = '{"source":"edition"}'
-    has_editions = start in (SOURCES, EDITIONS, OPINIONS)
-    has_checks = start in (COMBINED, REVIEWED, EDITIONS)
+    has_opinions = start in (OPINIONS, JOURNAL, HAS, FIELDS)
+    has_editions = has_opinions or start in (SOURCES, EDITIONS)
+    has_checks = start in (COMBINED, REVIEWED, EDITIONS, JOURNAL, HAS)
+    edits = '[{"field":"timeframe","value":"First visit"}]'
     with engine.begin() as db:
-        if start == OPINIONS:
+        if start == FIELDS:
+            db.exec_driver_sql("UPDATE research_graph_revisions SET field_edits=?", (edits,))
+        if start == HAS:
+            db.exec_driver_sql(
+                "INSERT INTO has_publications "
+                "(id,created_at,run_id,publisher_id,entry,number,content_sha256,withdrawn_at) "
+                "VALUES ('p',CURRENT_TIMESTAMP,'original','original','followup',1,?,CURRENT_TIMESTAMP)",
+                ("a" * 64,),
+            )
+        if has_opinions:
             db.exec_driver_sql(
                 "INSERT INTO evidence_opinions "
                 "(id,created_at,review_id,actor_id,boundary,token,graph,card,reason) VALUES "
@@ -183,8 +201,15 @@ def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
             "SELECT boundary,graph,card,reason,actor_id FROM evidence_opinions"
         ).all()
         assert opinions == (
-            [(editions, "retain", "revise", "private", "original")] if start == OPINIONS else []
+            [(editions, "retain", "revise", "private", "original")] if has_opinions else []
         )
+        assert db.exec_driver_sql("SELECT field_edits FROM research_graph_revisions").one() == (
+            edits if start == FIELDS else None,
+        )
+        history = db.exec_driver_sql(
+            "SELECT entry,withdrawn_at IS NOT NULL,validated_at FROM has_publications"
+        ).all()
+        assert history == ([("followup", 1, None)] if start == HAS else [])
         assert db.exec_driver_sql("SELECT human_confirmed FROM editorial_decisions").one() == (0,)
         checks = db.exec_driver_sql("SELECT reference, decision_id FROM reviewer_checks").all()
         links = db.exec_driver_sql(
@@ -196,7 +221,7 @@ def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
         expected = support if start != READINGS else None
         assert links == ([] if start == COMBINED else [("original", "r", "original", expected)])
     assert sa.inspect(engine).has_table("has_publications")
-    command.downgrade(config, "062_review_opinions")
+    command.downgrade(config, JOURNAL)
     assert not sa.inspect(engine).has_table("has_publications")
     command.upgrade(config, "head")
     assert sa.inspect(engine).has_table("has_publications")

@@ -4,6 +4,14 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Joining field edits and HAS publications (064)
+
+`064_fields_has` joins `063_has_publications` and `059_graph_fields`.
+The other 059 is `059_checks_corrections`. Use the full identifiers.
+The join changes no rows. Private qualifier edits require an explicit
+decision on the revised selection. They do not alter the imported study,
+the document-only HAS workflow or the material sent to the model.
+
 ## HAS physician publications (063)
 
 `has_publications` follows `062_review_opinions`. Each release points to one completed private HAS job, with a publisher, entry, publication number, public UUID and a digest over the underlying request and response. A partial unique index allows only one active publication per run. Withdrawal closes the reference. The raw job and reviewer identifiers are never part of the public response.
@@ -84,6 +92,12 @@ For HAS background recommendations there is no study graph revision. Each comple
 `physician_runs` records each completed model response against one saved graph revision and its owner. It keeps the question, model, prompt digest, original response and exact evidence context, including unselected members of the same claims. An unusable response has no proposal. The owner can recover the latest result for an unchanged selection. The private journal is outside inference and public reading.
 
 `practitioner_drafts.ai_run_id` optionally traces edited wording to its original proposal. Saving verifies the author, graph revision, evidence context and existing clearance. Preserve the journal and links before downgrading to 052.
+
+## Working graph field edits (059)
+
+`research_graph_revisions.field_edits` is a nullable list. A field edit binds a single selected relation to its exact source and relation revisions, server-read qualifier, replacement, rationale, supporting location, timestamp, author, originating review, reviewer, earlier edition and opinion token. New private successors reference their parent. Ordinary selection revisions carry changes only on identical retained pins and editions. Reassessment leaves affected historical readings behind.
+
+`POST /research-graphs/reviews/{review_id}/field-corrections` takes the owner's displayed version and source editions, the revised finding and one qualifier. It locks the review, checks the latest revision opinion, re-reads current evidence and creates a successor using the existing compare-and-swap. It never writes to the shared relation or recomputes claims. The snapshot contains both the field edit and its original evidence. An active verified reviewer must be the same person who authored the opinion. Submission and drafting decisions recheck editions, evidence and opinions. Clearance requires explicit acceptance of all edited relations. The reuse package cannot yet encode these edits and is blocked on those versions. Preserve field edits before downgrade.
 
 ## Review comparison opinions (058)
 

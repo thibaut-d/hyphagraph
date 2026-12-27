@@ -16,6 +16,9 @@ vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react-i18next')>()),
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'fr-FR' } }),
 }));
+vi.mock('../../../api/hasPublications', () => ({
+  hasPublications: { tasks: vi.fn().mockResolvedValue([]) },
+}));
 vi.mock('../../../api/findingRequests', () => ({
   findingRequests: {
     list: vi.fn(),

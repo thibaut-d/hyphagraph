@@ -1,3 +1,20 @@
+## Common development deployment · 27 December 2026 UTC
+
+- [x] UX-DEC-20 · `docs/DEPLOY.md:12`. Deployed the tested `4766b356` on
+  protected dev at 15:23 UTC, from `0dd969bb`. The two verified dumps in
+  `/srv/backups/dev-20261227-before-062-4766b356` stay private on the VPS.
+  36 existing tables matched row-for-row, 124 HAS passages were available,
+  Vite required basic authentication and the private APIs rejected anonymous
+  requests. Chrome checked the ten branches across five language/width
+  combinations, referral history, anonymous warning, research and sign-in.
+- [ ] UX-DEC-21 · `backend/alembic/versions/063_has_publications.py:7`.
+  Join the HAS publication journal at `53f62371` with private research field
+  edits at `b9d3f12a`. Verify three upgrades from 062, 063 and 059_graph_fields
+  and preserve the original evidence, prior approvals and private drafts.
+  Exercise the integrated backend and UI, rehearsal with archived responses
+  and a protected dev switch only after checking for other sessions again.
+  Keep the frozen demo and existing scientific data unchanged.
+
 ## Integrate the research migrations · 27 December 2026
 
 UX-DEC-16 · Work only on `codex/december-ux-integration` from
@@ -260,11 +277,21 @@ reviewer's declaration for a qualification.
   Expiry, revocation, inactive accounts, old decisions and replacements
   cannot support a current validation. Requests for changes remain available.
 
-## Comparing evidence editions in review · implementation plan
+## Correcting a selected graph field after comparison · implementation plan
 
-- [ ] ALG-CORE-27 · Compare only authorized review evidence, in the research review API. Show bounded changes to imported text and exact presence of stored assertions alongside old and current finding fields. An import is not a journal correction. Missing matches do not establish absence of the result.
-- [ ] ALG-CORE-28 · Give the named reviewer a mobile comparison of the selected and omitted findings and the cited card wording. Record separate graph and card opinions, rationale, actor and exact comparison boundary in an append-only journal. Reject stale or hidden targets. Never transfer clearance or edit evidence.
-- [ ] ALG-CORE-29 · Verify migration round trip, backend suite, UI and permission checks, then rehearse on mobile in protected dev with disposable accounts and the two stored acupuncture imports. Compare data before and after deployment and verify public reading. Keep artifacts in .temp/.
+- [ ] ALG-CORE-30 · Amend one evidence qualifier in the owner's private graph successor after a revision opinion. Bind to the exact reviewer, source, opinion, relation, earlier version and supporting locator. Preserve the extraction and block stale writes.
+- [ ] ALG-CORE-31 · Show the correction on the actual graph and summary, prefill the submission, and show a field-level diff to the assigned reviewer. Require explicit acknowledgement before drafting. Do not silently export original fields as corrected.
+- [ ] ALG-CORE-32 · Verify migration, reviewer visibility, concurrency, unchanged shared evidence and mobile private-to-submitted replay on development. Check public data preservation and read-only routes after promotion. Use .temp/ for the rehearsal.
+
+## Comparing evidence editions in review · 27 December 2026 UTC
+
+- [x] ALG-CORE-27 · [Review-scoped comparison](docs/architecture/DATABASE_SCHEMA.md#review-comparison-opinions-058). Compare the imported text and the same original assertion in both editions. Bound the text preview to 800 characters per side, show extraction fields and retain omitted results. A missing literal match cannot establish absence of evidence.
+- [x] ALG-CORE-28 · [Source, graph and card, opinion](docs/product/UX.md#comparing-an-import-and-its-consequences). Named reviewer only, separate dispositions and required reason, immutable history for both parties. No automatic changes to graph, card or approval. A second source change, concurrent opinion or changed card invalidates the displayed comparison token.
+- [x] ALG-CORE-29 · Ruff and 1,315 backend tests including reversible migration, missing text, discarded stale writes, private drafts and third-party access. 91 research component tests, targeted ESLint, TypeScript and Vite (large chunk warning).
+
+Protected dev · Replayed the stored 21 and 24 December imports of [Zheng and Zhou (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8820460/) in temporary private baselines. This was an import enrichment, not a publisher correction. Checked that the selected table 2 transcription was newly present verbatim and the graph relation revision unchanged. Tested one omitted result, both table anchors, the advisory choice to revisit graph timing but retain the card caveat, persistence for the author, and explicit resubmission without inherited clearance. Automated rehearsal only. No human or clinical validation. Removed temporary records and accounts. Inspected Chrome screenshots in French at 320 and 390 px and in English at 820 and 1366 px. Adjusted the layout to keep the measure, estimate, timeline and cited limitation visible together at 390 × 844.
+
+Deployment · Protected dev then public `demo-20261227-151455` at `0dd969bb2fde796e48f1d608c42b90dfd222c297` on `codex/research-integration`, schema 057 → 058. Public containers healthy. Read the full archive `hyphagraph-20261227T151527Z-pre-demo-20261227-151455.dump` with pg_restore. Matched content fingerprints and counts across 15 existing tables including 3,430 sources and 27,140 relations. No entries in the new opinion table. Previous deployment `demo-20261227-145144`. Preserve subsequent writes before any downgrade. Public Chrome checks were read-only in FR and EN at 320, 390, 820 and 1366 px. Verified pain and sleep article coordinates, return to graph, correction login, and HTTP 401 on private resources including comparison.
 
 ## Reassessment after a publication revision · 27 December 2026 UTC
 

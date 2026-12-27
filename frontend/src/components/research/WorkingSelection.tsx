@@ -88,6 +88,7 @@ function DraftProvider({
               number: snapshot.number,
               latest,
               hasReadings: !!snapshot.readings?.length,
+              hasEdits: !!snapshot.field_edits?.length,
             },
           });
         },
