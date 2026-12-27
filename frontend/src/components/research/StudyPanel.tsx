@@ -7,7 +7,7 @@ import { SectionCard } from '../ui';
 import { ArticlePassage } from './ArticlePassage';
 import { topicQuery } from './topicNavigation';
 import { opposed } from './researchSelection';
-import type { StudyReading } from './studyReading';
+import { studyFlags, type StudyReading } from './studyReading';
 import { StudyGuidance } from './StudyGuidance';
 import { StudyHistory } from './StudyHistory';
 
@@ -25,9 +25,7 @@ export function StudyPanel({
   const { study, results, focus } = selection;
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const base = '/?' + topicQuery(study.slug, params);
-  const retracted = study.slug === 'chronic-low-back-pain';
-  const corrected = study.slug === 'fibromyalgia';
-  const flagged = corrected || study.slug === 'ankylosing-spondylitis' || !!study.alerts?.length;
+  const { retracted, corrected, flagged } = studyFlags(study);
   const limitation = (
     <Alert severity={retracted ? 'error' : 'warning'} role="note">
       {retracted && <Typography fontWeight={700}>{study.answer[lang]}</Typography>}
@@ -70,7 +68,7 @@ export function StudyPanel({
     return (
       <Stack gap={1}>
         {(flagged || retracted) && limitation}
-        <Link component={RouterLink} to={base} sx={{ fontWeight: 600, py: 1 }}>
+        <Link component={RouterLink} to={base + '#topic-study'} sx={{ fontWeight: 600, py: 1 }}>
           {t('study.pair')} · {study.question[lang]}
         </Link>
         {references}

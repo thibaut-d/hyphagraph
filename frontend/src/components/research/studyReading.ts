@@ -90,3 +90,10 @@ export function studyReading(slug: string, reading: InferenceRead, params: URLSe
 }
 
 export type StudyReading = ReturnType<typeof studyReading>;
+
+export function studyFlags(study: Extract<StudyReading, { stale: false }>['study']) {
+  const retracted = study.slug === 'chronic-low-back-pain';
+  const corrected = study.slug === 'fibromyalgia';
+  const flagged = corrected || study.slug === 'ankylosing-spondylitis' || !!study.alerts?.length;
+  return { retracted, corrected, flagged };
+}
