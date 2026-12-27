@@ -84,6 +84,20 @@ export interface InferenceRead {
   rollup_claims?: ClaimInference[];
 }
 
+export interface GraphEdge extends Pick<RelationRead, "id" | "source_id" | "direction" | "scope" | "passage"> {
+  roles: Pick<RelationRead["roles"][number], "entity_id" | "role_type" | "entity_slug">[];
+}
+
+export interface TopicGraphRead {
+  entity_id: string;
+  snapshot: string;
+  claim_inferences: ClaimInference[];
+  relations_by_kind: Record<string, GraphEdge[]>;
+  study_rows: RelationRead[];
+}
+
+export type TopicRead = TopicGraphRead | InferenceRead;
+
 export interface EvidenceItemRead extends RelationRead {
   source?: SourceRead | null;
 }

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Query, Response
 from pydantic import TypeAdapter
 
 from app.api.inference_dependencies import (
@@ -14,11 +14,14 @@ from app.schemas.inference import (
     DomainReadingRead,
     EntityAISynthesisRead,
     EntityAISynthesisRequest,
+    GraphEvidenceRead,
     InferenceDetailRead,
     InferenceRead,
+    TopicGraphRead,
 )
 from app.services.entity_ai_synthesis_service import EntityAISynthesisService
 from app.services.entity_service import EntityService
+from app.services.inference.graph_projection import graph_evidence, graph_overview
 from app.services.inference.response_cache import READINGS, graph_stamp, reading_key
 from app.services.inference_service import InferenceService
 from app.utils.errors import LLMServiceUnavailableException
@@ -33,16 +36,20 @@ _ADAPTERS = {
 }
 
 
-async def _reading(kind: str, entity_id, scope_filter, service: InferenceService, compute) -> Response:
+async def _reading_bytes(kind: str, entity_id, scope_filter, stamp: int | None, compute) -> bytes:
     """The serialized reading, from the cache while the graph is unchanged
     (services/inference/response_cache.py)."""
     key = reading_key(kind, entity_id, scope_filter)
-    stamp = await graph_stamp(service.db)
     body = READINGS.get(key, stamp)
     if body is None:
         result = await compute()
         body = _ADAPTERS[kind].dump_json(result, by_alias=True)
         READINGS.put(key, stamp, body, reading=result if kind == "inference" else None)
+    return body
+
+
+async def _reading(kind: str, entity_id, scope_filter, service: InferenceService, compute) -> Response:
+    body = await _reading_bytes(kind, entity_id, scope_filter, await graph_stamp(service.db), compute)
     return Response(content=body, media_type="application/json")
 
 
@@ -78,6 +85,48 @@ async def infer_entity(
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
     return await _reading("inference", entity_id, query.scope_filter, service,
                           lambda: service.infer_for_entity(entity_id, scope_filter=query.scope_filter))
+
+
+@router.get("/entity/{entity_ref}/graph", response_model=TopicGraphRead)
+async def topic_graph(
+    entity_ref: str,
+    query: InferenceScopeQuery = Depends(get_inference_scope_query),
+    entity_service: EntityService = Depends(get_entity_service),
+    service: InferenceService = Depends(get_inference_service),
+):
+    """Claim groups, role membership, warnings and verifiable study anchors."""
+    entity_id = await entity_service.resolve_ref_to_id(entity_ref)
+    scope = query.scope_filter
+    stamp = await graph_stamp(service.db)
+    key = reading_key("graph", entity_id, scope)
+    body = READINGS.get(key, stamp)
+    if body is None:
+        full = await _reading_bytes(
+            "inference", entity_id, scope, stamp,
+            lambda: service.infer_for_entity(entity_id, scope_filter=scope),
+        )
+        body = graph_overview(full)
+        READINGS.put(key, stamp, body)
+    return Response(content=body, media_type="application/json")
+
+
+@router.get("/entity/{entity_ref}/graph/evidence", response_model=GraphEvidenceRead)
+async def topic_evidence(
+    entity_ref: str,
+    snapshot: str = Query(pattern="^[a-f0-9]{64}$"),
+    claim: list[str] = Query(min_length=1, max_length=2),
+    query: InferenceScopeQuery = Depends(get_inference_scope_query),
+    entity_service: EntityService = Depends(get_entity_service),
+    service: InferenceService = Depends(get_inference_service),
+):
+    """Fetch complete records for the selected group and optional connected group."""
+    entity_id = await entity_service.resolve_ref_to_id(entity_ref)
+    scope = query.scope_filter
+    full = await _reading_bytes(
+        "inference", entity_id, scope, await graph_stamp(service.db),
+        lambda: service.infer_for_entity(entity_id, scope_filter=scope),
+    )
+    return Response(content=graph_evidence(full, snapshot, claim), media_type="application/json")
 
 
 @router.get("/entity/{entity_ref}/rollups", response_model=list[ClaimInference])

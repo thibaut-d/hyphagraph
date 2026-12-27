@@ -17,7 +17,7 @@ import Hub from '@mui/icons-material/HubRounded';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import Previous from '@mui/icons-material/ChevronLeftRounded';
 import Fork from '@mui/icons-material/AltRouteRounded';
-import type { ClaimInference, InferenceRead } from '../../types/inference';
+import type { ClaimInference, TopicRead } from '../../types/inference';
 import {
   formatClaimComparators,
   formatClaimStatement,
@@ -89,7 +89,7 @@ function Warning({ disputed, conflict }: { disputed: boolean; conflict: boolean 
 }
 
 interface Props {
-  reading: InferenceRead;
+  reading: TopicRead;
   matches: ClaimInference[];
   title: string;
   context: string;

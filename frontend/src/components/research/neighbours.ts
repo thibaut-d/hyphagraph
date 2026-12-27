@@ -1,6 +1,5 @@
 import type { Question } from '../../api/researchQuestions';
-import type { ClaimInference, InferenceRead } from '../../types/inference';
-import type { RelationRead } from '../../types/relation';
+import type { ClaimInference, TopicRead, GraphEdge } from '../../types/inference';
 
 export function restoredPath(params: URLSearchParams, q: Question) {
   if (q.changed) return;
@@ -18,12 +17,12 @@ export function restoredPath(params: URLSearchParams, q: Question) {
 
 export interface Branch {
   claim: ClaimInference;
-  relation: RelationRead;
+  relation: GraphEdge;
 }
 
 // A row must resolve to one relation and one claim before it can form an edge.
-export function uniqueBranches(reading: InferenceRead, claims: ClaimInference[]) {
-  const indexed = new Map<string, RelationRead | null>();
+export function uniqueBranches(reading: TopicRead, claims: ClaimInference[]) {
+  const indexed = new Map<string, GraphEdge | null>();
   for (const r of Object.values(reading.relations_by_kind).flat()) {
     indexed.set(r.id, indexed.has(r.id) ? null : r);
   }
@@ -41,16 +40,16 @@ export function uniqueBranches(reading: InferenceRead, claims: ClaimInference[])
 // Only recorded roles establish membership. Pooled participants and free-text
 // comparators are not edges.
 export function neighbours(
-  reading: InferenceRead,
+  reading: TopicRead,
   claims: ClaimInference[],
-  current: RelationRead,
+  current: GraphEdge,
   via: string,
 ): Branch[] {
-  const hasNode = (r: RelationRead) => r.roles.some((role) => role.entity_id === via);
+  const hasNode = (r: GraphEdge) => r.roles.some((role) => role.entity_id === via);
   if (!via || !hasNode(current)) return [];
   // Show different participant sets before repetitions, preserving API order
   // within each tier. No ordering by result, weight, or strength of evidence.
-  const signature = (r: RelationRead) =>
+  const signature = (r: GraphEdge) =>
     JSON.stringify(r.roles.map((role) => [role.entity_id, role.role_type]).sort());
   const seen = new Set([signature(current)]);
   const distinct: Branch[] = [],

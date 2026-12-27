@@ -1,4 +1,4 @@
-import type { ClaimInference, ClaimParticipant, InferenceRead } from '../../types/inference';
+import type { ClaimInference, ClaimParticipant, TopicRead } from '../../types/inference';
 import { uniqueBranches, type Branch } from './neighbours';
 import { opposed } from './researchSelection';
 
@@ -16,7 +16,7 @@ function membersOf({ claim, relation }: Branch) {
   );
 }
 
-function eligibleBranches(reading: InferenceRead, matches: ClaimInference[]) {
+function eligibleBranches(reading: TopicRead, matches: ClaimInference[]) {
   const ids = new Set<string>();
   const ambiguous = new Set<string>();
   for (const claim of reading.claim_inferences ?? []) {
@@ -35,7 +35,7 @@ function eligibleBranches(reading: InferenceRead, matches: ClaimInference[]) {
 
 // Each visible path has an actual relation containing the subject, context and role.
 export function topicGraph(
-  reading: InferenceRead,
+  reading: TopicRead,
   matches: ClaimInference[],
   context: string,
   flagged: Set<string>,

@@ -1,13 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getEntity } from '../../../api/entities';
-import { getInferenceForEntity } from '../../../api/inferences';
+import { getInferenceForEntity, getTopicGraph } from '../../../api/inferences';
 import { loadTopic } from '../loadTopic';
 import { studyTopics } from '../studyReading';
 import type { EntityRead } from '../../../types/entity';
 import type { InferenceRead } from '../../../types/inference';
 
 vi.mock('../../../api/entities', () => ({ getEntity: vi.fn() }));
-vi.mock('../../../api/inferences', () => ({ getInferenceForEntity: vi.fn() }));
+vi.mock('../../../api/inferences', () => ({
+  getInferenceForEntity: vi.fn(),
+  getTopicGraph: vi.fn(),
+}));
 const entry = studyTopics().find((s) => s.slug === 'fibromyalgia')!;
 const entity = { id: entry.entity, slug: entry.slug } as EntityRead;
 const reading = { entity_id: entity.id } as InferenceRead;
@@ -16,9 +19,26 @@ const graph = vi.mocked(getInferenceForEntity);
 beforeEach(() => {
   details.mockReset();
   graph.mockReset();
+  vi.mocked(getTopicGraph).mockReset();
 });
 
 describe('First topic read', () => {
+  it('only accepts a versioned overview for progressive navigation', async () => {
+    details.mockResolvedValue(entity);
+    const compact = {
+      entity_id: entity.id,
+      snapshot: 'a'.repeat(64),
+      claim_inferences: [],
+      relations_by_kind: {},
+      study_rows: [],
+    };
+    vi.mocked(getTopicGraph)
+      .mockResolvedValueOnce(compact)
+      .mockResolvedValueOnce({ ...compact, snapshot: '' });
+    await expect(loadTopic(entry.slug, entry, true)).resolves.toEqual({ entity, reading: compact });
+    await expect(loadTopic(entry.slug, entry, true)).rejects.toThrow('Invalid graph snapshot');
+    expect(graph).not.toHaveBeenCalled();
+  });
   it.each([entry.slug, entry.entity])(
     'starts both requests and waits for identity confirmation for %s',
     async (key) => {

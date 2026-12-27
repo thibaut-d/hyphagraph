@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getExplanation, type ExplanationRead } from '../../api/explanations';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
-import type { ClaimInference, InferenceRead } from '../../types/inference';
+import type { ClaimInference, TopicRead } from '../../types/inference';
 import { neighbours } from './neighbours';
 
 export interface ExplanationRequest {
@@ -15,7 +15,7 @@ export interface ExplanationRequest {
 // Resolve both ends in the current reading before either explanation returns.
 // Never use a branch ID from the URL as a claim ID or fetch all neighbours.
 export function useLeadBranch(
-  reading: InferenceRead,
+  reading: TopicRead,
   matches: ClaimInference[],
   claim: ClaimInference,
   primary: ExplanationRequest,

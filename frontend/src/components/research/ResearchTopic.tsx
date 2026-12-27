@@ -34,7 +34,7 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { participantName } from '../../utils/claimPresentation';
 import { ClaimSummary } from './ClaimSummary';
 import { entityPath } from '../../utils/entityPath';
-import type { ClaimParticipant, InferenceRead } from '../../types/inference';
+import type { ClaimParticipant, TopicRead } from '../../types/inference';
 import { SectionCard } from '../ui';
 import { ResearchEvidence } from './ResearchEvidence';
 
@@ -73,10 +73,20 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   useEffect(() => {
     document.scrollingElement?.scrollTo?.(0, 0);
   }, []);
+  // A full reading already contains the graph. Keep it when returning from
+  // a document, physician view or list instead of fetching the graph twice.
+  const [picked, setPicked] = useState<string>();
+  const [expanded, setExpanded] = useState(false);
+  const compact = !expanded && !work && graphView(params) && params.get('mode') !== 'physician';
+  useEffect(() => {
+    if (!compact) setExpanded(true);
+  }, [compact]);
   const request = useAsyncResource({
-    deps: [topic, entry],
-    load: () => loadTopic(topic, entry || undefined),
+    deps: [topic, entry, compact],
+    load: () => loadTopic(topic, entry || undefined, compact),
   });
+  const hasOverview = request.data && 'snapshot' in request.data.reading;
+  const changingView = compact !== hasOverview;
   const awaitQuestion =
     detail.loading && (params.get('mode') === 'physician' || params.get('view') === 'question');
   return (
@@ -137,16 +147,18 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
       )}
       {request.data && (
         <WorkingSelection entity={request.data.reading.entity_id}>
-          {!request.loading && !awaitQuestion && (
-            <TopicDocuments context={params.get('context') ?? ''}>
+          <TopicDocuments context={params.get('context') ?? ''}>
+            {!request.loading && !awaitQuestion && !changingView && (
               <Groups
+                picked={picked}
+                setPicked={setPicked}
                 detail={detail.data?.slug === request.data.entity.slug ? detail.data : null}
                 reading={request.data.reading}
                 slug={request.data.entity.slug}
                 onOpen={request.reload}
               />
-            </TopicDocuments>
-          )}
+            )}
+          </TopicDocuments>
         </WorkingSelection>
       )}
     </Stack>
@@ -191,9 +203,13 @@ function Groups({
   reading,
   slug,
   onOpen,
+  picked,
+  setPicked,
 }: {
+  picked?: string;
+  setPicked: (id: string) => void;
   detail: StudyDetail | null;
-  reading: InferenceRead;
+  reading: TopicRead;
   slug: string;
   onOpen: () => void;
 }) {
@@ -210,7 +226,6 @@ function Groups({
   const [limit, setLimit] = useState(12);
   const [filters, setFilters] = useState(false);
 
-  const [picked, setPicked] = useState<string>();
   const claims = useMemo(() => reading.claim_inferences ?? [], [reading]);
   const flagged = useMemo(
     () =>
@@ -250,7 +265,11 @@ function Groups({
       .map(({ key }) => key);
   }, [sortOptions, topics, slug, lang]);
   const outcomes =
-    graph || active || params.get('mode') === 'physician' || params.get('work') === '1'
+    graph ||
+    active ||
+    params.get('mode') === 'physician' ||
+    params.get('work') === '1' ||
+    'snapshot' in reading
       ? []
       : outcomeIndex(reading, matches, slug, context);
   const selected = matches.find((c) => c.claim_id === active);
@@ -273,7 +292,18 @@ function Groups({
     for (const key of ['layer', 'against', 'panel']) next.delete(key);
     update(next);
   };
-  const study = useStudyReading(detail, reading, params);
+  const studyData = useMemo(
+    () =>
+      'snapshot' in reading
+        ? {
+            entity_id: reading.entity_id,
+            claim_inferences: reading.claim_inferences,
+            relations_by_kind: { anchored: reading.study_rows },
+          }
+        : reading,
+    [reading],
+  );
+  const study = useStudyReading(detail, studyData, params);
   // The target only mounts after the candidate excerpts have been checked.
   const studyAnchor = hash === '#topic-study' && !!study && !study.stale;
   useEffect(() => {
@@ -281,7 +311,7 @@ function Groups({
     document.scrollingElement?.scrollTo?.(0, 0);
   }, [active, comparing, outcome, relation, mode, graph, hash, questionView, studyAnchor]);
 
-  if (params.get('mode') === 'physician')
+  if (params.get('mode') === 'physician' && !('snapshot' in reading))
     return (
       <Physician
         selection={study}
@@ -291,7 +321,7 @@ function Groups({
         claims={filterClaims(claims, context, false)}
       />
     );
-  if (params.get('work') === '1')
+  if (params.get('work') === '1' && !('snapshot' in reading))
     return <WorkSummary reading={reading} subject={name(slug)} onOpen={onOpen} />;
 
   const title = name(slug) + (context ? ' × ' + name(context) : '');

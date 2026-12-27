@@ -16,7 +16,13 @@ import {
 import Add from '@mui/icons-material/AddRounded';
 import Remove from '@mui/icons-material/RemoveRounded';
 import type { ExplanationRequest, useLeadBranch } from './useLeadBranch';
-import type { ClaimInference, ClaimParticipant, InferenceRead } from '../../types/inference';
+import type {
+  ClaimInference,
+  ClaimParticipant,
+  InferenceRead,
+  TopicRead,
+  GraphEdge,
+} from '../../types/inference';
 import type { RoleRead } from '../../types/relation';
 import { formatClaimStatement, participantName } from '../../utils/claimPresentation';
 import { FindingDirection, OriginalPassage } from './OriginalPassage';
@@ -29,7 +35,7 @@ import { roleKeys, type ReadingTrail } from './readingTrail';
 import { bindEvidence } from './researchSelection';
 import { PinFinding } from './WorkingSelection';
 
-function name(role: RoleRead, members: ClaimParticipant[], language: string) {
+function name(role: GraphEdge['roles'][number], members: ClaimParticipant[], language: string) {
   const match = members.find((p) => p.entity_id === role.entity_id);
   return match
     ? participantName(match, language)
@@ -233,6 +239,7 @@ function RelationEvidence({ row, trail, via, toggle, claimId }: EvidenceProps) {
 }
 
 interface Props {
+  navigation?: TopicRead;
   lead: ReturnType<typeof useLeadBranch>;
   reading: InferenceRead;
   claim: ClaimInference;
@@ -241,7 +248,15 @@ interface Props {
   trail: ReadingTrail;
 }
 
-export function RelationGraph({ reading, claim, matches, current, trail, lead }: Props) {
+export function RelationGraph({
+  reading,
+  navigation = reading,
+  claim,
+  matches,
+  current,
+  trail,
+  lead,
+}: Props) {
   const { t, i18n } = useTranslation();
   const [query, update] = useSearchParams();
   const params = publicReadingParams(query);
@@ -258,7 +273,7 @@ export function RelationGraph({ reading, claim, matches, current, trail, lead }:
     update(graphSelection(params, claim.claim_id, root.id, entity, branch), { replace: true });
   const toggle = (entity: string) => {
     if (entity === via) return choose('');
-    const first = neighbours(reading, matches, root, entity)[0];
+    const first = neighbours(navigation, matches, root, entity)[0];
     choose(entity, first?.relation.id);
   };
   const branchLabel = ({ claim: c, relation: r }: Branch) => {
