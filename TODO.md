@@ -62,12 +62,16 @@ adding private suggestions to two selections. No new generation.
   Ordered fingerprints of every original application column matched
   after upgrading all 341 fixture rows. Identical 378 columns, 131 indexes
   and 136 constraints on each path. The temporary server was stopped.
-- [ ] UX-DEC-17 · `backend/scripts/prepare_physician.py:39`. Integrate
+- [x] UX-DEC-17 · `backend/scripts/prepare_physician.py:39`. Integrate
   the physician session's recorded `e534eb54` only. Recheck all six HAS
   responses and three bilingual examples against their archived prompts
   and PDF editions on 061. Keep background evidence outside the research
   vote and public approval. Use disposable files and the existing mock
   provider. Leave the ongoing JAN-02n picker in its owner's worktree.
+  Verified on 061 · 124 excerpts checked against both archived HAS PDFs,
+  six recorded responses with 11 citations, three bilingual examples with
+  seven options. The full backend suite passed (1,347 tests). All checks
+  used disposable local data, without provider calls or publication.
 
 ## Recorded proposals and scoped review · 27 December 2026
 
@@ -349,6 +353,22 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-02g · Localized extraction labels and roles. Preserved original
   excerpts and selection keys. 19 tests passed. Replayed PMID 35885703
   at 375 and 1280 px and checked preview text wrapping at 320 px.
+- [x] JAN-02l · Generated two French drafts each for diagnosis, referral
+  and follow-up with gpt-6.2-sol. Checked 124 HAS passages in two pinned
+  PDFs against the read-only dev snapshot. Replayed all six outputs by
+  prompt hash through the local generator. All 11 citations matched the
+  selected passage, page, relation and source versions. R.11 and R.28
+  require the rest of the passage to check the entire sentence. Kept the
+  full passages beside the quotes in the local report. Guidance remained
+  background, outside the graph workflow reserved for study findings.
+- [x] JAN-02m · `backend/scripts/prepare_physician.py:39` · Held missing
+  and ambiguous quotes and saved normalized page offsets and PDF digests
+  per option. Verified three live bilingual examples with seven options.
+  57 backend tests, Ruff and Chrome FR/EN at 375 and 1280 px using local
+  responses. Original scores, warning, revision and page links checked.
+  Replays from this backend use the primary tree's `.temp/jan3-verify.py
+  initial replay` and `.temp/jan3-pilot.py examples replay`. No human
+  validation, shared writes, clinical use or publication.
 - [x] JAN-02e · Copied 363 confirmed relations from ten PubMed articles
   under a read-only development transaction. Three runs of five French
   treatment questions with gpt-6.2-sol. Replayed the final raw responses

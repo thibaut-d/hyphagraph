@@ -116,6 +116,14 @@ async def test_preparation_preserves_sources_and_holds_invalid_ai_outputs(monkey
         assert record["raw"] == raw and record["model"] == "test"
         assert record["base_revision"] == physician_examples()[2].revision
         if data == proposals:
+            for citation, branch in zip(record["citations"], card.branches, strict=True):
+                assert citation["id"] == branch.id
+                assert citation["document_sha256"] == branch.sources[0].document_sha256
+                assert citation["url"] == branch.sources[0].url
+                assert (
+                    pages[citation["page"]][citation["start"] : citation["end"]]
+                    == citation["quote"]
+                )
             assert record["draft"]["replay"] is None
             assert record["draft"]["revision"] != record["base_revision"]
             assert (
@@ -123,4 +131,8 @@ async def test_preparation_preserves_sources_and_holds_invalid_ai_outputs(monkey
                 == card.branches[0].model_dump()["sources"]
             )
         else:
-            assert "held" in record and "draft" not in record
+            assert "held" in record and "draft" not in record and "citations" not in record
+    llm.generate.return_value = LLMResponse(content=json.dumps(proposals), model="test", usage={})
+    for invalid in [{}, {6: pages[6] + " et lettre de liaison"}]:
+        record = await prepare_physician.prepare(card, invalid)
+        assert "held" in record and "citations" not in record
