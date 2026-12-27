@@ -2,7 +2,13 @@
 
 - [x] ALG-CORE-33 · Resolve the source and previously submitted card on the server. Bind both checks to the independent reviewer's private decision. Reject stale, incomplete and mismatched checks.
 - [x] ALG-CORE-34 · Lead from the original publication through the graph decision to a separate card relevance assessment. Preserve the prior card and display the recorded reasons.
-- [ ] ALG-CORE-35 · Exercise both accounts and replay the Zheng and Zhou example in an isolated database. Check mobile layout, authorization, history after reload, targeted tests and migration rollback. Hand off to Integration without switching environments.
+- [x] ALG-CORE-35 · Exercise both accounts and replay the Zheng and Zhou example in an isolated database. Check mobile layout, authorization, history after reload, targeted tests and migration rollback. Hand off to Integration without switching environments.
+
+Tested `70d0d82e03bad3af4b1ace5914d2a9724df6b9a4` on the isolated network with PostgreSQL 16, schema `060_field_checks`, a copy of 7 scientific tables (3,430 publications, 25,488 relations) and two disposable accounts. Confirmed both Table 1 excerpts in [Zheng and Zhou](https://pmc.ncbi.nlm.nih.gov/articles/PMC8820460/#t0001) against the original XML. Chrome mobile emulation at 390 × 844 in French, additional checks at 320 px and English tablet and desktop. Both accounts retrieved the graph decision and independent relevance assessment after reload. The original card stayed attached to the earlier graph. No editorial or medical approval, no change to shared scientific data. Temporary accounts, containers, network and archive removed.
+
+Ruff, 1,323 backend tests including SQLite migration round trip, 93 research UI tests, targeted ESLint, TypeScript and Vite passed (large chunk warning). Ten local screenshots in `.temp/workbench/core/ALG-CORE-35-mobile.html` checked at 320, 390, 820 and 1366 px. The `d15-dev-` filename prefix denotes an isolated test. The browser test checked the direct PMC link and replayed the source acknowledgement. It did not establish human review.
+
+- [ ] ALG-CORE-35 delivery · Integration to join `060_field_checks` (parent `059_graph_fields`) with the shared head, verify on dev, then record public tag, time and URL. Nullable `research_decisions.field_check` only. No backfill. Test from `/?review=` as the assigned reviewer on a submitted field correction with an earlier shared card. Compare the source and value, clear the graph for drafting, assess the card separately, reload both accounts and check that no new card or editorial approval exists. No shared or public deployment by Research.
 
 Assumptions and risks · A test reviewer can clear the graph for drafting only. No clinical approval, publication, shared data changes or automatic transfer of a prior card. Never expose a private draft or treat a locator as proof.
 
