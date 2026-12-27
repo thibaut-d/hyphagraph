@@ -59,6 +59,8 @@ async def measure():
                     matched.add(record.source_id)
                     if record.evidence_context.get("statement_kind") == "finding":
                         counts["matched_findings"] += 1
+                elif record.transcription_ref:
+                    counts["transcriptions_only"] += 1
                 else:
                     counts["unlocated"] += 1
         await db.rollback()

@@ -86,6 +86,25 @@ def test_transcripts_are_not_part_of_the_abstract():
         assert not abstract(prefix="Paper" + HEADER + body).locate(QUOTE[:-1], uuid4())
 
 
+def test_transcription_is_a_separate_unverified_pointer():
+    def imported(target, lines=QUOTE):
+        return abstract(
+            filename=WITH_TRANSCRIPT,
+            prefix="Paper" + HEADER + "Abstract only." + TRANSCRIPT + target + "\n" + lines,
+        )
+
+    target = "pmc.ncbi.nlm.nih.gov/articles/PMC12345/"
+    doc = imported(target)
+    assert not doc.locate(QUOTE, uuid4())
+    ref = doc.transcription_ref(QUOTE, uuid4())
+    assert ref.pmcid == "PMC12345" and ref.line == 1
+    assert imported("pubmed.ncbi.nlm.nih.gov/123/").transcription_ref(QUOTE, uuid4()).pmcid is None
+    for other in ("example.org", target + "?foo", "pubmed.ncbi.nlm.nih.gov/999/"):
+        assert not imported(other).transcription_ref(QUOTE, uuid4())
+    assert not imported(target, QUOTE + "\n" + QUOTE).transcription_ref(QUOTE, uuid4())
+    assert not imported(target, "Not " + QUOTE).transcription_ref(QUOTE, uuid4())
+
+
 @pytest.mark.asyncio
 async def test_live_binding_is_read_only_and_invalidates_on_change(db_session):
     source = Source(id=uuid4())

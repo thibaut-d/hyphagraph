@@ -56,6 +56,7 @@ async def attach_passages(db: AsyncSession, readings: list[RelationRead]) -> Non
     candidates = []
     for relation in readings:
         relation.abstract_match = None
+        relation.transcription_ref = None
         relation.passage = None
         if not relation.roles or not relation.evidence_context or relation.status != "confirmed":
             continue
@@ -121,3 +122,5 @@ async def attach_passages(db: AsyncSession, readings: list[RelationRead]) -> Non
             )
         if abstract := abstracts[source.id]:
             relation.abstract_match = abstract.locate(assertion, revision)
+            if not relation.abstract_match:
+                relation.transcription_ref = abstract.transcription_ref(assertion, revision)

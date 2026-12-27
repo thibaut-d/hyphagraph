@@ -10,6 +10,16 @@ from app.schemas.base import Schema
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 
 
+class TranscriptionRef(Schema):
+    """Pointer into an attributed working transcription, never a publisher quote."""
+
+    pmid: str = Field(pattern=r"^[1-9][0-9]{0,8}$")
+    pmcid: str | None = Field(default=None, pattern=r"^PMC[1-9][0-9]{0,8}$")
+    source_revision_id: UUID
+    relation_revision_id: UUID
+    line: PositiveInt
+
+
 class AbstractMatch(Schema):
     """Location of the existing assertion in an imported PubMed abstract, without interpretation."""
 

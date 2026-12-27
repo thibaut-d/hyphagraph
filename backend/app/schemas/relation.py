@@ -4,7 +4,7 @@ from uuid import UUID
 
 from app.schemas.base import Schema
 from app.schemas.common_types import I18nText, JsonObject, ScopeFilter
-from app.schemas.passage import AbstractMatch, PassageRead
+from app.schemas.passage import AbstractMatch, PassageRead, TranscriptionRef
 
 
 class RoleRevisionWrite(Schema):
@@ -73,6 +73,7 @@ class RelationRead(Schema):
     source_year: Optional[int] = None
     passage: PassageRead | None = None
     abstract_match: AbstractMatch | None = None
+    transcription_ref: TranscriptionRef | None = None
 
     # Current revision data
     kind: Optional[str] = None
