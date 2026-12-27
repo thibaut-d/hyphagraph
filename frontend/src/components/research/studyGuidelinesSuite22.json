@@ -1,0 +1,186 @@
+{
+  "compilationSha256": "2b9f18f0a66523aad5e42c657cff30428d328a823f89250a691cf2bf42d57372",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "sf-36-mental-component-score",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+      "locator": "§ 2.2.2 · R.32–33 · pp. 16–17",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS préconise une activité physique adaptée lorsque les niveaux d’activité sont insuffisants et que la pratique autonome en sécurité est difficile. Une évaluation médicale précède la prescription.",
+        "en": "HAS advises adapted physical activity when activity levels are insufficient and safe independent exercise is difficult. Medical assessment precedes prescription."
+      },
+      "limits": {
+        "fr": "Le programme adapté de la HAS ne correspond pas à un sous-groupe précis de la revue.",
+        "en": "HAS adapted activity is not a specific subgroup in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "circuit-based-exercise",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+      "locator": "§ 2.2.2 · R.32–33 · pp. 16–17",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS préconise une activité physique adaptée lorsque les niveaux d’activité sont insuffisants et que la pratique autonome en sécurité est difficile. Une évaluation médicale précède la prescription.",
+        "en": "HAS advises adapted physical activity when activity levels are insufficient and safe independent exercise is difficult. Medical assessment precedes prescription."
+      },
+      "limits": {
+        "fr": "Le programme adapté de la HAS ne correspond pas à un sous-groupe précis de la revue.",
+        "en": "HAS adapted activity is not a specific subgroup in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "exercise-movement-techniques",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+      "locator": "§ 2.2.2 · R.32–33 · pp. 16–17",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS préconise une activité physique adaptée lorsque les niveaux d’activité sont insuffisants et que la pratique autonome en sécurité est difficile. Une évaluation médicale précède la prescription.",
+        "en": "HAS advises adapted physical activity when activity levels are insufficient and safe independent exercise is difficult. Medical assessment precedes prescription."
+      },
+      "limits": {
+        "fr": "Le programme adapté de la HAS ne correspond pas à un sous-groupe précis de la revue.",
+        "en": "HAS adapted activity is not a specific subgroup in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "biofeedback",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+      "locator": "§ 2.9.3 · R.102 · pp. 29–30",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS cite le biofeedback parmi les techniques de relaxation. Elle estime les études insuffisantes pour privilégier une technique.",
+        "en": "HAS includes biofeedback among relaxation techniques and finds insufficient evidence to prefer one technique."
+      },
+      "limits": {
+        "fr": "Contexte de prise en charge uniquement. Ce passage ne valide pas le biofeedback.",
+        "en": "Management context only. This passage does not endorse biofeedback."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "health-related-quality-of-life",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+      "locator": "§ 2.9.3 · R.102 · pp. 29–30",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS cite le biofeedback parmi les techniques de relaxation. Elle estime les études insuffisantes pour privilégier une technique.",
+        "en": "HAS includes biofeedback among relaxation techniques and finds insufficient evidence to prefer one technique."
+      },
+      "limits": {
+        "fr": "Contexte de prise en charge uniquement. Ce passage ne valide pas le biofeedback.",
+        "en": "Management context only. This passage does not endorse biofeedback."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "eeg-biofeedback",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+      "locator": "§ 2.9.3 · R.102 · pp. 29–30",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS cite le biofeedback parmi les techniques de relaxation. Elle estime les études insuffisantes pour privilégier une technique.",
+        "en": "HAS includes biofeedback among relaxation techniques and finds insufficient evidence to prefer one technique."
+      },
+      "limits": {
+        "fr": "Contexte de prise en charge uniquement. Ce passage ne valide pas le biofeedback.",
+        "en": "Management context only. This passage does not endorse biofeedback."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "fibromyalgia-impact-questionnaire",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+      "locator": "p. 29 · § 2.9.2 · R.99",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS estime que la stimulation magnétique transcrânienne répétée du cortex moteur peut être envisagée pour ses effets à court et moyen terme sur la douleur et la qualité de vie. Les séances en établissement nécessitent une équipe formée et dédiée.",
+        "en": "HAS considers repetitive transcranial magnetic stimulation of the motor cortex an option for short- and medium-term effects on pain and quality of life. Delivery in a healthcare facility requires dedicated, trained staff."
+      },
+      "limits": {
+        "fr": "Cette position vise le cortex moteur. Elle ne compare pas les sites ni les résultats par questionnaire.",
+        "en": "This position concerns motor cortex stimulation. It does not compare sites or individual questionnaires."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "pain-interference",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+      "locator": "p. 29 · § 2.9.2 · R.99",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS estime que la stimulation magnétique transcrânienne répétée du cortex moteur peut être envisagée pour ses effets à court et moyen terme sur la douleur et la qualité de vie. Les séances en établissement nécessitent une équipe formée et dédiée.",
+        "en": "HAS considers repetitive transcranial magnetic stimulation of the motor cortex an option for short- and medium-term effects on pain and quality of life. Delivery in a healthcare facility requires dedicated, trained staff."
+      },
+      "limits": {
+        "fr": "Cette position vise le cortex moteur. Elle ne compare pas les sites ni les résultats par questionnaire.",
+        "en": "This position concerns motor cortex stimulation. It does not compare sites or individual questionnaires."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mcgill-pain-questionnaire",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+      "locator": "p. 29 · § 2.9.2 · R.99",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS estime que la stimulation magnétique transcrânienne répétée du cortex moteur peut être envisagée pour ses effets à court et moyen terme sur la douleur et la qualité de vie. Les séances en établissement nécessitent une équipe formée et dédiée.",
+        "en": "HAS considers repetitive transcranial magnetic stimulation of the motor cortex an option for short- and medium-term effects on pain and quality of life. Delivery in a healthcare facility requires dedicated, trained staff."
+      },
+      "limits": {
+        "fr": "Cette position vise le cortex moteur. Elle ne compare pas les sites ni les résultats par questionnaire.",
+        "en": "This position concerns motor cortex stimulation. It does not compare sites or individual questionnaires."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "tender-points",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+      "locator": "p. 29 · § 2.9.2 · R.99",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS estime que la stimulation magnétique transcrânienne répétée du cortex moteur peut être envisagée pour ses effets à court et moyen terme sur la douleur et la qualité de vie. Les séances en établissement nécessitent une équipe formée et dédiée.",
+        "en": "HAS considers repetitive transcranial magnetic stimulation of the motor cortex an option for short- and medium-term effects on pain and quality of life. Delivery in a healthcare facility requires dedicated, trained staff."
+      },
+      "limits": {
+        "fr": "Cette position vise le cortex moteur. Elle ne compare pas les sites ni les résultats par questionnaire.",
+        "en": "This position concerns motor cortex stimulation. It does not compare sites or individual questionnaires."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

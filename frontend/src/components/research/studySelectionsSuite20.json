@@ -1,0 +1,847 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "159178cc3be1861827574fad4f463dcde0df4c605a7d6e117c9d98b4d564610b",
+  "topics": [
+    {
+      "slug": "tofacitinib",
+      "entity": "fb0e56e3-1f98-430c-b97a-0ada37ee8ccb",
+      "question": {
+        "fr": "Tofacitinib — quelles réponses ASAS dans la spondylarthrite ankylosante active ?",
+        "en": "Tofacitinib — what ASAS responses were seen in active ankylosing spondylitis?"
+      },
+      "answer": {
+        "fr": "Le réseau estime que les réponses ASAS20 et ASAS40 sont plus fréquentes que sous placebo. Les rapports de cotes ne donnent pas la proportion de répondeurs.",
+        "en": "The network estimates more ASAS20 and ASAS40 responses than placebo. Odds ratios do not give absolute response rates."
+      },
+      "limits": {
+        "fr": "Essais chez des patients sans anti-TNF préalable, après échec ou intolérance aux AINS. Doses expérimentales, sans conclusion sur l’autorisation, la sécurité ou le choix du traitement.",
+        "en": "Trials enrolled TNF inhibitor-naive patients after inadequate response or intolerance to NSAIDs. Studied doses do not establish licensing, safety or treatment choice."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chez des patients sans anti-TNF préalable, après échec ou intolérance aux AINS. Doses expérimentales, sans conclusion sur l’autorisation, la sécurité ou le choix du traitement.",
+          "en": "Trials enrolled TNF inhibitor-naive patients after inadequate response or intolerance to NSAIDs. Studied doses do not establish licensing, safety or treatment choice."
+        },
+        {
+          "fr": "Les colonnes changent entre les deux critères. Le sens de la comparaison ASAS40 suit celui du panneau ASAS20.",
+          "en": "Column order changes between panels. ASAS40 direction follows the ASAS20 panel."
+        }
+      ],
+      "results": [
+        {
+          "claim": "98539cd0a267aa65",
+          "relation": "bd5872b7-8de1-4f93-ae65-2c74b86c2284",
+          "revision": "e77bb1bc-3817-479f-9881-6d52a16278ff",
+          "source": "fca64d2d-efd7-4987-8626-cf185aec8751",
+          "sourceRevision": "739db7e8-19d2-4efb-9732-2ed7486fa10c",
+          "pmid": "35817017",
+          "pmcid": "PMC9811419",
+          "block": "T2",
+          "position": 6,
+          "column": 1,
+          "document": "1736ed51c231db4ac3cb7e0f307bb6ea32a246bb0a0f2c92a786ddf6900a1b88",
+          "excerpt": "dd04607ede946d259faacdbce658a2f0ae6312ff861813350cc5c7346d241d66",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 1",
+            "en": "Table 2 · row 6 · column 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12 to 16 weeks"
+          },
+          "finding": {
+            "fr": "ASAS20 · 5 mg × 2/j · rapport de cotes de 6,23 (intervalle de crédibilité à 95 % de 2,61 à 16,00) · I² non rapporté pour cette estimation",
+            "en": "ASAS20 · 5 mg × 2/d · odds ratio 6.23 (95% CrI 2.61 to 16.00) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bb681b7d3c2f9bee",
+          "relation": "b0a2ece8-dcdc-4dd7-b6d5-57b45b71a6a7",
+          "revision": "18727a38-63e9-41ee-84d5-f12751bbadb4",
+          "source": "fca64d2d-efd7-4987-8626-cf185aec8751",
+          "sourceRevision": "739db7e8-19d2-4efb-9732-2ed7486fa10c",
+          "pmid": "35817017",
+          "pmcid": "PMC9811419",
+          "block": "T2",
+          "position": 13,
+          "column": 1,
+          "document": "1736ed51c231db4ac3cb7e0f307bb6ea32a246bb0a0f2c92a786ddf6900a1b88",
+          "excerpt": "c659c63901173ef23f4cdfc302916ec1ab45a0cca75b11bc4131c8bc06131c86",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 13 · colonne 1",
+            "en": "Table 2 · row 13 · column 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12 to 16 weeks"
+          },
+          "finding": {
+            "fr": "ASAS40 · 5 mg × 2/j · rapport de cotes de 3,62 (intervalle de crédibilité à 95 % de 1,52 à 9,08) · I² non rapporté pour cette estimation",
+            "en": "ASAS40 · 5 mg × 2/d · odds ratio 3.62 (95% CrI 1.52 to 9.08) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "secukinumab",
+      "entity": "6a36f29b-6555-420e-ae08-8a91059e8ec1",
+      "question": {
+        "fr": "Sécukinumab — quelles réponses ASAS dans la spondylarthrite ankylosante active ?",
+        "en": "Secukinumab — what ASAS responses were seen in active ankylosing spondylitis?"
+      },
+      "answer": {
+        "fr": "Le réseau estime que les réponses ASAS20 et ASAS40 sont plus fréquentes que sous placebo. Les rapports de cotes ne donnent pas la proportion de répondeurs.",
+        "en": "The network estimates more ASAS20 and ASAS40 responses than placebo. Odds ratios do not give absolute response rates."
+      },
+      "limits": {
+        "fr": "Essais chez des patients sans anti-TNF préalable, après échec ou intolérance aux AINS. Doses expérimentales, sans conclusion sur l’autorisation, la sécurité ou le choix du traitement.",
+        "en": "Trials enrolled TNF inhibitor-naive patients after inadequate response or intolerance to NSAIDs. Studied doses do not establish licensing, safety or treatment choice."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chez des patients sans anti-TNF préalable, après échec ou intolérance aux AINS. Doses expérimentales, sans conclusion sur l’autorisation, la sécurité ou le choix du traitement.",
+          "en": "Trials enrolled TNF inhibitor-naive patients after inadequate response or intolerance to NSAIDs. Studied doses do not establish licensing, safety or treatment choice."
+        },
+        {
+          "fr": "Les colonnes changent entre les deux critères. Le sens de la comparaison ASAS40 suit celui du panneau ASAS20.",
+          "en": "Column order changes between panels. ASAS40 direction follows the ASAS20 panel."
+        }
+      ],
+      "results": [
+        {
+          "claim": "94bf3dc961fff131",
+          "relation": "6600d0fb-305e-41ab-acfa-77fecf09fa3d",
+          "revision": "ad23fbcc-02e6-4bc1-b04d-df6db695024e",
+          "source": "fca64d2d-efd7-4987-8626-cf185aec8751",
+          "sourceRevision": "739db7e8-19d2-4efb-9732-2ed7486fa10c",
+          "pmid": "35817017",
+          "pmcid": "PMC9811419",
+          "block": "T2",
+          "position": 6,
+          "column": 4,
+          "document": "1736ed51c231db4ac3cb7e0f307bb6ea32a246bb0a0f2c92a786ddf6900a1b88",
+          "excerpt": "dd04607ede946d259faacdbce658a2f0ae6312ff861813350cc5c7346d241d66",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 4",
+            "en": "Table 2 · row 6 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12 to 16 weeks"
+          },
+          "finding": {
+            "fr": "ASAS20 · 150 mg · rapport de cotes de 2,65 (intervalle de crédibilité à 95 % de 1,86 à 3,79) · I² non rapporté pour cette estimation",
+            "en": "ASAS20 · 150 mg · odds ratio 2.65 (95% CrI 1.86 to 3.79) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "52e37ccc2fe501a7",
+          "relation": "71403f6a-6553-427b-8d21-a604871b5931",
+          "revision": "7c0fb210-52fd-4eb1-b63c-80a91e952519",
+          "source": "fca64d2d-efd7-4987-8626-cf185aec8751",
+          "sourceRevision": "739db7e8-19d2-4efb-9732-2ed7486fa10c",
+          "pmid": "35817017",
+          "pmcid": "PMC9811419",
+          "block": "T2",
+          "position": 13,
+          "column": 3,
+          "document": "1736ed51c231db4ac3cb7e0f307bb6ea32a246bb0a0f2c92a786ddf6900a1b88",
+          "excerpt": "c659c63901173ef23f4cdfc302916ec1ab45a0cca75b11bc4131c8bc06131c86",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 13 · colonne 3",
+            "en": "Table 2 · row 13 · column 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12 to 16 weeks"
+          },
+          "finding": {
+            "fr": "ASAS40 · 150 mg · rapport de cotes de 2,75 (intervalle de crédibilité à 95 % de 1,88 à 4,10) · I² non rapporté pour cette estimation",
+            "en": "ASAS40 · 150 mg · odds ratio 2.75 (95% CrI 1.88 to 4.10) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "filgotinib",
+      "entity": "4cc24d0e-9afe-4656-8652-9356dc0cf187",
+      "question": {
+        "fr": "Filgotinib — quelles réponses ASAS dans la spondylarthrite ankylosante active ?",
+        "en": "Filgotinib — what ASAS responses were seen in active ankylosing spondylitis?"
+      },
+      "answer": {
+        "fr": "Le réseau estime que les réponses ASAS20 et ASAS40 sont plus fréquentes que sous placebo. Les rapports de cotes ne donnent pas la proportion de répondeurs.",
+        "en": "The network estimates more ASAS20 and ASAS40 responses than placebo. Odds ratios do not give absolute response rates."
+      },
+      "limits": {
+        "fr": "Essais chez des patients sans anti-TNF préalable, après échec ou intolérance aux AINS. Doses expérimentales, sans conclusion sur l’autorisation, la sécurité ou le choix du traitement.",
+        "en": "Trials enrolled TNF inhibitor-naive patients after inadequate response or intolerance to NSAIDs. Studied doses do not establish licensing, safety or treatment choice."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chez des patients sans anti-TNF préalable, après échec ou intolérance aux AINS. Doses expérimentales, sans conclusion sur l’autorisation, la sécurité ou le choix du traitement.",
+          "en": "Trials enrolled TNF inhibitor-naive patients after inadequate response or intolerance to NSAIDs. Studied doses do not establish licensing, safety or treatment choice."
+        },
+        {
+          "fr": "Les colonnes changent entre les deux critères. Le sens de la comparaison ASAS40 suit celui du panneau ASAS20.",
+          "en": "Column order changes between panels. ASAS40 direction follows the ASAS20 panel."
+        }
+      ],
+      "results": [
+        {
+          "claim": "559b9a1a818ced8b",
+          "relation": "96f14d6b-2361-4bc9-b2b2-00181119116e",
+          "revision": "fc630a97-d579-4e61-8bdf-ab16d41bcf8d",
+          "source": "fca64d2d-efd7-4987-8626-cf185aec8751",
+          "sourceRevision": "739db7e8-19d2-4efb-9732-2ed7486fa10c",
+          "pmid": "35817017",
+          "pmcid": "PMC9811419",
+          "block": "T2",
+          "position": 6,
+          "column": 2,
+          "document": "1736ed51c231db4ac3cb7e0f307bb6ea32a246bb0a0f2c92a786ddf6900a1b88",
+          "excerpt": "dd04607ede946d259faacdbce658a2f0ae6312ff861813350cc5c7346d241d66",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 2",
+            "en": "Table 2 · row 6 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12 to 16 weeks"
+          },
+          "finding": {
+            "fr": "ASAS20 · 200 mg · rapport de cotes de 4,91 (intervalle de crédibilité à 95 % de 2,23 à 11,31) · I² non rapporté pour cette estimation",
+            "en": "ASAS20 · 200 mg · odds ratio 4.91 (95% CrI 2.23 to 11.31) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "afa6d2ddacfa4fa2",
+          "relation": "1dcd239c-1c28-489b-9b36-8ca932b8f33c",
+          "revision": "b5837c5c-6e2d-4bf4-ad80-058a4c4c6c36",
+          "source": "fca64d2d-efd7-4987-8626-cf185aec8751",
+          "sourceRevision": "739db7e8-19d2-4efb-9732-2ed7486fa10c",
+          "pmid": "35817017",
+          "pmcid": "PMC9811419",
+          "block": "T2",
+          "position": 13,
+          "column": 4,
+          "document": "1736ed51c231db4ac3cb7e0f307bb6ea32a246bb0a0f2c92a786ddf6900a1b88",
+          "excerpt": "c659c63901173ef23f4cdfc302916ec1ab45a0cca75b11bc4131c8bc06131c86",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 13 · colonne 4",
+            "en": "Table 2 · row 13 · column 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12 to 16 weeks"
+          },
+          "finding": {
+            "fr": "ASAS40 · 200 mg · rapport de cotes de 2,67 (intervalle de crédibilité à 95 % de 1,16 à 6,43) · I² non rapporté pour cette estimation",
+            "en": "ASAS40 · 200 mg · odds ratio 2.67 (95% CrI 1.16 to 6.43) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "upadacitinib",
+      "entity": "2fae1897-b797-4226-9791-1a1665834325",
+      "question": {
+        "fr": "Upadacitinib — quelles réponses ASAS dans la spondylarthrite ankylosante active ?",
+        "en": "Upadacitinib — what ASAS responses were seen in active ankylosing spondylitis?"
+      },
+      "answer": {
+        "fr": "Le réseau estime que les réponses ASAS20 et ASAS40 sont plus fréquentes que sous placebo. Les rapports de cotes ne donnent pas la proportion de répondeurs.",
+        "en": "The network estimates more ASAS20 and ASAS40 responses than placebo. Odds ratios do not give absolute response rates."
+      },
+      "limits": {
+        "fr": "Essais chez des patients sans anti-TNF préalable, après échec ou intolérance aux AINS. Doses expérimentales, sans conclusion sur l’autorisation, la sécurité ou le choix du traitement.",
+        "en": "Trials enrolled TNF inhibitor-naive patients after inadequate response or intolerance to NSAIDs. Studied doses do not establish licensing, safety or treatment choice."
+      },
+      "alerts": [
+        {
+          "fr": "Erreur de dose dans le texte des résultats. Les tableaux 1 et 2 concordent sur 15 mg. Les colonnes changent entre les deux critères. Le sens de la comparaison ASAS40 suit celui du panneau ASAS20.",
+          "en": "Dose misprint in the results text. Tables 1 and 2 agree on 15 mg. The column order changes between panels."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e4fabb1a0bdef8de",
+          "relation": "64ffb432-7de1-48f3-95f8-984ba7b80c45",
+          "revision": "cb92fa87-fe8b-4f4f-89e4-0e7757682f7d",
+          "source": "fca64d2d-efd7-4987-8626-cf185aec8751",
+          "sourceRevision": "739db7e8-19d2-4efb-9732-2ed7486fa10c",
+          "pmid": "35817017",
+          "pmcid": "PMC9811419",
+          "block": "T2",
+          "position": 6,
+          "column": 3,
+          "document": "1736ed51c231db4ac3cb7e0f307bb6ea32a246bb0a0f2c92a786ddf6900a1b88",
+          "excerpt": "dd04607ede946d259faacdbce658a2f0ae6312ff861813350cc5c7346d241d66",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 3",
+            "en": "Table 2 · row 6 · column 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12 to 16 weeks"
+          },
+          "finding": {
+            "fr": "ASAS20 · 15 mg · rapport de cotes de 2,70 (intervalle de crédibilité à 95 % de 1,50 à 4,93) · I² non rapporté pour cette estimation",
+            "en": "ASAS20 · 15 mg · odds ratio 2.70 (95% CrI 1.50 to 4.93) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6d43fab93112c5c6",
+          "relation": "eddd19a2-5d89-4f3b-a4d6-1516efc82189",
+          "revision": "6a7d49b4-6c03-4709-9e39-a9f713cae7d8",
+          "source": "fca64d2d-efd7-4987-8626-cf185aec8751",
+          "sourceRevision": "739db7e8-19d2-4efb-9732-2ed7486fa10c",
+          "pmid": "35817017",
+          "pmcid": "PMC9811419",
+          "block": "T2",
+          "position": 13,
+          "column": 2,
+          "document": "1736ed51c231db4ac3cb7e0f307bb6ea32a246bb0a0f2c92a786ddf6900a1b88",
+          "excerpt": "c659c63901173ef23f4cdfc302916ec1ab45a0cca75b11bc4131c8bc06131c86",
+          "direction": "supports",
+          "author": "Lee",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 13 · colonne 2",
+            "en": "Table 2 · row 13 · column 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 16 semaines",
+            "en": "12 to 16 weeks"
+          },
+          "finding": {
+            "fr": "ASAS40 · 15 mg · rapport de cotes de 3,16 (intervalle de crédibilité à 95 % de 1,71 à 5,94) · I² non rapporté pour cette estimation",
+            "en": "ASAS40 · 15 mg · odds ratio 3.16 (95% CrI 1.71 to 5.94) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "asas20-response",
+      "entity": "35b50c9c-e14e-4ac2-9903-fc65fb0e3444",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — Réponse ASAS20 sous sécukinumab à 16 semaines ?",
+        "en": "Ankylosing spondylitis — how does secukinumab affect ASAS20 response at 16 weeks?"
+      },
+      "answer": {
+        "fr": "La proportion de répondeurs est plus élevée sous chacune des deux doses étudiées que sous placebo.",
+        "en": "The proportion of responders was higher with each studied dose than placebo."
+      },
+      "limits": {
+        "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+        "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+          "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+        }
+      ],
+      "results": [
+        {
+          "claim": "30128b8964e8af92",
+          "relation": "9547053d-f77f-4ef6-b6ff-cd6f8ee58d5b",
+          "revision": "b78884dc-9041-41ae-a420-9a9f7e01bcd2",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.1",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "f26fc720f6245622e61e9abab76524821191a3f2eb69ab9fac8d78794b5f617c",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.1 · tableau 2 · figure 3",
+            "en": "§ 4.1 · Table 2 · Figure 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "150 mg · risque relatif de 1,71 (IC à 95 % de 1,32 à 2,22) · I² = 62 %",
+            "en": "150 mg · risk ratio 1.71 (95% CI 1.32 to 2.22) · I² = 62%"
+          },
+          "i2": 62
+        },
+        {
+          "claim": "8bb758583f287e78",
+          "relation": "87dea880-a06f-4fb6-86f1-c00df71e2f2a",
+          "revision": "0ccc408f-2f0a-4a4c-98cb-c9cdad5dd690",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.2",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "5b5383d06daed0dfd112d82ec0de082ecca032318512a4da023fffe3ec843451",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.2 · tableau 2 · figure 4",
+            "en": "§ 4.2 · Table 2 · Figure 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "75 mg · risque relatif de 1,80 (IC à 95 % de 1,28 à 2,55) · I² = 39 %",
+            "en": "75 mg · risk ratio 1.80 (95% CI 1.28 to 2.55) · I² = 39%"
+          },
+          "i2": 39
+        }
+      ]
+    },
+    {
+      "slug": "sf-36-physical-component-score",
+      "entity": "e0aa1fa6-5ef7-4063-b0c4-5170677442a2",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — Santé physique SF-36 sous sécukinumab à 16 semaines ?",
+        "en": "Ankylosing spondylitis — how does secukinumab affect SF-36 physical health at 16 weeks?"
+      },
+      "answer": {
+        "fr": "Le score physique augmente davantage sous les deux doses étudiées que sous placebo.",
+        "en": "The physical score increased more at both studied doses than with placebo."
+      },
+      "limits": {
+        "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+        "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+          "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+        }
+      ],
+      "results": [
+        {
+          "claim": "38f81c0757520d88",
+          "relation": "9ce0edfe-185e-412e-bd5c-c7fdd7e4d600",
+          "revision": "c08b303c-5809-4dea-b0b8-bdaa1e345052",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.1",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "e326c30f0b118902dd4d2a7bc2197c8d55349d6e0cdcdf570b054d768aa33abe",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.1 · tableau 2 · figure 3",
+            "en": "§ 4.1 · Table 2 · Figure 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "150 mg · différence moyenne de 3,80 (IC à 95 % de 2,52 à 5,08) · I² = 26 %",
+            "en": "150 mg · mean difference 3.80 (95% CI 2.52 to 5.08) · I² = 26%"
+          },
+          "i2": 26
+        },
+        {
+          "claim": "924fd92d5f166568",
+          "relation": "b9073ad4-6d6f-4878-8229-543328ef5d2e",
+          "revision": "edebaf28-ee18-4cfa-8c35-7d30a9ceb7cb",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.2",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "d2e26735dadad597d5eaf8bd3bc87b8d7936c05ee9a0fa85db97b0ed11bf2e96",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.2 · tableau 2 · figure 4",
+            "en": "§ 4.2 · Table 2 · Figure 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "75 mg · différence moyenne de 3,91 (IC à 95 % de 2,14 à 5,68) · I² = 40 %",
+            "en": "75 mg · mean difference 3.91 (95% CI 2.14 to 5.68) · I² = 40%"
+          },
+          "i2": 40
+        }
+      ]
+    },
+    {
+      "slug": "asas40-response",
+      "entity": "1e59347a-ddee-4c8e-8e21-1ebf541007af",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — Réponse ASAS40 sous sécukinumab à 16 semaines ?",
+        "en": "Ankylosing spondylitis — how does secukinumab affect ASAS40 response at 16 weeks?"
+      },
+      "answer": {
+        "fr": "La proportion de répondeurs est plus élevée sous chacune des deux doses étudiées que sous placebo.",
+        "en": "The proportion of responders was higher with each studied dose than placebo."
+      },
+      "limits": {
+        "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+        "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+          "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+        }
+      ],
+      "results": [
+        {
+          "claim": "173e2b170028b47b",
+          "relation": "17410df9-9e01-46b1-8d55-dcfdcf4e374e",
+          "revision": "ef172f0f-df05-42d7-854a-7a93ce0aa599",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.1",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "f26fc720f6245622e61e9abab76524821191a3f2eb69ab9fac8d78794b5f617c",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.1 · tableau 2 · figure 3",
+            "en": "§ 4.1 · Table 2 · Figure 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "150 mg · risque relatif de 2,16 (IC à 95 % de 1,33 à 3,53) · I² = 72 %",
+            "en": "150 mg · risk ratio 2.16 (95% CI 1.33 to 3.53) · I² = 72%"
+          },
+          "i2": 72
+        },
+        {
+          "claim": "cc204e48c1127df2",
+          "relation": "6682ae9c-fdfc-4f74-880a-1c893a04a234",
+          "revision": "ff5b712b-7512-49ac-8db5-d9c0fca8378e",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.2",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "5b5383d06daed0dfd112d82ec0de082ecca032318512a4da023fffe3ec843451",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.2 · tableau 2 · figure 4",
+            "en": "§ 4.2 · Table 2 · Figure 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "75 mg · risque relatif de 2,48 (IC à 95 % de 1,62 à 3,82) · I² = 0 %",
+            "en": "75 mg · risk ratio 2.48 (95% CI 1.62 to 3.82) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "asas5-6-response",
+      "entity": "c36ddfd7-fbfe-4176-9cc4-f4168a3d38b2",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — Réponse ASAS5/6 sous sécukinumab à 16 semaines ?",
+        "en": "Ankylosing spondylitis — how does secukinumab affect ASAS5/6 response at 16 weeks?"
+      },
+      "answer": {
+        "fr": "La proportion de répondeurs est plus élevée sous chacune des deux doses étudiées que sous placebo.",
+        "en": "The proportion of responders was higher with each studied dose than placebo."
+      },
+      "limits": {
+        "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+        "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+          "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+        }
+      ],
+      "results": [
+        {
+          "claim": "66d30bca7ac54d8f",
+          "relation": "7040751e-61b6-44e9-b248-2ea5aa4b7d62",
+          "revision": "5667b957-d369-491f-b032-d78cf2566762",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.1",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "f26fc720f6245622e61e9abab76524821191a3f2eb69ab9fac8d78794b5f617c",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.1 · tableau 2 · figure 3",
+            "en": "§ 4.1 · Table 2 · Figure 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "150 mg · risque relatif de 2,87 (IC à 95 % de 1,58 à 5,24) · I² = 80 %",
+            "en": "150 mg · risk ratio 2.87 (95% CI 1.58 to 5.24) · I² = 80%"
+          },
+          "i2": 80
+        },
+        {
+          "claim": "94b33a4796b20616",
+          "relation": "67d778ca-76df-453b-87df-7942ed6c033e",
+          "revision": "768a85f6-340c-44e8-bc1a-ebdb14daaf36",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.2",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "5b5383d06daed0dfd112d82ec0de082ecca032318512a4da023fffe3ec843451",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.2 · tableau 2 · figure 4",
+            "en": "§ 4.2 · Table 2 · Figure 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "75 mg · risque relatif de 3,63 (IC à 95 % de 2,37 à 5,56) · I² = 0 %",
+            "en": "75 mg · risk ratio 3.63 (95% CI 2.37 to 5.56) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "asqol",
+      "entity": "b10b5da8-f353-4641-8e41-0187adb59ca5",
+      "question": {
+        "fr": "Spondylarthrite ankylosante — Qualité de vie ASQoL sous sécukinumab à 16 semaines ?",
+        "en": "Ankylosing spondylitis — how does secukinumab affect ASQoL quality of life at 16 weeks?"
+      },
+      "answer": {
+        "fr": "Le score ASQoL diminue davantage aux deux doses, ce qui indique une meilleure qualité de vie en moyenne.",
+        "en": "ASQoL fell more at both doses, suggesting better quality of life on average."
+      },
+      "limits": {
+        "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+        "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais partagent des témoins. Deux essais seulement contribuent à 75 mg. Les résultats ne classent pas les doses et ne valent pas conseil de prescription.",
+          "en": "Trials share controls. Only two trials contribute at 75 mg. Results neither rank doses nor provide prescribing advice."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bef29cefde108427",
+          "relation": "e828f18d-667e-43ed-8b30-bd1d4dc6ee3c",
+          "revision": "94d6884b-e955-497f-969a-3e435da7c1f3",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.1",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "e326c30f0b118902dd4d2a7bc2197c8d55349d6e0cdcdf570b054d768aa33abe",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.1 · tableau 2 · figure 3",
+            "en": "§ 4.1 · Table 2 · Figure 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "150 mg · différence moyenne de −2,22 (IC à 95 % de −2,95 à −1,49) · I² = 0 %",
+            "en": "150 mg · mean difference −2.22 (95% CI −2.95 to −1.49) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "355d74ebb6cac48e",
+          "relation": "da1f9e86-3d7a-4066-b1a4-8c4bf1d2e01b",
+          "revision": "2004e2d2-1835-44f3-baf6-62832ad8cb01",
+          "source": "44d72b03-492c-48d3-b2c5-fd39078df343",
+          "sourceRevision": "089a4940-3475-4e70-b600-a12ffce35658",
+          "pmid": "33192173",
+          "pmcid": "PMC7641709",
+          "block": "sec4.2",
+          "position": 1,
+          "column": null,
+          "document": "4e6b050de7ddf4aab46500edc24538b475bcd4398e19f4bb4c055bd3e125e041",
+          "excerpt": "d2e26735dadad597d5eaf8bd3bc87b8d7936c05ee9a0fa85db97b0ed11bf2e96",
+          "direction": "supports",
+          "author": "Zhou",
+          "year": "2020",
+          "locator": {
+            "fr": "§ 4.2 · tableau 2 · figure 4",
+            "en": "§ 4.2 · Table 2 · Figure 4"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaine 16",
+            "en": "Week 16"
+          },
+          "finding": {
+            "fr": "75 mg · différence moyenne de −2,33 (IC à 95 % de −3,26 à −1,40) · I² = 0 %",
+            "en": "75 mg · mean difference −2.33 (95% CI −3.26 to −1.40) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    }
+  ]
+}

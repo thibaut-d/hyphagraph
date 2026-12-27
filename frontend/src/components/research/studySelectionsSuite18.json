@@ -1,0 +1,743 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "7f9214614c263057ab511747af39155b3f668f441bb3814045751166c0bac029",
+  "topics": [
+    {
+      "slug": "nih-cpsi-quality-of-life-subscore",
+      "entity": "0312da20-4f86-4023-86b0-8909004b309b",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine — quel effet de l’acupuncture sur le retentissement sur la qualité de vie ?",
+        "en": "Male chronic pelvic pain — how does acupuncture affect Quality of life (NIH-CPSI)?"
+      },
+      "answer": {
+        "fr": "La revue rapporte un score plus bas qu’après simulation aux deux échéances. Ces analyses ne suivent pas forcément les mêmes patients.",
+        "en": "The review reports lower scores than sham at both time points. Analyses may include different patients."
+      },
+      "limits": {
+        "fr": "Le texte décrit une hausse malgré des différences négatives. Les chiffres du tableau sont conservés sans conclure au sens du bénéfice.",
+        "en": "The text describes an increase despite negative differences. Table values are retained without inferring the direction of benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte décrit une hausse malgré des différences négatives. Les chiffres du tableau sont conservés sans conclure au sens du bénéfice.",
+          "en": "The text describes an increase despite negative differences. Table values are retained without inferring the direction of benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9aaa4a4f10e004d7",
+          "relation": "e8d0e452-e80d-4d41-a4e2-5c0cbd7ca4f3",
+          "revision": "70a2e6f3-03f2-4c40-9370-52f6014f454c",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 15,
+          "column": 2,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "c57d2599265a7e9bd7a8bc1da3b4dd62a3ee9c3151621ead2e6876930330d698",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 15 · colonne 2",
+            "en": "Table 2 · row 15 · column 2"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "8 à 12 semaines",
+            "en": "8 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne de −2,08 (IC à 95 % de −3,68 à −0,48) · I² non rapporté pour cette estimation",
+            "en": "Acupuncture · mean difference −2.08 (95% CI −3.68 to −0.48) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9aaa4a4f10e004d7",
+          "relation": "55e3830d-0730-403f-b2f9-4ee57b779792",
+          "revision": "44bfc9d2-f975-44d4-9c71-a281b47cff80",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 16,
+          "column": 2,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "70788cb148ade4f32affa456b44ee3e4b48a55b6e24f7e29534ecf98d085437d",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 16 · colonne 2",
+            "en": "Table 2 · row 16 · column 2"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Plus de 24 semaines",
+            "en": "Over 24 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne de −3,99 (IC à 95 % de −6,94 à −1,04) · I² non rapporté pour cette estimation",
+            "en": "Acupuncture · mean difference −3.99 (95% CI −6.94 to −1.04) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "international-prostate-symptom-score",
+      "entity": "1761982a-03b7-454a-87da-fe468993d087",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine — quel score IPSS après ondes de choc ?",
+        "en": "Male chronic pelvic pain — how do urinary scores compare after shockwave therapy?"
+      },
+      "answer": {
+        "fr": "Le tableau attribue aux ondes de choc des scores urinaires plus faibles que sous simulation ou acupuncture. La comparaison avec l’acupuncture est indirecte.",
+        "en": "The table reports lower urinary scores with shockwaves than sham or acupuncture. The comparison with acupuncture is indirect."
+      },
+      "limits": {
+        "fr": "Le texte répète le nom des ondes de choc pour deux bras différents. Attribution selon les colonnes du tableau 2, à relire.",
+        "en": "The text repeats the shockwave label for two different arms. Attribution follows Table 2 columns and needs review."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte répète le nom des ondes de choc pour deux bras différents. Attribution selon les colonnes du tableau 2, à relire.",
+          "en": "The text repeats the shockwave label for two different arms. Attribution follows Table 2 columns and needs review."
+        }
+      ],
+      "results": [
+        {
+          "claim": "33ff87f2a4cef46a",
+          "relation": "7f289c2c-bd17-4696-acf6-0c8f06e451b9",
+          "revision": "0a70e7fd-1140-4ccc-9952-fb17c57da196",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 17,
+          "column": 3,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "a6f89e5a4e160590d368abee54c89c05aa9e7da51e32a19974666b6d90ecc2df",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 17 · colonne 3",
+            "en": "Table 2 · row 17 · column 3"
+          },
+          "comparator": {
+            "fr": "Simulation",
+            "en": "Sham procedure"
+          },
+          "timeframe": {
+            "fr": "Fin de suivi, figure 4B avant 4 semaines",
+            "en": "End of follow-up, Figure 4B before 4 weeks"
+          },
+          "finding": {
+            "fr": "Ondes de choc · différence moyenne de −9,95 (IC à 95 % de −12,18 à −7,72) · I² non rapporté pour cette estimation",
+            "en": "Shockwave therapy · mean difference −9.95 (95% CI −12.18 to −7.72) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "cc0c3f9a24aecb9b",
+          "relation": "93f3be71-7b1a-4bd0-8fe2-3dc5226467da",
+          "revision": "6478667a-cc5c-481d-81ad-5a3322a51be1",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 17,
+          "column": 4,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "a6f89e5a4e160590d368abee54c89c05aa9e7da51e32a19974666b6d90ecc2df",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 17 · colonne 4",
+            "en": "Table 2 · row 17 · column 4"
+          },
+          "comparator": {
+            "fr": "Acupuncture, comparaison indirecte",
+            "en": "Acupuncture, indirect comparison"
+          },
+          "timeframe": {
+            "fr": "Fin de suivi, figure 4B avant 4 semaines",
+            "en": "End of follow-up, Figure 4B before 4 weeks"
+          },
+          "finding": {
+            "fr": "Ondes de choc · différence moyenne de −8,76 (IC à 95 % de −11,19 à −6,33) · I² non rapporté pour cette estimation",
+            "en": "Shockwave therapy · mean difference −8.76 (95% CI −11.19 to −6.33) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "nih-cpsi-pain-subscore",
+      "entity": "0a4ad94d-6d53-4698-bc7e-68b62796d6a0",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine — quel effet de l’acupuncture sur la douleur ?",
+        "en": "Male chronic pelvic pain — how does acupuncture affect Pain (NIH-CPSI)?"
+      },
+      "answer": {
+        "fr": "La revue rapporte un score plus bas qu’après simulation aux deux échéances. Ces analyses ne suivent pas forcément les mêmes patients.",
+        "en": "The review reports lower scores than sham at both time points. Analyses may include different patients."
+      },
+      "limits": {
+        "fr": "Le tableau 2 comporte des incohérences dans d’autres cellules. Les deux valeurs retenues concordent avec le texte. Une différence de score ne garantit pas un bénéfice ressenti.",
+        "en": "Table 2 contains inconsistencies in other cells. Both selected estimates match the text. A score difference does not guarantee a perceived benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Le tableau 2 comporte des incohérences dans d’autres cellules. Les deux valeurs retenues concordent avec le texte. Une différence de score ne garantit pas un bénéfice ressenti.",
+          "en": "Table 2 contains inconsistencies in other cells. Both selected estimates match the text. A score difference does not guarantee a perceived benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "01129a961307b92d",
+          "relation": "9561b40b-97e4-4ba8-8d26-4edd2599216f",
+          "revision": "8cb6e059-10e8-41df-aebf-2ffdf2d9af7a",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 6,
+          "column": 2,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "cd89f02c3143038fdd8624f54b93c83327534fb01f2e5abbeedf7393005349c8",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 2",
+            "en": "Table 2 · row 6 · column 2"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Moins de 4 semaines",
+            "en": "Under 4 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne de −1,16 (IC à 95 % de −2,06 à −0,26) · I² non rapporté pour cette estimation",
+            "en": "Acupuncture · mean difference −1.16 (95% CI −2.06 to −0.26) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "01129a961307b92d",
+          "relation": "9a105b36-1e1f-450e-aa78-8d7f75b6d9ff",
+          "revision": "9c150c34-6765-4560-a750-fd87670f6b6e",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 8,
+          "column": 2,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "acdbcfb3ed2e79cf1a9b70dbb15ffc38c03d2b7e3ee5b7219f137aa4b898a275",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8 · colonne 2",
+            "en": "Table 2 · row 8 · column 2"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Plus de 24 semaines",
+            "en": "Over 24 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne de −3,89 (IC à 95 % de −6,71 à −1,08) · I² non rapporté pour cette estimation",
+            "en": "Acupuncture · mean difference −3.89 (95% CI −6.71 to −1.08) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "nih-cpsi-urinary-subscore",
+      "entity": "73c5266c-6716-4933-9f82-2e75b8bc0e3b",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine — quel effet de l’acupuncture sur les symptômes urinaires ?",
+        "en": "Male chronic pelvic pain — how does acupuncture affect Urinary symptoms (NIH-CPSI)?"
+      },
+      "answer": {
+        "fr": "L’écart reste incertain à 8–12 semaines. Au-delà de 24 semaines, le score urinaire est plus faible avec acupuncture.",
+        "en": "The difference is uncertain at 8–12 weeks. Beyond 24 weeks urinary scores were lower with acupuncture."
+      },
+      "limits": {
+        "fr": "Le tableau 2 comporte des incohérences dans d’autres cellules. Les deux valeurs retenues concordent avec le texte. Une différence de score ne garantit pas un bénéfice ressenti.",
+        "en": "Table 2 contains inconsistencies in other cells. Both selected estimates match the text. A score difference does not guarantee a perceived benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Le tableau 2 comporte des incohérences dans d’autres cellules. Les deux valeurs retenues concordent avec le texte. Une différence de score ne garantit pas un bénéfice ressenti.",
+          "en": "Table 2 contains inconsistencies in other cells. Both selected estimates match the text. A score difference does not guarantee a perceived benefit."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b8284c9b2c793370",
+          "relation": "23162592-4cec-4ab0-8a9d-3b2794ef0aa6",
+          "revision": "5300474e-654d-45d3-8b83-a604adc64bcd",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 11,
+          "column": 2,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "b5964d46c54c3c1b60dc71b0d0229eab2fd862dbc47c9477e7e732c181e0d8f6",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 11 · colonne 2",
+            "en": "Table 2 · row 11 · column 2"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "8 à 12 semaines",
+            "en": "8 to 12 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne de −1,46 (IC à 95 % de −3,66 à 0,74) · I² non rapporté pour cette estimation",
+            "en": "Acupuncture · mean difference −1.46 (95% CI −3.66 to 0.74) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b8284c9b2c793370",
+          "relation": "a9b0664f-b9e5-44ea-90cc-9c73ee848b12",
+          "revision": "78c3279f-1f7d-4d0e-8d99-60b8d7aaa5d1",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 12,
+          "column": 2,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "4c3571c188ca0cadf81e61b0caa623507c824beb785f89382aa5c2f06335fcce",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12 · colonne 2",
+            "en": "Table 2 · row 12 · column 2"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Plus de 24 semaines",
+            "en": "Over 24 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture · différence moyenne de −4,32 (IC à 95 % de −7,84 à −0,79) · I² non rapporté pour cette estimation",
+            "en": "Acupuncture · mean difference −4.32 (95% CI −7.84 to −0.79) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "dysmenorrhea",
+      "entity": "b6bbf8fd-5f9f-4dc7-a9c6-248a1bfd11e9",
+      "question": {
+        "fr": "Endométriose et compléments alimentaires — quel effet sur la dysménorrhée selon la douleur initiale ?",
+        "en": "Endometriosis and supplements — how does the effect on dysmenorrhoea vary by baseline pain?"
+      },
+      "answer": {
+        "fr": "Aucun soulagement net par rapport au placebo ne ressort des deux analyses. Les deux intervalles incluent zéro sur l’échelle de douleur de 0 à 10.",
+        "en": "Neither analysis shows clear relief versus placebo. Both intervals include zero on the 0–10 pain scale."
+      },
+      "limits": {
+        "fr": "Les essais sont peu nombreux et les produits différents. Ces résultats ne démontrent pas de différence d’effet entre sous-groupes.",
+        "en": "Few trials and varied products. These estimates do not establish different effects across subgroups."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais sont peu nombreux et les produits différents. Ces résultats ne démontrent pas de différence d’effet entre sous-groupes.",
+          "en": "Few trials and varied products. These estimates do not establish different effects across subgroups."
+        }
+      ],
+      "results": [
+        {
+          "claim": "080faceef0c5063b",
+          "relation": "8137c972-c806-486b-bd60-1798560b8d37",
+          "revision": "8efac261-0f3e-431c-923e-9908403c4ba7",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 27,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "7eef9c74784b3b31c74bbf50afe1a45ff938e15229775fc4bfe39de08bb7cf7c",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 27",
+            "en": "Table 2 · row 27"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de prise, 6 à 24 semaines selon les essais",
+            "en": "Treatment end, 6 to 24 weeks across trials"
+          },
+          "finding": {
+            "fr": "Toute douleur · différence moyenne de −2,8 (IC à 95 % de −6,6 à 1,0) · I² = 96,5 %",
+            "en": "Any pain · mean difference −2.8 (95% CI −6.6 to 1.0) · I² = 96.5%"
+          },
+          "i2": 96.5
+        },
+        {
+          "claim": "080faceef0c5063b",
+          "relation": "bc73eeec-856b-4d49-96b4-2c138ac3eef7",
+          "revision": "8c537b81-9a30-48a1-90aa-e110ecafb7fc",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 28,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "b1e39b79422049cd3f6c1f1d7c9ee9b982b7a89a35ed0d64ada3d73d1355c4f8",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 28",
+            "en": "Table 2 · row 28"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de prise, 6 à 24 semaines selon les essais",
+            "en": "Treatment end, 6 to 24 weeks across trials"
+          },
+          "finding": {
+            "fr": "Douleur initiale ≥ 3/10 · différence moyenne de −1,0 (IC à 95 % de −2,2 à 0,1) · I² = 0 %",
+            "en": "Baseline pain ≥ 3/10 · mean difference −1.0 (95% CI −2.2 to 0.1) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "dyspareunia",
+      "entity": "e74e9d3b-71db-4be0-96bd-1239a89bf7f9",
+      "question": {
+        "fr": "Endométriose et compléments alimentaires — quel effet sur la dyspareunie selon la douleur initiale ?",
+        "en": "Endometriosis and supplements — how does the effect on dyspareunia vary by baseline pain?"
+      },
+      "answer": {
+        "fr": "Aucun soulagement net par rapport au placebo ne ressort des deux analyses. Les deux intervalles incluent zéro sur l’échelle de douleur de 0 à 10.",
+        "en": "Neither analysis shows clear relief versus placebo. Both intervals include zero on the 0–10 pain scale."
+      },
+      "limits": {
+        "fr": "Les essais sont peu nombreux et les produits différents. Ces résultats ne démontrent pas de différence d’effet entre sous-groupes.",
+        "en": "Few trials and varied products. These estimates do not establish different effects across subgroups."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais sont peu nombreux et les produits différents. Ces résultats ne démontrent pas de différence d’effet entre sous-groupes.",
+          "en": "Few trials and varied products. These estimates do not establish different effects across subgroups."
+        }
+      ],
+      "results": [
+        {
+          "claim": "04ae01ba9c96bc2f",
+          "relation": "11dd51ed-055e-4599-916f-a210a060aa9e",
+          "revision": "8181d094-3674-4b34-8834-2e805a4bcc46",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 43,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "e68c8b4efed9289e628ed715a6c730e5272b8646b4e7d2f174d93beb25ff2c33",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 43",
+            "en": "Table 2 · row 43"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de prise, 6 à 24 semaines selon les essais",
+            "en": "Treatment end, 6 to 24 weeks across trials"
+          },
+          "finding": {
+            "fr": "Toute douleur · différence moyenne de −3,4 (IC à 95 % de −7,2 à 0,4) · I² = 96,1 %",
+            "en": "Any pain · mean difference −3.4 (95% CI −7.2 to 0.4) · I² = 96.1%"
+          },
+          "i2": 96.1
+        },
+        {
+          "claim": "04ae01ba9c96bc2f",
+          "relation": "d3334531-2e9d-45e3-9515-6981e435b39f",
+          "revision": "d30d3d0c-7c27-4521-8f57-c0f43dc1dd3b",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 44,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "9d98f0faef6d836ccc636b05445fdf07b5c95c08a6e55dbbef372dee41bc27a9",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 44",
+            "en": "Table 2 · row 44"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de prise, 6 à 24 semaines selon les essais",
+            "en": "Treatment end, 6 to 24 weeks across trials"
+          },
+          "finding": {
+            "fr": "Douleur initiale ≥ 3/10 · différence moyenne de −0,5 (IC à 95 % de −1,4 à 0,4) · I² = 0 %",
+            "en": "Baseline pain ≥ 3/10 · mean difference −0.5 (95% CI −1.4 to 0.4) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "pelvic-pain",
+      "entity": "d6208146-745b-4849-acb2-3c1c05a5647b",
+      "question": {
+        "fr": "Endométriose et compléments alimentaires — quel effet sur la douleur pelvienne selon la douleur initiale ?",
+        "en": "Endometriosis and supplements — how does the effect on pelvic pain vary by baseline pain?"
+      },
+      "answer": {
+        "fr": "Aucun soulagement net par rapport au placebo ne ressort des deux analyses. Les deux intervalles incluent zéro sur l’échelle de douleur de 0 à 10.",
+        "en": "Neither analysis shows clear relief versus placebo. Both intervals include zero on the 0–10 pain scale."
+      },
+      "limits": {
+        "fr": "Les essais sont peu nombreux et les produits différents. Ces résultats ne démontrent pas de différence d’effet entre sous-groupes.",
+        "en": "Few trials and varied products. These estimates do not establish different effects across subgroups."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais sont peu nombreux et les produits différents. Ces résultats ne démontrent pas de différence d’effet entre sous-groupes.",
+          "en": "Few trials and varied products. These estimates do not establish different effects across subgroups."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c3204a45c2882999",
+          "relation": "d4d01a7c-121e-4ef2-8eb3-70dbe1d9372c",
+          "revision": "01266b11-b3d7-4ff9-92ad-507887b0e286",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "2d2afb0319305b43350042470ff8a97dc9b8adc42e0ddd8f0fd524744a4c2972",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de prise, 6 à 24 semaines selon les essais",
+            "en": "Treatment end, 6 to 24 weeks across trials"
+          },
+          "finding": {
+            "fr": "Toute douleur · différence moyenne de −1,8 (IC à 95 % de −5,5 à 2,0) · I² = 98,4 %",
+            "en": "Any pain · mean difference −1.8 (95% CI −5.5 to 2.0) · I² = 98.4%"
+          },
+          "i2": 98.4
+        },
+        {
+          "claim": "c3204a45c2882999",
+          "relation": "3a3ef9df-14de-4e2b-829b-a32283a967fe",
+          "revision": "05afefc6-6d6c-431e-98c4-d340ec0f2d1a",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 13,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "9d6d305d8a0526a3faf83192043146cf8427045fbdfb8ef6680279fd391c87e7",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 13",
+            "en": "Table 2 · row 13"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de prise, 6 à 24 semaines selon les essais",
+            "en": "Treatment end, 6 to 24 weeks across trials"
+          },
+          "finding": {
+            "fr": "Douleur initiale ≥ 3/10 · différence moyenne de −0,6 (IC à 95 % de −1,5 à 0,2) · I² = 50,3 %",
+            "en": "Baseline pain ≥ 3/10 · mean difference −0.6 (95% CI −1.5 to 0.2) · I² = 50.3%"
+          },
+          "i2": 50.3
+        }
+      ]
+    },
+    {
+      "slug": "dietary-supplements",
+      "entity": "b09ae199-0a04-4ff7-9f81-9a5ec8b97a32",
+      "question": {
+        "fr": "Endométriose — les compléments soulagent-ils la douleur pelvienne avec ou sans hormonothérapie ?",
+        "en": "Do supplements reduce endometriosis-related pelvic pain with or without hormonal therapy?"
+      },
+      "answer": {
+        "fr": "Aucun soulagement net par rapport au placebo ne ressort des deux analyses. Les deux intervalles incluent zéro sur l’échelle de douleur de 0 à 10.",
+        "en": "Neither analysis shows clear relief versus placebo. Both intervals include zero on the 0–10 pain scale."
+      },
+      "limits": {
+        "fr": "Les essais sont peu nombreux et les produits différents. Ces résultats ne démontrent pas de différence d’effet entre sous-groupes.",
+        "en": "Few trials and varied products. These estimates do not establish different effects across subgroups."
+      },
+      "alerts": [
+        {
+          "fr": "Les essais sont peu nombreux et les produits différents. Ces résultats ne démontrent pas de différence d’effet entre sous-groupes.",
+          "en": "Few trials and varied products. These estimates do not establish different effects across subgroups."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c3204a45c2882999",
+          "relation": "b4b7792c-9b66-4c02-aeab-ec961258dde6",
+          "revision": "9aa1cad1-7742-41b3-8cc6-1ffa07fe56d3",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 15,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "dd3dc828d1af818781fd6c11f11bde492f90fb9c34631d549e18bf2e3c1e6bce",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 15",
+            "en": "Table 2 · row 15"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de prise, 6 à 24 semaines selon les essais",
+            "en": "Treatment end, 6 to 24 weeks across trials"
+          },
+          "finding": {
+            "fr": "Sans hormonothérapie · différence moyenne de 0,2 (IC à 95 % de −0,4 à 0,7) · I² = 0 %",
+            "en": "Without hormonal therapy · mean difference 0.2 (95% CI −0.4 to 0.7) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "c3204a45c2882999",
+          "relation": "e3147b2e-9e50-42df-a5f1-6b9045c35c6b",
+          "revision": "ac6035ab-8620-41af-810d-6fd021eedc3d",
+          "source": "486629f7-ac67-4997-bff6-f86b714d7b2c",
+          "sourceRevision": "f69e0b41-af21-4a44-a592-bd2960e1bd07",
+          "pmid": "40288359",
+          "pmcid": "PMC12158398",
+          "block": "T2",
+          "position": 16,
+          "column": null,
+          "document": "5a79c58f9893c84fc59a44ef8cc454e17d0c2336afe4d11dda7595a054bac614",
+          "excerpt": "0b8199541734028b26ad251df927a655049290d5c4c494fc99b406932d09885c",
+          "direction": "neutral",
+          "author": "Salmeri",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 16",
+            "en": "Table 2 · row 16"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de prise, 6 à 24 semaines selon les essais",
+            "en": "Treatment end, 6 to 24 weeks across trials"
+          },
+          "finding": {
+            "fr": "Avec hormonothérapie · différence moyenne de −1,9 (IC à 95 % de −4,4 à 0,6) · I² = 95,9 %",
+            "en": "With hormonal therapy · mean difference −1.9 (95% CI −4.4 to 0.6) · I² = 95.9%"
+          },
+          "i2": 95.9
+        }
+      ]
+    }
+  ]
+}
