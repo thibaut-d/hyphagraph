@@ -1,3 +1,20 @@
+## Integrate the research migrations · 27 December 2026
+
+UX-DEC-16 in progress · Work only on `codex/december-ux-integration` from
+`09d97cc`. Research snapshot `f9ba53f` contains 055_selection_readings and
+056_reading_support. Join these to 059 without changing either ancestry.
+Reconcile service, API, reviewer UI and translations. Check the research
+branch again for a committed 057_selection_sources before the final pass.
+Use only committed snapshots, never another session's working files.
+Risks · Private proposals crossing into a public response or model prompt,
+lost source attribution, stale eligibility, ambiguous revision prefixes
+and accidentally granting approval when accepting a selection.
+Verification · Upgrade disposable SQLite and PostgreSQL from both sides,
+check existing citations, origins, decisions and qualification links,
+test explicit acceptance, independent review, re-opening and withdrawal.
+Run backend suite, related UI tests, build, type and lint checks and replay
+the recorded examples locally. No live model, deployment or shared DB.
+
 ## Keep private annotations separate from wording · 27 December 2026
 
 - [x] UX-DEC-15 · `backend/app/services/practitioner_card.py:95` and
