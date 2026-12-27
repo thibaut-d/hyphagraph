@@ -64,10 +64,29 @@ describe("claim presentation", () => {
 describe("participantName", () => {
   const p = { role_type: "agent", entity_id: "id", entity_slug: "ssris", display_names: { en: "SSRIs", fr: "ISRS" } };
 
-  it("uses the interface language, then English, then the slug", () => {
+  it("uses the interface language, then English, then the concept caption", () => {
     expect(participantName(p, "fr-FR")).toBe("ISRS");
     expect(participantName(p, "de")).toBe("SSRIs");
     expect(participantName({ ...p, display_names: {} }, "fr")).toBe("ssris");
+  });
+  it.each([
+    ["preeclampsia", "Prééclampsie", "Pre-eclampsia"],
+    ["ovarian-cancer", "Cancer de l’ovaire", "Ovarian cancer"],
+    ["bimekizumab", "Bimékizumab", "Bimekizumab"],
+    ["pain-response", "Réponse de la douleur au traitement", "Pain response"],
+    ["traditional-chinese-herbal-medicine", "Phytothérapie traditionnelle chinoise", "Traditional Chinese herbal medicine"],
+    ["adenomyosis", "Adénomyose", "Adenomyosis"],
+  ])("labels %s independently of the question population and study findings", (slug, fr, en) => {
+    const item = { ...p, entity_slug: slug, display_names: {} };
+    expect(participantName(item, "fr-FR")).toBe(fr);
+    expect(participantName(item, "en-GB")).toBe(en);
+    expect(participantName({ ...item, display_names: p.display_names }, "fr")).toBe("ISRS");
+    expect(participantName({ ...item, display_names: { en: "Preferred" } }, "fr")).toBe("Preferred");
+    expect(item.entity_slug).toBe(slug);
+  });
+  it("makes unknown slugs readable and leaves identifiers intact", () => {
+    expect(participantName({ ...p, display_names: {}, entity_slug: "other-topic_name" }, "fr")).toBe("other topic name");
+    expect(participantName({ ...p, display_names: {}, entity_slug: null })).toBe("id");
   });
 });
 
@@ -92,7 +111,7 @@ describe("roll-up breakdown parts", () => {
   };
   it("names each kind of part", async () => {
     const { formatBreakdownPart } = await import("../claimPresentation");
-    expect(formatBreakdownPart({ ...base, component: "subtype" }, t)).toBe("chronic-pain (subtype)");
+    expect(formatBreakdownPart({ ...base, component: "subtype" }, t)).toBe("chronic pain (subtype)");
     expect(formatBreakdownPart({ ...base, component: "direct", entity_slug: "pain" }, t)).toBe("pain itself");
     expect(
       formatBreakdownPart(
