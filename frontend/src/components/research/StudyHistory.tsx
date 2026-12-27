@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 import { ArticlePassage } from './ArticlePassage';
 import { opposed } from './researchSelection';
 import type { StudyReading } from './studyReading';
-import selections from './studySelections.json';
 import fr from './studyHistory.fr.json';
 import en from './studyHistory.en.json';
 
@@ -143,7 +142,7 @@ function TechnicalDetails({ reading, lang }: { reading: Reading; lang: Language 
           </Stack>
         ))}
         <div>
-          {x.output} · SHA-256<code>{selections.outputSha256}</code>
+          {x.output} · SHA-256<code>{reading.study.compilation.outputSha256}</code>
         </div>
         <Typography variant="body2" color="text.secondary">
           {x.archive}
@@ -252,7 +251,7 @@ function HistoryBody({
           {x.compilation}
         </Typography>
         <Typography fontWeight={600}>
-          {displayDate(selections.date, lang)} · {selections.model}
+          {displayDate(study.compilation.date, lang)} · {study.compilation.model}
         </Typography>
         <Typography variant="body2">{x.compiled}</Typography>
         <Typography variant="body2" fontWeight={700}>

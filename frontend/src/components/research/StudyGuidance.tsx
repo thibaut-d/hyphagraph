@@ -3,6 +3,7 @@ import Open from '@mui/icons-material/OpenInNewRounded';
 import { useTranslation } from 'react-i18next';
 import { publicationUrl } from './readingTrail';
 import guidelines from './studyGuidelines.json';
+import suite from './studyGuidelinesSuite.json';
 
 type Localized = { fr: string; en: string };
 
@@ -14,19 +15,22 @@ export type StudyGuideline = {
   url: string;
   locator: string;
   scope: string;
+  kind?: string;
   statement: Localized;
   limits: Localized;
   checked_on: string;
 };
 
-function Guideline({ item }: { item: StudyGuideline }) {
+function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const url = publicationUrl(item.url);
   if (!url?.startsWith('https://') || !['direct', 'context'].includes(item.scope)) {
     return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
   }
-  const direct = item.scope === 'direct';
+  const kind = item.kind ?? item.scope;
+  if (!['direct', 'context', 'regulatory', 'information'].includes(kind))
+    return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
   return (
     <Box
       component="details"
@@ -49,7 +53,7 @@ function Guideline({ item }: { item: StudyGuideline }) {
           '&:focus-visible': { outlineOffset: 3 },
         }}
       >
-        {t(direct ? 'studyGuidance.direct' : 'studyGuidance.context')} · {item.source}
+        {t('studyGuidance.' + kind)} · {item.source}
         <Typography component="span" variant="body2" color="text.secondary">
           {' '}
           · {item.edition}
@@ -57,7 +61,7 @@ function Guideline({ item }: { item: StudyGuideline }) {
       </Box>
       <Stack gap={1.25} pb={1.5}>
         <Typography variant="body2" color="text.secondary">
-          {t(direct ? 'studyGuidance.directScope' : 'studyGuidance.contextScope')}
+          {t('studyGuidance.' + kind + 'Scope')}
         </Typography>
         <Typography>{item.statement[lang]}</Typography>
         <Box>
@@ -81,9 +85,7 @@ function Guideline({ item }: { item: StudyGuideline }) {
           </Typography>
         </Box>
         <Box>
-          <Typography variant="body2">
-            {t('studyGuidance.added', { date: guidelines.addedOn })}
-          </Typography>
+          <Typography variant="body2">{t('studyGuidance.added', { date: addedOn })}</Typography>
           <Typography variant="caption" color="text.secondary">
             {t('studyGuidance.checked')} · <time dateTime={item.checked_on}>{item.checked_on}</time>
           </Typography>
@@ -96,21 +98,25 @@ function Guideline({ item }: { item: StudyGuideline }) {
 export function StudyGuidance({
   slug,
   compilation,
-  entries = guidelines.entries,
+  entries,
 }: {
   slug: string;
   compilation: string;
   entries?: StudyGuideline[];
 }) {
   const { t } = useTranslation();
-  if (guidelines.compilationSha256 !== compilation)
-    return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
-  const items = entries.filter((item) => item.slug === slug);
+  const batch = [guidelines, suite].find((record) => record.compilationSha256 === compilation);
+  if (!batch) return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
+  const items = (entries ?? batch.entries).filter((item) => item.slug === slug);
   if (!items.length) return <Typography variant="body2">{t('studyGuidance.missing')}</Typography>;
   return (
     <Stack gap={1}>
       {items.map((item) => (
-        <Guideline key={[item.slug, item.url, item.edition, item.locator].join('|')} item={item} />
+        <Guideline
+          key={[item.slug, item.url, item.edition, item.locator].join('|')}
+          item={item}
+          addedOn={batch.addedOn}
+        />
       ))}
     </Stack>
   );

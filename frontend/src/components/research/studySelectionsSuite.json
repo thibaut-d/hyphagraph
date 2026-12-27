@@ -1,0 +1,187 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "fc5ca4483380159ae86fc6739a4d134291e726ea58fd39670b4352a0335c2e83",
+  "topics": [
+    {
+      "slug": "migraine",
+      "entity": "812246b3-9264-4502-82d5-c551e66e4f3e",
+      "question": {
+        "fr": "En prévention de la migraine, la constipation et les nausées sont-elles plus fréquentes sous atogépant ?",
+        "en": "Are constipation and nausea more frequent with atogepant for migraine prevention?"
+      },
+      "answer": {
+        "fr": "Oui, dans les quatre essais analysés par Hou. Sur 12 semaines, avec la dose étudiée de 60 mg une fois par jour, le risque relatif face au placebo est de 2,74 pour la constipation et de 2,63 pour les nausées.",
+        "en": "Yes, in the four trials analysed by Hou. Over 12 weeks at the studied dose of 60 mg once daily, the risk ratio versus placebo was 2.74 for constipation and 2.63 for nausea."
+      },
+      "limits": {
+        "fr": "Les deux résultats proviennent de la même revue et des mêmes essais. Ces rapports ne donnent pas le nombre de cas supplémentaires pour 100 personnes ni le risque à une autre dose.",
+        "en": "Both findings come from the same review and trials. These ratios do not give extra cases per 100 people or the risk at another dose."
+      },
+      "alert": {
+        "fr": "Le tableau 2 indique 1 654 participants pour chaque comparaison à 60 mg une fois par jour. Ne pas additionner ces effectifs.",
+        "en": "Table 2 reports 1,654 participants for each comparison at 60 mg once daily. Do not add these counts."
+      },
+      "results": [
+        {
+          "claim": "61c366c272e2f7b0",
+          "relation": "f47155d0-1eef-4ec6-b904-ed88ebb2f795",
+          "revision": "d0990eb9-5923-4403-bf48-1486a242d2e7",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 22,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "0265dcdbad36d81d6462062ec920e3f2154d428b86386d9c596ce894ea83c35e",
+          "direction": "supports",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · Constipation · 60 mg une fois par jour",
+            "en": "Table 2 · Constipation · 60 mg once daily"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Pendant 12 semaines",
+            "en": "Over 12 weeks"
+          },
+          "finding": {
+            "fr": "Constipation · risque relatif de 2,74 (IC à 95 % de 1,74 à 4,32) · I² = 0 %",
+            "en": "Constipation · risk ratio 2.74 (95% CI 1.74 to 4.32) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "fb64dca1f732731e",
+          "relation": "b839e9b2-04f0-4611-8256-7fdf1886be2a",
+          "revision": "dcece01f-f249-477e-bf90-7cd7e22c8150",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 28,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "0b3fd478d268082c63c0f3a5f828170fb2fada3644a71152f02c63f0586d3041",
+          "direction": "supports",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · Nausées · 60 mg une fois par jour",
+            "en": "Table 2 · Nausea · 60 mg once daily"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Pendant 12 semaines",
+            "en": "Over 12 weeks"
+          },
+          "finding": {
+            "fr": "Nausées · risque relatif de 2,63 (IC à 95 % de 1,71 à 4,05) · I² = 0 %",
+            "en": "Nausea · risk ratio 2.63 (95% CI 1.71 to 4.05) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "temporomandibular-disorder",
+      "entity": "971ca113-e975-4d43-b596-c3a6688d5894",
+      "question": {
+        "fr": "Une gouttière de stabilisation réduit-elle la douleur à court et à plus long terme ?",
+        "en": "Does a stabilisation splint reduce pain in the short and longer term?"
+      },
+      "answer": {
+        "fr": "Jusqu’à trois mois, les personnes portant une gouttière de stabilisation rapportent en moyenne une douleur un peu moins intense que les témoins. Au-delà de trois mois, la différence reste incertaine.",
+        "en": "Up to three months, people wearing a stabilisation splint reported slightly lower mean pain intensity than controls. Beyond three months, the difference remains uncertain."
+      },
+      "limits": {
+        "fr": "La même revue regroupe 15 études à court terme et 7 à plus long terme. Les comparateurs et les échelles varient. Les auteurs jugent les preuves de faible qualité aux deux échéances.",
+        "en": "The same review pooled 15 short-term studies and 7 longer-term studies. Controls and scales varied. The authors rated the evidence as low quality at both time points."
+      },
+      "alert": {
+        "fr": "Les deux analyses ne suivent pas nécessairement les mêmes personnes. Elles ne démontrent pas que le bénéfice disparaît à trois mois.",
+        "en": "The analyses may include different people. They do not establish that benefit disappears at three months."
+      },
+      "results": [
+        {
+          "claim": "3dda6421cdaad68c",
+          "relation": "97a4c5be-ab15-412e-9fab-30a071b37048",
+          "revision": "5bf1aff3-caf3-4a14-a805-29cfea822ac6",
+          "source": "a884d1e2-e058-4aff-b111-821080011a75",
+          "sourceRevision": "a94751a6-b4db-400e-a99d-2bd3a228c862",
+          "pmid": "28166255",
+          "pmcid": "PMC5293221",
+          "block": "sec030",
+          "position": 2,
+          "column": null,
+          "document": "e048a736e52c0722948710db2a3dab0e2ffbefd424de1ae8c155ac00832a9494",
+          "excerpt": "d2c3d94de14ffc82c47a58204dbf54b0afac3244338e6ed6bc8e4ccbfd12e6d9",
+          "direction": "supports",
+          "author": "Kuzmanovic Pficer",
+          "year": "2017",
+          "locator": {
+            "fr": "Intensité de la douleur · figure 6",
+            "en": "Pain intensity · Figure 6"
+          },
+          "comparator": {
+            "fr": "Témoins variables selon les essais, dont autres gouttières, kinésithérapie ou absence de traitement",
+            "en": "Controls varied by trial, including other splints, physiotherapy or no treatment"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 3 mois inclus",
+            "en": "Up to and including 3 months"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,33 (IC à 95 % de −0,61 à −0,05) · I² = 80 %",
+            "en": "Standardised mean difference −0.33 (95% CI −0.61 to −0.05) · I² = 80%"
+          },
+          "i2": 80
+        },
+        {
+          "claim": "3dda6421cdaad68c",
+          "relation": "3a274315-fa26-4175-ba49-7208527ba689",
+          "revision": "b895e04d-8090-4e15-90d6-d45beed68d02",
+          "source": "a884d1e2-e058-4aff-b111-821080011a75",
+          "sourceRevision": "a94751a6-b4db-400e-a99d-2bd3a228c862",
+          "pmid": "28166255",
+          "pmcid": "PMC5293221",
+          "block": "sec031",
+          "position": 2,
+          "column": null,
+          "document": "e048a736e52c0722948710db2a3dab0e2ffbefd424de1ae8c155ac00832a9494",
+          "excerpt": "9ab2459d394655057558e5a42f9897a487e3556c8d59c8438c6c55d1b21c56b2",
+          "direction": "neutral",
+          "author": "Kuzmanovic Pficer",
+          "year": "2017",
+          "locator": {
+            "fr": "Intensité de la douleur · figure 10",
+            "en": "Pain intensity · Figure 10"
+          },
+          "comparator": {
+            "fr": "Témoins variables selon les essais, dont autres gouttières, kinésithérapie ou absence de traitement",
+            "en": "Controls varied by trial, including other splints, physiotherapy or no treatment"
+          },
+          "timeframe": {
+            "fr": "Au-delà de 3 mois",
+            "en": "Beyond 3 months"
+          },
+          "finding": {
+            "fr": "Différence moyenne standardisée de −0,03 (IC à 95 % de −0,34 à 0,29) · I² = 66 %",
+            "en": "Standardised mean difference −0.03 (95% CI −0.34 to 0.29) · I² = 66%"
+          },
+          "i2": 66
+        }
+      ]
+    }
+  ]
+}

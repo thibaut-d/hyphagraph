@@ -16,6 +16,10 @@ describe('public physician discovery', () => {
     ['lombalgie', 'chronic-low-back-pain'],
     ['traiter le mal de dos', 'chronic-low-back-pain'],
     ['low back pain', 'chronic-low-back-pain'],
+    ['migraine', 'migraine'],
+    ['atogepant', 'migraine'],
+    ['troubles temporomandibulaires', 'temporomandibular-disorder'],
+    ['gouttières', 'temporomandibular-disorder'],
   ])('links %s to the pinned question for %s', (query, slug) => {
     expect(slugs(query)).toContain(slug);
   });

@@ -3,6 +3,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { StudyGuidance, type StudyGuideline } from '../StudyGuidance';
 import selections from '../studySelections.json';
 import guidelines from '../studyGuidelines.json';
+import suite from '../studySelectionsSuite.json';
+import sources from '../studyGuidelinesSuite.json';
 
 const locale = vi.hoisted(() => ({ language: 'fr' }));
 vi.mock('react-i18next', () => ({
@@ -22,6 +24,14 @@ const example: StudyGuideline = {
 };
 describe('Guidance alongside study results', () => {
   const compilation = selections.outputSha256;
+  it.each(sources.entries)('uses the specific institutional source for $slug', (item) => {
+    expect(suite.outputSha256).not.toBe(compilation);
+    const view = render(<StudyGuidance slug={item.slug} compilation={suite.outputSha256} />);
+    expect(view.container.querySelector('summary')).toHaveTextContent('studyGuidance.' + item.kind);
+    expect(view.container.querySelector('a')).toHaveAttribute('href', item.url);
+    view.rerender(<StudyGuidance slug={item.slug} compilation={compilation} />);
+    expect(view.container.querySelector('a')).toBeNull();
+  });
   it('keeps the dated secondary references tied to the exact compilation', () => {
     expect(guidelines.compilationSha256).toBe(compilation);
     expect(guidelines.entries.map((item) => item.slug).sort()).toEqual(

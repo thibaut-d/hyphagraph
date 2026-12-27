@@ -34,6 +34,6 @@
   "relation": "Relation",
   "source": "Source",
   "article": "Document indexé",
-  "output": "Fichier de compilation des six lectures",
+  "output": "Fichier de compilation de cette sélection",
   "archive": "Cette empreinte identifie le fichier complet. Elle ne permet pas de reconstituer les brouillons."
 }

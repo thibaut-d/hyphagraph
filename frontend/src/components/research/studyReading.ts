@@ -1,9 +1,20 @@
 import type { InferenceRead } from '../../types/inference';
 import { articleLocation } from './readingTrail';
 import selections from './studySelections.json';
+import suite from './studySelectionsSuite.json';
+
+type Topic = (typeof selections.topics)[number] & { alert?: { fr: string; en: string } };
+const batches: (Omit<typeof selections, 'topics'> & { topics: Topic[] })[] = [selections, suite];
+
+export function studyTopics() {
+  return batches.flatMap(({ topics }) => topics);
+}
 
 export function studyFor(slug: string, entity: string) {
-  return selections.topics.find((item) => item.slug === slug && item.entity === entity);
+  for (const { topics, ...compilation } of batches) {
+    const topic = topics.find((item) => item.slug === slug && item.entity === entity);
+    if (topic) return { ...topic, compilation };
+  }
 }
 
 // Display two documented findings only when both still belong to the same reading.

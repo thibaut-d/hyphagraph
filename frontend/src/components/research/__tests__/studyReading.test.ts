@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { InferenceRead } from '../../../types/inference';
 import { studyReading } from '../studyReading';
 import selections from '../studySelections.json';
+import suite from '../studySelectionsSuite.json';
 
 function fixture(study: (typeof selections.topics)[number]) {
   const keys = new Set(study.results.map((r) => r.claim));
@@ -49,27 +50,33 @@ function fixture(study: (typeof selections.topics)[number]) {
 }
 
 describe('Documentary selections', () => {
-  it.each(selections.topics)('preserves both findings and article blocks on $slug', (study) => {
-    const { resolve } = fixture(study);
-    expect(study.results).toHaveLength(2);
-    expect(new Set(study.results.map((r) => r.relation)).size).toBe(2);
-    for (const [index, pin] of study.results.entries()) {
-      const pair = resolve('claim=' + pin.claim + '&relation=' + pin.relation);
-      expect(pair && !pair.stale && pair.focus).toBe(index);
-      expect(pair && !pair.stale && pair.results[index].location.url).toBe(
-        'https://pmc.ncbi.nlm.nih.gov/articles/' + pin.pmcid + '/#' + pin.block,
-      );
-    }
-    expect(resolve('claim=' + study.results[0].claim + '&relation=unrelated')).toBeNull();
-    for (const filter of [
-      'care=referral',
-      'published=other',
-      'context=sleep',
-      'work=1',
-      'outcome=all',
-    ])
-      expect(resolve(filter)).toBeNull();
-  });
+  it.each([...selections.topics, ...suite.topics])(
+    'preserves both findings and article blocks on $slug',
+    (study) => {
+      const { resolve } = fixture(study);
+      expect(study.results).toHaveLength(2);
+      expect(new Set(study.results.map((r) => r.relation)).size).toBe(2);
+      for (const [index, pin] of study.results.entries()) {
+        const pair = resolve('claim=' + pin.claim + '&relation=' + pin.relation);
+        expect(pair && !pair.stale && pair.focus).toBe(index);
+        expect(pair && !pair.stale && pair.study.compilation.outputSha256).toBe(
+          selections.topics.includes(study) ? selections.outputSha256 : suite.outputSha256,
+        );
+        expect(pair && !pair.stale && pair.results[index].location.url).toBe(
+          'https://pmc.ncbi.nlm.nih.gov/articles/' + pin.pmcid + '/#' + pin.block,
+        );
+      }
+      expect(resolve('claim=' + study.results[0].claim + '&relation=unrelated')).toBeNull();
+      for (const filter of [
+        'care=referral',
+        'published=other',
+        'context=sleep',
+        'work=1',
+        'outcome=all',
+      ])
+        expect(resolve(filter)).toBeNull();
+    },
+  );
   it('hides the entire synthesis if either result loses its source, revision or exact location', () => {
     const study = selections.topics[0];
     for (const index of [0, 1]) {

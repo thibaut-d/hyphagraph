@@ -34,6 +34,6 @@
   "relation": "Relation",
   "source": "Source",
   "article": "Indexed document",
-  "output": "Compilation file for all six readings",
+  "output": "Compilation file for this selection",
   "archive": "This fingerprint identifies the complete file. It cannot reconstruct earlier drafts."
 }

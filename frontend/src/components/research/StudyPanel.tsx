@@ -7,7 +7,6 @@ import { SectionCard } from '../ui';
 import { ArticlePassage } from './ArticlePassage';
 import { opposed } from './researchSelection';
 import type { StudyReading } from './studyReading';
-import selections from './studySelections.json';
 import { StudyGuidance } from './StudyGuidance';
 import { StudyHistory } from './StudyHistory';
 
@@ -26,11 +25,16 @@ export function StudyPanel({
   const base = '/?topic=' + study.slug;
   const retracted = study.slug === 'chronic-low-back-pain';
   const corrected = study.slug === 'fibromyalgia';
-  const flagged = corrected || study.slug === 'ankylosing-spondylitis';
+  const flagged = corrected || study.slug === 'ankylosing-spondylitis' || !!study.alert;
   const limitation = (
     <Alert severity={retracted ? 'error' : 'warning'} role="note">
       {retracted && <Typography fontWeight={700}>{study.answer[lang]}</Typography>}
       {study.limits[lang]}
+      {study.alert && (
+        <Typography variant="body2" mt={1}>
+          {study.alert[lang]}
+        </Typography>
+      )}
       {retracted && (
         <Link
           sx={{ display: 'block', mt: 1 }}
@@ -56,7 +60,7 @@ export function StudyPanel({
 
   const references = (
     <Stack gap={1} key={study.slug}>
-      <StudyGuidance slug={study.slug} compilation={selections.outputSha256} />
+      <StudyGuidance slug={study.slug} compilation={study.compilation.outputSha256} />
       <StudyHistory selection={selection} />
     </Stack>
   );
@@ -77,7 +81,7 @@ export function StudyPanel({
         {!retracted && <Typography>{study.answer[lang]}</Typography>}
         {limitation}
         <Typography variant="body2" color="text.secondary">
-          {t('study.scope')} · {selections.model} · {selections.date}
+          {t('study.scope')} · {study.compilation.model} · {study.compilation.date}
         </Typography>
         {references}
         <Typography component="h3" variant="subtitle1" fontWeight={700}>
@@ -112,7 +116,7 @@ export function StudyPanel({
                   {t('study.comparator')} {pin.comparator[lang]}
                 </Typography>
                 <Typography fontWeight={600}>{pin.finding[lang]}</Typography>
-                {!physician && (
+                {!physician && !pin.finding[lang].includes('I²') && (
                   <Typography variant="body2">
                     {t('study.heterogeneity')} I² = {pin.i2.toLocaleString(lang)} %
                   </Typography>

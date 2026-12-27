@@ -1,5 +1,5 @@
 import type { CareEntry, PhysicianExample } from '../../api/physicianExamples';
-import selections from './studySelections.json';
+import { studyTopics } from './studyReading';
 
 // These terms only link to a question. studyReading still checks the exact
 // graph identity, revisions and excerpts before displaying either result.
@@ -10,7 +10,8 @@ const topics: Record<string, string> = {
   'irritable-bowel-syndrome': 'syndrome de l’intestin irritable côlon irritable SII IBS',
   'ankylosing-spondylitis': 'spondylarthrite ankylosante spondylite ankylosante SPA kiné',
   'chronic-low-back-pain': 'douleur lombaire chronique lombalgie mal de dos CLBP TCC CBT',
-  'temporomandibular-disorder': 'troubles temporomandibulaires temporo mandibulaires ATM TMD',
+  'temporomandibular-disorder':
+    'troubles temporomandibulaires temporo mandibulaires ATM TMD mâchoire jaw splints gouttières',
 };
 
 const needs: Record<CareEntry, string> = {
@@ -55,7 +56,7 @@ export function matchingStudies(query: string, ids: string[]) {
         ),
     )
     .join(' ');
-  return selections.topics.filter(
+  return studyTopics().filter(
     ({ entity, slug, question }) =>
       ids.includes(entity) ||
       matches(topic, [slug, topics[slug], question.fr, question.en].join(' ')),
