@@ -5,6 +5,7 @@ from uuid import UUID
 
 from sqlalchemy import String, and_, case, cast, distinct, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import defer
 from sqlalchemy.sql import Select
 
 from app.mappers.source_mapper import source_revision_from_write, source_to_read
@@ -14,7 +15,7 @@ from app.models.source import Source
 from app.models.source_revision import SourceRevision
 from app.repositories.source_repo import SourceRepository
 from app.schemas.filters import SourceFilterOptions, SourceFilters
-from app.schemas.source import SourceWrite, SourceRead
+from app.schemas.source import SourceRead, SourceWrite
 from app.services.derived_properties_service import DerivedPropertiesService
 from app.services.query_predicates import canonical_relation_predicate
 from app.utils.errors import SourceNotFoundException
@@ -117,6 +118,8 @@ class SourceService:
         rows = await self.db.execute(
             select(Source, SourceRevision)
             .join(SourceRevision, Source.id == SourceRevision.source_id)
+            # SourceRead contains bibliographic details, not the full document.
+            .options(defer(SourceRevision.document_text))
             .where(SourceRevision.is_current == True)  # noqa: E712
             .where(SourceRevision.status == "confirmed")
             .where(Source.id.in_(list(source_ids)))

@@ -7,11 +7,14 @@ from uuid import uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import event, select
 
 from app.api import explain, inferences
 from app.database import get_db
 from app.main import app
 from app.models.relation import Relation
+from app.models.source_revision import SourceRevision
+from app.repositories.relation_repo import RelationRepository
 from app.schemas.entity import EntityWrite
 from app.schemas.inference import InferenceRead
 from app.schemas.relation import RelationWrite, RoleRevisionWrite
@@ -19,6 +22,7 @@ from app.schemas.source import SourceWrite
 from app.services import inference_service
 from app.services.entity_service import EntityService
 from app.services.inference import response_cache
+from app.services.inference.read_models import relation_reads
 from app.services.inference.response_cache import ReadingCache, reading_key
 from app.services.relation_service import RelationService
 from app.services.source_service import SourceService
@@ -226,3 +230,74 @@ async def test_comparator_rename_can_move_a_contradiction_between_groups(graph, 
     assert len(updated.json()["source_chain"]) == 2
     state["stamp"] = None
     assert updated.content == (await client.get(url)).content
+
+
+async def test_current_projection_is_identical_to_full_history_without_truncating_it(
+    graph, db_session
+):
+    _, reading, _, _, rows, _ = graph
+    before, value = rows[0]
+    changed = value.model_copy(
+        update={
+            "direction": "neutral",
+            "confidence": 0.51,
+            "notes": {"fr": "Deuxième révision"},
+            "scope": {"population": "updated"},
+            "evidence_context": {"statement_kind": "background"},
+        }
+    )
+    latest = await RelationService(db_session).update(before.id, changed)
+    db_session.expunge_all()
+    repo = RelationRepository(db_session)
+    current = await repo.list_by_entity(reading.entity_id)
+    [projected] = [row for row in current if row.id == before.id]
+    assert len(projected.revisions) == 1
+    assert projected.revisions[0].id == latest.roles[0].relation_revision_id
+    assert projected.revisions[0].id != before.roles[0].relation_revision_id
+    full = await repo.get_by_id(before.id)
+    assert len(full.revisions) == 2
+    [actual] = await relation_reads(db_session, [projected])
+    [expected] = await relation_reads(db_session, [full])
+    assert actual.model_dump_json() == expected.model_dump_json()
+    assert actual.updated_at == latest.updated_at and actual.created_at == before.created_at
+    assert actual.notes == changed.notes and actual.scope == changed.scope
+
+
+async def test_source_chain_uses_one_bibliography_query_and_no_full_documents(graph, db_session):
+    client, reading, _, _, _, _ = graph
+    queries = []
+
+    def trace(conn, cursor, statement, params, context, many):
+        if "FROM sources JOIN source_revisions" in statement:
+            queries.append(statement)
+
+    engine = db_session.bind.sync_engine
+    event.listen(engine, "before_cursor_execute", trace)
+    try:
+        response = await client.get(path(reading))
+    finally:
+        event.remove(engine, "before_cursor_execute", trace)
+    assert response.status_code == 200
+    assert len(queries) == 1 and "document_text" not in queries[0]
+    assert len(response.json()["source_chain"]) == 3
+
+
+async def test_missing_source_still_fails_the_whole_explanation_and_is_not_cached(
+    graph, db_session
+):
+    client, reading, _, _, rows, _ = graph
+    source_id = rows[1][0].source_id
+    source = await db_session.scalar(
+        select(SourceRevision).where(SourceRevision.source_id == source_id)
+    )
+    source.status = "draft"
+    await db_session.commit()
+    missing = await client.get(path(reading))
+    assert missing.status_code == 404
+    assert str(source_id) in missing.text and "source_chain" not in missing.text
+    source.status = "confirmed"
+    db_session.add(source)
+    await db_session.commit()
+    response = await client.get(path(reading))
+    assert response.status_code == 200
+    assert len(response.json()["source_chain"]) == 3
