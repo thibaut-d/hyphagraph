@@ -135,6 +135,15 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-02g · Localized extraction labels and roles. Preserved original
   excerpts and selection keys. 19 tests passed. Replayed PMID 35885703
   at 375 and 1280 px and checked preview text wrapping at 320 px.
+- [x] JAN-02n · Prepare → HAS guidelines selects up to eight passages from
+  one indexed edition by number or keyword. Each private draft retains the
+  PDF page, offsets, hash and graph revisions. Changed evidence blocks reuse.
+  Verified all 114 + 10 background passages on a copy of the imported corpus.
+  Replayed six recorded model responses with identical prompts and checked
+  all 11 quotations in the original PDFs. Chrome at 375 and 1280 px exercised
+  both editions through the authenticated API and restored the owner's draft
+  without regeneration. Backend 1329 passed, UI 66 passed, types and build OK.
+  No new model call, publication, migration or deployment.
 - [x] JAN-02l · Generated two French drafts each for diagnosis, referral
   and follow-up with gpt-6.2-sol. Checked 124 HAS passages in two pinned
   PDFs against the read-only dev snapshot. Replayed all six outputs by

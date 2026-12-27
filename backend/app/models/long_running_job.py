@@ -3,7 +3,8 @@ import enum
 from typing import Any
 from uuid import UUID as PyUUID
 
-from sqlalchemy import DateTime, Enum as SQLEnum, ForeignKey, JSON, String, Text
+from sqlalchemy import JSON, DateTime, ForeignKey, Text
+from sqlalchemy import Enum as SQLEnum
 from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -11,6 +12,7 @@ from app.models.base import Base, TimestampMixin, UUIDMixin
 
 
 class LongRunningJobKind(str, enum.Enum):
+    HAS_PREPARATION = "has_preparation"
     SMART_DISCOVERY = "smart_discovery"
     SOURCE_URL_EXTRACTION = "source_url_extraction"
     BULK_SOURCE_EXTRACTION = "bulk_source_extraction"

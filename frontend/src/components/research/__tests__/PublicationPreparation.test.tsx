@@ -12,6 +12,8 @@ vi.mock('../../../api/pubmed', () => ({ bulkImportPubMed: vi.fn() }));
 vi.mock('../../../api/extraction', () => ({ saveExtraction: vi.fn(), uploadDocument: vi.fn() }));
 vi.mock('../../../api/researchGraphs', () => ({
   researchGraphs: {
+    guidanceSources: vi.fn(),
+    prepareGuidance: vi.fn(),
     inspectPublication: vi.fn(),
     preparePublication: vi.fn(),
     extractPublication: vi.fn(),
@@ -46,6 +48,118 @@ describe('Publication preparation', () => {
     vi.clearAllMocks();
     vi.mocked(listSources).mockResolvedValue({ items: [], total: 0, limit: 10, offset: 0 });
     vi.mocked(researchGraphs.inspectPublication).mockResolvedValue(plan);
+  });
+  const passage = {
+    relation: 'ref',
+    locator: 'HAS · 2025-06 · R.25 · p. 13 · AE',
+    excerpt: 'Extrait vérifié sur les consultations.',
+    url: 'https://example.org/doc.pdf#page=13',
+  };
+  const question = 'Quand reconsulter ?';
+  const result = {
+    document_only: true,
+    issue: null,
+    omitted: 0,
+    run_id: 'run',
+    model: 'model',
+    question,
+    created_at: null,
+    proposal: {
+      entry: 'followup' as const,
+      card: { question, wording: 'Sentence', limits: 'Limit', scope: 'Scope' },
+      citations: [
+        {
+          ...passage,
+          revision: 'rev',
+          source: 'paper',
+          source_revision: 'edition',
+          wording: 'Sentence',
+          quote: 'sur les consultations',
+          document: {
+            kind: 'has' as const,
+            sha256: 'a'.repeat(64),
+            start: 100,
+            end: 138,
+            excerpt: passage.excerpt,
+          },
+        },
+      ],
+    },
+  };
+  it('selects HAS by number and only submits references after explicit review', async () => {
+    vi.mocked(researchGraphs.guidanceSources).mockResolvedValue([
+      { id: 'paper', title: 'Guide', edition: '2025-06' },
+    ]);
+    vi.mocked(researchGraphs.inspectPublication).mockResolvedValue({
+      ...plan,
+      topics: [],
+      guidance: {
+        items: [passage, { ...passage, relation: 'other', locator: 'HAS · 2025-06 · R.1 · p. 8' }],
+        selected: [],
+        latest: null,
+      },
+    });
+    vi.mocked(researchGraphs.prepareGuidance).mockResolvedValue(result);
+    open('/?prepare=');
+    expect(researchGraphs.guidanceSources).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('hasDraft.open'));
+    fireEvent.click(await screen.findByText(/Guide · 2025-06/));
+    const box = await screen.findByRole('combobox');
+    expect(screen.getByText('preparation.generate')).toBeDisabled();
+    fireEvent.focus(box);
+    fireEvent.change(box, { target: { value: '25' } });
+    expect(await screen.findByRole('option')).toHaveTextContent(passage.locator);
+    fireEvent.change(box, { target: { value: 'r25' } });
+    fireEvent.click(await screen.findByRole('option'));
+    fireEvent.click(screen.getByText(passage.locator));
+    expect(screen.getByText(passage.excerpt)).toBeVisible();
+    expect(screen.getByText('passage.open')).toHaveAttribute('href', passage.url);
+    fireEvent.change(screen.getByLabelText('practitionerCard.question'), {
+      target: { value: question },
+    });
+    expect(researchGraphs.prepareGuidance).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('preparation.generate'));
+    expect(await screen.findByText('care.warning')).toBeVisible();
+    expect(researchGraphs.prepareGuidance).toHaveBeenCalledWith('paper', {
+      fingerprint: 'abc',
+      question,
+      language: 'fr',
+      relations: ['ref'],
+    });
+    expect(researchGraphs.extractPublication).not.toHaveBeenCalled();
+    expect(researchGraphs.preparePublication).not.toHaveBeenCalled();
+    expect(screen.queryByText('preparation.apply')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(/publicationDraft.original/));
+    expect(screen.getByText(/hasDraft.indexed/)).toHaveTextContent('a'.repeat(64));
+    expect(screen.getByText('publication.inspect')).toHaveAttribute(
+      'href',
+      '/sources/paper?relation=ref#relation-ref',
+    );
+    fireEvent.change(screen.getByLabelText('practitionerCard.question'), {
+      target: { value: 'Autre question' },
+    });
+    expect(screen.queryByText('Sentence')).not.toBeInTheDocument();
+  });
+  it('restores a private selection without a model call and prevents a ninth passage', async () => {
+    const items = Array.from({ length: 9 }, (_, i) => ({
+      ...passage,
+      relation: String(i),
+      locator: 'HAS · 2025-06 · R.' + (i + 1) + ' · p. 13',
+    }));
+    vi.mocked(researchGraphs.inspectPublication).mockResolvedValue({
+      ...plan,
+      topics: [],
+      missing: 1,
+      guidance: { items, selected: items.slice(0, 8).map((i) => i.relation), latest: result },
+    });
+    open();
+    expect(await screen.findByText('Sentence')).toBeVisible();
+    expect(screen.getByText('hasDraft.missing')).toBeVisible();
+    expect(screen.getByLabelText('practitionerCard.question')).toHaveValue(question);
+    fireEvent.focus(screen.getByRole('combobox'));
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'verifie' } });
+    expect(await screen.findByRole('option')).toHaveAttribute('aria-disabled', 'true');
+    expect(researchGraphs.prepareGuidance).not.toHaveBeenCalled();
   });
   it('attaches the selected original before an explicit extraction and discloses truncation', async () => {
     vi.mocked(researchGraphs.inspectPublication)

@@ -98,6 +98,153 @@ async def graph_case(db_session):
         yield client, headers, body
 
 
+@pytest_asyncio.fixture
+async def has_case(graph_case, db_session, monkeypatch):
+    from app.services.preparation_text import HAS_INDEX
+
+    client, (owner, other), body = graph_case
+    pin = body["pins"][0]
+    source = await db_session.scalar(
+        sa.select(SourceRevision).where(
+            SourceRevision.source_id == UUID(pin["source"]), SourceRevision.is_current.is_(True)
+        )
+    )
+    relation = await db_session.get(RelationRevision, UUID(pin["revision"]))
+    source.kind = "guideline"
+    source.url = "https://example.org/guide.pdf"
+    link = source.url + "#page=13"
+    excerpt = "The original passage includes an explicit condition."
+    source.document_text = f"R.25 · {link}\n{excerpt}"
+    relation.kind = "other"
+    relation.direction = None
+    relation.scope = dict(
+        guidance_key="sample/R.25",
+        guidance_type="guideline",
+        guidance_grade="AE",
+        guidance_digest="d" * 64,
+        passage_url=link,
+        evidence_context=dict(
+            statement_kind="background",
+            study_design="guideline",
+            assertion_text="Unverified paraphrase",
+        ),
+    )
+    await db_session.commit()
+    monkeypatch.setitem(
+        HAS_INDEX,
+        source.url,
+        dict(
+            key="sample",
+            edition="2025-06",
+            sha256="a" * 64,
+            entries={"R.25": [13, 100, publication_passages.digest(["d" * 64, "AE", excerpt])]},
+        ),
+    )
+    path = f"{URL}/publications/{pin['source']}/preparation"
+    response = await client.get(path, headers=owner)
+    assert response.status_code == 200 and response.headers["cache-control"] == "private, no-store"
+    plan = response.json()
+    assert not plan["topics"] and not plan["extract_revision"] and not plan["can_attach"]
+    assert plan["guidance"]["items"] == [
+        dict(
+            relation=pin["relation"],
+            locator="HAS · 2025-06 · R.25 · p. 13 · AE",
+            excerpt=excerpt,
+            url=link,
+        )
+    ]
+    command = dict(
+        question="What are the conditions?",
+        language="en",
+        relations=[pin["relation"]],
+        fingerprint=plan["fingerprint"],
+    )
+    provider = AsyncMock()
+    provider.generate.return_value = LLMResponse(
+        content=json.dumps(
+            dict(
+                entry="followup",
+                scope="Adults",
+                limits="One passage only",
+                findings=[dict(index=1, wording="Conditional.", quote="an explicit condition")],
+            )
+        ),
+        model="model",
+        usage={},
+    )
+    monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+    return client, owner, other, source, pin, path, command, provider
+
+
+@pytest.mark.asyncio
+async def test_private_guidance_run(has_case, db_session):
+    from app.models.long_running_job import LongRunningJob
+    from app.services.long_running_job_service import load_owned_job
+    from app.utils.errors import AppException
+
+    client, owner, other, source, pin, path, command, provider = has_case
+    assert (await client.get(URL + "/guidance")).status_code == 401
+    assert (await client.get(URL + "/guidance", headers=owner)).json() == [
+        dict(id=pin["source"], title=source.title, edition="2025-06")
+    ]
+    assert (await client.post(path + "/guidance", json=command)).status_code == 401
+    provider.generate.assert_not_awaited()
+    response = await client.post(path + "/guidance", headers=owner, json=command)
+    assert response.status_code == 201 and response.headers["cache-control"] == "private, no-store"
+    result = response.json()
+    prompt = provider.generate.await_args.kwargs["prompt"]
+    assert "original passage" in prompt and "Unverified paraphrase" not in prompt
+    (citation,) = result["proposal"]["citations"]
+    assert citation["revision"] == pin["revision"] and citation["source_revision"] == str(source.id)
+    assert citation["document"]["sha256"] == "a" * 64 and citation["document"]["start"] == 100
+    assert result["document_only"] and "original" not in result
+    job = await db_session.get(LongRunningJob, UUID(result["run_id"]))
+    assert job.result_payload["original"] == provider.generate.return_value.content
+    with pytest.raises(AppException) as missing:
+        await load_owned_job(db_session, job_id=job.id, user_id=job.user_id)
+    assert missing.value.status_code == 404
+    restored = (await client.get(path, headers=owner)).json()["guidance"]
+    assert restored["latest"] == result and restored["selected"] == command["relations"]
+    assert (await client.get(path, headers=other)).json()["guidance"]["latest"] is None
+    assert (await client.get(URL, headers=owner)).json() == []
+    provider.generate.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_guidance_rejects_foreign_duplicate_or_forged_evidence(has_case):
+    client, owner, _, _, _, path, command, provider = has_case
+    for edit in [
+        dict(relations=[str(uuid4())]),
+        dict(relations=command["relations"] * 2),
+        dict(relations=[]),
+        dict(relations=[str(uuid4()) for _ in range(9)]),
+        dict(fingerprint="0" * 64),
+        dict(excerpt="Forged"),
+    ]:
+        response = await client.post(path + "/guidance", headers=owner, json=command | edit)
+        assert response.status_code == 422
+    provider.generate.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_changed_guidance_cannot_resurface(has_case, db_session):
+    client, owner, _, source, _, path, command, provider = has_case
+
+    async def change(**kwargs):
+        source.document_text += " altered"
+        await db_session.commit()
+        return provider.generate.return_value
+
+    provider.generate.side_effect = change
+    assert (await client.post(path + "/guidance", headers=owner, json=command)).status_code == 422
+    plan = (await client.get(path, headers=owner)).json()
+    assert plan["missing"] == 1 and not plan["guidance"]["items"]
+    latest = plan["guidance"]["latest"]
+    assert latest["issue"] == "changed" and not latest["proposal"] and not latest["question"]
+    assert (await client.post(path + "/guidance", headers=owner, json=command)).status_code == 422
+    provider.generate.assert_awaited_once()
+
+
 @pytest.mark.asyncio
 async def test_history_restore_and_conflicting_updates(graph_case, db_session):
     client, (owner, _), body = graph_case
