@@ -1,0 +1,85 @@
+import type { CareEntry, PhysicianExample } from '../../api/physicianExamples';
+import selections from './studySelections.json';
+
+// These terms only link to a question. studyReading still checks the exact
+// graph identity, revisions and excerpts before displaying either result.
+const topics: Record<string, string> = {
+  fibromyalgia: 'fibromyalgie fibromyalgia fibro acupuncture',
+  pain: 'douleur pain rTMS stimulation magnétique transcrânienne',
+  endometriosis: 'endométriose endometriosis compléments alimentaires supplements',
+  'irritable-bowel-syndrome': 'syndrome de l’intestin irritable côlon irritable SII IBS',
+  'ankylosing-spondylitis': 'spondylarthrite ankylosante spondylite ankylosante SPA kiné',
+  'chronic-low-back-pain': 'douleur lombaire chronique lombalgie mal de dos CLBP TCC CBT',
+  'temporomandibular-disorder': 'troubles temporomandibulaires temporo mandibulaires ATM TMD',
+};
+
+const needs: Record<CareEntry, string> = {
+  diagnosis: 'diagnostiquer diagnostic dépister dépistage diagnose diagnosis screening',
+  treatment: 'traiter traitement treat treatment',
+  referral: 'orienter orientation adresser adressage refer referral',
+  followup: 'suivre suivi réévaluer réévaluation follow up followup reassess monitoring',
+};
+
+function words(text: string) {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+function matches(query: string, text: string) {
+  const tokens = words(query).filter(
+    (word) =>
+      !['de', 'des', 'le', 'la', 'du', 'les', 'l', 'd', 'un', 'une', 'the', 'of', 'for'].includes(
+        word,
+      ),
+  );
+  const terms = words(text);
+  return (
+    tokens.length > 0 &&
+    tokens.every((token) =>
+      terms.some((term) => (token.length < 3 ? term === token : term.startsWith(token))),
+    )
+  );
+}
+
+export function matchingStudies(query: string, ids: string[]) {
+  if (!query) return [];
+  const topic = words(query)
+    .filter(
+      (word) =>
+        !['traiter', 'diagnostiquer', 'orienter', 'suivre', 'treat', 'diagnose', 'refer'].includes(
+          word,
+        ),
+    )
+    .join(' ');
+  return selections.topics.filter(
+    ({ entity, slug, question }) =>
+      ids.includes(entity) ||
+      matches(topic, [slug, topics[slug], question.fr, question.en].join(' ')),
+  );
+}
+
+export function matchingExercises(query: string, cards: PhysicianExample[]) {
+  if (!query) return cards;
+  const requested = words(query).filter((word) =>
+    Object.values(needs).some((terms) => words(terms).includes(word)),
+  );
+  return cards.filter(
+    ({ entry, question, context, branches }) =>
+      requested.every((word) => words(needs[entry]).includes(word)) &&
+      matches(
+        query,
+        [
+          needs[entry],
+          question.fr,
+          question.en,
+          context.fr,
+          context.en,
+          ...branches.flatMap(({ label }) => [label.fr, label.en]),
+        ].join(' '),
+      ),
+  );
+}

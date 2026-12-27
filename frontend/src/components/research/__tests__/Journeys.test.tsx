@@ -65,6 +65,16 @@ function Location() {
   return <output>{useLocation().search}</output>;
 }
 describe('Research and clinical reading', () => {
+  it('keeps the query and exact topic when no physician reading is available', async () => {
+    topic('chronic-migraine', '&q=migraine');
+    expect(await screen.findByText('journeys.unavailable')).toBeVisible();
+    expect(screen.getByText('physicianFind.graph')).toHaveAttribute(
+      'href',
+      '/?topic=chronic-migraine&q=migraine',
+    );
+    expect(screen.getByText('care.guide')).toHaveAttribute('href', '/about/physician');
+    expect(screen.queryByText('Sourced statement')).toBeNull();
+  });
   it('changes only the reading mode and preserves exact research context', () => {
     const path = '?topic=exercise&context=sleep&claim=x&relation=y&opposed=1';
     render(
