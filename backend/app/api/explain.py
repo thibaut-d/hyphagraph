@@ -70,8 +70,13 @@ async def explain_claim(
     body = READINGS.get(key, stamp)
     if body is not None:
         return Response(content=body, media_type="application/json")
+    selection = (
+        READINGS.direct_claim(entity_id, claim_id, stamp) if query.scope_filter is None else None
+    )
     try:
-        explanation = await service.explain_claim(entity_id, claim_id, query.scope_filter)
+        explanation = await service.explain_claim(
+            entity_id, claim_id, query.scope_filter, selection=selection
+        )
     except ValueError:
         raise AppException(
             status_code=404,
