@@ -7,7 +7,7 @@ from uuid import UUID
 from pydantic import Field
 
 from app.schemas.base import Schema
-from app.schemas.research_review import CardText, Text
+from app.schemas.research_review import CardText, PublicationRef, Text
 from app.schemas.source import DocumentExtractionPreview
 
 
@@ -40,6 +40,8 @@ class GuidanceItem(Schema):
 
 
 class GuidancePlan(Schema):
+    publication: PublicationRef | None = None
+    correction: str | None = None
     items: list[GuidanceItem]
     selected: list[UUID] = Field(default_factory=list)
     latest: "Preparation | None" = None

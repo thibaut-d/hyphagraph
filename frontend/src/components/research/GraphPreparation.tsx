@@ -131,98 +131,7 @@ export function DraftPreview({
         </Typography>
         <Typography variant="body2">{proposal.card.scope}</Typography>
       </Stack>
-      {proposal.citations.map((c) => (
-        <Stack key={c.relation} gap={0.75}>
-          <Typography>{c.wording}</Typography>
-          {c.condition && (
-            <Typography variant="body2">
-              <strong>{t('publicationDraft.condition')}</strong> · {c.condition}
-            </Typography>
-          )}
-          {c.alternative && (
-            <Typography variant="body2">
-              <strong>{t('publicationDraft.alternative')}</strong> · {c.alternative}
-            </Typography>
-          )}
-          <Box component="details">
-            <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 0.75 }}>
-              {t(
-                c.document
-                  ? 'publicationDraft.original'
-                  : c.origin === 'abstract'
-                    ? 'publicationDraft.viewAbstract'
-                    : 'care.source',
-              )}{' '}
-              · {c.locator}
-            </Box>
-            <Typography
-              component="blockquote"
-              sx={{
-                m: 0,
-                bgcolor: 'action.hover',
-                borderRadius: 2,
-                p: 1.5,
-                whiteSpace: 'pre-wrap',
-                overflowWrap: 'anywhere',
-              }}
-            >
-              {c.document?.excerpt ?? c.excerpt ?? c.quote}
-            </Typography>
-            {(c.document?.excerpt ?? c.excerpt ?? c.quote) !== c.quote && (
-              <Typography variant="body2" sx={{ mt: 1, overflowWrap: 'anywhere' }}>
-                {t('publicationDraft.quoted')} · {c.quote}
-              </Typography>
-            )}
-            {c.scope_note && (
-              <Typography variant="body2" sx={{ mt: 1 }}>
-                <strong>{t('publicationDraft.scopeNote')}</strong> · {c.scope_note}
-              </Typography>
-            )}
-            {c.document && (
-              <Stack gap={0.75} sx={{ mt: 1, overflowWrap: 'anywhere' }}>
-                <Typography variant="caption" color="text.secondary">
-                  {t(
-                    c.document.kind === 'has'
-                      ? 'hasDraft.indexed'
-                      : c.document.kind === 'pmc'
-                        ? 'publicationDraft.indexed'
-                        : 'publicationDraft.stored',
-                    { start: c.document.start + 1, end: c.document.end },
-                  )}
-                  <br />
-                  SHA-256 · {c.document.sha256}
-                </Typography>
-              </Stack>
-            )}
-            <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1} py={1}>
-              <Link href={c.url} target="_blank" rel="noopener noreferrer">
-                {t(
-                  c.document && !['pmc', 'has'].includes(c.document.kind)
-                    ? 'publication.inspect'
-                    : 'passage.open',
-                )}
-              </Link>
-              {c.document?.kind === 'has' && (
-                <Link
-                  href={`/sources/${c.source}?relation=${c.relation}#relation-${c.relation}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t('publication.inspect')}
-                </Link>
-              )}
-              {showGraph && !onApply && (
-                <Button onClick={() => showGraph(c.revision)}>{t('preparation.locate')}</Button>
-              )}
-            </Stack>
-            <Typography variant="body2" color="text.secondary">
-              {t('preparation.source')} · {c.source_revision}
-              <br />
-              {t('preparation.relation')} · {c.revision}
-            </Typography>
-          </Box>
-        </Stack>
-      ))}
+      <CitationDetails citations={proposal.citations} showGraph={onApply ? undefined : showGraph} />
       <Stack gap={1}>
         <Typography variant="body2">
           <strong>{t('practitionerCard.limits')}</strong> · {proposal.card.limits}
@@ -242,4 +151,106 @@ export function DraftPreview({
       </Stack>
     </Stack>
   );
+}
+
+export function CitationDetails({
+  citations,
+  showGraph,
+}: {
+  citations: NonNullable<Preparation['proposal']>['citations'];
+  showGraph?: (revision: string) => void;
+}) {
+  const { t } = useTranslation();
+  return citations.map((c) => (
+    <Stack key={c.relation} gap={0.75}>
+      <Typography>{c.wording}</Typography>
+      {c.condition && (
+        <Typography variant="body2">
+          <strong>{t('publicationDraft.condition')}</strong> · {c.condition}
+        </Typography>
+      )}
+      {c.alternative && (
+        <Typography variant="body2">
+          <strong>{t('publicationDraft.alternative')}</strong> · {c.alternative}
+        </Typography>
+      )}
+      <Box component="details">
+        <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 0.75 }}>
+          {t(
+            c.document
+              ? 'publicationDraft.original'
+              : c.origin === 'abstract'
+                ? 'publicationDraft.viewAbstract'
+                : 'care.source',
+          )}{' '}
+          · {c.locator}
+        </Box>
+        <Typography
+          component="blockquote"
+          sx={{
+            m: 0,
+            bgcolor: 'action.hover',
+            borderRadius: 2,
+            p: 1.5,
+            whiteSpace: 'pre-wrap',
+            overflowWrap: 'anywhere',
+          }}
+        >
+          {c.document?.excerpt ?? c.excerpt ?? c.quote}
+        </Typography>
+        {(c.document?.excerpt ?? c.excerpt ?? c.quote) !== c.quote && (
+          <Typography variant="body2" sx={{ mt: 1, overflowWrap: 'anywhere' }}>
+            {t('publicationDraft.quoted')} · {c.quote}
+          </Typography>
+        )}
+        {c.scope_note && (
+          <Typography variant="body2" sx={{ mt: 1 }}>
+            <strong>{t('publicationDraft.scopeNote')}</strong> · {c.scope_note}
+          </Typography>
+        )}
+        {c.document && (
+          <Stack gap={0.75} sx={{ mt: 1, overflowWrap: 'anywhere' }}>
+            <Typography variant="caption" color="text.secondary">
+              {t(
+                c.document.kind === 'has'
+                  ? 'hasDraft.indexed'
+                  : c.document.kind === 'pmc'
+                    ? 'publicationDraft.indexed'
+                    : 'publicationDraft.stored',
+                { start: c.document.start + 1, end: c.document.end },
+              )}
+              <br />
+              SHA-256 · {c.document.sha256}
+            </Typography>
+          </Stack>
+        )}
+        <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1} py={1}>
+          <Link href={c.url} target="_blank" rel="noopener noreferrer">
+            {t(
+              c.document && !['pmc', 'has'].includes(c.document.kind)
+                ? 'publication.inspect'
+                : 'passage.open',
+            )}
+          </Link>
+          {c.document?.kind === 'has' && (
+            <Link
+              href={`/sources/${c.source}?relation=${c.relation}#relation-${c.relation}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('publication.inspect')}
+            </Link>
+          )}
+          {showGraph && (
+            <Button onClick={() => showGraph(c.revision)}>{t('preparation.locate')}</Button>
+          )}
+        </Stack>
+        <Typography variant="body2" color="text.secondary">
+          {t('preparation.source')} · {c.source_revision}
+          <br />
+          {t('preparation.relation')} · {c.revision}
+        </Typography>
+      </Box>
+    </Stack>
+  ));
 }

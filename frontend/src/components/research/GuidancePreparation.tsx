@@ -16,6 +16,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { researchGraphs, type GuidanceItem, type PublicationPlan } from '../../api/researchGraphs';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { DraftPreview } from './GraphPreparation';
+import { PublishGuidance } from './GuidancePublication';
 import { ReadingState } from './ReadingState';
 
 export function GuidanceSources() {
@@ -160,6 +161,22 @@ export function GuidancePreparation({
       )}
       {result?.issue && <Alert severity="warning">{t('preparation.' + result.issue)}</Alert>}
       {result && <DraftPreview result={result} />}
+      {result?.proposal &&
+        result.run_id &&
+        (result.run_id === latest?.run_id && guidance.correction ? (
+          <Alert severity="warning">
+            {t('hasPublish.revise')} {guidance.correction}
+          </Alert>
+        ) : (
+          <PublishGuidance
+            key={result.run_id}
+            run={result.run_id}
+            suggested={result.proposal.entry}
+            active={result.run_id === latest?.run_id ? guidance.publication : null}
+            busy={busy}
+            execute={execute}
+          />
+        ))}
     </>
   );
 }

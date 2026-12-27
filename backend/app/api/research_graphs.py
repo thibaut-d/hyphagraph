@@ -20,6 +20,7 @@ from app.schemas.finding_request import (
     SendRequest,
     Target,
 )
+from app.schemas.has_publication import GuidanceCommand, GuidanceTask, PublishGuidance
 from app.schemas.physician_preparation import (
     ExtractionPreview,
     GuidanceQuestion,
@@ -42,12 +43,14 @@ from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
     CardCommand,
     DecisionCommand,
+    PublicationRef,
     Resubmission,
     ReviewDetail,
     ReviewEntry,
     Submission,
 )
 from app.schemas.reuse import Download, ReuseCommand, Selection
+from app.services import has_publications
 from app.services.finding_request import FindingRequests
 from app.services.has_preparation import has_sources, prepare_guidance
 from app.services.physician_preparation import prepare
@@ -79,6 +82,34 @@ def service(
 @router.get("/guidance")
 async def guidance_sources(graphs: ResearchGraphService = Depends(service)) -> list[GuidanceSource]:
     return await has_sources(graphs.db)
+
+
+@router.get("/guidance/publications")
+async def guidance_tasks(
+    preparing: bool,
+    graphs: ResearchGraphService = Depends(service),
+    user: User = Depends(get_current_user),
+) -> list[GuidanceTask]:
+    return await has_publications.tasks(graphs.db, user, preparing)
+
+
+@router.post("/guidance/publications", status_code=201)
+async def publish_guidance(
+    data: PublishGuidance,
+    graphs: ResearchGraphService = Depends(service),
+    user: User = Depends(get_current_user),
+) -> PublicationRef:
+    return await has_publications.publish(graphs.db, user, data)
+
+
+@router.post("/guidance/publications/{publication_id}")
+async def change_guidance(
+    publication_id: UUID,
+    data: GuidanceCommand,
+    graphs: ResearchGraphService = Depends(service),
+    user: User = Depends(get_current_user),
+) -> PublicationRef:
+    return await has_publications.update(graphs.db, user, publication_id, data)
 
 
 @router.post("/publications/{source_id}/preparation/guidance", status_code=201)

@@ -10,6 +10,7 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { DirectionBadge, SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 import { publicationPath } from './physicianLinks';
+import { CitationDetails } from './GraphPreparation';
 
 export function CardLinks({ cards }: { cards: PublishedCard[] }) {
   const { t } = useTranslation();
@@ -56,7 +57,14 @@ export function PublishedCards({ entry, selected }: { entry: CareEntry; selected
           <Typography variant="body2" color="text.secondary">
             {card.scope}
           </Typography>
-          <Typography sx={{ whiteSpace: 'pre-wrap' }}>{card.wording}</Typography>
+          {card.citations?.length ? (
+            <>
+              <Typography variant="caption">{t('hasPublish.selection')}</Typography>
+              <CitationDetails citations={card.citations} />
+            </>
+          ) : (
+            <Typography sx={{ whiteSpace: 'pre-wrap' }}>{card.wording}</Typography>
+          )}
           <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
             <strong>{t('practitionerCard.limits')}</strong> · {card.limits}
           </Typography>
@@ -124,9 +132,11 @@ export function PublishedCards({ entry, selected }: { entry: CareEntry; selected
                 .join(' ')}
             </Typography>
           )}
-          <Link component={RouterLink} to={publicationPath(card) + '&topic=' + card.topic}>
-            {t('practitionerCard.graphLink')}
-          </Link>
+          {card.topic && (
+            <Link component={RouterLink} to={publicationPath(card) + '&topic=' + card.topic}>
+              {t('practitionerCard.graphLink')}
+            </Link>
+          )}
         </Stack>
       </SectionCard>
     </Stack>

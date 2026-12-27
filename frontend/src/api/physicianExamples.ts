@@ -1,6 +1,7 @@
 import { apiFetch } from './client';
 import type { PassageRead } from '../types/relation';
 import type { CardText } from './researchReviews';
+import type { Preparation } from './researchGraphs';
 
 type Wording = { fr: string; en: string };
 
@@ -44,7 +45,8 @@ export interface PublicationRef {
   number: number;
 }
 export interface PublishedCard extends PublicationRef, CardText {
-  topic: string;
+  topic: string | null;
+  citations?: NonNullable<Preparation['proposal']>['citations'];
   published_at: string;
   origin: 'ai' | 'author';
   model: string | null;

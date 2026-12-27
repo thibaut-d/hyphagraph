@@ -6,6 +6,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.has_publication import HasPublication
 from app.models.long_running_job import LongRunningJob, LongRunningJobKind, LongRunningJobStatus
 from app.models.source_revision import SourceRevision
 from app.schemas.physician_preparation import (
@@ -18,6 +19,7 @@ from app.schemas.physician_preparation import (
     PublicationPlan,
 )
 from app.schemas.relation import RelationRead
+from app.schemas.research_review import PublicationRef
 from app.services.inference.claims import statement_kind
 from app.services.long_running_job_service import utcnow
 from app.services.physician_preparation import Anchor, generate
@@ -171,6 +173,19 @@ async def has_plan(
             guidance.latest = _read(job, fingerprint)
             if guidance.latest.issue != "changed":
                 guidance.selected = job.request_payload["relations"]
+                last = await db.scalar(
+                    select(HasPublication)
+                    .where(
+                        HasPublication.run_id == job.id,
+                        HasPublication.publisher_id == journal.actor,
+                    )
+                    .order_by(HasPublication.number.desc())
+                    .limit(1)
+                )
+                if last and not last.withdrawn_at:
+                    guidance.publication = PublicationRef.model_validate(last)
+                elif last:
+                    guidance.correction = last.correction
     return PublicationPlan(
         title=source.title,
         fingerprint=fingerprint,

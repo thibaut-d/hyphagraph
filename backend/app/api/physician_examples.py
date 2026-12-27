@@ -6,7 +6,9 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
+from app.schemas.has_publication import PublishedGuidance
 from app.schemas.research_review import Entry, PublishedCard
+from app.services.has_publications import public_guidance
 from app.services.physician_examples import Example, physician_examples
 from app.services.physician_publications import published_cards
 
@@ -24,8 +26,12 @@ async def publications(
     entry: Entry | None = None,
     topic: UUID | None = None,
     db: AsyncSession = Depends(get_db),
-) -> list[PublishedCard]:
+) -> list[PublishedGuidance | PublishedCard]:
     if (entry is None) == (topic is None):
         raise HTTPException(422, "Specify one physician entry or one topic")
     response.headers["Cache-Control"] = "no-store"
-    return await published_cards(db, entry=entry, topic=topic)
+    cards = await published_cards(db, entry=entry, topic=topic)
+    if entry:
+        cards.extend(await public_guidance(db, entry))
+        cards.sort(key=lambda card: card.published_at, reverse=True)
+    return cards

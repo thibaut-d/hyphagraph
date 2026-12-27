@@ -105,6 +105,52 @@ describe('Physician examples', () => {
       expect(screen.getByTestId('path').textContent).not.toContain('published=');
     },
   );
+  it.each([null, record.published_at])(
+    'links HAS statements to the PDF and both revisions with confirmation %s',
+    async (validated_at) => {
+      vi.mocked(listPublishedCards).mockResolvedValueOnce([
+        {
+          ...record,
+          topic: null,
+          evidence: [],
+          omitted: 0,
+          omitted_directions: [],
+          validated_at,
+          citations: [
+            {
+              source: 'guide',
+              relation: 'r',
+              source_revision: 'edition-id',
+              revision: 'relation-id',
+              locator: 'HAS · R.25 · p. 13',
+              url: 'https://example.org/doc.pdf#page=13',
+              wording: 'Selected sentence',
+              quote: 'Exact citation',
+              condition: 'Only when applicable',
+              document: {
+                kind: 'has',
+                sha256: 'a'.repeat(64),
+                start: 10,
+                end: 30,
+                excerpt: 'Exact citation here.',
+              },
+            },
+          ],
+        },
+      ]);
+      show('&care=treatment&published=release');
+      expect(await screen.findByText('Selected sentence')).toBeVisible();
+      expect(screen.queryAllByText('care.warning')).toHaveLength(validated_at ? 0 : 1);
+      expect(screen.queryByText('practitionerCard.graphLink')).toBeNull();
+      fireEvent.click(screen.getByText(/publicationDraft.original/));
+      expect(screen.getByText('Exact citation here.')).toBeVisible();
+      expect(screen.getByText('passage.open')).toHaveAttribute(
+        'href',
+        'https://example.org/doc.pdf#page=13',
+      );
+      expect(screen.getByText(/edition-id/)).toHaveTextContent('relation-id');
+    },
+  );
   it('replaces the AI warning with the reviewer declaration for this version only', async () => {
     vi.mocked(listPublishedCards).mockResolvedValueOnce([
       { ...record, validated_at: record.published_at },

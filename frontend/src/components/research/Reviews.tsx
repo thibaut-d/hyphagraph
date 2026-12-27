@@ -38,6 +38,7 @@ import { ReusePanel } from './ReusePanel';
 import { Dossier, Dossiers, Requests } from './EditorialTasks';
 import { CorrectionDrafts } from './CorrectionDrafts';
 import { PublicationPreparation } from './PublicationPreparation';
+import { GuidanceQueue } from './GuidancePublication';
 
 export function Reviews({ id }: { id: string }) {
   const [params] = useSearchParams();
@@ -108,6 +109,7 @@ function Stamp({ item }: { item: ReviewEntry }) {
 }
 
 function Inbox({ account, preparing }: { account: string; preparing: boolean }) {
+  const [params] = useSearchParams();
   const { t } = useTranslation();
   const list = useAsyncResource({ deps: [account], load: researchReviews.list });
   const library = useAsyncResource({
@@ -157,6 +159,7 @@ function Inbox({ account, preparing }: { account: string; preparing: boolean }) 
           />
         </Box>
       )}
+      {(!preparing || !params.has('publication')) && <GuidanceQueue preparing={preparing} />}
       <Requests preparing={preparing} />
       {items?.length === 0 && (
         <Typography variant="body2">

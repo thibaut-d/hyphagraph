@@ -21,7 +21,7 @@ READINGS = "055_selection_readings"
 SUPPORT = "056_reading_support"
 REVIEWED = "060_readings_checks"
 SOURCES = "057_selection_sources"
-INTEGRATED = "061_selection_editions"
+INTEGRATED = "062_has_publications"
 
 
 @pytest.mark.parametrize(
@@ -176,3 +176,8 @@ def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
         assert draft == ("run" if has_checks else None, None if start == COMBINED else citation)
         expected = support if start != READINGS else None
         assert links == ([] if start == COMBINED else [("original", "r", "original", expected)])
+    assert sa.inspect(engine).has_table("has_publications")
+    command.downgrade(config, "061_selection_editions")
+    assert not sa.inspect(engine).has_table("has_publications")
+    command.upgrade(config, "head")
+    assert sa.inspect(engine).has_table("has_publications")

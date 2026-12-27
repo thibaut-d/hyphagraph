@@ -2,7 +2,7 @@ import { apiFetch } from './client';
 import type { FindingRequest } from './findingRequests';
 import type { DocumentExtractionPreview } from '../types/extraction';
 import type { CardText } from './researchReviews';
-import type { PhysicianExample } from './physicianExamples';
+import type { PhysicianExample, PublicationRef } from './physicianExamples';
 
 export interface GuidanceItem {
   relation: string;
@@ -13,6 +13,8 @@ export interface GuidanceItem {
 
 export interface PublicationPlan {
   guidance?: {
+    publication?: PublicationRef | null;
+    correction?: string | null;
     items: GuidanceItem[];
     selected: string[];
     latest: Preparation | null;

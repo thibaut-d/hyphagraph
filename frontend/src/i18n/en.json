@@ -503,6 +503,27 @@
     "archive": "Archive draft",
     "confirm": "This removes the draft from your list without sending it. Unsaved changes will be lost."
   },
+  "hasPublish": {
+    "selection": "This card covers only the selected HAS passages. Open each passage to check its context in the PDF.",
+    "optional": "The AI warning stays visible without a qualified reviewer’s confirmation. You can request a review or withdraw the card in Prepare.",
+    "confirm": "Confirm publication in “{{entry}}”",
+    "manage": "Manage publication and review",
+    "mine": "My published HAS cards and corrections",
+    "review": "HAS reviews and reviewer checks",
+    "reviewText": "Review this version",
+    "invite": "Optional. Ask the reviewer for their identifier in Review.",
+    "published": "Published without review",
+    "pending": "An independent administrator must verify the reviewer’s qualifications",
+    "ready": "Awaiting personal confirmation",
+    "validated": "Reviewer checked the text and sources",
+    "expired": "Qualification expired, AI warning visible",
+    "revoked": "Qualification revoked, AI warning visible",
+    "revise": "Withdrawn for correction. Prepare a new version.",
+    "stale": "Card hidden. The sources or text have changed.",
+    "correction": "Reason for correction to send to the author",
+    "reviseButton": "Withdraw card and request a correction",
+    "failed": "Action failed. Check the details or reload the list."
+  },
   "hasDraft": {
     "open": "HAS guidelines",
     "empty": "No indexed HAS guidelines in this collection.",

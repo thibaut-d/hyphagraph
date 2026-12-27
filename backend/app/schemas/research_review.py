@@ -149,7 +149,7 @@ class PublishedEvidence(Schema):
 
 
 class PublishedCard(PublicationRef, CardText):
-    topic: UUID
+    topic: UUID | None
     published_at: datetime
     origin: Literal["ai", "author"]
     model: str | None

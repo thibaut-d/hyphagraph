@@ -503,6 +503,27 @@
     "archive": "Archiver le brouillon",
     "confirm": "Le brouillon quittera votre liste sans être envoyé. Les modifications non enregistrées seront perdues."
   },
+  "hasPublish": {
+    "selection": "Cette fiche couvre uniquement les passages HAS sélectionnés. Ouvrez chaque passage pour vérifier son contexte dans le PDF.",
+    "optional": "Le bandeau IA restera visible sans confirmation d’un relecteur habilité. Vous pourrez demander une relecture ou retirer la fiche dans Préparer.",
+    "confirm": "Confirmer la publication dans « {{entry}} »",
+    "manage": "Gérer la publication et la relecture",
+    "mine": "Mes fiches HAS publiées et à corriger",
+    "review": "Fiches HAS à relire et habilitations",
+    "reviewText": "Relire cette version",
+    "invite": "Facultatif. Demandez à la personne son identifiant dans Relire.",
+    "published": "Publiée sans relecture",
+    "pending": "Habilitation à vérifier par un administrateur indépendant",
+    "ready": "En attente de confirmation personnelle",
+    "validated": "Texte et sources vérifiés par le relecteur",
+    "expired": "Habilitation expirée, bandeau IA visible",
+    "revoked": "Habilitation retirée, bandeau IA visible",
+    "revise": "Fiche retirée pour correction. Préparez une nouvelle version.",
+    "stale": "Fiche masquée. Les sources ou le texte ont changé.",
+    "correction": "Motif de la correction pour l’auteur",
+    "reviseButton": "Retirer la fiche et demander une correction",
+    "failed": "Action impossible. Vérifiez les informations ou rechargez la liste."
+  },
   "hasDraft": {
     "open": "Recommandations HAS",
     "empty": "Aucune recommandation HAS indexée dans ce corpus.",

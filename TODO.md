@@ -353,6 +353,14 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-02g · Localized extraction labels and roles. Preserved original
   excerpts and selection keys. 19 tests passed. Replayed PMID 35885703
   at 375 and 1280 px and checked preview text wrapping at 320 px.
+- [ ] JAN-02o · Publish a checked private HAS run to a chosen physician
+  entry. Work from the isolated 061 integration snapshot. Preserve the
+  original generation and background evidence without creating study votes.
+  Add an immutable publication reference, author withdrawal and optional
+  named review with an independent, dated qualification for this exact
+  text. Check the warning after expiry, revocation and regeneration.
+  Test stale evidence, privacy, permissions, all four entries, PDF links,
+  migration round trips and phone/desktop replay. No shared writes.
 - [x] JAN-02n · Prepare → HAS guidelines selects up to eight passages from
   one indexed edition by number or keyword. Each private draft retains the
   PDF page, offsets, hash and graph revisions. Changed evidence blocks reuse.

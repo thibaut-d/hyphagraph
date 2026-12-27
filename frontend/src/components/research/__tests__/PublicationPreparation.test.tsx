@@ -6,6 +6,9 @@ import { listSources } from '../../../api/sources';
 import { bulkImportPubMed } from '../../../api/pubmed';
 import { saveExtraction, uploadDocument } from '../../../api/extraction';
 import { PublicationPreparation } from '../PublicationPreparation';
+import { hasPublications } from '../../../api/hasPublications';
+
+vi.mock('../../../api/hasPublications', () => ({ hasPublications: { publish: vi.fn() } }));
 
 vi.mock('../../../api/sources', () => ({ listSources: vi.fn() }));
 vi.mock('../../../api/pubmed', () => ({ bulkImportPubMed: vi.fn() }));
@@ -139,6 +142,53 @@ describe('Publication preparation', () => {
       target: { value: 'Autre question' },
     });
     expect(screen.queryByText('Sentence')).not.toBeInTheDocument();
+  });
+  it('lets the author change the suggested entry and confirms only the selected run', async () => {
+    vi.mocked(researchGraphs.inspectPublication).mockResolvedValue({
+      ...plan,
+      topics: [],
+      guidance: {
+        items: [passage],
+        selected: ['ref'],
+        latest: result,
+      },
+    });
+    vi.mocked(hasPublications.publish).mockResolvedValue({
+      id: 'released',
+      number: 1,
+      entry: 'referral',
+    });
+    open();
+    fireEvent.click(await screen.findByText('publication.start'));
+    const selector = screen.getByRole('combobox', { name: 'publication.entry' });
+    expect(selector).toHaveTextContent('care.followup');
+    fireEvent.mouseDown(selector);
+    expect(await screen.findAllByRole('option')).toHaveLength(4);
+    fireEvent.click(screen.getByRole('option', { name: 'care.referral' }));
+    expect(hasPublications.publish).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('hasPublish.confirm'));
+    expect(await screen.findByText('publication.open')).toHaveAttribute(
+      'href',
+      '/?mode=physician&care=referral&published=released',
+    );
+    expect(hasPublications.publish).toHaveBeenCalledWith('run', 'referral');
+    expect(screen.queryByText('publication.start')).toBeNull();
+    expect(researchGraphs.prepareGuidance).not.toHaveBeenCalled();
+  });
+  it('does not offer to republish a version held for correction', async () => {
+    vi.mocked(researchGraphs.inspectPublication).mockResolvedValue({
+      ...plan,
+      topics: [],
+      guidance: {
+        items: [passage],
+        selected: ['ref'],
+        latest: result,
+        correction: 'Condition missing',
+      },
+    });
+    open();
+    expect(await screen.findByText(/Condition missing/)).toBeVisible();
+    expect(screen.queryByText('publication.start')).toBeNull();
   });
   it('restores a private selection without a model call and prevents a ninth passage', async () => {
     const items = Array.from({ length: 9 }, (_, i) => ({

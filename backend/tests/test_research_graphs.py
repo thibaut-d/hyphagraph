@@ -213,6 +213,174 @@ async def test_private_guidance_run(has_case, db_session):
     provider.generate.assert_awaited_once()
 
 
+HAS_PUBLICATIONS = URL + "/guidance/publications"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("entry", ["diagnosis", "treatment", "referral", "followup"])
+async def test_guidance_publication_is_explicit_and_version_bound(has_case, entry):
+    client, owner, other, _, pin, path, command, provider = has_case
+    result = (await client.post(path + "/guidance", headers=owner, json=command)).json()
+    data = dict(run_id=result["run_id"], entry=entry)
+    public = "/api/physician/publications?entry=" + entry
+    assert (await client.get(public)).json() == []
+    assert (await client.post(HAS_PUBLICATIONS, json=data)).status_code == 401
+    assert (await client.post(HAS_PUBLICATIONS, headers=other, json=data)).status_code == 404
+    assert (
+        await client.post(HAS_PUBLICATIONS, headers=owner, json=data | dict(validated_at="now"))
+    ).status_code == 422
+    result_ref = await client.post(HAS_PUBLICATIONS, headers=owner, json=data)
+    assert result_ref.status_code == 201
+    ref = result_ref.json()
+    assert (await client.get(path, headers=owner)).json()["guidance"]["publication"] == ref
+    assert (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).status_code == 409
+    response = await client.get(public)
+    assert response.headers["cache-control"] == "no-store"
+    (card,) = response.json()
+    assert card["id"] == ref["id"] and card["entry"] == entry and card["origin"] == "ai"
+    assert card["validated_at"] is None and card["topic"] is None
+    assert card["citations"] == result["proposal"]["citations"]
+    assert card["citations"][0]["revision"] == pin["revision"]
+    assert not set(card) & {
+        "original",
+        "run_id",
+        "reviewer_id",
+        "publisher_id",
+        "reference",
+        "prompt_sha256",
+    }
+    assert (await client.get(HAS_PUBLICATIONS + "?preparing=true", headers=other)).json() == []
+    route = HAS_PUBLICATIONS + "/" + ref["id"]
+    withdraw = {"action": "withdraw"}
+    assert (await client.post(route, headers=other, json=withdraw)).status_code == 403
+    assert (await client.post(route, headers=owner, json=withdraw)).status_code == 200
+    assert (await client.get(public)).json() == []
+    new = (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).json()
+    assert new["id"] != ref["id"] and new["number"] == 2
+    provider.generate.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_guidance_independent_review_expiry_revocation_and_correction(has_case, db_session):
+    from datetime import timedelta
+
+    from app.models.has_publication import HasPublication
+    from app.services.long_running_job_service import utcnow
+
+    client, owner, peer, _, _, path, command, _ = has_case
+    admin = await _admin_headers(db_session)
+    result = (await client.post(path + "/guidance", headers=owner, json=command)).json()
+    publication = dict(run_id=result["run_id"], entry="treatment")
+    ref = (await client.post(HAS_PUBLICATIONS, headers=owner, json=publication)).json()
+    route = HAS_PUBLICATIONS + "/" + ref["id"]
+    public = "/api/physician/publications?entry=treatment"
+
+    async def act(headers, action, status=200, **body):
+        response = await client.post(route, headers=headers, json=dict(action=action, **body))
+        assert response.status_code == status, response.text
+
+    async def validated():
+        response = await client.get(public)
+        assert "private reference" not in response.text
+        return response.json()[0]["validated_at"]
+
+    def uid(headers):
+        return decode_access_token_payload(headers["Authorization"].split()[1])["sub"]
+
+    await act(owner, "submit", 422, reviewer_id=uid(owner))
+    await act(owner, "submit", reviewer_id=uid(peer))
+    await act(owner, "approve", 403, human_confirmed=True)
+    await act(peer, "approve", 409, human_confirmed=True)
+    verify = dict(
+        reviewer_id=uid(peer),
+        expires_at=(utcnow() + timedelta(days=2)).isoformat(),
+        reference="private reference",
+    )
+    await act(peer, "verify", 403, **verify)
+    await act(admin, "verify", **verify)
+    assert not await validated()
+    await act(peer, "approve", 409, human_confirmed=False)
+    await act(peer, "approve", 422, human_confirmed=1)
+    await act(peer, "approve", human_confirmed=True)
+    assert await validated()
+    for who, role in [(admin, "admin"), (peer, "reviewer"), (owner, "author")]:
+        tasks = (
+            await client.get(HAS_PUBLICATIONS + "?preparing=" + str(who == owner), headers=who)
+        ).json()
+        assert tasks[0]["role"] == role and tasks[0]["status"] == "validated"
+        assert bool(tasks[0]["reference"]) == (who == admin)
+    pub = await db_session.get(HasPublication, UUID(ref["id"]))
+    pub.expires_at = utcnow() - timedelta(seconds=5)
+    await db_session.commit()
+    assert not await validated()
+    pub.expires_at = utcnow() + timedelta(days=1)
+    await db_session.commit()
+    await act(admin, "revoke", reason="private note")
+    assert not await validated()
+    await act(peer, "revise", reason="Private correction")
+    assert (await client.get(public)).json() == []
+    assert (await client.post(HAS_PUBLICATIONS, headers=owner, json=publication)).status_code == 409
+    tasks = (await client.get(HAS_PUBLICATIONS + "?preparing=true", headers=owner)).json()
+    assert tasks[0]["correction"] == "Private correction"
+    restored = (await client.get(path, headers=owner)).json()["guidance"]
+    assert restored["correction"] == "Private correction" and not restored["publication"]
+
+
+@pytest.mark.asyncio
+async def test_guidance_republication_does_not_inherit_review_or_publish_edited_payload(
+    has_case, db_session
+):
+    from app.models.long_running_job import LongRunningJob
+
+    client, owner, peer, _, _, path, command, provider = has_case
+    result = (await client.post(path + "/guidance", headers=owner, json=command)).json()
+    data = dict(run_id=result["run_id"], entry="treatment")
+    ref = (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).json()
+    route = HAS_PUBLICATIONS + "/" + ref["id"]
+    peer_id = decode_access_token_payload(peer["Authorization"].split()[1])["sub"]
+    assert (
+        await client.post(route, headers=owner, json=dict(action="submit", reviewer_id=peer_id))
+    ).status_code == 200
+    assert (
+        await client.post(route, headers=owner, json=dict(action="withdraw"))
+    ).status_code == 200
+    new = (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).json()
+    assert new["id"] != ref["id"]
+    assert (await client.get(HAS_PUBLICATIONS + "?preparing=false", headers=peer)).json() == []
+    assert (
+        await client.post(route, headers=peer, json=dict(action="approve", human_confirmed=True))
+    ).status_code == 409
+    job = await db_session.get(LongRunningJob, UUID(result["run_id"]))
+    job.result_payload = {**job.result_payload, "model": "altered"}
+    await db_session.commit()
+    assert (await client.get("/api/physician/publications?entry=treatment")).json() == []
+    provider.generate.return_value = LLMResponse(content="bad", model="model", usage={})
+    held = (await client.post(path + "/guidance", headers=owner, json=command)).json()
+    assert held["issue"] == "unsupported"
+    assert (
+        await client.post(HAS_PUBLICATIONS, headers=owner, json={**data, "run_id": held["run_id"]})
+    ).status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_guidance_publication_hides_changed_evidence(has_case, db_session):
+    client, owner, _, source, _, path, command, _ = has_case
+    result = (await client.post(path + "/guidance", headers=owner, json=command)).json()
+    data = dict(run_id=result["run_id"], entry="diagnosis")
+    ref = (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).json()
+    source.document_text += " modified"
+    await db_session.commit()
+    assert (await client.get("/api/physician/publications?entry=diagnosis")).json() == []
+    assert (await client.post(HAS_PUBLICATIONS, headers=owner, json=data)).status_code == 422
+    tasks = (await client.get(HAS_PUBLICATIONS + "?preparing=true", headers=owner)).json()
+    assert tasks[0]["status"] == "stale"
+    assert (
+        await client.post(
+            HAS_PUBLICATIONS + "/" + ref["id"], headers=owner, json={"action": "withdraw"}
+        )
+    ).status_code == 200
+
+
 @pytest.mark.asyncio
 async def test_guidance_rejects_foreign_duplicate_or_forged_evidence(has_case):
     client, owner, _, _, _, path, command, provider = has_case
