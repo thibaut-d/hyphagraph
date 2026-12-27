@@ -9,6 +9,7 @@ import { opposed } from './researchSelection';
 import type { StudyReading } from './studyReading';
 import fr from './studyHistory.fr.json';
 import en from './studyHistory.en.json';
+import publicHistory from './studyPublicHistory.json';
 
 type Reading = Extract<StudyReading, { stale: false }>;
 type Language = 'fr' | 'en';
@@ -31,6 +32,67 @@ function displayDate(raw: string | undefined, lang: Language) {
 
 function pubmed(id: string) {
   return 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/';
+}
+
+interface Release {
+  commit: string;
+  at: string;
+  fields: string[];
+  kind?: string;
+  guide?: string;
+  page?: number;
+  book?: string;
+}
+
+function ReleaseHistory({ events, lang }: { events: Release[]; lang: Language }) {
+  const { t } = useTranslation();
+  const x = copy[lang];
+  const date = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Europe/Paris',
+  });
+  if (!events.length) return <Typography variant="body2">{x.noHistory}</Typography>;
+  return (
+    <Stack gap={0.75}>
+      <Typography component="h3" variant="subtitle1" fontWeight={700}>
+        {x.timeline}
+      </Typography>
+      <Typography variant="body2" color="text.secondary">
+        {x.localTime}
+      </Typography>
+      <Stack component="ol" gap={1} sx={{ listStyle: 'none', p: 0, m: 0 }}>
+        {events.map(({ commit, at, fields, kind, guide, page, book }) => (
+          <Stack
+            component="li"
+            key={commit}
+            sx={{ pl: 1.5, borderLeft: 2, borderColor: 'primary.main' }}
+          >
+            <Typography component="time" dateTime={at} variant="body2" fontWeight={700}>
+              {date.format(new Date(at))}
+            </Typography>
+            {fields.map((field) => (
+              <Typography key={field} variant="body2">
+                {x.changes[field as keyof typeof x.changes]}
+                {guide &&
+                  (field === 'withGuide' || field.startsWith('guide')) &&
+                  ' · ' + t('studyGuidance.' + kind) + ' · ' + guide}
+                {page && field.startsWith('pdf') && ' ' + page}
+                {book && field.startsWith('book') && ' · ' + book}
+              </Typography>
+            ))}
+          </Stack>
+        ))}
+      </Stack>
+      {events.length === 1 ? (
+        <Typography variant="body2">{x.oneVersion}</Typography>
+      ) : (
+        !events.some(({ fields }) => fields.includes('results')) && (
+          <Typography variant="body2">{x.sameFindings}</Typography>
+        )
+      )}
+    </Stack>
+  );
 }
 
 // Public notices and checks for the exact documented findings. These are not changes to the graph.
@@ -86,7 +148,15 @@ function DocumentaryNotes({ reading, lang }: { reading: Reading; lang: Language 
   return null;
 }
 
-function TechnicalDetails({ reading, lang }: { reading: Reading; lang: Language }) {
+function TechnicalDetails({
+  reading,
+  lang,
+  events,
+}: {
+  reading: Reading;
+  lang: Language;
+  events: Release[];
+}) {
   const { t } = useTranslation();
   const x = copy[lang];
   return (
@@ -148,6 +218,16 @@ function TechnicalDetails({ reading, lang }: { reading: Reading; lang: Language 
         <Typography variant="body2" color="text.secondary">
           {x.archive}
         </Typography>
+        {events.length > 0 && (
+          <div>
+            {x.releases}
+            {events.map(({ commit, at }) => (
+              <code key={commit}>
+                {at} · {commit}
+              </code>
+            ))}
+          </div>
+        )}
       </Stack>
     </Box>
   );
@@ -167,6 +247,13 @@ function HistoryBody({
   const [params] = useSearchParams();
   const base = '/?' + topicQuery(study.slug, params);
   const x = copy[lang];
+  const events =
+    publicHistory.find(
+      (item) =>
+        item.slug === study.slug &&
+        item.entity === study.entity &&
+        item.compilation === study.compilation.outputSha256,
+    )?.events ?? [];
 
   return (
     <Stack gap={2} sx={{ mt: 1, typography: 'body2', minWidth: 0 }}>
@@ -179,6 +266,7 @@ function HistoryBody({
           {x.method} {samePaper ? x.shared : x.separate}
         </Typography>
       </Stack>
+      <ReleaseHistory lang={lang} events={events} />
       <Stack gap={1.5}>
         <Typography component="h3" variant="subtitle1" fontWeight={700}>
           {x.extraction}
@@ -263,7 +351,7 @@ function HistoryBody({
         </Typography>
       </Stack>
       <Divider />
-      <TechnicalDetails reading={reading} lang={lang} />
+      <TechnicalDetails reading={reading} lang={lang} events={events} />
     </Stack>
   );
 }

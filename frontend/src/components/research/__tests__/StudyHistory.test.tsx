@@ -7,7 +7,8 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from '../../../i18n';
 import type { InferenceRead } from '../../../types/inference';
 import { StudyHistory } from '../StudyHistory';
-import { studyReading, type StudyReading } from '../studyReading';
+import { studyFor, studyReading, type StudyReading } from '../studyReading';
+import publicHistory from '../studyPublicHistory.json';
 import selections from '../studySelections.json';
 import extra from '../studySelectionsSuite5.json';
 import fr from '../studyHistory.fr.json';
@@ -67,6 +68,67 @@ function show(selection: StudyReading, lang = 'fr', entry = '/') {
   );
 }
 describe('Public study history', () => {
+  it('associates the release history with its exact question and compilation', () => {
+    // A prepared batch must be deployable before its first confirmed receipt.
+    expect(publicHistory.length).toBeGreaterThanOrEqual(22);
+    expect(new Set(publicHistory.map((item) => item.entity)).size).toBe(publicHistory.length);
+    for (const { entity, slug, compilation, events } of publicHistory) {
+      expect(studyFor(slug, entity)?.compilation.outputSha256).toBe(compilation);
+      expect(events[0].fields).toContain('first');
+      for (const { fields } of events) {
+        for (const name of fields) {
+          expect(fr.changes).toHaveProperty(name);
+          expect(en.changes).toHaveProperty(name);
+        }
+      }
+    }
+  });
+  it('distinguishes publication, additional guidance and PDF access from revised findings', async () => {
+    const study = selections.topics.find((s) => s.slug === 'ankylosing-spondylitis')!;
+    const { container } = show(pair(study));
+    fireEvent.click(screen.getByText(fr.title));
+    expect(await screen.findByText(fr.timeline)).toBeVisible();
+    expect(screen.getByText(fr.changes.first)).toBeVisible();
+    expect(screen.getByText(/Référence ajoutée · Recommandation.*ASAS–EULAR · 2022/)).toBeVisible();
+    expect(screen.getByText(fr.changes.pdf + ' 11')).toBeVisible();
+    expect(screen.getByText(fr.sameFindings)).toBeVisible();
+    expect(container.querySelector('time')).toHaveAttribute(
+      'datetime',
+      '2026-12-27T17:33:44+01:00',
+    );
+    expect(container.querySelector('time')).toHaveTextContent('17:33');
+    fireEvent.click(screen.getByText(fr.versions));
+    expect(screen.getByText(/677018cccfd5ff76/)).toBeVisible();
+    expect(screen.getByText(/5479825728f372e9/)).toBeVisible();
+  });
+  it('shows the dated NICE access changes for the original edition only', () => {
+    const item = publicHistory.find((record) => record.slug === 'axial-spondyloarthritis')!;
+    expect(item.events.slice(0, 3)).toMatchObject([
+      { fields: ['first', 'withGuide'] },
+      { fields: ['pdf'], page: 20, commit: expect.stringMatching(/^94a99ffd/) },
+      { fields: ['book'], book: 'NG65 · § 1.5.1', commit: expect.stringMatching(/^a66acb6c/) },
+    ]);
+  });
+  it('does not imply a revision for a single public version', async () => {
+    show(pair(extra.topics[0]), 'en');
+    fireEvent.click(screen.getByText(en.title));
+    expect(await screen.findByText(en.oneVersion)).toBeVisible();
+    expect(screen.getByText(en.changes.withGuide, { exact: false })).toBeVisible();
+    expect(screen.queryByText(en.sameFindings)).toBeNull();
+  });
+  it('never applies an older history to an undocumented compilation', async () => {
+    const reading = pair(selections.topics[0]);
+    if (!reading || reading.stale) throw new Error('Missing fixture');
+    const { study } = reading;
+    show({
+      ...reading,
+      study: { ...study, compilation: { ...study.compilation, outputSha256: 'changed' } },
+    });
+    fireEvent.click(screen.getByText(fr.title));
+    expect(await screen.findByText(fr.noHistory)).toBeVisible();
+    expect(screen.queryByText(fr.changes.first)).toBeNull();
+    expect(screen.getByText(study.limits.fr)).toBeVisible();
+  });
   it('preserves the query on both links without sharing work or review parameters', async () => {
     const study = selections.topics[0];
     const { container } = show(pair(study), 'fr', '/?q=fibrom&workNode=private&review=private');
