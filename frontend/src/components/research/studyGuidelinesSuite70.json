@@ -1,0 +1,186 @@
+{
+  "compilationSha256": "81ca2feaddd3ec252f1b5d14af89f08045a3e522243c76b8420f0ea13824f4d3",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "peripheral-magnetic-stimulation",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "pulsed-electromagnetic-field-therapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "sensorimotor-exercise",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+      "locator": "p. 22 · R.57",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS recommande de rechercher un épisode dépressif caractérisé et d’en évaluer la sévérité dès le début de la prise en charge de la fibromyalgie et jusqu’à la stabilisation des symptômes.",
+        "en": "HAS recommends assessing for a major depressive episode and its severity from the start of fibromyalgia care until symptoms stabilise."
+      },
+      "limits": {
+        "fr": "La HAS traite ici du repérage de la dépression chez les personnes atteintes de fibromyalgie. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This HAS passage concerns assessment for depression in people with fibromyalgia. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "acupuncture-related-therapies",
+      "source": "European Society of Human Reproduction and Embryology (ESHRE)",
+      "edition": "2022",
+      "title": "ESHRE Guideline: Endometriosis",
+      "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_2.pdf#page=12",
+      "locator": "p. 12 · № 38 (GPP) · § II.6.e, p. 77–78",
+      "scope": "context",
+      "statement": {
+        "fr": "L’ESHRE ne peut recommander d’intervention nutritionnelle précise pour réduire la douleur liée à l’endométriose. Les bénéfices et les risques restent incertains.",
+        "en": "ESHRE cannot recommend a specific nutritional intervention for endometriosis-related pain because benefits and harms remain uncertain."
+      },
+      "limits": {
+        "fr": "L’ESHRE traite ici des interventions nutritionnelles contre la douleur d’endométriose. Ce passage n’évalue pas l’acupuncture. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This ESHRE passage covers nutritional interventions for endometriosis-related pain. It does not assess acupuncture. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "hands-off-plus-hands-on-physiotherapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+      "locator": "p. 30 · § 2.9.4 · R.106",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS juge les résultats sur la douleur contradictoires. Faute d’études de qualité décrivant suffisamment les séances et la formation des intervenants, elle ne peut recommander l’acupuncture dans la fibromyalgie.",
+        "en": "HAS finds conflicting results for pain. Without high-quality studies adequately describing sessions and practitioner training, it cannot recommend acupuncture for fibromyalgia."
+      },
+      "limits": {
+        "fr": "Cette conclusion concerne uniquement l’acupuncture pour la douleur liée à la fibromyalgie. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This conclusion concerns only acupuncture for fibromyalgia pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "transcranial-direct-current-stimulation",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "tens-plus-co-intervention",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "kinesio-taping",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "La HAS traite ici de la thérapie cognitivo-comportementale de deuxième intention avec exercices supervisés dans la lombalgie commune. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This HAS passage covers second-line cognitive behavioural therapy with supervised exercise for non-specific low back pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "long-noncoding-rnas",
+      "source": "ASAS–EULAR",
+      "edition": "2022",
+      "title": "ASAS-EULAR recommendations for the management of axial spondyloarthritis: 2022 update",
+      "url": "https://doi.org/10.1136/ard-2022-223296",
+      "locator": "Ann Rheum Dis 82 (2023) · Recommendation 4 · Exercise and physiotherapy",
+      "scope": "context",
+      "statement": {
+        "fr": "Dans la spondyloarthrite axiale, ASAS et EULAR encouragent l’exercice régulier et proposent d’envisager la kinésithérapie. Le commentaire décrit un avantage général des exercices supervisés sur ceux à domicile.",
+        "en": "For axial spondyloarthritis, ASAS and EULAR encourage regular exercise and suggest considering physiotherapy. The commentary describes a general advantage of supervised over home exercise."
+      },
+      "limits": {
+        "fr": "Ce passage porte uniquement sur l’exercice et la kinésithérapie dans la spondyloarthrite axiale. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This passage covers only exercise and physiotherapy for axial spondyloarthritis. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mirnas",
+      "source": "ASAS–EULAR",
+      "edition": "2022",
+      "title": "ASAS-EULAR recommendations for the management of axial spondyloarthritis: 2022 update",
+      "url": "https://doi.org/10.1136/ard-2022-223296",
+      "locator": "Ann Rheum Dis 82 (2023) · Recommendation 4 · Exercise and physiotherapy",
+      "scope": "context",
+      "statement": {
+        "fr": "Dans la spondyloarthrite axiale, ASAS et EULAR encouragent l’exercice régulier et proposent d’envisager la kinésithérapie. Le commentaire décrit un avantage général des exercices supervisés sur ceux à domicile.",
+        "en": "For axial spondyloarthritis, ASAS and EULAR encourage regular exercise and suggest considering physiotherapy. The commentary describes a general advantage of supervised over home exercise."
+      },
+      "limits": {
+        "fr": "Ce passage porte uniquement sur l’exercice et la kinésithérapie dans la spondyloarthrite axiale. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
+        "en": "This passage covers only exercise and physiotherapy for axial spondyloarthritis. Independent context. This passage does not validate the comparisons or estimates in this review."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

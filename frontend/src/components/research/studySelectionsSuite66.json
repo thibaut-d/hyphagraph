@@ -1,0 +1,1083 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "a86bf43bf4dc7d882f9a1b78d3edc1665e4fe0b84a67059a63f91feea227f424",
+  "topics": [
+    {
+      "slug": "robotic-assisted-endometriosis-surgery",
+      "entity": "0a26f753-6439-4046-b8b9-832a998be240",
+      "question": {
+        "fr": "Chirurgie robotisée de l’endométriose et durée opératoire — que rapporte la revue ?",
+        "en": "Robotic endometriosis surgery and operating time — what did the review find?"
+      },
+      "answer": {
+        "fr": "Durée opératoire en minutes — estimation plus élevée. Occupation de salle en minutes — estimation plus élevée.",
+        "en": "Operating time in minutes — higher estimate. Operating room time in minutes — higher estimate."
+      },
+      "limits": {
+        "fr": "Le temps en salle comprend le geste opératoire. Les durées ne mesurent pas la récupération.",
+        "en": "Room time includes surgery. Durations do not measure recovery."
+      },
+      "alerts": [
+        {
+          "fr": "Le temps en salle comprend le geste opératoire. Les durées ne mesurent pas la récupération. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Room time includes surgery. Durations do not measure recovery. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "da84c8221dd5af9f",
+          "relation": "7becae16-28b1-4233-9a8a-ee661d08e4d6",
+          "revision": "7e049232-0bf9-4513-bbfd-6e56720bca2a",
+          "source": "33b59d57-e925-4650-8236-1ffa1b6ecce1",
+          "sourceRevision": "36f3adb4-f596-44df-a92e-8b1ff193de50",
+          "pmid": "38062181",
+          "pmcid": "PMC10830624",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 497,
+          "contextKind": "paragraph",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "d1cad7ea7f726c789d00ab485d9c4cea2f1cd001d38f982c34cb1c7b51dd5559",
+          "excerpt": "3a98c15588c89e0b3c0f7fe3d410434c2731f49bef75eb9321a5682fc69ba30b",
+          "direction": "contradicts",
+          "author": "Csirzó",
+          "year": "2023",
+          "locator": {
+            "fr": "Length of the procedures · ¶ 1",
+            "en": "Length of the procedures · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Cœlioscopie classique",
+            "en": "Conventional laparoscopy"
+          },
+          "timeframe": {
+            "fr": "Intervention",
+            "en": "Surgery"
+          },
+          "finding": {
+            "fr": "Durée opératoire en minutes · différence moyenne de 28,09 (IC à 95 % de 11,59 à 44,59) · I² non vérifié pour cette estimation",
+            "en": "Operating time in minutes · mean difference 28.09 (95% CI 11.59 to 44.59) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "aba62d3992da70a9",
+          "relation": "a25d806c-7861-4513-9948-74c961820c2d",
+          "revision": "fb865776-fc86-404b-a8d3-497ef3f665bc",
+          "source": "33b59d57-e925-4650-8236-1ffa1b6ecce1",
+          "sourceRevision": "36f3adb4-f596-44df-a92e-8b1ff193de50",
+          "pmid": "38062181",
+          "pmcid": "PMC10830624",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 424,
+          "contextKind": "paragraph",
+          "block": "Sec12",
+          "position": 2,
+          "column": null,
+          "document": "d1cad7ea7f726c789d00ab485d9c4cea2f1cd001d38f982c34cb1c7b51dd5559",
+          "excerpt": "499cc505b27ce97ab6a8147ae1c0200c426bbc7c9561d43403aaa65d6c404006",
+          "direction": "contradicts",
+          "author": "Csirzó",
+          "year": "2023",
+          "locator": {
+            "fr": "Length of the procedures · ¶ 2",
+            "en": "Length of the procedures · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Cœlioscopie classique",
+            "en": "Conventional laparoscopy"
+          },
+          "timeframe": {
+            "fr": "Intervention",
+            "en": "Surgery"
+          },
+          "finding": {
+            "fr": "Occupation de salle en minutes · différence moyenne de 51,39 (IC à 95 % de 15,07 à 87,72) · I² non vérifié pour cette estimation",
+            "en": "Operating room time in minutes · mean difference 51.39 (95% CI 15.07 to 87.72) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "salvia-miltiorrhiza-containing-preparations",
+      "entity": "a48fe7d4-c7c5-4d96-a75f-de1f08708cd3",
+      "question": {
+        "fr": "Endométriose · préparations contenant Salvia miltiorrhiza — que rapporte la revue ?",
+        "en": "Endometriosis · preparations containing Salvia miltiorrhiza — what did the review find?"
+      },
+      "answer": {
+        "fr": "CA-125 — estimation plus basse. Diamètre du kyste — estimation plus basse.",
+        "en": "CA-125 — lower estimate. Cyst diameter — lower estimate."
+      },
+      "limits": {
+        "fr": "Les compositions diffèrent. On ne peut isoler l’effet d’un ingrédient.",
+        "en": "Formulations differ. The effect of one ingredient cannot be isolated."
+      },
+      "alerts": [
+        {
+          "fr": "Les compositions diffèrent. On ne peut isoler l’effet d’un ingrédient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Formulations differ. The effect of one ingredient cannot be isolated. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1038bec63d906361",
+          "relation": "a09d9c7e-f090-453a-82c8-26b55eafcff5",
+          "revision": "e1911a83-2c06-4d3f-a316-2a1eb43ec1d6",
+          "source": "3d1d2d63-2dca-42a3-91ed-0d9ba8c326ad",
+          "sourceRevision": "68f21dda-afff-4870-841a-4cb97c0390e5",
+          "pmid": "42210952",
+          "pmcid": "PMC13212517",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 370,
+          "contextKind": "paragraph",
+          "block": "S3.SS5",
+          "position": 2,
+          "column": null,
+          "document": "3d082730c016740b6d67c90a6e965fe2c08df721d8ab8776a1c9a55de0b43159",
+          "excerpt": "2bc44b4e8652781e522fbbd928df3d63ea5c8fc9a57acfeccbb42be478107fad",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "3.5. · ¶ 2",
+            "en": "3.5. · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Préparations sans Salvia",
+            "en": "Preparations without Salvia"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "CA-125 · différence moyenne de −1,82 (IC à 95 % de −2,56 à −1,08) · I² non vérifié pour cette estimation",
+            "en": "CA-125 · mean difference −1.82 (95% CI −2.56 to −1.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4e8a9bb6817e5196",
+          "relation": "5ef275bf-4d38-480a-9f63-30cf3d54ea1c",
+          "revision": "639971cc-96c7-41c3-bb36-267628b983f8",
+          "source": "3d1d2d63-2dca-42a3-91ed-0d9ba8c326ad",
+          "sourceRevision": "68f21dda-afff-4870-841a-4cb97c0390e5",
+          "pmid": "42210952",
+          "pmcid": "PMC13212517",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 370,
+          "contextKind": "paragraph",
+          "block": "S3.SS5",
+          "position": 2,
+          "column": null,
+          "document": "3d082730c016740b6d67c90a6e965fe2c08df721d8ab8776a1c9a55de0b43159",
+          "excerpt": "2bc44b4e8652781e522fbbd928df3d63ea5c8fc9a57acfeccbb42be478107fad",
+          "direction": "supports",
+          "author": "Liu",
+          "year": "2026",
+          "locator": {
+            "fr": "3.5. · ¶ 2",
+            "en": "3.5. · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Préparations sans Salvia",
+            "en": "Preparations without Salvia"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Diamètre du kyste · différence moyenne de −0,98 (IC à 95 % de −1,52 à −0,44) · I² non vérifié pour cette estimation",
+            "en": "Cyst diameter · mean difference −0.98 (95% CI −1.52 to −0.44) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "uterine-artery-embolization",
+      "entity": "bfb13989-9758-4ae5-a94e-9ca9d0691c2c",
+      "question": {
+        "fr": "Endométriose · embolisation des artères utérines — que rapporte la revue ?",
+        "en": "Endometriosis · uterine artery embolisation — what did the review find?"
+      },
+      "answer": {
+        "fr": "CA-125 — estimation plus basse. Douleurs menstruelles — estimation plus basse.",
+        "en": "CA-125 — lower estimate. Menstrual pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Peu d’études chinoises et comparateurs multiples.",
+        "en": "Few Chinese studies and multiple comparators."
+      },
+      "alerts": [
+        {
+          "fr": "Peu d’études chinoises et comparateurs multiples.",
+          "en": "Few Chinese studies and multiple comparators."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5c2f1ceabc69bac9",
+          "relation": "0cffa77c-fc9f-4fef-9962-b5c5144936e2",
+          "revision": "e8fdf965-3864-4f66-8470-20bcd50bbb04",
+          "source": "6b2fb581-9376-4c3b-b4bb-94b139bed8c3",
+          "sourceRevision": "309a2d2d-9698-40b8-b80b-207a60f42374",
+          "pmid": "36248948",
+          "pmcid": "PMC9553446",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.4",
+          "position": 1,
+          "column": null,
+          "document": "6b3a03b68a3d38bb907d5493f8dde241b560f92980fddc6a010576b0aedddc40",
+          "excerpt": "0cb3f76ca14abf2df8439d009f8517f8ce91cbef0015d5753e3f6ace8a0f92a8",
+          "direction": "neutral",
+          "author": "Ma",
+          "year": "2022",
+          "locator": {
+            "fr": "3.4. Serum CA125 Level · ¶ 1",
+            "en": "3.4. Serum CA125 Level · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements",
+            "en": "Other treatments"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "CA-125 · différence moyenne standardisée de −0,85 (IC à 95 % de −1,12 à −0,59) · I² = 18,7 %",
+            "en": "CA-125 · standardised mean difference −0.85 (95% CI −1.12 to −0.59) · I² = 18.7%"
+          },
+          "i2": 18.7
+        },
+        {
+          "claim": "b6acb163effab13a",
+          "relation": "408724a8-3aef-4900-81a7-d70d83030789",
+          "revision": "acd47e4c-d198-426d-8f43-023b3131baed",
+          "source": "6b2fb581-9376-4c3b-b4bb-94b139bed8c3",
+          "sourceRevision": "309a2d2d-9698-40b8-b80b-207a60f42374",
+          "pmid": "36248948",
+          "pmcid": "PMC9553446",
+          "anchorOrigin": "snapshot",
+          "block": "sec3.5",
+          "position": 1,
+          "column": null,
+          "document": "6b3a03b68a3d38bb907d5493f8dde241b560f92980fddc6a010576b0aedddc40",
+          "excerpt": "a776a2c9f338c0b71ea7370452c182cc130433443844f3e6b5ae0a19fb209f69",
+          "direction": "neutral",
+          "author": "Ma",
+          "year": "2022",
+          "locator": {
+            "fr": "3.5. VAS Score of Dysmenorrhea · ¶ 1",
+            "en": "3.5. VAS Score of Dysmenorrhea · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Ibuprofène ou résection",
+            "en": "Ibuprofen or resection"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Douleurs menstruelles · différence moyenne standardisée de −1,86 (IC à 95 % de −2,21 à −1,50) · I² = 0,0 %",
+            "en": "Menstrual pain · standardised mean difference −1.86 (95% CI −2.21 to −1.50) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "letrozole-plus-dydrogesterone",
+      "entity": "4ee78ae6-f6b2-48a2-9dbf-d0687bf5c31f",
+      "question": {
+        "fr": "Endométriose · dydrogestérone ajoutée au létrozole — que rapporte la revue ?",
+        "en": "Endometriosis · dydrogesterone added to letrozole — what did the review find?"
+      },
+      "answer": {
+        "fr": "Estradiol — estimation plus basse. Progestérone — estimation plus basse.",
+        "en": "Oestradiol — lower estimate. Progesterone — lower estimate."
+      },
+      "limits": {
+        "fr": "Estimation d’estradiol après exclusion d’étude. Marqueurs hormonaux sans mesure directe du soulagement.",
+        "en": "Oestradiol estimate after study exclusion. Hormone levels do not directly measure relief."
+      },
+      "alerts": [
+        {
+          "fr": "Estimation d’estradiol après exclusion d’étude. Marqueurs hormonaux sans mesure directe du soulagement.",
+          "en": "Oestradiol estimate after study exclusion. Hormone levels do not directly measure relief."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1edf7b098756021e",
+          "relation": "f9b8fd7a-f7ad-4cc9-8744-541a038f822e",
+          "revision": "df9fa4b9-2139-44a7-8e53-604e889e2d16",
+          "source": "514ab3e7-417a-4ee8-ab96-2b1688082b5c",
+          "sourceRevision": "e243b33d-ed41-4df7-9483-d70d06b94074",
+          "pmid": "34901283",
+          "pmcid": "PMC8660186",
+          "anchorOrigin": "snapshot",
+          "block": "sec4.6",
+          "position": 1,
+          "column": null,
+          "document": "9a39f0f8260a8ac056935444111bf345787c7cc67cce050b58453cbce3b713ca",
+          "excerpt": "1d3cfe7e132055c100f3ffa92ce84c543bf9fceb24dbc48a50e65a4af1df1c27",
+          "direction": "neutral",
+          "author": "Sun",
+          "year": "2021",
+          "locator": {
+            "fr": "4.6. Meta-Analysis of E2 Level · ¶ 1",
+            "en": "4.6. Meta-Analysis of E2 Level · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Létrozole seul",
+            "en": "Letrozole alone"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Estradiol · différence moyenne standardisée de −1,64 (IC à 95 % de −1,81 à −1,47) · I² = 0,0 %",
+            "en": "Oestradiol · standardised mean difference −1.64 (95% CI −1.81 to −1.47) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "67c5b416e56a06c5",
+          "relation": "85356c60-ebc0-46a2-9469-0f36e52ab0f9",
+          "revision": "f28873a9-7f57-4ba1-bd00-4dbb7b39d7a1",
+          "source": "514ab3e7-417a-4ee8-ab96-2b1688082b5c",
+          "sourceRevision": "e243b33d-ed41-4df7-9483-d70d06b94074",
+          "pmid": "34901283",
+          "pmcid": "PMC8660186",
+          "anchorOrigin": "snapshot",
+          "block": "sec4.7",
+          "position": 1,
+          "column": null,
+          "document": "9a39f0f8260a8ac056935444111bf345787c7cc67cce050b58453cbce3b713ca",
+          "excerpt": "7f21c5d40ac0daeb6bb451521a958c789aebf46f0f3f014ddc73dd914bae8bfd",
+          "direction": "neutral",
+          "author": "Sun",
+          "year": "2021",
+          "locator": {
+            "fr": "4.7. Meta-Analysis of P Level · ¶ 1",
+            "en": "4.7. Meta-Analysis of P Level · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Létrozole seul",
+            "en": "Letrozole alone"
+          },
+          "timeframe": {
+            "fr": "Après traitement",
+            "en": "Post-treatment"
+          },
+          "finding": {
+            "fr": "Progestérone · différence moyenne de −5,11 (IC à 95 % de −6,26 à −3,96) · I² = 0,0 %",
+            "en": "Progesterone · mean difference −5.11 (95% CI −6.26 to −3.96) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "shaofu-zhuyu-decoction-plus-conventional-therapy",
+      "entity": "43cca4f9-04b6-4344-b412-03a84f76b420",
+      "question": {
+        "fr": "Endométriose · décoction Shaofu Zhuyu ajoutée aux médicaments — que rapporte la revue ?",
+        "en": "Endometriosis · Shaofu Zhuyu decoction added to medication — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux « OR » publiés sont négatifs, ce qui est impossible pour des odds ratios. Aucun effet ne peut en être déduit.",
+        "en": "Both published “ORs” are negative, which is impossible for odds ratios. No effect can be inferred."
+      },
+      "limits": {
+        "fr": "Contradiction interne. Le texte donne des OR négatifs impossibles alors que les figures 2b et 2c indiquent une différence standardisée. Aucun changement de mesure ni interprétation.",
+        "en": "Internal contradiction. The text reports impossible negative ORs while Figures 2b and 2c label standardised differences. No metric substitution or interpretation."
+      },
+      "alerts": [
+        {
+          "fr": "Contradiction interne. Le texte donne des OR négatifs impossibles alors que les figures 2b et 2c indiquent une différence standardisée. Aucun changement de mesure ni interprétation. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Internal contradiction. The text reports impossible negative ORs while Figures 2b and 2c label standardised differences. No metric substitution or interpretation. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0180c60dd5bf90e2",
+          "relation": "7e712a78-b762-47fb-8eef-6c6d28f88c9e",
+          "revision": "c3c4ea9a-0c2a-4f27-94bd-5dbe8e476e9f",
+          "source": "20ea1a1f-63ba-4879-a6d8-753373edc6c2",
+          "sourceRevision": "cb5fa801-7e89-4900-80f4-038069061f75",
+          "pmid": "41011167",
+          "pmcid": "PMC12472636",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 773,
+          "contextKind": "paragraph",
+          "block": "sec3dot4dot1-pharmaceuticals-18-01296",
+          "position": 1,
+          "column": null,
+          "document": "c98dc52b7a887741d6a202407f682c10ba7cb4fa560fff9e7aa184c3a566c430",
+          "excerpt": "e14ca516c28e1e1b85f437f9a7687dbea939f384ee0c9cbbb27cae5cb8d575bf",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2025",
+          "locator": {
+            "fr": "3.4.1. SZD Plus CM Versus CM · ¶ 1",
+            "en": "3.4.1. SZD Plus CM Versus CM · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Médicaments seuls",
+            "en": "Medication alone"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, souvent 3 mois",
+            "en": "Treatment end, usually 3 months"
+          },
+          "finding": {
+            "fr": "CA-125 · « OR » négatif publié, non interprétable, −1,57 (IC à 95 % de −2,18 à −0,95) · I² = 89,0 %",
+            "en": "CA-125 · published negative “OR”, uninterpretable, −1.57 (95% CI −2.18 to −0.95) · I² = 89.0%"
+          },
+          "i2": 89
+        },
+        {
+          "claim": "16449fed017d2064",
+          "relation": "38ec9176-7db1-489b-bfd0-5b7e0691e63d",
+          "revision": "5a9d64ec-0054-4f3b-ad51-31025977cc43",
+          "source": "20ea1a1f-63ba-4879-a6d8-753373edc6c2",
+          "sourceRevision": "cb5fa801-7e89-4900-80f4-038069061f75",
+          "pmid": "41011167",
+          "pmcid": "PMC12472636",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 773,
+          "contextKind": "paragraph",
+          "block": "sec3dot4dot1-pharmaceuticals-18-01296",
+          "position": 1,
+          "column": null,
+          "document": "c98dc52b7a887741d6a202407f682c10ba7cb4fa560fff9e7aa184c3a566c430",
+          "excerpt": "e14ca516c28e1e1b85f437f9a7687dbea939f384ee0c9cbbb27cae5cb8d575bf",
+          "direction": "neutral",
+          "author": "Kim",
+          "year": "2025",
+          "locator": {
+            "fr": "3.4.1. SZD Plus CM Versus CM · ¶ 1",
+            "en": "3.4.1. SZD Plus CM Versus CM · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Médicaments seuls",
+            "en": "Medication alone"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, souvent 3 mois",
+            "en": "Treatment end, usually 3 months"
+          },
+          "finding": {
+            "fr": "Douleur sur échelle visuelle · « OR » négatif publié, non interprétable, −4,90 (IC à 95 % de −6,82 à −2,98) · I² = 97,0 %",
+            "en": "Visual analogue pain · published negative “OR”, uninterpretable, −4.90 (95% CI −6.82 to −2.98) · I² = 97.0%"
+          },
+          "i2": 97
+        }
+      ]
+    },
+    {
+      "slug": "guizhi-fuling-pill-capsule-plus-dienogest",
+      "entity": "bf87356b-e1d4-4c89-8162-f355115dbf72",
+      "question": {
+        "fr": "Endométriose · Guizhi Fuling ajouté au diénogest — que rapporte la revue ?",
+        "en": "Endometriosis · Guizhi Fuling added to dienogest — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réponse clinique — estimation plus élevée. CA-125 — estimation plus basse.",
+        "en": "Clinical response — higher estimate. CA-125 — lower estimate."
+      },
+      "limits": {
+        "fr": "Critère composite et marqueur biologique dans des essais chinois.",
+        "en": "Composite outcome and biomarker in Chinese trials."
+      },
+      "alerts": [
+        {
+          "fr": "Critère composite et marqueur biologique dans des essais chinois.",
+          "en": "Composite outcome and biomarker in Chinese trials."
+        }
+      ],
+      "results": [
+        {
+          "claim": "aaa0edc100cd8f43",
+          "relation": "f293ded1-f010-4841-9f2c-180fd0b1f5a5",
+          "revision": "0974743c-af22-4995-8c17-b859f62e6651",
+          "source": "f903416a-ca60-48eb-9d4d-4edb6a75aea9",
+          "sourceRevision": "5917ec98-6795-485a-8a78-83effd17838a",
+          "pmid": "39654212",
+          "pmcid": "PMC11630926",
+          "anchorOrigin": "snapshot",
+          "block": "sec27",
+          "position": 1,
+          "column": null,
+          "document": "29dcb46d17f37db0231ea4828fa66b1c960a44b2d47ea805490df5176a812d36",
+          "excerpt": "0fbf749e3732bc068371b8db09cb9f2fed5b24fb7432cf59ff2babfadae38158",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.1.4. Outcome measures · ¶ 1",
+            "en": "3.1.4. Outcome measures · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Diénogest seul 2 mg par jour",
+            "en": "Dienogest alone 2 mg daily"
+          },
+          "timeframe": {
+            "fr": "3 à 6 mois",
+            "en": "3–6 months"
+          },
+          "finding": {
+            "fr": "Réponse clinique · odds ratio de 2,404 (IC à 95 % de 1,868 à 3,093) · I² = 0,0 %",
+            "en": "Clinical response · odds ratio 2.404 (95% CI 1.868 to 3.093) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "29dbb9104e64e272",
+          "relation": "1dc9de0d-26c2-416f-8271-c2f6e341548f",
+          "revision": "37469ab4-e7a5-4d88-b868-44408ca8ceee",
+          "source": "f903416a-ca60-48eb-9d4d-4edb6a75aea9",
+          "sourceRevision": "5917ec98-6795-485a-8a78-83effd17838a",
+          "pmid": "39654212",
+          "pmcid": "PMC11630926",
+          "anchorOrigin": "snapshot",
+          "block": "sec28",
+          "position": 1,
+          "column": null,
+          "document": "29dcb46d17f37db0231ea4828fa66b1c960a44b2d47ea805490df5176a812d36",
+          "excerpt": "712d0fd2b4e29918066aeaa93754352c040208fa872ff28cb0cb5c92b3626658",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2024",
+          "locator": {
+            "fr": "3.1.4.1. Carbohydrate antigen 125 · ¶ 1",
+            "en": "3.1.4.1. Carbohydrate antigen 125 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Diénogest seul 2 mg par jour",
+            "en": "Dienogest alone 2 mg daily"
+          },
+          "timeframe": {
+            "fr": "3 à 6 mois",
+            "en": "3–6 months"
+          },
+          "finding": {
+            "fr": "CA-125 · différence moyenne standardisée de −1,65 (IC à 95 % de −2,13 à −1,17) · I² = 81,7 %",
+            "en": "CA-125 · standardised mean difference −1.65 (95% CI −2.13 to −1.17) · I² = 81.7%"
+          },
+          "i2": 81.7
+        }
+      ]
+    },
+    {
+      "slug": "hormonal-suppression",
+      "entity": "24cd67e0-cb3b-43ac-9386-ec960da2bdca",
+      "question": {
+        "fr": "Endométriose · suppression hormonale après chirurgie conservatrice — que rapporte la revue ?",
+        "en": "Endometriosis · hormonal suppression after conservative surgery — what did the review find?"
+      },
+      "answer": {
+        "fr": "Récidive — estimation plus basse. Douleur — estimation plus basse.",
+        "en": "Recurrence — lower estimate. Pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Traitements et définitions de récidive variables.",
+        "en": "Treatments and definitions of recurrence varied."
+      },
+      "alerts": [
+        {
+          "fr": "Traitements et définitions de récidive variables. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Treatments and definitions of recurrence varied. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "008655f2d4352fc6",
+          "relation": "db3df6a0-7824-438b-bea8-7a8edc3147a7",
+          "revision": "c0627b2d-c142-4af4-9adc-7368e7cb29d4",
+          "source": "e5b9b0e2-6cc7-46d5-897b-cfc7b67621a7",
+          "sourceRevision": "bdda6b89-3951-4d59-9fe1-d9b12649524c",
+          "pmid": "33020832",
+          "pmcid": "PMC7781224",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1300,
+          "contextKind": "paragraph",
+          "block": "s4",
+          "position": 1,
+          "column": null,
+          "document": "12c2e382217b14a1b3b1d9c17d02430263ffe9f7e30396119cd6321ae40a4d9f",
+          "excerpt": "197f9f1bafe171f28e84d9519f0eec5c0650725334f5ab9bf39f4810e58b4cff",
+          "direction": "supports",
+          "author": "Zakhari",
+          "year": "2020",
+          "locator": {
+            "fr": "OUTCOMES · ¶ 1",
+            "en": "OUTCOMES · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou surveillance",
+            "en": "Placebo or observation"
+          },
+          "timeframe": {
+            "fr": "Au moins 12 mois",
+            "en": "At least 12 months"
+          },
+          "finding": {
+            "fr": "Récidive · risque relatif de 0,41 (IC à 95 % de 0,26 à 0,65) · I² non vérifié pour cette estimation",
+            "en": "Recurrence · risk ratio 0.41 (95% CI 0.26 to 0.65) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7e83a04eec1d5340",
+          "relation": "4712db29-22c0-44ee-9519-d361bc11a321",
+          "revision": "9fd9cf34-6363-40c8-a765-3d6b577aaf99",
+          "source": "e5b9b0e2-6cc7-46d5-897b-cfc7b67621a7",
+          "sourceRevision": "bdda6b89-3951-4d59-9fe1-d9b12649524c",
+          "pmid": "33020832",
+          "pmcid": "PMC7781224",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1300,
+          "contextKind": "paragraph",
+          "block": "s4",
+          "position": 1,
+          "column": null,
+          "document": "12c2e382217b14a1b3b1d9c17d02430263ffe9f7e30396119cd6321ae40a4d9f",
+          "excerpt": "197f9f1bafe171f28e84d9519f0eec5c0650725334f5ab9bf39f4810e58b4cff",
+          "direction": "supports",
+          "author": "Zakhari",
+          "year": "2020",
+          "locator": {
+            "fr": "OUTCOMES · ¶ 1",
+            "en": "OUTCOMES · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou surveillance",
+            "en": "Placebo or observation"
+          },
+          "timeframe": {
+            "fr": "Au moins 12 mois",
+            "en": "At least 12 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,49 (IC à 95 % de −0,91 à −0,07) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.49 (95% CI −0.91 to −0.07) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "japanese-style-acupuncture",
+      "entity": "286a6ebe-e803-4ebb-bb4f-d36430c9ad69",
+      "question": {
+        "fr": "Endométriose · acupuncture japonaise de 13 à 22 ans — que rapporte la revue ?",
+        "en": "Endometriosis · Japanese acupuncture at ages 13–22 — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur pelvienne (Fin du traitement, 5 à 12 semaines) — écart incertain. Douleur pelvienne (Suivi ultérieur) — écart incertain.",
+        "en": "Pelvic pain (Treatment end, 5–12 weeks) — uncertain difference. Pelvic pain (Later follow-up) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Un essai, 14 participantes analysées. Certitude très faible.",
+        "en": "One trial, 14 participants analysed. Very low certainty."
+      },
+      "alerts": [
+        {
+          "fr": "Un essai, 14 participantes analysées. Certitude très faible. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "One trial, 14 participants analysed. Very low certainty. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fcaf0d8ed744c252",
+          "relation": "52bab9ee-58f6-4da2-a3a5-dba017d94521",
+          "revision": "edb651d3-7580-4114-9a37-24ee8016506a",
+          "source": "63c1066b-198d-4a81-a185-a179b91aa692",
+          "sourceRevision": "2ec67c2d-8631-4809-aad1-c84beaf2affd",
+          "pmid": "38033648",
+          "pmcid": "PMC10682677",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 403,
+          "contextKind": "paragraph",
+          "block": "sec0038",
+          "position": 6,
+          "column": null,
+          "document": "fd4da34e3ad125eb3f17100cb02c0859e305abf472cf126b56b22880ed0e22da",
+          "excerpt": "7d12649af19cea880fbac0ea687aa8d01550a7db999cef936dcb04eda42228d3",
+          "direction": "neutral",
+          "author": "Giese",
+          "year": "2023",
+          "locator": {
+            "fr": "3.4.1 · ¶ 6",
+            "en": "3.4.1 · ¶ 6"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, 5 à 12 semaines",
+            "en": "Treatment end, 5–12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne (Fin du traitement, 5 à 12 semaines) · g de Hedges de 0,13 (IC à 95 % de −0,76 à 1,02) · I² non vérifié pour cette estimation",
+            "en": "Pelvic pain (Treatment end, 5–12 weeks) · Hedges’ g 0.13 (95% CI −0.76 to 1.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fcaf0d8ed744c252",
+          "relation": "7f0c6fc5-ca33-4293-84ae-0258b2dad37c",
+          "revision": "08a2d6ef-d23e-4077-9766-54c08092a104",
+          "source": "63c1066b-198d-4a81-a185-a179b91aa692",
+          "sourceRevision": "2ec67c2d-8631-4809-aad1-c84beaf2affd",
+          "pmid": "38033648",
+          "pmcid": "PMC10682677",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 403,
+          "contextKind": "paragraph",
+          "block": "sec0038",
+          "position": 6,
+          "column": null,
+          "document": "fd4da34e3ad125eb3f17100cb02c0859e305abf472cf126b56b22880ed0e22da",
+          "excerpt": "7d12649af19cea880fbac0ea687aa8d01550a7db999cef936dcb04eda42228d3",
+          "direction": "neutral",
+          "author": "Giese",
+          "year": "2023",
+          "locator": {
+            "fr": "3.4.1 · ¶ 6",
+            "en": "3.4.1 · ¶ 6"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Suivi ultérieur",
+            "en": "Later follow-up"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne (Suivi ultérieur) · g de Hedges de 0,2 (IC à 95 % de −0,69 à 1,09) · I² non vérifié pour cette estimation",
+            "en": "Pelvic pain (Later follow-up) · Hedges’ g 0.2 (95% CI −0.69 to 1.09) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "serum-matrix-metalloproteinase-9",
+      "entity": "374062fa-3a29-462e-9639-911a4edd1aa3",
+      "question": {
+        "fr": "Endométriose et MMP-9 sérique — que rapporte la revue ?",
+        "en": "Endometriosis and serum MMP-9 — what did the review find?"
+      },
+      "answer": {
+        "fr": "Concentration vs Femmes avec fibromes — estimation plus élevée. Concentration vs Autres affections — estimation plus élevée.",
+        "en": "Concentration vs Women with fibroids — higher estimate. Concentration vs Other conditions — higher estimate."
+      },
+      "limits": {
+        "fr": "Études cas-témoins. Aucune valeur seuil diagnostique ne se déduit des moyennes.",
+        "en": "Case-control studies. Mean differences do not yield a diagnostic threshold."
+      },
+      "alerts": [
+        {
+          "fr": "Études cas-témoins. Aucune valeur seuil diagnostique ne se déduit des moyennes.",
+          "en": "Case-control studies. Mean differences do not yield a diagnostic threshold."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d84959f04a9b813d",
+          "relation": "24526d10-9db0-45c1-b6a1-82191aa56d30",
+          "revision": "b2f18650-43e4-4230-8db6-02f9155d66b0",
+          "source": "0315f82a-84c6-49e8-964b-845371061293",
+          "sourceRevision": "0f6503e1-f784-4f85-85fe-039d74eee5a2",
+          "pmid": "39544239",
+          "pmcid": "PMC11560754",
+          "anchorOrigin": "snapshot",
+          "block": "s2_14",
+          "position": 1,
+          "column": null,
+          "document": "e289b4a6f33ede42dd73876a6b9289350e838f41041c95f8b707b050ee6ef7e0",
+          "excerpt": "d2524509bab32726dd8cbbc4f7dd4597514831cf9f0aa5db54fb49885d1a304c",
+          "direction": "supports",
+          "author": "Huang",
+          "year": "2024",
+          "locator": {
+            "fr": "Subgroup analysis based on heterogeneity of control samples · ¶ 1",
+            "en": "Subgroup analysis based on heterogeneity of control samples · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Femmes avec fibromes",
+            "en": "Women with fibroids"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Concentration vs Femmes avec fibromes · différence moyenne standardisée de 1,27 (IC à 95 % de 1,03 à 1,51) · I² = 0,0 %",
+            "en": "Concentration vs Women with fibroids · standardised mean difference 1.27 (95% CI 1.03 to 1.51) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "d3b9c346a0b28ecc",
+          "relation": "b829d2df-305b-449e-9891-8290ab1ddb4c",
+          "revision": "e32640a3-d570-419b-9ee4-190d7da234d7",
+          "source": "0315f82a-84c6-49e8-964b-845371061293",
+          "sourceRevision": "0f6503e1-f784-4f85-85fe-039d74eee5a2",
+          "pmid": "39544239",
+          "pmcid": "PMC11560754",
+          "anchorOrigin": "snapshot",
+          "block": "s2_14",
+          "position": 1,
+          "column": null,
+          "document": "e289b4a6f33ede42dd73876a6b9289350e838f41041c95f8b707b050ee6ef7e0",
+          "excerpt": "f2ea821a4d152de654c515bcce1f6f8882013add915544c95b4f14d68c38ee6d",
+          "direction": "supports",
+          "author": "Huang",
+          "year": "2024",
+          "locator": {
+            "fr": "Subgroup analysis based on heterogeneity of control samples · ¶ 1",
+            "en": "Subgroup analysis based on heterogeneity of control samples · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres affections",
+            "en": "Other conditions"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Concentration vs Autres affections · différence moyenne standardisée de 1,07 (IC à 95 % de 0,50 à 1,64) · I² = 88,0 %",
+            "en": "Concentration vs Other conditions · standardised mean difference 1.07 (95% CI 0.50 to 1.64) · I² = 88.0%"
+          },
+          "i2": 88
+        }
+      ]
+    },
+    {
+      "slug": "tp53-rs1042522",
+      "entity": "f79abf9e-08d2-43f8-8671-a53867c8adbe",
+      "question": {
+        "fr": "Endométriose et TP53 rs1042522 — que rapporte la revue ?",
+        "en": "Endometriosis and TP53 rs1042522 — what did the review find?"
+      },
+      "answer": {
+        "fr": "GG est moins fréquent chez les cas. Pour GC, le seuil des auteurs n’est pas atteint.",
+        "en": "GG is less frequent in cases. GC does not meet the authors’ threshold."
+      },
+      "limits": {
+        "fr": "Pour GC, l’intervalle à 95 % exclut 1 mais les auteurs retiennent un seuil de 1 %. Hétérogénéité.",
+        "en": "For GC the 95% interval excludes 1 but the authors use a 1% threshold. Heterogeneity."
+      },
+      "alerts": [
+        {
+          "fr": "Pour GC, l’intervalle à 95 % exclut 1 mais les auteurs retiennent un seuil de 1 %. Hétérogénéité. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "For GC the 95% interval excludes 1 but the authors use a 1% threshold. Heterogeneity. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "edbf8d136c2ea701",
+          "relation": "8dc5365b-bbd0-4046-b420-e5fc1f4a6fed",
+          "revision": "6ca9c589-ea85-43e6-b2bb-d686ac6fee2a",
+          "source": "e31c788f-478f-4479-8c40-3d97f1ac8223",
+          "sourceRevision": "bbcf74b7-5f84-4e78-badc-ad1039fff92e",
+          "pmid": "36438681",
+          "pmcid": "PMC9699769",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 613,
+          "contextKind": "paragraph",
+          "block": "sec3.3.1",
+          "position": 1,
+          "column": null,
+          "document": "de5643099971be4ce725a163813b070014bff5797756ec441c3f8b9ab88d7708",
+          "excerpt": "c4ca606dbe8101a057de41c10b643b97ca2ba951585142c07eeba1ba77e13a4c",
+          "direction": "neutral",
+          "author": "Ma",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3.1. GG Genotype Frequency · ¶ 1",
+            "en": "3.3.1. GG Genotype Frequency · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Fréquence GG · odds ratio de 0,56 (IC à 95 % de 0,38 à 0,92) · I² = 79,0 %",
+            "en": "GG frequency · odds ratio 0.56 (95% CI 0.38 to 0.92) · I² = 79.0%"
+          },
+          "i2": 79
+        },
+        {
+          "claim": "744ad7ce59be7eb7",
+          "relation": "b5fbf815-4068-4d9b-8b2d-88e840535e78",
+          "revision": "0c19a537-4c9c-4e4b-b1d5-86d69c448800",
+          "source": "e31c788f-478f-4479-8c40-3d97f1ac8223",
+          "sourceRevision": "bbcf74b7-5f84-4e78-badc-ad1039fff92e",
+          "pmid": "36438681",
+          "pmcid": "PMC9699769",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 583,
+          "contextKind": "paragraph",
+          "block": "sec3.3.2",
+          "position": 1,
+          "column": null,
+          "document": "de5643099971be4ce725a163813b070014bff5797756ec441c3f8b9ab88d7708",
+          "excerpt": "9709e0cdc1765b56699b00471cc1f9526ba09285be2d527ef1bddb245fa0d584",
+          "direction": "neutral",
+          "author": "Ma",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3.2. GC Genotype Frequency · ¶ 1",
+            "en": "3.3.2. GC Genotype Frequency · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Fréquence GC · odds ratio de 1,17 (IC à 95 % de 1,01 à 1,36) · I² = 31,0 %",
+            "en": "GC frequency · odds ratio 1.17 (95% CI 1.01 to 1.36) · I² = 31.0%"
+          },
+          "i2": 31
+        }
+      ]
+    },
+    {
+      "slug": "esr2-rs4986938",
+      "entity": "6e27c2a8-845c-4916-a4af-187e95c01262",
+      "question": {
+        "fr": "Endométriose et ESR2 rs4986938 — que rapporte la revue ?",
+        "en": "Endometriosis and ESR2 rs4986938 — what did the review find?"
+      },
+      "answer": {
+        "fr": "Infertilité liée à l’endométriose — estimation plus élevée. Stades III et IV — écart incertain.",
+        "en": "Endometriosis-associated infertility — higher estimate. Stages III and IV — uncertain difference."
+      },
+      "limits": {
+        "fr": "Modèle dominant. Seule la deuxième analyse compare les patientes entre elles.",
+        "en": "Dominant model. Only the second analysis compares cases with one another."
+      },
+      "alerts": [
+        {
+          "fr": "Modèle dominant. Seule la deuxième analyse compare les patientes entre elles. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Dominant model. Only the second analysis compares cases with one another. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e68359fd924a024b",
+          "relation": "80f583f0-030f-42b5-baaf-19ec06d713c1",
+          "revision": "928457f1-20ec-4773-9b56-f79ebf820dde",
+          "source": "92e57e2f-baab-4e19-bc1b-d9866f455fb7",
+          "sourceRevision": "6217cb08-b2a2-467f-a585-f758afefc60a",
+          "pmid": "25257822",
+          "pmcid": "PMC4179845",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 3996,
+          "contextKind": "paragraph",
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "64f2f7f257e7b6d2643b71417132111a43e92de4fea0e641f9093a4b06820121",
+          "excerpt": "8cb35cc1ea3ae34372e360ef08d824b583e86da2c39cdd1e74ce1640a7981256",
+          "direction": "supports",
+          "author": "Guo",
+          "year": "2014",
+          "locator": {
+            "fr": "ER-β rs4986938 polymorphism · ¶ 1",
+            "en": "ER-β rs4986938 polymorphism · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Infertilité liée à l’endométriose · odds ratio de 1,83 (IC à 95 % de 1,26 à 2,67) · I² non vérifié pour cette estimation",
+            "en": "Endometriosis-associated infertility · odds ratio 1.83 (95% CI 1.26 to 2.67) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7471c098f08eaa69",
+          "relation": "8c531b65-4f2c-4320-887c-18ded09239e3",
+          "revision": "bc3e1fb4-a63b-469a-ab7d-e793ac1ea996",
+          "source": "92e57e2f-baab-4e19-bc1b-d9866f455fb7",
+          "sourceRevision": "6217cb08-b2a2-467f-a585-f758afefc60a",
+          "pmid": "25257822",
+          "pmcid": "PMC4179845",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 3996,
+          "contextKind": "paragraph",
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "64f2f7f257e7b6d2643b71417132111a43e92de4fea0e641f9093a4b06820121",
+          "excerpt": "8cb35cc1ea3ae34372e360ef08d824b583e86da2c39cdd1e74ce1640a7981256",
+          "direction": "neutral",
+          "author": "Guo",
+          "year": "2014",
+          "locator": {
+            "fr": "ER-β rs4986938 polymorphism · ¶ 1",
+            "en": "ER-β rs4986938 polymorphism · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stades I et II",
+            "en": "Stages I and II"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Stades III et IV · odds ratio de 1,01 (IC à 95 % de 0,69 à 1,49) · I² non vérifié pour cette estimation",
+            "en": "Stages III and IV · odds ratio 1.01 (95% CI 0.69 to 1.49) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

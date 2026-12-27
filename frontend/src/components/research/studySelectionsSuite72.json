@@ -1,0 +1,696 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "ecfed2a41e68f5b90cf431ec7d1e71a601ddfd5124c747361fa642098392205f",
+  "topics": [
+    {
+      "slug": "central-nervous-system-depressant",
+      "entity": "845ae636-193e-4078-b9c5-086c152a245b",
+      "question": {
+        "fr": "Fibromyalgie et dépresseurs du système nerveux central — que rapporte la revue ?",
+        "en": "Fibromyalgia and central nervous system depressants — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les écarts moyens restent en dessous des seuils d’importance clinique retenus.",
+        "en": "Mean differences remain below the review’s clinical importance thresholds."
+      },
+      "limits": {
+        "fr": "Seuils de la revue de 2 points pour la douleur et 14 pour le FIQ. La HAS aborde ici l’acupuncture, sans évaluer ces médicaments.",
+        "en": "Review thresholds were 2 points for pain and 14 for FIQ. The HAS passage covers acupuncture, not these drugs."
+      },
+      "alerts": [
+        {
+          "fr": "Seuils de la revue de 2 points pour la douleur et 14 pour le FIQ. La HAS aborde ici l’acupuncture, sans évaluer ces médicaments. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Review thresholds were 2 points for pain and 14 for FIQ. The HAS passage covers acupuncture, not these drugs. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "512baecb8e92c2d0",
+          "relation": "d58d5eb8-3aef-48b4-89e7-0690032ca579",
+          "revision": "ad4f907e-2914-4daf-b3e8-cfa12a2cfca9",
+          "source": "ff2c501e-e8ed-46d0-98c7-b16a6be2cdb3",
+          "sourceRevision": "1d0ef2d3-84bc-4fff-816a-ccc96d25a925",
+          "pmid": "33104162",
+          "pmcid": "PMC7589080",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 940,
+          "contextKind": "paragraph",
+          "block": "ab-ioi200082-10",
+          "position": 1,
+          "column": null,
+          "document": "16ed2b92abc16fca51e47727027c2e98214e3674810dc6fe013bd6cbb505ca31",
+          "excerpt": "67dd12aa098ba53e3582bd3631b4fe1ccb0054f1140207637d4627e340eb50d7",
+          "direction": "supports",
+          "author": "Mascarenhas",
+          "year": "2020",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Entre 3 et 12 mois",
+            "en": "Between 3 and 12 months"
+          },
+          "finding": {
+            "fr": "Douleur sur 10 · différence moyenne pondérée de −1,2 (IC à 95 % de −1,6 à −0,8) · I² non vérifié pour cette estimation",
+            "en": "Pain out of 10 · weighted mean difference −1.2 (95% CI −1.6 to −0.8) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e5397140a87589c4",
+          "relation": "60a79e80-cffa-4c6b-98d2-64adb0d1c65b",
+          "revision": "70a9d7da-b0bf-461b-8f77-cd44f8fad55b",
+          "source": "ff2c501e-e8ed-46d0-98c7-b16a6be2cdb3",
+          "sourceRevision": "1d0ef2d3-84bc-4fff-816a-ccc96d25a925",
+          "pmid": "33104162",
+          "pmcid": "PMC7589080",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 940,
+          "contextKind": "paragraph",
+          "block": "ab-ioi200082-10",
+          "position": 1,
+          "column": null,
+          "document": "16ed2b92abc16fca51e47727027c2e98214e3674810dc6fe013bd6cbb505ca31",
+          "excerpt": "67dd12aa098ba53e3582bd3631b4fe1ccb0054f1140207637d4627e340eb50d7",
+          "direction": "supports",
+          "author": "Mascarenhas",
+          "year": "2020",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Entre 3 et 12 mois",
+            "en": "Between 3 and 12 months"
+          },
+          "finding": {
+            "fr": "Impact FIQ sur 100 · différence moyenne pondérée de −8,7 (IC à 95 % de −11,3 à −6,0) · I² non vérifié pour cette estimation",
+            "en": "FIQ impact out of 100 · weighted mean difference −8.7 (95% CI −11.3 to −6.0) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "facet-thermal-radiofrequency-denervation",
+      "entity": "307ad8c8-4c23-4543-86b0-6d2a29492c20",
+      "question": {
+        "fr": "Lombalgie chronique · dénervation thermique par radiofréquence des facettes — que rapporte la revue ?",
+        "en": "Chronic low back pain · thermal radiofrequency facet denervation — what did the review find?"
+      },
+      "answer": {
+        "fr": "La variation publiée est de 3,43 à six mois et 3,68 à douze mois. Elle n’isole pas un effet du geste.",
+        "en": "Reported change was 3.43 at six months and 3.68 at twelve months. It cannot isolate a procedure effect."
+      },
+      "limits": {
+        "fr": "Changements dans les seuls bras traités. Les essais inclus diffèrent selon l’échéance.",
+        "en": "Within-treatment changes only. Included trials differ by time point."
+      },
+      "alerts": [
+        {
+          "fr": "Changements dans les seuls bras traités. Les essais inclus diffèrent selon l’échéance. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Within-treatment changes only. Included trials differ by time point. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9197073d4e4033fa",
+          "relation": "6ff17e9c-8f71-4512-8750-edf1b99324b0",
+          "revision": "a0052ecb-de73-4858-be5b-164f5f8762a8",
+          "source": "69a7c716-b860-46e0-86f6-d916d2906446",
+          "sourceRevision": "f1d45789-7ee2-424f-83ff-205d04d39511",
+          "pmid": "34531682",
+          "pmcid": "PMC8439627",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 251,
+          "contextKind": "paragraph",
+          "block": "s0003-s2006",
+          "position": 2,
+          "column": null,
+          "document": "7db4a9c9b23d90bce3437103965f755304cf8e7b78e8aa3c70ebce652a528fa6",
+          "excerpt": "a67692925b411a6811244ca344dcd3b1d332e6311dd7bb52dc97bdf2b504c2d1",
+          "direction": "neutral",
+          "author": "Janapala",
+          "year": "2021",
+          "locator": {
+            "fr": "Single-Arm Meta-Analysis · ¶ 2",
+            "en": "Single-Arm Meta-Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "6 mois",
+            "en": "6 months"
+          },
+          "finding": {
+            "fr": "Variation de la douleur sur échelle visuelle · variation moyenne de 3,43 (IC à 95 % de 2,66 à 4,19) · I² non vérifié pour cette estimation",
+            "en": "Change in visual analogue pain · mean change 3.43 (95% CI 2.66 to 4.19) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9197073d4e4033fa",
+          "relation": "40196e77-b014-4b56-802a-5096618073cf",
+          "revision": "e1e04207-8f5a-4651-97e9-3539aa83ccd7",
+          "source": "69a7c716-b860-46e0-86f6-d916d2906446",
+          "sourceRevision": "f1d45789-7ee2-424f-83ff-205d04d39511",
+          "pmid": "34531682",
+          "pmcid": "PMC8439627",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 389,
+          "contextKind": "paragraph",
+          "block": "s0003-s2006",
+          "position": 3,
+          "column": null,
+          "document": "7db4a9c9b23d90bce3437103965f755304cf8e7b78e8aa3c70ebce652a528fa6",
+          "excerpt": "6d74d445f15dadcf0d6f6f1fdf3039e56610fcf0a599c8e67856fda7d770e8ce",
+          "direction": "neutral",
+          "author": "Janapala",
+          "year": "2021",
+          "locator": {
+            "fr": "Single-Arm Meta-Analysis · ¶ 3",
+            "en": "Single-Arm Meta-Analysis · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "12 mois",
+            "en": "12 months"
+          },
+          "finding": {
+            "fr": "Variation de la douleur sur échelle visuelle · variation moyenne de 3,68 (IC à 95 % de 2,34 à 5,02) · I² non vérifié pour cette estimation",
+            "en": "Change in visual analogue pain · mean change 3.68 (95% CI 2.34 to 5.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "somatic-cell-therapy",
+      "entity": "94653b1d-1c40-4fb3-a113-b838f7977f43",
+      "question": {
+        "fr": "Lombalgie chronique · injections de cellules somatiques — que rapporte la revue ?",
+        "en": "Chronic low back pain · somatic cell injections — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur (Dernier suivi, 2 à 36 mois) — estimation plus basse. Douleur (1 mois) — écart incertain.",
+        "en": "Pain (Last follow-up, 2–36 months) — lower estimate. Pain (1 month) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Le dernier suivi couvre des échéances différentes. Les causes de douleur et les témoins varient.",
+        "en": "Last follow-up spans different times. Pain causes and controls vary."
+      },
+      "alerts": [
+        {
+          "fr": "Le dernier suivi couvre des échéances différentes. Les causes de douleur et les témoins varient.",
+          "en": "Last follow-up spans different times. Pain causes and controls vary."
+        },
+        {
+          "fr": "Le dernier suivi couvre des échéances différentes. Les causes de douleur et les témoins varient. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Last follow-up spans different times. Pain causes and controls vary. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9276253571f4d47f",
+          "relation": "693fddeb-b6c2-4012-99c1-c7f47b82f522",
+          "revision": "674e77a5-548c-4869-97cd-285bd53574c5",
+          "source": "65dff1d2-1020-46d7-8be6-f2bad4652bb4",
+          "sourceRevision": "bfa826b4-05e3-4389-bf64-5e3f5dd49c38",
+          "pmid": "40999526",
+          "pmcid": "PMC12465977",
+          "anchorOrigin": "snapshot",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "d5b04445fb46d612f1b4f2be3933100cae8b8c2c4aff0b399776031c1dc55f0d",
+          "excerpt": "098f7afa32bd44f134a17aece3459c89e20fd3532d18b0f526a20c05fdc87f9b",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2025",
+          "locator": {
+            "fr": "VAS score · ¶ 1",
+            "en": "VAS score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Injection témoin ou observation",
+            "en": "Control injection or observation"
+          },
+          "timeframe": {
+            "fr": "Dernier suivi, 2 à 36 mois",
+            "en": "Last follow-up, 2–36 months"
+          },
+          "finding": {
+            "fr": "Douleur (Dernier suivi, 2 à 36 mois) · différence moyenne pondérée de −12,04 (IC à 95 % de −17,35 à −6,72) · I² non vérifié pour cette estimation",
+            "en": "Pain (Last follow-up, 2–36 months) · weighted mean difference −12.04 (95% CI −17.35 to −6.72) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9276253571f4d47f",
+          "relation": "63a3c212-8cbe-45fc-beea-1faeffd98ebc",
+          "revision": "f0962122-379e-4ffb-b200-b9b61eb16266",
+          "source": "65dff1d2-1020-46d7-8be6-f2bad4652bb4",
+          "sourceRevision": "bfa826b4-05e3-4389-bf64-5e3f5dd49c38",
+          "pmid": "40999526",
+          "pmcid": "PMC12465977",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1005,
+          "contextKind": "paragraph",
+          "block": "Sec14",
+          "position": 1,
+          "column": null,
+          "document": "d5b04445fb46d612f1b4f2be3933100cae8b8c2c4aff0b399776031c1dc55f0d",
+          "excerpt": "58b71b8d2fd7530a57026a6f1e4d386c29c38716d79d2ddce257f8c4bd29699a",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2025",
+          "locator": {
+            "fr": "Time subgroup of VAS · ¶ 1",
+            "en": "Time subgroup of VAS · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Injection témoin ou observation",
+            "en": "Control injection or observation"
+          },
+          "timeframe": {
+            "fr": "1 mois",
+            "en": "1 month"
+          },
+          "finding": {
+            "fr": "Douleur (1 mois) · différence moyenne de 0,63 (IC à 95 % de −8,30 à 9,55) · I² non vérifié pour cette estimation",
+            "en": "Pain (1 month) · mean difference 0.63 (95% CI −8.30 to 9.55) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "intra-articular-facet-joint-injection-of-active-substances",
+      "entity": "b24645b1-8b7d-4cfe-b741-3dc8167e8930",
+      "question": {
+        "fr": "Lombalgie chronique · injection facettaire de produits actifs — que rapporte la revue ?",
+        "en": "Chronic low back pain · intra-articular facet injections of active agents — what did the review find?"
+      },
+      "answer": {
+        "fr": "Douleur (Dans l’heure) — écart incertain. Douleur (1 à 1,5 mois) — écart incertain.",
+        "en": "Pain (Within one hour) — uncertain difference. Pain (1–1.5 months) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Peu d’études et écarts-types partiellement imputés.",
+        "en": "Few studies and some imputed standard deviations."
+      },
+      "alerts": [
+        {
+          "fr": "Peu d’études et écarts-types partiellement imputés. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Few studies and some imputed standard deviations. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "de45233045a51085",
+          "relation": "440654ea-5477-41eb-bae7-1b8c05737a49",
+          "revision": "67e089d5-b233-4ca8-ab25-7bc734d597d9",
+          "source": "1d6f20ba-8c81-452a-892e-070bf4ca00b9",
+          "sourceRevision": "d29dd88e-f3b8-48fc-8e35-4358a6a9a6d8",
+          "pmid": "37374242",
+          "pmcid": "PMC10302348",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 801,
+          "contextKind": "paragraph",
+          "block": "sec3dot5-medicina-59-01038",
+          "position": 1,
+          "column": null,
+          "document": "aa790f4cd29d4fa4532cdc9c608519f8d1ccd67a437b5f4da5f7893a35d7b932",
+          "excerpt": "1c66c3e256de36c30882b10f53b3786e4b7619d074c9e18eb6a0dde6b4ba0098",
+          "direction": "neutral",
+          "author": "Suputtitada",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5. Quantitative Analysis · ¶ 1",
+            "en": "3.5. Quantitative Analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sérum physiologique intra-articulaire",
+            "en": "Intra-articular saline"
+          },
+          "timeframe": {
+            "fr": "Dans l’heure",
+            "en": "Within one hour"
+          },
+          "finding": {
+            "fr": "Douleur (Dans l’heure) · différence moyenne de 2,43 (IC à 95 % de −11,61 à 16,50) · I² non vérifié pour cette estimation",
+            "en": "Pain (Within one hour) · mean difference 2.43 (95% CI −11.61 to 16.50) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "de45233045a51085",
+          "relation": "6647aa6a-2d34-434f-92d5-32648885c257",
+          "revision": "3716ca29-46ea-4398-a1fc-78d724aa976b",
+          "source": "1d6f20ba-8c81-452a-892e-070bf4ca00b9",
+          "sourceRevision": "d29dd88e-f3b8-48fc-8e35-4358a6a9a6d8",
+          "pmid": "37374242",
+          "pmcid": "PMC10302348",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 544,
+          "contextKind": "paragraph",
+          "block": "sec3dot5-medicina-59-01038",
+          "position": 2,
+          "column": null,
+          "document": "aa790f4cd29d4fa4532cdc9c608519f8d1ccd67a437b5f4da5f7893a35d7b932",
+          "excerpt": "1f0a643e7d7a403088b203aef9b07d8f6bdcdbc48df10dcfcd34eef3d9018207",
+          "direction": "neutral",
+          "author": "Suputtitada",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5. Quantitative Analysis · ¶ 2",
+            "en": "3.5. Quantitative Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sérum physiologique intra-articulaire",
+            "en": "Intra-articular saline"
+          },
+          "timeframe": {
+            "fr": "1 à 1,5 mois",
+            "en": "1–1.5 months"
+          },
+          "finding": {
+            "fr": "Douleur (1 à 1,5 mois) · différence moyenne de −0,63 (IC à 95 % de −7,97 à 6,72) · I² non vérifié pour cette estimation",
+            "en": "Pain (1–1.5 months) · mean difference −0.63 (95% CI −7.97 to 6.72) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pharmacological-intervention",
+      "entity": "9f8086cd-ae0a-4008-9db7-d228970e4a04",
+      "question": {
+        "fr": "Lombalgie chronique · médicaments et sommeil — que rapporte la revue ?",
+        "en": "Chronic low back pain · medication and sleep — what did the review find?"
+      },
+      "answer": {
+        "fr": "Le faible écart de qualité du sommeil est fragile. L’écart d’insomnie reste incertain.",
+        "en": "The small sleep quality difference is fragile. The insomnia difference remains uncertain."
+      },
+      "limits": {
+        "fr": "Très faible certitude. La qualité du sommeil dépend d’une étude dans l’analyse de sensibilité. Deux essais de duloxétine pour l’insomnie.",
+        "en": "Very low certainty. The sleep quality result depends on one study in sensitivity analysis. Both insomnia trials studied duloxetine."
+      },
+      "alerts": [
+        {
+          "fr": "Très faible certitude. La qualité du sommeil dépend d’une étude dans l’analyse de sensibilité. Deux essais de duloxétine pour l’insomnie. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Very low certainty. The sleep quality result depends on one study in sensitivity analysis. Both insomnia trials studied duloxetine. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d971887da8d3a038",
+          "relation": "a1b652bd-5fe1-4347-9f18-f61af80d4968",
+          "revision": "a38d9d3e-5941-44f2-b2fe-993be350973a",
+          "source": "3ff2603d-0f2a-4451-b803-08a34663abd9",
+          "sourceRevision": "c32e1fd3-b0e8-44d9-9422-db5bb697d5db",
+          "pmid": "36425870",
+          "pmcid": "PMC9678954",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 120,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 2,
+          "column": null,
+          "document": "5d8d890bc12d2292de9993540b78f19c227fe44182a5954df8cafac074514266",
+          "excerpt": "7293ec5d3316bda833a2c8281c8e912d9faff0133d1b5a987376482c1e9ad34b",
+          "direction": "supports",
+          "author": "Craige",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2",
+            "en": "Table 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Qualité du sommeil · g de Hedges de −0,39 (IC à 95 % de −0,66 à −0,12) · I² non vérifié pour cette estimation",
+            "en": "Sleep quality · Hedges’ g −0.39 (95% CI −0.66 to −0.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1c561e56e969245b",
+          "relation": "252184bf-95c8-49d1-97b5-d8a7e2b2339f",
+          "revision": "063dfa4b-6de9-415c-b446-2d2bbd2dc860",
+          "source": "3ff2603d-0f2a-4451-b803-08a34663abd9",
+          "sourceRevision": "c32e1fd3-b0e8-44d9-9422-db5bb697d5db",
+          "pmid": "36425870",
+          "pmcid": "PMC9678954",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 116,
+          "contextKind": "row",
+          "block": "tbl2",
+          "position": 3,
+          "column": null,
+          "document": "5d8d890bc12d2292de9993540b78f19c227fe44182a5954df8cafac074514266",
+          "excerpt": "e8f6c63cf1914dda6b89020c6a5f5c8c0f5d186a97fe23508a66f687ac7acd3c",
+          "direction": "neutral",
+          "author": "Craige",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Sévérité de l’insomnie · g de Hedges de −0,10 (IC à 95 % de −0,30 à 0,10) · I² non vérifié pour cette estimation",
+            "en": "Insomnia severity · Hedges’ g −0.10 (95% CI −0.30 to 0.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "multifidus-fat-infiltration",
+      "entity": "2b238c26-7857-4586-a9e7-0a6ba054d5be",
+      "question": {
+        "fr": "Lombalgie chronique · infiltration graisseuse du multifide — que rapporte la revue ?",
+        "en": "Chronic low back pain · multifidus fat infiltration — what did the review find?"
+      },
+      "answer": {
+        "fr": "L3–L4 — estimation plus élevée. L4–L5 — estimation plus élevée.",
+        "en": "L3–L4 — higher estimate. L4–L5 — higher estimate."
+      },
+      "limits": {
+        "fr": "Techniques d’imagerie variables. L’association ne précise pas le sens causal.",
+        "en": "Imaging methods varied. Association cannot establish causal direction."
+      },
+      "alerts": [
+        {
+          "fr": "Techniques d’imagerie variables. L’association ne précise pas le sens causal.",
+          "en": "Imaging methods varied. Association cannot establish causal direction."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b4a8b107e1c3d710",
+          "relation": "650ffc33-3187-416e-b512-0fb50f67d2b6",
+          "revision": "22b9a4df-3f0f-43bc-a50e-785cf088688b",
+          "source": "aa36db52-9656-4b32-952a-4f0a3b798d46",
+          "sourceRevision": "c0761699-b974-453c-96db-7c61d68832f7",
+          "pmid": "41148279",
+          "pmcid": "PMC13241407",
+          "anchorOrigin": "snapshot",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "3b84245bb15015bf9c782edcaeb5b6c84a0ac421381cccfaabea2815fe74bb55",
+          "excerpt": "41dee93ed7d417c4ccaae2138f518e58f0fd6f4525119d4ab885d9bdb0275c14",
+          "direction": "supports",
+          "author": "Kalli",
+          "year": "2025",
+          "locator": {
+            "fr": "Fat infiltration (FI) · ¶ 1",
+            "en": "Fat infiltration (FI) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins asymptomatiques",
+            "en": "Asymptomatic controls"
+          },
+          "timeframe": {
+            "fr": "Imagerie",
+            "en": "Imaging"
+          },
+          "finding": {
+            "fr": "L3–L4 · différence moyenne standardisée de 0,83 (IC à 95 % de 0,16 à 1,51) · I² non vérifié pour cette estimation",
+            "en": "L3–L4 · standardised mean difference 0.83 (95% CI 0.16 to 1.51) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6468a21f1c6d1d3d",
+          "relation": "6b69e2c3-9543-4209-9d04-4c76e6d1cb8c",
+          "revision": "96516802-5d0b-401d-bab7-541b7c3a6b46",
+          "source": "aa36db52-9656-4b32-952a-4f0a3b798d46",
+          "sourceRevision": "c0761699-b974-453c-96db-7c61d68832f7",
+          "pmid": "41148279",
+          "pmcid": "PMC13241407",
+          "anchorOrigin": "snapshot",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "3b84245bb15015bf9c782edcaeb5b6c84a0ac421381cccfaabea2815fe74bb55",
+          "excerpt": "41dee93ed7d417c4ccaae2138f518e58f0fd6f4525119d4ab885d9bdb0275c14",
+          "direction": "supports",
+          "author": "Kalli",
+          "year": "2025",
+          "locator": {
+            "fr": "Fat infiltration (FI) · ¶ 1",
+            "en": "Fat infiltration (FI) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins asymptomatiques",
+            "en": "Asymptomatic controls"
+          },
+          "timeframe": {
+            "fr": "Imagerie",
+            "en": "Imaging"
+          },
+          "finding": {
+            "fr": "L4–L5 · différence moyenne standardisée de 0,58 (IC à 95 % de 0,07 à 1,09) · I² non vérifié pour cette estimation",
+            "en": "L4–L5 · standardised mean difference 0.58 (95% CI 0.07 to 1.09) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "intradiscal-glucocorticoid-injection",
+      "entity": "1854fb58-8dac-4c20-95fc-96c542e15594",
+      "question": {
+        "fr": "Lombalgie chronique · glucocorticoïdes intradiscaux et limitations d’activité — que rapporte la revue ?",
+        "en": "Chronic low back pain · intradiscal glucocorticoids and activity limitations — what did the review find?"
+      },
+      "answer": {
+        "fr": "Limitations d’activité (3 à 6 mois) — écart incertain. Limitations d’activité (Plus de 6 mois) — écart incertain.",
+        "en": "Activity limitations (3–6 months) — uncertain difference. Activity limitations (Over 6 months) — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+          "en": "Wide intervals do not establish equivalence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cc966ee88af39417",
+          "relation": "e28b893a-c962-4e2f-b934-1b29a2bf078b",
+          "revision": "1204a6c1-71a4-4027-bf8f-b76cad6ad024",
+          "source": "2e92f57b-3cdd-489c-9f4f-7573076d3c06",
+          "sourceRevision": "a401cc99-def8-435f-8a12-e62f700e0575",
+          "pmid": "34349845",
+          "pmcid": "PMC8287365",
+          "anchorOrigin": "snapshot",
+          "block": "section16-1759720X211028001",
+          "position": 1,
+          "column": null,
+          "document": "3fae410df05cc3023a38f951660239012ce97f32f4bffbd23fb2ee9f40d19abb",
+          "excerpt": "8cea38fa0c06c2b4ba5b51c367bccfabd1b1bcc0830617b4516a3d7efa84d00a",
+          "direction": "neutral",
+          "author": "Daste",
+          "year": "2021",
+          "locator": {
+            "fr": "Glucocorticoids · ¶ 1",
+            "en": "Glucocorticoids · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Injection placebo",
+            "en": "Placebo injection"
+          },
+          "timeframe": {
+            "fr": "3 à 6 mois",
+            "en": "3–6 months"
+          },
+          "finding": {
+            "fr": "Limitations d’activité (3 à 6 mois) · différence moyenne standardisée de −1,60 (IC à 95 % de −3,51 à 0,32) · I² = 97,0 %",
+            "en": "Activity limitations (3–6 months) · standardised mean difference −1.60 (95% CI −3.51 to 0.32) · I² = 97.0%"
+          },
+          "i2": 97
+        },
+        {
+          "claim": "cc966ee88af39417",
+          "relation": "1512a16f-20fd-4ff5-a5e1-25e0025e174c",
+          "revision": "7fe7ebb6-a891-4db4-9d9d-b7d86528d663",
+          "source": "2e92f57b-3cdd-489c-9f4f-7573076d3c06",
+          "sourceRevision": "a401cc99-def8-435f-8a12-e62f700e0575",
+          "pmid": "34349845",
+          "pmcid": "PMC8287365",
+          "anchorOrigin": "snapshot",
+          "block": "section16-1759720X211028001",
+          "position": 1,
+          "column": null,
+          "document": "3fae410df05cc3023a38f951660239012ce97f32f4bffbd23fb2ee9f40d19abb",
+          "excerpt": "8cea38fa0c06c2b4ba5b51c367bccfabd1b1bcc0830617b4516a3d7efa84d00a",
+          "direction": "neutral",
+          "author": "Daste",
+          "year": "2021",
+          "locator": {
+            "fr": "Glucocorticoids · ¶ 1",
+            "en": "Glucocorticoids · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Injection placebo",
+            "en": "Placebo injection"
+          },
+          "timeframe": {
+            "fr": "Plus de 6 mois",
+            "en": "Over 6 months"
+          },
+          "finding": {
+            "fr": "Limitations d’activité (Plus de 6 mois) · différence moyenne standardisée de −0,63 (IC à 95 % de −1,68 à 0,42) · I² = 96,0 %",
+            "en": "Activity limitations (Over 6 months) · standardised mean difference −0.63 (95% CI −1.68 to 0.42) · I² = 96.0%"
+          },
+          "i2": 96
+        }
+      ]
+    }
+  ]
+}

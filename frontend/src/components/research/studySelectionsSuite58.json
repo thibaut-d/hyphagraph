@@ -1,0 +1,903 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "a6d39e9d0a1f3a7794c5f18eb071239484605a688247c85ede17bdedbd64837b",
+  "topics": [
+    {
+      "slug": "complete-spontaneous-bowel-movements",
+      "entity": "c34d9fe3-7f55-46c0-81ab-66c568ee8eb8",
+      "question": {
+        "fr": "Plécanatide et selles spontanées complètes par semaine dans la constipation — que rapporte la revue ?",
+        "en": "Plecanatide and weekly complete spontaneous bowel movements in constipation — what did the review find?"
+      },
+      "answer": {
+        "fr": "1 mg — estimation plus élevée. 3 mg — estimation plus élevée.",
+        "en": "1 mg — higher estimate. 3 mg — higher estimate."
+      },
+      "limits": {
+        "fr": "Constipation idiopathique et intestin irritable avec constipation regroupés. Pas de comparaison directe des doses.",
+        "en": "Chronic idiopathic constipation and IBS with constipation pooled. No direct dose comparison."
+      },
+      "alerts": [
+        {
+          "fr": "Constipation idiopathique et intestin irritable avec constipation regroupés. Pas de comparaison directe des doses. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Chronic idiopathic constipation and IBS with constipation pooled. No direct dose comparison. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "365d28c0cafbf1f7",
+          "relation": "f7e80863-25d1-4b42-98c3-17f0fb7ddcfb",
+          "revision": "b3a8192c-3e48-4321-9e7d-b11c90660e2b",
+          "source": "e0c0e947-97d6-4331-b183-76f64fa49866",
+          "sourceRevision": "1aa21e6f-590b-4244-a1f1-f62d1133db29",
+          "pmid": "42934540",
+          "pmcid": "PMC13711939",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 320,
+          "contextKind": "paragraph",
+          "block": "Sec21",
+          "position": 2,
+          "column": null,
+          "document": "6734d20fdd81e9e499b6b7af6396579a93b297b18fbd5798aaa4b0a0b2254964",
+          "excerpt": "7ebc9319aec11080698bf52e00ff0d22ee8beaeb94ead55a7d7077e8a23d04c4",
+          "direction": "supports",
+          "author": "Aboelkhier",
+          "year": "2026",
+          "locator": {
+            "fr": "Change in CSBMs per week · ¶ 2",
+            "en": "Change in CSBMs per week · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "1 mg · différence moyenne de 0,75 (IC à 95 % de 0,66 à 0,84) · I² non vérifié pour cette estimation",
+            "en": "1 mg · mean difference 0.75 (95% CI 0.66 to 0.84) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "365d28c0cafbf1f7",
+          "relation": "52f32f2a-27c0-4ba1-89d3-412087a6bc18",
+          "revision": "2895d5e6-aa82-4fe6-8308-e6079a034907",
+          "source": "e0c0e947-97d6-4331-b183-76f64fa49866",
+          "sourceRevision": "1aa21e6f-590b-4244-a1f1-f62d1133db29",
+          "pmid": "42934540",
+          "pmcid": "PMC13711939",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 320,
+          "contextKind": "paragraph",
+          "block": "Sec21",
+          "position": 2,
+          "column": null,
+          "document": "6734d20fdd81e9e499b6b7af6396579a93b297b18fbd5798aaa4b0a0b2254964",
+          "excerpt": "7ebc9319aec11080698bf52e00ff0d22ee8beaeb94ead55a7d7077e8a23d04c4",
+          "direction": "supports",
+          "author": "Aboelkhier",
+          "year": "2026",
+          "locator": {
+            "fr": "Change in CSBMs per week · ¶ 2",
+            "en": "Change in CSBMs per week · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "3 mg · différence moyenne de 0,92 (IC à 95 % de 0,69 à 1,14) · I² non vérifié pour cette estimation",
+            "en": "3 mg · mean difference 0.92 (95% CI 0.69 to 1.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "spontaneous-bowel-movements",
+      "entity": "0e1fd14f-3176-4f5d-b570-cb875c0039f2",
+      "question": {
+        "fr": "Plécanatide et selles spontanées par semaine dans la constipation — que rapporte la revue ?",
+        "en": "Plecanatide and weekly spontaneous bowel movements in constipation — what did the review find?"
+      },
+      "answer": {
+        "fr": "0,3 mg — estimation plus élevée. 1 mg — estimation plus élevée.",
+        "en": "0.3 mg — higher estimate. 1 mg — higher estimate."
+      },
+      "limits": {
+        "fr": "Les populations constipées sont regroupées. Ce critère ne requiert pas une évacuation complète.",
+        "en": "Constipated populations were pooled. This outcome does not require complete evacuation."
+      },
+      "alerts": [
+        {
+          "fr": "Les populations constipées sont regroupées. Ce critère ne requiert pas une évacuation complète. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Constipated populations were pooled. This outcome does not require complete evacuation. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "50f4fdfa079a60f2",
+          "relation": "258beb9e-b759-4235-b85e-e7b8be74589c",
+          "revision": "f68350b9-6da4-4c42-8970-06a57425bfc8",
+          "source": "e0c0e947-97d6-4331-b183-76f64fa49866",
+          "sourceRevision": "1aa21e6f-590b-4244-a1f1-f62d1133db29",
+          "pmid": "42934540",
+          "pmcid": "PMC13711939",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 174,
+          "contextKind": "paragraph",
+          "block": "Sec22",
+          "position": 3,
+          "column": null,
+          "document": "6734d20fdd81e9e499b6b7af6396579a93b297b18fbd5798aaa4b0a0b2254964",
+          "excerpt": "fcdbeba854f9e0a36a96e40a9e78bbce5a665435457cbe879ac4135fc170422f",
+          "direction": "supports",
+          "author": "Aboelkhier",
+          "year": "2026",
+          "locator": {
+            "fr": "Change in SBMs per week · ¶ 3",
+            "en": "Change in SBMs per week · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "0,3 mg · différence moyenne de 0,67 (IC à 95 % de 0,45 à 0,89) · I² non vérifié pour cette estimation",
+            "en": "0.3 mg · mean difference 0.67 (95% CI 0.45 to 0.89) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "50f4fdfa079a60f2",
+          "relation": "7210f687-0523-4188-8279-2877070cab18",
+          "revision": "6aeab8a6-ab55-4b95-9bb6-bbd21d15a6c6",
+          "source": "e0c0e947-97d6-4331-b183-76f64fa49866",
+          "sourceRevision": "1aa21e6f-590b-4244-a1f1-f62d1133db29",
+          "pmid": "42934540",
+          "pmcid": "PMC13711939",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 174,
+          "contextKind": "paragraph",
+          "block": "Sec22",
+          "position": 3,
+          "column": null,
+          "document": "6734d20fdd81e9e499b6b7af6396579a93b297b18fbd5798aaa4b0a0b2254964",
+          "excerpt": "fcdbeba854f9e0a36a96e40a9e78bbce5a665435457cbe879ac4135fc170422f",
+          "direction": "supports",
+          "author": "Aboelkhier",
+          "year": "2026",
+          "locator": {
+            "fr": "Change in SBMs per week · ¶ 3",
+            "en": "Change in SBMs per week · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "1 mg · différence moyenne de 0,97 (IC à 95 % de 0,76 à 1,18) · I² non vérifié pour cette estimation",
+            "en": "1 mg · mean difference 0.97 (95% CI 0.76 to 1.18) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "plecanatide",
+      "entity": "eabf3e81-7415-4fc0-82a8-d0169bebcce1",
+      "question": {
+        "fr": "Plécanatide et événements indésirables pendant le traitement de la constipation — que rapporte la revue ?",
+        "en": "Plecanatide and adverse events during constipation treatment — what did the review find?"
+      },
+      "answer": {
+        "fr": "Événements sous 1 mg — estimation plus élevée. Événements sous 3 mg — estimation plus élevée.",
+        "en": "Events with 1 mg — higher estimate. Events with 3 mg — higher estimate."
+      },
+      "limits": {
+        "fr": "Événements survenus sous traitement, sans attribution causale systématique. Doses comparées au placebo séparément.",
+        "en": "Treatment-emergent events need not be causally related. Each dose was compared separately with placebo."
+      },
+      "alerts": [
+        {
+          "fr": "Événements survenus sous traitement, sans attribution causale systématique. Doses comparées au placebo séparément. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Treatment-emergent events need not be causally related. Each dose was compared separately with placebo. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4fc19f4e4226cb97",
+          "relation": "577c047c-1877-423b-a8d0-9fd8e4b3bb6e",
+          "revision": "5203df9b-1352-462f-9068-737007c07cc3",
+          "source": "e0c0e947-97d6-4331-b183-76f64fa49866",
+          "sourceRevision": "1aa21e6f-590b-4244-a1f1-f62d1133db29",
+          "pmid": "42934540",
+          "pmcid": "PMC13711939",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 184,
+          "contextKind": "paragraph",
+          "block": "Sec29",
+          "position": 2,
+          "column": null,
+          "document": "6734d20fdd81e9e499b6b7af6396579a93b297b18fbd5798aaa4b0a0b2254964",
+          "excerpt": "450d9ed53e46156d24b617912127a0b2b14ea742581039ff493a92587d6e2a25",
+          "direction": "supports",
+          "author": "Aboelkhier",
+          "year": "2026",
+          "locator": {
+            "fr": "Patients with TEAE(s) · ¶ 2",
+            "en": "Patients with TEAE(s) · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Pendant le traitement",
+            "en": "During treatment"
+          },
+          "finding": {
+            "fr": "Événements sous 1 mg · risque relatif de 1,55 (IC à 95 % de 1,05 à 2,29) · I² non vérifié pour cette estimation",
+            "en": "Events with 1 mg · risk ratio 1.55 (95% CI 1.05 to 2.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4fc19f4e4226cb97",
+          "relation": "81fd39c5-d364-4c6b-9337-d1fcef877fca",
+          "revision": "ee42bc5b-502f-476c-b52c-3432ace7f3c6",
+          "source": "e0c0e947-97d6-4331-b183-76f64fa49866",
+          "sourceRevision": "1aa21e6f-590b-4244-a1f1-f62d1133db29",
+          "pmid": "42934540",
+          "pmcid": "PMC13711939",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 184,
+          "contextKind": "paragraph",
+          "block": "Sec29",
+          "position": 2,
+          "column": null,
+          "document": "6734d20fdd81e9e499b6b7af6396579a93b297b18fbd5798aaa4b0a0b2254964",
+          "excerpt": "450d9ed53e46156d24b617912127a0b2b14ea742581039ff493a92587d6e2a25",
+          "direction": "supports",
+          "author": "Aboelkhier",
+          "year": "2026",
+          "locator": {
+            "fr": "Patients with TEAE(s) · ¶ 2",
+            "en": "Patients with TEAE(s) · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Pendant le traitement",
+            "en": "During treatment"
+          },
+          "finding": {
+            "fr": "Événements sous 3 mg · risque relatif de 1,27 (IC à 95 % de 1,07 à 1,52) · I² non vérifié pour cette estimation",
+            "en": "Events with 3 mg · risk ratio 1.27 (95% CI 1.07 to 1.52) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "stool-frequency-and-consistency",
+      "entity": "f6e76aae-998f-41fa-982f-edb4188d6edb",
+      "question": {
+        "fr": "Intestin irritable · pinavérium et fréquence ou consistance des selles — que rapporte la revue ?",
+        "en": "IBS · pinaverium and stool frequency or consistency — what did the review find?"
+      },
+      "answer": {
+        "fr": "Amélioration du score — estimation plus élevée. Répondeurs — estimation plus élevée.",
+        "en": "Score improvement — higher estimate. Responders — higher estimate."
+      },
+      "limits": {
+        "fr": "Deux expressions du résultat sur sept essais. Les tailles des effets ne se comparent pas directement.",
+        "en": "Two summaries from seven trials. Effect sizes are not directly comparable."
+      },
+      "alerts": [
+        {
+          "fr": "Deux expressions du résultat sur sept essais. Les tailles des effets ne se comparent pas directement. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Two summaries from seven trials. Effect sizes are not directly comparable. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6a8f25da6ff901d9",
+          "relation": "d9ff50d2-3422-476e-aa9d-7925c3dc5b39",
+          "revision": "f266dd9d-1460-4fc8-bdaa-02cfe8230112",
+          "source": "80403f6f-d855-439f-ba92-5aedfae03c56",
+          "sourceRevision": "8ef59c7b-aecc-4a81-bda5-619bfbd138ce",
+          "pmid": "34539813",
+          "pmcid": "PMC8447090",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 832,
+          "contextKind": "paragraph",
+          "block": "section20-17562848211033740",
+          "position": 2,
+          "column": null,
+          "document": "a43fc4ced72ae44f3bff780637106e6a0cc5c9c552ec4b219b8c2212985a1090",
+          "excerpt": "5c21b238e18078fb7c957c1f539f1627a8d89b519ba6e08007a23e24111d20af",
+          "direction": "supports",
+          "author": "Bor",
+          "year": "2021",
+          "locator": {
+            "fr": "Secondary endpoints · ¶ 2",
+            "en": "Secondary endpoints · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 28 jours",
+            "en": "6–28 days"
+          },
+          "finding": {
+            "fr": "Amélioration du score · différence moyenne standardisée de 0,53 (IC à 95 % de 0,33 à 0,72) · I² non vérifié pour cette estimation",
+            "en": "Score improvement · standardised mean difference 0.53 (95% CI 0.33 to 0.72) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6a8f25da6ff901d9",
+          "relation": "b20b539e-86df-4d80-aff7-d0815d1dcbbf",
+          "revision": "a03c0dc5-4b6b-4491-a0b2-a0634b757b35",
+          "source": "80403f6f-d855-439f-ba92-5aedfae03c56",
+          "sourceRevision": "8ef59c7b-aecc-4a81-bda5-619bfbd138ce",
+          "pmid": "34539813",
+          "pmcid": "PMC8447090",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 832,
+          "contextKind": "paragraph",
+          "block": "section20-17562848211033740",
+          "position": 2,
+          "column": null,
+          "document": "a43fc4ced72ae44f3bff780637106e6a0cc5c9c552ec4b219b8c2212985a1090",
+          "excerpt": "5c21b238e18078fb7c957c1f539f1627a8d89b519ba6e08007a23e24111d20af",
+          "direction": "supports",
+          "author": "Bor",
+          "year": "2021",
+          "locator": {
+            "fr": "Secondary endpoints · ¶ 2",
+            "en": "Secondary endpoints · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 28 jours",
+            "en": "6–28 days"
+          },
+          "finding": {
+            "fr": "Répondeurs · risque relatif de 1,57 (IC à 95 % de 1,08 à 2,28) · I² non vérifié pour cette estimation",
+            "en": "Responders · risk ratio 1.57 (95% CI 1.08 to 2.28) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pinaverium-bromide",
+      "entity": "a072a895-f020-4c92-ba7a-085338eb892c",
+      "question": {
+        "fr": "Intestin irritable · pinavérium et douleur abdominale — que rapporte la revue ?",
+        "en": "IBS · pinaverium and abdominal pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "Amélioration de la douleur — estimation plus élevée. Répondeurs — estimation plus élevée.",
+        "en": "Pain improvement — higher estimate. Responders — higher estimate."
+      },
+      "limits": {
+        "fr": "Les moyennes et les proportions de répondeurs sont des mesures différentes.",
+        "en": "Means and responder proportions measure different aspects."
+      },
+      "alerts": [
+        {
+          "fr": "Les moyennes et les proportions de répondeurs sont des mesures différentes. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Means and responder proportions measure different aspects. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bc265e7033e683d9",
+          "relation": "d8e8fa4a-0621-4abb-93f3-fa8ff1e54fd6",
+          "revision": "a4b1d4f4-3e48-4756-9f2e-4a0832299598",
+          "source": "80403f6f-d855-439f-ba92-5aedfae03c56",
+          "sourceRevision": "8ef59c7b-aecc-4a81-bda5-619bfbd138ce",
+          "pmid": "34539813",
+          "pmcid": "PMC8447090",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 565,
+          "contextKind": "paragraph",
+          "block": "section20-17562848211033740",
+          "position": 1,
+          "column": null,
+          "document": "a43fc4ced72ae44f3bff780637106e6a0cc5c9c552ec4b219b8c2212985a1090",
+          "excerpt": "1dc48ffe45e848eab8db5362b9f5058e480f397ae064bc919099a86daf852190",
+          "direction": "supports",
+          "author": "Bor",
+          "year": "2021",
+          "locator": {
+            "fr": "Secondary endpoints · ¶ 1",
+            "en": "Secondary endpoints · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 28 jours",
+            "en": "6–28 days"
+          },
+          "finding": {
+            "fr": "Amélioration de la douleur · différence moyenne standardisée de 0,82 (IC à 95 % de 0,62 à 1,02) · I² non vérifié pour cette estimation",
+            "en": "Pain improvement · standardised mean difference 0.82 (95% CI 0.62 to 1.02) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bc265e7033e683d9",
+          "relation": "a5ba7a55-7485-4854-9072-3c49fea5f914",
+          "revision": "cf0472d7-ce2a-448a-95a8-318ee96d21bc",
+          "source": "80403f6f-d855-439f-ba92-5aedfae03c56",
+          "sourceRevision": "8ef59c7b-aecc-4a81-bda5-619bfbd138ce",
+          "pmid": "34539813",
+          "pmcid": "PMC8447090",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 565,
+          "contextKind": "paragraph",
+          "block": "section20-17562848211033740",
+          "position": 1,
+          "column": null,
+          "document": "a43fc4ced72ae44f3bff780637106e6a0cc5c9c552ec4b219b8c2212985a1090",
+          "excerpt": "1dc48ffe45e848eab8db5362b9f5058e480f397ae064bc919099a86daf852190",
+          "direction": "supports",
+          "author": "Bor",
+          "year": "2021",
+          "locator": {
+            "fr": "Secondary endpoints · ¶ 1",
+            "en": "Secondary endpoints · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 28 jours",
+            "en": "6–28 days"
+          },
+          "finding": {
+            "fr": "Répondeurs · risque relatif de 1,98 (IC à 95 % de 1,46 à 2,69) · I² non vérifié pour cette estimation",
+            "en": "Responders · risk ratio 1.98 (95% CI 1.46 to 2.69) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "item-5-ht3-receptor-antagonists",
+      "entity": "88007caa-56ec-4631-8e2c-4cd3c69c2924",
+      "question": {
+        "fr": "Intestin irritable · antagonistes 5-HT3 en l’absence de constipation — que rapporte la revue ?",
+        "en": "IBS · 5-HT3 antagonists in non-constipated IBS — what did the review find?"
+      },
+      "answer": {
+        "fr": "Amélioration globale — estimation plus élevée. Constipation — estimation plus élevée.",
+        "en": "Global improvement — higher estimate. Constipation — higher estimate."
+      },
+      "limits": {
+        "fr": "Les témoins varient entre le critère de bénéfice et celui de tolérance.",
+        "en": "Controls differ between benefit and safety outcomes."
+      },
+      "alerts": [
+        {
+          "fr": "Les témoins varient entre le critère de bénéfice et celui de tolérance. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Controls differ between benefit and safety outcomes. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "40fda2abec6bfebf",
+          "relation": "a1a6ce05-84b1-4c7f-af7c-11e45f549a9f",
+          "revision": "831ec2cc-502e-49bd-86a5-f37d20af6631",
+          "source": "4ad35c8b-30cf-4693-9411-00e4b651a445",
+          "sourceRevision": "f84d4b0e-48f0-4a1f-8f7d-14677294d40e",
+          "pmid": "18242143",
+          "pmcid": "PMC2587294",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 845,
+          "contextKind": "paragraph",
+          "block": "S3",
+          "position": 1,
+          "column": null,
+          "document": "01ebd3e1f28db560f49ab78ed2c017ce5d97776d4df6745a73de02a3cf975231",
+          "excerpt": "b3067d9066097fe4c00a584f665b6054de4b6bf0979690bbb3f5dc97391fbaf1",
+          "direction": "supports",
+          "author": "Andresen",
+          "year": "2008",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 48 semaines",
+            "en": "12–48 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration globale · risque relatif de 1,60 (IC à 95 % de 1,49 à 1,72) · I² = 22,0 %",
+            "en": "Global improvement · risk ratio 1.60 (95% CI 1.49 to 1.72) · I² = 22.0%"
+          },
+          "i2": 22
+        },
+        {
+          "claim": "262038ac0d6d2b37",
+          "relation": "ff03dae8-a743-4eae-ba41-df21c9cedb1b",
+          "revision": "e1873536-1b51-4cf8-9abd-a086afb7b2d3",
+          "source": "4ad35c8b-30cf-4693-9411-00e4b651a445",
+          "sourceRevision": "f84d4b0e-48f0-4a1f-8f7d-14677294d40e",
+          "pmid": "18242143",
+          "pmcid": "PMC2587294",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 845,
+          "contextKind": "paragraph",
+          "block": "S3",
+          "position": 1,
+          "column": null,
+          "document": "01ebd3e1f28db560f49ab78ed2c017ce5d97776d4df6745a73de02a3cf975231",
+          "excerpt": "b3067d9066097fe4c00a584f665b6054de4b6bf0979690bbb3f5dc97391fbaf1",
+          "direction": "supports",
+          "author": "Andresen",
+          "year": "2008",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo ou mébévérine",
+            "en": "Placebo or mebeverine"
+          },
+          "timeframe": {
+            "fr": "12 à 48 semaines",
+            "en": "12–48 weeks"
+          },
+          "finding": {
+            "fr": "Constipation · risque relatif de 4,28 (IC à 95 % de 3,28 à 5,60) · I² non vérifié pour cette estimation",
+            "en": "Constipation · risk ratio 4.28 (95% CI 3.28 to 5.60) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "renzapride",
+      "entity": "e23be380-f0e6-4d71-a0b8-bb3df3cdb9b3",
+      "question": {
+        "fr": "Intestin irritable · renzapride — que rapporte la revue ?",
+        "en": "IBS · renzapride — what did the review find?"
+      },
+      "answer": {
+        "fr": "Soulagement global — écart incertain. Diarrhée — estimation plus élevée.",
+        "en": "Global relief — uncertain difference. Diarrhoea — higher estimate."
+      },
+      "limits": {
+        "fr": "Les doses sont regroupées. La borne supérieure de 1,239 reprend la précision publiée.",
+        "en": "Doses are pooled. The upper limit of 1.239 retains the published precision."
+      },
+      "alerts": [
+        {
+          "fr": "Les doses sont regroupées. La borne supérieure de 1,239 reprend la précision publiée. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Doses are pooled. The upper limit of 1.239 retains the published precision. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Les doses sont regroupées. La borne supérieure de 1,239 reprend la précision publiée.",
+          "en": "Doses are pooled. The upper limit of 1.239 retains the published precision."
+        }
+      ],
+      "results": [
+        {
+          "claim": "05d6dfb89d942f5a",
+          "relation": "f6725d3c-e20e-4964-9d47-7310408cfa28",
+          "revision": "8bae668e-d7f0-4e87-9f2b-bfdd7702ad61",
+          "source": "12449dd6-3252-413e-adbf-33689816f6e5",
+          "sourceRevision": "2393114b-1256-428a-a375-5c9f782e28dc",
+          "pmid": "24701208",
+          "pmcid": "PMC3953973",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 848,
+          "contextKind": "paragraph",
+          "block": "st3",
+          "position": 1,
+          "column": null,
+          "document": "9be5c3f49aa8ccdf70dd65817f89078bd2577b976dc1d0b5bffbf08320cb3ce7",
+          "excerpt": "bb6e5734fb94614cebc1fdb3edf3059b48110beea7d69bf230fb1f1ae4d9e417",
+          "direction": "neutral",
+          "author": "Mozaffari",
+          "year": "2014",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Après 5 semaines",
+            "en": "Beyond 5 weeks"
+          },
+          "finding": {
+            "fr": "Soulagement global · risque relatif de 1,04 (IC à 95 % de 0,78 à 1,239) · I² non vérifié pour cette estimation",
+            "en": "Global relief · risk ratio 1.04 (95% CI 0.78 to 1.239) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "5a4171513e8038b2",
+          "relation": "3f062cc9-3665-4473-9b36-94f8ad0c85af",
+          "revision": "daea05cc-5d0d-448c-912f-6b0d6114c519",
+          "source": "12449dd6-3252-413e-adbf-33689816f6e5",
+          "sourceRevision": "2393114b-1256-428a-a375-5c9f782e28dc",
+          "pmid": "24701208",
+          "pmcid": "PMC3953973",
+          "anchorOrigin": "snapshot",
+          "block": "T0004",
+          "position": 1,
+          "column": null,
+          "document": "9be5c3f49aa8ccdf70dd65817f89078bd2577b976dc1d0b5bffbf08320cb3ce7",
+          "excerpt": "23a25f109319e71f84d309c9a16d8cede50b11d977735d706e2941b04fb3a0ed",
+          "direction": "supports",
+          "author": "Mozaffari",
+          "year": "2014",
+          "locator": {
+            "fr": "Tableau IV · ligne 1",
+            "en": "Table IV · row 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Diarrhée · risque relatif de 1,61 (IC à 95 % de 1,16 à 2,24) · I² non vérifié pour cette estimation",
+            "en": "Diarrhoea · risk ratio 1.61 (95% CI 1.16 to 2.24) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "eluxadoline",
+      "entity": "772ba3a4-92a0-4373-8e7f-fb7db67c0c89",
+      "question": {
+        "fr": "Intestin irritable · éluxadoline — que rapporte la revue ?",
+        "en": "IBS · eluxadoline — what did the review find?"
+      },
+      "answer": {
+        "fr": "Baisse de douleur d’au moins 30 % — écart incertain. Événements liés au traitement — écart incertain.",
+        "en": "At least 30% pain reduction — uncertain difference. Treatment-related events — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+          "en": "Wide intervals do not establish equivalence."
+        },
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Wide intervals do not establish equivalence. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "810c354fba0e5196",
+          "relation": "c54df322-d1a2-4e8f-a548-9b2dd675d2bc",
+          "revision": "d164521b-f14c-4970-a28d-eaf96b64df85",
+          "source": "4d59f921-437c-4643-97a7-874de8085410",
+          "sourceRevision": "68463096-ba11-42b9-b78a-37a49f97ad39",
+          "pmid": "35281934",
+          "pmcid": "PMC8906885",
+          "anchorOrigin": "snapshot",
+          "block": "s3-2",
+          "position": 1,
+          "column": null,
+          "document": "efb24b05579ec34fd0d00699d5ca9447796367e529ae62391317fcfc7b0c9cc6",
+          "excerpt": "c0ba9185bed376c53b75804d26882d65ad0a299333e01f08c584bdc0d83ed87a",
+          "direction": "neutral",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2 Abdominal Pain · ¶ 1",
+            "en": "3.2 Abdominal Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "1 à 52 semaines",
+            "en": "1–52 weeks"
+          },
+          "finding": {
+            "fr": "Baisse de douleur d’au moins 30 % · risque relatif de 1,18 (IC à 95 % de 0,86 à 1,60) · I² non vérifié pour cette estimation",
+            "en": "At least 30% pain reduction · risk ratio 1.18 (95% CI 0.86 to 1.60) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6801c16b6abcff4d",
+          "relation": "0cf0343e-dfe4-4e6d-9bc9-b6c71ed48bcd",
+          "revision": "6e46d30c-48e1-4b91-84b5-eed546842170",
+          "source": "4d59f921-437c-4643-97a7-874de8085410",
+          "sourceRevision": "68463096-ba11-42b9-b78a-37a49f97ad39",
+          "pmid": "35281934",
+          "pmcid": "PMC8906885",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 727,
+          "contextKind": "paragraph",
+          "block": "s3-5",
+          "position": 2,
+          "column": null,
+          "document": "efb24b05579ec34fd0d00699d5ca9447796367e529ae62391317fcfc7b0c9cc6",
+          "excerpt": "6c2d181add322743bd6af5d86a41d63bbc9fb457647116044ac887db2637f8c0",
+          "direction": "contradicts",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "3.5 Adverse Events · ¶ 2",
+            "en": "3.5 Adverse Events · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "1 à 52 semaines",
+            "en": "1–52 weeks"
+          },
+          "finding": {
+            "fr": "Événements liés au traitement · risque relatif de 1,12 (IC à 95 % de 0,99 à 1,27) · I² non vérifié pour cette estimation",
+            "en": "Treatment-related events · risk ratio 1.12 (95% CI 0.99 to 1.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "non-constipated-irritable-bowel-syndrome",
+      "entity": "ad31c831-daae-45f8-8804-72b563135670",
+      "question": {
+        "fr": "Intestin irritable · constipation sous antagonistes 5-HT3 chez des patients initialement non constipés — que rapporte la revue ?",
+        "en": "IBS · constipation on 5-HT3 antagonists in initially non-constipated patients — what did the review find?"
+      },
+      "answer": {
+        "fr": "Alosétron — estimation plus élevée. Cilansétron — estimation plus élevée.",
+        "en": "Alosetron — higher estimate. Cilansetron — higher estimate."
+      },
+      "limits": {
+        "fr": "Réseau dominé par les formes avec diarrhée. Ce sont des cotes de constipation, pas des risques absolus.",
+        "en": "The network mostly involved diarrhoea-predominant IBS. These are odds of constipation, not absolute risks."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau dominé par les formes avec diarrhée. Ce sont des cotes de constipation, pas des risques absolus.",
+          "en": "The network mostly involved diarrhoea-predominant IBS. These are odds of constipation, not absolute risks."
+        }
+      ],
+      "results": [
+        {
+          "claim": "418748853864acd1",
+          "relation": "988c4d47-66d3-438d-bb63-cbc8916556f2",
+          "revision": "16ad4fc1-18da-4359-9e4d-469004240ed8",
+          "source": "78c2340c-267a-4f93-92f7-6cbace910ada",
+          "sourceRevision": "9585493b-5372-423c-831d-b0cdb8d46c01",
+          "pmid": "34276193",
+          "pmcid": "PMC8276363",
+          "anchorOrigin": "snapshot",
+          "block": "sec2-9",
+          "position": 1,
+          "column": null,
+          "document": "4bc8c94463e7dd210ea96c752397ac5ed12343e45864ce9688fd76b61725dbb3",
+          "excerpt": "5312f3a511749f36122f18b742221ccdf4dda053a547663b93a4e91277a8ffa0",
+          "direction": "supports",
+          "author": "Rokkas",
+          "year": "2021",
+          "locator": {
+            "fr": "Network plots for constipation · ¶ 1",
+            "en": "Network plots for constipation · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Mébévérine",
+            "en": "Mebeverine"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Alosétron · odds ratio de 11,43 (IC à 95 % de 5,17 à 26,32) · I² non vérifié pour cette estimation",
+            "en": "Alosetron · odds ratio 11.43 (95% CI 5.17 to 26.32) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7d68bdf56648788f",
+          "relation": "376c3ca5-b050-4c6a-a41a-4459eae01bb7",
+          "revision": "45c37919-e3a4-4a98-82d5-cb0038adfe0b",
+          "source": "78c2340c-267a-4f93-92f7-6cbace910ada",
+          "sourceRevision": "9585493b-5372-423c-831d-b0cdb8d46c01",
+          "pmid": "34276193",
+          "pmcid": "PMC8276363",
+          "anchorOrigin": "snapshot",
+          "block": "sec2-9",
+          "position": 1,
+          "column": null,
+          "document": "4bc8c94463e7dd210ea96c752397ac5ed12343e45864ce9688fd76b61725dbb3",
+          "excerpt": "5312f3a511749f36122f18b742221ccdf4dda053a547663b93a4e91277a8ffa0",
+          "direction": "supports",
+          "author": "Rokkas",
+          "year": "2021",
+          "locator": {
+            "fr": "Network plots for constipation · ¶ 1",
+            "en": "Network plots for constipation · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Mébévérine",
+            "en": "Mebeverine"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Cilansétron · odds ratio de 6,90 (IC à 95 % de 2,69 à 17,89) · I² non vérifié pour cette estimation",
+            "en": "Cilansetron · odds ratio 6.90 (95% CI 2.69 to 17.89) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}
