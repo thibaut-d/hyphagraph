@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-27`, after PAIN-MA-292) contains 2,895
-selected sources, 21,534 active relations, 578 sources with zero admitted
+The last verified snapshot (`2026-12-27`, after PAIN-MA-294) contains 2,895
+selected sources, 21,565 active relations, 566 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-292/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-294/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -5525,14 +5525,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,481 active relations, 592 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-293/verifie.csv`.
   - PMIDs: 28132759, 27889535, 27765328, 27697824, 27644588, 27511214, 26433770, 26144684, 26054446, 25924094.
-- [ ] PAIN-MA-294 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-294 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:55:41Z | Done: 2026-12-27T01:01:09Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-294/BRIEF.md` (temporomandibular disorder brief as in
+    PAIN-MA-98, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 195k tokens in all.
+  - group a: set to uncertain the supporting rows of 25905529 (hypnosis; another estimate has a unit and sign mismatch; repositorio.uchile.cl answered a bot check), 25491183 (laser; other estimates conflict with their P values) and 25702588 (ultrasonography accuracy; reference standard not named). 25701306 and 25468632 (bare P values) stay without relation. Unpaywall: four closed, one green (blocked).
+  - group b: set to uncertain the lavage pain row of 23630689 (its mouth-opening estimate has no sign; quintessence-publishing.com answered a challenge page) and the splint rows of 22855899 (one interval printed reversed; repositorio.uchile.cl answered a bot check). 25123511 (no estimates), 25068215 (bare P values; repository copy blocked) and 22435173 (commentary) stay without relation. Unpaywall: two closed, two green (submitted versions), one gold.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (bare P values, conflicting P values, model parameters, values without interval, commentary).
+  - Admitted 12 of 12 under the ingestion lock, after a demo backup (`hyphagraph-20261227T005957Z-pre-pain-ma-294.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 12: 10 uncertain, 2 neutral.
+  - Entity resolution: pain-intensity -> pain (1). New slugs to watch: hypnosis-or-relaxation-therapy, high-resolution-ultrasonography, important-pain, maximal-pain-intensity.
+  - Corpus after: 21,565 active relations, 566 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-294/verifie.csv`.
   - PMIDs: 25905529, 25702588, 25701306, 25491183, 25468632, 25123511, 25068215, 23630689, 22855899, 22435173.
-- [ ] PAIN-MA-295 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-295 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:55:44Z | Done: 2026-12-27T01:01:08Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-295/BRIEF.md` (temporomandibular disorder brief as in
+    PAIN-MA-98, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 195k tokens in all.
+  - group a: set to uncertain the psychosocial rows of the Cochrane review 22071849 (pub2, updated by 26678041). The gap arthroplasty row of 22209104 is kept; the laser rows of 22247925 (no DOI) are neutral or already uncertain. 22417656 (single-cohort mediation) and 22398185 (accuracy without interval, an implausible likelihood ratio) stay without relation. Unpaywall: four closed, one not checked.
+  - group b: set to uncertain the supporting rows of the Cochrane arthroscopy review 21563153 (pub2, updated by 26677136) and the hard splint row of 20664825 (estimate off the centre of its interval; no DOI). Joint space injection rows of 21824703 (exact P values, no interval) are kept. 21354460 (no results) and 19892270 (no estimates) stay without relation. Unpaywall: four closed, one not checked.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (single-cohort mediation, accuracy without interval, bare P values, narrative).
+  - Admitted 17 of 17 under the ingestion lock, after a demo backup (`hyphagraph-20261227T005853Z-pre-pain-ma-295.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 17: 8 uncertain, 6 neutral, 3 supports.
+  - Entity resolution: pain-intensity -> pain (5). New slugs to watch: chronic-orofacial-pain, hard-stabilization-splint, inferior-or-double-joint-space-injection, clinical-signs-of-temporomandibular-disorder.
+  - Corpus after: 21,553 active relations, 571 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-295/verifie.csv`.
   - PMIDs: 22417656, 22398185, 22247925, 22209104, 22071849, 21824703, 21563153, 21354460, 20664825, 19892270.
-- [ ] PAIN-MA-296 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-296 Review 10 temporomandibular disorder sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:55:45Z | Done: 2026-12-27T01:01:06Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-296/BRIEF.md` (temporomandibular disorder brief as in
+    PAIN-MA-98, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 195k tokens in all.
+  - group a: set to uncertain the fixed-effect treatment-need row of 18548838 (same data as its random-effects row, which is kept; no DOI). 19888478 (focus article), 16385422 (efficacy ratings), 12535488 (Cochrane 2003, replaced by 26727292) and 12524600 (historical controls) stay without relation. Unpaywall: three closed, two not checked.
+  - group b: no relation. 12160256 (narrative; no DOI), 12045761 (not pooled), 11881629 (odds ratio without interval; the DOI in Europe PMC looks truncated, so its Unpaywall answer is unreliable), 11809325 (reliability statements) and 11458263 (narrative) stay without relation. Unpaywall: three closed, one unreliable, one not checked.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (narrative, bare P values, qualitative ratings, ratios without interval).
+  - Admitted 2 of 2 under the ingestion lock, after a demo backup (`hyphagraph-20261227T005803Z-pre-pain-ma-296.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 2: 1 uncertain, 1 supports.
+  - Entity resolution: none. New slugs to watch: temporomandibular-disorder-treatment-need.
+  - Corpus after: 21,536 active relations, 577 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-296/verifie.csv`.
   - PMIDs: 19888478, 18548838, 16385422, 12535488, 12524600, 12160256, 12045761, 11881629, 11809325, 11458263.
 - [ ] PAIN-MA-297 Review 10 neuropathic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
   - Owner: unassigned
