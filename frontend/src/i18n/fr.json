@@ -736,6 +736,20 @@
     "stale": "Cette version ou cette option est indisponible. Choisissez une entrée pour consulter la fiche actuelle.",
     "warning": "Contenu généré par IA et non validé par un humain."
   },
+  "studyGuidance": {
+    "added": "Repère ajouté le {{date}} après la compilation des études. Le contrôle porte sur l’édition citée.",
+    "direct": "Recommandation sur l’intervention",
+    "context": "Recommandation de contexte",
+    "directScope": "Ce texte aborde l’intervention et la douleur dans la population étudiée. Les estimations chiffrées proviennent des méta-analyses.",
+    "contextScope": "Ce texte situe le sujet sans répondre directement à la question. Les estimations proviennent des méta-analyses.",
+    "limits": "Portée et limites",
+    "open": "Ouvrir la source · {{source}}",
+    "checked": "Repère documentaire vérifié par IA, sans validation humaine",
+    "unavailable": "Le lien ou la portée de cette recommandation doit être vérifié avant affichage.",
+    "missing": "Aucune recommandation reliée à cette lecture.",
+    "results": "Résultats des méta-analyses",
+    "publisher": "L’accès au texte intégral dépend de l’éditeur."
+  },
   "study": {
     "scope": "Sélection de deux résultats par IA, sans validation humaine ni recommandation individuelle",
     "changed": "Les révisions ou les passages de cette sélection ont changé. La lecture IA est suspendue. Consultez les résultats actuels du graphe.",

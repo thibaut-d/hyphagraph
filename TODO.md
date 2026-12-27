@@ -1,3 +1,20 @@
+## LIB-I · Independent exploration · 27 December 2026
+
+The 12 January ANALGESIA meeting is the immediate priority. Before and after
+the meeting, physicians and researchers should be able to explore independently,
+find a question, follow how a reading was built and inspect study results
+and relevant guidance. Other work can proceed in parallel.
+
+- [ ] Integrate Extraction, Research and Physician deliveries from `aa2fcf58`.
+  Preserve the public version `677018cc`, live ranking and full graph access.
+- [ ] Add dated guidance by subject alongside the study history in each mode
+  and on the selected finding. Distinguish direct guidance, related context
+  and meta-analyses. Exclude stale selections and unsafe links.
+- [ ] Test French and English, desktop and mobile, both modes, evidence links,
+  correction and retraction notes, study history and graph navigation. Deploy
+  verified changes, check public access, backups and private routes. Record
+  results here and in the common folder. No editorial act or shared data edits.
+
 ## JAN-DATA-I · 27 December 2026
 
 - [x] ALG-CORE-35 (`70d0d82e`) joined at `065_join_field_checks`. PostgreSQL 16 isolated upgrades from 064 (40 tables) and 060 (36 tables) retained each set of 80 test rows, including a previous field check on 060. Matching schema, second upgrade and snapshot recovery verified. 1,376 server tests and 27 review UI tests passed. Logs under `.temp/pm-analgesia-20270112/integration/` in the shared workspace.

@@ -736,6 +736,20 @@
     "stale": "This revision or option is unavailable. Select an entry to read the current card.",
     "warning": "AI-generated content without human validation."
   },
+  "studyGuidance": {
+    "added": "Reference added on {{date}} after the studies were compiled. The check applies to the cited edition.",
+    "direct": "Guidance on the intervention",
+    "context": "Related guidance",
+    "directScope": "This guidance addresses the intervention and pain in the population studied. The estimates come from the meta-analyses.",
+    "contextScope": "This guidance provides context without directly answering the question. The estimates come from the meta-analyses.",
+    "limits": "Scope and limits",
+    "open": "Open source · {{source}}",
+    "checked": "Guidance reference checked by AI without human validation",
+    "unavailable": "This recommendation’s link or scope needs verification before display.",
+    "missing": "No guidance is linked to this reading.",
+    "results": "Meta-analysis findings",
+    "publisher": "Full-text access depends on the publisher."
+  },
   "study": {
     "scope": "Two findings selected by AI without human validation or individual advice",
     "changed": "The selected revisions or passages have changed. The AI reading is unavailable. See the current graph results.",

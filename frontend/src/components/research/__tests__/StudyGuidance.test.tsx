@@ -1,0 +1,100 @@
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { StudyGuidance, type StudyGuideline } from '../StudyGuidance';
+import selections from '../studySelections.json';
+import guidelines from '../studyGuidelines.json';
+
+const locale = vi.hoisted(() => ({ language: 'fr' }));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({ t: (key: string) => key, i18n: locale }),
+}));
+const example: StudyGuideline = {
+  slug: 'study',
+  source: 'Test society',
+  edition: '2021',
+  title: 'Source manual',
+  url: 'https://example.org/guide#chapter-2',
+  locator: 'Chapter 2',
+  scope: 'direct',
+  statement: { fr: 'Extrait français', en: 'English text' },
+  limits: { fr: 'Limite de portée', en: 'Scope limit' },
+  checked_on: '2026-12-27',
+};
+describe('Guidance alongside study results', () => {
+  const compilation = selections.outputSha256;
+  it('keeps the dated secondary references tied to the exact compilation', () => {
+    expect(guidelines.compilationSha256).toBe(compilation);
+    expect(guidelines.entries.map((item) => item.slug).sort()).toEqual(
+      selections.topics.map((study) => study.slug).sort(),
+    );
+    for (const item of guidelines.entries) {
+      expect(item.checked_on).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(['context', 'direct']).toContain(item.scope);
+      expect(item.url).toMatch(/^https:\/\//);
+      for (const text of [
+        item.source,
+        item.title,
+        item.locator,
+        item.edition,
+        item.statement.fr,
+        item.statement.en,
+        item.limits.fr,
+        item.limits.en,
+      ])
+        expect(text.trim().length).toBeGreaterThan(0);
+    }
+    render(<StudyGuidance slug={selections.topics[0].slug} compilation={'a'.repeat(64)} />);
+    expect(screen.getByRole('alert')).toHaveTextContent('studyGuidance.unavailable');
+    expect(screen.queryByText(guidelines.entries[0].statement.fr)).toBeNull();
+  });
+  it.each(['direct', 'context'])(
+    'distinguishes %s scope and records the later source check',
+    (scope) => {
+      locale.language = 'fr-FR';
+      const { container, rerender } = render(
+        <StudyGuidance compilation={compilation} entries={[{ ...example, scope }]} slug="study" />,
+      );
+      const summary = container.querySelector('summary')!;
+      expect(summary).toHaveTextContent('studyGuidance.' + scope);
+      expect(summary).toHaveTextContent('Test society');
+      expect(summary).toHaveTextContent('2021');
+      fireEvent.click(summary);
+      expect(screen.getByText('studyGuidance.' + scope + 'Scope')).toBeVisible();
+      expect(screen.getByText('Extrait français')).toBeVisible();
+      expect(screen.getByText(/Limite de portée/)).toBeVisible();
+      expect(screen.getByText('Chapter 2')).toBeVisible();
+      expect(screen.getByText('studyGuidance.added')).toBeVisible();
+      expect(screen.getByText(example.checked_on)).toHaveAttribute('dateTime', example.checked_on);
+      const link = screen.getByRole('link');
+      expect(link).toHaveAttribute('href', example.url);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      locale.language = 'en';
+      rerender(
+        <StudyGuidance compilation={compilation} entries={[{ ...example, scope }]} slug="study" />,
+      );
+      expect(screen.getByText('English text')).toBeVisible();
+      expect(screen.queryByText('Extrait français')).toBeNull();
+      rerender(<StudyGuidance compilation={compilation} entries={[example]} slug="unrelated" />);
+      expect(screen.queryByText('English text')).toBeNull();
+      expect(screen.queryByRole('link')).toBeNull();
+    },
+  );
+  it.each([
+    { scope: 'other' },
+    { url: 'http://example.org/' },
+    { url: 'javascript:alert(1)' },
+    { url: 'https://test@example.org/' },
+  ])('withholds an invalid reference %s', (invalid) => {
+    render(
+      <StudyGuidance
+        compilation={compilation}
+        entries={[{ ...example, ...invalid }]}
+        slug="study"
+      />,
+    );
+    expect(screen.getByRole('alert')).toHaveTextContent('studyGuidance.unavailable');
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByText('Source manual')).toBeNull();
+  });
+});

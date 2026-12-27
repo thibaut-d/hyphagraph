@@ -8,6 +8,7 @@ import { ArticlePassage } from './ArticlePassage';
 import { opposed } from './researchSelection';
 import type { StudyReading } from './studyReading';
 import selections from './studySelections.json';
+import { StudyGuidance } from './StudyGuidance';
 
 export function StudyPanel({
   selection,
@@ -52,6 +53,11 @@ export function StudyPanel({
     </Alert>
   );
 
+  const references = (
+    <Stack gap={1} key={study.slug}>
+      <StudyGuidance slug={study.slug} compilation={selections.outputSha256} />
+    </Stack>
+  );
   if (focus >= 0 && !physician)
     return (
       <Stack gap={1}>
@@ -59,6 +65,7 @@ export function StudyPanel({
         <Link component={RouterLink} to={base} sx={{ fontWeight: 600, py: 1 }}>
           {t('study.pair')} · {study.question[lang]}
         </Link>
+        {references}
       </Stack>
     );
 
@@ -69,6 +76,10 @@ export function StudyPanel({
         {limitation}
         <Typography variant="body2" color="text.secondary">
           {t('study.scope')} · {selections.model} · {selections.date}
+        </Typography>
+        {references}
+        <Typography component="h3" variant="subtitle1" fontWeight={700}>
+          {t('studyGuidance.results')}
         </Typography>
         <Box
           sx={{
@@ -92,7 +103,7 @@ export function StudyPanel({
                   borderColor: active ? 'primary.main' : 'divider',
                 }}
               >
-                <Typography component="h3" variant="subtitle1" fontWeight={700}>
+                <Typography component="h4" variant="subtitle1" fontWeight={700}>
                   {index + 1} · {pin.author} ({pin.year}) · {pin.timeframe[lang]}
                 </Typography>
                 <Typography variant="body2">
