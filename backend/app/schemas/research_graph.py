@@ -4,13 +4,23 @@ from uuid import UUID
 from pydantic import Field, field_validator
 
 from app.schemas.base import Schema
+from app.schemas.finding_request import Evidence
+from app.schemas.finding_request import FindingRef as FindingRef
 
 
-class FindingRef(Schema):
-    claim: str = Field(pattern=r"^[a-f0-9]{16}$")
-    relation: UUID
-    source: UUID
-    revision: UUID
+class SelectedReading(Schema):
+    evidence: Evidence
+    wording: str
+    request_id: UUID | None
+
+
+class NewSelection(Schema):
+    name: str = Field(min_length=1, max_length=120, pattern=r"\S")
+
+
+class ExistingSelection(Schema):
+    graph_id: UUID
+    expected_version: int = Field(ge=1)
 
 
 class SelectionWrite(Schema):
@@ -37,6 +47,7 @@ class GraphCreate(SelectionWrite):
 
 
 class GraphAppend(SelectionWrite):
+    drop_readings: list[UUID] = Field(default_factory=list)
     expected_version: int = Field(ge=1)
     based_on: int = Field(ge=1)
 
@@ -53,3 +64,4 @@ class GraphVersion(Schema):
 
 class GraphSnapshot(GraphVersion):
     pins: list[FindingRef]
+    readings: list[SelectedReading] = Field(default_factory=list)

@@ -4,11 +4,18 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import StringConstraints
+from pydantic import Field, StringConstraints
 
 from app.schemas.base import Schema
 from app.schemas.passage import AbstractMatch, Digest, PassageRead, TranscriptionRef
-from app.schemas.research_graph import FindingRef
+
+
+class FindingRef(Schema):
+    claim: str = Field(pattern=r"^[a-f0-9]{16}$")
+    relation: UUID
+    source: UUID
+    revision: UUID
+
 
 Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1500)]
 

@@ -1,4 +1,5 @@
 import { apiFetch } from './client';
+import type { FindingRequest } from './findingRequests';
 
 export interface FindingRef {
   claim: string;
@@ -17,7 +18,13 @@ export interface GraphVersion {
   count: number;
 }
 
+export interface SelectedReading {
+  request_id: string | null;
+  wording: string;
+  evidence: FindingRequest['evidence'];
+}
 export interface GraphSnapshot extends GraphVersion {
+  readings?: SelectedReading[];
   pins: FindingRef[];
 }
 
@@ -27,6 +34,17 @@ const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
+  selectProposal: (
+    id: string,
+    target: { name: string } | { graph_id: string; expected_version: number },
+  ) => post(root + '/requests/' + encodeURIComponent(id) + '/select', target),
+  detach: (graph: GraphSnapshot, relation: string) =>
+    post(versions(graph.graph_id), {
+      expected_version: graph.number,
+      based_on: graph.number,
+      pins: graph.pins,
+      drop_readings: [relation],
+    }),
   all: () => apiFetch<GraphVersion[]>(root),
   library: (topic: string) =>
     apiFetch<GraphVersion[]>(root + '?entity_id=' + encodeURIComponent(topic)),

@@ -1,3 +1,9 @@
+## Reusing a reviewed finding · implementation plan
+
+- [ ] ALG-CORE-21 · Private selection. Bind an author's latest answered proposal to an exact finding on a new or existing graph revision. Keep links on unchanged pins and preserve prior versions. Reject stale or unowned evidence.
+- [ ] ALG-CORE-22 · Review and practitioner card. Require explicit clearance of attached readings, separate from a reply. Record the cited reading and field per card version. Show the original and the proposed wording, respecting exchange visibility. No automatic clinical validation, export or publication.
+- [ ] ALG-CORE-23 · Verify migration, privacy, versioning, conflicts, drift, UI and real mobile navigation on protected dev before public promotion and read-only checks. Use disposable accounts only in dev. Keep public evidence and private records intact.
+
 ## From a reply to a revised proposal · 27 December 2026 UTC
 
 - [x] ALG-CORE-18 · `frontend/src/components/research/Contribute.tsx` and `backend/app/services/finding_request.py`. Return from the exact finding to the sender's active draft, pending request or most recent reply. Keep the independent correction option after a reply. Only the authenticated sender gets these navigation targets.

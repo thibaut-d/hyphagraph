@@ -67,6 +67,7 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             scope=draft.scope,
             wording=draft.wording,
             limits=draft.limits,
+            citations=draft.citations or [],
             created_at=utc(draft.created_at),
             submitted_at=utc(draft.submitted_at) if draft.submitted_at else None,
             decision=EditorialRecord(
@@ -112,7 +113,8 @@ async def apply(db: AsyncSession, actor: UUID, clearance: UUID, command: CardCom
                 clearance_id=clearance,
                 author_id=actor,
                 number=draft.number + 1 if draft else 1,
-                **command.model_dump(exclude={"previous", "action"}),
+                citations=[c.model_dump(mode="json") for c in command.citations],
+                **command.model_dump(exclude={"previous", "action", "citations"}),
             )
         )
     elif isinstance(command, SubmitCard):

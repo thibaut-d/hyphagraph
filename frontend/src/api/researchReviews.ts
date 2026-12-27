@@ -4,7 +4,12 @@ import type { GraphVersion, GraphSnapshot } from './researchGraphs';
 
 export type ReviewAction = 'ready' | 'revise';
 
+export interface Citation {
+  relation: string;
+  field: 'wording' | 'limits';
+}
 export interface CardText {
+  citations?: Citation[];
   question: string;
   scope: string;
   wording: string;
@@ -82,8 +87,19 @@ export const researchReviews = {
   submit: (graph_id: string, number: number, reviewer_id: string, question: string) =>
     post(root, { graph_id, number, reviewer_id, question }),
   correct: (id: string, items: ProposedReading[]) => post(item(id) + '/corrections', { items }),
-  decide: (id: string, action: ReviewAction, reason: string, acceptCorrectionFor?: string) =>
-    post(item(id) + '/decision', { action, reason, accept_correction_for: acceptCorrectionFor }),
+  decide: (
+    id: string,
+    action: ReviewAction,
+    reason: string,
+    acceptCorrectionFor?: string,
+    acceptReadings?: string[],
+  ) =>
+    post(item(id) + '/decision', {
+      action,
+      reason,
+      accept_correction_for: acceptCorrectionFor,
+      accept_readings: acceptReadings,
+    }),
 };
 
 export function reviewPath(review: ReviewEntry) {

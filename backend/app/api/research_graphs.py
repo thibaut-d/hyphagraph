@@ -19,7 +19,14 @@ from app.schemas.finding_request import (
     SendRequest,
     Target,
 )
-from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
+from app.schemas.research_graph import (
+    ExistingSelection,
+    GraphAppend,
+    GraphCreate,
+    GraphSnapshot,
+    GraphVersion,
+    NewSelection,
+)
 from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
     CardCommand,
@@ -117,6 +124,15 @@ async def edit_question(
 
 def reviews(graphs: ResearchGraphService = Depends(service)) -> ResearchReviewService:
     return ResearchReviewService(graphs)
+
+
+@router.post("/requests/{request_id}/select", status_code=201)
+async def select_proposal(
+    request_id: UUID,
+    data: NewSelection | ExistingSelection,
+    journal: ResearchReviewService = Depends(reviews),
+) -> GraphSnapshot:
+    return await FindingRequests(journal).select_proposal(request_id, data)
 
 
 @router.post("/requests/preview")

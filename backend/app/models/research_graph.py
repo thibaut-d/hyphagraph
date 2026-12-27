@@ -51,6 +51,17 @@ class ResearchGraphRevision(Base, UUIDMixin, TimestampMixin):
     pins: Mapped[list[dict[str, str]]] = mapped_column(JSON)
 
 
+class SelectionReading(Base):
+    """The immutable proposal belongs to an exact graph revision and selected relation."""
+
+    __tablename__ = "selection_readings"
+    revision_id: Mapped[UUID] = mapped_column(
+        ForeignKey("research_graph_revisions.id"), primary_key=True
+    )
+    relation_id: Mapped[UUID] = mapped_column(primary_key=True)
+    request_id: Mapped[UUID] = mapped_column(ForeignKey("finding_requests.id"))
+
+
 class ResearchQuestion(Base, UUIDMixin, TimestampMixin):
     """Private notes on an ordered pair, outside the review and inference payloads."""
 
@@ -192,6 +203,7 @@ class PractitionerDraft(Base, UUIDMixin, TimestampMixin):
     scope: Mapped[str] = mapped_column(String(500))
     wording: Mapped[str] = mapped_column(String(1200))
     limits: Mapped[str] = mapped_column(String(900))
+    citations: Mapped[list[dict[str, str]] | None] = mapped_column(JSON, nullable=True)
     submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 

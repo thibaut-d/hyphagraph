@@ -82,7 +82,13 @@ function DraftProvider({
           save({
             pins: snapshot.pins,
             dirty: false,
-            base: { id: snapshot.graph_id, name: snapshot.name, number: snapshot.number, latest },
+            base: {
+              id: snapshot.graph_id,
+              name: snapshot.name,
+              number: snapshot.number,
+              latest,
+              hasReadings: !!snapshot.readings?.length,
+            },
           });
         },
         remove: (id) => change(draft.pins.filter((pin) => pin.relation !== id)),

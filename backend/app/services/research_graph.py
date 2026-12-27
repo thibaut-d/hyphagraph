@@ -6,8 +6,10 @@ from uuid import UUID
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.research_graph import FindingRequest, SelectionReading
 from app.models.research_graph import ResearchGraph as Graph
 from app.models.research_graph import ResearchGraphRevision as Revision
+from app.schemas.finding_request import Evidence
 from app.schemas.inference import InferenceRead
 from app.schemas.research_graph import (
     FindingRef,
@@ -15,6 +17,7 @@ from app.schemas.research_graph import (
     GraphCreate,
     GraphSnapshot,
     GraphVersion,
+    SelectedReading,
 )
 from app.services.inference.claims import statement_kind
 from app.services.inference_service import InferenceService
@@ -81,14 +84,48 @@ class ResearchGraphService:
             raise _missing()
         return versions
 
-    async def read(self, graph_id: UUID, number: int) -> GraphSnapshot:
+    async def owned_version(self, graph_id: UUID, number: int) -> tuple[Graph, Revision]:
         result = await self.db.execute(
             self._owned().where(Graph.id == graph_id, Revision.number == number)
         )
         row = result.one_or_none()
         if row is None:
             raise _missing()
-        return _snapshot(*row)
+        return row[0], row[1]
+
+    async def read(self, graph_id: UUID, number: int) -> GraphSnapshot:
+        return await self.snapshot(*await self.owned_version(graph_id, number))
+
+    async def snapshot(self, graph: Graph, revision: Revision) -> GraphSnapshot:
+        """Caller authorizes the graph revision. A separate grant controls exchange links."""
+        snapshot = _snapshot(graph, revision)
+        rows = await self.db.execute(
+            select(SelectionReading.relation_id, FindingRequest)
+            .join(FindingRequest, FindingRequest.id == SelectionReading.request_id)
+            .where(SelectionReading.revision_id == revision.id)
+            .order_by(SelectionReading.relation_id)
+        )
+        for relation, request in rows:
+            evidence = Evidence.model_validate(request.evidence)
+            if (
+                request.author_id != graph.owner_id
+                or evidence.entity_id != graph.entity_id
+                or not request.answered_at
+                or not request.proposal
+                or evidence.pin.relation != relation
+                or evidence.pin not in snapshot.pins
+            ):
+                raise ChangedEvidence()
+            snapshot.readings.append(
+                SelectedReading(
+                    evidence=evidence,
+                    wording=request.proposal,
+                    request_id=request.id
+                    if self.owner in (request.author_id, request.reviewer_id)
+                    else None,
+                )
+            )
+        return snapshot
 
     async def checked_reading(self, entity: UUID, pins: list[FindingRef]) -> InferenceRead:
         # Reuse canonical claim grouping. Do not trust client-supplied membership.
@@ -139,7 +176,7 @@ class ResearchGraphService:
             raise AppException(422, ErrorCode.VALIDATION_ERROR, "Invalid base version")
         await self.checked_reading(graph.entity_id, data.pins)
         revision = await self.stage_revision(graph, data)
-        result = _snapshot(graph, revision)
+        result = await self.snapshot(graph, revision)
         await self.db.commit()
         return result
 
@@ -161,7 +198,29 @@ class ResearchGraphService:
             raise AppException(
                 409, ErrorCode.DATABASE_CONSTRAINT_VIOLATION, "A newer version exists"
             )
-        return await self._store(graph, data.pins, data.expected_version + 1, data.based_on)
+        child = await self._store(graph, data.pins, data.expected_version + 1, data.based_on)
+        # Restore from the chosen base, never from a later revision or a different graph.
+        rows = await self.db.execute(
+            select(SelectionReading, Revision.pins)
+            .join(Revision, Revision.id == SelectionReading.revision_id)
+            .where(Revision.graph_id == graph.id, Revision.number == data.based_on)
+        )
+        kept = {
+            p.relation: p.model_dump(mode="json")
+            for p in data.pins
+            if p.relation not in data.drop_readings
+        }
+        for link, original in rows:
+            if kept.get(link.relation_id) in original:
+                self.db.add(
+                    SelectionReading(
+                        revision_id=child.id,
+                        relation_id=link.relation_id,
+                        request_id=link.request_id,
+                    )
+                )
+        await self.db.flush()
+        return child
 
     async def _store(
         self,

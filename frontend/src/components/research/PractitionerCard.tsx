@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CitationEditor, ReadingSources } from './SelectionReadings';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -65,6 +66,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
     scope: latest?.scope ?? '',
     wording: latest?.wording ?? '',
     limits: latest?.limits ?? '',
+    citations: latest?.citations,
   });
   const [action, setAction] = useState<EditorialAction | ''>('');
   const [reason, setReason] = useState('');
@@ -135,6 +137,12 @@ export function PractitionerCard({ item, reading, reload }: Props) {
               {t(key + (latest ? 'edit' : 'start'))}
             </Typography>
             <Typography variant="body2">{t(key + 'hint')}</Typography>
+            <CitationEditor
+              readings={item.version.readings}
+              text={text}
+              setText={setText}
+              busy={busy}
+            />
             {fields.map(([name, maxLength]) => (
               <TextField
                 key={name}
@@ -166,6 +174,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
         latest && (
           <SectionCard>
             <Wording card={latest} />
+            <ReadingSources card={latest} item={item} />
           </SectionCard>
         )
       )}
@@ -186,7 +195,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             disabled={busy}
             onClick={() => {
               const { question, scope, wording, limits } = latest;
-              setText({ question, scope, wording, limits });
+              setText({ question, scope, wording, limits, citations: latest.citations });
               setEditing(true);
             }}
           >
@@ -218,6 +227,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
                 </Typography>
                 <Rationale card={card} />
                 <Wording card={card} historical />
+                <ReadingSources card={card} item={item} />
                 <Attribution card={card} />
               </Stack>
             ))}

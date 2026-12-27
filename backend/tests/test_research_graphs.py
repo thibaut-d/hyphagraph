@@ -443,6 +443,26 @@ def test_correction_origin_migration_preserves_existing_draft():
         }
 
 
+def test_selection_reading_migration_preserves_cards():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "055_selection_readings.py"
+    spec = spec_from_file_location(path.stem, path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        connection.execute(sa.text("create table practitioner_drafts (id char(32) primary key)"))
+        connection.execute(sa.text("insert into practitioner_drafts values ('original')"))
+        migration.op = Operations(MigrationContext.configure(connection))
+        migration.upgrade()
+        assert len(sa.inspect(connection).get_foreign_keys("selection_readings")) == 2
+        assert (
+            connection.scalar(sa.text("select id from practitioner_drafts where citations is null"))
+            == "original"
+        )
+        migration.downgrade()
+        assert connection.scalar(sa.text("select id from practitioner_drafts")) == "original"
+        assert not sa.inspect(connection).has_table("selection_readings")
+
+
 REVIEWS = URL + "/reviews"
 
 
@@ -751,6 +771,107 @@ async def test_answered_request_cannot_be_revised_against_another_edition(graph_
     assert (await client.post(path + "/revise", headers=author)).status_code == 422
     assert (await client.get(inbox + "/drafts", headers=author)).json() == []
     assert (await client.get(inbox, headers=author)).json()[0]["evidence"] == original
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("switch", [False, True])
+async def test_reading_from_answer_to_cited_card(graph_case, db_session, switch):
+    client, author, reviewer, other, submission, _ = await _submit_case(graph_case, db_session)
+    _, _, body = graph_case
+    inbox = URL + "/requests"
+    pin = body["pins"][1]
+    target = dict(entity_id=body["entity_id"], pin=pin)
+    preview = (await client.post(inbox + "/preview", headers=author, json=target)).json()
+    data = dict(
+        **target,
+        fingerprint=preview["fingerprint"],
+        reason="Private question",
+        proposal="At final visit",
+        reviewer_id=submission["reviewer_id"],
+    )
+    sent = (await client.post(inbox, headers=author, json=data)).json()
+    path = inbox + "/" + sent["id"]
+    attach = path + "/select"
+    new = {"name": "Sleep"}
+    assert (await client.post(attach, headers=author, json=new)).status_code == 404
+    await client.post(path + "/reply", headers=reviewer, json={"response": "Private answer"})
+    assert (await client.post(attach, headers=other, json=new)).status_code == 404
+    assert (await client.post(attach, headers=reviewer, json=new)).status_code == 404
+    assert (
+        await client.post(attach, headers=author, json={**new, "wording": "Forged"})
+    ).status_code == 422
+    created = await client.post(attach, headers=author, json=new)
+    assert created.status_code == 201, created.text
+    assert created.json()["pins"] == [pin]
+    assert created.json()["readings"][0]["request_id"] == sent["id"]
+    same = dict(graph_id=submission["graph_id"], expected_version=1)
+    linked = await client.post(attach, headers=author, json=same)
+    assert linked.status_code == 201, linked.text
+    assert linked.json()["number"] == 2 and linked.json()["pins"] == body["pins"]
+    assert (await client.post(attach, headers=author, json=same)).status_code == 409
+    versions = f"{URL}/{submission['graph_id']}/versions"
+    assert (await client.get(versions + "/1", headers=author)).json()["readings"] == []
+    append = dict(expected_version=2, based_on=2, pins=body["pins"])
+    saved = (await client.post(versions, headers=author, json=append)).json()
+    assert saved["readings"] == linked.json()["readings"]
+    who = other if switch else reviewer
+    uid = decode_access_token_payload(who["Authorization"].split()[1])["sub"]
+    shared = await client.post(
+        REVIEWS, headers=author, json=dict(submission, number=3, reviewer_id=uid)
+    )
+    assert shared.status_code == 201, shared.text
+    review = REVIEWS + "/" + shared.json()["id"]
+    view = await client.get(review, headers=who)
+    assert "Private answer" not in view.text and "Private question" not in view.text
+    assert (sent["id"] in view.text) == (not switch)
+    assert view.json()["version"]["readings"][0]["evidence"] == sent["evidence"]
+    ready = dict(action="ready", reason="Permitted for drafting only")
+    for ids in ([], [str(uuid4())], [pin["relation"]] * 2):
+        assert (
+            await client.post(
+                review + "/decision", headers=who, json=dict(ready, accept_readings=ids)
+            )
+        ).status_code == 422
+    result = await client.post(
+        review + "/decision", headers=who, json=dict(ready, accept_readings=[pin["relation"]])
+    )
+    assert result.status_code == 201, result.text
+    cards = review + "/cards"
+    cite = dict(relation=pin["relation"], field="limits")
+    for invalid in (
+        [cite, cite],
+        [dict(cite, relation=body["pins"][0]["relation"])],
+        [dict(cite, field="other")],
+    ):
+        assert (
+            await client.post(cards, headers=author, json=dict(CARD, citations=invalid))
+        ).status_code == 422
+    first = (await client.post(cards, headers=author, json=dict(CARD, citations=[cite]))).json()[
+        "cards"
+    ][0]
+    assert first["citations"] == [cite]
+    assert (await client.get(review, headers=who)).json()["cards"] == []
+    history = (
+        await client.post(cards, headers=author, json=dict(CARD, previous=first["id"]))
+    ).json()["cards"]
+    assert [c["citations"] for c in history] == [[], [cite]]
+    removed = await client.post(
+        versions,
+        headers=author,
+        json=dict(append, expected_version=3, based_on=3, drop_readings=[pin["relation"]]),
+    )
+    assert removed.json()["readings"] == []
+    source = await db_session.get(SourceRevision, UUID(sent["evidence"]["source_revision"]))
+    source.title = "New edition"
+    await db_session.commit()
+    assert (await client.post(attach, headers=author, json=new)).status_code == 422
+    stale = (await client.get(review, headers=author)).json()
+    assert stale["changed"] and stale["cards"][1]["citations"] == [cite]
+    assert (
+        await client.post(
+            cards, headers=author, json=dict(action="submit", draft_id=history[0]["id"])
+        )
+    ).status_code == 422
 
 
 @pytest.mark.asyncio

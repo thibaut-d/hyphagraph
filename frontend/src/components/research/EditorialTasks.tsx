@@ -20,6 +20,7 @@ import { ReadingState } from './ReadingState';
 import { ChangedFocus, FrozenEvidence, RecordedField } from './Contribute';
 import { ResolvedSummary } from './WorkSummary';
 import { RequestReview } from './RequestReview';
+import { AttachProposal, SelectionReadings } from './SelectionReadings';
 
 export function Dossiers() {
   const { t } = useTranslation();
@@ -77,9 +78,16 @@ export function Dossier({ id }: { id: string }) {
       <Typography>
         {t('savedGraphs.version', { number: snapshot.number })} · {t('journeys.private')}
       </Typography>
+      <SelectionReadings snapshot={snapshot} reload={request.reload} />
       <Stack direction="row" gap={1} flexWrap="wrap">
         <RequestReview
-          version={{ id, name: snapshot.name, number: snapshot.number, latest: snapshot.number }}
+          version={{
+            id,
+            name: snapshot.name,
+            number: snapshot.number,
+            latest: snapshot.number,
+            hasReadings: !!snapshot.readings?.length,
+          }}
         />
         <Button
           component={RouterLink}
@@ -193,6 +201,7 @@ function Revise({ item }: { item: FindingRequest }) {
       <Typography variant="body2" color="text.secondary">
         {t('correctionReply.hint')}
       </Typography>
+      {item.proposal && <AttachProposal item={item} disabled={busy} />}
       {failure && <Alert severity="error">{t(failure)}</Alert>}
     </Stack>
   );

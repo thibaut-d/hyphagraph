@@ -27,6 +27,7 @@ class Decision(Schema):
 
 
 class DecisionCommand(Decision):
+    accept_readings: list[UUID] = Field(default_factory=list)
     accept_correction_for: UUID | None = None
 
 
@@ -54,7 +55,13 @@ class RecordedDecision(Decision):
     created_at: datetime
 
 
+class Citation(Schema):
+    relation: UUID
+    field: Literal["wording", "limits"]
+
+
 class CardText(Schema):
+    citations: list[Citation] = Field(default_factory=list)
     question: Text = Field(max_length=240)
     scope: Text = Field(max_length=500)
     wording: Text = Field(max_length=1200)

@@ -130,7 +130,7 @@ class ResearchQuestions:
         self.db.add(note)
         await self.db.flush()
         output = CreatedQuestion(
-            question=result(note, version.number), graph=_snapshot(graph, version)
+            question=result(note, version.number), graph=await self.graphs.snapshot(graph, version)
         )
         await self.db.commit()
         return output

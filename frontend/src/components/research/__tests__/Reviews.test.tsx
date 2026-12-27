@@ -70,6 +70,24 @@ const item: ReviewDetail = {
   },
 };
 
+const linkedVersion = {
+  ...item.version,
+  readings: [
+    {
+      request_id: null,
+      wording: 'Last visit per trial',
+      evidence: {
+        entity_id: 'topic',
+        pin: item.version.pins[0],
+        source_revision: 'edition',
+        title: 'Study report',
+        original: 'Original value',
+        passage: null,
+      },
+    },
+  ],
+};
+
 async function open(data: ReviewDetail) {
   vi.mocked(researchReviews.read).mockResolvedValue(data);
   render(
@@ -82,6 +100,25 @@ async function open(data: ReviewDetail) {
 
 describe('reviewing a submitted version', () => {
   beforeEach(() => vi.clearAllMocks());
+  it('asks the reviewer to explicitly clear a reading without disclosing unrelated exchanges', async () => {
+    await open({ ...item, version: linkedVersion });
+    expect(screen.getByText('Last visit per trial')).toBeVisible();
+    expect(screen.queryByText('selectionReading.exchange')).toBeNull();
+    fireEvent.click(screen.getByLabelText('selectionReading.clear'));
+    fireEvent.change(screen.getByLabelText('reviewGraph.reason'), {
+      target: { value: 'Checked the source' },
+    });
+    fireEvent.click(screen.getByText('reviewGraph.record'));
+    await waitFor(() =>
+      expect(researchReviews.decide).toHaveBeenCalledWith(
+        item.id,
+        'ready',
+        'Checked the source',
+        undefined,
+        ['r'],
+      ),
+    );
+  });
   it('only offers correction when the selected passage conflicts', async () => {
     await open({ ...item, passage_hold: true });
     expect(screen.getByText('passage.hold')).toBeVisible();
@@ -229,6 +266,47 @@ async function cardPage(data: ReviewDetail) {
 
 describe('practitioner wording', () => {
   beforeEach(() => vi.clearAllMocks());
+  it('keeps the exact citation on a paraphrased limitation and shows the original in history', async () => {
+    const author = { ...clearance, received: false, version: linkedVersion };
+    await cardPage(author);
+    fireEvent.click(screen.getByText('selectionReading.limits'));
+    expect(screen.getByDisplayValue('Last visit per trial')).toBeVisible();
+    for (const [name, value] of Object.entries({
+      question: 'Timing?',
+      wording: 'From this report',
+      scope: 'Adults',
+      limits: 'Final assessment',
+    })) {
+      fireEvent.change(screen.getByLabelText(new RegExp('practitionerCard.' + name)), {
+        target: { value },
+      });
+    }
+    expect(screen.getByText('selectionReading.adapt')).toBeVisible();
+    fireEvent.click(screen.getByText('practitionerCard.save'));
+    await waitFor(() =>
+      expect(researchReviews.card).toHaveBeenCalledWith(
+        item.id,
+        expect.objectContaining({
+          limits: 'Final assessment',
+          citations: [{ relation: 'r', field: 'limits' }],
+        }),
+      ),
+    );
+  });
+  it('resolves a historical citation against the cleared selection', async () => {
+    await cardPage({
+      ...clearance,
+      version: linkedVersion,
+      cards: [
+        { ...draft, id: 'next', number: 2 },
+        { ...draft, citations: [{ relation: 'r', field: 'limits' }] },
+      ],
+    });
+    fireEvent.click(screen.getByText('practitionerCard.history'));
+    expect(screen.getByText('Last visit per trial')).toBeVisible();
+    fireEvent.click(screen.getByText('selectionReading.trace'));
+    expect(screen.getByText('Original value')).toBeVisible();
+  });
   it('requires all fields and stores a private proposal before sharing', async () => {
     const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
     await cardPage(author);
