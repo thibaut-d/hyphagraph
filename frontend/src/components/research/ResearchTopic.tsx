@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { startTransition, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DocumentMemory, type Snapshot } from './documentMemory';
 import { QuestionGraph } from './QuestionGraph';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
@@ -28,8 +28,7 @@ import Filters from '@mui/icons-material/TuneRounded';
 import List from '@mui/icons-material/FormatListBulletedRounded';
 import { TopicGraph } from './TopicGraph';
 import { clearNode, graphView } from './topicIndex';
-import { getEntity } from '../../api/entities';
-import { getInferenceForEntity } from '../../api/inferences';
+import { loadTopic } from './loadTopic';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { participantName } from '../../utils/claimPresentation';
 import { ClaimSummary } from './ClaimSummary';
@@ -74,13 +73,8 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
     document.scrollingElement?.scrollTo?.(0, 0);
   }, []);
   const request = useAsyncResource({
-    deps: [topic],
-    load: async () => {
-      const entity = await getEntity(encodeURIComponent(topic));
-      const reading = await getInferenceForEntity(entity.id);
-      if (reading.entity_id !== entity.id) throw new Error('Entity mismatch');
-      return { entity, reading };
-    },
+    deps: [topic, entry],
+    load: () => loadTopic(topic, entry || undefined),
   });
   const awaitQuestion =
     detail.loading && (params.get('mode') === 'physician' || params.get('view') === 'question');
@@ -162,6 +156,26 @@ function TopicDocuments({ context, children }: { context: string; children: Reac
   const saved = snapshot?.context === context ? snapshot : undefined;
   return (
     <DocumentMemory.Provider value={{ context, saved, save }}>{children}</DocumentMemory.Provider>
+  );
+}
+
+// Keep the anchor reachable while React prepares the below-graph study.
+// Direct links, question graphs and keyboard focus need the panel immediately.
+function GraphStudy({ immediate, children }: { immediate: boolean; children: ReactNode }) {
+  const [ready, setReady] = useState(immediate);
+  useEffect(() => {
+    if (!ready) startTransition(() => setReady(true));
+  }, [ready]);
+  return (
+    <Box
+      id="topic-study"
+      tabIndex={-1}
+      sx={{ scrollMarginTop: 96 }}
+      onFocus={() => setReady(true)}
+      aria-busy={!ready && !immediate}
+    >
+      {ready || immediate ? children : <LinearProgress />}
+    </Box>
   );
 }
 
@@ -446,13 +460,13 @@ function Groups({
                 />
               )}
               {study && !study.stale && (
-                <Box id="topic-study" tabIndex={-1} sx={{ scrollMarginTop: 96 }}>
+                <GraphStudy immediate={!!question || studyAnchor}>
                   <StudyPanel
                     selection={study}
                     questionGraph={!!question}
                     picked={question ? picked : undefined}
                   />
-                </Box>
+                </GraphStudy>
               )}
             </>
           ) : outcome !== 'all' && (outcomes.length > 0 || outcome) ? (
