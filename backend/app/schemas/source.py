@@ -1,9 +1,11 @@
-from uuid import UUID
-from typing import Optional, List
 from datetime import datetime
+from typing import List, Optional
+from uuid import UUID
+
 from pydantic import Field, field_validator
-from app.schemas.base import Schema
+
 from app.llm.schemas import ExtractedEntity, ExtractedRelation
+from app.schemas.base import Schema
 from app.schemas.common_types import I18nText, JsonObject
 
 
@@ -158,6 +160,7 @@ class DocumentExtractionPreview(Schema):
 
 class SaveExtractionRequest(Schema):
     """Request to save user-approved extracted data."""
+    expected_source_revision: UUID | None = None
     entities_to_create: List[ExtractedEntity]  # User-approved entities
     entity_links: dict[str, UUID]  # extracted_slug -> existing_entity_id (Pydantic coerces UUID strings)
     relations_to_create: List[ExtractedRelation]

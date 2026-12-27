@@ -30,6 +30,7 @@ export interface PubMedBulkImportRequest {
 }
 
 export interface PubMedBulkImportResponse {
+  skipped_pmids?: string[];
   total_requested: number;  // Number of PMIDs requested
   sources_created: number;  // Number of sources successfully created
   failed_pmids: string[];  // PMIDs that failed to import

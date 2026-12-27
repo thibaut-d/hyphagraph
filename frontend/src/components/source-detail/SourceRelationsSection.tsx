@@ -41,6 +41,7 @@ export function SourceRelationsSection({
   onDeleteRelation,
 }: SourceRelationsSectionProps) {
   const { t } = useTranslation();
+  const unknownKind = t("sources.unknown_relation_kind", "Uncategorized");
   const [directionFilter, setDirectionFilter] = useState<"all" | "supports" | "contradicts" | "other">("all");
   const [expandedKinds, setExpandedKinds] = useState<string[]>([]);
   const hasRelations = relations.length > 0;
@@ -84,7 +85,7 @@ export function SourceRelationsSection({
   );
 
   const groupedRelations = filteredRelations.reduce<Record<string, RelationRead[]>>((groups, relation) => {
-    const key = relation.kind || t("sources.unknown_relation_kind", "Uncategorized");
+    const key = relation.kind || unknownKind;
     if (!groups[key]) {
       groups[key] = [];
     }
@@ -101,7 +102,7 @@ export function SourceRelationsSection({
     }
 
     const availableKinds = Array.from(
-      new Set(relations.map((relation) => relation.kind || t("sources.unknown_relation_kind", "Uncategorized"))),
+      new Set(relations.map((relation) => relation.kind || unknownKind)),
     );
 
     setExpandedKinds((current) => {
@@ -112,15 +113,14 @@ export function SourceRelationsSection({
       const next = current.filter((kind) => availableKinds.includes(kind));
       return next.length > 0 ? next : availableKinds;
     });
-  }, [relations, t]);
+  }, [relations, unknownKind]);
 
   useEffect(() => {
     if (!highlightedRelation) {
       return;
     }
 
-    const highlightedKind =
-      highlightedRelation.kind || t("sources.unknown_relation_kind", "Uncategorized");
+    const highlightedKind = highlightedRelation.kind || unknownKind;
 
     setExpandedKinds((current) =>
       current.includes(highlightedKind) ? current : [...current, highlightedKind],
@@ -128,7 +128,7 @@ export function SourceRelationsSection({
 
     const highlightedDirection = getDirectionBucket(highlightedRelation);
     setDirectionFilter((current) => (current === "all" || current === highlightedDirection ? current : "all"));
-  }, [highlightedRelation, t]);
+  }, [highlightedRelation, unknownKind]);
 
   const toggleGroup = (kind: string) => {
     setExpandedKinds((current) =>

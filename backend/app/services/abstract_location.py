@@ -33,7 +33,7 @@ class ImportedAbstract:
             line=self.transcript.index(assertion) + 1,
         )
 
-    def locate(self, assertion: str, revision: UUID) -> AbstractMatch | None:
+    def bounds(self, assertion: str) -> tuple[int, int] | None:
         # Exact Unicode, case and signs. Reject fragments that might omit a negation.
         start = self.text.find(assertion)
         if start < 0 or self.text.find(assertion, start + 1) != -1:
@@ -52,6 +52,13 @@ class ImportedAbstract:
             )
         ):
             return None
+        return start, end
+
+    def locate(self, assertion: str, revision: UUID) -> AbstractMatch | None:
+        bounds = self.bounds(assertion)
+        if not bounds:
+            return None
+        start, end = bounds
         return AbstractMatch(
             pmid=self.pmid,
             source_revision_id=self.revision,

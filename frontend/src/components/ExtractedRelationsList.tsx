@@ -371,7 +371,7 @@ export const ExtractedRelationsList: React.FC<ExtractedRelationsListProps> = ({
                       </Typography>
                     )}
 
-                    {evidenceContext?.assertion_text && (
+                    {evidenceContext?.assertion_text && evidenceContext.assertion_text !== relation.text_span.trim() && (
                       <Box sx={{ mt: 1 }}>
                         <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
                           Core statement

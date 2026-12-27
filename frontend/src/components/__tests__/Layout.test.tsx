@@ -66,6 +66,19 @@ describe("Layout", () => {
     });
   });
 
+  it("uses a single AI warning for direct physician examples only", async () => {
+    const router = await renderLayout("/?mode=physician&care=referral&option=hospital");
+    expect(screen.getByRole("note")).toHaveTextContent("care.warning");
+    await act(async () => { await router.navigate("/?mode=physician&care=treatment&published=exact"); });
+    expect(screen.queryByRole("note")).toBeNull();
+    for (const path of ["/?mode=physician&prepare=", "/?mode=physician&review=", "/?mode=physician&topic=other", "/"]) {
+      await act(async () => {
+        await router.navigate(path);
+      });
+      expect(screen.getByRole("note")).toHaveTextContent("research.status");
+    }
+  });
+
   it("renders the child route inside the main landmark", async () => {
     await renderLayout("/entities");
     expect(within(screen.getByRole("main")).getByText("entities page content")).toBeInTheDocument();

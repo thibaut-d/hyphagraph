@@ -5,6 +5,7 @@ import {
   getSource,
   listRelationsBySource,
   mockRelations,
+  mockNavigate,
   mockSource,
   session,
   renderSourceDetailViewAt,
@@ -30,7 +31,14 @@ describe("SourceDetailView rendering", () => {
       expect(screen.queryByRole("link", { name: "Edit" })).not.toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Delete" })).not.toBeInTheDocument();
       expect(screen.queryByTitle("Delete")).not.toBeInTheDocument();
+      expect(screen.queryByText("publicationDraft.start")).toBeNull();
       expect(screen.queryByRole("link", { name: "Jump to extraction" })).not.toBeInTheDocument();
+    });
+
+    it("opens a private preparation for the displayed source without generating yet", async () => {
+      renderSourceDetailView(mockSource.id);
+      fireEvent.click(await screen.findByText("publicationDraft.start"));
+      expect(mockNavigate).toHaveBeenCalledWith("/?prepare=&publication=" + mockSource.id);
     });
 
     it("displays source title", async () => {

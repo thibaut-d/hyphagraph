@@ -175,6 +175,21 @@ class ReuseEvent(Base, UUIDMixin, TimestampMixin):
     evidence: Mapped[dict] = mapped_column(JSON)
 
 
+class PhysicianRun(Base, UUIDMixin, TimestampMixin):
+    """Private, append-only record of an AI proposal on one saved selection."""
+
+    __tablename__ = "physician_runs"
+
+    revision_id: Mapped[UUID] = mapped_column(ForeignKey("research_graph_revisions.id"), index=True)
+    author_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    question: Mapped[str] = mapped_column(String(240))
+    model: Mapped[str] = mapped_column(String(200))
+    prompt_sha256: Mapped[str] = mapped_column(String(64))
+    context: Mapped[list[dict]] = mapped_column(JSON)
+    original: Mapped[str] = mapped_column(String)
+    proposal: Mapped[dict | None] = mapped_column(JSON)
+
+
 class PractitionerDraft(Base, UUIDMixin, TimestampMixin):
     """Editorial proposals only. No draft can contribute to inference."""
 
@@ -184,6 +199,7 @@ class PractitionerDraft(Base, UUIDMixin, TimestampMixin):
     )
 
     clearance_id: Mapped[UUID] = mapped_column(ForeignKey("research_decisions.id"))
+    ai_run_id: Mapped[UUID | None] = mapped_column(ForeignKey("physician_runs.id"))
     number: Mapped[int] = mapped_column(Integer)
     author_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     question: Mapped[str] = mapped_column(String(240))
@@ -195,8 +211,32 @@ class PractitionerDraft(Base, UUIDMixin, TimestampMixin):
 
 class EditorialDecision(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "editorial_decisions"
+    human_confirmed: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false")
+    )
 
     draft_id: Mapped[UUID] = mapped_column(ForeignKey("practitioner_drafts.id"), unique=True)
     actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     action: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str] = mapped_column(String(2000))
+
+
+class PhysicianPublication(Base, UUIDMixin, TimestampMixin):
+    """Public reference to one immutable text. Withdrawal never reactivates an older text."""
+
+    __tablename__ = "physician_publications"
+    __table_args__ = (
+        Index(
+            "uq_physician_current",
+            "clearance_id",
+            unique=True,
+            postgresql_where=text("withdrawn_at IS NULL"),
+            sqlite_where=text("withdrawn_at IS NULL"),
+        ),
+    )
+    clearance_id: Mapped[UUID] = mapped_column(ForeignKey("research_decisions.id"))
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("practitioner_drafts.id"))
+    entry: Mapped[str] = mapped_column(String(16))
+    publisher_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    withdrawn_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))

@@ -2,9 +2,10 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.document_extraction_dependencies import require_llm
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
@@ -18,6 +19,13 @@ from app.schemas.finding_request import (
     SendRequest,
     Target,
 )
+from app.schemas.physician_preparation import (
+    AbstractPreview,
+    Preparation,
+    PrepareQuestion,
+    PublicationPlan,
+    PublicationQuestion,
+)
 from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
 from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
@@ -30,12 +38,19 @@ from app.schemas.research_review import (
 )
 from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services.finding_request import FindingRequests
+from app.services.physician_preparation import prepare
+from app.services.publication_preparation import (
+    extract_abstract,
+    publication_plan,
+    start_from_publication,
+)
 from app.services.research_graph import ResearchGraphService
 from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
 from app.services.reuse_package import archive
 from app.services.reviewed_reuse import Reuse, conflict
 from app.services.trial_search import TrialSearch
+from app.utils.rate_limit import limiter
 
 router = APIRouter(prefix="/research-graphs", tags=["research graphs"])
 
@@ -47,6 +62,58 @@ def service(
 ) -> ResearchGraphService:
     response.headers["Cache-Control"] = "private, no-store"
     return ResearchGraphService(db, user.id)
+
+
+@router.get("/publications/{source_id}/preparation")
+async def inspect_publication(
+    source_id: UUID, graphs: ResearchGraphService = Depends(service)
+) -> PublicationPlan:
+    plan, _ = await publication_plan(ResearchReviewService(graphs), source_id)
+    return plan
+
+
+@router.post(
+    "/publications/{source_id}/preparation/extraction/{revision}",
+    dependencies=[Depends(require_llm)],
+)
+@limiter.limit("5/minute")
+async def extract_publication(
+    request: Request,
+    source_id: UUID,
+    revision: UUID,
+    graphs: ResearchGraphService = Depends(service),
+) -> AbstractPreview:
+    return await extract_abstract(ResearchReviewService(graphs), source_id, revision)
+
+
+@router.post("/publications/{source_id}/preparation", status_code=201)
+@limiter.limit("5/minute")
+async def prepare_publication(
+    request: Request,
+    source_id: UUID,
+    data: PublicationQuestion,
+    graphs: ResearchGraphService = Depends(service),
+) -> GraphSnapshot:
+    return await start_from_publication(ResearchReviewService(graphs), source_id, data)
+
+
+@router.get("/{graph_id}/versions/{number}/preparation")
+async def last_preparation(
+    graph_id: UUID, number: int, graphs: ResearchGraphService = Depends(service)
+) -> Preparation:
+    return await prepare(ResearchReviewService(graphs), graph_id, number)
+
+
+@router.post("/{graph_id}/versions/{number}/preparation")
+@limiter.limit("5/minute")
+async def prepare_card(
+    request: Request,
+    graph_id: UUID,
+    number: int,
+    data: PrepareQuestion,
+    graphs: ResearchGraphService = Depends(service),
+) -> Preparation:
+    return await prepare(ResearchReviewService(graphs), graph_id, number, data)
 
 
 @router.get("")

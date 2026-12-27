@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { physicianSelection } from './physicianLinks';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
@@ -75,12 +76,17 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
               '/?' +
               new URLSearchParams({
                 ...(q ? { q } : {}),
+                ...physicianSelection(params),
                 ...(params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
               })
             }
             startIcon={<Back />}
           >
-            {t('research.topics')}
+            {t(
+              params.has('care') && params.get('mode') === 'physician'
+                ? 'care.back'
+                : 'research.topics',
+            )}
           </Button>
           {request.data && params.get('mode') !== 'physician' && (
             <Button component={RouterLink} to={entityPath(request.data.entity)}>

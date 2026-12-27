@@ -1,3 +1,30 @@
+## December UI integration rehearsal · 27 December 2026
+
+Local branch only. Combine research `0df113f` with physician `2cf7390`.
+Retain both private drafting flows and their translations. Join Alembic
+053 and 056 without changing either history. Exercise upgrades from 052
+and each branch in isolation. Check private requests, voluntary publication,
+the named reviewer, evidence and direct links. Verify a single head and
+the Prepare and Review entry points. No server, real data or deployment.
+Risks include losing a draft, exposing a private note and mistaking a
+reviewer's declaration for a qualification.
+
+- [x] UX-DEC-05 · `backend/alembic/versions/057_merge_drafts_publications.py:3`
+  joins the original heads. SQLite fixtures preserve unsent drafts, public
+  revisions and the absence of confirmation on old editorial decisions.
+  Three fresh PostgreSQL 16 databases upgraded through 052, 053 and 056
+  respectively to the same 057 head, 359 columns and 125 indexes. The
+  temporary instance was stopped. No shared database was touched.
+- [x] UX-DEC-07 · `frontend/src/components/research/Reviews.tsx:122`
+  keeps both entry points in Prepare. Check that Review never loads
+  private drafts. All 17 correction and review tests passed. The full
+  backend run passed 1,319 tests with two existing async mock warnings.
+  TypeScript and targeted lint checks passed.
+- [ ] UX-DEC-01 · Major · `backend/app/services/physician_publications.py:75`.
+  The assigned reviewer attests to checking the text personally. Before
+  treating that as qualified approval, verify authority for this subject
+  and revision and keep personal attestation distinct from clinical sign-off.
+
 ## Private correction drafts · implementation plan
 
 - [ ] ALG-CORE-17a · `backend/app/services/finding_request.py` and `frontend/src/components/research/Contribute.tsx`. Store author-only versions in a separate additive table. A missing reviewer on a sent request can mean a deleted account, so never infer draft status from it. Resume through Prepare, explicitly share only the last saved text and recheck evidence and ownership in the send transaction. Exercise stale sources, competing writes, account isolation, migration round trip and mobile handoff. Run the suites and migrate dev before the public release. No change to graph evidence or decision authority.
@@ -50,6 +77,110 @@ Previous deployment · Protected dev and public `demo-20261226-230004` ran `1003
 ALG-CORE-07 below records the operator rehearsal and its limits. Previous dev and public deployment `demo-20261226-223327` ran `8df6cf2054f20556ee8c7e4746da0a2f0943bbf8` from `codex/research-integration`, schema 052. Public promotion preserved the complete row fingerprints of all seven scientific tables including 3,430 sources and 25,905 relations. Recovery point `demo-20261226-215247`, schema 050, archive `hyphagraph-20261226T223329Z-pre-demo-20261226-223327.dump` fully read. Preserve subsequent corpus writes and review records before recovery.
 
 Verification included 34 backend and 73 frontend tests, TypeScript, targeted lint and image builds. Rechecked 11 frontend tests after the preview layout adjustment. Verified both authenticated journeys on dev, removed temporary records and checked anonymous denial of private reads, previews and downloads on the public site. Public Chrome checks covered French mobile, English narrow phone, tablet and desktop, five passage bindings, physician and researcher navigation, and contribution sign-in. No human or partner review was performed.
+
+## Physician pilot · January meeting
+
+Scope for this branch from `d24d469`. The full JAN plan lives in the
+workbench TODO. Use documentary examples and private graph selections only. No patient data.
+
+- [x] JAN-01/04 · Add four choices to the existing physician home and a
+  single renderer for source-linked AI drafts. Generate paths and FiRST
+  results from the same public examples in the backend. Retain search,
+  reading modes and the detailed acupuncture evidence.
+- [x] JAN-02 · Prepare bilingual proposals from pinned pages in
+  `scripts.prepare_physician`. Check option IDs and exact anchors, record
+  the model and original output. Tested offline with a simulated provider.
+- [x] JAN-03 · Check an anonymous deep link and one warning on unreviewed
+  examples. Keep private review data out of the public responses.
+- [x] JAN-05 · Verify sources, missing answers, referral alternatives,
+  browser navigation and narrow screens. Avoid implying clinical approval.
+- [x] JAN-02a · Resolve the owner's saved graph in Prepare, reuse the
+  review evidence check and send the question and indexed evidence
+  to the configured model. Check citations per relation and preserve the
+  original run, suggestions and source revisions in a private journal.
+- [x] JAN-02b · Let the owner reuse the proposal in the existing editor
+  after clearance. Verify isolation, contradictory or stale passages,
+  model failures, provenance after edits and migration reversibility.
+  Exercise the real inference path with a local snapshot and a test model.
+- [x] JAN-02c · Start a private graph in Prepare from an imported
+  publication and a question. Reuse the existing publication resolver,
+  inference service, model and card renderer. Preview coverage and block
+  conflicts, stale selections and notes without an original passage.
+- [x] JAN-02d · Distinguish imported abstract matches from checked passages
+  throughout the draft. Keep abstract-only suggestions out of reviewed
+  cards. Test provider failure, revision changes, source binding, navigation
+  and the French mobile layout with local data. No shared database writes.
+- [ ] JAN-02e · Remaining work covers other document formats, original
+  passages and recorded generation on the integrated corpus. Preserve
+  the boundary between working notes and evidence. Localize the remaining
+  English relation labels in the contributor preview for the French demo.
+- [x] JAN-02f · First support one PMID in Prepare. Use the existing
+  PubMed importer and extraction preview, match statements to the stored
+  abstract and require an explicit shared graph save. Test a new import,
+  source drift, unlocated claims and private reuse in isolation. Keep
+  other document formats on the existing source workflow.
+- [x] JAN-03 · Publish a specific version independently of public examples.
+  Keep the integrated rehearsal with recorded runs under JAN-02e.
+- [x] JAN-03a · Keep selection clearance. Let its author publish, replace
+  and withdraw a specific text in one of four entries. Record explicit
+  human confirmation by the assigned reviewer, never infer it from an
+  account, a graph decision or an older approval.
+- [x] JAN-03b · Project public text and permitted evidence only. Test
+  private data isolation, anonymous links, obsolete evidence, AI revisions,
+  withdrawal, migration reversal and one accurate notice on mobile and desktop.
+- [x] JAN-04b · Use the existing fictional cases only. Compare the options
+  and visits in place, bind each follow-up criterion to its HAS locator and
+  verify the three FiRST states against the backend. No patient inputs.
+- [x] JAN-05b · Recheck the six archived referral outputs on a local copy.
+  Show a labelled reconstruction, the unsupported inference and the selected
+  correction. Exclude private records. Verify links and obsolete revisions.
+- [x] JAN-06 · Update the online guide in `frontend/src/views/about/` in
+  both languages for decision-makers (scope and reuse), users (entries,
+  warning and sources) and contributors (AI drafts and revision review).
+
+JAN-04b/05b/06 · 40 backend and 54 frontend tests passed. Checked both
+HAS PDF editions, all cited recommendation numbers, and links to the
+referral page and form. Replayed all six HAS outputs offline, then
+verified that the added exclusivity was held. Chrome at 375 and 1280 px
+used API examples and simulated graph results. Physical rehearsal pending.
+
+JAN-03 passed 1,306 backend tests and 115 targeted frontend tests.
+Checked publication, source access, replacement and the warning at 375
+and 1280 px using local graph data and simulated generation and review.
+No clinical validation or shared database changes. Apply migration 056
+when integrating.
+
+JAN-02f rehearsal used the stored PubMed article 35885703 and an existing
+AI extraction from the corpus. Reconstructed the extraction preview from
+the recorded finding and simulated the final draft. In isolated SQLite,
+the proposal citing the abstract remained ineligible for reviewed card reuse.
+Saving selected findings to the shared graph required explicit confirmation.
+Chrome replay at 375 and 1280 px checked import, review, draft, source,
+graph focus and reload. Rechecked the title search and full passage path
+at both sizes. No live model or PubMed request, deployment or shared DB writes.
+Passed 1,301 backend tests, 124 targeted frontend tests and 10 focused
+frontend checks after simplifying review, TypeScript, lint and the build.
+
+JAN-02c/d verification on integration base `69385a1` reimported five
+acupuncture publications in isolated SQLite. Four generated private
+graphs with exact passage links and one extraction conflict was blocked.
+Chrome replay at 375 and 1280 px covered search, draft, graph focus and
+reload with a simulated provider. Fixed source navigation when relations
+arrive before the source and kept accordion updates independent of the
+translation function identity. Passed 1,300 backend tests, 119 frontend
+tests, TypeScript, targeted lint and the AlgiaGraph build. Reran 18 tests
+after completing a typed publication fixture. No shared database writes
+or deployment.
+
+JAN-02a/b verification used five actual acupuncture findings from a local
+snapshot. The inference service resolved all five in isolated SQLite.
+Four eligible findings linked to the exact source and relation revisions.
+One conflicting extraction was held. Replayed these API results in Chrome
+at 375 and 1280 px, including the link to the highlighted hypergraph relation.
+1,282 backend tests, 91 frontend tests, TypeScript, targeted lint and the
+AlgiaGraph build passed. The malformed relation test now supplies the
+expected RelationRead shape to the passage resolver.
+Migration 054 is required for integration. No live model or deployment.
 
 ## Four real-data journeys · 26 December 2026
 

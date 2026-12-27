@@ -7,6 +7,7 @@ import { useAuthContext } from "../auth/AuthContext";
 import {
   Alert,
   Box,
+  Button,
   CircularProgress,
   Stack,
 } from "@mui/material";
@@ -90,7 +91,8 @@ export function SourceDetailView() {
   const highlightedRelationId = searchParams.get("relation");
 
   useEffect(() => {
-    if (!highlightedRelationId || relations.length === 0) {
+    if (loading || !source || !highlightedRelationId || relations.length === 0) {
+      lastScrolledRelationIdRef.current = null;
       return;
     }
 
@@ -110,7 +112,7 @@ export function SourceDetailView() {
 
     row.scrollIntoView({ behavior: "smooth", block: "center" });
     lastScrolledRelationIdRef.current = highlightedRelationId;
-  }, [highlightedRelationId, relations]);
+  }, [highlightedRelationId, relations, loading, source]);
 
   useEffect(() => {
     if (!extractionPreview) {
@@ -345,6 +347,15 @@ export function SourceDetailView() {
         onDelete={user ? () => setDeleteDialogOpen(true) : undefined}
       />
 
+      {user && source.status === "confirmed" && (
+        <Button
+          variant="outlined"
+          sx={{ alignSelf: "start" }}
+          onClick={() => navigate("/?prepare=&publication=" + encodeURIComponent(source.id))}
+        >
+          {t("publicationDraft.start")}
+        </Button>
+      )}
       <SourceEvidenceSection
         source={source}
         relations={ownRelations}

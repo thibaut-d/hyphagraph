@@ -4,6 +4,25 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Joining correction drafts and physician publications (057)
+
+Revision `057_merge_drafts_publications` joins `053_finding_drafts` and
+`056_physician_publications`. Both histories start at 052. Upgrading
+from either branch runs only missing revisions before the join. The join
+itself changes no rows, permissions, validation status or table definitions.
+
+## Physician publications (056)
+
+`physician_publications` binds a public UUID and one of four physician entries to an immutable practitioner draft and its clearance. A partial unique index allows one current publication per clearance. Publication, replacement and withdrawal record actors and times. Replacement closes the previous record without reusing its URL. The public reader checks the selected and omitted evidence against the review snapshot each time. It does not expose review comments, private user identifiers, journal entries or unsent edits.
+
+`editorial_decisions.human_confirmed` defaults to false for existing and new decisions. Only an explicit confirmation on an approval of the submitted draft by its assigned independent reviewer counts. This attestation concerns the text and does not establish clinical qualifications. Before downgrading, preserve publication history and human confirmations. Downgrading removes both while retaining the private drafts and editorial actions.
+
+## Private physician preparations (054)
+
+`physician_runs` records each completed model response against one saved graph revision and its owner. It keeps the question, model, prompt digest, original response and exact evidence context, including unselected members of the same claims. An unusable response has no proposal. The owner can recover the latest result for an unchanged selection. The private journal is outside inference and public reading.
+
+`practitioner_drafts.ai_run_id` optionally traces edited wording to its original proposal. Saving verifies the author, graph revision, evidence context and existing clearance. Preserve the journal and links before downgrading to 052.
+
 ## Private correction drafts (053)
 
 `finding_drafts` stores a version per explicit save with the author's ID, creation time, group ID, sequence, target revision, server-resolved evidence including selected field, reason and proposed wording. No recipient is stored. One current version per author and relation revision is enforced by a partial unique index. A group and sequence pair is unique. The author alone can see these versions. Account deletion removes private drafts.

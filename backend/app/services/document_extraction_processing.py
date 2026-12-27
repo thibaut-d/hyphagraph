@@ -11,7 +11,6 @@ Boundary rules:
 """
 from __future__ import annotations
 
-import datetime
 import logging
 import re
 from dataclasses import dataclass
@@ -21,7 +20,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.llm.client import current_llm_provenance, get_llm_provider, get_prefill_llm_provider
+from app.llm.client import current_llm_provenance, get_prefill_llm_provider
 from app.llm.schemas import (
     ExtractedEntity,
     ExtractedRelation,
@@ -49,6 +48,7 @@ from app.services.bulk_creation_service import BulkCreationService
 from app.services.entity_linking_service import EntityLinkingService
 from app.services.entity_linking_service import EntityLinkMatch as ExistingEntityLinkMatch
 from app.services.entity_prefill_service import EntityPrefillService
+from app.services.extraction_canonicalizer import claim_key, claim_key_from_data
 from app.services.extraction_review_service import ExtractionReviewService
 from app.services.extraction_service import ExtractionService
 from app.services.extraction_validation_service import TextSpanValidator, ValidationResult
@@ -911,8 +911,8 @@ async def _update_source_revision_from_pubmed(
 
 
 def _relation_match_key(rel: ExtractedRelation) -> tuple:
-    """Deterministic key for matching relations: (type, frozenset of (slug, role) pairs)."""
-    return (rel.relation_type, frozenset((r.entity_slug, r.role_type) for r in rel.roles))
+    """Different sentences about the same participants must be reviewed separately."""
+    return claim_key(rel), rel.text_span
 
 
 async def reconcile_staged_extractions(
@@ -933,7 +933,7 @@ async def reconcile_staged_extractions(
       → APPROVED + materialized_entity_id set
     - ENTITY staged extractions whose slug is in rejected_entity_slugs
       → REJECTED (user linked to an existing entity instead)
-    - RELATION staged extractions matched by (relation_type, roles)
+    - RELATION staged extractions matched by (relation_type, text_span, roles)
       → APPROVED + materialized_relation_id set
     - Unmatched staged items remain PENDING for the human review queue.
 
@@ -1137,6 +1137,33 @@ async def save_extraction_to_graph(
     """
     await ensure_source_exists(db, source_id)
 
+    if request.expected_source_revision is not None:
+        current = await db.scalar(
+            select(SourceRevision.id).where(
+                SourceRevision.source_id == source_id,
+                SourceRevision.is_current.is_(True),
+                SourceRevision.status == "confirmed",
+            ).with_for_update()
+        )
+        if current != request.expected_source_revision:
+            raise ValidationException("Source changed since extraction. Reload the publication.")
+        pending = await db.scalars(
+            select(StagedExtraction.extraction_data).where(
+                StagedExtraction.source_id == source_id,
+                StagedExtraction.extraction_type == ExtractionType.RELATION,
+                StagedExtraction.status.in_([ExtractionStatus.PENDING, ExtractionStatus.AUTO_VERIFIED]),
+            )
+        )
+        available = {(claim_key_from_data(row), row.get("text_span")) for row in pending}
+        selected = {_relation_match_key(rel) for rel in request.relations_to_create}
+        if not selected or len(selected) != len(request.relations_to_create) or not selected <= available:
+            raise ValidationException("The selected extraction is no longer available for review.")
+        if any(
+            not rel.evidence_context or rel.evidence_context.assertion_text != rel.text_span.strip()
+            for rel in request.relations_to_create
+        ):
+            raise ValidationException("The quotation no longer matches the extracted text.")
+
     normalized_request_batch = normalize_extracted_batch_context(
         ExtractedBatch(
             entities=request.entities_to_create,
@@ -1205,7 +1232,8 @@ async def save_extraction_to_graph(
         )
         all_warnings.extend(relation_warnings)
 
-    await db.commit()
+    # Keep the source revision locked until the staged decisions are also saved.
+    await db.flush()
 
     # Link staged extraction records to their materialized graph items (no-op
     # if no staged extractions exist for this source).

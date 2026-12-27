@@ -4,7 +4,47 @@ Design specification for ALG-CORE-08. These are worked examples for design revie
 
 ## One question, multiple readings
 
-Start with a professional question and a scope. Show the attributed answer, the material condition or limit and a useful next action. Give the shortest accurate explanation of unfamiliar terms in place. Keep issuer, jurisdiction, edition and local review status visible. Link each assertion directly to the passage or its exact locator. Always disclose abstract-only coverage. No patient values, triage, scores or personalized instructions.
+Start with a professional question and a scope. Show the attributed answer, the material condition or limit and a useful next action. Give the shortest accurate explanation of unfamiliar terms in place. Keep issuer, jurisdiction, edition and local review status visible. Link each assertion directly to the passage or its exact locator. Always disclose abstract-only coverage. No patient data, triage, individual scoring or personalized instructions.
+
+## January physician examples
+
+Open `/?mode=physician` to explore **Diagnostiquer**, **Traiter**, **Orienter** and **Suivre**. The first exercise varies the final answer in a fictional FiRST example. The backend calculates the score and withholds it for incomplete responses. Every example is an unvalidated AI draft. Links carry the selected option and a digest covering the text in both languages and the cited editions. An obsolete link asks the reader to select the current example.
+
+The public endpoint `GET /api/physician/examples` serves only the examples in [physician_examples.py](../../backend/app/services/physician_examples.py). The acupuncture link continues into the existing evidence reader. Private reviews and their decisions stay separate.
+
+The bilingual guide at [About → Physician space](/about/physician) links directly to the four current examples and the authenticated preparation screen. In **Traiter** and **Suivre**, expand the comparison to read other options or visits without losing the selected branch. The [HAS guideline](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=13) distinguishes coordination (R.23), timing (R.25), shared criteria (R.27) and medication review (p. 15).
+
+In **Orienter**, open **Comment cette fiche a été construite ?**. The excerpt is one field from the first Sol response in the 23 December KW-11 calibration, identified by its raw output digest. The original model cited the same passage for the options and their supposed exclusivity. The later check returned `missing_separate_evidence` on all six original readings of [page 6](https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6). The corrected wording for the selected destination remains a proposal. This historical example is independent of new generations. Only the public excerpt and provenance travel with the example.
+
+From `backend/`, run `python -m scripts.prepare_physician referral PATH_TO_PDF` to check the pinned HAS document locally. Use `diagnosis`, `treatment` or `followup` with the adult fibromyalgia guideline. Adding `--generate` sends the selected pages and example to the configured model and may incur costs. Save stdout to a new file under `.temp/` for the run, model, input revision, prompt digest and original proposal. A missing option or unmatched citation produces a held record and a nonzero exit. Matching text alone cannot establish clinical meaning. The command never publishes or approves a revision.
+
+## Start with a publication
+
+Open **Préparer** and search for a title, or open a confirmed publication and select **Préparer une fiche à partir d’une publication**. The preview counts checked passages, exact PubMed abstract matches and unlocated findings. Only confirmed findings enter a graph. Transcriptions alone do not qualify. A conflict with the original passage stops preparation.
+
+For a new PubMed article, enter one PMID and confirm import into the corpus. If the stored PubMed abstract is identifiable and has no confirmed findings, **Extraire les résultats avec l’IA** sends only the abstract to the existing extraction workflow. The review queue retains the original extraction. The preparation screen offers findings with a unique, verbatim sentence of 55–500 characters. It excludes paraphrases, working notes and appended transcriptions as quotation sources. Other document formats still use the source page.
+
+Review the suggested links and quotations, then choose **Enregistrer dans le graphe** to add the selected findings to the shared corpus. The server checks the source revision and pending extraction before saving. The screen refreshes the eligible findings for the question. Confirming an extraction does not validate the private card or publish it to physicians.
+
+The suggested topic groups as many eligible results from the publication as possible. Choose a narrower topic when needed. Enter a question and select **Préparer avec l’IA** to create a private graph and its draft in one action. Each proposed sentence, condition or alternative links to its evidence. Check the original wording before reuse. A provider outage or changed source leaves no empty dossier. A response with an invalid quotation stays in the private journal for inspection and cannot fill the card.
+
+## Prepare from a saved graph
+
+1. Sign in, open **Préparer** and select a saved graph. Use up to eight confirmed findings. Exact abstract matches can support private exploration only. The existing card editor accepts AI proposals based entirely on checked publication passages. A missing excerpt or an extraction that conflicts with the original stops generation. Other results outside the selection are counted and stay available in the evidence reader.
+2. Enter a documentary question and choose **Préparer avec l’IA**. This sends the question, language and the selected excerpts with their direction and scope notes to the configured provider. Keep personal data out of the question. Opening the dossier again retrieves the latest run without another model call.
+3. Check the proposed entry, sentences and limits. Expand **Voir la source** to compare a quote with the publication or locate its exact revision in the hypergraph. Matching a quotation checks its origin only. It cannot certify the proposed interpretation.
+4. After the existing evidence clearance, use **Remplir les champs avec ce brouillon** in the editor. Edits create private revisions linked to the original run. Neither generation nor a review decision publishes the card.
+
+The authenticated `GET` and `POST` routes under `/api/research-graphs/{id}/versions/{number}/preparation` require [migration 054](../architecture/DATABASE_SCHEMA.md#private-physician-preparations-054). The public physician examples are separate.
+
+## Publish a version in the physician space
+
+1. Save a card on a cleared graph selection. Select **Publier dans l’espace médecin**. Check the question, context, wording, limits and sources for public disclosure. The proposed entry comes from the attached AI run when available. Choose **Diagnostiquer**, **Traiter**, **Orienter** or **Suivre**, then confirm the numbered version. Readers can open it without signing in.
+2. To request an optional check of the text, choose **Soumettre le texte**. The assigned reviewer can approve the wording and explicitly attest to personally checking this version and its sources. Checking the box is optional and requires a reasoned approval. A graph clearance, account verification, automated check or unattested approval leaves the AI warning in place. The system records the reviewer's declaration and does not certify their expertise. Clinical validation remains outside this workflow.
+3. AI versions without that confirmation display **Contenu généré par IA et non validé par un humain.** The public page shows the current wording, model when applicable, publication date, evidence links and limits. It hides the private graph name, review question, reviewer identities, notes and reasons. Source links open the relevant relation. Missing excerpts and omitted results remain visible.
+4. Saving an edit leaves the previous publication unchanged. Publishing the replacement gives it a new link and an independent validation state. A correction request removes the affected publication. The author can also withdraw it explicitly. An obsolete link cannot substitute a different card. Evidence drift hides the publication until the selection is reviewed again.
+
+The public reader uses `GET /api/physician/publications?entry=treatment` and the existing signed-in card commands handle publication and withdrawal. Apply [migration 056](../architecture/DATABASE_SCHEMA.md#physician-publications-056) before integration. No DoloClic data transfer occurs.
 
 ## People and responsibilities
 

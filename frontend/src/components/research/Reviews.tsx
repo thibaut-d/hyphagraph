@@ -34,6 +34,7 @@ import { ReviewCorrection } from './ReviewCorrection';
 import { ReusePanel } from './ReusePanel';
 import { Dossier, Dossiers, Requests } from './EditorialTasks';
 import { CorrectionDrafts } from './CorrectionDrafts';
+import { PublicationPreparation } from './PublicationPreparation';
 
 export function Reviews({ id }: { id: string }) {
   const [params] = useSearchParams();
@@ -121,6 +122,7 @@ function Inbox({ account, preparing }: { account: string; preparing: boolean }) 
       {preparing ? (
         <>
           <CorrectionDrafts />
+          <PublicationPreparation />
           <Dossiers />
         </>
       ) : (

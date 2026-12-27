@@ -1,7 +1,9 @@
 """Exercise authenticated graph storage on the test database, including real inference."""
 
+import json
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+from unittest.mock import AsyncMock
 from uuid import UUID, uuid4
 
 import pytest
@@ -12,19 +14,26 @@ from alembic.operations import Operations
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 
+from app.api.document_extraction_routes.document import router as documents
+from app.api.physician_examples import router as physician
 from app.api.research_graphs import router
 from app.database import get_db
+from app.llm.base import LLMError, LLMResponse
+from app.models.relation_revision import RelationRevision
+from app.models.research_graph import PhysicianRun
 from app.models.source_revision import SourceRevision
 from app.models.user import User
 from app.schemas.entity import EntityWrite
 from app.schemas.relation import RelationWrite, RoleRevisionWrite
 from app.schemas.source import SourceWrite
-from app.services import publication_passages
+from app.services import physician_preparation, publication_passages
+from app.services.abstract_location import HEADER
 from app.services.entity_service import EntityService
 from app.services.inference_service import InferenceService
 from app.services.relation_service import RelationService
 from app.services.source_service import SourceService
 from app.utils.auth import create_access_token, decode_access_token_payload
+from app.utils.relation_context import build_relation_context_payload
 
 URL = "/api/research-graphs"
 
@@ -33,6 +42,8 @@ URL = "/api/research-graphs"
 async def graph_case(db_session):
     app = FastAPI()
     app.include_router(router, prefix="/api")
+    app.include_router(documents, prefix="/api")
+    app.include_router(physician, prefix="/api")
 
     async def session():
         yield db_session
@@ -377,6 +388,52 @@ async def test_reuse_unlocated_is_ineligible(graph_case, db_session):
             json=dict(mode="references", relations=[sent["version"]["pins"][0]["relation"]]),
         )
     ).status_code == 422
+
+
+def test_publication_migration_never_promotes_old_decisions():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "056_physician_publications.py"
+    spec = spec_from_file_location("publication_migration", path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        migration.op = Operations(MigrationContext.configure(connection))
+        connection.exec_driver_sql("CREATE TABLE editorial_decisions (action TEXT)")
+        connection.exec_driver_sql("INSERT INTO editorial_decisions VALUES ('approve')")
+        migration.upgrade()
+        assert (
+            connection.exec_driver_sql("SELECT human_confirmed FROM editorial_decisions").scalar()
+            == 0
+        )
+        assert sa.inspect(connection).get_indexes("physician_publications")[0]["unique"]
+        migration.downgrade()
+        assert sa.inspect(connection).get_table_names() == ["editorial_decisions"]
+        assert connection.exec_driver_sql("SELECT * FROM editorial_decisions").one() == ("approve",)
+
+
+def test_preparation_migration_round_trip():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "054_physician_runs.py"
+    spec = spec_from_file_location("preparation_migration", path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        migration.op = Operations(MigrationContext.configure(connection))
+        connection.exec_driver_sql(
+            "CREATE TABLE research_graph_revisions (id CHAR(32) PRIMARY KEY)"
+        )
+        connection.exec_driver_sql("CREATE TABLE users (id CHAR(32) PRIMARY KEY)")
+        connection.exec_driver_sql("CREATE TABLE practitioner_drafts (id INTEGER PRIMARY KEY)")
+        connection.exec_driver_sql("INSERT INTO practitioner_drafts VALUES (1)")
+        migration.upgrade()
+        assert connection.exec_driver_sql(
+            "SELECT id, ai_run_id FROM practitioner_drafts"
+        ).one() == (1, None)
+        migration.downgrade()
+        assert sa.inspect(connection).get_table_names() == [
+            "practitioner_drafts",
+            "research_graph_revisions",
+            "users",
+        ]
+        assert connection.exec_driver_sql("SELECT * FROM practitioner_drafts").one() == (1,)
 
 
 def test_migration_round_trip():
@@ -859,6 +916,504 @@ CARD = dict(
     wording="According to the selected report, sleep was assessed.",
     limits="One source.",
 )
+
+
+PUBLIC = "/api/physician/publications?entry="
+
+
+@pytest.mark.parametrize("entry", ["diagnosis", "treatment", "referral", "followup"])
+async def test_publish_is_deliberate_and_revision_bound(graph_case, db_session, entry):
+    client, owner, reviewer, other, submission, _ = await _submit_case(graph_case, db_session)
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    root = REVIEWS + "/" + sent.json()["id"]
+    path = root + "/cards"
+    await client.post(
+        root + "/decision", headers=reviewer, json=dict(action="ready", reason="Private clearance")
+    )
+    draft = (await client.post(path, headers=owner, json=CARD)).json()["cards"][0]
+    publish = dict(action="publish", draft_id=draft["id"], entry=entry, replaces=None)
+    assert (await client.get(PUBLIC + entry)).json() == []
+    assert (await client.post(path, json=publish)).status_code == 401
+    for who in [reviewer, other]:
+        assert (await client.post(path, headers=who, json=publish)).status_code == 404
+    for patch in [dict(human_confirmed=True), dict(entry="other"), dict(wording="Substitute")]:
+        assert (
+            await client.post(path, headers=owner, json={**publish, **patch})
+        ).status_code == 422
+    published = await client.post(path, headers=owner, json=publish)
+    assert published.status_code == 201, published.text
+    ref = published.json()["publication"]
+    assert (await client.post(path, headers=owner, json=publish)).status_code == 409
+    response = await client.get(PUBLIC + entry)
+    assert response.headers["cache-control"] == "no-store"
+    [visible] = response.json()
+    assert (
+        visible["id"] == ref["id"]
+        and visible["origin"] == "author"
+        and visible["validated_at"] is None
+    )
+    assert visible["wording"] == CARD["wording"] and visible["omitted"] == 1
+    assert visible["omitted_directions"] == ["supports"]
+    assert visible["evidence"][0]["relation"] == graph_case[2]["pins"][0]["relation"]
+    for secret in [
+        "Private clearance",
+        "Review omissions",
+        "Sleep review",
+        submission["reviewer_id"],
+        submission["graph_id"],
+        draft["id"],
+        "author_id",
+        "notes",
+        "reason",
+    ]:
+        assert secret not in response.text
+    submit = dict(action="submit", draft_id=draft["id"])
+    await client.post(path, headers=owner, json=submit)
+    opinion = dict(action="approve", draft_id=draft["id"], reason="Unattested editorial check")
+    assert (await client.post(path, headers=reviewer, json=opinion)).status_code == 201
+    assert (await client.get(PUBLIC + entry)).json()[0]["validated_at"] is None
+    second = (
+        await client.post(
+            path, headers=owner, json=dict(CARD, previous=draft["id"], wording="Private update")
+        )
+    ).json()
+    assert second["publication"] == ref
+    assert "Private update" not in (await client.get(PUBLIC + entry)).text
+    assert (
+        await client.post(path, headers=owner, json={**publish, "replaces": ref["id"]})
+    ).status_code == 409
+    withdraw = dict(action="withdraw", publication_id=ref["id"])
+    assert (await client.post(path, headers=other, json=withdraw)).status_code == 404
+    assert (await client.post(path, headers=owner, json=withdraw)).status_code == 201
+    assert (await client.get(PUBLIC + entry)).json() == []
+
+
+async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
+    graph_case, db_session, monkeypatch
+):
+    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+    url = f"{URL}/{submission['graph_id']}/versions/1/preparation"
+    command = {"language": "fr", "question": "Quels effets sur le sommeil ?"}
+    provider = AsyncMock()
+    monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+    assert (await client.get(url)).status_code == 401
+    assert (await client.get(url, headers=reviewer)).status_code == 404
+    assert (await client.post(url, headers=owner, json=command)).json()["issue"] == "missing"
+    entry, relation, source = await _flag(graph_case, db_session, monkeypatch)
+    assert (await client.post(url, headers=owner, json=command)).json()["issue"] == "conflict"
+    provider.generate.assert_not_called()
+    entry.passage.assessment = "located"
+    entry.passage.excerpt = "Improvement in sleep was reported."
+    entry.passage.note = {"en": "Sleep", "fr": "Sommeil"}
+    raw = json.dumps(
+        dict(
+            entry="treatment",
+            scope="Exercice",
+            limits="Un seul extrait.",
+            findings=[dict(index=1, wording="Sommeil amélioré.", quote="Improvement in sleep")],
+        )
+    )
+    provider.generate.return_value = LLMResponse(content=raw, model="test-model", usage={})
+    result = await client.post(url, headers=owner, json=command)
+    assert result.status_code == 200 and result.headers["cache-control"] == "private, no-store"
+    run = result.json()
+    assert run["omitted"] == 1
+    assert "original" not in run
+    record = await db_session.get(PhysicianRun, UUID(run["run_id"]))
+    assert record.original == raw and record.model == "test-model"
+    citation = run["proposal"]["citations"][0]
+    assert citation["relation"] == str(relation.id) and citation["source_revision"] == str(
+        source.id
+    )
+    assert "Sleep review" not in provider.generate.call_args.kwargs["prompt"]
+    assert (await client.get(url, headers=owner)).json() == run
+    provider.generate.assert_awaited_once()
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    path = REVIEWS + "/" + sent.json()["id"]
+    assert (await client.get(url, headers=reviewer)).status_code == 404
+    card = dict(
+        run["proposal"]["card"],
+        action="save",
+        previous=None,
+        ai_run_id=run["run_id"],
+        wording="Texte modifié",
+    )
+    assert (await client.post(path + "/cards", headers=owner, json=card)).status_code == 409
+    await client.post(
+        path + "/decision", headers=reviewer, json=dict(action="ready", reason="Checked")
+    )
+    forged = dict(card, ai_run_id=str(uuid4()))
+    assert (await client.post(path + "/cards", headers=owner, json=forged)).status_code == 422
+    saved = (await client.post(path + "/cards", headers=owner, json=card)).json()["cards"][0]
+    assert saved["wording"] == "Texte modifié" and saved["ai_run_id"] == run["run_id"]
+    assert record.proposal["card"]["wording"] == "Sommeil amélioré."
+    assert saved["suggested_entry"] == "treatment"
+    cards = path + "/cards"
+    publish = dict(action="publish", draft_id=saved["id"], entry="treatment", replaces=None)
+    assert (await client.post(cards, headers=owner, json=publish)).status_code == 201
+    response = await client.get(PUBLIC + "treatment")
+    [public] = response.json()
+    assert public["origin"] == "ai" and public["model"] == "test-model"
+    assert not public["validated_at"] and public["wording"] == "Texte modifié"
+    assert public["evidence"][0]["passage"]["excerpt"] == entry.passage.excerpt
+    assert run["run_id"] not in response.text and "Sommeil amélioré." not in response.text
+    submit = dict(action="submit", draft_id=saved["id"])
+    approve = dict(
+        action="approve", draft_id=saved["id"], reason="Private human review", human_confirmed=True
+    )
+    assert (await client.post(cards, headers=reviewer, json=approve)).status_code == 409
+    assert (await client.post(cards, headers=owner, json=submit)).status_code == 201
+    assert (await client.post(cards, headers=owner, json=approve)).status_code == 404
+    assert (await client.post(cards, headers=reviewer, json=approve)).status_code == 201
+    assert (await client.get(PUBLIC + "treatment")).json()[0]["validated_at"]
+    edit = dict(CARD, previous=saved["id"], wording="New wording")
+    second = (await client.post(cards, headers=owner, json=edit)).json()["cards"][0]
+    assert second["ai_run_id"] == run["run_id"]
+    replace = dict(publish, entry="followup", draft_id=second["id"], replaces=public["id"])
+    assert (await client.post(cards, headers=owner, json=replace)).status_code == 201
+    assert (await client.get(PUBLIC + "treatment")).json() == []
+    [new] = (await client.get(PUBLIC + "followup")).json()
+    assert new["origin"] == "ai" and new["validated_at"] is None and new["number"] == 2
+    assert (
+        await client.post(cards, headers=owner, json=dict(submit, draft_id=second["id"]))
+    ).status_code == 201
+    revise = dict(action="revise", draft_id=second["id"], reason="Review again")
+    assert (await client.post(cards, headers=reviewer, json=revise)).status_code == 201
+    assert (await client.get(PUBLIC + "followup")).json() == []
+    third = (
+        await client.post(cards, headers=owner, json=dict(card, previous=second["id"]))
+    ).json()["cards"][0]
+    last = (
+        await client.post(cards, headers=owner, json=dict(publish, draft_id=third["id"]))
+    ).json()["publication"]
+    await SourceService(db_session).update(
+        UUID(graph_case[2]["pins"][1]["source"]),
+        SourceWrite(kind="study", title="Revised", url="https://example.org/revised"),
+    )
+    stale = (await client.get(url, headers=owner)).json()
+    assert stale["issue"] == "changed" and stale["proposal"] is None
+    assert (await client.get(PUBLIC + "treatment")).json() == []
+    assert (
+        await client.post(
+            cards, headers=owner, json=dict(action="withdraw", publication_id=last["id"])
+        )
+    ).status_code == 201
+
+
+async def test_publication_creates_private_graph_from_checked_source(
+    graph_case, db_session, monkeypatch
+):
+    client, (owner, other), body = graph_case
+    entry, relation, source = await _flag(graph_case, db_session, monkeypatch)
+    path = f"{URL}/publications/{relation.source_id}/preparation"
+    assert (await client.get(path)).status_code == 401
+    conflict = (await client.get(path, headers=owner)).json()
+    assert conflict["conflicts"] == 1 and not conflict["topics"]
+    entry.passage.assessment = "located"
+    entry.passage.excerpt = "Exercise improved sleep at four weeks compared with the control."
+    plan = (await client.get(path, headers=owner)).json()
+    assert plan["passages"] == 1 and plan["abstracts"] == 0
+    assert plan["topics"] == [{"id": body["entity_id"], "label": "exercise", "count": 1}]
+    request = dict(
+        topic=body["entity_id"],
+        fingerprint=plan["fingerprint"],
+        language="fr",
+        question="Quel effet ?",
+    )
+    provider = AsyncMock()
+    monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+    stale = dict(request, fingerprint=conflict["fingerprint"])
+    assert (await client.post(path, headers=owner, json=stale)).status_code == 422
+    provider.generate.assert_not_called()
+    provider.generate.side_effect = LLMError("Offline")
+    assert (await client.post(path, headers=owner, json=request)).status_code == 503
+    assert (await client.get(URL, headers=owner)).json() == []
+    provider.generate.side_effect = None
+    raw = json.dumps(
+        dict(
+            entry="treatment",
+            scope="Sommeil",
+            limits="Un essai",
+            findings=[
+                dict(
+                    index=1,
+                    wording="Amélioration rapportée.",
+                    condition="À quatre semaines.",
+                    alternative=None,
+                    quote=entry.passage.excerpt,
+                )
+            ],
+        )
+    )
+    provider.generate.return_value = LLMResponse(content=raw, model="test", usage={})
+    created = await client.post(path, headers=owner, json=request)
+    assert created.status_code == 201, created.text
+    snapshot = created.json()
+    assert snapshot["pins"] == [body["pins"][0]]
+    url = f"{URL}/{snapshot['graph_id']}/versions/1/preparation"
+    assert (await client.get(url, headers=other)).status_code == 404
+    draft = (await client.get(url, headers=owner)).json()
+    assert draft["proposal"]["card"]["wording"].endswith("À quatre semaines.")
+    assert draft["proposal"]["citations"][0]["source_revision"] == str(source.id)
+    assert "fingerprint" not in provider.generate.call_args.kwargs["prompt"]
+
+
+async def test_publication_drift_while_generating_does_not_create_graph(
+    graph_case, db_session, monkeypatch
+):
+    client, (owner, _), _ = graph_case
+    entry, relation, _ = await _flag(graph_case, db_session, monkeypatch)
+    entry.passage.assessment = "located"
+    path = f"{URL}/publications/{relation.source_id}/preparation"
+    plan = (await client.get(path, headers=owner)).json()
+    request = dict(
+        topic=plan["topics"][0]["id"],
+        fingerprint=plan["fingerprint"],
+        language="fr",
+        question="Quel effet ?",
+    )
+    provider = AsyncMock()
+
+    async def change_edition(**kwargs):
+        entry.passage.excerpt = "This is a different edition."
+        return LLMResponse(content="{}", model="test", usage={})
+
+    provider.generate.side_effect = change_edition
+    monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+    assert (await client.post(path, headers=owner, json=request)).status_code == 422
+    provider.generate.assert_awaited_once()
+    assert (await client.get(URL, headers=owner)).json() == []
+
+
+async def test_new_pubmed_abstract_requires_exact_span_and_explicit_save(
+    graph_case, db_session, monkeypatch
+):
+    from app.api import document_extraction_dependencies
+    from app.llm.schemas import ExtractedEntity, ExtractedRelation
+    from app.models.staged_extraction import StagedExtraction
+    from app.services.document_extraction_discovery import create_source_from_pubmed_article
+    from app.services.document_extraction_processing import (
+        BatchExtractionOrchestrator,
+        ValidationResult,
+    )
+    from app.services.pubmed_fetcher import PubMedArticle
+
+    client, (owner, _), _ = graph_case
+    monkeypatch.setattr(document_extraction_dependencies, "is_llm_available", lambda: True)
+    quote = "The difference in sleep between exercise and control was small after four weeks."
+    article = PubMedArticle(
+        pmid="123",
+        title="Sleep report",
+        authors=[],
+        journal=None,
+        year=2024,
+        doi=None,
+        url="https://pubmed.ncbi.nlm.nih.gov/123/",
+        abstract=quote,
+        full_text="Sleep report" + HEADER + quote,
+    )
+    sid = await create_source_from_pubmed_article(
+        db_session,
+        article=article,
+        user_id=UUID(decode_access_token_payload(owner["Authorization"].split()[1])["sub"]),
+        trust_level=0.7,
+    )
+    path = f"{URL}/publications/{sid}/preparation"
+    plan = (await client.get(path, headers=owner)).json()
+    revision = plan["extract_revision"]
+    assert revision and not plan["topics"]
+    extraction = path + "/extraction/" + revision
+    entities = [
+        ExtractedEntity(slug=s, text_span=s, category="other", confidence="high")
+        for s in ["exercise", "sleep"]
+    ]
+    relations = [
+        ExtractedRelation(
+            relation_type="treats",
+            confidence="high",
+            roles=[
+                dict(entity_slug="exercise", role_type="agent"),
+                dict(entity_slug="sleep", role_type="target"),
+            ],
+            text_span=span,
+            evidence_context=dict(
+                statement_kind="finding",
+                finding_polarity=polarity,
+                assertion_text="Model paraphrase",
+            ),
+            notes=quote,
+        )
+        for span, polarity in [
+            (quote.replace("small", "large"), "contradicts"),
+            (quote, "supports"),
+        ]
+    ]
+    good = ValidationResult(
+        is_valid=True, confidence_adjustment=1.0, validation_score=1.0, flags=[]
+    )
+    extract = AsyncMock(return_value=(entities, relations, [good] * 2, [good] * 2))
+    monkeypatch.setattr(
+        BatchExtractionOrchestrator, "extract_batch_with_validation_results", extract
+    )
+    assert (await client.post(extraction)).status_code in (401, 403)
+    assert (
+        await client.post(path + "/extraction/" + str(uuid4()), headers=owner)
+    ).status_code == 422
+    extract.assert_not_called()
+    response = await client.post(extraction, headers=owner)
+    assert response.status_code == 200, response.text
+    assert extract.call_args.kwargs["text"] == quote
+    preview = response.json()["preview"]
+    assert response.json()["omitted"] == 1
+    assert preview["relation_count"] == 1
+    assert preview["relations"][0]["evidence_context"]["assertion_text"] == quote
+    assert not (await client.get(path, headers=owner)).json()["topics"]
+    save = dict(
+        entities_to_create=[],
+        relations_to_create=preview["relations"],
+        entity_links={
+            m["extracted_slug"]: m["matched_entity_id"] for m in preview["link_suggestions"]
+        },
+        expected_source_revision=revision,
+    )
+    save_url = f"/api/sources/{sid}/save-extraction"
+    assert (
+        await client.post(
+            save_url, headers=owner, json=dict(save, expected_source_revision=str(uuid4()))
+        )
+    ).status_code == 400
+    edited = json.loads(json.dumps(save))
+    edited["relations_to_create"][0]["evidence_context"]["assertion_text"] = "Edited wording."
+    assert (await client.post(save_url, headers=owner, json=edited)).status_code == 400
+    saved = await client.post(save_url, headers=owner, json=save)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["relations_created"] == 1
+    assert (await client.post(save_url, headers=owner, json=save)).status_code == 400
+    staged = (
+        await db_session.scalars(
+            sa.select(StagedExtraction).where(
+                StagedExtraction.source_id == sid,
+                StagedExtraction.materialized_relation_id.is_not(None),
+            )
+        )
+    ).all()
+    assert len(staged) == 1
+    assert staged[0].extraction_data["evidence_context"]["assertion_text"] == "Model paraphrase"
+    updated = (await client.get(path, headers=owner)).json()
+    assert not updated["extract_revision"] and updated["abstracts"] == 1 and updated["topics"]
+    assert (await client.post(extraction, headers=owner)).status_code == 422
+    extract.assert_called_once()
+
+
+async def test_imported_abstract_stays_private_and_never_uses_notes(
+    graph_case, db_session, monkeypatch
+):
+    client, (owner, reviewer), body = graph_case
+    pin = body["pins"][0]
+    revision = await db_session.get(RelationRevision, UUID(pin["revision"]))
+    source = await db_session.scalar(
+        sa.select(SourceRevision).where(SourceRevision.source_id == UUID(pin["source"]))
+    )
+    quote = "The difference between the two groups was small after four weeks."
+    revision.scope = build_relation_context_payload(
+        scope=None, evidence_context={"assertion_text": quote}
+    )
+    source.source_metadata = {
+        "source": "pubmed",
+        "pmid": "123",
+        "import_method": "pubmed_api",
+        "imported_via": "bulk_import",
+    }
+    source.url = "https://pubmed.ncbi.nlm.nih.gov/123/"
+    source.document_format = "txt"
+    source.document_file_name = "pubmed_123.txt"
+    source.document_text = source.title + HEADER + "Other text. " + quote
+    await db_session.commit()
+    path = f"{URL}/publications/{source.source_id}/preparation"
+    plan = (await client.get(path, headers=owner)).json()
+    assert plan["abstracts"] == 1 and plan["passages"] == 0
+    provider = AsyncMock()
+    monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+    provider.generate.return_value = LLMResponse(
+        content=json.dumps(
+            dict(
+                entry="followup",
+                scope="Adults",
+                limits="Abstract",
+                findings=[dict(index=1, wording="Small difference.", quote=quote)],
+            )
+        ),
+        model="test",
+        usage={},
+    )
+    request = dict(
+        topic=body["entity_id"],
+        fingerprint=plan["fingerprint"],
+        language="en",
+        question="At four weeks?",
+    )
+    snapshot = (await client.post(path, headers=owner, json=request)).json()
+    assert "Other text" not in provider.generate.call_args.kwargs["prompt"]
+    url = f"{URL}/{snapshot['graph_id']}/versions/1/preparation"
+    draft = (await client.get(url, headers=owner)).json()
+    assert draft["abstract_only"] and draft["proposal"]["citations"][0]["origin"] == "abstract"
+    reviewer_id = decode_access_token_payload(reviewer["Authorization"].split()[1])["sub"]
+    review = (
+        await client.post(
+            REVIEWS,
+            headers=owner,
+            json=dict(
+                graph_id=snapshot["graph_id"],
+                number=1,
+                reviewer_id=reviewer_id,
+                question="Check evidence",
+            ),
+        )
+    ).json()
+    review_url = REVIEWS + "/" + review["id"]
+    assert (
+        await client.post(
+            review_url + "/decision", headers=reviewer, json=dict(action="ready", reason="Checked")
+        )
+    ).status_code == 201
+    assert (
+        await client.post(
+            review_url + "/cards", headers=owner, json=dict(CARD, ai_run_id=draft["run_id"])
+        )
+    ).status_code == 422
+    source.document_text = source.title + HEADER + "Other text."
+    await db_session.commit()
+    assert (await client.get(url, headers=owner)).json()["issue"] == "missing"
+    assert (await client.get(path, headers=owner)).json()["missing"] == 1
+
+
+async def test_ai_unlocated_quote_is_held(graph_case, db_session, monkeypatch):
+    client, owner, _, _, submission, _ = await _submit_case(graph_case, db_session)
+    entry, _, _ = await _flag(graph_case, db_session, monkeypatch)
+    entry.passage.assessment = "located"
+    provider = AsyncMock()
+    monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+    raw = json.dumps(
+        dict(
+            entry="treatment",
+            scope="Scope",
+            limits="Limits",
+            findings=[dict(index=1, wording="Text", quote="Invented quotation")],
+        )
+    )
+    provider.generate.return_value = LLMResponse(content=raw, model="test", usage={})
+    url = f"{URL}/{submission['graph_id']}/versions/1/preparation"
+    result = (
+        await client.post(url, headers=owner, json={"language": "en", "question": "Sleep?"})
+    ).json()
+    assert result["issue"] == "unsupported" and result["proposal"] is None
+    assert (await db_session.get(PhysicianRun, UUID(result["run_id"]))).original == raw
+    provider.generate.side_effect = LLMError("provider unavailable")
+    unavailable = await client.post(
+        url, headers=owner, json={"language": "en", "question": "Sleep?"}
+    )
+    assert unavailable.status_code == 503
+    assert (await client.get(url, headers=owner)).json() == result
 
 
 @pytest.mark.asyncio

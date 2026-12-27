@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { researchReviews, type ReviewDetail } from '../../../api/researchReviews';
+import { researchGraphs, type Preparation } from '../../../api/researchGraphs';
 import { Reviews } from '../Reviews';
 
 vi.mock('../../../auth/AuthContext', () => ({
@@ -30,6 +31,9 @@ vi.mock('../../../api/inferences', () => ({
       ],
     },
   }),
+}));
+vi.mock('../../../api/researchGraphs', () => ({
+  researchGraphs: { preparation: vi.fn().mockResolvedValue({ issue: 'missing', omitted: 0 }) },
 }));
 vi.mock('../../../api/researchReviews', () => ({
   researchReviews: { read: vi.fn(), decide: vi.fn(), card: vi.fn(), correct: vi.fn() },
@@ -229,6 +233,35 @@ async function cardPage(data: ReviewDetail) {
 
 describe('practitioner wording', () => {
   beforeEach(() => vi.clearAllMocks());
+  it('lets the author edit AI wording without detaching the original run', async () => {
+    const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
+    const card = { question: 'Sleep?', scope: 'Adults', wording: 'Initial', limits: 'One study' };
+    vi.mocked(researchGraphs.preparation).mockResolvedValueOnce({
+      issue: null,
+      run_id: 'run',
+      model: 'test',
+      omitted: 0,
+      question: card.question,
+      proposal: { entry: 'treatment', card, citations: [] },
+      created_at: item.submitted_at,
+    } satisfies Preparation);
+    await cardPage(author);
+    fireEvent.click(await screen.findByText('preparation.apply'));
+    const field = screen.getByLabelText(/practitionerCard.wording/);
+    expect(field).toHaveValue('Initial');
+    fireEvent.change(field, { target: { value: 'My correction' } });
+    vi.mocked(researchReviews.card).mockResolvedValue(author);
+    fireEvent.click(screen.getByText('practitionerCard.save'));
+    await waitFor(() =>
+      expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
+        action: 'save',
+        previous: null,
+        ...card,
+        wording: 'My correction',
+        ai_run_id: 'run',
+      }),
+    );
+  });
   it('requires all fields and stores a private proposal before sharing', async () => {
     const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
     await cardPage(author);
@@ -256,26 +289,77 @@ describe('practitioner wording', () => {
       }),
     );
   });
-  it('requires a distinct reason for the exact submitted text', async () => {
-    const review = { ...clearance, cards: [draft], card_stage: 'submitted' as const };
+  it('publishes the current version only after confirmation, using the suggested entry', async () => {
+    const review = {
+      ...clearance,
+      received: false,
+      publishable: true,
+      cards: [
+        { ...draft, submitted_at: null, ai_run_id: 'run', suggested_entry: 'followup' as const },
+      ],
+    };
     await cardPage(review);
-    const record = screen.getByText('practitionerCard.record');
-    expect(record).toBeDisabled();
-    fireEvent.click(screen.getByLabelText('practitionerCard.approve'));
-    expect(record).toBeDisabled();
-    fireEvent.change(screen.getByLabelText('reviewGraph.reason'), {
-      target: { value: ' Wording checked ' },
-    });
+    expect(screen.getByText('care.warning')).toBeVisible();
+    fireEvent.click(screen.getByText('publication.start'));
+    expect(screen.getByText('publication.explain')).toBeVisible();
+    expect(researchReviews.card).not.toHaveBeenCalled();
     vi.mocked(researchReviews.card).mockResolvedValue(review);
-    fireEvent.click(record);
+    fireEvent.click(screen.getByText('publication.confirm'));
     await waitFor(() =>
       expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
-        action: 'approve',
+        action: 'publish',
         draft_id: draft.id,
-        reason: 'Wording checked',
+        entry: 'followup',
+        replaces: null,
       }),
     );
   });
+  it('lets the author withdraw a stale version without republishing it', async () => {
+    const review = {
+      ...clearance,
+      received: false,
+      changed: true,
+      cards: [draft],
+      publication: { id: 'public', entry: 'diagnosis' as const, number: 1 },
+    };
+    await cardPage(review);
+    expect(screen.queryByText('publication.start')).toBeNull();
+    vi.mocked(researchReviews.card).mockResolvedValue(review);
+    fireEvent.click(screen.getByText('publication.withdraw'));
+    await waitFor(() =>
+      expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
+        action: 'withdraw',
+        publication_id: 'public',
+      }),
+    );
+  });
+  it.each([false, true])(
+    'requires a distinct reason for the exact submitted text with confirmation %s',
+    async (human) => {
+      const review = { ...clearance, cards: [draft], card_stage: 'submitted' as const };
+      await cardPage(review);
+      const record = screen.getByText('practitionerCard.record');
+      expect(record).toBeDisabled();
+      fireEvent.click(screen.getByLabelText('practitionerCard.approve'));
+      expect(screen.queryByText('publication.start')).toBeNull();
+      expect(screen.getByLabelText('publication.confirmHuman')).not.toBeChecked();
+      if (human) fireEvent.click(screen.getByLabelText('publication.confirmHuman'));
+      expect(record).toBeDisabled();
+      fireEvent.change(screen.getByLabelText('reviewGraph.reason'), {
+        target: { value: ' Wording checked ' },
+      });
+      vi.mocked(researchReviews.card).mockResolvedValue(review);
+      fireEvent.click(record);
+      await waitFor(() =>
+        expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
+          action: 'approve',
+          draft_id: draft.id,
+          reason: 'Wording checked',
+          ...(human && { human_confirmed: true }),
+        }),
+      );
+    },
+  );
   it('shows only history after drift and suppresses active approval', async () => {
     await cardPage({
       ...clearance,

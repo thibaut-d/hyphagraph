@@ -36,12 +36,14 @@ import { ExtractedRelationsList } from "./ExtractedRelationsList";
 import { getRelationKey } from "../utils/extractionRelation";
 
 interface ExtractionPreviewProps {
+  expectedSourceRevision?: string;
   preview: DocumentExtractionPreview;
   onSaveComplete: (result: SaveExtractionResult) => void;
   onCancel?: () => void;
 }
 
 export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
+  expectedSourceRevision,
   preview,
   onSaveComplete,
   onCancel,
@@ -79,27 +81,34 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
   const { t, i18n } = useTranslation();
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const relationsToCreate = preview.relations.filter((r) =>
+    selectedRelations.has(getRelationKey(r))
+  );
+  const participants = new Set(relationsToCreate.flatMap((r) => r.roles.map((role) => role.entity_slug)));
+  const needed = (slug: string) => !expectedSourceRevision || participants.has(slug);
+  const missingParticipant = expectedSourceRevision && [...participants].some((slug) => {
+    const decision = entityDecisions[slug];
+    return !decision || decision.action === "skip" ||
+      (decision.action === "link" && !decision.linked_entity_id);
+  });
   const handleSave = async () => {
     setSaving(true);
     setError(null);
     try {
       // Build save request from user decisions
       const entitiesToCreate = preview.entities.filter(
-        (e) => entityDecisions[e.slug]?.action === "create"
+        (e) => needed(e.slug) && entityDecisions[e.slug]?.action === "create"
       );
 
       const entityLinks: Record<string, string> = {};
       Object.values(entityDecisions).forEach((decision) => {
-        if (decision.action === "link" && decision.linked_entity_id) {
+        if (needed(decision.extracted_slug) && decision.action === "link" && decision.linked_entity_id) {
           entityLinks[decision.extracted_slug] = decision.linked_entity_id;
         }
       });
 
-      const relationsToCreate = preview.relations.filter((r) =>
-        selectedRelations.has(getRelationKey(r))
-      );
-
       const request: SaveExtractionRequest = {
+        ...(expectedSourceRevision && { expected_source_revision: expectedSourceRevision }),
         entities_to_create: entitiesToCreate,
         entity_links: entityLinks,
         relations_to_create: relationsToCreate,
@@ -144,16 +153,20 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
   const hasExtractedItems = preview.entities.length > 0 || preview.relations.length > 0;
   // Auto-accept logic: If all entities are high-confidence matches, show quick save option
   const allHighConfidence =
+    !expectedSourceRevision &&
     hasExtractedItems &&
     preview.entities.length > 0 &&
     preview.link_suggestions.every((s) => s.match_type === "exact" || s.match_type === "synonym") &&
     preview.entities.every((e) => e.confidence === "high");
 
-  const hasDecisions = stats.toCreate > 0 || stats.toLink > 0 || stats.relationsSelected > 0;
+  const hasDecisions = expectedSourceRevision
+    ? stats.relationsSelected > 0 && !missingParticipant
+    : stats.toCreate > 0 || stats.toLink > 0 || stats.relationsSelected > 0;
 
   return (
     <Paper sx={{ p: { xs: 2, sm: 3 }, border: 2, borderColor: "primary.main" }}>
       <Stack spacing={3}>
+        {!expectedSourceRevision && <>
         {/* Header */}
         <Box>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1, minWidth: 0 }}>
@@ -212,10 +225,14 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
 
         <Divider />
 
+        </>}
         {/* Entity Linking Suggestions */}
-        <Box>
-          <Typography variant="h6" gutterBottom>
-            {t("extraction_preview.entities_section", { count: preview.entity_count })}
+        <Box component={expectedSourceRevision ? "details" : "div"}>
+          <Typography component={expectedSourceRevision ? "summary" : "h6"}
+            variant={expectedSourceRevision ? "body2" : "h6"} gutterBottom
+            sx={expectedSourceRevision ? { cursor: "pointer", color: "primary.main" } : undefined}>
+            {expectedSourceRevision ? t("publicationDraft.links", { linked: stats.toLink, created: stats.toCreate }) :
+              t("extraction_preview.entities_section", { count: preview.entity_count })}
           </Typography>
           <EntityLinkingSuggestions
             entities={preview.entities}
@@ -225,7 +242,8 @@ export const ExtractionPreview: React.FC<ExtractionPreviewProps> = ({
           />
         </Box>
 
-        <Divider />
+        {missingParticipant && <Alert severity="warning">{t("publicationDraft.missingLink")}</Alert>}
+        {!expectedSourceRevision && <Divider />}
 
         {/* Relations */}
         <Box>

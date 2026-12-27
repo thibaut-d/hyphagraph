@@ -28,6 +28,8 @@ import { ResearchTopic } from '../components/research/ResearchTopic';
 import { Reviews } from '../components/research/Reviews';
 import { ReadingModes, EditorialLinks } from '../components/research/Journeys';
 import { ReadingState } from '../components/research/ReadingState';
+import { PhysicianPathways } from '../components/research/PhysicianPathways';
+import { physicianSelection } from '../components/research/physicianLinks';
 
 export function HomeView() {
   const [params] = useSearchParams();
@@ -53,6 +55,7 @@ function ResearchHome() {
       () =>
         setParams(
           {
+            ...physicianSelection(params),
             ...(input.trim() ? { q: input.trim() } : {}),
             ...(physician ? { mode: 'physician' } : {}),
           },
@@ -61,7 +64,7 @@ function ResearchHome() {
       300,
     );
     return () => clearTimeout(token);
-  }, [input, query, setParams, physician]);
+  }, [input, query, setParams, physician, params]);
   const entities = useAsyncResource({
     deps: [query, language],
     load: async () => {
@@ -129,6 +132,7 @@ function ResearchHome() {
           {t(physician ? 'journeys.physicianHint' : 'research.hint')}
         </Typography>
       </Stack>
+      {physician && <PhysicianPathways />}
       <Box
         component="form"
         role="search"
@@ -156,7 +160,7 @@ function ResearchHome() {
           }}
         />
       </Box>
-      {!query && !emptyGraph && (
+      {!query && !emptyGraph && !(physician && params.has('care')) && (
         <Button
           component={RouterLink}
           to={'?topic=acupuncture&context=fibromyalgia' + (physician ? '&mode=physician' : '')}
@@ -198,6 +202,7 @@ function ResearchHome() {
                     '?' +
                     new URLSearchParams({
                       topic: item.slug,
+                      ...physicianSelection(params),
                       ...(query ? { q: query } : {}),
                       ...(physician ? { mode: 'physician' } : {}),
                     })

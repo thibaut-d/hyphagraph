@@ -1,4 +1,45 @@
 import { apiFetch } from './client';
+import type { DocumentExtractionPreview } from '../types/extraction';
+import type { CardText } from './researchReviews';
+import type { PhysicianExample } from './physicianExamples';
+
+export interface PublicationPlan {
+  extract_revision?: string | null;
+  title: string;
+  fingerprint: string;
+  topics: { id: string; label: string; count: number }[];
+  missing: number;
+  conflicts: number;
+  passages: number;
+  abstracts: number;
+}
+
+export interface Preparation {
+  abstract_only?: boolean;
+  issue: 'conflict' | 'missing' | 'changed' | 'unsupported' | 'size' | null;
+  omitted: number;
+  model: string | null;
+  run_id: string | null;
+  question: string | null;
+  created_at: string | null;
+  proposal: {
+    entry: PhysicianExample['entry'];
+    card: CardText;
+    citations: {
+      relation: string;
+      revision: string;
+      source: string;
+      source_revision: string;
+      wording: string;
+      origin?: 'abstract' | 'passage';
+      condition?: string | null;
+      alternative?: string | null;
+      quote: string;
+      locator: string;
+      url: string;
+    }[];
+  } | null;
+}
 
 export interface FindingRef {
   claim: string;
@@ -22,11 +63,28 @@ export interface GraphSnapshot extends GraphVersion {
 }
 
 const root = '/research-graphs';
+const publication = (source: string) =>
+  root + '/publications/' + encodeURIComponent(source) + '/preparation';
 const versions = (graph: string) => root + '/' + encodeURIComponent(graph) + '/versions';
 const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
+  extractAbstract: (source: string, revision: string) =>
+    apiFetch<{ preview: DocumentExtractionPreview; omitted: number }>(
+      publication(source) + '/extraction/' + encodeURIComponent(revision),
+      { method: 'POST' },
+    ),
+  inspectPublication: (source: string) => apiFetch<PublicationPlan>(publication(source)),
+  preparePublication: (
+    source: string,
+    data: { topic: string; fingerprint: string; question: string; language: 'fr' | 'en' },
+  ) => post(publication(source), data),
+  preparation: (version: GraphVersion, data?: { question: string; language: 'en' | 'fr' }) =>
+    apiFetch<Preparation>(
+      versions(version.graph_id) + '/' + version.number + '/preparation',
+      data ? { method: 'POST', body: JSON.stringify(data) } : {},
+    ),
   all: () => apiFetch<GraphVersion[]>(root),
   library: (topic: string) =>
     apiFetch<GraphVersion[]>(root + '?entity_id=' + encodeURIComponent(topic)),
