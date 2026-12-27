@@ -32,6 +32,7 @@ import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
 import { studyFor, studyTopics } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
+import { studySubject } from '../components/research/studySubject';
 import { PhysicianNeeds } from '../components/research/PhysicianNeeds';
 
 export function HomeView() {
@@ -239,7 +240,8 @@ function ResearchHome() {
                     fontWeight={700}
                     sx={{ '&::first-letter': { textTransform: 'uppercase' } }}
                   >
-                    {suggestions.find((item) => item.id === study.entity)?.label}
+                    {studySubject(study.slug, language) ??
+                      suggestions.find((item) => item.id === study.entity)?.label}
                   </Typography>
                   <Typography color="primary" variant="body2">
                     {study.question[language === 'fr' ? 'fr' : 'en']}
