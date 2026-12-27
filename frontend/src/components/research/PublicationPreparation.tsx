@@ -21,12 +21,14 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { useDebounce } from '../../hooks/useDebounce';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
+import { GuidancePreparation, GuidanceSources } from './GuidancePreparation';
 
 export function PublicationPreparation() {
   const { t } = useTranslation();
   const [params, update] = useSearchParams();
   const id = params.get('publication');
   const [search, setSearch] = useState('');
+  const [showHas, setShowHas] = useState(false);
   const [suggestions, setSuggestions] = useState(false);
   const [importing, setImporting] = useState(false);
   const [importIssue, setImportIssue] = useState('');
@@ -61,6 +63,15 @@ export function PublicationPreparation() {
         <SelectedPublication key={id} id={id} />
       ) : (
         <Stack gap={1.5}>
+          <Button
+            variant="outlined"
+            disabled={importing}
+            aria-expanded={showHas}
+            onClick={() => setShowHas(!showHas)}
+          >
+            {t('hasDraft.open')}
+          </Button>
+          {showHas && !importing && <GuidanceSources />}
           <Autocomplete
             open={suggestions && !pmid}
             onOpen={() => setSuggestions(true)}
@@ -198,7 +209,17 @@ function SelectedPublication({ id }: { id: string }) {
             {plan.title}
           </Link>
           {truncated && <Alert severity="warning">{t('publicationDraft.truncated')}</Alert>}
-          {plan.conflicts > 0 ? (
+          {plan.guidance ? (
+            <GuidancePreparation
+              key={plan.fingerprint}
+              source={id}
+              guidance={plan.guidance}
+              fingerprint={plan.fingerprint}
+              missing={plan.missing}
+              busy={busy}
+              execute={execute}
+            />
+          ) : plan.conflicts > 0 ? (
             <Alert severity="warning">{t('publicationDraft.conflict')}</Alert>
           ) : plan.can_attach ? (
             <>

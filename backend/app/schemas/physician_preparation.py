@@ -21,6 +21,30 @@ class PublicationQuestion(PrepareQuestion):
     topic: UUID
 
 
+class GuidanceQuestion(PrepareQuestion):
+    fingerprint: str = Field(pattern=r"^[a-f0-9]{64}$")
+    relations: list[UUID] = Field(min_length=1, max_length=8)
+
+
+class GuidanceSource(Schema):
+    id: UUID
+    title: str
+    edition: str
+
+
+class GuidanceItem(Schema):
+    relation: UUID
+    locator: str
+    excerpt: str
+    url: str
+
+
+class GuidancePlan(Schema):
+    items: list[GuidanceItem]
+    selected: list[UUID] = Field(default_factory=list)
+    latest: "Preparation | None" = None
+
+
 class TopicChoice(Schema):
     id: UUID
     label: str
@@ -29,6 +53,7 @@ class TopicChoice(Schema):
 
 class PublicationPlan(Schema):
     title: str
+    guidance: GuidancePlan | None = None
     extract_revision: UUID | None = None
     extract_kind: Literal["abstract", "pdf", "txt", "web"] | None = None
     can_attach: bool = False
@@ -62,9 +87,9 @@ class Generated(Schema):
 
 
 class DocumentSpan(Schema):
-    """Zero-based Unicode offsets in stored text or an indexed PMC block."""
+    """Zero-based Unicode offsets in stored text, a normalized HAS page or an indexed PMC block."""
 
-    kind: Literal["pdf", "txt", "web", "pmc"]
+    kind: Literal["pdf", "txt", "web", "pmc", "has"]
     sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     start: int = Field(ge=0)
     end: int = Field(gt=0)

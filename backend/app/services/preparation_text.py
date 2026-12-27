@@ -1,8 +1,10 @@
 """Private preparation reads stored publication text, never summaries or relation notes."""
 
+import json
 import re
 from dataclasses import dataclass
 from hashlib import sha256
+from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
@@ -20,6 +22,11 @@ from app.services.abstract_location import (
     sentence_bounds,
 )
 from app.services.document_service import DocumentService
+
+HAS_INDEX = json.loads(
+    (Path(__file__).resolve().parents[2] / "data" / "has_passages.json").read_text(encoding="utf-8")
+)
+HAS_FILES = {f"{entry['key']}-passages.txt" for entry in HAS_INDEX.values()}
 
 DOCUMENT_KINDS = {
     "article",
@@ -103,6 +110,9 @@ async def preparation_texts(db: AsyncSession, ids: set[UUID]) -> dict[UUID, Prep
     result: dict[UUID, PreparationText] = {}
     for row in rows:
         name, text = row.document_file_name, row.body
+        # Indexed guidance is background. Never re-extract it as study findings.
+        if row.url in HAS_INDEX or name in HAS_FILES:
+            continue
         if not name or not text or not text.strip() or len(text) > MAX_IMPORT_PREFIX:
             continue
         # A failed PubMed check must never turn an appended transcription into a document.

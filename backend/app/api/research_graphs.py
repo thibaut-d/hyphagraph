@@ -23,6 +23,8 @@ from app.schemas.finding_request import (
 )
 from app.schemas.physician_preparation import (
     ExtractionPreview,
+    GuidanceQuestion,
+    GuidanceSource,
     Preparation,
     PrepareQuestion,
     PublicationPlan,
@@ -49,6 +51,7 @@ from app.schemas.research_review import (
 from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services.evidence_comparison import compare
 from app.services.finding_request import FindingRequests
+from app.services.has_preparation import has_sources, prepare_guidance
 from app.services.physician_preparation import prepare
 from app.services.publication_preparation import (
     extract_publication_text,
@@ -73,6 +76,22 @@ def service(
 ) -> ResearchGraphService:
     response.headers["Cache-Control"] = "private, no-store"
     return ResearchGraphService(db, user.id)
+
+
+@router.get("/guidance")
+async def guidance_sources(graphs: ResearchGraphService = Depends(service)) -> list[GuidanceSource]:
+    return await has_sources(graphs.db)
+
+
+@router.post("/publications/{source_id}/preparation/guidance", status_code=201)
+@limiter.limit("5/minute")
+async def generate_guidance(
+    request: Request,
+    source_id: UUID,
+    data: GuidanceQuestion,
+    graphs: ResearchGraphService = Depends(service),
+) -> Preparation:
+    return await prepare_guidance(ResearchReviewService(graphs), source_id, data)
 
 
 @router.get("/publications/{source_id}/preparation")

@@ -20,6 +20,14 @@ From `backend/`, run `python -m scripts.prepare_physician referral PATH_TO_PDF` 
 
 Each successful record includes a private `citations` list keyed by option ID. Verify the PDF digest, open the linked page and compare `page[start:end]` to the stored quote after collapsing whitespace to single spaces. Pages start at one. Character offsets start at zero and exclude the end. A missing option, unassigned page, missing or ambiguous quote holds the whole example and returns a nonzero exit. A short quote may support only part of an answer. Inspect the surrounding passage and keep scenario facts separate from HAS guidance. The command never publishes or approves a revision.
 
+## Start with HAS guidance
+
+In **Préparer → Recommandations HAS**, choose an imported edition, then search by number (for example **25**, **R.25** or **Point 8**) or keyword. Open the selected passages and follow the PDF links to check the surrounding text. Ask a question without personal data and select **Préparer avec l’IA**. The model receives only the question and up to eight selected passages with their locations and context. Each accepted sentence links to the PDF page and the source relation. Check the original wording, conditions and limits before reuse.
+
+The last draft for this publication reopens for its author without a model call. A change to the source revision or indexed evidence invalidates that draft. These recommendations remain background material. They neither vote as study results nor publish a physician card.
+
+The index covers the 114 recommendations on adult fibromyalgia and the 10 key points in the chronic pain pathway. To rebuild it from the local import bundle, run `python -m scripts.index_has_passages PATH_TO_BUNDLE` from `backend/`. The directory contains `guidance.json`, `fm.bin` and `par.bin`. The script checks the pinned PDF hashes and the exact passage on each whitespace-normalized page. The repository index stores positions and hashes without the passage text.
+
 ## Start with a publication
 
 Open **Préparer** and search for a title, or open a confirmed publication and select **Préparer une fiche à partir d’une publication**. The preview counts checked passages, document matches, PubMed abstract matches and unlocated findings separately. Only confirmed findings enter a graph. A conflict with an original passage stops preparation.

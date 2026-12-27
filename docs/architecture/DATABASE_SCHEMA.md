@@ -73,6 +73,8 @@ itself changes no rows, permissions, validation status or table definitions.
 
 ## Private physician preparations (054)
 
+For HAS background recommendations there is no study graph revision. Each completed response uses the existing `long_running_jobs` table with kind `HAS_PREPARATION`, scoped to its user and source. The request records the question, language, selection, source and relation revisions and evidence fingerprint. The result holds the model, prompt digest, original response and checked proposal if available. Generic job retrieval excludes this kind. Only the authenticated preparation endpoint restores the owner's latest checked draft after recomputing the evidence fingerprint. PDF offsets are zero-based, end-exclusive indices within the linked page after collapsing whitespace.
+
 `physician_runs` records each completed model response against one saved graph revision and its owner. It keeps the question, model, prompt digest, original response and exact evidence context, including unselected members of the same claims. An unusable response has no proposal. The owner can recover the latest result for an unchanged selection. The private journal is outside inference and public reading.
 
 `practitioner_drafts.ai_run_id` optionally traces edited wording to its original proposal. Saving verifies the author, graph revision, evidence context and existing clearance. Preserve the journal and links before downgrading to 052.

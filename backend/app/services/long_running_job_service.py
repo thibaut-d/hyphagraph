@@ -15,7 +15,6 @@ from app.models.long_running_job import (
 )
 from app.utils.errors import AppException, ErrorCode
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -62,6 +61,8 @@ async def load_owned_job(
         select(LongRunningJob).where(
             LongRunningJob.id == job_id,
             LongRunningJob.user_id == user_id,
+            # Private HAS receipts require evidence revalidation and redaction.
+            LongRunningJob.kind != LongRunningJobKind.HAS_PREPARATION,
         )
     )
     job = result.scalar_one_or_none()
@@ -136,9 +137,7 @@ async def fail_orphaned_jobs(db: AsyncSession) -> int:
     result = await db.execute(
         update(LongRunningJob)
         .where(
-            LongRunningJob.status.in_(
-                [LongRunningJobStatus.PENDING, LongRunningJobStatus.RUNNING]
-            )
+            LongRunningJob.status.in_([LongRunningJobStatus.PENDING, LongRunningJobStatus.RUNNING])
         )
         .values(
             status=LongRunningJobStatus.FAILED,

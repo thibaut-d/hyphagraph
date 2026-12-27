@@ -15,11 +15,13 @@ from app.schemas.physician_preparation import (
 from app.schemas.research_graph import FindingRef, GraphCreate, GraphSnapshot
 from app.services.abstract_location import ImportedAbstract
 from app.services.document_extraction_processing import build_extraction_preview
+from app.services.has_preparation import has_plan
 from app.services.inference.claims import statement_kind
 from app.services.inference_service import InferenceService
 from app.services.physician_preparation import Anchor, bind_anchors, generate, resolve_anchors
 from app.services.preparation_text import (
     DOCUMENT_KINDS,
+    HAS_INDEX,
     StoredText,
     exact_finding,
     preparation_texts,
@@ -90,6 +92,7 @@ async def publication_plan(
             select(
                 SourceRevision.id,
                 SourceRevision.title,
+                SourceRevision.url,
                 SourceRevision.kind,
                 SourceRevision.document_text.is_(None).label("empty"),
             ).where(
@@ -101,6 +104,8 @@ async def publication_plan(
     ).one_or_none()
     if not edition:
         raise AppException(404, ErrorCode.NOT_FOUND, "Publication unavailable")
+    if edition.url in HAS_INDEX:
+        return await has_plan(journal, source_id)
     rows = await RelationService(journal.db).list_by_source(source_id)
     findings = sorted((r for r in rows if statement_kind(r) == "finding"), key=lambda r: r.id)
     eligible = await resolve_anchors(journal.db, findings)

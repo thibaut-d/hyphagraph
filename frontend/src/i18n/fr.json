@@ -559,6 +559,14 @@
     "archive": "Archiver le brouillon",
     "confirm": "Le brouillon quittera votre liste sans être envoyé. Les modifications non enregistrées seront perdues."
   },
+  "hasDraft": {
+    "open": "Recommandations HAS",
+    "empty": "Aucune recommandation HAS indexée dans ce corpus.",
+    "search": "Numéro ou mot-clé",
+    "hint": "Choisissez jusqu’à 8 passages parmi les {{count}} disponibles. Le brouillon privé ne couvre que votre sélection. Vérifiez le contexte dans le PDF.",
+    "missing": "Passages écartés faute de correspondance avec l’original ({{count}}).",
+    "indexed": "Dans la page du PDF · caractères {{start}} à {{end}} après normalisation des espaces · empreinte du PDF"
+  },
   "publicationDraft": {
     "attachHint": "Joignez la publication originale à cette source partagée. PDF avec texte ou fichier TXT, 10 Mo maximum. Excluez les notes de travail et les données personnelles.",
     "chooseFile": "Choisir un PDF ou un fichier texte",
@@ -2542,7 +2550,7 @@
       "check": "Dans Orienter, ouvrez « Comment cette fiche a été construite ? ». Comparez l’ajout de l’IA au passage original et à la correction. Les six essais portent sur un seul passage. Ils ne mesurent pas la fiabilité générale du modèle.",
       "scope": "Sur une fiche publiée, vérifiez les limites, la version et les résultats laissés de côté. Votre équipe décide de reprendre, adapter ou écarter chaque proposition selon ses propres critères. Aucun transfert automatique vers DoloClic n’est prévu dans cet écran.",
       "contribute": "Contributeurs · Préparer et publier",
-      "start": "Dans Préparer, choisissez une publication ou un graphe enregistré. Si la source est vide, joignez le PDF ou le fichier texte original. Vérifiez les extraits proposés par l’IA avant de les ajouter au graphe partagé. Posez une question sans données personnelles pour obtenir un brouillon. Une correspondance automatique permet de retrouver le passage et sa version. Le brouillon reste alors privé.",
+      "start": "Dans Préparer, ouvrez Recommandations HAS. Choisissez un document et recherchez jusqu’à huit passages par numéro ou mot-clé. Vérifiez-les dans le PDF et posez une question sans données personnelles. Le brouillon HAS reste privé. Vous pouvez aussi partir d’un graphe enregistré ou d’une autre publication. Si la source est vide, joignez le PDF ou le texte original. Vérifiez les extraits proposés par l’IA avant de les ajouter au graphe partagé.",
       "verify": "Comparez chaque phrase à son extrait. Faites relire la sélection du graphe, corrigez le texte et enregistrez une version privée. Après accord sur la sélection, choisissez l’entrée proposée ou changez-la, puis confirmez la publication.",
       "review": "Pour une relecture facultative, soumettez le texte. Une personne habilitée pour ce sujet et cette version peut approuver le texte. Son attestation personnelle retire le bandeau tant que l’habilitation reste valable. Une demande de correction retire la fiche concernée. Chaque nouvelle version a sa propre relecture et sa propre publication.",
       "open": "Ouvrir Préparer avec un compte"

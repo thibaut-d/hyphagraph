@@ -4,7 +4,19 @@ import type { DocumentExtractionPreview } from '../types/extraction';
 import type { CardText } from './researchReviews';
 import type { PhysicianExample } from './physicianExamples';
 
+export interface GuidanceItem {
+  relation: string;
+  locator: string;
+  excerpt: string;
+  url: string;
+}
+
 export interface PublicationPlan {
+  guidance?: {
+    items: GuidanceItem[];
+    selected: string[];
+    latest: Preparation | null;
+  } | null;
   extract_revision?: string | null;
   extract_kind?: 'abstract' | 'pdf' | 'txt' | 'web' | null;
   can_attach?: boolean;
@@ -40,7 +52,7 @@ export interface Preparation {
       excerpt?: string | null;
       scope_note?: string | null;
       document?: {
-        kind: 'pdf' | 'txt' | 'web' | 'pmc';
+        kind: 'pdf' | 'txt' | 'web' | 'pmc' | 'has';
         sha256: string;
         start: number;
         end: number;
@@ -112,6 +124,16 @@ const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
+  guidanceSources: () =>
+    apiFetch<{ id: string; title: string; edition: string }[]>(root + '/guidance'),
+  prepareGuidance: (
+    source: string,
+    data: { relations: string[]; fingerprint: string; question: string; language: 'fr' | 'en' },
+  ) =>
+    apiFetch<Preparation>(publication(source) + '/guidance', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
   extractPublication: (source: string, revision: string) =>
     apiFetch<{ preview: DocumentExtractionPreview; omitted: number }>(
       publication(source) + '/extraction/' + encodeURIComponent(revision),

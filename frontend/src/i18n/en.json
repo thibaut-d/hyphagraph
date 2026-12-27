@@ -559,6 +559,14 @@
     "archive": "Archive draft",
     "confirm": "This removes the draft from your list without sending it. Unsaved changes will be lost."
   },
+  "hasDraft": {
+    "open": "HAS guidelines",
+    "empty": "No indexed HAS guidelines in this collection.",
+    "search": "Number or keyword",
+    "hint": "Choose up to 8 of the {{count}} available passages. The private draft covers only your selection. Check the context in the PDF.",
+    "missing": "Passages excluded because they could not be matched to the original ({{count}}).",
+    "indexed": "PDF page · characters {{start}} to {{end}} after whitespace normalization · PDF fingerprint"
+  },
   "publicationDraft": {
     "attachHint": "Attach the original publication to this shared source. Use a text-based PDF or TXT file up to 10 MB. Exclude working notes and personal data.",
     "chooseFile": "Choose a PDF or text file",
@@ -2520,7 +2528,7 @@
       "check": "In Refer, open “How was this card made?”. Compare the AI addition with the original passage and the correction. The six attempts cover a single passage and cannot measure general model reliability.",
       "scope": "On a published card, check the limits, version and omitted findings. Your team decides whether to reuse, adapt or reject each proposal according to its own criteria. This screen does not transfer content to DoloClic.",
       "contribute": "Contributors · Prepare and publish",
-      "start": "In Prepare, choose a publication or saved graph. If the source is empty, attach the original PDF or text file. Check the AI’s suggested quotes before adding them to the shared graph. Ask a question without personal data to get a draft. Automatic matches identify the passage and its source version and keep the draft private.",
+      "start": "In Prepare, open HAS guidelines. Choose a document and find up to eight passages by number or keyword. Check them in the PDF and ask a question without personal data. The HAS draft stays private. You can also start from a saved graph or another publication. If the source is empty, attach the original PDF or text file. Check the AI’s suggested quotes before adding them to the shared graph.",
       "verify": "Check each sentence against its excerpt. Request review of the graph selection, correct the text and save a private version. Once the selection is cleared, accept or change the proposed entry and confirm publication.",
       "review": "For optional review, submit the text. A reviewer verified for this topic and version can approve the wording. Their personal confirmation removes the warning while verification remains current. Requesting changes withdraws the card. Each new version has its own review and publication.",
       "open": "Open Prepare with an account"
