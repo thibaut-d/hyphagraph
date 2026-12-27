@@ -1463,6 +1463,7 @@
     "extract_from_url": "Custom URL",
     "uploaded_file": "Uploaded: {{name}}",
     "unknown_relation_kind": "Uncategorized",
+    "other_relation_kind": "Other relation",
     "evidence_statements": "Publication and extractions",
     "evidence_statements_description": "Check extracted assertions against the publication.",
     "no_evidence_statements": "No summary or extracted assertion is available.",

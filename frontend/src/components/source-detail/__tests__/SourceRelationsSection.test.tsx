@@ -1,6 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import i18n from "../../../i18n";
 
 import { SourceRelationsSection } from "../SourceRelationsSection";
 import type { RelationRead } from "../../../types/relation";
@@ -32,7 +33,46 @@ function makeRelation(overrides: Partial<RelationRead> = {}): RelationRead {
   };
 }
 
+vi.unmock("react-i18next");
+
 describe("SourceRelationsSection", () => {
+  afterEach(async () => {
+    cleanup();
+    await i18n.changeLanguage("en");
+  });
+
+  it.each([
+    ["fr", "Autre relation", "Élément de preuve mis en évidence : Autre relation", "Soutient", "Neutre"],
+    ["en", "Other relation", "Highlighted evidence target: Other relation", "Supports", "Neutral"],
+  ])("localizes the other kind without changing targets or filters in %s", async (language, label, title, supports, neutral) => {
+    await i18n.changeLanguage(language);
+    const target = makeRelation({ kind: "other", direction: null, notes: "HAS · R.106" });
+    render(
+      <MemoryRouter>
+        <SourceRelationsSection
+          relations={[target, makeRelation({ id: "relation-2" })]}
+          relationsError={null}
+          highlightedRelationId={target.id}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: new RegExp(label) })).toHaveAttribute("aria-expanded", "true");
+    const link = screen.getByRole("link", { name: label });
+    expect(link).toHaveAttribute("href", "/relations/relation-1");
+    expect(link.closest("li")).toHaveAttribute("data-highlighted", "true");
+    expect(screen.getByText("HAS · R.106")).toBeInTheDocument();
+    expect(screen.queryByText("other")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: supports }));
+    expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "treats" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: neutral }));
+    expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", "/relations/relation-1");
+    expect(target.kind).toBe("other");
+  });
+
   it("links relation rows to the relation detail page", () => {
     render(
       <MemoryRouter>

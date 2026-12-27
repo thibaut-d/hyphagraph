@@ -14,6 +14,7 @@ import {
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 
 import type { RelationRead } from "../../types/relation";
+import { sourceRelationKind } from "./sourceRelationKind";
 import type { SourceRead } from "../../types/source";
 
 interface SourceEvidenceSectionProps {
@@ -51,7 +52,7 @@ export function SourceEvidenceSection({
     const text = assertionText(relation);
     return text && relation.id !== selectedId ? [{
       relationId: relation.id,
-      relationKind: relation.kind || t("sources.unknown_relation_kind", "Uncategorized"),
+      relationKind: sourceRelationKind(relation.kind, t) || t("sources.unknown_relation_kind", "Uncategorized"),
       direction: relation.direction || t("relation.no_direction", "No direction"),
       text,
     }] : [];
