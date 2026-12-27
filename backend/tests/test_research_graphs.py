@@ -454,6 +454,17 @@ def test_selection_reading_migration_preserves_cards():
         migration.op = Operations(MigrationContext.configure(connection))
         migration.upgrade()
         assert len(sa.inspect(connection).get_foreign_keys("selection_readings")) == 2
+        spec = spec_from_file_location(
+            "056_reading_support", path.with_name("056_reading_support.py")
+        )
+        support = module_from_spec(spec)
+        spec.loader.exec_module(support)
+        support.op = migration.op
+        support.upgrade()
+        assert "support" in {
+            c["name"] for c in sa.inspect(connection).get_columns("selection_readings")
+        }
+        support.downgrade()
         assert (
             connection.scalar(sa.text("select id from practitioner_drafts where citations is null"))
             == "original"
@@ -804,7 +815,14 @@ async def test_reading_from_answer_to_cited_card(graph_case, db_session, switch)
     assert created.status_code == 201, created.text
     assert created.json()["pins"] == [pin]
     assert created.json()["readings"][0]["request_id"] == sent["id"]
-    same = dict(graph_id=submission["graph_id"], expected_version=1)
+    for block in ("t0001", "//invalid", "https://example.org"):
+        invalid = dict(new, support={"label": "Table 1", "block": block})
+        assert (await client.post(attach, headers=author, json=invalid)).status_code == 422
+    same = dict(
+        graph_id=submission["graph_id"],
+        expected_version=1,
+        support={"label": "Table 1 and supplementary figure 1B"},
+    )
     linked = await client.post(attach, headers=author, json=same)
     assert linked.status_code == 201, linked.text
     assert linked.json()["number"] == 2 and linked.json()["pins"] == body["pins"]
@@ -825,6 +843,7 @@ async def test_reading_from_answer_to_cited_card(graph_case, db_session, switch)
     assert "Private answer" not in view.text and "Private question" not in view.text
     assert (sent["id"] in view.text) == (not switch)
     assert view.json()["version"]["readings"][0]["evidence"] == sent["evidence"]
+    assert view.json()["version"]["readings"][0]["support"]["label"] == same["support"]["label"]
     ready = dict(action="ready", reason="Permitted for drafting only")
     for ids in ([], [str(uuid4())], [pin["relation"]] * 2):
         assert (

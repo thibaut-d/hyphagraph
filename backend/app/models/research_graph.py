@@ -60,6 +60,7 @@ class SelectionReading(Base):
     )
     relation_id: Mapped[UUID] = mapped_column(primary_key=True)
     request_id: Mapped[UUID] = mapped_column(ForeignKey("finding_requests.id"))
+    support: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
 
 class ResearchQuestion(Base, UUIDMixin, TimestampMixin):

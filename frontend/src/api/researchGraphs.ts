@@ -18,7 +18,12 @@ export interface GraphVersion {
   count: number;
 }
 
+export interface SupportingLocation {
+  label: string;
+  block?: string | null;
+}
 export interface SelectedReading {
+  support?: SupportingLocation | null;
   request_id: string | null;
   wording: string;
   evidence: FindingRequest['evidence'];
@@ -36,7 +41,9 @@ const post = (path: string, data: object) =>
 export const researchGraphs = {
   selectProposal: (
     id: string,
-    target: { name: string } | { graph_id: string; expected_version: number },
+    target: ({ name: string } | { graph_id: string; expected_version: number }) & {
+      support?: SupportingLocation;
+    },
   ) => post(root + '/requests/' + encodeURIComponent(id) + '/select', target),
   detach: (graph: GraphSnapshot, relation: string) =>
     post(versions(graph.graph_id), {

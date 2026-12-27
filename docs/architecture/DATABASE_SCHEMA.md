@@ -4,6 +4,18 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Supporting locations (056)
+
+The optional `selection_readings.support` records a contributor's label and an optional block in the same PMC article. The server requires an existing PMCID for a block. The client builds the link from that recorded PMCID. The location is an author annotation and the existence and meaning of the target block still require inspection. The selection version identifies the contributor and date. A new location creates a new revision. Restoring a base revision keeps its original location for the same pin. Preserve these annotations before downgrading.
+
+## Selection readings and card citations (055)
+
+`selection_readings` links a graph revision and selected relation (composite key) to a single answered finding request. The server selects the latest answered proposal owned by the graph author. The exact claim, relation revision, source and field come from the frozen request. Restoring a version carries only the chosen base's links whose complete pins survive. Dropping or replacing a link creates another revision. Scientific claims, weights and evidence directions do not change.
+
+An authorized reader of the graph version can see the proposal and its evidence. Only a participant in the underlying exchange can see its request ID and open that thread. The response and question are never part of the selection payload. Before submission, drafting clearance and each editorial transition the server checks the frozen evidence alongside the full claim boundary. Clearance explicitly covers all attached relations. An attached proposal cannot override a passage conflict.
+
+`practitioner_drafts.citations` is a nullable list of relation and field pairs. Older rows have no citations. Each relation can be cited once per text version in either wording or limitations. Resolve through the draft's clearance, its review, the exact graph revision and the matching selection reading. The proposal remains available even when a writer paraphrases it. These references are editorial assertions of use, not automatic checks of semantic equivalence. Preserve both links and citations before downgrading to 054.
+
 ## Correction history (054)
 
 Migration 054 adds a nullable `finding_drafts.based_on_request_id` foreign key to an answered `finding_requests` row. Existing versions remain independent. Only the server can set this link, from the latest answered request by the same author on the same revision. Subsequent saves keep the link. A unique index on the nullable submission `request_id` guarantees a single originating draft version per submission.

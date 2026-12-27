@@ -11,6 +11,7 @@ import {
   DialogActions,
   Divider,
   MenuItem,
+  Link,
   Stack,
   TextField,
   Typography,
@@ -30,6 +31,9 @@ import { FrozenEvidence, RecordedField } from './Contribute';
 import { ReadingState } from './ReadingState';
 
 const key = 'selectionReading.';
+function articleUrl(pmcid?: string | null) {
+  return pmcid ? 'https://pmc.ncbi.nlm.nih.gov/articles/' + pmcid + '/#' : '';
+}
 
 export function AttachProposal({ item, disabled }: { item: FindingRequest; disabled: boolean }) {
   const { t } = useTranslation();
@@ -51,20 +55,25 @@ function ChooseSelection({ item, close }: { item: FindingRequest; close: () => v
   const library = useAsyncResource({ deps: [entity], load: () => researchGraphs.library(entity) });
   const [id, setId] = useState('');
   const [name, setName] = useState(item.evidence.title.slice(0, 120));
+  const [label, setLabel] = useState('');
+  const [url, setUrl] = useState('');
+  const prefix = articleUrl(item.evidence.transcription_ref?.pmcid);
+  const block = url.trim().startsWith(prefix) ? url.trim().slice(prefix.length) : '';
+  const invalid = !!url.trim() && (!label.trim() || !/^[a-zA-Z0-9._:-]{1,160}$/.test(block));
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState('');
   const target = library.data?.find((graph) => graph.graph_id === id);
   async function save() {
-    if (busy || (id && !target)) return;
+    if (busy || invalid || (id && !target)) return;
     setBusy(true);
     setFailure('');
     try {
-      const graph = await researchGraphs.selectProposal(
-        item.id,
-        target
+      const graph = await researchGraphs.selectProposal(item.id, {
+        ...(target
           ? { graph_id: target.graph_id, expected_version: target.number }
-          : { name: name.trim() },
-      );
+          : { name: name.trim() }),
+        support: label.trim() ? { label: label.trim(), block: block || null } : undefined,
+      });
       navigate('/?prepare=' + graph.graph_id);
     } catch (error) {
       const code = error && typeof error === 'object' && 'code' in error ? error.code : null;
@@ -132,6 +141,32 @@ function ChooseSelection({ item, close }: { item: FindingRequest; close: () => v
               )}
             </>
           )}
+          <Box component="details">
+            <Box component="summary" sx={{ cursor: 'pointer', py: 1, color: 'primary.main' }}>
+              {t(key + 'extra')}
+            </Box>
+            <Stack mt={1} gap={1.5}>
+              <TextField
+                label={t(key + 'label')}
+                multiline
+                value={label}
+                onChange={(event) => setLabel(event.target.value)}
+                disabled={busy}
+                slotProps={{ htmlInput: { maxLength: 360 } }}
+                helperText={t(key + 'shared')}
+              />
+              {prefix && (
+                <TextField
+                  label={t(key + 'article')}
+                  value={url}
+                  onChange={(event) => setUrl(event.target.value)}
+                  disabled={busy}
+                  error={invalid}
+                  helperText={invalid ? t(key + 'invalid') : prefix + '…'}
+                />
+              )}
+            </Stack>
+          </Box>
           {failure && <Alert severity="error">{t(failure)}</Alert>}
         </Stack>
       </DialogContent>
@@ -141,7 +176,7 @@ function ChooseSelection({ item, close }: { item: FindingRequest; close: () => v
         </Button>
         <Button
           variant="contained"
-          disabled={busy || !library.data || (!target && !name.trim())}
+          disabled={busy || invalid || !library.data || (!target && !name.trim())}
           onClick={save}
         >
           {t(key + 'save')}
@@ -168,6 +203,25 @@ function Reading({ reading, received = false }: { reading: SelectedReading; rece
           {t(key + 'trace')}
         </Box>
         <Stack gap={1.5}>
+          {reading.support && (
+            <Stack gap={0.5}>
+              <Typography variant="body2" fontWeight={700}>
+                {t(key + 'author')}
+              </Typography>
+              <Typography variant="body2">{reading.support.label}</Typography>
+              {reading.support.block && reading.evidence.transcription_ref?.pmcid && (
+                <Link
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={
+                    articleUrl(reading.evidence.transcription_ref.pmcid) + reading.support.block
+                  }
+                >
+                  {t(key + 'open')}
+                </Link>
+              )}
+            </Stack>
+          )}
           <RecordedField evidence={reading.evidence} />
           <FrozenEvidence evidence={reading.evidence} />
           {reading.request_id && (

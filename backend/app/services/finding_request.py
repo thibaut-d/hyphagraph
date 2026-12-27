@@ -60,6 +60,12 @@ class FindingRequests:
         pin = evidence.pin
         if not request.proposal or not request.response or pin.revision != request.revision_id:
             raise AppException(422, ErrorCode.VALIDATION_ERROR, "An answered proposal is required")
+        if (
+            data.support
+            and data.support.block
+            and not (evidence.transcription_ref and evidence.transcription_ref.pmcid)
+        ):
+            raise AppException(422, ErrorCode.VALIDATION_ERROR, "An article reference is required")
         if (await self.activity(pin.revision)).draft_version:
             raise _conflict()
         graphs = self.journal.graphs
@@ -69,7 +75,7 @@ class FindingRequests:
             if not base.is_current or graph.entity_id != evidence.entity_id:
                 raise _conflict()
             saved = await graphs.snapshot(graph, base)
-            if any(r.request_id == key for r in saved.readings):
+            if any(r.request_id == key and r.support == data.support for r in saved.readings):
                 raise _conflict()
             pins = list(saved.pins)
             if pin not in pins:
@@ -98,7 +104,12 @@ class FindingRequests:
                 GraphCreate(entity_id=evidence.entity_id, name=data.name, pins=pins)
             )
         self.db.add(
-            SelectionReading(revision_id=revision.id, relation_id=pin.relation, request_id=key)
+            SelectionReading(
+                revision_id=revision.id,
+                relation_id=pin.relation,
+                request_id=key,
+                support=data.support.model_dump() if data.support else None,
+            )
         )
         await self.db.flush()
         result = await graphs.snapshot(graph, revision)

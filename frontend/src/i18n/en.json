@@ -343,6 +343,13 @@
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
   "selectionReading": {
+    "extra": "Add a supporting location",
+    "label": "Table, figure or page",
+    "shared": "Your reference will be visible during review.",
+    "article": "PMC link to this location (optional)",
+    "invalid": "Enter a label and paste a section link from this same article.",
+    "author": "Location supplied by the contributor · Check against source",
+    "open": "Open indicated location",
     "attach": "Add to a selection",
     "hint": "Keep the finding, its source and your wording. The reply stays private. Permission to draft requires a separate decision.",
     "destination": "Research selection",

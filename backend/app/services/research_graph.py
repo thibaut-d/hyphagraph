@@ -100,19 +100,19 @@ class ResearchGraphService:
         """Caller authorizes the graph revision. A separate grant controls exchange links."""
         snapshot = _snapshot(graph, revision)
         rows = await self.db.execute(
-            select(SelectionReading.relation_id, FindingRequest)
+            select(SelectionReading, FindingRequest)
             .join(FindingRequest, FindingRequest.id == SelectionReading.request_id)
             .where(SelectionReading.revision_id == revision.id)
             .order_by(SelectionReading.relation_id)
         )
-        for relation, request in rows:
+        for link, request in rows:
             evidence = Evidence.model_validate(request.evidence)
             if (
                 request.author_id != graph.owner_id
                 or evidence.entity_id != graph.entity_id
                 or not request.answered_at
                 or not request.proposal
-                or evidence.pin.relation != relation
+                or evidence.pin.relation != link.relation_id
                 or evidence.pin not in snapshot.pins
             ):
                 raise ChangedEvidence()
@@ -120,6 +120,7 @@ class ResearchGraphService:
                 SelectedReading(
                     evidence=evidence,
                     wording=request.proposal,
+                    support=link.support,
                     request_id=request.id
                     if self.owner in (request.author_id, request.reviewer_id)
                     else None,
@@ -217,6 +218,7 @@ class ResearchGraphService:
                         revision_id=child.id,
                         relation_id=link.relation_id,
                         request_id=link.request_id,
+                        support=link.support,
                     )
                 )
         await self.db.flush()

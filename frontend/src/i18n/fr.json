@@ -343,6 +343,13 @@
     "stale": "Action indisponible. Actualisez le dossier et vérifiez les versions, les preuves et les droits d’accès."
   },
   "selectionReading": {
+    "extra": "Ajouter un passage complémentaire",
+    "label": "Tableau, figure ou page",
+    "shared": "Votre indication sera visible lors de la relecture.",
+    "article": "Lien PMC vers ce passage (facultatif)",
+    "invalid": "Indiquez le passage et collez un lien vers une section de ce même article.",
+    "author": "Passage signalé par l’auteur de la correction · À vérifier",
+    "open": "Ouvrir le passage indiqué",
     "attach": "Ajouter à une sélection",
     "hint": "Vous gardez le résultat, sa source et votre formulation. La réponse reste privée. L’accord pour la rédaction sera demandé séparément.",
     "destination": "Sélection scientifique",

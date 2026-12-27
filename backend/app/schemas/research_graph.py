@@ -8,17 +8,26 @@ from app.schemas.finding_request import Evidence
 from app.schemas.finding_request import FindingRef as FindingRef
 
 
-class SelectedReading(Schema):
+class SupportingLocation(Schema):
+    label: str = Field(min_length=1, max_length=360, pattern=r"\S")
+    block: str | None = Field(default=None, max_length=160, pattern=r"^[a-zA-Z0-9._:-]+$")
+
+
+class LocatedReading(Schema):
+    support: SupportingLocation | None = None
+
+
+class SelectedReading(LocatedReading):
     evidence: Evidence
     wording: str
     request_id: UUID | None
 
 
-class NewSelection(Schema):
+class NewSelection(LocatedReading):
     name: str = Field(min_length=1, max_length=120, pattern=r"\S")
 
 
-class ExistingSelection(Schema):
+class ExistingSelection(LocatedReading):
     graph_id: UUID
     expected_version: int = Field(ge=1)
 

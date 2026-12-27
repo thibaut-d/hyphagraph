@@ -76,6 +76,7 @@ const linkedVersion = {
     {
       request_id: null,
       wording: 'Last visit per trial',
+      support: { label: 'Table 1 and supplement' },
       evidence: {
         entity_id: 'topic',
         pin: item.version.pins[0],
@@ -306,6 +307,7 @@ describe('practitioner wording', () => {
     expect(screen.getByText('Last visit per trial')).toBeVisible();
     fireEvent.click(screen.getByText('selectionReading.trace'));
     expect(screen.getByText('Original value')).toBeVisible();
+    expect(screen.getByText('Table 1 and supplement')).toBeVisible();
   });
   it('requires all fields and stores a private proposal before sharing', async () => {
     const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
