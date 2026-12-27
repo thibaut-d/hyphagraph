@@ -82,7 +82,7 @@ adding private suggestions to two selections. No new generation.
   Result · 1,347 backend tests and 139 UI tests passed. Replayed in Chrome
   with Pacific/Kiritimati and America/Los_Angeles. Same-day wording passed
   at 320, 390 and 1280 px in French and English. Type, lint and build OK.
-- [ ] UX-DEC-19 · `backend/alembic/versions/058_evidence_opinions.py:7`.
+- [x] UX-DEC-19 · `backend/alembic/versions/058_evidence_opinions.py:7`.
   Two newly recorded snapshots are in scope. Join Research `221285d0`
   to 061 with a new Alembic merge. Then integrate the HAS preparation
   from `982b06e0`. Preserve historical opinions and separate private
@@ -90,6 +90,18 @@ adding private suggestions to two selections. No new generation.
   both populated parents, the full backend suite, related UI, build,
   archived model responses and the locked mobile flow. The other
   worktrees and all deployments remain under their owners' control.
+  Result · Joined `221285d0` in `8ecfe56`, then `982b06e0` in `3e4ec82`
+  and the mobile comparison from `0dd969bb`. The unique head is
+  `062_review_opinions`. Six populated PostgreSQL 16 paths (056 reading
+  support, 059, 060, 057 sources, 061 and 058 opinions) retained all
+  87 + 89 + 83 + 82 + 90 + 80 fixture rows and reached matching schemas.
+  No shared data, external model requests or deployment. Local server stopped.
+  All 1,356 backend tests, 143 targeted UI tests, types, lint and build
+  passed. Browser checks in both languages at 320, 390 and 1280 px included
+  separate advice to retain a graph and revise the wording. The stale
+  version stayed blocked. Replayed five archived treatments and six HAS
+  drafts. Verified each indexed citation against its original PDF page
+  and checked that reopening the selection was restricted to its owner.
 
 ## Recorded proposals and scoped review · 27 December 2026
 
