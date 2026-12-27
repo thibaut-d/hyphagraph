@@ -3,61 +3,61 @@
   "addedOn": "2026-12-27",
   "entries": [
     {
-      "source": "European Medicines Agency (EMA)",
-      "edition": "EPAR",
-      "title": "Aimovig (erenumab)",
-      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aimovig",
-      "locator": "Overview · Benefits · migraine days",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-02-27 · avis modifié le 15/01/2020",
+      "title": "AIMOVIG (érénumab) · CT-17223",
+      "url": "https://www.has-sante.fr/upload/docs/evamed/CT-17223_AIMOVIG_PIC_INS_Avis3_CT17223.pdf#page=28",
+      "locator": "CT-17223 · p. 28 · tableau 12 (suite) · échec thérapeutique",
       "statement": {
-        "fr": "L’EMA rapporte une diminution moyenne plus importante des jours de migraine sous érénumab que sous placebo dans les essais présentés.",
-        "en": "EMA reports a larger average reduction in migraine days with erenumab than placebo in the trials summarised."
+        "fr": "Dans l’essai 20120295 sur la migraine chronique, le tableau 12 détaille la variation des jours mensuels de migraine à douze semaines selon les échecs préventifs antérieurs.",
+        "en": "In chronic migraine trial 20120295, Table 12 breaks down the change in monthly migraine days at twelve weeks by prior preventive treatment failure."
       },
       "slug": "erenumab",
       "checked_on": "2026-12-27",
-      "scope": "context",
+      "scope": "direct",
       "limits": {
-        "fr": "Le résumé ne compare pas les sous-groupes retenus ici.",
-        "en": "The overview does not compare the subgroups selected here."
+        "fr": "Analyse exploratoire d’un essai. Les antécédents ne sont pas randomisés. Les catégories « au moins un » et « au moins deux » se recoupent. Ces données ne prédisent pas la réponse individuelle.",
+        "en": "Exploratory analysis of one trial. Previous treatment failure was not randomised. The groups with at least one and at least two failures overlap. These data cannot predict an individual response."
       },
-      "kind": "regulatory"
+      "kind": "assessment"
     },
     {
-      "source": "European Medicines Agency (EMA)",
-      "edition": "EPAR",
-      "title": "Aimovig (erenumab)",
-      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aimovig",
-      "locator": "Overview · Benefits · migraine days",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-02-27 · avis modifié le 15/01/2020",
+      "title": "AIMOVIG (érénumab) · CT-17223",
+      "url": "https://www.has-sante.fr/upload/docs/evamed/CT-17223_AIMOVIG_PIC_INS_Avis3_CT17223.pdf#page=28",
+      "locator": "CT-17223 · p. 28 · tableau 13 · réponse et jours de traitement spécifique à S12",
       "statement": {
-        "fr": "L’EMA rapporte une diminution moyenne plus importante des jours de migraine sous érénumab que sous placebo dans les essais présentés.",
-        "en": "EMA reports a larger average reduction in migraine days with erenumab than placebo in the trials summarised."
+        "fr": "Dans l’essai 20120295 sur la migraine chronique, la part des participants dont les jours mensuels de migraine ont diminué d’au moins moitié était plus élevée sous chaque dose d’érénumab que sous placebo à douze semaines.",
+        "en": "At twelve weeks in chronic migraine trial 20120295, a greater proportion of participants on each erenumab dose than on placebo had at least a 50% reduction in monthly migraine days."
       },
       "slug": "migraine-treatment-response",
       "checked_on": "2026-12-27",
-      "scope": "context",
+      "scope": "direct",
       "limits": {
-        "fr": "Un nombre moyen de jours ne donne pas la proportion de répondeurs.",
-        "en": "A mean day count does not determine the responder rate."
+        "fr": "Le tableau 13 décrit un essai et rapporte des rapports de cotes. La revue donne des risques relatifs. Ces mesures diffèrent et ne classent pas les deux doses.",
+        "en": "Table 13 reports odds ratios from one trial. The review reports risk ratios. These measures differ and do not rank the two doses."
       },
-      "kind": "regulatory"
+      "kind": "assessment"
     },
     {
-      "source": "European Medicines Agency (EMA)",
-      "edition": "EPAR",
-      "title": "Aimovig (erenumab)",
-      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aimovig",
-      "locator": "Overview · Benefits · migraine days",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-02-27 · avis modifié le 15/01/2020",
+      "title": "AIMOVIG (érénumab) · CT-17223",
+      "url": "https://www.has-sante.fr/upload/docs/evamed/CT-17223_AIMOVIG_PIC_INS_Avis3_CT17223.pdf#page=28",
+      "locator": "CT-17223 · p. 28 · tableau 13 · réponse et jours de traitement spécifique à S12",
       "statement": {
-        "fr": "L’EMA rapporte une diminution moyenne plus importante des jours de migraine sous érénumab que sous placebo dans les essais présentés.",
-        "en": "EMA reports a larger average reduction in migraine days with erenumab than placebo in the trials summarised."
+        "fr": "Dans l’essai 20120295 sur la migraine chronique, les jours de prise d’un triptan ou d’un dérivé de l’ergot ont davantage diminué sous chaque dose d’érénumab que sous placebo durant les quatre dernières semaines de l’essai de douze semaines.",
+        "en": "In chronic migraine trial 20120295, days of triptan or ergot use decreased more with each erenumab dose than with placebo over the last four weeks of the twelve-week trial."
       },
       "slug": "acute-migraine-specific-medication-days",
       "checked_on": "2026-12-27",
-      "scope": "context",
+      "scope": "direct",
       "limits": {
-        "fr": "Les jours de migraine et les jours de traitement de crise sont deux critères distincts.",
-        "en": "Migraine days and acute medication days are separate outcomes."
+        "fr": "Ce critère secondaire compte les jours de prise d’un traitement spécifique de crise. Il ne mesure ni les comprimés, ni toutes les prises d’antalgiques, ni les jours de migraine. Les estimations de la revue combinent plusieurs essais.",
+        "en": "This secondary outcome counts days of migraine-specific acute treatment use. It does not count tablets, all analgesic use or migraine days. The review pools several trials."
       },
-      "kind": "regulatory"
+      "kind": "assessment"
     }
   ]
 }
