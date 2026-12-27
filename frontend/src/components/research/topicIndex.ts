@@ -83,8 +83,24 @@ export function clearNode(params: URLSearchParams) {
   for (const key of ['node', 'nodeRole', 'groupPage']) params.delete(key);
 }
 
-// Give the existing two-result reader a starting point. The reader still checks
-// both source chains, and only the user can keep a result or write a question.
+// Only a visible group can start a lead. Keep mixed/context-only groups
+// accessible for inspection without proposing them as research findings.
+export function visibleLead(
+  branches: Branch[],
+  groups: Branch[],
+  member: ClaimParticipant,
+  context: string,
+) {
+  for (const start of groups) {
+    const via = context ? membersOf(start).find((p) => p.entity_slug === context) : member;
+    if (!via) continue;
+    const pair = linkedFinding(branches, start, via.entity_id);
+    if (pair) return { ...pair, start, via };
+  }
+}
+
+// The reader still checks both source chains. Only the user can keep a result
+// or write a question.
 export function linkedFinding(branches: Branch[], start: Branch, via: string) {
   const isFinding = ({ claim }: Branch) => claim.finding_count > 0 && claim.context_count === 0;
   if (!isFinding(start)) return;

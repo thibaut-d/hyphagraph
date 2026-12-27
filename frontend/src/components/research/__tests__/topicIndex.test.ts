@@ -3,7 +3,7 @@ import type { ClaimInference, InferenceRead } from '../../../types/inference';
 import type { RelationRead } from '../../../types/relation';
 import { filterClaims } from '../researchSelection';
 import { graphSelection } from '../neighbours';
-import { graphView, linkedFinding, topicGraph } from '../topicIndex';
+import { graphView, linkedFinding, topicGraph, visibleLead } from '../topicIndex';
 import { topicQuery, topicReturn } from '../topicNavigation';
 
 const member = (id: string, role_type: string) => ({
@@ -81,6 +81,21 @@ describe('Research entry graph', () => {
     expect(
       linkedFinding(all, { ...first, claim: { ...b, context_count: 1 } }, 'condition'),
     ).toBeUndefined();
+  });
+  it('finds a lead from the next visible group when the first mixes context and findings', () => {
+    const mixed = { ...claim('mixed', ['m']), context_count: 1 };
+    const { branches, nodes } = index([mixed, a, b], [row('m'), ...records]);
+    const { groups, member } = nodes[0];
+    expect(visibleLead(branches, groups.slice(0, 1), member, '')).toBeUndefined();
+    expect(visibleLead(branches, groups.slice(0, 2), member, '')).toMatchObject({
+      start: { claim: { claim_id: 'a' } },
+      via: shared,
+      first: pain,
+      second: sleep,
+      relation: { id: 'b1' },
+    });
+    expect(visibleLead(branches, groups, pain, 'condition')?.via).toEqual(shared);
+    expect(visibleLead(branches, groups, pain, 'other')).toBeUndefined();
   });
   it('does not silently select another route when records are missing or ambiguous', () => {
     const c = claim('one', ['a1']);

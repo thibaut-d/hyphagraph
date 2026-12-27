@@ -25,7 +25,7 @@ import {
 import { graphSelection, type Branch } from './neighbours';
 import { roleKeys } from './readingTrail';
 import { opposed } from './researchSelection';
-import { clearNode, linkedFinding, topicGraph, type TopicNode } from './topicIndex';
+import { clearNode, visibleLead, topicGraph, type TopicNode } from './topicIndex';
 import { GraphFlow } from './GraphFlow';
 
 const conceptsPerPage = 4;
@@ -174,12 +174,8 @@ export function TopicGraph({
     return '?' + next;
   };
   const groups = selected.groups.slice(offset, offset + groupsPerPage);
-  const path = groups[0];
-  const via = context
-    ? path.claim.participants.find((p) => p.entity_slug === context)!
-    : selected.member;
-  const linked = linkedFinding(branches, path, via.entity_id);
-  const viaName = participantName(via, i18n.language);
+  const linked = visibleLead(branches, groups, selected.member, context);
+  const viaName = linked && participantName(linked.via, i18n.language);
   const active = label(selected);
   const counts = (n: TopicNode) => t('outcomes.groups', { count: n.groups.length });
   const roles = Array.from(new Set(nodes.map((n) => n.member.role_type)));
@@ -410,7 +406,7 @@ export function TopicGraph({
             component={RouterLink}
             startIcon={<Fork />}
             variant="outlined"
-            to={route(path, via.entity_id, linked.relation.id)}
+            to={route(linked.start, linked.via.entity_id, linked.relation.id)}
             sx={{ minHeight: 44 }}
           >
             {t('topicGraph.follow', { name: viaName })}
