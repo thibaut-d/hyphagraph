@@ -2,6 +2,7 @@ import { Box, Button, Stack, Typography } from '@mui/material';
 import Arrow from '@mui/icons-material/ArrowDownwardRounded';
 import { useTranslation } from 'react-i18next';
 import { GraphFlow } from './GraphFlow';
+import { questionLabels } from './questionLabels';
 import { focusQuestionPart } from './topicNavigation';
 import { studyFlags, type StudyReading } from './studyReading';
 
@@ -18,6 +19,7 @@ export function QuestionGraph({ selection, picked, onPick, onSummary }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const { study, results } = selection;
+  const labels = questionLabels(results, lang, t('study.comparator'));
   const { correction, retracted, flagged } = studyFlags(study);
   return (
     <Box
@@ -58,7 +60,7 @@ export function QuestionGraph({ selection, picked, onPick, onSummary }: Props) {
           )}
         </Button>
         <Stack gap={1.5}>
-          {results.map(({ pin }) => (
+          {results.map(({ pin }, index) => (
             <Button
               key={pin.relation}
               data-group={pin.relation}
@@ -81,8 +83,13 @@ export function QuestionGraph({ selection, picked, onPick, onSummary }: Props) {
             >
               <Stack component="span" gap={0.25}>
                 <Typography component="span" fontWeight={700}>
-                  {pin.author} · {pin.year}
+                  {labels[index] ?? pin.author + ' · ' + pin.year}
                 </Typography>
+                {labels[index] && (
+                  <Typography component="span" variant="body2" color="text.primary">
+                    {pin.author} · {pin.year}
+                  </Typography>
+                )}
                 <Typography component="span" variant="body2" color="text.primary">
                   {pin.timeframe[lang]}
                 </Typography>
