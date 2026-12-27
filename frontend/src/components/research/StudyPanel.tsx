@@ -1,10 +1,11 @@
 import { Alert, Box, Button, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import Arrow from '@mui/icons-material/ArrowForwardRounded';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SectionCard } from '../ui';
 import { ArticlePassage } from './ArticlePassage';
+import { topicQuery } from './topicNavigation';
 import { opposed } from './researchSelection';
 import type { StudyReading } from './studyReading';
 import { StudyGuidance } from './StudyGuidance';
@@ -18,11 +19,12 @@ export function StudyPanel({
   physician?: boolean;
 }) {
   const { t, i18n } = useTranslation();
+  const [params] = useSearchParams();
   if (!selection) return null;
   if (selection.stale) return <Alert severity="warning">{t('study.changed')}</Alert>;
   const { study, results, focus } = selection;
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
-  const base = '/?topic=' + study.slug;
+  const base = '/?' + topicQuery(study.slug, params);
   const retracted = study.slug === 'chronic-low-back-pain';
   const corrected = study.slug === 'fibromyalgia';
   const flagged = corrected || study.slug === 'ankylosing-spondylitis' || !!study.alert;
