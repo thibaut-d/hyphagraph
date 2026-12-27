@@ -1,0 +1,1139 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "6c939296e645b3fe51fdddfd7bb5b39162c48741eb41f31a3040ba9e45afdd9b",
+  "topics": [
+    {
+      "slug": "herbal-medicine",
+      "entity": "78c6aafc-0c96-4c3b-bd3d-38512cc27221",
+      "question": {
+        "fr": "Intestin irritable et phytothérapie — que montrent les essais ?",
+        "en": "IBS and herbal therapy — what do trials show?"
+      },
+      "answer": {
+        "fr": "Soulagement abdominal — estimation plus haute. Réponse clinique — fréquence supérieure.",
+        "en": "Abdominal relief — higher estimate. Clinical response — higher frequency."
+      },
+      "limits": {
+        "fr": "Catégories larges et essais hétérogènes. Un effet positif correspond à davantage de soulagement. Pour les plantes, le texte et les groupes du tableau diffèrent sur l’effectif.",
+        "en": "Broad groups and heterogeneous trials. Positive pain effects mean more relief. Herbal trial counts differ between text and table."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories larges et essais hétérogènes. Un effet positif correspond à davantage de soulagement. Pour les plantes, le texte et les groupes du tableau diffèrent sur l’effectif. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Broad groups and heterogeneous trials. Positive pain effects mean more relief. Herbal trial counts differ between text and table. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a4cf0bb38d170fa3",
+          "relation": "c64b0d4c-9e5f-4034-ac8c-3acbf4d095ac",
+          "revision": "0307af25-ce96-4b4d-91fd-979d15c6cef4",
+          "source": "a4a5b858-714a-4bcb-8e76-58963fd83d72",
+          "sourceRevision": "cee138a8-348a-4ae0-bed6-79b2550cbf1b",
+          "pmid": "32961342",
+          "pmcid": "PMC8112831",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 5,
+          "column": null,
+          "document": "a99f7aba99dff7b0a755e11f513823632f523009b290a9b5d1b785278df0bc3f",
+          "excerpt": "a04aac618ab7b911ddda2d2300107833e741b96b517f50388351a1c7374c27f5",
+          "direction": "neutral",
+          "author": "Billings",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 5",
+            "en": "Table 2 · row 5"
+          },
+          "comparator": {
+            "fr": "Placebo ou simulation",
+            "en": "Placebo or sham"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Soulagement abdominal · différence moyenne standardisée de 0,47 (IC à 95 % de 0,20 à 0,75) · I² = 82,0 %",
+            "en": "Abdominal relief · standardised mean difference 0.47 (95% CI 0.20 to 0.75) · I² = 82.0%"
+          },
+          "i2": 82
+        },
+        {
+          "claim": "39e82af6cf1eb279",
+          "relation": "c1fb43ad-a9ba-4b3c-9a5d-8563255bec38",
+          "revision": "6644e0d8-6742-4687-9c80-74b92ba0aa6f",
+          "source": "a4a5b858-714a-4bcb-8e76-58963fd83d72",
+          "sourceRevision": "cee138a8-348a-4ae0-bed6-79b2550cbf1b",
+          "pmid": "32961342",
+          "pmcid": "PMC8112831",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 11,
+          "column": null,
+          "document": "a99f7aba99dff7b0a755e11f513823632f523009b290a9b5d1b785278df0bc3f",
+          "excerpt": "9e2c9a057c06b983a76c3e4d3167beb12fe5bcaa83a6248dcf7a3f7c63094955",
+          "direction": "supports",
+          "author": "Billings",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 11",
+            "en": "Table 2 · row 11"
+          },
+          "comparator": {
+            "fr": "Placebo ou simulation",
+            "en": "Placebo or sham"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,57 (IC à 95 % de 1,31 à 1,88) · I² = 77,0 %",
+            "en": "Clinical response · risk ratio 1.57 (95% CI 1.31 to 1.88) · I² = 77.0%"
+          },
+          "i2": 77
+        }
+      ]
+    },
+    {
+      "slug": "mind-body-therapy",
+      "entity": "8a88082a-29c6-47ab-96f6-05b1ed91c9cf",
+      "question": {
+        "fr": "Intestin irritable et approches corps-esprit — que montrent les essais ?",
+        "en": "IBS and mind–body therapies — what do trials show?"
+      },
+      "answer": {
+        "fr": "Soulagement abdominal — écart incertain. Réponse clinique — fréquence supérieure.",
+        "en": "Abdominal relief — uncertain difference. Clinical response — higher frequency."
+      },
+      "limits": {
+        "fr": "Catégories larges et essais hétérogènes. Un effet positif correspond à davantage de soulagement. Pour les plantes, le texte et les groupes du tableau diffèrent sur l’effectif.",
+        "en": "Broad groups and heterogeneous trials. Positive pain effects mean more relief. Herbal trial counts differ between text and table."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories larges et essais hétérogènes. Un effet positif correspond à davantage de soulagement. Pour les plantes, le texte et les groupes du tableau diffèrent sur l’effectif. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Broad groups and heterogeneous trials. Positive pain effects mean more relief. Herbal trial counts differ between text and table. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4f7f9e4b55cf54cd",
+          "relation": "831916b0-a3b6-41a0-a4da-639f035ec4e6",
+          "revision": "a6afb2c1-2494-487d-9684-0d4b42983ba9",
+          "source": "a4a5b858-714a-4bcb-8e76-58963fd83d72",
+          "sourceRevision": "cee138a8-348a-4ae0-bed6-79b2550cbf1b",
+          "pmid": "32961342",
+          "pmcid": "PMC8112831",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 6,
+          "column": null,
+          "document": "a99f7aba99dff7b0a755e11f513823632f523009b290a9b5d1b785278df0bc3f",
+          "excerpt": "0079352f5055f6c5493273087347d21854476ca4ab2187138b1d81bb4f2a03c2",
+          "direction": "neutral",
+          "author": "Billings",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6",
+            "en": "Table 2 · row 6"
+          },
+          "comparator": {
+            "fr": "Placebo ou simulation",
+            "en": "Placebo or sham"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Soulagement abdominal · différence moyenne standardisée de 0,29 (IC à 95 % de −0,01 à 0,59) · I² = 78,0 %",
+            "en": "Abdominal relief · standardised mean difference 0.29 (95% CI −0.01 to 0.59) · I² = 78.0%"
+          },
+          "i2": 78
+        },
+        {
+          "claim": "ac2c2be5be1cb5c6",
+          "relation": "1e713eb4-ad89-4002-8ffe-685ac8877427",
+          "revision": "0edde8bc-e359-4cfd-8577-7671ce24ce80",
+          "source": "a4a5b858-714a-4bcb-8e76-58963fd83d72",
+          "sourceRevision": "cee138a8-348a-4ae0-bed6-79b2550cbf1b",
+          "pmid": "32961342",
+          "pmcid": "PMC8112831",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "a99f7aba99dff7b0a755e11f513823632f523009b290a9b5d1b785278df0bc3f",
+          "excerpt": "a1396cf354d18e133b169d684b3693d24b91c154568d396be00ff7622e7e788f",
+          "direction": "supports",
+          "author": "Billings",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo ou simulation",
+            "en": "Placebo or sham"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,67 (IC à 95 % de 1,13 à 2,49) · I² = 63,0 %",
+            "en": "Clinical response · risk ratio 1.67 (95% CI 1.13 to 2.49) · I² = 63.0%"
+          },
+          "i2": 63
+        }
+      ]
+    },
+    {
+      "slug": "body-based-therapy",
+      "entity": "665edf1a-bdf6-480e-86a3-1b69e08883a6",
+      "question": {
+        "fr": "Intestin irritable et thérapies corporelles — que montrent les essais ?",
+        "en": "IBS and body-based therapies — what do trials show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Soulagement abdominal et Réponse clinique), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Abdominal relief and Clinical response), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Catégories larges et essais hétérogènes. Un effet positif correspond à davantage de soulagement. Pour les plantes, le texte et les groupes du tableau diffèrent sur l’effectif.",
+        "en": "Broad groups and heterogeneous trials. Positive pain effects mean more relief. Herbal trial counts differ between text and table."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories larges et essais hétérogènes. Un effet positif correspond à davantage de soulagement. Pour les plantes, le texte et les groupes du tableau diffèrent sur l’effectif. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Broad groups and heterogeneous trials. Positive pain effects mean more relief. Herbal trial counts differ between text and table. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "452e07764982c2dd",
+          "relation": "e0381871-ed6d-49af-a4d2-3056a23d1256",
+          "revision": "4e0c9ac3-4a31-4263-b2e1-ad9daf85de7b",
+          "source": "a4a5b858-714a-4bcb-8e76-58963fd83d72",
+          "sourceRevision": "cee138a8-348a-4ae0-bed6-79b2550cbf1b",
+          "pmid": "32961342",
+          "pmcid": "PMC8112831",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 2,
+          "column": null,
+          "document": "a99f7aba99dff7b0a755e11f513823632f523009b290a9b5d1b785278df0bc3f",
+          "excerpt": "1befa1524961f02fc4fa29691c18c1c7e57077d3939e289dd677189d2465c1a0",
+          "direction": "neutral",
+          "author": "Billings",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2",
+            "en": "Table 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Placebo ou simulation",
+            "en": "Placebo or sham"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Soulagement abdominal · différence moyenne standardisée de −0,04 (IC à 95 % de −0,36 à 0,28) · I² = 12,0 %",
+            "en": "Abdominal relief · standardised mean difference −0.04 (95% CI −0.36 to 0.28) · I² = 12.0%"
+          },
+          "i2": 12
+        },
+        {
+          "claim": "19176336a7d0d917",
+          "relation": "7255361f-0502-4a9f-8c31-ee024711db54",
+          "revision": "10947650-07df-4f2b-8f50-56ea480dee9b",
+          "source": "a4a5b858-714a-4bcb-8e76-58963fd83d72",
+          "sourceRevision": "cee138a8-348a-4ae0-bed6-79b2550cbf1b",
+          "pmid": "32961342",
+          "pmcid": "PMC8112831",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 8,
+          "column": null,
+          "document": "a99f7aba99dff7b0a755e11f513823632f523009b290a9b5d1b785278df0bc3f",
+          "excerpt": "0275f929ab7396fa8289731b34abe569f87b4b052e981af4b3e27f4a440ecbf2",
+          "direction": "neutral",
+          "author": "Billings",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8",
+            "en": "Table 2 · row 8"
+          },
+          "comparator": {
+            "fr": "Placebo ou simulation",
+            "en": "Placebo or sham"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,32 (IC à 95 % de 0,89 à 1,95) · I² = 40,0 %",
+            "en": "Clinical response · risk ratio 1.32 (95% CI 0.89 to 1.95) · I² = 40.0%"
+          },
+          "i2": 40
+        }
+      ]
+    },
+    {
+      "slug": "energy-healing-therapy",
+      "entity": "eab4bd04-09d4-4f88-aa80-711d65951a79",
+      "question": {
+        "fr": "Intestin irritable et soins dits énergétiques — que montrent les essais ?",
+        "en": "IBS and energy healing — what do trials show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Soulagement abdominal et Réponse clinique), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Abdominal relief and Clinical response), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Catégories larges et essais hétérogènes. Un effet positif correspond à davantage de soulagement. Pour les plantes, le texte et les groupes du tableau diffèrent sur l’effectif.",
+        "en": "Broad groups and heterogeneous trials. Positive pain effects mean more relief. Herbal trial counts differ between text and table."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories larges et essais hétérogènes. Un effet positif correspond à davantage de soulagement. Pour les plantes, le texte et les groupes du tableau diffèrent sur l’effectif. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Broad groups and heterogeneous trials. Positive pain effects mean more relief. Herbal trial counts differ between text and table. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e7dcb4971ab24326",
+          "relation": "cfcae68d-948e-44da-838e-4957203d7047",
+          "revision": "bfbb65c4-f0b9-4d08-aa3e-653b8e1ec897",
+          "source": "a4a5b858-714a-4bcb-8e76-58963fd83d72",
+          "sourceRevision": "cee138a8-348a-4ae0-bed6-79b2550cbf1b",
+          "pmid": "32961342",
+          "pmcid": "PMC8112831",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 4,
+          "column": null,
+          "document": "a99f7aba99dff7b0a755e11f513823632f523009b290a9b5d1b785278df0bc3f",
+          "excerpt": "342d83741ad7531416e6037223dd6d9e22256bf08354f13c0193a37a181be80f",
+          "direction": "neutral",
+          "author": "Billings",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 4",
+            "en": "Table 2 · row 4"
+          },
+          "comparator": {
+            "fr": "Placebo ou simulation",
+            "en": "Placebo or sham"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Soulagement abdominal · différence moyenne standardisée de 0,21 (IC à 95 % de −0,20 à 0,61) · I² = 47,0 %",
+            "en": "Abdominal relief · standardised mean difference 0.21 (95% CI −0.20 to 0.61) · I² = 47.0%"
+          },
+          "i2": 47
+        },
+        {
+          "claim": "d51acc76c4ab7119",
+          "relation": "637602c9-f6fe-4942-95f3-99ad603e6bdf",
+          "revision": "2a9e74fa-a046-463f-be89-2fb33893b987",
+          "source": "a4a5b858-714a-4bcb-8e76-58963fd83d72",
+          "sourceRevision": "cee138a8-348a-4ae0-bed6-79b2550cbf1b",
+          "pmid": "32961342",
+          "pmcid": "PMC8112831",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 10,
+          "column": null,
+          "document": "a99f7aba99dff7b0a755e11f513823632f523009b290a9b5d1b785278df0bc3f",
+          "excerpt": "f25cb645e0e292ad403ed241161385fa87553f64f9a5f6f69782709476988448",
+          "direction": "neutral",
+          "author": "Billings",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 2 · ligne 10",
+            "en": "Table 2 · row 10"
+          },
+          "comparator": {
+            "fr": "Placebo ou simulation",
+            "en": "Placebo or sham"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,32 (IC à 95 % de 0,99 à 1,76) · I² = 0,0 %",
+            "en": "Clinical response · risk ratio 1.32 (95% CI 0.99 to 1.76) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "ibs-d",
+      "entity": "77ff2f84-5b43-4cba-80eb-4a44b3c6b0d4",
+      "question": {
+        "fr": "Intestin irritable avec diarrhée — quels écarts de symptômes dépressifs ?",
+        "en": "IBS with diarrhoea — what differences in depressive symptoms were reported?"
+      },
+      "answer": {
+        "fr": "Le score dépressif est plus élevé que chez les témoins sains. La différence avec l’autre sous-type reste incertaine.",
+        "en": "Depression scores were higher than in healthy controls. The difference from the other subtype remains unclear."
+      },
+      "limits": {
+        "fr": "Pour la comparaison aux témoins, un signe négatif correspond à un score plus haut chez les personnes avec SII. Les échelles ne posent pas un diagnostic.",
+        "en": "Against controls, negative signs mean higher scores in IBS. Scales do not diagnose depression."
+      },
+      "alerts": [
+        {
+          "fr": "Pour la comparaison aux témoins, un signe négatif correspond à un score plus haut chez les personnes avec SII. Les échelles ne posent pas un diagnostic. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Against controls, negative signs mean higher scores in IBS. Scales do not diagnose depression. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "77fd2b9e67c85e8f",
+          "relation": "c2c6c7e6-52ae-4cbd-8289-bfa11379b708",
+          "revision": "e2bbc5a3-8096-4302-8103-1a18e0d0f5c0",
+          "source": "7a0e8b48-77a2-491f-bb71-d0e64b5efae3",
+          "sourceRevision": "e0daa7b3-e4ec-411b-9831-484cc176a1fe",
+          "pmid": "33413140",
+          "pmcid": "PMC7791666",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 3,
+          "column": null,
+          "document": "e2994a4c257ce9f918ee27d58640b15e150c38ad8cb606eadc01d2bd86c2e6f9",
+          "excerpt": "0790f47b3c56809ff9ff8121f652134bd5e3051f87e9ae3153390f11128375cd",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Score dépressif · différence moyenne standardisée de −1,59 (IC à 95 % de −2,18 à −0,99) · I² non vérifié pour cette estimation",
+            "en": "Depression score · standardised mean difference −1.59 (95% CI −2.18 to −0.99) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a9f6193f9e6ec631",
+          "relation": "11874f50-421c-4d91-b524-11cb2916360d",
+          "revision": "79e1151c-5f0f-4d1a-a4af-001b93932b99",
+          "source": "7a0e8b48-77a2-491f-bb71-d0e64b5efae3",
+          "sourceRevision": "e0daa7b3-e4ec-411b-9831-484cc176a1fe",
+          "pmid": "33413140",
+          "pmcid": "PMC7791666",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 10,
+          "column": null,
+          "document": "e2994a4c257ce9f918ee27d58640b15e150c38ad8cb606eadc01d2bd86c2e6f9",
+          "excerpt": "7ade30e989399b21b5de89e332242855aa5de29e1e77f123c8f42ab5041a9226",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 10",
+            "en": "Table 2 · row 10"
+          },
+          "comparator": {
+            "fr": "SII non classé",
+            "en": "Unclassified IBS"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Score dépressif · différence moyenne standardisée de 0,65 (IC à 95 % de −0,07 à 1,36) · I² non vérifié pour cette estimation",
+            "en": "Depression score · standardised mean difference 0.65 (95% CI −0.07 to 1.36) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-c",
+      "entity": "f448982d-7dfb-4f5d-8c08-e36711fd30a9",
+      "question": {
+        "fr": "Intestin irritable avec constipation — quels écarts de symptômes dépressifs ?",
+        "en": "IBS with constipation — what differences in depressive symptoms were reported?"
+      },
+      "answer": {
+        "fr": "Le score dépressif est plus élevé que chez les témoins sains. La différence avec l’autre sous-type reste incertaine.",
+        "en": "Depression scores were higher than in healthy controls. The difference from the other subtype remains unclear."
+      },
+      "limits": {
+        "fr": "Pour la comparaison aux témoins, un signe négatif correspond à un score plus haut chez les personnes avec SII. Les échelles ne posent pas un diagnostic.",
+        "en": "Against controls, negative signs mean higher scores in IBS. Scales do not diagnose depression."
+      },
+      "alerts": [
+        {
+          "fr": "Pour la comparaison aux témoins, un signe négatif correspond à un score plus haut chez les personnes avec SII. Les échelles ne posent pas un diagnostic. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Against controls, negative signs mean higher scores in IBS. Scales do not diagnose depression. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2a98c9fa52009bf9",
+          "relation": "9d738ed6-6966-413b-b35c-fc8d46f31b12",
+          "revision": "9fabadcb-4fe8-47e4-b73c-5615fad72869",
+          "source": "7a0e8b48-77a2-491f-bb71-d0e64b5efae3",
+          "sourceRevision": "e0daa7b3-e4ec-411b-9831-484cc176a1fe",
+          "pmid": "33413140",
+          "pmcid": "PMC7791666",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 2,
+          "column": null,
+          "document": "e2994a4c257ce9f918ee27d58640b15e150c38ad8cb606eadc01d2bd86c2e6f9",
+          "excerpt": "77a1b780214b02e8025ca12af2696ba40d41c1204cf6e16abff220eef91a5791",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2",
+            "en": "Table 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Score dépressif · différence moyenne standardisée de −1,67 (IC à 95 % de −2,45 à −0,89) · I² non vérifié pour cette estimation",
+            "en": "Depression score · standardised mean difference −1.67 (95% CI −2.45 to −0.89) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e0110c854c4f37b1",
+          "relation": "423b13d9-51d7-4bf0-9c75-cb2c75064caa",
+          "revision": "e48b32b4-8036-4f19-b83c-1b0895e420e8",
+          "source": "7a0e8b48-77a2-491f-bb71-d0e64b5efae3",
+          "sourceRevision": "e0daa7b3-e4ec-411b-9831-484cc176a1fe",
+          "pmid": "33413140",
+          "pmcid": "PMC7791666",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 8,
+          "column": null,
+          "document": "e2994a4c257ce9f918ee27d58640b15e150c38ad8cb606eadc01d2bd86c2e6f9",
+          "excerpt": "7b2fd371ba6a7dab7553ff9a1b95bad1f94c87e4f123db24cc07abb7315520fa",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8",
+            "en": "Table 2 · row 8"
+          },
+          "comparator": {
+            "fr": "SII avec diarrhée",
+            "en": "IBS with diarrhoea"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Score dépressif · différence moyenne standardisée de 0,13 (IC à 95 % de −0,11 à 0,37) · I² non vérifié pour cette estimation",
+            "en": "Depression score · standardised mean difference 0.13 (95% CI −0.11 to 0.37) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-m",
+      "entity": "c838d37a-e421-4240-bedc-3cfd271078c8",
+      "question": {
+        "fr": "Intestin irritable mixte — quels écarts de symptômes dépressifs ?",
+        "en": "IBS mixed — what differences in depressive symptoms were reported?"
+      },
+      "answer": {
+        "fr": "Le score dépressif est plus élevé que chez les témoins sains. La différence avec l’autre sous-type reste incertaine.",
+        "en": "Depression scores were higher than in healthy controls. The difference from the other subtype remains unclear."
+      },
+      "limits": {
+        "fr": "Pour la comparaison aux témoins, un signe négatif correspond à un score plus haut chez les personnes avec SII. Les échelles ne posent pas un diagnostic.",
+        "en": "Against controls, negative signs mean higher scores in IBS. Scales do not diagnose depression."
+      },
+      "alerts": [
+        {
+          "fr": "Pour la comparaison aux témoins, un signe négatif correspond à un score plus haut chez les personnes avec SII. Les échelles ne posent pas un diagnostic. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Against controls, negative signs mean higher scores in IBS. Scales do not diagnose depression. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ad6e9504c66ce78c",
+          "relation": "c6bb007c-9f40-48c3-96ae-7384cd442600",
+          "revision": "68e6a2a0-c7ca-4a1d-bfb3-338796f0143f",
+          "source": "7a0e8b48-77a2-491f-bb71-d0e64b5efae3",
+          "sourceRevision": "e0daa7b3-e4ec-411b-9831-484cc176a1fe",
+          "pmid": "33413140",
+          "pmcid": "PMC7791666",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 1,
+          "column": null,
+          "document": "e2994a4c257ce9f918ee27d58640b15e150c38ad8cb606eadc01d2bd86c2e6f9",
+          "excerpt": "e503eca719c52b8b3af76bb96c4d1f306265d67e6ed451c7e0547d92fded9805",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 1",
+            "en": "Table 2 · row 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Score dépressif · différence moyenne standardisée de −1,63 (IC à 95 % de −2,48 à −0,79) · I² non vérifié pour cette estimation",
+            "en": "Depression score · standardised mean difference −1.63 (95% CI −2.48 to −0.79) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "68abd91dbcdeaa5a",
+          "relation": "69addc78-c43e-4921-9bd9-9ad19c3eb659",
+          "revision": "6573ada1-5fef-4a02-8760-299406bbf174",
+          "source": "7a0e8b48-77a2-491f-bb71-d0e64b5efae3",
+          "sourceRevision": "e0daa7b3-e4ec-411b-9831-484cc176a1fe",
+          "pmid": "33413140",
+          "pmcid": "PMC7791666",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 6,
+          "column": null,
+          "document": "e2994a4c257ce9f918ee27d58640b15e150c38ad8cb606eadc01d2bd86c2e6f9",
+          "excerpt": "72a238e60ada1a16b5be222ca6a796f0325da4a077b46df680eaafc3cc2a312b",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6",
+            "en": "Table 2 · row 6"
+          },
+          "comparator": {
+            "fr": "SII avec diarrhée",
+            "en": "IBS with diarrhoea"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Score dépressif · différence moyenne standardisée de 0,17 (IC à 95 % de −0,16 à 0,49) · I² non vérifié pour cette estimation",
+            "en": "Depression score · standardised mean difference 0.17 (95% CI −0.16 to 0.49) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-u",
+      "entity": "a5633b6b-d03a-4c12-9725-e97ab089653d",
+      "question": {
+        "fr": "Intestin irritable non classé — quels écarts de symptômes dépressifs ?",
+        "en": "IBS unclassified — what differences in depressive symptoms were reported?"
+      },
+      "answer": {
+        "fr": "Le score dépressif ne diffère pas clairement de celui des témoins sains dans les deux analyses.",
+        "en": "Neither analysis shows a clear depression score difference from healthy controls."
+      },
+      "limits": {
+        "fr": "Pour la comparaison aux témoins, un signe négatif correspond à un score plus haut chez les personnes avec SII. Les échelles ne posent pas un diagnostic.",
+        "en": "Against controls, negative signs mean higher scores in IBS. Scales do not diagnose depression."
+      },
+      "alerts": [
+        {
+          "fr": "Pour la comparaison aux témoins, un signe négatif correspond à un score plus haut chez les personnes avec SII. Les échelles ne posent pas un diagnostic. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Against controls, negative signs mean higher scores in IBS. Scales do not diagnose depression. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "36a28a478e5b8bdf",
+          "relation": "a8f7b6fc-07ac-41aa-9ec1-6e869b3be323",
+          "revision": "1d6a0498-5c41-4d9d-beea-1ae6375d003e",
+          "source": "7a0e8b48-77a2-491f-bb71-d0e64b5efae3",
+          "sourceRevision": "e0daa7b3-e4ec-411b-9831-484cc176a1fe",
+          "pmid": "33413140",
+          "pmcid": "PMC7791666",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 4,
+          "column": null,
+          "document": "e2994a4c257ce9f918ee27d58640b15e150c38ad8cb606eadc01d2bd86c2e6f9",
+          "excerpt": "d98806bf77916eabb05d33595c3bd596ef66a17fefeff51f3a37617ba300c90e",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 4",
+            "en": "Table 2 · row 4"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Comparaison directe · différence moyenne standardisée de −0,07 (IC à 95 % de −0,75 à 0,60) · I² non vérifié pour cette estimation",
+            "en": "Direct comparison · standardised mean difference −0.07 (95% CI −0.75 to 0.60) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "96df3c1cc8279b60",
+          "relation": "b5e66e16-443b-4cd8-a287-34a9c8e38a83",
+          "revision": "d04aef1d-fe12-4126-91d9-76b60ca44402",
+          "source": "7a0e8b48-77a2-491f-bb71-d0e64b5efae3",
+          "sourceRevision": "e0daa7b3-e4ec-411b-9831-484cc176a1fe",
+          "pmid": "33413140",
+          "pmcid": "PMC7791666",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab3",
+          "position": 2,
+          "column": null,
+          "document": "e2994a4c257ce9f918ee27d58640b15e150c38ad8cb606eadc01d2bd86c2e6f9",
+          "excerpt": "7abb7bfe919445a693f33e79ad8e306e935bff2d99ad94dd36a184d7e1bb8d1c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Réseau · différence moyenne standardisée de −0,58 (IC à 95 % de −2,15 à 1,00) · I² non vérifié pour cette estimation",
+            "en": "Network · standardised mean difference −0.58 (95% CI −2.15 to 1.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "psychological-therapy",
+      "entity": "f313fcc0-d57e-494c-907f-0ee696003197",
+      "question": {
+        "fr": "Intestin irritable et thérapies psychologiques — que montrent les essais ?",
+        "en": "IBS and psychological therapies — what do trials show?"
+      },
+      "answer": {
+        "fr": "Qualité de vie — estimation plus haute. Score de diarrhée — écart incertain.",
+        "en": "Quality of life — higher estimate. Diarrhoea score — uncertain difference."
+      },
+      "limits": {
+        "fr": "Différentes échelles et formes de psychothérapie. Les analyses en sous-groupes ne permettent pas de classer les modalités.",
+        "en": "Mixed scales and psychotherapy types. Subgroups cannot rank treatment approaches."
+      },
+      "alerts": [
+        {
+          "fr": "Différentes échelles et formes de psychothérapie. Les analyses en sous-groupes ne permettent pas de classer les modalités. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mixed scales and psychotherapy types. Subgroups cannot rank treatment approaches. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5ae3dfe3b5037c55",
+          "relation": "aa6df753-7667-4956-bd50-af8e1065102c",
+          "revision": "02d15bf0-43f2-4e46-b8c5-0e5ce469c069",
+          "source": "b03a77f4-c5e5-4ce9-acad-7bfa8a465b09",
+          "sourceRevision": "542717f2-0781-47bc-998e-87a88165fa2c",
+          "pmid": "25802514",
+          "pmcid": "PMC4329838",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3.4",
+          "position": 2,
+          "column": null,
+          "document": "841333f461713433299b55cd85f0e3a84fe8b6b2b26d092ae4f857d5d0d0a04d",
+          "excerpt": "aa413f0414d2c23e8bc336d4f40642a203ba79ef0b694111456ac9f9109f2d38",
+          "direction": "supports",
+          "author": "Altayar",
+          "year": "2015",
+          "locator": {
+            "fr": "3.4. Meta-Analysis · ¶ 2",
+            "en": "3.4. Meta-Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "10 semaines à 15 mois",
+            "en": "10 weeks to 15 months"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne standardisée de 0,604 (IC à 95 % de 0,440 à 0,768) · I² = 0,0 %",
+            "en": "Quality of life · standardised mean difference 0.604 (95% CI 0.440 to 0.768) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "33d7dc4d3b32ad05",
+          "relation": "7116ba6b-33d0-4100-a8cf-c64e47e43baa",
+          "revision": "cfad6090-af67-4479-83f3-5085c94865b3",
+          "source": "b03a77f4-c5e5-4ce9-acad-7bfa8a465b09",
+          "sourceRevision": "542717f2-0781-47bc-998e-87a88165fa2c",
+          "pmid": "25802514",
+          "pmcid": "PMC4329838",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3.4",
+          "position": 4,
+          "column": null,
+          "document": "841333f461713433299b55cd85f0e3a84fe8b6b2b26d092ae4f857d5d0d0a04d",
+          "excerpt": "1cc633351942774e751aaf0cbb5b7dc6026b84d4a8519da79f332d26f6d409a0",
+          "direction": "neutral",
+          "author": "Altayar",
+          "year": "2015",
+          "locator": {
+            "fr": "3.4. Meta-Analysis · ¶ 4",
+            "en": "3.4. Meta-Analysis · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "10 semaines à 15 mois",
+            "en": "10 weeks to 15 months"
+          },
+          "finding": {
+            "fr": "Score de diarrhée · différence moyenne standardisée de −0,448 (IC à 95 % de −0,912 à 0,017) · I² = 70,25 %",
+            "en": "Diarrhoea score · standardised mean difference −0.448 (95% CI −0.912 to 0.017) · I² = 70.25%"
+          },
+          "i2": 70.25
+        }
+      ]
+    },
+    {
+      "slug": "psychotherapy-other-than-cbt",
+      "entity": "a21ea6dc-bf60-4d42-931e-6a21fc0d0231",
+      "question": {
+        "fr": "Intestin irritable et psychothérapies hors TCC — que montrent les essais ?",
+        "en": "IBS and psychotherapies other than CBT — what do trials show?"
+      },
+      "answer": {
+        "fr": "Sévérité globale — estimation plus basse. Qualité de vie — estimation plus haute.",
+        "en": "Global severity — lower estimate. Quality of life — higher estimate."
+      },
+      "limits": {
+        "fr": "Différentes échelles et formes de psychothérapie. Les analyses en sous-groupes ne permettent pas de classer les modalités.",
+        "en": "Mixed scales and psychotherapy types. Subgroups cannot rank treatment approaches."
+      },
+      "alerts": [
+        {
+          "fr": "Différentes échelles et formes de psychothérapie. Les analyses en sous-groupes ne permettent pas de classer les modalités. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mixed scales and psychotherapy types. Subgroups cannot rank treatment approaches. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d192c641b6dd52c3",
+          "relation": "d4f8ac80-cb18-4a91-8a78-f9699a197d8b",
+          "revision": "ccde7d6e-2100-4406-a5b2-e6acb7e5aefe",
+          "source": "b03a77f4-c5e5-4ce9-acad-7bfa8a465b09",
+          "sourceRevision": "542717f2-0781-47bc-998e-87a88165fa2c",
+          "pmid": "25802514",
+          "pmcid": "PMC4329838",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab3",
+          "position": 9,
+          "column": null,
+          "document": "841333f461713433299b55cd85f0e3a84fe8b6b2b26d092ae4f857d5d0d0a04d",
+          "excerpt": "42607c9fc34c02b64f3adab79efb2265334b5bc22a25b2f99defabf533164e89",
+          "direction": "neutral",
+          "author": "Altayar",
+          "year": "2015",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9",
+            "en": "Table 3 · row 9"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "10 semaines à 15 mois",
+            "en": "10 weeks to 15 months"
+          },
+          "finding": {
+            "fr": "Sévérité globale · différence moyenne standardisée de −0,74 (IC à 95 % de −1,21 à −0,26) · I² non vérifié pour cette estimation",
+            "en": "Global severity · standardised mean difference −0.74 (95% CI −1.21 to −0.26) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "731c36781b3a4621",
+          "relation": "81965ba9-43a9-4d2d-a9f3-b09ef18cbd26",
+          "revision": "9574ecec-3132-4140-a1cb-22c01a453311",
+          "source": "b03a77f4-c5e5-4ce9-acad-7bfa8a465b09",
+          "sourceRevision": "542717f2-0781-47bc-998e-87a88165fa2c",
+          "pmid": "25802514",
+          "pmcid": "PMC4329838",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab3",
+          "position": 12,
+          "column": null,
+          "document": "841333f461713433299b55cd85f0e3a84fe8b6b2b26d092ae4f857d5d0d0a04d",
+          "excerpt": "936e292680d296b22af44b0422d074a3e02c83dcafb2e25b52e8ed29ccb0018b",
+          "direction": "neutral",
+          "author": "Altayar",
+          "year": "2015",
+          "locator": {
+            "fr": "Tableau 3 · ligne 12",
+            "en": "Table 3 · row 12"
+          },
+          "comparator": {
+            "fr": "Témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "10 semaines à 15 mois",
+            "en": "10 weeks to 15 months"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne standardisée de 0,50 (IC à 95 % de 0,28 à 0,72) · I² non vérifié pour cette estimation",
+            "en": "Quality of life · standardised mean difference 0.50 (95% CI 0.28 to 0.72) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ibs-quality-of-life",
+      "entity": "e7820fb9-1950-4567-811a-58d8e0fd3863",
+      "question": {
+        "fr": "Intestin irritable et pleine conscience — que rapporte la revue sur la qualité de vie ?",
+        "en": "IBS and mindfulness — what does the review report for quality of life?"
+      },
+      "answer": {
+        "fr": "IBS-QOL (8 semaines) — estimation plus haute. IBS-QOL (Suivi ultérieur variable) — estimation plus haute.",
+        "en": "IBS-QOL (8 weeks) — higher estimate. IBS-QOL (Variable later follow-up) — higher estimate."
+      },
+      "limits": {
+        "fr": "La revue évoque des effets standardisés mais les amplitudes suggèrent parfois des points bruts. Unité à vérifier, peu d’études.",
+        "en": "Review refers to standardised effects but some sizes resemble raw points. Units need checking and studies are few."
+      },
+      "alerts": [
+        {
+          "fr": "La revue évoque des effets standardisés mais les amplitudes suggèrent parfois des points bruts. Unité à vérifier, peu d’études. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Review refers to standardised effects but some sizes resemble raw points. Units need checking and studies are few. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3d86190ac558b916",
+          "relation": "e091d397-3182-40c1-bd95-d8bec4f4bbc5",
+          "revision": "1760c2f0-5ff5-41c0-8f27-b09904d3df44",
+          "source": "61c1544b-ce1c-44fc-a770-28b9cac2b2e0",
+          "sourceRevision": "4f052953-0df9-4129-8ed7-c2ae934963b6",
+          "pmid": "36362745",
+          "pmcid": "PMC9658118",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3dot2dot2-jcm-11-06516",
+          "position": 1,
+          "column": null,
+          "document": "3f76286845134928656e78b6ee49755d8f36f821fd5020ecd4b70aae0fe826aa",
+          "excerpt": "58e0aa1b4702c470145d33e5c2e1d814c5a1036027da71a97ad117972035f226",
+          "direction": "neutral",
+          "author": "Baboș",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2.2. Irritable Bowel Syndrome Quality of Life · ¶ 1",
+            "en": "3.2.2. Irritable Bowel Syndrome Quality of Life · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans pleine conscience",
+            "en": "Without mindfulness"
+          },
+          "timeframe": {
+            "fr": "8 semaines",
+            "en": "8 weeks"
+          },
+          "finding": {
+            "fr": "IBS-QOL · écart publié, unité à vérifier de 12,58 (IC à 95 % de 4,42 à 20,74) · I² = 74,0 %",
+            "en": "IBS-QOL · reported difference, unit to check 12.58 (95% CI 4.42 to 20.74) · I² = 74.0%"
+          },
+          "i2": 74
+        },
+        {
+          "claim": "3d86190ac558b916",
+          "relation": "d424977b-4ce4-4d20-8ccf-c56ba2d4a507",
+          "revision": "f34798f9-a866-4cdf-bde3-5142b97f663e",
+          "source": "61c1544b-ce1c-44fc-a770-28b9cac2b2e0",
+          "sourceRevision": "4f052953-0df9-4129-8ed7-c2ae934963b6",
+          "pmid": "36362745",
+          "pmcid": "PMC9658118",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "jcm-11-06516-t001",
+          "position": 2,
+          "column": null,
+          "document": "3f76286845134928656e78b6ee49755d8f36f821fd5020ecd4b70aae0fe826aa",
+          "excerpt": "e5822f4717ff189e49acc92e4ab7cf1478aee658f0628d71efad5f8b1d82eb5a",
+          "direction": "neutral",
+          "author": "Baboș",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 1 · ligne 2",
+            "en": "Table 1 · row 2"
+          },
+          "comparator": {
+            "fr": "Sans pleine conscience",
+            "en": "Without mindfulness"
+          },
+          "timeframe": {
+            "fr": "Suivi ultérieur variable",
+            "en": "Variable later follow-up"
+          },
+          "finding": {
+            "fr": "IBS-QOL · écart publié, unité à vérifier de 7,41 (IC à 95 % de 1,19 à 13,63) · I² = 0,0 %",
+            "en": "IBS-QOL · reported difference, unit to check 7.41 (95% CI 1.19 to 13.63) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "stress",
+      "entity": "f546d01f-1ce7-4776-976e-ce1eecf020d9",
+      "question": {
+        "fr": "Intestin irritable et pleine conscience — que rapporte la revue sur le stress perçu ?",
+        "en": "IBS and mindfulness — what does the review report for perceived stress?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Stress ».",
+        "en": "Neither analysis shows a clear difference for Stress."
+      },
+      "limits": {
+        "fr": "La revue évoque des effets standardisés mais les amplitudes suggèrent parfois des points bruts. Unité à vérifier, peu d’études.",
+        "en": "Review refers to standardised effects but some sizes resemble raw points. Units need checking and studies are few."
+      },
+      "alerts": [
+        {
+          "fr": "La revue évoque des effets standardisés mais les amplitudes suggèrent parfois des points bruts. Unité à vérifier, peu d’études. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Review refers to standardised effects but some sizes resemble raw points. Units need checking and studies are few. Full-text location matched by numbers, pending graph verification."
+        },
+        {
+          "fr": "La revue évoque des effets standardisés mais les amplitudes suggèrent parfois des points bruts. Unité à vérifier, peu d’études.",
+          "en": "Review refers to standardised effects but some sizes resemble raw points. Units need checking and studies are few."
+        }
+      ],
+      "results": [
+        {
+          "claim": "83db78b9e497a8e9",
+          "relation": "bb2b4f2f-3833-40c1-b695-5dca8f88331e",
+          "revision": "4ad1c442-9b28-4246-82d0-fe1f22cefbb9",
+          "source": "61c1544b-ce1c-44fc-a770-28b9cac2b2e0",
+          "sourceRevision": "4f052953-0df9-4129-8ed7-c2ae934963b6",
+          "pmid": "36362745",
+          "pmcid": "PMC9658118",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3dot2dot3-jcm-11-06516",
+          "position": 1,
+          "column": null,
+          "document": "3f76286845134928656e78b6ee49755d8f36f821fd5020ecd4b70aae0fe826aa",
+          "excerpt": "5ba1a95e2063b4a40fc79c49f571c4b73807ec79166c5d41b7d35730f469ee9f",
+          "direction": "neutral",
+          "author": "Baboș",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2.3. Irritable Bowel Syndrome, Perceived Stress  · ¶ 1",
+            "en": "3.2.3. Irritable Bowel Syndrome, Perceived Stress  · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans pleine conscience",
+            "en": "Without mindfulness"
+          },
+          "timeframe": {
+            "fr": "8 semaines",
+            "en": "8 weeks"
+          },
+          "finding": {
+            "fr": "Stress · écart publié, unité à vérifier de −6,29 (IC à 95 % de −18,72 à 6,14) · I² = 72,0 %",
+            "en": "Stress · reported difference, unit to check −6.29 (95% CI −18.72 to 6.14) · I² = 72.0%"
+          },
+          "i2": 72
+        },
+        {
+          "claim": "83db78b9e497a8e9",
+          "relation": "839aa0d6-6692-4d0c-9f89-2aea2375baa6",
+          "revision": "d5602764-aed3-47c5-8226-adfcfe5a4071",
+          "source": "61c1544b-ce1c-44fc-a770-28b9cac2b2e0",
+          "sourceRevision": "4f052953-0df9-4129-8ed7-c2ae934963b6",
+          "pmid": "36362745",
+          "pmcid": "PMC9658118",
+          "anchorOrigin": "snapshot",
+          "block": "jcm-11-06516-t001",
+          "position": 3,
+          "column": null,
+          "document": "3f76286845134928656e78b6ee49755d8f36f821fd5020ecd4b70aae0fe826aa",
+          "excerpt": "030925a82e8727940613d0fae8273c5bf3d429c9c0349115adada9d1a5ac98f7",
+          "direction": "neutral",
+          "author": "Baboș",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 1 · ligne 3",
+            "en": "Table 1 · row 3"
+          },
+          "comparator": {
+            "fr": "Sans pleine conscience",
+            "en": "Without mindfulness"
+          },
+          "timeframe": {
+            "fr": "Suivi ultérieur variable",
+            "en": "Variable later follow-up"
+          },
+          "finding": {
+            "fr": "Stress · écart publié, unité à vérifier de −2,51 (IC à 95 % de −6,7 à 1,69) · I² non vérifié pour cette estimation",
+            "en": "Stress · reported difference, unit to check −2.51 (95% CI −6.7 to 1.69) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

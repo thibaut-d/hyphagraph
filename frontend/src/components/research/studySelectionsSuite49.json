@@ -1,0 +1,1135 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "20870297415dbc3539f62147d784b500179c28d55ba951b519539d9b2d79fc20",
+  "topics": [
+    {
+      "slug": "manual-therapy",
+      "entity": "ade96d53-3816-4250-997f-38bc99dc7ed1",
+      "question": {
+        "fr": "Douleur temporo-mandibulaire musculaire et Thérapie manuelle — quels écarts à court terme ?",
+        "en": "Muscular temporomandibular pain and Manual therapy — what short-term differences were found?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Douleur ».",
+        "en": "Neither analysis shows a clear difference for Pain."
+      },
+      "limits": {
+        "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence.",
+        "en": "Adult network contrasts include indirect evidence and cannot establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Adult network contrasts include indirect evidence and cannot establish equivalence. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "94a6252782d526a0",
+          "relation": "ed54f10f-7e1f-454b-9f3c-c3701fb4f047",
+          "revision": "69e8bdbc-f840-4580-83d0-e4b6a44c6bee",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 3,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "92b8fa766786b29e7191f760bd977bae36c8537f94cbecae8ca4132df360cc0c",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 3",
+            "en": "Table 1 · row 3"
+          },
+          "comparator": {
+            "fr": "Traitement combiné",
+            "en": "Combined therapy"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,19 (IC à 95 % de −1,20 à 0,83) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.19 (95% CI −1.20 to 0.83) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "94a6252782d526a0",
+          "relation": "593722c1-d690-4cbf-9bbb-106be6b52eff",
+          "revision": "7d51b694-8b37-44c5-9883-24a33ce1dd56",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 4,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "9b63e50cd30e71c00d87304352db4a6a5e4ce7cbf2b73a8a2df7fc36ae7b1c67",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 4",
+            "en": "Table 1 · row 4"
+          },
+          "comparator": {
+            "fr": "Ondes de choc",
+            "en": "Shock waves"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,17 (IC à 95 % de −2,19 à 1,86) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.17 (95% CI −2.19 to 1.86) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "photobiomodulation-therapy",
+      "entity": "dfaf755f-8ddf-4363-b10b-7c82fc992e36",
+      "question": {
+        "fr": "Douleur temporo-mandibulaire musculaire et Photobiomodulation — quels écarts à court terme ?",
+        "en": "Muscular temporomandibular pain and Photobiomodulation — what short-term differences were found?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Douleur ».",
+        "en": "Neither analysis shows a clear difference for Pain."
+      },
+      "limits": {
+        "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence.",
+        "en": "Adult network contrasts include indirect evidence and cannot establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Adult network contrasts include indirect evidence and cannot establish equivalence. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f5ad4c32f7ffce5e",
+          "relation": "967f9f3a-9ef8-4b0e-94e4-83237cd2ba19",
+          "revision": "dcdc08ea-2842-4741-9bd6-c94516ff67a7",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 2,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "c6cdb8b8db1fcb1f9387e63c488ed6ae7e96a56dff8da3b9f19a5f7d6d44bfd1",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 2",
+            "en": "Table 1 · row 2"
+          },
+          "comparator": {
+            "fr": "Thérapie manuelle",
+            "en": "Manual therapy"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,27 (IC à 95 % de −1,14 à 0,61) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.27 (95% CI −1.14 to 0.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f5ad4c32f7ffce5e",
+          "relation": "24f0fbba-8432-41d6-8426-cf657deb588c",
+          "revision": "ad47386a-abd4-4121-b2d5-74ae883e7628",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 3,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "92b8fa766786b29e7191f760bd977bae36c8537f94cbecae8ca4132df360cc0c",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 3",
+            "en": "Table 1 · row 3"
+          },
+          "comparator": {
+            "fr": "Traitement combiné",
+            "en": "Combined therapy"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,45 (IC à 95 % de −1,48 à 0,57) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.45 (95% CI −1.48 to 0.57) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "combined-nonpharmacological-therapy",
+      "entity": "dbdad874-4c41-4dbe-9d7b-1cedd4786eea",
+      "question": {
+        "fr": "Douleur temporo-mandibulaire musculaire et Traitement combiné — quels écarts à court terme ?",
+        "en": "Muscular temporomandibular pain and Combined therapy — what short-term differences were found?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Douleur ».",
+        "en": "Neither analysis shows a clear difference for Pain."
+      },
+      "limits": {
+        "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence.",
+        "en": "Adult network contrasts include indirect evidence and cannot establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Adult network contrasts include indirect evidence and cannot establish equivalence. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "41a005a4c507fd5b",
+          "relation": "21bffd86-f1eb-46e1-b300-815ebe346144",
+          "revision": "4dfc152c-6f6d-4e2b-a85d-38415277f666",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 4,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "9b63e50cd30e71c00d87304352db4a6a5e4ce7cbf2b73a8a2df7fc36ae7b1c67",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 4",
+            "en": "Table 1 · row 4"
+          },
+          "comparator": {
+            "fr": "Ondes de choc",
+            "en": "Shock waves"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de 0,02 (IC à 95 % de −2,11 à 2,15) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference 0.02 (95% CI −2.11 to 2.15) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "41a005a4c507fd5b",
+          "relation": "beed85f0-f7ba-4955-ba44-cb7385d245e2",
+          "revision": "d35bd2c1-2fe2-4020-8a77-8111e1d53d3d",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 5,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "08e74e5b36d8dc4d0fb7fc2acd4fcf384b53349abc1588dd1853fb949e473ef7",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 5",
+            "en": "Table 1 · row 5"
+          },
+          "comparator": {
+            "fr": "Neuromodulation centrale",
+            "en": "Central neuromodulation"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,23 (IC à 95 % de −2,46 à 2,00) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.23 (95% CI −2.46 to 2.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "central-neuromodulation",
+      "entity": "b0dc43ee-9d66-44e7-9693-97a85df9f99f",
+      "question": {
+        "fr": "Douleur temporo-mandibulaire musculaire et Neuromodulation centrale — quels écarts à court terme ?",
+        "en": "Muscular temporomandibular pain and Central neuromodulation — what short-term differences were found?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Douleur ».",
+        "en": "Neither analysis shows a clear difference for Pain."
+      },
+      "limits": {
+        "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence.",
+        "en": "Adult network contrasts include indirect evidence and cannot establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Adult network contrasts include indirect evidence and cannot establish equivalence. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a48ce29872462a7e",
+          "relation": "4cb66695-b455-43f3-9aee-5cc88516353f",
+          "revision": "349ca2b2-ee99-4645-a517-5912f68e7d46",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 6,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "95594a1e4b2d6cea46a91c68b85cfac563bc9730853971882b966530ca3b27d4",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 6",
+            "en": "Table 1 · row 6"
+          },
+          "comparator": {
+            "fr": "Électrothérapie",
+            "en": "Electrotherapy"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,29 (IC à 95 % de −2,56 à 1,97) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.29 (95% CI −2.56 to 1.97) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a48ce29872462a7e",
+          "relation": "df6cfc4f-08ca-4d8f-8567-7965d4ed9e0b",
+          "revision": "5c4ecf97-26c3-4f96-86d9-db54e7d22948",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 7,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "6cb6e5828814105609b3573ddf115ca52e81368606ff4b294c9c08d7125a6c16",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 7",
+            "en": "Table 1 · row 7"
+          },
+          "comparator": {
+            "fr": "Acupuncture",
+            "en": "Acupuncture"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,39 (IC à 95 % de −2,51 à 1,74) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.39 (95% CI −2.51 to 1.74) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "electrotherapy",
+      "entity": "d7e99db9-42fe-47a6-81b6-78ec46ff4829",
+      "question": {
+        "fr": "Douleur temporo-mandibulaire musculaire et Électrothérapie — quels écarts à court terme ?",
+        "en": "Muscular temporomandibular pain and Electrotherapy — what short-term differences were found?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Douleur ».",
+        "en": "Neither analysis shows a clear difference for Pain."
+      },
+      "limits": {
+        "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence.",
+        "en": "Adult network contrasts include indirect evidence and cannot establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Adult network contrasts include indirect evidence and cannot establish equivalence. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "348ac6232dd8c894",
+          "relation": "d6a48bac-4e0e-4ceb-a8a5-734a2df18e2f",
+          "revision": "6d80f1c1-8e5b-45d8-8b96-1d55f5322c18",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 7,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "6cb6e5828814105609b3573ddf115ca52e81368606ff4b294c9c08d7125a6c16",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 7",
+            "en": "Table 1 · row 7"
+          },
+          "comparator": {
+            "fr": "Acupuncture",
+            "en": "Acupuncture"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,09 (IC à 95 % de −1,28 à 1,09) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.09 (95% CI −1.28 to 1.09) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "348ac6232dd8c894",
+          "relation": "3f034356-2f12-472e-9464-97636d10b05f",
+          "revision": "247d8714-70ba-446f-a1fc-b3545cd0ed21",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 8,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "b14eeb624d9eaa5e86dde6b5a79d6f5325f3f11718172868f33c9a5f1852fbf0",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 8",
+            "en": "Table 1 · row 8"
+          },
+          "comparator": {
+            "fr": "Gouttière occlusale",
+            "en": "Occlusal splint"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,45 (IC à 95 % de −1,62 à 0,73) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.45 (95% CI −1.62 to 0.73) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "occlusal-splint-therapy",
+      "entity": "86f2ebee-d5a1-4eea-8b0c-1f04f4b521e9",
+      "question": {
+        "fr": "Douleur temporo-mandibulaire musculaire et Gouttière occlusale — quels écarts à court terme ?",
+        "en": "Muscular temporomandibular pain and Occlusal splint — what short-term differences were found?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Douleur ».",
+        "en": "Neither analysis shows a clear difference for Pain."
+      },
+      "limits": {
+        "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence.",
+        "en": "Adult network contrasts include indirect evidence and cannot establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons issues d’un réseau chez l’adulte. Les écarts incluent des données indirectes et ne prouvent pas l’équivalence. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Adult network contrasts include indirect evidence and cannot establish equivalence. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "df33290c05324cca",
+          "relation": "c344330b-e89a-4e93-8232-98c272218166",
+          "revision": "6d8e9c0f-bed1-41d3-a26a-dbb29b9a15f3",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 9,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "413dfdc25524241027c48ec005f55c904204f09f8fb6ac750b3f9a5d7aa4a74c",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 9",
+            "en": "Table 1 · row 9"
+          },
+          "comparator": {
+            "fr": "Soins usuels, placebo ou aucun traitement",
+            "en": "Usual care, placebo or no treatment"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,07 (IC à 95 % de −0,85 à 0,72) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.07 (95% CI −0.85 to 0.72) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "df33290c05324cca",
+          "relation": "57018c44-bffc-4381-b767-f9e87db781df",
+          "revision": "85bd3823-e784-4ed9-bc8c-c6833b55a024",
+          "source": "6eeaaa0c-fa9a-4fad-8c22-c4702c8388dd",
+          "sourceRevision": "e142cd98-fa5f-43c5-a3a0-90b7d071d8fa",
+          "pmid": "42365270",
+          "pmcid": "PMC13422282",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab1",
+          "position": 10,
+          "column": null,
+          "document": "38d31bb3842ce09f52e4895387ee48937f4cfc5009b6ae7fbde31cecd9dacf23",
+          "excerpt": "e3c7b413bf25a36a9987f4d02a3caff2f503174dc32fafb639f73e6120708fe8",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 10",
+            "en": "Table 1 · row 10"
+          },
+          "comparator": {
+            "fr": "Exercice",
+            "en": "Exercise"
+          },
+          "timeframe": {
+            "fr": "Près de la fin de l’intervention",
+            "en": "Near intervention end"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de −0,21 (IC à 95 % de −1,03 à 0,61) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference −0.21 (95% CI −1.03 to 0.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "dry-needling",
+      "entity": "69d24460-74d4-4f67-919b-7e3b4f15e2e4",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires et puncture sèche — quels écarts en fin de traitement ?",
+        "en": "Temporomandibular disorders and dry needling — what differences were seen at treatment end?"
+      },
+      "answer": {
+        "fr": "Douleur face à Acupuncture classique — estimation plus basse. Douleur face à Acupuncture combinée — écart incertain.",
+        "en": "Pain vs Traditional acupuncture — lower estimate. Pain vs Combined acupuncture — uncertain difference."
+      },
+      "limits": {
+        "fr": "Réseau avec données indirectes. Des arrondis et des inversions de signe entre texte et matrices imposent de vérifier le sens avant interprétation.",
+        "en": "Network includes indirect evidence. Rounding and sign reversals between prose and matrices require checking direction before interpretation."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau avec données indirectes. Des arrondis et des inversions de signe entre texte et matrices imposent de vérifier le sens avant interprétation. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network includes indirect evidence. Rounding and sign reversals between prose and matrices require checking direction before interpretation. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4f3946dfbe854843",
+          "relation": "7a20732b-c0b3-4566-823f-98399ccf2b90",
+          "revision": "adfb587d-85fe-427e-a375-1b5852b92c22",
+          "source": "508c4875-315e-4683-9e10-c25b43740f74",
+          "sourceRevision": "50a50b95-cffe-42dc-80eb-781beb33a2c5",
+          "pmid": "41311854",
+          "pmcid": "PMC12649801",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t0002",
+          "position": 2,
+          "column": null,
+          "document": "7eb361853edaec9bf5545d52ea0f0677b5afcbd93457f4687748c110a292b382",
+          "excerpt": "f87c2308f75564ebc635fb6a3e6d36188da751656609b38513f3d7905ddd75c5",
+          "direction": "supports",
+          "author": "Ding",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2",
+            "en": "Table 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Acupuncture classique",
+            "en": "Traditional acupuncture"
+          },
+          "timeframe": {
+            "fr": "Environ 10 jours à 12 semaines",
+            "en": "About 10 days to 12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −1,56 (intervalle de crédibilité à 95 % de −2,69 à −0,38) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −1.56 (95% CrI −2.69 to −0.38) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4f3946dfbe854843",
+          "relation": "b3300750-929d-4ee8-a7e9-c273f09a9dcf",
+          "revision": "74f9b5fc-4fe2-4ad6-9568-87086e64bf7e",
+          "source": "508c4875-315e-4683-9e10-c25b43740f74",
+          "sourceRevision": "50a50b95-cffe-42dc-80eb-781beb33a2c5",
+          "pmid": "41311854",
+          "pmcid": "PMC12649801",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t0002",
+          "position": 3,
+          "column": null,
+          "document": "7eb361853edaec9bf5545d52ea0f0677b5afcbd93457f4687748c110a292b382",
+          "excerpt": "42e4fa8bd831ca9cea4aeeb9af4d176cb7e3780c0b7a01814ba66e1737bdd65e",
+          "direction": "neutral",
+          "author": "Ding",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Acupuncture combinée",
+            "en": "Combined acupuncture"
+          },
+          "timeframe": {
+            "fr": "Environ 10 jours à 12 semaines",
+            "en": "About 10 days to 12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −0,35 (intervalle de crédibilité à 95 % de −1,5 à 0,85) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference −0.35 (95% CrI −1.5 to 0.85) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "fricton-disability-index",
+      "entity": "1deac3a5-b998-41b8-91ea-a477b7f1c825",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires et indice d’incapacité de Fricton — quels écarts en fin de traitement ?",
+        "en": "Temporomandibular disorders and Fricton disability index — what differences were seen at treatment end?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Acupuncture combinée et Kinésithérapie multimodale), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Combined acupuncture and Multimodal physiotherapy), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Réseau avec données indirectes. Des arrondis et des inversions de signe entre texte et matrices imposent de vérifier le sens avant interprétation. La borne 0,00023 franchit zéro malgré une formulation favorable.",
+        "en": "Network includes indirect evidence. Rounding and sign reversals between prose and matrices require checking direction before interpretation. The upper bound 0.00023 crosses zero despite favourable wording."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau avec données indirectes. Des arrondis et des inversions de signe entre texte et matrices imposent de vérifier le sens avant interprétation. La borne 0,00023 franchit zéro malgré une formulation favorable. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network includes indirect evidence. Rounding and sign reversals between prose and matrices require checking direction before interpretation. The upper bound 0.00023 crosses zero despite favourable wording. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3dc3c7b9c71b7ab6",
+          "relation": "37f623f4-47ba-4e5d-aa4d-7940f16f3b8a",
+          "revision": "8e16017e-1dbf-4e9b-8c52-0d4b697b2352",
+          "source": "508c4875-315e-4683-9e10-c25b43740f74",
+          "sourceRevision": "50a50b95-cffe-42dc-80eb-781beb33a2c5",
+          "pmid": "41311854",
+          "pmcid": "PMC12649801",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s0003-s2005-s3002",
+          "position": 1,
+          "column": null,
+          "document": "7eb361853edaec9bf5545d52ea0f0677b5afcbd93457f4687748c110a292b382",
+          "excerpt": "c262f5a5a71115a2915c23e2fb238f25cf39d5236ffd252cd1976e374ac9e139",
+          "direction": "neutral",
+          "author": "Ding",
+          "year": "2025",
+          "locator": {
+            "fr": "Disability Index (10 Studies, n=833) · ¶ 1",
+            "en": "Disability Index (10 Studies, n=833) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Acupuncture classique",
+            "en": "Traditional acupuncture"
+          },
+          "timeframe": {
+            "fr": "Environ 10 jours à 12 semaines",
+            "en": "About 10 days to 12 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture combinée · différence moyenne de −0,065 (intervalle de crédibilité à 95 % de −0,13 à 0,00023) · I² non vérifié pour cette estimation",
+            "en": "Combined acupuncture · mean difference −0.065 (95% CrI −0.13 to 0.00023) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "db9876aabd20b63f",
+          "relation": "29a9b6c8-0f02-413c-9322-dab0db466cc5",
+          "revision": "2296936e-0026-4c53-91ef-d122579fe6ae",
+          "source": "508c4875-315e-4683-9e10-c25b43740f74",
+          "sourceRevision": "50a50b95-cffe-42dc-80eb-781beb33a2c5",
+          "pmid": "41311854",
+          "pmcid": "PMC12649801",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s0003-s2005-s3002",
+          "position": 1,
+          "column": null,
+          "document": "7eb361853edaec9bf5545d52ea0f0677b5afcbd93457f4687748c110a292b382",
+          "excerpt": "c262f5a5a71115a2915c23e2fb238f25cf39d5236ffd252cd1976e374ac9e139",
+          "direction": "neutral",
+          "author": "Ding",
+          "year": "2025",
+          "locator": {
+            "fr": "Disability Index (10 Studies, n=833) · ¶ 1",
+            "en": "Disability Index (10 Studies, n=833) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Acupuncture classique",
+            "en": "Traditional acupuncture"
+          },
+          "timeframe": {
+            "fr": "Environ 10 jours à 12 semaines",
+            "en": "About 10 days to 12 weeks"
+          },
+          "finding": {
+            "fr": "Kinésithérapie multimodale · différence moyenne de −0,018 (intervalle de crédibilité à 95 % de −0,11 à 0,075) · I² non vérifié pour cette estimation",
+            "en": "Multimodal physiotherapy · mean difference −0.018 (95% CrI −0.11 to 0.075) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "fricton-pain-index",
+      "entity": "3922278f-e111-4737-977e-a3e322456e54",
+      "question": {
+        "fr": "Troubles temporo-mandibulaires et indice de douleur de Fricton — quels écarts en fin de traitement ?",
+        "en": "Temporomandibular disorders and Fricton pain index — what differences were seen at treatment end?"
+      },
+      "answer": {
+        "fr": "Acupuncture combinée — estimation plus basse. Kinésithérapie multimodale — estimation plus basse.",
+        "en": "Combined acupuncture — lower estimate. Multimodal physiotherapy — lower estimate."
+      },
+      "limits": {
+        "fr": "Réseau avec données indirectes. Des arrondis et des inversions de signe entre texte et matrices imposent de vérifier le sens avant interprétation.",
+        "en": "Network includes indirect evidence. Rounding and sign reversals between prose and matrices require checking direction before interpretation."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau avec données indirectes. Des arrondis et des inversions de signe entre texte et matrices imposent de vérifier le sens avant interprétation. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network includes indirect evidence. Rounding and sign reversals between prose and matrices require checking direction before interpretation. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bd36973455c60251",
+          "relation": "948ff985-0e7a-4001-a9ee-f5b39e6ac8be",
+          "revision": "f516b4b1-30df-4020-8482-b2340f420d37",
+          "source": "508c4875-315e-4683-9e10-c25b43740f74",
+          "sourceRevision": "50a50b95-cffe-42dc-80eb-781beb33a2c5",
+          "pmid": "41311854",
+          "pmcid": "PMC12649801",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s0003-s2005-s3003",
+          "position": 1,
+          "column": null,
+          "document": "7eb361853edaec9bf5545d52ea0f0677b5afcbd93457f4687748c110a292b382",
+          "excerpt": "60e0d8898a58df8ee5f755d3774ed3e757730b8d24dff3af717ce5e9144a6f3b",
+          "direction": "supports",
+          "author": "Ding",
+          "year": "2025",
+          "locator": {
+            "fr": "Pain Index (10 Studies, n=747) · ¶ 1",
+            "en": "Pain Index (10 Studies, n=747) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Acupuncture classique",
+            "en": "Traditional acupuncture"
+          },
+          "timeframe": {
+            "fr": "Environ 10 jours à 12 semaines",
+            "en": "About 10 days to 12 weeks"
+          },
+          "finding": {
+            "fr": "Acupuncture combinée · différence moyenne de −0,13 (intervalle de crédibilité à 95 % de −0,20 à −0,065) · I² non vérifié pour cette estimation",
+            "en": "Combined acupuncture · mean difference −0.13 (95% CrI −0.20 to −0.065) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4a66f92ac4528860",
+          "relation": "f80a8d99-353b-4501-91ca-86df73f6be68",
+          "revision": "32a33f7d-eac3-46a5-951c-a93d85e35541",
+          "source": "508c4875-315e-4683-9e10-c25b43740f74",
+          "sourceRevision": "50a50b95-cffe-42dc-80eb-781beb33a2c5",
+          "pmid": "41311854",
+          "pmcid": "PMC12649801",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s0003-s2005-s3003",
+          "position": 1,
+          "column": null,
+          "document": "7eb361853edaec9bf5545d52ea0f0677b5afcbd93457f4687748c110a292b382",
+          "excerpt": "60e0d8898a58df8ee5f755d3774ed3e757730b8d24dff3af717ce5e9144a6f3b",
+          "direction": "supports",
+          "author": "Ding",
+          "year": "2025",
+          "locator": {
+            "fr": "Pain Index (10 Studies, n=747) · ¶ 1",
+            "en": "Pain Index (10 Studies, n=747) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Acupuncture classique",
+            "en": "Traditional acupuncture"
+          },
+          "timeframe": {
+            "fr": "Environ 10 jours à 12 semaines",
+            "en": "About 10 days to 12 weeks"
+          },
+          "finding": {
+            "fr": "Kinésithérapie multimodale · différence moyenne de −0,091 (intervalle de crédibilité à 95 % de −0,18 à −0,0046) · I² non vérifié pour cette estimation",
+            "en": "Multimodal physiotherapy · mean difference −0.091 (95% CrI −0.18 to −0.0046) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "dextrose-prolotherapy",
+      "entity": "4f297bdc-d3b4-4d7f-a57d-a5a3c4b6c47f",
+      "question": {
+        "fr": "Douleur articulaire temporo-mandibulaire et prolothérapie au dextrose — quelle évolution à six mois ?",
+        "en": "Temporomandibular joint pain and dextrose prolotherapy — what changed at six months?"
+      },
+      "answer": {
+        "fr": "Sans échographie — estimation plus haute. Sous échographie — estimation plus haute.",
+        "en": "Unguided — higher estimate. Ultrasound guided — higher estimate."
+      },
+      "limits": {
+        "fr": "Baisse de douleur avant-après sans témoin. Une valeur positive indique moins de douleur. Ne pas attribuer le changement à l’injection ni comparer les bras directement.",
+        "en": "Uncontrolled before–after pain reduction. Positive values mean less pain. No treatment attribution or direct arm comparison."
+      },
+      "alerts": [
+        {
+          "fr": "Baisse de douleur avant-après sans témoin. Une valeur positive indique moins de douleur. Ne pas attribuer le changement à l’injection ni comparer les bras directement. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Uncontrolled before–after pain reduction. Positive values mean less pain. No treatment attribution or direct arm comparison. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b346e69166490932",
+          "relation": "106dca7e-ca76-4184-9a53-b34fe3912026",
+          "revision": "25a2c862-9f4c-46cb-b418-8816a6efb380",
+          "source": "f6f8be41-fedc-49bc-a826-1e2724152397",
+          "sourceRevision": "6ef2fc92-bb58-4254-be9f-7e5950f68772",
+          "pmid": "41816993",
+          "pmcid": "PMC13590907",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "odi70284-sec-0017",
+          "position": 2,
+          "column": null,
+          "document": "fd6dd2ca24162024c44011ee124665ec9d66fc440ac3b53cf4f254d75b73387c",
+          "excerpt": "68ac72e83ad1822179a5062eb9127965c1fb8d940c431253aae63367c0095c76",
+          "direction": "neutral",
+          "author": "dos Santos",
+          "year": "2026",
+          "locator": {
+            "fr": "3.3 · ¶ 2",
+            "en": "3.3 · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "6 mois",
+            "en": "6 months"
+          },
+          "finding": {
+            "fr": "Sans échographie · différence moyenne de 2,91 (IC à 95 % de 2,22 à 3,60) · I² non vérifié pour cette estimation",
+            "en": "Unguided · mean difference 2.91 (95% CI 2.22 to 3.60) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "99968d1535ef9fe1",
+          "relation": "9e80165a-1740-43f0-bca1-5a15a95f3eb8",
+          "revision": "c4e91cd9-d626-4b09-9a2d-c0133d4086b6",
+          "source": "f6f8be41-fedc-49bc-a826-1e2724152397",
+          "sourceRevision": "6ef2fc92-bb58-4254-be9f-7e5950f68772",
+          "pmid": "41816993",
+          "pmcid": "PMC13590907",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "odi70284-sec-0017",
+          "position": 2,
+          "column": null,
+          "document": "fd6dd2ca24162024c44011ee124665ec9d66fc440ac3b53cf4f254d75b73387c",
+          "excerpt": "68ac72e83ad1822179a5062eb9127965c1fb8d940c431253aae63367c0095c76",
+          "direction": "neutral",
+          "author": "dos Santos",
+          "year": "2026",
+          "locator": {
+            "fr": "3.3 · ¶ 2",
+            "en": "3.3 · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "6 mois",
+            "en": "6 months"
+          },
+          "finding": {
+            "fr": "Sous échographie · différence moyenne de 3,57 (IC à 95 % de 2,36 à 4,78) · I² non vérifié pour cette estimation",
+            "en": "Ultrasound guided · mean difference 3.57 (95% CI 2.36 to 4.78) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "hyaluronic-acid",
+      "entity": "299aa66a-3acf-46aa-8709-fb35f46db668",
+      "question": {
+        "fr": "Douleur articulaire temporo-mandibulaire et acide hyaluronique — quelle évolution à six mois ?",
+        "en": "Temporomandibular joint pain and hyaluronic acid — what changed at six months?"
+      },
+      "answer": {
+        "fr": "Une injection — estimation plus haute. Deux injections — estimation plus haute.",
+        "en": "One injection — higher estimate. Two injections — higher estimate."
+      },
+      "limits": {
+        "fr": "Baisse de douleur avant-après sans témoin. Une valeur positive indique moins de douleur. Ne pas attribuer le changement à l’injection ni comparer les bras directement.",
+        "en": "Uncontrolled before–after pain reduction. Positive values mean less pain. No treatment attribution or direct arm comparison."
+      },
+      "alerts": [
+        {
+          "fr": "Baisse de douleur avant-après sans témoin. Une valeur positive indique moins de douleur. Ne pas attribuer le changement à l’injection ni comparer les bras directement. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Uncontrolled before–after pain reduction. Positive values mean less pain. No treatment attribution or direct arm comparison. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "480c0adc41adb2af",
+          "relation": "fff57248-da78-45c1-907b-4b23d4a51ce2",
+          "revision": "178d7755-9b90-427b-abc8-6350b29f852c",
+          "source": "f6f8be41-fedc-49bc-a826-1e2724152397",
+          "sourceRevision": "6ef2fc92-bb58-4254-be9f-7e5950f68772",
+          "pmid": "41816993",
+          "pmcid": "PMC13590907",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "odi70284-sec-0017",
+          "position": 3,
+          "column": null,
+          "document": "fd6dd2ca24162024c44011ee124665ec9d66fc440ac3b53cf4f254d75b73387c",
+          "excerpt": "4a9b7fdb32962c5164875692738a4b99e772aeb2db68a6149374fb0c12d3e8f2",
+          "direction": "neutral",
+          "author": "dos Santos",
+          "year": "2026",
+          "locator": {
+            "fr": "3.3 · ¶ 3",
+            "en": "3.3 · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "6 mois",
+            "en": "6 months"
+          },
+          "finding": {
+            "fr": "Une injection · différence moyenne de 4,95 (IC à 95 % de 3,33 à 6,58) · I² non vérifié pour cette estimation",
+            "en": "One injection · mean difference 4.95 (95% CI 3.33 to 6.58) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e2d61dd5f54f2b97",
+          "relation": "011fe454-f780-4336-a30d-65d5f04bc95c",
+          "revision": "699ac6d9-283f-47ad-9e98-a365dc7565b5",
+          "source": "f6f8be41-fedc-49bc-a826-1e2724152397",
+          "sourceRevision": "6ef2fc92-bb58-4254-be9f-7e5950f68772",
+          "pmid": "41816993",
+          "pmcid": "PMC13590907",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "odi70284-sec-0017",
+          "position": 3,
+          "column": null,
+          "document": "fd6dd2ca24162024c44011ee124665ec9d66fc440ac3b53cf4f254d75b73387c",
+          "excerpt": "4a9b7fdb32962c5164875692738a4b99e772aeb2db68a6149374fb0c12d3e8f2",
+          "direction": "neutral",
+          "author": "dos Santos",
+          "year": "2026",
+          "locator": {
+            "fr": "3.3 · ¶ 3",
+            "en": "3.3 · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Valeur initiale",
+            "en": "Baseline"
+          },
+          "timeframe": {
+            "fr": "6 mois",
+            "en": "6 months"
+          },
+          "finding": {
+            "fr": "Deux injections · différence moyenne de 4,71 (IC à 95 % de 3,58 à 5,84) · I² non vérifié pour cette estimation",
+            "en": "Two injections · mean difference 4.71 (95% CI 3.58 to 5.84) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "lateral-jaw-excursion",
+      "entity": "c42122f1-e00e-4577-a4f8-950f798c5e2a",
+      "question": {
+        "fr": "Arthrocentèse temporo-mandibulaire — quels écarts pour l’excursion latérale ?",
+        "en": "Temporomandibular arthrocentesis — what differences were reported for lateral jaw excursion?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Côté non précisé et Côté droit), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Side unspecified and Right side), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Comparateurs multiples et très forte hétérogénéité. Les cinq comparaisons du premier groupe correspondent à quatre références citées.",
+        "en": "Mixed comparators and very high heterogeneity. Five comparisons in the first group correspond to four cited references."
+      },
+      "alerts": [
+        {
+          "fr": "Comparateurs multiples et très forte hétérogénéité. Les cinq comparaisons du premier groupe correspondent à quatre références citées. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Mixed comparators and very high heterogeneity. Five comparisons in the first group correspond to four cited references. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "26a56c6d5423d783",
+          "relation": "adb2d606-3291-472a-a287-e0f997e8cb38",
+          "revision": "3a212ded-8fb8-40c3-ae5d-42dfbe6fe50c",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec0170",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "930b4a6d64c00d8714c4371bc89d1f239884acbbc4d2dde95e519cdeec606158",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "3.4.4.2 · ¶ 1",
+            "en": "3.4.4.2 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements",
+            "en": "Other therapies"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Côté non précisé · différence moyenne de −0,52 (IC à 95 % de −1,13 à 0,09) · I² = 96 %",
+            "en": "Side unspecified · mean difference −0.52 (95% CI −1.13 to 0.09) · I² = 96%"
+          },
+          "i2": 96
+        },
+        {
+          "claim": "9856a4ae3f74a5a4",
+          "relation": "c35c6c5c-1760-44d9-9f90-398504f4d1c0",
+          "revision": "6204f8b9-3c47-43d6-a8fe-f99ad13400fa",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec0175",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "86c31265fe94b29e72e04b63cfbba35ba769b566468a1dfa9639d65441c8fd9b",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "3.4.4.3 · ¶ 1",
+            "en": "3.4.4.3 · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements",
+            "en": "Other therapies"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Côté droit · différence moyenne de −1,54 (IC à 95 % de −3,64 à 0,55) · I² = 100 %",
+            "en": "Right side · mean difference −1.54 (95% CI −3.64 to 0.55) · I² = 100%"
+          },
+          "i2": 100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "c148df5ebbc190d1c8056395092b03f952cff5f31046db5fab1952e5ee6ceaac",
+  "topics": [
+    {
+      "slug": "epstein-barr-virus-infection",
+      "entity": "2edc4af9-e15a-4a0f-bd5a-6bb0aeb83e4e",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour EBV ?",
+        "en": "ME/CFS — how often was EBV detected relative to controls?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (PCR et Anticorps), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (PCR and Antibodies), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "486992e062437c85",
+          "relation": "a32a68b6-3f44-48e5-aa46-daa7173b00df",
+          "revision": "0c2d0c54-0823-46e1-b82e-81f2f82719d5",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 3,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "30f743e8922544ce99d3b3937db7067ab0f541647badfb8995c48f1b08ce6e51",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 0,84 (IC à 95 % de 0,54 à 1,31) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 0.84 (95% CI 0.54 to 1.31) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "ac3dc1ced429e980",
+          "relation": "336ead2d-61b5-4547-81e5-1b59a6268791",
+          "revision": "601f4a14-6907-486c-ae17-9fee525220dd",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 3,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "30f743e8922544ce99d3b3937db7067ab0f541647badfb8995c48f1b08ce6e51",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 1,26 (IC à 95 % de 0,83 à 1,91) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 1.26 (95% CI 0.83 to 1.91) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "cytomegalovirus-infection",
+      "entity": "0e81d364-6d50-45ad-9bd4-b50012530ad9",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour CMV ?",
+        "en": "ME/CFS — how often was CMV detected relative to controls?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (PCR et Anticorps), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (PCR and Antibodies), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bbb5640a4ed1b9ae",
+          "relation": "934e8331-a777-4a50-8759-5bd74a50ebd5",
+          "revision": "a72ec3c7-f158-41ea-946a-c8b720e663e0",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 8,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "139a5cf07cda0ef223f04f804c7493897515fd3b0fcad935a24d0d19553a4673",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8",
+            "en": "Table 2 · row 8"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 0,91 (IC à 95 % de 0,40 à 2,08) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 0.91 (95% CI 0.40 to 2.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7f476002b1d3df86",
+          "relation": "2a81f6f5-ac24-49ab-8b5b-20a1d55a98d7",
+          "revision": "8e7d7db9-c320-4b07-ad7a-fde647bc3600",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 8,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "139a5cf07cda0ef223f04f804c7493897515fd3b0fcad935a24d0d19553a4673",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8",
+            "en": "Table 2 · row 8"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 0,70 (IC à 95 % de 0,49 à 1,01) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 0.70 (95% CI 0.49 to 1.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "human-herpesvirus-6-infection",
+      "entity": "8438a897-7a9f-4b62-aaed-c765ede91808",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour HHV-6 ?",
+        "en": "ME/CFS — how often was HHV-6 detected relative to controls?"
+      },
+      "answer": {
+        "fr": "PCR — détection plus fréquente. Anticorps — écart incertain.",
+        "en": "PCR — more frequent detection. Antibodies — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "70f20d2a8e0b5998",
+          "relation": "1950367d-476f-437a-a36c-304c660d3c02",
+          "revision": "06287197-96b2-41dd-af2d-83885d0b732f",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 12,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "f1a51f4b55571a978d63097b2ab0ec68333c00da4494e433d9a637493d10c885",
+          "direction": "supports",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 1,47 (IC à 95 % de 1,10 à 1,98) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 1.47 (95% CI 1.10 to 1.98) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e21f1a6dfe15332a",
+          "relation": "49f6a1c6-2906-4e7b-8d4e-23ad0f8691b9",
+          "revision": "5274e0d1-daec-45be-a47d-08da06f960a5",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 12,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "f1a51f4b55571a978d63097b2ab0ec68333c00da4494e433d9a637493d10c885",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 1,42 (IC à 95 % de 1,00 à 2,01) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 1.42 (95% CI 1.00 to 2.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "human-herpesvirus-7-infection",
+      "entity": "c2611622-3134-4ca9-9f19-b71b7f96e07c",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour HHV-7 ?",
+        "en": "ME/CFS — how often was HHV-7 detected relative to controls?"
+      },
+      "answer": {
+        "fr": "PCR — détection plus fréquente. Anticorps — détection plus fréquente.",
+        "en": "PCR — more frequent detection. Antibodies — more frequent detection."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "113698ee05997959",
+          "relation": "bb883e74-6029-4d2b-985c-3a8b1c4aa0a9",
+          "revision": "0e6cbe49-c555-4f96-b42f-82a1387b7bd3",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 15,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "e0c9bf2e26776cf8dd74b8a99f647e789a6af254ca185e9724cc5aa37cd7fa94",
+          "direction": "supports",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 15",
+            "en": "Table 2 · row 15"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 1,67 (IC à 95 % de 1,07 à 2,60) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 1.67 (95% CI 1.07 to 2.60) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "26fa05e93673f46b",
+          "relation": "d5decd3e-08b7-471d-bfc9-1be501cadd7a",
+          "revision": "8ac6b628-bf37-4b13-853c-794924d73f7d",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 15,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "e0c9bf2e26776cf8dd74b8a99f647e789a6af254ca185e9724cc5aa37cd7fa94",
+          "direction": "supports",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 15",
+            "en": "Table 2 · row 15"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 2,28 (IC à 95 % de 1,39 à 3,73) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 2.28 (95% CI 1.39 to 3.73) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "herpes-simplex-virus-1-infection",
+      "entity": "ba4b6041-b4de-4e9f-a9ad-c53b7f14a25d",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour HSV-1 ?",
+        "en": "ME/CFS — how often was HSV-1 detected relative to controls?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (PCR et Anticorps), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (PCR and Antibodies), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4d3235b0a5390ac6",
+          "relation": "21d563a2-736a-4b93-b945-8d3205a4481e",
+          "revision": "559fd6da-f339-4638-b359-7d1285b5181a",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 19,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "977f94683d8d56e32f338657f88db8520630ceef9bfb9d268bdf2c7804a66647",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 19",
+            "en": "Table 2 · row 19"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 1,07 (IC à 95 % de 0,09 à 12,81) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 1.07 (95% CI 0.09 to 12.81) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0fa4ff461ac00d25",
+          "relation": "9169b4d6-676b-4d77-879c-7c63a704e51f",
+          "revision": "3fafa3a4-cc1d-40fe-b615-c335bf3ba06f",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 19,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "977f94683d8d56e32f338657f88db8520630ceef9bfb9d268bdf2c7804a66647",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 19",
+            "en": "Table 2 · row 19"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 1,18 (IC à 95 % de 0,77 à 1,81) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 1.18 (95% CI 0.77 to 1.81) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "herpes-simplex-virus-2-infection",
+      "entity": "9fc94a98-6584-4675-aa30-313a27f7511a",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour HSV-2 ?",
+        "en": "ME/CFS — how often was HSV-2 detected relative to controls?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Anticorps ».",
+        "en": "Neither analysis shows a clear difference for Antibodies."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9289297413e69aa2",
+          "relation": "c0aeab26-8d51-4746-a3c6-fc9bdd9366e8",
+          "revision": "3af4fceb-8df3-4260-a780-fd93517d8142",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 21,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "c794914f9b175e0da70bfaf14112f5108ccea3ff23505d0be9c1c8a4522275d4",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 21",
+            "en": "Table 2 · row 21"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 1,27 (IC à 95 % de 0,80 à 2,00) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 1.27 (95% CI 0.80 to 2.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d5ac7b04c2c7d5b6",
+          "relation": "37704bcb-0272-453e-9981-c83c681f9602",
+          "revision": "c2a69396-6d2c-43bc-b251-7ca8358bee96",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 22,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "1a9e8c14760347e836a7a21ca42b2b35987ab1c2e831ed1b9840a7b32d064733",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 22",
+            "en": "Table 2 · row 22"
+          },
+          "comparator": {
+            "fr": "Sclérose en plaques",
+            "en": "Multiple sclerosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 0,97 (IC à 95 % de 0,49 à 1,91) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 0.97 (95% CI 0.49 to 1.91) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "varicella-zoster-virus-infection",
+      "entity": "a0d5663e-a459-4959-9d2f-a07b5e18b156",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour VZV ?",
+        "en": "ME/CFS — how often was VZV detected relative to controls?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Anticorps ».",
+        "en": "Neither analysis shows a clear difference for Antibodies."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b4e43ba7fd3c7f21",
+          "relation": "a10d9271-5b2c-4e36-8297-33e6c26312c5",
+          "revision": "c5d412a1-8d0b-43ba-8d89-684e6a29d8c4",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 23,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "18c995b80833f191893ea24faa81a46bb8e358213609f8583416d6143bfb795f",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 23",
+            "en": "Table 2 · row 23"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 0,58 (IC à 95 % de 0,12 à 2,79) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 0.58 (95% CI 0.12 to 2.79) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b45f05922fcb8d8c",
+          "relation": "f35cb682-dc73-43eb-a051-825f82c293b9",
+          "revision": "51e9fd7f-c8eb-4d8d-b8ca-f1f63f742287",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 24,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "79c7873241c31d28c638de2e6cd3703484d830158e03b286fb47f6540282fa73",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 24",
+            "en": "Table 2 · row 24"
+          },
+          "comparator": {
+            "fr": "Sclérose en plaques",
+            "en": "Multiple sclerosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 0,78 (IC à 95 % de 0,09 à 6,37) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 0.78 (95% CI 0.09 to 6.37) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "parvovirus-b19-infection",
+      "entity": "8dcf2a97-61ae-47a7-9777-d43606070286",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour parvovirus B19 ?",
+        "en": "ME/CFS — how often was parvovirus B19 detected relative to controls?"
+      },
+      "answer": {
+        "fr": "PCR — détection plus fréquente. Anticorps — détection plus fréquente.",
+        "en": "PCR — more frequent detection. Antibodies — more frequent detection."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c88bd8e52e575e93",
+          "relation": "210ec5ff-d719-46ff-954c-6e2dc6ebf9e0",
+          "revision": "85bec331-86d0-46b4-bc4e-2976eafa2aba",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 26,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "61bb575920a2b935b7d13d5396d853a5035c331ac93d35dcff2f49605653e6f2",
+          "direction": "supports",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 26",
+            "en": "Table 2 · row 26"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 5,55 (IC à 95 % de 2,61 à 11,79) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 5.55 (95% CI 2.61 to 11.79) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4904091c78406f01",
+          "relation": "3c585aae-8e9c-458d-8858-fbdf8028298a",
+          "revision": "32114649-df42-4a64-ad48-b14cbbb53891",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 26,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "61bb575920a2b935b7d13d5396d853a5035c331ac93d35dcff2f49605653e6f2",
+          "direction": "supports",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 26",
+            "en": "Table 2 · row 26"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 4,33 (IC à 95 % de 1,22 à 15,37) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 4.33 (95% CI 1.22 to 15.37) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "borna-disease-virus-infection",
+      "entity": "c6127932-571c-47b6-87cf-bd3e8a6f945c",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour virus de Borna ?",
+        "en": "ME/CFS — how often was Borna disease virus detected relative to controls?"
+      },
+      "answer": {
+        "fr": "PCR — détection plus fréquente. Anticorps — écart incertain.",
+        "en": "PCR — more frequent detection. Antibodies — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "eb9a948373c426b2",
+          "relation": "40fcb38c-3cd6-47f0-93d0-ffe519179cb4",
+          "revision": "15a8fe37-2a0d-4f83-9781-1d26b271b190",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab3",
+          "position": 2,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "8afd0c8fa49daaa97c70f0d91db50bdd6eaa81576f02390c1f1dd648722f8c1b",
+          "direction": "supports",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 3,82 (IC à 95 % de 1,45 à 10,03) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 3.82 (95% CI 1.45 to 10.03) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0fc623680b815187",
+          "relation": "922f76bc-3650-4554-a9fd-e7a9765a4a77",
+          "revision": "45b0ae04-31bd-4fe8-be26-451ee9e5d9eb",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab3",
+          "position": 2,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "8afd0c8fa49daaa97c70f0d91db50bdd6eaa81576f02390c1f1dd648722f8c1b",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 3,25 (IC à 95 % de 0,83 à 12,71) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 3.25 (95% CI 0.83 to 12.71) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "enterovirus-infection",
+      "entity": "ce6ea7ab-62a5-4db0-80f0-278738b6f008",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour entérovirus ?",
+        "en": "ME/CFS — how often was enterovirus detected relative to controls?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (PCR et Anticorps), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (PCR and Antibodies), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bf9a426b68761db5",
+          "relation": "1002e02c-6bdd-408e-ada8-01e48c781c0f",
+          "revision": "c4ede146-4fd6-4461-b143-28dd497cdd70",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab3",
+          "position": 6,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "1bd492f84fec1833fa563132ffe45622c5ab137c9ec79669d742c1b2e6d35c84",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 6",
+            "en": "Table 3 · row 6"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 3,04 (IC à 95 % de 0,12 à 75,80) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 3.04 (95% CI 0.12 to 75.80) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e1a98950c2417ca5",
+          "relation": "7911fb9c-48b1-4ed9-8503-824c128573fc",
+          "revision": "2c550f1d-ada0-4a7b-8810-f1a12f96477c",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab3",
+          "position": 6,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "1bd492f84fec1833fa563132ffe45622c5ab137c9ec79669d742c1b2e6d35c84",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 6",
+            "en": "Table 3 · row 6"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 0,93 (IC à 95 % de 0,43 à 2,00) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 0.93 (95% CI 0.43 to 2.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "hhv-6-hhv-7-co-infection",
+      "entity": "d2caf834-07ed-48bc-b0be-b09453057ca1",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — quelle fréquence relative de détection pour HHV-6 et HHV-7 ensemble ?",
+        "en": "ME/CFS — how often was HHV-6 and HHV-7 together detected relative to controls?"
+      },
+      "answer": {
+        "fr": "PCR — écart incertain. Anticorps — détection plus fréquente.",
+        "en": "PCR — uncertain difference. Antibodies — more frequent detection."
+      },
+      "limits": {
+        "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables.",
+        "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Les études cas-témoins mesurent des marqueurs de présence ou de contact. Elles ne démontrent ni infection active ni cause du syndrome. Les méthodes ne sont pas interchangeables. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Case–control markers reflect detection or exposure. They establish neither active infection nor causation. Methods are not interchangeable. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b4edec3b797c1188",
+          "relation": "b618cf9e-08c2-4ee0-b67b-f323a0cb68c8",
+          "revision": "79e6156b-96e5-4948-9c0b-a4184619a413",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab3",
+          "position": 23,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "8321e4960a1df6014ce9d2c95d93157f310c23eff557daa975b07d4272758358",
+          "direction": "neutral",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 23",
+            "en": "Table 3 · row 23"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "PCR · rapport de cotes de 2,00 (IC à 95 % de 0,95 à 4,19) · I² non vérifié pour cette estimation",
+            "en": "PCR · odds ratio 2.00 (95% CI 0.95 to 4.19) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8186b8344eb6647b",
+          "relation": "40131d93-63e7-4194-858b-7d8bdb49296b",
+          "revision": "786d431a-8151-4135-8dc6-20ecc3ddfb64",
+          "source": "16a64609-279f-4dac-bff6-2b4f45b64967",
+          "sourceRevision": "5defb18f-b821-4aa8-824f-10cb33fc87a9",
+          "pmid": "37898798",
+          "pmcid": "PMC10612276",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab3",
+          "position": 23,
+          "column": null,
+          "document": "5e3b4aab2c6e8a9877b60791ec59e3c5cea9994c3e46b3f91a5ee9c49d41e161",
+          "excerpt": "8321e4960a1df6014ce9d2c95d93157f310c23eff557daa975b07d4272758358",
+          "direction": "supports",
+          "author": "Hwang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 23",
+            "en": "Table 3 · row 23"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Anticorps · rapport de cotes de 19,29 (IC à 95 % de 1,11 à 334,01) · I² non vérifié pour cette estimation",
+            "en": "Antibodies · odds ratio 19.29 (95% CI 1.11 to 334.01) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

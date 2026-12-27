@@ -1,0 +1,763 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "a6a58a0fd9a58fb3081c10566ed1ae21d215eb7cbf73e2b4020de84c2ffb8c7c",
+  "topics": [
+    {
+      "slug": "catgut-embedding",
+      "entity": "a55db3b2-8bc8-4f11-a656-da939ca7ae0c",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et implantation de fil résorbable — quels résultats ?",
+        "en": "Male chronic pelvic pain and catgut embedding — what did studies find?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures, les intervalles de crédibilité incluent zéro. Aucun écart net avec l’alpha-bloquant seul.",
+        "en": "Both credible intervals include zero. Neither outcome clearly differs from alpha blocker alone."
+      },
+      "limits": {
+        "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association. Pour le fil seul, la cellule donne le score du groupe traité moins celui du témoin.",
+        "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment. For embedding alone, the cell is treatment minus control."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association. Pour le fil seul, la cellule donne le score du groupe traité moins celui du témoin. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment. For embedding alone, the cell is treatment minus control. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9f0ed0766e94d879",
+          "relation": "b6056e76-923b-4e9e-a1d5-c867b87d6187",
+          "revision": "2dfbd21c-4259-4b12-9c59-44ab62c7844c",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t005",
+          "position": 2,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "c8eba5ebd50cfe7723659c11feeb2f1bd5357c57a2027ab8199a7be35ad8ee6c",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 5 · ligne 2",
+            "en": "Table 5 · row 2"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Score urinaire · différence moyenne de 0,05 (intervalle de crédibilité à 95 % de −3,78 à 4,00) · I² non vérifié pour cette estimation",
+            "en": "Urinary score · mean difference 0.05 (95% CrI −3.78 to 4.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8aaefe2418421086",
+          "relation": "dceeeff3-cfb0-4190-8d10-3edbe38f79fb",
+          "revision": "698472b3-4c7c-4c0f-9b25-f97eeb9fe306",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t003",
+          "position": 3,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "ad519489c15d5e124cc92a34a3704883a7da22c95fff823be3df925d8506e998",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 3",
+            "en": "Table 3 · row 3"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "NIH-CPSI total · différence moyenne de −0,94 (intervalle de crédibilité à 95 % de −6,76 à 4,87) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI total · mean difference −0.94 (95% CrI −6.76 to 4.87) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alpha-blocker-plus-electroacupuncture",
+      "entity": "e5da7519-4fdf-4617-9d34-e863ae81f52d",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et alpha-bloquant et électroacupuncture — quels résultats ?",
+        "en": "Male chronic pelvic pain and alpha blocker and electroacupuncture — what did studies find?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures, les intervalles de crédibilité incluent zéro. Aucun écart net avec l’alpha-bloquant seul.",
+        "en": "Both credible intervals include zero. Neither outcome clearly differs from alpha blocker alone."
+      },
+      "limits": {
+        "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association.",
+        "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "340e3e45e2eb3bed",
+          "relation": "1234c3d7-3720-4657-9ad5-5a91fc4ac1bb",
+          "revision": "591742fd-8fdf-461c-8ded-ff94f8b797ae",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t004",
+          "position": 3,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "b23748c0857cb506d04a18760ac4c6b5b0212407e5b579f1b20a6531e9fc7a9e",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 4 · ligne 3",
+            "en": "Table 4 · row 3"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de 1,59 (intervalle de crédibilité à 95 % de −3,00 à 6,20) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference 1.59 (95% CrI −3.00 to 6.20) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b2da968dc8068817",
+          "relation": "df04bee8-531a-44eb-938b-2fec8e129ec4",
+          "revision": "654f405d-9899-41ab-bb70-78c3abb9f654",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t006",
+          "position": 3,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "6b12593fb48f57c302b408b6efc158fbc64fd2c7fb585b82450855481ab5fb50",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 6 · ligne 3",
+            "en": "Table 6 · row 3"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Retentissement · différence moyenne de 0,51 (intervalle de crédibilité à 95 % de −3,17 à 4,14) · I² non vérifié pour cette estimation",
+            "en": "Impact · mean difference 0.51 (95% CrI −3.17 to 4.14) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alpha-blocker-plus-acupoint-catgut-embedding",
+      "entity": "da01b06e-c593-4729-baf7-8bd8471b834d",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et alpha-bloquant et fil résorbable — quels résultats ?",
+        "en": "Male chronic pelvic pain and alpha blocker and catgut embedding — what did studies find?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures, les intervalles de crédibilité incluent zéro. Aucun écart net avec l’alpha-bloquant seul.",
+        "en": "Both credible intervals include zero. Neither outcome clearly differs from alpha blocker alone."
+      },
+      "limits": {
+        "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association.",
+        "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9506be2e8cb2b9cc",
+          "relation": "1739cbc6-0e97-44a0-8b2e-771e5f5c1ee4",
+          "revision": "d07a6a77-b40a-476d-a4f6-84290935a439",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t004",
+          "position": 4,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "690ac4b8dfcdf933412f6558467545430bc4c181e05246beeddd3b515fb2d8ae",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 4 · ligne 4",
+            "en": "Table 4 · row 4"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de 0,45 (intervalle de crédibilité à 95 % de −4,07 à 4,96) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference 0.45 (95% CrI −4.07 to 4.96) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bd3d7603a27d36c0",
+          "relation": "2ffcd249-a1d3-43d2-b7ad-359256424028",
+          "revision": "5dad7e3c-192a-45f1-b016-54032f6a3ebd",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t006",
+          "position": 5,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "98cfd5e484b42731af743f326f9bdc458c1019dbc0bf6ad9a1711647cb3d0f47",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 6 · ligne 5",
+            "en": "Table 6 · row 5"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Retentissement · différence moyenne de 1,65 (intervalle de crédibilité à 95 % de −1,96 à 5,27) · I² non vérifié pour cette estimation",
+            "en": "Impact · mean difference 1.65 (95% CrI −1.96 to 5.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alpha-blocker-plus-needling",
+      "entity": "2b5df10b-4ca6-4202-90a2-c06f1c6ed521",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et alpha-bloquant et puncture — quels résultats ?",
+        "en": "Male chronic pelvic pain and alpha blocker and needling — what did studies find?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures, les intervalles de crédibilité incluent zéro. Aucun écart net avec l’alpha-bloquant seul.",
+        "en": "Both credible intervals include zero. Neither outcome clearly differs from alpha blocker alone."
+      },
+      "limits": {
+        "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association.",
+        "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "87701e8f6b3c166b",
+          "relation": "3e5db61d-86c0-4994-9a37-9b509d592306",
+          "revision": "fd84d013-2f7c-41a4-ad7e-8e65245a601d",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t004",
+          "position": 5,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "969a6e06cde404ab64365595661d1bec72309c5ccfb4e2f025456d031ba6854a",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 4 · ligne 5",
+            "en": "Table 4 · row 5"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de 2,62 (intervalle de crédibilité à 95 % de −0,72 à 5,78) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference 2.62 (95% CrI −0.72 to 5.78) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a4e6b3f8d789518c",
+          "relation": "d8da194a-b94e-4dbf-b79b-1c6904e3c628",
+          "revision": "618679cd-ca90-499c-847d-f4947a8f5564",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t006",
+          "position": 6,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "4b159a760f868407e51ffcc10f45fbb4ebf76cac0f3ba3ac72f4c628dba1a918",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 6 · ligne 6",
+            "en": "Table 6 · row 6"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Retentissement · différence moyenne de 2,49 (intervalle de crédibilité à 95 % de −0,20 à 5,03) · I² non vérifié pour cette estimation",
+            "en": "Impact · mean difference 2.49 (95% CrI −0.20 to 5.03) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alpha-blocker-plus-moxibustion",
+      "entity": "0c912da2-bcce-4c93-87df-b540419223ff",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et alpha-bloquant et moxibustion — quels résultats ?",
+        "en": "Male chronic pelvic pain and alpha blocker and moxibustion — what did studies find?"
+      },
+      "answer": {
+        "fr": "Le score total est plus bas avec la combinaison. L’écart de retentissement reste incertain.",
+        "en": "Total score was lower on combination treatment. Impact differences remain uncertain."
+      },
+      "limits": {
+        "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association.",
+        "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment. Full-text location matched by numbers, pending graph verification."
+        },
+        {
+          "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association.",
+          "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment."
+        }
+      ],
+      "results": [
+        {
+          "claim": "dde66c16b7f6690c",
+          "relation": "ecd15a76-3b5c-4dc2-b0a3-0bcdc5b58001",
+          "revision": "0279513a-83ed-443b-8f45-ae51a952aa7d",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t006",
+          "position": 2,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "d5e5ed9889f29cb718375a13c6e92b59d9e22822a51fc255362c466ebfb38705",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 6 · ligne 2",
+            "en": "Table 6 · row 2"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Retentissement · différence moyenne de 1,55 (intervalle de crédibilité à 95 % de −1,05 à 4,10) · I² non vérifié pour cette estimation",
+            "en": "Impact · mean difference 1.55 (95% CrI −1.05 to 4.10) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "3b71010151fc93d8",
+          "relation": "576bd7b6-04ab-445b-9a12-283d269c07cc",
+          "revision": "d5d5d3c3-08e7-4a84-a6de-c92f41df2853",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "snapshot",
+          "block": "sec018",
+          "position": 1,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "291c64c6c4af91c171b2cd845574faac124ef4c92fbab2ae8fa1068d664ed8f3",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "NIH-CPSI total score · ¶ 1",
+            "en": "NIH-CPSI total score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "NIH-CPSI total · différence moyenne de 5,04 (intervalle de crédibilité à 95 % de 2,19 à 7,71) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI total · mean difference 5.04 (95% CrI 2.19 to 7.71) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alpha-blocker-plus-hot-medicated-compress",
+      "entity": "bac20225-cd2d-4ffc-b49b-65cdd53be09e",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et alpha-bloquant et compresse médicamenteuse chaude — quels résultats ?",
+        "en": "Male chronic pelvic pain and alpha blocker and hot medicated compress — what did studies find?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures, les intervalles de crédibilité incluent zéro. Aucun écart net avec l’alpha-bloquant seul.",
+        "en": "Both credible intervals include zero. Neither outcome clearly differs from alpha blocker alone."
+      },
+      "limits": {
+        "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association.",
+        "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chinois non aveugles. Pour les associations, la revue soustrait le score combiné à celui du témoin. Une différence positive indique alors un score moindre avec l’association. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Unblinded Chinese trials. For combinations, the review subtracts combination scores from control scores. A positive estimate then means lower scores with combined treatment. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "db0b00a446dd7db6",
+          "relation": "3eea19cc-29b9-40fb-a8e2-08dd4d3bbff0",
+          "revision": "b09074b2-c29e-4340-81af-c58332929c6a",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t006",
+          "position": 4,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "79d57298a8d7d567f07d51a4845dba8332dc5bcfde8e0627be7390d0e6594c97",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 6 · ligne 4",
+            "en": "Table 6 · row 4"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "Retentissement · différence moyenne de 1,89 (intervalle de crédibilité à 95 % de −1,79 à 5,55) · I² non vérifié pour cette estimation",
+            "en": "Impact · mean difference 1.89 (95% CrI −1.79 to 5.55) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8701405f358de190",
+          "relation": "ffbfc605-096a-4803-ae24-48c5d555e8ad",
+          "revision": "4bb45ebd-9a41-4dd4-99ab-5e63e03e1208",
+          "source": "66445076-9cd5-46a2-bf86-2db7b7a46251",
+          "sourceRevision": "be423712-a199-465d-8734-95c6dc584996",
+          "pmid": "37079509",
+          "pmcid": "PMC10118174",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0280821.t003",
+          "position": 7,
+          "column": null,
+          "document": "941ea94281cf0ec9d121c7b065cb63e167255b8b283007c932e31f69124a8182",
+          "excerpt": "08effbf430d8a9e3a4d30d3084ddfa72a2b7a8f12562c26cd601fe13a677efb1",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7",
+            "en": "Table 3 · row 7"
+          },
+          "comparator": {
+            "fr": "Alpha-bloquant seul",
+            "en": "Alpha blocker alone"
+          },
+          "timeframe": {
+            "fr": "2 semaines à 3 mois",
+            "en": "2 weeks to 3 months"
+          },
+          "finding": {
+            "fr": "NIH-CPSI total · différence moyenne de 3,36 (intervalle de crédibilité à 95 % de −2,75 à 9,44) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI total · mean difference 3.36 (95% CrI −2.75 to 9.44) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alpha-blocker",
+      "entity": "49bb3648-321f-450f-a9c9-2e191953cf4b",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et alpha-bloquant — quels résultats ?",
+        "en": "Male chronic pelvic pain and alpha blocker — what did studies find?"
+      },
+      "answer": {
+        "fr": "Les deux scores diminuent davantage dans le groupe traité. Les échelles sont standardisées.",
+        "en": "Both scores fell more in the treatment group. Differences are standardised."
+      },
+      "limits": {
+        "fr": "Une valeur positive représente une amélioration plus grande. Réseau bayésien sauf pour la douleur sous alpha-bloquant, issue de la comparaison directe.",
+        "en": "Positive values indicate greater improvement. Bayesian network except alpha blocker pain from direct comparison."
+      },
+      "alerts": [
+        {
+          "fr": "Une valeur positive représente une amélioration plus grande. Réseau bayésien sauf pour la douleur sous alpha-bloquant, issue de la comparaison directe. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Positive values indicate greater improvement. Bayesian network except alpha blocker pain from direct comparison. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ddf0d11f54968de3",
+          "relation": "c94a488d-9330-48a2-a9a4-ee1c2839d9c7",
+          "revision": "93927ac2-75b2-4610-9a11-f0f6fbc113e5",
+          "source": "13d1c880-81c3-4b86-bb60-5dc6c1f1b820",
+          "sourceRevision": "072250f5-fea4-43d3-bae3-c3771d27f14a",
+          "pmid": "27759111",
+          "pmcid": "PMC5069632",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t4",
+          "position": 2,
+          "column": null,
+          "document": "0381822f04c51a2b5717e2a4c3f6ead57e3ba8638b4a1f379e811456ebee8198",
+          "excerpt": "c193803bc41b54496d46daa410eaf5985a2e71cbdbfb7ebeec9ca93c53715ccf",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau 4 · ligne 2",
+            "en": "Table 4 · row 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 24 semaines",
+            "en": "6–24 weeks"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne standardisée de 1,05 (IC à 95 % de 0,27 à 1,83) · I² non vérifié pour cette estimation",
+            "en": "Pain · standardised mean difference 1.05 (95% CI 0.27 to 1.83) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fc993d43cd4bae14",
+          "relation": "7d090a74-7d2e-49c1-8926-3a6fc6818508",
+          "revision": "2429660f-9b1f-4ede-a4d6-ce0e5f01838e",
+          "source": "13d1c880-81c3-4b86-bb60-5dc6c1f1b820",
+          "sourceRevision": "072250f5-fea4-43d3-bae3-c3771d27f14a",
+          "pmid": "27759111",
+          "pmcid": "PMC5069632",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t6",
+          "position": 1,
+          "column": null,
+          "document": "0381822f04c51a2b5717e2a4c3f6ead57e3ba8638b4a1f379e811456ebee8198",
+          "excerpt": "7ece7a17f98c51efca65039fa5f9aafdbd51a58cca57dccb3902297b84b0a166",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau 6 · ligne 1",
+            "en": "Table 6 · row 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 24 semaines",
+            "en": "6–24 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne standardisée de 0,85 (intervalle de crédibilité à 95 % de 0,11 à 1,59) · I² non vérifié pour cette estimation",
+            "en": "Quality of life · standardised mean difference 0.85 (95% CrI 0.11 to 1.59) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "combined-alpha-blocker-antibiotic-or-nsaid-therapy",
+      "entity": "093f4ed6-3b46-4da9-9e8a-770f8b74bcc7",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine et alpha-bloquant et antibiotique ou AINS — quels résultats ?",
+        "en": "Male chronic pelvic pain and alpha blocker plus antibiotic or NSAID — what did studies find?"
+      },
+      "answer": {
+        "fr": "Les deux scores diminuent davantage dans le groupe traité. Les échelles sont standardisées.",
+        "en": "Both scores fell more in the treatment group. Differences are standardised."
+      },
+      "limits": {
+        "fr": "Une valeur positive représente une amélioration plus grande. Réseau bayésien sauf pour la douleur sous alpha-bloquant, issue de la comparaison directe.",
+        "en": "Positive values indicate greater improvement. Bayesian network except alpha blocker pain from direct comparison."
+      },
+      "alerts": [
+        {
+          "fr": "Une valeur positive représente une amélioration plus grande. Réseau bayésien sauf pour la douleur sous alpha-bloquant, issue de la comparaison directe. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Positive values indicate greater improvement. Bayesian network except alpha blocker pain from direct comparison. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a3a36439ea27f62f",
+          "relation": "14245c62-1b06-4cbf-a361-9451a04f0927",
+          "revision": "e9305e42-00c9-445c-bbd9-ed74e93e904a",
+          "source": "13d1c880-81c3-4b86-bb60-5dc6c1f1b820",
+          "sourceRevision": "072250f5-fea4-43d3-bae3-c3771d27f14a",
+          "pmid": "27759111",
+          "pmcid": "PMC5069632",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t6",
+          "position": 1,
+          "column": null,
+          "document": "0381822f04c51a2b5717e2a4c3f6ead57e3ba8638b4a1f379e811456ebee8198",
+          "excerpt": "7ece7a17f98c51efca65039fa5f9aafdbd51a58cca57dccb3902297b84b0a166",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau 6 · ligne 1",
+            "en": "Table 6 · row 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 24 semaines",
+            "en": "6–24 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne standardisée de 1,25 (intervalle de crédibilité à 95 % de 0,07 à 2,41) · I² non vérifié pour cette estimation",
+            "en": "Quality of life · standardised mean difference 1.25 (95% CrI 0.07 to 2.41) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4b661355f31c88aa",
+          "relation": "936ed796-be73-45fa-91f4-99ec8f1ce772",
+          "revision": "9a98eebd-2bb5-481e-9ecb-7b424a7a9f27",
+          "source": "13d1c880-81c3-4b86-bb60-5dc6c1f1b820",
+          "sourceRevision": "072250f5-fea4-43d3-bae3-c3771d27f14a",
+          "pmid": "27759111",
+          "pmcid": "PMC5069632",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t5",
+          "position": 1,
+          "column": null,
+          "document": "0381822f04c51a2b5717e2a4c3f6ead57e3ba8638b4a1f379e811456ebee8198",
+          "excerpt": "38550ba240bbc35a0a9cebfd0cb63ab63b472f5c811757f23e7c4c56a91c5b33",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau 5 · ligne 1",
+            "en": "Table 5 · row 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "6 à 24 semaines",
+            "en": "6–24 weeks"
+          },
+          "finding": {
+            "fr": "Score urinaire · différence moyenne standardisée de 1,68 (intervalle de crédibilité à 95 % de 0,47 à 2,89) · I² non vérifié pour cette estimation",
+            "en": "Urinary score · standardised mean difference 1.68 (95% CrI 0.47 to 2.89) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

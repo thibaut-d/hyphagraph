@@ -1,0 +1,775 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "594e035436993b2399c203c2e76bc5a862d9a8fa49ac33d3b7b8e256b691afd6",
+  "topics": [
+    {
+      "slug": "natural-killer-cell-level",
+      "entity": "7bffe199-6907-420b-95e1-e720a8e8f7c5",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — que rapporte la phytothérapie chinoise sur les cellules NK ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal studies show for NK cells?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Ensemble et Sous-groupe), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall and Subgroup), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+        "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+          "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2741bd07fd3af00f",
+          "relation": "160c5336-c8f2-4a54-a090-be27aa285f11",
+          "revision": "5255a132-3843-4d55-ace8-c480d4835e80",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "snapshot",
+          "block": "s4-7",
+          "position": 1,
+          "column": null,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "79d74e77e19c2e6e8a412075820d0e97f8f063cb45d78cd880c9da69d574c3fc",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "Immunological indicators · ¶ 1",
+            "en": "Immunological indicators · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Comparateurs regroupés",
+            "en": "Mixed controls"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne pondérée de 2,30 (IC à 95 % de −0,47 à 5,07) · I² = 64,3 %",
+            "en": "Overall · weighted mean difference 2.30 (95% CI −0.47 to 5.07) · I² = 64.3%"
+          },
+          "i2": 64.3
+        },
+        {
+          "claim": "2741bd07fd3af00f",
+          "relation": "7feb0922-7d76-4a78-a18b-edddb33ac4c4",
+          "revision": "0466355a-7960-4884-87a5-45432a2ac9a1",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "snapshot",
+          "block": "T4",
+          "position": 61,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "4c3709aa479d95858f79f9f3de1b68a8a54164bbd084ff277c47a9b595077730",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 61 · colonne 4",
+            "en": "TABLE 4 · row 61 · column 4"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Sous-groupe · différence moyenne pondérée de 0,94 (IC à 95 % de −1,14 à 3,03) · I² = 0,0 %",
+            "en": "Subgroup · weighted mean difference 0.94 (95% CI −1.14 to 3.03) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "fatigue-assessment-instrument-score",
+      "entity": "e319591c-df10-4a5d-a639-c4584a0114ca",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — que rapporte la phytothérapie chinoise sur le score FAI ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal studies show for FAI score?"
+      },
+      "answer": {
+        "fr": "Fatigue (30 jours au plus) — estimation plus basse. Fatigue (31 à 60 jours) — estimation plus basse.",
+        "en": "Fatigue (Up to 30 days) — lower estimate. Fatigue (31–60 days) — lower estimate."
+      },
+      "limits": {
+        "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+        "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d9f0fe84c45818b6",
+          "relation": "03686d03-cb90-4118-9e0d-27418b228b8a",
+          "revision": "33f803e8-9d22-4537-a362-6800ac626752",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T4",
+          "position": 12,
+          "column": null,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "8bdd9df7902f09e470a9c4055ae2f33d6fdcf493bfd16ec374cc8d4617ab59fc",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 12",
+            "en": "TABLE 4 · row 12"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "30 jours au plus",
+            "en": "Up to 30 days"
+          },
+          "finding": {
+            "fr": "Fatigue · différence moyenne pondérée de −32,15 (IC à 95 % de −33,76 à −30,53) · I² = 0,0 %",
+            "en": "Fatigue · weighted mean difference −32.15 (95% CI −33.76 to −30.53) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "d9f0fe84c45818b6",
+          "relation": "e18f162a-b072-4201-9de5-f07cc760fcf6",
+          "revision": "b20f0f9a-11d2-4c8e-a4f7-c560b25871d6",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T4",
+          "position": 13,
+          "column": null,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "a4b12157854ffae6ea8bcd920d78156622cf8b810c7bd4bda0b5979a67751f25",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 13",
+            "en": "TABLE 4 · row 13"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "31 à 60 jours",
+            "en": "31–60 days"
+          },
+          "finding": {
+            "fr": "Fatigue · différence moyenne pondérée de −18,24 (IC à 95 % de −28,11 à −8,38) · I² = 40,9 %",
+            "en": "Fatigue · weighted mean difference −18.24 (95% CI −28.11 to −8.38) · I² = 40.9%"
+          },
+          "i2": 40.9
+        }
+      ]
+    },
+    {
+      "slug": "serum-immunoglobulin-a",
+      "entity": "37a8acaa-f0d2-4383-a747-0c938dfa780c",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — que rapporte la phytothérapie chinoise sur les IgA sériques ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal studies show for serum IgA?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus haute. Sous-groupe — estimation plus haute.",
+        "en": "Overall — higher estimate. Subgroup — higher estimate."
+      },
+      "limits": {
+        "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+        "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+          "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+        },
+        {
+          "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "21c33c582ab33487",
+          "relation": "094b9a5c-b28d-475e-9e93-2c22b3ec2c43",
+          "revision": "2185b3d6-2d67-497e-ac04-b61f580ed1be",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "snapshot",
+          "block": "T4",
+          "position": 43,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "87a402441d23ebc0ec0ed5ab492ea3384ce02c9dea3bba8eb5a229b58a1907a7",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 43 · colonne 4",
+            "en": "TABLE 4 · row 43 · column 4"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Toutes durées",
+            "en": "All durations"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne pondérée de 0,31 (IC à 95 % de 0,18 à 0,43) · I² = 75,9 %",
+            "en": "Overall · weighted mean difference 0.31 (95% CI 0.18 to 0.43) · I² = 75.9%"
+          },
+          "i2": 75.9
+        },
+        {
+          "claim": "21c33c582ab33487",
+          "relation": "277b3c12-349f-48c1-8832-3879bff8a7b9",
+          "revision": "11cdea90-6825-41ae-8987-7605d97191db",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T4",
+          "position": 45,
+          "column": null,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "8f7cd5de17c69a00c18eab7ff7d0bae8591d9354d1e4b56f8d7daa2cab3fc425",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 45",
+            "en": "TABLE 4 · row 45"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "31 à 60 jours",
+            "en": "31–60 days"
+          },
+          "finding": {
+            "fr": "Sous-groupe · différence moyenne pondérée de 0,38 (IC à 95 % de 0,23 à 0,54) · I² = 73,2 %",
+            "en": "Subgroup · weighted mean difference 0.38 (95% CI 0.23 to 0.54) · I² = 73.2%"
+          },
+          "i2": 73.2
+        }
+      ]
+    },
+    {
+      "slug": "serum-immunoglobulin-g",
+      "entity": "38fac0f4-6d85-42ac-bfab-a80c24030c7f",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — que rapporte la phytothérapie chinoise sur les IgG sériques ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal studies show for serum IgG?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus haute. Sous-groupe — estimation plus haute.",
+        "en": "Overall — higher estimate. Subgroup — higher estimate."
+      },
+      "limits": {
+        "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+        "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+          "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+        },
+        {
+          "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9bc52c0126dfcf67",
+          "relation": "a33f01f2-64e9-4e34-bff5-a0e199f87274",
+          "revision": "538749b8-3058-49ee-99c3-fa6b925d02c1",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "snapshot",
+          "block": "T4",
+          "position": 49,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "47c0798d8d5d7a35e30576ebb0dbfeb6e8406157a57e43919c5da7c40df3207a",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 49 · colonne 4",
+            "en": "TABLE 4 · row 49 · column 4"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Toutes durées",
+            "en": "All durations"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne pondérée de 2,21 (IC à 95 % de 0,90 à 3,51) · I² = 94,0 %",
+            "en": "Overall · weighted mean difference 2.21 (95% CI 0.90 to 3.51) · I² = 94.0%"
+          },
+          "i2": 94
+        },
+        {
+          "claim": "9bc52c0126dfcf67",
+          "relation": "5210aa0c-327d-44a5-b181-fe3716c5f124",
+          "revision": "668794f9-b982-49f1-9cf9-0aaa20f60931",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T4",
+          "position": 51,
+          "column": null,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "ef01ffdd618cf2b85122af5e04556676d3a66af0e2e10d13201a6a9e2eef133f",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 51",
+            "en": "TABLE 4 · row 51"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "31 à 60 jours",
+            "en": "31–60 days"
+          },
+          "finding": {
+            "fr": "Sous-groupe · différence moyenne pondérée de 1,30 (IC à 95 % de 0,23 à 2,38) · I² = 80,5 %",
+            "en": "Subgroup · weighted mean difference 1.30 (95% CI 0.23 to 2.38) · I² = 80.5%"
+          },
+          "i2": 80.5
+        }
+      ]
+    },
+    {
+      "slug": "serum-immunoglobulin-m",
+      "entity": "f53d23d9-3dc6-4d42-aab9-a5854ddc37cf",
+      "question": {
+        "fr": "Syndrome de fatigue chronique — que rapporte la phytothérapie chinoise sur les IgM sériques ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal studies show for serum IgM?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus haute. Sous-groupe — estimation plus haute.",
+        "en": "Overall — higher estimate. Subgroup — higher estimate."
+      },
+      "limits": {
+        "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+        "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être.",
+          "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement."
+        },
+        {
+          "fr": "Préparations hétérogènes. Certains sous-groupes recoupent le total. Les biomarqueurs ne permettent pas de conclure à un mieux-être. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Formulations vary. Some subsets overlap the total. Biomarkers cannot establish symptom improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bb10770397d80f70",
+          "relation": "fae94292-60e7-4b70-92ce-bcd78e7695e0",
+          "revision": "b2b0e3a2-9dc3-4cd4-b2e4-c9ea99c2894c",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "snapshot",
+          "block": "T4",
+          "position": 55,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "3dd28cdd9af339fd977949ecac9d77a4232a7fdedded0184f2f3cc8894dc6003",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 55 · colonne 4",
+            "en": "TABLE 4 · row 55 · column 4"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "Toutes durées",
+            "en": "All durations"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne pondérée de 0,20 (IC à 95 % de 0,10 à 0,29) · I² = 69,3 %",
+            "en": "Overall · weighted mean difference 0.20 (95% CI 0.10 to 0.29) · I² = 69.3%"
+          },
+          "i2": 69.3
+        },
+        {
+          "claim": "bb10770397d80f70",
+          "relation": "45a9a58c-751e-4dcb-bb38-bb9c9b82ff1e",
+          "revision": "a3b2859f-1b96-4ac7-b0e0-9ca5a7a4adff",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T4",
+          "position": 57,
+          "column": null,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "296bfd5d311e9ad5bd7be73ba987fb695d954e41adcf61611eca53c068ccb1b6",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 57",
+            "en": "TABLE 4 · row 57"
+          },
+          "comparator": {
+            "fr": "Médecine occidentale",
+            "en": "Western medicine"
+          },
+          "timeframe": {
+            "fr": "31 à 60 jours",
+            "en": "31–60 days"
+          },
+          "finding": {
+            "fr": "Sous-groupe · différence moyenne pondérée de 0,24 (IC à 95 % de 0,16 à 0,33) · I² = 25,4 %",
+            "en": "Subgroup · weighted mean difference 0.24 (95% CI 0.16 to 0.33) · I² = 25.4%"
+          },
+          "i2": 25.4
+        }
+      ]
+    },
+    {
+      "slug": "vitamin-c",
+      "entity": "14ecbe45-a5ec-4a4e-8bc9-603e6a629486",
+      "question": {
+        "fr": "Fibromyalgie ou fatigue chronique — quels niveaux circulants de vitamine C ?",
+        "en": "Fibromyalgia or chronic fatigue — how did circulating vitamin C levels compare?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Ensemble et Études de meilleure qualité), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall and Higher-quality studies), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Mesures observationnelles avec sous-groupes imbriqués. Ces résultats ne testent pas une supplémentation. La comparaison du calcium concerne uniquement la fibromyalgie.",
+        "en": "Observational measurements with nested subsets. These data do not test supplementation. Calcium data concern fibromyalgia only."
+      },
+      "alerts": [
+        {
+          "fr": "Mesures observationnelles avec sous-groupes imbriqués. Ces résultats ne testent pas une supplémentation. La comparaison du calcium concerne uniquement la fibromyalgie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Observational measurements with nested subsets. These data do not test supplementation. Calcium data concern fibromyalgia only. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "88be472799945247",
+          "relation": "aee5bce1-9cf3-4ec9-adfc-db232bae6152",
+          "revision": "f7883554-b043-4306-baf5-1c0086fb8500",
+          "source": "13f836c6-e0f8-454d-8b0e-3fab88fa8a91",
+          "sourceRevision": "e83475a2-dc05-496f-b47b-6aa15a48f1b1",
+          "pmid": "28453534",
+          "pmcid": "PMC5409455",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec019",
+          "position": 1,
+          "column": null,
+          "document": "2d3dcf12c142aade10cb1023d155a2da6a788dd4380e5fac47f356f3f1300ec9",
+          "excerpt": "5bd427b4b1db1689320e8c2b2ffa8d64d44c2b1a2212f533429cdd93f464e381",
+          "direction": "neutral",
+          "author": "Joustra",
+          "year": "2017",
+          "locator": {
+            "fr": "Meta-analysis · ¶ 1",
+            "en": "Meta-analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne standardisée de −0,55 (IC à 95 % de −1,38 à 0,28) · I² = 88,5 %",
+            "en": "Overall · standardised mean difference −0.55 (95% CI −1.38 to 0.28) · I² = 88.5%"
+          },
+          "i2": 88.5
+        },
+        {
+          "claim": "767fb8d01e403bf0",
+          "relation": "6dc1623b-328c-4307-b606-7ebf566d804d",
+          "revision": "0994b335-631b-4dd3-8703-513b66c51ea1",
+          "source": "13f836c6-e0f8-454d-8b0e-3fab88fa8a91",
+          "sourceRevision": "e83475a2-dc05-496f-b47b-6aa15a48f1b1",
+          "pmid": "28453534",
+          "pmcid": "PMC5409455",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec020",
+          "position": 1,
+          "column": null,
+          "document": "2d3dcf12c142aade10cb1023d155a2da6a788dd4380e5fac47f356f3f1300ec9",
+          "excerpt": "74418fbb1a9d59c09f3953e084942c59fa2808422473811babd168a129e04553",
+          "direction": "neutral",
+          "author": "Joustra",
+          "year": "2017",
+          "locator": {
+            "fr": "Subgroup analyses · ¶ 1",
+            "en": "Subgroup analyses · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Études de meilleure qualité · différence moyenne standardisée de −0,78 (IC à 95 % de −1,95 à 0,39) · I² non vérifié pour cette estimation",
+            "en": "Higher-quality studies · standardised mean difference −0.78 (95% CI −1.95 to 0.39) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "calcium",
+      "entity": "7c7a9481-d6b2-4ac3-a7db-8cd979ada7e0",
+      "question": {
+        "fr": "Fibromyalgie ou fatigue chronique — quels niveaux circulants de calcium ?",
+        "en": "Fibromyalgia or chronic fatigue — how did circulating calcium levels compare?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Ensemble et Études de meilleure qualité), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall and Higher-quality studies), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Mesures observationnelles avec sous-groupes imbriqués. Ces résultats ne testent pas une supplémentation. La comparaison du calcium concerne uniquement la fibromyalgie.",
+        "en": "Observational measurements with nested subsets. These data do not test supplementation. Calcium data concern fibromyalgia only."
+      },
+      "alerts": [
+        {
+          "fr": "Mesures observationnelles avec sous-groupes imbriqués. Ces résultats ne testent pas une supplémentation. La comparaison du calcium concerne uniquement la fibromyalgie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Observational measurements with nested subsets. These data do not test supplementation. Calcium data concern fibromyalgia only. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "002b0c715ee15ebc",
+          "relation": "1b05cd68-4adb-4307-884c-38e9d0462377",
+          "revision": "8cac683a-9525-47ef-bece-64c5bd944625",
+          "source": "13f836c6-e0f8-454d-8b0e-3fab88fa8a91",
+          "sourceRevision": "e83475a2-dc05-496f-b47b-6aa15a48f1b1",
+          "pmid": "28453534",
+          "pmcid": "PMC5409455",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec019",
+          "position": 1,
+          "column": null,
+          "document": "2d3dcf12c142aade10cb1023d155a2da6a788dd4380e5fac47f356f3f1300ec9",
+          "excerpt": "5bd427b4b1db1689320e8c2b2ffa8d64d44c2b1a2212f533429cdd93f464e381",
+          "direction": "neutral",
+          "author": "Joustra",
+          "year": "2017",
+          "locator": {
+            "fr": "Meta-analysis · ¶ 1",
+            "en": "Meta-analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne standardisée de −0,15 (IC à 95 % de −0,50 à 0,19) · I² non vérifié pour cette estimation",
+            "en": "Overall · standardised mean difference −0.15 (95% CI −0.50 to 0.19) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b6ca912cfefe79d3",
+          "relation": "342ba6cf-827c-416e-a033-dcd1563a371e",
+          "revision": "5832cb04-e0cc-4d73-8cb5-d1e8423315b6",
+          "source": "13f836c6-e0f8-454d-8b0e-3fab88fa8a91",
+          "sourceRevision": "e83475a2-dc05-496f-b47b-6aa15a48f1b1",
+          "pmid": "28453534",
+          "pmcid": "PMC5409455",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec020",
+          "position": 1,
+          "column": null,
+          "document": "2d3dcf12c142aade10cb1023d155a2da6a788dd4380e5fac47f356f3f1300ec9",
+          "excerpt": "74418fbb1a9d59c09f3953e084942c59fa2808422473811babd168a129e04553",
+          "direction": "neutral",
+          "author": "Joustra",
+          "year": "2017",
+          "locator": {
+            "fr": "Subgroup analyses · ¶ 1",
+            "en": "Subgroup analyses · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Études de meilleure qualité · différence moyenne standardisée de 0,18 (IC à 95 % de −0,18 à 0,54) · I² non vérifié pour cette estimation",
+            "en": "Higher-quality studies · standardised mean difference 0.18 (95% CI −0.18 to 0.54) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "magnesium",
+      "entity": "a9b00c16-a694-4e39-b8d6-c38596aae52a",
+      "question": {
+        "fr": "Fibromyalgie ou fatigue chronique — quels niveaux circulants de magnésium ?",
+        "en": "Fibromyalgia or chronic fatigue — how did circulating magnesium levels compare?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Ensemble et Fibromyalgie seule), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall and Fibromyalgia only), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Mesures observationnelles avec sous-groupes imbriqués. Ces résultats ne testent pas une supplémentation. La comparaison du calcium concerne uniquement la fibromyalgie.",
+        "en": "Observational measurements with nested subsets. These data do not test supplementation. Calcium data concern fibromyalgia only."
+      },
+      "alerts": [
+        {
+          "fr": "Mesures observationnelles avec sous-groupes imbriqués. Ces résultats ne testent pas une supplémentation. La comparaison du calcium concerne uniquement la fibromyalgie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Observational measurements with nested subsets. These data do not test supplementation. Calcium data concern fibromyalgia only. Full-text location matched by numbers, pending graph verification."
+        },
+        {
+          "fr": "Mesures observationnelles avec sous-groupes imbriqués. Ces résultats ne testent pas une supplémentation. La comparaison du calcium concerne uniquement la fibromyalgie.",
+          "en": "Observational measurements with nested subsets. These data do not test supplementation. Calcium data concern fibromyalgia only."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f90fb8949ddf1292",
+          "relation": "b0a7d574-02f1-4430-8846-a398f62ab35b",
+          "revision": "c029f9cd-54f7-4efd-90c6-a72316f423ca",
+          "source": "13f836c6-e0f8-454d-8b0e-3fab88fa8a91",
+          "sourceRevision": "e83475a2-dc05-496f-b47b-6aa15a48f1b1",
+          "pmid": "28453534",
+          "pmcid": "PMC5409455",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec019",
+          "position": 1,
+          "column": null,
+          "document": "2d3dcf12c142aade10cb1023d155a2da6a788dd4380e5fac47f356f3f1300ec9",
+          "excerpt": "5bd427b4b1db1689320e8c2b2ffa8d64d44c2b1a2212f533429cdd93f464e381",
+          "direction": "neutral",
+          "author": "Joustra",
+          "year": "2017",
+          "locator": {
+            "fr": "Meta-analysis · ¶ 1",
+            "en": "Meta-analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne standardisée de −0,59 (IC à 95 % de −1,33 à 0,15) · I² non vérifié pour cette estimation",
+            "en": "Overall · standardised mean difference −0.59 (95% CI −1.33 to 0.15) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2f44a3b8cfe91851",
+          "relation": "c2ee2906-e1d3-4474-9f85-523229db906c",
+          "revision": "16569d7c-22d3-4300-a722-1f26268945d1",
+          "source": "13f836c6-e0f8-454d-8b0e-3fab88fa8a91",
+          "sourceRevision": "e83475a2-dc05-496f-b47b-6aa15a48f1b1",
+          "pmid": "28453534",
+          "pmcid": "PMC5409455",
+          "anchorOrigin": "snapshot",
+          "block": "sec020",
+          "position": 2,
+          "column": null,
+          "document": "2d3dcf12c142aade10cb1023d155a2da6a788dd4380e5fac47f356f3f1300ec9",
+          "excerpt": "367d8dac33bddd6c3ff76734910c0268aa0dc8fee920fadaadb756c36ad0e88a",
+          "direction": "neutral",
+          "author": "Joustra",
+          "year": "2017",
+          "locator": {
+            "fr": "Subgroup analyses · ¶ 2",
+            "en": "Subgroup analyses · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Fibromyalgie seule · différence moyenne standardisée de −0,51 (IC à 95 % de −1,34 à 0,32) · I² non vérifié pour cette estimation",
+            "en": "Fibromyalgia only · standardised mean difference −0.51 (95% CI −1.34 to 0.32) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

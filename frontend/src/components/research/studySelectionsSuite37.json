@@ -1,0 +1,477 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "9c4aa3580a794499ba8a1d5fee22b786d1a7a68b6d0ad85a22235ce2fbf1663b",
+  "topics": [
+    {
+      "slug": "acupuncture-plus-moxibustion",
+      "entity": "1a6ffab7-4595-4e6b-9895-932292df56cf",
+      "question": {
+        "fr": "Intestin irritable et acupuncture et moxibustion — que montrent les essais ?",
+        "en": "IBS and acupuncture and moxibustion — what do trials show?"
+      },
+      "answer": {
+        "fr": "Réponse clinique face à Pinavérium — écart incertain. Réponse clinique face à Lopéramide — fréquence supérieure.",
+        "en": "Clinical response vs Pinaverium — uncertain difference. Clinical response vs Loperamide — higher frequency."
+      },
+      "limits": {
+        "fr": "Essais en Chine, souvent dans le SII avec diarrhée. Plusieurs niveaux d’amélioration sont regroupés dans la réponse globale.",
+        "en": "Chinese trials, often in diarrhoea-predominant IBS. Global response pools multiple levels of improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Essais en Chine, souvent dans le SII avec diarrhée. Plusieurs niveaux d’amélioration sont regroupés dans la réponse globale. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Chinese trials, often in diarrhoea-predominant IBS. Global response pools multiple levels of improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8c3d37f4e7430b0c",
+          "relation": "6669a72d-1801-49e6-9fce-b7bbf89441ea",
+          "revision": "95ce8199-95c4-4ffc-8482-1174c7158faf",
+          "source": "a39859c0-106a-4d40-92bb-6e3e8541db42",
+          "sourceRevision": "79397c83-ca9c-455a-bfa6-d121ad3497d2",
+          "pmid": "30719074",
+          "pmcid": "PMC6348567",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "table4-1756284818820438",
+          "position": 2,
+          "column": null,
+          "document": "cfe28eabfaddccbe67c46a4422c155dff54b624db98fcc1d2cb1615e15070639",
+          "excerpt": "2b325e3359724574ce9fdf9815a67523c07b3afa67de01c03f5a70e9a03b968f",
+          "direction": "neutral",
+          "author": "Wu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 2",
+            "en": "Table 4 · row 2"
+          },
+          "comparator": {
+            "fr": "Pinavérium",
+            "en": "Pinaverium"
+          },
+          "timeframe": {
+            "fr": "14 à 56 jours",
+            "en": "14–56 days"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,13 (IC à 95 % de 0,91 à 1,40) · I² non vérifié pour cette estimation",
+            "en": "Clinical response · risk ratio 1.13 (95% CI 0.91 to 1.40) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "85d5ac7fd7242c0c",
+          "relation": "2b79b17f-90ef-41ee-9d02-ce10d0ede67d",
+          "revision": "ff65826f-6742-414b-bf71-424e19b6fd0f",
+          "source": "a39859c0-106a-4d40-92bb-6e3e8541db42",
+          "sourceRevision": "79397c83-ca9c-455a-bfa6-d121ad3497d2",
+          "pmid": "30719074",
+          "pmcid": "PMC6348567",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "table4-1756284818820438",
+          "position": 11,
+          "column": null,
+          "document": "cfe28eabfaddccbe67c46a4422c155dff54b624db98fcc1d2cb1615e15070639",
+          "excerpt": "3fb4f45c6ebca2952d9f8f56f63f9d0b52e515ed2d5003bf0ae4cd8179f69efb",
+          "direction": "supports",
+          "author": "Wu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 11",
+            "en": "Table 4 · row 11"
+          },
+          "comparator": {
+            "fr": "Lopéramide",
+            "en": "Loperamide"
+          },
+          "timeframe": {
+            "fr": "14 à 56 jours",
+            "en": "14–56 days"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,29 (IC à 95 % de 1,09 à 1,52) · I² = 12,0 %",
+            "en": "Clinical response · risk ratio 1.29 (95% CI 1.09 to 1.52) · I² = 12.0%"
+          },
+          "i2": 12
+        }
+      ]
+    },
+    {
+      "slug": "manual-acupuncture",
+      "entity": "bdf5f636-345c-41d0-90d4-eb9c4204123f",
+      "question": {
+        "fr": "Intestin irritable et acupuncture manuelle — que montrent les essais ?",
+        "en": "IBS and manual acupuncture — what do trials show?"
+      },
+      "answer": {
+        "fr": "Réponse clinique face à Pinavérium — fréquence supérieure. Réponse clinique face à Trimébutine — fréquence supérieure.",
+        "en": "Clinical response vs Pinaverium — higher frequency. Clinical response vs Trimebutine — higher frequency."
+      },
+      "limits": {
+        "fr": "Essais en Chine, souvent dans le SII avec diarrhée. Plusieurs niveaux d’amélioration sont regroupés dans la réponse globale.",
+        "en": "Chinese trials, often in diarrhoea-predominant IBS. Global response pools multiple levels of improvement."
+      },
+      "alerts": [
+        {
+          "fr": "Essais en Chine, souvent dans le SII avec diarrhée. Plusieurs niveaux d’amélioration sont regroupés dans la réponse globale. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Chinese trials, often in diarrhoea-predominant IBS. Global response pools multiple levels of improvement. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "50c0f374e7e41b34",
+          "relation": "c369d9f1-8e70-4bce-b589-fd7576727d08",
+          "revision": "84423530-badc-4059-bc5a-4830acf0aaa1",
+          "source": "a39859c0-106a-4d40-92bb-6e3e8541db42",
+          "sourceRevision": "79397c83-ca9c-455a-bfa6-d121ad3497d2",
+          "pmid": "30719074",
+          "pmcid": "PMC6348567",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "table4-1756284818820438",
+          "position": 5,
+          "column": null,
+          "document": "cfe28eabfaddccbe67c46a4422c155dff54b624db98fcc1d2cb1615e15070639",
+          "excerpt": "0ac2fab3947f7b59696db459a4260343f277c16ac9bbc4cfcc380075913acd53",
+          "direction": "supports",
+          "author": "Wu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 5",
+            "en": "Table 4 · row 5"
+          },
+          "comparator": {
+            "fr": "Pinavérium",
+            "en": "Pinaverium"
+          },
+          "timeframe": {
+            "fr": "14 à 56 jours",
+            "en": "14–56 days"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,16 (IC à 95 % de 1,07 à 1,27) · I² = 0,0 %",
+            "en": "Clinical response · risk ratio 1.16 (95% CI 1.07 to 1.27) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "abfefaadd0e88043",
+          "relation": "8383b470-0cbf-40a0-b654-e43b5949d64f",
+          "revision": "403fba92-6124-402d-a875-a201341933f0",
+          "source": "a39859c0-106a-4d40-92bb-6e3e8541db42",
+          "sourceRevision": "79397c83-ca9c-455a-bfa6-d121ad3497d2",
+          "pmid": "30719074",
+          "pmcid": "PMC6348567",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "table4-1756284818820438",
+          "position": 9,
+          "column": null,
+          "document": "cfe28eabfaddccbe67c46a4422c155dff54b624db98fcc1d2cb1615e15070639",
+          "excerpt": "3664b7c745105bf35d136d609a82937172b6270eb4dd8ffd50cf4ef021a5f4a5",
+          "direction": "supports",
+          "author": "Wu",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 9",
+            "en": "Table 4 · row 9"
+          },
+          "comparator": {
+            "fr": "Trimébutine",
+            "en": "Trimebutine"
+          },
+          "timeframe": {
+            "fr": "14 à 56 jours",
+            "en": "14–56 days"
+          },
+          "finding": {
+            "fr": "Réponse clinique · risque relatif de 1,25 (IC à 95 % de 1,05 à 1,49) · I² = 0,0 %",
+            "en": "Clinical response · risk ratio 1.25 (95% CI 1.05 to 1.49) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "serum-albumin",
+      "entity": "1e00b547-13f5-44ef-95e4-239db41d152f",
+      "question": {
+        "fr": "Intestin irritable — quelle différence pour l’albumine dans le sang ?",
+        "en": "IBS — how did blood albumin compare?"
+      },
+      "answer": {
+        "fr": "Concentration face à Maladie organique — estimation plus haute. Concentration face à Témoins sains — écart incertain.",
+        "en": "Level vs Organic disease — higher estimate. Level vs Healthy controls — uncertain difference."
+      },
+      "limits": {
+        "fr": "Comparaisons biologiques de groupes. Elles ne déterminent ni seuil clinique ni performance diagnostique individuelle.",
+        "en": "Group biomarker comparisons cannot establish clinical thresholds or individual diagnostic performance."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons biologiques de groupes. Elles ne déterminent ni seuil clinique ni performance diagnostique individuelle. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Group biomarker comparisons cannot establish clinical thresholds or individual diagnostic performance. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5cf720c328118c8d",
+          "relation": "73938829-6313-44e7-bb4b-cd3d1a6b50c9",
+          "revision": "c3885637-e0cd-4d41-a8d0-2227df2a5210",
+          "source": "fd442d61-52a9-4886-be39-ae44ab7f8997",
+          "sourceRevision": "95ca0af7-784b-4480-9cf6-e1fadecf3a81",
+          "pmid": "41793943",
+          "pmcid": "PMC12992513",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tbl4",
+          "position": 1,
+          "column": null,
+          "document": "e4ed2ef5a8f08ca23f5f4fd9cdaeb6097ad7a295816d9071314f5463e57f3d39",
+          "excerpt": "fca6242f87803730f782cb5c589e097d77a1d578e9c00fefdce49742dc2b5b35",
+          "direction": "supports",
+          "author": "Burns",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 1",
+            "en": "Table 4 · row 1"
+          },
+          "comparator": {
+            "fr": "Maladie organique",
+            "en": "Organic disease"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Concentration · différence moyenne standardisée de 2,15 (IC à 95 % de 0,20 à 4,11) · I² = 98,28 %",
+            "en": "Level · standardised mean difference 2.15 (95% CI 0.20 to 4.11) · I² = 98.28%"
+          },
+          "i2": 98.28
+        },
+        {
+          "claim": "5cf720c328118c8d",
+          "relation": "6d920a11-b115-4e1c-b94f-69251a6d9fa5",
+          "revision": "3c4ffa78-7635-4938-912a-c9d3cf2f8c13",
+          "source": "fd442d61-52a9-4886-be39-ae44ab7f8997",
+          "sourceRevision": "95ca0af7-784b-4480-9cf6-e1fadecf3a81",
+          "pmid": "41793943",
+          "pmcid": "PMC12992513",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tbl1",
+          "position": 2,
+          "column": null,
+          "document": "e4ed2ef5a8f08ca23f5f4fd9cdaeb6097ad7a295816d9071314f5463e57f3d39",
+          "excerpt": "4dc1e2bb4b0d48c21c571b598b41175786a4ac1171837d89fa68b980194eaaa5",
+          "direction": "neutral",
+          "author": "Burns",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 2",
+            "en": "Table 1 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Concentration · différence moyenne standardisée de −0,21 (IC à 95 % de −0,48 à 0,05) · I² = 57,84 %",
+            "en": "Level · standardised mean difference −0.21 (95% CI −0.48 to 0.05) · I² = 57.84%"
+          },
+          "i2": 57.84
+        }
+      ]
+    },
+    {
+      "slug": "blood-zonulin",
+      "entity": "18418e8e-e376-49d7-97eb-31ec8d5a6d04",
+      "question": {
+        "fr": "Intestin irritable — quelle différence pour la zonuline dans le sang ?",
+        "en": "IBS — how did blood zonulin compare?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Concentration ».",
+        "en": "Neither analysis shows a clear difference for Level."
+      },
+      "limits": {
+        "fr": "Comparaisons biologiques de groupes. Elles ne déterminent ni seuil clinique ni performance diagnostique individuelle.",
+        "en": "Group biomarker comparisons cannot establish clinical thresholds or individual diagnostic performance."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons biologiques de groupes. Elles ne déterminent ni seuil clinique ni performance diagnostique individuelle. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Group biomarker comparisons cannot establish clinical thresholds or individual diagnostic performance. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2e12d182d8aacbe7",
+          "relation": "39cf50b2-8cd1-48fe-8725-937f540648f8",
+          "revision": "fe0f6c58-853b-40b4-809e-db8ec22c3df6",
+          "source": "fd442d61-52a9-4886-be39-ae44ab7f8997",
+          "sourceRevision": "95ca0af7-784b-4480-9cf6-e1fadecf3a81",
+          "pmid": "41793943",
+          "pmcid": "PMC12992513",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tbl1",
+          "position": 3,
+          "column": null,
+          "document": "e4ed2ef5a8f08ca23f5f4fd9cdaeb6097ad7a295816d9071314f5463e57f3d39",
+          "excerpt": "5387f91985c3de6aaf1541ccf789619d5baa27a321f33b39e4445419b39c495e",
+          "direction": "neutral",
+          "author": "Burns",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 3",
+            "en": "Table 1 · row 3"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Concentration · différence moyenne standardisée de 0,54 (IC à 95 % de −0,10 à 1,18) · I² = 93,53 %",
+            "en": "Level · standardised mean difference 0.54 (95% CI −0.10 to 1.18) · I² = 93.53%"
+          },
+          "i2": 93.53
+        },
+        {
+          "claim": "2e12d182d8aacbe7",
+          "relation": "6ce18dd4-b23e-4397-a7cb-e08bdc77a5b2",
+          "revision": "2cee2873-c872-46a2-b79c-00b66398a784",
+          "source": "fd442d61-52a9-4886-be39-ae44ab7f8997",
+          "sourceRevision": "95ca0af7-784b-4480-9cf6-e1fadecf3a81",
+          "pmid": "41793943",
+          "pmcid": "PMC12992513",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tbl4",
+          "position": 5,
+          "column": null,
+          "document": "e4ed2ef5a8f08ca23f5f4fd9cdaeb6097ad7a295816d9071314f5463e57f3d39",
+          "excerpt": "a7e938a150f395c94710f8c6444350cd101fc447df7d91a6068e8e777bcb253f",
+          "direction": "neutral",
+          "author": "Burns",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 5",
+            "en": "Table 4 · row 5"
+          },
+          "comparator": {
+            "fr": "Maladie organique",
+            "en": "Organic disease"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Concentration · différence moyenne standardisée de −0,23 (IC à 95 % de −0,56 à 0,09) · I² = 64,6 %",
+            "en": "Level · standardised mean difference −0.23 (95% CI −0.56 to 0.09) · I² = 64.6%"
+          },
+          "i2": 64.6
+        }
+      ]
+    },
+    {
+      "slug": "anti-cdtb-antibodies",
+      "entity": "2e494e17-7076-4a11-aeaa-8a119d72ad5e",
+      "question": {
+        "fr": "Intestin irritable — quelle différence pour les anticorps anti-CdtB dans le sang ?",
+        "en": "IBS — how did blood anti-CdtB antibodies compare?"
+      },
+      "answer": {
+        "fr": "Aucune des deux analyses ne montre d’écart net pour le critère « Concentration ».",
+        "en": "Neither analysis shows a clear difference for Level."
+      },
+      "limits": {
+        "fr": "Comparaisons biologiques de groupes. Elles ne déterminent ni seuil clinique ni performance diagnostique individuelle.",
+        "en": "Group biomarker comparisons cannot establish clinical thresholds or individual diagnostic performance."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons biologiques de groupes. Elles ne déterminent ni seuil clinique ni performance diagnostique individuelle. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Group biomarker comparisons cannot establish clinical thresholds or individual diagnostic performance. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0d349d7558753013",
+          "relation": "d1c390c0-4e2f-4393-ae1b-2513d7ae27b7",
+          "revision": "9735723d-de5d-44de-9aa0-2eb64bf5f927",
+          "source": "fd442d61-52a9-4886-be39-ae44ab7f8997",
+          "sourceRevision": "95ca0af7-784b-4480-9cf6-e1fadecf3a81",
+          "pmid": "41793943",
+          "pmcid": "PMC12992513",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tbl1",
+          "position": 6,
+          "column": null,
+          "document": "e4ed2ef5a8f08ca23f5f4fd9cdaeb6097ad7a295816d9071314f5463e57f3d39",
+          "excerpt": "29b0a12fdfbb490eb0291f3ff0c84bde9517783a3be70fb746b5c0ebce1b9469",
+          "direction": "neutral",
+          "author": "Burns",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 6",
+            "en": "Table 1 · row 6"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Concentration · différence moyenne standardisée de 0,34 (IC à 95 % de −0,20 à 0,88) · I² = 91,64 %",
+            "en": "Level · standardised mean difference 0.34 (95% CI −0.20 to 0.88) · I² = 91.64%"
+          },
+          "i2": 91.64
+        },
+        {
+          "claim": "0d349d7558753013",
+          "relation": "e3700e57-6735-41af-b344-745451b05d23",
+          "revision": "b380fad5-075a-4283-b213-99c3732df176",
+          "source": "fd442d61-52a9-4886-be39-ae44ab7f8997",
+          "sourceRevision": "95ca0af7-784b-4480-9cf6-e1fadecf3a81",
+          "pmid": "41793943",
+          "pmcid": "PMC12992513",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tbl4",
+          "position": 2,
+          "column": null,
+          "document": "e4ed2ef5a8f08ca23f5f4fd9cdaeb6097ad7a295816d9071314f5463e57f3d39",
+          "excerpt": "e2574cd51498e65cae405cb7d31d582b85c9d882d294c7b32d437ab1fdc42633",
+          "direction": "neutral",
+          "author": "Burns",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 4 · ligne 2",
+            "en": "Table 4 · row 2"
+          },
+          "comparator": {
+            "fr": "Maladie organique",
+            "en": "Organic disease"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Concentration · différence moyenne standardisée de 0,40 (IC à 95 % de −0,02 à 0,82) · I² = 90,46 %",
+            "en": "Level · standardised mean difference 0.40 (95% CI −0.02 to 0.82) · I² = 90.46%"
+          },
+          "i2": 90.46
+        }
+      ]
+    }
+  ]
+}

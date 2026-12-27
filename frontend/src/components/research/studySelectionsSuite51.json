@@ -1,0 +1,1139 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "82d39b09fded3f7894249120f6eb7f3a02908ccd01b3c245cff8c066b1ff80b9",
+  "topics": [
+    {
+      "slug": "emotional-well-being",
+      "entity": "d4d892cd-2c44-4fc2-8373-1375fc5b3a4b",
+      "question": {
+        "fr": "Endométriose sous rélugolix — que montre le domaine bien-être émotionnel de l’EHP-30 ?",
+        "en": "Endometriosis on relugolix — what does the EHP-30 emotional well-being domain show?"
+      },
+      "answer": {
+        "fr": "Ensemble — amélioration plus marquée. Monothérapie 40 mg — écart incertain.",
+        "en": "Overall — greater improvement. 40 mg monotherapy — uncertain difference."
+      },
+      "limits": {
+        "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs. Le résumé décrit un placebo alors que les témoins varient.",
+        "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators. The abstract describes placebo despite mixed controls."
+      },
+      "alerts": [
+        {
+          "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs. Le résumé décrit un placebo alors que les témoins varient. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators. The abstract describes placebo despite mixed controls. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "de0d8763967919c4",
+          "relation": "74674151-0503-4a50-a32a-c2f90430332d",
+          "revision": "54813f61-bca6-43d5-9027-d95f84ac3498",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "02b5bf5f46e456f8b40e0c4ae647bef929a7b1711075e19f55d61167e459dd7c",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Comparateurs multiples",
+            "en": "Mixed comparators"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne de 5,71 (IC à 95 % de 1,87 à 9,55) · I² non vérifié pour cette estimation",
+            "en": "Overall · mean difference 5.71 (95% CI 1.87 to 9.55) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a83dd6ed123197a7",
+          "relation": "35e655a7-39ac-412e-be4f-569d4e084d71",
+          "revision": "b66476c6-b171-4996-bdd7-31c9b0de1e6b",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3_11",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "4279901ac66e256b99da91094798751c25948c05ff9f2920f74a8c72143a34eb",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Meta-analysis of relugolix’s effect on EHP-30 emotional well-being domain · ¶ 1",
+            "en": "Meta-analysis of relugolix’s effect on EHP-30 emotional well-being domain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Leuproréline",
+            "en": "Leuprorelin"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Monothérapie 40 mg · différence moyenne de 1,03 (IC à 95 % de −2,47 à 4,53) · I² non vérifié pour cette estimation",
+            "en": "40 mg monotherapy · mean difference 1.03 (95% CI −2.47 to 4.53) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "social-support",
+      "entity": "89c057ed-4cce-4148-91b9-2d6e2802d67f",
+      "question": {
+        "fr": "Endométriose sous rélugolix — que montre le domaine soutien social de l’EHP-30 ?",
+        "en": "Endometriosis on relugolix — what does the EHP-30 social support domain show?"
+      },
+      "answer": {
+        "fr": "Ensemble — amélioration plus marquée. Monothérapie 40 mg — écart incertain.",
+        "en": "Overall — greater improvement. 40 mg monotherapy — uncertain difference."
+      },
+      "limits": {
+        "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs.",
+        "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators."
+      },
+      "alerts": [
+        {
+          "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2f1cc84ee265991e",
+          "relation": "97450240-773f-460e-a8d1-5457624c348a",
+          "revision": "898cf57b-fc2f-41c3-acb5-b0f80e6eb180",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "02b5bf5f46e456f8b40e0c4ae647bef929a7b1711075e19f55d61167e459dd7c",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Comparateurs multiples",
+            "en": "Mixed comparators"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne de 6,40 (IC à 95 % de 0,88 à 11,93) · I² non vérifié pour cette estimation",
+            "en": "Overall · mean difference 6.40 (95% CI 0.88 to 11.93) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "cb4462261133d498",
+          "relation": "ba2bc077-61a2-40fa-9453-77f5931542cf",
+          "revision": "27064946-db13-4517-acaa-8ccf884786ba",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3_12",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "9ec82695905107e42edffda30f0f95c54f3b96943c6ea5d1748fe32f86592877",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Meta-analysis of relugolix’s effect on EHP-30 social support domain · ¶ 1",
+            "en": "Meta-analysis of relugolix’s effect on EHP-30 social support domain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Leuproréline",
+            "en": "Leuprorelin"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Monothérapie 40 mg · différence moyenne de −0,10 (IC à 95 % de −3,60 à 3,40) · I² non vérifié pour cette estimation",
+            "en": "40 mg monotherapy · mean difference −0.10 (95% CI −3.60 to 3.40) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ehp-30-pain-domain",
+      "entity": "f94864d1-fa37-4080-95b9-b9a410d65212",
+      "question": {
+        "fr": "Endométriose sous rélugolix — que montre le domaine douleur de l’EHP-30 ?",
+        "en": "Endometriosis on relugolix — what does the EHP-30 pain domain show?"
+      },
+      "answer": {
+        "fr": "Ensemble — amélioration plus marquée. Association — amélioration plus marquée.",
+        "en": "Overall — greater improvement. Combination — greater improvement."
+      },
+      "limits": {
+        "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs.",
+        "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators."
+      },
+      "alerts": [
+        {
+          "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4fc08debc39b7028",
+          "relation": "4ac23222-8f66-4208-b0c4-0c91b4e974b7",
+          "revision": "bb3c5ce1-d68d-4fa4-96f9-573016949690",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "02b5bf5f46e456f8b40e0c4ae647bef929a7b1711075e19f55d61167e459dd7c",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Comparateurs multiples",
+            "en": "Mixed comparators"
+          },
+          "timeframe": {
+            "fr": "12 à 104 semaines dans la synthèse",
+            "en": "12–104 weeks in synthesis"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne de 6,77 (IC à 95 % de 3,15 à 10,39) · I² = 90,7 %",
+            "en": "Overall · mean difference 6.77 (95% CI 3.15 to 10.39) · I² = 90.7%"
+          },
+          "i2": 90.7
+        },
+        {
+          "claim": "508b55f116142345",
+          "relation": "3418a0b8-8baa-491f-ac08-120f817cdffd",
+          "revision": "5a3993a8-d3a9-4242-96cd-4c451ed6d7fe",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "02b5bf5f46e456f8b40e0c4ae647bef929a7b1711075e19f55d61167e459dd7c",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 à 104 semaines dans la synthèse",
+            "en": "12–104 weeks in synthesis"
+          },
+          "finding": {
+            "fr": "Association · différence moyenne de 8,86 (IC à 95 % de 5,03 à 12,69) · I² = 89,1 %",
+            "en": "Combination · mean difference 8.86 (95% CI 5.03 to 12.69) · I² = 89.1%"
+          },
+          "i2": 89.1
+        }
+      ]
+    },
+    {
+      "slug": "control-and-powerlessness",
+      "entity": "26eef726-88f5-41ae-b600-81b6dc88f6cb",
+      "question": {
+        "fr": "Endométriose sous rélugolix — que montre le domaine contrôle et impuissance de l’EHP-30 ?",
+        "en": "Endometriosis on relugolix — what does the EHP-30 control and powerlessness domain show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Ensemble et Monothérapie 40 mg), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall and 40 mg monotherapy), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs.",
+        "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators."
+      },
+      "alerts": [
+        {
+          "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "03442cce1cd3671b",
+          "relation": "6729fb55-b1f1-4d1f-9afd-fd9de1fd0b78",
+          "revision": "4e248b97-cc71-4fe7-9794-e9ea4071d5e8",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3_10",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "09d7f008d3307e8cc377c3c1f003d6c8b4e9090128052f751ca4f59196244cf3",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Meta-analysis of relugolix’s effect on EHP-30 control and powerlessness domain · ¶ 1",
+            "en": "Meta-analysis of relugolix’s effect on EHP-30 control and powerlessness domain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Comparateurs multiples",
+            "en": "Mixed comparators"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne de 7,77 (IC à 95 % de −0,96 à 16,51) · I² = 93 %",
+            "en": "Overall · mean difference 7.77 (95% CI −0.96 to 16.51) · I² = 93%"
+          },
+          "i2": 93
+        },
+        {
+          "claim": "f6a818712ac756de",
+          "relation": "fda873fc-0c20-41f0-86ed-55fdf59c12b5",
+          "revision": "591bf1ec-52bb-4205-9f48-88c958edfbe8",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3_10",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "09d7f008d3307e8cc377c3c1f003d6c8b4e9090128052f751ca4f59196244cf3",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Meta-analysis of relugolix’s effect on EHP-30 control and powerlessness domain · ¶ 1",
+            "en": "Meta-analysis of relugolix’s effect on EHP-30 control and powerlessness domain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Leuproréline",
+            "en": "Leuprorelin"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Monothérapie 40 mg · différence moyenne de −3,01 (IC à 95 % de −6,82 à 0,79) · I² = 0 %",
+            "en": "40 mg monotherapy · mean difference −3.01 (95% CI −6.82 to 0.79) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "self-image",
+      "entity": "31e8c0a9-85cd-460f-9ca5-5094d5ef40f0",
+      "question": {
+        "fr": "Endométriose sous rélugolix — que montre le domaine image de soi de l’EHP-30 ?",
+        "en": "Endometriosis on relugolix — what does the EHP-30 self-image domain show?"
+      },
+      "answer": {
+        "fr": "Ensemble — amélioration plus marquée. Monothérapie 40 mg — écart incertain.",
+        "en": "Overall — greater improvement. 40 mg monotherapy — uncertain difference."
+      },
+      "limits": {
+        "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs.",
+        "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators."
+      },
+      "alerts": [
+        {
+          "fr": "Variation du témoin moins celle du rélugolix. Une valeur positive favorise le rélugolix. Les analyses se recoupent et le résumé simplifie les comparateurs. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Control minus relugolix change. Positive values favour relugolix. Analyses overlap and the abstract simplifies comparators. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "778f6d00616c6570",
+          "relation": "b64384f9-d79d-44a1-bb63-64390bbbaf47",
+          "revision": "790e6583-e9fa-4c78-b7b9-d7f1928518b2",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "02b5bf5f46e456f8b40e0c4ae647bef929a7b1711075e19f55d61167e459dd7c",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Results · ¶ 1",
+            "en": "Results · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Comparateurs multiples",
+            "en": "Mixed comparators"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne de 6,00 (IC à 95 % de 1,03 à 10,96) · I² non vérifié pour cette estimation",
+            "en": "Overall · mean difference 6.00 (95% CI 1.03 to 10.96) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1265c00b3738fb4d",
+          "relation": "91328ee6-840c-47d4-8fc4-c3c255b831fd",
+          "revision": "8a0cac18-1b0c-4fc5-aee2-6cef931ec6bd",
+          "source": "a3ba6e7d-a22b-4cf5-af59-5bc081cd0156",
+          "sourceRevision": "84110e4c-c692-4a69-9e75-cbd154e906c1",
+          "pmid": "41089279",
+          "pmcid": "PMC12515657",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3_13",
+          "position": 1,
+          "column": null,
+          "document": "67084491c061f62285988e9d3de3bcf7129fd2d9329b2842dc44ef36da0e587f",
+          "excerpt": "9aa021d157b98e6c59dd9b65c36a6bdd83fb67d749e687398ba581d84713b849",
+          "direction": "neutral",
+          "author": "Xie",
+          "year": "2025",
+          "locator": {
+            "fr": "Meta-analysis of relugolix’s effect on EHP-30 self-image domain · ¶ 1",
+            "en": "Meta-analysis of relugolix’s effect on EHP-30 self-image domain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Leuproréline",
+            "en": "Leuprorelin"
+          },
+          "timeframe": {
+            "fr": "24 semaines",
+            "en": "24 weeks"
+          },
+          "finding": {
+            "fr": "Monothérapie 40 mg · différence moyenne de 0,91 (IC à 95 % de −2,50 à 4,33) · I² non vérifié pour cette estimation",
+            "en": "40 mg monotherapy · mean difference 0.91 (95% CI −2.50 to 4.33) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "dienogest",
+      "entity": "0108b836-314b-423a-8dc6-8dd93e5eb3dd",
+      "question": {
+        "fr": "Après chirurgie conservatrice de l’endométriose — quelles données pour le diénogest ?",
+        "en": "After conservative endometriosis surgery — what evidence was reported for dienogest?"
+      },
+      "answer": {
+        "fr": "Réponse clinique face à Danazol — fréquence supérieure. Réponse clinique face à Mifépristone — fréquence supérieure.",
+        "en": "Clinical response vs Danazol — higher frequency. Clinical response vs Mifepristone — higher frequency."
+      },
+      "limits": {
+        "fr": "Réseau chez des femmes de 20 à 40 ans. Critères composites et comparaisons indirectes. Le texte sur l’efficacité identifie mal certains comparateurs, à recouper avec le tableau 2.",
+        "en": "Network in women aged 20–40. Composite outcomes and indirect comparisons. Efficacy comparators in the text require cross-checking against Table 2."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau chez des femmes de 20 à 40 ans. Critères composites et comparaisons indirectes. Le texte sur l’efficacité identifie mal certains comparateurs, à recouper avec le tableau 2. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network in women aged 20–40. Composite outcomes and indirect comparisons. Efficacy comparators in the text require cross-checking against Table 2. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "79becb36de95f201",
+          "relation": "c7f2b3cf-81c7-493a-97cb-0ac981b24287",
+          "revision": "a50067e5-780d-433f-94a6-6b750fa8f502",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 4,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "f1f8aae65c42df4e136af757f196317f69dfdf13508a00634f7d48ed2769c90c",
+          "direction": "neutral",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 4",
+            "en": "Table 2 · row 4"
+          },
+          "comparator": {
+            "fr": "Danazol",
+            "en": "Danazol"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Réponse clinique · rapport de cotes de 5,39 (IC à 95 % de 1,03 à 28,29) · I² non vérifié pour cette estimation",
+            "en": "Clinical response · odds ratio 5.39 (95% CI 1.03 to 28.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fb68c575e8047ab9",
+          "relation": "0f4e6bc0-1c61-4919-bfd6-d52c8234312a",
+          "revision": "c102e8a6-e26e-4a73-9f2c-492781a0ed52",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 6,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "e5eb0d59b3b3d22762f711d41653a11554c3c49fb91e2235c4b07b7894c54edd",
+          "direction": "neutral",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6",
+            "en": "Table 2 · row 6"
+          },
+          "comparator": {
+            "fr": "Mifépristone",
+            "en": "Mifepristone"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Réponse clinique · rapport de cotes de 4,15 (IC à 95 % de 1,16 à 14,82) · I² non vérifié pour cette estimation",
+            "en": "Clinical response · odds ratio 4.15 (95% CI 1.16 to 14.82) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "endometriosis-recurrence",
+      "entity": "f996d7a4-2687-4622-abb6-0ece094ebca1",
+      "question": {
+        "fr": "Après chirurgie conservatrice de l’endométriose — quelles données pour la récidive ?",
+        "en": "After conservative endometriosis surgery — what evidence was reported for recurrence?"
+      },
+      "answer": {
+        "fr": "Diénogest face à Danazol — fréquence moindre. Diénogest face à Gestrinone — fréquence moindre.",
+        "en": "Dienogest vs Danazol — lower frequency. Dienogest vs Gestrinone — lower frequency."
+      },
+      "limits": {
+        "fr": "Réseau chez des femmes de 20 à 40 ans. Critères composites et comparaisons indirectes. Le texte sur l’efficacité identifie mal certains comparateurs, à recouper avec le tableau 2.",
+        "en": "Network in women aged 20–40. Composite outcomes and indirect comparisons. Efficacy comparators in the text require cross-checking against Table 2."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau chez des femmes de 20 à 40 ans. Critères composites et comparaisons indirectes. Le texte sur l’efficacité identifie mal certains comparateurs, à recouper avec le tableau 2. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network in women aged 20–40. Composite outcomes and indirect comparisons. Efficacy comparators in the text require cross-checking against Table 2. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "160bc6b91debccff",
+          "relation": "de5ad184-7b54-4c79-ac24-4301eaa148da",
+          "revision": "f84e5ce3-3962-43a8-9cd0-6055caee8b61",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "f80e70480cc4d085c210951f119af6794842eb893dbb5422972021ae16dd459a",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 12",
+            "en": "Table 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Danazol",
+            "en": "Danazol"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Diénogest · rapport de cotes de 0,28 (IC à 95 % de 0,09 à 0,93) · I² non vérifié pour cette estimation",
+            "en": "Dienogest · odds ratio 0.28 (95% CI 0.09 to 0.93) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "b633b862fced349d",
+          "relation": "82c04faf-acf0-4fb2-ab35-9083b564dc28",
+          "revision": "719630a9-ebd3-4c14-8808-51a1d086e997",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 13,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "b1076d3cdecf3655c6466c842fe315a51332216f33f3169d638acdbae52cb879",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 13",
+            "en": "Table 2 · row 13"
+          },
+          "comparator": {
+            "fr": "Gestrinone",
+            "en": "Gestrinone"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Diénogest · rapport de cotes de 0,40 (IC à 95 % de 0,18 à 0,93) · I² non vérifié pour cette estimation",
+            "en": "Dienogest · odds ratio 0.40 (95% CI 0.18 to 0.93) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pregnancy-rate",
+      "entity": "5d7a858c-fb74-40fe-ba12-613c8f92fa92",
+      "question": {
+        "fr": "Après chirurgie conservatrice de l’endométriose — quelles données pour le taux de grossesse ?",
+        "en": "After conservative endometriosis surgery — what evidence was reported for pregnancy rate?"
+      },
+      "answer": {
+        "fr": "Leuproréline face à Danazol — fréquence supérieure. Leuproréline face à Gestrinone — fréquence supérieure.",
+        "en": "Leuprorelin vs Danazol — higher frequency. Leuprorelin vs Gestrinone — higher frequency."
+      },
+      "limits": {
+        "fr": "Réseau chez des femmes de 20 à 40 ans. Critères composites et comparaisons indirectes. Le texte sur l’efficacité identifie mal certains comparateurs, à recouper avec le tableau 2.",
+        "en": "Network in women aged 20–40. Composite outcomes and indirect comparisons. Efficacy comparators in the text require cross-checking against Table 2."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau chez des femmes de 20 à 40 ans. Critères composites et comparaisons indirectes. Le texte sur l’efficacité identifie mal certains comparateurs, à recouper avec le tableau 2. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Network in women aged 20–40. Composite outcomes and indirect comparisons. Efficacy comparators in the text require cross-checking against Table 2. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "386e060803b80280",
+          "relation": "3e98f06a-dd5a-43ea-becc-64e5a6b508e2",
+          "revision": "3e9d444b-010f-40f7-943f-790b93e36a2f",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 20,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "7f6c8bc3b508d97602667493ba46bfca32b3eddc62e6c5308fd793cdcceed09a",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 20",
+            "en": "Table 2 · row 20"
+          },
+          "comparator": {
+            "fr": "Danazol",
+            "en": "Danazol"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Leuproréline · rapport de cotes de 2,57 (IC à 95 % de 1,28 à 5,16) · I² non vérifié pour cette estimation",
+            "en": "Leuprorelin · odds ratio 2.57 (95% CI 1.28 to 5.16) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "dad36397ff26c342",
+          "relation": "4b05a756-760c-4346-8ace-0244f078304e",
+          "revision": "d4bac07d-7468-43a3-b1a5-762ea2dbcdea",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 21,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "158926d74f94fdfd985959982111d6d19776fd2dfd163313df96d87e26103ad2",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 21",
+            "en": "Table 2 · row 21"
+          },
+          "comparator": {
+            "fr": "Gestrinone",
+            "en": "Gestrinone"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Leuproréline · rapport de cotes de 2,38 (IC à 95 % de 1,53 à 3,71) · I² non vérifié pour cette estimation",
+            "en": "Leuprorelin · odds ratio 2.38 (95% CI 1.53 to 3.71) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "levonorgestrel-intrauterine-system",
+      "entity": "4600201f-0c23-4b01-b37c-050b4e059028",
+      "question": {
+        "fr": "Après chirurgie conservatrice de l’endométriose — quelles données pour le dispositif au lévonorgestrel ?",
+        "en": "After conservative endometriosis surgery — what evidence was reported for levonorgestrel intrauterine system?"
+      },
+      "answer": {
+        "fr": "Dans le sens danazol contre dispositif, les réponses sont moins fréquentes et les récidives plus fréquentes sous danazol.",
+        "en": "For danazol versus device, responses were less frequent and recurrences more frequent on danazol."
+      },
+      "limits": {
+        "fr": "Le tableau exprime les deux rapports dans le sens danazol contre dispositif. Une valeur supérieure à 1 indique davantage d’événements sous danazol.",
+        "en": "Both ratios are danazol versus device. Values above 1 indicate more events with danazol."
+      },
+      "alerts": [
+        {
+          "fr": "Le tableau exprime les deux rapports dans le sens danazol contre dispositif. Une valeur supérieure à 1 indique davantage d’événements sous danazol. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Both ratios are danazol versus device. Values above 1 indicate more events with danazol. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fbbdf8ff99d976c5",
+          "relation": "398102f3-c114-476c-bc38-0d05b116b138",
+          "revision": "fb1cbce8-dfac-45b0-b316-fd98d1b228d3",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 7,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "552a8ddd7607cb7803d22f5c77cf5eb729c8aae173b17d3bdaa417687e70af04",
+          "direction": "neutral",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 7",
+            "en": "Table 2 · row 7"
+          },
+          "comparator": {
+            "fr": "Danazol",
+            "en": "Danazol"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Réponse clinique · rapport de cotes de 0,18 (IC à 95 % de 0,04 à 0,86) · I² non vérifié pour cette estimation",
+            "en": "Clinical response · odds ratio 0.18 (95% CI 0.04 to 0.86) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e90edfc9bd5bc82a",
+          "relation": "0456066f-8c76-4e8a-9091-60b184f24d68",
+          "revision": "744925c8-160f-45dd-a8a3-24625ee7aa13",
+          "source": "ac956529-03c4-4fd0-97e9-6af7f6bef886",
+          "sourceRevision": "11a09e28-d610-4292-a7aa-ba01c23be616",
+          "pmid": "37543781",
+          "pmcid": "PMC10403030",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 15,
+          "column": null,
+          "document": "471673fd915c08a6a31c87932ee59ea76359172af9822bb5fb0f1ef729a53486",
+          "excerpt": "f0748200e1d89afc94f8d28ab0b5880476fc9a366d7ed71c0bb92f30d95424bb",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2023",
+          "locator": {
+            "fr": "Tableau 2 · ligne 15",
+            "en": "Table 2 · row 15"
+          },
+          "comparator": {
+            "fr": "Danazol",
+            "en": "Danazol"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Récidive · rapport de cotes de 3,15 (IC à 95 % de 1,05 à 9,45) · I² non vérifié pour cette estimation",
+            "en": "Recurrence · odds ratio 3.15 (95% CI 1.05 to 9.45) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "acupuncture-or-moxibustion",
+      "entity": "53da5b8a-0e5d-40d1-80d8-1524daf78f02",
+      "question": {
+        "fr": "Endométriose et acupuncture ou moxibustion — quels effets sur les douleurs ?",
+        "en": "Endometriosis and acupuncture or moxibustion — what pain outcomes were reported?"
+      },
+      "answer": {
+        "fr": "Douleur globale — estimation plus basse. Douleur pelvienne — estimation plus basse.",
+        "en": "Overall pain — lower estimate. Pelvic pain — lower estimate."
+      },
+      "limits": {
+        "fr": "Catégories larges du réseau. Certaines amplitudes sont très grandes pour des différences standardisées. Les deux critères peuvent se recouper. La note du tableau inverse le sens apparent des comparaisons. Lecture selon le texte.",
+        "en": "Broad network categories. Some magnitudes are very large for standardised differences. Outcomes may overlap. The table footnote reverses the apparent direction. Reading follows the text."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories larges du réseau. Certaines amplitudes sont très grandes pour des différences standardisées. Les deux critères peuvent se recouper. La note du tableau inverse le sens apparent des comparaisons. Lecture selon le texte. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Broad network categories. Some magnitudes are very large for standardised differences. Outcomes may overlap. The table footnote reverses the apparent direction. Reading follows the text. Full-text location matched by numbers, pending graph verification."
+        },
+        {
+          "fr": "Catégories larges du réseau. Certaines amplitudes sont très grandes pour des différences standardisées. Les deux critères peuvent se recouper. La note du tableau inverse le sens apparent des comparaisons. Lecture selon le texte.",
+          "en": "Broad network categories. Some magnitudes are very large for standardised differences. Outcomes may overlap. The table footnote reverses the apparent direction. Reading follows the text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "739bb16aa0d78dce",
+          "relation": "2a1bd3de-c098-4ad6-aff6-b94989cb7657",
+          "revision": "4e55a235-0ba6-4061-8241-80b5ea792b35",
+          "source": "03d90ced-8478-4dd8-b031-9f74f50da038",
+          "sourceRevision": "3eaae4d4-c9be-485a-a6d1-ffe1e9175a7c",
+          "pmid": "41743446",
+          "pmcid": "PMC12931397",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t0001",
+          "position": 7,
+          "column": null,
+          "document": "3ba118f776a6c5470db8e05c4cd4205a46fee73a69b6694ac0b9bbbce2dcbc88",
+          "excerpt": "2513212ba6dec5888887cd34cbb13eb72e56f2eeda358f23d29b8597178de80a",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 7",
+            "en": "Table 1 · row 7"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Fin de l’intervention",
+            "en": "Intervention end"
+          },
+          "finding": {
+            "fr": "Douleur globale · différence moyenne standardisée de −1,27 (IC à 95 % de −1,82 à −0,72) · I² non vérifié pour cette estimation",
+            "en": "Overall pain · standardised mean difference −1.27 (95% CI −1.82 to −0.72) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "16777324ccf77168",
+          "relation": "9be367f0-5308-4ff1-a466-95e97effef53",
+          "revision": "cc325df7-50e2-4f8a-a471-a0716aeb84e7",
+          "source": "03d90ced-8478-4dd8-b031-9f74f50da038",
+          "sourceRevision": "3eaae4d4-c9be-485a-a6d1-ffe1e9175a7c",
+          "pmid": "41743446",
+          "pmcid": "PMC12931397",
+          "anchorOrigin": "snapshot",
+          "block": "s0003-s2002-s3002",
+          "position": 1,
+          "column": null,
+          "document": "3ba118f776a6c5470db8e05c4cd4205a46fee73a69b6694ac0b9bbbce2dcbc88",
+          "excerpt": "bf56bcea089601d4c4187dcc7a3038bc9fb5b64d9464d2f39b65442b5eb54771",
+          "direction": "neutral",
+          "author": "Zheng",
+          "year": "2026",
+          "locator": {
+            "fr": "Pelvic Pain · ¶ 1",
+            "en": "Pelvic Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Fin de l’intervention",
+            "en": "Intervention end"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne · différence moyenne standardisée de −4,53 (IC à 95 % de −6,85 à −2,22) · I² non vérifié pour cette estimation",
+            "en": "Pelvic pain · standardised mean difference −4.53 (95% CI −6.85 to −2.22) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "nutritional-supplementation",
+      "entity": "5e473556-54ee-4806-bf3e-54be65a77c0b",
+      "question": {
+        "fr": "Endométriose et compléments nutritionnels — quels effets sur les douleurs ?",
+        "en": "Endometriosis and nutritional supplements — what pain outcomes were reported?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Douleur globale et Douleur pelvienne), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall pain and Pelvic pain), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Catégories larges du réseau. Certaines amplitudes sont très grandes pour des différences standardisées. Les deux critères peuvent se recouper. La note du tableau inverse le sens apparent des comparaisons. Lecture selon le texte.",
+        "en": "Broad network categories. Some magnitudes are very large for standardised differences. Outcomes may overlap. The table footnote reverses the apparent direction. Reading follows the text."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories larges du réseau. Certaines amplitudes sont très grandes pour des différences standardisées. Les deux critères peuvent se recouper. La note du tableau inverse le sens apparent des comparaisons. Lecture selon le texte. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Broad network categories. Some magnitudes are very large for standardised differences. Outcomes may overlap. The table footnote reverses the apparent direction. Reading follows the text. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "723757d462007efb",
+          "relation": "7217aeed-0de4-44af-9d80-f4f0da9f9fdc",
+          "revision": "c15b39e3-cd98-4854-962f-fc99f2a63e2c",
+          "source": "03d90ced-8478-4dd8-b031-9f74f50da038",
+          "sourceRevision": "3eaae4d4-c9be-485a-a6d1-ffe1e9175a7c",
+          "pmid": "41743446",
+          "pmcid": "PMC12931397",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t0001",
+          "position": 7,
+          "column": null,
+          "document": "3ba118f776a6c5470db8e05c4cd4205a46fee73a69b6694ac0b9bbbce2dcbc88",
+          "excerpt": "2513212ba6dec5888887cd34cbb13eb72e56f2eeda358f23d29b8597178de80a",
+          "direction": "neutral",
+          "author": "Zheng",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 7",
+            "en": "Table 1 · row 7"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Fin de l’intervention",
+            "en": "Intervention end"
+          },
+          "finding": {
+            "fr": "Douleur globale · différence moyenne standardisée de −0,83 (IC à 95 % de −1,75 à 0,08) · I² non vérifié pour cette estimation",
+            "en": "Overall pain · standardised mean difference −0.83 (95% CI −1.75 to 0.08) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bf7f6a88565769e8",
+          "relation": "bd384014-926f-4f71-929e-0217e901aa38",
+          "revision": "361af3f9-573d-4681-b003-24a01acde3a5",
+          "source": "03d90ced-8478-4dd8-b031-9f74f50da038",
+          "sourceRevision": "3eaae4d4-c9be-485a-a6d1-ffe1e9175a7c",
+          "pmid": "41743446",
+          "pmcid": "PMC12931397",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t0001",
+          "position": 13,
+          "column": null,
+          "document": "3ba118f776a6c5470db8e05c4cd4205a46fee73a69b6694ac0b9bbbce2dcbc88",
+          "excerpt": "d5a23fd8ca5b3dd1fe4f6381785512adff15cf29d6cad51a8db39112ec05633b",
+          "direction": "neutral",
+          "author": "Zheng",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 1 · ligne 13",
+            "en": "Table 1 · row 13"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Usual care"
+          },
+          "timeframe": {
+            "fr": "Fin de l’intervention",
+            "en": "Intervention end"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne · différence moyenne standardisée de −1,10 (IC à 95 % de −2,71 à 0,51) · I² non vérifié pour cette estimation",
+            "en": "Pelvic pain · standardised mean difference −1.10 (95% CI −2.71 to 0.51) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "melatonin",
+      "entity": "ebe39f31-d03e-43a4-85bf-faa293337317",
+      "question": {
+        "fr": "Endométriose et mélatonine — quels effets selon le type de douleur ?",
+        "en": "Endometriosis and melatonin — how do results vary by pain type?"
+      },
+      "answer": {
+        "fr": "Dysménorrhée — estimation plus basse. Douleur pelvienne chronique — écart incertain.",
+        "en": "Dysmenorrhoea — lower estimate. Chronic pelvic pain — uncertain difference."
+      },
+      "limits": {
+        "fr": "Sous-groupes de la revue sur les antioxydants. Forte variabilité pour la douleur pelvienne. Les deux critères se recoupent parfois.",
+        "en": "Antioxidant review subsets. High variability for pelvic pain. Pain outcomes may overlap."
+      },
+      "alerts": [
+        {
+          "fr": "Sous-groupes de la revue sur les antioxydants. Forte variabilité pour la douleur pelvienne. Les deux critères se recoupent parfois. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Antioxidant review subsets. High variability for pelvic pain. Pain outcomes may overlap. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c6bbf2595b738896",
+          "relation": "c35c448c-a608-403e-b729-c472f4736c96",
+          "revision": "357a91f5-1978-44de-a7b9-f427e59d32fb",
+          "source": "a8d62661-7ace-4210-8f9f-2d91b1e31cc8",
+          "sourceRevision": "b7bcf93a-f02d-42cc-8d40-c9393f442933",
+          "pmid": "41462252",
+          "pmcid": "PMC12751427",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Tab2",
+          "position": 3,
+          "column": null,
+          "document": "171712382d33705ea166e0dbf338027f49d502b2dfb96e3efe2196d4794ca43c",
+          "excerpt": "9f5e4b45e087968128b2bd995d1049a6428c1a1541836a49800efcf990156c32",
+          "direction": "supports",
+          "author": "Esmaeilzadeh",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Témoin des essais",
+            "en": "Trial control"
+          },
+          "timeframe": {
+            "fr": "8 semaines",
+            "en": "8 weeks"
+          },
+          "finding": {
+            "fr": "Dysménorrhée · différence moyenne standardisée de −1,89 (IC à 95 % de −2,48 à −1,31) · I² = 34,7 %",
+            "en": "Dysmenorrhoea · standardised mean difference −1.89 (95% CI −2.48 to −1.31) · I² = 34.7%"
+          },
+          "i2": 34.7
+        },
+        {
+          "claim": "531540fac18dddd8",
+          "relation": "25d0251a-3a35-4470-b048-d5a8a62858d0",
+          "revision": "46bc3377-9c3c-40ac-949b-eb330ee0c4e9",
+          "source": "a8d62661-7ace-4210-8f9f-2d91b1e31cc8",
+          "sourceRevision": "b7bcf93a-f02d-42cc-8d40-c9393f442933",
+          "pmid": "41462252",
+          "pmcid": "PMC12751427",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec18",
+          "position": 2,
+          "column": null,
+          "document": "171712382d33705ea166e0dbf338027f49d502b2dfb96e3efe2196d4794ca43c",
+          "excerpt": "5a142945050074dbabd7e610ce4a91e1c15bbeae40138ff28ac4d4d3d749db84",
+          "direction": "neutral",
+          "author": "Esmaeilzadeh",
+          "year": "2025",
+          "locator": {
+            "fr": "Effect of antioxidant on chronic pelvic pain · ¶ 2",
+            "en": "Effect of antioxidant on chronic pelvic pain · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoin des essais",
+            "en": "Trial control"
+          },
+          "timeframe": {
+            "fr": "6 à 24 semaines dans la revue",
+            "en": "6–24 weeks across review"
+          },
+          "finding": {
+            "fr": "Douleur pelvienne chronique · différence moyenne standardisée de −0,86 (IC à 95 % de −1,75 à 0,02) · I² = 88,5 %",
+            "en": "Chronic pelvic pain · standardised mean difference −0.86 (95% CI −1.75 to 0.02) · I² = 88.5%"
+          },
+          "i2": 88.5
+        }
+      ]
+    }
+  ]
+}

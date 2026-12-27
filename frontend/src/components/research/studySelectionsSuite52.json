@@ -1,0 +1,669 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "4f7dfe0f066d494bc67eb5787ef08e547117d9b9db66bf9cdca36a420ca1dd06",
+  "topics": [
+    {
+      "slug": "well-being",
+      "entity": "194feeed-f7df-4e40-9071-6411adda24e8",
+      "question": {
+        "fr": "Fibromyalgie et bien-être après acupuncture — que montrent les essais ?",
+        "en": "Fibromyalgia and well-being after acupuncture — what did trials show?"
+      },
+      "answer": {
+        "fr": "Le bien-être est meilleur en fin de traitement et au dernier suivi, avec des résultats très variables à court terme.",
+        "en": "Well-being was better at treatment end and last follow-up, with substantial short-term variation."
+      },
+      "limits": {
+        "fr": "Peu d’études, certitude faible. Une baisse du score correspond à un meilleur bien-être. Les calendriers de suivi diffèrent.",
+        "en": "Few studies and low certainty. Lower scores mean better well-being. Follow-up schedules vary."
+      },
+      "alerts": [
+        {
+          "fr": "Peu d’études, certitude faible. Une baisse du score correspond à un meilleur bien-être. Les calendriers de suivi diffèrent. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Few studies and low certainty. Lower scores mean better well-being. Follow-up schedules vary. Full-text location matched by numbers, pending graph verification."
+        },
+        {
+          "fr": "Peu d’études, certitude faible. Une baisse du score correspond à un meilleur bien-être. Les calendriers de suivi diffèrent.",
+          "en": "Few studies and low certainty. Lower scores mean better well-being. Follow-up schedules vary."
+        }
+      ],
+      "results": [
+        {
+          "claim": "68ff8d4925ac9015",
+          "relation": "c52347fe-a542-4739-9ce6-b8397b6055b2",
+          "revision": "2469e01f-a80c-4e12-9311-06b1cf9a8681",
+          "source": "13c7e97b-ae41-462d-bfce-156e18107790",
+          "sourceRevision": "34226203-773f-41ce-a603-782f8db8fc92",
+          "pmid": "35140516",
+          "pmcid": "PMC8820460",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "t0002",
+          "position": 7,
+          "column": null,
+          "document": "fa26398198e70f45563f1f6fc18a07fc81634d652c8b38031484863bb0deeb8c",
+          "excerpt": "d8d4bde0b2f8786306842a6d655cbc48e87caf9ba6a326c43ddb1f088017e826",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 7",
+            "en": "Table 2 · row 7"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Score de retentissement · différence moyenne standardisée de −0,86 (IC à 95 % de −1,49 à −0,24) · I² = 85,0 %",
+            "en": "Impact score · standardised mean difference −0.86 (95% CI −1.49 to −0.24) · I² = 85.0%"
+          },
+          "i2": 85
+        },
+        {
+          "claim": "68ff8d4925ac9015",
+          "relation": "1e1a981c-c017-42a6-be88-2081d3be2eba",
+          "revision": "b3b48e94-fc6a-40d3-b430-0873d979c831",
+          "source": "13c7e97b-ae41-462d-bfce-156e18107790",
+          "sourceRevision": "34226203-773f-41ce-a603-782f8db8fc92",
+          "pmid": "35140516",
+          "pmcid": "PMC8820460",
+          "anchorOrigin": "snapshot",
+          "block": "s0003-s2004-s3007",
+          "position": 1,
+          "column": null,
+          "document": "fa26398198e70f45563f1f6fc18a07fc81634d652c8b38031484863bb0deeb8c",
+          "excerpt": "df97bdf682ae70a8462ae7cf305b3a2936fd4529a830ae5c87498582d7205f98",
+          "direction": "supports",
+          "author": "Zheng",
+          "year": "2022",
+          "locator": {
+            "fr": "Well-Being · ¶ 1",
+            "en": "Well-Being · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Acupuncture simulée",
+            "en": "Sham acupuncture"
+          },
+          "timeframe": {
+            "fr": "1 à 12 mois après",
+            "en": "1–12 months later"
+          },
+          "finding": {
+            "fr": "Score de retentissement · différence moyenne standardisée de −0,58 (IC à 95 % de −0,82 à −0,35) · I² = 0,0 %",
+            "en": "Impact score · standardised mean difference −0.58 (95% CI −0.82 to −0.35) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "mental-health",
+      "entity": "2f51d57d-8846-45e6-b3c0-1e30e4783574",
+      "question": {
+        "fr": "Fibromyalgie — quel effet des programmes d’exercice sur la santé mentale ?",
+        "en": "Fibromyalgia — how did exercise programmes affect mental health?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus basse. Conformité ACSM élevée — estimation plus basse.",
+        "en": "Overall — lower estimate. High ACSM compliance — lower estimate."
+      },
+      "limits": {
+        "fr": "Le sous-groupe correspond aux programmes conformes aux critères ACSM. Il recoupe le total. La comparaison ne mesure pas un effet personnel de l’assiduité. L’alignement des échelles de sens opposé est insuffisamment décrit.",
+        "en": "The subset meets ACSM programme criteria and overlaps the total. Findings cannot measure an individual adherence effect. Alignment of scales with opposite directions is poorly documented."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe correspond aux programmes conformes aux critères ACSM. Il recoupe le total. La comparaison ne mesure pas un effet personnel de l’assiduité. L’alignement des échelles de sens opposé est insuffisamment décrit. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "The subset meets ACSM programme criteria and overlaps the total. Findings cannot measure an individual adherence effect. Alignment of scales with opposite directions is poorly documented. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6dd3ef438e7c0cf2",
+          "relation": "600ee529-2023-4b7b-bcf1-5d54e49825ec",
+          "revision": "c2cf9e5c-bd91-41dd-945f-3ba8ce80f04d",
+          "source": "e03ef1b8-c033-4b2b-847c-1552e8f7dd93",
+          "sourceRevision": "48a84f53-e229-4560-90b2-0fca0604b070",
+          "pmid": "39100274",
+          "pmcid": "PMC11294170",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3-4-3",
+          "position": 1,
+          "column": null,
+          "document": "8a720d554d4b447e3f62eafb6e40260e2af3ad3554f23474647388896b2d2ffa",
+          "excerpt": "7d0959a7ac959c251f3c11d77b37bf259eaa2ce24076815770cb8812da2318ac",
+          "direction": "supports",
+          "author": "Han",
+          "year": "2024",
+          "locator": {
+            "fr": "3.4.3 Mental health · ¶ 1",
+            "en": "3.4.3 Mental health · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "5 semaines à 18 mois",
+            "en": "5 weeks to 18 months"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne standardisée de −0,95 (IC à 95 % de −1,32 à −0,57) · I² = 74,0 %",
+            "en": "Overall · standardised mean difference −0.95 (95% CI −1.32 to −0.57) · I² = 74.0%"
+          },
+          "i2": 74
+        },
+        {
+          "claim": "97957ca4bab087a5",
+          "relation": "41516c83-67b5-4c5b-b361-ffc4edaf204e",
+          "revision": "8f3d0d8c-c2a8-460c-8d8e-a57e99f96715",
+          "source": "e03ef1b8-c033-4b2b-847c-1552e8f7dd93",
+          "sourceRevision": "48a84f53-e229-4560-90b2-0fca0604b070",
+          "pmid": "39100274",
+          "pmcid": "PMC11294170",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3-4-3",
+          "position": 1,
+          "column": null,
+          "document": "8a720d554d4b447e3f62eafb6e40260e2af3ad3554f23474647388896b2d2ffa",
+          "excerpt": "7d0959a7ac959c251f3c11d77b37bf259eaa2ce24076815770cb8812da2318ac",
+          "direction": "supports",
+          "author": "Han",
+          "year": "2024",
+          "locator": {
+            "fr": "3.4.3 Mental health · ¶ 1",
+            "en": "3.4.3 Mental health · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "5 semaines à 18 mois",
+            "en": "5 weeks to 18 months"
+          },
+          "finding": {
+            "fr": "Conformité ACSM élevée · différence moyenne standardisée de −0,96 (IC à 95 % de −1,62 à −0,30) · I² = 84,5 %",
+            "en": "High ACSM compliance · standardised mean difference −0.96 (95% CI −1.62 to −0.30) · I² = 84.5%"
+          },
+          "i2": 84.5
+        }
+      ]
+    },
+    {
+      "slug": "health-status",
+      "entity": "af1b779a-743a-4cd0-b884-cd07327a7ad7",
+      "question": {
+        "fr": "Fibromyalgie — quel effet des programmes d’exercice sur l’état de santé global ?",
+        "en": "Fibromyalgia — how did exercise programmes affect overall health?"
+      },
+      "answer": {
+        "fr": "Ensemble — estimation plus basse. Conformité ACSM élevée — estimation plus basse.",
+        "en": "Overall — lower estimate. High ACSM compliance — lower estimate."
+      },
+      "limits": {
+        "fr": "Le sous-groupe correspond aux programmes conformes aux critères ACSM. Il recoupe le total. La comparaison ne mesure pas un effet personnel de l’assiduité. L’alignement des échelles de sens opposé est insuffisamment décrit.",
+        "en": "The subset meets ACSM programme criteria and overlaps the total. Findings cannot measure an individual adherence effect. Alignment of scales with opposite directions is poorly documented."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe correspond aux programmes conformes aux critères ACSM. Il recoupe le total. La comparaison ne mesure pas un effet personnel de l’assiduité. L’alignement des échelles de sens opposé est insuffisamment décrit. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "The subset meets ACSM programme criteria and overlaps the total. Findings cannot measure an individual adherence effect. Alignment of scales with opposite directions is poorly documented. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "54ab33bef060d13a",
+          "relation": "45d94b09-66d8-45d6-a474-19fc8d4c66b5",
+          "revision": "18ba378e-57ea-4771-b1a4-9266dac9a420",
+          "source": "e03ef1b8-c033-4b2b-847c-1552e8f7dd93",
+          "sourceRevision": "48a84f53-e229-4560-90b2-0fca0604b070",
+          "pmid": "39100274",
+          "pmcid": "PMC11294170",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3-4-1",
+          "position": 1,
+          "column": null,
+          "document": "8a720d554d4b447e3f62eafb6e40260e2af3ad3554f23474647388896b2d2ffa",
+          "excerpt": "1af1c71b9ffc3d5b31488de47976666408423bf5875586eff448201d4957e2bf",
+          "direction": "supports",
+          "author": "Han",
+          "year": "2024",
+          "locator": {
+            "fr": "3.4.1 Overall state of health · ¶ 1",
+            "en": "3.4.1 Overall state of health · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "5 semaines à 18 mois",
+            "en": "5 weeks to 18 months"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne standardisée de −0,94 (IC à 95 % de −1,26 à −0,63) · I² = 75,0 %",
+            "en": "Overall · standardised mean difference −0.94 (95% CI −1.26 to −0.63) · I² = 75.0%"
+          },
+          "i2": 75
+        },
+        {
+          "claim": "d09af9e3734c4955",
+          "relation": "474f5b22-edd1-41a4-8876-4b493b7fea83",
+          "revision": "123c0de3-44dd-4689-8d4e-4480cd215199",
+          "source": "e03ef1b8-c033-4b2b-847c-1552e8f7dd93",
+          "sourceRevision": "48a84f53-e229-4560-90b2-0fca0604b070",
+          "pmid": "39100274",
+          "pmcid": "PMC11294170",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "s3-4-1",
+          "position": 1,
+          "column": null,
+          "document": "8a720d554d4b447e3f62eafb6e40260e2af3ad3554f23474647388896b2d2ffa",
+          "excerpt": "1af1c71b9ffc3d5b31488de47976666408423bf5875586eff448201d4957e2bf",
+          "direction": "supports",
+          "author": "Han",
+          "year": "2024",
+          "locator": {
+            "fr": "3.4.1 Overall state of health · ¶ 1",
+            "en": "3.4.1 Overall state of health · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "5 semaines à 18 mois",
+            "en": "5 weeks to 18 months"
+          },
+          "finding": {
+            "fr": "Conformité ACSM élevée · différence moyenne standardisée de −1,17 (IC à 95 % de −1,65 à −0,69) · I² = 76,1 %",
+            "en": "High ACSM compliance · standardised mean difference −1.17 (95% CI −1.65 to −0.69) · I² = 76.1%"
+          },
+          "i2": 76.1
+        }
+      ]
+    },
+    {
+      "slug": "balance",
+      "entity": "90ab512e-da01-4975-b62b-91e0ec0fd9e4",
+      "question": {
+        "fr": "Fibromyalgie et équilibre sur support instable après exercice — que montrent les essais ?",
+        "en": "Fibromyalgia and balance on unstable surfaces after exercise — what did trials show?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Yeux ouverts et Yeux fermés), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Eyes open and Eyes closed), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Programmes variés chez des participants majoritairement féminins. Mesures immédiates sans démonstration d’un effet sur les chutes.",
+        "en": "Various programmes in mostly female participants. Immediate measures do not establish an effect on falls."
+      },
+      "alerts": [
+        {
+          "fr": "Programmes variés chez des participants majoritairement féminins. Mesures immédiates sans démonstration d’un effet sur les chutes. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Various programmes in mostly female participants. Immediate measures do not establish an effect on falls. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f01496dcf5a8fbfb",
+          "relation": "ba76ff31-5d44-45b6-9df7-b01b897cffc2",
+          "revision": "bb3ac0f8-6188-4655-b750-ce60cdaa5e61",
+          "source": "0b512aa7-03de-4eca-a8af-01893343e36f",
+          "sourceRevision": "2c8a9ab0-d56c-414e-9e4e-29f62344bba3",
+          "pmid": "33266511",
+          "pmcid": "PMC7700277",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "jcm-09-03771-t004",
+          "position": 7,
+          "column": null,
+          "document": "d3019cb5c455889e8093de82af765e0caa2f594ae68b42f651a506cab4ab19e8",
+          "excerpt": "02c01344f1faa218b82fe987c5139d89b64ff78d1a454b11b408b3f44da657fb",
+          "direction": "neutral",
+          "author": "Del-Moral-García",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 7",
+            "en": "Table 4 · row 7"
+          },
+          "comparator": {
+            "fr": "Autre traitement ou aucun",
+            "en": "Other or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Yeux ouverts · différence moyenne standardisée de 0,371 (IC à 95 % de −0,122 à 0,865) · I² non vérifié pour cette estimation",
+            "en": "Eyes open · standardised mean difference 0.371 (95% CI −0.122 to 0.865) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2c5ac3a3262689d5",
+          "relation": "5b9821d4-3ff5-4fbd-97d1-e582c99aee9e",
+          "revision": "789366a0-132f-451f-804e-0d8233668d19",
+          "source": "0b512aa7-03de-4eca-a8af-01893343e36f",
+          "sourceRevision": "2c8a9ab0-d56c-414e-9e4e-29f62344bba3",
+          "pmid": "33266511",
+          "pmcid": "PMC7700277",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "jcm-09-03771-t004",
+          "position": 8,
+          "column": null,
+          "document": "d3019cb5c455889e8093de82af765e0caa2f594ae68b42f651a506cab4ab19e8",
+          "excerpt": "b39ffce01695328b0d4d161052bd6019159b9e24f0d95b6126ade93719d63a92",
+          "direction": "neutral",
+          "author": "Del-Moral-García",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 8",
+            "en": "Table 4 · row 8"
+          },
+          "comparator": {
+            "fr": "Autre traitement ou aucun",
+            "en": "Other or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Yeux fermés · différence moyenne standardisée de 0,333 (IC à 95 % de −0,163 à 0,828) · I² = 45,0 %",
+            "en": "Eyes closed · standardised mean difference 0.333 (95% CI −0.163 to 0.828) · I² = 45.0%"
+          },
+          "i2": 45
+        }
+      ]
+    },
+    {
+      "slug": "active-therapy-based-training",
+      "entity": "28a65f2f-5fcd-48ff-a1e1-0b8c2383ed67",
+      "question": {
+        "fr": "Fibromyalgie et entraînement actif de l’équilibre — que montrent les essais ?",
+        "en": "Fibromyalgia and active balance training — what did trials show?"
+      },
+      "answer": {
+        "fr": "Appui unipodal — amélioration plus marquée. Équilibre dynamique — amélioration plus marquée.",
+        "en": "Single-leg stance — greater improvement. Dynamic balance — greater improvement."
+      },
+      "limits": {
+        "fr": "Programmes variés chez des participants majoritairement féminins. Mesures immédiates sans démonstration d’un effet sur les chutes.",
+        "en": "Various programmes in mostly female participants. Immediate measures do not establish an effect on falls."
+      },
+      "alerts": [
+        {
+          "fr": "Programmes variés chez des participants majoritairement féminins. Mesures immédiates sans démonstration d’un effet sur les chutes. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Various programmes in mostly female participants. Immediate measures do not establish an effect on falls. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "eca293f835dc46e5",
+          "relation": "d0e56162-f2fb-4712-b2b2-c12743b24a9f",
+          "revision": "3f2d38ca-d997-4d88-81fb-87c356fb2db1",
+          "source": "0b512aa7-03de-4eca-a8af-01893343e36f",
+          "sourceRevision": "2c8a9ab0-d56c-414e-9e4e-29f62344bba3",
+          "pmid": "33266511",
+          "pmcid": "PMC7700277",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "jcm-09-03771-t004",
+          "position": 1,
+          "column": null,
+          "document": "d3019cb5c455889e8093de82af765e0caa2f594ae68b42f651a506cab4ab19e8",
+          "excerpt": "f51a69cb704c56b86d2cec548a1ab155854650d27cb18e4c9aff17ec9b8da6ce",
+          "direction": "supports",
+          "author": "Del-Moral-García",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 1",
+            "en": "Table 4 · row 1"
+          },
+          "comparator": {
+            "fr": "Autre traitement ou aucun",
+            "en": "Other or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Appui unipodal · différence moyenne standardisée de 0,571 (IC à 95 % de 0,305 à 0,836) · I² = 0 %",
+            "en": "Single-leg stance · standardised mean difference 0.571 (95% CI 0.305 to 0.836) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "3b61cceb6fee8c0a",
+          "relation": "4586fd12-2d23-43da-9ef0-8f5e3d467612",
+          "revision": "70df1906-1053-47e0-9438-07a832c9e96f",
+          "source": "0b512aa7-03de-4eca-a8af-01893343e36f",
+          "sourceRevision": "2c8a9ab0-d56c-414e-9e4e-29f62344bba3",
+          "pmid": "33266511",
+          "pmcid": "PMC7700277",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "jcm-09-03771-t004",
+          "position": 3,
+          "column": null,
+          "document": "d3019cb5c455889e8093de82af765e0caa2f594ae68b42f651a506cab4ab19e8",
+          "excerpt": "e9cc74231a992b8f8fb06e90b45ca6b1deb7d5ebd630e6e43db7ee569f72fd69",
+          "direction": "supports",
+          "author": "Del-Moral-García",
+          "year": "2020",
+          "locator": {
+            "fr": "Tableau 4 · ligne 3",
+            "en": "Table 4 · row 3"
+          },
+          "comparator": {
+            "fr": "Autre traitement ou aucun",
+            "en": "Other or no treatment"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "Programme end"
+          },
+          "finding": {
+            "fr": "Équilibre dynamique · différence moyenne standardisée de 0,618 (IC à 95 % de 0,348 à 0,888) · I² = 2,2 %",
+            "en": "Dynamic balance · standardised mean difference 0.618 (95% CI 0.348 to 0.888) · I² = 2.2%"
+          },
+          "i2": 2.2
+        }
+      ]
+    },
+    {
+      "slug": "center-of-pressure-anteroposterior-sway",
+      "entity": "32a224aa-4ae7-45d8-a55b-1a799e7c7c78",
+      "question": {
+        "fr": "Fibromyalgie — que montre l’oscillation antéropostérieure du centre de pression ?",
+        "en": "Fibromyalgia — what does anteroposterior sway of the centre of pressure show?"
+      },
+      "answer": {
+        "fr": "Yeux ouverts — estimation plus haute. Yeux fermés — estimation plus haute.",
+        "en": "Eyes open — higher estimate. Eyes closed — higher estimate."
+      },
+      "limits": {
+        "fr": "Mesure en appui bipodal. Le nombre de comparaisons est à relire entre tableau et texte. Ces données ne testent aucun traitement.",
+        "en": "Two-leg stance. Comparison counts require cross-checking between table and text. No treatment was tested."
+      },
+      "alerts": [
+        {
+          "fr": "Mesure en appui bipodal. Le nombre de comparaisons est à relire entre tableau et texte. Ces données ne testent aucun traitement. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Two-leg stance. Comparison counts require cross-checking between table and text. No treatment was tested. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d6dab0e08c4f20f4",
+          "relation": "369775f7-2ee6-4671-9174-4114fb2b43c9",
+          "revision": "2b87c56d-199d-46c3-81fe-f0733c8b73c5",
+          "source": "aca79b84-d916-4f97-b8c5-bb8360f8795c",
+          "sourceRevision": "92cf0740-aa58-4373-993f-b4ffb1197068",
+          "pmid": "33467458",
+          "pmcid": "PMC7830486",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3dot9dot1-diagnostics-11-00127",
+          "position": 1,
+          "column": null,
+          "document": "044d561766bdeab1b1a70c1830733d9cff2858b049fad88be16d4549ad158cef",
+          "excerpt": "ca59bf931c9029c392b68828e6a3b57c588f217b0e43a64fd3658585c8fdaf20",
+          "direction": "supports",
+          "author": "Núñez-Fuentes",
+          "year": "2021",
+          "locator": {
+            "fr": "3.9.1. Eyes Open · ¶ 1",
+            "en": "3.9.1. Eyes Open · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Yeux ouverts · différence moyenne standardisée de 0,707 (IC à 95 % de 0,270 à 1,144) · I² non vérifié pour cette estimation",
+            "en": "Eyes open · standardised mean difference 0.707 (95% CI 0.270 to 1.144) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "afae71db6300b30a",
+          "relation": "d48a3cf6-8a2a-4ff8-b682-111c1996b7db",
+          "revision": "5fe92a10-e747-4c71-85f5-8d20b51945f7",
+          "source": "aca79b84-d916-4f97-b8c5-bb8360f8795c",
+          "sourceRevision": "92cf0740-aa58-4373-993f-b4ffb1197068",
+          "pmid": "33467458",
+          "pmcid": "PMC7830486",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3dot9dot2-diagnostics-11-00127",
+          "position": 1,
+          "column": null,
+          "document": "044d561766bdeab1b1a70c1830733d9cff2858b049fad88be16d4549ad158cef",
+          "excerpt": "6a67812f2f1a60e4d4f4baff36ea73b428f1e6444e92a65f82ce1f74dc0cbebd",
+          "direction": "supports",
+          "author": "Núñez-Fuentes",
+          "year": "2021",
+          "locator": {
+            "fr": "3.9.2. Eyes Closed · ¶ 1",
+            "en": "3.9.2. Eyes Closed · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Yeux fermés · différence moyenne standardisée de 0,726 (IC à 95 % de 0,429 à 1,023) · I² non vérifié pour cette estimation",
+            "en": "Eyes closed · standardised mean difference 0.726 (95% CI 0.429 to 1.023) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "center-of-pressure-mediolateral-sway",
+      "entity": "76b07f5f-dfa5-42cc-8395-b62589dfd674",
+      "question": {
+        "fr": "Fibromyalgie — que montre l’oscillation médiolatérale du centre de pression ?",
+        "en": "Fibromyalgia — what does mediolateral sway of the centre of pressure show?"
+      },
+      "answer": {
+        "fr": "Yeux ouverts — estimation plus haute. Yeux fermés — estimation plus haute.",
+        "en": "Eyes open — higher estimate. Eyes closed — higher estimate."
+      },
+      "limits": {
+        "fr": "Mesure en appui bipodal. Le nombre de comparaisons est à relire entre tableau et texte. Ces données ne testent aucun traitement.",
+        "en": "Two-leg stance. Comparison counts require cross-checking between table and text. No treatment was tested."
+      },
+      "alerts": [
+        {
+          "fr": "Mesure en appui bipodal. Le nombre de comparaisons est à relire entre tableau et texte. Ces données ne testent aucun traitement. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Two-leg stance. Comparison counts require cross-checking between table and text. No treatment was tested. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "155c18dc88af0d1e",
+          "relation": "dd832491-46ad-4fa6-8283-6bde73d14c2b",
+          "revision": "274998af-6fb3-4457-9ec0-76fae83afe38",
+          "source": "aca79b84-d916-4f97-b8c5-bb8360f8795c",
+          "sourceRevision": "92cf0740-aa58-4373-993f-b4ffb1197068",
+          "pmid": "33467458",
+          "pmcid": "PMC7830486",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3dot9dot1-diagnostics-11-00127",
+          "position": 1,
+          "column": null,
+          "document": "044d561766bdeab1b1a70c1830733d9cff2858b049fad88be16d4549ad158cef",
+          "excerpt": "ca59bf931c9029c392b68828e6a3b57c588f217b0e43a64fd3658585c8fdaf20",
+          "direction": "supports",
+          "author": "Núñez-Fuentes",
+          "year": "2021",
+          "locator": {
+            "fr": "3.9.1. Eyes Open · ¶ 1",
+            "en": "3.9.1. Eyes Open · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Yeux ouverts · différence moyenne standardisée de 0,724 (IC à 95 % de 0,284 à 1,164) · I² = 62,84 %",
+            "en": "Eyes open · standardised mean difference 0.724 (95% CI 0.284 to 1.164) · I² = 62.84%"
+          },
+          "i2": 62.84
+        },
+        {
+          "claim": "bd22d29ce35a8243",
+          "relation": "50076a90-eeca-4530-9f06-ef67becb7d4f",
+          "revision": "beb92f58-1202-41a0-8c33-479fcd6e24a0",
+          "source": "aca79b84-d916-4f97-b8c5-bb8360f8795c",
+          "sourceRevision": "92cf0740-aa58-4373-993f-b4ffb1197068",
+          "pmid": "33467458",
+          "pmcid": "PMC7830486",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "sec3dot9dot2-diagnostics-11-00127",
+          "position": 1,
+          "column": null,
+          "document": "044d561766bdeab1b1a70c1830733d9cff2858b049fad88be16d4549ad158cef",
+          "excerpt": "6a67812f2f1a60e4d4f4baff36ea73b428f1e6444e92a65f82ce1f74dc0cbebd",
+          "direction": "supports",
+          "author": "Núñez-Fuentes",
+          "year": "2021",
+          "locator": {
+            "fr": "3.9.2. Eyes Closed · ¶ 1",
+            "en": "3.9.2. Eyes Closed · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Yeux fermés · différence moyenne standardisée de 0,578 (IC à 95 % de 0,284 à 0,872) · I² non vérifié pour cette estimation",
+            "en": "Eyes closed · standardised mean difference 0.578 (95% CI 0.284 to 0.872) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

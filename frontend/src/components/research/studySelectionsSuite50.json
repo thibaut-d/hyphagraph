@@ -1,0 +1,1135 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "796e045dee46ccd8138171c4331a17211a7d5bd1bcdb07c91ee559fb3aa60933",
+  "topics": [
+    {
+      "slug": "dienogest-pretreatment-before-ivf",
+      "entity": "80907eea-ff0b-49fd-b129-4e9898c73fb3",
+      "question": {
+        "fr": "Endométriose et FIV — que rapporte le réseau sur le prétraitement par diénogest ?",
+        "en": "Endometriosis and IVF — what does the network report for dienogest pretreatment?"
+      },
+      "answer": {
+        "fr": "Aucun écart net dans ces deux comparaisons. Les intervalles restent larges.",
+        "en": "Neither contrast shows a clear difference. Intervals remain wide."
+      },
+      "limits": {
+        "fr": "Les auteurs ne précisent pas toujours le numérateur des rapports. Ordre des groupes repris du texte, sans hiérarchie. Les critères de grossesse et de naissance sont distincts. Les valeurs paraissent suivre le rapport second groupe sur premier groupe.",
+        "en": "Numerator not always specified. Group order follows the text without ranking. Pregnancy and live birth are distinct endpoints. Values appear to follow second group over first group."
+      },
+      "alerts": [
+        {
+          "fr": "Les auteurs ne précisent pas toujours le numérateur des rapports. Ordre des groupes repris du texte, sans hiérarchie. Les critères de grossesse et de naissance sont distincts. Les valeurs paraissent suivre le rapport second groupe sur premier groupe. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Numerator not always specified. Group order follows the text without ranking. Pregnancy and live birth are distinct endpoints. Values appear to follow second group over first group. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4013c1230d39a63e",
+          "relation": "ec3de608-982d-42ef-a32d-6be7a6bc4e1a",
+          "revision": "778313e0-883b-4bde-b28a-33bbc1da8672",
+          "source": "a11bdb80-cf09-4948-b48d-35e0141abf2f",
+          "sourceRevision": "bfee9122-6e18-4a70-99ee-1a0b2c4dff89",
+          "pmid": "42151285",
+          "pmcid": "PMC13376414",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "f6fe8a57fdca9daf3a1cfba7d5e7dd16c271ef0d2b12d4f59e08e6fb0051fda8",
+          "excerpt": "7d47cfebb8ac99f39976a47b505c6ea79545e0f0466f62644f225bfa603b603b",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Clinical pregnancy rate · ¶ 1",
+            "en": "Clinical pregnancy rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Agoniste de la GnRH",
+            "en": "GnRH agonist"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV et suivi de grossesse selon le critère",
+            "en": "IVF cycle and pregnancy follow-up by outcome"
+          },
+          "finding": {
+            "fr": "Grossesse clinique · risque relatif de 1,55 (IC à 95 % de 0,56 à 4,30) · I² non vérifié pour cette estimation",
+            "en": "Clinical pregnancy · risk ratio 1.55 (95% CI 0.56 to 4.30) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4013c1230d39a63e",
+          "relation": "dea3a91f-504f-41eb-bdfa-e551c38f4217",
+          "revision": "be6c39e3-5d78-4f89-8ee6-85df53c4c605",
+          "source": "a11bdb80-cf09-4948-b48d-35e0141abf2f",
+          "sourceRevision": "bfee9122-6e18-4a70-99ee-1a0b2c4dff89",
+          "pmid": "42151285",
+          "pmcid": "PMC13376414",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "f6fe8a57fdca9daf3a1cfba7d5e7dd16c271ef0d2b12d4f59e08e6fb0051fda8",
+          "excerpt": "7d47cfebb8ac99f39976a47b505c6ea79545e0f0466f62644f225bfa603b603b",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Clinical pregnancy rate · ¶ 1",
+            "en": "Clinical pregnancy rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans prétraitement",
+            "en": "No pretreatment"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV et suivi de grossesse selon le critère",
+            "en": "IVF cycle and pregnancy follow-up by outcome"
+          },
+          "finding": {
+            "fr": "Grossesse clinique · risque relatif de 1,12 (IC à 95 % de 0,44 à 2,88) · I² non vérifié pour cette estimation",
+            "en": "Clinical pregnancy · risk ratio 1.12 (95% CI 0.44 to 2.88) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "gnrh-agonist-pretreatment-before-ivf",
+      "entity": "6d45f7ba-f4f7-41b2-9128-b1a113d67076",
+      "question": {
+        "fr": "Endométriose et FIV — que rapporte le réseau sur le prétraitement par agoniste de la GnRH ?",
+        "en": "Endometriosis and IVF — what does the network report for GnRH agonist pretreatment?"
+      },
+      "answer": {
+        "fr": "Aucun écart net dans ces deux comparaisons. Les intervalles restent larges.",
+        "en": "Neither contrast shows a clear difference. Intervals remain wide."
+      },
+      "limits": {
+        "fr": "Les auteurs ne précisent pas toujours le numérateur des rapports. Ordre des groupes repris du texte, sans hiérarchie. Les critères de grossesse et de naissance sont distincts. Les valeurs paraissent suivre le rapport second groupe sur premier groupe.",
+        "en": "Numerator not always specified. Group order follows the text without ranking. Pregnancy and live birth are distinct endpoints. Values appear to follow second group over first group."
+      },
+      "alerts": [
+        {
+          "fr": "Les auteurs ne précisent pas toujours le numérateur des rapports. Ordre des groupes repris du texte, sans hiérarchie. Les critères de grossesse et de naissance sont distincts. Les valeurs paraissent suivre le rapport second groupe sur premier groupe. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Numerator not always specified. Group order follows the text without ranking. Pregnancy and live birth are distinct endpoints. Values appear to follow second group over first group. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9add1cd0b4495dac",
+          "relation": "db413a98-ad5b-499b-af37-b631a0c43082",
+          "revision": "6ae976f2-7acc-46a9-a612-9398be3770cb",
+          "source": "a11bdb80-cf09-4948-b48d-35e0141abf2f",
+          "sourceRevision": "bfee9122-6e18-4a70-99ee-1a0b2c4dff89",
+          "pmid": "42151285",
+          "pmcid": "PMC13376414",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "f6fe8a57fdca9daf3a1cfba7d5e7dd16c271ef0d2b12d4f59e08e6fb0051fda8",
+          "excerpt": "7d47cfebb8ac99f39976a47b505c6ea79545e0f0466f62644f225bfa603b603b",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Clinical pregnancy rate · ¶ 1",
+            "en": "Clinical pregnancy rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans prétraitement",
+            "en": "No pretreatment"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV et suivi de grossesse selon le critère",
+            "en": "IVF cycle and pregnancy follow-up by outcome"
+          },
+          "finding": {
+            "fr": "Grossesse clinique · risque relatif de 0,73 (IC à 95 % de 0,35 à 1,49) · I² non vérifié pour cette estimation",
+            "en": "Clinical pregnancy · risk ratio 0.73 (95% CI 0.35 to 1.49) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9add1cd0b4495dac",
+          "relation": "e45ac6c7-028e-484b-80d0-b8f2c76a677b",
+          "revision": "94e2d5b3-cbce-4fe6-bd1e-e296792a10a2",
+          "source": "a11bdb80-cf09-4948-b48d-35e0141abf2f",
+          "sourceRevision": "bfee9122-6e18-4a70-99ee-1a0b2c4dff89",
+          "pmid": "42151285",
+          "pmcid": "PMC13376414",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec12",
+          "position": 1,
+          "column": null,
+          "document": "f6fe8a57fdca9daf3a1cfba7d5e7dd16c271ef0d2b12d4f59e08e6fb0051fda8",
+          "excerpt": "7d47cfebb8ac99f39976a47b505c6ea79545e0f0466f62644f225bfa603b603b",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Clinical pregnancy rate · ¶ 1",
+            "en": "Clinical pregnancy rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Éthinylestradiol et diénogest",
+            "en": "Ethinylestradiol and dienogest"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV et suivi de grossesse selon le critère",
+            "en": "IVF cycle and pregnancy follow-up by outcome"
+          },
+          "finding": {
+            "fr": "Grossesse clinique · risque relatif de 0,54 (IC à 95 % de 0,11 à 2,61) · I² non vérifié pour cette estimation",
+            "en": "Clinical pregnancy · risk ratio 0.54 (95% CI 0.11 to 2.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "implantation-rate",
+      "entity": "f999a348-ba1d-491f-808c-be1f749d406d",
+      "question": {
+        "fr": "Endométriose et FIV — que rapporte le réseau sur l’implantation ?",
+        "en": "Endometriosis and IVF — what does the network report for implantation?"
+      },
+      "answer": {
+        "fr": "Aucun écart net dans ces deux comparaisons. Les intervalles restent larges.",
+        "en": "Neither contrast shows a clear difference. Intervals remain wide."
+      },
+      "limits": {
+        "fr": "Les auteurs ne précisent pas toujours le numérateur des rapports. Ordre des groupes repris du texte, sans hiérarchie. Les critères de grossesse et de naissance sont distincts. Les valeurs paraissent suivre le rapport second groupe sur premier groupe.",
+        "en": "Numerator not always specified. Group order follows the text without ranking. Pregnancy and live birth are distinct endpoints. Values appear to follow second group over first group."
+      },
+      "alerts": [
+        {
+          "fr": "Les auteurs ne précisent pas toujours le numérateur des rapports. Ordre des groupes repris du texte, sans hiérarchie. Les critères de grossesse et de naissance sont distincts. Les valeurs paraissent suivre le rapport second groupe sur premier groupe. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Numerator not always specified. Group order follows the text without ranking. Pregnancy and live birth are distinct endpoints. Values appear to follow second group over first group. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1392b05ea1fc14e8",
+          "relation": "b26b8837-4d69-45ab-8263-97cd25c47c1c",
+          "revision": "6d2b80c2-23ec-4145-ba98-0f04085132f0",
+          "source": "a11bdb80-cf09-4948-b48d-35e0141abf2f",
+          "sourceRevision": "bfee9122-6e18-4a70-99ee-1a0b2c4dff89",
+          "pmid": "42151285",
+          "pmcid": "PMC13376414",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "f6fe8a57fdca9daf3a1cfba7d5e7dd16c271ef0d2b12d4f59e08e6fb0051fda8",
+          "excerpt": "96a69a1c6cba790e187b75be2fbf7f531fa3e81a33804c43fd164384a1a0254b",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Implantation rate · ¶ 1",
+            "en": "Implantation rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Agoniste de la GnRH",
+            "en": "GnRH agonist"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV et suivi de grossesse selon le critère",
+            "en": "IVF cycle and pregnancy follow-up by outcome"
+          },
+          "finding": {
+            "fr": "Diénogest · risque relatif de 0,72 (IC à 95 % de 0,28 à 1,81) · I² non vérifié pour cette estimation",
+            "en": "Dienogest · risk ratio 0.72 (95% CI 0.28 to 1.81) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1392b05ea1fc14e8",
+          "relation": "04968bc3-6ac8-4f5d-848c-6fa5eafd2d94",
+          "revision": "387d671d-c8a2-4eb9-bf50-1e056c0f6814",
+          "source": "a11bdb80-cf09-4948-b48d-35e0141abf2f",
+          "sourceRevision": "bfee9122-6e18-4a70-99ee-1a0b2c4dff89",
+          "pmid": "42151285",
+          "pmcid": "PMC13376414",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec16",
+          "position": 1,
+          "column": null,
+          "document": "f6fe8a57fdca9daf3a1cfba7d5e7dd16c271ef0d2b12d4f59e08e6fb0051fda8",
+          "excerpt": "96a69a1c6cba790e187b75be2fbf7f531fa3e81a33804c43fd164384a1a0254b",
+          "direction": "neutral",
+          "author": "Li",
+          "year": "2026",
+          "locator": {
+            "fr": "Implantation rate · ¶ 1",
+            "en": "Implantation rate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans prétraitement",
+            "en": "No pretreatment"
+          },
+          "timeframe": {
+            "fr": "Cycle de FIV et suivi de grossesse selon le critère",
+            "en": "IVF cycle and pregnancy follow-up by outcome"
+          },
+          "finding": {
+            "fr": "Diénogest · risque relatif de 0,61 (IC à 95 % de 0,26 à 1,42) · I² non vérifié pour cette estimation",
+            "en": "Dienogest · risk ratio 0.61 (95% CI 0.26 to 1.42) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "nat2-acetylation-phenotype",
+      "entity": "2b534b12-53fc-48b7-b1b1-e1d336b6af74",
+      "question": {
+        "fr": "Endométriose et acétylation lente NAT2 — quelle association dans les deux analyses ?",
+        "en": "Endometriosis and slow NAT2 acetylation — what association was seen across two analyses?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Ensemble et Sous-groupe dit caucasien), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall and Subset labelled Caucasian), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie.",
+        "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value."
+      },
+      "alerts": [
+        {
+          "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1124a177afd14b92",
+          "relation": "7438d3f9-0eca-469c-93d3-bd0628aeea8c",
+          "revision": "62a0dd24-5b42-46a5-bd75-d8db3b11fec1",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t003",
+          "position": 1,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "8ae5690ef9d21e2546c166bd177fd804fd7eb9f6f019c2ba22221924ee0a1769",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 1",
+            "en": "Table 3 · row 1"
+          },
+          "comparator": {
+            "fr": "Acétylation intermédiaire ou rapide",
+            "en": "Intermediate or fast acetylation"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Ensemble · rapport de cotes de 1,31 (IC à 95 % de 0,81 à 2,13) · I² = 82,0 %",
+            "en": "Overall · odds ratio 1.31 (95% CI 0.81 to 2.13) · I² = 82.0%"
+          },
+          "i2": 82
+        },
+        {
+          "claim": "15c4e9fd3dc21b84",
+          "relation": "ee10433f-c3fc-45e5-9151-a97df526674e",
+          "revision": "e436128e-79f1-4690-910c-efc73eb0f3b7",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t003",
+          "position": 2,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "bc500bf8b13a538ff9becb84dcd3249bb95d5d7a65ee8b1150c3a18e110f3ab9",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 2",
+            "en": "Table 3 · row 2"
+          },
+          "comparator": {
+            "fr": "Acétylation intermédiaire ou rapide",
+            "en": "Intermediate or fast acetylation"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "Sous-groupe dit caucasien · rapport de cotes de 0,88 (IC à 95 % de 0,50 à 1,54) · I² = 80,0 %",
+            "en": "Subset labelled Caucasian · odds ratio 0.88 (95% CI 0.50 to 1.54) · I² = 80.0%"
+          },
+          "i2": 80
+        }
+      ]
+    },
+    {
+      "slug": "nat2-rs1799930",
+      "entity": "43f81929-1ddb-4256-9b69-730ccf94efa6",
+      "question": {
+        "fr": "Endométriose et NAT2 rs1799930 — quelle association dans les deux analyses ?",
+        "en": "Endometriosis and NAT2 rs1799930 — what association was seen across two analyses?"
+      },
+      "answer": {
+        "fr": "AA+AG vs GG — fréquence moindre. AA vs AG+GG — écart incertain.",
+        "en": "AA+AG vs GG — lower frequency. AA vs AG+GG — uncertain difference."
+      },
+      "limits": {
+        "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie.",
+        "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value."
+      },
+      "alerts": [
+        {
+          "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "64db278ae26c01d9",
+          "relation": "a01a3bdb-dd4d-4b34-835d-c425dbebc27c",
+          "revision": "3a844f80-5bcf-4989-9e0e-51239f7d7b86",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t004",
+          "position": 1,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "4eaaf29656698f0337019dd11fa8fdca88face1d71a9aa4b66d1ca03cef82849",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 1",
+            "en": "Table 4 · row 1"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "AA+AG vs GG · rapport de cotes de 0,74 (IC à 95 % de 0,59 à 0,92) · I² = 22,0 %",
+            "en": "AA+AG vs GG · odds ratio 0.74 (95% CI 0.59 to 0.92) · I² = 22.0%"
+          },
+          "i2": 22
+        },
+        {
+          "claim": "1ce0d7b5a12514c9",
+          "relation": "3b023465-6871-47e6-965b-f19b37159684",
+          "revision": "b30e97fb-ef57-445b-84d5-4abc8d1ca380",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t004",
+          "position": 2,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "f6a80f79444a0a44339e9b1ffe38d13e565d8109f37f3f65cc5e29600a1a8157",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 2",
+            "en": "Table 4 · row 2"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "AA vs AG+GG · rapport de cotes de 1,02 (IC à 95 % de 0,70 à 1,49) · I² = 0,0 %",
+            "en": "AA vs AG+GG · odds ratio 1.02 (95% CI 0.70 to 1.49) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "nat2-rs1799931",
+      "entity": "4dabe913-6bb9-41bc-a924-fdf99cb0440e",
+      "question": {
+        "fr": "Endométriose et NAT2 rs1799931 — quelle association dans les deux analyses ?",
+        "en": "Endometriosis and NAT2 rs1799931 — what association was seen across two analyses?"
+      },
+      "answer": {
+        "fr": "AA+AG vs GG — écart incertain. AA vs AG+GG — fréquence moindre.",
+        "en": "AA+AG vs GG — uncertain difference. AA vs AG+GG — lower frequency."
+      },
+      "limits": {
+        "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie.",
+        "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value."
+      },
+      "alerts": [
+        {
+          "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5f7a1c4984598c45",
+          "relation": "523cb33f-7739-4eab-a900-e7d87c62a04d",
+          "revision": "21918dd4-df6d-435a-93c0-d2257f8689c0",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t004",
+          "position": 5,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "b8913436fa33a465d0af5f60e2c5ed51ec5847c6079a26b552ec3f3f11c62694",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 5",
+            "en": "Table 4 · row 5"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "AA+AG vs GG · rapport de cotes de 1,03 (IC à 95 % de 0,78 à 1,37) · I² = 0,0 %",
+            "en": "AA+AG vs GG · odds ratio 1.03 (95% CI 0.78 to 1.37) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "2a32de991bdd346b",
+          "relation": "354f50b0-3435-4938-ac80-57dfd49fcaf3",
+          "revision": "47a51bc6-b8aa-4310-a45b-9044e4a11c85",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t004",
+          "position": 6,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "87c156ef18e8775d37b5600de4dfabb91cd3097f21dc895d2203ec0177efc5df",
+          "direction": "supports",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 6",
+            "en": "Table 4 · row 6"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "AA vs AG+GG · rapport de cotes de 0,42 (IC à 95 % de 0,20 à 0,86) · I² = 10,0 %",
+            "en": "AA vs AG+GG · odds ratio 0.42 (95% CI 0.20 to 0.86) · I² = 10.0%"
+          },
+          "i2": 10
+        }
+      ]
+    },
+    {
+      "slug": "nat2-rs1799929",
+      "entity": "e0fc7258-b2cb-4bad-b449-426173088ed2",
+      "question": {
+        "fr": "Endométriose et NAT2 rs1799929 — quelle association dans les deux analyses ?",
+        "en": "Endometriosis and NAT2 rs1799929 — what association was seen across two analyses?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (TT+TC vs CC et TT vs TC+CC), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (TT+TC vs CC and TT vs TC+CC), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie.",
+        "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value."
+      },
+      "alerts": [
+        {
+          "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7a3997495e4c97d1",
+          "relation": "727729db-2859-47f7-8ef3-bbe2f709ec78",
+          "revision": "1eafd912-5d78-4880-8c06-c4351ff0153d",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t004",
+          "position": 9,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "ae954a4211ca288ef87b8ba3eb39b042d98224d603e16148d9e742fad1994fa0",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 9",
+            "en": "Table 4 · row 9"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "TT+TC vs CC · rapport de cotes de 1,06 (IC à 95 % de 0,72 à 1,55) · I² = 0,0 %",
+            "en": "TT+TC vs CC · odds ratio 1.06 (95% CI 0.72 to 1.55) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "73f05c3119d43e72",
+          "relation": "bad82346-32c0-4d7a-95d7-8c9a6591041f",
+          "revision": "808a501d-b5ca-42dc-9a09-dda430e6f1c6",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t004",
+          "position": 10,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "e5107bc15622af7240f1f7e74421cf9e88d32177d4abcb8b60b1efab31f1c552",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 10",
+            "en": "Table 4 · row 10"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "TT vs TC+CC · rapport de cotes de 0,86 (IC à 95 % de 0,64 à 1,14) · I² = 0,0 %",
+            "en": "TT vs TC+CC · odds ratio 0.86 (95% CI 0.64 to 1.14) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "nat2-rs1208",
+      "entity": "7f4fbb44-f344-42ed-8620-cc26a1f2dda2",
+      "question": {
+        "fr": "Endométriose et NAT2 rs1208 — quelle association dans les deux analyses ?",
+        "en": "Endometriosis and NAT2 rs1208 — what association was seen across two analyses?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (GG+GA vs AA et GG vs GA+AA), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (GG+GA vs AA and GG vs GA+AA), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie.",
+        "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value."
+      },
+      "alerts": [
+        {
+          "fr": "Analyses qui se recoupent. Les colonnes de valeurs p du tableau sont ambiguës. Interprétation fondée sur les intervalles, sans valeur diagnostique établie. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Overlapping analyses. Table p-value headings are ambiguous. Interpretation uses intervals and does not establish diagnostic value. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7f383603b0e7dd72",
+          "relation": "0ade3c4c-e383-46ab-bffc-914778df6e34",
+          "revision": "e62e285f-450e-4c33-a1d4-e518f4be1b12",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t004",
+          "position": 13,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "3dc5245c6044ab097c53dabdad9dbf589c4fd1da92daab76144360f9b009220d",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 13",
+            "en": "Table 4 · row 13"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "GG+GA vs AA · rapport de cotes de 0,77 (IC à 95 % de 0,57 à 1,04) · I² = 0,0 %",
+            "en": "GG+GA vs AA · odds ratio 0.77 (95% CI 0.57 to 1.04) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "3f214b5494f23277",
+          "relation": "db02dc5c-c26c-4d82-a06c-9c13d7fe71b5",
+          "revision": "f22add5a-9c87-4e21-84c1-bf735be9b19e",
+          "source": "89649dc0-2093-4b20-9c06-6d3d4bf3e290",
+          "sourceRevision": "c3d7e2d8-9f32-4155-adf7-031bf128fadd",
+          "pmid": "31881062",
+          "pmcid": "PMC6934289",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "pone.0227043.t004",
+          "position": 14,
+          "column": null,
+          "document": "dbb189302fe5ce873ceb2a40e076a0068a261e18c56787909adca96a651a7b14",
+          "excerpt": "e40ae4f87c83af28dd6b0d6b1bb63e34eafdc62dab384d315ad4780ba7a7af40",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 14",
+            "en": "Table 4 · row 14"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Observation sans échéance commune",
+            "en": "Observational data without a common time point"
+          },
+          "finding": {
+            "fr": "GG vs GA+AA · rapport de cotes de 1,01 (IC à 95 % de 0,72 à 1,42) · I² = 0,0 %",
+            "en": "GG vs GA+AA · odds ratio 1.01 (95% CI 0.72 to 1.42) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "live-birth",
+      "entity": "8e42fb4d-c3da-478b-be67-a7b760893fcb",
+      "question": {
+        "fr": "Endométriose et assistance à la procréation — quelle association avec la naissance vivante ?",
+        "en": "Endometriosis and assisted reproduction — what association was found with live birth?"
+      },
+      "answer": {
+        "fr": "Ensemble — fréquence moindre. Groupe dit caucasien — fréquence moindre.",
+        "en": "Overall — lower frequency. Group labelled Caucasian — lower frequency."
+      },
+      "limits": {
+        "fr": "Cohortes avec ajustements variables. Le sous-groupe recoupe le total et reprend les catégories des auteurs. Les intervalles de prédiction peuvent inclure 1.",
+        "en": "Cohorts with variable adjustment. The subset overlaps the total and uses author categories. Prediction intervals can include 1."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes avec ajustements variables. Le sous-groupe recoupe le total et reprend les catégories des auteurs. Les intervalles de prédiction peuvent inclure 1. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Cohorts with variable adjustment. The subset overlaps the total and uses author categories. Prediction intervals can include 1. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "422f9b0d706b84f3",
+          "relation": "a69dbf12-ca96-49f7-895d-9c1ba06c7980",
+          "revision": "d3e6e921-7325-4f22-9888-df5998965ec5",
+          "source": "3f607e47-0d7c-4965-a6d4-8e3b2fff4a0b",
+          "sourceRevision": "873ed436-4a9c-4d64-9748-083560f62d64",
+          "pmid": "41684928",
+          "pmcid": "PMC12891222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab2",
+          "position": 13,
+          "column": null,
+          "document": "263a7cabb5f45afc65c4d781cdc7e5b9b4f25df7dd5c9165940778fa875b2b04",
+          "excerpt": "2dea4b45d0e442c27dfbfd43fb0aebf78ede8e7d65dfa6f2fa93ea22f3603832",
+          "direction": "supports",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 13",
+            "en": "Table 2 · row 13"
+          },
+          "comparator": {
+            "fr": "Femmes sans endométriose",
+            "en": "Women without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi reproductif après assistance médicale",
+            "en": "Reproductive follow-up after assisted conception"
+          },
+          "finding": {
+            "fr": "Ensemble · risque relatif de 0,716 (IC à 95 % de 0,556 à 0,923) · I² = 73,1 %",
+            "en": "Overall · risk ratio 0.716 (95% CI 0.556 to 0.923) · I² = 73.1%"
+          },
+          "i2": 73.1
+        },
+        {
+          "claim": "1d4490b86636c914",
+          "relation": "f996a669-558f-4435-8082-37d1b4f53544",
+          "revision": "cdc8c399-7099-444e-b98a-64c7021a216d",
+          "source": "3f607e47-0d7c-4965-a6d4-8e3b2fff4a0b",
+          "sourceRevision": "873ed436-4a9c-4d64-9748-083560f62d64",
+          "pmid": "41684928",
+          "pmcid": "PMC12891222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab2",
+          "position": 15,
+          "column": null,
+          "document": "263a7cabb5f45afc65c4d781cdc7e5b9b4f25df7dd5c9165940778fa875b2b04",
+          "excerpt": "41a236d7eed65298edfd624db722d69611b4b0aed92de25f8ebe52b20df15026",
+          "direction": "supports",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 15",
+            "en": "Table 2 · row 15"
+          },
+          "comparator": {
+            "fr": "Femmes sans endométriose",
+            "en": "Women without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi reproductif après assistance médicale",
+            "en": "Reproductive follow-up after assisted conception"
+          },
+          "finding": {
+            "fr": "Groupe dit caucasien · risque relatif de 0,698 (IC à 95 % de 0,571 à 0,854) · I² = 0 %",
+            "en": "Group labelled Caucasian · risk ratio 0.698 (95% CI 0.571 to 0.854) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "miscarriage",
+      "entity": "1a6fd0e0-a4b9-424a-9412-ef87df308138",
+      "question": {
+        "fr": "Endométriose et assistance à la procréation — quelle association avec la fausse couche ?",
+        "en": "Endometriosis and assisted reproduction — what association was found with miscarriage?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Ensemble et Groupe dit caucasien), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall and Group labelled Caucasian), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Cohortes avec ajustements variables. Le sous-groupe recoupe le total et reprend les catégories des auteurs. Les intervalles de prédiction peuvent inclure 1.",
+        "en": "Cohorts with variable adjustment. The subset overlaps the total and uses author categories. Prediction intervals can include 1."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes avec ajustements variables. Le sous-groupe recoupe le total et reprend les catégories des auteurs. Les intervalles de prédiction peuvent inclure 1. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Cohorts with variable adjustment. The subset overlaps the total and uses author categories. Prediction intervals can include 1. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "129fadb1bba71cee",
+          "relation": "b27e82f8-497a-4e2b-b683-e2566dd45fd4",
+          "revision": "80e6fca5-e54a-4bcf-998e-8b068a967b9c",
+          "source": "3f607e47-0d7c-4965-a6d4-8e3b2fff4a0b",
+          "sourceRevision": "873ed436-4a9c-4d64-9748-083560f62d64",
+          "pmid": "41684928",
+          "pmcid": "PMC12891222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab2",
+          "position": 58,
+          "column": null,
+          "document": "263a7cabb5f45afc65c4d781cdc7e5b9b4f25df7dd5c9165940778fa875b2b04",
+          "excerpt": "329b3ed7bcc24ff3528f115000de04e5a615d4efa0ed1478f470d3c8b70bfead",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 58",
+            "en": "Table 2 · row 58"
+          },
+          "comparator": {
+            "fr": "Femmes sans endométriose",
+            "en": "Women without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi reproductif après assistance médicale",
+            "en": "Reproductive follow-up after assisted conception"
+          },
+          "finding": {
+            "fr": "Ensemble · risque relatif de 1,170 (IC à 95 % de 0,706 à 1,940) · I² = 93,5 %",
+            "en": "Overall · risk ratio 1.170 (95% CI 0.706 to 1.940) · I² = 93.5%"
+          },
+          "i2": 93.5
+        },
+        {
+          "claim": "129fadb1bba71cee",
+          "relation": "ba2f4c37-2ed5-4d82-8174-3a99d16bc2ea",
+          "revision": "b0d0a564-9d5d-4f94-8aa3-831fb813da80",
+          "source": "3f607e47-0d7c-4965-a6d4-8e3b2fff4a0b",
+          "sourceRevision": "873ed436-4a9c-4d64-9748-083560f62d64",
+          "pmid": "41684928",
+          "pmcid": "PMC12891222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab2",
+          "position": 60,
+          "column": null,
+          "document": "263a7cabb5f45afc65c4d781cdc7e5b9b4f25df7dd5c9165940778fa875b2b04",
+          "excerpt": "27dc3dc3d5f8b84762fec68e6efc43fe9a121069037574979b59bc6d2525331c",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 60",
+            "en": "Table 2 · row 60"
+          },
+          "comparator": {
+            "fr": "Femmes sans endométriose",
+            "en": "Women without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi reproductif après assistance médicale",
+            "en": "Reproductive follow-up after assisted conception"
+          },
+          "finding": {
+            "fr": "Groupe dit caucasien · risque relatif de 1,649 (IC à 95 % de 0,245 à 11,100) · I² = 98,7 %",
+            "en": "Group labelled Caucasian · risk ratio 1.649 (95% CI 0.245 to 11.100) · I² = 98.7%"
+          },
+          "i2": 98.7
+        }
+      ]
+    },
+    {
+      "slug": "ectopic-pregnancy",
+      "entity": "f41eaa43-8183-4a2a-a94a-9c224b8e8e69",
+      "question": {
+        "fr": "Endométriose et assistance à la procréation — quelle association avec la grossesse extra-utérine ?",
+        "en": "Endometriosis and assisted reproduction — what association was found with ectopic pregnancy?"
+      },
+      "answer": {
+        "fr": "Ensemble — écart incertain. Groupe dit caucasien — fréquence supérieure.",
+        "en": "Overall — uncertain difference. Group labelled Caucasian — higher frequency."
+      },
+      "limits": {
+        "fr": "Cohortes avec ajustements variables. Le sous-groupe recoupe le total et reprend les catégories des auteurs. Les intervalles de prédiction peuvent inclure 1.",
+        "en": "Cohorts with variable adjustment. The subset overlaps the total and uses author categories. Prediction intervals can include 1."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes avec ajustements variables. Le sous-groupe recoupe le total et reprend les catégories des auteurs. Les intervalles de prédiction peuvent inclure 1. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Cohorts with variable adjustment. The subset overlaps the total and uses author categories. Prediction intervals can include 1. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d4cf1bbbab6c4b59",
+          "relation": "c3aea5d2-d8ef-465b-9218-5831ad4ea982",
+          "revision": "a80bc27e-1e1c-455b-a6ca-99b5cd3415c8",
+          "source": "3f607e47-0d7c-4965-a6d4-8e3b2fff4a0b",
+          "sourceRevision": "873ed436-4a9c-4d64-9748-083560f62d64",
+          "pmid": "41684928",
+          "pmcid": "PMC12891222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab3",
+          "position": 51,
+          "column": null,
+          "document": "263a7cabb5f45afc65c4d781cdc7e5b9b4f25df7dd5c9165940778fa875b2b04",
+          "excerpt": "c27b5a50362c77cdbb29fbda3134700cae22ee27de2d86b222280d7366106acf",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 51",
+            "en": "Table 3 · row 51"
+          },
+          "comparator": {
+            "fr": "Femmes sans endométriose",
+            "en": "Women without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi reproductif après assistance médicale",
+            "en": "Reproductive follow-up after assisted conception"
+          },
+          "finding": {
+            "fr": "Ensemble · risque relatif de 1,973 (IC à 95 % de 0,789 à 4,931) · I² = 84,1 %",
+            "en": "Overall · risk ratio 1.973 (95% CI 0.789 to 4.931) · I² = 84.1%"
+          },
+          "i2": 84.1
+        },
+        {
+          "claim": "d4cf1bbbab6c4b59",
+          "relation": "55c146a3-0554-4b39-9d61-1f3e5c6c932e",
+          "revision": "8a7d3172-e2b1-444f-a78a-98d538d5ae38",
+          "source": "3f607e47-0d7c-4965-a6d4-8e3b2fff4a0b",
+          "sourceRevision": "873ed436-4a9c-4d64-9748-083560f62d64",
+          "pmid": "41684928",
+          "pmcid": "PMC12891222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab3",
+          "position": 53,
+          "column": null,
+          "document": "263a7cabb5f45afc65c4d781cdc7e5b9b4f25df7dd5c9165940778fa875b2b04",
+          "excerpt": "a46e478964478580b6e7a1245b270e62bc6916793ffd4bf810aa99724d524087",
+          "direction": "supports",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 53",
+            "en": "Table 3 · row 53"
+          },
+          "comparator": {
+            "fr": "Femmes sans endométriose",
+            "en": "Women without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi reproductif après assistance médicale",
+            "en": "Reproductive follow-up after assisted conception"
+          },
+          "finding": {
+            "fr": "Groupe dit caucasien · risque relatif de 2,919 (IC à 95 % de 1,619 à 5,264) · I² = 0 %",
+            "en": "Group labelled Caucasian · risk ratio 2.919 (95% CI 1.619 to 5.264) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "large-for-gestational-age",
+      "entity": "29106c96-f134-45d6-b008-83d213d92f97",
+      "question": {
+        "fr": "Endométriose et assistance à la procréation — quelle association avec un poids élevé pour l’âge gestationnel ?",
+        "en": "Endometriosis and assisted reproduction — what association was found with large for gestational age?"
+      },
+      "answer": {
+        "fr": "Pour les deux mesures (Ensemble et Groupe asiatique), les intervalles restent compatibles avec une absence de différence.",
+        "en": "For both measures (Overall and Asian group), intervals remain compatible with no difference."
+      },
+      "limits": {
+        "fr": "Cohortes avec ajustements variables. Le sous-groupe recoupe le total et reprend les catégories des auteurs. Les intervalles de prédiction peuvent inclure 1.",
+        "en": "Cohorts with variable adjustment. The subset overlaps the total and uses author categories. Prediction intervals can include 1."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes avec ajustements variables. Le sous-groupe recoupe le total et reprend les catégories des auteurs. Les intervalles de prédiction peuvent inclure 1. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Cohorts with variable adjustment. The subset overlaps the total and uses author categories. Prediction intervals can include 1. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c3d2956b9b81437b",
+          "relation": "373e9dc7-c8bc-4489-b967-cc9bd79e3756",
+          "revision": "58050747-1202-418c-8377-1bd43e2961bc",
+          "source": "3f607e47-0d7c-4965-a6d4-8e3b2fff4a0b",
+          "sourceRevision": "873ed436-4a9c-4d64-9748-083560f62d64",
+          "pmid": "41684928",
+          "pmcid": "PMC12891222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab3",
+          "position": 40,
+          "column": null,
+          "document": "263a7cabb5f45afc65c4d781cdc7e5b9b4f25df7dd5c9165940778fa875b2b04",
+          "excerpt": "4098463d0298d52cabc9ee82cf56500fefa948feae8a1c52ce00f30ccb8d96d9",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 40",
+            "en": "Table 3 · row 40"
+          },
+          "comparator": {
+            "fr": "Femmes sans endométriose",
+            "en": "Women without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi reproductif après assistance médicale",
+            "en": "Reproductive follow-up after assisted conception"
+          },
+          "finding": {
+            "fr": "Ensemble · risque relatif de 0,942 (IC à 95 % de 0,781 à 1,135) · I² = 50,1 %",
+            "en": "Overall · risk ratio 0.942 (95% CI 0.781 to 1.135) · I² = 50.1%"
+          },
+          "i2": 50.1
+        },
+        {
+          "claim": "c3d2956b9b81437b",
+          "relation": "f402ca61-0b2d-42ed-9487-b42d4279e845",
+          "revision": "57d6e551-c793-45bf-9791-b975fefefcb8",
+          "source": "3f607e47-0d7c-4965-a6d4-8e3b2fff4a0b",
+          "sourceRevision": "873ed436-4a9c-4d64-9748-083560f62d64",
+          "pmid": "41684928",
+          "pmcid": "PMC12891222",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "tab3",
+          "position": 42,
+          "column": null,
+          "document": "263a7cabb5f45afc65c4d781cdc7e5b9b4f25df7dd5c9165940778fa875b2b04",
+          "excerpt": "b0bcb76f5f0ed53f3aff71c03186a6e05078c57b7be97275b9874391ca6f64f3",
+          "direction": "neutral",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 3 · ligne 42",
+            "en": "Table 3 · row 42"
+          },
+          "comparator": {
+            "fr": "Femmes sans endométriose",
+            "en": "Women without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi reproductif après assistance médicale",
+            "en": "Reproductive follow-up after assisted conception"
+          },
+          "finding": {
+            "fr": "Groupe asiatique · risque relatif de 0,940 (IC à 95 % de 0,829 à 1,066) · I² = 0 %",
+            "en": "Asian group · risk ratio 0.940 (95% CI 0.829 to 1.066) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    }
+  ]
+}

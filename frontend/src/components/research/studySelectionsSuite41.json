@@ -1,0 +1,857 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "f45d06918fa301ba6a7a60dae6a1872cebe2b90579abcaeca64fa3a9997b2d90",
+  "topics": [
+    {
+      "slug": "paracetamol",
+      "entity": "6c23130e-75b2-41b9-aeb8-e6d81efde83a",
+      "question": {
+        "fr": "Migraine avant 18 ans et paracétamol — quels résultats sur la crise et la tolérance ?",
+        "en": "Migraine under 18 and paracetamol — what were the acute and safety outcomes?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. L’écart avec le placebo reste incertain pour le soulagement complet comme pour les événements indésirables.",
+        "en": "Both intervals include 1. Differences from placebo remain unclear for pain freedom and adverse events."
+      },
+      "limits": {
+        "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité.",
+        "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1f05df38cb9830d2",
+          "relation": "68e5fb5a-e175-4f52-87c0-d89b362bec47",
+          "revision": "e539999d-9f86-451f-b66a-ad3b3950d27e",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T1",
+          "position": 14,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "979bc656274e1bb804d14f09f336d0e55a1c77f09e7145b24da1f109b5efbd0b",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 1 · ligne 14",
+            "en": "TABLE 1 · row 14"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 heures",
+            "en": "2 hours"
+          },
+          "finding": {
+            "fr": "Absence de douleur · rapport de cotes de 1,79 (IC à 95 % de 0,81 à 3,96) · I² non vérifié pour cette estimation",
+            "en": "Pain freedom · odds ratio 1.79 (95% CI 0.81 to 3.96) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e98d4f73afdb5e16",
+          "relation": "b3f6c7b9-0044-4485-a2d3-d93e90070f4d",
+          "revision": "803cea4f-cc1c-4ca8-8bc6-5eb9c5a61ab7",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "d84b72de305b653268fb340d7354808ea9009a6f8b16300819ba01eed0fb73fe",
+          "direction": "contradicts",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 2 · ligne 12",
+            "en": "TABLE 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Dans les 48 heures",
+            "en": "Within 48 hours"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 0,98 (IC à 95 % de 0,17 à 5,75) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 0.98 (95% CI 0.17 to 5.75) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "almotriptan",
+      "entity": "ca18f8fb-c0be-4609-8a7b-ca1dbaf9c333",
+      "question": {
+        "fr": "Migraine avant 18 ans et almotriptan — quels résultats sur la crise et la tolérance ?",
+        "en": "Migraine under 18 and almotriptan — what were the acute and safety outcomes?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. L’écart avec le placebo reste incertain pour le soulagement complet comme pour les événements indésirables.",
+        "en": "Both intervals include 1. Differences from placebo remain unclear for pain freedom and adverse events."
+      },
+      "limits": {
+        "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité.",
+        "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ed4b05616751a052",
+          "relation": "bd0e2a81-d0ed-4c17-86d5-29786e898de1",
+          "revision": "d6e6f439-8fd7-4805-b7d4-baf5b9c607ce",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T1",
+          "position": 14,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "979bc656274e1bb804d14f09f336d0e55a1c77f09e7145b24da1f109b5efbd0b",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 1 · ligne 14",
+            "en": "TABLE 1 · row 14"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 heures",
+            "en": "2 hours"
+          },
+          "finding": {
+            "fr": "Absence de douleur · rapport de cotes de 1,17 (IC à 95 % de 0,82 à 1,68) · I² non vérifié pour cette estimation",
+            "en": "Pain freedom · odds ratio 1.17 (95% CI 0.82 to 1.68) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "dbfe79218e5138a3",
+          "relation": "f08a4ff2-f4e1-4d08-82c1-989947ecd397",
+          "revision": "5263f3cc-c01d-4deb-a196-90cbe6c610f1",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "d84b72de305b653268fb340d7354808ea9009a6f8b16300819ba01eed0fb73fe",
+          "direction": "contradicts",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 2 · ligne 12",
+            "en": "TABLE 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Dans les 48 heures",
+            "en": "Within 48 hours"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 1,88 (IC à 95 % de 0,52 à 6,86) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 1.88 (95% CI 0.52 to 6.86) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "naratriptan",
+      "entity": "d9c7f13f-ec78-417c-b787-270b088813a7",
+      "question": {
+        "fr": "Migraine avant 18 ans et naratriptan — quels résultats sur la crise et la tolérance ?",
+        "en": "Migraine under 18 and naratriptan — what were the acute and safety outcomes?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent 1. L’écart avec le placebo reste incertain pour le soulagement complet comme pour les événements indésirables.",
+        "en": "Both intervals include 1. Differences from placebo remain unclear for pain freedom and adverse events."
+      },
+      "limits": {
+        "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité.",
+        "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1e67859a7ac47390",
+          "relation": "3a828c12-bb3c-4960-9df7-e9f0bcd90bdd",
+          "revision": "af82f041-1a32-410b-bcd5-5c10184ed8c5",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T1",
+          "position": 14,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "979bc656274e1bb804d14f09f336d0e55a1c77f09e7145b24da1f109b5efbd0b",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 1 · ligne 14",
+            "en": "TABLE 1 · row 14"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 heures",
+            "en": "2 hours"
+          },
+          "finding": {
+            "fr": "Absence de douleur · rapport de cotes de 1,08 (IC à 95 % de 0,57 à 2,04) · I² non vérifié pour cette estimation",
+            "en": "Pain freedom · odds ratio 1.08 (95% CI 0.57 to 2.04) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0b0a2bd6e50e8c51",
+          "relation": "bd08cd64-45a2-4fa1-88fc-7a3469e2c377",
+          "revision": "9b8d7e28-d8ce-4141-b758-55c5f6c7c045",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "d84b72de305b653268fb340d7354808ea9009a6f8b16300819ba01eed0fb73fe",
+          "direction": "contradicts",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 2 · ligne 12",
+            "en": "TABLE 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Dans les 48 heures",
+            "en": "Within 48 hours"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 2,38 (IC à 95 % de 0,66 à 8,51) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 2.38 (95% CI 0.66 to 8.51) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "sumatriptan",
+      "entity": "8ea57d11-ce9f-4833-a471-d3d32f92667a",
+      "question": {
+        "fr": "Migraine avant 18 ans et sumatriptan — quels résultats sur la crise et la tolérance ?",
+        "en": "Migraine under 18 and sumatriptan — what were the acute and safety outcomes?"
+      },
+      "answer": {
+        "fr": "Pas de différence nette sur la disparition de la douleur à deux heures. Les événements indésirables sont plus fréquents.",
+        "en": "No clear difference in two-hour pain freedom. Adverse events were more frequent."
+      },
+      "limits": {
+        "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité.",
+        "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1236d2f32f9de91d",
+          "relation": "fa2cf96e-4e34-4d2a-81ec-89d30ddbbfa7",
+          "revision": "f9163bf3-240b-44dc-8c0a-d69f222045de",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T1",
+          "position": 14,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "979bc656274e1bb804d14f09f336d0e55a1c77f09e7145b24da1f109b5efbd0b",
+          "direction": "neutral",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 1 · ligne 14",
+            "en": "TABLE 1 · row 14"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 heures",
+            "en": "2 hours"
+          },
+          "finding": {
+            "fr": "Absence de douleur · rapport de cotes de 1,07 (IC à 95 % de 0,74 à 1,55) · I² non vérifié pour cette estimation",
+            "en": "Pain freedom · odds ratio 1.07 (95% CI 0.74 to 1.55) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "885c26ac40371726",
+          "relation": "0415fb73-899a-4295-843c-8f3c55efb288",
+          "revision": "5b31cb33-a5ef-43dd-837a-461d38ac5f02",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "d84b72de305b653268fb340d7354808ea9009a6f8b16300819ba01eed0fb73fe",
+          "direction": "supports",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 2 · ligne 12",
+            "en": "TABLE 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Dans les 48 heures",
+            "en": "Within 48 hours"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 2,44 (IC à 95 % de 1,36 à 4,37) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 2.44 (95% CI 1.36 to 4.37) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "zolmitriptan",
+      "entity": "ea29a51e-bd94-4c49-a31f-acecf50e1bbe",
+      "question": {
+        "fr": "Migraine avant 18 ans et zolmitriptan nasal — quels résultats sur la crise et la tolérance ?",
+        "en": "Migraine under 18 and nasal zolmitriptan — what were the acute and safety outcomes?"
+      },
+      "answer": {
+        "fr": "Davantage de jeunes sans douleur à deux heures sous forme nasale. La différence d’événements indésirables reste incertaine.",
+        "en": "More young people were pain-free at two hours on nasal treatment. Adverse event differences remain uncertain."
+      },
+      "limits": {
+        "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité. Les deux résultats portent sur la voie nasale uniquement.",
+        "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording. Both estimates concern only nasal delivery."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité. Les deux résultats portent sur la voie nasale uniquement. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording. Both estimates concern only nasal delivery. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a86fd06272156bb7",
+          "relation": "1b4c3655-8e7a-45bb-9d92-71c6242eb050",
+          "revision": "00c5e3c3-e981-44c8-a900-d4b08d9cb40a",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T1",
+          "position": 14,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "979bc656274e1bb804d14f09f336d0e55a1c77f09e7145b24da1f109b5efbd0b",
+          "direction": "supports",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 1 · ligne 14",
+            "en": "TABLE 1 · row 14"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 heures",
+            "en": "2 hours"
+          },
+          "finding": {
+            "fr": "Absence de douleur · rapport de cotes de 2,13 (IC à 95 % de 1,60 à 2,85) · I² non vérifié pour cette estimation",
+            "en": "Pain freedom · odds ratio 2.13 (95% CI 1.60 to 2.85) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "43adbd3723d18d76",
+          "relation": "297cca3a-9361-495c-b878-21d33e7ec12e",
+          "revision": "c2c37fba-57ed-46df-9360-f5270ca7f5c2",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "d84b72de305b653268fb340d7354808ea9009a6f8b16300819ba01eed0fb73fe",
+          "direction": "contradicts",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 2 · ligne 12",
+            "en": "TABLE 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Dans les 48 heures",
+            "en": "Within 48 hours"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 1,87 (IC à 95 % de 0,91 à 3,84) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 1.87 (95% CI 0.91 to 3.84) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "rizatriptan",
+      "entity": "0b8be9b4-9eb7-4acf-93b0-c369337408dc",
+      "question": {
+        "fr": "Migraine avant 18 ans et rizatriptan — quels résultats sur la crise et la tolérance ?",
+        "en": "Migraine under 18 and rizatriptan — what were the acute and safety outcomes?"
+      },
+      "answer": {
+        "fr": "Plus de réponses à deux heures chez les 12–17 ans. La tolérance dans la population pédiatrique élargie reste incertaine.",
+        "en": "More two-hour responses at age 12–17. Safety differences in the broader paediatric population remain uncertain."
+      },
+      "limits": {
+        "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité.",
+        "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité.",
+          "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording."
+        },
+        {
+          "fr": "Réseau pédiatrique de confiance souvent faible. L’orientation de la tolérance suit le texte. Les âges et les voies varient. Aucune conclusion de prescription. Pour la tolérance, la note de tableau reprend le libellé de l’efficacité. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Paediatric network with mostly low confidence. Adverse event direction follows the text. Ages and routes vary. No prescribing inference. For safety, the table footnote repeats the efficacy wording. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "725858a812de002b",
+          "relation": "5f757780-da84-4d19-b905-d4cbb9783d03",
+          "revision": "8df43d2c-ca07-4226-be78-4571d1f4f3a9",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "snapshot",
+          "block": "s3-4",
+          "position": 1,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "8e08b008c09299bd0fa86f9cd8784c0b8b7d66d735e27e964af4eca6fa2a16ac",
+          "direction": "supports",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "Additional analyses · ¶ 1",
+            "en": "Additional analyses · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 heures",
+            "en": "2 hours"
+          },
+          "finding": {
+            "fr": "Absence de douleur · rapport de cotes de 1,43 (IC à 95 % de 1,13 à 1,81) · I² non vérifié pour cette estimation",
+            "en": "Pain freedom · odds ratio 1.43 (95% CI 1.13 to 1.81) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "5aa768b433d215c1",
+          "relation": "56f8379c-8ba1-4baa-ad4b-f2b68e90d2c6",
+          "revision": "db5e5c6e-ea6c-4bd8-bc29-5917665c2b20",
+          "source": "18914294-1257-44ba-8121-c842c967ea59",
+          "sourceRevision": "2739afca-161d-4fd5-873d-d43a88bc41b6",
+          "pmid": "42529232",
+          "pmcid": "PMC13416359",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "T2",
+          "position": 12,
+          "column": null,
+          "document": "17220249462e36400f9f6fb3d78909f757fa6370ab91e49f33a43230ead50c03",
+          "excerpt": "d84b72de305b653268fb340d7354808ea9009a6f8b16300819ba01eed0fb73fe",
+          "direction": "contradicts",
+          "author": "Cheng",
+          "year": "2026",
+          "locator": {
+            "fr": "TABLE 2 · ligne 12",
+            "en": "TABLE 2 · row 12"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Dans les 48 heures",
+            "en": "Within 48 hours"
+          },
+          "finding": {
+            "fr": "Événements indésirables · rapport de cotes de 1,37 (IC à 95 % de 0,72 à 2,61) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 1.37 (95% CI 0.72 to 2.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "headache",
+      "entity": "16fb75e1-5844-49cd-9f67-245cb0767217",
+      "question": {
+        "fr": "Migraine chronique et bloc occipital échoguidé — que montre le nombre de jours de céphalée ?",
+        "en": "Chronic migraine and ultrasound-guided occipital block — what does headache day count show?"
+      },
+      "answer": {
+        "fr": "Jours par mois face à Même bloc avec radiofréquence pulsée — estimation plus haute. Jours par mois face à Injection simulée — estimation plus basse.",
+        "en": "Days per month vs Same block with pulsed radiofrequency — higher estimate. Days per month vs Sham injection — lower estimate."
+      },
+      "limits": {
+        "fr": "Chaque comparaison provient d’un petit essai distinct. Biais possible et absence de conclusion au-delà du premier mois.",
+        "en": "Each comparison comes from a separate small trial. Possible bias and no inference beyond month one."
+      },
+      "alerts": [
+        {
+          "fr": "Chaque comparaison provient d’un petit essai distinct. Biais possible et absence de conclusion au-delà du premier mois. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Each comparison comes from a separate small trial. Possible bias and no inference beyond month one. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "344618fdff894007",
+          "relation": "3f069c6d-bf98-4205-a94d-e90ffe802a60",
+          "revision": "0332bf53-dd9a-4a37-866d-b32d1f9ca4c8",
+          "source": "4a338274-bfc9-4bba-b3f3-11ffd9c4de1e",
+          "sourceRevision": "2f960523-dfaa-444d-9c4a-8f800a7a2977",
+          "pmid": "41287059",
+          "pmcid": "PMC12702149",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec18",
+          "position": 1,
+          "column": null,
+          "document": "e84a660126c086ea43c73a73b512f1d66090669954f57dca7d2c9d3558765b36",
+          "excerpt": "d643c02348bc45b4fd9f0a6f276483c2a90ec5739a71f819697d8ffbe31cefc1",
+          "direction": "contradicts",
+          "author": "Sabet",
+          "year": "2025",
+          "locator": {
+            "fr": "US-GONB vs. US-GONB and PRF · ¶ 1",
+            "en": "US-GONB vs. US-GONB and PRF · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Même bloc avec radiofréquence pulsée",
+            "en": "Same block with pulsed radiofrequency"
+          },
+          "timeframe": {
+            "fr": "Un mois",
+            "en": "One month"
+          },
+          "finding": {
+            "fr": "Jours par mois · différence moyenne de 7,5 (IC à 95 % de 6,08 à 8,92) · I² non vérifié pour cette estimation",
+            "en": "Days per month · mean difference 7.5 (95% CI 6.08 to 8.92) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d1c85165ed4ca06e",
+          "relation": "163ea474-da41-4ed5-9861-b0b02b131d08",
+          "revision": "8c724a30-8d01-49eb-9ec6-9f703ef70a2f",
+          "source": "4a338274-bfc9-4bba-b3f3-11ffd9c4de1e",
+          "sourceRevision": "2f960523-dfaa-444d-9c4a-8f800a7a2977",
+          "pmid": "41287059",
+          "pmcid": "PMC12702149",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec20",
+          "position": 1,
+          "column": null,
+          "document": "e84a660126c086ea43c73a73b512f1d66090669954f57dca7d2c9d3558765b36",
+          "excerpt": "57230a738e6831f567997d4105180c54f67792176151c3e2656183a9f2f64cc9",
+          "direction": "supports",
+          "author": "Sabet",
+          "year": "2025",
+          "locator": {
+            "fr": "US-GONB vs. sham · ¶ 1",
+            "en": "US-GONB vs. sham · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Injection simulée",
+            "en": "Sham injection"
+          },
+          "timeframe": {
+            "fr": "Un mois",
+            "en": "One month"
+          },
+          "finding": {
+            "fr": "Jours par mois · différence moyenne de −12,12 (IC à 95 % de −13,95 à −10,29) · I² non vérifié pour cette estimation",
+            "en": "Days per month · mean difference −12.12 (95% CI −13.95 to −10.29) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "greater-occipital-nerve-block",
+      "entity": "d8b4be48-e993-4974-8e9a-ef20b38d8c4a",
+      "question": {
+        "fr": "Migraine chronique et bloc occipital échoguidé — que montre l’intensité douloureuse ?",
+        "en": "Chronic migraine and ultrasound-guided occipital block — what does pain intensity show?"
+      },
+      "answer": {
+        "fr": "Douleur face à Même bloc avec radiofréquence pulsée — estimation plus haute. Douleur face à Bloc sphénopalatin — estimation plus haute.",
+        "en": "Pain vs Same block with pulsed radiofrequency — higher estimate. Pain vs Sphenopalatine block — higher estimate."
+      },
+      "limits": {
+        "fr": "Chaque comparaison provient d’un petit essai distinct. Biais possible et absence de conclusion au-delà du premier mois.",
+        "en": "Each comparison comes from a separate small trial. Possible bias and no inference beyond month one."
+      },
+      "alerts": [
+        {
+          "fr": "Chaque comparaison provient d’un petit essai distinct. Biais possible et absence de conclusion au-delà du premier mois. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Each comparison comes from a separate small trial. Possible bias and no inference beyond month one. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "424f1a59a66f39e9",
+          "relation": "ea61456f-b1ce-44b0-947a-81a2d6916a0a",
+          "revision": "eb19d3bf-4e38-4c64-8527-109b3ffa24a0",
+          "source": "4a338274-bfc9-4bba-b3f3-11ffd9c4de1e",
+          "sourceRevision": "2f960523-dfaa-444d-9c4a-8f800a7a2977",
+          "pmid": "41287059",
+          "pmcid": "PMC12702149",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "e84a660126c086ea43c73a73b512f1d66090669954f57dca7d2c9d3558765b36",
+          "excerpt": "d8d464c04c073bbd8635b94ce050835b724d026b042a0edbef4051b5b06b8d57",
+          "direction": "contradicts",
+          "author": "Sabet",
+          "year": "2025",
+          "locator": {
+            "fr": "US-GONB vs. US-GONB and PRF · ¶ 1",
+            "en": "US-GONB vs. US-GONB and PRF · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Même bloc avec radiofréquence pulsée",
+            "en": "Same block with pulsed radiofrequency"
+          },
+          "timeframe": {
+            "fr": "Un mois",
+            "en": "One month"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de 1,93 (IC à 95 % de 0,42 à 3,44) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference 1.93 (95% CI 0.42 to 3.44) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "89cb54d0c487ea46",
+          "relation": "7042d70b-b0b8-43ed-9602-7468c22fc8a0",
+          "revision": "013c0b16-1b6a-4e5c-8ae5-35e718ab3759",
+          "source": "4a338274-bfc9-4bba-b3f3-11ffd9c4de1e",
+          "sourceRevision": "2f960523-dfaa-444d-9c4a-8f800a7a2977",
+          "pmid": "41287059",
+          "pmcid": "PMC12702149",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec14",
+          "position": 1,
+          "column": null,
+          "document": "e84a660126c086ea43c73a73b512f1d66090669954f57dca7d2c9d3558765b36",
+          "excerpt": "8da0412b8cfc5fd37434907c790888aeab6b961e8b49d22eb6d685ef24f5d67f",
+          "direction": "contradicts",
+          "author": "Sabet",
+          "year": "2025",
+          "locator": {
+            "fr": "US-GONB vs. SPG · ¶ 1",
+            "en": "US-GONB vs. SPG · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Bloc sphénopalatin",
+            "en": "Sphenopalatine block"
+          },
+          "timeframe": {
+            "fr": "Un mois",
+            "en": "One month"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de 0,38 (IC à 95 % de 0,15 à 0,61) · I² non vérifié pour cette estimation",
+            "en": "Pain · mean difference 0.38 (95% CI 0.15 to 0.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "monthly-analgesic-intake",
+      "entity": "7759219e-b2ee-4fcf-945f-26c6127b7793",
+      "question": {
+        "fr": "Migraine chronique et bloc occipital échoguidé — que montre le recours aux antalgiques ?",
+        "en": "Chronic migraine and ultrasound-guided occipital block — what does analgesic use show?"
+      },
+      "answer": {
+        "fr": "Nombre mensuel face à Bloc sphénopalatin — estimation plus haute. Nombre mensuel face à Injection simulée — estimation plus basse.",
+        "en": "Monthly count vs Sphenopalatine block — higher estimate. Monthly count vs Sham injection — lower estimate."
+      },
+      "limits": {
+        "fr": "Chaque comparaison provient d’un petit essai distinct. Biais possible et absence de conclusion au-delà du premier mois.",
+        "en": "Each comparison comes from a separate small trial. Possible bias and no inference beyond month one."
+      },
+      "alerts": [
+        {
+          "fr": "Chaque comparaison provient d’un petit essai distinct. Biais possible et absence de conclusion au-delà du premier mois. Repère retrouvé dans le texte intégral par les chiffres, à vérifier dans le graphe.",
+          "en": "Each comparison comes from a separate small trial. Possible bias and no inference beyond month one. Full-text location matched by numbers, pending graph verification."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d05dbb6c0e6e8a46",
+          "relation": "78c2e17b-005d-4c01-82ed-36ab85e260d3",
+          "revision": "70042e7d-3aa4-4c64-b1b5-3ae3cef53335",
+          "source": "4a338274-bfc9-4bba-b3f3-11ffd9c4de1e",
+          "sourceRevision": "2f960523-dfaa-444d-9c4a-8f800a7a2977",
+          "pmid": "41287059",
+          "pmcid": "PMC12702149",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec28",
+          "position": 1,
+          "column": null,
+          "document": "e84a660126c086ea43c73a73b512f1d66090669954f57dca7d2c9d3558765b36",
+          "excerpt": "542c0c50aa5555464bc4622b41d64abcf4c402e9029ed53863376aadcba803e4",
+          "direction": "contradicts",
+          "author": "Sabet",
+          "year": "2025",
+          "locator": {
+            "fr": "US-GONB vs. SPG · ¶ 1",
+            "en": "US-GONB vs. SPG · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Bloc sphénopalatin",
+            "en": "Sphenopalatine block"
+          },
+          "timeframe": {
+            "fr": "Un mois",
+            "en": "One month"
+          },
+          "finding": {
+            "fr": "Nombre mensuel · différence moyenne de 0,4 (IC à 95 % de 0,15 à 0,65) · I² non vérifié pour cette estimation",
+            "en": "Monthly count · mean difference 0.4 (95% CI 0.15 to 0.65) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2f78eec0292f2997",
+          "relation": "53252e01-7dc0-42a6-9a64-26f025e8234d",
+          "revision": "4b940ed9-4568-4416-a86a-2cb3aa320c3c",
+          "source": "4a338274-bfc9-4bba-b3f3-11ffd9c4de1e",
+          "sourceRevision": "2f960523-dfaa-444d-9c4a-8f800a7a2977",
+          "pmid": "41287059",
+          "pmcid": "PMC12702149",
+          "anchorOrigin": "local_jats_numeric_match",
+          "block": "Sec29",
+          "position": 1,
+          "column": null,
+          "document": "e84a660126c086ea43c73a73b512f1d66090669954f57dca7d2c9d3558765b36",
+          "excerpt": "1ab4b2215d86dde1fc066c2c827239f1011faccaab95c72cc907fcbceb94332d",
+          "direction": "supports",
+          "author": "Sabet",
+          "year": "2025",
+          "locator": {
+            "fr": "US-GONB vs. sham · ¶ 1",
+            "en": "US-GONB vs. sham · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Injection simulée",
+            "en": "Sham injection"
+          },
+          "timeframe": {
+            "fr": "Un mois",
+            "en": "One month"
+          },
+          "finding": {
+            "fr": "Nombre mensuel · différence moyenne de −2,05 (IC à 95 % de −2,48 à −1,62) · I² non vérifié pour cette estimation",
+            "en": "Monthly count · mean difference −2.05 (95% CI −2.48 to −1.62) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}
