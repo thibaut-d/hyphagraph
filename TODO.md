@@ -1,3 +1,25 @@
+## Mise en production · 27 décembre 2026
+
+- [x] UX-DEC-22 · [Plan de production](docs/DEPLOY_064.md) et
+  [contrôle des 36 tables](scripts/verify-058-to-064.sql). Cible exacte
+  `b6f58e81`. Production observée le 27 décembre à 15 h 42 UTC,
+  `demo-20261227-151455`, `0dd969bb`, `058_evidence_opinions`.
+  Passage direct vers `064_fields_has` répété sur PostgreSQL 16 isolé,
+  avec 80 lignes de test conservées, deuxième exécution identique et
+  récupération d’un instantané 058 vérifiée. Preuve locale dans
+  `.temp/releve-decembre-2026/prod-064/rehearsal.log`.
+  Lectures seules sur le VPS. Empreintes des deux guides HAS et des
+  124 révisions associées concordantes. Conserver les 27 140 relations
+  publiques, sans remplacer la base par les 25 488 relations de dev.
+  Le dernier dump vérifié précède 058. Aucun déploiement programmé.
+- [ ] UX-DEC-23 · `scripts/demo.sh:89` · Créneau proposé le 13 janvier
+  2027 de 10 h à 10 h 45 à Paris, à confirmer avec Thibaut. Avant mise en
+  ligne, vérifier la référence active et l’absence de traitements, garantir
+  une fenêtre sans écritures, sauvegarder 058 et tester sa restauration
+  sur une base jetable. Le retour automatique peut écraser les nouvelles
+  écritures. Reporter si elles ne sont pas protégées. Vérifier les 36
+  empreintes, les accès anonymes et les deux parcours avant réouverture.
+
 ## Common development deployment · 27 December 2026 UTC
 
 - [x] UX-DEC-20 · `docs/DEPLOY.md:12`. Deployed the tested `4766b356` on
