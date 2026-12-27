@@ -143,8 +143,14 @@ function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string })
                 NCBI Bookshelf · {copy.label}
               </Link>
               <Typography variant="caption" color="text.secondary">
-                {copy.note[lang]} {copy.book} · {t('studyGuidance.checked')}{' '}
-                <time dateTime={copy.checked_on}>{copy.checked_on}</time>
+                {copy.note[lang]} {copy.book}
+                {copy.checked_on !== item.checked_on && (
+                  <>
+                    {' '}
+                    · {t('studyGuidance.checked')} ·{' '}
+                    <time dateTime={copy.checked_on}>{copy.checked_on}</time>
+                  </>
+                )}
               </Typography>
             </Stack>
           )}
