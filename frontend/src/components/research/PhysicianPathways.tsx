@@ -15,7 +15,13 @@ const icons = { diagnosis: Diagnose, treatment: Treat, referral: Refer, followup
 
 type Choice = PhysicianExample['branches'][number];
 
-function Sources({ sources, lang }: { sources: Choice['sources']; lang: 'fr' | 'en' }) {
+export function ExampleSources({
+  sources,
+  lang,
+}: {
+  sources: Choice['sources'];
+  lang: 'fr' | 'en';
+}) {
   const { t } = useTranslation();
   return (
     <Stack gap={0.75}>
@@ -167,14 +173,17 @@ export function PhysicianPathways() {
               )}
               <Typography>{branch.answer[lang]}</Typography>
             </Box>
-            <Sources sources={branch.sources} lang={lang} />
+            <ExampleSources sources={branch.sources} lang={lang} />
             {branch.form_url && (
               <Link href={branch.form_url} target="_blank" rel="noopener noreferrer">
                 {t('care.form')}
               </Link>
             )}
             {branch.studies && (
-              <Link component={RouterLink} to={link(branch.studies)}>
+              <Link
+                component={RouterLink}
+                to={link({ topic: branch.studies.topic, context: branch.studies.context })}
+              >
                 {t('care.studies')}
               </Link>
             )}
@@ -194,7 +203,7 @@ export function PhysicianPathways() {
                       <Stack key={other.id} gap={0.75}>
                         <Typography variant="subtitle2">{other.label[lang]}</Typography>
                         <Typography>{other.answer[lang]}</Typography>
-                        <Sources sources={other.sources} lang={lang} />
+                        <ExampleSources sources={other.sources} lang={lang} />
                       </Stack>
                     ))}
                 </Stack>

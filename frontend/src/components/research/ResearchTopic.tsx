@@ -44,6 +44,8 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const q = params.get('q');
+  const researchDetail =
+    params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
   useEffect(() => {
     document.scrollingElement?.scrollTo?.(0, 0);
   }, []);
@@ -68,7 +70,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
           {t('reviewGraph.back')}
         </Button>
       )}
-      {!work && !(request.data && (params.get('claim') || params.get('outcome'))) && (
+      {!work && !(request.data && researchDetail) && (
         <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
           <Button
             component={RouterLink}

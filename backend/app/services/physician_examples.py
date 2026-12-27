@@ -48,6 +48,8 @@ PATHWAY = Source(
 class Topic(BaseModel):
     topic: str
     context: str
+    question: Text
+    background_url: str
 
 
 class Branch(BaseModel):
@@ -163,11 +165,20 @@ def physician_examples() -> list[Example]:
                     id="acupuncture",
                     label=wording("Acupuncture", "Acupuncture"),
                     answer=wording(
-                        "Les résultats sur la douleur sont contradictoires. La qualité des études ne permet pas à la HAS de recommander l’acupuncture dans cette indication.",
-                        "Pain outcomes conflict. Study quality prevents HAS from recommending acupuncture for this indication.",
+                        "Les résultats sur la douleur sont contradictoires. La HAS ne peut pas recommander l’acupuncture dans cette indication, faute d’études de qualité détaillant les techniques, le rythme et la durée des séances et la formation des intervenants.",
+                        "Pain outcomes conflict. HAS cannot recommend acupuncture for this indication because high-quality studies detailing techniques, session frequency and duration, and practitioner training are lacking.",
                     ),
                     sources=[guideline(30, "R.106")],
-                    studies=Topic(topic="acupuncture", context="fibromyalgia"),
+                    studies=Topic(
+                        topic="acupuncture",
+                        context="fibromyalgia",
+                        question=wording(
+                            "Peut-on recommander l’acupuncture dans la fibromyalgie ?",
+                            "Can acupuncture be recommended for fibromyalgia?",
+                        ),
+                        background_url="https://www.has-sante.fr/upload/docs/application/pdf/2025-07/"
+                        "fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_argumentaire.pdf#page=172",
+                    ),
                 ),
             ],
         ),

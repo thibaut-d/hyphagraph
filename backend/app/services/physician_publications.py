@@ -21,7 +21,9 @@ from app.services.research_graph import ChangedEvidence, ResearchGraphService, _
 from app.services.research_review import ResearchReviewService
 
 
-async def published_cards(db: AsyncSession, entry: Entry) -> list[PublishedCard]:
+async def published_cards(
+    db: AsyncSession, *, entry: Entry | None, topic: UUID | None
+) -> list[PublishedCard]:
     pub, draft, graph, version = (
         PhysicianPublication,
         PractitionerDraft,
@@ -39,7 +41,7 @@ async def published_cards(db: AsyncSession, entry: Entry) -> list[PublishedCard]
         .outerjoin(EditorialDecision, EditorialDecision.draft_id == draft.id)
         .outerjoin(PhysicianRun, PhysicianRun.id == draft.ai_run_id)
         .where(
-            pub.entry == entry,
+            pub.entry == entry if topic is None else graph.entity_id == topic,
             pub.withdrawn_at.is_(None),
             pub.clearance_id == draft.clearance_id,
             pub.publisher_id == graph.owner_id,

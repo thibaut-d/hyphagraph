@@ -466,10 +466,6 @@
     "review": "Review",
     "physicianTitle": "Look up a clinical question",
     "physicianHint": "Choose a pathway to read published cards and fictional examples. These materials cannot guide individual decisions.",
-    "question": "Can acupuncture be recommended for fibromyalgia?",
-    "authority": "Haute Autorité de santé · France · June 2025",
-    "position": "According to the French HAS, evidence is insufficient to recommend acupuncture for adults with fibromyalgia.",
-    "limits": "HAS cites inconsistent pain outcomes and a lack of high-quality studies describing techniques, sessions and practitioner training.",
     "readHAS": "Read the HAS position · Expert consensus, p. 172 (French)",
     "status": "Research material without clinical sign-off by the team. No individual treatment advice.",
     "unavailable": "No institutional guidance linked to this selection.",
@@ -1769,6 +1765,99 @@
     "error_role_fields_required": "Each role must have an entity and a role type"
   },
   "extraction_preview": {
+    "relation": {
+      "relationType": {
+        "treats": "Treats",
+        "causes": "Causes",
+        "prevents": "Prevents",
+        "increases_risk": "Increases Risk",
+        "decreases_risk": "Decreases Risk",
+        "associated_with": "Associated With",
+        "prevalence_in": "Prevalence In",
+        "mechanism": "Mechanism",
+        "contraindicated": "Contraindicated",
+        "interacts_with": "Interacts With",
+        "metabolized_by": "Metabolized By",
+        "biomarker_for": "Biomarker For",
+        "affects_population": "Affects Population",
+        "measures": "Measures",
+        "diagnoses": "Diagnoses",
+        "predicts": "Predicts",
+        "other": "Other"
+      },
+      "statementKind": {
+        "finding": "Finding",
+        "background": "Background",
+        "hypothesis": "Hypothesis",
+        "methodology": "Methodology"
+      },
+      "findingPolarity": {
+        "supports": "Supports",
+        "contradicts": "Contradicts",
+        "mixed": "Mixed",
+        "neutral": "Neutral",
+        "uncertain": "Uncertain"
+      },
+      "studyDesign": {
+        "meta_analysis": "Meta-analysis",
+        "systematic_review": "Systematic review",
+        "randomized_controlled_trial": "Randomized trial",
+        "nonrandomized_trial": "Non-randomized trial",
+        "cohort_study": "Cohort study",
+        "case_control_study": "Case-control study",
+        "cross_sectional_study": "Cross-sectional study",
+        "case_series": "Case series",
+        "case_report": "Case report",
+        "guideline": "Guideline",
+        "review": "Review",
+        "animal_study": "Animal study",
+        "in_vitro": "In vitro",
+        "background": "Background",
+        "unknown": "Unknown design"
+      },
+      "role": {
+        "agent": "agent",
+        "target": "target",
+        "outcome": "outcome",
+        "mechanism": "mechanism",
+        "population": "population",
+        "condition": "condition",
+        "biomarker": "biomarker",
+        "measured_by": "measured by",
+        "control_group": "control group",
+        "study_group": "study group",
+        "location": "location"
+      },
+      "scope": {
+        "duration": "Duration",
+        "timeframe": "Timeframe",
+        "population": "Population",
+        "severity": "Severity",
+        "setting": "Setting",
+        "route": "Route",
+        "dosage": "Dose",
+        "frequency": "Frequency",
+        "location": "Location"
+      },
+      "confidence": {
+        "high": "High confidence",
+        "medium": "Medium confidence",
+        "low": "Low confidence"
+      },
+      "strength": {
+        "strong": "strong",
+        "moderate": "moderate",
+        "weak": "weak",
+        "anecdotal": "anecdotal"
+      },
+      "evidence": "Evidence: {{value}}",
+      "note": "Note",
+      "core": "Core statement",
+      "methods": "Evidence / methodology",
+      "statistics": "Statistical support",
+      "empty": "No relations were extracted from the document.",
+      "select": "Select relation {{number}}"
+    },
     "title": "Extraction Complete!",
     "empty_msg": "Extraction finished, but no entities or relations were found in the selected text.",
     "empty_title": "No extractable knowledge found",

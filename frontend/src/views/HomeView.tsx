@@ -160,14 +160,14 @@ function ResearchHome() {
           }}
         />
       </Box>
-      {!query && !emptyGraph && !(physician && params.has('care')) && (
+      {!query && !emptyGraph && !physician && (
         <Button
           component={RouterLink}
-          to={'?topic=acupuncture&context=fibromyalgia' + (physician ? '&mode=physician' : '')}
+          to="?topic=acupuncture&context=fibromyalgia"
           endIcon={<Next />}
           sx={{ mt: '8px !important', alignSelf: 'start', minHeight: 44, textAlign: 'left' }}
         >
-          {t(physician ? 'journeys.question' : 'research.question')}
+          {t('research.question')}
         </Button>
       )}
       <EditorialLinks />
