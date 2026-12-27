@@ -34,7 +34,10 @@ import { ReadingModes, EditorialLinks } from '../components/research/Journeys';
 import { ReadingState } from '../components/research/ReadingState';
 import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
-import { studyFor, studyTopics } from '../components/research/studyReading';
+import { DiscoveryGuide } from '../components/research/DiscoveryGuide';
+import { discoverySelection } from '../components/research/discoveryLinks';
+import { areas, discoveryPath } from '../components/research/discovery';
+import { studyTopics } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
 import { studySubject } from '../components/research/studySubject';
 import { PhysicianNeeds } from '../components/research/PhysicianNeeds';
@@ -82,17 +85,21 @@ function ResearchHome() {
   const query = params.get('q') ?? '';
   const physician = params.get('mode') === 'physician';
   const inPathway = params.has('care') || params.has('published');
+  const browsing = ['area', 'goal', 'facet'].some((key) => params.has(key));
+  const isFrench = language === 'fr';
   const [input, setInput] = useState(query);
   const [catalogueText, setCatalogueText] = useState(() => params.get('catalog') ?? '');
   const catalogueInput = useRef<HTMLInputElement>(null);
   useEffect(() => setInput(query), [query]);
+  const catalogParam = params.get('catalog');
+  useEffect(() => setCatalogueText(catalogParam ?? ''), [catalogParam]);
   useEffect(() => {
     if (query === input.trim()) return;
     const token = setTimeout(
       () =>
         setParams(
           {
-            ...physicianSelection(params),
+            ...(inPathway ? physicianSelection(params) : {}),
             ...(input.trim() ? { q: input.trim() } : {}),
             ...(physician ? { mode: 'physician' } : {}),
           },
@@ -101,7 +108,7 @@ function ResearchHome() {
       300,
     );
     return () => clearTimeout(token);
-  }, [input, query, setParams, physician, params]);
+  }, [input, query, setParams, physician, params, inPathway]);
   const entities = useAsyncResource({
     deps: [query, language],
     load: async () => {
@@ -161,28 +168,41 @@ function ResearchHome() {
     !entities.loading && term === query && entities.data?.query === query ? entities.data : null;
   const suggestions = ready?.items ?? [];
   const questions =
-    physician && !emptyGraph
+    term && !emptyGraph
       ? matchingStudies(
           term,
           suggestions.map((item) => item.id),
         )
       : [];
   const concepts = suggestions.filter(
-    (item) => !questions.some((study) => study.entity === item.id),
+    (item) => !physician || !questions.some((study) => study.entity === item.id),
   );
-  const otherQuestions =
-    !term && ready && concepts.length && !emptyGraph
-      ? studyTopics().filter(
-          (study) => !concepts.some((item) => item.id === study.entity || item.slug === study.slug),
+  const catalogue =
+    !term && !inPathway && !browsing && !emptyGraph && ready && suggestions.length
+      ? studyTopics()
+      : [];
+  const catalogueOpen = params.has('catalog') && catalogue.length > 0;
+  useEffect(() => {
+    if (catalogueOpen && catalogueInput.current) {
+      catalogueInput.current.focus({ preventScroll: true });
+      catalogueInput.current.scrollIntoView?.({ block: 'center' });
+    }
+  }, [catalogueOpen]);
+  const guideOpen =
+    !term && !inPathway && !catalogueOpen && !emptyGraph && Boolean(ready && suggestions.length);
+  const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const relatedAreas =
+    term.length >= 3 && !emptyGraph
+      ? Object.entries(areas).filter(([, a]) =>
+          [a.fr, a.en, a.graphLabel?.fr, a.graphLabel?.en].some(
+            (label) => label && normalize(label).includes(normalize(term)),
+          ),
         )
       : [];
   // Keep the catalogue query separate from q, which triggers a graph search.
-  const catalogueOpen = params.has('catalog');
-  const filter = catalogueOpen && otherQuestions.length ? catalogueText.trim() : '';
+  const filter = catalogueOpen && catalogue.length ? catalogueText.trim() : '';
   const matched = filter && new Set(matchingStudies(filter, []).map((s) => s.entity));
-  const visibleQuestions = matched
-    ? otherQuestions.filter((s) => matched.has(s.entity))
-    : otherQuestions;
+  const visibleQuestions = matched ? catalogue.filter((s) => matched.has(s.entity)) : catalogue;
   function setCatalogue(value: string | null) {
     // Router transitions can lag behind successive keystrokes.
     setCatalogueText(value ?? '');
@@ -191,18 +211,19 @@ function ResearchHome() {
     else next.set('catalog', value);
     setParams(next, { replace: true, preventScrollReset: true });
   }
-  function questionLink(study: (typeof otherQuestions)[number]) {
+  function questionLink(study: (typeof catalogue)[number]) {
     const subject =
       studySubject(study.slug, language) ??
       suggestions.find((item) => item.id === study.entity)?.label;
-    const params = new URLSearchParams({
+    const link = new URLSearchParams({
       ...(physician ? { mode: 'physician' } : {}),
       topic: study.slug,
       ...(term ? { q: term } : {}),
-      ...(filter ? { catalog: filter } : {}),
+      ...(!term ? discoverySelection(params) : {}),
+      ...(!term && browsing && !physician ? { view: 'question' } : {}),
     });
     return (
-      <RouterLink key={study.slug} to={'/?' + params}>
+      <RouterLink key={study.slug} to={'/?' + link}>
         <span>
           {subject && <strong>{subject}</strong>}
           <span>{study.question[language === 'fr' ? 'fr' : 'en']}</span>
@@ -213,7 +234,12 @@ function ResearchHome() {
   }
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 1000, mx: 'auto', overflowWrap: 'anywhere' }}>
-      <Stack spacing={1}>
+      <Stack
+        direction={{ xs: 'column', md: 'row' }}
+        alignItems={{ xs: 'stretch', md: 'center' }}
+        spacing={1}
+        justifyContent="space-between"
+      >
         <Typography
           component="h1"
           variant="h4"
@@ -221,42 +247,79 @@ function ResearchHome() {
         >
           {t(physician ? 'journeys.physicianTitle' : 'research.explore')}
         </Typography>
-        <ReadingModes />
-        <Typography color="text.secondary">
-          {t(physician ? 'physicianFind.intro' : 'research.hint')}
-        </Typography>
+        <Box sx={{ width: { xs: '100%', md: 300 }, flexShrink: 0 }}>
+          <ReadingModes />
+        </Box>
       </Stack>
       {physician && inPathway && <PhysicianPathways />}
-      <Box
-        component="form"
-        role="search"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (!term) return;
-          if (physician) setParams({ mode: 'physician', q: term });
-          else navigate(searchPath);
-        }}
-      >
-        <TextField
-          fullWidth
-          type="search"
-          label={t(physician ? 'physicianFind.label' : 'research.search')}
-          placeholder={t(physician ? 'physicianFind.example' : 'research.example')}
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search color="primary" />
-                </InputAdornment>
-              ),
-            },
+      {!catalogueOpen && (
+        <Box
+          component="form"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!term) return;
+            if (physician) setParams({ mode: 'physician', q: term });
+            else navigate(searchPath);
           }}
+        >
+          <TextField
+            fullWidth
+            type="search"
+            label={t(physician ? 'physicianFind.label' : 'research.search')}
+            placeholder={t(physician ? 'physicianFind.example' : 'research.example')}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search color="primary" />
+                  </InputAdornment>
+                ),
+                endAdornment: term ? (
+                  <InputAdornment position="end">
+                    <IconButton
+                      aria-label={isFrench ? 'Effacer la recherche' : 'Clear search'}
+                      edge="end"
+                      onClick={() => setInput('')}
+                    >
+                      <Clear />
+                    </IconButton>
+                  </InputAdornment>
+                ) : null,
+              },
+            }}
+          />
+        </Box>
+      )}
+      {guideOpen && (
+        <DiscoveryGuide
+          physician={physician}
+          lang={isFrench ? 'fr' : 'en'}
+          renderQuestions={(items) => <QuestionLinks>{items.map(questionLink)}</QuestionLinks>}
+          guidance={
+            <Stack spacing={2}>
+              <PhysicianNeeds />
+              <SectionCard title={t('physicianFind.paths')} subtitle={t('physicianFind.pathInfo')}>
+                <PhysicianPathways />
+              </SectionCard>
+            </Stack>
+          }
+          graphExample={
+            <Button
+              component={RouterLink}
+              to="?topic=acupuncture&context=fibromyalgia&goal=graph&first=need"
+              endIcon={<Next />}
+              sx={{ mt: 1.5, minHeight: 44, textAlign: 'left' }}
+            >
+              {t('research.question')}
+            </Button>
+          }
         />
-      </Box>
-      {otherQuestions.length > 0 && (
+      )}
+      {catalogue.length > 0 && (
         <Box
           component="details"
           open={catalogueOpen}
@@ -276,7 +339,7 @@ function ResearchHome() {
               textWrap: 'balance',
             }}
           >
-            {t('physicianFind.browseMore')}&nbsp;({otherQuestions.length})
+            {t('physicianFind.browseMore')}&nbsp;({catalogue.length})
           </Box>
           {catalogueOpen && (
             <Stack sx={{ pt: 1, pb: 1.5 }} gap={1}>
@@ -318,7 +381,7 @@ function ResearchHome() {
                 {visibleQuestions.length
                   ? t('physicianFind.filtered', {
                       count: visibleQuestions.length,
-                      total: otherQuestions.length,
+                      total: catalogue.length,
                     })
                   : t('physicianFind.noneFiltered')}
               </Typography>
@@ -337,23 +400,43 @@ function ResearchHome() {
           {t('physicianFind.reset')}
         </Link>
       )}
-      {physician && !emptyGraph && <PhysicianNeeds query={term} />}
+      {physician && !!term && !emptyGraph && <PhysicianNeeds query={term} />}
+      {relatedAreas.map(([id, a]) => (
+        <Button
+          key={id}
+          component={RouterLink}
+          to={discoveryPath(physician, { area: id })}
+          endIcon={<Next />}
+          variant="outlined"
+          sx={{ alignSelf: 'flex-start', minHeight: 46, textAlign: 'left' }}
+        >
+          {isFrench ? 'Explorer le thème' : 'Explore topic'} · {a[isFrench ? 'fr' : 'en']}
+        </Button>
+      ))}
       {questions.length > 0 && (
         <SectionCard title={t('physicianFind.questions')} subtitle={t('physicianFind.hint')}>
-          <QuestionLinks>{questions.map(questionLink)}</QuestionLinks>
+          <QuestionLinks>{questions.slice(0, 8).map(questionLink)}</QuestionLinks>
+          {questions.length > 8 && (
+            <Box component="details">
+              <Box
+                component="summary"
+                sx={{
+                  minHeight: 44,
+                  py: 1.25,
+                  color: 'primary.main',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                {isFrench ? 'Afficher les autres questions' : 'Show more questions'} (
+                {questions.length - 8})
+              </Box>
+              <QuestionLinks>{questions.slice(8).map(questionLink)}</QuestionLinks>
+            </Box>
+          )}
         </SectionCard>
       )}
-      {!query && !emptyGraph && !physician && (
-        <Button
-          component={RouterLink}
-          to="?topic=acupuncture&context=fibromyalgia"
-          endIcon={<Next />}
-          sx={{ mt: '8px !important', alignSelf: 'start', minHeight: 44, textAlign: 'left' }}
-        >
-          {t('research.question')}
-        </Button>
-      )}
-      <EditorialLinks />
+
       {user?.is_superuser && (
         <Button
           variant="contained"
@@ -363,131 +446,152 @@ function ResearchHome() {
           {t('home.cta_review_evidence', 'Review new evidence')}
         </Button>
       )}
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1.65fr) minmax(0,1fr)' },
-          gap: 2.5,
-          alignItems: 'start',
-        }}
-      >
-        <SectionCard
-          title={t(
-            questions.length
-              ? 'physicianFind.other'
-              : query
-                ? 'research.matches'
-                : 'research.start',
-          )}
+      {entities.loading && !term && <ReadingState request={entities} />}
+      {(!entities.loading || !!term) && (!guideOpen || !browsing) && !catalogueOpen && (
+        <Box
+          component={guideOpen ? 'details' : 'div'}
+          sx={{
+            '& summary': {
+              cursor: 'pointer',
+              color: 'text.secondary',
+              fontWeight: 600,
+              py: 1.25,
+              minHeight: 44,
+            },
+          }}
         >
-          <ReadingState request={entities} />
-          {ready && (
-            <Stack divider={<Divider />}>
-              {ready.namesMissing && <Alert severity="warning">{t('research.namesMissing')}</Alert>}
-              {physician && query && !questions.length && (
-                <Typography color="text.secondary" variant="body2">
-                  {t('physicianFind.noQuestion')}
-                </Typography>
+          {guideOpen && (
+            <summary>
+              {isFrench ? 'Concepts et chiffres du corpus' : 'Concepts and corpus statistics'}
+            </summary>
+          )}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1.65fr) minmax(0,1fr)' },
+              gap: 2.5,
+              alignItems: 'start',
+            }}
+          >
+            <SectionCard
+              title={t(
+                questions.length
+                  ? 'physicianFind.other'
+                  : query
+                    ? 'research.matches'
+                    : 'research.start',
               )}
-              {concepts.map((item) => {
-                const study = !query && studyFor(item.slug, item.id);
-                return (
-                  <ListItemButton
-                    component={RouterLink}
-                    to={
-                      '?' +
-                      new URLSearchParams({
-                        topic: item.slug,
-                        ...(!study ? physicianSelection(params) : {}),
-                        ...(query ? { q: query } : {}),
-                        ...(physician ? { mode: 'physician' } : {}),
-                      })
-                    }
-                    key={item.id}
-                    sx={{ gap: 1, px: 0, py: 1.3 }}
-                  >
-                    <Stack flex={1} gap={0.5}>
-                      <Stack
-                        direction="row"
-                        flexWrap="wrap"
-                        justifyContent="space-between"
-                        columnGap={1}
+            >
+              <ReadingState request={entities} />
+              {ready && (
+                <Stack divider={<Divider />}>
+                  {ready.namesMissing && (
+                    <Alert severity="warning">{t('research.namesMissing')}</Alert>
+                  )}
+                  {physician && query && !questions.length && (
+                    <Typography color="text.secondary" variant="body2">
+                      {t('physicianFind.noQuestion')}
+                    </Typography>
+                  )}
+                  {concepts.map((item) => {
+                    return (
+                      <ListItemButton
+                        component={RouterLink}
+                        to={
+                          '?' +
+                          new URLSearchParams({
+                            topic: item.slug,
+                            ...physicianSelection(params),
+                            ...(query ? { q: query } : {}),
+                            ...(physician ? { mode: 'physician' } : {}),
+                          })
+                        }
+                        key={item.id}
+                        sx={{ gap: 1, px: 0, py: 1.3 }}
                       >
-                        <Typography
-                          fontWeight={700}
-                          sx={{ '&::first-letter': { textTransform: 'uppercase' } }}
-                        >
-                          {item.label}
-                        </Typography>
-                        {item.relation_count != null && (
-                          <Typography variant="body2" color="text.secondary">
-                            {t('research.counts', { count: item.relation_count })}
-                          </Typography>
-                        )}
-                      </Stack>
-                      {study && (
-                        <Typography variant="body2" color="primary.main">
-                          {study.question[language === 'fr' ? 'fr' : 'en']}
-                        </Typography>
-                      )}
-                    </Stack>
-                    <Next color="primary" />
-                  </ListItemButton>
-                );
-              })}
-              {!concepts.length && (
-                <Typography>
-                  {questions.length
-                    ? t('physicianFind.noOther')
-                    : emptyGraph
-                      ? t(
-                          'home.empty_graph',
-                          'No data yet. Create entities and relationships to start building the graph.',
-                        )
-                      : t('research.empty')}
-                </Typography>
+                        <Stack flex={1} gap={0.5}>
+                          <Stack
+                            direction="row"
+                            flexWrap="wrap"
+                            justifyContent="space-between"
+                            columnGap={1}
+                          >
+                            <Typography
+                              fontWeight={700}
+                              sx={{ '&::first-letter': { textTransform: 'uppercase' } }}
+                            >
+                              {item.label}
+                            </Typography>
+                            {item.relation_count != null && (
+                              <Typography variant="body2" color="text.secondary">
+                                {t('research.counts', { count: item.relation_count })}
+                              </Typography>
+                            )}
+                          </Stack>
+                        </Stack>
+                        <Next color="primary" />
+                      </ListItemButton>
+                    );
+                  })}
+                  {!concepts.length && (
+                    <Typography>
+                      {questions.length
+                        ? t('physicianFind.noOther')
+                        : emptyGraph
+                          ? t(
+                              'home.empty_graph',
+                              'No data yet. Create entities and relationships to start building the graph.',
+                            )
+                          : t('research.empty')}
+                    </Typography>
+                  )}
+                </Stack>
               )}
-            </Stack>
-          )}
-          <Button component={RouterLink} to={searchPath} sx={{ mt: 1, minHeight: 44 }}>
-            {t('research.all')}
-          </Button>
-        </SectionCard>
-        <Stack gap={2}>
-          {physician && !inPathway && (
-            <SectionCard title={t('physicianFind.paths')} subtitle={t('physicianFind.pathInfo')}>
-              <PhysicianPathways query={term} />
+              <Button component={RouterLink} to={searchPath} sx={{ mt: 1, minHeight: 44 }}>
+                {t('research.all')}
+              </Button>
             </SectionCard>
-          )}
-          <SectionCard title={t('research.corpus')}>
-            <Stack divider={<Divider />}>
-              {['entities', 'sources', 'relations'].map((key, i) => {
-                const total = totals.data?.[i];
-                return (
-                  <ListItemButton
-                    key={key}
-                    component={RouterLink}
-                    to={'/' + key}
-                    sx={{ px: 0, minHeight: 46, gap: 1 }}
-                  >
-                    <Typography flex={1}>
-                      {t(key === 'relations' ? 'nav.relations' : 'menu.' + key)}
-                    </Typography>
-                    <Typography fontWeight={700}>
-                      {!total
-                        ? '…'
-                        : total.status === 'fulfilled'
-                          ? total.value.total.toLocaleString()
-                          : t('home.relations_unavailable', 'Count unavailable')}
-                    </Typography>
-                    <Next color="primary" />
-                  </ListItemButton>
-                );
-              })}
+            <Stack gap={2}>
+              {physician && !!term && !inPathway && (
+                <SectionCard
+                  title={t('physicianFind.paths')}
+                  subtitle={t('physicianFind.pathInfo')}
+                >
+                  <PhysicianPathways query={term} />
+                </SectionCard>
+              )}
+              <SectionCard title={t('research.corpus')}>
+                <Stack divider={<Divider />}>
+                  {['entities', 'sources', 'relations'].map((key, i) => {
+                    const total = totals.data?.[i];
+                    return (
+                      <ListItemButton
+                        key={key}
+                        component={RouterLink}
+                        to={'/' + key}
+                        sx={{ px: 0, minHeight: 46, gap: 1 }}
+                      >
+                        <Typography flex={1}>
+                          {t(key === 'relations' ? 'nav.relations' : 'menu.' + key)}
+                        </Typography>
+                        <Typography fontWeight={700}>
+                          {!total
+                            ? '…'
+                            : total.status === 'fulfilled'
+                              ? total.value.total.toLocaleString()
+                              : t('home.relations_unavailable', 'Count unavailable')}
+                        </Typography>
+                        <Next color="primary" />
+                      </ListItemButton>
+                    );
+                  })}
+                </Stack>
+              </SectionCard>
             </Stack>
-          </SectionCard>
-        </Stack>
-      </Box>
+          </Box>
+        </Box>
+      )}
+      {!(guideOpen && browsing) && <EditorialLinks />}
       <Stack direction="row" gap={1.5} alignItems="center" flexWrap="wrap">
         <Button onClick={() => navigate('/about')}>
           {t('home.cta_about', { defaultValue: 'Why {{brand}}?', brand: siteDisplayName })}

@@ -31,6 +31,13 @@ export function ReadingModes({ selection }: { selection?: StudyReading }) {
       value={params.get('mode') === 'physician' ? 'physician' : 'research'}
       onChange={(_, mode) => {
         const next = publicReadingParams(params);
+        if (
+          !next.has('topic') &&
+          next.get('goal') === (mode === 'physician' ? 'graph' : 'guidance')
+        ) {
+          next.delete('goal');
+          next.delete('first');
+        }
         if (mode === 'physician') next.set('mode', mode);
         else {
           next.delete('mode');
