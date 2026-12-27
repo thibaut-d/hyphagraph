@@ -1,0 +1,1203 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "0a4f374d4fbbea5506c172396390687bc067f04c1402bc58ad4a57465dc578cd",
+  "topics": [
+    {
+      "slug": "intracortical-inhibition",
+      "entity": "d87191eb-fec4-4170-805e-2dac16d5efe0",
+      "question": {
+        "fr": "Fibromyalgie — que montrent les mesures de l’inhibition intracorticale ?",
+        "en": "Fibromyalgia — what do measurements of intracortical inhibition show?"
+      },
+      "answer": {
+        "fr": "L’inhibition mesurée est plus faible dans la fibromyalgie dans les deux analyses.",
+        "en": "Measured inhibition is lower in fibromyalgia in both analyses."
+      },
+      "limits": {
+        "fr": "Le sous-groupe sain est inclus dans l’ensemble. Forte hétérogénéité, sans seuil diagnostique validé.",
+        "en": "Healthy controls are a subset. Substantial heterogeneity with no validated diagnostic threshold."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe sain est inclus dans l’ensemble. Forte hétérogénéité, sans seuil diagnostique validé.",
+          "en": "Healthy controls are a subset. Substantial heterogeneity with no validated diagnostic threshold."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b00743a12de07ff2",
+          "relation": "84184f87-bb4b-466e-8b8a-fbaf99a7ca19",
+          "revision": "f1f35193-0c99-4983-94cc-6b9f38f65272",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "S11",
+          "position": 1,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "d859f988d2ff3b9eebf28e4d012b7ae8d155370a57c4b36fdf5603cdf934c54b",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Baseline comparison · ¶ 1",
+            "en": "Baseline comparison · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Tous témoins",
+            "en": "All controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "SICI · différence moyenne de −0,40 (IC à 95 % de −0,69 à −0,11) · I² = 93 %",
+            "en": "SICI · mean difference −0.40 (95% CI −0.69 to −0.11) · I² = 93%"
+          },
+          "i2": 93
+        },
+        {
+          "claim": "b00743a12de07ff2",
+          "relation": "2e954bdf-06af-4263-abce-745352d6384c",
+          "revision": "b9cd89ee-c5a9-4e28-bd6a-782f140c4dde",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "S11",
+          "position": 1,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "f1bf6a9e8af00769c63476b0481c8044d376bff758c795573998d832052e10ba",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Baseline comparison · ¶ 1",
+            "en": "Baseline comparison · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "SICI · différence moyenne de −0,57 (IC à 95 % de −1,04 à −0,10) · I² = 93 %",
+            "en": "SICI · mean difference −0.57 (95% CI −1.04 to −0.10) · I² = 93%"
+          },
+          "i2": 93
+        }
+      ]
+    },
+    {
+      "slug": "cortical-silent-period",
+      "entity": "fc78c1c6-8724-4270-b46a-e58f850b553c",
+      "question": {
+        "fr": "Fibromyalgie — que montrent les mesures de la période silencieuse corticale ?",
+        "en": "Fibromyalgia — what do measurements of cortical silent period show?"
+      },
+      "answer": {
+        "fr": "Pour CSP (ms), les deux intervalles incluent zéro. La mesure ne distingue pas clairement les groupes.",
+        "en": "For CSP (ms), both intervals include zero. The measure does not clearly distinguish groups."
+      },
+      "limits": {
+        "fr": "Le sous-groupe sain est inclus dans l’ensemble. Forte hétérogénéité, sans seuil diagnostique validé.",
+        "en": "Healthy controls are a subset. Substantial heterogeneity with no validated diagnostic threshold."
+      },
+      "alerts": [
+        {
+          "fr": "Le graphe indique « supports » alors que cet intervalle inclut zéro. Vérifier le sens de la relation.",
+          "en": "The graph says “supports” while this interval includes zero. Check relation meaning."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6ca72cb94c1cfc7e",
+          "relation": "31f37313-23d3-405e-8da2-61cc90ad8bcf",
+          "revision": "807afd52-99a6-45a9-8d13-2ce4da9d8907",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "T3",
+          "position": 7,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "5828ce12dff6e2ecac168422eef8bbc09bd71c19dc774483c188ff20d1b0b6e3",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 7",
+            "en": "Table 3 · row 7"
+          },
+          "comparator": {
+            "fr": "Tous témoins",
+            "en": "All controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "CSP (ms) · différence moyenne de −7,82 (IC à 95 % de −40,77 à 25,14) · I² = 94 %",
+            "en": "CSP (ms) · mean difference −7.82 (95% CI −40.77 to 25.14) · I² = 94%"
+          },
+          "i2": 94
+        },
+        {
+          "claim": "6ca72cb94c1cfc7e",
+          "relation": "959f5eb4-0fce-4242-96a3-d7d3113b1175",
+          "revision": "8c1f76fd-ec10-436a-be61-3fb20c5fdbca",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "T3",
+          "position": 8,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "b3a83a3ca51b14825017f6d1acb85e57b9e2e21c9a7a98c30e366ecddc4d744d",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 8",
+            "en": "Table 3 · row 8"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "CSP (ms) · différence moyenne de −20,34 (IC à 95 % de −92,66 à 51,98) · I² = 96 %",
+            "en": "CSP (ms) · mean difference −20.34 (95% CI −92.66 to 51.98) · I² = 96%"
+          },
+          "i2": 96
+        }
+      ]
+    },
+    {
+      "slug": "non-invasive-brain-stimulation",
+      "entity": "76e0f73b-7ae3-494c-804c-7773b98e5571",
+      "question": {
+        "fr": "Fibromyalgie — que change la stimulation cérébrale non invasive sur le plan cortical ?",
+        "en": "Fibromyalgia — how does non-invasive brain stimulation affect cortical measures?"
+      },
+      "answer": {
+        "fr": "L’inhibition augmente en moyenne. La différence de facilitation reste incertaine.",
+        "en": "Inhibition increased on average. The difference in facilitation remains uncertain."
+      },
+      "limits": {
+        "fr": "Mesures corticales hétérogènes. Elles ne quantifient pas le soulagement de la douleur.",
+        "en": "Heterogeneous cortical measures do not quantify pain relief."
+      },
+      "alerts": [
+        {
+          "fr": "Mesures corticales hétérogènes. Elles ne quantifient pas le soulagement de la douleur.",
+          "en": "Heterogeneous cortical measures do not quantify pain relief."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5ede699a8fce17ac",
+          "relation": "db0ec804-6320-469f-b996-444a44d957af",
+          "revision": "7a334201-0949-48ae-9508-643441a4652f",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "S12",
+          "position": 1,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "6856037b781892e6bcf5461f943b973e8f0bd73562bee1c1b57636492096438e",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Longitudinal changes after treatment · ¶ 1",
+            "en": "Longitudinal changes after treatment · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée",
+            "en": "Sham stimulation"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Inhibition courte · différence moyenne de 0,21 (IC à 95 % de 0,05 à 0,37) · I² = 74 %",
+            "en": "Short-interval inhibition · mean difference 0.21 (95% CI 0.05 to 0.37) · I² = 74%"
+          },
+          "i2": 74
+        },
+        {
+          "claim": "7d358a52c9d55797",
+          "relation": "334ca39c-a842-461a-8171-2ab21c4b8de4",
+          "revision": "8c73ff41-d602-456b-a904-9985254eaa15",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "T3",
+          "position": 26,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "788d1e1226e11a5c57272321d90913e7f8488c730f75f0676c94d637d3753f73",
+          "direction": "neutral",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 26",
+            "en": "Table 3 · row 26"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée",
+            "en": "Sham stimulation"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Facilitation · différence moyenne de 1,03 (IC à 95 % de −0,16 à 2,21) · I² = 93 %",
+            "en": "Facilitation · mean difference 1.03 (95% CI −0.16 to 2.21) · I² = 93%"
+          },
+          "i2": 93
+        }
+      ]
+    },
+    {
+      "slug": "intracortical-facilitation",
+      "entity": "05fbfe9a-7506-4a4e-a673-a852b9b1164d",
+      "question": {
+        "fr": "Fibromyalgie — que montrent les mesures de la facilitation intracorticale ?",
+        "en": "Fibromyalgia — what do measurements of intracortical facilitation show?"
+      },
+      "answer": {
+        "fr": "Pour ICF, les deux intervalles incluent zéro. La mesure ne distingue pas clairement les groupes.",
+        "en": "For ICF, both intervals include zero. The measure does not clearly distinguish groups."
+      },
+      "limits": {
+        "fr": "Le sous-groupe sain est inclus dans l’ensemble. Forte hétérogénéité, sans seuil diagnostique validé.",
+        "en": "Healthy controls are a subset. Substantial heterogeneity with no validated diagnostic threshold."
+      },
+      "alerts": [
+        {
+          "fr": "Le graphe indique « supports » alors que cet intervalle inclut zéro. Vérifier le sens de la relation.",
+          "en": "The graph says “supports” while this interval includes zero. Check relation meaning."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b0ded2d3eb35056a",
+          "relation": "aee41425-1906-4d8a-8150-2e1669a4b020",
+          "revision": "236b57a7-1915-43da-9857-553b1f3d6ba6",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "T3",
+          "position": 11,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "6e15a7d1fba0ef13d4e9c94a5fc2ce95d1271709cbc4ed603453fd1eecb1e377",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 11",
+            "en": "Table 3 · row 11"
+          },
+          "comparator": {
+            "fr": "Tous témoins",
+            "en": "All controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "ICF · différence moyenne de −0,25 (IC à 95 % de −0,69 à 0,20) · I² = 93 %",
+            "en": "ICF · mean difference −0.25 (95% CI −0.69 to 0.20) · I² = 93%"
+          },
+          "i2": 93
+        },
+        {
+          "claim": "b0ded2d3eb35056a",
+          "relation": "5fea82c9-5e6f-4f28-af2e-a4be713b8d8c",
+          "revision": "e03e9c2a-b202-4ef6-a987-a96dd438ade5",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "T3",
+          "position": 12,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "221fe4c8510d50bc5dab8747cb240072b583678b6fd08167946a306a672595f4",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 12",
+            "en": "Table 3 · row 12"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "ICF · différence moyenne de −0,15 (IC à 95 % de −0,92 à 0,62) · I² = 95 %",
+            "en": "ICF · mean difference −0.15 (95% CI −0.92 to 0.62) · I² = 95%"
+          },
+          "i2": 95
+        }
+      ]
+    },
+    {
+      "slug": "resting-motor-threshold",
+      "entity": "f98c4fc4-d945-4a28-9562-19a7b8bcf2da",
+      "question": {
+        "fr": "Fibromyalgie — que montrent les mesures de seuil moteur au repos ?",
+        "en": "Fibromyalgia — what do measurements of resting motor threshold show?"
+      },
+      "answer": {
+        "fr": "Pas de variation nette sous intervention. Le seuil initial est plus élevé dans la fibromyalgie.",
+        "en": "No clear intervention effect. Baseline threshold was higher in fibromyalgia."
+      },
+      "limits": {
+        "fr": "Le texte indique des µV pour le seuil initial, unité à vérifier. Les deux analyses portent sur des questions différentes.",
+        "en": "The baseline unit printed as µV needs checking. The two analyses address different questions."
+      },
+      "alerts": [
+        {
+          "fr": "Le texte indique des µV pour le seuil initial, unité à vérifier. Les deux analyses portent sur des questions différentes.",
+          "en": "The baseline unit printed as µV needs checking. The two analyses address different questions."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0ebb3da377d15b06",
+          "relation": "b752d1bc-9355-4526-8481-7963bb2058c6",
+          "revision": "e88306a3-d20a-41a9-af69-5423a00cd0e7",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "T3",
+          "position": 28,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "3ec832f58dc5ee10236ab8dc78fbec39e1b71cb41cda430eb7fd40656e0f19ef",
+          "direction": "neutral",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 28",
+            "en": "Table 3 · row 28"
+          },
+          "comparator": {
+            "fr": "Intervention simulée ou placebo",
+            "en": "Sham or placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Variation après intervention · différence moyenne de −1,79 (IC à 95 % de −5,62 à 2,03) · I² = 0 %",
+            "en": "Change after intervention · mean difference −1.79 (95% CI −5.62 to 2.03) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "ab7c69259b3e3d6f",
+          "relation": "8bdfdb3f-dc66-450b-b5e1-61ef36297f9e",
+          "revision": "d659e8f2-044c-4e7b-9367-0d1154d3c5aa",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "S11",
+          "position": 1,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "d859f988d2ff3b9eebf28e4d012b7ae8d155370a57c4b36fdf5603cdf934c54b",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Baseline comparison · ¶ 1",
+            "en": "Baseline comparison · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins",
+            "en": "Controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "Écart initial · différence moyenne de 6,90 (IC à 95 % de 4,16 à 9,63) · I² = 0 %",
+            "en": "Baseline difference · mean difference 6.90 (95% CI 4.16 to 9.63) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "motor-evoked-potentials",
+      "entity": "b06b990e-fc56-4cfa-b6cf-7806cbb1955b",
+      "question": {
+        "fr": "Fibromyalgie — que montrent les mesures de l’amplitude des potentiels évoqués moteurs ?",
+        "en": "Fibromyalgia — what do measurements of motor evoked potential amplitude show?"
+      },
+      "answer": {
+        "fr": "Pour MEP (mV), les deux intervalles incluent zéro. La mesure ne distingue pas clairement les groupes.",
+        "en": "For MEP (mV), both intervals include zero. The measure does not clearly distinguish groups."
+      },
+      "limits": {
+        "fr": "Le sous-groupe sain est inclus dans l’ensemble. Forte hétérogénéité, sans seuil diagnostique validé.",
+        "en": "Healthy controls are a subset. Substantial heterogeneity with no validated diagnostic threshold."
+      },
+      "alerts": [
+        {
+          "fr": "Le graphe indique « supports » alors que cet intervalle inclut zéro. Vérifier le sens de la relation.",
+          "en": "The graph says “supports” while this interval includes zero. Check relation meaning."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3c9a13230c488ca8",
+          "relation": "84adddb2-bf27-4813-910f-a3130ada60bf",
+          "revision": "a9361c9a-3dbf-4990-980b-d61c3f566528",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "T3",
+          "position": 15,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "23f8601fa330c6e5a408567aff0a23fe5855dc662b99f4cb787ca53d83ef4ec8",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 15",
+            "en": "Table 3 · row 15"
+          },
+          "comparator": {
+            "fr": "Tous témoins",
+            "en": "All controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "MEP (mV) · différence moyenne de 0,31 (IC à 95 % de −0,59 à 1,21) · I² = 88 %",
+            "en": "MEP (mV) · mean difference 0.31 (95% CI −0.59 to 1.21) · I² = 88%"
+          },
+          "i2": 88
+        },
+        {
+          "claim": "3c9a13230c488ca8",
+          "relation": "1cedbfd0-dd33-4dd3-b01e-b84fda575207",
+          "revision": "f0245379-8109-4b84-abdb-2eda1dec8275",
+          "source": "3d0adc7e-5d88-45bc-86f4-22b9e7f78163",
+          "sourceRevision": "9dc955c3-a9cd-49b7-b930-5f6b9f526b4b",
+          "pmid": "35845034",
+          "pmcid": "PMC9282159",
+          "block": "T3",
+          "position": 16,
+          "column": null,
+          "document": "7c0493641db0f1c5ff31a6ded0223a1467b27bb2c44e8c9d466e789fd657b3a1",
+          "excerpt": "59c77214ef0dd38f09286768c3067ee60290fcf7cd9114c9042c38404ae5a341",
+          "direction": "supports",
+          "author": "Pacheco-Barrios",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 16",
+            "en": "Table 3 · row 16"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Évaluation transversale",
+            "en": "Cross-sectional assessment"
+          },
+          "finding": {
+            "fr": "MEP (mV) · différence moyenne de 0,35 (IC à 95 % de −0,86 à 1,57) · I² = 83 %",
+            "en": "MEP (mV) · mean difference 0.35 (95% CI −0.86 to 1.57) · I² = 83%"
+          },
+          "i2": 83
+        }
+      ]
+    },
+    {
+      "slug": "resistance-exercise",
+      "entity": "3c75c74a-26ee-449b-8a28-b5ad80cdf80c",
+      "question": {
+        "fr": "Fibromyalgie — quels effets de la musculation à intensité modérée ?",
+        "en": "Fibromyalgia — what did moderate-intensity resistance training achieve?"
+      },
+      "answer": {
+        "fr": "Le texte rapporte une baisse du FIQ et une augmentation de la distance parcourue en cycle court.",
+        "en": "The text reports lower FIQ and greater walking distance after short cycles."
+      },
+      "limits": {
+        "fr": "Le sens suit le texte des résultats. L’orientation de la légende des tableaux et le classement de marche du tableau 6 sont discordants. Classement écarté.",
+        "en": "Direction follows the results text. Table caption orientation and Table 6 walking ranks conflict with it. Rankings omitted."
+      },
+      "alerts": [
+        {
+          "fr": "Le sens suit le texte des résultats. L’orientation de la légende des tableaux et le classement de marche du tableau 6 sont discordants. Classement écarté.",
+          "en": "Direction follows the results text. Table caption orientation and Table 6 walking ranks conflict with it. Rankings omitted."
+        }
+      ],
+      "results": [
+        {
+          "claim": "18a96404dae09cd1",
+          "relation": "89cafba1-e1c4-4986-a17a-19fb78c03f42",
+          "revision": "4a0684fa-f340-4200-9728-66954bc7be94",
+          "source": "66810105-cef0-43ac-ae1d-63ab697d7b3b",
+          "sourceRevision": "c8621dcc-77ee-462d-954f-f7801556bfb8",
+          "pmid": "36248603",
+          "pmcid": "PMC9554347",
+          "block": "sec19",
+          "position": 1,
+          "column": null,
+          "document": "d17ff793dbdb90e48abd01580a157a82babf3127379c1f3f202f4704b3977f7d",
+          "excerpt": "2055ea08b6fc6bcb067ddd3e7bfd0155d1f6f1437f4ea0b8c610b9d55d78e9bf",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "FIQ · ¶ 1",
+            "en": "FIQ · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "No exercise"
+          },
+          "timeframe": {
+            "fr": "Fin du cycle court, moins de 24 semaines",
+            "en": "End of short cycle, under 24 weeks"
+          },
+          "finding": {
+            "fr": "Retentissement (FIQ) · différence moyenne de −6,38 (IC à 95 % de −9,28 à −3,47) · I² non vérifié pour cette estimation",
+            "en": "Impact (FIQ) · mean difference −6.38 (95% CI −9.28 to −3.47) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9a2bc738acdea72f",
+          "relation": "61edd3ea-cf53-4d2c-a19c-5581dcb42058",
+          "revision": "ed4eb61b-7265-4986-b969-48c33ea224d2",
+          "source": "66810105-cef0-43ac-ae1d-63ab697d7b3b",
+          "sourceRevision": "c8621dcc-77ee-462d-954f-f7801556bfb8",
+          "pmid": "36248603",
+          "pmcid": "PMC9554347",
+          "block": "sec21",
+          "position": 1,
+          "column": null,
+          "document": "d17ff793dbdb90e48abd01580a157a82babf3127379c1f3f202f4704b3977f7d",
+          "excerpt": "d77e9a96c34b84407dfbdb0096485032ff69f8d54c3dea3b54af5bfbf22c156b",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "6WMT · ¶ 1",
+            "en": "6WMT · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "No exercise"
+          },
+          "timeframe": {
+            "fr": "Fin du cycle court, moins de 24 semaines",
+            "en": "End of short cycle, under 24 weeks"
+          },
+          "finding": {
+            "fr": "Marche de six minutes (m) · différence moyenne de 31,80 (IC à 95 % de 12,13 à 51,48) · I² non vérifié pour cette estimation",
+            "en": "Six-minute walk (m) · mean difference 31.80 (95% CI 12.13 to 51.48) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "aerobic-plus-resistance-exercise",
+      "entity": "1bd2f338-72da-4cba-8afb-2ff8c7b38f49",
+      "question": {
+        "fr": "Fibromyalgie — quels effets de la combinaison aérobie et renforcement à intensité modérée ?",
+        "en": "Fibromyalgia — what did moderate-intensity combined aerobic and resistance exercise achieve?"
+      },
+      "answer": {
+        "fr": "Moins de points sensibles en cycle court et plus de mètres parcourus en cycle long. Les critères et les durées diffèrent.",
+        "en": "Fewer tender points after short cycles and greater walking distance after long cycles. Outcomes and durations differ."
+      },
+      "limits": {
+        "fr": "Le sens suit le texte des résultats. L’orientation de la légende des tableaux et le classement de marche du tableau 6 sont discordants. Classement écarté.",
+        "en": "Direction follows the results text. Table caption orientation and Table 6 walking ranks conflict with it. Rankings omitted."
+      },
+      "alerts": [
+        {
+          "fr": "Le sens suit le texte des résultats. L’orientation de la légende des tableaux et le classement de marche du tableau 6 sont discordants. Classement écarté.",
+          "en": "Direction follows the results text. Table caption orientation and Table 6 walking ranks conflict with it. Rankings omitted."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3e752364d70704ec",
+          "relation": "66303898-7103-4a3c-a8af-aa94ede11893",
+          "revision": "f6e46568-6202-482f-946d-8d39eaad3710",
+          "source": "66810105-cef0-43ac-ae1d-63ab697d7b3b",
+          "sourceRevision": "c8621dcc-77ee-462d-954f-f7801556bfb8",
+          "pmid": "36248603",
+          "pmcid": "PMC9554347",
+          "block": "sec20",
+          "position": 1,
+          "column": null,
+          "document": "d17ff793dbdb90e48abd01580a157a82babf3127379c1f3f202f4704b3977f7d",
+          "excerpt": "6dc217b2b2e4e6a841f812535a01ed599f1b4f8a2f42be544deacc023b33c1b1",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "TPC · ¶ 1",
+            "en": "TPC · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "No exercise"
+          },
+          "timeframe": {
+            "fr": "Fin du cycle court, moins de 24 semaines",
+            "en": "End of short cycle, under 24 weeks"
+          },
+          "finding": {
+            "fr": "Nombre de points sensibles · différence moyenne de −5,09 (IC à 95 % de −7,62 à −2,56) · I² non vérifié pour cette estimation",
+            "en": "Tender point count · mean difference −5.09 (95% CI −7.62 to −2.56) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6958e1ad02850fc5",
+          "relation": "1563c1e1-8ebd-4f5e-b1f4-b47d387a87ce",
+          "revision": "d703f89a-7c1b-4185-873b-662edc120d98",
+          "source": "66810105-cef0-43ac-ae1d-63ab697d7b3b",
+          "sourceRevision": "c8621dcc-77ee-462d-954f-f7801556bfb8",
+          "pmid": "36248603",
+          "pmcid": "PMC9554347",
+          "block": "sec21",
+          "position": 1,
+          "column": null,
+          "document": "d17ff793dbdb90e48abd01580a157a82babf3127379c1f3f202f4704b3977f7d",
+          "excerpt": "d77e9a96c34b84407dfbdb0096485032ff69f8d54c3dea3b54af5bfbf22c156b",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2022",
+          "locator": {
+            "fr": "6WMT · ¶ 1",
+            "en": "6WMT · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans exercice",
+            "en": "No exercise"
+          },
+          "timeframe": {
+            "fr": "Fin du cycle long, au moins 24 semaines",
+            "en": "End of long cycle, at least 24 weeks"
+          },
+          "finding": {
+            "fr": "Marche de six minutes (m) · différence moyenne de 74,80 (IC à 95 % de 38,90 à 110,71) · I² non vérifié pour cette estimation",
+            "en": "Six-minute walk (m) · mean difference 74.80 (95% CI 38.90 to 110.71) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "low-level-laser-therapy",
+      "entity": "acfee425-1af5-4d55-8ff8-12f1b0536c9f",
+      "question": {
+        "fr": "Fibromyalgie — quels effets de la thérapie laser de faible intensité ?",
+        "en": "Fibromyalgia — what effects were reported with low-level laser therapy?"
+      },
+      "answer": {
+        "fr": "Pas d’écart net de douleur. Le FIQ baisse moins que le seuil clinique discuté par les auteurs.",
+        "en": "No clear pain difference. FIQ reduction fell short of the clinical threshold discussed by the authors."
+      },
+      "limits": {
+        "fr": "Pour la douleur, cinq études citées dans le texte mais un seul essai identifié dans la figure 2 lors de l’extraction.",
+        "en": "For pain, the text cites five studies but the extraction identified one trial in Figure 2."
+      },
+      "alerts": [
+        {
+          "fr": "Pour la douleur, cinq études citées dans le texte mais un seul essai identifié dans la figure 2 lors de l’extraction.",
+          "en": "For pain, the text cites five studies but the extraction identified one trial in Figure 2."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d571d3bf9e140268",
+          "relation": "78303413-643e-4302-87ff-53cef2b927d8",
+          "revision": "b2ab9658-e562-40f1-82dc-1d639bc9e032",
+          "source": "ca4bf2ab-e944-4755-a39f-8b7446374fbf",
+          "sourceRevision": "9ba92823-3d36-4e14-8026-12d1acf5096d",
+          "pmid": "30402199",
+          "pmcid": "PMC6191958",
+          "block": "sec3.5.1",
+          "position": 1,
+          "column": null,
+          "document": "823ba4a74a98ae8401dea3b5d1606809945a0e1dc4685e6670e2544e4678cbce",
+          "excerpt": "f7b0e077aae30fc3e9771c9a62e280621dda81a76fe31c534c8f45eb60cae1cf",
+          "direction": "neutral",
+          "author": "Honda",
+          "year": "2018",
+          "locator": {
+            "fr": "3.5.1. Pain (as Measured by VAS) · ¶ 1",
+            "en": "3.5.1. Pain (as Measured by VAS) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin ou traitement simulé",
+            "en": "Control or sham"
+          },
+          "timeframe": {
+            "fr": "7 jours à 4 semaines",
+            "en": "7 days to 4 weeks"
+          },
+          "finding": {
+            "fr": "Douleur (EVA) · différence moyenne de −4,00 (IC à 95 % de −23,4 à 15,4) · I² non vérifié pour cette estimation",
+            "en": "Pain (VAS) · mean difference −4.00 (95% CI −23.4 to 15.4) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "14968fa8aa6b71d1",
+          "relation": "7976a4ed-0b1b-4b1c-ae84-917f3ed0c2c2",
+          "revision": "501a7f68-126f-4c14-90f6-c050fe4d740e",
+          "source": "ca4bf2ab-e944-4755-a39f-8b7446374fbf",
+          "sourceRevision": "9ba92823-3d36-4e14-8026-12d1acf5096d",
+          "pmid": "30402199",
+          "pmcid": "PMC6191958",
+          "block": "sec3.5.3",
+          "position": 1,
+          "column": null,
+          "document": "823ba4a74a98ae8401dea3b5d1606809945a0e1dc4685e6670e2544e4678cbce",
+          "excerpt": "935d306a8902a1b888ca14d462671d8968e262ccb64aad0e51c7b4b5213a353a",
+          "direction": "supports",
+          "author": "Honda",
+          "year": "2018",
+          "locator": {
+            "fr": "3.5.3. The Fibromyalgia Impact Questionnaire (FIQ) Score · ¶ 1",
+            "en": "3.5.3. The Fibromyalgia Impact Questionnaire (FIQ) Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin ou traitement simulé",
+            "en": "Control or sham"
+          },
+          "timeframe": {
+            "fr": "7 jours à 4 semaines",
+            "en": "7 days to 4 weeks"
+          },
+          "finding": {
+            "fr": "Retentissement (FIQ) · différence moyenne de −4,35 (IC à 95 % de −6,69 à −2,01) · I² = 62 %",
+            "en": "Impact (FIQ) · mean difference −4.35 (95% CI −6.69 to −2.01) · I² = 62%"
+          },
+          "i2": 62
+        }
+      ]
+    },
+    {
+      "slug": "heat-therapy",
+      "entity": "6ae51340-ba9d-4c68-a0b1-78ab6f4b7cb5",
+      "question": {
+        "fr": "Fibromyalgie — quels effets de la thermothérapie ?",
+        "en": "Fibromyalgia — what effects were reported with heat therapy?"
+      },
+      "answer": {
+        "fr": "L’écart reste incertain sur le HAQ. Le FIQ est plus bas dans les essais regroupés.",
+        "en": "The HAQ difference remains uncertain. FIQ was lower in pooled trials."
+      },
+      "limits": {
+        "fr": "Le résultat HAQ provient d’un seul essai. Pour le FIQ, le modèle fixe contraste avec la forte hétérogénéité.",
+        "en": "HAQ comes from one trial. For FIQ, a fixed model contrasts with substantial heterogeneity."
+      },
+      "alerts": [
+        {
+          "fr": "Le résultat HAQ provient d’un seul essai. Pour le FIQ, le modèle fixe contraste avec la forte hétérogénéité.",
+          "en": "HAQ comes from one trial. For FIQ, a fixed model contrasts with substantial heterogeneity."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cc536bcf38a96a91",
+          "relation": "5ae85131-6b38-49aa-8623-d78c09209f7e",
+          "revision": "076792f9-4ec0-4280-ab95-804fbac33c01",
+          "source": "ca4bf2ab-e944-4755-a39f-8b7446374fbf",
+          "sourceRevision": "9ba92823-3d36-4e14-8026-12d1acf5096d",
+          "pmid": "30402199",
+          "pmcid": "PMC6191958",
+          "block": "sec3.5.4",
+          "position": 1,
+          "column": null,
+          "document": "823ba4a74a98ae8401dea3b5d1606809945a0e1dc4685e6670e2544e4678cbce",
+          "excerpt": "610c45d3253fb5a7a549798893c88803168f723180603162f4581832ceea7009",
+          "direction": "neutral",
+          "author": "Honda",
+          "year": "2018",
+          "locator": {
+            "fr": "3.5.4. Quality of Life (QOL) · ¶ 1",
+            "en": "3.5.4. Quality of Life (QOL) · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin ou traitement simulé",
+            "en": "Control or sham"
+          },
+          "timeframe": {
+            "fr": "7 jours à 4 semaines",
+            "en": "7 days to 4 weeks"
+          },
+          "finding": {
+            "fr": "HAQ · différence moyenne de −0,30 (IC à 95 % de −0,93 à 0,33) · I² non vérifié pour cette estimation",
+            "en": "HAQ · mean difference −0.30 (95% CI −0.93 to 0.33) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bcd1714690224533",
+          "relation": "36ccf2bf-c9b1-4425-8f2f-d8f517001e7f",
+          "revision": "6fcc9ac7-2008-4989-a975-73620a868bd2",
+          "source": "ca4bf2ab-e944-4755-a39f-8b7446374fbf",
+          "sourceRevision": "9ba92823-3d36-4e14-8026-12d1acf5096d",
+          "pmid": "30402199",
+          "pmcid": "PMC6191958",
+          "block": "sec3.5.3",
+          "position": 1,
+          "column": null,
+          "document": "823ba4a74a98ae8401dea3b5d1606809945a0e1dc4685e6670e2544e4678cbce",
+          "excerpt": "935d306a8902a1b888ca14d462671d8968e262ccb64aad0e51c7b4b5213a353a",
+          "direction": "supports",
+          "author": "Honda",
+          "year": "2018",
+          "locator": {
+            "fr": "3.5.3. The Fibromyalgia Impact Questionnaire (FIQ) Score · ¶ 1",
+            "en": "3.5.3. The Fibromyalgia Impact Questionnaire (FIQ) Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoin ou traitement simulé",
+            "en": "Control or sham"
+          },
+          "timeframe": {
+            "fr": "7 jours à 4 semaines",
+            "en": "7 days to 4 weeks"
+          },
+          "finding": {
+            "fr": "Retentissement (FIQ) · différence moyenne de −24,67 (IC à 95 % de −28,94 à −20,39) · I² = 84 %",
+            "en": "Impact (FIQ) · mean difference −24.67 (95% CI −28.94 to −20.39) · I² = 84%"
+          },
+          "i2": 84
+        }
+      ]
+    },
+    {
+      "slug": "virtual-reality-training",
+      "entity": "20263e35-fec0-4985-b728-11d1c21dfdad",
+      "question": {
+        "fr": "Fibromyalgie — comment la réalité virtuelle modifie-t-elle les symptômes dépressifs et la qualité de vie ?",
+        "en": "Fibromyalgia — how did virtual reality affect depressive symptoms and quality of life?"
+      },
+      "answer": {
+        "fr": "Moins de symptômes dépressifs et meilleure qualité de vie en fin de programme.",
+        "en": "Fewer depressive symptoms and better quality of life at programme end."
+      },
+      "limits": {
+        "fr": "Essais chez des femmes avec des échelles et des comparateurs différents. Persistance du bénéfice incertaine.",
+        "en": "Trials in women used different scales and controls. Persistence is uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Essais chez des femmes avec des échelles et des comparateurs différents. Persistance du bénéfice incertaine.",
+          "en": "Trials in women used different scales and controls. Persistence is uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "542d7ad2b44e4b72",
+          "relation": "22d95135-d5d2-4049-aafe-9d5e074c0aed",
+          "revision": "bf9a47a4-9fd6-4fca-8e8e-39e34546dc81",
+          "source": "091bb98f-29d6-415c-b278-361ee9940d28",
+          "sourceRevision": "c54ddc8b-56f3-44aa-bf9a-b6e2b932752d",
+          "pmid": "34834518",
+          "pmcid": "PMC8621064",
+          "block": "sec3dot4dot7-jpm-11-01167",
+          "position": 2,
+          "column": null,
+          "document": "e027346d99c2ce885d4c21fde3d1348be29c4817eacddf6b73ce1a95d4c757d7",
+          "excerpt": "3c572c37beac0714bb26d15e6b6e1cb64caa2f363518c987af32d48cde9ae239",
+          "direction": "supports",
+          "author": "Cortés-Pérez",
+          "year": "2021",
+          "locator": {
+            "fr": "3.4.7. Anxiety and Depression · ¶ 2",
+            "en": "3.4.7. Anxiety and Depression · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Autre intervention ou aucune",
+            "en": "Other or no intervention"
+          },
+          "timeframe": {
+            "fr": "3 à 24 semaines",
+            "en": "3–24 weeks"
+          },
+          "finding": {
+            "fr": "Symptômes dépressifs · différence moyenne standardisée de −0,46 (IC à 95 % de −0,76 à −0,16) · I² = 4,59 %",
+            "en": "Depressive symptoms · standardised mean difference −0.46 (95% CI −0.76 to −0.16) · I² = 4.59%"
+          },
+          "i2": 4.59
+        },
+        {
+          "claim": "04c059ce43e4e5f1",
+          "relation": "740146cc-c304-44ed-93e2-43a49a4253d8",
+          "revision": "c2c35835-43c6-46dd-a655-99ce7229cb09",
+          "source": "091bb98f-29d6-415c-b278-361ee9940d28",
+          "sourceRevision": "c54ddc8b-56f3-44aa-bf9a-b6e2b932752d",
+          "pmid": "34834518",
+          "pmcid": "PMC8621064",
+          "block": "sec3dot4dot6-jpm-11-01167",
+          "position": 1,
+          "column": null,
+          "document": "e027346d99c2ce885d4c21fde3d1348be29c4817eacddf6b73ce1a95d4c757d7",
+          "excerpt": "299cbc8d4891f93fffec4acda17b590b4c3f49c851d3c00e981016c1ff64fbbc",
+          "direction": "supports",
+          "author": "Cortés-Pérez",
+          "year": "2021",
+          "locator": {
+            "fr": "3.4.6. Quality of Life · ¶ 1",
+            "en": "3.4.6. Quality of Life · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autre intervention ou aucune",
+            "en": "Other or no intervention"
+          },
+          "timeframe": {
+            "fr": "3 à 24 semaines",
+            "en": "3–24 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne standardisée de 0,55 (IC à 95 % de 0,3 à 0,81) · I² = 0 %",
+            "en": "Quality of life · standardised mean difference 0.55 (95% CI 0.3 to 0.81) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "aerobic-capacity",
+      "entity": "b2b612d9-b377-4ddf-982f-559329a2cd00",
+      "question": {
+        "fr": "Fibromyalgie — comment la réalité virtuelle modifie-t-elle la capacité aérobie ?",
+        "en": "Fibromyalgia — how did virtual reality affect aerobic capacity?"
+      },
+      "answer": {
+        "fr": "Petit écart favorable dans l’ensemble, incertain face à l’absence d’intervention seule.",
+        "en": "Small favourable overall difference, uncertain against no intervention alone."
+      },
+      "limits": {
+        "fr": "Faible certitude. Le test de marche et la consommation maximale d’oxygène ne sont pas interchangeables.",
+        "en": "Low certainty. Walking tests and peak oxygen uptake are not interchangeable."
+      },
+      "alerts": [
+        {
+          "fr": "Faible certitude. Le test de marche et la consommation maximale d’oxygène ne sont pas interchangeables.",
+          "en": "Low certainty. Walking tests and peak oxygen uptake are not interchangeable."
+        }
+      ],
+      "results": [
+        {
+          "claim": "85a03a2de932b695",
+          "relation": "81a9a361-bf2b-4c0b-8cf0-b2cded523e63",
+          "revision": "6629d9e9-ffcd-4d95-b38f-d6ec3e846de3",
+          "source": "091bb98f-29d6-415c-b278-361ee9940d28",
+          "sourceRevision": "c54ddc8b-56f3-44aa-bf9a-b6e2b932752d",
+          "pmid": "34834518",
+          "pmcid": "PMC8621064",
+          "block": "sec3dot4dot4-jpm-11-01167",
+          "position": 1,
+          "column": null,
+          "document": "e027346d99c2ce885d4c21fde3d1348be29c4817eacddf6b73ce1a95d4c757d7",
+          "excerpt": "c6058f2c5571e4c7c6a1df926cf5eda3022650dc57e397eb4cc9e7adcfd02a8a",
+          "direction": "supports",
+          "author": "Cortés-Pérez",
+          "year": "2021",
+          "locator": {
+            "fr": "3.4.4. Aerobic Capacity · ¶ 1",
+            "en": "3.4.4. Aerobic Capacity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autre intervention ou aucune",
+            "en": "Other or no intervention"
+          },
+          "timeframe": {
+            "fr": "3 à 24 semaines",
+            "en": "3–24 weeks"
+          },
+          "finding": {
+            "fr": "Ensemble · différence moyenne standardisée de 0,32 (IC à 95 % de 0,004 à 0,63) · I² = 0 %",
+            "en": "Overall · standardised mean difference 0.32 (95% CI 0.004 to 0.63) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "060e66ac1fe976c9",
+          "relation": "86d2428f-79c6-48b6-99e0-c8ff49b9073e",
+          "revision": "89cfc355-bf78-46e7-9999-94c6396ec34b",
+          "source": "091bb98f-29d6-415c-b278-361ee9940d28",
+          "sourceRevision": "c54ddc8b-56f3-44aa-bf9a-b6e2b932752d",
+          "pmid": "34834518",
+          "pmcid": "PMC8621064",
+          "block": "sec3dot4dot4-jpm-11-01167",
+          "position": 2,
+          "column": null,
+          "document": "e027346d99c2ce885d4c21fde3d1348be29c4817eacddf6b73ce1a95d4c757d7",
+          "excerpt": "6df92e43709d807530b7351dfbdaad88d265e2984a4f02755fedc9b459655c32",
+          "direction": "neutral",
+          "author": "Cortés-Pérez",
+          "year": "2021",
+          "locator": {
+            "fr": "3.4.4. Aerobic Capacity · ¶ 2",
+            "en": "3.4.4. Aerobic Capacity · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Aucune intervention",
+            "en": "No intervention"
+          },
+          "timeframe": {
+            "fr": "3 à 24 semaines",
+            "en": "3–24 weeks"
+          },
+          "finding": {
+            "fr": "Sous-groupe · différence moyenne standardisée de 0,18 (IC à 95 % de −0,17 à 0,54) · I² non vérifié pour cette estimation",
+            "en": "Subgroup · standardised mean difference 0.18 (95% CI −0.17 to 0.54) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "emg-biofeedback",
+      "entity": "4b52682c-7799-4ef2-b258-89689571fe2b",
+      "question": {
+        "fr": "Fibromyalgie — quel effet du biofeedback électromyographique sur la douleur ?",
+        "en": "Fibromyalgia — how did EMG biofeedback affect pain?"
+      },
+      "answer": {
+        "fr": "Le résultat contrôlé favorise le biofeedback, avec forte hétérogénéité. La baisse avant-après est plus marquée.",
+        "en": "Controlled findings favour biofeedback with substantial heterogeneity. Before–after improvement was larger."
+      },
+      "limits": {
+        "fr": "Les mêmes bras peuvent contribuer aux deux calculs. La variation avant-après ne permet pas d’isoler l’effet du traitement.",
+        "en": "The same arms may contribute twice. Before–after change cannot isolate a treatment effect."
+      },
+      "alerts": [
+        {
+          "fr": "Les mêmes bras peuvent contribuer aux deux calculs. La variation avant-après ne permet pas d’isoler l’effet du traitement.",
+          "en": "The same arms may contribute twice. Before–after change cannot isolate a treatment effect."
+        }
+      ],
+      "results": [
+        {
+          "claim": "344fdbb2d59b95f2",
+          "relation": "bd7a2b82-9e27-42f2-9254-c84f4e8d1450",
+          "revision": "7c16ec84-722c-4717-9e51-df165342fed0",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 25,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "e0f5acbde6a8e5d861576ae2d30ebf0e2db0e736e8d5ec2222eb9a3303872a02",
+          "direction": "supports",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · ligne 25",
+            "en": "Table 3 · row 25"
+          },
+          "comparator": {
+            "fr": "Groupes témoins des essais",
+            "en": "Trial controls"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "End of treatment"
+          },
+          "finding": {
+            "fr": "Douleur, comparaison contrôlée · g de Hedges de 0,86 (IC à 95 % de 0,11 à 1,62) · I² = 76 %",
+            "en": "Pain, controlled comparison · Hedges’ g 0.86 (95% CI 0.11 to 1.62) · I² = 76%"
+          },
+          "i2": 76
+        },
+        {
+          "claim": "344fdbb2d59b95f2",
+          "relation": "01fee9a3-2d02-4f96-82ff-e32b96bb38cd",
+          "revision": "d1d0e272-5795-47b8-991e-a571582bbfa7",
+          "source": "31da19ba-f1bb-4327-a288-b14f3a5b5d41",
+          "sourceRevision": "1815b372-f55c-4e56-8b0d-3e562eebe903",
+          "pmid": "24082911",
+          "pmcid": "PMC3776543",
+          "block": "tab3",
+          "position": 23,
+          "column": null,
+          "document": "b6cb0b1027795bf0d9e04f50eb9bd6ae58012ff9862ff55590fe27183597930a",
+          "excerpt": "535c8f56ed1afad22b1b015043848c49d04fd60ff3ceaa83eb15085861b64679",
+          "direction": "neutral",
+          "author": "Glombiewski",
+          "year": "2013",
+          "locator": {
+            "fr": "Tableau 3 · ligne 23",
+            "en": "Table 3 · row 23"
+          },
+          "comparator": {
+            "fr": "Mesure initiale sans témoin",
+            "en": "Baseline without control"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "End of treatment"
+          },
+          "finding": {
+            "fr": "Douleur, avant-après · g de Hedges de 1,46 (IC à 95 % de 0,36 à 2,36) · I² = 88 %",
+            "en": "Pain, before–after · Hedges’ g 1.46 (95% CI 0.36 to 2.36) · I² = 88%"
+          },
+          "i2": 88
+        }
+      ]
+    }
+  ]
+}

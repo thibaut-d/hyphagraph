@@ -1,0 +1,195 @@
+{
+  "compilationSha256": "b7495c6f6a3f8e8c2413910521ae99984d5c7c7e7be732636f7c9515cb1b1b50",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "anti-cgrp-monoclonal-antibodies",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2021-11-17",
+      "title": "BOTOX 50, 100 et 200 unités Allergan · Migraine chronique",
+      "url": "https://www.has-sante.fr/jcms/p_3303897/fr/botox-50-17112021-avis-ct19367",
+      "locator": "CT-19367 · Place du médicament · ASMR",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS situe BOTOX parmi les options de prévention chez les adultes atteints de migraine chronique après échec ou intolérance aux autres traitements préventifs oraux.",
+        "en": "HAS considers BOTOX a preventive option for adults with chronic migraine after other oral preventive treatments failed or were not tolerated."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "assessment"
+    },
+    {
+      "slug": "topiramate",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2021-11-17",
+      "title": "BOTOX 50, 100 et 200 unités Allergan · Migraine chronique",
+      "url": "https://www.has-sante.fr/jcms/p_3303897/fr/botox-50-17112021-avis-ct19367",
+      "locator": "CT-19367 · Place du médicament · ASMR",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS situe BOTOX parmi les options de prévention chez les adultes atteints de migraine chronique après échec ou intolérance aux autres traitements préventifs oraux.",
+        "en": "HAS considers BOTOX a preventive option for adults with chronic migraine after other oral preventive treatments failed or were not tolerated."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "assessment"
+    },
+    {
+      "slug": "botulinum-toxin-a",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2021-11-17",
+      "title": "BOTOX 50, 100 et 200 unités Allergan · Migraine chronique",
+      "url": "https://www.has-sante.fr/jcms/p_3303897/fr/botox-50-17112021-avis-ct19367",
+      "locator": "CT-19367 · Place du médicament · ASMR",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS situe BOTOX parmi les options de prévention chez les adultes atteints de migraine chronique après échec ou intolérance aux autres traitements préventifs oraux.",
+        "en": "HAS considers BOTOX a preventive option for adults with chronic migraine after other oral preventive treatments failed or were not tolerated."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "assessment"
+    },
+    {
+      "slug": "tmj-disc-displacement",
+      "source": "National Institute of Dental and Craniofacial Research (NIH/NIDCR)",
+      "edition": "2026-09",
+      "title": "TMD",
+      "url": "https://www.nidcr.nih.gov/health-info/tmd",
+      "locator": "Treatment · Intraoral Appliances",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NIDCR décrit les gouttières parmi les dispositifs intra-oraux et rappelle que ces dispositifs ne doivent pas modifier durablement l’occlusion dentaire.",
+        "en": "NIDCR lists splints among intraoral appliances and cautions against devices designed to permanently change the bite."
+      },
+      "limits": {
+        "fr": "Le repère sur les gouttières ne tranche pas les comparaisons avec arthrocentèse.",
+        "en": "Splint guidance does not resolve arthrocentesis comparisons."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "information"
+    },
+    {
+      "slug": "temporomandibular-joint-osteoarthritis",
+      "source": "National Institute of Dental and Craniofacial Research (NIH/NIDCR)",
+      "edition": "2026-09",
+      "title": "TMD",
+      "url": "https://www.nidcr.nih.gov/health-info/tmd",
+      "locator": "Treatment · Intraoral Appliances",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NIDCR décrit les gouttières parmi les dispositifs intra-oraux et rappelle que ces dispositifs ne doivent pas modifier durablement l’occlusion dentaire.",
+        "en": "NIDCR lists splints among intraoral appliances and cautions against devices designed to permanently change the bite."
+      },
+      "limits": {
+        "fr": "Le repère sur les gouttières ne tranche pas les comparaisons avec arthrocentèse.",
+        "en": "Splint guidance does not resolve arthrocentesis comparisons."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "information"
+    },
+    {
+      "slug": "temporomandibular-joint-arthralgia",
+      "source": "National Institute of Dental and Craniofacial Research (NIH/NIDCR)",
+      "edition": "2026-09",
+      "title": "TMD",
+      "url": "https://www.nidcr.nih.gov/health-info/tmd",
+      "locator": "Treatment · Intraoral Appliances",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NIDCR décrit les gouttières parmi les dispositifs intra-oraux et rappelle que ces dispositifs ne doivent pas modifier durablement l’occlusion dentaire.",
+        "en": "NIDCR lists splints among intraoral appliances and cautions against devices designed to permanently change the bite."
+      },
+      "limits": {
+        "fr": "Le repère sur les gouttières ne tranche pas les comparaisons avec arthrocentèse.",
+        "en": "Splint guidance does not resolve arthrocentesis comparisons."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "information"
+    },
+    {
+      "slug": "greater-occipital-nerve-block-with-local-anesthetic",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2021-11-17",
+      "title": "BOTOX 50, 100 et 200 unités Allergan · Migraine chronique",
+      "url": "https://www.has-sante.fr/jcms/p_3303897/fr/botox-50-17112021-avis-ct19367",
+      "locator": "CT-19367 · Place du médicament · ASMR",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS situe BOTOX parmi les options de prévention chez les adultes atteints de migraine chronique après échec ou intolérance aux autres traitements préventifs oraux.",
+        "en": "HAS considers BOTOX a preventive option for adults with chronic migraine after other oral preventive treatments failed or were not tolerated."
+      },
+      "limits": {
+        "fr": "Ce passage sur la toxine botulique ne concerne pas les blocs anesthésiques.",
+        "en": "This botulinum toxin passage does not address nerve blocks."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "assessment"
+    },
+    {
+      "slug": "extracorporeal-shock-wave-therapy",
+      "source": "European Association of Urology (EAU)",
+      "edition": "2026",
+      "title": "EAU Guidelines on Chronic Pelvic Pain · Management",
+      "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+      "locator": "§ 5.4.1 · Management of primary prostate pain syndrome · Acupuncture",
+      "scope": "context",
+      "statement": {
+        "fr": "L’EAU recommande de proposer l’acupuncture dans le syndrome douloureux prostatique primaire. Elle qualifie cette recommandation de forte.",
+        "en": "The EAU makes a strong recommendation to offer acupuncture for primary prostate pain syndrome."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "stabilisation-splint",
+      "source": "National Institute of Dental and Craniofacial Research (NIH/NIDCR)",
+      "edition": "2026-09",
+      "title": "TMD",
+      "url": "https://www.nidcr.nih.gov/health-info/tmd",
+      "locator": "Treatment · Intraoral Appliances",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NIDCR décrit les gouttières parmi les dispositifs intra-oraux et rappelle que ces dispositifs ne doivent pas modifier durablement l’occlusion dentaire.",
+        "en": "NIDCR lists splints among intraoral appliances and cautions against devices designed to permanently change the bite."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "information"
+    },
+    {
+      "slug": "pain-response",
+      "source": "National Institute of Dental and Craniofacial Research (NIH/NIDCR)",
+      "edition": "2026-09",
+      "title": "TMD",
+      "url": "https://www.nidcr.nih.gov/health-info/tmd",
+      "locator": "Treatment · Intraoral Appliances",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NIDCR décrit les gouttières parmi les dispositifs intra-oraux et rappelle que ces dispositifs ne doivent pas modifier durablement l’occlusion dentaire.",
+        "en": "NIDCR lists splints among intraoral appliances and cautions against devices designed to permanently change the bite."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "information"
+    }
+  ]
+}

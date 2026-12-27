@@ -1,0 +1,743 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "e6f300ba4f9daf9f1d0a999e859ee361a8b3dc1ef31ea678b9541955554be073",
+  "topics": [
+    {
+      "slug": "mono-2-ethyl-5-oxohexyl-phthalate",
+      "entity": "0e13e7af-15b2-42b4-b52a-14c69d6d2eef",
+      "question": {
+        "fr": "Endométriose — quelle association avec le métabolite de phtalate MEOHP ?",
+        "en": "Endometriosis — what association was seen with phthalate metabolite MEOHP?"
+      },
+      "answer": {
+        "fr": "Pour le MEOHP, les deux types d’études laissent l’association incertaine.",
+        "en": "For MEOHP, both designs leave the association uncertain."
+      },
+      "limits": {
+        "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+        "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+          "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+        }
+      ],
+      "results": [
+        {
+          "claim": "cccbb6f412ea9d5d",
+          "relation": "6534f065-26c6-4f79-8df2-f41f65d56a87",
+          "revision": "e8f445ca-6b30-4c8f-bfef-54580185d946",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "ijerph-16-03678-t007",
+          "position": 3,
+          "column": 3,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "d68fe872104b5ed99fd99da86996b310f418469632ad84d172f2959022ec2612",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 7 · ligne 3 · colonne 3",
+            "en": "Table 7 · row 3 · column 3"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de cotes de 1,419 (IC à 95 % de 0,811 à 2,484) · I² = 22,9 %",
+            "en": "Case–control studies · odds ratio 1.419 (95% CI 0.811 to 2.484) · I² = 22.9%"
+          },
+          "i2": 22.9
+        },
+        {
+          "claim": "cccbb6f412ea9d5d",
+          "relation": "dca56dc4-960f-4c4e-b1aa-776766249a96",
+          "revision": "b0a17a50-1d31-466c-b93e-c4a31b90b89f",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "ijerph-16-03678-t007",
+          "position": 4,
+          "column": 3,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "d77604267e1555c14ceebcb08bc35d31d907566acf16c6fd59ac37f4eaddece4",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 7 · ligne 4 · colonne 3",
+            "en": "Table 7 · row 4 · column 3"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Cohortes · rapport de cotes de 1,489 (IC à 95 % de 0,693 à 3,198) · I² = 82,2 %",
+            "en": "Cohorts · odds ratio 1.489 (95% CI 0.693 to 3.198) · I² = 82.2%"
+          },
+          "i2": 82.2
+        }
+      ]
+    },
+    {
+      "slug": "mono-2-ethyl-5-hydroxyhexyl-phthalate",
+      "entity": "38f61435-9caa-43d8-80b8-1234e8823a4b",
+      "question": {
+        "fr": "Endométriose — quelle association avec le métabolite de phtalate MEHHP ?",
+        "en": "Endometriosis — what association was seen with phthalate metabolite MEHHP?"
+      },
+      "answer": {
+        "fr": "Association positive en Asie avec une borne proche de 1. Résultat incertain aux États-Unis.",
+        "en": "Positive association in Asia with a bound near 1. Uncertain result in the USA."
+      },
+      "limits": {
+        "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+        "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+          "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bb847b1f91b7719b",
+          "relation": "32915a17-590e-4fee-8e70-89c3ceba88cc",
+          "revision": "69e29680-2b9b-456d-8b83-8678d259ba4a",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "sec3dot4dot1-ijerph-16-03678",
+          "position": 1,
+          "column": null,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "014e749b3e1fb1613b366b383a2690217ae82f523ad2edf5b917a1851752ec03",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "3.4.1. MEHHP Exposure and Endometriosis Risk · ¶ 1",
+            "en": "3.4.1. MEHHP Exposure and Endometriosis Risk · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Asie · rapport de cotes de 1,786 (IC à 95 % de 1,005 à 3,172) · I² = 0 %",
+            "en": "Asia · odds ratio 1.786 (95% CI 1.005 to 3.172) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "bb847b1f91b7719b",
+          "relation": "130225f7-6551-48a6-8bb0-d92a45cf58ac",
+          "revision": "1b4487ca-28ea-4032-b2a8-adc2f87040f5",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "sec3dot4dot1-ijerph-16-03678",
+          "position": 1,
+          "column": null,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "014e749b3e1fb1613b366b383a2690217ae82f523ad2edf5b917a1851752ec03",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "3.4.1. MEHHP Exposure and Endometriosis Risk · ¶ 1",
+            "en": "3.4.1. MEHHP Exposure and Endometriosis Risk · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "États-Unis · rapport de cotes de 1,170 (IC à 95 % de 0,949 à 1,442) · I² = 45,6 %",
+            "en": "USA · odds ratio 1.170 (95% CI 0.949 to 1.442) · I² = 45.6%"
+          },
+          "i2": 45.6
+        }
+      ]
+    },
+    {
+      "slug": "mono-2-ethylhexyl-phthalate",
+      "entity": "ac406087-dd3f-4082-be95-181af1bd5e4f",
+      "question": {
+        "fr": "Endométriose — quelle association avec le métabolite de phtalate MEHP ?",
+        "en": "Endometriosis — what association was seen with phthalate metabolite MEHP?"
+      },
+      "answer": {
+        "fr": "Association faible en Asie. Dans les études cas-témoins, l’intervalle inclut 1. Ces groupes peuvent se recouper.",
+        "en": "Small association in Asia. The case–control interval includes 1. Groups may overlap."
+      },
+      "limits": {
+        "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+        "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+          "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+        }
+      ],
+      "results": [
+        {
+          "claim": "af21401cd05bdb15",
+          "relation": "353bbe1a-6bac-495e-a5d1-6d7bd5ccf574",
+          "revision": "92448ffd-dbab-47a8-a749-6857ab657b48",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "sec3dot4dot2-ijerph-16-03678",
+          "position": 1,
+          "column": null,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "5ef61aa2bc79f5a9786f39afca364a37ae834d742b0a1cb90f2cb97aeddb890b",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "3.4.2. MEHP Exposure and Endometriosis Risk · ¶ 1",
+            "en": "3.4.2. MEHP Exposure and Endometriosis Risk · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Asie · rapport de cotes de 1,020 (IC à 95 % de 1,003 à 1,038) · I² = 0 %",
+            "en": "Asia · odds ratio 1.020 (95% CI 1.003 to 1.038) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "af21401cd05bdb15",
+          "relation": "9f6cce69-b0da-4e47-8147-8ad45483bef4",
+          "revision": "a7fccee5-5263-4f3b-b97d-4301a0c2289a",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "ijerph-16-03678-t004",
+          "position": 3,
+          "column": 3,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "f10ea5a34ca675892ab317ea3c0f4328e94d734587f16873617cbdb6934b4bfe",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 4 · ligne 3 · colonne 3",
+            "en": "Table 4 · row 3 · column 3"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de cotes de 1,025 (IC à 95 % de 0,836 à 1,258) · I² = 12,3 %",
+            "en": "Case–control studies · odds ratio 1.025 (95% CI 0.836 to 1.258) · I² = 12.3%"
+          },
+          "i2": 12.3
+        }
+      ]
+    },
+    {
+      "slug": "mono-benzyl-phthalate",
+      "entity": "63588440-5481-425d-a8e7-2bf4c8ec1b41",
+      "question": {
+        "fr": "Endométriose — quelle association avec le métabolite de phtalate MBzP ?",
+        "en": "Endometriosis — what association was seen with phthalate metabolite MBzP?"
+      },
+      "answer": {
+        "fr": "Pour le MBzP, les deux types d’études laissent l’association incertaine.",
+        "en": "For MBzP, both designs leave the association uncertain."
+      },
+      "limits": {
+        "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+        "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+          "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+        }
+      ],
+      "results": [
+        {
+          "claim": "36f8e594069661ee",
+          "relation": "034fc350-2cc1-4cf7-9bc6-87819c6c8d02",
+          "revision": "1a872892-2bea-4573-9d7c-2eb778ef04b3",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "ijerph-16-03678-t006",
+          "position": 3,
+          "column": 3,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "7c38b1b42b1099246faa4e9fdec89fd1cc4a65128e57050bb351dfa52b3cb077",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 6 · ligne 3 · colonne 3",
+            "en": "Table 6 · row 3 · column 3"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de cotes de 1,116 (IC à 95 % de 0,790 à 1,577) · I² = 0 %",
+            "en": "Case–control studies · odds ratio 1.116 (95% CI 0.790 to 1.577) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "36f8e594069661ee",
+          "relation": "c5b1c7f0-66b5-44cf-9898-fe5ac1ea9b8b",
+          "revision": "78e05bf1-1f3f-4996-983a-7cbc23cf3de7",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "ijerph-16-03678-t006",
+          "position": 4,
+          "column": 3,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "1be7dabade04568d93de570f4c459c566da2135661063a11d6f58ecc4fad3c2c",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 6 · ligne 4 · colonne 3",
+            "en": "Table 6 · row 4 · column 3"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Cohortes · rapport de cotes de 1,018 (IC à 95 % de 0,605 à 1,715) · I² = 58,5 %",
+            "en": "Cohorts · odds ratio 1.018 (95% CI 0.605 to 1.715) · I² = 58.5%"
+          },
+          "i2": 58.5
+        }
+      ]
+    },
+    {
+      "slug": "monoethyl-phthalate",
+      "entity": "85df0c5a-c493-43fd-a6c7-3b622bc0fb66",
+      "question": {
+        "fr": "Endométriose — quelle association avec le métabolite de phtalate MEP ?",
+        "en": "Endometriosis — what association was seen with phthalate metabolite MEP?"
+      },
+      "answer": {
+        "fr": "Pour le MEP, les deux types d’études laissent l’association incertaine.",
+        "en": "For MEP, both designs leave the association uncertain."
+      },
+      "limits": {
+        "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+        "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "Les contrastes d’exposition varient. La colonne p des tableaux concorde mal avec les intervalles. Aucun lien causal établi.",
+          "en": "Exposure contrasts vary. Table p values align poorly with effect intervals. Causality is unproven."
+        }
+      ],
+      "results": [
+        {
+          "claim": "42df5ada43ae039f",
+          "relation": "ab22a834-3a97-4a56-b560-4605596e2de9",
+          "revision": "242f9939-4a44-4ad1-9486-786d5f93136c",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "ijerph-16-03678-t005",
+          "position": 3,
+          "column": 3,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "a2569ac9af7a8611e8cc962e65477b12e65dd500c33442f0f245fc26ebaf54a5",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 5 · ligne 3 · colonne 3",
+            "en": "Table 5 · row 3 · column 3"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Études cas-témoins · rapport de cotes de 1,493 (IC à 95 % de 0,802 à 2,778) · I² = 27,7 %",
+            "en": "Case–control studies · odds ratio 1.493 (95% CI 0.802 to 2.778) · I² = 27.7%"
+          },
+          "i2": 27.7
+        },
+        {
+          "claim": "42df5ada43ae039f",
+          "relation": "11bc7bfd-3bed-463a-b5e9-b6c8066066c3",
+          "revision": "8769ac84-3a83-4d4d-8fc2-5df8248cf519",
+          "source": "e9b577b5-d65f-4fb4-bcf4-1dc28603019b",
+          "sourceRevision": "d42870a7-9aec-4bd7-a883-372bad56b95e",
+          "pmid": "31574938",
+          "pmcid": "PMC6801736",
+          "block": "ijerph-16-03678-t005",
+          "position": 4,
+          "column": 3,
+          "document": "b86c9cdfe4a25fee322bcbe306951d29163391b5d133469af3421fc9c2dac639",
+          "excerpt": "266778f1618c6951387a69f000a3b2d8f24c11969c80837b588e391f4c6d4271",
+          "direction": "neutral",
+          "author": "Cai",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 5 · ligne 4 · colonne 3",
+            "en": "Table 5 · row 4 · column 3"
+          },
+          "comparator": {
+            "fr": "Exposition moindre selon chaque étude",
+            "en": "Lower exposure as defined by each study"
+          },
+          "timeframe": {
+            "fr": "Études observationnelles sans échéance commune",
+            "en": "Observational studies with no common time point"
+          },
+          "finding": {
+            "fr": "Cohortes · rapport de cotes de 1,015 (IC à 95 % de 0,834 à 1,236) · I² = 0 %",
+            "en": "Cohorts · odds ratio 1.015 (95% CI 0.834 to 1.236) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "gstm1-null-genotype",
+      "entity": "e0e21cf7-1cc3-4a3b-806a-5256808ee382",
+      "question": {
+        "fr": "Endométriose — quelle association avec le génotype nul GSTM1 ?",
+        "en": "Endometriosis — what association was reported with GSTM1 null genotype?"
+      },
+      "answer": {
+        "fr": "Les cotes sont plus élevées avec le génotype nul dans les deux groupes.",
+        "en": "Odds were higher with the null genotype in both groups."
+      },
+      "limits": {
+        "fr": "Catégories de population reprises des auteurs. Ces sous-groupes ne démontrent ni interaction ni utilité clinique d’un test.",
+        "en": "Population categories follow the authors. Subgroups establish neither interaction nor clinical testing utility."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories de population reprises des auteurs. Ces sous-groupes ne démontrent ni interaction ni utilité clinique d’un test.",
+          "en": "Population categories follow the authors. Subgroups establish neither interaction nor clinical testing utility."
+        }
+      ],
+      "results": [
+        {
+          "claim": "40748d3dc20f1fec",
+          "relation": "2a7c0f56-55c9-471c-afb8-460f2581076f",
+          "revision": "d1811ae2-10d5-4068-980a-183cdd99be65",
+          "source": "ea52615c-08a3-4914-8c2b-97ce0596d34c",
+          "sourceRevision": "c3ce6ca4-83e7-4be7-bd98-f74bb8805fb1",
+          "pmid": "27168783",
+          "pmcid": "PMC4840522",
+          "block": "tII-etm-0-0-3110",
+          "position": 6,
+          "column": null,
+          "document": "e2af20a023d0da432676a2d9f6aed8fa9657a08c8082da3a78dc7d708e01301e",
+          "excerpt": "c44ed8a1839bffcccbc87ce8f57099e371fb169feeb0f41c9c204433be3f1756",
+          "direction": "neutral",
+          "author": "XIN",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau II · ligne 6",
+            "en": "Table II · row 6"
+          },
+          "comparator": {
+            "fr": "Génotype de référence, cas et témoins sans endométriose",
+            "en": "Reference genotype, cases versus controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "Groupe dit « caucasien » · rapport de cotes de 1,599 (IC à 95 % de 1,205 à 2,122) · I² non vérifié pour cette estimation",
+            "en": "Group labelled Caucasian · odds ratio 1.599 (95% CI 1.205 to 2.122) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "d25b7e6c1040aeab",
+          "relation": "3b547305-a248-435f-abc4-1abd66b4c2bd",
+          "revision": "896acfe3-6ca9-4481-ba58-761509e7f1cd",
+          "source": "ea52615c-08a3-4914-8c2b-97ce0596d34c",
+          "sourceRevision": "c3ce6ca4-83e7-4be7-bd98-f74bb8805fb1",
+          "pmid": "27168783",
+          "pmcid": "PMC4840522",
+          "block": "tII-etm-0-0-3110",
+          "position": 10,
+          "column": null,
+          "document": "e2af20a023d0da432676a2d9f6aed8fa9657a08c8082da3a78dc7d708e01301e",
+          "excerpt": "23ee565393330e579f2af52a9f6a53fdacef74e2c82921547c5f2e006203df58",
+          "direction": "neutral",
+          "author": "XIN",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau II · ligne 10",
+            "en": "Table II · row 10"
+          },
+          "comparator": {
+            "fr": "Génotype de référence, cas et témoins sans endométriose",
+            "en": "Reference genotype, cases versus controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "Groupe dit « asiatique » · rapport de cotes de 1,772 (IC à 95 % de 1,242 à 2,528) · I² non vérifié pour cette estimation",
+            "en": "Group labelled Asian · odds ratio 1.772 (95% CI 1.242 to 2.528) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "gstt1-null-genotype",
+      "entity": "63236440-31b0-45e4-ac12-b6db5f775ddc",
+      "question": {
+        "fr": "Endométriose — quelle association avec le génotype nul GSTT1 ?",
+        "en": "Endometriosis — what association was reported with GSTT1 null genotype?"
+      },
+      "answer": {
+        "fr": "Les cotes sont plus élevées dans le groupe asiatique. Dans l’autre groupe, l’intervalle inclut 1.",
+        "en": "Odds were higher in the Asian subgroup. The other interval includes 1."
+      },
+      "limits": {
+        "fr": "Catégories de population reprises des auteurs. Ces sous-groupes ne démontrent ni interaction ni utilité clinique d’un test.",
+        "en": "Population categories follow the authors. Subgroups establish neither interaction nor clinical testing utility."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories de population reprises des auteurs. Ces sous-groupes ne démontrent ni interaction ni utilité clinique d’un test.",
+          "en": "Population categories follow the authors. Subgroups establish neither interaction nor clinical testing utility."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2bba6e1634f1c02f",
+          "relation": "95e7812b-45f3-4c90-8f67-1c25d6194979",
+          "revision": "d04ddf6e-b1c5-4bdc-b427-d3a87d3c1c16",
+          "source": "ea52615c-08a3-4914-8c2b-97ce0596d34c",
+          "sourceRevision": "c3ce6ca4-83e7-4be7-bd98-f74bb8805fb1",
+          "pmid": "27168783",
+          "pmcid": "PMC4840522",
+          "block": "tII-etm-0-0-3110",
+          "position": 7,
+          "column": null,
+          "document": "e2af20a023d0da432676a2d9f6aed8fa9657a08c8082da3a78dc7d708e01301e",
+          "excerpt": "27a0ef2cbd2a1de044a054591b5a8b878364ec4e609d4cccb1870fc5d2e6e97d",
+          "direction": "neutral",
+          "author": "XIN",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau II · ligne 7",
+            "en": "Table II · row 7"
+          },
+          "comparator": {
+            "fr": "Génotype de référence, cas et témoins sans endométriose",
+            "en": "Reference genotype, cases versus controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "Groupe dit « caucasien » · rapport de cotes de 1,124 (IC à 95 % de 0,745 à 1,697) · I² non vérifié pour cette estimation",
+            "en": "Group labelled Caucasian · odds ratio 1.124 (95% CI 0.745 to 1.697) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9f65dea90dacd842",
+          "relation": "ca9ceddd-2caf-4b2c-9eb6-04540c711afb",
+          "revision": "e608c247-3dc7-4df3-89cb-090097135a9a",
+          "source": "ea52615c-08a3-4914-8c2b-97ce0596d34c",
+          "sourceRevision": "c3ce6ca4-83e7-4be7-bd98-f74bb8805fb1",
+          "pmid": "27168783",
+          "pmcid": "PMC4840522",
+          "block": "tII-etm-0-0-3110",
+          "position": 11,
+          "column": null,
+          "document": "e2af20a023d0da432676a2d9f6aed8fa9657a08c8082da3a78dc7d708e01301e",
+          "excerpt": "dd18c285035f0d1e266907e5b37a9d0b38afe2417ab519d47c0f802671344ee3",
+          "direction": "neutral",
+          "author": "XIN",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau II · ligne 11",
+            "en": "Table II · row 11"
+          },
+          "comparator": {
+            "fr": "Génotype de référence, cas et témoins sans endométriose",
+            "en": "Reference genotype, cases versus controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "Groupe dit « asiatique » · rapport de cotes de 1,573 (IC à 95 % de 1,186 à 2,085) · I² non vérifié pour cette estimation",
+            "en": "Group labelled Asian · odds ratio 1.573 (95% CI 1.186 to 2.085) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "gstm1-gstt1-double-null-genotype",
+      "entity": "4f0d61cf-9073-4577-a921-fe8657f23f8f",
+      "question": {
+        "fr": "Endométriose — quelle association avec le double génotype nul GSTM1/GSTT1 ?",
+        "en": "Endometriosis — what association was reported with GSTM1/GSTT1 double null genotype?"
+      },
+      "answer": {
+        "fr": "Les cotes sont plus élevées dans le groupe asiatique. Dans l’autre groupe, l’intervalle inclut 1.",
+        "en": "Odds were higher in the Asian subgroup. The other interval includes 1."
+      },
+      "limits": {
+        "fr": "Catégories de population reprises des auteurs. Ces sous-groupes ne démontrent ni interaction ni utilité clinique d’un test.",
+        "en": "Population categories follow the authors. Subgroups establish neither interaction nor clinical testing utility."
+      },
+      "alerts": [
+        {
+          "fr": "Catégories de population reprises des auteurs. Ces sous-groupes ne démontrent ni interaction ni utilité clinique d’un test.",
+          "en": "Population categories follow the authors. Subgroups establish neither interaction nor clinical testing utility."
+        }
+      ],
+      "results": [
+        {
+          "claim": "100a5dc33de7bf87",
+          "relation": "49fcab09-74f6-4280-8d55-885f4d14d6fa",
+          "revision": "b70e16e8-d448-477c-b230-205177e460c5",
+          "source": "ea52615c-08a3-4914-8c2b-97ce0596d34c",
+          "sourceRevision": "c3ce6ca4-83e7-4be7-bd98-f74bb8805fb1",
+          "pmid": "27168783",
+          "pmcid": "PMC4840522",
+          "block": "tII-etm-0-0-3110",
+          "position": 8,
+          "column": null,
+          "document": "e2af20a023d0da432676a2d9f6aed8fa9657a08c8082da3a78dc7d708e01301e",
+          "excerpt": "7f8ff626e2d7146339c704e5887a0cfb45767789e9862de87f43efb732df7c97",
+          "direction": "neutral",
+          "author": "XIN",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau II · ligne 8",
+            "en": "Table II · row 8"
+          },
+          "comparator": {
+            "fr": "Génotype de référence, cas et témoins sans endométriose",
+            "en": "Reference genotype, cases versus controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "Groupe dit « caucasien » · rapport de cotes de 1,185 (IC à 95 % de 0,717 à 1,961) · I² non vérifié pour cette estimation",
+            "en": "Group labelled Caucasian · odds ratio 1.185 (95% CI 0.717 to 1.961) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0d488946cbf0d258",
+          "relation": "0320acfd-d050-47e9-a742-ab73366cf467",
+          "revision": "bb0ac39f-56bb-45bd-be89-2a5c4e639a18",
+          "source": "ea52615c-08a3-4914-8c2b-97ce0596d34c",
+          "sourceRevision": "c3ce6ca4-83e7-4be7-bd98-f74bb8805fb1",
+          "pmid": "27168783",
+          "pmcid": "PMC4840522",
+          "block": "tII-etm-0-0-3110",
+          "position": 12,
+          "column": null,
+          "document": "e2af20a023d0da432676a2d9f6aed8fa9657a08c8082da3a78dc7d708e01301e",
+          "excerpt": "08da0e718387ed88fa6045bd0b445a328052820c55d8ccf8a1090500562641f2",
+          "direction": "neutral",
+          "author": "XIN",
+          "year": "2016",
+          "locator": {
+            "fr": "Tableau II · ligne 12",
+            "en": "Table II · row 12"
+          },
+          "comparator": {
+            "fr": "Génotype de référence, cas et témoins sans endométriose",
+            "en": "Reference genotype, cases versus controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Comparaison cas-témoins sans suivi commun",
+            "en": "Case–control comparison with no common follow-up"
+          },
+          "finding": {
+            "fr": "Groupe dit « asiatique » · rapport de cotes de 1,898 (IC à 95 % de 1,404 à 2,565) · I² non vérifié pour cette estimation",
+            "en": "Group labelled Asian · odds ratio 1.898 (95% CI 1.404 to 2.565) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

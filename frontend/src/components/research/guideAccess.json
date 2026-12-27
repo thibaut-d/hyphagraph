@@ -155,5 +155,118 @@
     "page": 20,
     "access": "official_pdf",
     "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "bacillus-coagulans",
+    "edition": "2021",
+    "original_url": "https://gut.bmj.com/content/70/7/1214",
+    "original_locator": "Gut 70 · Executive summary of recommendations · First-line treatments · Probiotics",
+    "url": "https://socgastro.org.br/novo/wp-content/uploads/2021/08/1214.full_.pdfBRITANICOSII.pdf#page=2",
+    "host": "Associação de Gastroenterologia do Rio de Janeiro",
+    "page": 2,
+    "access": "published_full_text_pdf",
+    "pmid": "33903147",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "lactobacillus-acidophilus",
+    "edition": "2021",
+    "original_url": "https://gut.bmj.com/content/70/7/1214",
+    "original_locator": "Gut 70 · Executive summary of recommendations · First-line treatments · Probiotics",
+    "url": "https://socgastro.org.br/novo/wp-content/uploads/2021/08/1214.full_.pdfBRITANICOSII.pdf#page=2",
+    "host": "Associação de Gastroenterologia do Rio de Janeiro",
+    "page": 2,
+    "access": "published_full_text_pdf",
+    "pmid": "33903147",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "straining",
+    "edition": "2021",
+    "original_url": "https://gut.bmj.com/content/70/7/1214",
+    "original_locator": "Gut 70 · Executive summary of recommendations · First-line treatments · Probiotics",
+    "url": "https://socgastro.org.br/novo/wp-content/uploads/2021/08/1214.full_.pdfBRITANICOSII.pdf#page=2",
+    "host": "Associação de Gastroenterologia do Rio de Janeiro",
+    "page": 2,
+    "access": "published_full_text_pdf",
+    "pmid": "33903147",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "traditional-chinese-herbal-medicine",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathychronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=42",
+    "host": "NICE",
+    "page": 42,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "chalder-fatigue-scale-total-score",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathychronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=42",
+    "host": "NICE",
+    "page": 42,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "cfs-clinical-symptom-score",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathychronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=42",
+    "host": "NICE",
+    "page": 42,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "total-effective-rate",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathychronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=42",
+    "host": "NICE",
+    "page": 42,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "trunk-flexor-endurance",
+    "edition": "NG59 · 2016",
+    "original_url": "https://www.nice.org.uk/guidance/NG59/chapter/Recommendations",
+    "original_locator": "NG59 · 1.2.11 · Electrotherapies · 2016",
+    "url": "https://www.nice.org.uk/guidance/ng59/resources/low-back-pain-and-sciatica-in-over-16s-assessment-and-management-pdf-low-back-pain-and-sciatica-in-over-16s-assessment-and-management-pdf-1837521693637#page=8",
+    "host": "NICE",
+    "page": 8,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "trunk-extensor-endurance",
+    "edition": "NG59 · 2016",
+    "original_url": "https://www.nice.org.uk/guidance/NG59/chapter/Recommendations",
+    "original_locator": "NG59 · 1.2.11 · Electrotherapies · 2016",
+    "url": "https://www.nice.org.uk/guidance/ng59/resources/low-back-pain-and-sciatica-in-over-16s-assessment-and-management-pdf-low-back-pain-and-sciatica-in-over-16s-assessment-and-management-pdf-1837521693637#page=8",
+    "host": "NICE",
+    "page": 8,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "transcutaneous-electrical-nerve-stimulation",
+    "edition": "NG59 · 2016",
+    "original_url": "https://www.nice.org.uk/guidance/NG59/chapter/Recommendations",
+    "original_locator": "NG59 · 1.2.11 · Electrotherapies · 2016",
+    "url": "https://www.nice.org.uk/guidance/ng59/resources/low-back-pain-and-sciatica-in-over-16s-assessment-and-management-pdf-low-back-pain-and-sciatica-in-over-16s-assessment-and-management-pdf-1837521693637#page=8",
+    "host": "NICE",
+    "page": 8,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
   }
 ]
