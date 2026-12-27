@@ -2,7 +2,36 @@
 
 - [x] ALG-CORE-35 (`70d0d82e`) joined at `065_join_field_checks`. PostgreSQL 16 isolated upgrades from 064 (40 tables) and 060 (36 tables) retained each set of 80 test rows, including a previous field check on 060. Matching schema, second upgrade and snapshot recovery verified. 1,376 server tests and 27 review UI tests passed. Logs under `.temp/pm-analgesia-20270112/integration/` in the shared workspace.
 - [x] Linked six home topics to ten papers and twelve pinned results. `studySelections.json` contains only the public bilingual reading and its reference data. Read the original model and extraction provenance in the panel. Twelve live article passages, both modes and the return to all results verified in Chrome at 390 and 1,366 px in French and 320 px in English. All 185 targeted UI tests passed, including revision drift. Vite reported the existing large chunks.
-- [ ] Verify desktop and phone journeys in isolation. For one shared deployment, protect writes, test recovery, compare data, check private routes and record the public tag and links. No editorial act or shared business-data write.
+- [x] JAN-DATA-I and ALG-CORE-35 delivered in one deployment. Public tag
+  `demo-20261227-163232` on the VPS points to `677018cccfd5ff763c637a90ec6a4da0012f6536`.
+  Published at 17:33:44 Paris time on 27 December 2026 (16:33:44 UTC).
+  Writes reopened at 17:36:42 Paris time after the last comparison. The
+  initial proxy configuration is restored and all four locks are free.
+  Public schema `065_join_field_checks`, previous `demo-20261227-160205`.
+  Protected dev stayed on `b6f58e81` and 064. Do not copy its database.
+  The status command now reads the entire dump list to avoid SIGPIPE under
+  pipefail. Verified on the VPS before and after the switch.
+- [x] Verified both private archives in `/srv/backups/hyphagraph/` on the
+  VPS, `hyphagraph-20261227T163201Z-pre-common-065.dump` and
+  `hyphagraph-20261227T163303Z-pre-demo-20261227-163232.dump`. Restored
+  the first into network-isolated PostgreSQL 16. The restored, pre-migration,
+  post-migration and final fingerprints of 40 tables all match (SHA-256
+  `18b8c68bb580ba563ff5abb1240bee68984d9acfab1d856a55ee37d2d644364c`).
+  3,430 sources and 27,140 relations preserved. No inherited field check.
+  Writes have resumed. Reconcile any subsequent data before recovery.
+- [x] [Physician](https://algiagraph.com/?mode=physician) and
+  [Researcher](https://algiagraph.com/) reach the same 12 article passages.
+  Chrome checked both readings, the exact claim, relation and PMC link,
+  and navigation to all results per topic, on the public site in French at
+  390 and 1,366 px and English at 320 px. See `integration.md` and the
+  `integration/public-*.png` captures in the shared JAN-DATA folder.
+  All 50 HAS example checks passed. Anonymous requests to seven private
+  reads and three changes return 401. [Review](https://algiagraph.com/?review=)
+  requires sign-in. No real decision, publication or authorization was
+  created. The two-account tests ran only in isolation.
+  Try the [timing discrepancy](https://algiagraph.com/?topic=fibromyalgia&mode=physician),
+  [BASDAI disagreement](https://algiagraph.com/?topic=ankylosing-spondylitis)
+  and [retracted trial](https://algiagraph.com/?topic=chronic-low-back-pain&mode=physician).
 
 ## Mise en production · 27 décembre 2026
 
