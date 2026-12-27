@@ -380,5 +380,301 @@
         "guide": "Haute Autorité de santé (HAS) · 2025-06"
       }
     ]
+  },
+  {
+    "entity": "971911bf-25e1-4e2d-bc75-e6c64aa57c0c",
+    "slug": "anxiety",
+    "compilation": "26632cd669265f2de703229ebc84e3fe4eda28054c3eb3b5e7b9b2ca120b61c3",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2021-10-29",
+        "page": 42,
+        "book": "NG206 · § 1.12.28–1.12.29"
+      }
+    ]
+  },
+  {
+    "entity": "d2a34d94-ac4e-4ce6-a754-9e0c42bfc7dc",
+    "slug": "cognitive-behavioural-therapy",
+    "compilation": "26632cd669265f2de703229ebc84e3fe4eda28054c3eb3b5e7b9b2ca120b61c3",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2021-10-29",
+        "page": 42,
+        "book": "NG206 · § 1.12.28–1.12.29"
+      }
+    ]
+  },
+  {
+    "entity": "40e7b6c1-2f71-48a7-aca4-769580e1a973",
+    "slug": "atogepant",
+    "compilation": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · RCP · § 5.1"
+      }
+    ]
+  },
+  {
+    "entity": "030e715d-7c1c-44d3-bf92-624c44d46273",
+    "slug": "nausea",
+    "compilation": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · RCP · § 4.8"
+      }
+    ]
+  },
+  {
+    "entity": "d5201a8a-dd41-45c8-bedb-90845bccdd44",
+    "slug": "constipation",
+    "compilation": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · RCP · § 4.8"
+      }
+    ]
+  },
+  {
+    "entity": "29f7e3fc-eac0-4ff3-a215-7d5a131023cd",
+    "slug": "fatigue",
+    "compilation": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · RCP · § 4.8"
+      }
+    ]
+  },
+  {
+    "entity": "ed344f87-265f-41bb-bcb0-e71fee187899",
+    "slug": "erenumab",
+    "compilation": "c848a96a79dbc0db7b91fa85f18d2b014c19b2d93e6dcf11d9ad597713a311db",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · EPAR"
+      }
+    ]
+  },
+  {
+    "entity": "51ee7ec5-c909-490e-94db-ccc5c58af516",
+    "slug": "migraine-treatment-response",
+    "compilation": "c848a96a79dbc0db7b91fa85f18d2b014c19b2d93e6dcf11d9ad597713a311db",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · EPAR"
+      }
+    ]
+  },
+  {
+    "entity": "80e82434-04f2-46f3-b9aa-36d9509fc5de",
+    "slug": "acute-migraine-specific-medication-days",
+    "compilation": "c848a96a79dbc0db7b91fa85f18d2b014c19b2d93e6dcf11d9ad597713a311db",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · EPAR"
+      }
+    ]
+  },
+  {
+    "entity": "594e14ab-93ca-4e78-9c7b-4e061c829f54",
+    "slug": "basmi",
+    "compilation": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2017 · NG65",
+        "page": 20,
+        "book": "NG65 · § 1.5.1"
+      }
+    ]
+  },
+  {
+    "entity": "b72c3c19-1060-4b1a-8ffe-0a8790e2a476",
+    "slug": "basfi",
+    "compilation": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2017 · NG65",
+        "page": 20,
+        "book": "NG65 · § 1.5.1"
+      }
+    ]
+  },
+  {
+    "entity": "0fee9c31-485c-46be-ba3b-e6487b7cac1a",
+    "slug": "basdai",
+    "compilation": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2017 · NG65",
+        "page": 20,
+        "book": "NG65 · § 1.5.1"
+      }
+    ]
+  },
+  {
+    "entity": "45b0ac93-7a96-4eb8-9215-8ed1500e211d",
+    "slug": "aerobic-exercise",
+    "compilation": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2017 · NG65",
+        "page": 20,
+        "book": "NG65 · § 1.5.1"
+      }
+    ]
+  },
+  {
+    "entity": "5ea3efb8-27e2-41d9-9302-ae0235b56e7e",
+    "slug": "neuromuscular-training",
+    "compilation": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2017 · NG65",
+        "page": 20,
+        "book": "NG65 · § 1.5.1"
+      }
+    ]
+  },
+  {
+    "entity": "7201cbf6-53e5-464c-b55a-cf58321d1d26",
+    "slug": "physical-therapy",
+    "compilation": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide", "pdf", "book"],
+        "kind": "context",
+        "guide": "National Institute for Health and Care Excellence (NICE) · 2017 · NG65",
+        "page": 20,
+        "book": "NG65 · § 1.5.1"
+      }
+    ]
+  },
+  {
+    "entity": "d48b85ec-ddf9-4970-980d-2aeb8df04519",
+    "slug": "occlusal-splints",
+    "compilation": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "information",
+        "guide": "National Institute of Dental and Craniofacial Research (NIH/NIDCR) · 2026-09"
+      }
+    ]
+  },
+  {
+    "entity": "dac4d4ed-5fb3-46ea-ba21-cab0b9cc27df",
+    "slug": "galcanezumab",
+    "compilation": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "regulatory",
+        "guide": "European Medicines Agency (EMA) · EPAR"
+      }
+    ]
+  },
+  {
+    "entity": "32653e09-fd4e-41aa-b25c-f55e1cd3ac62",
+    "slug": "repetitive-transcranial-magnetic-stimulation",
+    "compilation": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "context",
+        "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      }
+    ]
+  },
+  {
+    "entity": "9d2e4fff-408d-4165-a440-44aada6071ce",
+    "slug": "fecal-microbiota-transplantation",
+    "compilation": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "direct",
+        "guide": "American Gastroenterological Association (AGA) · 2024"
+      }
+    ]
+  },
+  {
+    "entity": "a23d0678-5be0-4e6a-a9f6-e10f19b36b72",
+    "slug": "gluten-free-diet",
+    "compilation": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+    "events": [
+      {
+        "commit": "8720be26fe321323e7c63927240cded4c6f7ff12",
+        "at": "2026-12-27T19:36:34+01:00",
+        "fields": ["first", "withGuide"],
+        "kind": "direct",
+        "guide": "British Society of Gastroenterology (BSG) · 2021"
+      }
+    ]
   }
 ]

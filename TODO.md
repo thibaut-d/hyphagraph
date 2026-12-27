@@ -154,7 +154,7 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   the confirmed release hash and time in the public history registry,
   reproduce it and deliver the trace. Keep the 100-topic work separate.
 
-- [ ] LIB-START · `docker-compose.demo.yml:30`. API bootstrap rebuilt the
+- [x] LIB-START · `docker-compose.demo.yml:30`. API bootstrap rebuilt the
   Python package while the API was offline. The health check failed before
   the last startup step on the first attempt at `8be5f302`. Use the locked
   environment built by the image and allow time for cold imports. Keep all
@@ -164,6 +164,23 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   cancelled attempt. An isolated, read-only API image and a fresh private
   PostgreSQL container reached schema 065 and GET 200 in 39 seconds with the
   new command, no network or access to the shared database.
+
+  Production verified 27 December on `8720be26` · `demo-20261227-183441`.
+  Account bootstrap, 065, API and web health passed. DB, API and web healthy.
+  Public at 19:36:34 Paris, writes restored at 19:38:11. No private routes
+  exposed. Verified both backups and restored the first in isolation. All 40
+  table digests match before, restored, deployed and reopened. 216 frontend
+  tests, build, types and lint passed. LIB-IMPORT `4115f122` brings the total
+  to 42 questions, 84 distinct relations and 30 articles. Verified 14 batch
+  fingerprints, 20 new source chains in pairs, five physician queries and
+  eight mobile round trips including both article corrections. No history
+  assigned to the failed deployment. The verified time yields 55 events
+  and preserves all 22 earlier histories in full.
+
+- [ ] LIB-FILTRE · `eea312f1`. Retain the document query and document type
+  on in-tab return from a source. Verify the back link and browser history
+  with R.106. Direct visits must not invent an origin or reveal filter text.
+  Deploy with the confirmed history after testing.
 
 ## LIB-H · Indexed guidance in the physician view
 
