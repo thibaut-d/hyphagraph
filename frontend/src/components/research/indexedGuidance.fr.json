@@ -1,0 +1,39 @@
+{
+  "title": "Guides, recommandations et outils",
+  "hint": "Indexation par IA distincte de la synthèse de recherche. Vérifier la formulation dans le document original.",
+  "search": "Rechercher dans les documents",
+  "example": "Organisme, thème ou repère, par exemple R.17",
+  "count": "Énoncés",
+  "documents": "Documents",
+  "scope": "Périmètre",
+  "index": "Indexation IA",
+  "internal": "Source dans AlgiaGraph",
+  "page": "Document original · page",
+  "original": "Document original",
+  "passage": "Passage du document original",
+  "invalid": "Lien du passage non vérifié. Consultez la source dans AlgiaGraph.",
+  "more": "Voir les énoncés suivants",
+  "noMatch": "Aucun énoncé ne correspond à cette recherche.",
+  "unavailable": "Certaines références ne correspondent plus aux documents disponibles. Les énoncés concernés sont masqués.",
+  "other": "Document institutionnel",
+  "all": "Tous les types",
+  "type": "Type de document",
+  "indexLanguage": "Les résumés en français n’ont pas été validés par un humain.",
+  "countries": {
+    "FR": "France",
+    "US": "États-Unis",
+    "INT": "International",
+    "GB": "Royaume-Uni",
+    "GB-SCT": "Écosse"
+  },
+  "kinds": {
+    "guideline": "Guide et recommandations",
+    "patient_guidance": "Information des patients",
+    "assessment_tool": "Outil d’évaluation",
+    "task_force_report": "Rapport de groupe de travail",
+    "safety_communication": "Alerte de sécurité",
+    "committee_opinion": "Avis de comité",
+    "position_statement": "Prise de position",
+    "appraisal": "Avis d’évaluation"
+  }
+}

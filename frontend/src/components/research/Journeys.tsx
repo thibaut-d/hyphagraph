@@ -15,6 +15,7 @@ import { ReadingState } from './ReadingState';
 import { CardLinks } from './PublishedCards';
 import { ExampleSources } from './PhysicianPathways';
 import { StudyPanel } from './StudyPanel';
+import { IndexedGuidance } from './IndexedGuidance';
 import { studyReading } from './studyReading';
 
 export function ReadingModes() {
@@ -140,6 +141,7 @@ export function Physician({
       </Typography>
       <ReadingModes />
       <StudyPanel selection={selection} physician />
+      <IndexedGuidance reading={reading} claims={claims} slug={slug} />
       <ReadingState request={publications} />
       <CardLinks cards={cards} />
       <ReadingState request={examples} />

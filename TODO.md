@@ -15,6 +15,13 @@ and relevant guidance. Other work can proceed in parallel.
   verified changes, check public access, backups and private routes. Record
   results here and in the common folder. No editorial act or shared data edits.
 
+## LIB-H · Indexed guidance in the physician view
+
+- [x] Intersect the provided filtered claims with the public topic reading. Group only confirmed indexed statements by their source, label their scope, AI provenance and publication type. Keep statements distinct from AI study readings and individual advice.
+- [x] Check the document and locator against the public source before offering an external link. Retain the internal source route. Test missing and mismatched records, filters, language and mobile layouts against production snapshots. Hand off this component separately, without changing Journeys, deployment or any source data.
+
+Verified six focused tests, TypeScript, ESLint and 24 isolated Chrome checks with public snapshots (eight topics at 390 and 1366 px FR and 320 px EN dark). For six topics with guidance, checked 571 topic occurrences representing 480 distinct statements in 24 documents. Empty on endometriosis and ankylosing spondylitis. The 485 anchored occurrences point into the corresponding source document. The other 86 lead to the document without inventing a page. This is URL and route validation, not a medical review of the statements. Public metadata batch matched 32 catalogue entries. Three production source routes highlighted the expected statement. Integration notes and captures in the common folder, `LIB-H-guidance.md` and `lib-h/`. No parent component changes or deployment.
+
 ## LIB-H · Public history of AI readings
 
 - [x] Build an expandable bilingual StudyHistory from the existing checked StudyReading. Show the question, scope of selection, dated graph records, AI attribution, documentary warnings, compilation and limits of the available record. Keep source passages, article links, graph routes and technical references within reach.
