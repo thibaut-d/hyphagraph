@@ -2,12 +2,31 @@ import { describe, expect, it } from 'vitest';
 import { studyTopics } from '../studyReading';
 import { studySubject } from '../studySubject';
 
-describe('Physician search headings', () => {
+describe('Shared catalogue headings', () => {
   it('covers every study, even when entity search returns no matching label', () => {
     for (const study of studyTopics()) {
       for (const language of ['fr', 'en']) {
         expect(studySubject(study.slug, language), study.slug).toBeTruthy();
       }
+    }
+  });
+
+  it.each(['fr', 'en'] as const)('distinguishes catalogue entries in %s', (lang) => {
+    const headings = new Map<string, string>();
+    const questions = new Map<string, string>();
+    function check(seen: Map<string, string>, text: string, slug: string) {
+      const key = text
+        .normalize('NFD')
+        .toLowerCase()
+        .replace(/\p{M}/gu, '')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+      expect(seen.get(key), slug + ' · ' + text).toBeUndefined();
+      seen.set(key, slug);
+    }
+    for (const { slug, question } of studyTopics()) {
+      check(headings, studySubject(slug, lang)!, slug);
+      check(questions, question[lang], slug);
     }
   });
 
