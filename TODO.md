@@ -1,3 +1,9 @@
+## JAN-DATA-I · 27 December 2026
+
+- [x] ALG-CORE-35 (`70d0d82e`) joined at `065_join_field_checks`. PostgreSQL 16 isolated upgrades from 064 (40 tables) and 060 (36 tables) retained each set of 80 test rows, including a previous field check on 060. Matching schema, second upgrade and snapshot recovery verified. 1,376 server tests and 27 review UI tests passed. Logs under `.temp/pm-analgesia-20270112/integration/` in the shared workspace.
+- [ ] Link the six current home topics to a documented AI reading and the same research results. Verify each claim, source and relation revision against public data. A stale selection must never present the old answer. Retain the graph, contrary results and separate HAS examples.
+- [ ] Verify desktop and phone journeys in isolation. For one shared deployment, protect writes, test recovery, compare data, check private routes and record the public tag and links. No editorial act or shared business-data write.
+
 ## Mise en production · 27 décembre 2026
 
 - [x] UX-DEC-22 · [Plan de production](docs/DEPLOY_064.md) et
@@ -328,11 +334,25 @@ reviewer's declaration for a qualification.
   Expiry, revocation, inactive accounts, old decisions and replacements
   cannot support a current validation. Requests for changes remain available.
 
-## Correcting a selected graph field after comparison · implementation plan
+## Reviewing a corrected graph and the prior card
 
-- [ ] ALG-CORE-30 · Amend one evidence qualifier in the owner's private graph successor after a revision opinion. Bind to the exact reviewer, source, opinion, relation, earlier version and supporting locator. Preserve the extraction and block stale writes.
-- [ ] ALG-CORE-31 · Show the correction on the actual graph and summary, prefill the submission, and show a field-level diff to the assigned reviewer. Require explicit acknowledgement before drafting. Do not silently export original fields as corrected.
-- [ ] ALG-CORE-32 · Verify migration, reviewer visibility, concurrency, unchanged shared evidence and mobile private-to-submitted replay on development. Check public data preservation and read-only routes after promotion. Use .temp/ for the rehearsal.
+- [x] ALG-CORE-33 · Resolve the source and previously submitted card on the server. Bind both checks to the independent reviewer's private decision. Reject stale, incomplete and mismatched checks.
+- [x] ALG-CORE-34 · Lead from the original publication through the graph decision to a separate card relevance assessment. Preserve the prior card and display the recorded reasons.
+- [x] ALG-CORE-35 · Research checked the isolated two-account correction workflow, phone layouts, access control, persistence and schema rollback (`6fb7ddab`). Shared integration and deployment tracked under JAN-DATA-I.
+
+Assumptions and risks · A test reviewer can clear the graph for drafting only. No clinical approval, publication, shared data changes or automatic transfer of a prior card. Never expose a private draft or treat a locator as proof.
+
+## Correcting a selected graph field after comparison · 27 December 2026 UTC
+
+- [x] ALG-CORE-30 · [Working graph field edits](docs/architecture/DATABASE_SCHEMA.md#working-graph-field-edits-059). The owner can create a private revision from a revision opinion with the current source, exact pin, original qualifier, replacement, support and reason. Source changes block submission. Original evidence and earlier decisions remain intact.
+- [x] ALG-CORE-31 · [Field correction flow](docs/product/UX.md#correcting-a-working-graph-after-a-comparison). Display the qualified value in the working graph, summary and text export. The same reviewer receives the submitted selection with a field diff. Explicit field acknowledgement is required for drafting. Structured reuse of an amended selection is intentionally blocked until the package can represent the amendment.
+- [x] ALG-CORE-32 · Ruff, 1,318 backend tests including 059 migration round trip, private version visibility, stale edition, replay and wrong recipient. 92 research UI tests, targeted ESLint, TypeScript and Vite (large chunk warning). Tested `b9d3f12ab8ab6b19ae4db9686963e6f42f754c11` on an isolated internal Docker network with PostgreSQL 16, schema `059_graph_fields`, a temporary copy of seven scientific tables and two disposable accounts. No writes to shared evidence or switch of shared development or public demo. Integration owns the migration join and environment changes.
+
+Mobile handoff · [Zheng and Zhou, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8820460/), PMID 35140516. Compared the 21 and 24 December imports in test-only baselines, checked the reported pain estimate in table 2 and the time origins in table 1 for Vas and Martin. Verified original and proposed values after reload, the same relation and source pins, and the unchanged estimate. Submitted the successor to the original reviewer with a specific question. Verified the retained rationale, locator and link to the original review. No human or clinical validation. No approval or practitioner card was inherited. Chrome mobile emulation on Windows, not a physical phone.
+
+Capture bundle for Integration · `.temp/workbench/core/ALG-CORE-32-mobile.html` in the main workspace. Local review artifacts only. The original source row is `d14-dev-row-context.png`. The edit, graph, send, reviewer and audit screenshots use the `d14c-dev-` prefix in the same folder. Here “dev” is the isolated instance. The ten embedded captures loaded at 320, 390, 820 and 1366 px. The isolated containers, temporary database, network and verified archive were removed after the replay. The code commit is present in local integration history at `b6f58e81`. The rehearsal did not run against that combined schema.
+
+- [x] ALG-CORE-32a · Prior reviews use read-only language and disclose no private successors.
 
 ## Comparing evidence editions in review · 27 December 2026 UTC
 

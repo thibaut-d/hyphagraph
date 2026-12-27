@@ -26,7 +26,9 @@ OPINIONS = "058_evidence_opinions"
 JOURNAL = "062_review_opinions"
 HAS = "063_has_publications"
 FIELDS = "059_graph_fields"
-INTEGRATED = "064_fields_has"
+COMBINED_HAS = "064_fields_has"
+FIELD_CHECKS = "060_field_checks"
+INTEGRATED = "065_join_field_checks"
 
 
 @pytest.mark.parametrize(
@@ -47,6 +49,8 @@ INTEGRATED = "064_fields_has"
         JOURNAL,
         HAS,
         FIELDS,
+        COMBINED_HAS,
+        FIELD_CHECKS,
     ],
 )
 def test_merge_keeps_existing_revisions(
@@ -151,14 +155,18 @@ def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
     citation = '[{"relation":"r","field":"limits"}]'
     support = '{"label":"Table 1"}'
     editions = '{"source":"edition"}'
-    has_opinions = start in (OPINIONS, JOURNAL, HAS, FIELDS)
+    has_fields = start in (FIELDS, FIELD_CHECKS, COMBINED_HAS)
+    has_publications = start in (HAS, COMBINED_HAS)
+    has_opinions = has_fields or has_publications or start in (OPINIONS, JOURNAL)
     has_editions = has_opinions or start in (SOURCES, EDITIONS)
-    has_checks = start in (COMBINED, REVIEWED, EDITIONS, JOURNAL, HAS)
+    has_checks = has_publications or start in (COMBINED, REVIEWED, EDITIONS, JOURNAL)
     edits = '[{"field":"timeframe","value":"First visit"}]'
     with engine.begin() as db:
-        if start == FIELDS:
+        if start == FIELD_CHECKS:
+            db.exec_driver_sql("UPDATE research_decisions SET field_check=?", (support,))
+        if has_fields:
             db.exec_driver_sql("UPDATE research_graph_revisions SET field_edits=?", (edits,))
-        if start == HAS:
+        if has_publications:
             db.exec_driver_sql(
                 "INSERT INTO has_publications "
                 "(id,created_at,run_id,publisher_id,entry,number,content_sha256,withdrawn_at) "
@@ -204,12 +212,16 @@ def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
             [(editions, "retain", "revise", "private", "original")] if has_opinions else []
         )
         assert db.exec_driver_sql("SELECT field_edits FROM research_graph_revisions").one() == (
-            edits if start == FIELDS else None,
+            edits if has_fields else None,
+        )
+        assert db.exec_driver_sql("SELECT id, field_check FROM research_decisions").one() == (
+            "original",
+            support if start == FIELD_CHECKS else None,
         )
         history = db.exec_driver_sql(
             "SELECT entry,withdrawn_at IS NOT NULL,validated_at FROM has_publications"
         ).all()
-        assert history == ([("followup", 1, None)] if start == HAS else [])
+        assert history == ([("followup", 1, None)] if has_publications else [])
         assert db.exec_driver_sql("SELECT human_confirmed FROM editorial_decisions").one() == (0,)
         checks = db.exec_driver_sql("SELECT reference, decision_id FROM reviewer_checks").all()
         links = db.exec_driver_sql(

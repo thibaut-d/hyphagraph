@@ -4,6 +4,12 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Joining field checks and HAS publications (065)
+
+`065_join_field_checks` joins `064_fields_has` and `060_field_checks` without
+changing data. From 064 only the nullable field check is added. No earlier
+decision gains a source acknowledgement or a card assessment.
+
 ## Joining field edits and HAS publications (064)
 
 `064_fields_has` joins `063_has_publications` and `059_graph_fields`.
@@ -92,6 +98,12 @@ For HAS background recommendations there is no study graph revision. Each comple
 `physician_runs` records each completed model response against one saved graph revision and its owner. It keeps the question, model, prompt digest, original response and exact evidence context, including unselected members of the same claims. An unusable response has no proposal. The owner can recover the latest result for an unchanged selection. The private journal is outside inference and public reading.
 
 `practitioner_drafts.ai_run_id` optionally traces edited wording to its original proposal. Saving verifies the author, graph revision, evidence context and existing clearance. Preserve the journal and links before downgrading to 052.
+
+## Review of corrected fields (060_field_checks)
+
+A nullable JSON column on `research_decisions` records a source check only on new clearances of graphs with field edits. Each recorded check contains the exact prior submitted card text identified by the originating opinion (if any), the displayed source fragments, the acknowledged relation IDs and the independent assessment of each card. The server binds these to the immutable field edits and the review ID by a digest, and recomputes the context before accepting the decision. Actor, time and graph rationale live on the decision. Existing decisions remain unchanged. Downgrading discards these checks.
+
+The original submission must concern the same graph, version and reviewer. A private draft is never included. A returned graph needs no source confirmation. No graph decision creates a card, updates a publication or grants editorial approval.
 
 ## Working graph field edits (059)
 

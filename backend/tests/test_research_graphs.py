@@ -872,8 +872,8 @@ def test_field_edit_migration_round_trip():
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("drift", [False, True])
-async def test_field_edit_is_private_scoped_and_explicit(graph_case, db_session, drift):
+@pytest.mark.parametrize("case", ["private", "retain", "revise", "drift", "late", "return"])
+async def test_field_edit_is_private_scoped_and_explicit(graph_case, db_session, case):
     from app.models.relation_revision import RelationRevision
 
     client, owner, peer, other, data, actor = await _submit_case(graph_case, db_session)
@@ -884,13 +884,25 @@ async def test_field_edit_is_private_scoped_and_explicit(graph_case, db_session,
     await db_session.commit()
     sent = (await client.post(REVIEWS, headers=owner, json=data)).json()
     path = REVIEWS + "/" + sent["id"]
+    shared = case != "private"
+    await client.post(path + "/decision", headers=peer, json={"action": "ready", "reason": "Test"})
+    card = (await client.post(path + "/cards", headers=owner, json=CARD)).json()["cards"][0]
+    if shared:
+        await client.post(
+            path + "/cards", headers=owner, json={"action": "submit", "draft_id": card["id"]}
+        )
     await SourceService(db_session).update(
         UUID(pin["source"]),
         SourceWrite(kind="study", title="Revised", url="https://example.org/new"),
     )
     route = path + "/comparisons/" + pin["source"]
     result = (await client.get(route, headers=peer)).json()
-    opinion = dict(token=result["token"], graph="revise", reason="Check dates")
+    opinion = dict(
+        token=result["token"],
+        graph="revise",
+        card="retain" if shared else None,
+        reason="Check dates",
+    )
     response = (await client.post(route, headers=peer, json=opinion)).json()
     edit = dict(
         expected_version=1,
@@ -938,7 +950,7 @@ async def test_field_edit_is_private_scoped_and_explicit(graph_case, db_session,
     assert (
         await client.post(REVIEWS, headers=owner, json=dict(submit, reviewer_id=outsider))
     ).status_code == 409
-    if drift:
+    if case == "drift":
         await SourceService(db_session).update(
             UUID(pin["source"]),
             SourceWrite(kind="study", title="Third", url="https://example.org/third"),
@@ -953,11 +965,61 @@ async def test_field_edit_is_private_scoped_and_explicit(graph_case, db_session,
     assert not reviewed["cards"] and not reviewed["decision"]
     decision = dict(action="ready", reason="Technical check")
     assert (await client.post(fresh + "/decision", headers=peer, json=decision)).status_code == 422
+    context = reviewed["field_review"]
+    assert [c["id"] for c in context["prior_cards"]] == ([card["id"]] if shared else [])
+    endpoint = fresh + "/decision"
+    decision.update(accept_fields=[pin["relation"]])
+    assert (await client.post(endpoint, headers=peer, json=decision)).status_code == 422
+    assessment = dict(
+        draft=card["id"], verdict="revise" if case == "revise" else "retain", reason="Check limits"
+    )
+    check = dict(
+        token=context["token"],
+        checked_relations=[pin["relation"]],
+        assessments=[assessment] if shared else [],
+    )
+    invalid = [
+        dict(check, checked_relations=[str(uuid4())]),
+        dict(check, assessments=[] if shared else [assessment]),
+        dict(check, assessments=[dict(assessment, draft=str(uuid4()))]),
+        dict(check, assessments=[assessment, assessment]),
+    ]
+    for wrong in invalid:
+        assert (
+            await client.post(endpoint, headers=peer, json=dict(decision, field_check=wrong))
+        ).status_code == 422
+    decision.update(field_check=check)
+    for viewer in (owner, other):
+        assert (await client.post(endpoint, headers=viewer, json=decision)).status_code == 404
     assert (
         await client.post(
-            fresh + "/decision", headers=peer, json=dict(decision, accept_fields=[pin["relation"]])
+            endpoint, headers=peer, json=dict(decision, field_check=dict(check, token="b" * 64))
         )
-    ).status_code == 201
+    ).status_code == 422
+    if case == "late":
+        await SourceService(db_session).update(
+            UUID(pin["source"]),
+            SourceWrite(kind="study", title="Third", url="https://example.org/third"),
+        )
+        assert (await client.post(endpoint, headers=peer, json=decision)).status_code == 422
+        return
+    if case == "return":
+        send_back = dict(action="revise", reason="Recheck")
+        assert (
+            await client.post(endpoint, headers=peer, json=dict(send_back, field_check=check))
+        ).status_code == 422
+        assert (await client.post(endpoint, headers=peer, json=send_back)).status_code == 201
+        return
+    response = await client.post(endpoint, headers=peer, json=decision)
+    assert response.status_code == 201, response.text
+    for viewer in (peer, owner):
+        saved_check = (await client.get(fresh, headers=viewer)).json()
+        assert saved_check["field_review"]["recorded"] == check
+        assert saved_check["decision"]["actor_id"] == data["reviewer_id"]
+        assert not saved_check["cards"] and saved_check["action"] == "ready"
+    prior = (await client.get(path, headers=owner)).json()["cards"][0]
+    assert prior["id"] == card["id"] and prior["limits"] == card["limits"] and not prior["decision"]
+    assert (await client.post(endpoint, headers=peer, json=decision)).status_code == 409
     await db_session.refresh(row)
     assert row.scope["timeframe"] == "After treatment"
     copied = await client.post(
@@ -966,6 +1028,26 @@ async def test_field_edit_is_private_scoped_and_explicit(graph_case, db_session,
         json=dict(expected_version=2, based_on=2, pins=body["pins"]),
     )
     assert copied.json()["field_edits"] == [change]
+
+
+def test_field_check_migration_round_trip():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "060_field_checks.py"
+    spec = spec_from_file_location(path.stem, path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        connection.execute(sa.text("create table research_decisions (id char(32) primary key)"))
+        connection.execute(sa.text("insert into research_decisions values ('prior')"))
+        migration.op = Operations(MigrationContext.configure(connection))
+        migration.upgrade()
+        assert (
+            connection.scalar(
+                sa.text("select id from research_decisions where field_check is null")
+            )
+            == "prior"
+        )
+        migration.downgrade()
+        assert connection.scalar(sa.text("select id from research_decisions")) == "prior"
 
 
 def test_comparison_migration_round_trip():
