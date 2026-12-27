@@ -121,8 +121,11 @@ function ResearchHome() {
       pendingSearch.current = null;
     };
   }, [input, query, setParams, physician, params, inPathway]);
+  // Consultation cards have localized text and sources of their own. Keep the
+  // corpus check, but skip the six display names used only by the concept list.
+  const consultation = !query && !inPathway && params.get('goal') === 'consultation';
   const entities = useAsyncResource({
-    deps: [query, language],
+    deps: [query, language, consultation],
     load: async () => {
       if (query.length >= 3) {
         const { suggestions } = await getSuggestions(query, ['entity'], 12);
@@ -132,6 +135,7 @@ function ResearchHome() {
             distinct.set(entry.id, entry.label);
         return {
           query,
+          consultation,
           items: Array.from(distinct, ([id, label]) => ({
             id,
             slug: id,
@@ -144,16 +148,19 @@ function ResearchHome() {
       const { items } = await listEntities({
         sort: 'relations',
         search: query || undefined,
-        limit: 6,
+        limit: consultation ? 1 : 6,
         offset: 0,
       });
-      const names = await Promise.allSettled(items.map((item) => listEntityTerms(item.id)));
+      const names = consultation
+        ? []
+        : await Promise.allSettled(items.map((item) => listEntityTerms(item.id)));
       return {
         query,
+        consultation,
         items: items.map((item, index) => {
           const terms = names[index];
           const label =
-            terms.status === 'fulfilled'
+            terms?.status === 'fulfilled'
               ? terms.value.find((term) => term.is_display_name && term.language === language)?.term
               : null;
           return { ...item, label: label || item.slug.replace(/[-_]/g, ' ') };
@@ -177,7 +184,10 @@ function ResearchHome() {
   const searchPath = '/search?q=' + encodeURIComponent(input.trim());
   const term = input.trim();
   const ready =
-    !entities.loading && term === query && entities.data?.query === query ? entities.data : null;
+    !entities.loading && term === query && entities.data?.query === query &&
+    entities.data.consultation === consultation
+      ? entities.data
+      : null;
   const suggestions = ready?.items ?? [];
   const questions =
     term && !emptyGraph
