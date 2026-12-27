@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
+import { Link as RouterLink, useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
+import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
 import { useTranslation } from "react-i18next";
 import { useNotification } from "../notifications/NotificationContext";
 import { useAuthContext } from "../auth/AuthContext";
@@ -13,6 +14,9 @@ import {
 } from "@mui/material";
 
 import { assertionText, readingTrail, selectedRelation } from "../components/research/readingTrail";
+import { guidanceReturn } from "../components/research/guidanceNavigation";
+import en from "../components/research/indexedGuidance.en.json";
+import fr from "../components/research/indexedGuidance.fr.json";
 import { getSource, deleteSource } from "../api/sources";
 import { deleteRelation } from "../api/relations";
 import { uploadAndExtract, startExtractFromUrlJob } from "../api/extraction";
@@ -35,7 +39,7 @@ export function SourceDetailView() {
   const { id } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
   const { state } = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { showError } = useNotification();
   const navigate = useNavigate();
   const { user } = useAuthContext();
@@ -335,6 +339,7 @@ export function SourceDetailView() {
   const isHighQuality = source.trust_level != null && source.trust_level >= 0.75;
   const trail = readingTrail(state, source.id);
   const ownRelations = relations.filter((relation) => relation.source_id === source.id);
+  const back = guidanceReturn(state, source, ownRelations, highlightedRelationId);
   const selected = selectedRelation(ownRelations, source.id, trail?.focusId);
   const statementCount = ownRelations.filter(assertionText).length;
 
@@ -420,6 +425,24 @@ export function SourceDetailView() {
             onSubmitUrlExtraction={handleUrlExtraction}
           />
         </>
+      )}
+      {back && (
+        <Button
+          component={RouterLink}
+          {...back}
+          replace
+          startIcon={<ArrowBackRounded />}
+          variant="contained"
+          sx={{
+            position: "sticky",
+            bottom: "max(12px, env(safe-area-inset-bottom))",
+            zIndex: 1,
+            alignSelf: "start",
+            minHeight: 44,
+          }}
+        >
+          {i18n.language.startsWith("fr") ? fr.back : en.back}
+        </Button>
       )}
     </Stack>
   );

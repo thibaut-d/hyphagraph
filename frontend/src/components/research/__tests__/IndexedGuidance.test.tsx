@@ -1,14 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import { getSourcesBatch } from '../../../api/sources';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { getSource, getSourcesBatch } from '../../../api/sources';
+import { listRelationsBySource } from '../../../api/relations';
+import { NotificationProvider } from '../../../notifications/NotificationContext';
+import { SourceDetailView } from '../../../views/SourceDetailView';
 import type { SourceRead } from '../../../types/source';
 import type { InferenceRead } from '../../../types/inference';
 import { indexedStatements, passageLink, guidanceDocuments, searchable } from '../guidanceIndex';
 import { IndexedGuidance } from '../IndexedGuidance';
+import { guidanceReturn, physicianQuery } from '../guidanceNavigation';
 import en from '../indexedGuidance.en.json';
 
-vi.mock('../../../api/sources', () => ({ getSourcesBatch: vi.fn() }));
+vi.mock('../../../api/sources', () => ({ getSourcesBatch: vi.fn(), getSource: vi.fn() }));
+vi.mock('../../../api/relations', () => ({ listRelationsBySource: vi.fn() }));
+vi.mock('../../../auth/AuthContext', () => ({ useAuthContext: () => ({ user: null }) }));
 const sid = '3fdb6ec1-6e6e-417c-8579-7653a5743e52';
 const url = 'https://www.has-sante.fr/guide.pdf';
 const source: SourceRead = {
@@ -34,7 +40,14 @@ function fixture() {
     source_id: sid,
     kind: 'other',
     status: 'confirmed',
-    roles: [participant],
+    roles: [
+      {
+        ...participant,
+        id: 'role-' + n,
+        relation_revision_id: 'revision-' + n,
+        role_type: 'condition',
+      },
+    ],
     scope: { ...source.source_metadata, guidance_key: 'fm/R.' + n, passage_url: url + '#page=11' },
     created_with_llm: 'Extraction model',
     evidence_context: {
@@ -171,5 +184,82 @@ describe('Indexed public guidance', () => {
     expect(await screen.findByRole('alert')).toBeVisible();
     fireEvent.click(screen.getByRole('button'));
     expect(await screen.findByText(source.title)).toBeVisible();
+  });
+  it('returns an anonymous physician to the exact statement after loading the source', async () => {
+    const p = fixture();
+    const rows = p.reading.relations_by_kind.other;
+    vi.mocked(getSource).mockResolvedValue(source);
+    vi.mocked(listRelationsBySource).mockResolvedValue(rows);
+    const query = new URLSearchParams({
+      mode: 'physician',
+      topic: p.slug,
+      context: 'physical-activity',
+      q: 'activité & fatigue',
+      care: 'treatment',
+      option: 'exercise',
+      edition: '2026',
+    });
+    const scroll = vi.fn();
+    const previous = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = scroll;
+    try {
+      render(
+        <NotificationProvider>
+          <MemoryRouter initialEntries={['/?' + query + '&extra=private']}>
+            <Routes>
+              <Route path="/" element={<IndexedGuidance {...p} />} />
+              <Route path="/sources/:id" element={<SourceDetailView />} />
+            </Routes>
+          </MemoryRouter>
+        </NotificationProvider>,
+      );
+      fireEvent.click(screen.getByText(en.title));
+      fireEvent.click(await screen.findByText(source.title));
+      fireEvent.change(await screen.findByRole('searchbox'), { target: { value: 'R22' } });
+      const link = screen.getByText(en.internal);
+      const id = rows[5].id;
+      expect(link).toHaveAttribute(
+        'href',
+        '/sources/' + sid + '?relation=' + id + '#relation-' + id,
+      );
+      fireEvent.click(link);
+      const back = await screen.findByRole('link', { name: en.back });
+      expect(back).toHaveAttribute('href', '/?' + query);
+      expect(scroll.mock.instances[0]).toBe(document.getElementById('relation-' + id));
+      fireEvent.click(back);
+      expect(await screen.findByText('Texte indexé 22')).toBeVisible();
+      const row = document.getElementById('guidance-' + id);
+      expect(row).toHaveFocus();
+      expect(scroll.mock.instances[scroll.mock.instances.length - 1]).toBe(row);
+      expect(scroll).toHaveBeenLastCalledWith({ behavior: 'instant', block: 'center' });
+    } finally {
+      HTMLElement.prototype.scrollIntoView = previous;
+    }
+  });
+  it('ignores a direct visit, a stale or draft selection, and untrusted return destinations', () => {
+    const rows = fixture().reading.relations_by_kind.other;
+    const id = rows[0].id;
+    const query = 'mode=physician&topic=fibromyalgia';
+    const guidance = { query, source: sid, relation: id };
+    expect(physicianQuery('?topic=fibromyalgia&mode=research')).toBeUndefined();
+    const publicCard = query + '&published=card&claim=first&relation=result';
+    expect(physicianQuery('?' + publicCard + '&publication=private')).toBe(publicCard);
+    expect(physicianQuery('?' + query + '&review=other&prepare=&secret=token')).toBe(query);
+    for (const state of [
+      null,
+      { reading: guidance },
+      { guidance: { ...guidance, source: 'other' } },
+      { guidance: { ...guidance, relation: rows[1].id } },
+      { guidance: { ...guidance, query: 'https://other.invalid/?' + query } },
+      { guidance: { ...guidance, query: query + '&prepare=private' } },
+      { guidance: { ...guidance, query: 'mode=physician&topic=//other.invalid' } },
+    ]) {
+      expect(guidanceReturn(state, source, rows, id)).toBeUndefined();
+    }
+    expect(guidanceReturn({ guidance }, source, rows, null)).toBeUndefined();
+    expect(guidanceReturn({ guidance }, source, [], id)).toBeUndefined();
+    expect(guidanceReturn({ guidance }, { ...source, status: 'draft' }, rows, id)).toBeUndefined();
+    rows[0].status = 'draft';
+    expect(guidanceReturn({ guidance }, source, rows, id)).toBeUndefined();
   });
 });
