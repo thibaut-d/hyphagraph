@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import {
@@ -111,7 +112,11 @@ export function TopicGraph({
 }: Props) {
   const { t, i18n } = useTranslation();
   const [params, update] = useSearchParams();
-  const { nodes, outside, branches } = topicGraph(reading, matches, context, flagged);
+  // Paging, changing the active node or inspecting another role leaves this projection intact.
+  const { nodes, outside, branches } = useMemo(
+    () => topicGraph(reading, matches, context, flagged),
+    [reading, matches, context, flagged],
+  );
   const role = params.get('nodeRole') || '';
   const choices = role ? nodes.filter((n) => n.member.role_type === role) : nodes;
   const key = params.get('node');

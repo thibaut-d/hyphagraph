@@ -15,6 +15,7 @@ import {
   Typography,
 } from '@mui/material';
 import { RelationGraph } from './RelationGraph';
+import { useLeadBranch } from './useLeadBranch';
 import { Contribute } from './Contribute';
 import type { ReadingTrail } from './readingTrail';
 import { getExplanation } from '../../api/explanations';
@@ -49,6 +50,7 @@ export function ResearchEvidence({
     deps: [reading, claim],
     load: () => getExplanation(reading.entity_id, claim.claim_id),
   });
+  const lead = useLeadBranch(reading, matches, claim, request);
   if (!request.data) return <ReadingState request={request} />;
   const rows = bindEvidence(reading, claim, request.data);
   if (!rows?.length)
@@ -227,6 +229,7 @@ export function ResearchEvidence({
             </TextField>
             <Contribute key={id} entity={reading.entity_id} claim={claim.claim_id} row={current} />
             <RelationGraph
+              lead={lead}
               reading={reading}
               claim={claim}
               matches={matches}

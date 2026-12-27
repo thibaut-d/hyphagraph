@@ -5,6 +5,7 @@ import { getExplanation, type ExplanationRead } from '../../../api/explanations'
 import type { ClaimInference, InferenceRead } from '../../../types/inference';
 import type { Finding } from '../comparison';
 import { RelationGraph } from '../RelationGraph';
+import { useLeadBranch } from '../useLeadBranch';
 
 vi.mock('../../../api/explanations', () => ({ getExplanation: vi.fn() }));
 vi.mock('react-i18next', async (importOriginal) => ({
@@ -51,10 +52,17 @@ const reading = {
 } as InferenceRead;
 function Viewer() {
   const { search } = useLocation();
+  const lead = useLeadBranch(reading, matches, matches[0], {
+    data: null,
+    loading: false,
+    error: null,
+    reload: vi.fn(),
+  });
   return (
     <>
       <output>{search}</output>
       <RelationGraph
+        lead={lead}
         reading={reading}
         current={a}
         claim={matches[0]}

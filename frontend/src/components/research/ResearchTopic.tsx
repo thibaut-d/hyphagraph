@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { DocumentMemory, type Snapshot } from './documentMemory';
 import { QuestionGraph } from './QuestionGraph';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
@@ -193,27 +193,44 @@ function Groups({
   const [filters, setFilters] = useState(false);
 
   const [picked, setPicked] = useState<string>();
-  const claims = reading.claim_inferences ?? [];
-  const flagged = new Set(
-    Object.values(reading.relations_by_kind)
-      .flat()
-      .filter((r) => r.passage?.assessment === 'conflict')
-      .map((r) => r.id),
+  const claims = useMemo(() => reading.claim_inferences ?? [], [reading]);
+  const flagged = useMemo(
+    () =>
+      new Set(
+        Object.values(reading.relations_by_kind)
+          .flat()
+          .filter((r) => r.passage?.assessment === 'conflict')
+          .map((r) => r.id),
+      ),
+    [reading],
   );
-  const topics = new Map<string, ClaimParticipant>();
-  for (const claim of claims)
-    for (const p of claim.participants) if (p.entity_slug) topics.set(p.entity_slug, p);
+  const topics = useMemo(() => {
+    const names = new Map<string, ClaimParticipant>();
+    for (const claim of claims)
+      for (const p of claim.participants) if (p.entity_slug) names.set(p.entity_slug, p);
+    return names;
+  }, [claims]);
   const name = (key: string) => {
     const item = topics.get(key);
     return item ? participantName(item, lang) : key.replace(/[-_]/g, ' ');
   };
-  const options = Array.from(topics.keys())
-    .filter((k) => k !== slug)
-    .sort((a, b) => name(a).localeCompare(name(b), lang));
-  const matches = filterClaims(claims, context, conflicts);
+  const matches = useMemo(
+    () => filterClaims(claims, context, conflicts),
+    [claims, context, conflicts],
+  );
   const outcome = params.get('outcome');
   const graph = graphView(params);
   const questionView = params.get('view') === 'question';
+  const showFilters = (!graph || filters) && (!outcome || outcome === 'all');
+  const sortOptions = showFilters && !active && mode !== 'physician';
+  const options = useMemo(() => {
+    if (!sortOptions) return [];
+    return Array.from(topics.entries())
+      .filter(([key]) => key !== slug)
+      .map(([key, item]) => ({ key, label: participantName(item, lang) }))
+      .sort((a, b) => a.label.localeCompare(b.label, lang))
+      .map(({ key }) => key);
+  }, [sortOptions, topics, slug, lang]);
   const outcomes =
     graph || active || params.get('mode') === 'physician' || params.get('work') === '1'
       ? []
@@ -383,7 +400,7 @@ function Groups({
         </>
       ) : (
         <>
-          {!question && (!graph || filters) && (!outcome || outcome === 'all') && (
+          {!question && showFilters && (
             <Stack direction={{ xs: 'column', sm: 'row' }} gap={1.5} alignItems={{ sm: 'center' }}>
               <Autocomplete
                 size="small"
