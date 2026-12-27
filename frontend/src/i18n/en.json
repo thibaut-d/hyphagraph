@@ -343,6 +343,9 @@
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
   "correctionReply": {
+    "incoming": "Request received",
+    "outgoing": "Request sent",
+    "focusChange": "Focus changed from “{{before}}” to “{{after}}”.",
     "received": "Your reviewer replied.",
     "read": "Read reply",
     "pending": "View my request",

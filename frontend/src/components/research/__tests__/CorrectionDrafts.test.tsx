@@ -3,6 +3,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { findingRequests, type FindingDraft } from '../../../api/findingRequests';
 import { CorrectionDrafts } from '../CorrectionDrafts';
+import { Requests } from '../EditorialTasks';
 
 vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react-i18next')>()),
@@ -132,6 +133,46 @@ describe('private correction draft', () => {
     fireEvent.change(field, { target: { value: 'Different visits' } });
     expect(screen.getByText('draftCorrection.update')).toBeEnabled();
     expect(screen.getByText('journeys.send')).toBeDisabled();
+  });
+  it.each([true, false])('compares only a linked revision, shared history %s', async (linked) => {
+    const current = {
+      ...draft,
+      received: true,
+      author_id: 'a',
+      reviewer_id: 'b',
+      response: null,
+      answered_at: null,
+      previous_request_id: linked ? 'prior' : null,
+    };
+    vi.mocked(findingRequests.list).mockResolvedValue([
+      current,
+      {
+        ...current,
+        id: 'prior',
+        proposal: 'Previous wording',
+        response: 'Review reply',
+        answered_at: draft.created_at,
+        evidence: { ...draft.evidence, focus: null },
+      },
+    ]);
+    render(
+      <MemoryRouter>
+        <Requests preparing={false} id={current.id} />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('Last visit')).toBeVisible();
+    if (linked) {
+      expect(screen.getByText('Previous wording')).toBeVisible();
+      expect(screen.getByText('correctionReply.focusChange')).toBeVisible();
+      expect(screen.getByText('correctionReply.exchange')).toHaveAttribute(
+        'href',
+        '/?review=&request=prior',
+      );
+    } else {
+      expect(screen.queryByText('Previous wording')).toBeNull();
+      expect(screen.queryByText('correctionReply.exchange')).toBeNull();
+    }
+    expect(screen.queryByText('Review reply')).toBeNull();
   });
   it('keeps stale wording readable and requires explicit confirmation to archive', async () => {
     vi.mocked(findingRequests.preview).mockResolvedValue({ ...draft, fingerprint: 'changed' });

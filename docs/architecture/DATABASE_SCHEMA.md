@@ -4,6 +4,12 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Correction history (054)
+
+Migration 054 adds a nullable `finding_drafts.based_on_request_id` foreign key to an answered `finding_requests` row. Existing versions remain independent. Only the server can set this link, from the latest answered request by the same author on the same revision. Subsequent saves keep the link. A unique index on the nullable submission `request_id` guarantees a single originating draft version per submission.
+
+The inbox resolves a prior request through the submitted version only when the viewer can already read both requests. Earlier feedback, private draft IDs and intermediate versions stay outside the new request. Preserve the links before downgrading to 053. Deleting the author's private drafts also removes this navigation link while the two requests retain their own evidence snapshots.
+
 ## Private correction drafts (053)
 
 `finding_drafts` stores a version per explicit save with the author's ID, creation time, group ID, sequence, target revision, server-resolved evidence including selected field, reason and proposed wording. No recipient is stored. One current version per author and relation revision is enforced by a partial unique index. A group and sequence pair is unique. The author alone can see these versions. Account deletion removes private drafts.

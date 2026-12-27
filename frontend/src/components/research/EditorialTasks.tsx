@@ -17,7 +17,7 @@ import { researchGraphs } from '../../api/researchGraphs';
 import { findingRequests, type FindingRequest } from '../../api/findingRequests';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
-import { FrozenEvidence, RecordedField } from './Contribute';
+import { ChangedFocus, FrozenEvidence, RecordedField } from './Contribute';
 import { ResolvedSummary } from './WorkSummary';
 import { RequestReview } from './RequestReview';
 
@@ -243,9 +243,12 @@ function RequestDetail({
       <SectionCard>
         <Stack gap={1.5}>
           <Typography color="primary" fontWeight={700}>
-            {t(item.received ? 'reviewGraph.received' : 'reviewGraph.sent')} ·{' '}
+            {t(item.received ? 'correctionReply.incoming' : 'correctionReply.outgoing')} ·{' '}
             {new Date(item.created_at).toLocaleString(i18n.language)}
           </Typography>
+          {previous && (
+            <ChangedFocus before={previous.evidence.focus} after={item.evidence.focus} />
+          )}
           <RecordedField evidence={item.evidence} />
           {previous?.proposal && previous.proposal !== item.proposal && (
             <Stack sx={{ overflowWrap: 'anywhere' }}>

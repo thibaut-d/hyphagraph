@@ -223,6 +223,25 @@ const fields = {
 
 type Evidence = FindingRequest['evidence'];
 
+export function ChangedFocus({
+  before,
+  after,
+}: {
+  before: Evidence['focus'];
+  after: Evidence['focus'];
+}) {
+  const { t } = useTranslation();
+  if ((before ?? null) === (after ?? null)) return null;
+  return (
+    <Typography variant="body2">
+      {t('correctionReply.focusChange', {
+        before: t(before ? fields[before] : 'journeys.whole'),
+        after: t(after ? fields[after] : 'journeys.whole'),
+      })}
+    </Typography>
+  );
+}
+
 export function RecordedField({
   evidence,
   focus = evidence.focus,

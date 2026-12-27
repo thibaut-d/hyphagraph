@@ -343,6 +343,9 @@
     "stale": "Action indisponible. Actualisez le dossier et vérifiez les versions, les preuves et les droits d’accès."
   },
   "correctionReply": {
+    "incoming": "Demande reçue",
+    "outgoing": "Demande envoyée",
+    "focusChange": "Point à vérifier modifié de « {{before}} » à « {{after}} ».",
     "received": "Le relecteur a répondu à votre demande.",
     "read": "Lire la réponse",
     "pending": "Voir ma demande",
