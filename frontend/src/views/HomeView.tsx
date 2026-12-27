@@ -1,5 +1,5 @@
 import { ConsultationMatches } from '../components/research/ConsultationGuide';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -43,6 +43,10 @@ import { studyTopics } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
 import { studySubject } from '../components/research/studySubject';
 import { PhysicianNeeds } from '../components/research/PhysicianNeeds';
+
+const PracticeMatches = lazy(async () => ({
+  default: (await import('../components/research/PracticeGuide')).PracticeMatches,
+}));
 
 // A single rule set for the whole catalogue keeps hundreds of real,
 // keyboard-accessible links inexpensive to render when the filter changes.
@@ -124,7 +128,8 @@ function ResearchHome() {
   }, [input, query, setParams, physician, params, inPathway]);
   // Consultation cards have localized text and sources of their own. Keep the
   // corpus check, but skip the six display names used only by the concept list.
-  const consultation = !query && !inPathway && params.get('goal') === 'consultation';
+  const consultation =
+    !query && !inPathway && (params.get('goal') === 'consultation' || (physician && browsing));
   const entities = useAsyncResource({
     deps: [query, language, consultation],
     load: async () => {
@@ -216,6 +221,9 @@ function ResearchHome() {
   }, [catalogueOpen]);
   const guideOpen =
     !term && !inPathway && !catalogueOpen && !emptyGraph && Boolean(ready && suggestions.length);
+  const secondaryConcepts =
+    guideOpen ||
+    (physician && !!term && !!ready && (!!concepts.length || !!questions.length) && !emptyGraph);
   const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const relatedAreas =
     term.length >= 3 && !emptyGraph
@@ -274,41 +282,33 @@ function ResearchHome() {
     );
   }
   function questionList(entries: typeof questions) {
-    const readings = physician
-      ? entries.filter((entry) => physicianExplanation(entry.slug))
-      : entries;
-    const measures = physician ? entries.filter((entry) => !physicianExplanation(entry.slug)) : [];
+    if (!physician) return <QuestionLinks>{entries.map(questionLink)}</QuestionLinks>;
     return (
-      <>
-        {readings.length > 0 && <QuestionLinks>{readings.map(questionLink)}</QuestionLinks>}
-        {measures.length > 0 && (
-          <Box
-            component="details"
-            key={params.toString()}
-            data-study-details=""
-            sx={{
-              py: 0.5,
-              '& > summary': {
-                color: 'primary.main',
-                cursor: 'pointer',
-                fontWeight: 600,
-                minHeight: 44,
-                py: 1.25,
-              },
-            }}
-          >
-            <summary>
-              {isFrench ? 'Détails des études' : 'Study details'} ({measures.length})
-            </summary>
-            <Typography variant="body2" color="text.secondary" sx={{ pb: 1 }}>
-              {isFrench
-                ? 'Ces résultats portent sur des mesures précises. Ouvrez une mesure pour voir ce qui a été comparé et retrouver la publication.'
-                : 'These are individual study measures. Select one to see what was compared and open the original paper.'}
-            </Typography>
-            <QuestionLinks>{measures.map(questionLink)}</QuestionLinks>
-          </Box>
-        )}
-      </>
+      <Box
+        component="details"
+        key={params.toString()}
+        data-study-details=""
+        sx={{
+          py: 0.5,
+          '& > summary': {
+            color: 'primary.main',
+            cursor: 'pointer',
+            fontWeight: 600,
+            minHeight: 44,
+            py: 1.25,
+          },
+        }}
+      >
+        <summary>
+          {isFrench ? 'Détails des études' : 'Study details'} ({entries.length})
+        </summary>
+        <Typography variant="body2" color="text.secondary" sx={{ pb: 1 }}>
+          {isFrench
+            ? 'Ces résultats portent sur des mesures précises. Ouvrez une mesure pour voir ce qui a été comparé et retrouver la publication.'
+            : 'These are individual study measures. Select one to see what was compared and open the original paper.'}
+        </Typography>
+        <QuestionLinks>{entries.map(questionLink)}</QuestionLinks>
+      </Box>
     );
   }
   return (
@@ -484,12 +484,17 @@ function ResearchHome() {
           {t('physicianFind.reset')}
         </Link>
       )}
-      {physician && !!term && !emptyGraph && <PhysicianNeeds query={term} />}
+      {physician && term.length >= 3 && !emptyGraph && (
+        <Suspense fallback={null}>
+          <PracticeMatches term={term} lang={isFrench ? 'fr' : 'en'} onChoose={chooseLocalResult} />
+        </Suspense>
+      )}
       {relatedAreas.map(([id, a]) => (
         <Button
           key={id}
           component={RouterLink}
           to={discoveryPath(physician, { area: id })}
+          onClick={chooseLocalResult}
           endIcon={<Next />}
           variant="outlined"
           sx={{ alignSelf: 'flex-start', minHeight: 46, textAlign: 'left' }}
@@ -505,20 +510,11 @@ function ResearchHome() {
           physician={physician}
         />
       )}
+      {physician && !!term && !emptyGraph && <PhysicianNeeds query={term} />}
       {questions.length > 0 && physician && (
-        <SectionCard
-          title={
-            questions.some((entry) => physicianExplanation(entry.slug))
-              ? isFrench
-                ? 'Pour la consultation'
-                : 'For the consultation'
-              : isFrench
-                ? 'Ce que les études ont mesuré'
-                : 'What the studies measured'
-          }
-        >
+        <Box sx={{ bgcolor: 'background.paper', px: 2, borderRadius: 2 }}>
           {questionList(questions)}
-        </SectionCard>
+        </Box>
       )}
       {questions.length > 0 && !physician && (
         <SectionCard title={t('physicianFind.questions')} subtitle={t('physicianFind.hint')}>
@@ -556,7 +552,7 @@ function ResearchHome() {
       {entities.loading && !term && <ReadingState request={entities} />}
       {(!entities.loading || !!term) && (!guideOpen || !browsing) && !catalogueOpen && (
         <Box
-          component={guideOpen ? 'details' : 'div'}
+          component={secondaryConcepts ? 'details' : 'div'}
           sx={{
             '& summary': {
               cursor: 'pointer',
@@ -567,7 +563,7 @@ function ResearchHome() {
             },
           }}
         >
-          {guideOpen && (
+          {secondaryConcepts && (
             <summary>
               {isFrench ? 'Concepts et chiffres du corpus' : 'Concepts and corpus statistics'}
             </summary>
@@ -594,11 +590,6 @@ function ResearchHome() {
                 <Stack divider={<Divider />}>
                   {ready.namesMissing && (
                     <Alert severity="warning">{t('research.namesMissing')}</Alert>
-                  )}
-                  {physician && query && !questions.length && (
-                    <Typography color="text.secondary" variant="body2">
-                      {t('physicianFind.noQuestion')}
-                    </Typography>
                   )}
                   {concepts.map((item) => {
                     return (

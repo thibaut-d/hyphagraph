@@ -8,6 +8,13 @@
 .guide {
   color-scheme: var(--d-scheme);
 }
+.advanced > summary {
+  color:var(--d-action);
+  font-weight:600;
+  cursor:pointer;
+  padding-block:12px;
+  min-height:44px;
+}
 .guide a {
   text-decoration: none;
 }

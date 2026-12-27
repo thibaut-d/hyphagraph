@@ -1,0 +1,2008 @@
+{
+  "date": "2026-12-28",
+  "author": "Codex · IA / AI",
+  "readings": [
+    {
+      "id": "fibromyalgia-exercise",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "L’exercice est-il bénéfique dans la fibromyalgie et avec quelles précautions ?",
+        "en": "Does exercise help in fibromyalgia and what precautions matter?"
+      },
+      "answer": {
+        "fr": "Oui. Chez l’adulte, la HAS propose l’activité physique dès le début de la prise en charge. Elle peut aider à retrouver des capacités dans la vie quotidienne et à réduire la fatigue. Le soulagement de la douleur varie.",
+        "en": "Yes. French HAS guidance includes physical activity from the start of care for adults. It can improve everyday function and reduce fatigue. Pain relief varies."
+      },
+      "action": {
+        "fr": "Partir d’une activité que le patient souhaite retrouver, comme marcher jusqu’aux commerces. Tenir compte de ses efforts au travail et à la maison. Vérifier les contre-indications avant de prescrire un programme adapté.",
+        "en": "Start with something the person wants to do again, such as walking to the shops. Include activity at home and at work. Check for contraindications before prescribing an adapted programme."
+      },
+      "caution": {
+        "fr": "Une douleur qui persiste entre deux séances ou une récupération difficile invite à revoir l’effort demandé. Si la personne ne peut pratiquer seule en sécurité, discuter d’un accompagnement.",
+        "en": "If pain persists between sessions or recovery is difficult, review the demands of the activity. Discuss supervision if independent exercise is unsafe."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+          "locator": {
+            "fr": "R.30–32 · p. 16",
+            "en": "R.30–32 · p. 16"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "locator": {
+            "fr": "R.33–35 et encadré 2 · p. 17–18",
+            "en": "R.33–35 and box 2 · pp. 17–18"
+          }
+        },
+        {
+          "title": "Cochrane · CD012700",
+          "url": "https://www.cochrane.org/evidence/CD012700_aerobic-exercise-adults-fibromyalgia",
+          "edition": "2017",
+          "locator": {
+            "fr": "Résultats et effets indésirables",
+            "en": "Results and adverse events"
+          }
+        }
+      ],
+      "studies": [
+        "exercise-therapy",
+        "aerobic-plus-resistance-exercise"
+      ],
+      "revision": "7c3da31267c50f3b40d597a584bc0fb2cf193cf61d838519fe3fa1bb1d6d3e1f"
+    },
+    {
+      "id": "fibromyalgia-exercise-level",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment fixer le niveau de départ et ajuster l’effort ?",
+        "en": "How do I set a starting level and adjust the effort?"
+      },
+      "answer": {
+        "fr": "Le point de départ dépend de l’activité déjà réalisée et de la récupération. Deux patients ayant la même douleur peuvent tolérer des efforts différents.",
+        "en": "Start with current activity and recovery. Two people with similar pain may tolerate very different amounts of exercise."
+      },
+      "action": {
+        "fr": "Évaluer la mobilité, la fatigue, la crainte du mouvement et les contraintes du quotidien. Après le bilan, convenir d’une activité d’intensité faible à modérée et préciser sa durée et sa fréquence. Au suivi, demander ce que le patient a pu faire entre les séances.",
+        "en": "Assess mobility, fatigue, fear of movement and daily demands. After assessment, agree on a low to moderate intensity activity, duration and frequency. At follow-up, ask what the person could manage between sessions."
+      },
+      "caution": {
+        "fr": "Si les douleurs persistent ou si l’activité épuise le patient, revoir la durée et l’intensité avant toute progression. Une cible hebdomadaire générale ne détermine pas la dose initiale.",
+        "en": "If pain persists or activity leaves the person exhausted, review duration and intensity before progressing. General weekly targets do not define the individual starting dose."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "locator": {
+            "fr": "R.33–35 et encadré 2 · p. 17–18",
+            "en": "R.33–35 and box 2 · pp. 17–18"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=18",
+          "locator": {
+            "fr": "R.36–40 · p. 18",
+            "en": "R.36–40 · p. 18"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "3c398603e8354a173fea272b637dd7545a6158bc3f480051e474b60a8c834276"
+    },
+    {
+      "id": "fibromyalgia-exercise-intolerance",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Fibromyalgie sévère, que faire si même un effort léger est mal toléré ?",
+        "en": "What if even light activity is poorly tolerated in severe fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Reprendre le bilan avant d’augmenter l’effort. Vérifier si la personne récupère entre les activités et si elle peut encore assurer les gestes essentiels du quotidien.",
+        "en": "Reassess before increasing activity. Find out whether the person recovers between activities and can still manage essential daily tasks."
+      },
+      "action": {
+        "fr": "Discuter d’abord du fractionnement des tâches et de l’alternance entre activité et repos. Envisager un bilan kinésithérapique et une activité encadrée si l’autonomie est difficile ou la sécurité incertaine.",
+        "en": "Discuss breaking up daily tasks and alternating activity with rest. Consider physiotherapy assessment and supervised activity if independent exercise is difficult or safety is uncertain."
+      },
+      "caution": {
+        "fr": "En cas de difficultés persistantes ou de perte de capacités physiques liée à l’inactivité, la HAS propose un avis de médecine physique et de réadaptation ou une consultation en structure douleur chronique.",
+        "en": "If difficulties persist or inactivity leads to loss of physical capacity, HAS recommends referral to rehabilitation medicine or a specialist pain service."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+          "locator": {
+            "fr": "R.30–32 · p. 16",
+            "en": "R.30–32 · p. 16"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "locator": {
+            "fr": "R.33–35 et encadré 2 · p. 17–18",
+            "en": "R.33–35 and box 2 · pp. 17–18"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=18",
+          "locator": {
+            "fr": "R.36–40 · p. 18",
+            "en": "R.36–40 · p. 18"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=19",
+          "locator": {
+            "fr": "R.42–43 · p. 19",
+            "en": "R.42–43 · p. 19"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "976eb842f0eeade85eda571ac7f0dcc58be78f0be9ad746e28cb1f85f6d67cf5"
+    },
+    {
+      "id": "fibromyalgia-exercise-tension",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "En cas de fortes tensions musculaires et de fibromyalgie sévère, les exercices doux peuvent-ils aider ?",
+        "en": "Could gentle exercise help marked muscle tension in severe fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Des mouvements doux peuvent faciliter la reprise d’une activité. Les recommandations citées ne démontrent pas qu’ils soulagent spécifiquement une tension musculaire importante dans une forme sévère.",
+        "en": "Gentle movement may make it easier to resume activity. The guidance cited here does not establish a specific benefit for marked muscle tension in severe fibromyalgia."
+      },
+      "action": {
+        "fr": "Si cette tension est nouvelle, réexaminer le patient et en rechercher la cause avant de l’attribuer à la fibromyalgie. Après évaluation, discuter avec le kinésithérapeute de mouvements de souplesse confortables, à sec ou dans l’eau.",
+        "en": "If the tension is new, re-examine the patient and investigate the cause before attributing it to fibromyalgia. After assessment, discuss comfortable flexibility exercises on land or in water with a physiotherapist."
+      },
+      "caution": {
+        "fr": "Juger de la tolérance sur la récupération et les gestes du quotidien. En cas d’aggravation persistante, réévaluer et envisager un avis en réadaptation ou en structure douleur.",
+        "en": "Use recovery and everyday function to judge tolerance. Reassess persistent worsening and consider rehabilitation or specialist pain review."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=11",
+          "locator": {
+            "fr": "R.14 · p. 10–11",
+            "en": "R.14 · p. 10–11"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "locator": {
+            "fr": "R.33–35 et encadré 2 · p. 17–18",
+            "en": "R.33–35 and box 2 · pp. 17–18"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=18",
+          "locator": {
+            "fr": "R.36–40 · p. 18",
+            "en": "R.36–40 · p. 18"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "384c2cc61ce896b7d7c3571353e169af34daad47e60b3cf92d152b97d90ba48a"
+    },
+    {
+      "id": "fibromyalgia-exercise-walking",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Marche ou vélo, quel bénéfice attendre d’un travail d’endurance ?",
+        "en": "What can walking or cycling achieve?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, l’exercice d’endurance améliore probablement la qualité de vie par rapport à l’absence de programme. Les bénéfices sur la douleur et les capacités physiques sont moins certains.",
+        "en": "In adults, aerobic exercise probably improves quality of life compared with no exercise programme. Improvements in pain and physical function are less certain."
+      },
+      "action": {
+        "fr": "Choisir une activité que la personne apprécie et peut répéter, par exemple la marche ou le vélo d’appartement. Partir d’un effort faible à modéré après évaluation. Demander si les déplacements ordinaires sont devenus plus faciles.",
+        "en": "Choose an activity the person enjoys and can repeat, such as walking or stationary cycling. Start at low to moderate intensity after assessment. Ask whether everyday journeys have become easier."
+      },
+      "caution": {
+        "fr": "Une augmentation de la douleur ou de la fatigue a été rapportée dans certains essais. Les données de tolérance restent incomplètes. Revoir l’effort selon la récupération.",
+        "en": "Some trials reported increased pain or fatigue. Safety reporting was incomplete. Adjust the effort to recovery."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "locator": {
+            "fr": "R.33–35 et encadré 2 · p. 17–18",
+            "en": "R.33–35 and box 2 · pp. 17–18"
+          }
+        },
+        {
+          "title": "Cochrane · CD012700",
+          "url": "https://www.cochrane.org/evidence/CD012700_aerobic-exercise-adults-fibromyalgia",
+          "edition": "2017",
+          "locator": {
+            "fr": "Résultats et effets indésirables",
+            "en": "Results and adverse events"
+          }
+        }
+      ],
+      "studies": [
+        "physical-fitness"
+      ],
+      "revision": "8feae0eb2075c98389383cf2be049331732e71a38941fd00429f777cc709a40a"
+    },
+    {
+      "id": "fibromyalgia-exercise-strength",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Quand proposer du renforcement musculaire et qu’en attendre ?",
+        "en": "When is strength training an option and what can it achieve?"
+      },
+      "answer": {
+        "fr": "Si le patient souhaite retrouver de l’aisance dans des gestes qui demandent de la force, un renforcement progressif peut se discuter. Chez des femmes atteintes de fibromyalgie, de petits essais suggèrent un gain de force et une amélioration possible de la fonction.",
+        "en": "Progressive strength training is an option if the person wants to manage tasks requiring strength more easily. Small trials in women with fibromyalgia suggest possible gains in strength and function."
+      },
+      "action": {
+        "fr": "Faire préciser le geste visé, par exemple se relever d’une chaise. Après le bilan, discuter d’exercices avec élastique ou charges légères et adapter l’effort à la récupération.",
+        "en": "Agree on a target activity such as standing up from a chair. After assessment, discuss resistance bands or light weights and adjust effort to recovery."
+      },
+      "caution": {
+        "fr": "Les preuves sont limitées. Un gain mesuré lors d’un test de force ne garantit ni un geste plus facile ni une diminution de la douleur chez cette personne.",
+        "en": "Evidence is limited. An improvement on a strength test cannot predict whether a particular person will move more easily or have less pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "locator": {
+            "fr": "R.33–35 et encadré 2 · p. 17–18",
+            "en": "R.33–35 and box 2 · pp. 17–18"
+          }
+        },
+        {
+          "title": "Cochrane · CD010884",
+          "url": "https://www.cochrane.org/evidence/CD010884_resistance-training-such-weight-lifting-fibromyalgia",
+          "edition": "2013",
+          "locator": {
+            "fr": "Résultats principaux et niveau de preuve",
+            "en": "Main results and quality of evidence"
+          }
+        }
+      ],
+      "studies": [
+        "resistance-exercise",
+        "maximal-strength"
+      ],
+      "revision": "c6062e1b3daa9260fe613de92a0894780638136c4594fe6423910d89352a0ccd"
+    },
+    {
+      "id": "fibromyalgia-exercise-water",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "L’exercice en piscine est-il utile quand les mouvements à sec sont difficiles ?",
+        "en": "Can pool exercise help when movement on land is difficult?"
+      },
+      "answer": {
+        "fr": "L’eau soutient une partie du poids du corps et peut faciliter le mouvement. C’est une option si le patient appréhende l’exercice à sec ou le tolère mal.",
+        "en": "Water supports some of the body’s weight and may make movement easier. It is an option when exercise on land causes apprehension or is poorly tolerated."
+      },
+      "action": {
+        "fr": "Après le bilan, vérifier les préférences et l’accès à une piscine adaptée. Choisir avec le professionnel qui encadre les séances des mouvements réalisables, puis réévaluer la douleur et la récupération entre les séances.",
+        "en": "After assessment, check preferences and access to a suitable pool. Agree on manageable movements with the supervising professional, then review pain and recovery between sessions."
+      },
+      "caution": {
+        "fr": "Les comparaisons directes disponibles ne montrent pas d’avantage net de la piscine sur l’exercice à sec pour la douleur. Les études sont peu nombreuses.",
+        "en": "The few direct comparisons available show no clear advantage of pool exercise over exercise on land for pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "locator": {
+            "fr": "R.33–35 et encadré 2 · p. 17–18",
+            "en": "R.33–35 and box 2 · pp. 17–18"
+          }
+        },
+        {
+          "title": "Cochrane · CD011336",
+          "url": "https://www.cochrane.org/evidence/CD011336_aquatic-exercise-training-fibromyalgia",
+          "edition": "2014",
+          "locator": {
+            "fr": "Exercices dans l’eau ou à sec · résultats",
+            "en": "Key results · aquatic versus land-based exercise"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "290e6c820d497513728b5b0f90a4e34867dfc4917aded17160c8ec5e9eaaf36b"
+    },
+    {
+      "id": "fibromyalgia-sleep-assessment",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Que rechercher chez un adulte atteint de fibromyalgie qui se réveille épuisé ?",
+        "en": "What should be assessed when an adult with fibromyalgia wakes up exhausted?"
+      },
+      "answer": {
+        "fr": "Rechercher systématiquement des signes d’apnées du sommeil, ces pauses respiratoires nocturnes, et de syndrome des jambes sans repos. Un trouble associé peut nécessiter un traitement spécifique.",
+        "en": "Routinely look for signs of sleep apnoea, which causes pauses in breathing during sleep, and restless legs syndrome. A coexisting sleep disorder may need specific treatment."
+      },
+      "action": {
+        "fr": "Explorer les habitudes de sommeil et une éventuelle insomnie. Revoir les médicaments prescrits et ceux pris sans ordonnance. Si un trouble est suspecté, faire confirmer le diagnostic et envisager un avis spécialisé en sommeil.",
+        "en": "Ask about sleep habits and possible insomnia. Review prescribed medicines and those taken without a prescription. If a sleep disorder is suspected, seek diagnostic confirmation and consider referral to a sleep specialist."
+      },
+      "caution": {
+        "fr": "Les somnifères de type benzodiazépine ou apparentés ne sont pas indiqués dans l’insomnie chronique.",
+        "en": "Benzodiazepines and related sleeping medicines are not indicated for chronic insomnia."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte · R.55–R.56",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+          "locator": {
+            "fr": "p. 22 · R.55–R.56",
+            "en": "p. 22 · R.55–R.56"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [
+        "insomnia"
+      ],
+      "revision": "15f9f767e35b554c72b27f40a93f9e951d1d27de8f99e3621c30514ee9cfd77c"
+    },
+    {
+      "id": "fibromyalgia-medicine-review",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Quand envisager un médicament pour la fibromyalgie et comment décider de le poursuivre ?",
+        "en": "When should medication be considered for fibromyalgia, and how should continuation be decided?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, le bénéfice attendu est modeste. Discuter d’un médicament en deuxième intention, après avoir essayé et évalué les mesures non médicamenteuses adaptées à la personne.",
+        "en": "In adults, the expected benefit is modest. Discuss medication as a second step after trying and assessing non-drug approaches suited to the person."
+      },
+      "action": {
+        "fr": "Convenir d’un objectif réaliste avec le patient, par exemple pouvoir mieux accomplir une tâche quotidienne. À chaque consultation, comparer le bénéfice ressenti aux effets indésirables pour décider ensemble de la poursuite.",
+        "en": "Agree on a realistic goal with the patient, such as managing a daily task more easily. At each visit, weigh the benefit the person perceives against side effects and decide together whether to continue."
+      },
+      "caution": {
+        "fr": "Si une autre affection douloureuse comme la migraine est présente, son traitement relève de recommandations spécifiques.",
+        "en": "If another painful condition such as migraine is present, follow the guidance specific to that condition."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte · R.61–R.62, R.65",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+          "locator": {
+            "fr": "p. 24 · R.61–R.62, R.65",
+            "en": "p. 24 · R.61–R.62, R.65"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte · R.67",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=25",
+          "locator": {
+            "fr": "p. 25 · R.67",
+            "en": "p. 25 · R.67"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "946d2cc1892e0060d7a5783c2abd6e5bf7399dea20f7c660167c52b55a81c4be"
+    },
+    {
+      "id": "fibromyalgia-work-adjustments",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Que proposer quand la fibromyalgie rend le travail difficile ?",
+        "en": "What can help when fibromyalgia makes work difficult?"
+      },
+      "answer": {
+        "fr": "Dès le diagnostic, orienter vers le médecin du travail si la maladie gêne nettement le travail ou si le travail aggrave les difficultés. Le salarié peut le contacter directement, même pendant un arrêt.",
+        "en": "Refer to occupational health as early as diagnosis if symptoms substantially interfere with work or work makes symptoms worse. In France, employees can request an appointment directly, even while on sick leave."
+      },
+      "action": {
+        "fr": "Rechercher avec lui et le médecin du travail des aménagements, si possible avant un arrêt. Discuter des horaires, de l’alternance entre tâches exigeantes et légères ou de l’adaptation du poste.",
+        "en": "Explore adjustments with the employee and the occupational physician, ideally before sick leave. Discuss flexible hours, alternating demanding and lighter tasks, or changes to the workstation."
+      },
+      "caution": {
+        "fr": "Les solutions évoluent selon les symptômes, les capacités de la personne et les contraintes de l’entreprise.",
+        "en": "Adjustments may need to change as symptoms, individual abilities and workplace constraints evolve."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte · R.48–R.51",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=21",
+          "locator": {
+            "fr": "p. 21 · R.48–R.51",
+            "en": "p. 21 · R.48–R.51"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "e56f0154be40d2c5ccb34f471c5e24fcd1552f7e0396e875591de6b571997020"
+    },
+    {
+      "id": "fibromyalgia-persistent-pain-referral",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Quand demander un avis spécialisé si les douleurs persistent malgré les soins de la fibromyalgie ?",
+        "en": "When should a specialist be involved if pain persists despite fibromyalgia care?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, une absence de réponse ou de nouveaux symptômes peuvent justifier un avis spécialisé. Si la douleur chronique résiste aux traitements, le généraliste peut adresser la personne à une structure spécialisée en douleur chronique.",
+        "en": "In adults, a lack of response or new symptoms may warrant specialist advice. If chronic pain persists despite treatment, the GP can refer the person to a specialist pain service."
+      },
+      "action": {
+        "fr": "Choisir le spécialiste selon la difficulté rencontrée. Pour un conseil ponctuel, contacter l’équipe douleur par sa ligne dédiée ou son formulaire de demande d’avis.",
+        "en": "Choose a specialist according to the problem. For advice on a specific issue, the GP can contact the pain team through its dedicated phone line or request form."
+      },
+      "caution": {
+        "fr": "Le généraliste reste chargé de coordonner les soins. Une demande de conseil n’entraîne pas automatiquement une prise en charge par le centre.",
+        "en": "The GP continues to coordinate care. Seeking advice does not automatically transfer care to the pain service."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte · R.23–R.24",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=13",
+          "locator": {
+            "fr": "p. 13 · R.23–R.24",
+            "en": "p. 13 · R.23–R.24"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "581dd9f86c569b8cd32f605ce45e88fcacb04c87d4ad322d739671f5188686a4"
+    },
+    {
+      "id": "migraine-unusual-headache",
+      "area": "migraine",
+      "need": "refer",
+      "question": {
+        "fr": "Chez une personne migraineuse, quel mal de tête exige une orientation urgente ?",
+        "en": "When does a headache in someone with migraine need emergency assessment?"
+      },
+      "answer": {
+        "fr": "Une douleur brutale, maximale en moins d’une minute, ou un mal de tête associé à des signes neurologiques justifie une prise en charge immédiate, même en cas de migraines connues.",
+        "en": "A sudden headache reaching maximum intensity in under a minute, or a headache with neurological signs, warrants immediate assessment even in someone with a history of migraine."
+      },
+      "action": {
+        "fr": "Préciser le délai avant le pic de douleur. Rechercher une faiblesse, un trouble de la parole, une confusion ou de la fièvre. En France, appeler le 15 ou le 112 devant une douleur explosive ou une céphalée brutale et intense avec faiblesse ou trouble de la parole.",
+        "en": "Ask how quickly the pain peaked. Check for weakness, speech problems, confusion or fever. In France, call 15 or 112 for an explosive headache or sudden severe headache with symptoms such as weakness or speech problems."
+      },
+      "caution": {
+        "fr": "Une céphalée inhabituelle apparue ou aggravée depuis moins de sept jours justifie aussi une évaluation urgente.",
+        "en": "An unfamiliar headache that started or worsened less than seven days ago also needs urgent assessment."
+      },
+      "sources": [
+        {
+          "title": "SFEMC et SFN · Céphalée en urgence · 10.1016/j.douler.2018.01.001",
+          "url": "https://sfemc.fr/wp-content/uploads/2024/02/recommandations-cephalees-en-urgence-francais.pdf#page=3",
+          "locator": {
+            "fr": "p. 3 · Examen physique et conduite immédiate, p. 6 imprimée",
+            "en": "p. 3 · Examination and immediate management, printed p. 6"
+          },
+          "edition": "2018"
+        },
+        {
+          "title": "Assurance Maladie · Mal de tête",
+          "url": "https://www.ameli.fr/assure/sante/themes/mal-tete/calmer-cas-faut-consulter",
+          "locator": {
+            "fr": "Quand consulter, appel immédiat au Samu",
+            "en": "When to seek help, emergency calls"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "ca380f3e749c9829b96ba927618277ee078c38978c7d573bd277f6c0ffc7d7b6"
+    },
+    {
+      "id": "migraine-acute-treatment",
+      "area": "migraine",
+      "need": "treat",
+      "question": {
+        "fr": "Que revoir si le traitement de crise ne permet pas de reprendre ses activités ?",
+        "en": "What should be reviewed if acute migraine treatment does not let someone resume daily activities?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, le traitement vise la disparition de la douleur ou un soulagement net en deux heures, qui dure 24 heures avec le moins d’effets indésirables possible.",
+        "en": "In adults, the aim is to be pain-free or substantially better within two hours, with relief lasting 24 hours and as few side effects as possible."
+      },
+      "action": {
+        "fr": "Demander quand la douleur revient, si les nausées ou la gêne à la lumière persistent et quelles activités restent impossibles. Revoir le médicament, la dose, le moment de la prise, sa fréquence et les contre-indications.",
+        "en": "Ask whether pain returns, whether nausea or sensitivity to light persists and what activities remain difficult. Review the medicine, dose, timing, frequency and any reasons the person should not take it."
+      },
+      "caution": {
+        "fr": "En cas de vomissements, vérifier si le mode de prise convient encore. Les mêmes objectifs de soulagement s’appliquent en présence d’une aura, qui peut associer des troubles visuels ou sensitifs.",
+        "en": "If vomiting is a problem, check whether the way the medicine is taken still suits the person. The same pain relief goals apply with aura, which may involve changes in vision or sensation."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Traitement des crises · 10.1016/j.lpmfor.2022.10.023",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-2021-pour-le-diagnostic-et-la-prise-en-ch_2022_la-presse-m-d.pdf#page=2",
+          "locator": {
+            "fr": "p. 2 · Objectifs du traitement de crise et résumé p. 1, troubles digestifs",
+            "en": "p. 2 · Acute treatment goals and summary on p. 1, digestive symptoms"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "SFEMC · Migraine et évaluation · 10.1016/j.lpmfor.2022.10.024",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=7",
+          "locator": {
+            "fr": "p. 7 · Évaluation du traitement de crise, signes de l’aura p. 3–4",
+            "en": "p. 7 · Reviewing acute treatment, aura symptoms on pp. 3–4"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "revision": "f70d8d7e97309b9d5bdbe45692a82a3831ee9b852e863611bd7af3ff50bd4f5f"
+    },
+    {
+      "id": "migraine-consider-prevention",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Quand proposer un traitement de fond pour prévenir les migraines ?",
+        "en": "When should an adult with migraine be offered preventive treatment?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, la prévention se discute si la migraine est sévère ou chronique, ou si les crises restent invalidantes malgré un traitement de crise bien adapté.",
+        "en": "Discuss prevention if migraine is severe or chronic, or if attacks remain disabling despite well-adjusted acute treatment."
+      },
+      "action": {
+        "fr": "Reprendre l’agenda avec la personne. Compter séparément les jours de migraine et les jours de prise d’un médicament de crise. Les spécialistes français recommandent aussi une prévention à partir de huit jours de prise par mois pendant au moins trois mois.",
+        "en": "Review the diary together. Count migraine days and days when acute medication was taken separately. French headache specialists also recommend prevention when a person uses acute medication on at least eight days per month for at least three months."
+      },
+      "caution": {
+        "fr": "Ce repère compte les jours de prise, quel que soit le nombre de comprimés. Le retentissement sur la vie quotidienne compte aussi.",
+        "en": "This measure counts days of use, regardless of how many tablets were taken. The impact on daily life also matters."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Traitement préventif · 10.1016/j.lpmfor.2022.10.022",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-le-diagnostic-et-la-prise-en-charge_2022_traitement-preventif.pdf#page=1",
+          "locator": {
+            "fr": "p. 1 · Résumé, indications du traitement préventif chez l’adulte",
+            "en": "p. 1 · Summary, indications for prevention in adults"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "SFEMC · Migraine et évaluation · 10.1016/j.lpmfor.2022.10.024",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=6",
+          "locator": {
+            "fr": "p. 6 · Agenda des crises et retentissement sur le quotidien",
+            "en": "p. 6 · Headache diary and impact on daily life"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [
+        "migraine-specific-quality-of-life-preventive-role"
+      ],
+      "revision": "242d6ed650d4c1e15b1614630de12a6714842a78c99d81313c427fefdd67ad9e"
+    },
+    {
+      "id": "migraine-review-prevention",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment savoir si le traitement de fond apporte un bénéfice suffisant ?",
+        "en": "How can we tell whether preventive migraine treatment is helping enough?"
+      },
+      "answer": {
+        "fr": "Comparer les jours de migraine par mois avant et sous traitement. Chez l’adulte, les objectifs français sont une baisse d’au moins 50 % pour la migraine épisodique et d’au moins 30 % pour la migraine chronique.",
+        "en": "Compare monthly migraine days before and during treatment. For adults, French targets are a reduction of at least 50% in episodic migraine and at least 30% in chronic migraine."
+      },
+      "action": {
+        "fr": "Après trois mois de prise régulière, reprendre l’agenda avec la personne. Les crises durent-elles moins longtemps ? Sont-elles moins intenses ? La personne utilise-t-elle moins de médicaments de crise et vit-elle mieux au quotidien ?",
+        "en": "After three months of regular treatment, review the diary together. Are attacks shorter or less intense? Does the person need acute medication less often? Has daily life improved?"
+      },
+      "caution": {
+        "fr": "Le délai dépend du traitement. Pour la toxine botulique A, l’effet maximal peut demander au moins six mois.",
+        "en": "Timing depends on the treatment. Botulinum toxin A may take at least six months to reach its full effect."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Traitement préventif · 10.1016/j.lpmfor.2022.10.022",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-le-diagnostic-et-la-prise-en-charge_2022_traitement-preventif.pdf#page=2",
+          "locator": {
+            "fr": "p. 2 · Objectifs de la prévention et délai d’effet maximal de la toxine botulique A p. 6",
+            "en": "p. 2 · Prevention goals and time to maximum benefit from botulinum toxin A on p. 6"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "Assurance Maladie · Suivi de la migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "locator": {
+            "fr": "Évaluation de l’efficacité du traitement de la migraine, calendrier à trois mois",
+            "en": "Assessing preventive treatment, three-month diary review"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [
+        "migraine-treatment-response",
+        "chronic-migraine"
+      ],
+      "revision": "dc669a1d72f213cd3c335e625b4edd4f7fed1a0842808f289ce6747d9d11d1e8"
+    },
+    {
+      "id": "back-pain-urgent-sciatica",
+      "area": "back-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Mal de dos et douleur dans la jambe, quand faut-il agir en urgence ?",
+        "en": "When does back pain spreading down the leg need urgent assessment?"
+      },
+      "answer": {
+        "fr": "Une sciatique avec une perte de force de la jambe, une insensibilité entre les jambes ou de nouveaux troubles urinaires ou intestinaux nécessite une évaluation en urgence.",
+        "en": "Sciatica with leg weakness, numbness between the legs or new bladder or bowel problems needs urgent assessment."
+      },
+      "action": {
+        "fr": "Vérifier la force des jambes. Demander si la personne sent normalement le périnée, peut uriner et garde le contrôle des urines et des selles.",
+        "en": "Check leg strength. Ask whether sensation around the genitals and anus has changed, whether the person can pass urine and whether they can still control their bladder and bowels."
+      },
+      "caution": {
+        "fr": "Ces signes peuvent révéler une compression des nerfs du bas du dos. Une douleur extrême malgré les médicaments antidouleur justifie aussi une évaluation urgente.",
+        "en": "These signs can indicate compression of nerves in the lower back. Severe pain that remains unbearable despite pain relief also warrants urgent assessment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=3",
+          "locator": {
+            "fr": "p. 3 · Signes d’alerte, atteinte neurologique et périnée",
+            "en": "p. 3 · Red flags, neurological and perineal symptoms"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "Assurance Maladie · Sciatique",
+          "url": "https://www.ameli.fr/assure/sante/themes/sciatique/que-faire-quand-consulter",
+          "locator": {
+            "fr": "Sciatique, quand consulter en urgence",
+            "en": "When to seek urgent care for sciatica"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Assurance Maladie · Reconnaître la sciatique",
+          "url": "https://www.ameli.fr/assure/sante/themes/sciatique/reconnaitre-sciatique",
+          "locator": {
+            "fr": "Syndrome de la queue de cheval et causes de la sciatique",
+            "en": "Cauda equina syndrome and causes of sciatica"
+          },
+          "edition": "2023"
+        }
+      ],
+      "studies": [],
+      "revision": "a6dce07fbc5321b89c7daa02d934ad22be3ab5ca9edd83e29b89e26a76715b4b"
+    },
+    {
+      "id": "back-pain-imaging",
+      "area": "back-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Faut-il demander une imagerie dès la première consultation pour une douleur lombaire ?",
+        "en": "Does someone with low back pain need imaging at the first visit?"
+      },
+      "answer": {
+        "fr": "Sans signe d’alerte, la HAS ne recommande pas d’imagerie pour une poussée récente. Si la lombalgie reste commune mais persiste au-delà de trois mois, elle recommande une IRM ou, en cas de contre-indication, un scanner.",
+        "en": "Without warning signs, French guidance advises against routine imaging for a recent flare. For non-specific pain lasting more than three months, it recommends MRI or a CT scan if MRI is contraindicated."
+      },
+      "action": {
+        "fr": "Rechercher notamment un traumatisme important, une perte de force ou un antécédent de cancer. Expliquer que ce que montre l’image ne correspond pas toujours à la douleur ressentie.",
+        "en": "Check for warning signs such as major trauma, loss of strength or a history of cancer. Explain that scan findings do not always match the pain the person feels."
+      },
+      "caution": {
+        "fr": "Un symptôme nouveau ou aggravé impose de reprendre l’évaluation. Si les symptômes restent identiques, la HAS déconseille de répéter l’imagerie.",
+        "en": "Reassess new or worsening symptoms. French guidance advises against repeating scans when symptoms have not changed."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "locator": {
+            "fr": "p. 2 · Pertinence de l’imagerie et évaluation clinique, signes d’alerte p. 3",
+            "en": "p. 2 · Imaging and clinical assessment, red flags on p. 3"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "1df8b1e5d0bd5a1d9d1e66046f62357e6b6d045b3161fea06af5163e39421f6e"
+    },
+    {
+      "id": "back-pain-return-to-activity",
+      "area": "back-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Comment aider une personne qui n’ose plus bouger à cause de sa lombalgie ?",
+        "en": "How can someone who fears making their back pain worse start moving again?"
+      },
+      "answer": {
+        "fr": "Quand le bilan confirme une lombalgie commune, sans signe d’alerte, reprendre progressivement les activités quotidiennes et faire de l’exercice sont au cœur du traitement.",
+        "en": "When assessment shows non-specific low back pain without warning signs, a gradual return to daily activities and exercise are central to treatment."
+      },
+      "action": {
+        "fr": "Repérer les gestes évités par crainte de se faire mal. Choisir avec la personne une activité qu’elle apprécie et la fractionner. Si la douleur est chronique ou risque de le devenir, le kinésithérapeute peut enseigner des exercices à poursuivre à domicile.",
+        "en": "Ask which movements the person avoids for fear of pain. Choose an activity they enjoy and break it into shorter sessions. For persistent pain or a risk of long-term symptoms, a physiotherapist can teach exercises to continue at home."
+      },
+      "caution": {
+        "fr": "En pleine poussée aiguë, réduire temporairement l’effort tout en gardant un minimum d’activité selon la tolérance. Tout changement des symptômes appelle une réévaluation.",
+        "en": "During an acute flare, briefly scale back exertion while keeping up some activity as tolerated. Reassess if symptoms change."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+          "locator": {
+            "fr": "p. 5 · Tableau 1 et kinésithérapie, exercices à domicile",
+            "en": "p. 5 · Table 1 and physiotherapy, home exercises"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "locator": {
+            "fr": "p. 2 · Évaluation clinique et facteurs de chronicité, évitement lié à la peur p. 3",
+            "en": "p. 2 · Clinical assessment and risk of persistent pain, fear and avoidance on p. 3"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Activité physique et lombalgie chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-04/fiche_aps_lombalgie_commune_chronique.pdf#page=7",
+          "locator": {
+            "fr": "p. 7 · Contre-indications et points de vigilance, poussée aiguë",
+            "en": "p. 7 · Contraindications and precautions during acute flares"
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [
+        "motor-control-exercise",
+        "fear-avoidance-beliefs"
+      ],
+      "revision": "68780385d87b3fd04eb133fa883b1a901ce053379ea452dfcc8974b426582dce"
+    },
+    {
+      "id": "back-pain-return-to-work",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "La lombalgie retarde la reprise du travail. Quand associer le médecin du travail ?",
+        "en": "When should occupational health get involved if back pain delays a return to work?"
+      },
+      "answer": {
+        "fr": "En France, la HAS recommande de solliciter le médecin du travail si les arrêts se répètent ou si l’arrêt se prolonge au-delà de quatre semaines.",
+        "en": "In France, the national health authority recommends involving an occupational physician after repeated absences or when sick leave lasts more than four weeks."
+      },
+      "action": {
+        "fr": "Réévaluer la personne deux à quatre semaines après la poussée. Explorer la charge physique du poste, la peur d’une rechute et les possibilités de modifier certaines tâches. Voir avec le médecin du travail quels aménagements sont possibles.",
+        "en": "Review the person two to four weeks after a flare. Ask about physical demands at work, fear of another episode and how much control they have over their tasks. Explore possible adjustments with the occupational physician."
+      },
+      "caution": {
+        "fr": "Ces délais guident le suivi. Ils ne fixent pas la date de reprise. Une aggravation demande une nouvelle évaluation clinique.",
+        "en": "These intervals guide follow-up. They do not set a return date. Worsening symptoms require a fresh clinical assessment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=4",
+          "locator": {
+            "fr": "p. 4 · Maintien en emploi et prévention de la désinsertion professionnelle",
+            "en": "p. 4 · Staying in work and preventing prolonged absence"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "locator": {
+            "fr": "p. 2 · Réévaluation clinique et obstacles professionnels p. 3, drapeaux bleus",
+            "en": "p. 2 · Clinical review and work barriers on p. 3, blue flags"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "63f72fd51bd8a4881fda217a5f33a573ac5d07dc56d2d07e472513d513b6e3d0"
+    },
+    {
+      "id": "endometriosis-period-pain",
+      "area": "endometriosis",
+      "need": "assess",
+      "question": {
+        "fr": "Quand évoquer une endométriose devant des règles douloureuses ?",
+        "en": "When should painful periods raise suspicion of endometriosis?"
+      },
+      "answer": {
+        "fr": "Des règles si douloureuses que la patiente manque régulièrement le travail ou les cours doivent faire évoquer une endométriose. Une douleur profonde lors des rapports sexuels peut aussi orienter le bilan.",
+        "en": "Consider endometriosis when period pain regularly keeps a patient away from work or school. Deep pain during sex can also point towards endometriosis."
+      },
+      "action": {
+        "fr": "Évaluer l’intensité de la douleur sur une échelle et son impact sur la vie quotidienne. Demander si aller à la selle devient douloureux pendant les règles et si des troubles urinaires reviennent à chaque cycle.",
+        "en": "Use a rating scale to assess the severity of pain and ask how it affects daily life. Check whether bowel movements become painful during periods and whether urinary symptoms recur with each cycle."
+      },
+      "caution": {
+        "fr": "Ces signes orientent le bilan. Ils ne suffisent pas à confirmer le diagnostic.",
+        "en": "These symptoms guide further assessment. They cannot confirm the diagnosis on their own."
+      },
+      "sources": [
+        {
+          "title": "HAS / CNGOF · c_2820456",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendiometriose_-_demarche_diagnostique_et_traitement_medical_-_fiche_de_synthese.pdf#page=2",
+          "locator": {
+            "fr": "Synthèse, p. 2, diagnostic clinique et évaluation de la douleur et de la qualité de vie.",
+            "en": "Summary, p. 2, clinical features and assessment of pain and quality of life."
+          },
+          "edition": "2017"
+        },
+        {
+          "title": "SIFEM / SFR · Label HAS 2025.0122/DC/SBP",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=10",
+          "locator": {
+            "fr": "P. 10, stratégie diagnostique de première ligne.",
+            "en": "P. 10, first-line diagnostic assessment."
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "fe3edeb534b7d3b814ddcb9eccb5448eb48e569a49e4dcb6d79fd6d78622bf72"
+    },
+    {
+      "id": "endometriosis-pain-treatment",
+      "area": "endometriosis",
+      "need": "treat",
+      "question": {
+        "fr": "Comment soulager la douleur d’endométriose en l’absence de projet de grossesse ?",
+        "en": "How can endometriosis pain be managed when pregnancy is not planned?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, la HAS et le CNGOF proposent notamment deux options hormonales en première intention. On peut discuter d’une contraception associant œstrogène et progestatif ou d’un dispositif placé dans l’utérus qui libère du lévonorgestrel.",
+        "en": "For adults, French guidance lists two initial options for hormonal pain relief. Discuss a contraceptive that combines oestrogen and progestogen or a device placed in the uterus that releases levonorgestrel."
+      },
+      "action": {
+        "fr": "Reprendre avec la patiente les traitements déjà essayés, ses préférences, les effets indésirables possibles et les contre-indications de chaque méthode.",
+        "en": "Review previous treatments and the patient’s preferences. Discuss possible side effects and check whether either method is unsuitable for medical reasons."
+      },
+      "caution": {
+        "fr": "Après chirurgie, un traitement hormonal peut aussi réduire le risque de retour des douleurs. Cette discussion change si la patiente souhaite concevoir.",
+        "en": "After surgery, hormonal treatment may also reduce the risk of pain returning. Revisit this choice if the patient wishes to conceive."
+      },
+      "sources": [
+        {
+          "title": "HAS / CNGOF · c_2820456",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendiometriose_-_demarche_diagnostique_et_traitement_medical_-_fiche_de_synthese.pdf#page=7",
+          "locator": {
+            "fr": "Synthèse, p. 7, traitements hormonaux de première intention et après chirurgie.",
+            "en": "Summary, p. 7, first-line hormonal options and treatment after surgery."
+          },
+          "edition": "2017"
+        }
+      ],
+      "studies": [
+        "hormonal-suppression",
+        "levonorgestrel-intrauterine-system"
+      ],
+      "revision": "b5ea4a8bfa1dc551b22fe6c7365281f35eaeed3d7ebcab7bc23551c7f40fcdf1"
+    },
+    {
+      "id": "endometriosis-trying-to-conceive",
+      "area": "endometriosis",
+      "need": "adapt",
+      "question": {
+        "fr": "Que change un projet de grossesse en cas d’endométriose et d’infertilité ?",
+        "en": "How does trying to conceive change care for endometriosis with infertility?"
+      },
+      "answer": {
+        "fr": "Un traitement hormonal qui bloque l’activité des ovaires ne permet pas d’augmenter les chances de grossesse spontanée, même après une opération.",
+        "en": "Hormonal treatment that suppresses ovarian activity does not increase the chances of spontaneous pregnancy, even after surgery."
+      },
+      "action": {
+        "fr": "Associer un spécialiste de la fertilité au bilan. Examiner ensemble la douleur et la localisation des lésions. Faire le point sur la réserve en ovocytes, l’état des trompes et, le cas échéant, les résultats de l’analyse du sperme.",
+        "en": "Involve a fertility specialist. Review the patient’s pain and where the endometriosis is located. Assess the remaining supply of eggs and the condition of the fallopian tubes and, where relevant, review semen test results."
+      },
+      "caution": {
+        "fr": "Cette conclusion concerne la recherche d’une grossesse spontanée. Les protocoles de fécondation in vitro répondent à une autre question.",
+        "en": "This finding concerns attempts to conceive naturally. It does not determine which treatment to use for in vitro fertilisation."
+      },
+      "sources": [
+        {
+          "title": "HAS / CNGOF · c_2820459",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=30",
+          "locator": {
+            "fr": "P. 30, § 8, bilan de l’infertilité et traitement hormonal hors fécondation in vitro, grade A.",
+            "en": "P. 30, § 8, fertility assessment and hormonal suppression outside in vitro fertilisation, grade A."
+          },
+          "edition": "2017"
+        }
+      ],
+      "studies": [],
+      "revision": "c681cb36bd3d2ba93e33a5f5afaef9b8af8b6776dbd47e0a25b096139bbc65ad"
+    },
+    {
+      "id": "endometriosis-imaging-referral",
+      "area": "endometriosis",
+      "need": "refer",
+      "question": {
+        "fr": "Si les douleurs persistent malgré le traitement, quand demander une IRM pour endométriose ?",
+        "en": "When should persistent pain despite treatment prompt an MRI for suspected endometriosis?"
+      },
+      "answer": {
+        "fr": "Après échec du traitement médical, si l’échographie par voie vaginale est normale ou difficile à interpréter, la recommandation française prévoit une IRM du bassin en deuxième intention.",
+        "en": "If medical treatment has failed and the vaginal ultrasound scan was normal or inconclusive, French guidance recommends a pelvic MRI scan as the next imaging test."
+      },
+      "action": {
+        "fr": "Organiser cette étape avec un gynécologue et un radiologue référents. Si l’échographie par voie vaginale est impossible, l’IRM est recommandée comme premier examen d’imagerie.",
+        "en": "Arrange this assessment with a gynaecologist and a radiologist experienced in endometriosis. If a vaginal ultrasound cannot be performed, MRI is recommended as the first imaging test."
+      },
+      "caution": {
+        "fr": "Une échographie normale ne permet pas d’écarter une endométriose superficielle ni certaines atteintes profondes.",
+        "en": "A normal ultrasound scan cannot rule out superficial endometriosis or disease at certain deeper sites."
+      },
+      "sources": [
+        {
+          "title": "SIFEM / SFR · Label HAS 2025.0122/DC/SBP",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=8",
+          "locator": {
+            "fr": "P. 8, recommandations 1 et 2, et p. 10, stratégie diagnostique de deuxième ligne.",
+            "en": "P. 8, recommendations 1 and 2, and p. 10, second-line diagnostic assessment."
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "a399200aeda64ae4cec47690ca435eac18838a0cf5759185de715c2f0195e5a5"
+    },
+    {
+      "id": "bowel-recurrent-pain",
+      "area": "bowel",
+      "need": "assess",
+      "question": {
+        "fr": "Quand évoquer un intestin irritable devant des douleurs abdominales répétées ?",
+        "en": "When might recurrent abdominal pain suggest irritable bowel syndrome?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, le lien entre douleurs et transit est un indice important. Demander si la douleur change après être allé à la selle, si les selles sont plus fréquentes ou plus rares et si leur consistance a changé.",
+        "en": "In adults, a link between pain and bowel habits is an important clue. Ask whether passing stool changes the pain, whether stools have become more or less frequent and whether their consistency has changed."
+      },
+      "action": {
+        "fr": "Préciser depuis quand les épisodes surviennent et à quelle fréquence. Rechercher des symptômes nocturnes, du sang dans les selles, une perte de poids involontaire ou de la fièvre.",
+        "en": "Ask when the episodes began and how often they occur. Check for symptoms at night, blood in the stool, unintended weight loss or fever."
+      },
+      "caution": {
+        "fr": "Ces signes d’alerte imposent de rechercher une autre cause, même si les douleurs varient avec le transit.",
+        "en": "These warning signs call for investigation of other causes, even when pain varies with bowel habits."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · SII · 23/04/2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "locator": {
+            "fr": "Examen médical, critères liés à la douleur et aux selles, indications des examens complémentaires.",
+            "en": "Medical assessment, pain and stool criteria, indications for further tests."
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "BSG · 10.1136/gutjnl-2021-324598",
+          "url": "https://gut.bmj.com/content/gutjnl/early/2021/04/27/gutjnl-2021-324598.full.pdf#page=1",
+          "locator": {
+            "fr": "P. 1, diagnostic en soins primaires, symptômes et signes d’alerte.",
+            "en": "P. 1, diagnosis, investigation and education, symptom pattern and alarm features."
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "a0dd37e960f0abcb978df96a8fb613307dda6ca6ba3eaf70eff91c5c4b5620d6"
+    },
+    {
+      "id": "bowel-first-steps",
+      "area": "bowel",
+      "need": "treat",
+      "question": {
+        "fr": "Par quoi commencer pour soulager un intestin irritable au quotidien ?",
+        "en": "What can help ease irritable bowel symptoms in everyday life?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, commencer par les habitudes de repas et l’activité physique. Des repas réguliers, pris sans se presser, et une activité régulière comme la marche font partie des premières mesures.",
+        "en": "For adults, start by reviewing mealtimes and physical activity. Eating regular meals without rushing and getting regular exercise, such as walking, are useful first steps."
+      },
+      "action": {
+        "fr": "Demander si le problème principal est la constipation, la diarrhée ou leur alternance. En cas de constipation, si une augmentation des fibres paraît utile, privilégier les fibres solubles, comme celles de l’avoine, et augmenter progressivement.",
+        "en": "Ask whether constipation, diarrhoea or alternating symptoms are the main concern. If more fibre could help with constipation, favour soluble fibre, such as that in oats, and increase it gradually."
+      },
+      "caution": {
+        "fr": "Le son de blé, riche en fibres insolubles, peut aggraver les symptômes, notamment les ballonnements.",
+        "en": "Wheat bran is high in insoluble fibre and may make symptoms such as bloating worse."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · SII · 22/01/2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/que-faire-quand-consulter",
+          "locator": {
+            "fr": "Activité physique, rythme des repas et rubrique sur les fibres solubles et insolubles.",
+            "en": "Physical activity, mealtimes and the section on soluble and insoluble fibre."
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Assurance Maladie · SII · 23/04/2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "locator": {
+            "fr": "Traitement, règles alimentaires, adaptation au transit et augmentation progressive des fibres en cas de constipation.",
+            "en": "Treatment, dietary advice by bowel habit and gradually increasing fibre for constipation."
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "BSG · 10.1136/gutjnl-2021-324598",
+          "url": "https://gut.bmj.com/content/gutjnl/early/2021/04/27/gutjnl-2021-324598.full.pdf#page=2",
+          "locator": {
+            "fr": "P. 2, premiers traitements, activité physique et types de fibres.",
+            "en": "P. 2, first-line treatments, exercise and types of fibre."
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "ed12698354b829a57ffc474ee1a95e8e873a9e1cffe97e9482d384e6d2aa90c5"
+    },
+    {
+      "id": "bowel-diet-review",
+      "area": "bowel",
+      "need": "adapt",
+      "question": {
+        "fr": "Intestin irritable et douleurs persistantes, quand essayer une alimentation pauvre en FODMAP ?",
+        "en": "When is a low FODMAP diet worth trying for persistent irritable bowel pain?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte atteint du syndrome de l’intestin irritable, cet essai peut se discuter si les premiers ajustements alimentaires ne suffisent pas. Les FODMAP sont des glucides qui fermentent dans l’intestin.",
+        "en": "For adults with irritable bowel syndrome, consider a trial if initial dietary changes have not helped enough. FODMAPs are carbohydrates that ferment in the gut."
+      },
+      "action": {
+        "fr": "Avec un diététicien formé à cette approche, réduire temporairement les aliments suspectés et vérifier si la douleur diminue. Les réintroduire progressivement pour déterminer les quantités tolérées.",
+        "en": "With a dietitian trained in this approach, temporarily reduce the suspected foods and check whether pain improves. Gradually reintroduce foods to find out which amounts are tolerated."
+      },
+      "caution": {
+        "fr": "Le bénéfice reste très incertain. Adapter ensuite l’alimentation aux tolérances de la personne aide à prévenir les carences nutritionnelles.",
+        "en": "The benefit is very uncertain. Tailoring the longer-term diet to what the person tolerates helps prevent nutritional deficiencies."
+      },
+      "sources": [
+        {
+          "title": "BSG · 10.1136/gutjnl-2021-324598",
+          "url": "https://gut.bmj.com/content/gutjnl/early/2021/04/27/gutjnl-2021-324598.full.pdf#page=2",
+          "locator": {
+            "fr": "P. 2, paragraphe sur les glucides fermentescibles en deuxième intention, encadrement et niveau de preuve.",
+            "en": "P. 2, second-line low FODMAP diet, dietitian supervision and certainty of evidence."
+          },
+          "edition": "2021"
+        },
+        {
+          "title": "Assurance Maladie · SII · 22/01/2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/que-faire-quand-consulter",
+          "locator": {
+            "fr": "Rubrique FODMAP, définition et trois étapes de l’essai alimentaire.",
+            "en": "FODMAP section, definition and three steps of the dietary trial."
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [
+        "low-fodmap-diet",
+        "stool-frequency"
+      ],
+      "revision": "137aa90359f37d513d628ca4b4aead730a97f4334bb8ff9d5be1f795e229e845"
+    },
+    {
+      "id": "bowel-specialist-review",
+      "area": "bowel",
+      "need": "refer",
+      "question": {
+        "fr": "Quand demander un avis gastro-entérologique pour un intestin irritable ?",
+        "en": "When should an adult with irritable bowel symptoms see a gastroenterologist?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, un avis spécialisé se justifie si le diagnostic reste incertain, si les symptômes sont sévères ou si les premiers traitements ne soulagent pas suffisamment. La demande du patient compte aussi.",
+        "en": "Consider referral if the diagnosis remains uncertain, symptoms are severe or initial treatments have not provided enough relief. A patient’s request for a specialist opinion is also a reason to consider referral."
+      },
+      "action": {
+        "fr": "En cas de symptômes sévères ou résistants au traitement, reprendre le diagnostic, discuter des examens ciblés et coordonner les soins entre plusieurs professionnels.",
+        "en": "For severe symptoms or symptoms that persist despite treatment, review the diagnosis, consider targeted investigations and coordinate care across the relevant specialties."
+      },
+      "caution": {
+        "fr": "Ces repères britanniques reposent sur des preuves limitées. La présence de sang dans les selles ou une perte de poids inexpliquée justifie un bilan spécifique.",
+        "en": "These UK recommendations draw on limited evidence. Blood in the stool or unexplained weight loss warrants a separate assessment."
+      },
+      "sources": [
+        {
+          "title": "BSG · 10.1136/gutjnl-2021-324598",
+          "url": "https://gut.bmj.com/content/gutjnl/early/2021/04/27/gutjnl-2021-324598.full.pdf#page=1",
+          "locator": {
+            "fr": "P. 1, motifs d’orientation en gastro-entérologie, et p. 3, formes sévères ou résistantes et signes d’alerte.",
+            "en": "P. 1, reasons for gastroenterology referral, and p. 3, severe or refractory symptoms and alarm features."
+          },
+          "edition": "2021"
+        },
+        {
+          "title": "Assurance Maladie · SII · 23/04/2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "locator": {
+            "fr": "Examen médical, situations justifiant la recherche d’une autre maladie.",
+            "en": "Medical assessment, indications to investigate other conditions."
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "41c02c309c9a1756f0d691f91dadcadb862440b64ef430cf831c2a6b3669bcc6"
+    },
+    {
+      "id": "arthritis-back-pain",
+      "area": "arthritis",
+      "need": "assess",
+      "question": {
+        "fr": "Quand adresser une personne qui a mal au dos au rhumatologue pour rechercher une spondyloarthrite axiale ?",
+        "en": "When should I refer someone with back pain to a rheumatologist for possible axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Si la douleur a commencé avant 45 ans et dure depuis au moins trois mois, la société internationale ASAS propose un avis dès qu’un de ses critères d’orientation est présent.",
+        "en": "If pain began before age 45 and has lasted at least three months, the international society ASAS recommends referral when any one of its referral criteria is met."
+      },
+      "action": {
+        "fr": "Demander si un médecin a déjà confirmé un psoriasis, une maladie inflammatoire de l’intestin ou une uvéite antérieure, une inflammation de l’œil. Rechercher aussi des douleurs nocturnes soulagées au lever.",
+        "en": "Ask about medically confirmed psoriasis, inflammatory bowel disease or anterior uveitis, an inflammation inside the eye. Also ask about night pain that eases on getting up."
+      },
+      "caution": {
+        "fr": "La douleur nocturne seule ne suffit pas à définir une douleur inflammatoire. Ces critères guident l’orientation sans confirmer le diagnostic.",
+        "en": "Night pain alone cannot establish an inflammatory pattern. These criteria help decide when to refer and cannot confirm the diagnosis by themselves."
+      },
+      "sources": [
+        {
+          "title": "ASAS · Early referral for axial spondyloarthritis",
+          "url": "https://www.asas-group.org/asas-endorsed-recommendation-for-the-early-referral-of-patients-with-a-suspicion-of-axial-spondyloarthritis/",
+          "locator": {
+            "fr": "Recommandation d’orientation, liste et notes * et ‡, douleur inflammatoire et manifestations hors des articulations.",
+            "en": "Referral recommendation, list and notes * and ‡ on inflammatory back pain and extra-articular features."
+          },
+          "edition": "2015"
+        },
+        {
+          "title": "Assurance Maladie · Diagnostic de la spondylarthrite",
+          "url": "https://www.ameli.fr/assure/sante/themes/spondylarthrite-ankylosante/symptomes-diagnostic-evolution",
+          "locator": {
+            "fr": "Diagnostic, interrogatoire, avis du rhumatologue et conclusion du bilan.",
+            "en": "Diagnosis, history, rheumatology assessment and diagnostic work-up."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "86c5a36e7b43267a94e961bd2e02fc4a226502f8e916c294733170b2cb5d309f"
+    },
+    {
+      "id": "arthritis-pain-mobility",
+      "area": "arthritis",
+      "need": "treat",
+      "question": {
+        "fr": "Comment soulager la douleur et préserver la mobilité quand la spondyloarthrite axiale raidit le dos ?",
+        "en": "How can I relieve pain and preserve mobility when axial spondyloarthritis makes the back stiff?"
+      },
+      "answer": {
+        "fr": "Associer une activité physique adaptée à la prise en charge de la douleur. Un anti-inflammatoire non stéroïdien peut être proposé si la situation médicale le permet.",
+        "en": "Combine tailored physical activity with pain management. A non-steroidal anti-inflammatory medicine is an option if medically suitable."
+      },
+      "action": {
+        "fr": "Évaluer douleur, raideur, fatigue et gêne quotidienne. Si la maladie reste mal contrôlée malgré le traitement et que le dos s’enraidit, proposer une rééducation avec un kinésithérapeute.",
+        "en": "Ask how much pain, stiffness and fatigue the person experiences and how they affect daily tasks. If disease control remains poor despite treatment and back stiffness limits movement, offer physiotherapy."
+      },
+      "caution": {
+        "fr": "Vérifier les contre-indications et les risques digestifs et rénaux avant tout anti-inflammatoire. Adapter les exercices aux capacités de la personne.",
+        "en": "Check for contraindications and risks to the stomach and kidneys before considering an anti-inflammatory. Tailor exercises to the person’s abilities."
+      },
+      "sources": [
+        {
+          "title": "HAS · Activité physique et spondylarthrite axiale",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-04/synthese_aps_spondylarthrite_axiale.pdf#page=1",
+          "locator": {
+            "fr": "Synthèse, p. 1, consultation médicale, et p. 2, maladie non stabilisée sous traitement.",
+            "en": "Summary, p. 1, medical assessment, and p. 2, disease not stabilised by medication."
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "Assurance Maladie · Traitement de la spondylarthrite ankylosante",
+          "url": "https://www.ameli.fr/assure/sante/themes/spondylarthrite-ankylosante/traitement-medical",
+          "locator": {
+            "fr": "Traitement symptomatique, anti-inflammatoires non stéroïdiens, bénéfices et contre-indications.",
+            "en": "Symptom treatment, non-steroidal anti-inflammatory drugs, benefits and contraindications."
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "NICE · NG65",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553609/?report=printable",
+          "locator": {
+            "fr": "§ 1.4.1, douleur de la forme axiale et évaluation des risques.",
+            "en": "§ 1.4.1, pain in axial disease and risk assessment."
+          },
+          "edition": "2017"
+        }
+      ],
+      "studies": [
+        "physical-therapy"
+      ],
+      "revision": "33ea53ce5858cec458d57da698b11c952e51199546b625b3e9b791feb711cb19"
+    },
+    {
+      "id": "arthritis-everyday-work",
+      "area": "arthritis",
+      "need": "adapt",
+      "question": {
+        "fr": "Que faire quand la spondyloarthrite gêne les gestes du quotidien ou compromet la reprise du travail ?",
+        "en": "What can help when spondyloarthritis limits daily activities or makes returning to work difficult?"
+      },
+      "answer": {
+        "fr": "Repérer avec la personne les tâches devenues difficiles. Un ergothérapeute peut évaluer les besoins dans les gestes courants et proposer des aides matérielles.",
+        "en": "Identify the tasks the person now finds difficult. An occupational therapist can assess everyday needs and suggest equipment to make those tasks easier."
+      },
+      "action": {
+        "fr": "Prévoir des points réguliers pour ajuster ces aides. En France, pendant un arrêt de travail, discuter d’une visite de préreprise avec le médecin du travail pour envisager des aménagements du poste.",
+        "en": "Arrange regular reviews to check that these aids still meet the person’s needs. In France, during sick leave, discuss a visit with the occupational physician before returning to work to explore adjustments to the job."
+      },
+      "caution": {
+        "fr": "Si les poussées persistent ou se répètent, solliciter aussi l’avis de l’équipe spécialisée sur la prise en charge de la maladie.",
+        "en": "If flares persist or recur, also seek advice from the specialist team about managing the disease."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Vivre avec une spondylarthrite ankylosante",
+          "url": "https://www.ameli.fr/assure/sante/themes/spondylarthrite-ankylosante/vie-quotidien",
+          "locator": {
+            "fr": "Rubrique sur le travail, premier paragraphe, visite de préreprise.",
+            "en": "Work section, first paragraph on the occupational health visit before returning."
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "NICE · NG65",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553609/?report=printable",
+          "locator": {
+            "fr": "§ 1.5.3, aides au quotidien et réévaluation. § 1.7.2, poussées persistantes ou répétées.",
+            "en": "§ 1.5.3, daily living aids and reviews. § 1.7.2, persistent or recurrent flares."
+          },
+          "edition": "2017"
+        }
+      ],
+      "studies": [],
+      "revision": "733c450eebaf334af694e9220e91180151dad3f7f0bc39265f4163ab0b9d4cc4"
+    },
+    {
+      "id": "arthritis-eye-urgency",
+      "area": "arthritis",
+      "need": "refer",
+      "question": {
+        "fr": "Chez une personne atteinte de spondyloarthrite, quels signes oculaires imposent une consultation le jour même ?",
+        "en": "Which eye symptoms in someone with spondyloarthritis need same-day assessment?"
+      },
+      "answer": {
+        "fr": "Une douleur de l’œil, une rougeur, une gêne à la lumière ou une vision trouble peuvent évoquer une uvéite antérieure aiguë, une inflammation à l’intérieur de l’œil.",
+        "en": "Eye pain, redness, sensitivity to light or blurred vision can indicate acute anterior uveitis, a sudden inflammation inside the eye."
+      },
+      "action": {
+        "fr": "Dès qu’une uvéite est suspectée, organiser immédiatement un examen par un ophtalmologiste le jour même, y compris si une poussée articulaire est en cours.",
+        "en": "If uveitis is suspected, arrange immediate assessment by an ophthalmologist that same day, including during a joint flare."
+      },
+      "caution": {
+        "fr": "Ces signes nécessitent un examen pour en préciser la cause. Si l’œil est rouge avec une baisse de vision, les urgences sont aussi une possibilité. Ne pas attendre le prochain suivi rhumatologique.",
+        "en": "These signs require examination to identify the cause. If the eye is red and vision has deteriorated, an emergency department is also an option. Do not wait for the next rheumatology appointment."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Vivre avec une spondylarthrite ankylosante",
+          "url": "https://www.ameli.fr/assure/sante/themes/spondylarthrite-ankylosante/vie-quotidien",
+          "locator": {
+            "fr": "Quand consulter rapidement, dernier point sur les symptômes oculaires.",
+            "en": "When to seek prompt care, final item on eye symptoms."
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "NICE · NG65",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553609/?report=printable",
+          "locator": {
+            "fr": "§ 1.1.12 et 1.7.3, suspicion d’uvéite et poussée.",
+            "en": "§§ 1.1.12 and 1.7.3, suspected uveitis and flares."
+          },
+          "edition": "2017"
+        },
+        {
+          "title": "Assurance Maladie · Œil rouge",
+          "url": "https://www.ameli.fr/node/886940",
+          "locator": {
+            "fr": "Quand consulter en urgence, baisse de vision et orientation vers les urgences.",
+            "en": "When to seek urgent care, reduced vision and emergency department referral."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "e69f1b431bf8ff247a67468593bef3ebbf9a985b37b61d2da744c7d65e456797"
+    },
+    {
+      "id": "jaw-origin",
+      "area": "jaw",
+      "need": "assess",
+      "question": {
+        "fr": "Quand évoquer un trouble de l’articulation ou des muscles de la mâchoire ?",
+        "en": "When should I suspect a jaw joint or muscle disorder?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, le guide anglais invite à y penser si la douleur du visage ne se localise pas à une dent et varie en mâchant ou en ouvrant la bouche.",
+        "en": "In adults, the English guide suggests considering this when facial pain cannot be traced to a tooth and changes with chewing or opening the mouth."
+      },
+      "action": {
+        "fr": "Rechercher la douleur habituelle en mobilisant la mâchoire et en palpant les muscles masticateurs et l’articulation devant l’oreille. Les deux peuvent être en cause.",
+        "en": "Check whether moving the jaw or palpating the chewing muscles and the joint in front of the ear reproduces the person’s usual pain. Both structures may be involved."
+      },
+      "caution": {
+        "fr": "Le questionnaire de dépistage ne confirme pas le diagnostic. Toute limitation de l’ouverture de la bouche mérite une investigation.",
+        "en": "A screening questionnaire cannot establish the diagnosis. Any restricted mouth opening warrants investigation."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Prof-ultrabrief-guide-TMD.pdf#page=1",
+          "locator": {
+            "fr": "Guide abrégé, p. 1, §§ 1–2, tableau 1 et note sur le trismus",
+            "en": "Ultra-brief guide, p. 1, §§ 1–2, table 1 and trismus footnote"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "2663b5e428567df829edd8a05de1804eb3eea6f7259f174a66a71e7e68235afd"
+    },
+    {
+      "id": "jaw-warning-signs",
+      "area": "jaw",
+      "need": "refer",
+      "question": {
+        "fr": "Quand demander un avis rapide pour une douleur de la mâchoire ?",
+        "en": "When should jaw pain prompt a rapid referral?"
+      },
+      "answer": {
+        "fr": "Selon le guide anglais, une ouverture de bouche très limitée ou qui se réduit progressivement, une masse du visage ou du cou, ou une modification de la sensibilité justifient un avis spécialisé rapide.",
+        "en": "The English guide advises prompt specialist assessment for severely restricted or progressively worsening mouth opening, a facial or neck mass, or a change in sensation."
+      },
+      "action": {
+        "fr": "Rechercher aussi une perte de poids involontaire, une modification de la façon dont les dents se rejoignent et une ulcération buccale inexpliquée depuis au moins trois semaines.",
+        "en": "Also check for unintentional weight loss, a change in how the teeth meet and an unexplained mouth ulcer lasting at least three weeks."
+      },
+      "caution": {
+        "fr": "Ces signes peuvent révéler une autre maladie. Ne pas attendre le contrôle habituel pour organiser l’évaluation.",
+        "en": "These signs may indicate another condition that mimics a jaw disorder. Arrange specialist assessment without waiting for routine follow-up."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Prof-ultrabrief-guide-TMD.pdf#page=2",
+          "locator": {
+            "fr": "Guide abrégé, p. 2, Signes d’alerte, avant le § 3",
+            "en": "Ultra-brief guide, p. 2, Red flags immediately before § 3"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "1b9f49ff6c7dd43bde62a31b43fa4ca854f2f2da0c4bee608d5736fb622a560a"
+    },
+    {
+      "id": "jaw-first-steps",
+      "area": "jaw",
+      "need": "treat",
+      "question": {
+        "fr": "Que proposer en premier pour une douleur de mâchoire sans signe d’alerte ?",
+        "en": "What can I offer first for jaw pain without warning signs?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte présentant un trouble des muscles ou de l’articulation de la mâchoire, le guide anglais privilégie d’abord des gestes simples que le patient apprend avec un professionnel.",
+        "en": "For adults with a diagnosed jaw muscle or joint disorder, the English guide starts with simple measures the patient learns with a clinician."
+      },
+      "action": {
+        "fr": "Expliquer l’origine de la douleur et son évolution souvent favorable. Montrer comment détendre les muscles par des exercices de mâchoire et discuter de l’application locale de chaleur humide.",
+        "en": "Explain the source of pain and the often favourable outlook. Demonstrate jaw exercises to relax the chewing muscles and discuss using moist heat over the painful area."
+      },
+      "caution": {
+        "fr": "Ces mesures supposent un diagnostic établi. Une aggravation appelle une réévaluation et peut justifier un avis spécialisé précoce.",
+        "en": "These measures assume an established diagnosis. Worsening symptoms warrant reassessment and may call for early specialist input."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Prof-ultrabrief-guide-TMD.pdf#page=2",
+          "locator": {
+            "fr": "Guide abrégé, p. 2, § 3, accompagnement, chaleur et exercices",
+            "en": "Ultra-brief guide, p. 2, § 3, supported self-management, heat and exercises"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Prof-ultrabrief-guide-TMD.pdf#page=3",
+          "locator": {
+            "fr": "Guide abrégé, p. 3, résumé, aggravation",
+            "en": "Ultra-brief guide, p. 3, summary, worsening symptoms"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=74",
+          "locator": {
+            "fr": "Guide complet, p. 74, plan individuel et contrôle à six à huit semaines",
+            "en": "Full guideline, p. 74, individual plan and six-to-eight-week review"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "2358edb2e9f354fbc18acd3151d1f4797661fda6a759b3fbbe14c461731d8ac9"
+    },
+    {
+      "id": "jaw-review",
+      "area": "jaw",
+      "need": "adapt",
+      "question": {
+        "fr": "Quand revoir une douleur de mâchoire et que faire si elle persiste ?",
+        "en": "When should I review jaw pain and what if it persists?"
+      },
+      "answer": {
+        "fr": "Le guide anglais prévoit un contrôle six à huit semaines après le début des exercices et autres gestes accompagnés. Une douleur persistante peut devenir plus facile à gérer sans disparaître complètement.",
+        "en": "The English guideline advises review six to eight weeks after starting supported self-management. Persistent pain can become more manageable without disappearing completely."
+      },
+      "action": {
+        "fr": "Comparer la douleur et ses conséquences sur l’utilisation de la mâchoire avec la situation initiale. En l’absence d’amélioration ou en cas d’aggravation, demander un avis spécialisé.",
+        "en": "Compare pain and its impact on jaw function with the initial assessment. Seek specialist advice if there has been no improvement or symptoms have worsened."
+      },
+      "caution": {
+        "fr": "Ce délai concerne le suivi habituel. Une ouverture de bouche qui se réduit progressivement nécessite un avis rapide.",
+        "en": "This interval applies to routine review after initial assessment. Progressively restricted mouth opening calls for prompt specialist assessment."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Prof-ultrabrief-guide-TMD.pdf#page=3",
+          "locator": {
+            "fr": "Guide abrégé, p. 3, Résumé, évolution et avis spécialisé",
+            "en": "Ultra-brief guide, p. 3, Summary, progress and specialist advice"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=74",
+          "locator": {
+            "fr": "Guide complet, p. 74, plan individuel et contrôle à six à huit semaines",
+            "en": "Full guideline, p. 74, individual plan and six-to-eight-week review"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Prof-ultrabrief-guide-TMD.pdf#page=2",
+          "locator": {
+            "fr": "Guide abrégé, p. 2, signes d’alerte, avant le § 3",
+            "en": "Ultra-brief guide, p. 2, red flags before § 3"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "204f347164dbf65c92be35890e8b876fdc48255683e52da763bdc8b1a1dd0fc4"
+    },
+    {
+      "id": "pelvic-initial-assessment",
+      "area": "pelvic",
+      "need": "assess",
+      "question": {
+        "fr": "Que rechercher avant de conclure à un syndrome de douleur pelvienne chronique primaire ?",
+        "en": "What should I check before diagnosing chronic primary pelvic pain syndrome?"
+      },
+      "answer": {
+        "fr": "Pour l’Association européenne d’urologie, il faut une douleur ressentie dans le bassin depuis au moins trois mois et rechercher une maladie qui l’expliquerait.",
+        "en": "The European Association of Urology requires pelvic pain lasting at least three months and assessment for an underlying disease that could explain it."
+      },
+      "action": {
+        "fr": "Préciser comment la douleur varie quand la personne urine, son impact sur la vie quotidienne et ses inquiétudes. Orienter l’examen et les investigations selon les symptômes urinaires, gynécologiques ou digestifs.",
+        "en": "Ask how passing urine affects pain, how pain disrupts daily life and what concerns the person. Tailor examination and investigations to urinary, gynaecological or bowel symptoms."
+      },
+      "caution": {
+        "fr": "La durée seule ne suffit pas. Une infection, une tumeur, une affection neurologique ou une atteinte liée à la kétamine font notamment partie des causes à écarter.",
+        "en": "Duration alone is insufficient. Causes to exclude include infection, cancer, neurological disease and damage associated with ketamine use."
+      },
+      "sources": [
+        {
+          "title": "European Association of Urology · EAU Chronic Pelvic Pain § 4",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/diagnostic-evaluation",
+          "locator": {
+            "fr": "§§ 4.1.1, 4.1.1.a–b et 4.5.1, interrogatoire et examen et introduction du § 4.2",
+            "en": "§§ 4.1.1, 4.1.1.a–b and 4.5.1, history and examination and opening of § 4.2"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "75d7da171fde9b7033c2d640666698443aea40314cf116394dea75bda1f681e9"
+    },
+    {
+      "id": "pelvic-bladder-assessment",
+      "area": "pelvic",
+      "need": "refer",
+      "question": {
+        "fr": "Quand orienter vers l’urologie pour une douleur du bassin associée à des envies fréquentes d’uriner ?",
+        "en": "When should pelvic pain with frequent urination prompt urological evaluation?"
+      },
+      "answer": {
+        "fr": "Selon l’Association européenne d’urologie, une douleur qui augmente quand la vessie se remplit et revient peu après avoir uriné évoque une origine vésicale, surtout si les passages aux toilettes se multiplient.",
+        "en": "The European Association of Urology suggests a bladder source when pain increases as the bladder fills and returns soon after urination, particularly with increased urinary frequency."
+      },
+      "action": {
+        "fr": "Rechercher une infection par bandelette et culture urinaires. Pour une douleur vésicale persistante, l’association recommande une exploration urologique par cystoscopie rigide sous anesthésie générale afin de distinguer les formes et d’écarter d’autres maladies.",
+        "en": "Check for infection with a urine dipstick and culture. For persistent bladder pain, the association recommends rigid cystoscopy under general anaesthesia to examine the bladder, distinguish subtypes and exclude other diseases."
+      },
+      "caution": {
+        "fr": "Une culture négative ne confirme pas à elle seule un syndrome douloureux vésical primaire.",
+        "en": "A negative culture alone cannot establish primary bladder pain syndrome."
+      },
+      "sources": [
+        {
+          "title": "European Association of Urology · EAU Chronic Pelvic Pain § 4",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/diagnostic-evaluation",
+          "locator": {
+            "fr": "§§ 4.1.1.b, 4.2.5 et 4.5.3, douleur vésicale primaire",
+            "en": "§§ 4.1.1.b, 4.2.5 and 4.5.3, primary bladder pain"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "93ecab35e6788fd2142d39ca9b11858126f19ebffc2d1bebc464e763f9331cd6"
+    },
+    {
+      "id": "pelvic-pelvic-floor",
+      "area": "pelvic",
+      "need": "treat",
+      "question": {
+        "fr": "Quand envisager une kinésithérapie pour une douleur pelvienne chronique ?",
+        "en": "When might physiotherapy help with chronic pelvic pain?"
+      },
+      "answer": {
+        "fr": "L’Association européenne d’urologie propose de l’envisager lorsque les muscles du plancher pelvien restent trop contractés ou présentent des points douloureux localisés.",
+        "en": "The European Association of Urology suggests considering treatment when pelvic floor muscles are overactive or have localised painful spots."
+      },
+      "action": {
+        "fr": "Orienter vers un kinésithérapeute formé à la douleur pelvienne. Le travail peut porter sur le relâchement des muscles dès le début de la douleur pour interrompre le cercle entre douleur et contraction.",
+        "en": "Refer to a physiotherapist trained in pelvic pain. Therapy can include learning to relax these muscles when pain begins to interrupt the cycle of pain and muscle spasm."
+      },
+      "caution": {
+        "fr": "Si les muscles sont raccourcis, le relâchement seul peut être insuffisant. Les études spécifiques restent peu nombreuses.",
+        "en": "Relaxation alone may be insufficient if the muscles are shortened. Few studies have examined physiotherapy specifically for pelvic floor muscle pain."
+      },
+      "sources": [
+        {
+          "title": "European Association of Urology · EAU Chronic Pelvic Pain § 5",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+          "locator": {
+            "fr": "§ 5.1.1, douleur des muscles du plancher pelvien",
+            "en": "§ 5.1.1, pelvic floor muscle pain"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "ea65ecd866f69478976cdfb578df35665e7e525ec38aa291c1042b0fa75271a2"
+    },
+    {
+      "id": "pelvic-bladder-review",
+      "area": "pelvic",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment savoir si la prise en charge d’un syndrome douloureux vésical améliore le quotidien ?",
+        "en": "How can I tell whether bladder pain management is improving daily life?"
+      },
+      "answer": {
+        "fr": "L’Association européenne d’urologie recommande de mesurer les symptômes et la qualité de vie dès la première évaluation puis au suivi, avec des questionnaires validés.",
+        "en": "The European Association of Urology recommends measuring symptoms and quality of life with validated questionnaires at the initial assessment and during follow-up."
+      },
+      "action": {
+        "fr": "Définir ensemble le soulagement attendu. Comparer les résultats au bilan initial. Un journal peut préciser les liens entre douleur, passages aux toilettes, activités et prise d’antalgiques.",
+        "en": "Agree on what would count as meaningful relief. Compare results with baseline. A diary can show how pain relates to urination, activities and pain medication."
+      },
+      "caution": {
+        "fr": "Une douleur moins intense ne signifie pas toujours moins de gêne ou de détresse. Explorer séparément ces dimensions avant de conclure à une amélioration globale.",
+        "en": "Less pain does not always mean less distress or disability. Assess these separately before concluding that overall functioning has improved."
+      },
+      "sources": [
+        {
+          "title": "European Association of Urology · EAU Chronic Pelvic Pain § 4",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/diagnostic-evaluation",
+          "locator": {
+            "fr": "§§ 4.2.1 et 4.5.3, journal, scores et suivi de la douleur vésicale",
+            "en": "§§ 4.2.1 and 4.5.3, diary, symptom scores and bladder pain follow-up"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "9964a0ac0da1f9639efcbadff56cdd319bba8a27bc76814fc0b7e78352351616"
+    },
+    {
+      "id": "fatigue-recognition",
+      "area": "fatigue",
+      "need": "assess",
+      "question": {
+        "fr": "Devant une fatigue persistante chez l’adulte, quand évoquer une encéphalomyélite myalgique ou syndrome de fatigue chronique (EM/SFC) ?",
+        "en": "When should persistent fatigue in an adult raise suspicion of myalgic encephalomyelitis or chronic fatigue syndrome (ME/CFS)?"
+      },
+      "answer": {
+        "fr": "Le NICE invite à l’évoquer si quatre symptômes inexpliqués persistent au moins six semaines et limitent nettement les activités. La fatigue invalidante, sans surmenage, augmente à l’activité et cède peu au repos. S’y ajoutent sommeil perturbé ou non réparateur, difficultés de concentration ou de mémoire et malaise après effort.",
+        "en": "NICE suggests considering ME/CFS when four unexplained symptoms have persisted for at least six weeks and substantially limit activity. Disabling fatigue unrelated to overexertion worsens with activity and barely improves with rest. It occurs alongside disturbed or unrefreshing sleep, thinking or memory problems and post-exertional malaise."
+      },
+      "action": {
+        "fr": "Rechercher après un effort ordinaire une aggravation disproportionnée, souvent retardée, avec récupération prolongée. Examiner la personne et rechercher d’autres causes.",
+        "en": "Ask about disproportionate, often delayed worsening after ordinary activity and slow recovery. Examine the person and investigate other causes."
+      },
+      "caution": {
+        "fr": "Aucun test ne confirme l’EM/SFC. Le NICE retient trois mois de symptômes persistants pour le diagnostic, à confirmer en équipe spécialisée.",
+        "en": "No test confirms ME/CFS. NICE requires three months of persistent symptoms for diagnosis and recommends specialist team confirmation."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable",
+          "locator": {
+            "fr": "§ 1.2.1 à 1.2.3 et encadré 2, suspicion chez l’adulte. § 1.4.1 à 1.4.3, diagnostic et orientation.",
+            "en": "§§ 1.2.1–1.2.3 and box 2, suspicion in adults. §§ 1.4.1–1.4.3, diagnosis and referral."
+          },
+          "edition": "2021"
+        },
+        {
+          "title": "CDC · ME/CFS",
+          "url": "https://www.cdc.gov/me-cfs/hcp/clinical-care/treating-the-most-disruptive-symptoms-first-and-preventing-worsening-of-symptoms.html",
+          "locator": {
+            "fr": "Malaise après effort, premier paragraphe, effort physique ou mental et délai.",
+            "en": "Post-Exertional Malaise, first paragraph on physical or mental effort and timing."
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "CDC · Evaluation of ME/CFS",
+          "url": "https://www.cdc.gov/me-cfs/hcp/diagnosis-testing/evaluation-of-me-cfs.html",
+          "locator": {
+            "fr": "Stratégies d’évaluation, interrogatoire, examen et recherche d’autres maladies.",
+            "en": "Evaluation Strategies, history, examination and investigating other illnesses."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "89c7f7fc57448622fbc248fb592b8a0c9740bc2ccbb14291782722ab22898621"
+    },
+    {
+      "id": "fatigue-energy",
+      "area": "fatigue",
+      "need": "treat",
+      "question": {
+        "fr": "Quand une douche ou une tâche mentale aggrave les symptômes d’EM/SFC le lendemain, que proposer au quotidien ?",
+        "en": "What can help when a shower or a mental task makes ME/CFS symptoms worse the next day?"
+      },
+      "answer": {
+        "fr": "Aménager les activités avec la personne pour réduire le risque de malaise après effort. Cette aggravation des symptômes apparaît souvent 12 à 48 heures après une activité même légère et peut durer plusieurs jours.",
+        "en": "Plan daily activities with the person to reduce the risk of post-exertional malaise. Symptoms often worsen 12 to 48 hours after even minor activity and may persist for days."
+      },
+      "action": {
+        "fr": "Repérer les limites actuelles avec un journal simple des activités et des symptômes. Fractionner les tâches et prévoir des pauses avant l’épuisement.",
+        "en": "Use a simple activity and symptom diary to identify current limits. Break tasks into smaller steps and plan rest before exhaustion sets in."
+      },
+      "caution": {
+        "fr": "Les limites fluctuent. Vouloir rattraper les tâches en retard un bon jour peut déclencher une rechute.",
+        "en": "Limits fluctuate. Trying to catch up on unfinished tasks on a good day can trigger a relapse."
+      },
+      "sources": [
+        {
+          "title": "CDC · ME/CFS",
+          "url": "https://www.cdc.gov/me-cfs/hcp/clinical-care/treating-the-most-disruptive-symptoms-first-and-preventing-worsening-of-symptoms.html",
+          "locator": {
+            "fr": "Malaise après effort et planification des activités, délai, journal et fractionnement des tâches.",
+            "en": "Post-Exertional Malaise and Activity planning, onset, diaries and breaking down tasks."
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable",
+          "locator": {
+            "fr": "§ 1.11.2 à 1.11.5 et 1.11.7, gestion de l’énergie et repos anticipé.",
+            "en": "§§ 1.11.2–1.11.5 and 1.11.7, energy management and pre-emptive rest."
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "de9bd584f7406d6e01044e98fe0b18aad139b6c4155374dda6d2842a178a14ca"
+    },
+    {
+      "id": "fatigue-exercise",
+      "area": "fatigue",
+      "need": "adapt",
+      "question": {
+        "fr": "Une personne atteinte d’EM/SFC veut reprendre une activité physique. Faut-il prévoir une augmentation chaque semaine ?",
+        "en": "A person with ME/CFS wants to resume physical activity. Should I plan weekly increases?"
+      },
+      "answer": {
+        "fr": "Non. Le NICE écarte les programmes qui imposent une progression à intervalles fixes. Si la personne souhaite un programme, discuter du risque d’aggravation et solliciter un kinésithérapeute d’une équipe spécialisée en EM/SFC pour l’encadrer.",
+        "en": "No. NICE advises against programmes with fixed increases. If the person wants a programme, discuss the risk of worsening symptoms and arrange supervision by a physiotherapist from a specialist ME/CFS team."
+      },
+      "action": {
+        "fr": "Repérer ensemble le niveau d’activité qui n’aggrave pas les symptômes. Commencer en dessous et maintenir ce niveau avant d’envisager un ajustement.",
+        "en": "Agree on a level of activity that does not make symptoms worse. Start below it and maintain that level before considering any change."
+      },
+      "caution": {
+        "fr": "En cas de poussée, réduire l’activité. Après stabilisation, redéfinir le point de départ avec la personne quand elle se sent prête.",
+        "en": "During a flare, reduce activity. Once symptoms stabilise and the person feels ready, agree on a new starting point."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable",
+          "locator": {
+            "fr": "§ 1.11.9 à 1.11.16 et encadré 4, activité physique choisie, progression fixe exclue et conduite en cas de poussée.",
+            "en": "§§ 1.11.9–1.11.16 and box 4, optional activity programmes, exclusion of fixed increases and response to flares."
+          },
+          "edition": "2021"
+        },
+        {
+          "title": "CDC · ME/CFS",
+          "url": "https://www.cdc.gov/me-cfs/hcp/clinical-care/treating-the-most-disruptive-symptoms-first-and-preventing-worsening-of-symptoms.html",
+          "locator": {
+            "fr": "Planification des activités, limites individuelles et risques des programmes standards.",
+            "en": "Activity planning, personal limits and risks of standard exercise programmes."
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [],
+      "revision": "f6544cf52b80e8c0377e20e39ee754098f516bf4aa9fbfdef95173ac688d766c"
+    },
+    {
+      "id": "fatigue-reassessment",
+      "area": "fatigue",
+      "need": "refer",
+      "question": {
+        "fr": "Chez une personne atteinte d’EM/SFC, quand réévaluer une aggravation et solliciter l’équipe spécialisée ?",
+        "en": "When should I reassess worsening ME/CFS symptoms and involve the specialist team?"
+      },
+      "answer": {
+        "fr": "Tout symptôme nouveau ou modifié mérite une évaluation pour en rechercher la cause. Si les mesures convenues ne suffisent plus, reprendre contact avec le médecin référent ou l’équipe spécialisée.",
+        "en": "Assess any new or changed symptom to look for its cause. If the agreed measures are no longer enough, contact the primary care clinician or specialist team."
+      },
+      "action": {
+        "fr": "En cas de poussée, réduire temporairement les activités et surveiller l’évolution. Une aggravation marquée qui se prolonge peut correspondre à une rechute et nécessiter davantage de repos et une révision du plan de soins.",
+        "en": "During a flare, temporarily reduce activities and monitor symptoms. Marked worsening that persists may signal a relapse and require extra rest and a review of the care plan."
+      },
+      "caution": {
+        "fr": "Même après une période stable, une rechute reste possible. Attendre la résolution d’une poussée avant de retrouver le niveau d’activité habituel.",
+        "en": "A relapse can occur even after good symptom control. Wait until a flare has resolved before returning to usual activity levels."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable",
+          "locator": {
+            "fr": "§ 1.14.1 à 1.14.8, poussée, rechute et réévaluation. Voir notamment § 1.14.4 et 1.14.6.",
+            "en": "§§ 1.14.1–1.14.8, flares, relapse and reassessment. See especially §§ 1.14.4 and 1.14.6."
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "348bc410fbdee8cb1d81d80590831f17a3938402d8cf9934252b7c7082326235"
+    },
+    {
+      "id": "regional-pain-diagnostic",
+      "area": "regional-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Quand retenir un syndrome douloureux régional complexe (SDRC) devant une douleur persistante d’un membre ?",
+        "en": "When does persistent limb pain meet the criteria for complex regional pain syndrome (CRPS)?"
+      },
+      "sources": [
+        {
+          "title": "SFETD · Lille 10.3166/dea-2019-0074",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=5",
+          "locator": {
+            "fr": "p. 159, tableau 2, critères cliniques de Budapest 1 à 4",
+            "en": "p. 159, Table 2, Budapest clinical criteria 1–4"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "answer": {
+        "fr": "Le diagnostic est clinique. La douleur doit être continue et disproportionnée par rapport au facteur déclenchant. Aucune autre cause ne doit mieux expliquer le tableau.",
+        "en": "Diagnosis is clinical. Pain must be continuous and disproportionate to the triggering event. No other diagnosis should better explain the findings."
+      },
+      "action": {
+        "fr": "Explorer quatre domaines selon les critères de Budapest. Rechercher une sensibilité douloureuse accrue, des changements de couleur ou de température, un gonflement ou une transpiration inhabituelle, des troubles du mouvement ou des modifications de la peau ou des ongles.",
+        "en": "Check the four Budapest categories. Look for increased pain sensitivity, colour or temperature changes, swelling or altered sweating, and movement problems or changes to skin or nails."
+      },
+      "caution": {
+        "fr": "Il faut au moins un symptôme rapporté dans au moins trois domaines et au moins un signe constaté aujourd’hui dans deux domaines ou plus.",
+        "en": "The patient must report at least one symptom in at least three categories. Examination must also show at least one sign in two or more categories at this visit."
+      },
+      "revision": "c4fcef34a04152dd2caa92aa6e739de7f5a10eeaada4f4f0cf5bbe2513237287"
+    },
+    {
+      "id": "regional-pain-mobilisation",
+      "area": "regional-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Faut-il attendre que la douleur du SDRC disparaisse pour reprendre les mouvements ?",
+        "en": "Should movement wait until pain from CRPS has resolved?"
+      },
+      "sources": [
+        {
+          "title": "SFETD · Lille 10.3166/dea-2019-0074",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=3",
+          "locator": {
+            "fr": "p. 157, tableau 1, recommandations 7, 8a–8c2 et 9b",
+            "en": "p. 157, Table 1, recommendations 7, 8a–8c2 and 9b"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "answer": {
+        "fr": "Non. Si le membre bouge moins ou sert moins dans la vie quotidienne, proposer tôt une rééducation pour retrouver son usage habituel.",
+        "en": "No. If movement is restricted or the person uses the limb less in daily life, offer early rehabilitation to restore everyday use."
+      },
+      "action": {
+        "fr": "Choisir avec la personne des exercices de mobilité et des gestes du quotidien. Fractionner les activités et ajuster l’effort selon l’évolution des symptômes après les exercices.",
+        "en": "Work with the person to choose movement exercises and everyday tasks. Break activities into shorter periods and adjust the effort according to how symptoms change after exercise."
+      },
+      "caution": {
+        "fr": "Une hausse passagère des symptômes peut survenir. Une aggravation durable doit conduire à revoir l’intensité. Si les troubles s’aggravent au fil du temps, une équipe pluridisciplinaire est indiquée.",
+        "en": "Symptoms may increase briefly. Lasting worsening calls for a review of exercise intensity. If symptoms progressively worsen, rehabilitation should involve a multidisciplinary team."
+      },
+      "revision": "0c960430abf577112e907c7c174a976599ffa244e47230d7d1377ab29b56aec3"
+    },
+    {
+      "id": "regional-pain-suivi",
+      "area": "regional-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment décider de poursuivre ou de revoir le traitement de la douleur du SDRC ?",
+        "en": "How can we decide whether to continue or review pain treatment for CRPS?"
+      },
+      "sources": [
+        {
+          "title": "European Pain Federation · EFIC 10.1002/ejp.1362",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=8",
+          "locator": {
+            "fr": "p. 648, tableau 1, standards 4 et 10 à 13",
+            "en": "p. 648, Table 1, standards 4 and 10–13"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "answer": {
+        "fr": "Réévaluer ensemble le soulagement, l’usage du membre et les effets indésirables. Un médicament contre la douleur peut être mal toléré sans apporter de soulagement suffisant.",
+        "en": "Review pain relief, use of the limb and side effects together. A pain medicine can cause troublesome side effects without providing enough relief."
+      },
+      "action": {
+        "fr": "Comparer avec la consultation précédente les activités possibles à domicile et au travail, le sommeil et l’humeur. Revoir aussi le programme de rééducation avec la personne.",
+        "en": "Compare what the person can do at home and at work with the previous visit. Ask about changes in sleep and mood. Review the rehabilitation plan together."
+      },
+      "caution": {
+        "fr": "Définir à l’avance les critères d’arrêt. Si les bénéfices ne justifient plus la poursuite du médicament, prévoir avec le patient comment le réduire.",
+        "en": "Agree in advance when to stop medication. If the benefits no longer justify continuing it, plan with the patient how to reduce it."
+      },
+      "revision": "08169b870ecd71f654dca3793f8e94421e9c906bd4d079914b68b10b9d56ea52"
+    },
+    {
+      "id": "regional-pain-orientation",
+      "area": "regional-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Quand adresser une personne atteinte de SDRC à une équipe spécialisée ?",
+        "en": "When should someone with CRPS be referred for specialist care?"
+      },
+      "sources": [
+        {
+          "title": "SFETD · Lille 10.3166/dea-2019-0074",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=3",
+          "locator": {
+            "fr": "p. 157, tableau 1, recommandations 2 et 9a–9b",
+            "en": "p. 157, Table 1, recommendations 2 and 9a–9b"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "European Pain Federation · EFIC 10.1002/ejp.1362",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=5",
+          "locator": {
+            "fr": "p. 645, standard 5 et commentaire sur les deux mois",
+            "en": "p. 645, standard 5 and commentary on the two-month guide"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "answer": {
+        "fr": "Une forme sévère ou qui s’aggrave justifie une prise en charge par plusieurs professionnels en centre de réadaptation ou de la douleur.",
+        "en": "Severe or worsening symptoms call for a team of professionals at a rehabilitation or pain centre."
+      },
+      "action": {
+        "fr": "Rechercher une douleur intense, une perte importante de mobilité, une grande détresse ou des contractions musculaires imposant une posture anormale. Vérifier aussi si la douleur diminue et si l’usage du membre s’améliore.",
+        "en": "Check for severe pain, major loss of movement, marked distress or muscle contractions causing abnormal postures. Also check whether pain is easing and use of the limb is improving."
+      },
+      "caution": {
+        "fr": "Si douleur et fonction ne s’améliorent pas clairement dans les deux mois suivant le début du traitement malgré une rééducation bien suivie, engager l’orientation. Ne pas attendre ce délai indicatif dans les formes sévères.",
+        "en": "If pain and function show no clear improvement within two months of starting treatment despite active participation in rehabilitation, initiate referral. This time frame is a guide. Severe cases warrant earlier care."
+      },
+      "revision": "f030b6628375ecdaa9d93a84b25503922c2c5dc224bb638c19709e5335441206"
+    }
+  ]
+}

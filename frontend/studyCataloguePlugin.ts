@@ -150,6 +150,23 @@ export function studyCataloguePlugin() {
       }
       if (readings.size)
         throw new Error('Unknown physician studies: ' + [...readings.keys()].join(', '));
+      // These clinical summaries cite guidelines directly. Study links are
+      // optional further reading and never determine the clinical conclusion.
+      const practice = read('practiceReadings.json');
+      const clinicalIds = new Set<string>();
+      for (const { revision, ...card } of practice.readings) {
+        const digest = createHash('sha256')
+          .update(JSON.stringify([practice.date, practice.author, card]))
+          .digest('hex');
+        if (
+          digest !== revision ||
+          clinicalIds.has(card.id) ||
+          !card.sources.length ||
+          card.studies.some((slug: string) => !slugs.has(slug))
+        )
+          throw new Error('Review clinical reading and references for ' + card.id);
+        clinicalIds.add(card.id);
+      }
       for (const slug of Object.keys(extended)) {
         if (!slugs.has(slug)) throw new Error('Unlisted study subject ' + slug);
       }

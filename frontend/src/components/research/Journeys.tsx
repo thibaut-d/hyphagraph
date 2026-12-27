@@ -20,6 +20,7 @@ import { IndexedGuidance } from './IndexedGuidance';
 import type { StudyReading } from './studyReading';
 import { physicianNeed } from './physicianDiscovery';
 import { areas, tagged } from './discovery';
+import { studyPracticeLink } from './practiceNav';
 
 export function ReadingModes({ selection }: { selection?: StudyReading }) {
   const { t } = useTranslation();
@@ -42,6 +43,11 @@ export function ReadingModes({ selection }: { selection?: StudyReading }) {
         if (mode === 'physician') next.set('mode', mode);
         else {
           next.delete('mode');
+          if (!next.has('topic') && next.get('goal') === 'practice') {
+            next.delete('goal');
+            next.delete('facet');
+            next.delete('first');
+          }
           if (
             selection &&
             !selection.stale &&
@@ -154,6 +160,8 @@ export function Physician({
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const studyArea =
     selection && !selection.stale ? areas[tagged(selection.study).area][lang] : null;
+  const practice =
+    selection && !selection.stale ? studyPracticeLink(selection.study.slug, lang) : null;
   return (
     <>
       <ReadingNotice example={!!example || !!(selection && !selection.stale)} />
@@ -169,6 +177,15 @@ export function Physician({
             : (studyArea ?? title)}
       </Typography>
       <ReadingModes selection={selection} />
+      {practice && (
+        <Link
+          component={RouterLink}
+          to={practice.to}
+          sx={{ py: 1.25, minHeight: 44, fontWeight: 600 }}
+        >
+          {practice.label}
+        </Link>
+      )}
       <StudyPanel selection={selection} physician />
       <IndexedGuidance reading={reading} claims={claims} slug={slug} />
       <ReadingState request={publications} />

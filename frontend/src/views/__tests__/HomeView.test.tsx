@@ -200,15 +200,17 @@ describe("HomeView", () => {
     expect(container.querySelector('a[href*="area=migraine"][href*="goal=treatments"]')).toBeVisible();
   });
 
-  it("offers a clinical question before instrument-specific outcomes and keeps each result accessible", async () => {
+  it("puts the clinical decision before all study outcomes, including the rewritten ones", async () => {
     const { slug, entity } = studyTopics()[0];
     vi.mocked(entitiesApi.listEntities).mockResolvedValue({
       items: [{ slug, id: entity, status: "confirmed", created_at: "", updated_at: "" }],
       total: 1, limit: 6, offset: 0,
     });
     const {container} = renderView("/?mode=physician&area=fibromyalgia&goal=impact&facet=physical-function");
+    const clinical = await screen.findByText(/Does exercise help in fibromyalgia/);
+    expect(clinical).toBeVisible();
     const question = await screen.findByText(/What can a woman with fibromyalgia expect/);
-    expect(question).toBeVisible();
+    expect(question).not.toBeVisible();
     expect(question.closest("a")).toHaveAttribute("href", "/?mode=physician&topic=maximal-strength&area=fibromyalgia&goal=impact&facet=physical-function");
     expect(container.textContent).not.toContain("maximum strength in women");
     const detail = container.querySelector("details[data-study-details]")!;
@@ -216,6 +218,7 @@ describe("HomeView", () => {
     expect(precise).not.toBeVisible();
     fireEvent.click(detail.querySelector("summary")!);
     expect(precise).toBeVisible();
+    expect(question).toBeVisible();
   });
 
   const firstPath = "/?mode=physician&goal=consultation&facet=consultation-08";

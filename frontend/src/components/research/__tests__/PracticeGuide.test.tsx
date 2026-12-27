@@ -1,0 +1,118 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { areas, discoveryPath, tagged } from '../discovery';
+import { DiscoveryGuide } from '../DiscoveryGuide';
+import { PracticeMatches } from '../PracticeGuide';
+import { exerciseId, needs, practicePath, studyPracticeLink } from '../practiceNav';
+import { readings } from '../practiceReadings.json';
+import { studyTopics } from '../studyReading';
+const visibleText = (s: string) => s.replace(/\s+/gu, ' ');
+
+function visit(path: string, lang: 'fr' | 'en' = 'fr') {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <DiscoveryGuide
+        physician
+        lang={lang}
+        renderQuestions={(entries) => (
+          <details>
+            <summary>Studies</summary>
+            {entries.map((e) => (
+              <span key={e.slug}>{e.slug}</span>
+            ))}
+          </details>
+        )}
+        guidance={null}
+      />
+    </MemoryRouter>,
+  );
+}
+
+describe('Clinical decisions', () => {
+  it('covers the ten areas and preserves a route from every study', () => {
+    expect(new Set(readings.map((c) => c.area))).toEqual(new Set(Object.keys(areas)));
+    for (const c of readings) {
+      expect(needs.map((n) => n.id)).toContain(c.need);
+      expect(c.revision).toMatch(/^[a-f0-9]{64}$/);
+      for (const slug of c.studies) expect(tagged({ slug }).area).toBe(c.area);
+      for (const lang of ['fr', 'en'] as const) {
+        expect(c.question[lang]).toMatch(/\?$/);
+        for (const text of [c.answer, c.action, c.caution])
+          expect(text[lang].length).toBeGreaterThan(24);
+        for (const s of c.sources) {
+          expect(s.url).toMatch(/^https:\/\//);
+          expect(s.edition).toBeTruthy();
+          expect(s.locator[lang]).toBeTruthy();
+        }
+      }
+    }
+    for (const study of studyTopics())
+      expect(studyPracticeLink(study.slug, 'fr').to).toContain('area=' + tagged(study).area);
+  });
+  it.each(Object.keys(areas))('leads with practical questions on %s', async (area) => {
+    const { container } = visit(discoveryPath(true, { area }));
+    const first = readings.find((c) => c.area === area)!;
+    expect(await screen.findByText(visibleText(first.question.fr))).toBeVisible();
+    expect(container.querySelector('a[href*="topic="]')).toBeNull();
+    fireEvent.click(screen.getByText(visibleText(first.question.fr)));
+    expect(await screen.findByText(first.answer.fr)).toBeVisible();
+    expect(screen.getByText(first.caution.fr)).toBeVisible();
+    expect(
+      Array.from(container.querySelectorAll('article a'), (a) => a.getAttribute('href')),
+    ).toEqual(first.sources.map((s) => s.url));
+  });
+  it.each(['fr', 'en'] as const)(
+    'leads from exercise to dose, tolerance, tension and individual types in %s',
+    async (lang) => {
+      const area = 'fibromyalgia';
+      const { container } = visit(discoveryPath(true, { area, facet: exerciseId }), lang);
+      const main = readings.find((c) => c.id === exerciseId)!;
+      expect(await screen.findByText(visibleText(main.question[lang]))).toBeVisible();
+      for (const part of ['level', 'intolerance', 'tension', 'strength', 'walking', 'water']) {
+        const id = exerciseId + '-' + part;
+        const link = screen.getByText(
+          visibleText(readings.find((c) => c.id === id)!.question[lang]),
+        );
+        expect(link.closest('a')).toHaveAttribute('href', practicePath(area, id));
+      }
+      expect(screen.getByText('maximal-strength')).not.toBeVisible();
+      const training = container.querySelector('a[href*="facet=fibromyalgia-exercise-strength"]')!;
+      fireEvent.click(training);
+      expect(screen.getByText('maximal-strength')).not.toBeVisible();
+      fireEvent.click(screen.getByText('Studies'));
+      expect(screen.getByText('maximal-strength')).toBeVisible();
+    },
+  );
+  it.each(needs)('allows entry by $id and keeps the selected need', async (need) => {
+    const { container } = visit(practicePath('', need.id));
+    const first = readings.find((c) => c.need === need.id)!;
+    await screen.findByText(need.fr);
+    fireEvent.click(container.querySelector('a[href*="area=' + first.area + '"]')!);
+    expect(await screen.findByText(visibleText(first.question.fr))).toBeVisible();
+    fireEvent.click(screen.getByText(visibleText(first.question.fr)));
+    expect(await screen.findByText(first.action.fr)).toBeVisible();
+    expect(screen.getByText(need.fr).closest('a')).toHaveAttribute(
+      'href',
+      practicePath('', need.id),
+    );
+  });
+  it.each([
+    ['exercices doux', 'tension'],
+    ['force maximale', 'strength'],
+    ['fibromyalgie sévère', 'intolerance'],
+  ])('finds a clinical decision for %s', (term, part) => {
+    const { container } = render(
+      <MemoryRouter>
+        <PracticeMatches term={term} lang="fr" onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(
+      container.querySelector('a[href*="facet=fibromyalgia-exercise-' + part + '"]'),
+    ).toBeVisible();
+  });
+  it('rejects a link combining a different population and decision', async () => {
+    visit(practicePath('fatigue', exerciseId));
+    expect(await screen.findByText(/Parcours indisponible/)).toBeVisible();
+  });
+});

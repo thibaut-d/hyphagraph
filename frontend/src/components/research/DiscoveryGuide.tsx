@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Box } from '@mui/material';
 import Next from '@mui/icons-material/ChevronRightRounded';
@@ -8,6 +8,8 @@ import Trends from '@mui/icons-material/ShowChartRounded';
 import Safety from '@mui/icons-material/HealthAndSafetyOutlined';
 import Insights from '@mui/icons-material/BiotechOutlined';
 import Article from '@mui/icons-material/ArticleOutlined';
+import Refer from '@mui/icons-material/AltRouteRounded';
+import Adjust from '@mui/icons-material/TuneRounded';
 import {
   areas,
   discoveryPath,
@@ -19,12 +21,14 @@ import {
 } from './discovery';
 import { discoveryCopy } from './discoveryCopy';
 import physicianFacets from './physicianFacets.json';
-import { physicianExplanation } from './physicianReading';
+import { exerciseId, needs, practicePath } from './practiceNav';
 import type { StudyEntry } from './studyReading';
 import { ConsultationGuide, ConsultationLink } from './ConsultationGuide';
 import styles from './DiscoveryGuide.module.css';
 
 const icons = { treatments: Therapy, impact: Trends, risks: Safety, understanding: Insights };
+const PracticeGuide = lazy(() => import('./PracticeGuide'));
+const practiceIcons = [Trends, Therapy, Adjust, Refer];
 
 function Network() {
   return (
@@ -126,6 +130,40 @@ export function DiscoveryGuide({
   if (goal === 'consultation')
     return frame(<ConsultationGuide area={area} facet={facet} lang={lang} physician={physician} />);
   const consult = <ConsultationLink area={area} physician={physician} lang={lang} />;
+  const fr = lang === 'fr';
+  const practice = (id: string, children?: ReactNode) => (
+    <Suspense
+      fallback={<div role="status">{fr ? 'Chargement des questions…' : 'Loading questions…'}</div>}
+    >
+      <PracticeGuide
+        key={key}
+        lang={lang}
+        area={area}
+        facet={id}
+        first={first}
+        renderQuestions={renderQuestions}
+      >
+        {children}
+      </PracticeGuide>
+    </Suspense>
+  );
+  if (goal === 'practice')
+    return frame(
+      physician ? (
+        practice(facet)
+      ) : (
+        <>
+          <Link to={practicePath(area, facet, first)} className={styles.row}>
+            {x.doctorOnly}
+            <Next />
+          </Link>
+          <Link to={discoveryPath(false, { area })} className={styles.row}>
+            {x.subjects}
+            <Next />
+          </Link>
+        </>
+      ),
+    );
   if (invalid)
     return frame(
       <div role="status" className={styles.card}>
@@ -218,7 +256,7 @@ export function DiscoveryGuide({
             }
           >
             <span>{graph ? (a.graphLabel ?? a)[lang] : a[lang]}</span>
-            {!graph && <small>{x.count(byArea.get(id)!)}</small>}
+            {!graph && (!physician || !!goal) && <small>{x.count(byArea.get(id)!)}</small>}
             {graph ? <Arrow /> : <Next />}
           </Link>
         ))}
@@ -254,7 +292,6 @@ export function DiscoveryGuide({
   const list = (items: StudyEntry[]) => <div className={styles.card}>{renderQuestions(items)}</div>;
   const questions = routes.filter((item) => item.area === area);
   const grouping = !facet && results.length > 10 && facets.size > 1;
-  const studyOnly = physician && !results.some((entry) => physicianExplanation(entry.slug));
   const shortcut = !!area && !physician && graphCard;
   const themeJump = (
     <button
@@ -276,18 +313,42 @@ export function DiscoveryGuide({
             <h2>{x.needs}</h2>
             {themeJump}
           </div>
-          <div className={styles.lead}>
-            {physician ? (
-              <>
+          {physician ? (
+            <>
+              <div className={styles.needs}>
+                {needs.map((need, i) => {
+                  const Icon = practiceIcons[i];
+                  return (
+                    <Link
+                      key={need.id}
+                      to={practicePath('', need.id)}
+                      className={styles.need}
+                      data-goal={goals[i]}
+                    >
+                      <span className={styles.icon}>
+                        <Icon />
+                      </span>
+                      <span>
+                        <strong>{need[lang]}</strong>
+                        <small>{need.hint[lang]}</small>
+                      </span>
+                      <Next />
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className={styles.lead}>
                 {consult}
                 {careCard}
-              </>
-            ) : (
-              graphCard
-            )}
-          </div>
-          {needLinks}
-          {!physician && consult}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className={styles.lead}>{graphCard}</div>
+              {needLinks}
+              {consult}
+            </>
+          )}
         </div>
         <div>
           <div className={styles.sectionTitle}>
@@ -328,6 +389,38 @@ export function DiscoveryGuide({
         {graph && graphExample}
       </>,
     );
+  if (
+    physician &&
+    (route?.id === exerciseId ||
+      (area === 'fibromyalgia' && goal === 'treatments' && facet === 'exercise'))
+  )
+    return frame(
+      practice(
+        exerciseId,
+        list(
+          [...results].sort(
+            (a, b) => Number(a.slug === 'maximal-strength') - Number(b.slug === 'maximal-strength'),
+          ),
+        ),
+      ),
+    );
+  if (physician && !goal && !route)
+    return frame(
+      practice(
+        '',
+        <>
+          {area === 'fibromyalgia' && careCard}
+          <details className={styles.advanced}>
+            <summary>{fr ? 'Approfondir avec les études' : 'Explore the studies'}</summary>
+            {needLinks}
+            <Link className={styles.all} to={discoveryPath(true, { area, goal: 'all' })}>
+              {x.allInTopic}
+              <Arrow />
+            </Link>
+          </details>
+        </>,
+      ),
+    );
   if (!goal && !route && results.length > 1)
     return frame(
       <>
@@ -364,21 +457,21 @@ export function DiscoveryGuide({
               </>
             )}
             {consult}
-            {physician && area === 'fibromyalgia' ? careCard : shortcut}
+            {shortcut}
           </div>
         </div>
       </>,
     );
   return frame(
     <>
+      {physician && practice('')}
       {trail}
-      {!goal && !facet && consult}
       <div className={styles.sectionTitle}>
         <h3>
           {grouping
             ? x.refine
-            : studyOnly
-              ? lang === 'fr'
+            : physician
+              ? fr
                 ? 'Ce que les études ont mesuré'
                 : 'What the studies measured'
               : x.results}
@@ -411,7 +504,6 @@ export function DiscoveryGuide({
       ) : (
         list(results)
       )}
-      {physician && studyOnly && !grouping && !!goal && consult}
       {shortcut}
     </>,
   );
