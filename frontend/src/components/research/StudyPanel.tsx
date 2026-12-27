@@ -7,9 +7,9 @@ import { SectionCard } from '../ui';
 import { ArticlePassage } from './ArticlePassage';
 import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { opposed } from './researchSelection';
-import { studyFlags, studyNotices, type StudyReading } from './studyReading';
+import { studyFlags, type StudyReading } from './studyReading';
 import { StudyGuidance } from './StudyGuidance';
-import { StudyHistory } from './StudyHistory';
+import { StudyCautions, StudyHistory } from './StudyHistory';
 import { StudyAnchorNotice } from './StudyAnchorNotice';
 
 export function StudyPanel({
@@ -39,26 +39,12 @@ export function StudyPanel({
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const base = '/?' + topicQuery(study.slug, params);
   const { retracted, correction, flagged } = studyFlags(study);
-  const [limit, ...alerts] = studyNotices(study, lang);
   const limitation = (
     <Alert severity={retracted ? 'error' : 'warning'} role="note">
       {retracted && <Typography fontWeight={700}>{study.answer[lang]}</Typography>}
-      {limit}
-      {alerts.map((text) => (
-        <Typography variant="body2" mt={1} key={text}>
-          {text}
-        </Typography>
-      ))}
-      {retracted && (
-        <Link
-          sx={{ display: 'block', mt: 1 }}
-          href="https://pubmed.ncbi.nlm.nih.gov/38393296/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t('study.retraction')}
-        </Link>
-      )}
+      <Stack gap={1} sx={{ '& a': { display: 'flex', alignItems: 'center', minHeight: 44 } }}>
+        <StudyCautions study={study} lang={lang} />
+      </Stack>
       {correction && (
         <Link
           sx={{ display: 'block', mt: 1 }}
