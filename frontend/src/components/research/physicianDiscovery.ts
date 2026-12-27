@@ -63,24 +63,47 @@ export function matchingStudies(query: string, ids: string[]) {
   );
 }
 
-export function matchingExercises(query: string, cards: PhysicianExample[]) {
-  if (!query) return cards;
+function matchesNeed(query: string, entry: CareEntry, text: string) {
+  if (!query) return true;
   const requested = words(query).filter((word) =>
     Object.values(needs).some((terms) => words(terms).includes(word)),
   );
-  return cards.filter(
-    ({ entry, question, context, branches }) =>
-      requested.every((word) => words(needs[entry]).includes(word)) &&
-      matches(
-        query,
-        [
-          needs[entry],
-          question.fr,
-          question.en,
-          context.fr,
-          context.en,
-          ...branches.flatMap(({ label }) => [label.fr, label.en]),
-        ].join(' '),
-      ),
+  return (
+    requested.every((word) => words(needs[entry]).includes(word)) &&
+    matches(query, needs[entry] + ' ' + text)
+  );
+}
+
+// These pairs only open the graph. The public inference supplies any passages.
+const contexts = [
+  { entry: 'diagnosis', topic: 'fibromyalgia', context: 'fibromyalgia-rapid-screening-tool' },
+  { entry: 'treatment', topic: 'fibromyalgia', context: 'physical-activity' },
+  { entry: 'referral', topic: 'chronic-pain', context: 'pain-management' },
+  { entry: 'followup', topic: 'fibromyalgia', context: 'patient-reported-outcomes' },
+] as const;
+
+export function physicianNeed(topic: string, context: string | null) {
+  return contexts.find((pair) => pair.topic === topic && pair.context === context)?.entry;
+}
+
+export function matchingNeeds(query: string, question: (entry: CareEntry) => string) {
+  return contexts.filter(({ entry, topic, context }) =>
+    matchesNeed(query, entry, [topic, context, question(entry)].join(' ')),
+  );
+}
+
+export function matchingExercises(query: string, cards: PhysicianExample[]) {
+  return cards.filter(({ entry, question, context, branches }) =>
+    matchesNeed(
+      query,
+      entry,
+      [
+        question.fr,
+        question.en,
+        context.fr,
+        context.en,
+        ...branches.flatMap(({ label }) => [label.fr, label.en]),
+      ].join(' '),
+    ),
   );
 }

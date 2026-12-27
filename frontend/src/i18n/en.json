@@ -736,10 +736,18 @@
     "stale": "This revision or option is unavailable. Select an entry to read the current card.",
     "warning": "AI-generated content without human validation."
   },
+  "physicianNeeds": {
+    "title": "HAS guidance by clinical task",
+    "scope": "These questions open graph passages about adult fibromyalgia or the chronic pain pathway.",
+    "diagnosis": "What is the role of FiRST in fibromyalgia screening?",
+    "treatment": "What is the role of physical activity in fibromyalgia?",
+    "referral": "When is level 2 or 3 referral considered for chronic pain?",
+    "followup": "Which tools can be shared with a patient to monitor fibromyalgia?"
+  },
   "physicianFind": {
     "label": "Search by topic or clinical task",
-    "example": "Low back pain, IBS, referral, fibromyalgia follow-up…",
-    "intro": "Explore studies by topic or choose a clinical task for a HAS exercise. These readings cannot guide individual care.",
+    "example": "Back pain, IBS, referral…",
+    "intro": "Explore guidance by clinical task and studies by topic. These readings cannot guide individual care.",
     "paths": "HAS exercises by clinical task",
     "pathInfo": "These fictional cases illustrate guidance. Published cards appear separately when available.",
     "noExercise": "No HAS exercise matches these terms.",
@@ -747,7 +755,7 @@
     "questions": "Study questions",
     "hint": "Open a question to check the findings and their limitations against the articles.",
     "other": "Other concepts in the corpus",
-    "noQuestion": "No prepared question matches these terms. You can still search the corpus.",
+    "noQuestion": "No study summary matches these terms. You can still search the full corpus.",
     "noOther": "No other concepts found.",
     "next": "Switch to Researcher to explore available findings and their sources for this topic. A study alone cannot establish a recommendation.",
     "graph": "See topic results in Researcher mode",

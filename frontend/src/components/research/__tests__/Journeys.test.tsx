@@ -65,6 +65,11 @@ function Location() {
   return <output>{useLocation().search}</output>;
 }
 describe('Research and clinical reading', () => {
+  it('uses the question title only for the exact graph pair', async () => {
+    topic('fibromyalgia', '&context=fibromyalgia-rapid-screening-tool');
+    expect(await screen.findByRole('heading', { name: 'physicianNeeds.diagnosis' })).toBeVisible();
+    expect(screen.queryByText('Sourced statement')).toBeNull();
+  });
   it('keeps the query and exact topic when no physician reading is available', async () => {
     topic('chronic-migraine', '&q=migraine');
     expect(await screen.findByText('journeys.unavailable')).toBeVisible();
