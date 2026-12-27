@@ -343,6 +343,8 @@
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
   "draftCorrection": {
+    "start": "Draft a correction privately or send it to a reviewer.",
+    "continue": "Resume my draft",
     "title": "My draft corrections",
     "onlyMe": "Only you can see this. No request has been sent.",
     "save": "Save as draft",

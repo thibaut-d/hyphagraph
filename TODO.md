@@ -1,5 +1,7 @@
 ## Private correction drafts · implementation plan
 
+- [ ] ALG-CORE-17b · `frontend/src/components/research/Contribute.tsx:88`. Reopening a saved finding offered a blank form. Offer the active draft from Contribute for this account and relation revision only. Verify reopening, cross-account isolation and anonymous access.
+
 - [ ] ALG-CORE-17a · `backend/app/services/finding_request.py` and `frontend/src/components/research/Contribute.tsx`. Store author-only versions in a separate additive table. A missing reviewer on a sent request can mean a deleted account, so never infer draft status from it. Resume through Prepare, explicitly share only the last saved text and recheck evidence and ownership in the send transaction. Exercise stale sources, competing writes, account isolation, migration round trip and mobile handoff. Run the suites and migrate dev before the public release. No change to graph evidence or decision authority.
 
 ## Targeted correction handoff · 27 December 2026 UTC

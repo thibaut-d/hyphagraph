@@ -124,8 +124,10 @@ async def preview(data: Target, journal: ResearchReviewService = Depends(reviews
 
 
 @router.get("/requests/drafts")
-async def drafts(journal: ResearchReviewService = Depends(reviews)) -> list[DraftRead]:
-    return await FindingRequests(journal).drafts()
+async def drafts(
+    revision: UUID | None = None, journal: ResearchReviewService = Depends(reviews)
+) -> list[DraftRead]:
+    return await FindingRequests(journal).drafts(revision)
 
 
 @router.get("/requests/drafts/{draft_id}/history")
