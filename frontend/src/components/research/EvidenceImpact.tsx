@@ -108,7 +108,14 @@ export function ImpactQueue({ items, library }: { items: ReviewEntry[]; library:
       <Stack gap={2} divider={<Divider />}>
         {queue.map((group) => (
           <Stack key={group[0].change.source_id} gap={1}>
-            <Publication change={group[0].change} compact />
+            <Publication
+              change={{
+                ...group[0].change,
+                fields: [...new Set(group.flatMap((row) => row.change.fields))],
+                finding_changed: group.some((row) => row.change.finding_changed),
+              }}
+              compact
+            />
             <Typography variant="body2" fontWeight={700}>
               {t(key + 'selections', { count: group.length })} ·{' '}
               {t(key + 'cards', { count: group.filter((row) => row.review?.has_card).length })}
