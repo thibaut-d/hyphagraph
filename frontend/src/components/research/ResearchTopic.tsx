@@ -12,6 +12,7 @@ import {
   Button,
   Checkbox,
   Divider,
+  LinearProgress,
   FormControlLabel,
   ListItemButton,
   Stack,
@@ -45,7 +46,7 @@ import { WorkingSelection, OpenSelection } from './WorkingSelection';
 import { WorkSummary } from './WorkSummary';
 import { Physician, ReadingModes } from './Journeys';
 import { StudyPanel } from './StudyPanel';
-import { studyFlags, studyReading } from './studyReading';
+import { loadStudy, studyFlags, studyReading, studyTopics, type StudyDetail } from './studyReading';
 
 export function ResearchTopic({ topic }: { topic: string }) {
   const [params] = useSearchParams();
@@ -60,6 +61,14 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   const catalogue = params.get('catalog');
   const researchDetail =
     params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
+  // Start the one matching bundle alongside the API. UUID search results and
+  // named links share the same index. The graph remains usable on chunk failure.
+  const entry = !work && studyTopics().find((s) => s.slug === topic || s.entity === topic);
+  const detail = useAsyncResource({
+    enabled: !!entry,
+    deps: [entry],
+    load: () => (entry ? loadStudy(entry) : Promise.resolve(null)),
+  });
   useEffect(() => {
     document.scrollingElement?.scrollTo?.(0, 0);
   }, []);
@@ -72,6 +81,8 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
       return { entity, reading };
     },
   });
+  const awaitQuestion =
+    detail.loading && (params.get('mode') === 'physician' || params.get('view') === 'question');
   return (
     <Stack gap={2} sx={{ mx: 'auto', maxWidth: 1050, overflowWrap: 'anywhere' }}>
       {params.get('fromReview') && (
@@ -117,11 +128,21 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
         </Stack>
       )}
       <ReadingState request={request} />
+      {detail.loading && !request.loading && <LinearProgress aria-label={t('common.loading')} />}
+      {detail.error && (
+        <Alert
+          severity="error"
+          action={<Button onClick={() => window.location.reload()}>{t('study.reload')}</Button>}
+        >
+          {t('study.loadError')}
+        </Alert>
+      )}
       {request.data && (
         <WorkingSelection entity={request.data.reading.entity_id}>
-          {!request.loading && (
+          {!request.loading && !awaitQuestion && (
             <TopicDocuments context={params.get('context') ?? ''}>
               <Groups
+                detail={detail.data?.slug === request.data.entity.slug ? detail.data : null}
                 reading={request.data.reading}
                 slug={request.data.entity.slug}
                 onOpen={request.reload}
@@ -148,10 +169,12 @@ function showStudy() {
 }
 
 function Groups({
+  detail,
   reading,
   slug,
   onOpen,
 }: {
+  detail: StudyDetail | null;
   reading: InferenceRead;
   slug: string;
   onOpen: () => void;
@@ -215,14 +238,17 @@ function Groups({
     for (const key of ['layer', 'against', 'panel']) next.delete(key);
     update(next);
   };
+  const studyAnchor = hash === '#topic-study' && !!detail;
   useEffect(() => {
-    if (hash === '#topic-study' && document.getElementById('topic-study')) return showStudy();
+    if (studyAnchor && document.getElementById('topic-study')) return showStudy();
     document.scrollingElement?.scrollTo?.(0, 0);
-  }, [active, comparing, outcome, relation, mode, graph, hash, questionView]);
+  }, [active, comparing, outcome, relation, mode, graph, hash, questionView, studyAnchor]);
 
+  const study = studyReading(detail, reading, params);
   if (params.get('mode') === 'physician')
     return (
       <Physician
+        selection={study}
         slug={slug}
         title={name(slug) + (context ? ' × ' + name(context) : '')}
         reading={reading}
@@ -232,7 +258,6 @@ function Groups({
   if (params.get('work') === '1')
     return <WorkSummary reading={reading} subject={name(slug)} onOpen={onOpen} />;
 
-  const study = studyReading(slug, reading, params);
   const title = name(slug) + (context ? ' × ' + name(context) : '');
   const mapOpen = !active && graph;
   const flags = study && !study.stale ? studyFlags(study.study) : undefined;

@@ -7,7 +7,7 @@ import { SectionCard } from '../ui';
 import { ArticlePassage } from './ArticlePassage';
 import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { opposed } from './researchSelection';
-import { studyFlags, type StudyReading } from './studyReading';
+import { studyFlags, studyNotices, type StudyReading } from './studyReading';
 import { StudyGuidance } from './StudyGuidance';
 import { StudyHistory } from './StudyHistory';
 
@@ -30,13 +30,14 @@ export function StudyPanel({
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const base = '/?' + topicQuery(study.slug, params);
   const { retracted, correction, flagged } = studyFlags(study);
+  const [limit, ...alerts] = studyNotices(study, lang);
   const limitation = (
     <Alert severity={retracted ? 'error' : 'warning'} role="note">
       {retracted && <Typography fontWeight={700}>{study.answer[lang]}</Typography>}
-      {study.limits[lang]}
-      {study.alerts?.map((warning) => (
-        <Typography variant="body2" mt={1} key={warning.fr}>
-          {warning[lang]}
+      {limit}
+      {alerts.map((text) => (
+        <Typography variant="body2" mt={1} key={text}>
+          {text}
         </Typography>
       ))}
       {retracted && (
@@ -64,7 +65,11 @@ export function StudyPanel({
 
   const references = (
     <Stack gap={1} key={study.slug}>
-      <StudyGuidance slug={study.slug} compilation={study.compilation.outputSha256} />
+      <StudyGuidance
+        slug={study.slug}
+        compilation={study.compilation.outputSha256}
+        batch={study.guidance}
+      />
       <StudyHistory selection={selection} />
     </Stack>
   );

@@ -1,0 +1,113 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const catalogue = 'virtual:study-catalogue';
+const batchPrefix = 'virtual:study-lot-';
+type Label = { slug: string };
+type Topic = Label & { entity: string; question: { fr: string; en: string } };
+
+// Derive the public search index from the same files as the detailed readings.
+// Each dynamic import receives a content hash from Rollup. No second catalogue
+// to refresh when an input, access link or publication history changes.
+export function studyCataloguePlugin() {
+  let directory = '';
+  const batches = new Map<string, string>();
+  return {
+    name: 'study-catalogue',
+    configResolved(config: { root: string }) {
+      directory = join(config.root, 'src/components/research');
+    },
+    resolveId(id: string) {
+      if (id === catalogue || id.startsWith(batchPrefix)) return '\0' + id;
+    },
+    load(this: { addWatchFile: (file: string) => void }, id: string) {
+      if (id.startsWith('\0' + batchPrefix)) {
+        const batch = batches.get(id.slice(1));
+        if (!batch) throw new Error('Unlisted study batch ' + id);
+        return 'export default ' + batch;
+      }
+      if (id !== '\0' + catalogue) return;
+      const files = readdirSync(directory);
+      const read = (name: string) => {
+        const file = join(directory, name);
+        this.addWatchFile(file);
+        return JSON.parse(readFileSync(file, 'utf8'));
+      };
+      const extended = files.includes('studySubjectsExtended.json')
+        ? read('studySubjectsExtended.json')
+        : {};
+      const access: Label[] = read('guideAccess.json');
+      const bookshelf: Label[] = read('niceBookshelf.json');
+      const history: Label[] = read('studyPublicHistory.json');
+      const names = files
+        .filter((name) => /^studySelections(?:Suite\d*)?\.json$/.test(name))
+        .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+      if (!names.length) throw new Error('Missing study catalogue');
+      const slugs = new Set<string>(),
+        entities = new Set<string>();
+      const index = [];
+      const loaders = [];
+      batches.clear();
+      for (const name of names) {
+        const suffix = name.slice('studySelections'.length, -5);
+        const number = Number(suffix.replace('Suite', '') || (suffix ? 1 : 0));
+        const selection = read(name);
+        const guide = read('studyGuidelines' + suffix + '.json');
+        if (!selection.outputSha256 || guide.compilationSha256 !== selection.outputSha256)
+          throw new Error('Guidance compilation mismatch in ' + name);
+        const key = batchPrefix + number;
+        if (batches.has(key)) throw new Error('Duplicate study batch ' + name);
+        const members = new Set<string>();
+        for (const { slug, entity, question } of selection.topics as Topic[]) {
+          if (
+            !slug ||
+            !entity ||
+            !question.fr ||
+            !question.en ||
+            slugs.has(slug) ||
+            entities.has(entity)
+          )
+            throw new Error('Missing or ambiguous question in ' + name + ': ' + slug);
+          if (
+            number >= 14 &&
+            (!extended[slug]?.fr ||
+              !extended[slug]?.en ||
+              typeof extended[slug].aliases !== 'string')
+          )
+            throw new Error('Missing search terms for ' + slug);
+          slugs.add(slug);
+          entities.add(entity);
+          members.add(slug);
+          index.push({ slug, entity, question, batch: number });
+        }
+        const belongs = (item: Label) => members.has(item.slug);
+        if (!guide.entries.every(belongs)) throw new Error('Unknown guidance topic in ' + name);
+        batches.set(
+          key,
+          JSON.stringify({
+            selection,
+            guide: {
+              ...guide,
+              access: access.filter(belongs),
+              bookshelf: bookshelf.filter(belongs),
+            },
+            history: history.filter(belongs),
+          }),
+        );
+        loaders.push(number + ':()=>import(' + JSON.stringify(key) + ')');
+      }
+      for (const slug of Object.keys(extended)) {
+        if (!slugs.has(slug)) throw new Error('Unlisted study subject ' + slug);
+      }
+      return (
+        'export const topics=' +
+        JSON.stringify(index) +
+        ';export const extended=' +
+        JSON.stringify(extended) +
+        ';export const loaders={' +
+        loaders.join(',') +
+        '}'
+      );
+    },
+  };
+}

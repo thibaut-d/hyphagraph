@@ -16,7 +16,7 @@ import { CardLinks } from './PublishedCards';
 import { ExampleSources } from './PhysicianPathways';
 import { StudyPanel } from './StudyPanel';
 import { IndexedGuidance } from './IndexedGuidance';
-import { studyReading, type StudyReading } from './studyReading';
+import type { StudyReading } from './studyReading';
 import { physicianNeed } from './physicianDiscovery';
 
 export function ReadingModes({ selection }: { selection?: StudyReading }) {
@@ -72,11 +72,13 @@ export function EditorialLinks() {
 }
 
 export function Physician({
+  selection = null,
   slug,
   title,
   reading,
   claims,
 }: {
+  selection?: StudyReading;
   slug: string;
   title: string;
   reading: InferenceRead;
@@ -86,7 +88,6 @@ export function Physician({
   const { t, i18n } = useTranslation();
   const context = params.get('context');
   const need = physicianNeed(slug, context);
-  const selection = studyReading(slug, reading, params);
   const examples = useAsyncResource({ deps: [], load: listPhysicianExamples });
   const publications = useAsyncResource({
     deps: [reading.entity_id],

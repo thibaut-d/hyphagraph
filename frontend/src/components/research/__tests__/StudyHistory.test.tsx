@@ -7,7 +7,8 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from '../../../i18n';
 import type { InferenceRead } from '../../../types/inference';
 import { StudyHistory } from '../StudyHistory';
-import { studyFor, studyReading, type StudyReading } from '../studyReading';
+import { studyFor } from './allStudies';
+import { studyReading, type StudyReading } from '../studyReading';
 import publicHistory from '../studyPublicHistory.json';
 import selections from '../studySelections.json';
 import extra from '../studySelectionsSuite5.json';
@@ -56,7 +57,7 @@ function pair(study: (typeof selections.topics)[number] | (typeof extra.topics)[
         .map((pin) => pin.relation),
     })),
   } as unknown as InferenceRead;
-  return studyReading(study.slug, reading, new URLSearchParams());
+  return studyReading(studyFor(study.slug, study.entity)!, reading, new URLSearchParams());
 }
 function show(selection: StudyReading, lang = 'fr', entry = '/') {
   return render(
@@ -89,7 +90,9 @@ describe('Public study history', () => {
     fireEvent.click(screen.getByText(fr.title));
     expect(await screen.findByText(fr.timeline)).toBeVisible();
     expect(screen.getByText(fr.changes.first)).toBeVisible();
-    expect(screen.getByText(/Référence ajoutée · Recommandation.*ASAS–EULAR · 2022/)).toBeVisible();
+    expect(
+      screen.getByText(/Référence ajoutée · Repère de contexte · ASAS–EULAR · 2022/),
+    ).toBeVisible();
     expect(screen.getByText(fr.changes.pdf + ' 11')).toBeVisible();
     expect(screen.getByText(fr.sameFindings)).toBeVisible();
     expect(container.querySelector('time')).toHaveAttribute(

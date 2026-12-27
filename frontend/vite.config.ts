@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { studyCataloguePlugin } from "./studyCataloguePlugin";
 
 const additionalAllowedHosts = (
   process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS ?? ""
@@ -15,7 +16,7 @@ const additionalAllowedHosts = (
 const apiProxyTarget = process.env.__VITE_API_PROXY_TARGET?.trim();
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), studyCataloguePlugin()],
   server: {
     port: 3000,
     allowedHosts:

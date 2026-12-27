@@ -783,9 +783,9 @@
     "assessmentScope": "This HAS assessment describes the role of the medicine. The numerical comparisons come from the meta-analysis.",
     "added": "Reference added on {{date}} after the studies were compiled. The check applies to the cited edition.",
     "direct": "Guidance on the intervention",
-    "context": "Related guidance",
+    "context": "Contextual reference",
     "directScope": "This guidance addresses the intervention studied. The estimates come from the meta-analyses.",
-    "contextScope": "This guidance provides context without directly answering the question. The estimates come from the meta-analyses.",
+    "contextScope": "This reference provides context without directly answering the question. The estimates come from the meta-analyses.",
     "limits": "Scope and limits",
     "open": "Open source · {{source}}",
     "checked": "Guidance reference checked by AI without human validation",
@@ -799,6 +799,8 @@
     "publisher": "The publisher may require a browser check or restrict access to the full text."
   },
   "study": {
+    "loadError": "The study question, its selected findings and references could not be loaded.",
+    "reload": "Reload page",
     "scope": "Two findings selected by AI without human validation or individual advice",
     "changed": "The selected revisions or passages have changed. The AI reading is unavailable. See the current graph results.",
     "pair": "Review both findings",

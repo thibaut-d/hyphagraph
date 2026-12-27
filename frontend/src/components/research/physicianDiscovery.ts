@@ -1,6 +1,7 @@
 import type { CareEntry, PhysicianExample } from '../../api/physicianExamples';
 import { studyTopics } from './studyReading';
 import { studySubject } from './studySubject';
+import { extended } from 'virtual:study-catalogue';
 
 // These terms only link to a question. studyReading still checks the exact
 // graph identity, revisions and excerpts before displaying either result.
@@ -70,14 +71,20 @@ function words(text: string) {
     .filter(Boolean);
 }
 
-function matches(query: string, text: string) {
-  const tokens = words(query).filter(
+function searchTokens(query: string) {
+  return words(query).filter(
     (word) =>
       !['de', 'des', 'le', 'la', 'du', 'les', 'l', 'd', 'un', 'une', 'the', 'of', 'for'].includes(
         word,
       ),
   );
-  const terms = words(text);
+}
+
+function matches(query: string, text: string) {
+  return matchesTokens(searchTokens(query), words(text));
+}
+
+function matchesTokens(tokens: string[], terms: string[]) {
   return (
     tokens.length > 0 &&
     tokens.every((token) =>
@@ -86,30 +93,38 @@ function matches(query: string, text: string) {
   );
 }
 
+// Normalize long bilingual labels once, only when the visitor starts searching.
+const searchable = new WeakMap<object, string[]>();
+function studyTerms(study: ReturnType<typeof studyTopics>[number]) {
+  let terms = searchable.get(study);
+  if (!terms) {
+    const { slug, question } = study;
+    terms = words(
+      [
+        slug,
+        topics[slug],
+        extended[slug]?.aliases,
+        studySubject(slug, 'fr'),
+        studySubject(slug, 'en'),
+        question.fr,
+        question.en,
+      ].join(' '),
+    );
+    searchable.set(study, terms);
+  }
+  return terms;
+}
+
 export function matchingStudies(query: string, ids: string[]) {
   if (!query) return [];
-  const topic = words(query)
-    .filter(
-      (word) =>
-        !['traiter', 'diagnostiquer', 'orienter', 'suivre', 'treat', 'diagnose', 'refer'].includes(
-          word,
-        ),
-    )
-    .join(' ');
-  return studyTopics().filter(
-    ({ entity, slug, question }) =>
-      ids.includes(entity) ||
-      matches(
-        topic,
-        [
-          slug,
-          topics[slug],
-          studySubject(slug, 'fr'),
-          studySubject(slug, 'en'),
-          question.fr,
-          question.en,
-        ].join(' '),
+  const tokens = searchTokens(query).filter(
+    (word) =>
+      !['traiter', 'diagnostiquer', 'orienter', 'suivre', 'treat', 'diagnose', 'refer'].includes(
+        word,
       ),
+  );
+  return studyTopics().filter(
+    (study) => ids.includes(study.entity) || matchesTokens(tokens, studyTerms(study)),
   );
 }
 
