@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { DocumentMemory } from './documentMemory';
 import {
   Alert,
   Box,
@@ -184,10 +185,18 @@ function DocumentGroup({
 
 function Documents({ items, x, focus }: { items: IndexedStatement[]; x: Labels; focus?: string }) {
   const { state } = useLocation();
+  const memory = useContext(DocumentMemory);
+  const save = memory?.save;
+  const context = memory?.context ?? '';
   const saved =
-    focus && items.length > groupSize ? documentFilters(state?.guidanceFilters) : undefined;
+    items.length > groupSize
+      ? (memory?.saved?.filters ?? (focus ? documentFilters(state?.guidanceFilters) : undefined))
+      : undefined;
   const [query, setQuery] = useState(saved?.search ?? '');
   const [selectedType, setType] = useState(saved?.kind ?? '');
+  useEffect(() => {
+    save?.({ context, filters: { search: query, kind: selectedType }, focus });
+  }, [context, save, query, selectedType, focus]);
   const ids = Array.from(new Set(items.map((item) => item.source)));
   const request = useAsyncResource({ deps: [ids.join(',')], load: () => getSourcesBatch(ids) });
   useEffect(() => {
@@ -295,8 +304,10 @@ function GuidancePanel({ items, slug }: { items: IndexedStatement[]; slug: strin
   const { i18n } = useTranslation();
   const x = i18n.language.startsWith('fr') ? fr : en;
   const { state } = useLocation();
-  const focus = items.find((item) => item.relation === state?.guidanceFocus)?.relation;
-  const [open, setOpen] = useState(!!focus);
+  const memory = useContext(DocumentMemory)?.saved;
+  const target = state?.guidanceFocus ?? memory?.focus;
+  const focus = items.find((item) => item.relation === target)?.relation;
+  const [open, setOpen] = useState(!!focus || !!memory?.filters?.search || !!memory?.filters?.kind);
   return (
     <SectionCard>
       <Box

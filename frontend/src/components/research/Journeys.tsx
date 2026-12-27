@@ -16,10 +16,10 @@ import { CardLinks } from './PublishedCards';
 import { ExampleSources } from './PhysicianPathways';
 import { StudyPanel } from './StudyPanel';
 import { IndexedGuidance } from './IndexedGuidance';
-import { studyReading } from './studyReading';
+import { studyReading, type StudyReading } from './studyReading';
 import { physicianNeed } from './physicianDiscovery';
 
-export function ReadingModes() {
+export function ReadingModes({ selection }: { selection?: StudyReading }) {
   const { t } = useTranslation();
   const [params, update] = useSearchParams();
   return (
@@ -31,7 +31,17 @@ export function ReadingModes() {
       onChange={(_, mode) => {
         const next = new URLSearchParams(params);
         if (mode === 'physician') next.set('mode', mode);
-        else next.delete('mode');
+        else {
+          next.delete('mode');
+          if (
+            selection &&
+            !selection.stale &&
+            selection.focus < 0 &&
+            !['view', 'node', 'nodeRole', 'groupPage'].some((key) => params.has(key))
+          ) {
+            next.set('view', 'question');
+          }
+        }
         update(next);
       }}
     >
@@ -141,7 +151,7 @@ export function Physician({
       >
         {example ? example.pair.question[lang] : need ? t('physicianNeeds.' + need) : title}
       </Typography>
-      <ReadingModes />
+      <ReadingModes selection={selection} />
       <StudyPanel selection={selection} physician />
       <IndexedGuidance reading={reading} claims={claims} slug={slug} />
       <ReadingState request={publications} />

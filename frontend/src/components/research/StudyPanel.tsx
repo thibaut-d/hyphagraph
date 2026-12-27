@@ -5,7 +5,7 @@ import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SectionCard } from '../ui';
 import { ArticlePassage } from './ArticlePassage';
-import { topicQuery } from './topicNavigation';
+import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { opposed } from './researchSelection';
 import { studyFlags, type StudyReading } from './studyReading';
 import { StudyGuidance } from './StudyGuidance';
@@ -14,9 +14,13 @@ import { StudyHistory } from './StudyHistory';
 export function StudyPanel({
   selection,
   physician = false,
+  questionGraph = false,
+  picked,
 }: {
   selection: StudyReading;
   physician?: boolean;
+  questionGraph?: boolean;
+  picked?: string;
 }) {
   const { t, i18n } = useTranslation();
   const [params] = useSearchParams();
@@ -95,13 +99,16 @@ export function StudyPanel({
           }}
         >
           {results.map(({ pin, row, location, claim }, index) => {
-            const active = focus === index;
+            const active = focus === index || picked === pin.relation;
             return (
               <Stack
                 key={pin.relation}
+                id={'finding-' + pin.relation}
+                tabIndex={-1}
                 spacing={1}
                 sx={{
                   minWidth: 0,
+                  scrollMarginTop: 96,
                   bgcolor: 'action.hover',
                   borderRadius: 2,
                   p: 2,
@@ -109,6 +116,14 @@ export function StudyPanel({
                   borderColor: active ? 'primary.main' : 'divider',
                 }}
               >
+                {questionGraph && (
+                  <Button
+                    sx={{ alignSelf: 'start' }}
+                    onClick={() => focusQuestionPart('question-graph')}
+                  >
+                    {t('topicGraph.back')}
+                  </Button>
+                )}
                 <Typography component="h4" variant="subtitle1" fontWeight={700}>
                   {index + 1} · {pin.author} ({pin.year}) · {pin.timeframe[lang]}
                 </Typography>
@@ -128,7 +143,13 @@ export function StudyPanel({
                   {t('study.article')} · {pin.locator[lang]}{' '}
                   <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
                 </Link>
-                {!physician && <ArticlePassage article={location} relation={row} />}
+                {!physician && (
+                  <ArticlePassage
+                    article={location}
+                    relation={row}
+                    expanded={questionGraph ? active : undefined}
+                  />
+                )}
                 <Box sx={{ flex: 1 }} />
                 <Button
                   component={RouterLink}
