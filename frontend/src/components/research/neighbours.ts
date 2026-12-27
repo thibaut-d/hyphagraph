@@ -21,16 +21,8 @@ export interface Branch {
   relation: RelationRead;
 }
 
-// Only the recorded roles establish membership. The filtered claim set limits the
-// neighbourhood but its pooled participants and free-text comparators are not edges.
-export function neighbours(
-  reading: InferenceRead,
-  claims: ClaimInference[],
-  current: RelationRead,
-  via: string,
-): Branch[] {
-  const hasNode = (r: RelationRead) => r.roles.some((role) => role.entity_id === via);
-  if (!via || !hasNode(current)) return [];
+// A row must resolve to one relation and one claim before it can form an edge.
+export function uniqueBranches(reading: InferenceRead, claims: ClaimInference[]) {
   const indexed = new Map<string, RelationRead | null>();
   for (const r of Object.values(reading.relations_by_kind).flat()) {
     indexed.set(r.id, indexed.has(r.id) ? null : r);
@@ -39,10 +31,23 @@ export function neighbours(
   for (const claim of claims) {
     for (const id of claim.relation_ids) {
       const relation = indexed.get(id);
-      if (!relation || id === current.id || !hasNode(relation)) continue;
+      if (!relation) continue;
       eligible.set(id, eligible.has(id) ? null : { claim, relation });
     }
   }
+  return Array.from(eligible.values()).filter((b): b is Branch => b !== null);
+}
+
+// Only recorded roles establish membership. Pooled participants and free-text
+// comparators are not edges.
+export function neighbours(
+  reading: InferenceRead,
+  claims: ClaimInference[],
+  current: RelationRead,
+  via: string,
+): Branch[] {
+  const hasNode = (r: RelationRead) => r.roles.some((role) => role.entity_id === via);
+  if (!via || !hasNode(current)) return [];
   // Show different participant sets before repetitions, preserving API order
   // within each tier. No ordering by result, weight, or strength of evidence.
   const signature = (r: RelationRead) =>
@@ -50,8 +55,8 @@ export function neighbours(
   const seen = new Set([signature(current)]);
   const distinct: Branch[] = [],
     repeated: Branch[] = [];
-  for (const branch of eligible.values()) {
-    if (!branch) continue;
+  for (const branch of uniqueBranches(reading, claims)) {
+    if (branch.relation.id === current.id || !hasNode(branch.relation)) continue;
     const key = signature(branch.relation);
     (seen.has(key) ? repeated : distinct).push(branch);
     seen.add(key);

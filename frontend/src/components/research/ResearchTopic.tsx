@@ -1,22 +1,30 @@
 import { useEffect, useState } from 'react';
-import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { physicianSelection } from './physicianLinks';
 import { topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
   Autocomplete,
+  Box,
   Button,
   Checkbox,
   Divider,
   FormControlLabel,
   ListItemButton,
   Stack,
+  ToggleButton,
+  ToggleButtonGroup,
   TextField,
   Typography,
 } from '@mui/material';
 import Back from '@mui/icons-material/ArrowBackRounded';
 import Next from '@mui/icons-material/ChevronRightRounded';
+import Hub from '@mui/icons-material/HubRounded';
+import Filters from '@mui/icons-material/TuneRounded';
+import List from '@mui/icons-material/FormatListBulletedRounded';
+import { TopicGraph } from './TopicGraph';
+import { clearNode, graphView } from './topicIndex';
 import { getEntity } from '../../api/entities';
 import { getInferenceForEntity } from '../../api/inferences';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
@@ -28,14 +36,14 @@ import { SectionCard } from '../ui';
 import { ResearchEvidence } from './ResearchEvidence';
 
 import { ReadingState } from './ReadingState';
-import { filterClaims } from './researchSelection';
+import { filterClaims, opposed } from './researchSelection';
 import { outcomeIndex } from './outcomeIndex';
 import { OutcomeSummary } from './OutcomeSummary';
 import { WorkingSelection, OpenSelection } from './WorkingSelection';
 import { WorkSummary } from './WorkSummary';
 import { Physician, ReadingModes } from './Journeys';
 import { StudyPanel } from './StudyPanel';
-import { studyReading } from './studyReading';
+import { studyFlags, studyReading } from './studyReading';
 
 export function ResearchTopic({ topic }: { topic: string }) {
   const [params] = useSearchParams();
@@ -120,6 +128,12 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   );
 }
 
+function showStudy() {
+  const panel = document.getElementById('topic-study');
+  panel?.focus({ preventScroll: true });
+  panel?.scrollIntoView?.({ block: 'start' });
+}
+
 function Groups({
   reading,
   slug,
@@ -138,7 +152,9 @@ function Groups({
   const relation = params.get('relation');
   const mode = params.get('mode');
   const comparing = params.get('layer') === 'compare';
+  const { hash } = useLocation();
   const [limit, setLimit] = useState(12);
+  const [filters, setFilters] = useState(false);
   const claims = reading.claim_inferences ?? [];
   const flagged = new Set(
     Object.values(reading.relations_by_kind)
@@ -158,8 +174,9 @@ function Groups({
     .sort((a, b) => name(a).localeCompare(name(b), lang));
   const matches = filterClaims(claims, context, conflicts);
   const outcome = params.get('outcome');
+  const graph = graphView(params);
   const outcomes =
-    active || params.get('mode') === 'physician' || params.get('work') === '1'
+    graph || active || params.get('mode') === 'physician' || params.get('work') === '1'
       ? []
       : outcomeIndex(reading, matches, slug, context);
   const selected = matches.find((c) => c.claim_id === active);
@@ -167,7 +184,12 @@ function Groups({
     const next = new URLSearchParams(params);
     for (const k of ['claim', 'relation', 'layer', 'against', 'panel', 'via', 'branch'])
       next.delete(k);
-    if (key === 'context' || key === 'opposed') next.delete('outcome');
+    if (key === 'context' || key === 'opposed') {
+      next.delete('outcome');
+      clearNode(next);
+    }
+    if (key === 'view') next.delete('outcome');
+    if (key === 'outcome' && !value) next.set('view', 'list');
     if (value) next.set(key, value);
     else next.delete(key);
     update(next);
@@ -178,8 +200,9 @@ function Groups({
     update(next);
   };
   useEffect(() => {
+    if (hash === '#topic-study' && document.getElementById('topic-study')) return showStudy();
     document.scrollingElement?.scrollTo?.(0, 0);
-  }, [active, comparing, outcome, relation, mode]);
+  }, [active, comparing, outcome, relation, mode, graph, hash]);
 
   if (params.get('mode') === 'physician')
     return (
@@ -193,27 +216,95 @@ function Groups({
   if (params.get('work') === '1')
     return <WorkSummary reading={reading} subject={name(slug)} onOpen={onOpen} />;
 
+  const study = studyReading(slug, reading, params);
+  const title = name(slug) + (context ? ' × ' + name(context) : '');
+  const mapOpen = !active && graph;
+  const flags = study && !study.stale ? studyFlags(study.study) : undefined;
+  const divergent = matches.filter(opposed).length;
   return (
     <>
-      <Typography
-        variant="h4"
-        component="h1"
-        sx={{ fontSize: { xs: comparing ? 21 : 24, sm: 30 }, textWrap: 'balance' }}
+      <Stack
+        direction={{ xs: 'column', md: 'row' }}
+        gap={1}
+        alignItems={{ md: 'center' }}
+        justifyContent="space-between"
       >
-        {name(slug)}
-        {context && ' × ' + name(context)}
-      </Typography>
-      <ReadingModes />
-      <StudyPanel selection={studyReading(slug, reading, params)} />
-      <OpenSelection library />
+        <Typography
+          variant="h4"
+          component="h1"
+          sx={{ fontSize: { xs: comparing ? 21 : 24, sm: 30 }, textWrap: 'balance' }}
+        >
+          {title}
+        </Typography>
+        <Box sx={{ width: { md: 330 }, flexShrink: 0 }}>
+          <ReadingModes />
+        </Box>
+      </Stack>
+      {!active && (
+        <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
+          <ToggleButtonGroup
+            exclusive
+            size="small"
+            color="primary"
+            value={graph ? 'graph' : 'list'}
+            aria-label={t('topicGraph.display')}
+            onChange={(_, view) => {
+              if (view) change('view', view === 'list' ? 'list' : null);
+            }}
+          >
+            <ToggleButton value="graph" sx={{ gap: 0.75, minHeight: 42, px: 1.5 }}>
+              <Hub fontSize="small" />
+              {t('topicGraph.title')}
+            </ToggleButton>
+            <ToggleButton value="list" sx={{ gap: 0.75, minHeight: 42, px: 1.5 }}>
+              <List fontSize="small" />
+              {t('topicGraph.list')}
+            </ToggleButton>
+          </ToggleButtonGroup>
+          {graph && (
+            <Button
+              startIcon={<Filters />}
+              aria-expanded={filters}
+              onClick={() => setFilters(!filters)}
+              sx={{ minHeight: 42 }}
+            >
+              {t('topicGraph.filters')}
+              {context || conflicts ? ' · ' + (Number(!!context) + Number(conflicts)) : ''}
+            </Button>
+          )}
+          <OpenSelection library />
+          {mapOpen && study && !study.stale && (
+            <Button
+              sx={{ ml: { sm: 'auto' }, minHeight: 42 }}
+              color={flags?.retracted ? 'error' : flags?.flagged ? 'warning' : 'primary'}
+              onClick={showStudy}
+            >
+              {t('topicGraph.study')}
+              {flags?.retracted
+                ? ' · ' + t('topicGraph.retraction')
+                : flags?.flagged
+                  ? ' · ' + t('topicGraph.notes')
+                  : ''}
+            </Button>
+          )}
+        </Stack>
+      )}
+      {(!mapOpen || study?.stale) && <StudyPanel selection={study} />}
       {active ? (
         <>
+          <OpenSelection library />
           <Button
             sx={{ alignSelf: 'start' }}
             startIcon={<Back />}
             onClick={comparing && selected ? backToSummary : () => change('claim', null)}
           >
-            {t(comparing && selected ? 'research.backSummary' : 'research.back')}
+            {t(
+              comparing && selected
+                ? 'research.backSummary'
+                : graph
+                  ? 'topicGraph.back'
+                  : 'research.back',
+            )}
           </Button>
           {selected ? (
             <ResearchEvidence
@@ -229,9 +320,10 @@ function Groups({
         </>
       ) : (
         <>
-          {(!outcome || outcome === 'all') && (
+          {(!graph || filters) && (!outcome || outcome === 'all') && (
             <Stack direction={{ xs: 'column', sm: 'row' }} gap={1.5} alignItems={{ sm: 'center' }}>
               <Autocomplete
+                size="small"
                 sx={{ flex: 1, bgcolor: 'background.paper', borderRadius: 3 }}
                 options={options}
                 value={context || null}
@@ -256,7 +348,26 @@ function Groups({
               />
             </Stack>
           )}
-          {outcome !== 'all' && (outcomes.length > 0 || outcome) ? (
+          {graph ? (
+            <>
+              <TopicGraph
+                reading={reading}
+                matches={matches}
+                title={title}
+                context={context}
+                flagged={flagged}
+                showAll={() => change('outcome', 'all')}
+                divergent={divergent}
+                setContext={(key) => change('context', key)}
+                toggleDivergent={() => change('opposed', conflicts ? null : '1')}
+              />
+              {study && !study.stale && (
+                <Box id="topic-study" tabIndex={-1} sx={{ scrollMarginTop: 96 }}>
+                  <StudyPanel selection={study} />
+                </Box>
+              )}
+            </>
+          ) : outcome !== 'all' && (outcomes.length > 0 || outcome) ? (
             <OutcomeSummary rows={outcomes} total={matches.length} change={change} />
           ) : (
             <>
