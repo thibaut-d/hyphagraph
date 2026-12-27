@@ -36,6 +36,7 @@ import { PractitionerCard } from './PractitionerCard';
 import { ReviewCorrection } from './ReviewCorrection';
 import { ReusePanel } from './ReusePanel';
 import { FieldChanges } from './GraphField';
+import { CheckCorrection, CardOutcome } from './CheckCorrection';
 import { Dossier, Dossiers, Requests } from './EditorialTasks';
 import { CorrectionDrafts } from './CorrectionDrafts';
 
@@ -213,6 +214,13 @@ function ReviewPage({ id }: { id: string }) {
   if (!request.data || request.loading) return <ReadingState request={request} />;
   const { item, reading } = request.data;
   const { version, decision } = item;
+  const checking =
+    !!version.field_edits?.length &&
+    item.received &&
+    !decision &&
+    !item.changed &&
+    !item.passage_hold &&
+    !!item.field_review;
   const eligible = !item.changed && item.action !== 'revise' && !version.field_edits?.length;
   if (eligible && params.has('reuse')) return <ReusePanel id={id} back={reviewPath(item)} />;
   const hasCard = item.cards.length > 0;
@@ -249,6 +257,9 @@ function ReviewPage({ id }: { id: string }) {
         item.changed && <Alert severity="warning">{t('reviewGraph.changed')}</Alert>
       )}
       {item.passage_hold && !decision && <Alert severity="warning">{t('passage.hold')}</Alert>}
+      {checking && item.field_review && (
+        <CheckCorrection item={item} context={item.field_review} reload={request.reload} />
+      )}
       {decision && (
         <SectionCard>
           <Stack gap={1}>
@@ -256,7 +267,8 @@ function ReviewPage({ id }: { id: string }) {
               {t('reviewGraph.reason')} · {date.format(new Date(decision.created_at))}
             </Typography>
             <Typography sx={{ whiteSpace: 'pre-wrap' }}>{decision.reason}</Typography>
-            {decision.action === 'ready' && (
+            {item.field_review?.recorded && <CardOutcome context={item.field_review} />}
+            {decision.action === 'ready' && !item.field_review?.recorded && (
               <Typography variant="body2">{t('reviewGraph.limit')}</Typography>
             )}
           </Stack>
@@ -324,7 +336,7 @@ function ReviewPage({ id }: { id: string }) {
         edits={version.field_edits}
         correction={item.changed ? null : item.correction}
       >
-        {item.received && !decision && !item.changed && (
+        {item.received && !decision && !item.changed && !checking && (
           <DecisionForm item={item} reload={request.reload} />
         )}
       </ResolvedSummary>
@@ -345,16 +357,7 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
     if (!action || !reason.trim() || busy) return;
     setBusy(true);
     try {
-      if (item.version.field_edits?.length && action === 'ready') {
-        await researchReviews.decide(
-          item.id,
-          action,
-          reason.trim(),
-          item.correction?.parent_id,
-          item.version.readings?.map((r) => r.evidence.pin.relation),
-          item.version.field_edits.map((e) => e.evidence.pin.relation),
-        );
-      } else if (item.version.readings?.length && action === 'ready') {
+      if (item.version.readings?.length && action === 'ready') {
         await researchReviews.decide(
           item.id,
           action,
@@ -391,19 +394,17 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
             control={<Radio />}
             label={t('reviewGraph.ask')}
           />
-          {!item.changed && !item.passage_hold && (
+          {!item.changed && !item.passage_hold && !item.version.field_edits?.length && (
             <FormControlLabel
               disabled={busy}
               value="ready"
               control={<Radio />}
               label={t(
-                item.version.field_edits?.length
-                  ? 'graphEdit.accept'
-                  : item.version.readings?.length
-                    ? 'selectionReading.clear'
-                    : item.correction
-                      ? 'correction.accept'
-                      : 'reviewGraph.allow',
+                item.version.readings?.length
+                  ? 'selectionReading.clear'
+                  : item.correction
+                    ? 'correction.accept'
+                    : 'reviewGraph.allow',
               )}
             />
           )}

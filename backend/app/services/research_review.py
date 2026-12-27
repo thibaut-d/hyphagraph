@@ -26,6 +26,7 @@ from app.schemas.research_review import (
     Correction,
     DecideCard,
     DecisionCommand,
+    FieldReview,
     RecordedDecision,
     Resubmission,
     ReviewDetail,
@@ -34,6 +35,7 @@ from app.schemas.research_review import (
     Submission,
 )
 from app.services import practitioner_card
+from app.services.field_review import prepare_check, verify_check
 from app.services.finding_evidence import current_evidence
 from app.services.publication_passages import digest
 from app.services.research_graph import (
@@ -400,8 +402,15 @@ class ResearchReviewService:
         snapshot = await self.graphs.snapshot(graph, revision)
         stored = await self.db.get(ResearchCorrection, review.id)
         correction = Correction.model_validate(stored) if stored else None
+        check = (
+            FieldReview.model_validate(decision.field_check)
+            if decision and decision.field_check
+            else None
+        )
         try:
             current, _ = await self._context(snapshot)
+            if snapshot.field_edits and not decision:
+                check = await prepare_check(self.db, review, snapshot)
         except ChangedEvidence:
             current = None
         result = self._detail(review, snapshot, decision, current, graph.owner_id, correction)
@@ -444,7 +453,20 @@ class ResearchReviewService:
                     "Selected extraction conflicts with the original passage",
                 )
         if command:
+            if command.action == "ready" and snapshot.field_edits:
+                reviewer = await self.db.get(User, self.actor)
+                if (
+                    not reviewer
+                    or not reviewer.is_active
+                    or not reviewer.is_verified
+                    or self.actor == graph.owner_id
+                ):
+                    raise _conflict()
+                verify_check(check, command.field_check)
+            elif command.field_check:
+                raise AppException(422, ErrorCode.VALIDATION_ERROR, "Unexpected field check")
             decision = ResearchDecision(
+                field_check=check.model_dump(mode="json") if check and check.recorded else None,
                 review_id=review.id,
                 actor_id=self.actor,
                 action=command.action,
@@ -453,6 +475,7 @@ class ResearchReviewService:
             self.db.add(decision)
             await self.db.flush()
             result = self._detail(review, snapshot, decision, current, graph.owner_id, correction)
+        result.field_review = check if not decision or decision.field_check else None
         if decision and decision.action == "revise":
             result.resubmitted_id = await self.db.scalar(
                 select(ResearchCorrection.review_id).where(

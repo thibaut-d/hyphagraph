@@ -104,7 +104,32 @@ export interface Comparison {
   opinion: RecordedOpinion | null;
 }
 
+export interface CardAssessment {
+  draft: string;
+  verdict: 'retain' | 'revise' | 'uncertain';
+  reason: string;
+}
+
+export interface FieldCheck {
+  token: string;
+  checked_relations: string[];
+  assessments: CardAssessment[];
+}
+
+export interface FieldReview {
+  token: string;
+  fragments: Record<string, { row: string; excerpt: string }[]>;
+  prior_cards: (CardText & {
+    id: string;
+    number: number;
+    review_id: string;
+    graph_version: number;
+  })[];
+  recorded: FieldCheck | null;
+}
+
 export interface ReviewDetail extends ReviewEntry {
+  field_review?: FieldReview | null;
   opinions?: RecordedOpinion[];
   can_correct?: boolean;
   resubmitted_id?: string | null;
@@ -150,6 +175,7 @@ export const researchReviews = {
     acceptCorrectionFor?: string,
     acceptReadings?: string[],
     acceptFields?: string[],
+    fieldCheck?: FieldCheck,
   ) =>
     post(item(id) + '/decision', {
       action,
@@ -157,6 +183,7 @@ export const researchReviews = {
       accept_correction_for: acceptCorrectionFor,
       accept_readings: acceptReadings,
       accept_fields: acceptFields,
+      field_check: fieldCheck,
     }),
 };
 

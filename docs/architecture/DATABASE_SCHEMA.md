@@ -4,6 +4,12 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Review of corrected fields (060_field_checks)
+
+A nullable JSON column on `research_decisions` records a source check only on new clearances of graphs with field edits. Each recorded check contains the exact prior submitted card text identified by the originating opinion (if any), the displayed source fragments, the acknowledged relation IDs and the independent assessment of each card. The server binds these to the immutable field edits and the review ID by a digest, and recomputes the context before accepting the decision. Actor, time and graph rationale live on the decision. Existing decisions remain unchanged. Downgrading discards these checks.
+
+The original submission must concern the same graph, version and reviewer. A private draft is never included. A returned graph needs no source confirmation. No graph decision creates a card, updates a publication or grants editorial approval.
+
 ## Working graph field edits (059)
 
 `research_graph_revisions.field_edits` is a nullable list. A field edit binds a single selected relation to its exact source and relation revisions, server-read qualifier, replacement, rationale, supporting location, timestamp, author, originating review, reviewer, earlier edition and opinion token. New private successors reference their parent. Ordinary selection revisions carry changes only on identical retained pins and editions. Reassessment leaves affected historical readings behind.

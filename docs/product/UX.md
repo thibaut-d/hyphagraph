@@ -8,6 +8,12 @@ Prepare lists the signed-in user's graphs, submissions and outgoing requests. Re
 
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
+### Reviewing a corrected graph
+
+From the received selection, open the supporting passage, check the corrected qualifier against the original and either return the graph or clear it for drafting. If a previously submitted card was part of the original comparison, assess its actual text separately. Keep, revise and seek another opinion require a reason and have no default. Save both assessments together. The original card remains a historical record. The reviewer can reopen the precise text and the graph history after reloading.
+
+Source excerpts are short, curated navigation aids in `backend/data/field_review_fragments.json`. Match the indexed article digest, PMID, PMCID, correction field and block. The independent [PMC XML](https://pmc-oa-opendata.s3.amazonaws.com/PMC8820460.1/PMC8820460.1.xml) used to verify the two Time Point cells has its own byte digest. For other passages, show the supplied location without inventing a quotation. A confirmation records the reviewer's statement, not proof of reading an external website.
+
 ### Correcting a working graph after a comparison
 
 When a reviewer requests a graph revision, Prepare offers Correct graph on the affected shared review. Choose a retained result and edit its time point, comparator or outcome measure. The original value remains visible. A prior wording on the same field and supporting location can prefill the form. Check the paper and record a reason. The locator is an author annotation.

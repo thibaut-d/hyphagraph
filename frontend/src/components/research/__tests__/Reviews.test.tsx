@@ -130,6 +130,78 @@ async function open(data: ReviewDetail) {
 
 describe('reviewing a submitted version', () => {
   beforeEach(() => vi.clearAllMocks());
+  it('checks the article, then records graph clearance and an independent card assessment', async () => {
+    const version = {
+      ...item.version,
+      number: 2,
+      field_edits: [
+        {
+          evidence: linkedVersion.readings[0].evidence,
+          original: 'After treatment',
+          field: 'timeframe' as const,
+          value: 'After first visit',
+          reason: 'Visit dates',
+          support: { label: 'Table 1' },
+          opinion_token: 'opinion',
+          review_id: 'parent',
+          reviewer_id: 'viewer',
+          author_id: 'author',
+          based_on: 1,
+          previous_source: 'old',
+          created_at: item.submitted_at,
+        },
+      ],
+    };
+    const prior = {
+      id: 'prior',
+      question: 'Which endpoint?',
+      scope: 'Trials',
+      wording: 'Last visit',
+      limits: 'Starts vary',
+      number: 1,
+      graph_version: 1,
+      review_id: 'parent',
+    };
+    const context = {
+      token: 'check',
+      fragments: { r: [{ row: 'First trial', excerpt: 'first session' }] },
+      prior_cards: [prior],
+      recorded: null,
+    };
+    await open({ ...item, version, field_review: context });
+    expect(screen.queryByText('reviewGraph.record')).toBeNull();
+    fireEvent.click(screen.getByText('fieldCheck.start'));
+    expect(await screen.findByText('first session')).toBeVisible();
+    expect(screen.getByText('fieldCheck.toGraph')).toBeDisabled();
+    fireEvent.click(screen.getByLabelText('fieldCheck.confirm'));
+    fireEvent.click(screen.getByText('fieldCheck.toGraph'));
+    fireEvent.click(screen.getByLabelText('fieldCheck.ready'));
+    fireEvent.change(screen.getByLabelText('fieldCheck.why'), { target: { value: 'Dates match' } });
+    fireEvent.click(screen.getByText('fieldCheck.toCard'));
+    expect(screen.getByText('Starts vary')).toBeVisible();
+    expect(screen.getByText('fieldCheck.record')).toBeDisabled();
+    fireEvent.click(screen.getByLabelText('fieldCheck.revise'));
+    fireEvent.change(screen.getByLabelText('fieldCheck.whyCard'), {
+      target: { value: 'Explain timing' },
+    });
+    fireEvent.click(screen.getByText('fieldCheck.record'));
+    await waitFor(() =>
+      expect(researchReviews.decide).toHaveBeenCalledWith(
+        'review',
+        'ready',
+        'Dates match',
+        undefined,
+        undefined,
+        ['r'],
+        {
+          token: 'check',
+          checked_relations: ['r'],
+          assessments: [{ draft: 'prior', verdict: 'revise', reason: 'Explain timing' }],
+        },
+      ),
+    );
+  });
+
   it('asks the reviewer to explicitly clear a reading without disclosing unrelated exchanges', async () => {
     await open({ ...item, version: linkedVersion });
     expect(screen.getByText('Last visit per trial')).toBeVisible();

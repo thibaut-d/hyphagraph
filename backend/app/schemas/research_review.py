@@ -7,8 +7,8 @@ from uuid import UUID
 from pydantic import Field, StringConstraints
 
 from app.schemas.base import Schema
-from app.schemas.evidence_comparison import RecordedOpinion
-from app.schemas.passage import PassageRead
+from app.schemas.evidence_comparison import Impact, RecordedOpinion
+from app.schemas.passage import Digest, PassageRead
 from app.schemas.research_graph import GraphSnapshot, GraphVersion
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -27,7 +27,20 @@ class Decision(Schema):
     reason: Text = Field(max_length=2000)
 
 
+class CardAssessment(Schema):
+    draft: UUID
+    verdict: Impact
+    reason: Text = Field(max_length=1200)
+
+
+class FieldCheck(Schema):
+    token: Digest
+    checked_relations: list[UUID] = Field(min_length=1)
+    assessments: list[CardAssessment]
+
+
 class DecisionCommand(Decision):
+    field_check: FieldCheck | None = None
     accept_fields: list[UUID] = Field(default_factory=list)
     accept_readings: list[UUID] = Field(default_factory=list)
     accept_correction_for: UUID | None = None
@@ -68,6 +81,25 @@ class CardText(Schema):
     scope: Text = Field(max_length=500)
     wording: Text = Field(max_length=1200)
     limits: Text = Field(max_length=900)
+
+
+class PriorCard(CardText):
+    id: UUID
+    number: int
+    review_id: UUID
+    graph_version: int
+
+
+class SourceFragment(Schema):
+    row: str
+    excerpt: str
+
+
+class FieldReview(Schema):
+    token: Digest
+    fragments: dict[UUID, list[SourceFragment]]
+    prior_cards: list[PriorCard]
+    recorded: FieldCheck | None = None
 
 
 class SaveCard(CardText):
@@ -118,6 +150,7 @@ class ReviewEntry(Schema):
 
 
 class ReviewDetail(ReviewEntry):
+    field_review: FieldReview | None = None
     opinions: list[RecordedOpinion] = Field(default_factory=list)
     version: GraphSnapshot
     author_id: UUID | None

@@ -1,3 +1,11 @@
+## Reviewing a corrected graph and the prior card
+
+- [x] ALG-CORE-33 · Resolve the source and previously submitted card on the server. Bind both checks to the independent reviewer's private decision. Reject stale, incomplete and mismatched checks.
+- [x] ALG-CORE-34 · Lead from the original publication through the graph decision to a separate card relevance assessment. Preserve the prior card and display the recorded reasons.
+- [ ] ALG-CORE-35 · Exercise both accounts and replay the Zheng and Zhou example in an isolated database. Check mobile layout, authorization, history after reload, targeted tests and migration rollback. Hand off to Integration without switching environments.
+
+Assumptions and risks · A test reviewer can clear the graph for drafting only. No clinical approval, publication, shared data changes or automatic transfer of a prior card. Never expose a private draft or treat a locator as proof.
+
 ## Correcting a selected graph field after comparison · 27 December 2026 UTC
 
 - [x] ALG-CORE-30 · [Working graph field edits](docs/architecture/DATABASE_SCHEMA.md#working-graph-field-edits-059). The owner can create a private revision from a revision opinion with the current source, exact pin, original qualifier, replacement, support and reason. Source changes block submission. Original evidence and earlier decisions remain intact.
@@ -8,7 +16,7 @@ Mobile handoff · [Zheng and Zhou, 2022](https://pmc.ncbi.nlm.nih.gov/articles/P
 
 Capture bundle for Integration · `.temp/workbench/core/ALG-CORE-32-mobile.html` in the main workspace. Local review artifacts only. The original source row is `d14-dev-row-context.png`. The edit, graph, send, reviewer and audit screenshots use the `d14c-dev-` prefix in the same folder. Here “dev” is the isolated instance. The ten embedded captures loaded at 320, 390, 820 and 1366 px. The isolated containers, temporary database, network and verified archive were removed after the replay. The code commit is present in local integration history at `b6f58e81`. The rehearsal did not run against that combined schema.
 
-- [ ] ALG-CORE-32a · Handoff only · `frontend/src/components/research/EvidenceImpact.tsx:233`. Opening the original review from the submitted successor still shows a generic instruction to wait for submission. The new review is present in the inbox. Use historical language on the predecessor or point to the successor only when the viewer has a grant. Do not disclose private successors.
+- [x] ALG-CORE-32a · Prior reviews use read-only language and disclose no private successors.
 
 ## Comparing evidence editions in review · 27 December 2026 UTC
 

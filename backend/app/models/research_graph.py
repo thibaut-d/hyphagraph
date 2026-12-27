@@ -181,6 +181,8 @@ class ResearchCorrection(Base):
 class ResearchDecision(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "research_decisions"
 
+    field_check: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
     review_id: Mapped[UUID] = mapped_column(ForeignKey("research_reviews.id"), unique=True)
     actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     action: Mapped[str] = mapped_column(String(20))
