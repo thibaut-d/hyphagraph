@@ -1,8 +1,10 @@
 import { apiFetch } from './client';
+import type { DocumentExtractionPreview } from '../types/extraction';
 import type { CardText } from './researchReviews';
 import type { PhysicianExample } from './physicianExamples';
 
 export interface PublicationPlan {
+  extract_revision?: string | null;
   title: string;
   fingerprint: string;
   topics: { id: string; label: string; count: number }[];
@@ -68,6 +70,11 @@ const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
+  extractAbstract: (source: string, revision: string) =>
+    apiFetch<{ preview: DocumentExtractionPreview; omitted: number }>(
+      publication(source) + '/extraction/' + encodeURIComponent(revision),
+      { method: 'POST' },
+    ),
   inspectPublication: (source: string) => apiFetch<PublicationPlan>(publication(source)),
   preparePublication: (
     source: string,

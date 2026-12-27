@@ -16,7 +16,11 @@ From `backend/`, run `python -m scripts.prepare_physician referral PATH_TO_PDF` 
 
 ## Start with a publication
 
-Open **Préparer** and search for a title, or open a confirmed publication and select **Préparer une fiche à partir d’une publication**. For new material, use the existing import and extraction flow first. The preview counts checked passages, exact PubMed abstract matches and unlocated findings. Only confirmed findings enter a graph. Transcriptions alone do not qualify. A conflict with the original passage stops preparation.
+Open **Préparer** and search for a title, or open a confirmed publication and select **Préparer une fiche à partir d’une publication**. The preview counts checked passages, exact PubMed abstract matches and unlocated findings. Only confirmed findings enter a graph. Transcriptions alone do not qualify. A conflict with the original passage stops preparation.
+
+For a new PubMed article, enter one PMID and confirm import into the corpus. If the stored PubMed abstract is identifiable and has no confirmed findings, **Extraire les résultats avec l’IA** sends only the abstract to the existing extraction workflow. The review queue retains the original extraction. The preparation screen offers findings with a unique, verbatim sentence of 55–500 characters. It excludes paraphrases, working notes and appended transcriptions as quotation sources. Other document formats still use the source page.
+
+Review the suggested links and quotations, then choose **Enregistrer dans le graphe** to add the selected findings to the shared corpus. The server checks the source revision and pending extraction before saving. The screen refreshes the eligible findings for the question. Confirming an extraction does not validate the private card or publish it to physicians.
 
 The suggested topic groups as many eligible results from the publication as possible. Choose a narrower topic when needed. Enter a question and select **Préparer avec l’IA** to create a private graph and its draft in one action. Each proposed sentence, condition or alternative links to its evidence. Check the original wording before reuse. A provider outage or changed source leaves no empty dossier. A response with an invalid quotation stays in the private journal for inspection and cannot fill the card.
 

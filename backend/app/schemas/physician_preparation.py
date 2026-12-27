@@ -8,6 +8,7 @@ from pydantic import Field
 
 from app.schemas.base import Schema
 from app.schemas.research_review import CardText, Text
+from app.schemas.source import DocumentExtractionPreview
 
 
 class PrepareQuestion(Schema):
@@ -28,12 +29,18 @@ class TopicChoice(Schema):
 
 class PublicationPlan(Schema):
     title: str
+    extract_revision: UUID | None = None
     fingerprint: str
     topics: list[TopicChoice]
     missing: int
     conflicts: int
     passages: int
     abstracts: int
+
+
+class AbstractPreview(Schema):
+    preview: DocumentExtractionPreview
+    omitted: int
 
 
 class Sentence(Schema):

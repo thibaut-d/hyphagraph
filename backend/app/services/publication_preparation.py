@@ -2,11 +2,25 @@
 
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.llm.base import LLMError
 from app.models.source_revision import SourceRevision
-from app.schemas.physician_preparation import PublicationPlan, PublicationQuestion, TopicChoice
+from app.schemas.physician_preparation import (
+    AbstractPreview,
+    PublicationPlan,
+    PublicationQuestion,
+    TopicChoice,
+)
 from app.schemas.research_graph import FindingRef, GraphCreate, GraphSnapshot
+from app.services.abstract_location import (
+    MAX_IMPORT_PREFIX,
+    ImportedAbstract,
+    candidate_text,
+    imported_abstract,
+)
+from app.services.document_extraction_processing import build_extraction_preview
 from app.services.inference.claims import statement_kind
 from app.services.inference_service import InferenceService
 from app.services.physician_preparation import Anchor, anchor, bind_abstracts, generate
@@ -14,7 +28,90 @@ from app.services.publication_passages import digest
 from app.services.relation_service import RelationService
 from app.services.research_graph import ChangedEvidence, _snapshot
 from app.services.research_review import ResearchReviewService
-from app.utils.errors import AppException, ErrorCode
+from app.utils.errors import AppException, ErrorCode, LLMServiceUnavailableException
+
+
+async def _abstract(db: AsyncSession, source: UUID, revision: UUID) -> ImportedAbstract | None:
+    sr = SourceRevision
+    row = (
+        await db.execute(
+            select(
+                sr.title,
+                sr.url,
+                sr.source_metadata,
+                sr.document_file_name,
+                func.substr(sr.document_text, 1, MAX_IMPORT_PREFIX + 1).label("prefix"),
+            ).where(
+                sr.source_id == source,
+                sr.id == revision,
+                sr.is_current.is_(True),
+                sr.status == "confirmed",
+                sr.document_format == "txt",
+                sr.url.like("https://pubmed.ncbi.nlm.nih.gov/%"),
+            )
+        )
+    ).one_or_none()
+    if not row:
+        return None
+    return imported_abstract(
+        revision=revision,
+        title=row.title,
+        url=row.url,
+        metadata=row.source_metadata,
+        filename=row.document_file_name,
+        prefix=row.prefix,
+    )
+
+
+async def extract_abstract(
+    journal: ResearchReviewService, source_id: UUID, revision: UUID
+) -> AbstractPreview:
+    """Stage original AI output. Offer only verbatim findings for explicit graph insertion."""
+    plan, _ = await publication_plan(journal, source_id)
+    if plan.extract_revision != revision:
+        raise ChangedEvidence()
+    db = journal.db
+    abstract = await _abstract(db, source_id, revision)
+    if not abstract:
+        raise ChangedEvidence()
+    try:
+        preview = await build_extraction_preview(
+            db, source_id=source_id, text=abstract.text, commit=False
+        )
+    except LLMError as error:
+        raise LLMServiceUnavailableException() from error
+    if await _abstract(db, source_id, revision) != abstract:
+        raise ChangedEvidence()
+
+    accepted = []
+    for relation in preview.relations:
+        context = relation.evidence_context
+        if not context or context.statement_kind != "finding":
+            continue
+        # A model paraphrase is not a quotation. Check the original span independently.
+        text = candidate_text({"assertion_text": relation.text_span})
+        if not text or len(text) > 500 or not abstract.bounds(text):
+            continue
+        accepted.append(
+            relation.model_copy(
+                update={
+                    "evidence_context": context.model_copy(update={"assertion_text": text}),
+                }
+            )
+        )
+    slugs = {role.entity_slug for relation in accepted for role in relation.roles}
+    entities = [e for e in preview.entities if e.slug in slugs]
+    selection = preview.model_copy(
+        update={
+            "entities": entities,
+            "entity_count": len(entities),
+            "relations": accepted,
+            "relation_count": len(accepted),
+            "link_suggestions": [s for s in preview.link_suggestions if s.extracted_slug in slugs],
+        }
+    )
+    await db.commit()
+    return AbstractPreview(preview=selection, omitted=len(preview.relations) - len(accepted))
 
 
 async def publication_plan(
@@ -69,8 +166,12 @@ async def publication_plan(
         }
     )
     abstracts = sum(item.abstract for item in eligible)
+    extract_revision = None
+    if not findings and await _abstract(journal.db, source_id, edition.id):
+        extract_revision = edition.id
     return PublicationPlan(
         title=edition.title,
+        extract_revision=extract_revision,
         topics=choices,
         fingerprint=fingerprint,
         missing=len(findings) - len(eligible) - conflicts,

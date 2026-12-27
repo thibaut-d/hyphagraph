@@ -13,6 +13,8 @@ import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-d
 import { useTranslation } from 'react-i18next';
 import AutoAwesome from '@mui/icons-material/AutoAwesomeRounded';
 import { listSources } from '../../api/sources';
+import { bulkImportPubMed } from '../../api/pubmed';
+import { ExtractionPreview } from '../ExtractionPreview';
 import { researchGraphs } from '../../api/researchGraphs';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { useDebounce } from '../../hooks/useDebounce';
@@ -24,7 +26,29 @@ export function PublicationPreparation() {
   const [params, update] = useSearchParams();
   const id = params.get('publication');
   const [search, setSearch] = useState('');
-  const query = useDebounce(search.trim());
+  const [suggestions, setSuggestions] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importIssue, setImportIssue] = useState('');
+  const pmid = search.trim().match(/^(?:PMID\s*:?\s*)?([1-9]\d{0,8})$/i)?.[1];
+  async function importArticle() {
+    if (!pmid || importing) return;
+    setImporting(true);
+    setImportIssue('');
+    try {
+      const imported = await bulkImportPubMed({ pmids: [pmid] });
+      if (imported.source_ids.length === 1) {
+        setSearch('');
+        update({ prepare: '', publication: imported.source_ids[0] });
+      } else {
+        setImportIssue(imported.skipped_pmids?.includes(pmid) ? 'duplicate' : 'importFailed');
+      }
+    } catch {
+      setImportIssue('importFailed');
+    } finally {
+      setImporting(false);
+    }
+  }
+  const query = useDebounce(pmid ? '' : search.trim());
   const results = useAsyncResource({
     enabled: !id && query.length >= 3,
     deps: [query, id],
@@ -37,6 +61,11 @@ export function PublicationPreparation() {
       ) : (
         <Stack gap={1.5}>
           <Autocomplete
+            open={suggestions && !pmid}
+            onOpen={() => setSuggestions(true)}
+            onClose={() => setSuggestions(false)}
+            clearOnBlur={false}
+            disabled={importing}
             options={
               query.length >= 3 && query === search.trim() && !results.loading
                 ? (results.data?.items ?? [])
@@ -56,11 +85,20 @@ export function PublicationPreparation() {
               }
             }}
             onInputChange={(_, value, reason) => {
-              if (reason === 'input' || reason === 'clear') setSearch(value);
+              if (reason === 'input' || reason === 'clear') {
+                setSearch(value);
+                setImportIssue('');
+              }
             }}
             renderInput={(props) => <TextField {...props} label={t('publicationDraft.search')} />}
           />
-          {results.error && query.length >= 3 && <ReadingState request={results} />}
+          {!pmid && results.error && query.length >= 3 && <ReadingState request={results} />}
+          {pmid && (
+            <Button variant="outlined" disabled={importing} onClick={importArticle}>
+              {t('publicationDraft.import', { pmid })}
+            </Button>
+          )}
+          {importIssue && <Alert severity="warning">{t('publicationDraft.' + importIssue)}</Alert>}
           <Link component={RouterLink} to="/sources">
             {t('publicationDraft.browse')}
           </Link>
@@ -81,21 +119,19 @@ function SelectedPublication({ id }: { id: string }) {
   const [question, setQuestion] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [extraction, setExtraction] =
+    useState<Awaited<ReturnType<typeof researchGraphs.extractAbstract>>>();
+  const [saveNotice, setSaveNotice] = useState('');
   const plan = request.data;
   const choice = plan?.topics.find((c) => c.id === topic) ?? plan?.topics[0];
   const blocked = !plan || plan.conflicts > 0 || !choice || choice.count > 8;
-  async function prepare() {
-    if (blocked || busy || !question.trim()) return;
+  async function execute(action: () => Promise<void>) {
+    if (busy) return;
     setBusy(true);
     setError('');
+    setSaveNotice('');
     try {
-      const graph = await researchGraphs.preparePublication(id, {
-        question: question.trim(),
-        language: i18n.language.startsWith('fr') ? 'fr' : 'en',
-        topic: choice.id,
-        fingerprint: plan.fingerprint,
-      });
-      navigate('/?prepare=' + graph.graph_id);
+      await action();
     } catch (e) {
       const status = (e as { statusCode?: number })?.statusCode;
       if (status === 422) {
@@ -115,6 +151,27 @@ function SelectedPublication({ id }: { id: string }) {
       setBusy(false);
     }
   }
+  function extract() {
+    const revision = plan?.extract_revision;
+    if (!revision) return;
+    return execute(async () => {
+      const result = await researchGraphs.extractAbstract(id, revision);
+      if (result.preview.source_id !== id) throw new Error('Source mismatch');
+      setExtraction(result);
+    });
+  }
+  function prepare() {
+    if (blocked || !question.trim()) return;
+    return execute(async () => {
+      const graph = await researchGraphs.preparePublication(id, {
+        question: question.trim(),
+        language: i18n.language.startsWith('fr') ? 'fr' : 'en',
+        topic: choice.id,
+        fingerprint: plan.fingerprint,
+      });
+      navigate('/?prepare=' + graph.graph_id);
+    });
+  }
   return (
     <Stack gap={1.5} sx={{ overflowWrap: 'anywhere' }}>
       <ReadingState request={request} />
@@ -125,6 +182,51 @@ function SelectedPublication({ id }: { id: string }) {
           </Link>
           {plan.conflicts > 0 ? (
             <Alert severity="warning">{t('publicationDraft.conflict')}</Alert>
+          ) : plan.extract_revision ? (
+            <>
+              {!extraction && (
+                <Typography variant="body2">{t('publicationDraft.extractHint')}</Typography>
+              )}
+              {!extraction && (
+                <Button
+                  variant="contained"
+                  disabled={busy}
+                  onClick={extract}
+                  startIcon={<AutoAwesome />}
+                >
+                  {t(busy ? 'preparation.busy' : 'publicationDraft.extract')}
+                </Button>
+              )}
+              {extraction &&
+                (extraction.preview.relation_count === 0 ? (
+                  <Alert severity="warning">{t('publicationDraft.unmatched')}</Alert>
+                ) : (
+                  <>
+                    <Alert severity="warning">{t('care.warning')}</Alert>
+                    <Typography variant="body2">
+                      {t('publicationDraft.review')}{' '}
+                      {extraction.omitted > 0 &&
+                        t('publicationDraft.omitted', { count: extraction.omitted })}
+                    </Typography>
+                    <ExtractionPreview
+                      preview={extraction.preview}
+                      expectedSourceRevision={plan.extract_revision}
+                      onCancel={() => setExtraction(undefined)}
+                      onSaveComplete={(saved) => {
+                        setExtraction(undefined);
+                        setSaveNotice(
+                          saved.warnings.length ||
+                            saved.skipped_relations.length ||
+                            !saved.relations_created
+                            ? 'partial'
+                            : 'saved',
+                        );
+                        void request.reload();
+                      }}
+                    />
+                  </>
+                ))}
+            </>
           ) : !choice ? (
             <Alert severity="info">{t('publicationDraft.none')}</Alert>
           ) : (
@@ -171,6 +273,11 @@ function SelectedPublication({ id }: { id: string }) {
         </>
       )}
       {error && <Alert severity="error">{t('preparation.' + error)}</Alert>}
+      {saveNotice && (
+        <Alert severity={saveNotice === 'saved' ? 'success' : 'warning'}>
+          {t('publicationDraft.' + saveNotice)}
+        </Alert>
+      )}
       <Stack direction="row" gap={1} flexWrap="wrap">
         {!blocked && !request.loading && (
           <Button

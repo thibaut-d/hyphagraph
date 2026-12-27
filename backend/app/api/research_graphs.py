@@ -5,11 +5,13 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.document_extraction_dependencies import require_llm
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.finding_request import Preview, Reply, RequestRead, SendRequest, Target
 from app.schemas.physician_preparation import (
+    AbstractPreview,
     Preparation,
     PrepareQuestion,
     PublicationPlan,
@@ -28,7 +30,11 @@ from app.schemas.research_review import (
 from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services.finding_request import FindingRequests
 from app.services.physician_preparation import prepare
-from app.services.publication_preparation import publication_plan, start_from_publication
+from app.services.publication_preparation import (
+    extract_abstract,
+    publication_plan,
+    start_from_publication,
+)
 from app.services.research_graph import ResearchGraphService
 from app.services.research_question import ResearchQuestions
 from app.services.research_review import ResearchReviewService
@@ -55,6 +61,20 @@ async def inspect_publication(
 ) -> PublicationPlan:
     plan, _ = await publication_plan(ResearchReviewService(graphs), source_id)
     return plan
+
+
+@router.post(
+    "/publications/{source_id}/preparation/extraction/{revision}",
+    dependencies=[Depends(require_llm)],
+)
+@limiter.limit("5/minute")
+async def extract_publication(
+    request: Request,
+    source_id: UUID,
+    revision: UUID,
+    graphs: ResearchGraphService = Depends(service),
+) -> AbstractPreview:
+    return await extract_abstract(ResearchReviewService(graphs), source_id, revision)
 
 
 @router.post("/publications/{source_id}/preparation", status_code=201)

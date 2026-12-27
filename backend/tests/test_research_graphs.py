@@ -14,6 +14,7 @@ from alembic.operations import Operations
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 
+from app.api.document_extraction_routes.document import router as documents
 from app.api.research_graphs import router
 from app.database import get_db
 from app.llm.base import LLMError, LLMResponse
@@ -40,6 +41,7 @@ URL = "/api/research-graphs"
 async def graph_case(db_session):
     app = FastAPI()
     app.include_router(router, prefix="/api")
+    app.include_router(documents, prefix="/api")
 
     async def session():
         yield db_session
@@ -885,6 +887,126 @@ async def test_publication_drift_while_generating_does_not_create_graph(
     assert (await client.post(path, headers=owner, json=request)).status_code == 422
     provider.generate.assert_awaited_once()
     assert (await client.get(URL, headers=owner)).json() == []
+
+
+async def test_new_pubmed_abstract_requires_exact_span_and_explicit_save(
+    graph_case, db_session, monkeypatch
+):
+    from app.api import document_extraction_dependencies
+    from app.llm.schemas import ExtractedEntity, ExtractedRelation
+    from app.models.staged_extraction import StagedExtraction
+    from app.services.document_extraction_discovery import create_source_from_pubmed_article
+    from app.services.document_extraction_processing import (
+        BatchExtractionOrchestrator,
+        ValidationResult,
+    )
+    from app.services.pubmed_fetcher import PubMedArticle
+
+    client, (owner, _), _ = graph_case
+    monkeypatch.setattr(document_extraction_dependencies, "is_llm_available", lambda: True)
+    quote = "The difference in sleep between exercise and control was small after four weeks."
+    article = PubMedArticle(
+        pmid="123",
+        title="Sleep report",
+        authors=[],
+        journal=None,
+        year=2024,
+        doi=None,
+        url="https://pubmed.ncbi.nlm.nih.gov/123/",
+        abstract=quote,
+        full_text="Sleep report" + HEADER + quote,
+    )
+    sid = await create_source_from_pubmed_article(
+        db_session,
+        article=article,
+        user_id=UUID(decode_access_token_payload(owner["Authorization"].split()[1])["sub"]),
+        trust_level=0.7,
+    )
+    path = f"{URL}/publications/{sid}/preparation"
+    plan = (await client.get(path, headers=owner)).json()
+    revision = plan["extract_revision"]
+    assert revision and not plan["topics"]
+    extraction = path + "/extraction/" + revision
+    entities = [
+        ExtractedEntity(slug=s, text_span=s, category="other", confidence="high")
+        for s in ["exercise", "sleep"]
+    ]
+    relations = [
+        ExtractedRelation(
+            relation_type="treats",
+            confidence="high",
+            roles=[
+                dict(entity_slug="exercise", role_type="agent"),
+                dict(entity_slug="sleep", role_type="target"),
+            ],
+            text_span=span,
+            evidence_context=dict(
+                statement_kind="finding",
+                finding_polarity=polarity,
+                assertion_text="Model paraphrase",
+            ),
+            notes=quote,
+        )
+        for span, polarity in [
+            (quote.replace("small", "large"), "contradicts"),
+            (quote, "supports"),
+        ]
+    ]
+    good = ValidationResult(
+        is_valid=True, confidence_adjustment=1.0, validation_score=1.0, flags=[]
+    )
+    extract = AsyncMock(return_value=(entities, relations, [good] * 2, [good] * 2))
+    monkeypatch.setattr(
+        BatchExtractionOrchestrator, "extract_batch_with_validation_results", extract
+    )
+    assert (await client.post(extraction)).status_code in (401, 403)
+    assert (
+        await client.post(path + "/extraction/" + str(uuid4()), headers=owner)
+    ).status_code == 422
+    extract.assert_not_called()
+    response = await client.post(extraction, headers=owner)
+    assert response.status_code == 200, response.text
+    assert extract.call_args.kwargs["text"] == quote
+    preview = response.json()["preview"]
+    assert response.json()["omitted"] == 1
+    assert preview["relation_count"] == 1
+    assert preview["relations"][0]["evidence_context"]["assertion_text"] == quote
+    assert not (await client.get(path, headers=owner)).json()["topics"]
+    save = dict(
+        entities_to_create=[],
+        relations_to_create=preview["relations"],
+        entity_links={
+            m["extracted_slug"]: m["matched_entity_id"] for m in preview["link_suggestions"]
+        },
+        expected_source_revision=revision,
+    )
+    save_url = f"/api/sources/{sid}/save-extraction"
+    assert (
+        await client.post(
+            save_url, headers=owner, json=dict(save, expected_source_revision=str(uuid4()))
+        )
+    ).status_code == 400
+    edited = json.loads(json.dumps(save))
+    edited["relations_to_create"][0]["evidence_context"]["assertion_text"] = "Edited wording."
+    assert (await client.post(save_url, headers=owner, json=edited)).status_code == 400
+    saved = await client.post(save_url, headers=owner, json=save)
+    assert saved.status_code == 200, saved.text
+    assert saved.json()["relations_created"] == 1
+    assert (await client.post(save_url, headers=owner, json=save)).status_code == 400
+    staged = (
+        await db_session.scalars(
+            sa.select(StagedExtraction).where(
+                StagedExtraction.source_id == sid,
+                StagedExtraction.materialized_relation_id.is_not(None),
+            )
+        )
+    ).all()
+    assert len(staged) == 1
+    assert staged[0].extraction_data["evidence_context"]["assertion_text"] == "Model paraphrase"
+    updated = (await client.get(path, headers=owner)).json()
+    assert not updated["extract_revision"] and updated["abstracts"] == 1 and updated["topics"]
+    assert (await client.post(extraction, headers=owner)).status_code == 422
+    extract.assert_called_once()
 
 
 async def test_imported_abstract_stays_private_and_never_uses_notes(

@@ -56,15 +56,32 @@ workbench TODO. Use documentary examples and private graph selections only. No p
   throughout the draft. Keep abstract-only suggestions out of reviewed
   cards. Test provider failure, revision changes, source binding, navigation
   and the French mobile layout with local data. No shared database writes.
-- [ ] JAN-02e · Continue from import and extraction for new documents
-  without confirmed findings. Rehearse with recorded model output on
-  the integrated corpus. Keep working notes out of the evidence.
+- [ ] JAN-02e · Remaining work covers other document formats, original
+  passages and recorded generation on the integrated corpus. Preserve
+  the boundary between working notes and evidence. Localize the remaining
+  English relation labels in the contributor preview for the French demo.
+- [x] JAN-02f · First support one PMID in Prepare. Use the existing
+  PubMed importer and extraction preview, match statements to the stored
+  abstract and require an explicit shared graph save. Test a new import,
+  source drift, unlocated claims and private reuse in isolation. Keep
+  other document formats on the existing source workflow.
 - [ ] JAN-03 · Public examples remain separate. Connect deliberate
   publication and revision-specific human decisions. Rehearse on the
   integrated graph with recorded runs before the meeting.
 - [ ] JAN-06 · Update the online guide in `frontend/src/views/about/` in
   both languages for decision-makers (scope and reuse), users (entries,
   warning and sources) and contributors (AI drafts and revision review).
+
+JAN-02f rehearsal used the stored PubMed article 35885703 and an existing
+AI extraction from the corpus. Reconstructed the extraction preview from
+the recorded finding and simulated the final draft. In isolated SQLite,
+the proposal citing the abstract remained ineligible for reviewed card reuse.
+Saving selected findings to the shared graph required explicit confirmation.
+Chrome replay at 375 and 1280 px checked import, review, draft, source,
+graph focus and reload. Rechecked the title search and full passage path
+at both sizes. No live model or PubMed request, deployment or shared DB writes.
+Passed 1,301 backend tests, 124 targeted frontend tests and 10 focused
+frontend checks after simplifying review, TypeScript, lint and the build.
 
 JAN-02c/d verification on integration base `69385a1` reimported five
 acupuncture publications in isolated SQLite. Four generated private

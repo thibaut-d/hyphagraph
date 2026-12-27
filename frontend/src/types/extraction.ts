@@ -214,6 +214,7 @@ export interface BulkSourceExtractionResponse {
 // =============================================================================
 
 export interface SaveExtractionRequest {
+  expected_source_revision?: string;
   entities_to_create: ExtractedEntity[];
   entity_links: Record<string, string>;  // extracted_slug -> existing_entity_id
   relations_to_create: ExtractedRelation[];
