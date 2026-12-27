@@ -228,6 +228,25 @@
     "included": "Counts include an extraction that needs review.",
     "hold": "A selected finding conflicts with the original passage. Request a graph correction before drafting the card."
   },
+  "publication": {
+    "list": "Published cards",
+    "start": "Publish in the physician space",
+    "entry": "Physician pathway",
+    "explain": "Anyone can read this version and its sources without signing in. Check all wording, including the question. Your notes and review conversations stay private.",
+    "replace": "This will replace version {{number}}. Its previous link will no longer display the text.",
+    "confirm": "Publish version {{number}}",
+    "withdraw": "Withdraw version {{number}}",
+    "live": "Version {{number}} published · {{entry}}",
+    "open": "View version {{number}} in {{entry}}",
+    "held": "Publication on hold. Check the sources, abstract excerpts and possible conflicts.",
+    "unavailable": "This card is unavailable. Choose a pathway to see published versions.",
+    "confirmHuman": "I personally checked the text and sources for version {{number}} and confirm human validation.",
+    "validated": "Text validated by a human on {{date}}",
+    "scope": "Evidence summary without clinical validation. No individual decisions.",
+    "model": "AI preparation · {{model}}",
+    "inspect": "View the relation in its source",
+    "graphSource": "Graph finding without a checked excerpt"
+  },
   "practitionerCard": {
     "title": "Practitioner card",
     "graph": "Graph version {{number}}",
@@ -242,7 +261,7 @@
       "private": "Private draft",
       "submitted": "Text submitted for review",
       "revise": "Wording changes requested",
-      "approve": "Editorial clearance · Unpublished card"
+      "approve": "Editorial approval of this version"
     },
     "past": {
       "approve": "Wording approved",
@@ -265,7 +284,7 @@
     "decision": "Decision on text version {{number}}",
     "revise": "Request a correction",
     "approve": "Approve wording",
-    "warning": "This decision concerns the wording. It does not publish the card or constitute clinical validation.",
+    "warning": "Only personal confirmation removes the AI warning for this version. Requesting changes withdraws it from the physician space. Neither decision is clinical validation.",
     "record": "Record editorial decision",
     "evidence": "Findings and sources",
     "graphLink": "Inspect graph and evidence"
@@ -398,7 +417,7 @@
     "prepare": "Prepare",
     "review": "Review",
     "physicianTitle": "Look up a clinical question",
-    "physicianHint": "Fictional examples about fibromyalgia and chronic pain. These cards cannot guide individual decisions.",
+    "physicianHint": "Choose a pathway to read published cards and fictional examples. These materials cannot guide individual decisions.",
     "question": "Can acupuncture be recommended for fibromyalgia?",
     "authority": "Haute Autorité de santé · France · June 2025",
     "position": "According to the French HAS, evidence is insufficient to recommend acupuncture for adults with fibromyalgia.",

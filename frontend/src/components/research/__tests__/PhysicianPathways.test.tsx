@@ -1,11 +1,19 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { ReadingModes } from '../Journeys';
 import { PhysicianPathways } from '../PhysicianPathways';
-import { listPhysicianExamples, type PhysicianExample } from '../../../api/physicianExamples';
+import {
+  listPhysicianExamples,
+  listPublishedCards,
+  type PhysicianExample,
+  type PublishedCard,
+} from '../../../api/physicianExamples';
 
-vi.mock('../../../api/physicianExamples', () => ({ listPhysicianExamples: vi.fn() }));
+vi.mock('../../../api/physicianExamples', () => ({
+  listPhysicianExamples: vi.fn(),
+  listPublishedCards: vi.fn().mockResolvedValue([]),
+}));
 
 const word = (en: string) => ({ en, fr: en });
 const source = {
@@ -48,13 +56,80 @@ function show(extra = '') {
 }
 
 describe('Physician examples', () => {
+  const record: PublishedCard = {
+    id: 'release',
+    entry: 'treatment',
+    number: 2,
+    topic: 'exercise',
+    origin: 'ai',
+    published_at: '2026-01-01T10:00:00Z',
+    validated_at: null,
+    model: 'test',
+    question: 'Which outcome?',
+    scope: 'Adults',
+    wording: 'Published version only',
+    limits: 'One study',
+    omitted: 1,
+    omitted_directions: ['contradicts'],
+    evidence: [
+      {
+        relation: 'rel',
+        revision: 'version',
+        source: 'paper',
+        source_revision: 'edition',
+        direction: 'contradicts',
+        passage: null,
+      },
+    ],
+  };
+  it.each(cards.map((c) => c.entry))(
+    'opens a published AI card under %s and links to the original evidence',
+    async (entry) => {
+      vi.mocked(listPublishedCards)
+        .mockResolvedValueOnce([{ ...record, entry }])
+        .mockResolvedValueOnce([{ ...record, entry }]);
+      show('&care=' + entry);
+      fireEvent.click(await screen.findByText(record.question));
+      expect(await screen.findByText(record.wording)).toBeVisible();
+      expect(screen.getAllByText('care.warning')).toHaveLength(1);
+      expect(screen.queryByText('Answer for centre')).toBeNull();
+      expect(screen.getByTestId('path')).toHaveTextContent('published=release');
+      expect(screen.getByText('publication.inspect')).toHaveAttribute(
+        'href',
+        '/sources/paper?relation=rel#relation-rel',
+      );
+      expect(screen.getByText(/workGraph.unseen.contradicts/)).toBeVisible();
+      await act(async () => {
+        fireEvent.click(screen.getByText('care.diagnosis'));
+      });
+      expect(screen.getByTestId('path').textContent).not.toContain('published=');
+    },
+  );
+  it('only removes the AI warning on an explicitly validated publication', async () => {
+    vi.mocked(listPublishedCards).mockResolvedValueOnce([
+      { ...record, validated_at: record.published_at },
+    ]);
+    show('&care=treatment&published=release');
+    expect(await screen.findByText('publication.validated')).toBeVisible();
+    expect(screen.queryByText('care.warning')).toBeNull();
+    expect(screen.getByText('publication.scope')).toBeVisible();
+  });
+  it('does not substitute an example or newer version for a stale publication', async () => {
+    vi.mocked(listPublishedCards).mockResolvedValueOnce([record]);
+    show('&care=treatment&published=withdrawn');
+    expect(await screen.findByText('publication.unavailable')).toBeVisible();
+    expect(screen.queryByText('Answer for centre')).toBeNull();
+    expect(screen.queryByText(record.wording)).toBeNull();
+  });
   it('links all four entries and keeps the selected answer, search and revision across modes', async () => {
     show();
     const nav = await screen.findByRole('navigation');
     expect(
       Array.from(nav.querySelectorAll('a')).map((a) => new URL(a.href).searchParams.get('care')),
     ).toEqual(['diagnosis', 'treatment', 'referral', 'followup']);
-    fireEvent.click(screen.getByText('care.referral'));
+    await act(async () => {
+      fireEvent.click(screen.getByText('care.referral'));
+    });
     fireEvent.click(screen.getByText('hospital'));
     expect(screen.getByText('Answer for hospital')).toBeVisible();
     expect(screen.getByText(/care.source/)).toHaveAttribute('href', source.url);
@@ -76,7 +151,9 @@ describe('Physician examples', () => {
       show(extra);
       expect(await screen.findByText('care.stale')).toBeVisible();
       expect(screen.queryByText(/Answer for/)).toBeNull();
-      fireEvent.click(screen.getByText('care.referral'));
+      await act(async () => {
+        fireEvent.click(screen.getByText('care.referral'));
+      });
       expect(screen.getByText('Answer for centre')).toBeVisible();
     },
   );

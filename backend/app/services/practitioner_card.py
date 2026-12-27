@@ -6,15 +6,25 @@ from uuid import UUID
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.research_graph import EditorialDecision, PractitionerDraft
+from app.models.research_graph import (
+    EditorialDecision,
+    PhysicianPublication,
+    PhysicianRun,
+    PractitionerDraft,
+)
+from app.models.source_revision import SourceRevision
+from app.schemas.relation import RelationRead
 from app.schemas.research_review import (
     CardCommand,
     CardRevision,
     CardStage,
     DecideCard,
     EditorialRecord,
+    PublicationRef,
+    PublishCard,
     SaveCard,
     SubmitCard,
+    WithdrawCard,
 )
 from app.services.research_graph import utc
 from app.utils.errors import AppException, ErrorCode
@@ -52,7 +62,8 @@ async def stages(db: AsyncSession, actor: UUID, clearances: list[UUID]) -> dict[
 
 async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRevision]:
     rows = await db.execute(
-        select(PractitionerDraft, EditorialDecision)
+        select(PractitionerDraft, EditorialDecision, PhysicianRun.proposal["entry"].as_string())
+        .outerjoin(PhysicianRun, PhysicianRun.id == PractitionerDraft.ai_run_id)
         .outerjoin(EditorialDecision, EditorialDecision.draft_id == PractitionerDraft.id)
         .where(PractitionerDraft.clearance_id == clearance, _visible(actor))
         .order_by(PractitionerDraft.number.desc())
@@ -63,6 +74,7 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             number=draft.number,
             clearance_id=clearance,
             ai_run_id=draft.ai_run_id,
+            suggested_entry=entry,
             author_id=draft.author_id,
             question=draft.question,
             scope=draft.scope,
@@ -73,6 +85,7 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             decision=EditorialRecord(
                 draft_id=draft.id,
                 action=decision.action,
+                human_confirmed=decision.human_confirmed,
                 reason=decision.reason,
                 actor_id=decision.actor_id,
                 created_at=utc(decision.created_at),
@@ -80,7 +93,7 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             if decision
             else None,
         )
-        for draft, decision in rows
+        for draft, decision, entry in rows
     ]
 
 
@@ -89,6 +102,45 @@ def current_stage(cards: list[CardRevision]) -> CardStage | None:
         return None
     latest = cards[0]
     return _stage(latest.submitted_at, latest.decision.action if latest.decision else None)
+
+
+async def publishable(db: AsyncSession, selected: dict[UUID, RelationRead]) -> bool:
+    if not selected or any(
+        row.status != "confirmed"
+        or (row.abstract_match and not row.passage)
+        or (row.passage and row.passage.assessment == "conflict")
+        for row in selected.values()
+    ):
+        return False
+    sources = {row.source_id for row in selected.values()}
+    confirmed = await db.scalars(
+        select(SourceRevision.source_id).where(
+            SourceRevision.source_id.in_(sources),
+            SourceRevision.is_current.is_(True),
+            SourceRevision.status == "confirmed",
+        )
+    )
+    return set(confirmed) == sources
+
+
+async def publication(db: AsyncSession, clearance: UUID) -> PublicationRef | None:
+    row = (
+        await db.execute(
+            select(PhysicianPublication.id, PhysicianPublication.entry, PractitionerDraft.number)
+            .join(PractitionerDraft, PractitionerDraft.id == PhysicianPublication.draft_id)
+            .where(
+                PhysicianPublication.clearance_id == clearance,
+                PhysicianPublication.withdrawn_at.is_(None),
+            )
+        )
+    ).one_or_none()
+    return PublicationRef.model_validate(row) if row else None
+
+
+async def _withdraw(db: AsyncSession, active: PhysicianPublication, actor: UUID) -> None:
+    active.withdrawn_at = datetime.now(timezone.utc)
+    active.withdrawn_by = actor
+    await db.flush()
 
 
 async def apply(db: AsyncSession, actor: UUID, clearance: UUID, command: CardCommand) -> None:
@@ -103,7 +155,34 @@ async def apply(db: AsyncSession, actor: UUID, clearance: UUID, command: CardCom
     )
     draft, decision = result.one_or_none() or (None, None)
     conflict = AppException(409, ErrorCode.DATABASE_CONSTRAINT_VIOLATION, "Reload the card")
-    if isinstance(command, SaveCard):
+    active = await db.scalar(
+        select(PhysicianPublication).where(
+            PhysicianPublication.clearance_id == clearance,
+            PhysicianPublication.withdrawn_at.is_(None),
+        )
+    )
+    if isinstance(command, WithdrawCard):
+        if not active or active.id != command.publication_id or active.publisher_id != actor:
+            raise conflict
+        await _withdraw(db, active, actor)
+    elif isinstance(command, PublishCard):
+        if (
+            not draft
+            or draft.id != command.draft_id
+            or draft.author_id != actor
+            or (decision and decision.action == "revise")
+            or command.replaces != (active.id if active else None)
+            or (active and active.draft_id == draft.id and active.entry == command.entry)
+        ):
+            raise conflict
+        if active:
+            await _withdraw(db, active, actor)
+        db.add(
+            PhysicianPublication(
+                clearance_id=clearance, draft_id=draft.id, entry=command.entry, publisher_id=actor
+            )
+        )
+    elif isinstance(command, SaveCard):
         if command.previous != (draft.id if draft else None):
             raise conflict
         if draft and draft.submitted_at and not decision:
@@ -113,7 +192,8 @@ async def apply(db: AsyncSession, actor: UUID, clearance: UUID, command: CardCom
                 clearance_id=clearance,
                 author_id=actor,
                 number=draft.number + 1 if draft else 1,
-                **command.model_dump(exclude={"previous", "action"}),
+                ai_run_id=command.ai_run_id or (draft.ai_run_id if draft else None),
+                **command.model_dump(exclude={"previous", "action", "ai_run_id"}),
             )
         )
     elif isinstance(command, SubmitCard):
@@ -128,5 +208,10 @@ async def apply(db: AsyncSession, actor: UUID, clearance: UUID, command: CardCom
     elif isinstance(command, DecideCard):
         if not draft or draft.id != command.draft_id or not draft.submitted_at or decision:
             raise conflict
+        if command.action == "revise":
+            if command.human_confirmed:
+                raise conflict
+            if active and active.draft_id == draft.id:
+                await _withdraw(db, active, actor)
         db.add(EditorialDecision(actor_id=actor, **command.model_dump()))
     await db.flush()

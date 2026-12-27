@@ -15,6 +15,7 @@ from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 
 from app.api.document_extraction_routes.document import router as documents
+from app.api.physician_examples import router as physician
 from app.api.research_graphs import router
 from app.database import get_db
 from app.llm.base import LLMError, LLMResponse
@@ -42,6 +43,7 @@ async def graph_case(db_session):
     app = FastAPI()
     app.include_router(router, prefix="/api")
     app.include_router(documents, prefix="/api")
+    app.include_router(physician, prefix="/api")
 
     async def session():
         yield db_session
@@ -386,6 +388,26 @@ async def test_reuse_unlocated_is_ineligible(graph_case, db_session):
             json=dict(mode="references", relations=[sent["version"]["pins"][0]["relation"]]),
         )
     ).status_code == 422
+
+
+def test_publication_migration_never_promotes_old_decisions():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "056_physician_publications.py"
+    spec = spec_from_file_location("publication_migration", path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        migration.op = Operations(MigrationContext.configure(connection))
+        connection.exec_driver_sql("CREATE TABLE editorial_decisions (action TEXT)")
+        connection.exec_driver_sql("INSERT INTO editorial_decisions VALUES ('approve')")
+        migration.upgrade()
+        assert (
+            connection.exec_driver_sql("SELECT human_confirmed FROM editorial_decisions").scalar()
+            == 0
+        )
+        assert sa.inspect(connection).get_indexes("physician_publications")[0]["unique"]
+        migration.downgrade()
+        assert sa.inspect(connection).get_table_names() == ["editorial_decisions"]
+        assert connection.exec_driver_sql("SELECT * FROM editorial_decisions").one() == ("approve",)
 
 
 def test_preparation_migration_round_trip():
@@ -737,6 +759,76 @@ CARD = dict(
 )
 
 
+PUBLIC = "/api/physician/publications?entry="
+
+
+@pytest.mark.parametrize("entry", ["diagnosis", "treatment", "referral", "followup"])
+async def test_publish_is_deliberate_and_revision_bound(graph_case, db_session, entry):
+    client, owner, reviewer, other, submission, _ = await _submit_case(graph_case, db_session)
+    sent = await client.post(REVIEWS, headers=owner, json=submission)
+    root = REVIEWS + "/" + sent.json()["id"]
+    path = root + "/cards"
+    await client.post(
+        root + "/decision", headers=reviewer, json=dict(action="ready", reason="Private clearance")
+    )
+    draft = (await client.post(path, headers=owner, json=CARD)).json()["cards"][0]
+    publish = dict(action="publish", draft_id=draft["id"], entry=entry, replaces=None)
+    assert (await client.get(PUBLIC + entry)).json() == []
+    assert (await client.post(path, json=publish)).status_code == 401
+    for who in [reviewer, other]:
+        assert (await client.post(path, headers=who, json=publish)).status_code == 404
+    for patch in [dict(human_confirmed=True), dict(entry="other"), dict(wording="Substitute")]:
+        assert (
+            await client.post(path, headers=owner, json={**publish, **patch})
+        ).status_code == 422
+    published = await client.post(path, headers=owner, json=publish)
+    assert published.status_code == 201, published.text
+    ref = published.json()["publication"]
+    assert (await client.post(path, headers=owner, json=publish)).status_code == 409
+    response = await client.get(PUBLIC + entry)
+    assert response.headers["cache-control"] == "no-store"
+    [visible] = response.json()
+    assert (
+        visible["id"] == ref["id"]
+        and visible["origin"] == "author"
+        and visible["validated_at"] is None
+    )
+    assert visible["wording"] == CARD["wording"] and visible["omitted"] == 1
+    assert visible["omitted_directions"] == ["supports"]
+    assert visible["evidence"][0]["relation"] == graph_case[2]["pins"][0]["relation"]
+    for secret in [
+        "Private clearance",
+        "Review omissions",
+        "Sleep review",
+        submission["reviewer_id"],
+        submission["graph_id"],
+        draft["id"],
+        "author_id",
+        "notes",
+        "reason",
+    ]:
+        assert secret not in response.text
+    submit = dict(action="submit", draft_id=draft["id"])
+    await client.post(path, headers=owner, json=submit)
+    opinion = dict(action="approve", draft_id=draft["id"], reason="Unattested editorial check")
+    assert (await client.post(path, headers=reviewer, json=opinion)).status_code == 201
+    assert (await client.get(PUBLIC + entry)).json()[0]["validated_at"] is None
+    second = (
+        await client.post(
+            path, headers=owner, json=dict(CARD, previous=draft["id"], wording="Private update")
+        )
+    ).json()
+    assert second["publication"] == ref
+    assert "Private update" not in (await client.get(PUBLIC + entry)).text
+    assert (
+        await client.post(path, headers=owner, json={**publish, "replaces": ref["id"]})
+    ).status_code == 409
+    withdraw = dict(action="withdraw", publication_id=ref["id"])
+    assert (await client.post(path, headers=other, json=withdraw)).status_code == 404
+    assert (await client.post(path, headers=owner, json=withdraw)).status_code == 201
+    assert (await client.get(PUBLIC + entry)).json() == []
+
+
 async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
     graph_case, db_session, monkeypatch
 ):
@@ -796,12 +888,57 @@ async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
     saved = (await client.post(path + "/cards", headers=owner, json=card)).json()["cards"][0]
     assert saved["wording"] == "Texte modifié" and saved["ai_run_id"] == run["run_id"]
     assert record.proposal["card"]["wording"] == "Sommeil amélioré."
+    assert saved["suggested_entry"] == "treatment"
+    cards = path + "/cards"
+    publish = dict(action="publish", draft_id=saved["id"], entry="treatment", replaces=None)
+    assert (await client.post(cards, headers=owner, json=publish)).status_code == 201
+    response = await client.get(PUBLIC + "treatment")
+    [public] = response.json()
+    assert public["origin"] == "ai" and public["model"] == "test-model"
+    assert not public["validated_at"] and public["wording"] == "Texte modifié"
+    assert public["evidence"][0]["passage"]["excerpt"] == entry.passage.excerpt
+    assert run["run_id"] not in response.text and "Sommeil amélioré." not in response.text
+    submit = dict(action="submit", draft_id=saved["id"])
+    approve = dict(
+        action="approve", draft_id=saved["id"], reason="Private human review", human_confirmed=True
+    )
+    assert (await client.post(cards, headers=reviewer, json=approve)).status_code == 409
+    assert (await client.post(cards, headers=owner, json=submit)).status_code == 201
+    assert (await client.post(cards, headers=owner, json=approve)).status_code == 404
+    assert (await client.post(cards, headers=reviewer, json=approve)).status_code == 201
+    assert (await client.get(PUBLIC + "treatment")).json()[0]["validated_at"]
+    edit = dict(CARD, previous=saved["id"], wording="New wording")
+    second = (await client.post(cards, headers=owner, json=edit)).json()["cards"][0]
+    assert second["ai_run_id"] == run["run_id"]
+    replace = dict(publish, entry="followup", draft_id=second["id"], replaces=public["id"])
+    assert (await client.post(cards, headers=owner, json=replace)).status_code == 201
+    assert (await client.get(PUBLIC + "treatment")).json() == []
+    [new] = (await client.get(PUBLIC + "followup")).json()
+    assert new["origin"] == "ai" and new["validated_at"] is None and new["number"] == 2
+    assert (
+        await client.post(cards, headers=owner, json=dict(submit, draft_id=second["id"]))
+    ).status_code == 201
+    revise = dict(action="revise", draft_id=second["id"], reason="Review again")
+    assert (await client.post(cards, headers=reviewer, json=revise)).status_code == 201
+    assert (await client.get(PUBLIC + "followup")).json() == []
+    third = (
+        await client.post(cards, headers=owner, json=dict(card, previous=second["id"]))
+    ).json()["cards"][0]
+    last = (
+        await client.post(cards, headers=owner, json=dict(publish, draft_id=third["id"]))
+    ).json()["publication"]
     await SourceService(db_session).update(
         UUID(graph_case[2]["pins"][1]["source"]),
         SourceWrite(kind="study", title="Revised", url="https://example.org/revised"),
     )
     stale = (await client.get(url, headers=owner)).json()
     assert stale["issue"] == "changed" and stale["proposal"] is None
+    assert (await client.get(PUBLIC + "treatment")).json() == []
+    assert (
+        await client.post(
+            cards, headers=owner, json=dict(action="withdraw", publication_id=last["id"])
+        )
+    ).status_code == 201
 
 
 async def test_publication_creates_private_graph_from_checked_source(

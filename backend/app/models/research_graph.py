@@ -183,8 +183,32 @@ class PractitionerDraft(Base, UUIDMixin, TimestampMixin):
 
 class EditorialDecision(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "editorial_decisions"
+    human_confirmed: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false")
+    )
 
     draft_id: Mapped[UUID] = mapped_column(ForeignKey("practitioner_drafts.id"), unique=True)
     actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     action: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str] = mapped_column(String(2000))
+
+
+class PhysicianPublication(Base, UUIDMixin, TimestampMixin):
+    """Public reference to one immutable text. Withdrawal never reactivates an older text."""
+
+    __tablename__ = "physician_publications"
+    __table_args__ = (
+        Index(
+            "uq_physician_current",
+            "clearance_id",
+            unique=True,
+            postgresql_where=text("withdrawn_at IS NULL"),
+            sqlite_where=text("withdrawn_at IS NULL"),
+        ),
+    )
+    clearance_id: Mapped[UUID] = mapped_column(ForeignKey("research_decisions.id"))
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("practitioner_drafts.id"))
+    entry: Mapped[str] = mapped_column(String(16))
+    publisher_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    withdrawn_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))

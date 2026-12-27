@@ -12,6 +12,7 @@ from app.schemas.research_graph import GraphSnapshot, GraphVersion
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Action = Literal["revise", "ready"]
+Entry = Literal["diagnosis", "treatment", "referral", "followup"]
 
 
 class Submission(Schema):
@@ -74,11 +75,26 @@ class SubmitCard(Schema):
 
 class DecideCard(Schema):
     action: Literal["revise", "approve"]
+    human_confirmed: bool = Field(default=False, strict=True)
     draft_id: UUID
     reason: Text = Field(max_length=2000)
 
 
-CardCommand = Annotated[SaveCard | SubmitCard | DecideCard, Field(discriminator="action")]
+class PublishCard(Schema):
+    action: Literal["publish"]
+    entry: Entry
+    draft_id: UUID
+    replaces: UUID | None
+
+
+class WithdrawCard(Schema):
+    action: Literal["withdraw"]
+    publication_id: UUID
+
+
+CardCommand = Annotated[
+    SaveCard | SubmitCard | DecideCard | PublishCard | WithdrawCard, Field(discriminator="action")
+]
 CardStage = Literal["private", "submitted", "revise", "approve"]
 
 
@@ -88,6 +104,7 @@ class EditorialRecord(DecideCard):
 
 
 class CardRevision(CardText):
+    suggested_entry: Entry | None = None
     ai_run_id: UUID | None = None
     id: UUID
     number: int
@@ -96,6 +113,32 @@ class CardRevision(CardText):
     created_at: datetime
     submitted_at: datetime | None
     decision: EditorialRecord | None
+
+
+class PublicationRef(Schema):
+    id: UUID
+    number: int
+    entry: Entry
+
+
+class PublishedEvidence(Schema):
+    source: UUID
+    source_revision: UUID
+    relation: UUID
+    revision: UUID
+    direction: str | None
+    passage: PassageRead | None
+
+
+class PublishedCard(PublicationRef, CardText):
+    topic: UUID
+    published_at: datetime
+    origin: Literal["ai", "author"]
+    model: str | None
+    validated_at: datetime | None
+    evidence: list[PublishedEvidence]
+    omitted: int
+    omitted_directions: list[Literal["supports", "neutral", "contradicts", "conflict"]]
 
 
 class ReviewEntry(Schema):
@@ -110,6 +153,8 @@ class ReviewEntry(Schema):
 
 
 class ReviewDetail(ReviewEntry):
+    publication: PublicationRef | None = None
+    publishable: bool = False
     version: GraphSnapshot
     author_id: UUID | None
     reviewer_id: UUID | None

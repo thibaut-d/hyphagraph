@@ -228,6 +228,25 @@
     "included": "Les décomptes incluent une extraction à revoir.",
     "hold": "Un résultat retenu contredit le passage original. Demandez une correction du graphe avant la rédaction de la fiche."
   },
+  "publication": {
+    "list": "Fiches publiées",
+    "start": "Publier dans l’espace médecin",
+    "entry": "Entrée du parcours",
+    "explain": "Cette version et ses sources seront accessibles sans connexion. Relisez le texte, y compris la question. Vos notes et les échanges de relecture restent privés.",
+    "replace": "Cette publication remplacera la version {{number}}. Son ancien lien ne donnera plus accès au texte.",
+    "confirm": "Publier la version {{number}}",
+    "withdraw": "Retirer la version {{number}}",
+    "live": "Version {{number}} publiée · {{entry}}",
+    "open": "Voir la version {{number}} dans « {{entry}} »",
+    "held": "Publication suspendue. Vérifiez les sources, les extraits du résumé et les éventuelles contradictions.",
+    "unavailable": "Cette fiche est indisponible. Choisissez une entrée pour consulter les versions publiées.",
+    "confirmHuman": "J’ai personnellement vérifié le texte de la version {{number}} et ses sources. Je confirme sa validation humaine.",
+    "validated": "Texte validé par un humain le {{date}}",
+    "scope": "Synthèse documentaire sans validation clinique. Aucune décision individuelle.",
+    "model": "Préparation IA · {{model}}",
+    "inspect": "Voir la relation dans sa source",
+    "graphSource": "Résultat du graphe sans extrait vérifié"
+  },
   "practitionerCard": {
     "title": "Fiche praticien",
     "graph": "Graphe, version {{number}}",
@@ -242,7 +261,7 @@
       "private": "Brouillon privé",
       "submitted": "Texte soumis au relecteur",
       "revise": "Corrections demandées sur le texte",
-      "approve": "Accord éditorial · Fiche non publiée"
+      "approve": "Accord éditorial sur cette version"
     },
     "past": {
       "approve": "Accord sur le texte",
@@ -265,7 +284,7 @@
     "decision": "Décision sur le texte nº {{number}}",
     "revise": "Demander une correction",
     "approve": "Approuver la formulation",
-    "warning": "Cette décision concerne le texte. Elle ne publie pas la fiche et ne vaut pas validation clinique.",
+    "warning": "Seule la confirmation personnelle retire le bandeau IA de cette version. Une demande de correction la retire de l’espace médecin. Aucune de ces décisions ne vaut validation clinique.",
     "record": "Enregistrer l’avis éditorial",
     "evidence": "Résultats et sources",
     "graphLink": "Examiner le graphe et les preuves"
@@ -398,7 +417,7 @@
     "prepare": "Préparer",
     "review": "Relire",
     "physicianTitle": "Consulter une question clinique",
-    "physicianHint": "Exemples fictifs sur la fibromyalgie et la douleur chronique. Ces fiches ne permettent pas de prendre une décision individuelle.",
+    "physicianHint": "Choisissez une entrée pour consulter les fiches publiées et les exemples fictifs. Ces contenus ne permettent pas de prendre une décision individuelle.",
     "question": "Peut-on recommander l’acupuncture dans la fibromyalgie ?",
     "authority": "Haute Autorité de santé · France · Juin 2025",
     "position": "Selon la HAS, les données disponibles ne permettent pas de recommander l’acupuncture chez l’adulte atteint de fibromyalgie.",

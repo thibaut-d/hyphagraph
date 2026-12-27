@@ -29,9 +29,18 @@ The suggested topic groups as many eligible results from the publication as poss
 1. Sign in, open **Préparer** and select a saved graph. Use up to eight confirmed findings. Exact abstract matches can support private exploration only. The existing card editor accepts AI proposals based entirely on checked publication passages. A missing excerpt or an extraction that conflicts with the original stops generation. Other results outside the selection are counted and stay available in the evidence reader.
 2. Enter a documentary question and choose **Préparer avec l’IA**. This sends the question, language and the selected excerpts with their direction and scope notes to the configured provider. Keep personal data out of the question. Opening the dossier again retrieves the latest run without another model call.
 3. Check the proposed entry, sentences and limits. Expand **Voir la source** to compare a quote with the publication or locate its exact revision in the hypergraph. Matching a quotation checks its origin only. It cannot certify the proposed interpretation.
-4. After the existing evidence clearance, use **Remplir les champs avec ce brouillon** in the editor. Edits create private revisions linked to the original run. Sharing still requires explicit submission. Neither generation nor a review decision publishes the card.
+4. After the existing evidence clearance, use **Remplir les champs avec ce brouillon** in the editor. Edits create private revisions linked to the original run. Neither generation nor a review decision publishes the card.
 
 The authenticated `GET` and `POST` routes under `/api/research-graphs/{id}/versions/{number}/preparation` require [migration 054](../architecture/DATABASE_SCHEMA.md#private-physician-preparations-054). The public physician examples are separate.
+
+## Publish a version in the physician space
+
+1. Save a card on a cleared graph selection. Select **Publier dans l’espace médecin**. Check the question, context, wording, limits and sources for public disclosure. The proposed entry comes from the attached AI run when available. Choose **Diagnostiquer**, **Traiter**, **Orienter** or **Suivre**, then confirm the numbered version. Readers can open it without signing in.
+2. To request an optional check of the text, choose **Soumettre le texte**. The assigned reviewer can approve the wording and explicitly attest to personally checking this version and its sources. Checking the box is optional and requires a reasoned approval. A graph clearance, account verification, automated check or unattested approval leaves the AI warning in place. The system records the reviewer's declaration and does not certify their expertise. Clinical validation remains outside this workflow.
+3. AI versions without that confirmation display **Contenu généré par IA et non validé par un humain.** The public page shows the current wording, model when applicable, publication date, evidence links and limits. It hides the private graph name, review question, reviewer identities, notes and reasons. Source links open the relevant relation. Missing excerpts and omitted results remain visible.
+4. Saving an edit leaves the previous publication unchanged. Publishing the replacement gives it a new link and an independent validation state. A correction request removes the affected publication. The author can also withdraw it explicitly. An obsolete link cannot substitute a different card. Evidence drift hides the publication until the selection is reviewed again.
+
+The public reader uses `GET /api/physician/publications?entry=treatment` and the existing signed-in card commands handle publication and withdrawal. Apply [migration 056](../architecture/DATABASE_SCHEMA.md#physician-publications-056) before integration. No DoloClic data transfer occurs.
 
 ## People and responsibilities
 

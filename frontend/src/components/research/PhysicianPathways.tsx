@@ -9,6 +9,7 @@ import { listPhysicianExamples } from '../../api/physicianExamples';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
+import { PublishedCards } from './PublishedCards';
 
 const icons = { diagnosis: Diagnose, treatment: Treat, referral: Refer, followup: Follow };
 
@@ -20,6 +21,7 @@ export function PhysicianPathways() {
   if (!request.data) return <ReadingState request={request} />;
 
   const cards = request.data;
+  const published = params.get('published');
   const card = cards.find((item) => item.entry === params.get('care'));
   const branch = params.has('option')
     ? card?.branches.find((item) => item.id === params.get('option'))
@@ -27,6 +29,7 @@ export function PhysicianPathways() {
   const current = !params.has('edition') || params.get('edition') === card?.revision;
   function link(changes: Record<string, string>) {
     const next = new URLSearchParams(params);
+    next.delete('published');
     for (const [key, value] of Object.entries(changes)) next.set(key, value);
     return '?' + next;
   }
@@ -76,7 +79,10 @@ export function PhysicianPathways() {
           );
         })}
       </Box>
-      {card && branch && current ? (
+      {card && <PublishedCards key={card.entry} entry={card.entry} selected={published} />}
+      {published !== null ? (
+        !card && <Typography role="status">{t('publication.unavailable')}</Typography>
+      ) : card && branch && current ? (
         <SectionCard title={card.question[lang]}>
           <Stack gap={1.5}>
             <Typography>{card.context[lang]}</Typography>

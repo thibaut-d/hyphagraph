@@ -1,4 +1,6 @@
 import { apiFetch } from './client';
+import type { PassageRead } from '../types/relation';
+import type { CardText } from './researchReviews';
 
 type Wording = { fr: string; en: string };
 
@@ -26,4 +28,32 @@ export interface PhysicianExample {
 
 export function listPhysicianExamples() {
   return apiFetch<PhysicianExample[]>('/physician/examples');
+}
+
+export type CareEntry = PhysicianExample['entry'];
+export interface PublicationRef {
+  id: string;
+  entry: CareEntry;
+  number: number;
+}
+export interface PublishedCard extends PublicationRef, CardText {
+  topic: string;
+  published_at: string;
+  origin: 'ai' | 'author';
+  model: string | null;
+  validated_at: string | null;
+  omitted: number;
+  omitted_directions: ('contradicts' | 'neutral' | 'supports' | 'conflict')[];
+  evidence: {
+    relation: string;
+    revision: string;
+    source: string;
+    source_revision: string;
+    direction: string | null;
+    passage: PassageRead | null;
+  }[];
+}
+
+export function listPublishedCards(entry: CareEntry) {
+  return apiFetch<PublishedCard[]>('/physician/publications?entry=' + entry, { cache: 'no-store' });
 }

@@ -5,9 +5,11 @@ import {
   Alert,
   Box,
   Button,
+  Checkbox,
   Divider,
   FormControlLabel,
   Link,
+  MenuItem,
   Radio,
   RadioGroup,
   Stack,
@@ -30,6 +32,8 @@ import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { formatClaimStatement } from '../../utils/claimPresentation';
 import { ReadingState } from './ReadingState';
 import { GraphPreparation } from './GraphPreparation';
+import { publicationPath } from './physicianLinks';
+import type { CareEntry } from '../../api/physicianExamples';
 import {
   directionSummary,
   firstUnseenDirection,
@@ -69,6 +73,11 @@ export function PractitionerCard({ item, reading, reload }: Props) {
     limits: latest?.limits ?? '',
   });
   const [action, setAction] = useState<EditorialAction | ''>('');
+  const [human, setHuman] = useState(false);
+  const [entry, setEntry] = useState<CareEntry | ''>(
+    latest?.suggested_entry ?? item.publication?.entry ?? '',
+  );
+  const [publishing, setPublishing] = useState(false);
   const [reason, setReason] = useState('');
   async function send(command: CardCommand) {
     if (busy) return;
@@ -111,7 +120,12 @@ export function PractitionerCard({ item, reading, reload }: Props) {
           fontWeight={700}
           color={item.card_stage === 'revise' ? 'warning.main' : 'text.secondary'}
         >
-          {t(key + 'status.' + (item.card_stage ?? 'private'))}
+          {item.publication?.number === latest?.number && item.publication
+            ? t('publication.live', {
+                number: item.publication.number,
+                entry: t('care.' + item.publication.entry),
+              })
+            : t(key + 'status.' + (item.card_stage ?? 'private'))}
         </Typography>
       )}
       {item.correction && (
@@ -191,6 +205,87 @@ export function PractitionerCard({ item, reading, reload }: Props) {
         )
       )}
       {latest?.decision?.action === 'approve' && !writing && <Rationale card={latest} />}
+      {!item.received && latest && !writing && (
+        <Stack gap={1.25}>
+          {item.publication && (
+            <Stack direction="row" gap={1.5} flexWrap="wrap" alignItems="center">
+              {!blocked && (
+                <Link component={RouterLink} to={publicationPath(item.publication)}>
+                  {t('publication.open', {
+                    number: item.publication.number,
+                    entry: t('care.' + item.publication.entry),
+                  })}
+                </Link>
+              )}
+              <Button
+                disabled={busy}
+                onClick={() => send({ action: 'withdraw', publication_id: item.publication!.id })}
+              >
+                {t('publication.withdraw', { number: item.publication.number })}
+              </Button>
+            </Stack>
+          )}
+          {!blocked &&
+            latest.decision?.action !== 'revise' &&
+            item.publication?.number !== latest.number &&
+            (!item.publishable ? (
+              <Typography variant="body2">{t('publication.held')}</Typography>
+            ) : !publishing ? (
+              <Button
+                variant="contained"
+                sx={{ alignSelf: 'start' }}
+                disabled={busy}
+                onClick={() => setPublishing(true)}
+              >
+                {t('publication.start')}
+              </Button>
+            ) : (
+              <SectionCard title={t('publication.start')}>
+                <Stack gap={1.5}>
+                  <Typography variant="body2">{t('publication.explain')}</Typography>
+                  {item.publication && (
+                    <Typography variant="body2">
+                      {t('publication.replace', { number: item.publication.number })}
+                    </Typography>
+                  )}
+                  <TextField
+                    select
+                    label={t('publication.entry')}
+                    value={entry}
+                    disabled={busy}
+                    onChange={(event) => setEntry(event.target.value as CareEntry)}
+                  >
+                    {(['diagnosis', 'treatment', 'referral', 'followup'] as const).map((value) => (
+                      <MenuItem value={value} key={value}>
+                        {t('care.' + value)}
+                      </MenuItem>
+                    ))}
+                  </TextField>
+                  <Stack direction="row" gap={1} flexWrap="wrap">
+                    <Button
+                      disabled={!entry || busy}
+                      variant="contained"
+                      onClick={() =>
+                        entry &&
+                        send({
+                          action: 'publish',
+                          draft_id: latest.id,
+                          entry,
+                          replaces: item.publication?.id ?? null,
+                        })
+                      }
+                    >
+                      {t('publication.confirm', { number: latest.number })}
+                    </Button>
+                    <Button disabled={busy} onClick={() => setPublishing(false)}>
+                      {t('savedGraphs.cancel')}
+                    </Button>
+                  </Stack>
+                </Stack>
+              </SectionCard>
+            ))}
+        </Stack>
+      )}
       {canEdit && latest && !editing && (
         <Stack direction="row" flexWrap="wrap" gap={1}>
           {!latest.submitted_at && (
@@ -270,6 +365,18 @@ export function PractitionerCard({ item, reading, reload }: Props) {
                 label={t(key + 'approve')}
               />
             </RadioGroup>
+            {action === 'approve' && (
+              <FormControlLabel
+                label={t('publication.confirmHuman', { number: latest.number })}
+                control={
+                  <Checkbox
+                    disabled={busy}
+                    checked={human}
+                    onChange={(e) => setHuman(e.target.checked)}
+                  />
+                }
+              />
+            )}
             <Typography variant="body2">{t(key + 'warning')}</Typography>
             <TextField
               label={t('reviewGraph.reason')}
@@ -283,7 +390,15 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             <Button
               variant="contained"
               disabled={busy || !action || !reason.trim()}
-              onClick={() => action && send({ action, draft_id: latest.id, reason: reason.trim() })}
+              onClick={() =>
+                action &&
+                send({
+                  action,
+                  draft_id: latest.id,
+                  reason: reason.trim(),
+                  ...(action === 'approve' && human && { human_confirmed: true }),
+                })
+              }
             >
               {t(key + 'record')}
             </Button>
@@ -298,7 +413,7 @@ function Wording({ card, historical = false }: { card: CardRevision; historical?
   const { t } = useTranslation();
   return (
     <Stack gap={1.25} sx={{ whiteSpace: 'pre-wrap' }}>
-      {card.ai_run_id && card.decision?.action !== 'approve' && (
+      {card.ai_run_id && !card.decision?.human_confirmed && (
         <Alert severity="warning">{t('care.warning')}</Alert>
       )}
       <Typography

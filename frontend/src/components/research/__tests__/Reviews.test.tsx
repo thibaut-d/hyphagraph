@@ -289,26 +289,77 @@ describe('practitioner wording', () => {
       }),
     );
   });
-  it('requires a distinct reason for the exact submitted text', async () => {
-    const review = { ...clearance, cards: [draft], card_stage: 'submitted' as const };
+  it('publishes the current version only after confirmation, using the suggested entry', async () => {
+    const review = {
+      ...clearance,
+      received: false,
+      publishable: true,
+      cards: [
+        { ...draft, submitted_at: null, ai_run_id: 'run', suggested_entry: 'followup' as const },
+      ],
+    };
     await cardPage(review);
-    const record = screen.getByText('practitionerCard.record');
-    expect(record).toBeDisabled();
-    fireEvent.click(screen.getByLabelText('practitionerCard.approve'));
-    expect(record).toBeDisabled();
-    fireEvent.change(screen.getByLabelText('reviewGraph.reason'), {
-      target: { value: ' Wording checked ' },
-    });
+    expect(screen.getByText('care.warning')).toBeVisible();
+    fireEvent.click(screen.getByText('publication.start'));
+    expect(screen.getByText('publication.explain')).toBeVisible();
+    expect(researchReviews.card).not.toHaveBeenCalled();
     vi.mocked(researchReviews.card).mockResolvedValue(review);
-    fireEvent.click(record);
+    fireEvent.click(screen.getByText('publication.confirm'));
     await waitFor(() =>
       expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
-        action: 'approve',
+        action: 'publish',
         draft_id: draft.id,
-        reason: 'Wording checked',
+        entry: 'followup',
+        replaces: null,
       }),
     );
   });
+  it('lets the author withdraw a stale version without republishing it', async () => {
+    const review = {
+      ...clearance,
+      received: false,
+      changed: true,
+      cards: [draft],
+      publication: { id: 'public', entry: 'diagnosis' as const, number: 1 },
+    };
+    await cardPage(review);
+    expect(screen.queryByText('publication.start')).toBeNull();
+    vi.mocked(researchReviews.card).mockResolvedValue(review);
+    fireEvent.click(screen.getByText('publication.withdraw'));
+    await waitFor(() =>
+      expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
+        action: 'withdraw',
+        publication_id: 'public',
+      }),
+    );
+  });
+  it.each([false, true])(
+    'requires a distinct reason for the exact submitted text with confirmation %s',
+    async (human) => {
+      const review = { ...clearance, cards: [draft], card_stage: 'submitted' as const };
+      await cardPage(review);
+      const record = screen.getByText('practitionerCard.record');
+      expect(record).toBeDisabled();
+      fireEvent.click(screen.getByLabelText('practitionerCard.approve'));
+      expect(screen.queryByText('publication.start')).toBeNull();
+      expect(screen.getByLabelText('publication.confirmHuman')).not.toBeChecked();
+      if (human) fireEvent.click(screen.getByLabelText('publication.confirmHuman'));
+      expect(record).toBeDisabled();
+      fireEvent.change(screen.getByLabelText('reviewGraph.reason'), {
+        target: { value: ' Wording checked ' },
+      });
+      vi.mocked(researchReviews.card).mockResolvedValue(review);
+      fireEvent.click(record);
+      await waitFor(() =>
+        expect(researchReviews.card).toHaveBeenCalledWith(item.id, {
+          action: 'approve',
+          draft_id: draft.id,
+          reason: 'Wording checked',
+          ...(human && { human_confirmed: true }),
+        }),
+      );
+    },
+  );
   it('shows only history after drift and suppresses active approval', async () => {
     await cardPage({
       ...clearance,

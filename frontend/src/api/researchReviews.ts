@@ -1,6 +1,7 @@
 import { apiFetch } from './client';
 import type { PassageRead } from '../types/relation';
 import type { GraphVersion, GraphSnapshot } from './researchGraphs';
+import type { CareEntry, PublicationRef } from './physicianExamples';
 
 export type ReviewAction = 'ready' | 'revise';
 
@@ -15,9 +16,12 @@ export type EditorialAction = 'revise' | 'approve';
 export type CardCommand =
   | (CardText & { action: 'save'; previous: string | null; ai_run_id?: string })
   | { action: 'submit'; draft_id: string }
-  | { action: EditorialAction; draft_id: string; reason: string };
+  | { action: EditorialAction; draft_id: string; reason: string; human_confirmed?: boolean }
+  | { action: 'publish'; draft_id: string; entry: CareEntry; replaces: string | null }
+  | { action: 'withdraw'; publication_id: string };
 
 export interface CardRevision extends CardText {
+  suggested_entry?: CareEntry | null;
   ai_run_id?: string | null;
   id: string;
   clearance_id: string;
@@ -29,6 +33,7 @@ export interface CardRevision extends CardText {
     actor_id: string | null;
     draft_id: string;
     action: EditorialAction;
+    human_confirmed?: boolean;
     reason: string;
     created_at: string;
   } | null;
@@ -51,6 +56,8 @@ export interface ProposedReading {
 }
 
 export interface ReviewDetail extends ReviewEntry {
+  publication?: PublicationRef | null;
+  publishable?: boolean;
   can_correct?: boolean;
   resubmitted_id?: string | null;
   correction?: {

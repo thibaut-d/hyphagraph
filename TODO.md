@@ -65,12 +65,24 @@ workbench TODO. Use documentary examples and private graph selections only. No p
   abstract and require an explicit shared graph save. Test a new import,
   source drift, unlocated claims and private reuse in isolation. Keep
   other document formats on the existing source workflow.
-- [ ] JAN-03 · Public examples remain separate. Connect deliberate
-  publication and revision-specific human decisions. Rehearse on the
-  integrated graph with recorded runs before the meeting.
+- [x] JAN-03 · Publish a specific version independently of public examples.
+  Keep the integrated rehearsal with recorded runs under JAN-02e.
+- [x] JAN-03a · Keep selection clearance. Let its author publish, replace
+  and withdraw a specific text in one of four entries. Record explicit
+  human confirmation by the assigned reviewer, never infer it from an
+  account, a graph decision or an older approval.
+- [x] JAN-03b · Project public text and permitted evidence only. Test
+  private data isolation, anonymous links, obsolete evidence, AI revisions,
+  withdrawal, migration reversal and one accurate notice on mobile and desktop.
 - [ ] JAN-06 · Update the online guide in `frontend/src/views/about/` in
   both languages for decision-makers (scope and reuse), users (entries,
   warning and sources) and contributors (AI drafts and revision review).
+
+JAN-03 passed 1,306 backend tests and 115 targeted frontend tests.
+Checked publication, source access, replacement and the warning at 375
+and 1280 px using local graph data and simulated generation and review.
+No clinical validation or shared database changes. Apply migration 056
+when integrating.
 
 JAN-02f rehearsal used the stored PubMed article 35885703 and an existing
 AI extraction from the corpus. Reconstructed the extraction preview from

@@ -4,6 +4,12 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Physician publications (056)
+
+`physician_publications` binds a public UUID and one of four physician entries to an immutable practitioner draft and its clearance. A partial unique index allows one current publication per clearance. Publication, replacement and withdrawal record actors and times. Replacement closes the previous record without reusing its URL. The public reader checks the selected and omitted evidence against the review snapshot each time. It does not expose review comments, private user identifiers, journal entries or unsent edits.
+
+`editorial_decisions.human_confirmed` defaults to false for existing and new decisions. Only an explicit confirmation on an approval of the submitted draft by its assigned independent reviewer counts. This attestation concerns the text and does not establish clinical qualifications. Before downgrading, preserve publication history and human confirmations. Downgrading removes both while retaining the private drafts and editorial actions.
+
 ## Private physician preparations (054)
 
 `physician_runs` records each completed model response against one saved graph revision and its owner. It keeps the question, model, prompt digest, original response and exact evidence context, including unselected members of the same claims. An unusable response has no proposal. The owner can recover the latest result for an unchanged selection. The private journal is outside inference and public reading.
