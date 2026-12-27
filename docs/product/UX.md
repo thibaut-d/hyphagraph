@@ -8,6 +8,12 @@ Prepare lists the signed-in user's graphs, submissions and outgoing requests. Re
 
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
+### Keeping an unsent correction
+
+From a finding, choose Contribute and Propose a correction. Give a reason and save privately without a reviewer. Prepare shows active drafts before dossiers. Resume on another device with the same account. Earlier versions are available in the draft. The reviewer field starts empty and is never saved.
+
+Save edits before sending a specific version. Submission requires an explicitly chosen, different verified account. Only the final request appears in Review. Changes to the evidence block editing and sending while leaving the saved text available for reference. A network failure offers retry. Archiving requires confirmation and leaves the version history in the account. The active list excludes archived and sent versions.
+
 ### Checking one extracted field
 
 The sender chooses the whole result or an available measure, comparator or time point. Display the selected value unchanged beside the proposal in the private exchange. Preserve the source and relation revision IDs, source title, original assertion, the three context strings, statistical support and the available evidence pointer in the same request. The server rebuilds the preview before sending and rejects drift. Only the sender chooses the field and the proposed change. Missing fields are unavailable as targets. A general request remains possible.

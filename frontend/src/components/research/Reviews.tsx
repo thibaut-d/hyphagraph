@@ -33,12 +33,15 @@ import { PractitionerCard } from './PractitionerCard';
 import { ReviewCorrection } from './ReviewCorrection';
 import { ReusePanel } from './ReusePanel';
 import { Dossier, Dossiers, Requests } from './EditorialTasks';
+import { CorrectionDrafts } from './CorrectionDrafts';
 
 export function Reviews({ id }: { id: string }) {
   const [params] = useSearchParams();
   const preparing = params.has('prepare') && !id;
   const graph = preparing ? params.get('prepare') : null;
   const request = params.get('request');
+  const draft = preparing ? params.get('draft') : null;
+  const detail = graph || request || draft;
   const { user } = useAuthContext();
   const { t } = useTranslation();
   return (
@@ -52,15 +55,17 @@ export function Reviews({ id }: { id: string }) {
           component={RouterLink}
           startIcon={<Back />}
           sx={{ alignSelf: 'start' }}
-          to={graph || request ? (preparing ? '/?prepare=' : '/?review=') : '/'}
+          to={detail ? (preparing ? '/?prepare=' : '/?review=') : '/'}
         >
-          {t(graph || request ? (preparing ? 'journeys.prepare' : 'journeys.review') : 'menu.home')}
+          {t(detail ? (preparing ? 'journeys.prepare' : 'journeys.review') : 'menu.home')}
         </Button>
         {user &&
           (id ? (
             <ReviewPage key={id} id={id} />
           ) : graph ? (
             <Dossier key={graph} id={graph} />
+          ) : draft ? (
+            <CorrectionDrafts key={draft} version={draft} />
           ) : request ? (
             <Requests key={request} id={request} preparing={preparing} />
           ) : (
@@ -114,7 +119,10 @@ function Inbox({ account, preparing }: { account: string; preparing: boolean }) 
         {t(preparing ? 'journeys.review' : 'journeys.prepare')}
       </Button>
       {preparing ? (
-        <Dossiers />
+        <>
+          <CorrectionDrafts />
+          <Dossiers />
+        </>
       ) : (
         <Box component="details">
           <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>

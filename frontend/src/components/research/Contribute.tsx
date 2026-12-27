@@ -18,7 +18,9 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import {
   findingRequests,
   type CorrectionField,
+  type FindingDraft,
   type FindingRequest,
+  type Preview,
   type Target,
 } from '../../api/findingRequests';
 import { OriginalPassage } from './OriginalPassage';
@@ -227,45 +229,78 @@ function Send({
   busy: boolean;
   setBusy: (v: boolean) => void;
 }) {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [code, setCode] = useState('');
-  const [focus, setFocus] = useState<CorrectionField | ''>('');
-  const [reason, setReason] = useState('');
-  const [proposal, setProposal] = useState('');
-  const [error, setError] = useState('');
   const preview = useAsyncResource({
-    deps: [target.entity_id, target.pin.revision],
+    deps: [target.entity_id, target.pin.claim, target.pin.revision],
     load: () => findingRequests.preview(target),
   });
-  async function send() {
-    if (!preview.data || busy) return;
+  if (preview.loading || !preview.data) return <ReadingState request={preview} />;
+  return <CorrectionForm snapshot={preview.data} busy={busy} setBusy={setBusy} />;
+}
+
+export function CorrectionForm({
+  snapshot,
+  draft,
+  busy,
+  setBusy,
+}: {
+  snapshot: Preview;
+  draft?: FindingDraft;
+  busy: boolean;
+  setBusy: (v: boolean) => void;
+}) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { evidence, fingerprint } = snapshot;
+  const [code, setCode] = useState('');
+  const [focus, setFocus] = useState<CorrectionField | ''>(evidence.focus ?? '');
+  const [reason, setReason] = useState(draft?.reason ?? '');
+  const [proposal, setProposal] = useState(draft?.proposal ?? '');
+  const [error, setError] = useState('');
+  const changed =
+    !draft ||
+    focus !== (draft.evidence.focus ?? '') ||
+    reason.trim() !== draft.reason ||
+    proposal.trim() !== (draft.proposal ?? '');
+  async function submit(save: boolean) {
+    if (busy) return;
     setBusy(true);
     setError('');
+    const data = {
+      entity_id: evidence.entity_id,
+      pin: evidence.pin,
+      fingerprint,
+      focus: focus || undefined,
+      reason: reason.trim(),
+      proposal: proposal.trim() || null,
+    };
     try {
-      const sent = await findingRequests.send({
-        ...target,
-        fingerprint: preview.data.fingerprint,
-        focus: focus || undefined,
-        reason: reason.trim(),
-        proposal: proposal.trim() || null,
-        reviewer_id: code.trim(),
-      });
-      navigate('/?prepare=&request=' + sent.id);
+      if (save) {
+        const saved = await findingRequests.save({ ...data, previous_id: draft?.id });
+        navigate('/?prepare=&draft=' + saved.id, { replace: !!draft });
+        return;
+      }
+      const sent = draft
+        ? await findingRequests.submit(draft.id, code.trim())
+        : await findingRequests.send({ ...data, reviewer_id: code.trim() });
+      navigate('/?prepare=&request=' + sent.id, { replace: !!draft });
     } catch (e) {
-      setError(
+      const conflict =
         e &&
-          typeof e === 'object' &&
-          'code' in e &&
-          e.code === ErrorCode.DATABASE_CONSTRAINT_VIOLATION
-          ? 'journeys.duplicate'
-          : 'reviewGraph.failure',
+        typeof e === 'object' &&
+        'code' in e &&
+        e.code === ErrorCode.DATABASE_CONSTRAINT_VIOLATION;
+      setError(
+        conflict
+          ? save || draft
+            ? 'draftCorrection.conflict'
+            : 'journeys.duplicate'
+          : save
+            ? 'draftCorrection.failed'
+            : 'reviewGraph.failure',
       );
       setBusy(false);
     }
   }
-  if (preview.loading || !preview.data) return <ReadingState request={preview} />;
-  const { evidence } = preview.data;
   const options = (Object.keys(fields) as CorrectionField[]).filter(
     (key) => evidence.context?.[key],
   );
@@ -308,8 +343,18 @@ function Send({
         onChange={(e) => setProposal(e.target.value)}
         slotProps={{ htmlInput: { maxLength: 1500 } }}
       />
+      <Button
+        disabled={busy || !reason.trim() || !changed}
+        variant={changed ? 'contained' : 'outlined'}
+        onClick={() => submit(true)}
+      >
+        {t(draft ? 'draftCorrection.update' : 'draftCorrection.save')}
+      </Button>
+      <Typography variant="body2" color="text.secondary">
+        {t(draft && changed ? 'draftCorrection.unsaved' : 'draftCorrection.private')}
+      </Typography>
       <TextField
-        disabled={busy}
+        disabled={busy || (!!draft && changed)}
         label={t('reviewGraph.reviewer')}
         helperText={t('journeys.code')}
         value={code}
@@ -324,7 +369,11 @@ function Send({
           </Button>
         </Alert>
       )}
-      <Button disabled={busy || !code.trim() || !reason.trim()} variant="contained" onClick={send}>
+      <Button
+        disabled={busy || !code.trim() || !reason.trim() || (!!draft && changed)}
+        variant="contained"
+        onClick={() => submit(false)}
+      >
         {t('journeys.send')}
       </Button>
     </>

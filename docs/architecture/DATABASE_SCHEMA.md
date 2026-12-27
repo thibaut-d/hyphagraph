@@ -4,6 +4,12 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Private correction drafts (053)
+
+`finding_drafts` stores a version per explicit save with the author's ID, creation time, group ID, sequence, target revision, server-resolved evidence including selected field, reason and proposed wording. No recipient is stored. One current version per author and relation revision is enforced by a partial unique index. A group and sequence pair is unique. The author alone can see these versions. Account deletion removes private drafts.
+
+Edits atomically retire the expected version and insert its successor. Archiving retires a version without a request. Submission rechecks the exact stored evidence against the current source, relation and claim, creates the existing private request and links the retired version in one transaction. Competing actions cannot both retire the same version. A deleted reviewer on a sent request never implies draft status. Drafts are outside the evidence and inference models. Preserve all drafts separately before downgrading to 052.
+
 ## Reviewed reuse events (052)
 
 `reuse_events` is an append-only sequence per named research review and relation. The server records the actor, time, current evidence snapshot, action, reason and structured proposal. A unique sequence constraint prevents competing actions on the same head. Review access is inherited from the submitted revision. Local actor IDs stay in this journal. The proposal and decision identifiers are external audit references. No scientific relation or private card is edited by a transfer decision. See [reviewed reuse](../product/REVIEWED_REUSE.md).

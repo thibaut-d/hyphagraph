@@ -1,3 +1,7 @@
+## Private correction drafts · implementation plan
+
+- [ ] ALG-CORE-17a · `backend/app/services/finding_request.py` and `frontend/src/components/research/Contribute.tsx`. Store author-only versions in a separate additive table. A missing reviewer on a sent request can mean a deleted account, so never infer draft status from it. Resume through Prepare, explicitly share only the last saved text and recheck evidence and ownership in the send transaction. Exercise stale sources, competing writes, account isolation, migration round trip and mobile handoff. Run the suites and migrate dev before the public release. No change to graph evidence or decision authority.
+
 ## Targeted correction handoff · 27 December 2026 UTC
 
 - [x] ALG-CORE-16 · P1 · [Timing review](docs/product/UX.md#example-for-research-review). Submitted a correction request for PMID 35140516 in protected dev and exercised the reviewer response with two temporary accounts. Supplementary figure 1B identifies four trials. Their last scheduled visits have two different time origins. Keep the aggregate estimate and propose the last available follow-up per trial. The publisher archive SHA-256 was `b5cd7f37d33fcfbc9c12db5ad654ae4952a19cc1a893c1bdbcb42eb325cbae92`. Preserve the uncertainty about control arm coding. The exercise was automated and the accounts and exchange were removed. The documented proposal remains unvalidated. No public request was sent or decision recorded.

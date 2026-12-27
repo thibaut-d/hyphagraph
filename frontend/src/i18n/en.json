@@ -342,6 +342,23 @@
     "send": "Submit proposal",
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
+  "draftCorrection": {
+    "title": "My draft corrections",
+    "onlyMe": "Only you can see this. No request has been sent.",
+    "save": "Save as draft",
+    "update": "Save changes",
+    "resume": "Resume",
+    "saved": "Private draft · version {{number}}",
+    "private": "Resume saved drafts in Prepare. A reviewer ID is only required when sending.",
+    "unsaved": "Save your changes before sending this version.",
+    "conflict": "Another version exists or a request has already been sent. Check the latest version in Prepare.",
+    "failed": "Could not save this change. Check the latest version in Prepare before retrying.",
+    "unavailable": "This draft has changed, been archived or sent. Return to Prepare to find your work.",
+    "changed": "The source or finding has changed. Your wording is preserved. Check the current finding before starting a new proposal.",
+    "history": "Previous versions",
+    "archive": "Archive draft",
+    "confirm": "This removes the draft from your list without sending it. Unsaved changes will be lost."
+  },
   "journeys": {
     "field": "What to check",
     "whole": "Entire finding",

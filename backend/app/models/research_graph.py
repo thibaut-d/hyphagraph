@@ -66,6 +66,34 @@ class ResearchQuestion(Base, UUIDMixin, TimestampMixin):
     evidence: Mapped[list[dict]] = mapped_column(JSON)
 
 
+class FindingDraft(Base, UUIDMixin, TimestampMixin):
+    """Only the author can access unsent versions, even after submission."""
+
+    __tablename__ = "finding_drafts"
+    __table_args__ = (
+        UniqueConstraint("draft_id", "number", name="uq_finding_draft_version"),
+        Index(
+            "uq_current_finding_draft",
+            "author_id",
+            "revision_id",
+            unique=True,
+            postgresql_where=text("is_current = true"),
+            sqlite_where=text("is_current = 1"),
+        ),
+    )
+    author_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    draft_id: Mapped[UUID]
+    number: Mapped[int]
+    is_current: Mapped[bool]
+    revision_id: Mapped[UUID]
+    evidence: Mapped[dict] = mapped_column(JSON)
+    reason: Mapped[str] = mapped_column(String(1500))
+    proposal: Mapped[str | None] = mapped_column(String(1500))
+    request_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("finding_requests.id", ondelete="SET NULL")
+    )
+
+
 class FindingRequest(Base, UUIDMixin, TimestampMixin):
     """The evidence snapshot stays available even if a source changes later."""
 

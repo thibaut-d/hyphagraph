@@ -396,6 +396,20 @@ def test_migration_round_trip():
         assert sa.inspect(connection).get_table_names() == []
 
 
+def test_private_finding_drafts_migration_round_trip():
+    path = Path(__file__).parents[1] / "alembic" / "versions" / "053_finding_drafts.py"
+    spec = spec_from_file_location("draft_migration", path)
+    migration = module_from_spec(spec)
+    spec.loader.exec_module(migration)
+    with sa.create_engine("sqlite://").begin() as connection:
+        migration.op = Operations(MigrationContext.configure(connection))
+        migration.upgrade()
+        (index,) = sa.inspect(connection).get_indexes("finding_drafts")
+        assert index["name"] == "uq_current_finding_draft" and index["unique"]
+        migration.downgrade()
+        assert sa.inspect(connection).get_table_names() == []
+
+
 REVIEWS = URL + "/reviews"
 
 
@@ -528,6 +542,85 @@ async def test_request_pins_extracted_field_and_location(graph_case, db_session,
     received = (await client.get(path, headers=reviewer)).json()[0]
     assert received["evidence"] == {**frozen, "focus": "timeframe"}
     assert received["proposal"] == data["proposal"]
+
+
+@pytest.mark.asyncio
+async def test_draft_private_until_exact_version_sent(graph_case, db_session):
+    client, author, reviewer, other, review, owner_id = await _submit_case(graph_case, db_session)
+    _, _, body = graph_case
+    inbox = URL + "/requests"
+    path = inbox + "/drafts"
+    target = dict(entity_id=body["entity_id"], pin=body["pins"][1])
+    preview = (await client.post(inbox + "/preview", headers=author, json=target)).json()
+    data = dict(
+        **target, fingerprint=preview["fingerprint"], reason="Check timing", proposal="First"
+    )
+    assert (await client.get(path)).status_code == 401
+    to = dict(reviewer_id=review["reviewer_id"])
+    for patch in [to, dict(reason=" "), dict(fingerprint="0" * 64), dict(focus="timeframe")]:
+        result = await client.post(path, headers=author, json={**data, **patch})
+        assert result.status_code == 422
+    saved = await client.post(path, headers=author, json=data)
+    assert saved.status_code == 201 and "no-store" in saved.headers["cache-control"]
+    first = saved.json()
+    assert first["evidence"] == preview["evidence"] and first["number"] == 1
+    assert (await client.post(path, headers=author, json=data)).status_code == 409
+    assert (await client.get(inbox, headers=author)).json() == []
+    history = f"{path}/{first['draft_id']}/history"
+    old = f"{path}/{first['id']}"
+    edited = dict(data, previous_id=first["id"], proposal="Last visit")
+    for actor in [reviewer, other]:
+        assert (await client.get(path, headers=actor)).json() == []
+        assert (await client.get(history, headers=actor)).json() == []
+        assert (await client.get(inbox, headers=actor)).json() == []
+        assert (await client.post(path, headers=actor, json=edited)).status_code == 404
+        assert (await client.post(old + "/send", headers=actor, json=to)).status_code == 404
+        assert (await client.post(old + "/archive", headers=actor)).status_code == 404
+    second = (await client.post(path, headers=author, json=edited)).json()
+    assert second["number"] == 2 and second["draft_id"] == first["draft_id"]
+    assert (await client.post(path, headers=author, json=edited)).status_code == 409
+    assert (await client.post(old + "/send", headers=author, json=to)).status_code == 409
+    assert (await client.get(path, headers=author)).json() == [second]
+    send = f"{path}/{second['id']}/send"
+    for patch in [dict(reviewer_id=owner_id), dict(reason="forged"), dict(proposal="changed")]:
+        assert (await client.post(send, headers=author, json={**to, **patch})).status_code == 422
+    sent = await client.post(send, headers=author, json=to)
+    assert sent.status_code == 201 and sent.json()["proposal"] == "Last visit"
+    assert (await client.post(send, headers=author, json=to)).status_code == 409
+    assert (await client.get(path, headers=author)).json() == []
+    assert (await client.get(history, headers=author)).json() == [second, first]
+    assert (await client.get(history, headers=reviewer)).json() == []
+    received = (await client.get(inbox, headers=reviewer)).json()
+    assert received == [{**sent.json(), "received": True}]
+    assert sent.json()["evidence"] == first["evidence"] and first["id"] not in sent.text
+
+
+@pytest.mark.asyncio
+async def test_changed_evidence_blocks_draft_send_without_losing_text(graph_case, db_session):
+    client, author, reviewer, _, review, _ = await _submit_case(graph_case, db_session)
+    _, _, body = graph_case
+    inbox = URL + "/requests"
+    path = inbox + "/drafts"
+    target = dict(entity_id=body["entity_id"], pin=body["pins"][1])
+    preview = (await client.post(inbox + "/preview", headers=author, json=target)).json()
+    data = dict(**target, fingerprint=preview["fingerprint"], reason="Check timing")
+    draft = (await client.post(path, headers=author, json=data)).json()
+    source = await db_session.get(SourceRevision, UUID(draft["evidence"]["source_revision"]))
+    source.title = "Updated edition"
+    await db_session.commit()
+    item = f"{path}/{draft['id']}"
+    assert (
+        await client.post(path, headers=author, json=dict(data, previous_id=draft["id"]))
+    ).status_code == 422
+    failed = await client.post(
+        item + "/send", headers=author, json={"reviewer_id": review["reviewer_id"]}
+    )
+    assert failed.status_code == 422
+    assert (await client.get(path, headers=author)).json() == [draft]
+    assert (await client.get(inbox, headers=reviewer)).json() == []
+    assert (await client.post(item + "/archive", headers=author)).status_code == 204
+    assert (await client.get(path, headers=author)).json() == []
+    assert (await client.post(item + "/archive", headers=author)).status_code == 409
 
 
 @pytest.mark.asyncio

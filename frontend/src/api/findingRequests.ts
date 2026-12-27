@@ -18,7 +18,7 @@ interface Evidence extends Target {
   abstract_match?: AbstractMatch | null;
   focus?: CorrectionField | null;
 }
-interface Preview {
+export interface Preview {
   evidence: Evidence;
   fingerprint: string;
 }
@@ -43,10 +43,28 @@ export interface FindingRequest extends Omit<
   answered_at: string | null;
 }
 
+type DraftWrite = Omit<Submission, 'reviewer_id'> & { previous_id?: string };
+export interface FindingDraft extends Pick<
+  FindingRequest,
+  'id' | 'reason' | 'proposal' | 'created_at' | 'evidence'
+> {
+  draft_id: string;
+  number: number;
+  fingerprint: string;
+}
+
 const root = '/research-graphs/requests';
 const post = <T>(path: string, data: object) =>
   apiFetch<T>(root + path, { method: 'POST', body: JSON.stringify(data) });
 export const findingRequests = {
+  drafts: () => apiFetch<FindingDraft[]>(root + '/drafts'),
+  history: (draftId: string) =>
+    apiFetch<FindingDraft[]>(root + '/drafts/' + encodeURIComponent(draftId) + '/history'),
+  save: (data: DraftWrite) => post<FindingDraft>('/drafts', data),
+  submit: (version: string, reviewer_id: string) =>
+    post<FindingRequest>('/drafts/' + encodeURIComponent(version) + '/send', { reviewer_id }),
+  archive: (version: string) =>
+    post<void>('/drafts/' + encodeURIComponent(version) + '/archive', {}),
   preview: (target: Target) => post<Preview>('/preview', target),
   list: () => apiFetch<FindingRequest[]>(root),
   send: (data: Submission) => post<FindingRequest>('', data),

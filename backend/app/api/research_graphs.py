@@ -8,7 +8,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
-from app.schemas.finding_request import Preview, Reply, RequestRead, SendRequest, Target
+from app.schemas.finding_request import (
+    DraftRead,
+    DraftSend,
+    DraftWrite,
+    Preview,
+    Reply,
+    RequestRead,
+    SendRequest,
+    Target,
+)
 from app.schemas.research_graph import GraphAppend, GraphCreate, GraphSnapshot, GraphVersion
 from app.schemas.research_question import Ask, CreatedQuestion, Question, Reword
 from app.schemas.research_review import (
@@ -112,6 +121,40 @@ def reviews(graphs: ResearchGraphService = Depends(service)) -> ResearchReviewSe
 @router.post("/requests/preview")
 async def preview(data: Target, journal: ResearchReviewService = Depends(reviews)) -> Preview:
     return await FindingRequests(journal).preview(data)
+
+
+@router.get("/requests/drafts")
+async def drafts(journal: ResearchReviewService = Depends(reviews)) -> list[DraftRead]:
+    return await FindingRequests(journal).drafts()
+
+
+@router.get("/requests/drafts/{draft_id}/history")
+async def draft_history(
+    draft_id: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> list[DraftRead]:
+    return await FindingRequests(journal).history(draft_id)
+
+
+@router.post("/requests/drafts", status_code=201)
+async def save_draft(
+    data: DraftWrite, journal: ResearchReviewService = Depends(reviews)
+) -> DraftRead:
+    return await FindingRequests(journal).save(data)
+
+
+@router.post("/requests/drafts/{version_id}/send", status_code=201)
+async def submit_draft(
+    version_id: UUID, data: DraftSend, journal: ResearchReviewService = Depends(reviews)
+) -> RequestRead:
+    return await FindingRequests(journal).submit(version_id, data.reviewer_id)
+
+
+@router.post("/requests/drafts/{version_id}/archive", status_code=204)
+async def archive_draft(
+    version_id: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> Response:
+    await FindingRequests(journal).archive(version_id)
+    return Response(status_code=204, headers={"Cache-Control": "private, no-store"})
 
 
 @router.get("/requests")

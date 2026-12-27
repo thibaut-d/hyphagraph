@@ -342,6 +342,23 @@
     "send": "Soumettre la proposition",
     "stale": "Action indisponible. Actualisez le dossier et vérifiez les versions, les preuves et les droits d’accès."
   },
+  "draftCorrection": {
+    "title": "Mes corrections en brouillon",
+    "onlyMe": "Visible par vous seul. Aucune demande envoyée.",
+    "save": "Garder en brouillon",
+    "update": "Enregistrer les modifications",
+    "resume": "Reprendre",
+    "saved": "Brouillon privé · version {{number}}",
+    "private": "Vous pourrez reprendre ce brouillon dans « Préparer ». Un identifiant est nécessaire uniquement pour envoyer la demande.",
+    "unsaved": "Enregistrez vos modifications avant de transmettre cette version.",
+    "conflict": "Une autre version existe ou la demande a déjà été envoyée. Retrouvez la dernière version dans « Préparer ».",
+    "failed": "Modification impossible. Vérifiez la dernière version dans « Préparer » avant de réessayer.",
+    "unavailable": "Ce brouillon a été modifié, archivé ou envoyé. Revenez dans « Préparer » pour retrouver vos travaux.",
+    "changed": "La source ou le résultat a changé. Votre texte est conservé. Vérifiez le résultat actuel avant de créer une nouvelle proposition.",
+    "history": "Versions précédentes",
+    "archive": "Archiver le brouillon",
+    "confirm": "Le brouillon quittera votre liste sans être envoyé. Les modifications non enregistrées seront perdues."
+  },
   "journeys": {
     "field": "Point à vérifier",
     "whole": "Ensemble du résultat",

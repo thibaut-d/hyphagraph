@@ -45,12 +45,34 @@ class Preview(Schema):
     fingerprint: Digest
 
 
-class SendRequest(Target):
+class Correction(Target):
     focus: CorrectionField | None = None
-    reviewer_id: UUID
     fingerprint: Digest
     reason: Message
     proposal: Message | None = None
+
+
+class SendRequest(Correction):
+    reviewer_id: UUID
+
+
+class DraftWrite(Correction):
+    previous_id: UUID | None = None
+
+
+class DraftSend(Schema):
+    reviewer_id: UUID
+
+
+class DraftRead(Schema):
+    id: UUID
+    draft_id: UUID
+    number: int
+    created_at: datetime
+    reason: str
+    proposal: str | None
+    evidence: Evidence
+    fingerprint: Digest
 
 
 class Reply(Schema):
