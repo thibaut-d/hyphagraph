@@ -43,7 +43,25 @@ export interface PassageRead {
   note: Record<"en" | "fr", string>;
 }
 
+export interface ArticleLocation {
+  kind: "row" | "paragraph" | "caption";
+  block: string;
+  position: number;
+  column?: number | null;
+  column_label?: string | null;
+  preceding_label?: string | null;
+  label?: string | null;
+  start: number;
+  note_start: number;
+  length: number;
+  excerpt: string;
+  excerpt_sha256: string;
+  document_sha256: string;
+}
+
 export interface TranscriptionRef {
+  article?: ArticleLocation | null;
+  ambiguous?: boolean;
   pmid: string;
   pmcid?: string | null;
   source_revision_id: string;

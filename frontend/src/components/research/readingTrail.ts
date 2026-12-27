@@ -75,6 +75,31 @@ export function transcriptionReference(relation: RelationRead) {
   return { ...ref, url };
 }
 
+export function articleLocation(relation: RelationRead) {
+  const ref = transcriptionReference(relation);
+  const a = ref?.article;
+  if (
+    !ref?.pmcid ||
+    ref.ambiguous ||
+    !a ||
+    !['paragraph', 'row', 'caption'].includes(a.kind) ||
+    !/^[A-Za-z0-9._:-]+$/.test(a.block) ||
+    ![a.document_sha256, a.excerpt_sha256].every((hash) => /^[a-f0-9]{64}$/.test(hash)) ||
+    ![a.position, a.length].every((n) => Number.isSafeInteger(n) && n > 0) ||
+    ![a.start, a.note_start].every((n) => Number.isSafeInteger(n) && n >= 0) ||
+    (a.column != null && (a.kind !== 'row' || !Number.isSafeInteger(a.column) || a.column < 1))
+  )
+    return;
+  const text = Array.from((assertionText(relation) ?? '').replace(/\s+/gu, ' '));
+  if (
+    !a.excerpt ||
+    a.note_start + a.length > text.length ||
+    text.slice(a.note_start, a.note_start + a.length).join('') !== a.excerpt
+  )
+    return;
+  return { ...a, ref, url: ref.url + '#' + a.block };
+}
+
 // Reuse only the assertion already present in this record. No extra document text.
 export function abstractLocation(relation: RelationRead) {
   const match = relation.abstract_match;

@@ -3,7 +3,12 @@ import { describe, expect, it, vi } from 'vitest';
 import type { RelationRead } from '../../../types/relation';
 import { ExtractedFinding } from '../ExtractedFinding';
 import { FindingDirection, OriginalPassage } from '../OriginalPassage';
-import { abstractLocation, originalPassage, transcriptionReference } from '../readingTrail';
+import {
+  abstractLocation,
+  articleLocation,
+  originalPassage,
+  transcriptionReference,
+} from '../readingTrail';
 
 vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react-i18next')>()),
@@ -51,6 +56,62 @@ describe('reading a passage', () => {
         abstractLocation({ ...extract, abstract_match: { ...match, ...patch } }),
       ).toBeUndefined();
     }
+  });
+  it('opens only bound, unambiguous publisher coordinates and separates extracted context', () => {
+    const article = {
+      kind: 'row' as const,
+      block: 't2',
+      position: 9,
+      column: 4,
+      column_label: 'SMD',
+      start: 0,
+      note_start: 0,
+      length: 15,
+      excerpt: 'Extracted claim',
+      document_sha256: 'a'.repeat(64),
+      excerpt_sha256: 'b'.repeat(64),
+    };
+    const ref = {
+      line: 2,
+      source_revision_id: 's',
+      relation_revision_id: 'r',
+      pmid: '123',
+      pmcid: 'PMC987',
+      article,
+    };
+    const row = {
+      ...relation,
+      passage: null,
+      transcription_ref: ref,
+      scope: { comparator: 'Sham' },
+    };
+    const inspect = vi.fn();
+    const { rerender } = render(<OriginalPassage expanded relation={row} onInspect={inspect} />);
+    expect(screen.getByText('SMD')).toBeVisible();
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'href',
+      'https://pmc.ncbi.nlm.nih.gov/articles/PMC987/#t2',
+    );
+    fireEvent.click(screen.getByText('articleMatch.context'));
+    expect(screen.getByText('Sham')).toBeVisible();
+    fireEvent.click(screen.getByText('outcomes.audit'));
+    expect(inspect).toHaveBeenCalledOnce();
+    for (const patch of [
+      { relation_revision_id: 'old' },
+      { pmcid: null },
+      { article: { ...article, block: '../' } },
+      { article: { ...article, excerpt: 'Changed excerpt' } },
+      { article: { ...article, column: 0 } },
+    ])
+      expect(articleLocation({ ...row, transcription_ref: { ...ref, ...patch } })).toBeUndefined();
+    rerender(
+      <OriginalPassage relation={{ ...row, transcription_ref: { ...ref, ambiguous: true } }} />,
+    );
+    expect(screen.getByText('articleMatch.ambiguous')).toBeVisible();
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'href',
+      'https://pmc.ncbi.nlm.nih.gov/articles/PMC987/',
+    );
   });
   it('never promotes an import transcription to a publisher quote', () => {
     const ref = {

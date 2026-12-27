@@ -205,6 +205,24 @@
     "compare": "Comparer avec l’extraction initiale",
     "same": "Modifiez la formulation pour soumettre une nouvelle version."
   },
+  "articleMatch": {
+    "row": "ligne {{n}}",
+    "column": "col. {{n}}",
+    "caption": "Légende uniquement",
+    "preceding": "Ligne précédente",
+    "context": "Vérifier le contexte extrait",
+    "measure": "Critère et mesure",
+    "comparator": "Comparateur",
+    "time": "Échéance",
+    "unknown": "Non précisé",
+    "limit": "Extrait retrouvé automatiquement. Le sens du résultat reste à vérifier.",
+    "open": "Voir dans l’article",
+    "versions": "Traçabilité",
+    "offset": "Position dans le bloc normalisé (base 0)",
+    "ambiguous": "Plusieurs passages possibles. Vérifiez la transcription dans la publication.",
+    "count_one": "{{count}} extrait retrouvé dans le texte intégral",
+    "count_other": "{{count}} extraits retrouvés dans le texte intégral"
+  },
   "abstractMatch": {
     "title": "Résumé PubMed",
     "limit": "Texte retrouvé automatiquement dans le résumé importé. Le sens de la relation reste à vérifier.",

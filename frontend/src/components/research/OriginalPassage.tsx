@@ -5,10 +5,13 @@ import type { RelationRead } from '../../types/relation';
 import { DirectionBadge } from '../ui';
 import {
   abstractLocation,
+  articleLocation,
   assertionText,
   originalPassage,
   transcriptionReference,
 } from './readingTrail';
+
+import { ArticlePassage } from './ArticlePassage';
 
 type Props = { relation: RelationRead };
 
@@ -26,9 +29,25 @@ export function OriginalPassage({
   showMissing,
   expanded,
   showNote,
-}: Props & { showMissing?: boolean; expanded?: boolean; showNote?: boolean }) {
+  onInspect,
+}: Props & {
+  showMissing?: boolean;
+  expanded?: boolean;
+  showNote?: boolean;
+  onInspect?: () => void;
+}) {
   const { t, i18n } = useTranslation();
   const p = originalPassage(relation);
+  const article = articleLocation(relation);
+  if (article)
+    return (
+      <ArticlePassage
+        relation={relation}
+        article={article}
+        expanded={expanded}
+        onInspect={onInspect}
+      />
+    );
   const ref = transcriptionReference(relation);
   if (ref)
     return (
@@ -36,7 +55,9 @@ export function OriginalPassage({
         gap={0.75}
         sx={{ borderLeft: 3, borderColor: 'divider', pl: 1.5, overflowWrap: 'anywhere' }}
       >
-        <Typography variant="body2">{t('abstractMatch.transcriptLimit')}</Typography>
+        <Typography variant="body2">
+          {t(ref.ambiguous ? 'articleMatch.ambiguous' : 'abstractMatch.transcriptLimit')}
+        </Typography>
         <Box component="details" open={expanded} key={ref.relation_revision_id}>
           <Box
             component="summary"

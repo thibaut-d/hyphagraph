@@ -205,6 +205,24 @@
     "compare": "Compare with original extraction",
     "same": "Change the wording to submit a new version."
   },
+  "articleMatch": {
+    "row": "row {{n}}",
+    "column": "col. {{n}}",
+    "caption": "Caption only",
+    "preceding": "Previous row",
+    "context": "Check extracted context",
+    "measure": "Outcome and measure",
+    "comparator": "Comparator",
+    "time": "Time point",
+    "unknown": "Not specified",
+    "limit": "Automatically matched excerpt. The interpretation still needs checking.",
+    "open": "View in article",
+    "versions": "Provenance",
+    "offset": "Offset in normalized block (zero-based)",
+    "ambiguous": "Several possible passages. Check the transcription against the publication.",
+    "count_one": "{{count}} excerpt matched in full text",
+    "count_other": "{{count}} excerpts matched in full text"
+  },
   "abstractMatch": {
     "title": "PubMed abstract",
     "limit": "Text matched automatically in the imported abstract. The meaning of the relation still needs checking.",
