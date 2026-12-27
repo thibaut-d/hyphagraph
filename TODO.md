@@ -154,6 +154,17 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   the confirmed release hash and time in the public history registry,
   reproduce it and deliver the trace. Keep the 100-topic work separate.
 
+- [ ] LIB-START · `docker-compose.demo.yml:30`. API bootstrap rebuilt the
+  Python package while the API was offline. The health check failed before
+  the last startup step on the first attempt at `8be5f302`. Use the locked
+  environment built by the image and allow time for cold imports. Keep all
+  migrations, bootstrap, smoke checks, recovery and release timeout intact.
+  The automatic return to `984ec851` left all 40 tables unchanged. Verified
+  health and reopened writes at 19:28:59 Paris. No history event for the
+  cancelled attempt. An isolated, read-only API image and a fresh private
+  PostgreSQL container reached schema 065 and GET 200 in 39 seconds with the
+  new command, no network or access to the shared database.
+
 ## LIB-H · Indexed guidance in the physician view
 
 - [x] Intersect the provided filtered claims with the public topic reading. Group only confirmed indexed statements by their source, label their scope, AI provenance and publication type. Keep statements distinct from AI study readings and individual advice.
