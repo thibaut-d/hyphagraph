@@ -11,14 +11,14 @@ import {
   Typography,
 } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
-import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getSourcesBatch } from '../../api/sources';
 import type { SourceRead } from '../../types/source';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
-import { physicianQuery } from './guidanceNavigation';
+import { documentFilters, physicianQuery, type DocumentFilters } from './guidanceNavigation';
 import {
   guidanceDocuments,
   indexedStatements,
@@ -54,13 +54,16 @@ function Statement({
   item,
   source,
   x,
-  query,
+  filters,
 }: {
   item: IndexedStatement;
   source: SourceRead;
   x: Labels;
-  query?: string;
+  filters: DocumentFilters;
 }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const query = physicianQuery(location.search);
   const link = passageLink(item, source);
   const [locator, ...body] = item.statement.split(' — ');
   return (
@@ -90,7 +93,26 @@ function Statement({
           to={
             '/sources/' + item.source + '?relation=' + item.relation + '#relation-' + item.relation
           }
-          state={query && { guidance: { query, source: item.source, relation: item.relation } }}
+          state={
+            query && { guidance: { query, source: item.source, relation: item.relation, filters } }
+          }
+          onClick={(event) => {
+            // Save the current entry for browser Back before the link pushes the source.
+            if (
+              !query ||
+              event.button !== 0 ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            void navigate(location, {
+              replace: true,
+              preventScrollReset: true,
+              state: { ...location.state, guidanceFocus: item.relation, guidanceFilters: filters },
+            });
+          }}
         >
           {x.internal}
         </Link>
@@ -112,16 +134,18 @@ function DocumentGroup({
   rows,
   x,
   focus,
+  filters,
 }: {
   source: SourceRead;
   rows: IndexedStatement[];
   x: Labels;
   focus?: string;
+  filters: DocumentFilters;
 }) {
   const position = rows.findIndex((item) => item.relation === focus);
   const [limit, setLimit] = useState(Math.max(groupSize, position + 1));
   const [expanded, setExpanded] = useState(position >= 0);
-  const query = physicianQuery(useLocation().search);
+
   const first = rows[0];
   return (
     <Box component="details" open={expanded} onToggle={(e) => setExpanded(e.currentTarget.open)}>
@@ -144,7 +168,7 @@ function DocumentGroup({
           </Typography>
           <Stack gap={1.5} divider={<Divider />}>
             {rows.slice(0, limit).map((item) => (
-              <Statement key={item.relation} item={item} source={source} x={x} query={query} />
+              <Statement key={item.relation} item={item} source={source} x={x} filters={filters} />
             ))}
           </Stack>
           {rows.length > limit && (
@@ -159,8 +183,11 @@ function DocumentGroup({
 }
 
 function Documents({ items, x, focus }: { items: IndexedStatement[]; x: Labels; focus?: string }) {
-  const [query, setQuery] = useState('');
-  const [type, setType] = useState('');
+  const { state } = useLocation();
+  const saved =
+    focus && items.length > groupSize ? documentFilters(state?.guidanceFilters) : undefined;
+  const [query, setQuery] = useState(saved?.search ?? '');
+  const [selectedType, setType] = useState(saved?.kind ?? '');
   const ids = Array.from(new Set(items.map((item) => item.source)));
   const request = useAsyncResource({ deps: [ids.join(',')], load: () => getSourcesBatch(ids) });
   useEffect(() => {
@@ -173,6 +200,7 @@ function Documents({ items, x, focus }: { items: IndexedStatement[]; x: Labels; 
   const groups = guidanceDocuments(items, request.data);
   const hidden = groups.reduce((n, g) => n + g.rows.length, 0) !== items.length;
   const kinds = Array.from(new Set(groups.map((g) => g.rows[0].kind)));
+  const type = kinds.length > 1 && kinds.includes(selectedType) ? selectedType : '';
   const terms = searchable(query).split(' ').filter(Boolean);
   const visible = groups.flatMap(({ source, rows }) => {
     const first = rows[0];
@@ -243,7 +271,14 @@ function Documents({ items, x, focus }: { items: IndexedStatement[]; x: Labels; 
       </Typography>
       <Stack divider={<Divider />}>
         {visible.map(({ source, rows }) => (
-          <DocumentGroup key={source.id} source={source} rows={rows} x={x} focus={focus} />
+          <DocumentGroup
+            key={source.id}
+            source={source}
+            rows={rows}
+            x={x}
+            focus={focus}
+            filters={{ search: query, kind: type }}
+          />
         ))}
       </Stack>
     </Stack>

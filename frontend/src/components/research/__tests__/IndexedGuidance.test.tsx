@@ -228,6 +228,8 @@ describe('Indexed public guidance', () => {
       expect(scroll.mock.instances[0]).toBe(document.getElementById('relation-' + id));
       fireEvent.click(back);
       expect(await screen.findByText('Texte indexé 22')).toBeVisible();
+      expect(screen.getByRole('searchbox')).toHaveValue('R22');
+      expect(screen.queryByText('Texte indexé 17')).toBeNull();
       const row = document.getElementById('guidance-' + id);
       expect(row).toHaveFocus();
       expect(scroll.mock.instances[scroll.mock.instances.length - 1]).toBe(row);
@@ -236,6 +238,57 @@ describe('Indexed public guidance', () => {
       HTMLElement.prototype.scrollIntoView = previous;
     }
   });
+  it('keeps only typed document filters in return state, never in the URL', () => {
+    const rows = fixture().reading.relations_by_kind.other;
+    const id = rows[0].id;
+    const query = 'mode=physician&topic=fibromyalgia&q=fibro';
+    const guidance = { query, source: sid, relation: id };
+    const filters = { search: 'Acupuncture & douleur', kind: 'guideline' };
+    const state = { guidance: { ...guidance, filters: { ...filters, privateData: 'excluded' } } };
+    expect(guidanceReturn(state, source, rows, id)).toEqual({
+      to: '/?' + query,
+      state: { guidanceFocus: id, guidanceFilters: filters },
+    });
+    const malformed = { guidance: { ...guidance, filters: { search: ['unsafe'], kind: null } } };
+    expect(guidanceReturn(malformed, source, rows, id)?.state.guidanceFilters).toBeUndefined();
+  });
+
+  it('ignores filters for another selection and a document type no longer available', async () => {
+    const p = fixture();
+    const id = p.claims[0].relation_ids[5];
+    const filters = { search: 'R22', kind: 'removed' };
+    const previous = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = vi.fn();
+    try {
+      const { unmount } = render(
+        <MemoryRouter
+          initialEntries={[
+            { pathname: '/', state: { guidanceFocus: id, guidanceFilters: filters } },
+          ]}
+        >
+          <IndexedGuidance {...p} />
+        </MemoryRouter>,
+      );
+      expect(await screen.findByText('Texte indexé 22')).toBeVisible();
+      expect(screen.getByRole('searchbox')).toHaveValue('R22');
+      expect(screen.queryByRole('combobox')).toBeNull();
+      unmount();
+      render(
+        <MemoryRouter
+          initialEntries={[
+            { pathname: '/', state: { guidanceFocus: 'missing', guidanceFilters: filters } },
+          ]}
+        >
+          <IndexedGuidance {...p} />
+        </MemoryRouter>,
+      );
+      fireEvent.click(screen.getByText(en.title));
+      expect(await screen.findByRole('searchbox')).toHaveValue('');
+    } finally {
+      HTMLElement.prototype.scrollIntoView = previous;
+    }
+  });
+
   it('ignores a direct visit, a stale or draft selection, and untrusted return destinations', () => {
     const rows = fixture().reading.relations_by_kind.other;
     const id = rows[0].id;
