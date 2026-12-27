@@ -160,6 +160,7 @@ class PublishedCard(PublicationRef, CardText):
 
 
 class ReviewEntry(Schema):
+    has_card: bool = False
     reuse_pending: int = 0
     card_stage: CardStage | None = None
     id: UUID

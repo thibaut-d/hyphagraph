@@ -4,6 +4,15 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Joining source editions and reviewed readings (061)
+
+`061_selection_editions` joins `060_readings_checks` to `057_selection_sources`.
+It does not backfill unknown editions. Use full identifiers for both 057
+revisions. Changes to selected or omitted evidence block generation from
+the outdated review and remove its public projection. Reassessment creates
+a private successor, without copying AI runs, editorial clearance, reviewer
+verification or publication. The author can withdraw the previous version.
+
 ## Joining selection readings with editorial review (060)
 
 `060_readings_checks` joins `059_checks_corrections` and `056_reading_support`.

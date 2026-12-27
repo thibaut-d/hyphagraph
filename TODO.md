@@ -18,6 +18,14 @@ First pass · Joined `f9ba53f` at 060. Eleven migration, citation and
 AI provenance cases passed along with TypeScript. Research now has
 `c0ab420` with 057_selection_sources. Integrate its committed snapshot,
 then verify the latest head from the previous join and the research path.
+Second pass · Joined `c0ab420` at 061. Four isolated PostgreSQL 16 runs
+from 056_reading_support, 059_checks_corrections, 060_readings_checks and
+057_selection_sources produced matching columns, indexes and constraints.
+Per-database exercises covered citation visibility, independent validation,
+reassessment and withdrawal. All servers stopped. 101 backend tests and
+24 review UI tests passed after adding the missing reassessment client mock.
+The five archived preparations replayed with the same hashes even after
+adding private suggestions to two selections. No new generation.
 
 ## Keep private annotations separate from wording · 27 December 2026
 
@@ -198,6 +206,12 @@ reviewer's declaration for a qualification.
   expertise. Remove the AI warning only with a personal declaration too.
   Expiry, revocation, inactive accounts, old decisions and replacements
   cannot support a current validation. Requests for changes remain available.
+
+## Reassessment after a publication revision · implementation plan
+
+- [ ] ALG-CORE-24 · Track the source editions of new private selections. Compare the retained and omitted evidence of submitted reviews against current revisions in batches. Respect private draft visibility, distinguish changed records from scientific conclusions, and keep the original evidence inspectable.
+- [ ] ALG-CORE-25 · Group work by publication in Prepare and Review. Show affected selections, accessible card versions and cited sections. Prevent reuse of stale decisions. Let the owner start a new private revision for a fresh review while preserving the original and leaving outdated interpretations behind.
+- [ ] ALG-CORE-26 · Test new editions, missing evidence, permissions, concurrency, immutable history and a mobile rehearsal on real acupuncture material. Simulate the change outside the public corpus. Verify dev before promotion and perform read-only checks on the public site.
 
 ## From a reviewed suggestion to a cited practitioner draft · 27 December 2026 UTC
 

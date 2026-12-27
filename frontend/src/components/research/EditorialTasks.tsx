@@ -14,7 +14,8 @@ import {
 } from '@mui/material';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { getInferenceForEntity } from '../../api/inferences';
-import { researchGraphs } from '../../api/researchGraphs';
+import { researchGraphs, type GraphVersion } from '../../api/researchGraphs';
+import { ImpactDetails } from './EvidenceImpact';
 import { findingRequests, type FindingRequest } from '../../api/findingRequests';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
@@ -24,14 +25,12 @@ import { RequestReview } from './RequestReview';
 import { GraphPreparation } from './GraphPreparation';
 import { AttachProposal, SelectionReadings } from './SelectionReadings';
 
-export function Dossiers() {
+export function Dossiers({ versions }: { versions: GraphVersion[] }) {
   const { t } = useTranslation();
-  const library = useAsyncResource({ deps: [], load: researchGraphs.all });
   return (
     <SectionCard title={t('journeys.dossiers')}>
-      <ReadingState request={library} />
       <Stack divider={<Divider />}>
-        {library.data?.map((item) => (
+        {versions.map((item) => (
           <ListItemButton
             sx={{ px: 0, py: 1.5 }}
             key={item.graph_id}
@@ -80,17 +79,23 @@ export function Dossier({ id }: { id: string }) {
       <Typography>
         {t('savedGraphs.version', { number: snapshot.number })} · {t('journeys.private')}
       </Typography>
-      <SelectionReadings snapshot={snapshot} reload={request.reload} />
+      <ImpactDetails snapshot={snapshot} reload={request.reload} />
+      <SelectionReadings
+        snapshot={snapshot}
+        reload={snapshot.changes?.length ? undefined : request.reload}
+      />
       <Stack direction="row" gap={1} flexWrap="wrap">
-        <RequestReview
-          version={{
-            id,
-            name: snapshot.name,
-            number: snapshot.number,
-            latest: snapshot.number,
-            hasReadings: !!snapshot.readings?.length,
-          }}
-        />
+        {!snapshot.changes?.length && (
+          <RequestReview
+            version={{
+              id,
+              name: snapshot.name,
+              number: snapshot.number,
+              latest: snapshot.number,
+              hasReadings: !!snapshot.readings?.length,
+            }}
+          />
+        )}
         <Button
           component={RouterLink}
           to={'/?topic=' + snapshot.entity_id + '&work=1&resume=' + id}
@@ -98,9 +103,11 @@ export function Dossier({ id }: { id: string }) {
           {t('journeys.edit')}
         </Button>
       </Stack>
-      <SectionCard>
-        <GraphPreparation version={snapshot} />
-      </SectionCard>
+      {!snapshot.changes?.length && (
+        <SectionCard>
+          <GraphPreparation version={snapshot} />
+        </SectionCard>
+      )}
       <Box id="selected-evidence" sx={{ scrollMarginTop: 10 }}>
         <ResolvedSummary reading={reading} pins={snapshot.pins} personalGraph={id} saved />
       </Box>

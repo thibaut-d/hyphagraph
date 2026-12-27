@@ -5,6 +5,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { researchReviews, type ReviewDetail } from '../../../api/researchReviews';
 import { researchGraphs, type Preparation } from '../../../api/researchGraphs';
 import { Reviews } from '../Reviews';
+import { ImpactQueue } from '../EvidenceImpact';
+import { Dossier } from '../EditorialTasks';
 
 vi.mock('../../../auth/AuthContext', () => ({
   useAuthContext: () => ({ user: { id: 'viewer' }, loading: false }),
@@ -33,7 +35,12 @@ vi.mock('../../../api/inferences', () => ({
   }),
 }));
 vi.mock('../../../api/researchGraphs', () => ({
-  researchGraphs: { preparation: vi.fn().mockResolvedValue({ issue: 'missing', omitted: 0 }) },
+  researchGraphs: {
+    preparation: vi.fn().mockResolvedValue({ issue: 'missing', omitted: 0 }),
+    reassess: vi.fn(),
+    history: vi.fn(),
+    read: vi.fn(),
+  },
 }));
 vi.mock('../../../api/researchReviews', () => ({
   researchReviews: { read: vi.fn(), decide: vi.fn(), card: vi.fn(), correct: vi.fn() },
@@ -72,6 +79,26 @@ const item: ReviewDetail = {
     count: 1,
     pins: [{ claim: 'c', relation: 'r', revision: 'v', source: 's' }],
   },
+};
+
+const changedVersion = {
+  ...item.version,
+  changes: [
+    {
+      source_id: 's',
+      title: 'Revised review',
+      year: 2022,
+      previous_date: '2026-01-01',
+      current_date: '2026-01-02',
+      previous: 'old',
+      current: 'new',
+      fields: ['document'],
+      finding_changed: false,
+      reselect: false,
+      selected: ['r'],
+      omitted: [],
+    },
+  ],
 };
 
 const linkedVersion = {
@@ -123,6 +150,44 @@ describe('reviewing a submitted version', () => {
         ['r'],
       ),
     );
+  });
+  it('counts each selection once and only exposes a visible card', () => {
+    const second = { ...changedVersion, graph_id: 'other', name: 'Another graph' };
+    render(
+      <MemoryRouter>
+        <ImpactQueue
+          library={[changedVersion, second]}
+          items={[{ ...item, version: changedVersion, has_card: true }]}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByText(/Revised review/)).toHaveLength(1);
+    expect(screen.getAllByText('impact.inspect')).toHaveLength(2);
+    expect(screen.getAllByText('impact.card')).toHaveLength(1);
+  });
+  it('keeps generation closed for an outdated private dossier', async () => {
+    const snapshot = { ...changedVersion, can_reassess: true };
+    vi.mocked(researchGraphs.history).mockResolvedValueOnce([snapshot]);
+    vi.mocked(researchGraphs.read).mockResolvedValueOnce(snapshot);
+    render(
+      <MemoryRouter>
+        <Dossier id={snapshot.graph_id} />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('impact.start')).toBeVisible();
+    expect(researchGraphs.preparation).not.toHaveBeenCalled();
+  });
+  it('requires an explicit owner action before creating the successor', async () => {
+    const start = vi.mocked(researchGraphs.reassess).mockResolvedValueOnce({
+      ...item.version,
+      number: 2,
+    });
+    const version = { ...changedVersion, can_reassess: true };
+    await open({ ...item, version, received: false, changed: true });
+    fireEvent.click(screen.getByText('impact.start'));
+    expect(start).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('impact.create'));
+    await waitFor(() => expect(start).toHaveBeenCalledWith(version));
   });
   it('only offers correction when the selected passage conflicts', async () => {
     await open({ ...item, passage_hold: true });
@@ -302,8 +367,14 @@ describe('practitioner wording', () => {
     fireEvent.click(screen.getByText('reviewGraph.trace', { selector: 'summary' }));
     expect(screen.getByText('practitionerCard.unchanged')).toBeVisible();
   });
-  it('lets the author edit AI wording without detaching the original run', async () => {
-    const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
+  it('keeps the original AI run when the author edits and cites a cleared reading', async () => {
+    const author = {
+      ...clearance,
+      version: linkedVersion,
+      received: false,
+      author_id: 'viewer',
+      reviewer_id: 'peer',
+    };
     const card = { question: 'Sleep?', scope: 'Adults', wording: 'Initial', limits: 'One study' };
     vi.mocked(researchGraphs.preparation).mockResolvedValueOnce({
       issue: null,
@@ -319,6 +390,7 @@ describe('practitioner wording', () => {
     const field = screen.getByLabelText(/practitionerCard.wording/);
     expect(field).toHaveValue('Initial');
     fireEvent.change(field, { target: { value: 'My correction' } });
+    fireEvent.click(screen.getByText('selectionReading.limits'));
     vi.mocked(researchReviews.card).mockResolvedValue(author);
     fireEvent.click(screen.getByText('practitionerCard.save'));
     await waitFor(() =>
@@ -327,6 +399,8 @@ describe('practitioner wording', () => {
         previous: null,
         ...card,
         wording: 'My correction',
+        limits: 'One study\nLast visit per trial',
+        citations: [{ relation: 'r', field: 'limits' }],
         ai_run_id: 'run',
       }),
     );
@@ -511,6 +585,21 @@ describe('practitioner wording', () => {
       );
     },
   );
+
+  it('connects the changed publication to the cited section and blocks editorial actions', async () => {
+    await cardPage({
+      ...clearance,
+      version: { ...linkedVersion, changes: changedVersion.changes },
+      changed: true,
+      cards: [{ ...draft, citations: [{ relation: 'r', field: 'limits' }] }],
+    });
+    expect(screen.getByText('impact.cardHold')).toBeVisible();
+    expect(screen.getByText('impact.section')).toBeVisible();
+    expect(screen.getByText('impact.wait')).toBeVisible();
+    expect(screen.queryByText('impact.start')).toBeNull();
+    expect(screen.queryByText('practitionerCard.record')).toBeNull();
+    expect(screen.queryByText('practitionerCard.edit')).toBeNull();
+  });
   it('shows only history after drift and suppresses active approval', async () => {
     await cardPage({
       ...clearance,

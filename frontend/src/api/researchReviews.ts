@@ -51,6 +51,7 @@ export interface CardRevision extends CitedCardText {
 }
 
 export interface ReviewEntry {
+  has_card?: boolean;
   reuse_pending?: number;
   card_stage: 'private' | 'submitted' | EditorialAction | null;
   id: string;
