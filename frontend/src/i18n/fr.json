@@ -343,6 +343,9 @@
     "stale": "Action indisponible. Actualisez le dossier et vérifiez les versions, les preuves et les droits d’accès."
   },
   "journeys": {
+    "field": "Point à vérifier",
+    "whole": "Ensemble du résultat",
+    "extracted": "Valeur extraite",
     "reading": "Niveau de lecture",
     "physician": "Médecin",
     "research": "Chercheur",

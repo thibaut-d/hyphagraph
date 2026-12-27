@@ -8,7 +8,15 @@ from sqlalchemy.exc import IntegrityError
 
 from app.models.research_graph import FindingRequest
 from app.models.source_revision import SourceRevision
-from app.schemas.finding_request import Evidence, Preview, Reply, RequestRead, SendRequest, Target
+from app.schemas.finding_request import (
+    Evidence,
+    Preview,
+    RecordedContext,
+    Reply,
+    RequestRead,
+    SendRequest,
+    Target,
+)
 from app.services.publication_passages import digest
 from app.services.research_graph import ChangedEvidence, utc
 from app.services.research_review import ResearchReviewService
@@ -17,6 +25,10 @@ from app.utils.errors import AppException, ErrorCode
 
 def _conflict() -> AppException:
     return AppException(409, ErrorCode.DATABASE_CONSTRAINT_VIOLATION, "Check existing requests")
+
+
+def _text(value: object) -> str | None:
+    return value if isinstance(value, str) and value.strip() else None
 
 
 class FindingRequests:
@@ -39,16 +51,16 @@ class FindingRequests:
             )
         )
         original = (row.evidence_context or {}).get("assertion_text")
+        scope = row.scope or {}
+        locations = [ref for ref in (row.passage, row.abstract_match, row.transcription_ref) if ref]
         if (
             not source
             or not isinstance(original, str)
             or not original.strip()
-            or (
-                row.passage
-                and (
-                    row.passage.source_revision_id != source.id
-                    or row.passage.relation_revision_id != pin.revision
-                )
+            or len(locations) > 1
+            or any(
+                ref.source_revision_id != source.id or ref.relation_revision_id != pin.revision
+                for ref in locations
             )
         ):
             raise ChangedEvidence()
@@ -59,6 +71,14 @@ class FindingRequests:
             title=source.title,
             original=original,
             passage=row.passage,
+            abstract_match=row.abstract_match,
+            transcription_ref=row.transcription_ref,
+            context=RecordedContext(
+                timeframe=_text(scope.get("timeframe")),
+                comparator=_text(scope.get("comparator")),
+                outcome_measure=_text(scope.get("outcome_measure")),
+                statistical_support=_text((row.evidence_context or {}).get("statistical_support")),
+            ),
         )
         return Preview(evidence=evidence, fingerprint=digest(evidence.model_dump(mode="json")))
 
@@ -93,13 +113,18 @@ class FindingRequests:
         preview = await self.preview(data)
         if preview.fingerprint != data.fingerprint:
             raise ChangedEvidence()
+        # The author can choose a field, never supply the original value or source.
+        if data.focus and not getattr(preview.evidence.context, data.focus, None):
+            raise ChangedEvidence()
         item = FindingRequest(
             author_id=self.actor,
             reviewer_id=data.reviewer_id,
             revision_id=data.pin.revision,
             reason=data.reason,
             proposal=data.proposal,
-            evidence=preview.evidence.model_dump(mode="json"),
+            evidence=preview.evidence.model_copy(update={"focus": data.focus}).model_dump(
+                mode="json"
+            ),
         )
         self.db.add(item)
         try:

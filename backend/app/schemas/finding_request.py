@@ -1,13 +1,13 @@
 """Evidence is assembled server-side and explicitly confirmed before submission."""
 
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import StringConstraints
 
 from app.schemas.base import Schema
-from app.schemas.passage import Digest, PassageRead
+from app.schemas.passage import AbstractMatch, Digest, PassageRead, TranscriptionRef
 from app.schemas.research_graph import FindingRef
 
 Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1500)]
@@ -18,11 +18,26 @@ class Target(Schema):
     pin: FindingRef
 
 
+CorrectionField = Literal["timeframe", "comparator", "outcome_measure"]
+
+
+class RecordedContext(Schema):
+    timeframe: str | None = None
+    comparator: str | None = None
+    outcome_measure: str | None = None
+    statistical_support: str | None = None
+
+
 class Evidence(Target):
     source_revision: UUID
     title: str
     original: str
     passage: PassageRead | None
+    # Optional on requests frozen before context and automatic pointers were captured.
+    context: RecordedContext | None = None
+    transcription_ref: TranscriptionRef | None = None
+    abstract_match: AbstractMatch | None = None
+    focus: CorrectionField | None = None
 
 
 class Preview(Schema):
@@ -31,6 +46,7 @@ class Preview(Schema):
 
 
 class SendRequest(Target):
+    focus: CorrectionField | None = None
     reviewer_id: UUID
     fingerprint: Digest
     reason: Message

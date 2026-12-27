@@ -1,6 +1,8 @@
 import { apiFetch } from './client';
 import type { FindingRef } from './researchGraphs';
-import type { PassageRead } from '../types/relation';
+import type { AbstractMatch, PassageRead, TranscriptionRef } from '../types/relation';
+
+export type CorrectionField = 'timeframe' | 'comparator' | 'outcome_measure';
 
 export interface Target {
   entity_id: string;
@@ -11,12 +13,17 @@ interface Evidence extends Target {
   source_revision: string;
   title: string;
   passage: PassageRead | null;
+  context?: Partial<Record<CorrectionField | 'statistical_support', string | null>> | null;
+  transcription_ref?: TranscriptionRef | null;
+  abstract_match?: AbstractMatch | null;
+  focus?: CorrectionField | null;
 }
 interface Preview {
   evidence: Evidence;
   fingerprint: string;
 }
 interface Submission extends Target {
+  focus?: CorrectionField;
   reviewer_id: string;
   fingerprint: string;
   reason: string;
@@ -24,7 +31,7 @@ interface Submission extends Target {
 }
 export interface FindingRequest extends Omit<
   Submission,
-  'fingerprint' | 'pin' | 'entity_id' | 'reviewer_id'
+  'fingerprint' | 'pin' | 'entity_id' | 'reviewer_id' | 'focus'
 > {
   id: string;
   received: boolean;

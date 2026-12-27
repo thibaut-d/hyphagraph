@@ -1,11 +1,11 @@
 import { Box, Button, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import { useTranslation } from 'react-i18next';
-import type { RelationRead } from '../../types/relation';
+import type { PassageSource } from './readingTrail';
 import { type articleLocation, recordedText } from './readingTrail';
 
 type Props = {
-  relation: RelationRead;
+  relation: PassageSource;
   article: NonNullable<ReturnType<typeof articleLocation>>;
   expanded?: boolean;
   onInspect?: () => void;

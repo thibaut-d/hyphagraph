@@ -465,6 +465,72 @@ async def test_single_finding_private_request(graph_case, db_session):
 
 
 @pytest.mark.asyncio
+async def test_request_pins_extracted_field_and_location(graph_case, db_session, monkeypatch):
+    from app.schemas.finding_request import Evidence
+    from app.schemas.passage import TranscriptionRef
+    from app.services.research_graph import ResearchGraphService
+
+    client, author, reviewer, _, review, _ = await _submit_case(graph_case, db_session)
+    _, _, body = graph_case
+    path = URL + "/requests"
+    target = dict(entity_id=body["entity_id"], pin=body["pins"][1])
+    checked = ResearchGraphService.checked_reading
+    source = await db_session.scalar(
+        sa.select(SourceRevision).where(
+            SourceRevision.source_id == UUID(target["pin"]["source"]),
+            SourceRevision.is_current.is_(True),
+        )
+    )
+    ref = TranscriptionRef(
+        source_revision_id=source.id,
+        relation_revision_id=target["pin"]["revision"],
+        pmid="123",
+        pmcid="PMC987",
+        line=3,
+    )
+    scope = dict(timeframe="1–12 months", unrelated="not shared")
+
+    async def located(self, entity, pins):
+        reading = await checked(self, entity, pins)
+        row = next(r for r in reading.relations_by_kind["treats"] if r.id == pins[0].relation)
+        row.scope = scope
+        row.transcription_ref = ref
+        return reading
+
+    monkeypatch.setattr(ResearchGraphService, "checked_reading", located)
+    preview = (await client.post(path + "/preview", headers=author, json=target)).json()
+    frozen = preview["evidence"]
+    assert frozen["context"]["timeframe"] == scope["timeframe"]
+    assert "unrelated" not in frozen["context"]
+    assert frozen["transcription_ref"]["line"] == 3
+    legacy = {k: v for k, v in frozen.items() if k not in ("context", "transcription_ref", "focus")}
+    assert Evidence.model_validate(legacy).context is None
+    data = dict(
+        **target,
+        fingerprint=preview["fingerprint"],
+        focus="timeframe",
+        reason="Check timing",
+        proposal="Latest follow-up",
+        reviewer_id=review["reviewer_id"],
+    )
+    for field in ("unknown", "comparator"):
+        bad = await client.post(path, headers=author, json={**data, "focus": field})
+        assert bad.status_code == 422
+    scope["timeframe"] = "Changed"
+    assert (await client.post(path, headers=author, json=data)).status_code == 422
+    scope["timeframe"] = "1–12 months"
+    ref.line = 4
+    assert (await client.post(path, headers=author, json=data)).status_code == 422
+    ref.line = 3
+    assert (await client.post(path, headers=author, json=data)).status_code == 201
+    ref.source_revision_id = uuid4()
+    assert (await client.post(path + "/preview", headers=author, json=target)).status_code == 422
+    received = (await client.get(path, headers=reviewer)).json()[0]
+    assert received["evidence"] == {**frozen, "focus": "timeframe"}
+    assert received["proposal"] == data["proposal"]
+
+
+@pytest.mark.asyncio
 async def test_named_review_is_bound_to_one_revision(graph_case, db_session):
     client, owner, reviewer, other, submission, owner_id = await _submit_case(
         graph_case, db_session

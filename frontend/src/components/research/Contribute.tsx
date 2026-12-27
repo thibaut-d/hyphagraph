@@ -9,12 +9,19 @@ import {
   DialogContent,
   DialogTitle,
   FormControlLabel,
+  MenuItem,
   Stack,
   TextField,
   Typography,
 } from '@mui/material';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
-import { findingRequests, type FindingRequest, type Target } from '../../api/findingRequests';
+import {
+  findingRequests,
+  type CorrectionField,
+  type FindingRequest,
+  type Target,
+} from '../../api/findingRequests';
+import { OriginalPassage } from './OriginalPassage';
 import { researchGraphs } from '../../api/researchGraphs';
 import { ErrorCode } from '../../utils/errorHandler';
 import type { Finding } from './comparison';
@@ -147,34 +154,56 @@ export function Contribute({
   );
 }
 
-export function FrozenEvidence({ evidence }: { evidence: FindingRequest['evidence'] }) {
+const fields = {
+  timeframe: 'articleMatch.time',
+  comparator: 'articleMatch.comparator',
+  outcome_measure: 'articleMatch.measure',
+} as const;
+
+type Evidence = FindingRequest['evidence'];
+
+export function RecordedField({
+  evidence,
+  focus = evidence.focus,
+}: {
+  evidence: Evidence;
+  focus?: CorrectionField | null;
+}) {
   const { t } = useTranslation();
-  const { pin, passage } = evidence;
+  if (!focus || !evidence.context?.[focus]) return null;
   return (
-    <Stack gap={1} sx={{ overflowWrap: 'anywhere' }}>
-      <Typography fontWeight={700}>{evidence.title}</Typography>
-      <Typography variant="body2" color="text.secondary">
-        {t('journeys.original')}
+    <Stack gap={0.25} sx={{ overflowWrap: 'anywhere' }}>
+      <Typography variant="body2" fontWeight={700}>
+        {t(fields[focus])} · {t('journeys.extracted')}
       </Typography>
-      <Typography variant="body2">{evidence.original}</Typography>
-      {passage ? (
-        <>
-          <Typography
-            component="blockquote"
-            lang="en"
-            sx={{ m: 0, p: 1.5, bgcolor: 'action.hover', borderRadius: 2 }}
-          >
-            {passage.excerpt}
-          </Typography>
-          <Button href={passage.url} target="_blank" rel="noopener noreferrer">
-            {t('passage.open')} · {passage.locator}
-          </Button>
-        </>
-      ) : (
-        <Typography variant="body2">{t('passage.missing')}</Typography>
-      )}
-      <details>
-        <summary style={{ cursor: 'pointer' }}>{t('passage.versions')}</summary>
+      <Typography>{evidence.context[focus]}</Typography>
+    </Stack>
+  );
+}
+
+export function FrozenEvidence({ evidence }: { evidence: Evidence }) {
+  const { t } = useTranslation();
+  const { pin, context, original, passage, abstract_match, transcription_ref } = evidence;
+  const source = {
+    frozen: { relation: pin.revision, source: evidence.source_revision },
+    passage,
+    abstract_match,
+    transcription_ref,
+    scope: context,
+    evidence_context: {
+      assertion_text: original,
+      statistical_support: context?.statistical_support,
+    },
+  };
+  return (
+    <Stack gap={0.5} sx={{ overflowWrap: 'anywhere' }}>
+      <Typography variant="body2" fontWeight={700}>
+        {evidence.title}
+      </Typography>
+      <OriginalPassage relation={source} expanded={!!passage} showMissing />
+      <details open={!passage && !abstract_match && !transcription_ref}>
+        <summary style={{ cursor: 'pointer', paddingBlock: 10 }}>{t('journeys.original')}</summary>
+        <Typography variant="body2">{original}</Typography>
         <Typography variant="body2">
           {t('workGraph.revision')} · {pin.revision}
         </Typography>
@@ -201,6 +230,7 @@ function Send({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [code, setCode] = useState('');
+  const [focus, setFocus] = useState<CorrectionField | ''>('');
   const [reason, setReason] = useState('');
   const [proposal, setProposal] = useState('');
   const [error, setError] = useState('');
@@ -216,6 +246,7 @@ function Send({
       const sent = await findingRequests.send({
         ...target,
         fingerprint: preview.data.fingerprint,
+        focus: focus || undefined,
         reason: reason.trim(),
         proposal: proposal.trim() || null,
         reviewer_id: code.trim(),
@@ -233,10 +264,33 @@ function Send({
       setBusy(false);
     }
   }
-  if (!preview.data) return <ReadingState request={preview} />;
+  if (preview.loading || !preview.data) return <ReadingState request={preview} />;
+  const { evidence } = preview.data;
+  const options = (Object.keys(fields) as CorrectionField[]).filter(
+    (key) => evidence.context?.[key],
+  );
   return (
     <>
-      <FrozenEvidence evidence={preview.data.evidence} />
+      <FrozenEvidence evidence={evidence} />
+      {options.length > 0 && (
+        <TextField
+          select
+          disabled={busy}
+          label={t('journeys.field')}
+          value={focus || 'all'}
+          onChange={(e) =>
+            setFocus(e.target.value === 'all' ? '' : (e.target.value as CorrectionField))
+          }
+        >
+          <MenuItem value="all">{t('journeys.whole')}</MenuItem>
+          {options.map((key) => (
+            <MenuItem key={key} value={key}>
+              {t(fields[key])}
+            </MenuItem>
+          ))}
+        </TextField>
+      )}
+      <RecordedField evidence={evidence} focus={focus || null} />
       <TextField
         disabled={busy}
         label={t('journeys.reason')}

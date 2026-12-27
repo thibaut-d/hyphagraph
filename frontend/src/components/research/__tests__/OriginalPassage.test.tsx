@@ -113,6 +113,50 @@ describe('reading a passage', () => {
       'https://pmc.ncbi.nlm.nih.gov/articles/PMC987/',
     );
   });
+  it('binds a frozen request to both revisions even without a live graph', () => {
+    const article = {
+      kind: 'row' as const,
+      block: 't2',
+      position: 9,
+      column: 4,
+      start: 0,
+      note_start: 0,
+      length: 15,
+      excerpt: 'Extracted claim',
+      document_sha256: 'a'.repeat(64),
+      excerpt_sha256: 'b'.repeat(64),
+    };
+    const row = {
+      frozen: { source: 's', relation: 'r' },
+      evidence_context: { assertion_text: 'Extracted claim' },
+      scope: { timeframe: 'Latest follow-up' },
+      transcription_ref: {
+        line: 2,
+        source_revision_id: 's',
+        relation_revision_id: 'r',
+        pmid: '123',
+        pmcid: 'PMC987',
+        article,
+      },
+    };
+    render(<OriginalPassage expanded relation={row} />);
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'href',
+      'https://pmc.ncbi.nlm.nih.gov/articles/PMC987/#t2',
+    );
+    fireEvent.click(screen.getByText('articleMatch.context'));
+    expect(screen.getByText('Latest follow-up')).toBeVisible();
+    for (const frozen of [
+      { relation: 'old', source: 's' },
+      { relation: 'r', source: 'old' },
+    ])
+      expect(articleLocation({ ...row, frozen })).toBeUndefined();
+    const abstract = { ...row, transcription_ref: null, abstract_match: match };
+    expect(abstractLocation(abstract)?.pmid).toBe('123');
+    expect(
+      abstractLocation({ ...abstract, frozen: { relation: 'r', source: 'old' } }),
+    ).toBeUndefined();
+  });
   it('never promotes an import transcription to a publisher quote', () => {
     const ref = {
       line: 2,

@@ -5,7 +5,30 @@ export function recordedText(value: unknown): string | undefined {
   return typeof value === 'string' ? value.trim() || undefined : undefined;
 }
 
-export function assertionText(relation: RelationRead) {
+// A shared request carries the two frozen revisions, never fabricated graph roles.
+export type PassageSource =
+  | RelationRead
+  | (Pick<
+      RelationRead,
+      'passage' | 'abstract_match' | 'transcription_ref' | 'scope' | 'evidence_context'
+    > & { frozen: { source: string; relation: string } });
+
+function boundRevision(
+  relation: PassageSource,
+  match: { source_revision_id: string; relation_revision_id: string },
+) {
+  if ('frozen' in relation)
+    return (
+      relation.frozen.source === match.source_revision_id &&
+      relation.frozen.relation === match.relation_revision_id
+    );
+  return (
+    relation.roles.length > 0 &&
+    relation.roles.every((role) => role.relation_revision_id === match.relation_revision_id)
+  );
+}
+
+export function assertionText(relation: PassageSource) {
   return recordedText(relation.evidence_context?.assertion_text);
 }
 
@@ -44,7 +67,7 @@ export function readingTrail(state: unknown, sourceId: string): ReadingTrail | u
 }
 
 function boundToImport(
-  relation: RelationRead,
+  relation: PassageSource,
   match: { pmid: string; source_revision_id: string; relation_revision_id: string },
 ) {
   return (
@@ -52,12 +75,11 @@ function boundToImport(
     /^[1-9][0-9]{0,8}$/.test(match.pmid) &&
     !!match.source_revision_id &&
     !!match.relation_revision_id &&
-    relation.roles.length > 0 &&
-    relation.roles.every((role) => role.relation_revision_id === match.relation_revision_id)
+    boundRevision(relation, match)
   );
 }
 
-export function transcriptionReference(relation: RelationRead) {
+export function transcriptionReference(relation: PassageSource) {
   const ref = relation.transcription_ref;
   if (
     !ref ||
@@ -75,7 +97,7 @@ export function transcriptionReference(relation: RelationRead) {
   return { ...ref, url };
 }
 
-export function articleLocation(relation: RelationRead) {
+export function articleLocation(relation: PassageSource) {
   const ref = transcriptionReference(relation);
   const a = ref?.article;
   if (
@@ -101,7 +123,7 @@ export function articleLocation(relation: RelationRead) {
 }
 
 // Reuse only the assertion already present in this record. No extra document text.
-export function abstractLocation(relation: RelationRead) {
+export function abstractLocation(relation: PassageSource) {
   const match = relation.abstract_match;
   const text = assertionText(relation);
   if (
@@ -123,14 +145,9 @@ export function abstractLocation(relation: RelationRead) {
   };
 }
 
-export function originalPassage(relation: RelationRead) {
+export function originalPassage(relation: PassageSource) {
   const p = relation.passage;
-  if (
-    !p ||
-    !relation.roles.length ||
-    !relation.roles.every((role) => role.relation_revision_id === p.relation_revision_id)
-  )
-    return;
+  if (!p || !boundRevision(relation, p)) return;
   const url = publicationUrl(p.url);
   if (!url?.startsWith('https://') || new URL(url).hash !== '#' + p.block) return;
   return p;

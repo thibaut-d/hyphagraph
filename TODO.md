@@ -1,3 +1,7 @@
+## Targeted correction handoff · implementation plan
+
+- [ ] ALG-CORE-16a · P1 · `backend/app/services/finding_request.py:48` and `frontend/src/components/research/Contribute.tsx:133`. The current snapshot discards automatic locations and extracted timing. Freeze the displayed locator and allowlisted context, compare a selected field with the proposal and keep older requests readable. Verify revision drift, privacy and replies. Rehearse on real evidence between temporary dev accounts. No named human recipient is available. Public checks are read-only and no scientific data or decisions will be written.
+
 ## Original article locations · 27 December 2026 UTC
 
 - [x] ALG-CORE-15 · P1 · [Full-text locations](docs/product/UX.md#replaying-full-text-locations). `backend/scripts/index_article_locations.py` and `backend/app/services/publication_passages.py`. Test recovery on independently supplied JATS editions. Require exact identity, scientific content and unique passage. Distinguish an original cell from a row, caption or working note. Spot-check measure, comparator and time against publisher methods and tables. This does not certify the clinical meaning of any record.

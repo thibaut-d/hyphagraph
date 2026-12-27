@@ -16,7 +16,7 @@ import { researchGraphs } from '../../api/researchGraphs';
 import { findingRequests, type FindingRequest } from '../../api/findingRequests';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
-import { FrozenEvidence } from './Contribute';
+import { FrozenEvidence, RecordedField } from './Contribute';
 import { ResolvedSummary } from './WorkSummary';
 import { RequestReview } from './RequestReview';
 
@@ -165,12 +165,22 @@ function RequestDetail({ item, reload }: { item: FindingRequest; reload: () => P
             {t(item.received ? 'reviewGraph.received' : 'reviewGraph.sent')} ·{' '}
             {new Date(item.created_at).toLocaleString(i18n.language)}
           </Typography>
-          <Typography fontWeight={700}>{item.reason}</Typography>
+          <RecordedField evidence={item.evidence} />
           {item.proposal && (
-            <Typography>
-              {t('journeys.suggestion')} · {item.proposal}
-            </Typography>
+            <Stack
+              gap={0.25}
+              sx={{ borderLeft: 3, borderColor: 'primary.main', pl: 1.5, overflowWrap: 'anywhere' }}
+            >
+              <Typography variant="body2" fontWeight={700} color="primary">
+                {t('journeys.suggestion')}
+              </Typography>
+              <Typography>{item.proposal}</Typography>
+            </Stack>
           )}
+          <Typography sx={{ overflowWrap: 'anywhere', whiteSpace: 'pre-line' }}>
+            {item.reason}
+          </Typography>
+          <Divider />
           <FrozenEvidence evidence={item.evidence} />
           <Button
             component={RouterLink}

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { RelationRead } from '../../types/relation';
 import { DirectionBadge } from '../ui';
 import {
+  type PassageSource,
   abstractLocation,
   articleLocation,
   assertionText,
@@ -30,7 +31,8 @@ export function OriginalPassage({
   expanded,
   showNote,
   onInspect,
-}: Props & {
+}: {
+  relation: PassageSource;
   showMissing?: boolean;
   expanded?: boolean;
   showNote?: boolean;

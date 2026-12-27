@@ -343,6 +343,9 @@
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
   "journeys": {
+    "field": "What to check",
+    "whole": "Entire finding",
+    "extracted": "Extracted value",
     "reading": "Reading mode",
     "physician": "Physician",
     "research": "Researcher",
