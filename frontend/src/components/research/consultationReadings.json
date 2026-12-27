@@ -1229,5 +1229,335 @@
       "fr": "Ces repères reposent sur un accord professionnel. Ils ne permettent pas de chiffrer le soulagement dû à l’autohypnose seule et ne portent pas sur la réalité virtuelle.",
       "en": "These points reflect professional consensus. They do not quantify pain relief from self-hypnosis alone or address virtual reality."
     }
+  },
+  {
+    "id": "consultation-neuropathic-referral",
+    "area": "chronic-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=31",
+        "grade": null,
+        "relation_id": "32e32ea0-1605-471e-aef9-a843fea85663",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "99af6625-ebc2-4a9d-aeea-bcac5d505483",
+        "source_revision_id": null,
+        "digest": "1e7c2441cd6638e5570bc4f4d9e5ac80fab59f31cad007413bba0bcd93a32480",
+        "locator": "Tableau 4 · Neurologie",
+        "basis": "document",
+        "span_sha256": "62867189cc470e6f1510512bc68ebc39dd57e05891837bbe758895a0d2e2ea94",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=26",
+        "grade": null,
+        "relation_id": "43a60e40-b63a-4162-aea4-40c73b4b8d3f",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "bd278671-1876-4611-abb3-32b6f22c721e",
+        "source_revision_id": null,
+        "digest": "a65c43187136912f54b55a9b2ba2b2ccfc50dc95082c828cc3e1c67e36d75e12",
+        "locator": "Niveau 1 · diagnostic",
+        "basis": "document",
+        "span_sha256": "7bedbbc44977cb99be6d14d83d2213ee6d6e2e97fc7fd748a06f4a97e23f5db2",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      },
+      {
+        "title": "Grille d’évaluation médicale en soins primaires d’un adulte présentant une douleur chronique",
+        "issuer": "HAS",
+        "edition": 2024,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=2",
+        "grade": null,
+        "relation_id": "a82e9729-3026-4bf1-89de-2ab58017b19e",
+        "source_id": "3ae83c9c-73f1-437c-acbf-3e8e3d5f46ea",
+        "relation_revision_id": "ce3040b1-bb74-437f-bfdb-8f7967338c1f",
+        "source_revision_id": null,
+        "digest": "d85d9b9579a41ca15e4ac818761ffb8e66a74cc68e7279adb3ec6c2aa067970b",
+        "locator": "p. 2",
+        "basis": "document",
+        "span_sha256": "a1017b866c5d5b12469fa3bff07432fadcf19a458fbd5db0e31e424750290d59",
+        "scope": "Outil du parcours adulte en soins primaires, janvier 2024. Les champs du formulaire décrivent les éléments à recueillir, sans grade thérapeutique.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur neuropathique chronique : quand envisager un avis neurologique ?",
+      "en": "Chronic neuropathic pain: when might neurology input be useful?"
+    },
+    "answer": {
+      "fr": "La HAS cite la neurologie pour les douleurs neuropathiques secondaires périphériques ou centrales. Elle la mentionne aussi après une opération ou un traumatisme si une composante neuropathique est possible ou probable. Le bilan cherche à préciser la cause et le mécanisme de la douleur.",
+      "en": "HAS lists neurology as an option for secondary peripheral or central neuropathic pain. It also mentions pain after surgery or injury with a possible or probable neuropathic component. Assessment aims to clarify the cause and mechanism of pain."
+    },
+    "limits": {
+      "fr": "La liste des spécialités est indicative. Le tableau ne définit ni seuil du DN4 pour orienter ni obligation de passer par la neurologie.",
+      "en": "The list of specialties is illustrative. The table sets no DN4 referral threshold and does not require referral to neurology in every case."
+    }
+  },
+  {
+    "id": "consultation-cancer-pain-referral",
+    "area": "chronic-pain",
+    "need": "referral",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=32",
+        "grade": null,
+        "relation_id": "10bdb823-7ae5-4a2d-bc04-8c278cc82f7a",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "76ac42e2-4576-4963-94d9-224eaf5eb25e",
+        "source_revision_id": null,
+        "digest": "a80e1cb8c63d2266fb3031fe2ed541fd83127d5cd8c89416639465230bf7b827",
+        "locator": "Tableau 4 · Cancérologie",
+        "basis": "document",
+        "span_sha256": "571a706d5c03da4537c646621f7cd8b12736028a59a5c1dd526d9f32d425ce06",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=17",
+        "grade": null,
+        "relation_id": "6b7c1651-35e0-4cac-a8db-1cefedc2cfd9",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "f0785a87-94a3-4178-81e6-25d54f728a54",
+        "source_revision_id": null,
+        "digest": "732b9db245ce74b7b996e88908987a22da4b5ec22175b69e15656bd9e974a39c",
+        "locator": "Affections graves · exemples du § 2.2",
+        "basis": "document",
+        "span_sha256": "ec15ff418a61620bf84c7f3e7b5eaad44f11a611ce7364eb16e090e8d9d18b40",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Parcours de santé d’une personne présentant une douleur chronique – Guide",
+        "issuer": "HAS",
+        "edition": 2023,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=17",
+        "grade": null,
+        "relation_id": "60ddf743-784d-4517-b9e4-1b1adbfa8e02",
+        "source_id": "8d02c513-c8d8-4260-988d-b559800bfab9",
+        "relation_revision_id": "8de7b969-07cf-41e5-bfc8-71a786144c19",
+        "source_revision_id": null,
+        "digest": "49fbf1b3a6e800e6425aabee1eaeee8724c4c09dc48ac1abfddf8b77f18522df",
+        "locator": "Prévention · affections graves",
+        "basis": "document",
+        "span_sha256": "75ec24e6067ae62f3ef04e1354bad61577c72b91b372c69978c9635eb82c495b",
+        "scope": "Guide du parcours ville-hôpital validé en janvier 2023. Sélection sur les parcours complexes, l’évaluation et la coordination. La fiche de 2024 synthétise ce guide.",
+        "recorded": "2026-12-21T02:42:31.643220Z"
+      }
+    ],
+    "question": {
+      "fr": "Quel avis envisager si une douleur chronique semble liée au cancer ou à ses traitements ?",
+      "en": "Which specialty may help if chronic pain appears related to cancer or its treatment?"
+    },
+    "answer": {
+      "fr": "Le guide de la HAS cite la cancérologie pour une douleur chronique due à la maladie ou à son traitement spécifique. Pour les affections graves à risque d’aggravation ou de chronicisation, le bilan comporte généralement la recherche d’une urgence et l’identification de la cause ou de la lésion.",
+      "en": "HAS lists oncology for chronic pain caused by cancer or its treatment. For serious conditions at risk of worsening or becoming chronic, assessment generally includes checking for emergencies and identifying the cause or lesion."
+    },
+    "limits": {
+      "fr": "Une douleur chez une personne atteinte de cancer peut avoir une autre cause. Ce tableau ne définit ni circuit exclusif ni délai de rendez-vous en oncologie.",
+      "en": "Pain in someone with cancer may have another cause. The table specifies neither an exclusive pathway nor an oncology appointment deadline."
+    }
+  },
+  {
+    "id": "consultation-cancer-pain-assessment",
+    "area": "chronic-pain",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+        "grade": null,
+        "relation_id": "bab5f4b8-c821-4b2d-876f-409dff4f5093",
+        "source_id": "42e886e1-52ee-4ac4-9fda-f0e77632a9ff",
+        "relation_revision_id": "e47f7f9d-0b0b-4acb-ac03-b23d2c75b697",
+        "source_revision_id": null,
+        "digest": "73520d20b2f1b5381edd8706ce613cb0fe234713a594146116d55855cb5e1f94",
+        "locator": "Évaluation · origine et accès douloureux",
+        "basis": "document",
+        "span_sha256": "c2292e4fdf141ca1b8884eda498d74f435c2e4fe123c46f8fc796b8a80be2a6f",
+        "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+        "grade": null,
+        "relation_id": "96a9b57e-2af2-45bc-8325-e5155bbb01ea",
+        "source_id": "42e886e1-52ee-4ac4-9fda-f0e77632a9ff",
+        "relation_revision_id": "d0dd2ae2-9251-4f13-8158-022c94cf353c",
+        "source_revision_id": null,
+        "digest": "f73951e0394c10f3667489c62982500b8abd6ce7f96a170eb1151b6447f08759",
+        "locator": "Évaluation · attentes et retentissement",
+        "basis": "document",
+        "span_sha256": "172c74cfb28216fd03ae4d909310f7af9ad9a6766ff3cbe970423cc198bf0899",
+        "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      }
+    ],
+    "question": {
+      "fr": "Douleur liée au cancer insuffisamment soulagée : que reprendre au bilan ?",
+      "en": "When cancer pain remains poorly controlled, what should be reassessed?"
+    },
+    "answer": {
+      "fr": "Préciser si la douleur semble liée à la tumeur ou aux traitements, notamment chirurgie, chimiothérapie ou radiothérapie. Décrire son intensité, ses mécanismes et son retentissement psychologique, familial et professionnel. Demander quel soulagement et quelle récupération fonctionnelle la personne espère.",
+      "en": "Explore whether pain appears related to the tumour or treatments such as surgery, chemotherapy or radiotherapy. Describe its intensity, mechanisms and effects on mental health, family life and work. Ask what pain relief and functional recovery the person hopes for."
+    },
+    "limits": {
+      "fr": "Le passage concerne les douleurs liées au cancer insuffisamment soulagées malgré l’association de traitements non opioïdes et d’approches non médicamenteuses. Ces repères ne déterminent pas le choix d’un médicament.",
+      "en": "This passage concerns cancer pain inadequately relieved by combined non-opioid and non-drug treatments. These points alone do not determine medication choice."
+    }
+  },
+  {
+    "id": "consultation-cancer-pain-flares",
+    "area": "chronic-pain",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+        "grade": null,
+        "relation_id": "bab5f4b8-c821-4b2d-876f-409dff4f5093",
+        "source_id": "42e886e1-52ee-4ac4-9fda-f0e77632a9ff",
+        "relation_revision_id": "e47f7f9d-0b0b-4acb-ac03-b23d2c75b697",
+        "source_revision_id": null,
+        "digest": "73520d20b2f1b5381edd8706ce613cb0fe234713a594146116d55855cb5e1f94",
+        "locator": "Évaluation · origine et accès douloureux",
+        "basis": "document",
+        "span_sha256": "c2292e4fdf141ca1b8884eda498d74f435c2e4fe123c46f8fc796b8a80be2a6f",
+        "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      },
+      {
+        "title": "Traitement antalgique opioïde de la douleur liée au cancer",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+        "grade": null,
+        "relation_id": "96a9b57e-2af2-45bc-8325-e5155bbb01ea",
+        "source_id": "42e886e1-52ee-4ac4-9fda-f0e77632a9ff",
+        "relation_revision_id": "d0dd2ae2-9251-4f13-8158-022c94cf353c",
+        "source_revision_id": null,
+        "digest": "f73951e0394c10f3667489c62982500b8abd6ce7f96a170eb1151b6447f08759",
+        "locator": "Évaluation · attentes et retentissement",
+        "basis": "document",
+        "span_sha256": "172c74cfb28216fd03ae4d909310f7af9ad9a6766ff3cbe970423cc198bf0899",
+        "scope": "Fiche HAS du 10 mars 2022. Douleur liée au cancer, évaluation et objectifs de soins. Ces passages ne déterminent pas une prescription individuelle.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      }
+    ],
+    "question": {
+      "fr": "Une douleur de fond stabilisée exclut-elle des accès douloureux liés au cancer ?",
+      "en": "Does stable background pain rule out breakthrough cancer pain?"
+    },
+    "answer": {
+      "fr": "Non. Des accès paroxystiques peuvent persister malgré une douleur de fond bien stabilisée sous traitement. Distinguer les deux pendant l’entretien, puis préciser le soulagement recherché et les activités que la personne souhaite retrouver.",
+      "en": "No. Breakthrough episodes can persist despite well-controlled background pain on treatment. Discuss them separately and ask what relief the person hopes for and which activities they wish to resume."
+    },
+    "limits": {
+      "fr": "Le passage concerne les douleurs liées au cancer insuffisamment soulagées malgré l’association de traitements non opioïdes et d’approches non médicamenteuses. Il ne suffit pas pour classer chaque nouvel épisode ni pour adapter une dose.",
+      "en": "This passage concerns cancer pain inadequately relieved by combined non-opioid and non-drug treatments. It cannot classify every new episode or determine dose adjustments."
+    }
+  },
+  {
+    "id": "consultation-knee-imaging",
+    "area": "chronic-pain",
+    "need": "assessment",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Pertinence de l’imagerie dans l’exploration d’une gonalgie non traumatique chez l’adulte",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-06/app_445_fiche_imagerie_gonalgie_non_trauma_mel_2022-06-24_12-03-4_460.pdf#page=5",
+        "grade": null,
+        "relation_id": "540e03af-6023-4012-8938-409385f10959",
+        "source_id": "4890af4a-6c54-4f3c-b50c-0b0bf852099b",
+        "relation_revision_id": "cdc08c1c-dfa9-41a2-a1ba-ce898e0c2f3f",
+        "source_revision_id": null,
+        "digest": "f42165a7f3099dd92428aad0412e6bc86807de9ea848eb5feb8f7304fdec64fb",
+        "locator": "Deuxième intention · encadré 2",
+        "basis": "document",
+        "span_sha256": "3de7e3131663075f4de93554f9d87e767e31cb64277d82fe5980e10518431232",
+        "scope": "HAS 2022. Douleur du genou sans traumatisme chez l’adulte. Deuxième intention après signes radiographiques typiques d’arthrose.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      }
+    ],
+    "question": {
+      "fr": "Genou douloureux sans traumatisme : quand discuter une IRM après une radiographie typique d’arthrose ?",
+      "en": "Non-traumatic knee pain: when is MRI considered after typical osteoarthritis findings on X-ray?"
+    },
+    "answer": {
+      "fr": "Après 40 ans, si la présentation et l’évolution sont typiques, la HAS ne prévoit pas d’imagerie supplémentaire. En cas de présentation atypique, d’aggravation rapide inattendue ou de changement clinique, elle recommande une IRM pour chercher une lésion associée.",
+      "en": "For people over 40 with a typical presentation and course, HAS sees no need for further imaging. Atypical presentation, unexpectedly rapid worsening or a change in clinical features warrants MRI to look for an associated lesion."
+    },
+    "limits": {
+      "fr": "Chez l’adulte sans traumatisme, l’échec du traitement symptomatique justifie un avis médico-chirurgical spécialisé, sans indication automatique d’IRM. Voir page 5 pour les critères et les autres examens possibles si l’IRM est contre-indiquée.",
+      "en": "Adults without trauma. Failure of symptomatic treatment calls for specialist medical and surgical assessment, without automatically requiring MRI. See page 5 for criteria and alternatives if MRI is contraindicated."
+    }
+  },
+  {
+    "id": "consultation-hip-exercise",
+    "area": "chronic-pain",
+    "need": "follow-up",
+    "human_review": false,
+    "status": "document",
+    "sources": [
+      {
+        "title": "Arthroses périphériques",
+        "issuer": "HAS",
+        "edition": 2022,
+        "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/fiche_aps_arthroses_vf.pdf#page=6",
+        "grade": null,
+        "relation_id": "cea2df1d-da3f-4e0b-8aee-5a33a051f510",
+        "source_id": "2b7a9cf1-991f-42eb-adf2-26314058cdce",
+        "relation_revision_id": "ccf44d58-38f2-4b24-b3f3-7749e37797c0",
+        "source_revision_id": null,
+        "digest": "800d32b6a8b19be8fd7e757381e830fc4a563b4666f95a78059a6c0db1441be6",
+        "locator": "Coxarthrose · référence 79",
+        "basis": "document",
+        "span_sha256": "1caa5846c4a1879ac540df0da51fed9a5277e1fd6f52c9056ff50209297b13c5",
+        "scope": "HAS 2022. Exercices spécifiques dans la coxarthrose, selon la présentation de la fiche de 2022. Hors paragraphe sur les exercices aquatiques regroupant hanche et genou.",
+        "recorded": "2026-12-27T23:26:02.817430Z"
+      }
+    ],
+    "question": {
+      "fr": "Hanche : que mesurent les études sur l’exercice chez les adultes atteints de coxarthrose ?",
+      "en": "What do exercise studies measure in adults with hip osteoarthritis?"
+    },
+    "answer": {
+      "fr": "La fiche HAS de 2022 rapporte une amélioration de la douleur à court terme et des limitations d’activité à long terme. Elle ne rapporte pas d’effet démontré sur la qualité de vie dans la revue qu’elle cite.",
+      "en": "The 2022 HAS document reports improvements in short-term pain and longer-term activity limitations. It reports no demonstrated effect on quality of life in the review it cites."
+    },
+    "limits": {
+      "fr": "Ce résumé suit la fiche HAS de 2022 sur la hanche. Il exclut les études aquatiques qui regroupent hanche et genou.",
+      "en": "This summary follows the 2022 HAS document on hip osteoarthritis. It excludes aquatic exercise studies pooling hip and knee osteoarthritis."
+    }
   }
 ]
