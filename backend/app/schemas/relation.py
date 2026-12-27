@@ -1,9 +1,10 @@
-from uuid import UUID
-from typing import List, Optional
 from datetime import datetime
+from typing import List, Optional
+from uuid import UUID
+
 from app.schemas.base import Schema
-from app.schemas.passage import PassageRead
 from app.schemas.common_types import I18nText, JsonObject, ScopeFilter
+from app.schemas.passage import AbstractMatch, PassageRead
 
 
 class RoleRevisionWrite(Schema):
@@ -71,6 +72,7 @@ class RelationRead(Schema):
     source_title: Optional[str] = None
     source_year: Optional[int] = None
     passage: PassageRead | None = None
+    abstract_match: AbstractMatch | None = None
 
     # Current revision data
     kind: Optional[str] = None

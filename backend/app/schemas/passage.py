@@ -10,6 +10,18 @@ from app.schemas.base import Schema
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 
 
+class AbstractMatch(Schema):
+    """Location of the existing assertion in an imported PubMed abstract, without interpretation."""
+
+    pmid: str = Field(pattern=r"^[1-9][0-9]{0,8}$")
+    source_revision_id: UUID
+    relation_revision_id: UUID
+    abstract_sha256: Digest
+    paragraph: PositiveInt
+    start: int = Field(ge=0)
+    end: PositiveInt
+
+
 class PassageRecord(Schema):
     doi: str
     document_sha256: Digest

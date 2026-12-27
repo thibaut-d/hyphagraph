@@ -1,3 +1,7 @@
+## Automatic PubMed abstract locations
+
+- [ ] ALG-CORE-14 · P0 · `backend/app/services/publication_passages.py`, `frontend/src/components/research/OriginalPassage.tsx` and outcome navigation. Locate an existing assertion once within its own imported public abstract, bind both revisions and present the location for inspection. Assume only recognized PubMed imports with matching identity and known boundaries are eligible. Exclude uploaded text, appended transcriptions, repeated strings, approximate and numeric-only matches. Keep checked passages, interpretation, physician guidance and reuse permissions separate. Measure coverage on the live corpus with a read-only tool. Test rejection cases, propagation, verified passage precedence and UI in FR/EN. Verify dev, then public, with no scientific writes.
+
 ## Research synthesis by outcome · 26 December 2026 UTC
 
 - [x] ALG-CORE-13 · P0 · [Outcome navigation](docs/product/UX.md#research-synthesis-by-outcome). `frontend/src/components/research/outcomeIndex.ts` indexes direct findings and deduplicates documents within each outcome. `OutcomeSummary.tsx` links groups to the exact claims, passages and existing comparison. `ClaimSummary.tsx` moves counts behind disclosure on flagged extractions. Preserve the full list and all graph identities. No change to inference, permissions or clinical validation.
