@@ -76,6 +76,11 @@ describe("participantName", () => {
     ["pain-response", "Réponse de la douleur au traitement", "Pain response"],
     ["traditional-chinese-herbal-medicine", "Phytothérapie traditionnelle chinoise", "Traditional Chinese herbal medicine"],
     ["adenomyosis", "Adénomyose", "Adenomyosis"],
+    ["pain-freedom-at-2-hours", "Absence de douleur à deux heures", "Pain freedom at two hours"],
+    ["item-5-ht3-receptor-antagonists", "Antagonistes des récepteurs 5-HT3", "5-HT3 receptor antagonists"],
+    ["male-sex", "Sexe masculin", "Male sex"],
+    ["core-training", "Entraînement du tronc", "Core training"],
+    ["core-muscle-training", "Renforcement des muscles du tronc", "Core muscle training"],
   ])("labels %s independently of the question population and study findings", (slug, fr, en) => {
     const item = { ...p, entity_slug: slug, display_names: {} };
     expect(participantName(item, "fr-FR")).toBe(fr);

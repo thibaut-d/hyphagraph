@@ -1,0 +1,1191 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "f599a0b010d35cc9ee4c0d131ebb8c7db7cb3b38daf099bf3ffe839dede72ffd",
+  "topics": [
+    {
+      "slug": "mindfulness",
+      "entity": "b18785cf-c9f7-4d66-b101-43fe4e2d6b5a",
+      "question": {
+        "fr": "Intestin irritable · pleine conscience — que rapporte la revue ?",
+        "en": "IBS · mindfulness — what did the review find?"
+      },
+      "answer": {
+        "fr": "Sévérité IBS-SSS — écart incertain. Bien-être spirituel FACIT-Sp — estimation plus élevée.",
+        "en": "IBS-SSS severity — uncertain difference. FACIT-Sp spiritual well-being — higher estimate."
+      },
+      "limits": {
+        "fr": "La revue parle de valeurs standardisées. Échelle à vérifier avant toute interprétation en points.",
+        "en": "The review labels estimates standardised. Check the scale before interpreting as points."
+      },
+      "alerts": [
+        {
+          "fr": "La revue parle de valeurs standardisées. Échelle à vérifier avant toute interprétation en points. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The review labels estimates standardised. Check the scale before interpreting as points. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "22101435c2039909",
+          "relation": "c388bddb-f30f-4859-a6b7-618a4a2cfe69",
+          "revision": "88c88651-a39f-4966-b67e-20e1fd60e4fc",
+          "source": "61c1544b-ce1c-44fc-a770-28b9cac2b2e0",
+          "sourceRevision": "4f052953-0df9-4129-8ed7-c2ae934963b6",
+          "pmid": "36362745",
+          "pmcid": "PMC9658118",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 498,
+          "contextKind": "paragraph",
+          "block": "sec3dot2dot1-jcm-11-06516",
+          "position": 1,
+          "column": null,
+          "document": "3f76286845134928656e78b6ee49755d8f36f821fd5020ecd4b70aae0fe826aa",
+          "excerpt": "c9032b38197a7846478648cceccd91f3c32cb97006291e38f7a2d58e55d2f51d",
+          "direction": "neutral",
+          "author": "Baboș",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2.1. Irritable Bowel Syndrome Severity Symptom Score  · ¶ 1",
+            "en": "3.2.1. Irritable Bowel Syndrome Severity Symptom Score  · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans pleine conscience",
+            "en": "No mindfulness programme"
+          },
+          "timeframe": {
+            "fr": "8 semaines",
+            "en": "8 weeks"
+          },
+          "finding": {
+            "fr": "Sévérité IBS-SSS · différence moyenne standardisée de −36,95 (IC à 95 % de −74,61 à 0,7) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS severity · standardised mean difference −36.95 (95% CI −74.61 to 0.7) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bad82e1c2d7a05b5",
+          "relation": "7f3ba3b8-ada2-477c-989a-04116db17b70",
+          "revision": "5934bc8d-255f-4d62-80f2-e5aa16e5e5af",
+          "source": "61c1544b-ce1c-44fc-a770-28b9cac2b2e0",
+          "sourceRevision": "4f052953-0df9-4129-8ed7-c2ae934963b6",
+          "pmid": "36362745",
+          "pmcid": "PMC9658118",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 211,
+          "contextKind": "paragraph",
+          "block": "sec3dot2dot4-jcm-11-06516",
+          "position": 1,
+          "column": null,
+          "document": "3f76286845134928656e78b6ee49755d8f36f821fd5020ecd4b70aae0fe826aa",
+          "excerpt": "fc2a8bee9a03e11c614f2a70774cfffb30b1ae4808ff3d2782aa148d9ce3c0bf",
+          "direction": "neutral",
+          "author": "Baboș",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2.4. Irritable Bowel Syndrome, Spiritual Scale · ¶ 1",
+            "en": "3.2.4. Irritable Bowel Syndrome, Spiritual Scale · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans pleine conscience",
+            "en": "No mindfulness programme"
+          },
+          "timeframe": {
+            "fr": "8 semaines",
+            "en": "8 weeks"
+          },
+          "finding": {
+            "fr": "Bien-être spirituel FACIT-Sp · différence moyenne standardisée de 2,8 (IC à 95 % de 1,01 à 4,6) · I² non vérifié pour cette estimation",
+            "en": "FACIT-Sp spiritual well-being · standardised mean difference 2.8 (95% CI 1.01 to 4.6) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "placebo-response",
+      "entity": "5d919765-1fc2-4d35-b7aa-3951264dc721",
+      "question": {
+        "fr": "Intestin irritable · réponse au placebo dans les essais de phytothérapie, Rome I et II — que rapporte la revue ?",
+        "en": "IBS · placebo response in herbal trials, Rome I and II — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les proportions observées sous placebo sont de 26 % et 38 % dans des essais différents.",
+        "en": "Placebo response was 26% and 38% in separate trials."
+      },
+      "limits": {
+        "fr": "Sous-groupes distincts, sans comparaison directe entre eux.",
+        "en": "Separate subgroups without a direct comparison between them."
+      },
+      "alerts": [
+        {
+          "fr": "Sous-groupes distincts, sans comparaison directe entre eux. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Separate subgroups without a direct comparison between them. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c07d069d476aaf30",
+          "relation": "f3c21565-cd66-4264-9c40-dceb79dc20b5",
+          "revision": "da32b83b-6c72-4aa9-a767-1366da4683e1",
+          "source": "8550c70b-7c76-4d26-8af5-32bbcc555c1d",
+          "sourceRevision": "e1e638b5-ab17-4f18-bfaf-b2f380d4bf3a",
+          "pmid": "39669195",
+          "pmcid": "PMC11634590",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 46,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 2,
+          "column": null,
+          "document": "51b8f0df1f48db70b2f13eee6da811c75a26ddc83746541ca42902494061430c",
+          "excerpt": "9bdaa2212710a1e8d66aa82e8c0b30b86975a67e9c1807ded7d06c3fd390793a",
+          "direction": "supports",
+          "author": "Huang",
+          "year": "2024",
+          "locator": {
+            "fr": "TABLE 2 · ligne 2",
+            "en": "TABLE 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse Rome I · proportion de 0,26 (IC à 95 % de 0,16 à 0,37) · I² = 0,0 %",
+            "en": "Rome I response · proportion 0.26 (95% CI 0.16 to 0.37) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "fb24bfb9d170bb4c",
+          "relation": "e6e330e9-2c73-41c8-9772-6763a5a2b35b",
+          "revision": "ad44f2e2-0e48-491d-8c7e-4bcaa58667b7",
+          "source": "8550c70b-7c76-4d26-8af5-32bbcc555c1d",
+          "sourceRevision": "e1e638b5-ab17-4f18-bfaf-b2f380d4bf3a",
+          "pmid": "39669195",
+          "pmcid": "PMC11634590",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 3,
+          "column": null,
+          "document": "51b8f0df1f48db70b2f13eee6da811c75a26ddc83746541ca42902494061430c",
+          "excerpt": "598ec6894115260759a71dd8d7bf8dcbfb1efe2d694494ebce5bed45c8d930ed",
+          "direction": "supports",
+          "author": "Huang",
+          "year": "2024",
+          "locator": {
+            "fr": "TABLE 2 · ligne 3",
+            "en": "TABLE 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse Rome II · proportion de 0,38 (IC à 95 % de 0,25 à 0,53) · I² = 70,0 %",
+            "en": "Rome II response · proportion 0.38 (95% CI 0.25 to 0.53) · I² = 70.0%"
+          },
+          "i2": 70
+        }
+      ]
+    },
+    {
+      "slug": "herbal-placebo",
+      "entity": "cd417a9f-95e1-4fb9-a324-5609f8f6cca1",
+      "question": {
+        "fr": "Intestin irritable · placebo de phytothérapie, Rome III et IV — que rapporte la revue ?",
+        "en": "IBS · herbal placebo, Rome III and IV — what did the review find?"
+      },
+      "answer": {
+        "fr": "Sous placebo, les proportions sont de 39 % et 35 % dans des essais différents.",
+        "en": "Placebo response was 39% and 35% in separate trials."
+      },
+      "limits": {
+        "fr": "Sous-groupes distincts, sans comparaison directe entre eux.",
+        "en": "Separate subgroups without a direct comparison between them."
+      },
+      "alerts": [
+        {
+          "fr": "Sous-groupes distincts, sans comparaison directe entre eux. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Separate subgroups without a direct comparison between them. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e50150d6733a1283",
+          "relation": "0ab7fae2-9752-46ed-95e7-2b419ee3c94b",
+          "revision": "3c238f0f-cf90-4142-9301-eba19c06391b",
+          "source": "8550c70b-7c76-4d26-8af5-32bbcc555c1d",
+          "sourceRevision": "e1e638b5-ab17-4f18-bfaf-b2f380d4bf3a",
+          "pmid": "39669195",
+          "pmcid": "PMC11634590",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 4,
+          "column": null,
+          "document": "51b8f0df1f48db70b2f13eee6da811c75a26ddc83746541ca42902494061430c",
+          "excerpt": "289598e35046397af70c07fda7371a1ef52535f16bb6fc16094ec3c4fc94d7ad",
+          "direction": "supports",
+          "author": "Huang",
+          "year": "2024",
+          "locator": {
+            "fr": "TABLE 2 · ligne 4",
+            "en": "TABLE 2 · row 4"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse Rome III · proportion de 0,39 (IC à 95 % de 0,30 à 0,48) · I² = 80,0 %",
+            "en": "Rome III response · proportion 0.39 (95% CI 0.30 to 0.48) · I² = 80.0%"
+          },
+          "i2": 80
+        },
+        {
+          "claim": "c8e9a5b537c55782",
+          "relation": "e28b4dac-10b3-48e7-8f05-292a9187e2d7",
+          "revision": "60ad6afa-521f-4b8a-a8be-dad870500291",
+          "source": "8550c70b-7c76-4d26-8af5-32bbcc555c1d",
+          "sourceRevision": "e1e638b5-ab17-4f18-bfaf-b2f380d4bf3a",
+          "pmid": "39669195",
+          "pmcid": "PMC11634590",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 47,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 5,
+          "column": null,
+          "document": "51b8f0df1f48db70b2f13eee6da811c75a26ddc83746541ca42902494061430c",
+          "excerpt": "ea5453dc4a941b6c7773fdcb910390792e9d4331ca10367b9eb6aa3d25565121",
+          "direction": "supports",
+          "author": "Huang",
+          "year": "2024",
+          "locator": {
+            "fr": "TABLE 2 · ligne 5",
+            "en": "TABLE 2 · row 5"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Échéance non précisée",
+            "en": "Timing unspecified"
+          },
+          "finding": {
+            "fr": "Réponse Rome IV · proportion de 0,35 (IC à 95 % de 0,28 à 0,42) · I² = 0,0 %",
+            "en": "Rome IV response · proportion 0.35 (95% CI 0.28 to 0.42) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "heart-rate-variability",
+      "entity": "9d2693b3-5827-4255-a3a4-3dfa8640a659",
+      "question": {
+        "fr": "Intestin irritable · stimulation transcutanée et variabilité cardiaque — que rapporte la revue ?",
+        "en": "IBS · transcutaneous stimulation and heart rate variability — what did the review find?"
+      },
+      "answer": {
+        "fr": "Haute fréquence — estimation plus élevée. Rapport LF/HF — estimation plus basse.",
+        "en": "High frequency — higher estimate. LF/HF ratio — lower estimate."
+      },
+      "limits": {
+        "fr": "Les mesures autonomes ne quantifient pas le soulagement digestif.",
+        "en": "Autonomic measures do not quantify digestive symptom relief."
+      },
+      "alerts": [
+        {
+          "fr": "Les mesures autonomes ne quantifient pas le soulagement digestif. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Autonomic measures do not quantify digestive symptom relief. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2295e7b6bb08e67b",
+          "relation": "b21fcd77-65f8-4be3-8e42-36860ffe02de",
+          "revision": "348ddee2-ca67-4ae7-b38f-d253850d8720",
+          "source": "38aefec6-1178-4bb1-975a-39cfcbb952b6",
+          "sourceRevision": "9aa61a0b-42c0-4703-b8cb-50104ff3ff1b",
+          "pmid": "41948519",
+          "pmcid": "PMC13051232",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 133,
+          "contextKind": "row",
+          "block": "table2-17562848261436121",
+          "position": 5,
+          "column": null,
+          "document": "68e9b896038ba28e83afb1a0d5b43863d4fdfc32c5caa3f260bf3b68212b8823",
+          "excerpt": "4d06ec7bfe7626fa3aece707e613a6682c08c5bb57f1d51698540c20974b1d7d",
+          "direction": "supports",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 5",
+            "en": "Table 2 · row 5"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée",
+            "en": "Sham stimulation"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Haute fréquence · différence moyenne de 0,13 (IC à 95 % de 0,06 à 0,19) · I² = 0,0 %",
+            "en": "High frequency · mean difference 0.13 (95% CI 0.06 to 0.19) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "2295e7b6bb08e67b",
+          "relation": "695d9b02-9ffe-46a0-81b6-43c1f6c3b37f",
+          "revision": "18adaf6c-eed6-496d-b471-38b2a25c8cbd",
+          "source": "38aefec6-1178-4bb1-975a-39cfcbb952b6",
+          "sourceRevision": "9aa61a0b-42c0-4703-b8cb-50104ff3ff1b",
+          "pmid": "41948519",
+          "pmcid": "PMC13051232",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 796,
+          "contextKind": "paragraph",
+          "block": "section22-17562848261436121",
+          "position": 1,
+          "column": null,
+          "document": "68e9b896038ba28e83afb1a0d5b43863d4fdfc32c5caa3f260bf3b68212b8823",
+          "excerpt": "77edd2c533f7c7deca28317d41177322dce468f892cd2019d1037d3d8e0e4f18",
+          "direction": "supports",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Heart rate variability · ¶ 1",
+            "en": "Heart rate variability · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée",
+            "en": "Sham stimulation"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Rapport LF/HF · différence moyenne de −0,26 (IC à 95 % de −0,50 à −0,02) · I² = 56,0 %",
+            "en": "LF/HF ratio · mean difference −0.26 (95% CI −0.50 to −0.02) · I² = 56.0%"
+          },
+          "i2": 56
+        }
+      ]
+    },
+    {
+      "slug": "transcutaneous-nerve-stimulation",
+      "entity": "ff8ae5a5-c25f-4a4f-a98e-911d6fa10fc5",
+      "question": {
+        "fr": "Intestin irritable · stimulation nerveuse transcutanée — que rapporte la revue ?",
+        "en": "IBS · transcutaneous nerve stimulation — what did the review find?"
+      },
+      "answer": {
+        "fr": "Sévérité IBS-SSS — estimation plus basse. Qualité de vie IBS-QOL — estimation plus élevée.",
+        "en": "IBS-SSS severity — lower estimate. IBS-QOL quality of life — higher estimate."
+      },
+      "limits": {
+        "fr": "Le maintien des résultats au-delà de quatre semaines est incertain.",
+        "en": "Persistence beyond four weeks is uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Le maintien des résultats au-delà de quatre semaines est incertain. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Persistence beyond four weeks is uncertain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7a7d3affaa395436",
+          "relation": "2e709e23-3aa1-4c74-8805-f0150449e6b9",
+          "revision": "333686d4-3395-4602-bdec-9f048c621d65",
+          "source": "38aefec6-1178-4bb1-975a-39cfcbb952b6",
+          "sourceRevision": "9aa61a0b-42c0-4703-b8cb-50104ff3ff1b",
+          "pmid": "41948519",
+          "pmcid": "PMC13051232",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1583,
+          "contextKind": "paragraph",
+          "block": "section18-17562848261436121",
+          "position": 1,
+          "column": null,
+          "document": "68e9b896038ba28e83afb1a0d5b43863d4fdfc32c5caa3f260bf3b68212b8823",
+          "excerpt": "fdea51872c2f7c33965f0da926a317c8f49d8ec3cee5e2b42c9252ec00b278ff",
+          "direction": "supports",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Primary outcomes · ¶ 1",
+            "en": "Primary outcomes · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée",
+            "en": "Sham stimulation"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Sévérité IBS-SSS · différence moyenne de −67,69 (IC à 95 % de −102,46 à −32,93) · I² non vérifié pour cette estimation",
+            "en": "IBS-SSS severity · mean difference −67.69 (95% CI −102.46 to −32.93) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "180536b1476f8027",
+          "relation": "fe84df47-3452-41ed-a0c2-22cb9de7be1b",
+          "revision": "45a345aa-a3a6-4a10-8636-64ffa9fe5f34",
+          "source": "38aefec6-1178-4bb1-975a-39cfcbb952b6",
+          "sourceRevision": "9aa61a0b-42c0-4703-b8cb-50104ff3ff1b",
+          "pmid": "41948519",
+          "pmcid": "PMC13051232",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 151,
+          "contextKind": "row",
+          "block": "table2-17562848261436121",
+          "position": 2,
+          "column": null,
+          "document": "68e9b896038ba28e83afb1a0d5b43863d4fdfc32c5caa3f260bf3b68212b8823",
+          "excerpt": "baeaa3740024cfc7bf7d3fc0358f3adf168064ac3bc3e5b3ca1963f83bceee3e",
+          "direction": "supports",
+          "author": "Wei",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 2",
+            "en": "Table 2 · row 2"
+          },
+          "comparator": {
+            "fr": "Stimulation simulée",
+            "en": "Sham stimulation"
+          },
+          "timeframe": {
+            "fr": "4 semaines",
+            "en": "4 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie IBS-QOL · différence moyenne de 9,41 (IC à 95 % de 4,86 à 13,95) · I² non vérifié pour cette estimation",
+            "en": "IBS-QOL quality of life · mean difference 9.41 (95% CI 4.86 to 13.95) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "biophenol-rich-nutraceuticals",
+      "entity": "9a11a8c1-b961-4044-b878-6e0c551059c3",
+      "question": {
+        "fr": "Compléments riches en biophénols dans les maladies intestinales et l’intestin irritable — que rapporte la revue ?",
+        "en": "Biophenol-rich supplements in bowel disease and IBS — what did the review find?"
+      },
+      "answer": {
+        "fr": "Qualité de vie — écart incertain. Événements indésirables — écart incertain.",
+        "en": "Quality of life — uncertain difference. Adverse events — uncertain difference."
+      },
+      "limits": {
+        "fr": "Maladie de Crohn, rectocolite et intestin irritable. Les résultats regroupés ne sont pas spécifiques à un diagnostic.",
+        "en": "Crohn’s disease, ulcerative colitis and IBS. Pooled results are not diagnosis-specific."
+      },
+      "alerts": [
+        {
+          "fr": "Maladie de Crohn, rectocolite et intestin irritable. Les résultats regroupés ne sont pas spécifiques à un diagnostic. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Crohn’s disease, ulcerative colitis and IBS. Pooled results are not diagnosis-specific. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e8df931466575524",
+          "relation": "559ff0da-ee5d-4cef-b842-40edde97b096",
+          "revision": "e00d8eb7-f5ef-4d2f-9ca8-b785844b889a",
+          "source": "69529a45-3b69-44e4-95b5-4d5626d0ffbf",
+          "sourceRevision": "a6476db2-934d-4a02-a595-52f757a319e5",
+          "pmid": "33960587",
+          "pmcid": "PMC9290971",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 972,
+          "contextKind": "paragraph",
+          "block": "ndi12672-sec-0007",
+          "position": 8,
+          "column": null,
+          "document": "df50dc29b7972f37647e6f34318604a4a6e5814b2ec9a5a52e7d371fb5a0324d",
+          "excerpt": "9c4c40458be8547e7a170517e3579d74b215955754a4601d63d26381c01a9284",
+          "direction": "neutral",
+          "author": "Giang",
+          "year": "2021",
+          "locator": {
+            "fr": "3 · ¶ 8",
+            "en": "3 · ¶ 8"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne standardisée de −0,18 (IC à 95 % de −0,41 à 0,06) · I² non vérifié pour cette estimation",
+            "en": "Quality of life · standardised mean difference −0.18 (95% CI −0.41 to 0.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "be6fa7368386d2d4",
+          "relation": "ae5ba16b-3f17-4726-bcb4-afa95262b409",
+          "revision": "7607dfdd-ee0f-4f4f-9d8d-7a46759a50e3",
+          "source": "69529a45-3b69-44e4-95b5-4d5626d0ffbf",
+          "sourceRevision": "a6476db2-934d-4a02-a595-52f757a319e5",
+          "pmid": "33960587",
+          "pmcid": "PMC9290971",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 534,
+          "contextKind": "paragraph",
+          "block": "ndi12672-sec-0007",
+          "position": 10,
+          "column": null,
+          "document": "df50dc29b7972f37647e6f34318604a4a6e5814b2ec9a5a52e7d371fb5a0324d",
+          "excerpt": "695fcebe1239d16b590b38c94e4f7954a9c9f3f1f4f71b3ea6309a648d8cc1d5",
+          "direction": "neutral",
+          "author": "Giang",
+          "year": "2021",
+          "locator": {
+            "fr": "3 · ¶ 10",
+            "en": "3 · ¶ 10"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Événements indésirables · odds ratio de 0,68 (IC à 95 % de 0,40 à 1,15) · I² non vérifié pour cette estimation",
+            "en": "Adverse events · odds ratio 0.68 (95% CI 0.40 to 1.15) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "heart-rate-variability-hf-power",
+      "entity": "37ac6f8d-e1a8-44ec-b0da-862b402a6563",
+      "question": {
+        "fr": "Intestin irritable · puissance cardiaque haute fréquence — que rapporte la revue ?",
+        "en": "IBS · high-frequency heart rate variability — what did the review find?"
+      },
+      "answer": {
+        "fr": "Enregistrement court — estimation plus basse. Enregistrement long — écart incertain.",
+        "en": "Short recording — lower estimate. Long recording — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "38331b3245ce9cc3",
+          "relation": "65977fe1-e562-482e-8b42-f15ba937fb40",
+          "revision": "13b92e54-1732-4866-a034-5fe0adc15c2f",
+          "source": "9e6dd361-549b-4ca6-9bc2-e005365af9ce",
+          "sourceRevision": "1af1f8dc-c115-4ff8-b82c-6ff07a3510ba",
+          "pmid": "33346998",
+          "pmcid": "PMC7752679",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 503,
+          "contextKind": "paragraph",
+          "block": "s3-4",
+          "position": 3,
+          "column": null,
+          "document": "d6fef091783fa271921285a7f088b3328a71e8c05d329512f7ea641abec00154",
+          "excerpt": "2713222f44e00435cf1a4caf8ea7fcaaecd0dd1fc491a14cf2b0cf5954355fab",
+          "direction": "supports",
+          "author": "Sadowski",
+          "year": "2020",
+          "locator": {
+            "fr": "Meta-analysis · ¶ 3",
+            "en": "Meta-analysis · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Court",
+            "en": "Short"
+          },
+          "finding": {
+            "fr": "Enregistrement court · différence moyenne standardisée de −0,35 (IC à 95 % de −0,63 à −0,08) · I² = 37,0 %",
+            "en": "Short recording · standardised mean difference −0.35 (95% CI −0.63 to −0.08) · I² = 37.0%"
+          },
+          "i2": 37
+        },
+        {
+          "claim": "21e3d08f11cbc677",
+          "relation": "f1f292ab-8cf4-4d32-b579-b9af5c214556",
+          "revision": "0d27c0b2-05ce-4497-8a08-98c3f569a6b2",
+          "source": "9e6dd361-549b-4ca6-9bc2-e005365af9ce",
+          "sourceRevision": "1af1f8dc-c115-4ff8-b82c-6ff07a3510ba",
+          "pmid": "33346998",
+          "pmcid": "PMC7752679",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 503,
+          "contextKind": "paragraph",
+          "block": "s3-4",
+          "position": 3,
+          "column": null,
+          "document": "d6fef091783fa271921285a7f088b3328a71e8c05d329512f7ea641abec00154",
+          "excerpt": "2713222f44e00435cf1a4caf8ea7fcaaecd0dd1fc491a14cf2b0cf5954355fab",
+          "direction": "neutral",
+          "author": "Sadowski",
+          "year": "2020",
+          "locator": {
+            "fr": "Meta-analysis · ¶ 3",
+            "en": "Meta-analysis · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Témoins sains",
+            "en": "Healthy controls"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 24 h",
+            "en": "Up to 24 h"
+          },
+          "finding": {
+            "fr": "Enregistrement long · différence moyenne standardisée de −0,06 (IC à 95 % de −0,31 à 0,19) · I² = 4,0 %",
+            "en": "Long recording · standardised mean difference −0.06 (95% CI −0.31 to 0.19) · I² = 4.0%"
+          },
+          "i2": 4
+        }
+      ]
+    },
+    {
+      "slug": "antidepressants",
+      "entity": "7a06758d-8dcf-403f-b9e7-7ba646f9cf7c",
+      "question": {
+        "fr": "Intestin irritable · antidépresseurs — que rapporte la revue ?",
+        "en": "IBS · antidepressants — what did the review find?"
+      },
+      "answer": {
+        "fr": "Réponse globale — estimation plus élevée. Réponse après échec initial — estimation plus élevée.",
+        "en": "Overall response — higher estimate. Response after initial treatment failure — higher estimate."
+      },
+      "limits": {
+        "fr": "Les effectifs du résumé et du texte divergent. Le sous-groupe recoupe l’ensemble.",
+        "en": "Abstract and text disagree on sample size. The subgroup overlaps the total."
+      },
+      "alerts": [
+        {
+          "fr": "Les effectifs du résumé et du texte divergent. Le sous-groupe recoupe l’ensemble.",
+          "en": "Abstract and text disagree on sample size. The subgroup overlaps the total."
+        }
+      ],
+      "results": [
+        {
+          "claim": "98214bd6fe3d13d4",
+          "relation": "8a7a22d7-28c7-4d00-b536-d70bdb17414b",
+          "revision": "99c6b7a3-c01b-4096-b9bb-9e96a4f7c95a",
+          "source": "37cdcba3-d6ce-4bfa-9221-0c8ed6722d15",
+          "sourceRevision": "32db752b-bede-4c3a-86a5-761fbe946e0f",
+          "pmid": "40371198",
+          "pmcid": "PMC12070339",
+          "anchorOrigin": "snapshot",
+          "block": "sec2-9",
+          "position": 2,
+          "column": null,
+          "document": "ce721a12582162bcb96e706ee18f58021306ad650abb864e190fd270f92d9272",
+          "excerpt": "c201921bccb7768a8740216e17e635e5625251eb2d5095538304e8ef1aa207c5",
+          "direction": "supports",
+          "author": "Temido",
+          "year": "2025",
+          "locator": {
+            "fr": "Improvement in global symptoms · ¶ 2",
+            "en": "Improvement in global symptoms · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Au moins 4 semaines",
+            "en": "At least 4 weeks"
+          },
+          "finding": {
+            "fr": "Réponse globale · odds ratio de 3,02 (IC à 95 % de 2,16 à 4,20) · I² = 46,3 %",
+            "en": "Overall response · odds ratio 3.02 (95% CI 2.16 to 4.20) · I² = 46.3%"
+          },
+          "i2": 46.3
+        },
+        {
+          "claim": "98214bd6fe3d13d4",
+          "relation": "b2f471fb-2340-4359-99ae-3b902df76fa0",
+          "revision": "1f08f8fd-181c-4374-ad3f-63292a7d0725",
+          "source": "37cdcba3-d6ce-4bfa-9221-0c8ed6722d15",
+          "sourceRevision": "32db752b-bede-4c3a-86a5-761fbe946e0f",
+          "pmid": "40371198",
+          "pmcid": "PMC12070339",
+          "anchorOrigin": "snapshot",
+          "block": "sec2-15",
+          "position": 1,
+          "column": null,
+          "document": "ce721a12582162bcb96e706ee18f58021306ad650abb864e190fd270f92d9272",
+          "excerpt": "aad382e09ab80dc335794f8dd4e2525c4e12dd59c12aa888799aec25ea143597",
+          "direction": "supports",
+          "author": "Temido",
+          "year": "2025",
+          "locator": {
+            "fr": "Patients refractory to first-line measures · ¶ 1",
+            "en": "Patients refractory to first-line measures · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Au moins 4 semaines",
+            "en": "At least 4 weeks"
+          },
+          "finding": {
+            "fr": "Réponse après échec initial · odds ratio de 2,96 (IC à 95 % de 1,67 à 5,25) · I² = 47,8 %",
+            "en": "Response after initial treatment failure · odds ratio 2.96 (95% CI 1.67 to 5.25) · I² = 47.8%"
+          },
+          "i2": 47.8
+        }
+      ]
+    },
+    {
+      "slug": "nocebo-response",
+      "entity": "0f9de6b7-11be-4e65-b151-5a07a4d91f9f",
+      "question": {
+        "fr": "Intestin irritable · événements indésirables sous placebo — que rapporte la revue ?",
+        "en": "IBS · adverse events on placebo — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les bras placebo rapportent 51 % et 33 % de participants avec événement indésirable selon le type d’essai.",
+        "en": "Placebo groups reported adverse events in 51% and 33% of participants across the two trial categories."
+      },
+      "limits": {
+        "fr": "Deux essais par sous-groupe. Les événements ne prouvent pas une causalité du placebo.",
+        "en": "Two trials per subgroup. Events do not establish placebo causality."
+      },
+      "alerts": [
+        {
+          "fr": "Deux essais par sous-groupe. Les événements ne prouvent pas une causalité du placebo.",
+          "en": "Two trials per subgroup. Events do not establish placebo causality."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7106de5905f19225",
+          "relation": "3bd72a8b-ff60-4bd1-adec-ad2ea6cc8cc0",
+          "revision": "d7946e26-ee03-42fd-8d1d-7f4c857bc586",
+          "source": "ac01f2fb-8e56-44de-9800-860561a7c56e",
+          "sourceRevision": "d23759d8-1a6c-40c9-ab27-5bd380f3adb3",
+          "pmid": "36606047",
+          "pmcid": "PMC9807875",
+          "anchorOrigin": "snapshot",
+          "block": "T2",
+          "position": 23,
+          "column": null,
+          "document": "9190cb573914b7469179b5640bb190e0771c0baf51f026a2da54f5090c266ca5",
+          "excerpt": "92a3dc4e8d38b8560a90ccf2a0d7703c97f3150f9bbc2fd06a4537402da81a8e",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 2 · ligne 23",
+            "en": "TABLE 2 · row 23"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "1 à 52 semaines",
+            "en": "1–52 weeks"
+          },
+          "finding": {
+            "fr": "Essais d’antibiotiques · proportion (%) de 51,00 (IC à 95 % de 43,00 à 59,00) · I² = 83,0 %",
+            "en": "Antibiotic trials · proportion (%) 51.00 (95% CI 43.00 to 59.00) · I² = 83.0%"
+          },
+          "i2": 83
+        },
+        {
+          "claim": "3edcc4573e01559a",
+          "relation": "7aaeae7a-074c-40ba-a04a-9c6d332cc5c9",
+          "revision": "a179d4d3-5a2a-4375-869f-d94827cadcd8",
+          "source": "ac01f2fb-8e56-44de-9800-860561a7c56e",
+          "sourceRevision": "d23759d8-1a6c-40c9-ab27-5bd380f3adb3",
+          "pmid": "36606047",
+          "pmcid": "PMC9807875",
+          "anchorOrigin": "snapshot",
+          "block": "T2",
+          "position": 25,
+          "column": null,
+          "document": "9190cb573914b7469179b5640bb190e0771c0baf51f026a2da54f5090c266ca5",
+          "excerpt": "2825cc6bf7ed8e1a485f975efc93059dc57b03d9b56c5e11800eb28efc39f520",
+          "direction": "supports",
+          "author": "Li",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 2 · ligne 25",
+            "en": "TABLE 2 · row 25"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "1 à 52 semaines",
+            "en": "1–52 weeks"
+          },
+          "finding": {
+            "fr": "Essais de laxatifs · proportion (%) de 33,00 (IC à 95 % de 20,00 à 46,00) · I² = 84,0 %",
+            "en": "Laxative trials · proportion (%) 33.00 (95% CI 20.00 to 46.00) · I² = 84.0%"
+          },
+          "i2": 84
+        }
+      ]
+    },
+    {
+      "slug": "peppermint-oil",
+      "entity": "78164d26-977c-4982-813a-06b53d22766d",
+      "question": {
+        "fr": "Intestin irritable · huile de menthe poivrée — que rapporte la revue ?",
+        "en": "IBS · peppermint oil — what did the review find?"
+      },
+      "answer": {
+        "fr": "Amélioration globale — estimation plus élevée. Amélioration de la douleur — estimation plus élevée.",
+        "en": "Global improvement — higher estimate. Pain improvement — higher estimate."
+      },
+      "limits": {
+        "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+        "en": "Protocols and populations varied. The average cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Protocols and populations varied. The average cannot predict individual response. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+          "en": "Protocols and populations varied. The average cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "83d3ad1bb904e176",
+          "relation": "5aa788db-cc4f-4fc3-ad2d-8856d273f198",
+          "revision": "3fb77ac2-611a-493c-805a-3b60946a0fe3",
+          "source": "8a8f684a-2cfb-4d03-aff7-c8823a91ae99",
+          "sourceRevision": "766ba2bc-2a7c-49f8-8112-83eb31378b9b",
+          "pmid": "30654773",
+          "pmcid": "PMC6337770",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 112,
+          "contextKind": "row",
+          "block": "Tab3",
+          "position": 6,
+          "column": null,
+          "document": "b070009b5c5545cb2a8aa76ef3891ad823dcbdfae11df0bfcd2cc0783abc6614",
+          "excerpt": "15c11ade76aba1048e39dc802184cdddb867526b372eb4fa63df124afe7e3f10",
+          "direction": "supports",
+          "author": "Alammar",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 3 · ligne 6",
+            "en": "Table 3 · row 6"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration globale · risque relatif de 2,39 (IC à 95 % de 1,93 à 2,97) · I² = 0,0 %",
+            "en": "Global improvement · risk ratio 2.39 (95% CI 1.93 to 2.97) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "cfdd719575878394",
+          "relation": "568a1977-2571-469a-ba06-dcd191a5842e",
+          "revision": "f2345be8-c673-45f4-af8d-574c4d221ed0",
+          "source": "8a8f684a-2cfb-4d03-aff7-c8823a91ae99",
+          "sourceRevision": "766ba2bc-2a7c-49f8-8112-83eb31378b9b",
+          "pmid": "30654773",
+          "pmcid": "PMC6337770",
+          "anchorOrigin": "snapshot",
+          "block": "Sec11",
+          "position": 2,
+          "column": null,
+          "document": "b070009b5c5545cb2a8aa76ef3891ad823dcbdfae11df0bfcd2cc0783abc6614",
+          "excerpt": "26a47d7dffa1ef0443a649222da63a616a4c8140522f0a9413b73d8c31d3adf3",
+          "direction": "supports",
+          "author": "Alammar",
+          "year": "2019",
+          "locator": {
+            "fr": "Meta-analysis · ¶ 2",
+            "en": "Meta-analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "2 à 12 semaines",
+            "en": "2–12 weeks"
+          },
+          "finding": {
+            "fr": "Amélioration de la douleur · risque relatif de 1,78 (IC à 95 % de 1,43 à 2,20) · I² = 0,0 %",
+            "en": "Pain improvement · risk ratio 1.78 (95% CI 1.43 to 2.20) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "digital-cognitive-behavioral-therapy",
+      "entity": "5ad1d677-400a-4540-a5e7-59a50e67a3bc",
+      "question": {
+        "fr": "Intestin irritable · thérapie cognitivo-comportementale numérique — que rapporte la revue ?",
+        "en": "IBS · digital cognitive behavioural therapy — what did the review find?"
+      },
+      "answer": {
+        "fr": "Qualité de vie — écart incertain. Douleur abdominale — écart incertain.",
+        "en": "Quality of life — uncertain difference. Abdominal pain — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+        "en": "Wide intervals do not establish equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence.",
+          "en": "Wide intervals do not establish equivalence."
+        },
+        {
+          "fr": "Les intervalles larges ne permettent pas de conclure à une équivalence. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Wide intervals do not establish equivalence. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d772c1e1d2511096",
+          "relation": "3f394b65-8ade-482d-9378-dda2d7562913",
+          "revision": "34e86f1d-ed4d-4ea3-86e4-276723a01077",
+          "source": "62d42d94-21a3-4731-a97f-1d1ddac3f9ce",
+          "sourceRevision": "b2f639e0-63b6-4d70-ac7f-911bbe098d62",
+          "pmid": "41505702",
+          "pmcid": "PMC12782461",
+          "anchorOrigin": "snapshot",
+          "block": "s3-6",
+          "position": 1,
+          "column": null,
+          "document": "4cd0312313d1bb1a3cd1745d2e2fc5b0c568c2539c8f4cc0a3676e963458e89a",
+          "excerpt": "544ac214083e1968b2a3a87886e5ef38f7270e1dba73e29d2719da0fa5c25bc2",
+          "direction": "neutral",
+          "author": "Tao",
+          "year": "2026",
+          "locator": {
+            "fr": "Irritable Bowel Syndrome Quality of Life · ¶ 1",
+            "en": "Irritable Bowel Syndrome Quality of Life · ¶ 1"
+          },
+          "comparator": {
+            "fr": "TCC en présentiel",
+            "en": "Face-to-face CBT"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Qualité de vie · différence moyenne de −4,29 (intervalle de crédibilité à 95 % de −19,10 à 10,59) · I² non vérifié pour cette estimation",
+            "en": "Quality of life · mean difference −4.29 (95% CrI −19.10 to 10.59) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e938eb36302d4775",
+          "relation": "5caf4d4b-a044-436c-9a0b-c95ebac6af5c",
+          "revision": "a2ec5af0-d8cd-46e7-9256-d9e7bffae7eb",
+          "source": "62d42d94-21a3-4731-a97f-1d1ddac3f9ce",
+          "sourceRevision": "b2f639e0-63b6-4d70-ac7f-911bbe098d62",
+          "pmid": "41505702",
+          "pmcid": "PMC12782461",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 84,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 9,
+          "column": null,
+          "document": "4cd0312313d1bb1a3cd1745d2e2fc5b0c568c2539c8f4cc0a3676e963458e89a",
+          "excerpt": "88d7ab3a5e923938e409e6b6e36d4c547eeb93237b8e4c69e995d2fcfa02bcfb",
+          "direction": "neutral",
+          "author": "Tao",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9",
+            "en": "Table 2 · row 9"
+          },
+          "comparator": {
+            "fr": "TCC en présentiel",
+            "en": "Face-to-face CBT"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement",
+            "en": "Treatment end"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · différence moyenne de −1,14 (intervalle de crédibilité à 95 % de −19,69 à 16,49) · I² non vérifié pour cette estimation",
+            "en": "Abdominal pain · mean difference −1.14 (95% CrI −19.69 to 16.49) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "osteopathic-manipulative-treatment",
+      "entity": "9279fe9e-b054-405c-a542-ca881b8d1cbb",
+      "question": {
+        "fr": "Intestin irritable · traitement manipulatif ostéopathique — que rapporte la revue ?",
+        "en": "IBS · osteopathic manipulative treatment — what did the review find?"
+      },
+      "answer": {
+        "fr": "Symptômes globaux — écart incertain. Intensité de la constipation — estimation plus basse.",
+        "en": "Global symptoms — uncertain difference. Constipation intensity — lower estimate."
+      },
+      "limits": {
+        "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+        "en": "Protocols and populations varied. The average cannot predict individual response."
+      },
+      "alerts": [
+        {
+          "fr": "Protocoles et populations variables. La moyenne ne prédit pas la réponse individuelle.",
+          "en": "Protocols and populations varied. The average cannot predict individual response."
+        }
+      ],
+      "results": [
+        {
+          "claim": "420b3473628b9047",
+          "relation": "f3cfdb26-af29-4964-8dd8-1cab3a828aa7",
+          "revision": "abfbde48-9674-423e-91c4-13df40597c9f",
+          "source": "8c661d42-9282-4b74-a601-ab1ec0c4ec3f",
+          "sourceRevision": "7af516cc-a434-4817-a4bc-6a6eff5c090e",
+          "pmid": "37685480",
+          "pmcid": "PMC10487478",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot5-healthcare-11-02442",
+          "position": 2,
+          "column": null,
+          "document": "54afac2e1e38047446ebbd4d97e526143f8f3a002bcd13daca3f0f991981bec3",
+          "excerpt": "978b894042ddf3fc4b258942197bc8dfb96fd46e73f3ab8bc8e6af45fb3b2a21",
+          "direction": "neutral",
+          "author": "Buffone",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5. Effect of Interventions: Quantitative Synthesis · ¶ 2",
+            "en": "3.5. Effect of Interventions: Quantitative Synthesis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Simulation ou soins usuels",
+            "en": "Sham or usual care"
+          },
+          "timeframe": {
+            "fr": "3 à 13 semaines",
+            "en": "3–13 weeks"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · différence moyenne standardisée de −0,34 (IC à 95 % de −0,83 à 0,16) · I² = 3,0 %",
+            "en": "Global symptoms · standardised mean difference −0.34 (95% CI −0.83 to 0.16) · I² = 3.0%"
+          },
+          "i2": 3
+        },
+        {
+          "claim": "f4123e08e6c574d8",
+          "relation": "c18ca55b-120a-4251-a2f2-c3791b8ab731",
+          "revision": "5124e3cc-cbc6-417b-9593-4e9f635ddb2c",
+          "source": "8c661d42-9282-4b74-a601-ab1ec0c4ec3f",
+          "sourceRevision": "7af516cc-a434-4817-a4bc-6a6eff5c090e",
+          "pmid": "37685480",
+          "pmcid": "PMC10487478",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot5-healthcare-11-02442",
+          "position": 4,
+          "column": null,
+          "document": "54afac2e1e38047446ebbd4d97e526143f8f3a002bcd13daca3f0f991981bec3",
+          "excerpt": "a17ea43ed547b71c1a8e8a522d82ce4cb43ea992d79aa3ab81de2919a5cd12db",
+          "direction": "supports",
+          "author": "Buffone",
+          "year": "2023",
+          "locator": {
+            "fr": "3.5. Effect of Interventions: Quantitative Synthesis · ¶ 4",
+            "en": "3.5. Effect of Interventions: Quantitative Synthesis · ¶ 4"
+          },
+          "comparator": {
+            "fr": "Simulation ou soins usuels",
+            "en": "Sham or usual care"
+          },
+          "timeframe": {
+            "fr": "3 à 13 semaines",
+            "en": "3–13 weeks"
+          },
+          "finding": {
+            "fr": "Intensité de la constipation · différence moyenne standardisée de −0,66 (IC à 95 % de −1,12 à −0,20) · I² = 4,0 %",
+            "en": "Constipation intensity · standardised mean difference −0.66 (95% CI −1.12 to −0.20) · I² = 4.0%"
+          },
+          "i2": 4
+        }
+      ]
+    }
+  ]
+}

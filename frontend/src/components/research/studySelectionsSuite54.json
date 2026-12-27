@@ -1,0 +1,701 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "e1f3f6737fb9fa9e934fa4f8005dd513dd0bdebf3ae87e43b65db517e7d4d5e0",
+  "topics": [
+    {
+      "slug": "doxazosin-plus-ibuprofen-plus-thiocolchicoside",
+      "entity": "88b21cb2-d406-48d6-9801-ecd1198d7bee",
+      "question": {
+        "fr": "Doxazosine, ibuprofène et thiocolchicoside dans la prostatite chronique avec douleur pelvienne — que rapporte la revue ?",
+        "en": "Doxazosin, ibuprofen and thiocolchicoside in chronic prostatitis with pelvic pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux scores sont plus bas que sous placebo dans le réseau.",
+        "en": "Both scores are lower than with placebo in the network."
+      },
+      "limits": {
+        "fr": "Réseau bayésien. Les effets estimés sur les scores ne renseignent pas sur la sécurité ni sur le maintien du bénéfice.",
+        "en": "Bayesian network. Estimated score changes do not establish safety or sustained benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien. Les effets estimés sur les scores ne renseignent pas sur la sécurité ni sur le maintien du bénéfice. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Bayesian network. Estimated score changes do not establish safety or sustained benefit. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4ea9cff372938131",
+          "relation": "6ebffbb5-c0c4-4c59-a500-64ec2a414d46",
+          "revision": "a84e665c-007b-424c-8337-8af1bc64490a",
+          "source": "d08bd122-1a8a-4e2d-b36a-46b0db67f38a",
+          "sourceRevision": "96c4719d-cae1-4e99-9b8f-a3e59e4aa16f",
+          "pmid": "35706494",
+          "pmcid": "PMC9125656",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2503,
+          "contextKind": "paragraph",
+          "block": "sec0012",
+          "position": 1,
+          "column": null,
+          "document": "8359d92c8612a09b02c4c33db4fe804d6713a903c0baba3693726ef7aaded863",
+          "excerpt": "49b9f73b598093f1f70a697849b4c5c56d9e3ec9234b78a73d97a51d17dd141a",
+          "direction": "neutral",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "Efficacy analysis · ¶ 1",
+            "en": "Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, médiane 12 semaines",
+            "en": "Treatment end, median 12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur NIH-CPSI · différence moyenne de −4,8 (intervalle de crédibilité à 95 % de −9,2 à −0,4) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI pain · mean difference −4.8 (95% CrI −9.2 to −0.4) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f5f6d6b252a652e6",
+          "relation": "b6c59880-8c0c-46e8-8ba3-0c049f3e0a62",
+          "revision": "ffc1947b-7a23-4f83-8694-f8a5cb73db53",
+          "source": "d08bd122-1a8a-4e2d-b36a-46b0db67f38a",
+          "sourceRevision": "96c4719d-cae1-4e99-9b8f-a3e59e4aa16f",
+          "pmid": "35706494",
+          "pmcid": "PMC9125656",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2503,
+          "contextKind": "paragraph",
+          "block": "sec0012",
+          "position": 1,
+          "column": null,
+          "document": "8359d92c8612a09b02c4c33db4fe804d6713a903c0baba3693726ef7aaded863",
+          "excerpt": "49b9f73b598093f1f70a697849b4c5c56d9e3ec9234b78a73d97a51d17dd141a",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "Efficacy analysis · ¶ 1",
+            "en": "Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, médiane 12 semaines",
+            "en": "Treatment end, median 12 weeks"
+          },
+          "finding": {
+            "fr": "Symptômes urinaires NIH-CPSI · différence moyenne de −3,3 (intervalle de crédibilité à 95 % de −6,2 à −0,4) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI urinary symptoms · mean difference −3.3 (95% CrI −6.2 to −0.4) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tamsulosin-plus-levofloxacin",
+      "entity": "6201b648-e022-4a13-ae5e-94c7845051f3",
+      "question": {
+        "fr": "Tamsulosine et lévofloxacine dans la prostatite chronique avec douleur pelvienne — que rapporte la revue ?",
+        "en": "Tamsulosin and levofloxacin in chronic prostatitis with pelvic pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux scores sont plus bas que sous placebo dans le réseau.",
+        "en": "Both scores are lower than with placebo in the network."
+      },
+      "limits": {
+        "fr": "Réseau bayésien. Les effets estimés sur les scores ne renseignent pas sur la sécurité ni sur le maintien du bénéfice.",
+        "en": "Bayesian network. Estimated score changes do not establish safety or sustained benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien. Les effets estimés sur les scores ne renseignent pas sur la sécurité ni sur le maintien du bénéfice. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Bayesian network. Estimated score changes do not establish safety or sustained benefit. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "9afd8111230bfca9",
+          "relation": "0f48994f-ea4b-41de-9a2d-13bfdc06dc18",
+          "revision": "d96e6e2c-54ab-4eb5-90e0-19ee1ff409ca",
+          "source": "d08bd122-1a8a-4e2d-b36a-46b0db67f38a",
+          "sourceRevision": "96c4719d-cae1-4e99-9b8f-a3e59e4aa16f",
+          "pmid": "35706494",
+          "pmcid": "PMC9125656",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2503,
+          "contextKind": "paragraph",
+          "block": "sec0012",
+          "position": 1,
+          "column": null,
+          "document": "8359d92c8612a09b02c4c33db4fe804d6713a903c0baba3693726ef7aaded863",
+          "excerpt": "49b9f73b598093f1f70a697849b4c5c56d9e3ec9234b78a73d97a51d17dd141a",
+          "direction": "neutral",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "Efficacy analysis · ¶ 1",
+            "en": "Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, médiane 12 semaines",
+            "en": "Treatment end, median 12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur NIH-CPSI · différence moyenne de −6,3 (intervalle de crédibilité à 95 % de −10,2 à −2,4) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI pain · mean difference −6.3 (95% CrI −10.2 to −2.4) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "f17d8ffc8ebee966",
+          "relation": "92f8ef73-1fc8-429e-a85a-6df1e294d8ac",
+          "revision": "43713dd3-3fe8-416d-a1d3-b3bf915aacbb",
+          "source": "d08bd122-1a8a-4e2d-b36a-46b0db67f38a",
+          "sourceRevision": "96c4719d-cae1-4e99-9b8f-a3e59e4aa16f",
+          "pmid": "35706494",
+          "pmcid": "PMC9125656",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2503,
+          "contextKind": "paragraph",
+          "block": "sec0012",
+          "position": 1,
+          "column": null,
+          "document": "8359d92c8612a09b02c4c33db4fe804d6713a903c0baba3693726ef7aaded863",
+          "excerpt": "49b9f73b598093f1f70a697849b4c5c56d9e3ec9234b78a73d97a51d17dd141a",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "Efficacy analysis · ¶ 1",
+            "en": "Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, médiane 12 semaines",
+            "en": "Treatment end, median 12 weeks"
+          },
+          "finding": {
+            "fr": "Symptômes urinaires NIH-CPSI · différence moyenne de −4,5 (intervalle de crédibilité à 95 % de −6,9 à −1,9) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI urinary symptoms · mean difference −4.5 (95% CrI −6.9 to −1.9) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "doxazosin",
+      "entity": "44f41a89-8a6c-419e-8fae-ab50f82e3894",
+      "question": {
+        "fr": "Doxazosine dans la prostatite chronique avec douleur pelvienne — que rapporte la revue ?",
+        "en": "Doxazosin in chronic prostatitis with pelvic pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux scores sont plus bas que sous placebo dans le réseau.",
+        "en": "Both scores are lower than with placebo in the network."
+      },
+      "limits": {
+        "fr": "Réseau bayésien. Les effets estimés sur les scores ne renseignent pas sur la sécurité ni sur le maintien du bénéfice.",
+        "en": "Bayesian network. Estimated score changes do not establish safety or sustained benefit."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau bayésien. Les effets estimés sur les scores ne renseignent pas sur la sécurité ni sur le maintien du bénéfice. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Bayesian network. Estimated score changes do not establish safety or sustained benefit. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "89a2ee78d66d5f85",
+          "relation": "31d9f89c-c006-4b7e-ae31-7dee632f0e65",
+          "revision": "8f413670-241a-46ac-8a8a-4823a21b41ba",
+          "source": "d08bd122-1a8a-4e2d-b36a-46b0db67f38a",
+          "sourceRevision": "96c4719d-cae1-4e99-9b8f-a3e59e4aa16f",
+          "pmid": "35706494",
+          "pmcid": "PMC9125656",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2503,
+          "contextKind": "paragraph",
+          "block": "sec0012",
+          "position": 1,
+          "column": null,
+          "document": "8359d92c8612a09b02c4c33db4fe804d6713a903c0baba3693726ef7aaded863",
+          "excerpt": "49b9f73b598093f1f70a697849b4c5c56d9e3ec9234b78a73d97a51d17dd141a",
+          "direction": "neutral",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "Efficacy analysis · ¶ 1",
+            "en": "Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, médiane 12 semaines",
+            "en": "Treatment end, median 12 weeks"
+          },
+          "finding": {
+            "fr": "Douleur NIH-CPSI · différence moyenne de −4,7 (intervalle de crédibilité à 95 % de −9,1 à −0,1) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI pain · mean difference −4.7 (95% CrI −9.1 to −0.1) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1d25690f021242e1",
+          "relation": "05b6da9c-029f-4837-bae8-8e451c1b982c",
+          "revision": "686312f9-ea76-474f-8a2c-e030370fdcef",
+          "source": "d08bd122-1a8a-4e2d-b36a-46b0db67f38a",
+          "sourceRevision": "96c4719d-cae1-4e99-9b8f-a3e59e4aa16f",
+          "pmid": "35706494",
+          "pmcid": "PMC9125656",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2503,
+          "contextKind": "paragraph",
+          "block": "sec0012",
+          "position": 1,
+          "column": null,
+          "document": "8359d92c8612a09b02c4c33db4fe804d6713a903c0baba3693726ef7aaded863",
+          "excerpt": "49b9f73b598093f1f70a697849b4c5c56d9e3ec9234b78a73d97a51d17dd141a",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "Efficacy analysis · ¶ 1",
+            "en": "Efficacy analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, médiane 12 semaines",
+            "en": "Treatment end, median 12 weeks"
+          },
+          "finding": {
+            "fr": "Symptômes urinaires NIH-CPSI · différence moyenne de −2,8 (intervalle de crédibilité à 95 % de −5,7 à −0,1) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI urinary symptoms · mean difference −2.8 (95% CrI −5.7 to −0.1) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "shugan-jieyu-capsules",
+      "entity": "f19bcf24-e5b2-4ddc-a421-60630bd59269",
+      "question": {
+        "fr": "Prostatite chronique et dysfonction sexuelle, ajout de Shugan Jieyu — que rapporte la revue ?",
+        "en": "Chronic prostatitis and sexual dysfunction, add-on Shugan Jieyu — what did the review find?"
+      },
+      "answer": {
+        "fr": "NIH-CPSI face à Longqing — estimation plus basse. NIH-CPSI face à Xuanju composé — estimation plus basse.",
+        "en": "NIH-CPSI versus Longqing — lower estimate. NIH-CPSI versus compound Xuanju — lower estimate."
+      },
+      "limits": {
+        "fr": "Comparaisons de réseau entre associations. Essais ouverts chinois et biais de publication possible. Intervalles nommés IC par les auteurs.",
+        "en": "Network comparisons of combinations. Open-label Chinese trials with possible publication bias. Authors label intervals as CIs."
+      },
+      "alerts": [
+        {
+          "fr": "Comparaisons de réseau entre associations. Essais ouverts chinois et biais de publication possible. Intervalles nommés IC par les auteurs.",
+          "en": "Network comparisons of combinations. Open-label Chinese trials with possible publication bias. Authors label intervals as CIs."
+        }
+      ],
+      "results": [
+        {
+          "claim": "beca2fcb2fb84998",
+          "relation": "96aa94e7-8c1b-4be4-89b4-66e5cac6e925",
+          "revision": "c8adfc36-a0e0-4b38-a0c5-b86651d8e73f",
+          "source": "a1b94fab-9c5d-43ad-8fcc-e04eea6b1f04",
+          "sourceRevision": "9eb30500-7794-426c-bb38-6e6135a4c918",
+          "pmid": "34040523",
+          "pmcid": "PMC8143435",
+          "anchorOrigin": "snapshot",
+          "block": "s3-3-1",
+          "position": 1,
+          "column": null,
+          "document": "1fd114ff8d42052f409d25f7429227ad6b757217c025d6fbd83718ef19459b7d",
+          "excerpt": "58491d326cf16486d631fc91e1c039918f4765cf0ef954b060fcefc059c1a88a",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "NIH-CPSI Score · ¶ 1",
+            "en": "NIH-CPSI Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Longqing et traitement de base",
+            "en": "Longqing plus background therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, 3 à 12 semaines",
+            "en": "Treatment end, 3–12 weeks"
+          },
+          "finding": {
+            "fr": "NIH-CPSI face à Longqing · différence moyenne de −4,34 (IC à 95 % de −7,98 à −0,70) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI versus Longqing · mean difference −4.34 (95% CI −7.98 to −0.70) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9f61e9738ab583ae",
+          "relation": "fadce04f-2d52-4658-81d9-4c6d07f54fd7",
+          "revision": "176d75e8-c25b-466b-b747-f88d4727ff73",
+          "source": "a1b94fab-9c5d-43ad-8fcc-e04eea6b1f04",
+          "sourceRevision": "9eb30500-7794-426c-bb38-6e6135a4c918",
+          "pmid": "34040523",
+          "pmcid": "PMC8143435",
+          "anchorOrigin": "snapshot",
+          "block": "s3-3-1",
+          "position": 1,
+          "column": null,
+          "document": "1fd114ff8d42052f409d25f7429227ad6b757217c025d6fbd83718ef19459b7d",
+          "excerpt": "58491d326cf16486d631fc91e1c039918f4765cf0ef954b060fcefc059c1a88a",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "NIH-CPSI Score · ¶ 1",
+            "en": "NIH-CPSI Score · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Xuanju composé et traitement de base",
+            "en": "Compound Xuanju plus background therapy"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, 3 à 12 semaines",
+            "en": "Treatment end, 3–12 weeks"
+          },
+          "finding": {
+            "fr": "NIH-CPSI face à Xuanju composé · différence moyenne de −4,59 (IC à 95 % de −7,57 à −1,61) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI versus compound Xuanju · mean difference −4.59 (95% CI −7.57 to −1.61) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "longqing-tablets",
+      "entity": "6f77a2c1-87ee-4276-8bc9-5c9ef97758ad",
+      "question": {
+        "fr": "Prostatite chronique et dysfonction sexuelle, ajout de Longqing — que rapporte la revue ?",
+        "en": "Chronic prostatitis and sexual dysfunction, add-on Longqing — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les intervalles ne permettent de conclure ni sur la fonction érectile ni sur la réponse clinique.",
+        "en": "Both erectile function and clinical response remain uncertain."
+      },
+      "limits": {
+        "fr": "Essais ouverts chinois. Sens de comparaison inversé pour la réponse clinique. Intervalles nommés IC par les auteurs.",
+        "en": "Open-label Chinese trials. The clinical response contrast is reversed. Authors label intervals as CIs."
+      },
+      "alerts": [
+        {
+          "fr": "Essais ouverts chinois. Sens de comparaison inversé pour la réponse clinique. Intervalles nommés IC par les auteurs. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Open-label Chinese trials. The clinical response contrast is reversed. Authors label intervals as CIs. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2b617f7f3d3db02a",
+          "relation": "96298f75-5a7e-417f-bf54-04ede3a68a2e",
+          "revision": "730e4eb0-8e91-4cc4-b968-6fc7a0a38b6f",
+          "source": "a1b94fab-9c5d-43ad-8fcc-e04eea6b1f04",
+          "sourceRevision": "9eb30500-7794-426c-bb38-6e6135a4c918",
+          "pmid": "34040523",
+          "pmcid": "PMC8143435",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 139,
+          "contextKind": "row",
+          "block": "T2",
+          "position": 11,
+          "column": null,
+          "document": "1fd114ff8d42052f409d25f7429227ad6b757217c025d6fbd83718ef19459b7d",
+          "excerpt": "c5e778611383f419ca075c48d3a612608974aea1fb9837c425ceb06b5321effe",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "TABLE 2 · ligne 11",
+            "en": "TABLE 2 · row 11"
+          },
+          "comparator": {
+            "fr": "Traitement de base seul",
+            "en": "Background therapy alone"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, 3 à 12 semaines",
+            "en": "Treatment end, 3–12 weeks"
+          },
+          "finding": {
+            "fr": "Fonction érectile IIEF-5 · différence moyenne de 2,71 (IC à 95 % de −0,36 à 5,78) · I² non vérifié pour cette estimation",
+            "en": "Erectile function IIEF-5 · mean difference 2.71 (95% CI −0.36 to 5.78) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "bd8998f2dd671421",
+          "relation": "68998af2-7bfe-4f7b-a781-c59bccab3ebe",
+          "revision": "3859dbcc-e3ea-4c17-92d2-03132a00351b",
+          "source": "a1b94fab-9c5d-43ad-8fcc-e04eea6b1f04",
+          "sourceRevision": "9eb30500-7794-426c-bb38-6e6135a4c918",
+          "pmid": "34040523",
+          "pmcid": "PMC8143435",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 176,
+          "contextKind": "row",
+          "block": "T4",
+          "position": 3,
+          "column": null,
+          "document": "1fd114ff8d42052f409d25f7429227ad6b757217c025d6fbd83718ef19459b7d",
+          "excerpt": "1d29d342986e6891711357d27733421676ad0b4b6344d624c4650718e6d562fa",
+          "direction": "neutral",
+          "author": "Zhang",
+          "year": "2021",
+          "locator": {
+            "fr": "TABLE 4 · ligne 3",
+            "en": "TABLE 4 · row 3"
+          },
+          "comparator": {
+            "fr": "Traitement de base seul face à l’ajout de Longqing",
+            "en": "Background therapy alone versus add-on Longqing"
+          },
+          "timeframe": {
+            "fr": "Fin du traitement, 3 à 12 semaines",
+            "en": "Treatment end, 3–12 weeks"
+          },
+          "finding": {
+            "fr": "Réponse clinique, rapport inversé · odds ratio de 0,25 (IC à 95 % de 0,04 à 1,43) · I² non vérifié pour cette estimation",
+            "en": "Clinical response, reversed contrast · odds ratio 0.25 (95% CI 0.04 to 1.43) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "interstitial-cystitis-bladder-pain-syndrome",
+      "entity": "2f2bc719-5e05-4dc5-a24e-373ab3f91a43",
+      "question": {
+        "fr": "Douleur vésicale et traitements intravésicaux — que rapporte la revue ?",
+        "en": "Bladder pain and intravesical treatments — what did the review find?"
+      },
+      "answer": {
+        "fr": "La douleur est plus faible dans les deux comparaisons avec les témoins.",
+        "en": "Pain was lower in both comparisons with controls."
+      },
+      "limits": {
+        "fr": "Produits variés. Chaque classe est comparée à son témoin. Les chiffres ne permettent pas de choisir entre les deux techniques.",
+        "en": "Products varied. Each class was compared with its control. These estimates cannot determine which technique to use."
+      },
+      "alerts": [
+        {
+          "fr": "Produits variés. Chaque classe est comparée à son témoin. Les chiffres ne permettent pas de choisir entre les deux techniques. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Products varied. Each class was compared with its control. These estimates cannot determine which technique to use. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "727f580e60e4c748",
+          "relation": "76f7e916-5f69-4c39-b0ad-191e6c043390",
+          "revision": "8f353be5-fa02-41b2-a753-bb7719b198fb",
+          "source": "04816e76-e947-4421-bcb5-5bbebe51ace0",
+          "sourceRevision": "f992abfe-b335-4793-a96d-8cd68b15f720",
+          "pmid": "38658949",
+          "pmcid": "PMC11040764",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2516,
+          "contextKind": "paragraph",
+          "block": "Sec8",
+          "position": 1,
+          "column": null,
+          "document": "1f248c84101828254f8d8d41895f0dcfa306043d4d40e89633c3dda833bb1105",
+          "excerpt": "5a195181ab1308ea882616c833e4b2549261957408b815f5e0613e2ad636bdaa",
+          "direction": "neutral",
+          "author": "Park",
+          "year": "2024",
+          "locator": {
+            "fr": "Outcome findings from pairwise meta-analysis · ¶ 1",
+            "en": "Outcome findings from pairwise meta-analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Contrôle ou placebo",
+            "en": "Control or placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du suivi, 1 à 24 mois selon l’essai",
+            "en": "End of follow-up, 1–24 months across trials"
+          },
+          "finding": {
+            "fr": "Douleur après instillation · différence moyenne standardisée de −0,22 (IC à 95 % de −0,39 à −0,06) · I² = 36,0 %",
+            "en": "Pain after instillation · standardised mean difference −0.22 (95% CI −0.39 to −0.06) · I² = 36.0%"
+          },
+          "i2": 36
+        },
+        {
+          "claim": "87ca97dc1829dc8a",
+          "relation": "0a9798d2-006e-4fc0-8fb5-5ed117950a4c",
+          "revision": "61fcc23a-9c46-4403-915a-192fc78dc3e3",
+          "source": "04816e76-e947-4421-bcb5-5bbebe51ace0",
+          "sourceRevision": "f992abfe-b335-4793-a96d-8cd68b15f720",
+          "pmid": "38658949",
+          "pmcid": "PMC11040764",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 2516,
+          "contextKind": "paragraph",
+          "block": "Sec8",
+          "position": 1,
+          "column": null,
+          "document": "1f248c84101828254f8d8d41895f0dcfa306043d4d40e89633c3dda833bb1105",
+          "excerpt": "5a195181ab1308ea882616c833e4b2549261957408b815f5e0613e2ad636bdaa",
+          "direction": "supports",
+          "author": "Park",
+          "year": "2024",
+          "locator": {
+            "fr": "Outcome findings from pairwise meta-analysis · ¶ 1",
+            "en": "Outcome findings from pairwise meta-analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Contrôle ou placebo",
+            "en": "Control or placebo"
+          },
+          "timeframe": {
+            "fr": "Fin du suivi, 1 à 24 mois selon l’essai",
+            "en": "End of follow-up, 1–24 months across trials"
+          },
+          "finding": {
+            "fr": "Douleur après injection · différence moyenne standardisée de −0,53 (IC à 95 % de −0,80 à −0,27) · I² = 39,0 %",
+            "en": "Pain after injection · standardised mean difference −0.53 (95% CI −0.80 to −0.27) · I² = 39.0%"
+          },
+          "i2": 39
+        }
+      ]
+    },
+    {
+      "slug": "resiniferatoxin",
+      "entity": "1aa75e59-18a7-4ec5-9359-3cf9c29be5ae",
+      "question": {
+        "fr": "Résinifératoxine intravésicale et douleur vésicale — que rapporte la revue ?",
+        "en": "Intravesical resiniferatoxin and bladder pain — what did the review find?"
+      },
+      "answer": {
+        "fr": "La diminution moyenne est plus grande sous résinifératoxine. La borne basse du sous-groupe est proche de zéro.",
+        "en": "Mean reduction was larger with resiniferatoxin. The subgroup lower bound was close to zero."
+      },
+      "limits": {
+        "fr": "Le sous-groupe fait partie de l’ensemble. La cystite interstitielle et l’hyperactivité du détrusor sont distinctes. Durabilité incertaine.",
+        "en": "The subgroup is part of the pooled sample. Interstitial cystitis and detrusor overactivity are distinct. Durability is uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe fait partie de l’ensemble. La cystite interstitielle et l’hyperactivité du détrusor sont distinctes. Durabilité incertaine. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The subgroup is part of the pooled sample. Interstitial cystitis and detrusor overactivity are distinct. Durability is uncertain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1d36927009ef3791",
+          "relation": "de93c3b4-c34b-4970-8baf-41369e5cd7ef",
+          "revision": "544f2085-9a0e-456e-946f-0f78f6cdd1aa",
+          "source": "4fb08ece-a558-4ffc-aa40-d24339b5de31",
+          "sourceRevision": "93fb544d-4150-4601-97bc-1f92425aebf3",
+          "pmid": "24376550",
+          "pmcid": "PMC3869704",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 488,
+          "contextKind": "paragraph",
+          "block": "s3a",
+          "position": 1,
+          "column": null,
+          "document": "f9d511886b529972d0ffe66cb1766f6c27a93ee94cf694a51927815a790a0232",
+          "excerpt": "0077b7ab9baadb46db65a9f0147db1975c11b7ec294bdbbfb0cafab26244cc7d",
+          "direction": "supports",
+          "author": "Guo",
+          "year": "2013",
+          "locator": {
+            "fr": "1. Outcomes of bladder pain · ¶ 1",
+            "en": "1. Outcomes of bladder pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Instillation de sérum physiologique",
+            "en": "Saline instillation"
+          },
+          "timeframe": {
+            "fr": "1 à 3 mois",
+            "en": "1–3 months"
+          },
+          "finding": {
+            "fr": "Diminution de la douleur, ensemble · différence moyenne de 0,42 (IC à 95 % de 0,07 à 0,76) · I² = 21,0 %",
+            "en": "Pain reduction, overall · mean difference 0.42 (95% CI 0.07 to 0.76) · I² = 21.0%"
+          },
+          "i2": 21
+        },
+        {
+          "claim": "ee42a9cb8ed3272b",
+          "relation": "f9ba7c44-dc38-4226-ae7a-d112bc6ed4bf",
+          "revision": "00b3e660-e612-4e33-b452-7ce2d96a84bf",
+          "source": "4fb08ece-a558-4ffc-aa40-d24339b5de31",
+          "sourceRevision": "93fb544d-4150-4601-97bc-1f92425aebf3",
+          "pmid": "24376550",
+          "pmcid": "PMC3869704",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 488,
+          "contextKind": "paragraph",
+          "block": "s3a",
+          "position": 1,
+          "column": null,
+          "document": "f9d511886b529972d0ffe66cb1766f6c27a93ee94cf694a51927815a790a0232",
+          "excerpt": "0077b7ab9baadb46db65a9f0147db1975c11b7ec294bdbbfb0cafab26244cc7d",
+          "direction": "neutral",
+          "author": "Guo",
+          "year": "2013",
+          "locator": {
+            "fr": "1. Outcomes of bladder pain · ¶ 1",
+            "en": "1. Outcomes of bladder pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Instillation de sérum physiologique",
+            "en": "Saline instillation"
+          },
+          "timeframe": {
+            "fr": "1 à 3 mois",
+            "en": "1–3 months"
+          },
+          "finding": {
+            "fr": "Diminution, hyperactivité du détrusor · différence moyenne de 1,4 (IC à 95 % de 0,03 à 2,77) · I² non vérifié pour cette estimation",
+            "en": "Reduction, detrusor overactivity · mean difference 1.4 (95% CI 0.03 to 2.77) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1194 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "e5fed69d1bf6dde0e621c6ccabb7b33187fd8a548c3463eaacbd8417e82aaa72",
+  "topics": [
+    {
+      "slug": "ischemic-heart-disease",
+      "entity": "c2e410f0-1e1d-4d34-b0d5-f6bb93aae1a9",
+      "question": {
+        "fr": "Endométriose et cardiopathie ischémique — que rapporte la revue ?",
+        "en": "Endometriosis and ischaemic heart disease — what did the review find?"
+      },
+      "answer": {
+        "fr": "Critère composite, six études — estimation plus élevée. Cardiopathie ischémique, trois études — écart incertain.",
+        "en": "Composite, six studies — higher estimate. Ischaemic heart disease, three studies — uncertain difference."
+      },
+      "limits": {
+        "fr": "Forte hétérogénéité. Les définitions changent selon le regroupement.",
+        "en": "High heterogeneity. Definitions vary across analyses."
+      },
+      "alerts": [
+        {
+          "fr": "Forte hétérogénéité. Les définitions changent selon le regroupement. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "High heterogeneity. Definitions vary across analyses. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5eac54e8f51ee6cb",
+          "relation": "24c02330-09f7-4217-b1cd-4ccd19fb1f78",
+          "revision": "bebc22a7-7520-4158-86e0-841201f1cb3f",
+          "source": "f8a4ea22-786e-45d8-a23c-24941ac15c5b",
+          "sourceRevision": "141f1fc5-60bc-44c1-8494-7549b69080c4",
+          "pmid": "42322096",
+          "pmcid": "PMC13288533",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 45,
+          "contextKind": "row",
+          "block": "t0002",
+          "position": 8,
+          "column": null,
+          "document": "e3b074e60c09f32432e8516ee3a7b81245d408999f7a9aefc2db5c318b02fc5a",
+          "excerpt": "1aa63549edc216cc6a6825ece517e39b7caa40a1d4d59b4103ac1e99d3d8e22d",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8",
+            "en": "Table 2 · row 8"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Critère composite, six études · hazard ratio de 1,216 (IC à 95 % de 1,025 à 1,444) · I² = 94,5 %",
+            "en": "Composite, six studies · hazard ratio 1.216 (95% CI 1.025 to 1.444) · I² = 94.5%"
+          },
+          "i2": 94.5
+        },
+        {
+          "claim": "5eac54e8f51ee6cb",
+          "relation": "e6f75104-6a95-430d-b6d7-1159dd580b71",
+          "revision": "4a930798-09e7-4bba-a6fd-25f435b3bb0a",
+          "source": "f8a4ea22-786e-45d8-a23c-24941ac15c5b",
+          "sourceRevision": "141f1fc5-60bc-44c1-8494-7549b69080c4",
+          "pmid": "42322096",
+          "pmcid": "PMC13288533",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 56,
+          "contextKind": "row",
+          "block": "t0002",
+          "position": 9,
+          "column": null,
+          "document": "e3b074e60c09f32432e8516ee3a7b81245d408999f7a9aefc2db5c318b02fc5a",
+          "excerpt": "7a29d8202c535919ff78a13362f2674af468a44dfd4061ea2d54f9faaacfb351",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 9",
+            "en": "Table 2 · row 9"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Cardiopathie ischémique, trois études · hazard ratio de 0,994 (IC à 95 % de 0,742 à 1,331) · I² = 97,4 %",
+            "en": "Ischaemic heart disease, three studies · hazard ratio 0.994 (95% CI 0.742 to 1.331) · I² = 97.4%"
+          },
+          "i2": 97.4
+        }
+      ]
+    },
+    {
+      "slug": "cardiovascular-disease",
+      "entity": "ead35334-7f10-4302-8b38-747fcc046c34",
+      "question": {
+        "fr": "Endométriose et maladie cardiovasculaire — que rapporte la revue ?",
+        "en": "Endometriosis and cardiovascular disease — what did the review find?"
+      },
+      "answer": {
+        "fr": "Toutes régions — estimation plus élevée. Europe — écart incertain.",
+        "en": "All regions — higher estimate. Europe — uncertain difference."
+      },
+      "limits": {
+        "fr": "Cohortes hétérogènes. Le sous-groupe européen recoupe l’ensemble.",
+        "en": "Heterogeneous cohorts. The European subgroup overlaps the total."
+      },
+      "alerts": [
+        {
+          "fr": "Cohortes hétérogènes. Le sous-groupe européen recoupe l’ensemble.",
+          "en": "Heterogeneous cohorts. The European subgroup overlaps the total."
+        },
+        {
+          "fr": "Cohortes hétérogènes. Le sous-groupe européen recoupe l’ensemble. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Heterogeneous cohorts. The European subgroup overlaps the total. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a07d905045ebba4d",
+          "relation": "337186c4-2867-4d1d-81ad-03a50b4dd3a4",
+          "revision": "ba2afa5a-2404-4333-a6d6-4fd9ea1d9bc0",
+          "source": "f8a4ea22-786e-45d8-a23c-24941ac15c5b",
+          "sourceRevision": "141f1fc5-60bc-44c1-8494-7549b69080c4",
+          "pmid": "42322096",
+          "pmcid": "PMC13288533",
+          "anchorOrigin": "snapshot",
+          "block": "S0003-S2004",
+          "position": 2,
+          "column": null,
+          "document": "e3b074e60c09f32432e8516ee3a7b81245d408999f7a9aefc2db5c318b02fc5a",
+          "excerpt": "ad5628eb79643014e4cff37921b99d95d8f884ae9e058dc68a612619ccad6220",
+          "direction": "supports",
+          "author": "Wang",
+          "year": "2026",
+          "locator": {
+            "fr": "EM and risk of all-cause cardiovascular diseases · ¶ 2",
+            "en": "EM and risk of all-cause cardiovascular diseases · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Toutes régions · hazard ratio de 1,22 (IC à 95 % de 1,08 à 1,38) · I² = 94,6 %",
+            "en": "All regions · hazard ratio 1.22 (95% CI 1.08 to 1.38) · I² = 94.6%"
+          },
+          "i2": 94.6
+        },
+        {
+          "claim": "a07d905045ebba4d",
+          "relation": "c2ea0428-c4cb-4656-9072-40be1adbcdea",
+          "revision": "7f3f7dd5-033b-4232-9312-05feafedca6c",
+          "source": "f8a4ea22-786e-45d8-a23c-24941ac15c5b",
+          "sourceRevision": "141f1fc5-60bc-44c1-8494-7549b69080c4",
+          "pmid": "42322096",
+          "pmcid": "PMC13288533",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 48,
+          "contextKind": "row",
+          "block": "t0002",
+          "position": 17,
+          "column": null,
+          "document": "e3b074e60c09f32432e8516ee3a7b81245d408999f7a9aefc2db5c318b02fc5a",
+          "excerpt": "9d9b774dd8f4b4577491e0f648de9856a2e5df20fef85fbd9665a12f0baae1e5",
+          "direction": "neutral",
+          "author": "Wang",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 17",
+            "en": "Table 2 · row 17"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Europe · hazard ratio de 0,927 (IC à 95 % de 0,642 à 1,338) · I² non vérifié pour cette estimation",
+            "en": "Europe · hazard ratio 0.927 (95% CI 0.642 to 1.338) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "low-grade-serous-ovarian-cancer",
+      "entity": "a5e4a23f-c16b-4093-b922-9dcf43dacbff",
+      "question": {
+        "fr": "Endométriose · cancer ovarien séreux de bas grade — que rapporte la revue ?",
+        "en": "Endometriosis · low-grade serous ovarian cancer — what did the review find?"
+      },
+      "answer": {
+        "fr": "La corrélation est incertaine et l’intervalle de l’odds ratio inclut 1.",
+        "en": "The correlation is uncertain and the odds ratio interval includes 1."
+      },
+      "limits": {
+        "fr": "Ascendance européenne. L’erreur-type de la corrélation ne représente pas un intervalle. Aucun risque individuel déductible.",
+        "en": "European ancestry. The correlation standard error is not an interval. No individual risk prediction."
+      },
+      "alerts": [
+        {
+          "fr": "Ascendance européenne. L’erreur-type de la corrélation ne représente pas un intervalle. Aucun risque individuel déductible.",
+          "en": "European ancestry. The correlation standard error is not an interval. No individual risk prediction."
+        }
+      ],
+      "results": [
+        {
+          "claim": "617581583853b3bf",
+          "relation": "e22baca2-64f3-4ead-a7a2-aec2349c9f4a",
+          "revision": "4b380cbc-72c7-417a-bfe2-be8bc6fffc71",
+          "source": "324d6f21-d757-4325-b8d2-efa8aafb1d2c",
+          "sourceRevision": "692f9173-31cb-42a1-85c8-e065158feccf",
+          "pmid": "35492879",
+          "pmcid": "PMC9040176",
+          "anchorOrigin": "snapshot",
+          "block": "tbl1",
+          "position": 4,
+          "column": null,
+          "document": "89cd01ea67ea067ad38b23c5b116cbf8add882ce6c6905e722e4aa5525ae5fb2",
+          "excerpt": "499d51e45fd5102db9beb863350cb25cb87eb7ba16ee7843a8f19a1743e23c17",
+          "direction": "neutral",
+          "author": "Mortlock",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 1 · ligne 4",
+            "en": "Table 1 · row 4"
+          },
+          "comparator": {
+            "fr": "Corrélation entre traits",
+            "en": "Between-trait correlation"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Corrélation génétique 0,10 (erreur-type 0,07), p = 0,158",
+            "en": "Genetic correlation 0.10 (standard error 0.07), p = 0.158"
+          },
+          "i2": null
+        },
+        {
+          "claim": "83e0ba7b71f53cf5",
+          "relation": "2a75d264-8cf6-4b91-a485-ee29a1bc884d",
+          "revision": "57b4607c-e544-41a7-8a3e-3ccf7bc08649",
+          "source": "324d6f21-d757-4325-b8d2-efa8aafb1d2c",
+          "sourceRevision": "692f9173-31cb-42a1-85c8-e065158feccf",
+          "pmid": "35492879",
+          "pmcid": "PMC9040176",
+          "anchorOrigin": "snapshot",
+          "block": "tbl2",
+          "position": 5,
+          "column": null,
+          "document": "89cd01ea67ea067ad38b23c5b116cbf8add882ce6c6905e722e4aa5525ae5fb2",
+          "excerpt": "26fcf324a422f73706793777f97ffac059758826108c5757cbb2beff02964d7d",
+          "direction": "neutral",
+          "author": "Mortlock",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 5",
+            "en": "Table 2 · row 5"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition à l’endométriose",
+            "en": "Per unit of endometriosis liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Randomisation mendélienne · odds ratio de 1,27 (IC à 95 % de 0,96 à 1,67) · I² non vérifié pour cette estimation",
+            "en": "Mendelian randomisation · odds ratio 1.27 (95% CI 0.96 to 1.67) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "low-malignant-potential-serous-ovarian-tumor",
+      "entity": "7d608fde-71db-4121-8b97-f8663dc71b6f",
+      "question": {
+        "fr": "Endométriose · tumeur ovarienne séreuse à faible potentiel malin — que rapporte la revue ?",
+        "en": "Endometriosis · serous ovarian tumour of low malignant potential — what did the review find?"
+      },
+      "answer": {
+        "fr": "Une corrélation positive et un odds ratio supérieur à 1 sont rapportés pour ce sous-type.",
+        "en": "A positive correlation and an odds ratio above 1 were reported for this subtype."
+      },
+      "limits": {
+        "fr": "Ascendance européenne. Corrélation présentée avec son erreur-type. Ces analyses ne prédisent pas le risque individuel.",
+        "en": "European ancestry. Correlation shown with its standard error. These analyses cannot predict individual risk."
+      },
+      "alerts": [
+        {
+          "fr": "Ascendance européenne. Corrélation présentée avec son erreur-type. Ces analyses ne prédisent pas le risque individuel.",
+          "en": "European ancestry. Correlation shown with its standard error. These analyses cannot predict individual risk."
+        }
+      ],
+      "results": [
+        {
+          "claim": "97c1a8b6408351aa",
+          "relation": "c6fb0466-4f25-4589-8cb2-84aed6729e03",
+          "revision": "698b5354-44c8-4ca8-bd7a-8858d6b4fb2c",
+          "source": "324d6f21-d757-4325-b8d2-efa8aafb1d2c",
+          "sourceRevision": "692f9173-31cb-42a1-85c8-e065158feccf",
+          "pmid": "35492879",
+          "pmcid": "PMC9040176",
+          "anchorOrigin": "snapshot",
+          "block": "tbl1",
+          "position": 5,
+          "column": null,
+          "document": "89cd01ea67ea067ad38b23c5b116cbf8add882ce6c6905e722e4aa5525ae5fb2",
+          "excerpt": "7dde3ead57f49f50d012f45045369e805d26aa74947d4bfa00d8ae495e44bb36",
+          "direction": "supports",
+          "author": "Mortlock",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 1 · ligne 5",
+            "en": "Table 1 · row 5"
+          },
+          "comparator": {
+            "fr": "Corrélation entre traits",
+            "en": "Between-trait correlation"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Corrélation génétique 0,23 (erreur-type 0,09), p = 7,21 × 10⁻³",
+            "en": "Genetic correlation 0.23 (standard error 0.09), p = 7.21 × 10⁻³"
+          },
+          "i2": null
+        },
+        {
+          "claim": "ecb679a6a73ac42b",
+          "relation": "65a55db9-7003-4899-ab96-77b45eef8744",
+          "revision": "fcdcf663-87fc-4694-95aa-3cdd3880e646",
+          "source": "324d6f21-d757-4325-b8d2-efa8aafb1d2c",
+          "sourceRevision": "692f9173-31cb-42a1-85c8-e065158feccf",
+          "pmid": "35492879",
+          "pmcid": "PMC9040176",
+          "anchorOrigin": "snapshot",
+          "block": "tbl2",
+          "position": 8,
+          "column": null,
+          "document": "89cd01ea67ea067ad38b23c5b116cbf8add882ce6c6905e722e4aa5525ae5fb2",
+          "excerpt": "87a83a85c5af3846470e65dc6bc003fe477b67088f41fe8e4ae5608761d29da6",
+          "direction": "supports",
+          "author": "Mortlock",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 8",
+            "en": "Table 2 · row 8"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition à l’endométriose",
+            "en": "Per unit of endometriosis liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Randomisation mendélienne · odds ratio de 1,45 (IC à 95 % de 1,17 à 1,79) · I² non vérifié pour cette estimation",
+            "en": "Mendelian randomisation · odds ratio 1.45 (95% CI 1.17 to 1.79) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "systemic-lupus-erythematosus",
+      "entity": "bfd85565-4906-42ad-b601-a48243506fb5",
+      "question": {
+        "fr": "Endométriose et lupus systémique — que rapporte la revue ?",
+        "en": "Endometriosis and systemic lupus — what did the review find?"
+      },
+      "answer": {
+        "fr": "Études observationnelles — estimation plus élevée. Randomisation mendélienne — estimation plus élevée.",
+        "en": "Observational studies — higher estimate. Mendelian randomisation — higher estimate."
+      },
+      "limits": {
+        "fr": "Les deux méthodes n’estiment pas la même grandeur. La prédisposition génétique diffère du diagnostic.",
+        "en": "The methods estimate different quantities. Genetic liability differs from diagnosis."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux méthodes n’estiment pas la même grandeur. La prédisposition génétique diffère du diagnostic. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "The methods estimate different quantities. Genetic liability differs from diagnosis. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "aa72cce06f1654c8",
+          "relation": "3ae95464-9947-438e-a9d5-c9f949214362",
+          "revision": "513b5994-7d8a-49a1-b458-018b9afbf623",
+          "source": "4dbb36db-bcd0-460f-bb31-751167dd5d5f",
+          "sourceRevision": "f1ed244e-a0d2-4afc-ba55-b24fec9952cf",
+          "pmid": "38395801",
+          "pmcid": "PMC10885476",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 707,
+          "contextKind": "paragraph",
+          "block": "FPar1",
+          "position": 1,
+          "column": null,
+          "document": "a03895e7b6eb1cb711a283d1f9945cdc83db364abb5571db89554b352c1633ff",
+          "excerpt": "9af605c7008506636a1fe160454a21f028b410e4fc9e0876ed014842eadc6186",
+          "direction": "supports",
+          "author": "Tang",
+          "year": "2024",
+          "locator": {
+            "fr": "Endometriosis and SLE · ¶ 1",
+            "en": "Endometriosis and SLE · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Études observationnelles · risque relatif de 1,77 (IC à 95 % de 1,47 à 2,13) · I² = 0,0 %",
+            "en": "Observational studies · risk ratio 1.77 (95% CI 1.47 to 2.13) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "aa72cce06f1654c8",
+          "relation": "7588c3bb-ee1a-40ab-9a85-14b31a57aaeb",
+          "revision": "6cb9f521-04bf-48be-87f3-e015c47b0592",
+          "source": "4dbb36db-bcd0-460f-bb31-751167dd5d5f",
+          "sourceRevision": "f1ed244e-a0d2-4afc-ba55-b24fec9952cf",
+          "pmid": "38395801",
+          "pmcid": "PMC10885476",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 396,
+          "contextKind": "paragraph",
+          "block": "Sec20",
+          "position": 1,
+          "column": null,
+          "document": "a03895e7b6eb1cb711a283d1f9945cdc83db364abb5571db89554b352c1633ff",
+          "excerpt": "c0359abd85fc1bcd34eb5c70f1281d9869b572678bc49b6f7d62a377031a9707",
+          "direction": "supports",
+          "author": "Tang",
+          "year": "2024",
+          "locator": {
+            "fr": "Genetic associations between endometriosis and SLE, RA, and SS risk · ¶ 1",
+            "en": "Genetic associations between endometriosis and SLE, RA, and SS risk · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition génétique",
+            "en": "Per unit of genetic liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "Randomisation mendélienne · odds ratio de 1,915 (IC à 95 % de 1,204 à 3,045) · I² non vérifié pour cette estimation",
+            "en": "Mendelian randomisation · odds ratio 1.915 (95% CI 1.204 to 3.045) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "perfluorohexanesulfonic-acid",
+      "entity": "e3e85638-f3c2-49b5-9a54-dac6e9d6608c",
+      "question": {
+        "fr": "Endométriose et PFHxS — que rapporte la revue ?",
+        "en": "Endometriosis and PFHxS — what did the review find?"
+      },
+      "answer": {
+        "fr": "Endométriose, exposition élevée — écart incertain. Concentration chez les patientes — écart incertain.",
+        "en": "Endometriosis, high exposure — uncertain difference. Concentration in cases — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "f8ec4d079a62672a",
+          "relation": "2bac0a99-eb6a-4bc3-b194-a73c54042ee8",
+          "revision": "de8f6184-9d6d-4fae-ae9e-b54da74e3c40",
+          "source": "250f5858-f209-461e-bedf-f71979876c7d",
+          "sourceRevision": "89b8f1d4-9a57-45fb-8dba-789ba2bca3f7",
+          "pmid": "42043164",
+          "pmcid": "PMC13120307",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1115,
+          "contextKind": "paragraph",
+          "block": "sec3dot5-toxics-14-00337",
+          "position": 1,
+          "column": null,
+          "document": "6960771c04b1cba0434709a30bb2c7ae683b68e2b1b2400e31fd211d6f27a6b4",
+          "excerpt": "75702d58f4943c6c4d77fb35174151c27937d99148cba4ac58783e895316538d",
+          "direction": "neutral",
+          "author": "Pilling",
+          "year": "2026",
+          "locator": {
+            "fr": "3.5. Perfluoroalkyl Sulfonic Acids and Odds of Endometriosis · ¶ 1",
+            "en": "3.5. Perfluoroalkyl Sulfonic Acids and Odds of Endometriosis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exposition basse",
+            "en": "Low exposure"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Endométriose, exposition élevée · odds ratio de 1,22 (IC à 95 % de 0,72 à 2,05) · I² = 68,3 %",
+            "en": "Endometriosis, high exposure · odds ratio 1.22 (95% CI 0.72 to 2.05) · I² = 68.3%"
+          },
+          "i2": 68.3
+        },
+        {
+          "claim": "026a334fe7b94549",
+          "relation": "eb33845b-8497-44a4-8a0c-b06f7fa49edd",
+          "revision": "8c492b9f-d33c-4475-be61-f1522c1aac00",
+          "source": "250f5858-f209-461e-bedf-f71979876c7d",
+          "sourceRevision": "89b8f1d4-9a57-45fb-8dba-789ba2bca3f7",
+          "pmid": "42043164",
+          "pmcid": "PMC13120307",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 914,
+          "contextKind": "paragraph",
+          "block": "sec3dot7-toxics-14-00337",
+          "position": 1,
+          "column": null,
+          "document": "6960771c04b1cba0434709a30bb2c7ae683b68e2b1b2400e31fd211d6f27a6b4",
+          "excerpt": "8816859064255810c5e4c4eef813b7597649647aeed0d08a99374f981fd9f42c",
+          "direction": "neutral",
+          "author": "Pilling",
+          "year": "2026",
+          "locator": {
+            "fr": "3.7. SMD of Perfluoroalkyl Sulfonic Acids · ¶ 1",
+            "en": "3.7. SMD of Perfluoroalkyl Sulfonic Acids · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Concentration chez les patientes · différence moyenne standardisée de −0,14 (IC à 95 % de −0,44 à 0,16) · I² = 75,5 %",
+            "en": "Concentration in cases · standardised mean difference −0.14 (95% CI −0.44 to 0.16) · I² = 75.5%"
+          },
+          "i2": 75.5
+        }
+      ]
+    },
+    {
+      "slug": "perfluorooctanesulfonic-acid",
+      "entity": "6edffcf6-f9b0-48f6-ae04-2b3dae890cb5",
+      "question": {
+        "fr": "Endométriose et PFOS — que rapporte la revue ?",
+        "en": "Endometriosis and PFOS — what did the review find?"
+      },
+      "answer": {
+        "fr": "Endométriose, exposition élevée — estimation plus élevée. Concentration chez les patientes — écart incertain.",
+        "en": "Endometriosis, high exposure — higher estimate. Concentration in cases — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e7af75660da1a79a",
+          "relation": "3e2342bc-9bc8-4b65-90ce-66747250ba34",
+          "revision": "c4418fc7-324f-4dc4-9a08-f02f2b439437",
+          "source": "250f5858-f209-461e-bedf-f71979876c7d",
+          "sourceRevision": "89b8f1d4-9a57-45fb-8dba-789ba2bca3f7",
+          "pmid": "42043164",
+          "pmcid": "PMC13120307",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1115,
+          "contextKind": "paragraph",
+          "block": "sec3dot5-toxics-14-00337",
+          "position": 1,
+          "column": null,
+          "document": "6960771c04b1cba0434709a30bb2c7ae683b68e2b1b2400e31fd211d6f27a6b4",
+          "excerpt": "75702d58f4943c6c4d77fb35174151c27937d99148cba4ac58783e895316538d",
+          "direction": "supports",
+          "author": "Pilling",
+          "year": "2026",
+          "locator": {
+            "fr": "3.5. Perfluoroalkyl Sulfonic Acids and Odds of Endometriosis · ¶ 1",
+            "en": "3.5. Perfluoroalkyl Sulfonic Acids and Odds of Endometriosis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Exposition basse",
+            "en": "Low exposure"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Endométriose, exposition élevée · odds ratio de 1,78 (IC à 95 % de 1,33 à 2,37) · I² = 18,8 %",
+            "en": "Endometriosis, high exposure · odds ratio 1.78 (95% CI 1.33 to 2.37) · I² = 18.8%"
+          },
+          "i2": 18.8
+        },
+        {
+          "claim": "7ea9bdbc3780029d",
+          "relation": "35d3b362-5b40-4dc7-887c-166021d7f716",
+          "revision": "e584523c-9136-451d-b7cd-24f2e91e8941",
+          "source": "250f5858-f209-461e-bedf-f71979876c7d",
+          "sourceRevision": "89b8f1d4-9a57-45fb-8dba-789ba2bca3f7",
+          "pmid": "42043164",
+          "pmcid": "PMC13120307",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot7-toxics-14-00337",
+          "position": 1,
+          "column": null,
+          "document": "6960771c04b1cba0434709a30bb2c7ae683b68e2b1b2400e31fd211d6f27a6b4",
+          "excerpt": "e923c304b539ead7b06d2330b595ce16e385dcbf77558cc067995fbe5d100777",
+          "direction": "neutral",
+          "author": "Pilling",
+          "year": "2026",
+          "locator": {
+            "fr": "3.7. SMD of Perfluoroalkyl Sulfonic Acids · ¶ 1",
+            "en": "3.7. SMD of Perfluoroalkyl Sulfonic Acids · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins sans endométriose",
+            "en": "Controls without endometriosis"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Concentration chez les patientes · différence moyenne standardisée de 0,11 (IC à 95 % de −0,06 à 0,27) · I² non vérifié pour cette estimation",
+            "en": "Concentration in cases · standardised mean difference 0.11 (95% CI −0.06 to 0.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "breast-cancer",
+      "entity": "7ca9ca13-9dd3-4f32-b97a-f95366e1c359",
+      "question": {
+        "fr": "Endométriose · cancer du sein — que rapporte la revue ?",
+        "en": "Endometriosis · breast cancer — what did the review find?"
+      },
+      "answer": {
+        "fr": "Cohortes et cas-témoins — estimation plus élevée. Cohortes seules — estimation plus élevée.",
+        "en": "Cohorts and case-control studies — higher estimate. Cohorts only — higher estimate."
+      },
+      "limits": {
+        "fr": "Les cohortes sont incluses dans les deux analyses. Hétérogénéité élevée, sans preuve de causalité.",
+        "en": "Cohorts contribute to both analyses. High heterogeneity without proof of causality."
+      },
+      "alerts": [
+        {
+          "fr": "Les cohortes sont incluses dans les deux analyses. Hétérogénéité élevée, sans preuve de causalité. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Cohorts contribute to both analyses. High heterogeneity without proof of causality. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Les cohortes sont incluses dans les deux analyses. Hétérogénéité élevée, sans preuve de causalité.",
+          "en": "Cohorts contribute to both analyses. High heterogeneity without proof of causality."
+        }
+      ],
+      "results": [
+        {
+          "claim": "516ff676c69a4ffb",
+          "relation": "118e6c67-6cf0-44eb-97a4-945af1b12fab",
+          "revision": "c1b18923-a098-4e9b-9086-e0f7b21b5516",
+          "source": "ff4df969-e097-49fe-88f3-f0d9992454c9",
+          "sourceRevision": "b0c3a94f-1e19-4737-a13c-051346a48c78",
+          "pmid": "36401252",
+          "pmcid": "PMC9673303",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "Tab3",
+          "position": 1,
+          "column": null,
+          "document": "1789a72fb7525cfd47bd9fe4dbff7e2e2991665d5f7db05cdcc9d04438ca7ffc",
+          "excerpt": "e34dbd5d73f08f01c3e4a36331ce09600afe06aed684ad35dce089bfe5ced562",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 1",
+            "en": "Table 3 · row 1"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Cohortes et cas-témoins · risque relatif de 1,082 (IC à 95 % de 1,001 à 1,169) · I² = 82,7 %",
+            "en": "Cohorts and case-control studies · risk ratio 1.082 (95% CI 1.001 to 1.169) · I² = 82.7%"
+          },
+          "i2": 82.7
+        },
+        {
+          "claim": "516ff676c69a4ffb",
+          "relation": "f192cd1d-a237-4255-89d5-522384e40789",
+          "revision": "92d4f528-b4f3-47c1-8a6a-28a94ab9f1b6",
+          "source": "ff4df969-e097-49fe-88f3-f0d9992454c9",
+          "sourceRevision": "b0c3a94f-1e19-4737-a13c-051346a48c78",
+          "pmid": "36401252",
+          "pmcid": "PMC9673303",
+          "anchorOrigin": "snapshot",
+          "block": "Tab3",
+          "position": 9,
+          "column": 3,
+          "document": "1789a72fb7525cfd47bd9fe4dbff7e2e2991665d5f7db05cdcc9d04438ca7ffc",
+          "excerpt": "16f16833db50846179d708dac02a58e165dbc2808494a1b237150f0aa46114d0",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 3 · ligne 9 · colonne 3",
+            "en": "Table 3 · row 9 · column 3"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Cohortes seules · risque relatif de 1,094 (IC à 95 % de 1,011 à 1,183) · I² = 83,9 %",
+            "en": "Cohorts only · risk ratio 1.094 (95% CI 1.011 to 1.183) · I² = 83.9%"
+          },
+          "i2": 83.9
+        }
+      ]
+    },
+    {
+      "slug": "endometrial-cancer",
+      "entity": "4f8208e6-2d1b-45eb-b635-40a8acbe7bc8",
+      "question": {
+        "fr": "Endométriose · cancer de l’endomètre — que rapporte la revue ?",
+        "en": "Endometriosis · endometrial cancer — what did the review find?"
+      },
+      "answer": {
+        "fr": "Cohortes et cas-témoins — estimation plus élevée. Cohortes seules — estimation plus élevée.",
+        "en": "Cohorts and case-control studies — higher estimate. Cohorts only — higher estimate."
+      },
+      "limits": {
+        "fr": "Les cohortes sont incluses dans les deux analyses. Hétérogénéité élevée, sans preuve de causalité.",
+        "en": "Cohorts contribute to both analyses. High heterogeneity without proof of causality."
+      },
+      "alerts": [
+        {
+          "fr": "Les cohortes sont incluses dans les deux analyses. Hétérogénéité élevée, sans preuve de causalité. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Cohorts contribute to both analyses. High heterogeneity without proof of causality. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Les cohortes sont incluses dans les deux analyses. Hétérogénéité élevée, sans preuve de causalité.",
+          "en": "Cohorts contribute to both analyses. High heterogeneity without proof of causality."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2c71028c5475eaab",
+          "relation": "0f6452b1-bd4e-4fd1-bf75-6fdfd72dd231",
+          "revision": "4ff5541a-d093-4181-bbd9-e9d049a36ffa",
+          "source": "ff4df969-e097-49fe-88f3-f0d9992454c9",
+          "sourceRevision": "b0c3a94f-1e19-4737-a13c-051346a48c78",
+          "pmid": "36401252",
+          "pmcid": "PMC9673303",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1766,
+          "contextKind": "paragraph",
+          "block": "Sec14",
+          "position": 1,
+          "column": null,
+          "document": "1789a72fb7525cfd47bd9fe4dbff7e2e2991665d5f7db05cdcc9d04438ca7ffc",
+          "excerpt": "66b6064aee9840d7d5b8a3b3e9e036f351f32c85b5137c06f12e067585f177a4",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2022",
+          "locator": {
+            "fr": "Discussion · ¶ 1",
+            "en": "Discussion · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Cohortes et cas-témoins · risque relatif de 1,662 (IC à 95 % de 1,148 à 2,407) · I² = 89,8 %",
+            "en": "Cohorts and case-control studies · risk ratio 1.662 (95% CI 1.148 to 2.407) · I² = 89.8%"
+          },
+          "i2": 89.8
+        },
+        {
+          "claim": "2c71028c5475eaab",
+          "relation": "5b8050d4-c8e9-4443-b04b-3abf364c5442",
+          "revision": "fa9aff3b-0504-4c79-90fc-b7216653d679",
+          "source": "ff4df969-e097-49fe-88f3-f0d9992454c9",
+          "sourceRevision": "b0c3a94f-1e19-4737-a13c-051346a48c78",
+          "pmid": "36401252",
+          "pmcid": "PMC9673303",
+          "anchorOrigin": "snapshot",
+          "block": "Tab2",
+          "position": 6,
+          "column": 3,
+          "document": "1789a72fb7525cfd47bd9fe4dbff7e2e2991665d5f7db05cdcc9d04438ca7ffc",
+          "excerpt": "2797390a13461289d9d59dcd6790541e1b4b5d7e8b6c0fe8e5a7fe023d2cfb1c",
+          "direction": "supports",
+          "author": "Ye",
+          "year": "2022",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 3",
+            "en": "Table 2 · row 6 · column 3"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Suivi variable",
+            "en": "Variable follow-up"
+          },
+          "finding": {
+            "fr": "Cohortes seules · risque relatif de 1,755 (IC à 95 % de 1,139 à 2,705) · I² = 91,8 %",
+            "en": "Cohorts only · risk ratio 1.755 (95% CI 1.139 to 2.705) · I² = 91.8%"
+          },
+          "i2": 91.8
+        }
+      ]
+    },
+    {
+      "slug": "rheumatoid-arthritis",
+      "entity": "451eb31e-17fe-47e7-a867-08b3444db30b",
+      "question": {
+        "fr": "Endométriose et polyarthrite rhumatoïde — que rapporte la revue ?",
+        "en": "Endometriosis and rheumatoid arthritis — what did the review find?"
+      },
+      "answer": {
+        "fr": "Cotes de polyarthrite — estimation plus élevée. Risque relatif en cohorte — écart incertain.",
+        "en": "Odds of arthritis — higher estimate. Cohort comparison — uncertain difference."
+      },
+      "limits": {
+        "fr": "Témoins et mesures différents. La seconde estimation reste imprécise.",
+        "en": "Different controls and measures. The second estimate is imprecise."
+      },
+      "alerts": [
+        {
+          "fr": "Témoins et mesures différents. La seconde estimation reste imprécise.",
+          "en": "Different controls and measures. The second estimate is imprecise."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b139e6456d255179",
+          "relation": "90bc51b4-01f2-4d5b-a186-7a191f887686",
+          "revision": "3592343c-ed7c-47f7-94dc-c9d9ab523181",
+          "source": "ae36b5fb-22aa-4f40-9ee0-fc5b5e4c7e4c",
+          "sourceRevision": "48a03a6d-6ecb-4ec4-a20a-b5ce45d23128",
+          "pmid": "31260048",
+          "pmcid": "PMC6601386",
+          "anchorOrigin": "snapshot",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "aad823c6cc2a8288023cafd5b912c070e8c32b3ce6ce05c0b7a885f129365a5c",
+          "excerpt": "15c19bfe7d99f46104f57449e5f6dd9b4c334004186663e4ca4c92dfe74408bf",
+          "direction": "supports",
+          "author": "Shigesi",
+          "year": "2019",
+          "locator": {
+            "fr": "RA · ¶ 1",
+            "en": "RA · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Population féminine générale",
+            "en": "General female population"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Cotes de polyarthrite · odds ratio de 1,50 (IC à 95 % de 1,18 à 1,91) · I² = 0,0 %",
+            "en": "Odds of arthritis · odds ratio 1.50 (95% CI 1.18 to 1.91) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "8e7badf5474c982f",
+          "relation": "f221abbb-6684-459c-964c-1a262dd25063",
+          "revision": "2dde8ebc-5c25-4264-8eef-655bc503ed14",
+          "source": "ae36b5fb-22aa-4f40-9ee0-fc5b5e4c7e4c",
+          "sourceRevision": "48a03a6d-6ecb-4ec4-a20a-b5ce45d23128",
+          "pmid": "31260048",
+          "pmcid": "PMC6601386",
+          "anchorOrigin": "snapshot",
+          "block": "sec17",
+          "position": 1,
+          "column": null,
+          "document": "aad823c6cc2a8288023cafd5b912c070e8c32b3ce6ce05c0b7a885f129365a5c",
+          "excerpt": "5734c97357a1863e265099637b8749c16d1ff2aa9bf097f6362783cfa1609124",
+          "direction": "neutral",
+          "author": "Shigesi",
+          "year": "2019",
+          "locator": {
+            "fr": "RA · ¶ 1",
+            "en": "RA · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Risque relatif en cohorte · risque relatif de 1,46 (IC à 95 % de 0,70 à 3,03) · I² = 0,0 %",
+            "en": "Cohort comparison · risk ratio 1.46 (95% CI 0.70 to 3.03) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "bisphenol-a",
+      "entity": "594e065c-6ae9-4384-b6db-ffd7d4bb1744",
+      "question": {
+        "fr": "Endométriose et exposition au bisphénol A — que rapporte la revue ?",
+        "en": "Endometriosis and bisphenol A exposure — what did the review find?"
+      },
+      "answer": {
+        "fr": "Les deux estimations dépassent 1. La première borne publiée est à la limite du seuil.",
+        "en": "Both estimates exceed 1. The first published lower bound is borderline."
+      },
+      "limits": {
+        "fr": "Première borne arrondie à 1,00 avec p = 0,046. Les définitions d’exposition diffèrent.",
+        "en": "First lower bound rounded to 1.00 with p = 0.046. Exposure definitions differ."
+      },
+      "alerts": [
+        {
+          "fr": "Première borne arrondie à 1,00 avec p = 0,046. Les définitions d’exposition diffèrent. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "First lower bound rounded to 1.00 with p = 0.046. Exposure definitions differ. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0044f350dec7014f",
+          "relation": "ac1e5f62-2af5-469b-b03e-f9409179061f",
+          "revision": "bca94f98-be6c-4955-9399-091307c6e94b",
+          "source": "e8cd9bc9-aabf-49f1-bef5-d42bb70dcc35",
+          "sourceRevision": "559fdc3b-6e14-4306-bcf9-a3e15fb2eaff",
+          "pmid": "42158187",
+          "pmcid": "PMC13180928",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "tab2",
+          "position": 3,
+          "column": null,
+          "document": "961f7d0be8f589187791e54bc6b414b507838be717a2e0fdff6edcbfaee6344e",
+          "excerpt": "c537edd30cca412984232ee33ea416005c7ec8b362aee56b730fcb789a5160ac",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 3",
+            "en": "Table 2 · row 3"
+          },
+          "comparator": {
+            "fr": "Exposition plus basse",
+            "en": "Lower exposure"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "États-Unis et Espagne · odds ratio ajusté de 1,31 (IC à 95 % de 1,00 à 1,70) · I² non vérifié pour cette estimation",
+            "en": "USA and Spain · adjusted odds ratio 1.31 (95% CI 1.00 to 1.70) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "0044f350dec7014f",
+          "relation": "bec8079a-a318-406a-bb21-4d737cda5ec0",
+          "revision": "0cf9aaf4-e727-49fa-a938-a4d5499b2056",
+          "source": "e8cd9bc9-aabf-49f1-bef5-d42bb70dcc35",
+          "sourceRevision": "559fdc3b-6e14-4306-bcf9-a3e15fb2eaff",
+          "pmid": "42158187",
+          "pmcid": "PMC13180928",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 63,
+          "contextKind": "row",
+          "block": "tab2",
+          "position": 4,
+          "column": null,
+          "document": "961f7d0be8f589187791e54bc6b414b507838be717a2e0fdff6edcbfaee6344e",
+          "excerpt": "136c94b22e5b5ae69cb057324d7455a9315e475efb86170739c2014f0af4843e",
+          "direction": "supports",
+          "author": "Chen",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 4",
+            "en": "Table 2 · row 4"
+          },
+          "comparator": {
+            "fr": "Exposition plus basse",
+            "en": "Lower exposure"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Iran et Chine · odds ratio ajusté de 1,46 (IC à 95 % de 1,07 à 2,00) · I² non vérifié pour cette estimation",
+            "en": "Iran and China · adjusted odds ratio 1.46 (95% CI 1.07 to 2.00) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "human-papillomavirus-infection",
+      "entity": "9bec6ae8-51f1-414d-bfe4-3d4bb50c0730",
+      "question": {
+        "fr": "Endométriose et papillomavirus humain — que rapporte la revue ?",
+        "en": "Endometriosis and human papillomavirus — what did the review find?"
+      },
+      "answer": {
+        "fr": "L’association est incertaine en FIV ou ICSI. La prévalence combinée du HPV est proche de 18 % dans l’autre analyse.",
+        "en": "The association is uncertain in IVF or ICSI. Pooled HPV prevalence is about 18% in the other analysis."
+      },
+      "limits": {
+        "fr": "Populations et dénominateurs différents. La prévalence ne mesure pas un sur-risque.",
+        "en": "Populations and denominators differ. Prevalence does not measure excess risk."
+      },
+      "alerts": [
+        {
+          "fr": "Populations et dénominateurs différents. La prévalence ne mesure pas un sur-risque. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Populations and denominators differ. Prevalence does not measure excess risk. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Populations et dénominateurs différents. La prévalence ne mesure pas un sur-risque.",
+          "en": "Populations and denominators differ. Prevalence does not measure excess risk."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e25bdbe4baee4807",
+          "relation": "a577a53f-1131-4314-bb4a-d75421595cbf",
+          "revision": "dfd96331-202d-4f62-8e2d-9502f78c436c",
+          "source": "47375aeb-0574-4434-ac5c-b01f63683c84",
+          "sourceRevision": "a27de714-7ee0-4415-bc61-de40b2443512",
+          "pmid": "42388459",
+          "pmcid": "PMC13320357",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 162,
+          "contextKind": "row",
+          "block": "tbl5",
+          "position": 5,
+          "column": null,
+          "document": "05c3c7d9659c37392e7a673b74a7ef6f13ce4049e8decbd95fd6e1982402ccf2",
+          "excerpt": "97494b668ac1d2421d062acc881fd86455e88cc5e119364c2f727e45a48aa9d8",
+          "direction": "neutral",
+          "author": "Saei Ghare Naz",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 5 · ligne 5",
+            "en": "Table 5 · row 5"
+          },
+          "comparator": {
+            "fr": "Femmes sans HPV",
+            "en": "HPV-negative women"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Endométriose en FIV ou ICSI · odds ratio de 2,736 (IC à 95 % de 0,733 à 10,210) · I² non vérifié pour cette estimation",
+            "en": "Endometriosis in IVF or ICSI · odds ratio 2.736 (95% CI 0.733 to 10.210) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "1831f23791f4b063",
+          "relation": "7b2ccff7-69db-4dfb-b931-a60f9fb4df1b",
+          "revision": "63307dc9-fed5-44d1-b859-b2ba4fe287a3",
+          "source": "47375aeb-0574-4434-ac5c-b01f63683c84",
+          "sourceRevision": "a27de714-7ee0-4415-bc61-de40b2443512",
+          "pmid": "42388459",
+          "pmcid": "PMC13320357",
+          "anchorOrigin": "snapshot",
+          "block": "sec11",
+          "position": 2,
+          "column": null,
+          "document": "05c3c7d9659c37392e7a673b74a7ef6f13ce4049e8decbd95fd6e1982402ccf2",
+          "excerpt": "f81f92dd129249c3bd57b0c8019a1d41c832378f1a724efd203693fe02031b27",
+          "direction": "supports",
+          "author": "Saei Ghare Naz",
+          "year": "2026",
+          "locator": {
+            "fr": "Prevalence of HPV among women with endometriosis · ¶ 2",
+            "en": "Prevalence of HPV among women with endometriosis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "HPV chez les femmes avec endométriose · prévalence (%) de 18,030 (IC à 95 % de 6,986 à 32,780) · I² = 91,13 %",
+            "en": "HPV in women with endometriosis · prevalence (%) 18.030 (95% CI 6.986 to 32.780) · I² = 91.13%"
+          },
+          "i2": 91.13
+        }
+      ]
+    }
+  ]
+}

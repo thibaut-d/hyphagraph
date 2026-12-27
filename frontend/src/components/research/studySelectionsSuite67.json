@@ -1,0 +1,1078 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "1b2d40c1459b1e8ff0a7925d4caabf0dfa894045dab3513c3b055778287db055",
+  "topics": [
+    {
+      "slug": "mayer-rokitansky-kuster-hauser-syndrome",
+      "entity": "72b0b033-0add-44fd-9e72-1c20e0c1f8d2",
+      "question": {
+        "fr": "Endométriose chirurgicalement confirmée et syndrome de Mayer-Rokitansky-Küster-Hauser — que rapporte la revue ?",
+        "en": "Surgically confirmed endometriosis in Mayer-Rokitansky-Küster-Hauser syndrome — what did the review find?"
+      },
+      "answer": {
+        "fr": "10,7 % des cas étudiés et 32 % du sous-groupe avec endomètre fonctionnel.",
+        "en": "10.7% of included cases and 32% of the subgroup with functional endometrium."
+      },
+      "limits": {
+        "fr": "Agrégation brute de cas et de séries avec biais de sélection. Le sous-groupe recoupe le total.",
+        "en": "Crude aggregation of cases and series with selection bias. Subgroup overlaps total."
+      },
+      "alerts": [
+        {
+          "fr": "Agrégation brute de cas et de séries avec biais de sélection. Le sous-groupe recoupe le total. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Crude aggregation of cases and series with selection bias. Subgroup overlaps total. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "56a18d8351023d35",
+          "relation": "afd26fc0-e714-4e47-a996-6f9f0776f249",
+          "revision": "e8747b69-04e7-409e-b7c9-d72179472dcc",
+          "source": "65c17bba-9da6-4728-a738-ffa394071e7d",
+          "sourceRevision": "9186ccdd-3197-4217-bef4-7be256ada30d",
+          "pmid": "40246293",
+          "pmcid": "PMC12127514",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1604,
+          "contextKind": "paragraph",
+          "block": "s6",
+          "position": 1,
+          "column": null,
+          "document": "1b7849ad0c92fd801b919b1ebf90a6dfaecae413ed031533beb132a825c927f8",
+          "excerpt": "5b6c21549e922d15c343e0bcc190a49a9437503748039dfa22dd8923be1c0d81",
+          "direction": "neutral",
+          "author": "Vercellini",
+          "year": "2025",
+          "locator": {
+            "fr": "MAIN RESULTS AND THE ROLE OF CHANCE · ¶ 1",
+            "en": "MAIN RESULTS AND THE ROLE OF CHANCE · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "À la chirurgie",
+            "en": "At surgery"
+          },
+          "finding": {
+            "fr": "Ensemble, 71 sur 666 · proportion (%) de 10,7 (IC à 95 % de 8,5 à 13,2) · I² non vérifié pour cette estimation",
+            "en": "Overall, 71 of 666 · proportion (%) 10.7 (95% CI 8.5 to 13.2) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "ba8cfc8a7a068738",
+          "relation": "eca1ccbe-0f64-4223-9f31-f1c94b8006cd",
+          "revision": "2b9c652c-c57b-4861-8a29-7d702b0c4b71",
+          "source": "65c17bba-9da6-4728-a738-ffa394071e7d",
+          "sourceRevision": "9186ccdd-3197-4217-bef4-7be256ada30d",
+          "pmid": "40246293",
+          "pmcid": "PMC12127514",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1604,
+          "contextKind": "paragraph",
+          "block": "s6",
+          "position": 1,
+          "column": null,
+          "document": "1b7849ad0c92fd801b919b1ebf90a6dfaecae413ed031533beb132a825c927f8",
+          "excerpt": "5b6c21549e922d15c343e0bcc190a49a9437503748039dfa22dd8923be1c0d81",
+          "direction": "neutral",
+          "author": "Vercellini",
+          "year": "2025",
+          "locator": {
+            "fr": "MAIN RESULTS AND THE ROLE OF CHANCE · ¶ 1",
+            "en": "MAIN RESULTS AND THE ROLE OF CHANCE · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "À la chirurgie",
+            "en": "At surgery"
+          },
+          "finding": {
+            "fr": "Endomètre fonctionnel, 64 sur 200 · proportion (%) de 32,0 (IC à 95 % de 25,9 à 38,8) · I² non vérifié pour cette estimation",
+            "en": "Functional endometrium, 64 of 200 · proportion (%) 32.0 (95% CI 25.9 to 38.8) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "sars-cov-2-infection",
+      "entity": "c247885c-4786-43a7-aa3c-7ebaccf1361e",
+      "question": {
+        "fr": "Endométriose · infection par le SARS-CoV-2 — que rapporte la revue ?",
+        "en": "Endometriosis · SARS-CoV-2 infection — what did the review find?"
+      },
+      "answer": {
+        "fr": "Prévalence combinée de 7,5 %. La comparaison avec les témoins reste incertaine.",
+        "en": "Pooled prevalence was 7.5%. The comparison with controls is uncertain."
+      },
+      "limits": {
+        "fr": "Les études de prévalence ne mesurent pas un excès de risque.",
+        "en": "Prevalence studies do not measure excess risk."
+      },
+      "alerts": [
+        {
+          "fr": "Les études de prévalence ne mesurent pas un excès de risque. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Prevalence studies do not measure excess risk. AI-suggested location based on the numbers. Check the full text."
+        },
+        {
+          "fr": "Les études de prévalence ne mesurent pas un excès de risque.",
+          "en": "Prevalence studies do not measure excess risk."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6f7f337dba42b555",
+          "relation": "3312ad56-b893-4008-9bf3-c85e9c1c93bd",
+          "revision": "5b27358f-a2e6-4c1c-b2dd-b86ee8b838cf",
+          "source": "57a80813-d616-4c0f-a15b-54045290a808",
+          "sourceRevision": "541008e2-d9bf-4c9a-9103-7a2cd637d9d1",
+          "pmid": "36361745",
+          "pmcid": "PMC9657778",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 613,
+          "contextKind": "paragraph",
+          "block": "sec2dot2-ijms-23-12951",
+          "position": 1,
+          "column": null,
+          "document": "40eea2874d55c75492383cbacf06498e9d37d233db124bc465a8623ab7526115",
+          "excerpt": "8b30b2f20ebd767050c6d8ed195ecef83a8e1b3576e0be57d1b3f845c298ff19",
+          "direction": "supports",
+          "author": "Kabani",
+          "year": "2022",
+          "locator": {
+            "fr": "2.2. COVID-19 in Endometriosis Patients · ¶ 1",
+            "en": "2.2. COVID-19 in Endometriosis Patients · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "Pendant la pandémie",
+            "en": "During the pandemic"
+          },
+          "finding": {
+            "fr": "Prévalence · prévalence (%) de 7,5 (IC à 95 % de 4,5 à 10,5) · I² = 92,6 %",
+            "en": "Prevalence · prevalence (%) 7.5 (95% CI 4.5 to 10.5) · I² = 92.6%"
+          },
+          "i2": 92.6
+        },
+        {
+          "claim": "c870fbb681517eba",
+          "relation": "b4af0b2d-dab6-4d47-8c78-f0ffc0f34c4f",
+          "revision": "b5c2a47d-1f44-40d0-a183-f2b8cd9daaa3",
+          "source": "57a80813-d616-4c0f-a15b-54045290a808",
+          "sourceRevision": "541008e2-d9bf-4c9a-9103-7a2cd637d9d1",
+          "pmid": "36361745",
+          "pmcid": "PMC9657778",
+          "anchorOrigin": "snapshot",
+          "block": "sec2dot2-ijms-23-12951",
+          "position": 1,
+          "column": null,
+          "document": "40eea2874d55c75492383cbacf06498e9d37d233db124bc465a8623ab7526115",
+          "excerpt": "f73e4b566a6ffb2c0821980207af23a65e4ffb86c77e6bf7daa04feecbe57956",
+          "direction": "neutral",
+          "author": "Kabani",
+          "year": "2022",
+          "locator": {
+            "fr": "2.2. COVID-19 in Endometriosis Patients · ¶ 1",
+            "en": "2.2. COVID-19 in Endometriosis Patients · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Sans endométriose",
+            "en": "Without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Pendant la pandémie",
+            "en": "During the pandemic"
+          },
+          "finding": {
+            "fr": "Cotes d’infection · odds ratio de 1,5 (IC à 95 % de 0,8 à 2,6) · I² non vérifié pour cette estimation",
+            "en": "Odds of infection · odds ratio 1.5 (95% CI 0.8 to 2.6) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "polycystic-ovary-syndrome",
+      "entity": "a3a98d67-a435-41b7-9913-12aa18f8286e",
+      "question": {
+        "fr": "Endométriose fortuite et ovaires polykystiques résistants au clomifène — que rapporte la revue ?",
+        "en": "Incidental endometriosis in clomiphene-resistant polycystic ovary syndrome — what did the review find?"
+      },
+      "answer": {
+        "fr": "La proportion estimée passe de 7,7 % à 11 % selon la méthode de calcul.",
+        "en": "Estimated prevalence ranges from 7.7% to 11% depending on the pooling method."
+      },
+      "limits": {
+        "fr": "Même corpus de cinq études chez 630 femmes sans symptômes classiques, opérées par forage ovarien.",
+        "en": "Same five studies in 630 women without typical symptoms undergoing ovarian drilling."
+      },
+      "alerts": [
+        {
+          "fr": "Même corpus de cinq études chez 630 femmes sans symptômes classiques, opérées par forage ovarien.",
+          "en": "Same five studies in 630 women without typical symptoms undergoing ovarian drilling."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a4ae443809e6f933",
+          "relation": "014ca80a-2bd3-418e-9e9d-64a244525fac",
+          "revision": "10ac8fc9-9eda-4b5d-baf7-5be072a3af62",
+          "source": "3fe1245a-97a9-4e28-9b75-9be0c03e0ab4",
+          "sourceRevision": "f59de2f0-3805-4474-8c90-351609e230a4",
+          "pmid": "31416144",
+          "pmcid": "PMC6722764",
+          "anchorOrigin": "snapshot",
+          "block": "jcm-08-01210-t002",
+          "position": 1,
+          "column": 2,
+          "document": "92820e1b1b4236598a145c5d7f575f68b6f5ac0fdd8cc93507c74ef249f0c531",
+          "excerpt": "b7150052556d0b8390ae4076d2202f4a1634a3e832e2f92afc192818300d20a8",
+          "direction": "supports",
+          "author": "Hager",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 2 · ligne 1 · colonne 2",
+            "en": "Table 2 · row 1 · column 2"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "À la cœlioscopie",
+            "en": "At laparoscopy"
+          },
+          "finding": {
+            "fr": "Modèle aléatoire · proportion de 0,077 (IC à 95 % de 0,018 à 0,167) · I² non vérifié pour cette estimation",
+            "en": "Random effects · proportion 0.077 (95% CI 0.018 to 0.167) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a4ae443809e6f933",
+          "relation": "849d17e0-9b9f-43f4-87b6-9ea43d9784af",
+          "revision": "cf4a932d-a167-4433-9ecb-f382b5774da5",
+          "source": "3fe1245a-97a9-4e28-9b75-9be0c03e0ab4",
+          "sourceRevision": "f59de2f0-3805-4474-8c90-351609e230a4",
+          "pmid": "31416144",
+          "pmcid": "PMC6722764",
+          "anchorOrigin": "snapshot",
+          "block": "jcm-08-01210-t002",
+          "position": 1,
+          "column": 3,
+          "document": "92820e1b1b4236598a145c5d7f575f68b6f5ac0fdd8cc93507c74ef249f0c531",
+          "excerpt": "b7150052556d0b8390ae4076d2202f4a1634a3e832e2f92afc192818300d20a8",
+          "direction": "supports",
+          "author": "Hager",
+          "year": "2019",
+          "locator": {
+            "fr": "Tableau 2 · ligne 1 · colonne 3",
+            "en": "Table 2 · row 1 · column 3"
+          },
+          "comparator": {
+            "fr": "Sans comparateur",
+            "en": "No comparator"
+          },
+          "timeframe": {
+            "fr": "À la cœlioscopie",
+            "en": "At laparoscopy"
+          },
+          "finding": {
+            "fr": "Proportions brutes regroupées · proportion de 0,110 (IC à 95 % de 0,085 à 0,134) · I² non vérifié pour cette estimation",
+            "en": "Pooled raw proportions · proportion 0.110 (95% CI 0.085 to 0.134) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "body-mass-index",
+      "entity": "5e644d96-4540-4c4d-85e7-61fc35638a5a",
+      "question": {
+        "fr": "Endométriose · indice de masse corporelle actuel — que rapporte la revue ?",
+        "en": "Endometriosis · current body mass index — what did the review find?"
+      },
+      "answer": {
+        "fr": "Cohortes — estimation plus basse. Cas-témoins — estimation plus basse.",
+        "en": "Cohorts — lower estimate. Case-control — lower estimate."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2dee63760d60f30e",
+          "relation": "57c4650c-066f-46d3-bf3b-7cfd34bb5080",
+          "revision": "7d13bf16-51a5-495e-8e11-87edcaeac27a",
+          "source": "48f3f831-9cd4-4cb3-97eb-c74a76ddcc58",
+          "sourceRevision": "319657c0-3828-404e-b865-bc16c5516dfe",
+          "pmid": "28159926",
+          "pmcid": "PMC5564533",
+          "anchorOrigin": "snapshot",
+          "block": "s2_3",
+          "position": 2,
+          "column": null,
+          "document": "961337c2d7d125c34a2a137f6706db6b67a72381129c879d24e6bc1346fe4077",
+          "excerpt": "cd650c856db32b47c98c11a1a25087602636a0fff9751d4e3720738016c65530",
+          "direction": "neutral",
+          "author": "Yong",
+          "year": "2017",
+          "locator": {
+            "fr": "Overall and subgroup results · ¶ 2",
+            "en": "Overall and subgroup results · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Par hausse de 5 kg/m²",
+            "en": "Per 5 kg/m² increase"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Cohortes · risque relatif de 0,95 (IC à 95 % de 0,93 à 0,98) · I² = 0,0 %",
+            "en": "Cohorts · risk ratio 0.95 (95% CI 0.93 to 0.98) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "2dee63760d60f30e",
+          "relation": "b1b4f6b1-8043-40cb-b11e-4d25a2dcd890",
+          "revision": "60b0aab8-005e-4ce4-9bb7-7bf84140d1eb",
+          "source": "48f3f831-9cd4-4cb3-97eb-c74a76ddcc58",
+          "sourceRevision": "319657c0-3828-404e-b865-bc16c5516dfe",
+          "pmid": "28159926",
+          "pmcid": "PMC5564533",
+          "anchorOrigin": "snapshot",
+          "block": "s2_3",
+          "position": 2,
+          "column": null,
+          "document": "961337c2d7d125c34a2a137f6706db6b67a72381129c879d24e6bc1346fe4077",
+          "excerpt": "cd650c856db32b47c98c11a1a25087602636a0fff9751d4e3720738016c65530",
+          "direction": "neutral",
+          "author": "Yong",
+          "year": "2017",
+          "locator": {
+            "fr": "Overall and subgroup results · ¶ 2",
+            "en": "Overall and subgroup results · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Par hausse de 5 kg/m²",
+            "en": "Per 5 kg/m² increase"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Cas-témoins · risque relatif de 0,59 (IC à 95 % de 0,52 à 0,66) · I² = 0,0 %",
+            "en": "Case-control · risk ratio 0.59 (95% CI 0.52 to 0.66) · I² = 0.0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "physical-activity",
+      "entity": "353787ca-1503-475e-997a-943902e3a760",
+      "question": {
+        "fr": "Endométriose · activité physique récente — que rapporte la revue ?",
+        "en": "Endometriosis · recent physical activity — what did the review find?"
+      },
+      "answer": {
+        "fr": "Cas infertiles et témoins fertiles — estimation plus basse. Niveau le plus élevé — écart incertain.",
+        "en": "Infertile cases and fertile controls — lower estimate. Highest level — uncertain difference."
+      },
+      "limits": {
+        "fr": "La sélection sur la fertilité peut influencer l’association. Aucun effet préventif établi.",
+        "en": "Selection by fertility may affect the association. Prevention is unproven."
+      },
+      "alerts": [
+        {
+          "fr": "La sélection sur la fertilité peut influencer l’association. Aucun effet préventif établi. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Selection by fertility may affect the association. Prevention is unproven. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0fd4682bf7fb93b7",
+          "relation": "462414b5-4359-43e2-b31a-a0c496739651",
+          "revision": "b82468d1-c741-48c1-95c1-450a0482faad",
+          "source": "50cbea29-aa29-4ddc-bbdf-f9c27b887f68",
+          "sourceRevision": "c75d4e9d-9281-4ce4-8846-6d1006f05e41",
+          "pmid": "27749551",
+          "pmcid": "PMC5059053",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 334,
+          "contextKind": "paragraph",
+          "block": "sec14",
+          "position": 11,
+          "column": null,
+          "document": "080f2823e1ca05b80e35ecced59bf8886cf157f12507642afdd26069face745f",
+          "excerpt": "00c00e7f6de264cd36daf86121b194627bfce4f34f1a15fcdc539eeafda997a6",
+          "direction": "neutral",
+          "author": "Ricci",
+          "year": "2016",
+          "locator": {
+            "fr": "3. · ¶ 11",
+            "en": "3. · ¶ 11"
+          },
+          "comparator": {
+            "fr": "Aucune activité",
+            "en": "No activity"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Cas infertiles et témoins fertiles · odds ratio de 0,60 (IC à 95 % de 0,44 à 0,83) · I² non vérifié pour cette estimation",
+            "en": "Infertile cases and fertile controls · odds ratio 0.60 (95% CI 0.44 to 0.83) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fd2ac63ef2151777",
+          "relation": "0f2d9103-3b1b-4122-8147-a55ab46d55c7",
+          "revision": "f5871298-75d8-444e-8a30-60dc3f676c31",
+          "source": "50cbea29-aa29-4ddc-bbdf-f9c27b887f68",
+          "sourceRevision": "c75d4e9d-9281-4ce4-8846-6d1006f05e41",
+          "pmid": "27749551",
+          "pmcid": "PMC5059053",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 174,
+          "contextKind": "paragraph",
+          "block": "sec14",
+          "position": 9,
+          "column": null,
+          "document": "080f2823e1ca05b80e35ecced59bf8886cf157f12507642afdd26069face745f",
+          "excerpt": "2dcf603acd6ecb6d619005dd1b663f5356384130643c455471ba24c7316b2d12",
+          "direction": "neutral",
+          "author": "Ricci",
+          "year": "2016",
+          "locator": {
+            "fr": "3. · ¶ 9",
+            "en": "3. · ¶ 9"
+          },
+          "comparator": {
+            "fr": "Aucune activité",
+            "en": "No activity"
+          },
+          "timeframe": {
+            "fr": "À l’évaluation",
+            "en": "At assessment"
+          },
+          "finding": {
+            "fr": "Niveau le plus élevé · odds ratio de 0,75 (IC à 95 % de 0,53 à 1,07) · I² non vérifié pour cette estimation",
+            "en": "Highest level · odds ratio 0.75 (95% CI 0.53 to 1.07) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "gestational-hypertension",
+      "entity": "f3aba884-d240-48ee-9fd4-049fec6bb254",
+      "question": {
+        "fr": "Endométriose et hypertension gestationnelle — que rapporte la revue ?",
+        "en": "Endometriosis and gestational hypertension — what did the review find?"
+      },
+      "answer": {
+        "fr": "Cohortes de meilleure qualité — écart incertain. Toutes études — écart incertain.",
+        "en": "Higher-quality cohorts — uncertain difference. All studies — uncertain difference."
+      },
+      "limits": {
+        "fr": "Les deux analyses se recoupent. La borne de la première est arrondie à 1.",
+        "en": "Analyses overlap. The first lower bound is rounded to 1."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux analyses se recoupent. La borne de la première est arrondie à 1.",
+          "en": "Analyses overlap. The first lower bound is rounded to 1."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fa9d444586658d33",
+          "relation": "cb46ec36-d8d5-479a-9fa4-c340addd7766",
+          "revision": "a27d89dd-4287-4e67-afc5-04b9459fee51",
+          "source": "cbee7960-0b4f-427f-951b-122f743a1f6d",
+          "sourceRevision": "6c17fef1-44e6-4268-818e-7904e3027803",
+          "pmid": "33572322",
+          "pmcid": "PMC7916165",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot2dot2-jcm-10-00667",
+          "position": 1,
+          "column": null,
+          "document": "84d87d02ac98c9764cb64a046c849816b9259d7ba6551ab0e5a199c1c8311417",
+          "excerpt": "c338362e3cc7cf06922f63fcc97def8caf407e150a3329fdad7bf23d722037af",
+          "direction": "neutral",
+          "author": "Breintoft",
+          "year": "2021",
+          "locator": {
+            "fr": "3.2.2. Gestational Hypertension · ¶ 1",
+            "en": "3.2.2. Gestational Hypertension · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose",
+            "en": "Pregnancies without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Grossesse",
+            "en": "Pregnancy"
+          },
+          "finding": {
+            "fr": "Cohortes de meilleure qualité · odds ratio de 1,14 (IC à 95 % de 1,00 à 1,31) · I² = 0,0 %",
+            "en": "Higher-quality cohorts · odds ratio 1.14 (95% CI 1.00 to 1.31) · I² = 0.0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "4f024e1a745f4ebf",
+          "relation": "a5b94581-bd1a-4bf2-a1cc-0fd99e802418",
+          "revision": "7ca27e26-b095-44ce-bfe9-ec6deede90de",
+          "source": "cbee7960-0b4f-427f-951b-122f743a1f6d",
+          "sourceRevision": "6c17fef1-44e6-4268-818e-7904e3027803",
+          "pmid": "33572322",
+          "pmcid": "PMC7916165",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot2dot2-jcm-10-00667",
+          "position": 1,
+          "column": null,
+          "document": "84d87d02ac98c9764cb64a046c849816b9259d7ba6551ab0e5a199c1c8311417",
+          "excerpt": "7c4ed4e29c71d84a5fec5b0270c704b0a6295a945c74d868005fe5bda1a948ee",
+          "direction": "neutral",
+          "author": "Breintoft",
+          "year": "2021",
+          "locator": {
+            "fr": "3.2.2. Gestational Hypertension · ¶ 1",
+            "en": "3.2.2. Gestational Hypertension · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose",
+            "en": "Pregnancies without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Grossesse",
+            "en": "Pregnancy"
+          },
+          "finding": {
+            "fr": "Toutes études · odds ratio de 1,00 (IC à 95 % de 0,79 à 1,27) · I² non vérifié pour cette estimation",
+            "en": "All studies · odds ratio 1.00 (95% CI 0.79 to 1.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "uterine-leiomyoma",
+      "entity": "c78d1696-7346-4d57-9232-bf6a0f2a73fb",
+      "question": {
+        "fr": "Prédisposition à l’endométriose et fibromes utérins — que rapporte la revue ?",
+        "en": "Endometriosis liability and uterine fibroids — what did the review find?"
+      },
+      "answer": {
+        "fr": "UK Biobank — estimation plus élevée. FinnGen et UK Biobank — estimation plus élevée.",
+        "en": "UK Biobank — higher estimate. FinnGen and UK Biobank — higher estimate."
+      },
+      "limits": {
+        "fr": "Les données britanniques dominent le regroupement. Échelles potentiellement différentes.",
+        "en": "UK data dominate the pooled analysis. Scales may differ."
+      },
+      "alerts": [
+        {
+          "fr": "Les données britanniques dominent le regroupement. Échelles potentiellement différentes. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "UK data dominate the pooled analysis. Scales may differ. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "814774593e487a21",
+          "relation": "d5fb07ce-dc51-45f2-9466-9c166240cf2e",
+          "revision": "2e9c6955-02d7-47bb-b983-771e8465e418",
+          "source": "5a1fa980-1bbc-4d77-9f41-ee99b2d0d270",
+          "sourceRevision": "48c8499a-e490-490c-b516-acde3b7c5760",
+          "pmid": "37576957",
+          "pmcid": "PMC10415162",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 315,
+          "contextKind": "paragraph",
+          "block": "s3_3",
+          "position": 2,
+          "column": null,
+          "document": "0154a8d9cf4ad8b387dc5fc0dd6fab46a91515ce296b16daa0babb00245a308d",
+          "excerpt": "55925f64442f888aa0268da4ec611a2835f158c7207b2dfedc44b4a6cba53f4e",
+          "direction": "neutral",
+          "author": "Qu",
+          "year": "2023",
+          "locator": {
+            "fr": "3.3 · ¶ 2",
+            "en": "3.3 · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition génétique",
+            "en": "Per unit of genetic liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "UK Biobank · odds ratio de 1,0038 (IC à 95 % de 1,0001 à 1,0075) · I² non vérifié pour cette estimation",
+            "en": "UK Biobank · odds ratio 1.0038 (95% CI 1.0001 to 1.0075) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "336ef043c5d785a1",
+          "relation": "7cd81f50-7b85-4cde-ad15-71365d9d1462",
+          "revision": "83067a4b-fb29-431d-a22e-1c70c06a46b1",
+          "source": "5a1fa980-1bbc-4d77-9f41-ee99b2d0d270",
+          "sourceRevision": "48c8499a-e490-490c-b516-acde3b7c5760",
+          "pmid": "37576957",
+          "pmcid": "PMC10415162",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 711,
+          "contextKind": "paragraph",
+          "block": "s3_4",
+          "position": 2,
+          "column": null,
+          "document": "0154a8d9cf4ad8b387dc5fc0dd6fab46a91515ce296b16daa0babb00245a308d",
+          "excerpt": "4b1d57d1efa2b59bcfdfb08c200f2f9edb7378e87df62e5b1ee7fa0d1b5f6665",
+          "direction": "neutral",
+          "author": "Qu",
+          "year": "2023",
+          "locator": {
+            "fr": "3.4 · ¶ 2",
+            "en": "3.4 · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Par unité de prédisposition génétique",
+            "en": "Per unit of genetic liability"
+          },
+          "timeframe": {
+            "fr": "Sans échéance clinique",
+            "en": "No clinical time point"
+          },
+          "finding": {
+            "fr": "FinnGen et UK Biobank · odds ratio de 1,0038 (IC à 95 % de 1,0002 à 1,0076) · I² non vérifié pour cette estimation",
+            "en": "FinnGen and UK Biobank · odds ratio 1.0038 (95% CI 1.0002 to 1.0076) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "alcohol-consumption",
+      "entity": "a2c26cd4-b1ff-4c40-b7a0-6c9c7e0b6e08",
+      "question": {
+        "fr": "Endométriose · consommation d’alcool — que rapporte la revue ?",
+        "en": "Endometriosis · alcohol intake — what did the review find?"
+      },
+      "answer": {
+        "fr": "Toute consommation — écart incertain. Consommation élevée — écart incertain.",
+        "en": "Any intake — uncertain difference. Heavy intake — uncertain difference."
+      },
+      "limits": {
+        "fr": "Analyses non ajustées. Seuils de consommation variables.",
+        "en": "Unadjusted analyses. Intake thresholds varied."
+      },
+      "alerts": [
+        {
+          "fr": "Analyses non ajustées. Seuils de consommation variables. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "Unadjusted analyses. Intake thresholds varied. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "b0e31afd76226f0a",
+          "relation": "efdc74b0-de5f-4c41-ba31-f1a9e0936b2c",
+          "revision": "7a840080-5048-4ce9-908b-9b5a604a7708",
+          "source": "b5c5720a-9917-443f-b673-2a55d0435c40",
+          "sourceRevision": "04e0e12e-13d6-4bf8-bce2-10a834d9c904",
+          "pmid": "36352037",
+          "pmcid": "PMC9645754",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 629,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "2ab78249978be4eccb3fecc0cb7d408983875f54f05b5ae46e3f96ae5c91a3c7",
+          "excerpt": "94e25c1b6ebfee3e4de568128b2a8a6bf3e94ae164b8a77f163e5112c3fc077e",
+          "direction": "neutral",
+          "author": "Li Piani",
+          "year": "2022",
+          "locator": {
+            "fr": "Meta-analysis · ¶ 1",
+            "en": "Meta-analysis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Aucune consommation",
+            "en": "No intake"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Toute consommation · odds ratio de 1,14 (IC à 95 % de 0,99 à 1,31) · I² non vérifié pour cette estimation",
+            "en": "Any intake · odds ratio 1.14 (95% CI 0.99 to 1.31) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "8a4f7b154967d974",
+          "relation": "07da1b1c-f91b-43e3-bd43-7943628c64dc",
+          "revision": "c5798edf-26fa-4a97-a00c-3c48599f6802",
+          "source": "b5c5720a-9917-443f-b673-2a55d0435c40",
+          "sourceRevision": "04e0e12e-13d6-4bf8-bce2-10a834d9c904",
+          "pmid": "36352037",
+          "pmcid": "PMC9645754",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 1170,
+          "contextKind": "paragraph",
+          "block": "Sec13",
+          "position": 2,
+          "column": null,
+          "document": "2ab78249978be4eccb3fecc0cb7d408983875f54f05b5ae46e3f96ae5c91a3c7",
+          "excerpt": "c9abfe41f6fbf3ef04aa9a5b172129c9ebf63484263eae9418f610d001df8750",
+          "direction": "neutral",
+          "author": "Li Piani",
+          "year": "2022",
+          "locator": {
+            "fr": "Meta-analysis · ¶ 2",
+            "en": "Meta-analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Aucune consommation",
+            "en": "No intake"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Consommation élevée · odds ratio de 1,07 (IC à 95 % de 0,90 à 1,27) · I² non vérifié pour cette estimation",
+            "en": "Heavy intake · odds ratio 1.07 (95% CI 0.90 to 1.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "instrumental-delivery",
+      "entity": "bd0dc4af-5eca-4d03-814f-57c15cee74e1",
+      "question": {
+        "fr": "Endométriose et accouchement instrumental — que rapporte la revue ?",
+        "en": "Endometriosis and instrumental delivery — what did the review find?"
+      },
+      "answer": {
+        "fr": "Toute définition — écart incertain. Confirmation histologique — estimation plus élevée.",
+        "en": "Any definition — uncertain difference. Histological confirmation — higher estimate."
+      },
+      "limits": {
+        "fr": "Analyses non ajustées. Le résultat varie avec le mode de diagnostic.",
+        "en": "Unadjusted analyses. Estimates vary by diagnostic method."
+      },
+      "alerts": [
+        {
+          "fr": "Analyses non ajustées. Le résultat varie avec le mode de diagnostic.",
+          "en": "Unadjusted analyses. Estimates vary by diagnostic method."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ce4a154628b80bd3",
+          "relation": "7679973e-999d-4329-a366-1920eb114e6f",
+          "revision": "a6fbaa18-29eb-4c8c-945d-9d806f4c9990",
+          "source": "8b2edc31-5f0c-4559-9d1b-90305dab4c2e",
+          "sourceRevision": "f4036456-3237-407b-9c0a-586244141516",
+          "pmid": "35203685",
+          "pmcid": "PMC8962356",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot2dot1-biomedicines-10-00478",
+          "position": 1,
+          "column": null,
+          "document": "87d815f5dd99d8a6d8b759c57eac2434416f4d4695163f244ebd54c88597b3d0",
+          "excerpt": "fa1a2ff62fd3f67b802accf6c5af5712f505cb4039f4454b65fe8bd6b5ce7c7b",
+          "direction": "neutral",
+          "author": "Nagase",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2.1. Primary Outcome: Rate of Instrumental Delivery · ¶ 1",
+            "en": "3.2.1. Primary Outcome: Rate of Instrumental Delivery · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose",
+            "en": "Pregnancies without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Accouchement",
+            "en": "Delivery"
+          },
+          "finding": {
+            "fr": "Toute définition · odds ratio de 1,06 (IC à 95 % de 0,81 à 1,38) · I² = 85,0 %",
+            "en": "Any definition · odds ratio 1.06 (95% CI 0.81 to 1.38) · I² = 85.0%"
+          },
+          "i2": 85
+        },
+        {
+          "claim": "47c433510eed5ad8",
+          "relation": "e8da9d24-1d0a-441a-8f63-9008c0edb7e6",
+          "revision": "e11ed75e-1184-4679-ba87-1e987ba58afa",
+          "source": "8b2edc31-5f0c-4559-9d1b-90305dab4c2e",
+          "sourceRevision": "f4036456-3237-407b-9c0a-586244141516",
+          "pmid": "35203685",
+          "pmcid": "PMC8962356",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot2dot1-biomedicines-10-00478",
+          "position": 1,
+          "column": null,
+          "document": "87d815f5dd99d8a6d8b759c57eac2434416f4d4695163f244ebd54c88597b3d0",
+          "excerpt": "21a36e8f6bd6d64784fa6523dd2af1c43bbc80b5385682e8afe4cf65476b3493",
+          "direction": "supports",
+          "author": "Nagase",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2.1. Primary Outcome: Rate of Instrumental Delivery · ¶ 1",
+            "en": "3.2.1. Primary Outcome: Rate of Instrumental Delivery · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Grossesses sans endométriose",
+            "en": "Pregnancies without endometriosis"
+          },
+          "timeframe": {
+            "fr": "Accouchement",
+            "en": "Delivery"
+          },
+          "finding": {
+            "fr": "Confirmation histologique · odds ratio de 1,26 (IC à 95 % de 1,02 à 1,56) · I² = 70,0 %",
+            "en": "Histological confirmation · odds ratio 1.26 (95% CI 1.02 to 1.56) · I² = 70.0%"
+          },
+          "i2": 70
+        }
+      ]
+    },
+    {
+      "slug": "caffeine-intake",
+      "entity": "74eca1f3-88ea-44f6-b6f2-c0b439919c79",
+      "question": {
+        "fr": "Endométriose · caféine — que rapporte la revue ?",
+        "en": "Endometriosis · caffeine intake — what did the review find?"
+      },
+      "answer": {
+        "fr": "Plus de 300 mg/j — estimation plus élevée. 100 à 300 mg/j — écart incertain.",
+        "en": "Over 300 mg/day — higher estimate. 100–300 mg/day — uncertain difference."
+      },
+      "limits": {
+        "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+        "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+      },
+      "alerts": [
+        {
+          "fr": "Association observationnelle. Des facteurs de confusion peuvent subsister et le lien causal reste incertain.",
+          "en": "Observational association. Residual confounding is possible and causality remains uncertain."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bc2c0452c35f0743",
+          "relation": "980496c9-5e65-492d-909b-6b0755d1b7e5",
+          "revision": "685df659-421a-48df-8b72-7d7ab3e8c39e",
+          "source": "6ab37bf4-9196-4828-9df8-a4653807fd1a",
+          "sourceRevision": "9fdf4776-753c-4b17-89bd-a4df1a1e32c4",
+          "pmid": "34684458",
+          "pmcid": "PMC8538723",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot3-nutrients-13-03457",
+          "position": 2,
+          "column": null,
+          "document": "de038d00c19340ca60e70fedc7b21710a9f224c19ddbcd2a0b4a30e18c4cc02b",
+          "excerpt": "0ac873db8e06a1782d7bc345b067824bfed51ec32536345d2ffd18e345596ecc",
+          "direction": "supports",
+          "author": "Kechagias",
+          "year": "2021",
+          "locator": {
+            "fr": "3.3. Caffeine and Endometriosis Analysis · ¶ 2",
+            "en": "3.3. Caffeine and Endometriosis Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Moins de 100 mg/j",
+            "en": "Under 100 mg/day"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Plus de 300 mg/j · risque relatif de 1,30 (IC à 95 % de 1,04 à 1,63) · I² non vérifié pour cette estimation",
+            "en": "Over 300 mg/day · risk ratio 1.30 (95% CI 1.04 to 1.63) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "771d6e9daacb1dfb",
+          "relation": "f8278934-a808-402c-b066-811dca3c14a2",
+          "revision": "0226398e-77ca-479a-93ed-f40e55cfc344",
+          "source": "6ab37bf4-9196-4828-9df8-a4653807fd1a",
+          "sourceRevision": "9fdf4776-753c-4b17-89bd-a4df1a1e32c4",
+          "pmid": "34684458",
+          "pmcid": "PMC8538723",
+          "anchorOrigin": "snapshot",
+          "block": "sec3dot3-nutrients-13-03457",
+          "position": 2,
+          "column": null,
+          "document": "de038d00c19340ca60e70fedc7b21710a9f224c19ddbcd2a0b4a30e18c4cc02b",
+          "excerpt": "e265dbcd01a4d3cece74cb9ad5f0cd18163af492e674cbca5e8a4cd379688397",
+          "direction": "neutral",
+          "author": "Kechagias",
+          "year": "2021",
+          "locator": {
+            "fr": "3.3. Caffeine and Endometriosis Analysis · ¶ 2",
+            "en": "3.3. Caffeine and Endometriosis Analysis · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Moins de 100 mg/j",
+            "en": "Under 100 mg/day"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "100 à 300 mg/j · risque relatif de 1,18 (IC à 95 % de 0,99 à 1,40) · I² non vérifié pour cette estimation",
+            "en": "100–300 mg/day · risk ratio 1.18 (95% CI 0.99 to 1.40) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "smoking",
+      "entity": "94db43a7-addc-4e55-afb8-bf91074c036b",
+      "question": {
+        "fr": "Endométriose · tabagisme actuel ou passé — que rapporte la revue ?",
+        "en": "Endometriosis · ever smoking — what did the review find?"
+      },
+      "answer": {
+        "fr": "Femmes fertiles — écart incertain. Femmes infertiles — écart incertain.",
+        "en": "Fertile women — uncertain difference. Infertile women — uncertain difference."
+      },
+      "limits": {
+        "fr": "Ces comparaisons observationnelles ne renseignent pas sur la sécurité du tabac.",
+        "en": "These observational contrasts do not assess tobacco safety."
+      },
+      "alerts": [
+        {
+          "fr": "Ces comparaisons observationnelles ne renseignent pas sur la sécurité du tabac. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "These observational contrasts do not assess tobacco safety. AI-suggested location based on the numbers. Check the full text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "e774522b5d356172",
+          "relation": "a7fb0a00-a8fc-484a-92b9-9552f832c7fc",
+          "revision": "46383736-d975-4e5e-acd9-a5f45cdd5047",
+          "source": "e3e8c29b-c759-4dab-8759-343cce89e499",
+          "sourceRevision": "f8313eee-bd28-47c1-bb09-f61cf57234c4",
+          "pmid": "25534211",
+          "pmcid": "PMC4275697",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 713,
+          "contextKind": "paragraph",
+          "block": "s3",
+          "position": 9,
+          "column": null,
+          "document": "abfec5a962d711c6ae1957dd2e5db81007fda22eaa9cd596f4a07605997ed573",
+          "excerpt": "2b99d79e2313c3e00f6b587e83bae9ee9ad793fbbb51c40d33cd7e4c0f9f261c",
+          "direction": "neutral",
+          "author": "Bravi",
+          "year": "2014",
+          "locator": {
+            "fr": "Results · ¶ 9",
+            "en": "Results · ¶ 9"
+          },
+          "comparator": {
+            "fr": "Femmes n’ayant jamais fumé",
+            "en": "Never smokers"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Femmes fertiles · risque relatif de 1,06 (IC à 95 % de 0,89 à 1,27) · I² non vérifié pour cette estimation",
+            "en": "Fertile women · risk ratio 1.06 (95% CI 0.89 to 1.27) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "e774522b5d356172",
+          "relation": "1f3705a5-24b1-47ce-8b86-3bee5fb7fa52",
+          "revision": "dee520b0-7eb4-4627-b229-9c8379239cf6",
+          "source": "e3e8c29b-c759-4dab-8759-343cce89e499",
+          "sourceRevision": "f8313eee-bd28-47c1-bb09-f61cf57234c4",
+          "pmid": "25534211",
+          "pmcid": "PMC4275697",
+          "anchorOrigin": "local_jats_numeric_match",
+          "contextStart": 0,
+          "contextLength": 713,
+          "contextKind": "paragraph",
+          "block": "s3",
+          "position": 9,
+          "column": null,
+          "document": "abfec5a962d711c6ae1957dd2e5db81007fda22eaa9cd596f4a07605997ed573",
+          "excerpt": "2b99d79e2313c3e00f6b587e83bae9ee9ad793fbbb51c40d33cd7e4c0f9f261c",
+          "direction": "neutral",
+          "author": "Bravi",
+          "year": "2014",
+          "locator": {
+            "fr": "Results · ¶ 9",
+            "en": "Results · ¶ 9"
+          },
+          "comparator": {
+            "fr": "Femmes n’ayant jamais fumé",
+            "en": "Never smokers"
+          },
+          "timeframe": {
+            "fr": "Sur la période étudiée",
+            "en": "Over the study period"
+          },
+          "finding": {
+            "fr": "Femmes infertiles · risque relatif de 0,92 (IC à 95 % de 0,75 à 1,12) · I² non vérifié pour cette estimation",
+            "en": "Infertile women · risk ratio 0.92 (95% CI 0.75 to 1.12) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}
