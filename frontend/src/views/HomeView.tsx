@@ -139,11 +139,41 @@ function ResearchHome() {
     (item) => !questions.some((study) => study.entity === item.id),
   );
   const otherQuestions =
-    physician && !term && ready && concepts.length && !emptyGraph
+    !term && ready && concepts.length && !emptyGraph
       ? studyTopics().filter(
           (study) => !concepts.some((item) => item.id === study.entity || item.slug === study.slug),
         )
       : [];
+  function questionLink(study: (typeof otherQuestions)[number]) {
+    const subject =
+      studySubject(study.slug, language) ??
+      suggestions.find((item) => item.id === study.entity)?.label;
+    const params = new URLSearchParams({
+      ...(physician ? { mode: 'physician' } : {}),
+      topic: study.slug,
+      ...(term ? { q: term } : {}),
+    });
+    return (
+      <ListItemButton
+        key={study.slug}
+        component={RouterLink}
+        to={'/?' + params}
+        sx={{ px: 0, minHeight: 48, gap: 1 }}
+      >
+        <Stack flex={1}>
+          {subject && (
+            <Typography fontWeight={700} sx={{ '&::first-letter': { textTransform: 'uppercase' } }}>
+              {subject}
+            </Typography>
+          )}
+          <Typography color="primary" variant="body2">
+            {study.question[language === 'fr' ? 'fr' : 'en']}
+          </Typography>
+        </Stack>
+        <Next color="primary" />
+      </ListItemButton>
+    );
+  }
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 1000, mx: 'auto', overflowWrap: 'anywhere' }}>
       <Stack spacing={1}>
@@ -197,21 +227,7 @@ function ResearchHome() {
           >
             {t('physicianFind.browseMore')} ({otherQuestions.length})
           </Box>
-          <Stack divider={<Divider />}>
-            {otherQuestions.map((study) => (
-              <ListItemButton
-                key={study.slug}
-                component={RouterLink}
-                to={'/?' + new URLSearchParams({ mode: 'physician', topic: study.slug })}
-                sx={{ px: 0, minHeight: 48, gap: 1 }}
-              >
-                <Typography color="primary" variant="body2" flex={1}>
-                  {study.question[language === 'fr' ? 'fr' : 'en']}
-                </Typography>
-                <Next color="primary" />
-              </ListItemButton>
-            ))}
-          </Stack>
+          <Stack divider={<Divider />}>{otherQuestions.map(questionLink)}</Stack>
         </Box>
       )}
       {physician && (term || inPathway) && (
@@ -227,30 +243,7 @@ function ResearchHome() {
       {physician && !emptyGraph && <PhysicianNeeds query={term} />}
       {questions.length > 0 && (
         <SectionCard title={t('physicianFind.questions')} subtitle={t('physicianFind.hint')}>
-          <Stack divider={<Divider />}>
-            {questions.map((study) => (
-              <ListItemButton
-                key={study.slug}
-                component={RouterLink}
-                to={'/?' + new URLSearchParams({ topic: study.slug, mode: 'physician', q: term })}
-                sx={{ px: 0, minHeight: 48, gap: 1 }}
-              >
-                <Stack flex={1}>
-                  <Typography
-                    fontWeight={700}
-                    sx={{ '&::first-letter': { textTransform: 'uppercase' } }}
-                  >
-                    {studySubject(study.slug, language) ??
-                      suggestions.find((item) => item.id === study.entity)?.label}
-                  </Typography>
-                  <Typography color="primary" variant="body2">
-                    {study.question[language === 'fr' ? 'fr' : 'en']}
-                  </Typography>
-                </Stack>
-                <Next color="primary" />
-              </ListItemButton>
-            ))}
-          </Stack>
+          <Stack divider={<Divider />}>{questions.map(questionLink)}</Stack>
         </SectionCard>
       )}
       {!query && !emptyGraph && !physician && (

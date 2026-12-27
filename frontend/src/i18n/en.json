@@ -1073,7 +1073,7 @@
     "caution": "No clinical advice.",
     "namesMissing": "Some translated names are unavailable. Showing identifiers.",
     "explore": "Explore the evidence",
-    "hint": "Search for a treatment, condition or outcome, then examine what each publication reports.",
+    "hint": "Choose a question or search for a concept. Open a result to explore its connections in the graph and find the original publication.",
     "search": "Find a concept",
     "example": "Acupuncture, fibromyalgia, pain…",
     "start": "Most connected concepts",
