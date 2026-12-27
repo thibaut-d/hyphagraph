@@ -67,6 +67,7 @@ describe('Guidance alongside study results', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     expect(link).toHaveTextContent(copy.label);
     expect(view.container).toHaveTextContent(copy.note.fr);
+    expect(view.container.querySelectorAll('time')).toHaveLength(1);
     locale.language = 'en';
     view.rerender(<StudyGuidance slug={copy.slug} compilation={digest} />);
     expect(view.container).toHaveTextContent(copy.note.en);
