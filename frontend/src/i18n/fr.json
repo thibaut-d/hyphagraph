@@ -1073,7 +1073,7 @@
     "caution": "Sans usage clinique.",
     "namesMissing": "Certains noms traduits sont indisponibles. Les identifiants sont affichés.",
     "explore": "Explorer les données scientifiques",
-    "hint": "Recherchez un traitement, une maladie ou un critère, puis examinez les résultats de chaque publication.",
+    "hint": "Choisissez une question ou recherchez un concept. Ouvrez un résultat pour explorer ses liens dans le graphe et retrouver la publication d’origine.",
     "search": "Rechercher un concept",
     "example": "Acupuncture, fibromyalgie, douleur…",
     "start": "Concepts les plus documentés",

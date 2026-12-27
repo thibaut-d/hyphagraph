@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 
 import { HomeView } from "../HomeView";
 import { studyTopics } from "../../components/research/studyReading";
+import { studySubject } from "../../components/research/studySubject";
 import * as entitiesApi from "../../api/entities";
 import * as sourcesApi from "../../api/sources";
 import * as relationsApi from "../../api/relations";
@@ -70,7 +71,7 @@ describe("HomeView", () => {
     });
   });
 
-  it("shows only the questions outside the current six favourites and keeps search separate", async () => {
+  it.each(["/", "/?mode=physician"])("lists the remaining questions by subject in the current mode at %s", async (path) => {
     const studies = studyTopics();
     // Popularity differs from the compilation order, including a newer topic in the six.
     const favourites = studies.slice(-6);
@@ -81,7 +82,7 @@ describe("HomeView", () => {
       })),
       total: studies.length, limit: 6, offset: 0,
     });
-    renderView("/?mode=physician");
+    renderView(path);
     const toggle = await screen.findByText(/physicianFind.browseMore/);
     const panel = toggle.closest("details")!;
     expect(panel.open).toBe(false);
@@ -89,9 +90,9 @@ describe("HomeView", () => {
     expect(panel.open).toBe(true);
     expect(within(panel).getAllByRole("link")).toHaveLength(others.length);
     for (const study of others) {
-      expect(within(panel).getByText(study.question.en).closest("a")).toHaveAttribute(
-        "href", "/?mode=physician&topic=" + study.slug,
-      );
+      const link = within(panel).getByText(study.question.en).closest("a")!;
+      expect(link).toHaveAttribute("href", path + (path === "/" ? "?" : "&") + "topic=" + study.slug);
+      expect(link).toHaveAccessibleName(studySubject(study.slug, "en") + " " + study.question.en);
     }
     for (const study of favourites) {
       expect(screen.getAllByText(study.question.en)).toHaveLength(1);
