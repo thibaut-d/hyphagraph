@@ -10,6 +10,7 @@ from app.database import get_db
 from app.dependencies.auth import get_current_user
 from app.models.user import User
 from app.schemas.finding_request import (
+    Activity,
     DraftRead,
     DraftSend,
     DraftWrite,
@@ -188,6 +189,20 @@ def reviews(graphs: ResearchGraphService = Depends(service)) -> ResearchReviewSe
 @router.post("/requests/preview")
 async def preview(data: Target, journal: ResearchReviewService = Depends(reviews)) -> Preview:
     return await FindingRequests(journal).preview(data)
+
+
+@router.get("/requests/activity/{revision}")
+async def correction_activity(
+    revision: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> Activity:
+    return await FindingRequests(journal).activity(revision)
+
+
+@router.post("/requests/{request_id}/revise", status_code=201)
+async def revise_request(
+    request_id: UUID, journal: ResearchReviewService = Depends(reviews)
+) -> DraftRead:
+    return await FindingRequests(journal).revise(request_id)
 
 
 @router.get("/requests/drafts")

@@ -4,6 +4,13 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Joining correction history and reviewer checks (059)
+
+`059_checks_corrections` joins `058_reviewer_checks` and `054_correction_origin`.
+Use the full revision identifiers. The unrelated `054_physician_runs`
+starts from 052 while `054_correction_origin` follows 053. Neither the join
+nor the added correction link changes the status of an editorial decision.
+
 ## Reviewer verification for a submitted text (058)
 
 `058_reviewer_checks` follows the join at 057. Each row records a private
@@ -43,6 +50,12 @@ itself changes no rows, permissions, validation status or table definitions.
 `physician_runs` records each completed model response against one saved graph revision and its owner. It keeps the question, model, prompt digest, original response and exact evidence context, including unselected members of the same claims. An unusable response has no proposal. The owner can recover the latest result for an unchanged selection. The private journal is outside inference and public reading.
 
 `practitioner_drafts.ai_run_id` optionally traces edited wording to its original proposal. Saving verifies the author, graph revision, evidence context and existing clearance. Preserve the journal and links before downgrading to 052.
+
+## Correction history (054)
+
+Migration 054 adds a nullable `finding_drafts.based_on_request_id` foreign key to an answered `finding_requests` row. Existing versions remain independent. Only the server can set this link, from the latest answered request by the same author on the same revision. Subsequent saves keep the link. A unique index on the nullable submission `request_id` guarantees a single originating draft version per submission.
+
+The inbox resolves a prior request through the submitted version only when the viewer can already read both requests. Earlier feedback, private draft IDs and intermediate versions stay outside the new request. Preserve the links before downgrading to 053. Deleting the author's private drafts also removes this navigation link while the two requests retain their own evidence snapshots.
 
 ## Private correction drafts (053)
 

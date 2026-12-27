@@ -389,6 +389,27 @@
     "send": "Soumettre la proposition",
     "stale": "Action indisponible. Actualisez le dossier et vérifiez les versions, les preuves et les droits d’accès."
   },
+  "correctionReply": {
+    "incoming": "Demande reçue",
+    "outgoing": "Demande envoyée",
+    "focusChange": "Point à vérifier modifié de « {{before}} » à « {{after}} ».",
+    "received": "Le relecteur a répondu à votre demande.",
+    "read": "Lire la réponse",
+    "pending": "Voir ma demande",
+    "independent": "Proposer une autre correction",
+    "feedback": "Retour du relecteur",
+    "exchange": "Voir l’échange précédent",
+    "editFirst": "Modifiez la question ou la proposition, puis enregistrez avant de renvoyer.",
+    "private": "Choisissez le destinataire de cette version. Un autre relecteur ne verra pas l’échange précédent.",
+    "revise": "Revoir ma proposition",
+    "hint": "Retrouvez votre texte dans un brouillon privé. Vous choisirez à qui l’envoyer.",
+    "latest": "Voir la demande plus récente",
+    "before": "Proposition précédente",
+    "after": "Proposition révisée",
+    "withdrawn": "Proposition retirée",
+    "questionBefore": "Question précédente",
+    "questionAfter": "Question révisée"
+  },
   "draftCorrection": {
     "start": "Préparez une correction en privé ou envoyez-la à un relecteur.",
     "continue": "Reprendre mon brouillon",

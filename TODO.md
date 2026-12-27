@@ -1,3 +1,20 @@
+## Integrate revised corrections · 27 December 2026
+
+- [x] UX-DEC-10 · `backend/alembic/versions/059_checks_corrections.py:3`.
+  Join the 058 verification branch with correction history at `7a6424c`.
+  Preserve private correction ancestry and scoped verification separately.
+  Risk · Ambiguous 054 prefixes and exposing another reviewer's prior exchange.
+  Verify upgrades from both heads, the author and reviewer paths, shared
+  translations and the combined build. Use only disposable local data.
+  PostgreSQL 16 from both heads and 057 reached 059 with identical 372
+  columns and 130 indexes. Six pairs of concurrent checks produced one
+  record each. Both approval and withdrawal orders left no current public
+  validation after withdrawal. All temporary servers stopped. 1,327 backend
+  tests, 184 UI tests, TypeScript, targeted lint and Vite passed with the
+  known chunk-size warning. Offline FR and EN administration and public
+  checks passed at 320, 390 and 1280 px. Research deployment record from
+  `0c58852` below applies to `7a6424c` alone. No integration deployment.
+
 ## Qualification for a submitted physician text · 27 December 2026
 
 Objective · UX-DEC-01. Keep documentary corrections available and check
@@ -66,6 +83,16 @@ reviewer's declaration for a qualification.
   expertise. Remove the AI warning only with a personal declaration too.
   Expiry, revocation, inactive accounts, old decisions and replacements
   cannot support a current validation. Requests for changes remain available.
+
+## From a reply to a revised proposal · 27 December 2026 UTC
+
+- [x] ALG-CORE-18 · `frontend/src/components/research/Contribute.tsx` and `backend/app/services/finding_request.py`. Return from the exact finding to the sender's active draft, pending request or most recent reply. Keep the independent correction option after a reply. Only the authenticated sender gets these navigation targets.
+- [x] ALG-CORE-19 · [Private revision](docs/product/UX.md#revising-a-proposal-after-feedback) and [migration 054](docs/architecture/DATABASE_SCHEMA.md#correction-history-054). Retain the evidence, field and author's wording. Keep feedback separate. Require a changed question or proposal, explicit save and explicit recipient. Reject stale evidence and superseded requests. The prior exchange is immutable.
+- [x] ALG-CORE-20 · `frontend/src/components/research/EditorialTasks.tsx`. Compare wording, questions and any change of focus. Expose history only to participants already authorized on both requests. Switching reviewer discloses no earlier reply or link. No clinical decision, graph update or validation.
+
+Verification · 1,303 backend tests including reversible migration, account boundaries and stale evidence. 82 research UI tests, Ruff, targeted ESLint, TypeScript and Vite (large chunk warning). In protected dev, two temporary accounts used the real PMID 35140516 pain result on mobile. Checked pending and answered states, prefilled draft, unchanged submission guard, saved revision after reload, comparison at 390 and 320 px, table 2 row 9 column 4 and navigation in both directions. Repeated after improving request labels. Both runs removed all temporary records. These were automated exchanges with no human review. Public Chrome checks were read-only in FR/EN at 320, 390, 820 and 1366 px. Checked the original pain and sleep article links, return to the exact finding, anonymous login prompt and HTTP 401 on activity, drafts, requests, reviews and private graphs.
+
+Deployment · Protected dev then public `demo-20261227-140600` at `7a6424c986917200d5992b0e46f523f3fe5e00ff` on `codex/research-integration`, schema 053 → 054. Verified indexes and matching row fingerprints across seven scientific tables (27,140 relations and 3,430 sources), correction requests and existing draft fields. Both public services healthy. Backup `hyphagraph-20261227T140632Z-pre-demo-20261227-140600.dump` read fully. Previous deployment `demo-20261227-133442`. Preserve origin links and subsequent writes before any downgrade.
 
 ## Private correction drafts · 27 December 2026 UTC
 

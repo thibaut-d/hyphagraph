@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { ErrorCode } from '../../utils/errorHandler';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
@@ -17,7 +18,7 @@ import { researchGraphs } from '../../api/researchGraphs';
 import { findingRequests, type FindingRequest } from '../../api/findingRequests';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
-import { FrozenEvidence, RecordedField } from './Contribute';
+import { ChangedFocus, FrozenEvidence, RecordedField } from './Contribute';
 import { ResolvedSummary } from './WorkSummary';
 import { RequestReview } from './RequestReview';
 import { GraphPreparation } from './GraphPreparation';
@@ -107,7 +108,12 @@ export function Requests({ preparing, id }: { preparing: boolean; id?: string })
   if (id) {
     const item = items.find((r) => r.id === id);
     return item ? (
-      <RequestDetail item={item} reload={list.reload} />
+      <RequestDetail
+        key={item.id}
+        item={item}
+        reload={list.reload}
+        previous={items.find((other) => other.id === item.previous_request_id)}
+      />
     ) : (
       <Alert severity="warning">{t('research.invalid')}</Alert>
     );
@@ -144,7 +150,70 @@ export function Requests({ preparing, id }: { preparing: boolean; id?: string })
   );
 }
 
-function RequestDetail({ item, reload }: { item: FindingRequest; reload: () => Promise<void> }) {
+function Revise({ item }: { item: FindingRequest }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState('');
+  const revision = item.evidence.pin.revision;
+  const activity = useAsyncResource({
+    deps: [revision],
+    load: () => findingRequests.activity(revision),
+  });
+  async function revise() {
+    setBusy(true);
+    setFailure('');
+    try {
+      const draft = await findingRequests.revise(item.id);
+      navigate('/?prepare=&draft=' + draft.id);
+    } catch (error) {
+      const code = error && typeof error === 'object' && 'code' in error ? error.code : null;
+      setFailure(
+        code === ErrorCode.VALIDATION_ERROR
+          ? 'draftCorrection.changed'
+          : code === ErrorCode.DATABASE_CONSTRAINT_VIOLATION
+            ? 'draftCorrection.conflict'
+            : 'draftCorrection.failed',
+      );
+      setBusy(false);
+    }
+  }
+  if (!activity.data || activity.loading) return <ReadingState request={activity} />;
+  const { draft_version, request_id } = activity.data;
+  if (request_id && request_id !== item.id)
+    return (
+      <Button component={RouterLink} to={'/?prepare=&request=' + request_id}>
+        {t('correctionReply.latest')}
+      </Button>
+    );
+  if (draft_version)
+    return (
+      <Button component={RouterLink} to={'/?prepare=&draft=' + draft_version}>
+        {t('draftCorrection.continue')}
+      </Button>
+    );
+  return (
+    <Stack gap={1} mt={1.5}>
+      <Button variant="contained" disabled={busy} onClick={revise}>
+        {t('correctionReply.revise')}
+      </Button>
+      <Typography variant="body2" color="text.secondary">
+        {t('correctionReply.hint')}
+      </Typography>
+      {failure && <Alert severity="error">{t(failure)}</Alert>}
+    </Stack>
+  );
+}
+
+function RequestDetail({
+  item,
+  previous,
+  reload,
+}: {
+  item: FindingRequest;
+  previous?: FindingRequest;
+  reload: () => Promise<void>;
+}) {
   const { t, i18n } = useTranslation();
   const [value, setValue] = useState('');
   const [busy, setBusy] = useState(false);
@@ -165,27 +234,76 @@ function RequestDetail({ item, reload }: { item: FindingRequest; reload: () => P
       <Typography variant="h4" component="h1">
         {t('journeys.requests')}
       </Typography>
-      <Alert severity="info">{t('journeys.frozen')}</Alert>
+      {item.response && (
+        <SectionCard title={t('journeys.answered')}>
+          <Typography sx={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>
+            {item.response}
+          </Typography>
+          {item.answered_at && (
+            <Typography variant="body2">
+              {new Date(item.answered_at).toLocaleString(i18n.language)}
+            </Typography>
+          )}
+          {!item.received && <Revise item={item} />}
+        </SectionCard>
+      )}
       <SectionCard>
         <Stack gap={1.5}>
           <Typography color="primary" fontWeight={700}>
-            {t(item.received ? 'reviewGraph.received' : 'reviewGraph.sent')} ·{' '}
+            {t(item.received ? 'correctionReply.incoming' : 'correctionReply.outgoing')} ·{' '}
             {new Date(item.created_at).toLocaleString(i18n.language)}
           </Typography>
+          {previous && (
+            <ChangedFocus before={previous.evidence.focus} after={item.evidence.focus} />
+          )}
           <RecordedField evidence={item.evidence} />
-          {item.proposal && (
+          {previous?.proposal && previous.proposal !== item.proposal && (
+            <Stack sx={{ overflowWrap: 'anywhere' }}>
+              <Typography variant="body2" color="text.secondary" fontWeight={700}>
+                {t('correctionReply.before')}
+              </Typography>
+              <Typography>{previous.proposal}</Typography>
+            </Stack>
+          )}
+          {(item.proposal || previous?.proposal) && (
             <Stack
               gap={0.25}
               sx={{ borderLeft: 3, borderColor: 'primary.main', pl: 1.5, overflowWrap: 'anywhere' }}
             >
               <Typography variant="body2" fontWeight={700} color="primary">
-                {t('journeys.suggestion')}
+                {t(
+                  previous && previous.proposal !== item.proposal
+                    ? 'correctionReply.after'
+                    : 'journeys.suggestion',
+                )}
               </Typography>
-              <Typography>{item.proposal}</Typography>
+              <Typography>{item.proposal ?? t('correctionReply.withdrawn')}</Typography>
+            </Stack>
+          )}
+          {previous && previous.reason !== item.reason && (
+            <Stack sx={{ overflowWrap: 'anywhere' }}>
+              <Typography variant="body2" color="text.secondary" fontWeight={700}>
+                {t('correctionReply.questionBefore')}
+              </Typography>
+              <Typography>{previous.reason}</Typography>
+              <Typography variant="body2" mt={1} color="primary" fontWeight={700}>
+                {t('correctionReply.questionAfter')}
+              </Typography>
             </Stack>
           )}
           <Typography sx={{ overflowWrap: 'anywhere', whiteSpace: 'pre-line' }}>
             {item.reason}
+          </Typography>
+          {previous && (
+            <Button
+              component={RouterLink}
+              to={(item.received ? '/?review=' : '/?prepare=') + '&request=' + previous.id}
+            >
+              {t('correctionReply.exchange')}
+            </Button>
+          )}
+          <Typography variant="body2" color="text.secondary">
+            {t('journeys.frozen')}
           </Typography>
           <Divider />
           <FrozenEvidence evidence={item.evidence} />
@@ -200,36 +318,28 @@ function RequestDetail({ item, reload }: { item: FindingRequest; reload: () => P
           </Button>
         </Stack>
       </SectionCard>
-      {item.response ? (
-        <SectionCard title={t('journeys.answered')}>
-          <Typography>{item.response}</Typography>
-          {item.answered_at && (
-            <Typography variant="body2">
-              {new Date(item.answered_at).toLocaleString(i18n.language)}
-            </Typography>
-          )}
-        </SectionCard>
-      ) : item.received ? (
-        <SectionCard>
-          <Stack gap={2}>
-            <TextField
-              multiline
-              minRows={2}
-              label={t('journeys.reply')}
-              disabled={busy}
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-              slotProps={{ htmlInput: { maxLength: 1500 } }}
-            />
-            {failed && <Alert severity="error">{t('reviewGraph.retry')}</Alert>}
-            <Button variant="contained" disabled={busy || !value.trim()} onClick={send}>
-              {t('journeys.respond')}
-            </Button>
-          </Stack>
-        </SectionCard>
-      ) : (
-        <Typography>{t('reviewGraph.waiting')}</Typography>
-      )}
+      {!item.response &&
+        (item.received ? (
+          <SectionCard>
+            <Stack gap={2}>
+              <TextField
+                multiline
+                minRows={2}
+                label={t('journeys.reply')}
+                disabled={busy}
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                slotProps={{ htmlInput: { maxLength: 1500 } }}
+              />
+              {failed && <Alert severity="error">{t('reviewGraph.retry')}</Alert>}
+              <Button variant="contained" disabled={busy || !value.trim()} onClick={send}>
+                {t('journeys.respond')}
+              </Button>
+            </Stack>
+          </SectionCard>
+        ) : (
+          <Typography>{t('reviewGraph.waiting')}</Typography>
+        ))}
     </>
   );
 }

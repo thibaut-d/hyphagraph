@@ -72,6 +72,7 @@ class FindingDraft(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "finding_drafts"
     __table_args__ = (
         UniqueConstraint("draft_id", "number", name="uq_finding_draft_version"),
+        Index("ix_finding_draft_submission", "request_id", unique=True),
         Index(
             "uq_current_finding_draft",
             "author_id",
@@ -92,6 +93,7 @@ class FindingDraft(Base, UUIDMixin, TimestampMixin):
     request_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("finding_requests.id", ondelete="SET NULL")
     )
+    based_on_request_id: Mapped[UUID | None] = mapped_column(ForeignKey("finding_requests.id"))
 
 
 class FindingRequest(Base, UUIDMixin, TimestampMixin):

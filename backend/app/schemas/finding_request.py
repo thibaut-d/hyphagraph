@@ -64,7 +64,15 @@ class DraftSend(Schema):
     reviewer_id: UUID
 
 
+class Activity(Schema):
+    draft_version: UUID | None
+    draft_number: int | None
+    request_id: UUID | None
+    answered: bool
+
+
 class DraftRead(Schema):
+    based_on_request_id: UUID | None = None
     id: UUID
     draft_id: UUID
     number: int
@@ -80,6 +88,7 @@ class Reply(Schema):
 
 
 class RequestRead(Schema):
+    previous_request_id: UUID | None = None
     id: UUID
     author_id: UUID | None
     reviewer_id: UUID | None

@@ -389,6 +389,27 @@
     "send": "Submit proposal",
     "stale": "Action unavailable. Refresh and check revisions, evidence and access."
   },
+  "correctionReply": {
+    "incoming": "Request received",
+    "outgoing": "Request sent",
+    "focusChange": "Focus changed from “{{before}}” to “{{after}}”.",
+    "received": "Your reviewer replied.",
+    "read": "Read reply",
+    "pending": "View my request",
+    "independent": "Suggest a separate correction",
+    "feedback": "Reviewer feedback",
+    "exchange": "View previous exchange",
+    "editFirst": "Change your question or suggestion and save before resubmitting.",
+    "private": "Choose a reviewer for this version. A different reviewer cannot see the previous exchange.",
+    "revise": "Revise my suggestion",
+    "hint": "Start a private draft with your original wording. Choose a reviewer when you send it.",
+    "latest": "View latest request",
+    "before": "Previous suggestion",
+    "after": "Revised suggestion",
+    "withdrawn": "Suggestion withdrawn",
+    "questionBefore": "Previous question",
+    "questionAfter": "Revised question"
+  },
   "draftCorrection": {
     "start": "Draft a correction privately or send it to a reviewer.",
     "continue": "Resume my draft",

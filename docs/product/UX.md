@@ -25,6 +25,15 @@ Save edits before sending a specific version. Submission requires an explicitly 
 2. Open the same result with a different account. Confirm that neither the shortcut nor the draft appears. Return as the author in a fresh session. Edit the wording, save and reload. Check the first wording under Previous versions.
 3. Send the second version to the other test account. Inspect table 2, row 9, column 4 and compare the extracted timing with the proposal. Only the submitted wording and original evidence should reach the reviewer. Reply with an explicit test label, confirm receipt in Prepare and verify the live result remains unchanged.
 
+### Revising a proposal after feedback
+
+1. Return to the same finding and choose Contribute. A pending request opens directly. After a reply, the author can read the response or start an independent correction. A current private draft takes priority. Prepare retains the earlier exchanges.
+2. Open the response and choose Revise my suggestion. The private draft retains the field, evidence, question and proposed wording. The reviewer feedback is separate and the recipient starts empty. A superseded response links to the latest request.
+3. Edit the question or proposed wording, save and explicitly choose a reviewer. Changing just the selected field is insufficient. A change to the recorded evidence blocks resubmission. Use the current result to start a fresh assessment.
+4. Review shows the extracted value, earlier and revised wording where different, and a link to the previous exchange. The server exposes the link only to participants in both rounds. A new recipient sees the new request and its evidence alone. Authors must still check any text they choose to paste.
+
+A reply closes one request. It cannot change a scientific assertion, validate a clinical card or authorize reuse. Test on protected dev with disposable accounts. Public checks are read-only.
+
 ### Checking one extracted field
 
 The sender chooses the whole result or an available measure, comparator or time point. Display the selected value unchanged beside the proposal in the private exchange. Preserve the source and relation revision IDs, source title, original assertion, the three context strings, statistical support and the available evidence pointer in the same request. The server rebuilds the preview before sending and rejects drift. Only the sender chooses the field and the proposed change. Missing fields are unavailable as targets. A general request remains possible.

@@ -46,7 +46,7 @@ The authenticated `GET` and `POST` routes under `/api/research-graphs/{id}/versi
 
 The public reader uses `GET /api/physician/publications?entry=treatment` for one entry or `GET /api/physician/publications?topic=<entity UUID>` for one subject. Both queries run the same publication and evidence checks. When a second concept is selected, the reader only links cards whose cited relations all occur in that context. The question and version lead to the exact publication. Topic pairs for worked examples come from the example itself. Older links in either order remain usable, while a changed edition requires a new selection.
 
-The existing signed-in card commands handle publication and withdrawal. Apply [migration 058](../architecture/DATABASE_SCHEMA.md#reviewer-verification-for-a-submitted-text-058) before running this reader. No DoloClic data transfer occurs.
+The existing signed-in card commands handle publication and withdrawal. The combined reader uses [migration 059](../architecture/DATABASE_SCHEMA.md#joining-correction-history-and-reviewer-checks-059) including [reviewer verification](../architecture/DATABASE_SCHEMA.md#reviewer-verification-for-a-submitted-text-058). No DoloClic data transfer occurs.
 
 ## Verify a reviewer
 
