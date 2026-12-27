@@ -1,0 +1,204 @@
+{
+  "compilationSha256": "e50f4c3b3218fe318ad1eb676b17f4a843c89fcae516284433fdae624624156b",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "trunk-flexor-endurance",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "NG59 · 2016",
+      "title": "Low back pain and sciatica in over 16s: assessment and management",
+      "url": "https://www.nice.org.uk/guidance/NG59/chapter/Recommendations",
+      "locator": "NG59 · 1.2.11 · Electrotherapies · 2016",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande de ne pas proposer la TENS pour la lombalgie, avec ou sans sciatique.",
+        "en": "NICE recommends against offering TENS for low back pain with or without sciatica."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "trunk-extensor-endurance",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "NG59 · 2016",
+      "title": "Low back pain and sciatica in over 16s: assessment and management",
+      "url": "https://www.nice.org.uk/guidance/NG59/chapter/Recommendations",
+      "locator": "NG59 · 1.2.11 · Electrotherapies · 2016",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande de ne pas proposer la TENS pour la lombalgie, avec ou sans sciatique.",
+        "en": "NICE recommends against offering TENS for low back pain with or without sciatica."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "dizziness",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Le passage sur les thérapies cognitives ne traite pas des effets des gabapentinoïdes.",
+        "en": "The cognitive therapy passage does not address gabapentinoid effects."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "gabapentin",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Le passage sur les thérapies cognitives ne traite pas des effets des gabapentinoïdes.",
+        "en": "The cognitive therapy passage does not address gabapentinoid effects."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "cognitive-functional-therapy",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "fear-avoidance-beliefs",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "transcutaneous-electrical-nerve-stimulation",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "NG59 · 2016",
+      "title": "Low back pain and sciatica in over 16s: assessment and management",
+      "url": "https://www.nice.org.uk/guidance/NG59/chapter/Recommendations",
+      "locator": "NG59 · 1.2.11 · Electrotherapies · 2016",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande de ne pas proposer la TENS pour la lombalgie, avec ou sans sciatique.",
+        "en": "NICE recommends against offering TENS for low back pain with or without sciatica."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "pain-neuroscience-education",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "pain-catastrophising",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "center-of-pressure-body-sway",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "center-of-pressure-sway-velocity",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Prise en charge non médicamenteuse · Deuxième intention · TCC (grade B)",
+      "scope": "context",
+      "statement": {
+        "fr": "Pour la lombalgie commune, la HAS envisage les thérapies cognitivo-comportementales en deuxième intention, uniquement avec des exercices supervisés dans une prise en charge multimodale, par des professionnels formés aux TCC de la douleur.",
+        "en": "For non-specific low back pain, HAS considers cognitive behavioural therapy a second-line option only as part of multimodal care including supervised exercise, delivered by professionals trained in CBT for pain."
+      },
+      "limits": {
+        "fr": "Repère clinique distinct. Ce passage ne confirme ni les valeurs ni les comparaisons de la fiche.",
+        "en": "Separate clinical context. This passage does not confirm the values or comparisons on this card."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

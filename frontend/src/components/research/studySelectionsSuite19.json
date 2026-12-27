@@ -1,0 +1,747 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "76f9c357f1a0c56ff7a256940bbbf33853aa917860f62dd49d87010981808292",
+  "topics": [
+    {
+      "slug": "cognitive-therapy-and-education",
+      "entity": "5779fc19-e6c0-441b-b3c6-5bc46770714a",
+      "question": {
+        "fr": "Spondyloarthrite axiale — quel effet de la thérapie cognitive avec éducation sur l’activité et la fonction ?",
+        "en": "Axial spondyloarthritis — what did trials show for cognitive therapy and education?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Le réseau ne met pas en évidence de différence nette avec les soins habituels sur les deux scores.",
+        "en": "Both intervals include zero. The network shows no clear difference from standard care for either score."
+      },
+      "limits": {
+        "fr": "Le réseau associe éducation et thérapie cognitive. Il ne permet pas de distinguer leur contribution respective.",
+        "en": "The network groups education with cognitive therapy. Their respective contributions cannot be isolated."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau associe éducation et thérapie cognitive. Il ne permet pas de distinguer leur contribution respective.",
+          "en": "The network groups education with cognitive therapy. Their respective contributions cannot be isolated."
+        }
+      ],
+      "results": [
+        {
+          "claim": "baeb8ab8da03f01c",
+          "relation": "6f6e4e03-214b-4f14-8645-80cd46f5ccbc",
+          "revision": "139bb69f-b339-4bf5-b665-7041ebde05e6",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 9,
+          "column": 2,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "b39a12110ccea247ffc4c99c134846e7c433915f46764ee93513105c3bcbfb84",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 9 · colonne 2",
+            "en": "Table 1 · row 9 · column 2"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "Activité, BASDAI · différence moyenne de −0,39 (IC à 95 % de −1,10 à 0,30) · I² non rapporté pour cette estimation",
+            "en": "Activity, BASDAI · mean difference −0.39 (95% CI −1.10 to 0.30) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4899e1dd443897b2",
+          "relation": "f0fc8720-1a65-4aaf-8944-aa1afa3f1d23",
+          "revision": "2709cca6-4cc2-4e37-a2e0-4a7f3887cc8c",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 9,
+          "column": 3,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "b39a12110ccea247ffc4c99c134846e7c433915f46764ee93513105c3bcbfb84",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 9 · colonne 3",
+            "en": "Table 1 · row 9 · column 3"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "Fonction, BASFI · différence moyenne de −0,51 (IC à 95 % de −1,11 à 0,05) · I² non rapporté pour cette estimation",
+            "en": "Function, BASFI · mean difference −0.51 (95% CI −1.11 to 0.05) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "high-intensity-interval-exercise",
+      "entity": "f9cc0456-cd52-4446-8032-60f5746fa19d",
+      "question": {
+        "fr": "Spondyloarthrite axiale — l’exercice fractionné intense modifie-t-il la mobilité et la CRP ?",
+        "en": "Axial spondyloarthritis — what did trials show for high-intensity interval exercise?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Le réseau ne met pas en évidence de différence nette avec les soins habituels sur les deux scores.",
+        "en": "Both intervals include zero. The network shows no clear difference from standard care for either score."
+      },
+      "limits": {
+        "fr": "Le réseau combine des essais de durées différentes. Le tableau ne précise pas les unités des marqueurs sanguins.",
+        "en": "The network combines trials of varying duration. The table does not specify blood marker units."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau combine des essais de durées différentes. Le tableau ne précise pas les unités des marqueurs sanguins.",
+          "en": "The network combines trials of varying duration. The table does not specify blood marker units."
+        }
+      ],
+      "results": [
+        {
+          "claim": "30a0dd14ca07576c",
+          "relation": "3b3afd77-df68-44d7-b4e4-dfd1410680fa",
+          "revision": "2aa89b8f-3243-41f9-81aa-52b1e689f169",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 5,
+          "column": 4,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "c6ca1a6a05a2912b4da1424368955d435efa762bbd0334373e5a536a58f7aa1c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 5 · colonne 4",
+            "en": "Table 1 · row 5 · column 4"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "Mobilité, BASMI · différence moyenne de −0,27 (IC à 95 % de −1,29 à 0,76) · I² non rapporté pour cette estimation",
+            "en": "Mobility, BASMI · mean difference −0.27 (95% CI −1.29 to 0.76) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "166ed1276202402a",
+          "relation": "570abac6-75a8-4eb2-bb3d-faaf9e3a837f",
+          "revision": "c94682ba-730b-4231-b4d4-4dc06719d9ba",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 5,
+          "column": 5,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "c6ca1a6a05a2912b4da1424368955d435efa762bbd0334373e5a536a58f7aa1c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 5 · colonne 5",
+            "en": "Table 1 · row 5 · column 5"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "CRP · différence moyenne de −1,00 (IC à 95 % de −3,11 à 1,13) · I² non rapporté pour cette estimation",
+            "en": "CRP · mean difference −1.00 (95% CI −3.11 to 1.13) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "crp",
+      "entity": "2336b246-aede-45c8-9444-6098e4121f9a",
+      "question": {
+        "fr": "Spondyloarthrite axiale — comment évolue la CRP avec l’exercice aérobie ou neuromusculaire ?",
+        "en": "Axial spondyloarthritis — what did trials show for c-reactive protein?"
+      },
+      "answer": {
+        "fr": "Ni l’exercice aérobie ni l’entraînement neuromusculaire ne montrent de différence nette sur ce marqueur par rapport aux soins habituels.",
+        "en": "Neither aerobic exercise nor neuromuscular training shows a clear difference in this marker versus standard care."
+      },
+      "limits": {
+        "fr": "Le réseau combine des essais de durées différentes. Le tableau ne précise pas les unités des marqueurs sanguins.",
+        "en": "The network combines trials of varying duration. The table does not specify blood marker units."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau combine des essais de durées différentes. Le tableau ne précise pas les unités des marqueurs sanguins.",
+          "en": "The network combines trials of varying duration. The table does not specify blood marker units."
+        }
+      ],
+      "results": [
+        {
+          "claim": "34be0dd07bca542d",
+          "relation": "155cea9d-98d0-4166-bf88-edfa89bdd496",
+          "revision": "fac69b16-3ba8-4aee-8a83-96f11fea1e89",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 3,
+          "column": 5,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "b52cbf3fe85a3fbb1d882bb9ed38073889dad3e97301c08d95dd00f9fcf89da0",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 3 · colonne 5",
+            "en": "Table 1 · row 3 · column 5"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "Exercice aérobie · différence moyenne de 1,01 (IC à 95 % de −2,16 à 4,14) · I² non rapporté pour cette estimation",
+            "en": "Aerobic exercise · mean difference 1.01 (95% CI −2.16 to 4.14) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9fdb4b728dbc213c",
+          "relation": "47e6413f-58df-4816-b8c7-dec49eb42c75",
+          "revision": "3c8f3fef-28d1-47b2-a7af-ad8f9f2cf58f",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 6,
+          "column": 5,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "e0edf80d90194b82b171eedba8b54b5716f492ca81c67b1476eb5f180e3a9b60",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 6 · colonne 5",
+            "en": "Table 1 · row 6 · column 5"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "Entraînement neuromusculaire · différence moyenne de 3,14 (IC à 95 % de −3,25 à 9,64) · I² non rapporté pour cette estimation",
+            "en": "Neuromuscular training · mean difference 3.14 (95% CI −3.25 to 9.64) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "conventional-exercise-therapy",
+      "entity": "acaee9df-c54d-48d1-84ba-e763cd2c12a7",
+      "question": {
+        "fr": "Spondyloarthrite axiale — les exercices classiques modifient-ils les marqueurs inflammatoires ?",
+        "en": "Axial spondyloarthritis — what did trials show for conventional exercise?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Le réseau ne met pas en évidence de différence nette avec les soins habituels sur les deux scores.",
+        "en": "Both intervals include zero. The network shows no clear difference from standard care for either score."
+      },
+      "limits": {
+        "fr": "Le réseau combine des essais de durées différentes. Le tableau ne précise pas les unités des marqueurs sanguins.",
+        "en": "The network combines trials of varying duration. The table does not specify blood marker units."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau combine des essais de durées différentes. Le tableau ne précise pas les unités des marqueurs sanguins.",
+          "en": "The network combines trials of varying duration. The table does not specify blood marker units."
+        }
+      ],
+      "results": [
+        {
+          "claim": "27e6753dbf02d0c3",
+          "relation": "fef75f19-2c1e-4122-ae8b-360b3b38bd66",
+          "revision": "0d4cf2f5-36bf-4a25-862e-dfd9d7343903",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 7,
+          "column": 5,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "602d9a8e0e7497df63396577cc5f70be8c4abec9fb2fc3cf646e66161d35951c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 7 · colonne 5",
+            "en": "Table 1 · row 7 · column 5"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "CRP · différence moyenne de 1,47 (IC à 95 % de −1,79 à 4,88) · I² non rapporté pour cette estimation",
+            "en": "CRP · mean difference 1.47 (95% CI −1.79 to 4.88) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4608ce3cbed8c557",
+          "relation": "4cdf6fed-c5f1-4c52-aadd-1a3f851a2b9a",
+          "revision": "26275c35-86fd-4797-96bb-4ab276188b9c",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 7,
+          "column": 6,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "602d9a8e0e7497df63396577cc5f70be8c4abec9fb2fc3cf646e66161d35951c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 7 · colonne 6",
+            "en": "Table 1 · row 7 · column 6"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "Vitesse de sédimentation · différence moyenne de −3,84 (IC à 95 % de −18,40 à 10,87) · I² non rapporté pour cette estimation",
+            "en": "ESR · mean difference −3.84 (95% CI −18.40 to 10.87) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "erythrocyte-sedimentation-rate",
+      "entity": "1a2caa86-ee6b-4b9f-9eb6-5108df7ddaaa",
+      "question": {
+        "fr": "Spondyloarthrite axiale — comment évolue la vitesse de sédimentation avec l’exercice ?",
+        "en": "Axial spondyloarthritis — what did trials show for erythrocyte sedimentation rate?"
+      },
+      "answer": {
+        "fr": "Ni l’exercice aérobie ni l’entraînement neuromusculaire ne montrent de différence nette sur ce marqueur par rapport aux soins habituels.",
+        "en": "Neither aerobic exercise nor neuromuscular training shows a clear difference in this marker versus standard care."
+      },
+      "limits": {
+        "fr": "Le réseau combine des essais de durées différentes. Le tableau ne précise pas les unités des marqueurs sanguins.",
+        "en": "The network combines trials of varying duration. The table does not specify blood marker units."
+      },
+      "alerts": [
+        {
+          "fr": "Le réseau combine des essais de durées différentes. Le tableau ne précise pas les unités des marqueurs sanguins.",
+          "en": "The network combines trials of varying duration. The table does not specify blood marker units."
+        }
+      ],
+      "results": [
+        {
+          "claim": "10c1d671fcf61521",
+          "relation": "7bd4c51f-3ded-456a-b992-d028602fbb64",
+          "revision": "9c4d4aa8-5b84-4d6c-80a7-c825c31892af",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 3,
+          "column": 6,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "b52cbf3fe85a3fbb1d882bb9ed38073889dad3e97301c08d95dd00f9fcf89da0",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 3 · colonne 6",
+            "en": "Table 1 · row 3 · column 6"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "Exercice aérobie · différence moyenne de −16,24 (IC à 95 % de −44,06 à 12,35) · I² non rapporté pour cette estimation",
+            "en": "Aerobic exercise · mean difference −16.24 (95% CI −44.06 to 12.35) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "6a33ffdae04d7655",
+          "relation": "04ae0c82-a739-4ae6-aaef-1ca5e0cdc04f",
+          "revision": "17e04998-7d22-49c4-b16a-ff3a03999e2f",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 6,
+          "column": 6,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "e0edf80d90194b82b171eedba8b54b5716f492ca81c67b1476eb5f180e3a9b60",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · ligne 6 · colonne 6",
+            "en": "Table 1 · row 6 · column 6"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "Entraînement neuromusculaire · différence moyenne de −5,12 (IC à 95 % de −18,55 à 8,27) · I² non rapporté pour cette estimation",
+            "en": "Neuromuscular training · mean difference −5.12 (95% CI −18.55 to 8.27) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "absenteeism",
+      "entity": "336dec83-8c28-4be2-9dca-8e652a8421cb",
+      "question": {
+        "fr": "Spondyloarthrite axiale — absentéisme, comment évolue le score WPAI sous traitement de fond ciblé ?",
+        "en": "Axial spondyloarthritis — how did the WPAI score for absenteeism change on targeted therapy?"
+      },
+      "answer": {
+        "fr": "L’absentéisme moyen diminue sous traitement et varie peu dans le bras placebo. Les bras sont analysés séparément.",
+        "en": "Average absenteeism decreased on treatment and changed little on placebo. Arms were analysed separately."
+      },
+      "limits": {
+        "fr": "Les variations du questionnaire WPAI sont calculées séparément. La revue ne teste pas ici la différence entre les bras.",
+        "en": "WPAI changes were pooled separately. The review does not test the difference between arms here."
+      },
+      "alerts": [
+        {
+          "fr": "Les variations du questionnaire WPAI sont calculées séparément. La revue ne teste pas ici la différence entre les bras.",
+          "en": "WPAI changes were pooled separately. The review does not test the difference between arms here."
+        }
+      ],
+      "results": [
+        {
+          "claim": "966a88bf9dd54742",
+          "relation": "9369a39a-d9ca-4bc4-be89-57f7b2a592a7",
+          "revision": "b31df801-1e78-4f76-a697-66b5dee05fc0",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "block": "s3-2-2",
+          "position": 2,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "172186337bd1b34fd8010e79aceb57da8789540ab37162c9d0044d6d3a5e1424",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 3",
+            "en": "Figure 3"
+          },
+          "comparator": {
+            "fr": "Valeur initiale dans chaque bras",
+            "en": "Baseline within each arm"
+          },
+          "timeframe": {
+            "fr": "Semaines 12 à 16",
+            "en": "Weeks 12 to 16"
+          },
+          "finding": {
+            "fr": "Traitements de fond biologiques ou synthétiques ciblés · variation du score en points de pourcentage de −3,0 (IC à 95 % de −5,7 à −0,2) · I² = 52,8 %",
+            "en": "Biologic or targeted synthetic DMARDs · score change in percentage points −3.0 (95% CI −5.7 to −0.2) · I² = 52.8%"
+          },
+          "i2": 52.8
+        },
+        {
+          "claim": "82ed1a2a95e7a455",
+          "relation": "71a4610e-dccb-4a33-acd7-d2f4db8ef288",
+          "revision": "d25f45f7-207b-48c5-a73d-1aa1b13b55da",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "block": "s3-2-2",
+          "position": 2,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "172186337bd1b34fd8010e79aceb57da8789540ab37162c9d0044d6d3a5e1424",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 3",
+            "en": "Figure 3"
+          },
+          "comparator": {
+            "fr": "Valeur initiale dans chaque bras",
+            "en": "Baseline within each arm"
+          },
+          "timeframe": {
+            "fr": "Semaines 12 à 16",
+            "en": "Weeks 12 to 16"
+          },
+          "finding": {
+            "fr": "Placebo · variation du score en points de pourcentage de 0,01 (IC à 95 % de −2,0 à 2,1) · I² = 0 %",
+            "en": "Placebo · score change in percentage points 0.01 (95% CI −2.0 to 2.1) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "presenteeism",
+      "entity": "691a2712-b474-4e58-9ac0-4e6a43df91a2",
+      "question": {
+        "fr": "Spondyloarthrite axiale — présentéisme, comment évolue le score WPAI sous traitement de fond ciblé ?",
+        "en": "Axial spondyloarthritis — how did the WPAI score for presenteeism change on targeted therapy?"
+      },
+      "answer": {
+        "fr": "Le retentissement moyen diminue dans les deux bras, avec une baisse numérique plus importante sous traitement actif.",
+        "en": "Average impairment decreased in both arms, with a numerically larger reduction on active treatment."
+      },
+      "limits": {
+        "fr": "Les variations du questionnaire WPAI sont calculées séparément. La revue ne teste pas ici la différence entre les bras.",
+        "en": "WPAI changes were pooled separately. The review does not test the difference between arms here."
+      },
+      "alerts": [
+        {
+          "fr": "Les variations du questionnaire WPAI sont calculées séparément. La revue ne teste pas ici la différence entre les bras.",
+          "en": "WPAI changes were pooled separately. The review does not test the difference between arms here."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2f92960b81911a74",
+          "relation": "4e0a90a6-a009-41e3-8b4c-a6637f14712b",
+          "revision": "b618a2cb-ba62-4e1c-ab00-2ffe1a65af9c",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "block": "s3-2-3",
+          "position": 2,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "a6f966a83ec73483dba97ee54d2ad6589589af890131ac3b0875484428de3f17",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4",
+            "en": "Figure 4"
+          },
+          "comparator": {
+            "fr": "Valeur initiale dans chaque bras",
+            "en": "Baseline within each arm"
+          },
+          "timeframe": {
+            "fr": "Semaines 12 à 16",
+            "en": "Weeks 12 to 16"
+          },
+          "finding": {
+            "fr": "Traitements de fond biologiques ou synthétiques ciblés · variation du score en points de pourcentage de −21,5 (IC à 95 % de −23,6 à −19,4) · I² = 0 %",
+            "en": "Biologic or targeted synthetic DMARDs · score change in percentage points −21.5 (95% CI −23.6 to −19.4) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "c6defacae2bfa200",
+          "relation": "e27e0d2f-a820-4d2f-b5af-224ed4e0ed45",
+          "revision": "dae1ea06-2495-4792-81d6-b226fdfdd26f",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "block": "s3-2-3",
+          "position": 2,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "a6f966a83ec73483dba97ee54d2ad6589589af890131ac3b0875484428de3f17",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 4",
+            "en": "Figure 4"
+          },
+          "comparator": {
+            "fr": "Valeur initiale dans chaque bras",
+            "en": "Baseline within each arm"
+          },
+          "timeframe": {
+            "fr": "Semaines 12 à 16",
+            "en": "Weeks 12 to 16"
+          },
+          "finding": {
+            "fr": "Placebo · variation du score en points de pourcentage de −12,7 (IC à 95 % de −17,7 à −7,7) · I² = 70,79 %",
+            "en": "Placebo · score change in percentage points −12.7 (95% CI −17.7 to −7.7) · I² = 70.79%"
+          },
+          "i2": 70.79
+        }
+      ]
+    },
+    {
+      "slug": "activity-impairment",
+      "entity": "17263ba6-8ceb-4ffd-a73b-fdbb30ba5e3f",
+      "question": {
+        "fr": "Spondyloarthrite axiale — limitation des activités, comment évolue le score WPAI sous traitement de fond ciblé ?",
+        "en": "Axial spondyloarthritis — how did the WPAI score for activity impairment change on targeted therapy?"
+      },
+      "answer": {
+        "fr": "Le retentissement moyen diminue dans les deux bras, avec une baisse numérique plus importante sous traitement actif.",
+        "en": "Average impairment decreased in both arms, with a numerically larger reduction on active treatment."
+      },
+      "limits": {
+        "fr": "Les variations du questionnaire WPAI sont calculées séparément. La revue ne teste pas ici la différence entre les bras.",
+        "en": "WPAI changes were pooled separately. The review does not test the difference between arms here."
+      },
+      "alerts": [
+        {
+          "fr": "La figure 5A affiche une valeur individuelle hors intervalle. Seule la moyenne groupée concordante avec le texte est reprise.",
+          "en": "Figure 5A prints an individual value outside its interval. Only the pooled result consistent with the text is shown."
+        },
+        {
+          "fr": "Les variations du questionnaire WPAI sont calculées séparément. La revue ne teste pas ici la différence entre les bras.",
+          "en": "WPAI changes were pooled separately. The review does not test the difference between arms here."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a801048a6c86781b",
+          "relation": "ca3a4197-62bd-484e-be99-71ac76e00010",
+          "revision": "b88054e8-c5eb-41d8-80d6-195829d16285",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "block": "s3-2-4",
+          "position": 2,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "b421602d6983989b1f62eac4a7a1216d127c873db3ca228cd40dc73fcb655e9e",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 5",
+            "en": "Figure 5"
+          },
+          "comparator": {
+            "fr": "Valeur initiale dans chaque bras",
+            "en": "Baseline within each arm"
+          },
+          "timeframe": {
+            "fr": "Semaines 12 à 16",
+            "en": "Weeks 12 to 16"
+          },
+          "finding": {
+            "fr": "Traitements de fond biologiques ou synthétiques ciblés · variation du score en points de pourcentage de −21,8 (IC à 95 % de −23,3 à −20,3) · I² = 0 %",
+            "en": "Biologic or targeted synthetic DMARDs · score change in percentage points −21.8 (95% CI −23.3 to −20.3) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "a24b83dfa39115eb",
+          "relation": "fc8b614d-9cab-4cd1-ab65-b7b722817cb0",
+          "revision": "431a3cff-a96a-4aaa-919a-cf06b30e1023",
+          "source": "7a3ab00d-37dc-4afb-aac0-e414cbe938eb",
+          "sourceRevision": "338b8ba5-5617-4713-aed5-4f966a01e548",
+          "pmid": "38035757",
+          "pmcid": "PMC10689353",
+          "block": "s3-2-4",
+          "position": 2,
+          "column": null,
+          "document": "15c30b071a1e4c15dc34868114f8088d50c0b56c15220cce0908f5cd78eaa916",
+          "excerpt": "b421602d6983989b1f62eac4a7a1216d127c873db3ca228cd40dc73fcb655e9e",
+          "direction": "neutral",
+          "author": "Rudwaleit",
+          "year": "2023",
+          "locator": {
+            "fr": "Figure 5",
+            "en": "Figure 5"
+          },
+          "comparator": {
+            "fr": "Valeur initiale dans chaque bras",
+            "en": "Baseline within each arm"
+          },
+          "timeframe": {
+            "fr": "Semaines 12 à 16",
+            "en": "Weeks 12 to 16"
+          },
+          "finding": {
+            "fr": "Placebo · variation du score en points de pourcentage de −11,2 (IC à 95 % de −14,0 à −8,3) · I² = 59,59 %",
+            "en": "Placebo · score change in percentage points −11.2 (95% CI −14.0 to −8.3) · I² = 59.59%"
+          },
+          "i2": 59.59
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "compilationSha256": "e82bb137f98e6ac8e5ab1663e8605a7c06a891db73cd8a1f97a91a8e363780b0",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "treatment-related-adverse-events",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Le résumé réglementaire ne fournit pas les rapports de risques par dose retenus ici.",
+        "en": "Product information does not supply these dose-specific risk ratios."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "urinary-tract-infection",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Le résumé réglementaire ne fournit pas les rapports de risques par dose retenus ici.",
+        "en": "Product information does not supply these dose-specific risk ratios."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "nasopharyngitis",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Le résumé réglementaire ne fournit pas les rapports de risques par dose retenus ici.",
+        "en": "Product information does not supply these dose-specific risk ratios."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "upper-respiratory-tract-infection",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Le résumé réglementaire ne fournit pas les rapports de risques par dose retenus ici.",
+        "en": "Product information does not supply these dose-specific risk ratios."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "slug": "yoga",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
+        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+      },
+      "limits": {
+        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
+        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mind-body-exercise",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
+        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+      },
+      "limits": {
+        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
+        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "tai-chi",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
+        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+      },
+      "limits": {
+        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
+        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mbr-work-conditioning",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
+        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+      },
+      "limits": {
+        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
+        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mbr-behavioral",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
+        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+      },
+      "limits": {
+        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
+        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "mbr-education",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2019-03",
+      "title": "Prise en charge du patient présentant une lombalgie commune",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+      "locator": "p. 5 · Première intention · Activités physiques adaptées et activités sportives",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS place l’activité physique adaptée en première intention. Elle décrit une progression par étapes, avec des séances fractionnées selon les préférences de la personne.",
+        "en": "HAS lists adapted physical activity as a first-line option, with gradual progression and activity split into shorter bouts according to personal preference."
+      },
+      "limits": {
+        "fr": "Le contexte général sur l’activité physique ne classe pas ces programmes et ne chiffre pas ces écarts.",
+        "en": "General physical activity guidance does not rank these programmes or quantify these differences."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

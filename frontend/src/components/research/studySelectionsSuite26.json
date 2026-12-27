@@ -1,0 +1,1019 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "8feba4e9f61d75208d0a406bb79883c55d7207feea3ddae1602e8582d1f0b6b9",
+  "topics": [
+    {
+      "slug": "traditional-chinese-herbal-medicine",
+      "entity": "a0f789db-b500-4821-8918-ade78d7d8fc9",
+      "question": {
+        "fr": "Fatigue chronique — que rapportent les essais de phytothérapie chinoise sur la fatigue et les symptômes psychologiques ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal trials report for fatigue and psychological symptoms?"
+      },
+      "answer": {
+        "fr": "Les deux scores sont plus bas sous phytothérapie seule. Les résultats sur la fatigue varient fortement entre essais.",
+        "en": "Both scores were lower with herbal treatment alone. Fatigue findings varied greatly across trials."
+      },
+      "limits": {
+        "fr": "Préparations et durées diverses, parfois plus de 60 jours. Ces résultats ne valent pas pour un produit précis.",
+        "en": "Formulations and durations varied, sometimes exceeding 60 days. Findings cannot be assigned to a specific product."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations et durées diverses, parfois plus de 60 jours. Ces résultats ne valent pas pour un produit précis.",
+          "en": "Formulations and durations varied, sometimes exceeding 60 days. Findings cannot be assigned to a specific product."
+        }
+      ],
+      "results": [
+        {
+          "claim": "d9f0fe84c45818b6",
+          "relation": "4eaec881-e87f-4aa3-b00c-ac4e94ce24e8",
+          "revision": "7f0091e0-e109-4987-be9c-ed4fb239b56d",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "block": "T4",
+          "position": 11,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "e17efa04a6608cc726f038f548e696fff487e32bad49e0671bf20b0a095d6283",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 11 · colonne 4",
+            "en": "TABLE 4 · row 11 · column 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Fatigue (FAI) · différence moyenne pondérée de −15,49 (IC à 95 % de −28,39 à −2,60) · I² = 99,6 %",
+            "en": "Fatigue (FAI) · weighted mean difference −15.49 (95% CI −28.39 to −2.60) · I² = 99.6%"
+          },
+          "i2": 99.6
+        },
+        {
+          "claim": "ed9a6397343625ae",
+          "relation": "cca8651d-718d-4765-88f7-a9316f0a8cc3",
+          "revision": "ef0df8f4-c4c3-44d5-aa5b-aa325339c2f7",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "block": "T4",
+          "position": 18,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "bcf43de128d4727eaf4b79cc773eebf80e5b52bc5e91cf1a617f25addda32fa0",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 18 · colonne 4",
+            "en": "TABLE 4 · row 18 · column 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "SCL-90 · différence moyenne pondérée de −9,52 (IC à 95 % de −12,08 à −6,97) · I² = 0 %",
+            "en": "SCL-90 · weighted mean difference −9.52 (95% CI −12.08 to −6.97) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "chalder-fatigue-scale-total-score",
+      "entity": "3c6b0611-5860-4f21-ab22-7de8f3d5f9da",
+      "question": {
+        "fr": "Fatigue chronique — que rapportent les essais de phytothérapie chinoise sur le score de Chalder FS-14 ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal trials report for Chalder FS-14 score?"
+      },
+      "answer": {
+        "fr": "Le score est plus bas avec les plantes seules ou en complément. Les deux stratégies ne sont pas comparées entre elles.",
+        "en": "Scores were lower with herbs alone or as add-on therapy. The strategies were not compared head to head."
+      },
+      "limits": {
+        "fr": "Préparations et durées diverses, parfois plus de 60 jours. Ces résultats ne valent pas pour un produit précis.",
+        "en": "Formulations and durations varied, sometimes exceeding 60 days. Findings cannot be assigned to a specific product."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations et durées diverses, parfois plus de 60 jours. Ces résultats ne valent pas pour un produit précis.",
+          "en": "Formulations and durations varied, sometimes exceeding 60 days. Findings cannot be assigned to a specific product."
+        }
+      ],
+      "results": [
+        {
+          "claim": "0a310780c35e4279",
+          "relation": "e3a3bac2-626d-4dd3-9e5d-bc22d1781cd3",
+          "revision": "d905f170-a10a-4b22-a1d5-4cb98e9bb9ef",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "block": "T4",
+          "position": 2,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "864dff8eee8a3eeb2fda21bf6343ad2e5d8888a5b813930823040da646f4b989",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 2 · colonne 4",
+            "en": "TABLE 4 · row 2 · column 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Plantes seules · différence moyenne pondérée de −1,84 (IC à 95 % de −2,23 à −1,45) · I² = 85,9 %",
+            "en": "Herbs alone · weighted mean difference −1.84 (95% CI −2.23 to −1.45) · I² = 85.9%"
+          },
+          "i2": 85.9
+        },
+        {
+          "claim": "0a310780c35e4279",
+          "relation": "b11a5df0-e6af-474d-9ba7-f68119b12eb0",
+          "revision": "5851a11c-f13d-47bf-a867-fcb6f9476cc1",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "block": "T4",
+          "position": 6,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "44cd70fc9987ba03e14800311477f47edc3d1e790709de15f1ba6c8d00c692bc",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 6 · colonne 4",
+            "en": "TABLE 4 · row 6 · column 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Plantes en complément · différence moyenne pondérée de −1,67 (IC à 95 % de −2,34 à −1,00) · I² = 81,2 %",
+            "en": "Herbs added to usual treatment · weighted mean difference −1.67 (95% CI −2.34 to −1.00) · I² = 81.2%"
+          },
+          "i2": 81.2
+        }
+      ]
+    },
+    {
+      "slug": "cfs-clinical-symptom-score",
+      "entity": "ca8a0414-245e-4a8c-9546-9bf3ca1deb65",
+      "question": {
+        "fr": "Fatigue chronique — que rapportent les essais de phytothérapie chinoise sur le score clinique cumulé ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal trials report for cumulative symptom score?"
+      },
+      "answer": {
+        "fr": "Le score est plus bas avec les plantes seules ou en complément. Les deux stratégies ne sont pas comparées entre elles.",
+        "en": "Scores were lower with herbs alone or as add-on therapy. The strategies were not compared head to head."
+      },
+      "limits": {
+        "fr": "Préparations et durées diverses, parfois plus de 60 jours. Ces résultats ne valent pas pour un produit précis.",
+        "en": "Formulations and durations varied, sometimes exceeding 60 days. Findings cannot be assigned to a specific product."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations et durées diverses, parfois plus de 60 jours. Ces résultats ne valent pas pour un produit précis.",
+          "en": "Formulations and durations varied, sometimes exceeding 60 days. Findings cannot be assigned to a specific product."
+        }
+      ],
+      "results": [
+        {
+          "claim": "4a6b1866696fe2ce",
+          "relation": "123a8eed-500d-4edf-8efb-070a79943055",
+          "revision": "fbdd3ec2-ad74-4f13-8449-36288aa82663",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "block": "T4",
+          "position": 35,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "5ab34436bf4083927cdfb81132dda9408ea9f0e32f6ff85411596712bd1d6605",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 35 · colonne 4",
+            "en": "TABLE 4 · row 35 · column 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Plantes seules · différence moyenne pondérée de −6,60 (IC à 95 % de −7,89 à −5,31) · I² = 96,9 %",
+            "en": "Herbs alone · weighted mean difference −6.60 (95% CI −7.89 to −5.31) · I² = 96.9%"
+          },
+          "i2": 96.9
+        },
+        {
+          "claim": "4a6b1866696fe2ce",
+          "relation": "6dfb320e-7a08-4023-bab2-4ed64296a2f5",
+          "revision": "4ea91608-a458-4da8-9151-8c107c7dc272",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "block": "T4",
+          "position": 39,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "5d64540e71fb91b390caa7dc86535a451aeed77c5697db41c357dca2dbaa222a",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 39 · colonne 4",
+            "en": "TABLE 4 · row 39 · column 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Plantes en complément · différence moyenne pondérée de −2,82 (IC à 95 % de −3,45 à −2,20) · I² = 47,3 %",
+            "en": "Herbs added to usual treatment · weighted mean difference −2.82 (95% CI −3.45 to −2.20) · I² = 47.3%"
+          },
+          "i2": 47.3
+        }
+      ]
+    },
+    {
+      "slug": "total-effective-rate",
+      "entity": "54d202b4-f912-40e4-b666-93153dc80f8f",
+      "question": {
+        "fr": "Fatigue chronique — que rapportent les essais de phytothérapie chinoise sur le taux de réponse composite ?",
+        "en": "Chronic fatigue syndrome — what do Chinese herbal trials report for composite response rate?"
+      },
+      "answer": {
+        "fr": "Le taux de réponse augmente dans les deux analyses. La définition inclut les améliorations partielles.",
+        "en": "Response rates increased in both analyses. Partial improvement counted as response."
+      },
+      "limits": {
+        "fr": "Préparations et durées diverses, parfois plus de 60 jours. Ces résultats ne valent pas pour un produit précis.",
+        "en": "Formulations and durations varied, sometimes exceeding 60 days. Findings cannot be assigned to a specific product."
+      },
+      "alerts": [
+        {
+          "fr": "Préparations et durées diverses, parfois plus de 60 jours. Ces résultats ne valent pas pour un produit précis.",
+          "en": "Formulations and durations varied, sometimes exceeding 60 days. Findings cannot be assigned to a specific product."
+        }
+      ],
+      "results": [
+        {
+          "claim": "25266b8ac0fb21de",
+          "relation": "fa54a7ed-d249-4636-8252-ac97752d0f6f",
+          "revision": "9f8d5816-6151-4662-ad47-2223a8931b53",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "block": "T4",
+          "position": 64,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "99d86c57b844dd243a83bfc481a85b7878ce17fa788282d087dcdc8457a94985",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 64 · colonne 4",
+            "en": "TABLE 4 · row 64 · column 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Plantes seules · risque relatif de 1,43 (IC à 95 % de 1,33 à 1,52) · I² = 76,6 %",
+            "en": "Herbs alone · risk ratio 1.43 (95% CI 1.33 to 1.52) · I² = 76.6%"
+          },
+          "i2": 76.6
+        },
+        {
+          "claim": "25266b8ac0fb21de",
+          "relation": "4673177d-aca4-4d8b-b823-023389307ff4",
+          "revision": "006213ae-9607-4fa3-8380-77c117529aec",
+          "source": "2a9e102b-937b-4f49-9f2b-d9c97cccaf21",
+          "sourceRevision": "aeddfc5c-8679-4301-9981-700dd1788868",
+          "pmid": "36249791",
+          "pmcid": "PMC9557005",
+          "block": "T4",
+          "position": 68,
+          "column": 4,
+          "document": "31e14f2411d04e72c0305233e77ce3dfc58f8ecca5e66edbc46287f87e7fb53e",
+          "excerpt": "7c7024c2dc23a227f17e29ab62544b70685541f20c89c4a564887996cbb03ee9",
+          "direction": "supports",
+          "author": "Zhang",
+          "year": "2022",
+          "locator": {
+            "fr": "TABLE 4 · ligne 68 · colonne 4",
+            "en": "TABLE 4 · row 68 · column 4"
+          },
+          "comparator": {
+            "fr": "Traitement conventionnel seul",
+            "en": "Conventional treatment alone"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Plantes en complément · risque relatif de 1,20 (IC à 95 % de 1,13 à 1,27) · I² = 0 %",
+            "en": "Herbs added to usual treatment · risk ratio 1.20 (95% CI 1.13 to 1.27) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "alosetron",
+      "entity": "e189261f-b895-46e4-a54b-0b8268a86960",
+      "question": {
+        "fr": "Intestin irritable sans constipation et alosétron — quel équilibre entre réponse et constipation ?",
+        "en": "Non-constipated IBS and alosetron — what happens to response and constipation?"
+      },
+      "answer": {
+        "fr": "Amélioration globale et constipation sont toutes deux plus fréquentes que sous placebo.",
+        "en": "Both global improvement and constipation were more frequent than on placebo."
+      },
+      "limits": {
+        "fr": "Réseau surtout féminin. Les auteurs indiquent un intervalle de crédibilité pour la réponse et un IC pour la constipation. Aucune conclusion sur la disponibilité locale.",
+        "en": "Predominantly female network. Authors report a credible interval for response and a CI for constipation. Local availability is not assessed."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau surtout féminin. Les auteurs indiquent un intervalle de crédibilité pour la réponse et un IC pour la constipation. Aucune conclusion sur la disponibilité locale.",
+          "en": "Predominantly female network. Authors report a credible interval for response and a CI for constipation. Local availability is not assessed."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7d1a8957b0c2035a",
+          "relation": "4b3d6be3-7b81-499d-8d87-d14899a0506f",
+          "revision": "1c033499-8067-4ae7-9b4e-c0f104975b5e",
+          "source": "78c2340c-267a-4f93-92f7-6cbace910ada",
+          "sourceRevision": "9585493b-5372-423c-831d-b0cdb8d46c01",
+          "pmid": "34276193",
+          "pmcid": "PMC8276363",
+          "block": "sec2-7",
+          "position": 1,
+          "column": null,
+          "document": "4bc8c94463e7dd210ea96c752397ac5ed12343e45864ce9688fd76b61725dbb3",
+          "excerpt": "f7f330993d3a73e5d6938e5344b9dce832c31ff0d0a63cf4805a9bfce5da7f22",
+          "direction": "supports",
+          "author": "Rokkas",
+          "year": "2021",
+          "locator": {
+            "fr": "Network plots · ¶ 1",
+            "en": "Network plots · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Amélioration globale · rapport de cotes de 2,54 (intervalle de crédibilité à 95 % de 1,48 à 4,28) · I² non vérifié pour cette estimation",
+            "en": "Global improvement · odds ratio 2.54 (95% CrI 1.48 to 4.28) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "418748853864acd1",
+          "relation": "2c047153-cb1e-4ff9-b1da-c341867b7469",
+          "revision": "734787c2-5b54-4274-a946-db04915863ca",
+          "source": "78c2340c-267a-4f93-92f7-6cbace910ada",
+          "sourceRevision": "9585493b-5372-423c-831d-b0cdb8d46c01",
+          "pmid": "34276193",
+          "pmcid": "PMC8276363",
+          "block": "sec2-9",
+          "position": 1,
+          "column": null,
+          "document": "4bc8c94463e7dd210ea96c752397ac5ed12343e45864ce9688fd76b61725dbb3",
+          "excerpt": "5312f3a511749f36122f18b742221ccdf4dda053a547663b93a4e91277a8ffa0",
+          "direction": "supports",
+          "author": "Rokkas",
+          "year": "2021",
+          "locator": {
+            "fr": "Network plots for constipation · ¶ 1",
+            "en": "Network plots for constipation · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Constipation · rapport de cotes de 5,28 (IC à 95 % de 4,42 à 7,44) · I² non vérifié pour cette estimation",
+            "en": "Constipation · odds ratio 5.28 (95% CI 4.42 to 7.44) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "cilansetron",
+      "entity": "34f6ad0f-b250-4a7e-ad42-97866fbf0a54",
+      "question": {
+        "fr": "Intestin irritable sans constipation et cilansétron — quel équilibre entre réponse et constipation ?",
+        "en": "Non-constipated IBS and cilansetron — what happens to response and constipation?"
+      },
+      "answer": {
+        "fr": "Amélioration globale et constipation sont toutes deux plus fréquentes que sous placebo.",
+        "en": "Both global improvement and constipation were more frequent than on placebo."
+      },
+      "limits": {
+        "fr": "Essais du cilansétron publiés seulement en résumés. Les auteurs indiquent un intervalle de crédibilité pour la réponse et un IC pour la constipation. Aucune conclusion sur la disponibilité locale.",
+        "en": "Cilansetron trials available only as abstracts. Authors report a credible interval for response and a CI for constipation. Local availability is not assessed."
+      },
+      "alerts": [
+        {
+          "fr": "Essais du cilansétron publiés seulement en résumés. Les auteurs indiquent un intervalle de crédibilité pour la réponse et un IC pour la constipation. Aucune conclusion sur la disponibilité locale.",
+          "en": "Cilansetron trials available only as abstracts. Authors report a credible interval for response and a CI for constipation. Local availability is not assessed."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a995b413d29db38d",
+          "relation": "0da799cb-ad45-47ae-8825-28f592067f4e",
+          "revision": "8ee37151-d04f-4646-a8f3-179bbcb8ac44",
+          "source": "78c2340c-267a-4f93-92f7-6cbace910ada",
+          "sourceRevision": "9585493b-5372-423c-831d-b0cdb8d46c01",
+          "pmid": "34276193",
+          "pmcid": "PMC8276363",
+          "block": "sec2-7",
+          "position": 1,
+          "column": null,
+          "document": "4bc8c94463e7dd210ea96c752397ac5ed12343e45864ce9688fd76b61725dbb3",
+          "excerpt": "f7f330993d3a73e5d6938e5344b9dce832c31ff0d0a63cf4805a9bfce5da7f22",
+          "direction": "supports",
+          "author": "Rokkas",
+          "year": "2021",
+          "locator": {
+            "fr": "Network plots · ¶ 1",
+            "en": "Network plots · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Amélioration globale · rapport de cotes de 2,45 (intervalle de crédibilité à 95 % de 1,44 à 4,22) · I² non vérifié pour cette estimation",
+            "en": "Global improvement · odds ratio 2.45 (95% CrI 1.44 to 4.22) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "7d68bdf56648788f",
+          "relation": "d2dfe99c-83a2-4d13-ba71-4562b4b18e92",
+          "revision": "2e49edff-2e3a-4df3-bfd5-75581c5be934",
+          "source": "78c2340c-267a-4f93-92f7-6cbace910ada",
+          "sourceRevision": "9585493b-5372-423c-831d-b0cdb8d46c01",
+          "pmid": "34276193",
+          "pmcid": "PMC8276363",
+          "block": "sec2-9",
+          "position": 1,
+          "column": null,
+          "document": "4bc8c94463e7dd210ea96c752397ac5ed12343e45864ce9688fd76b61725dbb3",
+          "excerpt": "5312f3a511749f36122f18b742221ccdf4dda053a547663b93a4e91277a8ffa0",
+          "direction": "supports",
+          "author": "Rokkas",
+          "year": "2021",
+          "locator": {
+            "fr": "Network plots for constipation · ¶ 1",
+            "en": "Network plots for constipation · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Constipation · rapport de cotes de 3,38 (IC à 95 % de 2,31 à 4,92) · I² non vérifié pour cette estimation",
+            "en": "Constipation · odds ratio 3.38 (95% CI 2.31 to 4.92) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "ramosetron",
+      "entity": "28ffd1f3-31ba-420c-84ff-f12b4bdb5a04",
+      "question": {
+        "fr": "Intestin irritable sans constipation et ramosétron — quel équilibre entre réponse et constipation ?",
+        "en": "Non-constipated IBS and ramosetron — what happens to response and constipation?"
+      },
+      "answer": {
+        "fr": "La réponse globale reste incertaine alors que la constipation est plus fréquente.",
+        "en": "Global response is uncertain while constipation was more frequent."
+      },
+      "limits": {
+        "fr": "Réseau surtout féminin. Les auteurs indiquent un intervalle de crédibilité pour la réponse et un IC pour la constipation. Aucune conclusion sur la disponibilité locale.",
+        "en": "Predominantly female network. Authors report a credible interval for response and a CI for constipation. Local availability is not assessed."
+      },
+      "alerts": [
+        {
+          "fr": "Réseau surtout féminin. Les auteurs indiquent un intervalle de crédibilité pour la réponse et un IC pour la constipation. Aucune conclusion sur la disponibilité locale.",
+          "en": "Predominantly female network. Authors report a credible interval for response and a CI for constipation. Local availability is not assessed."
+        }
+      ],
+      "results": [
+        {
+          "claim": "88c56eb4883815a0",
+          "relation": "c315c0bd-e820-4782-8039-3a29e5614f92",
+          "revision": "4daf5aa1-c2ae-4ba9-bb38-1972fd5ef140",
+          "source": "78c2340c-267a-4f93-92f7-6cbace910ada",
+          "sourceRevision": "9585493b-5372-423c-831d-b0cdb8d46c01",
+          "pmid": "34276193",
+          "pmcid": "PMC8276363",
+          "block": "sec2-7",
+          "position": 1,
+          "column": null,
+          "document": "4bc8c94463e7dd210ea96c752397ac5ed12343e45864ce9688fd76b61725dbb3",
+          "excerpt": "f7f330993d3a73e5d6938e5344b9dce832c31ff0d0a63cf4805a9bfce5da7f22",
+          "direction": "neutral",
+          "author": "Rokkas",
+          "year": "2021",
+          "locator": {
+            "fr": "Network plots · ¶ 1",
+            "en": "Network plots · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Amélioration globale · rapport de cotes de 1,44 (intervalle de crédibilité à 95 % de 0,95 à 2,24) · I² non vérifié pour cette estimation",
+            "en": "Global improvement · odds ratio 1.44 (95% CrI 0.95 to 2.24) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "27994c73da0eda38",
+          "relation": "26777b87-6fb0-4f83-8a34-7df34c315595",
+          "revision": "15dbb460-4f28-491b-9e3a-aa2fa262818f",
+          "source": "78c2340c-267a-4f93-92f7-6cbace910ada",
+          "sourceRevision": "9585493b-5372-423c-831d-b0cdb8d46c01",
+          "pmid": "34276193",
+          "pmcid": "PMC8276363",
+          "block": "sec2-9",
+          "position": 1,
+          "column": null,
+          "document": "4bc8c94463e7dd210ea96c752397ac5ed12343e45864ce9688fd76b61725dbb3",
+          "excerpt": "5312f3a511749f36122f18b742221ccdf4dda053a547663b93a4e91277a8ffa0",
+          "direction": "supports",
+          "author": "Rokkas",
+          "year": "2021",
+          "locator": {
+            "fr": "Network plots for constipation · ¶ 1",
+            "en": "Network plots for constipation · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Fin de traitement variable selon les essais",
+            "en": "End of treatment varying by trial"
+          },
+          "finding": {
+            "fr": "Constipation · rapport de cotes de 2,94 (IC à 95 % de 1,91 à 4,49) · I² non vérifié pour cette estimation",
+            "en": "Constipation · odds ratio 2.94 (95% CI 1.91 to 4.49) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "internet-based-self-help",
+      "entity": "2be962d5-4f2b-483d-9419-f056a8f35df6",
+      "question": {
+        "fr": "Intestin irritable — quel effet des programmes autonomes en ligne sur la qualité de vie ?",
+        "en": "IBS — how did online self-help affect quality of life?"
+      },
+      "answer": {
+        "fr": "Après ajustement comme face aux témoins actifs, aucune différence nette de qualité de vie.",
+        "en": "No clear quality-of-life difference after adjustment or against active controls."
+      },
+      "limits": {
+        "fr": "La méthode trim-and-fill estime l’impact possible d’études manquantes. Ce calcul ne constitue pas un essai indépendant.",
+        "en": "Trim-and-fill estimates the possible impact of missing studies. It is not an independent trial."
+      },
+      "alerts": [
+        {
+          "fr": "La méthode trim-and-fill estime l’impact possible d’études manquantes. Ce calcul ne constitue pas un essai indépendant.",
+          "en": "Trim-and-fill estimates the possible impact of missing studies. It is not an independent trial."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a9a60c931702b2e2",
+          "relation": "eadd235e-21e6-455f-8598-3f5abf71b83d",
+          "revision": "4afce5f4-759b-4128-97f9-ecb48797f897",
+          "source": "4f9e3b3e-3d95-462a-81b8-d8ee953e48fe",
+          "sourceRevision": "94522443-2b5b-42e7-8b7f-2c4b4b87923d",
+          "pmid": "42166786",
+          "pmcid": "PMC13193667",
+          "block": "s3-6",
+          "position": 1,
+          "column": null,
+          "document": "0b7c965c0ccfc3dbed35c9da3e350e95149b5653e875e27828bdc9e9cb77b964",
+          "excerpt": "932d399e6c2d296eaab69ae6370f8758a3a40a519e88ddc9a30047527fef382b",
+          "direction": "neutral",
+          "author": "Xu",
+          "year": "2026",
+          "locator": {
+            "fr": "Small-Study Effects · ¶ 1",
+            "en": "Small-Study Effects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou inactifs",
+            "en": "Active or inactive controls"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Ajustement trim-and-fill · différence moyenne standardisée de 0,33 (IC à 95 % de −0,08 à 0,75) · I² non vérifié pour cette estimation",
+            "en": "Trim-and-fill adjustment · standardised mean difference 0.33 (95% CI −0.08 to 0.75) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a9a60c931702b2e2",
+          "relation": "6878574a-c164-42f8-b895-70743aa82bfd",
+          "revision": "2a9b724f-70a9-435a-b67b-087f689ffc20",
+          "source": "4f9e3b3e-3d95-462a-81b8-d8ee953e48fe",
+          "sourceRevision": "94522443-2b5b-42e7-8b7f-2c4b4b87923d",
+          "pmid": "42166786",
+          "pmcid": "PMC13193667",
+          "block": "T2",
+          "position": 19,
+          "column": null,
+          "document": "0b7c965c0ccfc3dbed35c9da3e350e95149b5653e875e27828bdc9e9cb77b964",
+          "excerpt": "f3c0b64fc684cfe8b8637e727b63b38272b2347e06a996a48463549d264e1be5",
+          "direction": "neutral",
+          "author": "Xu",
+          "year": "2026",
+          "locator": {
+            "fr": "Tableau 2 · ligne 19",
+            "en": "Table 2 · row 19"
+          },
+          "comparator": {
+            "fr": "Témoins actifs",
+            "en": "Active controls"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Sous-groupe · différence moyenne standardisée de 0,38 (IC à 95 % de −0,13 à 0,89) · I² = 74,7 %",
+            "en": "Subgroup · standardised mean difference 0.38 (95% CI −0.13 to 0.89) · I² = 74.7%"
+          },
+          "i2": 74.7
+        }
+      ]
+    },
+    {
+      "slug": "visceral-sensitivity",
+      "entity": "a0a669cb-cefa-499b-aca9-d794482086d5",
+      "question": {
+        "fr": "Intestin irritable — quel effet des programmes autonomes en ligne sur la sensibilité viscérale ?",
+        "en": "IBS — how did online self-help affect visceral sensitivity?"
+      },
+      "answer": {
+        "fr": "Le score baisse dans l’analyse initiale. Après ajustement, l’intervalle inclut zéro.",
+        "en": "The score fell in the initial analysis. After adjustment the interval includes zero."
+      },
+      "limits": {
+        "fr": "La méthode trim-and-fill estime l’impact possible d’études manquantes. Ce calcul ne constitue pas un essai indépendant.",
+        "en": "Trim-and-fill estimates the possible impact of missing studies. It is not an independent trial."
+      },
+      "alerts": [
+        {
+          "fr": "La méthode trim-and-fill estime l’impact possible d’études manquantes. Ce calcul ne constitue pas un essai indépendant.",
+          "en": "Trim-and-fill estimates the possible impact of missing studies. It is not an independent trial."
+        }
+      ],
+      "results": [
+        {
+          "claim": "573b092f2a5b37e2",
+          "relation": "70467c75-1f52-41ec-829a-2feae405d5d8",
+          "revision": "b853bb56-86f6-479d-a14d-1b1e5af770bd",
+          "source": "4f9e3b3e-3d95-462a-81b8-d8ee953e48fe",
+          "sourceRevision": "94522443-2b5b-42e7-8b7f-2c4b4b87923d",
+          "pmid": "42166786",
+          "pmcid": "PMC13193667",
+          "block": "s3-4-3",
+          "position": 1,
+          "column": null,
+          "document": "0b7c965c0ccfc3dbed35c9da3e350e95149b5653e875e27828bdc9e9cb77b964",
+          "excerpt": "a9d505bc378110994ea6b2d3bed9edfdc3715cb64e64e467bc0cddd7cc3c56fe",
+          "direction": "supports",
+          "author": "Xu",
+          "year": "2026",
+          "locator": {
+            "fr": "Visceral Sensitivity · ¶ 1",
+            "en": "Visceral Sensitivity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou inactifs",
+            "en": "Active or inactive controls"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Analyse initiale · différence moyenne standardisée de −0,55 (IC à 95 % de −0,89 à −0,21) · I² = 74,4 %",
+            "en": "Original analysis · standardised mean difference −0.55 (95% CI −0.89 to −0.21) · I² = 74.4%"
+          },
+          "i2": 74.4
+        },
+        {
+          "claim": "573b092f2a5b37e2",
+          "relation": "f70d93de-b0e9-4ef3-bf10-ad861425415c",
+          "revision": "f06d974a-0dd7-4d50-9d1b-1dfef0950b55",
+          "source": "4f9e3b3e-3d95-462a-81b8-d8ee953e48fe",
+          "sourceRevision": "94522443-2b5b-42e7-8b7f-2c4b4b87923d",
+          "pmid": "42166786",
+          "pmcid": "PMC13193667",
+          "block": "s3-6",
+          "position": 1,
+          "column": null,
+          "document": "0b7c965c0ccfc3dbed35c9da3e350e95149b5653e875e27828bdc9e9cb77b964",
+          "excerpt": "932d399e6c2d296eaab69ae6370f8758a3a40a519e88ddc9a30047527fef382b",
+          "direction": "neutral",
+          "author": "Xu",
+          "year": "2026",
+          "locator": {
+            "fr": "Small-Study Effects · ¶ 1",
+            "en": "Small-Study Effects · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins actifs ou inactifs",
+            "en": "Active or inactive controls"
+          },
+          "timeframe": {
+            "fr": "Fin du programme",
+            "en": "End of programme"
+          },
+          "finding": {
+            "fr": "Ajustement trim-and-fill · différence moyenne standardisée de −0,32 (IC à 95 % de −0,71 à 0,06) · I² non vérifié pour cette estimation",
+            "en": "Trim-and-fill adjustment · standardised mean difference −0.32 (95% CI −0.71 to 0.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "antispasmodics",
+      "entity": "eb5b781f-4809-4d29-9a66-7e3505b8c3a9",
+      "question": {
+        "fr": "Intestin irritable — quel soulagement avec les antispasmodiques ?",
+        "en": "IBS — what relief was reported with antispasmodics?"
+      },
+      "answer": {
+        "fr": "Les deux réponses sont plus fréquentes que sous placebo dans le réseau. Les chiffres mesurent la proportion de répondeurs en relatif.",
+        "en": "Both responses were more frequent than on placebo in the network. Estimates compare responder proportions in relative terms."
+      },
+      "limits": {
+        "fr": "Hétérogénéité du réseau entier. Les définitions de réponse et les produits varient.",
+        "en": "Heterogeneity applies to the whole network. Response definitions and products vary."
+      },
+      "alerts": [
+        {
+          "fr": "Hétérogénéité du réseau entier. Les définitions de réponse et les produits varient.",
+          "en": "Heterogeneity applies to the whole network. Response definitions and products vary."
+        }
+      ],
+      "results": [
+        {
+          "claim": "18cd8cd34d4d40fb",
+          "relation": "b21b0989-f0b1-4e16-95c1-54a48e772733",
+          "revision": "d98ad326-3bf2-4076-b8d8-3b8b8041069a",
+          "source": "4d59f921-437c-4643-97a7-874de8085410",
+          "sourceRevision": "68463096-ba11-42b9-b78a-37a49f97ad39",
+          "pmid": "35281934",
+          "pmcid": "PMC8906885",
+          "block": "s3-2",
+          "position": 1,
+          "column": null,
+          "document": "efb24b05579ec34fd0d00699d5ca9447796367e529ae62391317fcfc7b0c9cc6",
+          "excerpt": "c0ba9185bed376c53b75804d26882d65ad0a299333e01f08c584bdc0d83ed87a",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2 Abdominal Pain · ¶ 1",
+            "en": "3.2 Abdominal Pain · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "1 à 52 semaines selon les essais",
+            "en": "1–52 weeks across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · risque relatif de 1,46 (IC à 95 % de 1,24 à 1,72) · I² du réseau = 73,1 %",
+            "en": "Abdominal pain · risk ratio 1.46 (95% CI 1.24 to 1.72) · network I² = 73.1%"
+          },
+          "i2": 73.1
+        },
+        {
+          "claim": "f357bc0b1c83bb4b",
+          "relation": "134aed65-2a20-46ec-81d1-9c0e4626e7e2",
+          "revision": "e2767b65-851e-44e7-9a31-208c470196ea",
+          "source": "4d59f921-437c-4643-97a7-874de8085410",
+          "sourceRevision": "68463096-ba11-42b9-b78a-37a49f97ad39",
+          "pmid": "35281934",
+          "pmcid": "PMC8906885",
+          "block": "s3-3",
+          "position": 1,
+          "column": null,
+          "document": "efb24b05579ec34fd0d00699d5ca9447796367e529ae62391317fcfc7b0c9cc6",
+          "excerpt": "1b38444103f151e37f4e170dd15ff69075c7c966448741e3b6d201c3500800e7",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3 The Relief of Global IBS Symptoms · ¶ 1",
+            "en": "3.3 The Relief of Global IBS Symptoms · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "1 à 52 semaines selon les essais",
+            "en": "1–52 weeks across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · risque relatif de 1,43 (IC à 95 % de 1,15 à 1,78) · I² du réseau = 86,7 %",
+            "en": "Global symptoms · risk ratio 1.43 (95% CI 1.15 to 1.78) · network I² = 86.7%"
+          },
+          "i2": 86.7
+        }
+      ]
+    },
+    {
+      "slug": "drotaverine",
+      "entity": "ed11d355-cad4-4b62-84de-96e8b3306c9e",
+      "question": {
+        "fr": "Intestin irritable — quel soulagement avec la drotavérine ?",
+        "en": "IBS — what relief was reported with drotaverine?"
+      },
+      "answer": {
+        "fr": "Les deux réponses sont plus fréquentes que sous placebo dans le réseau. Les chiffres mesurent la proportion de répondeurs en relatif.",
+        "en": "Both responses were more frequent than on placebo in the network. Estimates compare responder proportions in relative terms."
+      },
+      "limits": {
+        "fr": "Un seul essai de drotavérine alimente le réseau. Les classements divergent entre résumé et texte.",
+        "en": "One drotaverine trial informs the network. Ranking scores differ between abstract and text."
+      },
+      "alerts": [
+        {
+          "fr": "Un seul essai de drotavérine alimente le réseau. Les classements divergent entre résumé et texte.",
+          "en": "One drotaverine trial informs the network. Ranking scores differ between abstract and text."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1a08b078aa0e1688",
+          "relation": "12206c03-f774-48e2-b977-57d749c5b261",
+          "revision": "cc47b58e-78bd-4101-86f1-c38e0514a9f4",
+          "source": "4d59f921-437c-4643-97a7-874de8085410",
+          "sourceRevision": "68463096-ba11-42b9-b78a-37a49f97ad39",
+          "pmid": "35281934",
+          "pmcid": "PMC8906885",
+          "block": "s3-2",
+          "position": 2,
+          "column": null,
+          "document": "efb24b05579ec34fd0d00699d5ca9447796367e529ae62391317fcfc7b0c9cc6",
+          "excerpt": "91f2cef601e3bcdd5582b67ec9e7e4f2772b23dc24934e52b50d55755d022542",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "3.2 Abdominal Pain · ¶ 2",
+            "en": "3.2 Abdominal Pain · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "1 à 52 semaines selon les essais",
+            "en": "1–52 weeks across trials"
+          },
+          "finding": {
+            "fr": "Douleur abdominale · risque relatif de 2,71 (IC à 95 % de 1,70 à 4,32) · I² du réseau = 73,1 %",
+            "en": "Abdominal pain · risk ratio 2.71 (95% CI 1.70 to 4.32) · network I² = 73.1%"
+          },
+          "i2": 73.1
+        },
+        {
+          "claim": "63b4a6e8c8df867d",
+          "relation": "c72c5358-fd93-481d-8b71-b411c14fa275",
+          "revision": "e13fb664-c27d-40ef-9c65-515cf41d4165",
+          "source": "4d59f921-437c-4643-97a7-874de8085410",
+          "sourceRevision": "68463096-ba11-42b9-b78a-37a49f97ad39",
+          "pmid": "35281934",
+          "pmcid": "PMC8906885",
+          "block": "s3-3",
+          "position": 2,
+          "column": null,
+          "document": "efb24b05579ec34fd0d00699d5ca9447796367e529ae62391317fcfc7b0c9cc6",
+          "excerpt": "d42c7c5abcd607bb6617f7a763c4e6314ce6f9bf0cdab4d4bf98c3082b0a2824",
+          "direction": "supports",
+          "author": "Qin",
+          "year": "2022",
+          "locator": {
+            "fr": "3.3 The Relief of Global IBS Symptoms · ¶ 2",
+            "en": "3.3 The Relief of Global IBS Symptoms · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "1 à 52 semaines selon les essais",
+            "en": "1–52 weeks across trials"
+          },
+          "finding": {
+            "fr": "Symptômes globaux · risque relatif de 2,45 (IC à 95 % de 1,42 à 4,22) · I² du réseau = 86,7 %",
+            "en": "Global symptoms · risk ratio 2.45 (95% CI 1.42 to 4.22) · network I² = 86.7%"
+          },
+          "i2": 86.7
+        }
+      ]
+    }
+  ]
+}

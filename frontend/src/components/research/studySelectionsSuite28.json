@@ -1,0 +1,927 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "b7495c6f6a3f8e8c2413910521ae99984d5c7c7e7be732636f7c9515cb1b1b50",
+  "topics": [
+    {
+      "slug": "anti-cgrp-monoclonal-antibodies",
+      "entity": "885cdd79-d618-40fb-9a30-d387bf87b7a0",
+      "question": {
+        "fr": "Migraine et anticorps ciblant la voie du CGRP — la fréquence baisse-t-elle d’au moins 50 % ?",
+        "en": "Migraine and CGRP pathway antibodies — was a frequency reduction of at least 50% more likely?"
+      },
+      "answer": {
+        "fr": "La réponse est plus fréquente sous anticorps dans les deux formes de migraine.",
+        "en": "Response was more frequent on antibodies in both migraine types."
+      },
+      "limits": {
+        "fr": "La définition de réponse varie entre jours de migraine, jours de céphalée et fréquence des crises. Pas de comparaison directe des traitements.",
+        "en": "Response definitions vary across migraine days, headache days and attack frequency. No head-to-head drug comparison."
+      },
+      "alerts": [
+        {
+          "fr": "La définition de réponse varie entre jours de migraine, jours de céphalée et fréquence des crises. Pas de comparaison directe des traitements.",
+          "en": "Response definitions vary across migraine days, headache days and attack frequency. No head-to-head drug comparison."
+        }
+      ],
+      "results": [
+        {
+          "claim": "587ab1e9a6d4e983",
+          "relation": "d28530d1-4d45-4f3c-bf4f-2793449c5bd4",
+          "revision": "40150f7f-cb61-4905-9371-7ee5c0ee1fd4",
+          "source": "d25b96c4-daa8-466a-a8d2-6cbf86424261",
+          "sourceRevision": "3b66b053-2401-4bb1-b9b7-28e32853f59b",
+          "pmid": "34130525",
+          "pmcid": "PMC8506070",
+          "block": "sec10-03331024211018137",
+          "position": 1,
+          "column": null,
+          "document": "fe2df1c26a5989e86fd57c120a6876ad46252678e40f3cd505c26ac7ee5113d7",
+          "excerpt": "d37988147996b2ed76647466e78626b4b4a19edee86430d7b8affb7ff9e2aaac",
+          "direction": "supports",
+          "author": "Frank",
+          "year": "2021",
+          "locator": {
+            "fr": "Monoclonal antibodies · ¶ 1",
+            "en": "Monoclonal antibodies · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 à 38 semaines selon les essais",
+            "en": "8–38 weeks across trials"
+          },
+          "finding": {
+            "fr": "Migraine chronique · rapport de cotes de 2,34 (IC à 95 % de 2,13 à 2,56) · I² non vérifié pour cette estimation",
+            "en": "Chronic migraine · odds ratio 2.34 (95% CI 2.13 to 2.56) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "388585b02a0b3e8f",
+          "relation": "1a8b666c-e4e2-4a05-aed1-50d120a9affd",
+          "revision": "65279329-ed22-4a95-9ed8-06411bd0e26e",
+          "source": "d25b96c4-daa8-466a-a8d2-6cbf86424261",
+          "sourceRevision": "3b66b053-2401-4bb1-b9b7-28e32853f59b",
+          "pmid": "34130525",
+          "pmcid": "PMC8506070",
+          "block": "sec10-03331024211018137",
+          "position": 1,
+          "column": null,
+          "document": "fe2df1c26a5989e86fd57c120a6876ad46252678e40f3cd505c26ac7ee5113d7",
+          "excerpt": "d37988147996b2ed76647466e78626b4b4a19edee86430d7b8affb7ff9e2aaac",
+          "direction": "supports",
+          "author": "Frank",
+          "year": "2021",
+          "locator": {
+            "fr": "Monoclonal antibodies · ¶ 1",
+            "en": "Monoclonal antibodies · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 à 38 semaines selon les essais",
+            "en": "8–38 weeks across trials"
+          },
+          "finding": {
+            "fr": "Migraine épisodique · rapport de cotes de 2,26 (IC à 95 % de 1,98 à 2,58) · I² non vérifié pour cette estimation",
+            "en": "Episodic migraine · odds ratio 2.26 (95% CI 1.98 to 2.58) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "topiramate",
+      "entity": "5f94d1bc-1c87-4df6-b944-734bf056e9f2",
+      "question": {
+        "fr": "Migraine et topiramate — la fréquence baisse-t-elle d’au moins 50 % ?",
+        "en": "Migraine and topiramate — was a frequency reduction of at least 50% more likely?"
+      },
+      "answer": {
+        "fr": "Un petit essai dans la forme chronique donne un intervalle extrêmement large. Le sous-groupe par dose favorise le topiramate sans isoler la forme chronique.",
+        "en": "A small chronic migraine trial gives an extremely wide interval. The dose subgroup favours topiramate without isolating chronic migraine."
+      },
+      "limits": {
+        "fr": "La définition de réponse varie entre jours de migraine, jours de céphalée et fréquence des crises. Pas de comparaison directe des traitements.",
+        "en": "Response definitions vary across migraine days, headache days and attack frequency. No head-to-head drug comparison."
+      },
+      "alerts": [
+        {
+          "fr": "La définition de réponse varie entre jours de migraine, jours de céphalée et fréquence des crises. Pas de comparaison directe des traitements.",
+          "en": "Response definitions vary across migraine days, headache days and attack frequency. No head-to-head drug comparison."
+        }
+      ],
+      "results": [
+        {
+          "claim": "70ff8b664d578d5c",
+          "relation": "4d401a2e-f6a8-4ee5-9675-f6e5ab897ae8",
+          "revision": "6ac43ae2-143f-4d7a-9e6a-8f48d6674083",
+          "source": "d25b96c4-daa8-466a-a8d2-6cbf86424261",
+          "sourceRevision": "3b66b053-2401-4bb1-b9b7-28e32853f59b",
+          "pmid": "34130525",
+          "pmcid": "PMC8506070",
+          "block": "sec11-03331024211018137",
+          "position": 1,
+          "column": null,
+          "document": "fe2df1c26a5989e86fd57c120a6876ad46252678e40f3cd505c26ac7ee5113d7",
+          "excerpt": "b37e2bbe46b8d9acbce0ac383246276d78ecb0a546cefe19bbcd962dceedeedd",
+          "direction": "neutral",
+          "author": "Frank",
+          "year": "2021",
+          "locator": {
+            "fr": "Topiramate · ¶ 1",
+            "en": "Topiramate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 à 38 semaines selon les essais",
+            "en": "8–38 weeks across trials"
+          },
+          "finding": {
+            "fr": "Migraine chronique · rapport de cotes de 22,68 (IC à 95 % de 0,06 à 8366,11) · I² non vérifié pour cette estimation",
+            "en": "Chronic migraine · odds ratio 22.68 (95% CI 0.06 to 8366.11) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "fe9ac0ef0d66fddf",
+          "relation": "9e30da21-370b-490b-90f9-32687862b4e7",
+          "revision": "440767f1-0918-4f25-9143-fda86f26e483",
+          "source": "d25b96c4-daa8-466a-a8d2-6cbf86424261",
+          "sourceRevision": "3b66b053-2401-4bb1-b9b7-28e32853f59b",
+          "pmid": "34130525",
+          "pmcid": "PMC8506070",
+          "block": "sec11-03331024211018137",
+          "position": 1,
+          "column": null,
+          "document": "fe2df1c26a5989e86fd57c120a6876ad46252678e40f3cd505c26ac7ee5113d7",
+          "excerpt": "00a141f8576536ec65e43f237f13d7530aa87727b19af1851d9f12e19703fa00",
+          "direction": "supports",
+          "author": "Frank",
+          "year": "2021",
+          "locator": {
+            "fr": "Topiramate · ¶ 1",
+            "en": "Topiramate · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 à 38 semaines selon les essais",
+            "en": "8–38 weeks across trials"
+          },
+          "finding": {
+            "fr": "Sous-groupe à 100 mg/j · rapport de cotes de 3,27 (IC à 95 % de 1,72 à 6,23) · I² non vérifié pour cette estimation",
+            "en": "100 mg/day subgroup · odds ratio 3.27 (95% CI 1.72 to 6.23) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "botulinum-toxin-a",
+      "entity": "8c8f956e-aa11-450a-a154-4fa67dba9a67",
+      "question": {
+        "fr": "Migraine et toxine botulique A — la fréquence baisse-t-elle d’au moins 50 % ?",
+        "en": "Migraine and botulinum toxin A — was a frequency reduction of at least 50% more likely?"
+      },
+      "answer": {
+        "fr": "Aucune différence nette dans ces deux analyses. Elles ne permettent pas de conclure pour la migraine chronique seule.",
+        "en": "Neither analysis shows a clear difference. They cannot resolve the chronic migraine subgroup alone."
+      },
+      "limits": {
+        "fr": "La définition de réponse varie entre jours de migraine, jours de céphalée et fréquence des crises. Pas de comparaison directe des traitements.",
+        "en": "Response definitions vary across migraine days, headache days and attack frequency. No head-to-head drug comparison."
+      },
+      "alerts": [
+        {
+          "fr": "La définition de réponse varie entre jours de migraine, jours de céphalée et fréquence des crises. Pas de comparaison directe des traitements.",
+          "en": "Response definitions vary across migraine days, headache days and attack frequency. No head-to-head drug comparison."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2053f9d96e431017",
+          "relation": "5bf098b9-66d7-4968-bdb2-78ccdb0258ff",
+          "revision": "ced31a7d-980f-4eff-819c-fbd390d6772d",
+          "source": "d25b96c4-daa8-466a-a8d2-6cbf86424261",
+          "sourceRevision": "3b66b053-2401-4bb1-b9b7-28e32853f59b",
+          "pmid": "34130525",
+          "pmcid": "PMC8506070",
+          "block": "sec12-03331024211018137",
+          "position": 1,
+          "column": null,
+          "document": "fe2df1c26a5989e86fd57c120a6876ad46252678e40f3cd505c26ac7ee5113d7",
+          "excerpt": "aa9d78927f88c8f978ca0e9130c31dff6d9ca59fbc615e22aeefb8484100d84b",
+          "direction": "neutral",
+          "author": "Frank",
+          "year": "2021",
+          "locator": {
+            "fr": "Botulinum toxin type A · ¶ 1",
+            "en": "Botulinum toxin type A · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 à 38 semaines selon les essais",
+            "en": "8–38 weeks across trials"
+          },
+          "finding": {
+            "fr": "Formes regroupées · rapport de cotes de 1,28 (IC à 95 % de 0,98 à 1,67) · I² non vérifié pour cette estimation",
+            "en": "Pooled types · odds ratio 1.28 (95% CI 0.98 to 1.67) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2655f8bdb4851a9c",
+          "relation": "f185ec42-92fd-4251-89e2-b50fdad50a9e",
+          "revision": "062356ec-5aa4-428f-b6bf-647d346678b0",
+          "source": "d25b96c4-daa8-466a-a8d2-6cbf86424261",
+          "sourceRevision": "3b66b053-2401-4bb1-b9b7-28e32853f59b",
+          "pmid": "34130525",
+          "pmcid": "PMC8506070",
+          "block": "sec12-03331024211018137",
+          "position": 1,
+          "column": null,
+          "document": "fe2df1c26a5989e86fd57c120a6876ad46252678e40f3cd505c26ac7ee5113d7",
+          "excerpt": "a4149be0205fb061710407ae85041b8e8d0c0feba0dfba11061218dd68dcd7bf",
+          "direction": "neutral",
+          "author": "Frank",
+          "year": "2021",
+          "locator": {
+            "fr": "Botulinum toxin type A · ¶ 1",
+            "en": "Botulinum toxin type A · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "8 à 38 semaines selon les essais",
+            "en": "8–38 weeks across trials"
+          },
+          "finding": {
+            "fr": "Migraine épisodique · rapport de cotes de 1,14 (IC à 95 % de 0,76 à 1,70) · I² non vérifié pour cette estimation",
+            "en": "Episodic migraine · odds ratio 1.14 (95% CI 0.76 to 1.70) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "tmj-disc-displacement",
+      "entity": "c68f01bd-5f8b-4848-958f-32cb174ca862",
+      "question": {
+        "fr": "Déplacement discal — que change l’arthrocentèse de l’articulation temporo-mandibulaire ?",
+        "en": "Disc displacement — what changes after temporomandibular joint arthrocentesis?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Les études divergent fortement.",
+        "en": "Both intervals include zero. Studies differ substantially."
+      },
+      "limits": {
+        "fr": "Comparateurs et durées variables. L’ouverture est standardisée et la douleur mesurée sur échelle visuelle. Une absence d’écart net ne démontre pas l’équivalence.",
+        "en": "Comparators and follow-up vary. Opening is standardised and pain uses a visual scale. Unclear differences do not prove equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparateurs et durées variables. L’ouverture est standardisée et la douleur mesurée sur échelle visuelle. Une absence d’écart net ne démontre pas l’équivalence.",
+          "en": "Comparators and follow-up vary. Opening is standardised and pain uses a visual scale. Unclear differences do not prove equivalence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "bcee509265204cac",
+          "relation": "ce268919-e542-47ca-baf5-a499f7fb911a",
+          "revision": "3bde08c7-d32a-4a76-bac2-74800f4b7c54",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "block": "sec0110",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "067f9876957096c4b5526a0335b9d6827ecd92b6d228e96adc7e511af7840119",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "MMO with disc displacement · ¶ 1",
+            "en": "MMO with disc displacement · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements étudiés",
+            "en": "Other study therapies"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Ouverture maximale · différence moyenne standardisée de −0,48 (IC à 95 % de −1,10 à 0,14) · I² = 82 %",
+            "en": "Maximum mouth opening · standardised mean difference −0.48 (95% CI −1.10 to 0.14) · I² = 82%"
+          },
+          "i2": 82
+        },
+        {
+          "claim": "9f8e8a0b18d8574b",
+          "relation": "d5b96696-95c3-40a3-8c87-52d58cbe6dbf",
+          "revision": "2df0a1de-d499-4be5-84bb-da9ad60253fb",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "block": "sec0080",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "4967b0cca3aefac9d88ed80cf306df7c2641f4debb55c9402ee415fc77cae845",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "VAS with disc displacement · ¶ 1",
+            "en": "VAS with disc displacement · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements étudiés",
+            "en": "Other study therapies"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −0,79 (IC à 95 % de −2,10 à 0,51) · I² = 98 %",
+            "en": "Pain · mean difference −0.79 (95% CI −2.10 to 0.51) · I² = 98%"
+          },
+          "i2": 98
+        }
+      ]
+    },
+    {
+      "slug": "temporomandibular-joint-osteoarthritis",
+      "entity": "7317001e-dc68-4256-b8ab-a1600af1c3fd",
+      "question": {
+        "fr": "Arthrose — que change l’arthrocentèse de l’articulation temporo-mandibulaire ?",
+        "en": "Osteoarthritis — what changes after temporomandibular joint arthrocentesis?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Les études divergent fortement.",
+        "en": "Both intervals include zero. Studies differ substantially."
+      },
+      "limits": {
+        "fr": "Comparateurs et durées variables. L’ouverture est standardisée et la douleur mesurée sur échelle visuelle. Une absence d’écart net ne démontre pas l’équivalence.",
+        "en": "Comparators and follow-up vary. Opening is standardised and pain uses a visual scale. Unclear differences do not prove equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparateurs et durées variables. L’ouverture est standardisée et la douleur mesurée sur échelle visuelle. Une absence d’écart net ne démontre pas l’équivalence.",
+          "en": "Comparators and follow-up vary. Opening is standardised and pain uses a visual scale. Unclear differences do not prove equivalence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "df13ff2384cb3c61",
+          "relation": "4078f677-540a-49cd-b4a1-fbab5add6125",
+          "revision": "695bcd1c-8c36-4b90-afcb-1e62aa2db585",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "block": "sec0115",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "c335f897d7d1eb3e50d569748fcc9dc95e5f7a494236709a5fcfdf1dd07b75c3",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "MMO with osteoarthritis · ¶ 1",
+            "en": "MMO with osteoarthritis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements étudiés",
+            "en": "Other study therapies"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Ouverture maximale · différence moyenne standardisée de −1,27 (IC à 95 % de −2,87 à 0,33) · I² = 92 %",
+            "en": "Maximum mouth opening · standardised mean difference −1.27 (95% CI −2.87 to 0.33) · I² = 92%"
+          },
+          "i2": 92
+        },
+        {
+          "claim": "46f54b3a975932d8",
+          "relation": "fbc20cb5-c8f0-4b14-baa9-8302f860280b",
+          "revision": "b4edb882-316a-439f-b836-9f1968749c90",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "block": "sec0085",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "2641dab2a7ac48ce1d91019d5bf54e7d3a52aa1ed79a025b1990f4f801ed2f82",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "VAS with osteoarthritis · ¶ 1",
+            "en": "VAS with osteoarthritis · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements étudiés",
+            "en": "Other study therapies"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de 0,39 (IC à 95 % de −0,97 à 1,74) · I² = 86 %",
+            "en": "Pain · mean difference 0.39 (95% CI −0.97 to 1.74) · I² = 86%"
+          },
+          "i2": 86
+        }
+      ]
+    },
+    {
+      "slug": "temporomandibular-joint-arthralgia",
+      "entity": "e4f14259-618a-4b0c-b9d3-a9a132ddc383",
+      "question": {
+        "fr": "Arthralgie — que change l’arthrocentèse de l’articulation temporo-mandibulaire ?",
+        "en": "Arthralgia — what changes after temporomandibular joint arthrocentesis?"
+      },
+      "answer": {
+        "fr": "Les deux intervalles incluent zéro. Deux études seulement par critère.",
+        "en": "Both intervals include zero. Only two studies per outcome."
+      },
+      "limits": {
+        "fr": "Comparateurs et durées variables. L’ouverture est standardisée et la douleur mesurée sur échelle visuelle. Une absence d’écart net ne démontre pas l’équivalence.",
+        "en": "Comparators and follow-up vary. Opening is standardised and pain uses a visual scale. Unclear differences do not prove equivalence."
+      },
+      "alerts": [
+        {
+          "fr": "Comparateurs et durées variables. L’ouverture est standardisée et la douleur mesurée sur échelle visuelle. Une absence d’écart net ne démontre pas l’équivalence.",
+          "en": "Comparators and follow-up vary. Opening is standardised and pain uses a visual scale. Unclear differences do not prove equivalence."
+        }
+      ],
+      "results": [
+        {
+          "claim": "5c5db82ec0fcf67b",
+          "relation": "843faa73-309e-4377-a362-456b71885aaa",
+          "revision": "0ea6bbd5-c5cd-4b28-9e18-c81037db6378",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "block": "sec0120",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "bcf5121e252b2b9838be64fd77413f15eafbeba50779ea378102ae7c45245b0d",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "MMO with arthralgia · ¶ 1",
+            "en": "MMO with arthralgia · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements étudiés",
+            "en": "Other study therapies"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Ouverture maximale · différence moyenne standardisée de −0,30 (IC à 95 % de −0,76 à 0,17) · I² = 20 %",
+            "en": "Maximum mouth opening · standardised mean difference −0.30 (95% CI −0.76 to 0.17) · I² = 20%"
+          },
+          "i2": 20
+        },
+        {
+          "claim": "dfa1f2112923892c",
+          "relation": "70007ead-4d6e-41e2-927c-5f7ab9f35485",
+          "revision": "554e39ca-0bfe-4b27-a0b3-5b2e63f044be",
+          "source": "4a508baf-cf7b-4a90-aca6-856cf11436c8",
+          "sourceRevision": "17936ee7-dbf4-4106-b07f-d9fd48c7147c",
+          "pmid": "42016156",
+          "pmcid": "PMC13094472",
+          "block": "sec0090",
+          "position": 1,
+          "column": null,
+          "document": "2f2372eaaadb7305d59611e5b67b42e7a5c17d5a10ab826af501cb626a4d0763",
+          "excerpt": "33cc2e2563e38125ce743dde2653eb4bc7946a64f88d8dd043758eeef2639f05",
+          "direction": "neutral",
+          "author": "Valenzuela-Fuenzalida",
+          "year": "2026",
+          "locator": {
+            "fr": "VAS with arthralgia · ¶ 1",
+            "en": "VAS with arthralgia · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Autres traitements étudiés",
+            "en": "Other study therapies"
+          },
+          "timeframe": {
+            "fr": "Suivi variable selon les études",
+            "en": "Follow-up varied across studies"
+          },
+          "finding": {
+            "fr": "Douleur · différence moyenne de −0,22 (IC à 95 % de −1,53 à 1,09) · I² = 0 %",
+            "en": "Pain · mean difference −0.22 (95% CI −1.53 to 1.09) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "greater-occipital-nerve-block-with-local-anesthetic",
+      "entity": "d11b2c8b-5cae-443f-a91d-9cad9bc265b6",
+      "question": {
+        "fr": "Migraine chronique — que sait-on du bloc anesthésique du grand nerf occipital ?",
+        "en": "Chronic migraine — what was observed after greater occipital nerve block with local anaesthetic?"
+      },
+      "answer": {
+        "fr": "L’intensité baisse le premier mois. L’écart d’événements indésirables reste incertain.",
+        "en": "Intensity fell in month one. Adverse event differences remain uncertain."
+      },
+      "limits": {
+        "fr": "Trois études pour l’intensité, deux pour les événements. L’intervalle large ne permet pas de conclure à une sécurité comparable.",
+        "en": "Three studies for intensity and two for events. The wide interval cannot establish comparable safety."
+      },
+      "alerts": [
+        {
+          "fr": "Trois études pour l’intensité, deux pour les événements. L’intervalle large ne permet pas de conclure à une sécurité comparable.",
+          "en": "Three studies for intensity and two for events. The wide interval cannot establish comparable safety."
+        }
+      ],
+      "results": [
+        {
+          "claim": "51487549b5fde553",
+          "relation": "09403a86-8c78-47d9-9065-3a56658140bf",
+          "revision": "1908a2c2-0b82-4cd4-aa9a-1d4e25ca550e",
+          "source": "1801082d-7b68-496e-b835-5e9ce49c2922",
+          "sourceRevision": "15f50c8f-4fe3-4afc-aa18-9abd11224847",
+          "pmid": "39244547",
+          "pmcid": "PMC11380438",
+          "block": "Sec13",
+          "position": 1,
+          "column": null,
+          "document": "8eba5b66c08faae07ddc2d718dea8f17663d2b72693f3a253042e42338ff1619",
+          "excerpt": "216eba5935e321b7c436ceee26e9c0b95733ea0df8ea2db0b96acea4e4dcf033",
+          "direction": "neutral",
+          "author": "Mustafa",
+          "year": "2024",
+          "locator": {
+            "fr": "Effect of GONB on headache intensity · ¶ 1",
+            "en": "Effect of GONB on headache intensity · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Injection saline",
+            "en": "Saline injection"
+          },
+          "timeframe": {
+            "fr": "Premier mois",
+            "en": "First month"
+          },
+          "finding": {
+            "fr": "Intensité des céphalées · différence moyenne standardisée de −0,653 (IC à 95 % de −0,996 à −0,311) · I² = 0 %",
+            "en": "Headache intensity · standardised mean difference −0.653 (95% CI −0.996 to −0.311) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "db642f4137984760",
+          "relation": "1556f5b2-f2d7-426f-a6ce-bd71c91aef51",
+          "revision": "9a778579-a4a4-49ba-90ef-ce601434da7d",
+          "source": "1801082d-7b68-496e-b835-5e9ce49c2922",
+          "sourceRevision": "15f50c8f-4fe3-4afc-aa18-9abd11224847",
+          "pmid": "39244547",
+          "pmcid": "PMC11380438",
+          "block": "Sec15",
+          "position": 1,
+          "column": null,
+          "document": "8eba5b66c08faae07ddc2d718dea8f17663d2b72693f3a253042e42338ff1619",
+          "excerpt": "9e11698e43af1c10a52e3de6eff22af46b3dbd13e4ff17d8e067f3b128ff43e4",
+          "direction": "neutral",
+          "author": "Mustafa",
+          "year": "2024",
+          "locator": {
+            "fr": "Adverse events · ¶ 1",
+            "en": "Adverse events · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Injection saline",
+            "en": "Saline injection"
+          },
+          "timeframe": {
+            "fr": "1 à 3 mois",
+            "en": "1–3 months"
+          },
+          "finding": {
+            "fr": "Au moins un événement indésirable · rapport de cotes de 1,379 (IC à 95 % de 0,599 à 3,177) · I² = 0 %",
+            "en": "At least one adverse event · odds ratio 1.379 (95% CI 0.599 to 3.177) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "extracorporeal-shock-wave-therapy",
+      "entity": "bd8fd156-3b83-4289-a895-755d28e6021f",
+      "question": {
+        "fr": "Douleur pelvienne chronique masculine — quel effet des ondes de choc ?",
+        "en": "Male chronic pelvic pain — what effect was reported for shock waves?"
+      },
+      "answer": {
+        "fr": "Le tableau indique moins de douleur avec les ondes de choc dans les deux comparaisons. Celle avec l’acupuncture passe par les procédures simulées.",
+        "en": "The table shows less pain with shock waves in both contrasts. The acupuncture comparison relies on sham procedures."
+      },
+      "limits": {
+        "fr": "Le tableau 2 sert de repère. Ailleurs dans la revue, des bras sont inversés et certaines valeurs sortent de leur intervalle. Lecture à vérifier.",
+        "en": "Table 2 is the reference. Elsewhere in the review, arms are reversed and some estimates fall outside their intervals. Review needed."
+      },
+      "alerts": [
+        {
+          "fr": "Le tableau 2 sert de repère. Ailleurs dans la revue, des bras sont inversés et certaines valeurs sortent de leur intervalle. Lecture à vérifier.",
+          "en": "Table 2 is the reference. Elsewhere in the review, arms are reversed and some estimates fall outside their intervals. Review needed."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3437cf58b8963988",
+          "relation": "92a2664f-59f6-482a-99aa-06c04e1b5505",
+          "revision": "cb045f6c-dc59-421d-8c76-718c9d3176f3",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 6,
+          "column": 3,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "cd89f02c3143038fdd8624f54b93c83327534fb01f2e5abbeedf7393005349c8",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 3",
+            "en": "Table 2 · row 6 · column 3"
+          },
+          "comparator": {
+            "fr": "Procédure simulée",
+            "en": "Sham procedure"
+          },
+          "timeframe": {
+            "fr": "Moins de 4 semaines",
+            "en": "Under 4 weeks"
+          },
+          "finding": {
+            "fr": "Douleur NIH-CPSI · différence moyenne de −2,56 (IC à 95 % de −3,54 à −1,57) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI pain · mean difference −2.56 (95% CI −3.54 to −1.57) · I² not verified for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "2f29dcf71444fdb3",
+          "relation": "127ad103-e044-486e-af38-1afe3f6444d3",
+          "revision": "4971e95a-f71c-40e6-ac1a-b1b50caa815c",
+          "source": "45c62d27-4eb3-4c71-b653-6dec03c3ce19",
+          "sourceRevision": "a91febd3-172b-4673-a259-b96f956498ff",
+          "pmid": "34911370",
+          "pmcid": "PMC8721709",
+          "block": "table2-15579883211057998",
+          "position": 6,
+          "column": 4,
+          "document": "7676037de827b731a93157c30ea201d0501c4230bb0469adceb64b3c1c6a36e7",
+          "excerpt": "cd89f02c3143038fdd8624f54b93c83327534fb01f2e5abbeedf7393005349c8",
+          "direction": "neutral",
+          "author": "Kang",
+          "year": "2021",
+          "locator": {
+            "fr": "Tableau 2 · ligne 6 · colonne 4",
+            "en": "Table 2 · row 6 · column 4"
+          },
+          "comparator": {
+            "fr": "Acupuncture, comparaison indirecte",
+            "en": "Acupuncture, indirect comparison"
+          },
+          "timeframe": {
+            "fr": "Moins de 4 semaines",
+            "en": "Under 4 weeks"
+          },
+          "finding": {
+            "fr": "Douleur NIH-CPSI · différence moyenne de −1,40 (IC à 95 % de −2,74 à −0,06) · I² non vérifié pour cette estimation",
+            "en": "NIH-CPSI pain · mean difference −1.40 (95% CI −2.74 to −0.06) · I² not verified for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "stabilisation-splint",
+      "entity": "d88b740b-955b-444b-912d-30e78f2ca161",
+      "question": {
+        "fr": "Gouttière de stabilisation — quel effet sur la sensibilité et l’ouverture de la mâchoire ?",
+        "en": "Stabilisation splint — what changes in jaw tenderness and opening?"
+      },
+      "answer": {
+        "fr": "Pas de différence nette sur la sensibilité à court terme ni sur l’ouverture à plus long terme.",
+        "en": "No clear short-term tenderness or longer-term opening difference."
+      },
+      "limits": {
+        "fr": "Les témoins varient et les critères diffèrent selon l’échéance. Les deux effets ne sont pas directement comparables.",
+        "en": "Controls vary and outcomes differ by time point. The two effects are not directly comparable."
+      },
+      "alerts": [
+        {
+          "fr": "Les témoins varient et les critères diffèrent selon l’échéance. Les deux effets ne sont pas directement comparables.",
+          "en": "Controls vary and outcomes differ by time point. The two effects are not directly comparable."
+        }
+      ],
+      "results": [
+        {
+          "claim": "349e7ccfd6140da1",
+          "relation": "24fb6cb0-fe84-4930-a36f-06d888f2cb61",
+          "revision": "41cd1833-15e1-45d4-812f-39f8bf9ad5d8",
+          "source": "a884d1e2-e058-4aff-b111-821080011a75",
+          "sourceRevision": "a94751a6-b4db-400e-a99d-2bd3a228c862",
+          "pmid": "28166255",
+          "pmcid": "PMC5293221",
+          "block": "sec032",
+          "position": 2,
+          "column": null,
+          "document": "e048a736e52c0722948710db2a3dab0e2ffbefd424de1ae8c155ac00832a9494",
+          "excerpt": "17be6b1fe5ef9e8019f8098420938beaf153b3249e9e5d8b264374f3d0eef8a0",
+          "direction": "neutral",
+          "author": "Kuzmanovic Pficer",
+          "year": "2017",
+          "locator": {
+            "fr": "Secondary outcomes in short and long term follow-up · ¶ 2",
+            "en": "Secondary outcomes in short and long term follow-up · ¶ 2"
+          },
+          "comparator": {
+            "fr": "Témoins divers, dont autres gouttières",
+            "en": "Mixed controls including other splints"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 3 mois",
+            "en": "Up to 3 months"
+          },
+          "finding": {
+            "fr": "Baisse de la sensibilité articulaire · rapport de cotes de 1,05 (IC à 95 % de 0,53 à 2,08) · I² = 15 %",
+            "en": "Reduced joint tenderness · odds ratio 1.05 (95% CI 0.53 to 2.08) · I² = 15%"
+          },
+          "i2": 15
+        },
+        {
+          "claim": "7c9e05da6d20704f",
+          "relation": "019e4795-53e2-4018-9eab-0db93648d1fb",
+          "revision": "8bbc4c9d-789c-4e3c-a315-a1726fc3abc3",
+          "source": "a884d1e2-e058-4aff-b111-821080011a75",
+          "sourceRevision": "a94751a6-b4db-400e-a99d-2bd3a228c862",
+          "pmid": "28166255",
+          "pmcid": "PMC5293221",
+          "block": "sec032",
+          "position": 3,
+          "column": null,
+          "document": "e048a736e52c0722948710db2a3dab0e2ffbefd424de1ae8c155ac00832a9494",
+          "excerpt": "e9f7bb120504657ba1a46b34487dada73350bf23f4d74e28b3e51268de429d8e",
+          "direction": "neutral",
+          "author": "Kuzmanovic Pficer",
+          "year": "2017",
+          "locator": {
+            "fr": "Secondary outcomes in short and long term follow-up · ¶ 3",
+            "en": "Secondary outcomes in short and long term follow-up · ¶ 3"
+          },
+          "comparator": {
+            "fr": "Témoins divers, dont autres gouttières",
+            "en": "Mixed controls including other splints"
+          },
+          "timeframe": {
+            "fr": "Au-delà de 3 mois",
+            "en": "Beyond 3 months"
+          },
+          "finding": {
+            "fr": "Ouverture maximale · différence moyenne standardisée de −0,12 (IC à 95 % de −0,44 à 0,21) · I² = 0 %",
+            "en": "Maximum mouth opening · standardised mean difference −0.12 (95% CI −0.44 to 0.21) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "pain-response",
+      "entity": "67e7ce26-6ea4-4dfe-9bdc-c64e00061a03",
+      "question": {
+        "fr": "Douleurs temporo-mandibulaires — le soulagement sous gouttière persiste-t-il ?",
+        "en": "Temporomandibular pain — does relief with a stabilisation splint persist?"
+      },
+      "answer": {
+        "fr": "Plus de réponses à court terme, sans écart net à plus long terme.",
+        "en": "More short-term responses without a clear longer-term difference."
+      },
+      "limits": {
+        "fr": "Preuve faible et hétérogène. Une autre revue (PMID 32364348) favorise le témoin sur l’intensité dans son analyse globale.",
+        "en": "Low-quality heterogeneous evidence. Another review (PMID 32364348) favours control for pain intensity overall."
+      },
+      "alerts": [
+        {
+          "fr": "Preuve faible et hétérogène. Une autre revue (PMID 32364348) favorise le témoin sur l’intensité dans son analyse globale.",
+          "en": "Low-quality heterogeneous evidence. Another review (PMID 32364348) favours control for pain intensity overall."
+        }
+      ],
+      "results": [
+        {
+          "claim": "3ce4d2f41de90f23",
+          "relation": "1ab36b6f-62f8-49c8-8cff-ee231a0a6dc4",
+          "revision": "d3dbbf28-5021-4af8-9a0a-0b272ed56191",
+          "source": "a884d1e2-e058-4aff-b111-821080011a75",
+          "sourceRevision": "a94751a6-b4db-400e-a99d-2bd3a228c862",
+          "pmid": "28166255",
+          "pmcid": "PMC5293221",
+          "block": "sec030",
+          "position": 1,
+          "column": null,
+          "document": "e048a736e52c0722948710db2a3dab0e2ffbefd424de1ae8c155ac00832a9494",
+          "excerpt": "d69fbe68031a6d3e7280500503cce79c09db86b47e4903ec57e029d9451fd5ba",
+          "direction": "supports",
+          "author": "Kuzmanovic Pficer",
+          "year": "2017",
+          "locator": {
+            "fr": "Primary outcomes in short term follow-up · ¶ 1",
+            "en": "Primary outcomes in short term follow-up · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins divers, dont autres gouttières",
+            "en": "Mixed controls including other splints"
+          },
+          "timeframe": {
+            "fr": "Jusqu’à 3 mois",
+            "en": "Up to 3 months"
+          },
+          "finding": {
+            "fr": "Soulagement · rapport de cotes de 2,08 (IC à 95 % de 1,19 à 3,63) · I² = 66 %",
+            "en": "Pain relief · odds ratio 2.08 (95% CI 1.19 to 3.63) · I² = 66%"
+          },
+          "i2": 66
+        },
+        {
+          "claim": "3ce4d2f41de90f23",
+          "relation": "42ef0974-1134-4062-a611-4687c8b12d79",
+          "revision": "16fa81d0-224a-4690-89f6-6eee42b82918",
+          "source": "a884d1e2-e058-4aff-b111-821080011a75",
+          "sourceRevision": "a94751a6-b4db-400e-a99d-2bd3a228c862",
+          "pmid": "28166255",
+          "pmcid": "PMC5293221",
+          "block": "sec031",
+          "position": 1,
+          "column": null,
+          "document": "e048a736e52c0722948710db2a3dab0e2ffbefd424de1ae8c155ac00832a9494",
+          "excerpt": "57e5c30507627e04b16c98d780a6964083b030031e41bf027ee962f0750f008e",
+          "direction": "neutral",
+          "author": "Kuzmanovic Pficer",
+          "year": "2017",
+          "locator": {
+            "fr": "Primary outcomes in long term follow-up · ¶ 1",
+            "en": "Primary outcomes in long term follow-up · ¶ 1"
+          },
+          "comparator": {
+            "fr": "Témoins divers, dont autres gouttières",
+            "en": "Mixed controls including other splints"
+          },
+          "timeframe": {
+            "fr": "6 à 12 mois",
+            "en": "6–12 months"
+          },
+          "finding": {
+            "fr": "Soulagement · rapport de cotes de 1,01 (IC à 95 % de 0,26 à 3,96) · I² = 79 %",
+            "en": "Pain relief · odds ratio 1.01 (95% CI 0.26 to 3.96) · I² = 79%"
+          },
+          "i2": 79
+        }
+      ]
+    }
+  ]
+}
