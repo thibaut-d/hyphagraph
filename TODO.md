@@ -1,3 +1,22 @@
+## JAN-DATA-R · Six public research readings · 27 December 2026
+
+- [x] JAN-DATA-R · Checked all six home topics and twelve public findings against ten full texts. Read-only inspection. No imports, application changes, new clinical decisions or deployment. The common workspace handoff is in `.temp/pm-analgesia-20270112/` under the main checkout.
+  - `selection.json` · SHA-256 `d69ddb7073166cef5c6f8ad3765553502e7c2917700934fd5f6cce3a5111129b`
+  - `recherche.json` · SHA-256 `2ef914ee3a18c152b4a59cf9ed81cb01a5b6224b8072c20e0bd80c34c0f3b5d6`
+
+Chrome in French, signed out. Clicked all six topics at 390 px and opened each topic-specific claim and relation permalink at 1366 px. All twelve returned HTTP 200 and displayed the expected passage and PMC anchor. Confirmed membership of the topic in each claim, relation and source revisions, AI extraction flag, statistical estimates and confidence limits. Checked the full normalized excerpt and offset in the same XML paragraph or table row in the PMC open access files. The XML file digests differ from the indexed digests. Both are recorded. The twelve excerpts matched. Permalinks resolve current data. Revision IDs in the handoff identify the snapshot inspected. Local browser receipts in `.temp/workbench/core/jan-topics.json` and `jan-links.json`.
+
+| Production topic | Relations | PMID and comparison | Interpretation boundary |
+|---|---:|---|---|
+| fibromyalgia | 4190 | 35140516, 31534469 · acupuncture at follow-up vs end of treatment | Do not assume one follow-up clock. [Correction](https://pubmed.ncbi.nlm.nih.gov/42577540/) concerns subgroups in the second paper. |
+| pain | 3259 | 34682790, 35624957 · magnetic stimulation across sites vs M1 | Fibromyalgia only. Standardized and raw differences cannot be compared directly. |
+| endometriosis | 2418 | 40288359 · two duration subgroups, table 2 | One review. No established duration effect. |
+| irritable-bowel-syndrome | 2287 | 27296254, 32317962 · probiotics vs placebo | Close estimates with different precision. No proof of conflicting effects. |
+| ankylosing-spondylitis | 2186 | 35052296 · usual care vs home exercise comparators | Same review. The group I neutral badge conflicts with the authors' reported benefit. No demonstrated interaction. |
+| chronic-low-back-pain | 1600 | 35345623, 35010319 · cognitive behavioural therapy | Traceability only. [Retracted trial](https://pubmed.ncbi.nlm.nih.gov/38393296/) PMID 23328343 appears in [Yang figure 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8957446/#fig3) at 4.6% and [Petrucci figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8751135/#ijerph-19-00060-f002) at 7.7%. Neither estimate was recalculated. |
+
+No human validation. Flags for the receiving reviewers are included in both handoffs. No evidence was changed.
+
 ## Reviewing a corrected graph and the prior card
 
 - [x] ALG-CORE-33 · Resolve the source and previously submitted card on the server. Bind both checks to the independent reviewer's private decision. Reject stale, incomplete and mismatched checks.
