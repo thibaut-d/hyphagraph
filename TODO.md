@@ -753,10 +753,10 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-27`, after PAIN-MA-274) contains 2,895
-selected sources, 21,154 active relations, 684 sources with zero admitted
+The last verified snapshot (`2026-12-27`, after PAIN-MA-278) contains 2,895
+selected sources, 21,238 active relations, 666 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-274/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-278/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -5291,14 +5291,44 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,124 active relations, 692 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-275/verifie.csv`.
   - PMIDs: 21962386, 21877190, 21794432, 21418777, 21253733, 21229357, 20890982, 20535510, 20360041, 19720680.
-- [ ] PAIN-MA-276 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-276 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:13:09Z | Done: 2026-12-27T00:19:20Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-276/BRIEF.md` (axial spondyloarthritis brief as in
+    PAIN-MA-99, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all.
+  - group a: set to uncertain the IL-23R row of 19189980 (approximate odds ratio, no interval; erratum listed) and the serious infection row of 19640854 (erratum listed and not read; the green UNIGE copy is restricted). Etanercept uveitis rows of 19465402 are kept. 19029168 (no estimates) and 18560177 (linkage ranks) stay without relation. Unpaywall: four closed, one green.
+  - group b: the IL-1 gene cluster rows of 17459217 are kept (Caucasian and Mongolian associations run in opposite directions and both stay visible). 18525349 (narrative), 18230629 (accuracy without interval; a 'free after 12 months' BMJ link was not fetched), 18063673 (bare P values) and 17545684 (cost model outputs) stay without relation. Unpaywall: four closed, one without DOI.
+  - All ten sources are abstract only (Europe PMC lists none in PMC; no other review versions found). Drafters' deferrals accepted: see disposition.csv (raw counts, inequality P values, approximate figures, linkage ranks, accuracy without interval, cost models).
+  - Admitted 12 of 12 under the ingestion lock, after a demo backup (`hyphagraph-20261227T001532Z-pre-pain-ma-276.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 12: 8 supporting, 3 uncertain, 1 neutral.
+  - Entity resolution: none. New slugs to watch: il1rn-intron-2-vntr-allele-2, il1f8-rs1900287.
+  - Corpus after: 21,166 active relations, 680 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-276/verifie.csv`.
   - PMIDs: 19640854, 19465402, 19189980, 19029168, 18560177, 18525349, 18230629, 18063673, 17545684, 17459217.
-- [ ] PAIN-MA-277 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-277 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:13:11Z | Done: 2026-12-27T00:19:21Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-277/BRIEF.md` (irritable bowel syndrome brief as in
+    PAIN-MA-97, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all.
+  - group a: set to uncertain the supporting celiac serology rows of 27753436, quoted from the accepted manuscript on White Rose eprints (version of record not reachable; the precedent for accepted-manuscript values). Mind-body rows of 27646279 (comparator not named, all uncertain), anxiety and depression rows of 27605134 (kclpure answered 403) and microbiota rows of 27300149 (one bound at zero, uncertain) are kept. 27870997 (effect sizes without interval; ScienceDirect answered 403) stays without relation. Unpaywall: two closed, one hybrid, two green.
+  - group b: prevalence rows kept as drafted (fatigue in IBS of 27021828; microscopic colitis and functional bowel disorder rows of 26913568). 27046523 (bare P values, mixed population), 26976238 (consensus, no estimate) and 26721342 (effect sizes without interval) stay without relation. Unpaywall: two closed, two gold, one hybrid; each publisher answered a Cloudflare 403 once and was not retried.
+  - Nine sources are abstract only (Europe PMC lists none in PMC; no other review versions found). Drafters' deferrals accepted: see disposition.csv (effect sizes without interval, scrambled table columns, bare P values, consensus statements, heterogeneity).
+  - Admitted 41 of 41 under the ingestion lock, after a demo backup (`hyphagraph-20261227T001702Z-pre-pain-ma-277.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 41: 29 uncertain, 11 supports, 1 neutral.
+  - Entity resolution: gastrointestinal-symptoms -> gastrointestinal-issues (1). New slugs to watch: microscopic-colitis, iga-antigliadin-antibody-seropositivity, endomysial-or-ttg-antibody-seropositivity, endomysial-antibody-seropositivity, tissue-transglutaminase-antibody-seropositivity.
+  - Corpus after: 21,207 active relations, 674 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-277/verifie.csv`.
   - PMIDs: 27870997, 27753436, 27646279, 27605134, 27300149, 27046523, 27021828, 26976238, 26913568, 26721342.
-- [ ] PAIN-MA-278 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-278 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T00:13:13Z | Done: 2026-12-27T00:19:23Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-278/BRIEF.md` (irritable bowel syndrome brief as in
+    PAIN-MA-97, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all.
+  - group a: set to uncertain the supporting microscopic colitis rows of 26453949 (accepted manuscript on White Rose eprints; another interval differs between abstract and results), the guided self-help rows of 26164395 (SMD sign assumed) and the biomarker-combination rows of 26076071 (off-centre estimate, pooled or single not stated). The Rome III rows and the Asian paediatric prevalence row of 26000888 (pure.amsterdamumc.nl answered 403) are kept. 26271445 (publication counts) stays without relation. Unpaywall: one closed, three green, one gold.
+  - group b: set to uncertain the Lactobacillus rows of 25748731 (relative risk vs odds ratio labels, heterogeneity stated absent with I2 81%; version of record from J-STAGE). Integrated TCM rows of 25916468, travellers' diarrhoea rows of 25871571 (subgroup order from the sentence) and TNFSF15 rows of 25824902 are kept. 25732419 (Bayesian probabilities without interval) stays without relation. Unpaywall: four closed, one gold.
+  - Eight sources are abstract only (Europe PMC lists none in PMC; no other review versions found). Drafters' deferrals accepted: see disposition.csv (intervals that disagree, single-study figures, raw counts, ratios without interval, Bayesian probabilities, heterogeneity).
+  - Admitted 31 of 31 under the ingestion lock, after a demo backup (`hyphagraph-20261227T001808Z-pre-pain-ma-278.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 31: 16 uncertain, 11 supporting, 4 neutral.
+  - Entity resolution: none. New slugs to watch: collagenous-colitis, lymphocytic-colitis, guided-self-help, travellers-diarrhoea, tcm-combined-with-western-medicine, lactobacillus-probiotics.
+  - Corpus after: 21,238 active relations, 666 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-278/verifie.csv`.
   - PMIDs: 26453949, 26271445, 26164395, 26076071, 26000888, 25916468, 25871571, 25824902, 25748731, 25732419.
 - [ ] PAIN-MA-279 Review 10 irritable bowel syndrome sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
   - Owner: unassigned
