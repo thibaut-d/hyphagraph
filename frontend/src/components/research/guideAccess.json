@@ -67,5 +67,93 @@
     "access": "published_full_text_pdf",
     "pmid": "33903147",
     "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "anxiety",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathychronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=42",
+    "host": "NICE",
+    "page": 42,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "cognitive-behavioural-therapy",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathychronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=42",
+    "host": "NICE",
+    "page": 42,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "basmi",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=20",
+    "host": "NICE",
+    "page": 20,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "basfi",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=20",
+    "host": "NICE",
+    "page": 20,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "basdai",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=20",
+    "host": "NICE",
+    "page": 20,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "aerobic-exercise",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=20",
+    "host": "NICE",
+    "page": 20,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "neuromuscular-training",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=20",
+    "host": "NICE",
+    "page": 20,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "physical-therapy",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=20",
+    "host": "NICE",
+    "page": 20,
+    "access": "official_pdf",
+    "checked_on": "2026-12-27"
   }
 ]

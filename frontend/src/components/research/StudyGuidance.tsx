@@ -11,6 +11,11 @@ import suite5 from './studyGuidelinesSuite5.json';
 import suite6 from './studyGuidelinesSuite6.json';
 import suite7 from './studyGuidelinesSuite7.json';
 import suite8 from './studyGuidelinesSuite8.json';
+import suite9 from './studyGuidelinesSuite9.json';
+import suite10 from './studyGuidelinesSuite10.json';
+import suite11 from './studyGuidelinesSuite11.json';
+import suite12 from './studyGuidelinesSuite12.json';
+import suite13 from './studyGuidelinesSuite13.json';
 import access from './guideAccess.json';
 import bookshelf from './niceBookshelf.json';
 
@@ -178,9 +183,22 @@ export function StudyGuidance({
   entries?: StudyGuideline[];
 }) {
   const { t } = useTranslation();
-  const batch = [guidelines, suite, suite2, suite3, suite4, suite5, suite6, suite7, suite8].find(
-    (record) => record.compilationSha256 === compilation,
-  );
+  const batch = [
+    guidelines,
+    suite,
+    suite2,
+    suite3,
+    suite4,
+    suite5,
+    suite6,
+    suite7,
+    suite8,
+    suite9,
+    suite10,
+    suite11,
+    suite12,
+    suite13,
+  ].find((record) => record.compilationSha256 === compilation);
   if (!batch) return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
   const items = (entries ?? batch.entries).filter((item) => item.slug === slug);
   if (!items.length) return <Typography variant="body2">{t('studyGuidance.missing')}</Typography>;

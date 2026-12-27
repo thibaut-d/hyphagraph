@@ -25,7 +25,7 @@ export function StudyPanel({
   const { study, results, focus } = selection;
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const base = '/?' + topicQuery(study.slug, params);
-  const { retracted, corrected, flagged } = studyFlags(study);
+  const { retracted, correction, flagged } = studyFlags(study);
   const limitation = (
     <Alert severity={retracted ? 'error' : 'warning'} role="note">
       {retracted && <Typography fontWeight={700}>{study.answer[lang]}</Typography>}
@@ -45,14 +45,14 @@ export function StudyPanel({
           {t('study.retraction')}
         </Link>
       )}
-      {corrected && (
+      {correction && (
         <Link
           sx={{ display: 'block', mt: 1 }}
-          href="https://pubmed.ncbi.nlm.nih.gov/42577540/"
+          href={'https://pubmed.ncbi.nlm.nih.gov/' + correction.pmid + '/'}
           target="_blank"
           rel="noopener noreferrer"
         >
-          {t('study.correction')}
+          {t(correction.label)}
         </Link>
       )}
     </Alert>

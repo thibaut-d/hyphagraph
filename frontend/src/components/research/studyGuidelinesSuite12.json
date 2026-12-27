@@ -1,0 +1,63 @@
+{
+  "compilationSha256": "c848a96a79dbc0db7b91fa85f18d2b014c19b2d93e6dcf11d9ad597713a311db",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "EPAR",
+      "title": "Aimovig (erenumab)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aimovig",
+      "locator": "Overview · Benefits · migraine days",
+      "statement": {
+        "fr": "L’EMA rapporte une diminution moyenne plus importante des jours de migraine sous érénumab que sous placebo dans les essais présentés.",
+        "en": "EMA reports a larger average reduction in migraine days with erenumab than placebo in the trials summarised."
+      },
+      "slug": "erenumab",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Le résumé ne compare pas les sous-groupes retenus ici.",
+        "en": "The overview does not compare the subgroups selected here."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "EPAR",
+      "title": "Aimovig (erenumab)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aimovig",
+      "locator": "Overview · Benefits · migraine days",
+      "statement": {
+        "fr": "L’EMA rapporte une diminution moyenne plus importante des jours de migraine sous érénumab que sous placebo dans les essais présentés.",
+        "en": "EMA reports a larger average reduction in migraine days with erenumab than placebo in the trials summarised."
+      },
+      "slug": "migraine-treatment-response",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Un nombre moyen de jours ne donne pas la proportion de répondeurs.",
+        "en": "A mean day count does not determine the responder rate."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "EPAR",
+      "title": "Aimovig (erenumab)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/aimovig",
+      "locator": "Overview · Benefits · migraine days",
+      "statement": {
+        "fr": "L’EMA rapporte une diminution moyenne plus importante des jours de migraine sous érénumab que sous placebo dans les essais présentés.",
+        "en": "EMA reports a larger average reduction in migraine days with erenumab than placebo in the trials summarised."
+      },
+      "slug": "acute-migraine-specific-medication-days",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Les jours de migraine et les jours de traitement de crise sont deux critères distincts.",
+        "en": "Migraine days and acute medication days are separate outcomes."
+      },
+      "kind": "regulatory"
+    }
+  ]
+}

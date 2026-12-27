@@ -2,11 +2,48 @@ import { describe, expect, it } from 'vitest';
 import type { CareEntry, PhysicianExample } from '../../../api/physicianExamples';
 import selections from '../studySelections.json';
 import { matchingExercises, matchingStudies } from '../physicianDiscovery';
+import { studyTopics } from '../studyReading';
+import { studySubject } from '../studySubject';
 
 const slugs = (query: string) => matchingStudies(query, []).map((s) => s.slug);
 
 describe('public physician discovery', () => {
+  it('finds every question by its complete population and subject heading in both languages', () => {
+    for (const { slug } of studyTopics()) {
+      for (const lang of ['fr', 'en']) {
+        expect(slugs(studySubject(slug, lang)!), slug).toContain(slug);
+      }
+    }
+  });
+  it('preserves search order and distinguishes the populations of similar symptoms', () => {
+    expect(slugs('atogepant')).toEqual([
+      'migraine',
+      'atogepant',
+      'nausea',
+      'constipation',
+      'fatigue',
+    ]);
+    expect(slugs('fatigue migraine')).toEqual(['fatigue']);
+    expect(slugs('fatigue chronique')).not.toContain('fatigue');
+    expect(slugs('TCC anxiete')).toEqual(['anxiety']);
+    expect(slugs('TCC symptômes dépressifs')).toEqual(['cognitive-behavioural-therapy']);
+    expect(slugs('stimulation magnétique')).toEqual([
+      'pain',
+      'repetitive-transcranial-magnetic-stimulation',
+    ]);
+    expect(slugs('BASFI')).toContain('axial-spondyloarthritis');
+    expect(slugs('BASFI')).toContain('basfi');
+  });
   it.each([
+    ['SII TMF', 'fecal-microbiota-transplantation'],
+    ['IBS gluten-free', 'gluten-free-diet'],
+    ['ATM gouttières occlusales', 'occlusal-splints'],
+    ['kiné axSpA', 'physical-therapy'],
+    ['erenumab repondeurs', 'migraine-treatment-response'],
+    ['migraine crise erenumab', 'acute-migraine-specific-medication-days'],
+    ['rTMS dépression', 'repetitive-transcranial-magnetic-stimulation'],
+    ['fibromyalgia depressive symptoms', 'repetitive-transcranial-magnetic-stimulation'],
+    ['galcanezumab injection', 'galcanezumab'],
     ['fibromyalgie', 'fibromyalgia'],
     ['stimulation magnetique', 'pain'],
     ['endometriose', 'endometriosis'],

@@ -1,0 +1,559 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+  "topics": [
+    {
+      "slug": "basmi",
+      "entity": "594e14ab-93ca-4e78-9c7b-4e061c829f54",
+      "question": {
+        "fr": "Spondyloarthrite axiale — comment varie la mobilité du rachis selon les exercices ?",
+        "en": "How does spinal mobility vary with exercise in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Face aux soins habituels, le score BASMI plus bas suggère une meilleure mobilité avec l’entraînement neuromusculaire. L’écart reste incertain pour les exercices classiques.",
+        "en": "Against usual care, lower BASMI suggests better mobility with neuromuscular training. The difference for conventional exercise is uncertain."
+      },
+      "limits": {
+        "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+        "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+          "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "1607b58c81aef3e1",
+          "relation": "a1b94821-3c0f-4e1f-8b8c-052cba006ec5",
+          "revision": "d1aa98fd-d274-442f-b925-c74315a3a689",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 6,
+          "column": 4,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "e0edf80d90194b82b171eedba8b54b5716f492ca81c67b1476eb5f180e3a9b60",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASMI · ligne 6",
+            "en": "Table 1 · BASMI · row 6"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASMI · entraînement neuromusculaire · différence moyenne de −1,35 (IC à 95 % de −1,99 à −0,73) · I² non rapporté pour cette estimation",
+            "en": "BASMI · neuromuscular training · mean difference −1.35 (95% CI −1.99 to −0.73) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "4a520990851de98d",
+          "relation": "e87ee634-b18b-4214-b7c0-9862ba02bd13",
+          "revision": "285869a2-4b44-471a-bcca-534b4ea2f1b9",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 7,
+          "column": 4,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "602d9a8e0e7497df63396577cc5f70be8c4abec9fb2fc3cf646e66161d35951c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASMI · ligne 7",
+            "en": "Table 1 · BASMI · row 7"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASMI · exercices classiques · différence moyenne de −0,52 (IC à 95 % de −1,15 à 0,08) · I² non rapporté pour cette estimation",
+            "en": "BASMI · conventional exercise · mean difference −0.52 (95% CI −1.15 to 0.08) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "basfi",
+      "entity": "b72c3c19-1060-4b1a-8ffe-0a8790e2a476",
+      "question": {
+        "fr": "Spondyloarthrite axiale — les exercices fractionnés intenses ou classiques améliorent-ils la fonction ?",
+        "en": "Does high-intensity interval or conventional exercise improve function in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Les deux estimations du BASFI vont dans le sens de moindres difficultés au quotidien face aux soins habituels. Les deux intervalles incluent zéro.",
+        "en": "Both BASFI estimates suggest fewer daily limitations versus standard care. Both intervals include zero."
+      },
+      "limits": {
+        "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+        "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+          "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2349f33cddb51987",
+          "relation": "5ad33b71-9a04-493a-b6a0-3fced069433c",
+          "revision": "4456b5d4-419c-4547-bbb1-02127d6fda02",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 5,
+          "column": 3,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "c6ca1a6a05a2912b4da1424368955d435efa762bbd0334373e5a536a58f7aa1c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASFI · ligne 5",
+            "en": "Table 1 · BASFI · row 5"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASFI · fractionné intense · différence moyenne de −0,68 (IC à 95 % de −1,75 à 0,40) · I² non rapporté pour cette estimation",
+            "en": "BASFI · high-intensity intervals · mean difference −0.68 (95% CI −1.75 to 0.40) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "a657348b43bef0f8",
+          "relation": "358dd1c1-b035-45b0-9545-854fa7607e2f",
+          "revision": "c69421ea-565e-4194-a209-b60554b0eca1",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 7,
+          "column": 3,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "602d9a8e0e7497df63396577cc5f70be8c4abec9fb2fc3cf646e66161d35951c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASFI · ligne 7",
+            "en": "Table 1 · BASFI · row 7"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASFI · exercices classiques · différence moyenne de −0,32 (IC à 95 % de −0,70 à 0,06) · I² non rapporté pour cette estimation",
+            "en": "BASFI · conventional exercise · mean difference −0.32 (95% CI −0.70 to 0.06) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "basdai",
+      "entity": "0fee9c31-485c-46be-ba3b-e6487b7cac1a",
+      "question": {
+        "fr": "Que montre le BASDAI après exercice fractionné intense ou classique dans la spondyloarthrite axiale ?",
+        "en": "What does BASDAI show after high-intensity interval or conventional exercise in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Face aux soins habituels, l’activité rapportée est moindre après exercice fractionné intense. L’écart reste incertain après exercice classique.",
+        "en": "Compared with standard care, reported disease activity was lower after high-intensity interval exercise. The difference after conventional exercise is uncertain."
+      },
+      "limits": {
+        "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+        "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+          "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "a0a8818e82706fa8",
+          "relation": "4563a385-b4e0-4472-8f97-2d3c079882db",
+          "revision": "e6fc846f-4586-48d5-8f5a-74964cc7a3c2",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 5,
+          "column": 2,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "c6ca1a6a05a2912b4da1424368955d435efa762bbd0334373e5a536a58f7aa1c",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASDAI · ligne 5",
+            "en": "Table 1 · BASDAI · row 5"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASDAI · fractionné intense · différence moyenne de −1,37 (IC à 95 % de −2,50 à −0,25) · I² non rapporté pour cette estimation",
+            "en": "BASDAI · high-intensity intervals · mean difference −1.37 (95% CI −2.50 to −0.25) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "045da40486407bea",
+          "relation": "1212f55b-c3a8-4646-bfc8-5c876ceedfb2",
+          "revision": "5695c736-f899-4e88-89fc-71d8ab497523",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 7,
+          "column": 2,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "602d9a8e0e7497df63396577cc5f70be8c4abec9fb2fc3cf646e66161d35951c",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASDAI · ligne 7",
+            "en": "Table 1 · BASDAI · row 7"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASDAI · exercices classiques · différence moyenne de −0,22 (IC à 95 % de −0,66 à 0,21) · I² non rapporté pour cette estimation",
+            "en": "BASDAI · conventional exercise · mean difference −0.22 (95% CI −0.66 to 0.21) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "aerobic-exercise",
+      "entity": "45b0ac93-7a96-4eb8-9215-8ed1500e211d",
+      "question": {
+        "fr": "Spondyloarthrite axiale — quel effet de l’exercice aérobie sur l’activité de la maladie et la fonction ?",
+        "en": "How does aerobic exercise affect disease activity and function in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Dans le réseau, les estimations favorisent l’exercice aérobie face aux soins habituels. Les intervalles incluent zéro pour les symptômes et la fonction.",
+        "en": "Network estimates favour aerobic exercise over standard care. Intervals include zero for symptoms and function."
+      },
+      "limits": {
+        "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+        "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+          "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8d601d835bb7e500",
+          "relation": "0bb21a6f-b230-46bf-86a5-3df4a02db2b2",
+          "revision": "94e7b2c7-0d07-4987-b3b4-a677ee355c0c",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 3,
+          "column": 2,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "b52cbf3fe85a3fbb1d882bb9ed38073889dad3e97301c08d95dd00f9fcf89da0",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASDAI · ligne 3",
+            "en": "Table 1 · BASDAI · row 3"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASDAI · activité · différence moyenne de −0,54 (IC à 95 % de −1,24 à 0,14) · I² non rapporté pour cette estimation",
+            "en": "BASDAI · activity · mean difference −0.54 (95% CI −1.24 to 0.14) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "535d6290e3117642",
+          "relation": "7b2799af-5672-49d2-94fb-394c261df475",
+          "revision": "789c9221-c1b8-4376-ae3f-5839d72fdf38",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 3,
+          "column": 3,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "b52cbf3fe85a3fbb1d882bb9ed38073889dad3e97301c08d95dd00f9fcf89da0",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASFI · ligne 3",
+            "en": "Table 1 · BASFI · row 3"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASFI · fonction · différence moyenne de −0,44 (IC à 95 % de −1,07 à 0,16) · I² non rapporté pour cette estimation",
+            "en": "BASFI · function · mean difference −0.44 (95% CI −1.07 to 0.16) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "neuromuscular-training",
+      "entity": "5ea3efb8-27e2-41d9-9302-ae0235b56e7e",
+      "question": {
+        "fr": "Dans la spondyloarthrite axiale, que change l’entraînement neuromusculaire par rapport aux exercices classiques ?",
+        "en": "How does neuromuscular training compare with conventional exercise in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Les scores moyens suggèrent une activité de la maladie plus faible et moins de difficultés fonctionnelles. L’importance clinique de ces écarts demeure incertaine.",
+        "en": "Mean scores suggest lower disease activity and fewer functional limitations. The clinical importance of the differences remains uncertain."
+      },
+      "limits": {
+        "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+        "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+          "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "c7921fafe3fabd43",
+          "relation": "a0c0738e-9d5d-48dd-9e81-5462e9197f82",
+          "revision": "da729a06-9f02-4b14-b4db-6d11d195f10f",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 15,
+          "column": 2,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "78e3c9474b65f3a30b1b09cf5ad07d129584d9d222fab0105baa3530477cb0c9",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASDAI · ligne 15",
+            "en": "Table 1 · BASDAI · row 15"
+          },
+          "comparator": {
+            "fr": "Exercices classiques",
+            "en": "Conventional exercise"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASDAI · activité · différence moyenne de −0,95 (IC à 95 % de −1,49 à −0,40) · I² non rapporté pour cette estimation",
+            "en": "BASDAI · activity · mean difference −0.95 (95% CI −1.49 to −0.40) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "142bd47c00091735",
+          "relation": "d3052a52-741f-4412-b767-0d02d7743804",
+          "revision": "e582589f-64f7-436d-a5eb-98da04c65273",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 15,
+          "column": 3,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "78e3c9474b65f3a30b1b09cf5ad07d129584d9d222fab0105baa3530477cb0c9",
+          "direction": "supports",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASFI · ligne 15",
+            "en": "Table 1 · BASFI · row 15"
+          },
+          "comparator": {
+            "fr": "Exercices classiques",
+            "en": "Conventional exercise"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASFI · fonction · différence moyenne de −0,56 (IC à 95 % de −1,07 à −0,05) · I² non rapporté pour cette estimation",
+            "en": "BASFI · function · mean difference −0.56 (95% CI −1.07 to −0.05) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "physical-therapy",
+      "entity": "7201cbf6-53e5-464c-b55a-cf58321d1d26",
+      "question": {
+        "fr": "Dans la spondyloarthrite axiale, la kinésithérapie modifie-t-elle l’activité de la maladie et la mobilité rachidienne ?",
+        "en": "Does physiotherapy change disease activity and spinal mobility in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Pour les deux scores, le réseau ne montre pas de différence nette face aux soins habituels. Ces données ne suffisent pas à exclure un bénéfice.",
+        "en": "For both scores the network shows no clear difference versus standard care. These data cannot rule out benefit."
+      },
+      "limits": {
+        "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+        "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+      },
+      "alerts": [
+        {
+          "fr": "Les comparaisons du réseau combinent des données directes et indirectes. Les programmes et leur durée varient. Aucun classement ne découle de ces deux estimations.",
+          "en": "The network combines direct and indirect evidence. Programmes and durations vary. These two estimates do not establish a ranking."
+        }
+      ],
+      "results": [
+        {
+          "claim": "63434a3e227f8c10",
+          "relation": "d158661e-0035-47d3-b410-59eee496bc6c",
+          "revision": "e24aa230-bb85-4c97-bae2-21c8f7c30815",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 8,
+          "column": 2,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "908d9155739bec7bbed28ee6e156ba874011c49e6521a9211e3500c8e18357c5",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASDAI · ligne 8",
+            "en": "Table 1 · BASDAI · row 8"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASDAI · activité · différence moyenne de −0,63 (IC à 95 % de −1,46 à 0,20) · I² non rapporté pour cette estimation",
+            "en": "BASDAI · activity · mean difference −0.63 (95% CI −1.46 to 0.20) · I² not reported for this estimate"
+          },
+          "i2": null
+        },
+        {
+          "claim": "9d83448028151fa7",
+          "relation": "f4b36e62-2738-4c56-bc85-8b208568ee19",
+          "revision": "ceca22a4-866a-44f3-9e2b-0205a984a867",
+          "source": "372af447-86a6-4f17-be80-f4167c8463f8",
+          "sourceRevision": "8fb5e47f-764c-4254-b80e-357a3485f419",
+          "pmid": "40183114",
+          "pmcid": "PMC11967214",
+          "block": "table1-1759720X251329696",
+          "position": 8,
+          "column": 4,
+          "document": "252d2bdbac7e2c153b3ed4e575e59f665b607cb8b5b4b98f1c4170e11cd7fd95",
+          "excerpt": "908d9155739bec7bbed28ee6e156ba874011c49e6521a9211e3500c8e18357c5",
+          "direction": "neutral",
+          "author": "Hu",
+          "year": "2025",
+          "locator": {
+            "fr": "Tableau 1 · BASMI · ligne 8",
+            "en": "Table 1 · BASMI · row 8"
+          },
+          "comparator": {
+            "fr": "Soins habituels",
+            "en": "Standard care"
+          },
+          "timeframe": {
+            "fr": "Fin du programme, durées variables",
+            "en": "Programme end, durations varied"
+          },
+          "finding": {
+            "fr": "BASMI · mobilité · différence moyenne de −0,71 (IC à 95 % de −1,64 à 0,21) · I² non rapporté pour cette estimation",
+            "en": "BASMI · mobility · mean difference −0.71 (95% CI −1.64 to 0.21) · I² not reported for this estimate"
+          },
+          "i2": null
+        }
+      ]
+    }
+  ]
+}

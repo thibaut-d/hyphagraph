@@ -1,6 +1,80 @@
 // The graph topic can be an intervention or an outcome. These catalogue
 // labels identify the population of the question, not a new graph term.
 const labels: Record<string, { fr: string; en: string }> = {
+  'occlusal-splints': {
+    fr: 'Troubles temporomandibulaires · Gouttières occlusales',
+    en: 'Temporomandibular disorders · Occlusal splints',
+  },
+  galcanezumab: {
+    fr: 'Migraine · Galcanézumab et réactions locales',
+    en: 'Migraine · Galcanezumab and local reactions',
+  },
+  'repetitive-transcranial-magnetic-stimulation': {
+    fr: 'Fibromyalgie · Stimulation magnétique transcrânienne répétée et symptômes dépressifs',
+    en: 'Fibromyalgia · Repetitive transcranial magnetic stimulation and depressive symptoms',
+  },
+  'fecal-microbiota-transplantation': {
+    fr: 'Syndrome de l’intestin irritable · Transplantation de microbiote fécal',
+    en: 'Irritable bowel syndrome · Fecal microbiota transplantation',
+  },
+  'gluten-free-diet': {
+    fr: 'Syndrome de l’intestin irritable · Régime sans gluten',
+    en: 'Irritable bowel syndrome · Gluten-free diet',
+  },
+  anxiety: {
+    fr: 'Syndrome de fatigue chronique · TCC et anxiété',
+    en: 'Chronic fatigue syndrome · CBT and anxiety',
+  },
+  'cognitive-behavioural-therapy': {
+    fr: 'Syndrome de fatigue chronique · TCC et symptômes dépressifs',
+    en: 'Chronic fatigue syndrome · CBT and depressive symptoms',
+  },
+  atogepant: {
+    fr: 'Migraine · Atogépant et jours de migraine',
+    en: 'Migraine · Atogepant and migraine days',
+  },
+  nausea: { fr: 'Migraine · Atogépant et nausées', en: 'Migraine · Atogepant and nausea' },
+  constipation: {
+    fr: 'Migraine · Atogépant et constipation',
+    en: 'Migraine · Atogepant and constipation',
+  },
+  fatigue: { fr: 'Migraine · Atogépant et fatigue', en: 'Migraine · Atogepant and fatigue' },
+  erenumab: {
+    fr: 'Migraine · Érénumab après échec des traitements préventifs',
+    en: 'Migraine · Erenumab and prior preventive treatment failure',
+  },
+  'migraine-treatment-response': {
+    fr: 'Migraine · Érénumab et réponse au traitement',
+    en: 'Migraine · Erenumab and treatment response',
+  },
+  'acute-migraine-specific-medication-days': {
+    fr: 'Migraine · Érénumab et jours de prise du traitement de crise',
+    en: 'Migraine · Erenumab and acute medication days',
+  },
+  basmi: {
+    fr: 'Spondyloarthrite axiale · Mobilité rachidienne (BASMI)',
+    en: 'Axial spondyloarthritis · Spinal mobility (BASMI)',
+  },
+  basfi: {
+    fr: 'Spondyloarthrite axiale · Capacité fonctionnelle (BASFI)',
+    en: 'Axial spondyloarthritis · Functional ability (BASFI)',
+  },
+  basdai: {
+    fr: 'Spondyloarthrite axiale · Activité de la maladie (BASDAI)',
+    en: 'Axial spondyloarthritis · Disease activity (BASDAI)',
+  },
+  'aerobic-exercise': {
+    fr: 'Spondyloarthrite axiale · Exercice aérobie',
+    en: 'Axial spondyloarthritis · Aerobic exercise',
+  },
+  'neuromuscular-training': {
+    fr: 'Spondyloarthrite axiale · Entraînement neuromusculaire',
+    en: 'Axial spondyloarthritis · Neuromuscular training',
+  },
+  'physical-therapy': {
+    fr: 'Spondyloarthrite axiale · Kinésithérapie',
+    en: 'Axial spondyloarthritis · Physiotherapy',
+  },
   'adverse-events': {
     fr: 'Spondylarthrite ankylosante · Événements indésirables',
     en: 'Ankylosing spondylitis · Adverse events',

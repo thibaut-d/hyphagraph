@@ -1,0 +1,114 @@
+{
+  "compilationSha256": "b5357b47217b5efc4eb857ae74cabc664c6846b8c9f81e603a0a46afee179f2d",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "basmi",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2017 · NG65",
+      "title": "Spondyloarthritis in over 16s: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+      "locator": "NG65 · 1.5.1 · 2017",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande le recours à un kinésithérapeute spécialisé pour établir un programme personnalisé associant notamment renforcement, étirements, travail postural et exercice aérobie.",
+        "en": "NICE recommends referral to a specialist physiotherapist for a tailored programme including strengthening, stretching, postural and aerobic exercises."
+      },
+      "limits": {
+        "fr": "Le NICE ne chiffre pas les écarts de mobilité pour ces deux modalités.",
+        "en": "NICE does not quantify mobility differences for these two modalities."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "basfi",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2017 · NG65",
+      "title": "Spondyloarthritis in over 16s: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+      "locator": "NG65 · 1.5.1 · 2017",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande le recours à un kinésithérapeute spécialisé pour établir un programme personnalisé associant notamment renforcement, étirements, travail postural et exercice aérobie.",
+        "en": "NICE recommends referral to a specialist physiotherapist for a tailored programme including strengthening, stretching, postural and aerobic exercises."
+      },
+      "limits": {
+        "fr": "Ce programme individualisé ne correspond pas à un seul bras du réseau et ne permet pas de hiérarchiser les modalités.",
+        "en": "This tailored programme does not correspond to one network arm or rank modalities."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "basdai",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2017 · NG65",
+      "title": "Spondyloarthritis in over 16s: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+      "locator": "NG65 · 1.5.1 · 2017",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande le recours à un kinésithérapeute spécialisé pour établir un programme personnalisé associant notamment renforcement, étirements, travail postural et exercice aérobie.",
+        "en": "NICE recommends referral to a specialist physiotherapist for a tailored programme including strengthening, stretching, postural and aerobic exercises."
+      },
+      "limits": {
+        "fr": "Ce programme individualisé ne correspond pas à un seul bras du réseau et ne permet pas de hiérarchiser les modalités.",
+        "en": "This tailored programme does not correspond to one network arm or rank modalities."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "aerobic-exercise",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2017 · NG65",
+      "title": "Spondyloarthritis in over 16s: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+      "locator": "NG65 · 1.5.1 · 2017",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande le recours à un kinésithérapeute spécialisé pour établir un programme personnalisé associant notamment renforcement, étirements, travail postural et exercice aérobie.",
+        "en": "NICE recommends referral to a specialist physiotherapist for a tailored programme including strengthening, stretching, postural and aerobic exercises."
+      },
+      "limits": {
+        "fr": "Ce programme individualisé ne correspond pas à un seul bras du réseau et ne permet pas de hiérarchiser les modalités.",
+        "en": "This tailored programme does not correspond to one network arm or rank modalities."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "neuromuscular-training",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2017 · NG65",
+      "title": "Spondyloarthritis in over 16s: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+      "locator": "NG65 · 1.5.1 · 2017",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande le recours à un kinésithérapeute spécialisé pour établir un programme personnalisé associant notamment renforcement, étirements, travail postural et exercice aérobie.",
+        "en": "NICE recommends referral to a specialist physiotherapist for a tailored programme including strengthening, stretching, postural and aerobic exercises."
+      },
+      "limits": {
+        "fr": "Ce programme individualisé ne correspond pas à un seul bras du réseau et ne permet pas de hiérarchiser les modalités.",
+        "en": "This tailored programme does not correspond to one network arm or rank modalities."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "physical-therapy",
+      "source": "National Institute for Health and Care Excellence (NICE)",
+      "edition": "2017 · NG65",
+      "title": "Spondyloarthritis in over 16s: diagnosis and management",
+      "url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+      "locator": "NG65 · 1.5.1 · 2017",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NICE recommande le recours à un kinésithérapeute spécialisé pour établir un programme personnalisé associant notamment renforcement, étirements, travail postural et exercice aérobie.",
+        "en": "NICE recommends referral to a specialist physiotherapist for a tailored programme including strengthening, stretching, postural and aerobic exercises."
+      },
+      "limits": {
+        "fr": "Ce programme individualisé ne correspond pas à un seul bras du réseau et ne permet pas de hiérarchiser les modalités.",
+        "en": "This tailored programme does not correspond to one network arm or rank modalities."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}
