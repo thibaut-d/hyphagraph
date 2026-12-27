@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { RelationRead } from '../../../types/relation';
 import { ExtractedFinding } from '../ExtractedFinding';
-import { FindingDirection } from '../OriginalPassage';
-import { originalPassage } from '../readingTrail';
+import { FindingDirection, OriginalPassage } from '../OriginalPassage';
+import { abstractLocation, originalPassage, transcriptionReference } from '../readingTrail';
 
 vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal<typeof import('react-i18next')>()),
@@ -26,6 +26,58 @@ const relation = {
 } as unknown as RelationRead;
 
 describe('reading a passage', () => {
+  const match = {
+    source_revision_id: 's',
+    relation_revision_id: 'r',
+    pmid: '123',
+    abstract_sha256: 'a'.repeat(64),
+    paragraph: 2,
+    start: 4,
+    end: 19,
+  };
+  const extract = { ...relation, passage: null, abstract_match: match };
+  it('distinguishes verbatim abstract matches from checked passages and follows PubMed only', () => {
+    render(<OriginalPassage relation={extract} />);
+    fireEvent.click(screen.getByText(/abstractMatch.title/));
+    expect(screen.getByText('abstractMatch.limit')).toBeVisible();
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'href',
+      'https://pubmed.ncbi.nlm.nih.gov/123/#abstract:~:text=Extracted%20claim',
+    );
+    expect(originalPassage(extract)).toBeUndefined();
+    expect(abstractLocation({ ...relation, abstract_match: match })).toBeUndefined();
+    for (const patch of [{ pmid: '123/?' }, { end: 1 }, { relation_revision_id: 'old' }]) {
+      expect(
+        abstractLocation({ ...extract, abstract_match: { ...match, ...patch } }),
+      ).toBeUndefined();
+    }
+  });
+  it('never promotes an import transcription to a publisher quote', () => {
+    const ref = {
+      line: 2,
+      source_revision_id: 's',
+      relation_revision_id: 'r',
+      pmid: '123',
+      pmcid: 'PMC987',
+    };
+    render(<OriginalPassage relation={{ ...relation, passage: null, transcription_ref: ref }} />);
+    expect(screen.getByText('abstractMatch.transcriptLimit')).toBeVisible();
+    expect(screen.getByRole('link')).toHaveAttribute(
+      'href',
+      'https://pmc.ncbi.nlm.nih.gov/articles/PMC987/',
+    );
+    fireEvent.click(screen.getByText('abstractMatch.transcript'));
+    expect(screen.getByText('Extracted claim')).toBeVisible();
+    expect(screen.getByText('Extracted claim').tagName).not.toBe('BLOCKQUOTE');
+    expect(transcriptionReference({ ...extract, transcription_ref: ref })).toBeUndefined();
+    expect(
+      transcriptionReference({
+        ...relation,
+        passage: null,
+        transcription_ref: { ...ref, pmcid: 'PMC../' },
+      }),
+    ).toBeUndefined();
+  });
   it('keeps the extraction, interpretation and exact original distinct', () => {
     render(
       <>

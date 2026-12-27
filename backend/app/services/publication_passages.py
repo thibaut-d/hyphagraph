@@ -6,12 +6,18 @@ from functools import lru_cache
 from pathlib import Path
 
 from pydantic import TypeAdapter
-from sqlalchemy import select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.source_revision import SourceRevision
 from app.schemas.passage import PassageIndexEntry, PassageRead
 from app.schemas.relation import RelationRead
+from app.services.abstract_location import (
+    MAX_IMPORT_PREFIX,
+    WITH_TRANSCRIPT,
+    candidate_text,
+    imported_abstract,
+)
 
 INDEX = Path(__file__).resolve().parents[2] / "data" / "publication_passages.json"
 
@@ -49,41 +55,72 @@ async def attach_passages(db: AsyncSession, readings: list[RelationRead]) -> Non
     keys = {key for _, key in index}
     candidates = []
     for relation in readings:
-        if not relation.roles or not relation.evidence_context:
+        relation.abstract_match = None
+        relation.transcription_ref = None
+        relation.passage = None
+        if not relation.roles or not relation.evidence_context or relation.status != "confirmed":
+            continue
+        revisions = {role.relation_revision_id for role in relation.roles}
+        if len(revisions) != 1:
             continue
         key = finding_key(relation)
-        if key in keys:
-            candidates.append((relation, key))
+        assertion = candidate_text(relation.evidence_context)
+        if key in keys or assertion:
+            candidates.append((relation, revisions.pop(), key, assertion))
     if not candidates:
         return
+
+    sr = SourceRevision
+    imported = and_(
+        sr.url.like("https://pubmed.ncbi.nlm.nih.gov/%"),
+        sr.source_metadata["import_method"].as_string() == "pubmed_api",
+        sr.document_format == "txt",
+        or_(sr.document_file_name == WITH_TRANSCRIPT, sr.document_file_name.like("pubmed%.txt")),
+    )
     rows = await db.execute(
         select(
-            SourceRevision.source_id,
-            SourceRevision.id,
-            SourceRevision.url,
-            SourceRevision.title,
-            SourceRevision.year,
+            sr.source_id,
+            sr.id,
+            sr.url,
+            sr.title,
+            sr.year,
+            sr.document_file_name,
+            sr.source_metadata,
+            case((imported, func.substr(sr.document_text, 1, MAX_IMPORT_PREFIX + 1))).label(
+                "prefix"
+            ),
         ).where(
-            SourceRevision.source_id.in_({r.source_id for r, _ in candidates}),
-            SourceRevision.is_current.is_(True),
-            SourceRevision.status == "confirmed",
+            sr.source_id.in_({r.source_id for r, *_ in candidates}),
+            sr.is_current.is_(True),
+            sr.status == "confirmed",
         )
     )
     sources = {row.source_id: row for row in rows}
-    for relation, key in candidates:
+    abstracts = {}
+    for relation, revision, key, assertion in candidates:
         source = sources.get(relation.source_id)
         if source is None:
             continue
         entry = index.get((source.url, key))
-        revisions = {role.relation_revision_id for role in relation.roles}
-        if (
-            not entry
-            or (source.title, source.year) != (entry.title, entry.year)
-            or len(revisions) != 1
-        ):
+        if entry and (source.title, source.year) == (entry.title, entry.year):
+            relation.passage = PassageRead(
+                source_revision_id=source.id,
+                relation_revision_id=revision,
+                **entry.passage.model_dump(),
+            )
             continue
-        relation.passage = PassageRead(
-            source_revision_id=source.id,
-            relation_revision_id=revisions.pop(),
-            **entry.passage.model_dump(),
-        )
+        if not assertion:
+            continue
+        if source.id not in abstracts:
+            abstracts[source.id] = imported_abstract(
+                revision=source.id,
+                url=source.url,
+                metadata=source.source_metadata,
+                title=source.title,
+                filename=source.document_file_name,
+                prefix=source.prefix,
+            )
+        if abstract := abstracts[source.id]:
+            relation.abstract_match = abstract.locate(assertion, revision)
+            if not relation.abstract_match:
+                relation.transcription_ref = abstract.transcription_ref(assertion, revision)

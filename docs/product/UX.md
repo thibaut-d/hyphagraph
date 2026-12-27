@@ -8,6 +8,26 @@ Prepare lists the signed-in user's graphs, submissions and outgoing requests. Re
 
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
+### Research synthesis by outcome
+
+The Researcher view indexes the existing claim groups for a selected pair in either order. Include one agent, one condition and one target or outcome, at least one finding, and an unambiguous join to the recorded relations and sources. Group by agent, relation kind, target role and target slug for navigation only. Each comparator and qualifier stays on its original claim. The full list retains contextual claims, combinations, other roles and groups with incomplete links. The disagreement filter applies before indexing.
+
+List outcomes with located passages first, then by distinct source coverage and finding count. Within an outcome show groups with more located passages first, then placebo or sham contrasts, then more sources. Ordering supports inspection and does not rank clinical value. A source may contribute several findings or supply context. Source counts are distinct within each outcome, not counts of independent trials. No new effect, certainty or agreement is inferred. A source conflict takes precedence over direction counts, with the original counts available inside the group.
+
+Use the existing graph and publication comparison routes. The two-publication shortcut requires exactly two located records from different sources in a findings-only group. Distinct estimates, scales and comparator names remain visible. Missing passage anchors do not imply missing scientific evidence. The index is computed from the current reading without new queries or private material.
+
+### Automatic publication locations
+
+In Researcher, comparison and the working graph, expose three distinct levels of provenance in priority order.
+
+1. Checked catalogue entries retain the edition, original excerpt and any scope or conflict warnings. The five existing publication anchors are unchanged.
+2. An automatic PubMed location points to a single exact occurrence of the recorded assertion in a recognized imported abstract. The service requires a matching title header, PMID, canonical URL, import method and known document boundaries. Text must have 55–1,200 characters, at least six words of two or more letters, and sentence boundaries. Only outer whitespace is trimmed. The stored abstract digest, one-based paragraph and zero-based Unicode character range with exclusive end refer to the imported edition. PubMed may subsequently change the text or render it differently. Browser highlighting is optional.
+3. An attributed transcription identifies one exact line of working notes appended after the abstract. The line number is one-based, relative to the notes after their attribution URL. Its cited PubMed or PMC link is a lead. The assertion can be inspected separately from the publication. This cannot establish a quotation or confirm the cited article's contents.
+
+An unknown layout, duplicate occurrence, incomplete identity or missing original does not justify an automatic quote. Use only the text already present on a reading. No approximate matching, numeric inference, new document exposure, human validation, evidence weight changes or new permissions to transfer a statement. Only the catalogue can populate the existing publication passage field. A location can apply to context as well as a finding. Counts refer to relation records, including multiple records that share a source.
+
+Run `uv run python -m scripts.measure_abstract_locations` in the backend to measure the current corpus using the API read model and a read-only PostgreSQL snapshot. The population is non-rejected relations with current confirmed source and relation revisions. Confirmation is a storage status. The report separates findings, context, working transcriptions and unlocated records.
+
 ## 0. Content overview
 
 ```
