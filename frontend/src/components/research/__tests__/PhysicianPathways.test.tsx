@@ -105,7 +105,7 @@ describe('Physician examples', () => {
       expect(screen.getByTestId('path').textContent).not.toContain('published=');
     },
   );
-  it('only removes the AI warning on an explicitly validated publication', async () => {
+  it('replaces the AI warning with the reviewer declaration for this version only', async () => {
     vi.mocked(listPublishedCards).mockResolvedValueOnce([
       { ...record, validated_at: record.published_at },
     ]);

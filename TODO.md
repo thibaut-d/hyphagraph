@@ -1,13 +1,30 @@
 ## December UI integration rehearsal · 27 December 2026
 
-Local branch only. Combine research `0df113f` with physician `2cf7390`.
+Local branch only. Combine research `aa98570` with physician `1b5e751`.
 Retain both private drafting flows and their translations. Join Alembic
 053 and 056 without changing either history. Exercise upgrades from 052
 and each branch in isolation. Check private requests, voluntary publication,
 the named reviewer, evidence and direct links. Verify a single head and
-the Prepare and Review entry points. No server, real data or deployment.
+the Prepare and Review entry points. No shared server, real data or deployment.
 Risks include losing a draft, exposing a private note and mistaking a
 reviewer's declaration for a qualification.
+
+- [x] JAN-INT · `3b59863` includes the draft resumption in Contribute,
+  topic matches and bilingual extraction review. The 057 merge is intact.
+  1,319 backend and 174 UI tests passed, including source details.
+  Chrome at 390 and 1280 px exercised all ten fictional branches, both
+  comparisons, both replays, an outdated edition, subject and context
+  filtering and a withdrawn publication. Only example and simulated data.
+- [x] UX-DEC-08 · `frontend/src/i18n/fr.json:261`, `frontend/src/i18n/en.json:261`.
+  State that the reviewer reports checking the text and sources and that
+  the platform does not verify their expertise. Chrome at 320, 390 and
+  1280 px in French and English showed the declaration and restored the
+  warning on a replacement. No change to approval or publication rules.
+  All 174 UI tests in the 28 selected files passed. Vite flagged large chunks.
+- [x] UX-DEC-09 · `backend/tests/test_entity_service_simple.py:73` and
+  `backend/tests/test_services_final.py:70`. Specifying AsyncSession keeps
+  add synchronous. Both tests verify flush failure, awaited rollback and
+  no commit. All 1,319 backend tests passed with runtime warnings as errors.
 
 - [x] UX-DEC-05 · `backend/alembic/versions/057_merge_drafts_publications.py:3`
   joins the original heads. SQLite fixtures preserve unsent drafts, public
@@ -17,10 +34,9 @@ reviewer's declaration for a qualification.
   temporary instance was stopped. No shared database was touched.
 - [x] UX-DEC-07 · `frontend/src/components/research/Reviews.tsx:122`
   keeps both entry points in Prepare. Check that Review never loads
-  private drafts. All 17 correction and review tests passed. The full
-  backend run passed 1,319 tests with two existing async mock warnings.
+  private drafts. All 17 correction and review tests passed.
   TypeScript and targeted lint checks passed.
-- [ ] UX-DEC-01 · Major · `backend/app/services/physician_publications.py:75`.
+- [ ] UX-DEC-01 · Major · `backend/app/services/physician_publications.py:77`.
   The assigned reviewer attests to checking the text personally. Before
   treating that as qualified approval, verify authority for this subject
   and revision and keep personal attestation distinct from clinical sign-off.
