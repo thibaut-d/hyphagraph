@@ -1,7 +1,9 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime
+from typing import Any
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import Row, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -19,8 +21,34 @@ class RelationSelection:
     comparator_slugs: dict[UUID, str | None]
 
 
-class RelationRepository:
+@dataclass(slots=True)
+class _CurrentRevision:
+    """Fields consumed by the ordinary relation mapper, without ORM history or state."""
 
+    id: UUID
+    relation_id: UUID
+    created_at: datetime
+    kind: str | None
+    direction: str | None
+    confidence: float | None
+    scope: dict[str, Any] | None
+    notes: dict[str, str] | None
+    created_with_llm: str | None
+    status: str
+    llm_review_status: str | None
+    is_current: bool
+    roles: list[Row[Any]] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class ReadingRelation:
+    id: UUID
+    source_id: UUID
+    created_at: datetime
+    revisions: tuple[_CurrentRevision]
+
+
+class RelationRepository:
     def __init__(self, db: AsyncSession):
         self.db = db
 
@@ -43,9 +71,7 @@ class RelationRepository:
             select(Relation)
             .where(Relation.source_id == source_id)
             .where(Relation.is_rejected == False)  # noqa: E712
-            .options(
-                selectinload(Relation.revisions).selectinload(RelationRevision.roles)
-            )
+            .options(selectinload(Relation.revisions).selectinload(RelationRevision.roles))
         )
         result = await self.db.execute(stmt)
         return list(result.scalars().all())
@@ -75,10 +101,11 @@ class RelationRepository:
 
     async def list_by_entity(
         self, entity_id: UUID, *, selection: RelationSelection | None = None
-    ) -> list[Relation]:
-        """Find all relations, or a requested subset only if its revision set still matches.
+    ) -> list[ReadingRelation]:
+        """Current confirmed relations for inference, in the ordinary entity read order.
 
         A stale selection yields no subset. The caller must recompute from all relations.
+        No partially loaded revision collection is placed in the session identity map.
         """
         # Get relation IDs via RelationRoleRevision
         stmt_ids = (
@@ -102,34 +129,67 @@ class RelationRepository:
         if not relation_ids:
             return []
 
-        # Fetch full relations with eager loading
-        stmt = (
-            select(Relation)
-            .where(Relation.id.in_(relation_ids))
-            .options(
-                selectinload(Relation.revisions).selectinload(RelationRevision.roles)
+        # Keep the parent scan separate. Joining the roles here would duplicate
+        # each evidence context and could reorder ties in both claims and sources.
+        parents = await self.db.execute(
+            select(Relation.id, Relation.source_id, Relation.created_at).where(
+                Relation.id.in_(relation_ids), Relation.is_rejected.is_(False)
             )
         )
-        result = await self.db.execute(stmt)
-        relations = list(result.scalars().unique().all())
-        if selection is None:
-            return relations
-        # An IN query may change tie order. Restore the original evidence order.
-        current = {
-            relation.id: relation
-            for relation in relations
-            if not relation.is_rejected
-            and any(
-                rev.is_current
-                and rev.status == "confirmed"
-                and rev.id == selection.revisions[relation.id]
-                for rev in relation.revisions
+        rev = RelationRevision
+        revisions = await self.db.execute(
+            select(
+                rev.id,
+                rev.relation_id,
+                rev.created_at,
+                rev.kind,
+                rev.direction,
+                rev.confidence,
+                rev.scope,
+                rev.notes,
+                rev.created_with_llm,
+                rev.status,
+                rev.llm_review_status,
+                rev.is_current,
+            ).where(
+                rev.relation_id.in_(relation_ids),
+                rev.is_current.is_(True),
+                rev.status == "confirmed",
             )
+        )
+        current = {row["relation_id"]: _CurrentRevision(**row) for row in revisions.mappings()}
+        ordered = {
+            parent.id: ReadingRelation(
+                parent.id, parent.source_id, parent.created_at, (current[parent.id],)
+            )
+            for parent in parents
+            if parent.id in current
         }
-        if len(current) != len(relation_ids):
-            # A revision moved between the membership check and the row reads.
+        if selection is not None:
+            if any(
+                rid not in ordered or current[rid].id != selection.revisions[rid]
+                for rid in relation_ids
+            ):
+                return []
+            # An IN query may change tie order. Restore the original evidence order.
+            relations = [ordered[rid] for rid in relation_ids]
+        else:
+            relations = list(ordered.values())
+        by_revision = {row.id: row for row in current.values()}
+        roles = await self.db.execute(
+            select(RelationRoleRevision.__table__).where(
+                RelationRoleRevision.relation_revision_id.in_(by_revision.keys())
+            )
+        )
+        participating = set()
+        for role in roles:
+            by_revision[role.relation_revision_id].roles.append(role)
+            if role.entity_id == entity_id:
+                participating.add(role.relation_revision_id)
+        # A concurrent revision must not attach an unrelated result to this entity.
+        if selection and len(participating) != len(relations):
             return []
-        return [current[rid] for rid in relation_ids]
+        return [r for r in relations if r.revisions[0].id in participating]
 
     async def delete(self, relation: Relation) -> None:
         await self.db.delete(relation)
