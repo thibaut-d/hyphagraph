@@ -1019,6 +1019,8 @@ async def test_impact_reassessment_is_private_versioned_and_scoped(graph_case, d
     assert own["version"]["can_reassess"] and not review["version"]["can_reassess"]
     change = own["version"]["changes"][0]
     assert change["previous"] != change["current"] and change["source_id"] == pin["source"]
+    for field in ("previous_date", "current_date"):
+        assert datetime.fromisoformat(change[field]).utcoffset() == timedelta(0)
     assert "bibliography" in change["fields"]
     assert change["selected" if index == 0 else "omitted"] == [pin["relation"]]
     assert not change["finding_changed"]

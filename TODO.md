@@ -72,6 +72,24 @@ adding private suggestions to two selections. No new generation.
   six recorded responses with 11 citations, three bilingual examples with
   seven options. The full backend suite passed (1,347 tests). All checks
   used disposable local data, without provider calls or publication.
+- [x] UX-DEC-18 · `frontend/src/components/research/EvidenceImpact.tsx:56`
+  and `backend/app/services/research_impact.py`. The rehearsal showed an
+  arrow between identical dates for two revisions on one day. Reuse the
+  UTC helper so a SQLite timestamp cannot change days in the browser,
+  distinguish same-day changes in FR and EN and retain both identifiers.
+  Verify API offsets, separate-day display and both reviewer roles at
+  three widths. Preserve the existing review and publication rules.
+  Result · 1,347 backend tests and 139 UI tests passed. Replayed in Chrome
+  with Pacific/Kiritimati and America/Los_Angeles. Same-day wording passed
+  at 320, 390 and 1280 px in French and English. Type, lint and build OK.
+- [ ] UX-DEC-19 · `backend/alembic/versions/058_evidence_opinions.py:7`.
+  Two newly recorded snapshots are in scope. Join Research `221285d0`
+  to 061 with a new Alembic merge. Then integrate the HAS preparation
+  from `982b06e0`. Preserve historical opinions and separate private
+  drafts, graph opinions, card opinions and qualified approval. Check
+  both populated parents, the full backend suite, related UI, build,
+  archived model responses and the locked mobile flow. The other
+  worktrees and all deployments remain under their owners' control.
 
 ## Recorded proposals and scoped review · 27 December 2026
 

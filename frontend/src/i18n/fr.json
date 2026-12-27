@@ -401,6 +401,7 @@
     "missing": "Source indisponible",
     "edition": "Nouvelle version de la source",
     "dates": "Version du {{old}} → {{current}}",
+    "sameDay": "Deux versions enregistrées le {{date}}.",
     "unchanged": "L’extraction n’a pas été révisée. Vérifiez si la modification change son interprétation.",
     "trace": "Comparer les références",
     "before": "Version examinée",

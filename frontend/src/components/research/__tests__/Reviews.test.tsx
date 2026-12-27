@@ -166,7 +166,15 @@ describe('reviewing a submitted version', () => {
     expect(screen.getAllByText('impact.card')).toHaveLength(1);
   });
   it('keeps generation closed for an outdated private dossier', async () => {
-    const snapshot = { ...changedVersion, can_reassess: true };
+    const snapshot = {
+      ...changedVersion,
+      can_reassess: true,
+      changes: changedVersion.changes.map((change) => ({
+        ...change,
+        previous_date: '2026-12-27T00:01:00Z',
+        current_date: '2026-12-27T23:59:00Z',
+      })),
+    };
     vi.mocked(researchGraphs.history).mockResolvedValueOnce([snapshot]);
     vi.mocked(researchGraphs.read).mockResolvedValueOnce(snapshot);
     render(
@@ -175,6 +183,8 @@ describe('reviewing a submitted version', () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText('impact.start')).toBeVisible();
+    expect(screen.getByText('impact.sameDay')).toBeVisible();
+    expect(screen.queryByText('impact.dates')).toBeNull();
     expect(researchGraphs.preparation).not.toHaveBeenCalled();
   });
   it('requires an explicit owner action before creating the successor', async () => {
@@ -184,6 +194,7 @@ describe('reviewing a submitted version', () => {
     });
     const version = { ...changedVersion, can_reassess: true };
     await open({ ...item, version, received: false, changed: true });
+    expect(screen.getByText('impact.dates')).toBeVisible();
     fireEvent.click(screen.getByText('impact.start'));
     expect(start).not.toHaveBeenCalled();
     fireEvent.click(screen.getByText('impact.create'));

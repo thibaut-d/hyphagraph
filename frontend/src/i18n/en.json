@@ -401,6 +401,7 @@
     "missing": "Source unavailable",
     "edition": "New source revision",
     "dates": "Edition from {{old}} → {{current}}",
+    "sameDay": "Two versions recorded on {{date}}.",
     "unchanged": "The extracted finding is unchanged. Check whether the revision affects its interpretation.",
     "trace": "Compare references",
     "before": "Previous version",

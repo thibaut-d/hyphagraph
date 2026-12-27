@@ -1,6 +1,5 @@
 """Private, append-only working graph selections, separate from the knowledge base."""
 
-from datetime import datetime, timezone
 from uuid import UUID
 
 from sqlalchemy import select, update
@@ -24,17 +23,13 @@ from app.schemas.research_graph import (
 from app.services.inference.claims import statement_kind
 from app.services.inference_service import InferenceService
 from app.services.research_impact import changes_for, source_versions
+from app.utils.datetime import utc as utc
 from app.utils.errors import AppException, ErrorCode
 
 
 class ChangedEvidence(AppException):
     def __init__(self):
         super().__init__(422, ErrorCode.VALIDATION_ERROR, "Finding is unavailable or changed")
-
-
-def utc(value: datetime) -> datetime:
-    # TimestampMixin writes UTC. SQLite strips the timezone on a round trip.
-    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
 
 
 def _missing() -> AppException:
