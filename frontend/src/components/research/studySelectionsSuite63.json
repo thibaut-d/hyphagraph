@@ -1,7 +1,7 @@
 {
   "model": "GPT-6 (Codex)",
   "date": "2026-12-27",
-  "outputSha256": "589d668c1ca1c17f34382689c06ebad105f75368823b5c124818403c09ebad56",
+  "outputSha256": "d17fab99614b1cd3e04aa284215277ad63073e24e4b9df4349e0b81507109d4a",
   "topics": [
     {
       "slug": "inflammatory-bowel-disease",
@@ -587,17 +587,17 @@
         "en": "Ankylosing spondylitis · serum RANKL in China — what did the review find?"
       },
       "answer": {
-        "fr": "Chine du Sud — estimation plus élevée. Chine du Nord — estimation plus élevée.",
-        "en": "South China — higher estimate. North China — higher estimate."
+        "fr": "Les concentrations publiées sont plus élevées chez les patients dans les deux régions. Leur ampleur reste incertaine.",
+        "en": "Reported concentrations were higher in patients in both regions. The magnitude remains uncertain."
       },
       "limits": {
-        "fr": "Amplitude inhabituelle et forte hétérogénéité globale. Pas de comparaison directe des régions.",
-        "en": "Unusual magnitude and high overall heterogeneity. No direct comparison of regions."
+        "fr": "I² = 97 % concerne les 12 études réunies, pas le sous-groupe du Sud. Amplitude inhabituelle et absence de comparaison directe des régions.",
+        "en": "I² = 97% refers to all 12 studies, not the southern subgroup. Unusual magnitude and no direct regional comparison."
       },
       "alerts": [
         {
-          "fr": "Amplitude inhabituelle et forte hétérogénéité globale. Pas de comparaison directe des régions. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
-          "en": "Unusual magnitude and high overall heterogeneity. No direct comparison of regions. AI-suggested location based on the numbers. Check the full text."
+          "fr": "I² = 97 % concerne les 12 études réunies, pas le sous-groupe du Sud. Amplitude inhabituelle et absence de comparaison directe des régions. Repère proposé par IA à partir des chiffres, à vérifier dans le texte intégral.",
+          "en": "I² = 97% refers to all 12 studies, not the southern subgroup. Unusual magnitude and no direct regional comparison. AI-suggested location based on the numbers. Check the full text."
         }
       ],
       "results": [
@@ -634,10 +634,10 @@
             "en": "At assessment"
           },
           "finding": {
-            "fr": "Chine du Sud · différence moyenne standardisée de 3,55 (IC à 95 % de 2,18 à 4,92) · I² = 97,0 %",
-            "en": "South China · standardised mean difference 3.55 (95% CI 2.18 to 4.92) · I² = 97.0%"
+            "fr": "Chine du Sud · différence moyenne standardisée de 3,55 (IC à 95 % de 2,18 à 4,92) · I² non vérifié pour cette estimation",
+            "en": "South China · standardised mean difference 3.55 (95% CI 2.18 to 4.92) · I² not verified for this estimate"
           },
-          "i2": 97
+          "i2": null
         },
         {
           "claim": "266191388fd393aa",
