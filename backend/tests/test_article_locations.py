@@ -3,8 +3,11 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from app.schemas.passage import ArticleIndex, TranscriptionRef
+from app.schemas.passage import ArticleIndex, ArticleLocation, TranscriptionRef
+from app.schemas.physician_preparation import PrepareQuestion
+from app.schemas.relation import RelationRead
 from app.services import publication_passages as service
+from app.services.physician_preparation import _prompt, anchor
 from scripts.index_article_locations import blocks, identifiers, locate
 
 STAT = "−2.40 [−3.30, −1.50]"
@@ -49,6 +52,20 @@ def test_whole_row_and_logical_column_with_spans():
     assert find(xml.replace('rowspan="2"', 'rowspan="0"'), note)[1].column is None
     assert find(xml.replace("Verum", "Not Verum"), note) == ("missing", None)
     assert find(xml + xml.replace('id="t"', 'id="u"'), note) == ("ambiguous", None)
+    ref = TranscriptionRef(
+        pmid="123",
+        pmcid="PMC4",
+        source_revision_id=uuid4(),
+        relation_revision_id=uuid4(),
+        line=1,
+        article=ArticleLocation(
+            **point.model_dump(), document_sha256="b" * 64, excerpt=note[point.note_start :]
+        ),
+    )
+    match = anchor(RelationRead.model_construct(status="confirmed", transcription_ref=ref), None)
+    assert match.locator == "PMC4 · Table 2 · row 2 · col. 4 (SMD)"
+    prompt = _prompt(PrepareQuestion(question="What was measured?", language="en"), [match])
+    assert match.locator in prompt and match.excerpt in prompt and "Analysis." not in prompt
 
 
 def test_duplicate_article_identity_is_rejected():
@@ -90,6 +107,18 @@ def test_runtime_binding_fails_closed_on_drift(monkeypatch):
     original = ref()
     service.attach_article(original, key, "title", "test", NOTE)
     assert original.article.excerpt == SENTENCE
+    row = RelationRead.model_construct(
+        status="confirmed", transcription_ref=original, evidence_context={"assertion_text": NOTE}
+    )
+    match = anchor(row, None)
+    assert match.excerpt == match.document.excerpt == SENTENCE
+    assert match.document.kind == "pmc" and match.document.sha256 == index.document_sha256
+    assert match.url == "https://pmc.ncbi.nlm.nih.gov/articles/PMC4/#sec"
+    assert match.source_revision == original.source_revision_id
+    assert match.revision == original.relation_revision_id
+    assert not anchor(row.model_copy(update={"transcription_ref": ref()}), None)
+    ambiguous_ref = original.model_copy(update={"ambiguous": True})
+    assert not anchor(row.model_copy(update={"transcription_ref": ambiguous_ref}), None)
     changed = service.scientific_key(
         "treats", "neutral", {"timeframe": "week 8"}, {"assertion_text": NOTE}, [("agent", "x")]
     )

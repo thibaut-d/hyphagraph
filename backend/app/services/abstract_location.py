@@ -34,25 +34,7 @@ class ImportedAbstract:
         )
 
     def bounds(self, assertion: str) -> tuple[int, int] | None:
-        # Exact Unicode, case and signs. Reject fragments that might omit a negation.
-        start = self.text.find(assertion)
-        if start < 0 or self.text.find(assertion, start + 1) != -1:
-            return None
-        end = start + len(assertion)
-        before = self.text[:start].rstrip(" \t")
-        after = self.text[end:]
-        if before and before[-1] not in "\n.!?:":
-            return None
-        if (
-            after
-            and after[0] != "\n"
-            and not (
-                (assertion.endswith((".", "!", "?")) and after[0].isspace())
-                or re.match(r"[.!?](?:\s|$)", after)
-            )
-        ):
-            return None
-        return start, end
+        return sentence_bounds(self.text, assertion)
 
     def locate(self, assertion: str, revision: UUID) -> AbstractMatch | None:
         bounds = self.bounds(assertion)
@@ -68,6 +50,28 @@ class ImportedAbstract:
             start=start,
             end=end,
         )
+
+
+def sentence_bounds(text: str, assertion: str) -> tuple[int, int] | None:
+    # Exact Unicode, case and signs. Reject fragments that might omit a negation.
+    start = text.find(assertion)
+    if start < 0 or text.find(assertion, start + 1) != -1:
+        return None
+    end = start + len(assertion)
+    before = text[:start].rstrip(" \t")
+    after = text[end:]
+    if before and before[-1] not in "\n.!?:":
+        return None
+    if (
+        after
+        and after[0] != "\n"
+        and not (
+            (assertion.endswith((".", "!", "?")) and after[0].isspace())
+            or re.match(r"[.!?](?:\s|$)", after)
+        )
+    ):
+        return None
+    return start, end
 
 
 def candidate_text(evidence: dict | None) -> str | None:

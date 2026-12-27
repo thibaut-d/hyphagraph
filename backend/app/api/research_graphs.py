@@ -20,7 +20,7 @@ from app.schemas.finding_request import (
     Target,
 )
 from app.schemas.physician_preparation import (
-    AbstractPreview,
+    ExtractionPreview,
     Preparation,
     PrepareQuestion,
     PublicationPlan,
@@ -40,7 +40,7 @@ from app.schemas.reuse import Download, ReuseCommand, Selection
 from app.services.finding_request import FindingRequests
 from app.services.physician_preparation import prepare
 from app.services.publication_preparation import (
-    extract_abstract,
+    extract_publication_text,
     publication_plan,
     start_from_publication,
 )
@@ -82,8 +82,8 @@ async def extract_publication(
     source_id: UUID,
     revision: UUID,
     graphs: ResearchGraphService = Depends(service),
-) -> AbstractPreview:
-    return await extract_abstract(ResearchReviewService(graphs), source_id, revision)
+) -> ExtractionPreview:
+    return await extract_publication_text(ResearchReviewService(graphs), source_id, revision)
 
 
 @router.post("/publications/{source_id}/preparation", status_code=201)

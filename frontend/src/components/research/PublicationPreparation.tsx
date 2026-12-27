@@ -13,6 +13,7 @@ import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-d
 import { useTranslation } from 'react-i18next';
 import AutoAwesome from '@mui/icons-material/AutoAwesomeRounded';
 import { listSources } from '../../api/sources';
+import { uploadDocument } from '../../api/extraction';
 import { bulkImportPubMed } from '../../api/pubmed';
 import { ExtractionPreview } from '../ExtractionPreview';
 import { researchGraphs } from '../../api/researchGraphs';
@@ -120,7 +121,9 @@ function SelectedPublication({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [extraction, setExtraction] =
-    useState<Awaited<ReturnType<typeof researchGraphs.extractAbstract>>>();
+    useState<Awaited<ReturnType<typeof researchGraphs.extractPublication>>>();
+  const [file, setFile] = useState<File>();
+  const [truncated, setTruncated] = useState(false);
   const [saveNotice, setSaveNotice] = useState('');
   const plan = request.data;
   const choice = plan?.topics.find((c) => c.id === topic) ?? plan?.topics[0];
@@ -151,11 +154,25 @@ function SelectedPublication({ id }: { id: string }) {
       setBusy(false);
     }
   }
+  function attach() {
+    if (!file || !plan?.can_attach) return;
+    return execute(async () => {
+      try {
+        const result = await uploadDocument(id, file);
+        if (result.source_id !== id) throw new Error('Source mismatch');
+        setTruncated(result.truncated);
+        setFile(undefined);
+        await request.reload();
+      } catch {
+        setError('uploadFailed');
+      }
+    });
+  }
   function extract() {
     const revision = plan?.extract_revision;
     if (!revision) return;
     return execute(async () => {
-      const result = await researchGraphs.extractAbstract(id, revision);
+      const result = await researchGraphs.extractPublication(id, revision);
       if (result.preview.source_id !== id) throw new Error('Source mismatch');
       setExtraction(result);
     });
@@ -180,12 +197,36 @@ function SelectedPublication({ id }: { id: string }) {
           <Link component={RouterLink} to={'/sources/' + id} fontWeight={700}>
             {plan.title}
           </Link>
+          {truncated && <Alert severity="warning">{t('publicationDraft.truncated')}</Alert>}
           {plan.conflicts > 0 ? (
             <Alert severity="warning">{t('publicationDraft.conflict')}</Alert>
+          ) : plan.can_attach ? (
+            <>
+              <Typography variant="body2">{t('publicationDraft.attachHint')}</Typography>
+              <Button component="label" variant="outlined" disabled={busy}>
+                {t('publicationDraft.chooseFile')}
+                <input
+                  type="file"
+                  hidden
+                  accept=".pdf,.txt,application/pdf,text/plain"
+                  disabled={busy}
+                  onChange={(event) => setFile(event.target.files?.[0])}
+                />
+              </Button>
+              {file && (
+                <Button variant="contained" disabled={busy} onClick={attach}>
+                  {t('publicationDraft.attach', { name: file.name })}
+                </Button>
+              )}
+            </>
           ) : plan.extract_revision ? (
             <>
               {!extraction && (
-                <Typography variant="body2">{t('publicationDraft.extractHint')}</Typography>
+                <Typography variant="body2">
+                  {plan.extract_kind && plan.extract_kind !== 'abstract'
+                    ? t('publicationDraft.documentHint', { kind: plan.extract_kind.toUpperCase() })
+                    : t('publicationDraft.extractHint')}
+                </Typography>
               )}
               {!extraction && (
                 <Button
@@ -235,12 +276,14 @@ function SelectedPublication({ id }: { id: string }) {
                 {t('publicationDraft.coverage', {
                   passages: plan.passages,
                   abstracts: plan.abstracts,
+                  documents: plan.documents ?? 0,
                   missing: plan.missing,
                 })}
               </Typography>
               {plan.abstracts > 0 && (
                 <Alert severity="info">{t('publicationDraft.abstract')}</Alert>
               )}
+              {!!plan.documents && <Alert severity="info">{t('publicationDraft.document')}</Alert>}
               {plan.topics.length > 1 && (
                 <TextField
                   select

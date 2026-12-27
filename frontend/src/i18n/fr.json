@@ -381,6 +381,16 @@
     "confirm": "Le brouillon quittera votre liste sans être envoyé. Les modifications non enregistrées seront perdues."
   },
   "publicationDraft": {
+    "attachHint": "Joignez la publication originale à cette source partagée. PDF avec texte ou fichier TXT, 10 Mo maximum. Excluez les notes de travail et les données personnelles.",
+    "chooseFile": "Choisir un PDF ou un fichier texte",
+    "attach": "Joindre {{name}} à la source",
+    "truncated": "Le fichier dépasse la limite de lecture. Seuls les 50 000 premiers caractères ont été enregistrés.",
+    "documentHint": "L’IA recevra le texte enregistré ({{kind}}). Vérifiez qu’il correspond à la publication originale. Vous choisirez les résultats à ajouter au graphe partagé.",
+    "document": "L’extrait a été retrouvé automatiquement. La proposition reste privée. Vérifiez le sens de la citation dans son contexte.",
+    "original": "Voir le passage d’origine",
+    "quoted": "Extrait cité par l’IA",
+    "stored": "Texte enregistré · caractères {{start}} à {{end}} · empreinte du texte",
+    "indexed": "Bloc de l’article PMC · caractères {{start}} à {{end}} · empreinte du document",
     "start": "Préparer une fiche à partir d’une publication",
     "search": "Titre du corpus ou PMID à importer",
     "import": "Importer le PMID {{pmid}} dans le corpus",
@@ -388,7 +398,7 @@
     "importFailed": "Import impossible. Vérifiez le PMID ou réessayez plus tard.",
     "extractHint": "L’IA recherchera des résultats dans le résumé PubMed importé. Vous choisirez lesquels enregistrer dans le graphe partagé.",
     "extract": "Extraire les résultats avec l’IA",
-    "unmatched": "Aucun résultat avec une citation exacte dans ce résumé. Consultez la publication complète.",
+    "unmatched": "Aucun résultat avec une citation exacte et unique dans le texte enregistré. Vérifiez la publication.",
     "review": "Vérifiez les citations et les liens avant l’ajout au graphe partagé. La fiche restera privée.",
     "omitted": "Résultats écartés du brouillon ({{count}}).",
     "links": "Vérifier les concepts proposés ({{linked}} à relier, {{created}} à créer)",
@@ -400,7 +410,7 @@
     "browse": "Parcourir les sources ou importer une publication",
     "change": "Changer de publication",
     "topic": "Sujet de la fiche et nombre de résultats",
-    "coverage": "Passages vérifiés ({{passages}}) · Extraits du résumé ({{abstracts}}) · Sans extrait exploitable ({{missing}})",
+    "coverage": "Passages vérifiés ({{passages}}) · Extraits du document ({{documents}}) · Extraits du résumé ({{abstracts}}) · Sans extrait exploitable ({{missing}})",
     "none": "Aucun résultat confirmé avec un extrait exploitable. Ouvrez la source pour vérifier les résultats ou lancer l’extraction.",
     "conflict": "Une extraction contredit le passage original. Ouvrez la publication pour examiner cet écart avant de préparer une fiche.",
     "abstract": "Les extraits du résumé PubMed sont repérés automatiquement. Toute proposition qui en utilise reste un brouillon privé, sans transfert vers la fiche relue.",
@@ -409,6 +419,7 @@
     "alternative": "Autre possibilité"
   },
   "preparation": {
+    "uploadFailed": "Impossible de joindre le fichier. Vérifiez le format, la taille et la présence de texte lisible.",
     "locate": "Repérer cette relation dans le graphe",
     "title": "Préparer une fiche médecin",
     "generate": "Préparer avec l’IA",
@@ -2351,7 +2362,7 @@
       "check": "Dans Orienter, ouvrez « Comment cette fiche a été construite ? ». Comparez l’ajout de l’IA au passage original et à la correction. Les six essais portent sur un seul passage. Ils ne mesurent pas la fiabilité générale du modèle.",
       "scope": "Sur une fiche publiée, vérifiez les limites, la version et les résultats laissés de côté. Votre équipe décide de reprendre, adapter ou écarter chaque proposition selon ses propres critères. Aucun transfert automatique vers DoloClic n’est prévu dans cet écran.",
       "contribute": "Contributeurs · Préparer et publier",
-      "start": "Connectez-vous à Préparer. Choisissez une publication ou un graphe enregistré et posez une question sans données personnelles. Demandez un brouillon à l’IA.",
+      "start": "Dans Préparer, choisissez une publication ou un graphe enregistré. Si la source est vide, joignez le PDF ou le fichier texte original. Vérifiez les extraits proposés par l’IA avant de les ajouter au graphe partagé. Posez une question sans données personnelles pour obtenir un brouillon. Une correspondance automatique permet de retrouver le passage et sa version. Le brouillon reste alors privé.",
       "verify": "Comparez chaque phrase à son extrait. Faites relire la sélection du graphe, corrigez le texte et enregistrez une version privée. Après accord sur la sélection, choisissez l’entrée proposée ou changez-la, puis confirmez la publication.",
       "review": "Pour une relecture facultative, soumettez le texte. Seule la confirmation personnelle du relecteur désigné retire le bandeau de cette version. Une demande de correction retire la fiche concernée. Publier une nouvelle version demande une nouvelle confirmation de publication.",
       "open": "Ouvrir Préparer avec un compte"

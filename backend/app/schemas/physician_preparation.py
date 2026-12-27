@@ -30,6 +30,9 @@ class TopicChoice(Schema):
 class PublicationPlan(Schema):
     title: str
     extract_revision: UUID | None = None
+    extract_kind: Literal["abstract", "pdf", "txt", "web"] | None = None
+    can_attach: bool = False
+    documents: int = 0
     fingerprint: str
     topics: list[TopicChoice]
     missing: int
@@ -38,7 +41,7 @@ class PublicationPlan(Schema):
     abstracts: int
 
 
-class AbstractPreview(Schema):
+class ExtractionPreview(Schema):
     preview: DocumentExtractionPreview
     omitted: int
 
@@ -58,8 +61,19 @@ class Generated(Schema):
     findings: list[Sentence] = Field(min_length=1)
 
 
+class DocumentSpan(Schema):
+    """Zero-based Unicode offsets in stored text or an indexed PMC block."""
+
+    kind: Literal["pdf", "txt", "web", "pmc"]
+    sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+    excerpt: str
+
+
 class Citation(Sentence):
-    origin: Literal["passage", "abstract"] = "passage"
+    origin: Literal["passage", "abstract", "document"] = "passage"
+    document: DocumentSpan | None = None
     relation: UUID
     revision: UUID
     source: UUID
@@ -76,6 +90,7 @@ class Proposal(Schema):
 
 class Preparation(Schema):
     abstract_only: bool = False
+    document_only: bool = False
     issue: Literal["conflict", "missing", "changed", "unsupported", "size"] | None = None
     omitted: int = 0
     run_id: UUID | None = None

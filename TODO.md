@@ -135,9 +135,20 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-02g · Localized extraction labels and roles. Preserved original
   excerpts and selection keys. 19 tests passed. Replayed PMID 35885703
   at 375 and 1280 px and checked preview text wrapping at 320 px.
-- [ ] JAN-02e · Remaining work covers other document formats, original
-  passages and recorded generation on the integrated corpus. Preserve
-  the boundary between working notes and evidence.
+- [ ] JAN-02e · Replay recorded physician draft generation on the integrated
+  corpus. Check wording, model, run and edits against the original passages.
+- [x] JAN-02h · Reused upload, extraction review and private drafts for
+  text-based PDF, TXT, stored web text and indexed PMC passages. Bound exact
+  excerpts to source and relation revisions, digest and offsets. Automatic
+  matches stay private. Excluded working transcriptions without a verified
+  original location. No inferred PDF pagination.
+  Checked stale sources, ambiguous spans, changed signs, missing negation,
+  PMC table headers and graph saves. Replayed a real HAS PDF through SQLite
+  with simulated AI responses. Chrome at 375 and 1280 px checked upload,
+  quotation, graph focus and reopening with the saved API responses.
+  Passed 1,325 backend and 50 targeted frontend tests, TypeScript, targeted
+  lint and build. Rechecked 122 backend tests after adding PMC column context.
+  No live model, deployment or shared database writes.
 - [x] JAN-02f · First support one PMID in Prepare. Use the existing
   PubMed importer and extraction preview, match statements to the stored
   abstract and require an explicit shared graph save. Test a new import,

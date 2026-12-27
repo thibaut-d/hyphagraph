@@ -51,6 +51,7 @@ from app.services.entity_prefill_service import EntityPrefillService
 from app.services.extraction_canonicalizer import claim_key, claim_key_from_data
 from app.services.extraction_review_service import ExtractionReviewService
 from app.services.extraction_service import ExtractionService
+from app.services.preparation_text import exact_finding, preparation_texts
 from app.services.extraction_validation_service import TextSpanValidator, ValidationResult
 from app.services.pubmed_fetcher import PubMedArticle, PubMedFetcher
 from app.services.source_service import SourceService
@@ -1158,8 +1159,12 @@ async def save_extraction_to_graph(
         selected = {_relation_match_key(rel) for rel in request.relations_to_create}
         if not selected or len(selected) != len(request.relations_to_create) or not selected <= available:
             raise ValidationException("The selected extraction is no longer available for review.")
-        if any(
-            not rel.evidence_context or rel.evidence_context.assertion_text != rel.text_span.strip()
+        document = (await preparation_texts(db, {source_id})).get(source_id)
+        if not document or document.revision != current or any(
+            not rel.evidence_context
+            or rel.evidence_context.statement_kind != "finding"
+            or not rel.evidence_context.assertion_text
+            or rel.evidence_context.assertion_text != exact_finding(document, rel.text_span)
             for rel in request.relations_to_create
         ):
             raise ValidationException("The quotation no longer matches the extracted text.")

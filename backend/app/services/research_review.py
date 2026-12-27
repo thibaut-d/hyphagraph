@@ -435,7 +435,7 @@ class ResearchReviewService:
                     not run
                     or not run.proposal
                     or run.context != current
-                    or any(c.get("origin") == "abstract" for c in run.proposal["citations"])
+                    or any(c.get("origin", "passage") != "passage" for c in run.proposal["citations"])
                 ):
                     raise ChangedEvidence()
             await practitioner_card.apply(self.db, self.actor, decision.id, card)

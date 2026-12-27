@@ -91,6 +91,54 @@ describe('AI preparation in the saved graph', () => {
       expect(screen.queryByText('preparation.generate')).toBeNull();
     },
   );
+  it.each(['pdf', 'txt', 'web', 'pmc'] as const)(
+    'shows the original %s passage and keeps automatic matching private',
+    async (kind) => {
+      call.mockResolvedValueOnce({
+        ...base,
+        document_only: true,
+        run_id: 'draft',
+        question,
+        proposal: {
+          entry: 'diagnosis',
+          card: { question, wording: 'Finding', scope: 'Scope', limits: 'Limit' },
+          citations: [
+            {
+              origin: 'document',
+              relation: 'row',
+              revision: 'rev',
+              source: 'source',
+              source_revision: 'edition',
+              wording: 'Finding',
+              quote: 'the exact quote',
+              locator: 'Location',
+              url: '/sources/source#relation-row',
+              document: {
+                kind,
+                sha256: 'f'.repeat(64),
+                start: 6,
+                end: 33,
+                excerpt: 'Here is the\nexact quote.',
+              },
+            },
+          ],
+        },
+      });
+      render(
+        <MemoryRouter>
+          <GraphPreparation version={version} editorQuestion={question} onApply={vi.fn()} />
+        </MemoryRouter>,
+      );
+      expect(await screen.findByText('publicationDraft.document')).toBeVisible();
+      fireEvent.click(screen.getByText(/publicationDraft.original/));
+      expect(screen.getByRole('blockquote').textContent).toBe('Here is the\nexact quote.');
+      expect(screen.getByText(/SHA-256/)).toHaveTextContent('f'.repeat(64));
+      expect(screen.getByText(/SHA-256/)).toHaveTextContent(
+        kind === 'pmc' ? 'publicationDraft.indexed' : 'publicationDraft.stored',
+      );
+      expect(screen.queryByText('preparation.apply')).toBeNull();
+    },
+  );
   it('distinguishes an abstract-only suggestion and preserves the editing boundary', async () => {
     call.mockResolvedValueOnce({
       ...base,
