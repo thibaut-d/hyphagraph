@@ -6,6 +6,11 @@ Physician and Researcher are public reading modes. Changing the mode preserves t
 
 Prepare lists the signed-in user's graphs, submissions and outgoing requests. Review lists assignments and the user's reviewer identifier. A named, verified account is required for review. These are functions, not registration profiles or evidence of clinical qualification. A private editorial agreement never confers clinical validation.
 
+To approve the wording of a physician card, the assigned reviewer needs
+[documented expertise for that subject and version](PRACTITIONER_KNOWLEDGE.md#verify-a-reviewer).
+Without it, Review still allows a request for changes. The public AI warning
+returns on the next read when the check expires or is withdrawn.
+
 Contribute on a research finding offers a direct correction request or a working dossier. The first freezes one finding and sends it to the designated reviewer. The second saves an explicit private selection. Only submission shares a specific version. A reply is recorded separately from a graph decision. Neither action updates the common graph.
 
 ### Keeping an unsent correction

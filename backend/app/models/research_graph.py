@@ -221,6 +221,33 @@ class EditorialDecision(Base, UUIDMixin, TimestampMixin):
     reason: Mapped[str] = mapped_column(String(2000))
 
 
+class ReviewerCheck(Base, UUIDMixin, TimestampMixin):
+    """Private verification of a document for one submitted wording. Never a user role."""
+
+    __tablename__ = "reviewer_checks"
+    __table_args__ = (
+        Index(
+            "uq_review_check_open",
+            "draft_id",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL"),
+            sqlite_where=text("revoked_at IS NULL"),
+        ),
+    )
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("practitioner_drafts.id"))
+    topic_id: Mapped[UUID]
+    reviewer_id: Mapped[UUID] = mapped_column(index=True)
+    verified_by: Mapped[UUID]
+    reference: Mapped[str] = mapped_column(String(240))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    decision_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("editorial_decisions.id"), unique=True
+    )
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_by: Mapped[UUID | None]
+    revocation_reason: Mapped[str | None] = mapped_column(String(500))
+
+
 class PhysicianPublication(Base, UUIDMixin, TimestampMixin):
     """Public reference to one immutable text. Withdrawal never reactivates an older text."""
 

@@ -333,10 +333,47 @@ describe('practitioner wording', () => {
       }),
     );
   });
+  it('keeps corrections available while approval lacks an independent check', async () => {
+    await cardPage({ ...clearance, cards: [draft], card_stage: 'submitted' });
+    expect(screen.getByText('qualification.required')).toBeVisible();
+    expect(screen.getByLabelText('practitionerCard.approve')).toBeDisabled();
+    expect(screen.queryByLabelText('publication.confirmHuman')).toBeNull();
+    fireEvent.click(screen.getByLabelText('practitionerCard.revise'));
+    fireEvent.change(screen.getByLabelText('reviewGraph.reason'), { target: { value: 'Scope?' } });
+    expect(screen.getByText('practitionerCard.record')).toBeEnabled();
+  });
+  it('preserves the prior decision but restores the warning when verification lapses', async () => {
+    await cardPage({
+      ...clearance,
+      card_stage: 'approve',
+      cards: [
+        {
+          ...draft,
+          ai_run_id: 'run',
+          qualification_current: false,
+          decision: {
+            draft_id: draft.id,
+            action: 'approve',
+            human_confirmed: true,
+            reason: 'Document checked',
+            actor_id: 'viewer',
+            created_at: item.submitted_at,
+          },
+        },
+      ],
+    });
+    expect(screen.getByText('qualification.historical')).toBeVisible();
+    expect(screen.getByText('care.warning')).toBeVisible();
+    expect(screen.getByText('Document checked')).toBeVisible();
+  });
   it.each([false, true])(
     'requires a distinct reason for the exact submitted text with confirmation %s',
     async (human) => {
-      const review = { ...clearance, cards: [draft], card_stage: 'submitted' as const };
+      const review = {
+        ...clearance,
+        cards: [{ ...draft, qualification_current: true }],
+        card_stage: 'submitted' as const,
+      };
       await cardPage(review);
       const record = screen.getByText('practitionerCard.record');
       expect(record).toBeDisabled();

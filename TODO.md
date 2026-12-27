@@ -1,3 +1,27 @@
+## Qualification for a submitted physician text · 27 December 2026
+
+Objective · UX-DEC-01. Keep documentary corrections available and check
+independent evidence of expertise before approving a particular wording.
+Scope · Local integration branch, migration 058, research review and
+publication services, admin and editorial screens. No deployed changes.
+Assumptions · An active verified administrator outside the author/reviewer
+pair records an external verification reference, topic, submitted draft
+and expiry. No role, account status or prior decision suffices by itself.
+Plan · Store the verification and its withdrawal, enforce it when deciding
+and reading, show only the resulting state to readers, then update the guides.
+Risks · Self-certification, stale or concurrent decisions, accidental disclosure
+of private evidence, retroactive approval and lost review history.
+Validation · Test negative and positive API paths, expiry, withdrawal,
+replacement and legacy decisions. Exercise both languages, migration up/down,
+PostgreSQL and the backend suite on isolated data only.
+Status · Implemented in this local worktree. No real verification or deployment.
+1,321 backend tests and 181 selected UI tests passed. TypeScript, targeted
+Ruff and ESLint passed with old tool configuration and AdminView hook warnings.
+The build reported large chunks. Tested 058 upgrade and downgrade on three
+new PostgreSQL 16 databases and SQLite. Tested the verification workflow
+against PostgreSQL and the interfaces offline in Chrome, both languages
+at 320, 390 and 1280 px. No patient data or real document reference.
+
 ## December UI integration rehearsal · 27 December 2026
 
 Local branch only. Combine research `aa98570` with physician `1b5e751`.
@@ -36,10 +60,12 @@ reviewer's declaration for a qualification.
   keeps both entry points in Prepare. Check that Review never loads
   private drafts. All 17 correction and review tests passed.
   TypeScript and targeted lint checks passed.
-- [ ] UX-DEC-01 · Major · `backend/app/services/physician_publications.py:77`.
-  The assigned reviewer attests to checking the text personally. Before
-  treating that as qualified approval, verify authority for this subject
-  and revision and keep personal attestation distinct from clinical sign-off.
+- [x] UX-DEC-01 · Major · `backend/app/services/reviewer_checks.py:48`.
+  [Verify the reviewer](docs/product/PRACTITIONER_KNOWLEDGE.md#verify-a-reviewer)
+  for one topic and immutable submitted draft. Approval requires documented
+  expertise. Remove the AI warning only with a personal declaration too.
+  Expiry, revocation, inactive accounts, old decisions and replacements
+  cannot support a current validation. Requests for changes remain available.
 
 ## Private correction drafts · 27 December 2026 UTC
 

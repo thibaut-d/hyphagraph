@@ -73,3 +73,9 @@ def test_merge_keeps_existing_revisions(
         ).all()
         assert drafts == ([("private", 1)] if start == DRAFTS else [])
         assert publications == ([("referral", None)] if start == PUBLICATIONS else [])
+    command.upgrade(config, "058_reviewer_checks")
+    with engine.connect() as db:
+        assert db.exec_driver_sql("SELECT count(*) FROM reviewer_checks").scalar() == 0
+        assert db.exec_driver_sql("SELECT human_confirmed FROM editorial_decisions").one() == (0,)
+    command.downgrade(config, JOIN)
+    assert not sa.inspect(engine).has_table("reviewer_checks")

@@ -1,6 +1,7 @@
 """Exercise authenticated graph storage on the test database, including real inference."""
 
 import json
+from datetime import datetime, timedelta, timezone
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from unittest.mock import AsyncMock
@@ -14,13 +15,14 @@ from alembic.operations import Operations
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 
+from app.api.admin import router as admin
 from app.api.document_extraction_routes.document import router as documents
 from app.api.physician_examples import router as physician
 from app.api.research_graphs import router
 from app.database import get_db
 from app.llm.base import LLMError, LLMResponse
 from app.models.relation_revision import RelationRevision
-from app.models.research_graph import PhysicianRun
+from app.models.research_graph import EditorialDecision, PhysicianRun, ReviewerCheck
 from app.models.source_revision import SourceRevision
 from app.models.user import User
 from app.schemas.entity import EntityWrite
@@ -44,6 +46,7 @@ async def graph_case(db_session):
     app.include_router(router, prefix="/api")
     app.include_router(documents, prefix="/api")
     app.include_router(physician, prefix="/api")
+    app.include_router(admin, prefix="/api/admin")
 
     async def session():
         yield db_session
@@ -926,6 +929,146 @@ CARD = dict(
 PUBLIC = "/api/physician/publications?entry="
 
 
+async def _admin_headers(db):
+    user = User(
+        email=f"{uuid4()}@example.org", hashed_password="", is_superuser=True, is_verified=True
+    )
+    db.add(user)
+    await db.commit()
+    return {"Authorization": "Bearer " + create_access_token({"sub": str(user.id), "tv": 1})}
+
+
+def _check_path(submission):
+    return f"/api/admin/users/{submission['reviewer_id']}/reviewer-checks"
+
+
+def _document(graph_case, draft):
+    return dict(
+        draft_id=draft["id"],
+        topic_id=graph_case[2]["entity_id"],
+        reference="Independent record 318",
+        expires_at=(datetime.now(timezone.utc) + timedelta(days=1)).isoformat(),
+    )
+
+
+async def _verify(graph_case, db, submission, draft):
+    admin_headers = await _admin_headers(db)
+    path = _check_path(submission)
+    response = await graph_case[0].post(
+        path, headers=admin_headers, json=_document(graph_case, draft)
+    )
+    assert response.status_code == 201, response.text
+    assert response.headers["cache-control"] == "private, no-store"
+    return admin_headers, response.json()
+
+
+@pytest.mark.asyncio
+async def test_personal_declaration_before_058_is_history_only(graph_case, db_session):
+    client, owner, reviewer, _, submission, _ = await _submit_case(graph_case, db_session)
+    review = (await client.post(REVIEWS, headers=owner, json=submission)).json()
+    root = REVIEWS + "/" + review["id"]
+    path = root + "/cards"
+    await client.post(root + "/decision", headers=reviewer, json=dict(action="ready", reason="OK"))
+    draft = (await client.post(path, headers=owner, json=CARD)).json()["cards"][0]
+    publish = dict(action="publish", draft_id=draft["id"], entry="diagnosis", replaces=None)
+    assert (await client.post(path, headers=owner, json=publish)).status_code == 201
+    await client.post(path, headers=owner, json=dict(action="submit", draft_id=draft["id"]))
+    db_session.add(
+        EditorialDecision(
+            draft_id=UUID(draft["id"]),
+            actor_id=UUID(submission["reviewer_id"]),
+            action="approve",
+            reason="Legacy declaration",
+            human_confirmed=True,
+        )
+    )
+    await db_session.commit()
+    card = (await client.get(root, headers=reviewer)).json()["cards"][0]
+    assert card["decision"]["human_confirmed"] and not card["qualification_current"]
+    assert (await client.get(PUBLIC + "diagnosis")).json()[0]["validated_at"] is None
+    headers = await _admin_headers(db_session)
+    late = await client.post(
+        _check_path(submission), headers=headers, json=_document(graph_case, draft)
+    )
+    assert late.status_code == 409
+
+
+@pytest.mark.asyncio
+async def test_reviewer_check_is_independent_private_and_not_transferable(graph_case, db_session):
+    client, owner, reviewer, other, submission, author = await _submit_case(graph_case, db_session)
+    review = (await client.post(REVIEWS, headers=owner, json=submission)).json()
+    root = REVIEWS + "/" + review["id"]
+    path = root + "/cards"
+    await client.post(root + "/decision", headers=reviewer, json=dict(action="ready", reason="OK"))
+    draft = (await client.post(path, headers=owner, json=CARD)).json()["cards"][0]
+    admin_headers = await _admin_headers(db_session)
+    url = _check_path(submission)
+    doc = _document(graph_case, draft)
+    assert (await client.get(url)).status_code == 401
+    for who in [owner, reviewer, other]:
+        assert (await client.get(url, headers=who)).status_code == 403
+        assert (await client.post(url, headers=who, json=doc)).status_code == 403
+    assert (await client.post(url, headers=admin_headers, json=doc)).status_code == 409
+    await client.post(path, headers=owner, json=dict(action="submit", draft_id=draft["id"]))
+    for uid, who in [(author, owner), (submission["reviewer_id"], reviewer)]:
+        person = await db_session.get(User, UUID(uid))
+        person.is_superuser = True
+        await db_session.commit()
+        assert (await client.post(url, headers=who, json=doc)).status_code == 403
+        person.is_superuser = False
+        await db_session.commit()
+    for patch, code in [
+        (dict(draft_id=str(uuid4())), 409),
+        (dict(topic_id=str(uuid4())), 409),
+        (dict(reference="  "), 422),
+        (dict(expires_at="2024-01-01T10:00:00Z"), 422),
+        (dict(expires_at="2035-01-01T10:00:00"), 422),
+        (dict(verified_by=author), 422),
+    ]:
+        assert (
+            await client.post(url, headers=admin_headers, json={**doc, **patch})
+        ).status_code == code
+    wrong = url.replace(submission["reviewer_id"], author)
+    assert (await client.post(wrong, headers=admin_headers, json=doc)).status_code == 409
+    record = (await client.post(url, headers=admin_headers, json=doc)).json()
+    assert (await client.post(url, headers=admin_headers, json=doc)).status_code == 409
+    private = await client.get(root, headers=reviewer)
+    assert (
+        private.json()["cards"][0]["qualification_current"] and doc["reference"] not in private.text
+    )
+    approve = dict(action="approve", draft_id=draft["id"], reason="Checked", human_confirmed=True)
+    forged = dict(approve, qualification_current=True)
+    assert (await client.post(path, headers=reviewer, json=forged)).status_code == 422
+    check = await db_session.get(ReviewerCheck, UUID(record["id"]))
+    check.expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+    await db_session.commit()
+    assert (await client.post(path, headers=reviewer, json=approve)).status_code == 403
+    revoke = url + "/" + record["id"] + "/revoke"
+    reason = {"reason": "Document expired"}
+    assert (await client.post(revoke, headers=reviewer, json=reason)).status_code == 403
+    assert (await client.post(revoke, headers=admin_headers, json=reason)).status_code == 200
+    assert (await client.post(revoke, headers=admin_headers, json=reason)).status_code == 409
+    assert (await client.post(url, headers=admin_headers, json=doc)).status_code == 201
+    assert (await client.post(path, headers=reviewer, json=approve)).status_code == 201
+    receipts = (await client.get(url, headers=admin_headers)).json()
+    assert len(receipts) == 2 and receipts[0]["decision_id"]
+    assert receipts[1]["revocation_reason"] == reason["reason"] and not receipts[1]["decision_id"]
+    fresh = (await client.post(path, headers=owner, json=dict(CARD, previous=draft["id"]))).json()[
+        "cards"
+    ][0]
+    await client.post(path, headers=owner, json=dict(action="submit", draft_id=fresh["id"]))
+    assert (
+        await client.post(path, headers=reviewer, json=dict(approve, draft_id=fresh["id"]))
+    ).status_code == 403
+    assert (
+        await client.post(
+            path,
+            headers=reviewer,
+            json=dict(action="revise", draft_id=fresh["id"], reason="Check scope"),
+        )
+    ).status_code == 201
+
+
 @pytest.mark.parametrize("entry", ["diagnosis", "treatment", "referral", "followup"])
 async def test_publish_is_deliberate_and_revision_bound(graph_case, db_session, entry):
     client, owner, reviewer, other, submission, _ = await _submit_case(graph_case, db_session)
@@ -980,6 +1123,8 @@ async def test_publish_is_deliberate_and_revision_bound(graph_case, db_session, 
     submit = dict(action="submit", draft_id=draft["id"])
     await client.post(path, headers=owner, json=submit)
     opinion = dict(action="approve", draft_id=draft["id"], reason="Unattested editorial check")
+    assert (await client.post(path, headers=reviewer, json=opinion)).status_code == 403
+    await _verify(graph_case, db_session, submission, draft)
     assert (await client.post(path, headers=reviewer, json=opinion)).status_code == 201
     assert (await client.get(PUBLIC + entry)).json()[0]["validated_at"] is None
     second = (
@@ -1074,8 +1219,38 @@ async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
     assert (await client.post(cards, headers=reviewer, json=approve)).status_code == 409
     assert (await client.post(cards, headers=owner, json=submit)).status_code == 201
     assert (await client.post(cards, headers=owner, json=approve)).status_code == 404
+    assert (await client.post(cards, headers=reviewer, json=approve)).status_code == 403
+    admin_headers, verification = await _verify(graph_case, db_session, submission, saved)
     assert (await client.post(cards, headers=reviewer, json=approve)).status_code == 201
+    response = await client.get(PUBLIC + "treatment")
+    assert response.json()[0]["validated_at"]
+    assert (
+        verification["reference"] not in response.text
+        and verification["verified_by"] not in response.text
+    )
+    revoke = f"{_check_path(submission)}/{verification['id']}/revoke"
+    person = await db_session.get(User, UUID(submission["reviewer_id"]))
+    for field in ("is_active", "is_verified"):
+        setattr(person, field, False)
+        await db_session.commit()
+        assert (await client.get(PUBLIC + "treatment")).json()[0]["validated_at"] is None
+        setattr(person, field, True)
+        await db_session.commit()
     assert (await client.get(PUBLIC + "treatment")).json()[0]["validated_at"]
+    withdrawn = await client.post(
+        revoke, headers=admin_headers, json={"reason": "Evidence withdrawn"}
+    )
+    assert withdrawn.status_code == 200 and withdrawn.json()["decision_id"]
+    assert (await client.get(PUBLIC + "treatment")).json()[0]["validated_at"] is None
+    assert (await client.get("/api/physician/publications?topic=" + public["topic"])).json()[0][
+        "validated_at"
+    ] is None
+    historical = (await client.get(path, headers=reviewer)).json()["cards"][0]
+    assert historical["decision"]["human_confirmed"] and not historical["qualification_current"]
+    late = await client.post(
+        _check_path(submission), headers=admin_headers, json=_document(graph_case, saved)
+    )
+    assert late.status_code == 409
     edit = dict(CARD, previous=saved["id"], wording="New wording")
     second = (await client.post(cards, headers=owner, json=edit)).json()["cards"][0]
     assert second["ai_run_id"] == run["run_id"]
@@ -1485,6 +1660,7 @@ async def test_editorial_decision_is_distinct_private_and_version_specific(graph
     await write(owner, submit, 409)
     await write(owner, dict(submit, draft_id=new["id"]))
     await write(reviewer, dict(revise, action="approve"), 409)
+    await _verify(graph_case, db_session, submission, new)
     approved = await write(
         reviewer, dict(action="approve", draft_id=new["id"], reason="Scope explicit")
     )
@@ -1516,6 +1692,7 @@ async def test_card_rechecks_omitted_evidence_on_every_transition(graph_case, db
         assert (await client.post(cards, headers=owner, json=command)).status_code == 201
         actor, command = reviewer, dict(action="approve", draft_id=draft["id"], reason="OK")
     if stage == "history":
+        await _verify(graph_case, db_session, submission, draft)
         assert (await client.post(cards, headers=actor, json=command)).status_code == 201
     await SourceService(db_session).update(
         UUID(graph_case[2]["pins"][1]["source"]),

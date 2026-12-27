@@ -21,6 +21,7 @@ export type CardCommand =
   | { action: 'withdraw'; publication_id: string };
 
 export interface CardRevision extends CardText {
+  qualification_current?: boolean;
   suggested_entry?: CareEntry | null;
   ai_run_id?: string | null;
   id: string;

@@ -4,6 +4,27 @@ This document defines the logical model and invariants that matter for implement
 
 It is intentionally concise. Use models, schemas, and migrations for executable detail.
 
+## Reviewer verification for a submitted text (058)
+
+`058_reviewer_checks` follows the join at 057. Each row records a private
+document reference, the verifier, the assigned reviewer, the topic and the
+exact submitted draft. The immutable draft fixes the wording and its scope.
+Identifiers of people and the subject are audit snapshots. Current eligibility
+is derived in Python from the live assignment, account and graph joins.
+The table does not assign general user permissions.
+
+The review lock serializes verification and editorial decisions. A partial
+unique index permits one unrevoked check per draft. Approval locks the check
+and binds its unique decision in the same transaction. Withdrawal records
+the actor, time and reason on the original check. Expiry and withdrawal
+exclude the check on subsequent reads. Old approvals retain their history
+and never acquire a check retroactively. Publication and correction remain
+separate actions. The references and verifier identities stay in the admin API.
+
+Back up this private history before downgrade. Dropping the table loses
+the verification trail. Earlier readers use personal confirmation alone,
+so keep them offline if reverting the schema.
+
 ## Joining correction drafts and physician publications (057)
 
 Revision `057_merge_drafts_publications` joins `053_finding_drafts` and

@@ -14,11 +14,13 @@ from app.models.research_graph import (
     ResearchGraph,
     ResearchGraphRevision,
     ResearchReview,
+    ReviewerCheck,
 )
 from app.schemas.research_review import Entry, PublishedCard, PublishedEvidence
 from app.services.practitioner_card import publishable
 from app.services.research_graph import ChangedEvidence, ResearchGraphService, _snapshot, utc
 from app.services.research_review import ResearchReviewService
+from app.services.reviewer_checks import current_checks
 
 
 async def published_cards(
@@ -30,8 +32,18 @@ async def published_cards(
         ResearchGraph,
         ResearchGraphRevision,
     )
+    verified = current_checks().with_only_columns(ReviewerCheck.decision_id)
     rows = await db.execute(
-        select(pub, draft, ResearchReview, graph, version, EditorialDecision, PhysicianRun.model)
+        select(
+            pub,
+            draft,
+            ResearchReview,
+            graph,
+            version,
+            EditorialDecision,
+            PhysicianRun.model,
+            EditorialDecision.id.in_(verified),
+        )
         .select_from(pub)
         .join(draft, draft.id == pub.draft_id)
         .join(ResearchDecision, ResearchDecision.id == draft.clearance_id)
@@ -54,7 +66,7 @@ async def published_cards(
         .order_by(pub.created_at.desc(), pub.id)
     )
     cards = []
-    for publication, text, review, owner_graph, revision, opinion, model in rows:
+    for publication, text, review, owner_graph, revision, opinion, model, qualified in rows:
         if opinion and opinion.action != "approve":
             continue
         snapshot = _snapshot(owner_graph, revision)
@@ -77,6 +89,7 @@ async def published_cards(
         validated = (
             opinion
             and opinion.human_confirmed
+            and qualified
             and text.submitted_at
             and opinion.actor_id == review.reviewer_id
         )

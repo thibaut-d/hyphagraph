@@ -11,6 +11,7 @@ from app.models.research_graph import (
     PhysicianPublication,
     PhysicianRun,
     PractitionerDraft,
+    ReviewerCheck,
 )
 from app.models.source_revision import SourceRevision
 from app.schemas.relation import RelationRead
@@ -27,6 +28,7 @@ from app.schemas.research_review import (
     WithdrawCard,
 )
 from app.services.research_graph import utc
+from app.services.reviewer_checks import current_checks, require_check
 from app.utils.errors import AppException, ErrorCode
 
 
@@ -61,8 +63,18 @@ async def stages(db: AsyncSession, actor: UUID, clearances: list[UUID]) -> dict[
 
 
 async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRevision]:
+    checked = (
+        current_checks()
+        .with_only_columns(ReviewerCheck.draft_id)
+        .where(PractitionerDraft.clearance_id == clearance)
+    )
     rows = await db.execute(
-        select(PractitionerDraft, EditorialDecision, PhysicianRun.proposal["entry"].as_string())
+        select(
+            PractitionerDraft,
+            EditorialDecision,
+            PhysicianRun.proposal["entry"].as_string(),
+            PractitionerDraft.id.in_(checked),
+        )
         .outerjoin(PhysicianRun, PhysicianRun.id == PractitionerDraft.ai_run_id)
         .outerjoin(EditorialDecision, EditorialDecision.draft_id == PractitionerDraft.id)
         .where(PractitionerDraft.clearance_id == clearance, _visible(actor))
@@ -71,6 +83,7 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
     return [
         CardRevision(
             id=draft.id,
+            qualification_current=qualified,
             number=draft.number,
             clearance_id=clearance,
             ai_run_id=draft.ai_run_id,
@@ -93,7 +106,7 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             if decision
             else None,
         )
-        for draft, decision, entry in rows
+        for draft, decision, entry, qualified in rows
     ]
 
 
@@ -213,5 +226,10 @@ async def apply(db: AsyncSession, actor: UUID, clearance: UUID, command: CardCom
                 raise conflict
             if active and active.draft_id == draft.id:
                 await _withdraw(db, active, actor)
-        db.add(EditorialDecision(actor_id=actor, **command.model_dump()))
+        check = await require_check(db, draft.id, actor) if command.action == "approve" else None
+        opinion = EditorialDecision(actor_id=actor, **command.model_dump())
+        db.add(opinion)
+        if check:
+            await db.flush()
+            check.decision_id = opinion.id
     await db.flush()

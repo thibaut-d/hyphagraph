@@ -104,6 +104,7 @@ class EditorialRecord(DecideCard):
 
 
 class CardRevision(CardText):
+    qualification_current: bool = False
     suggested_entry: Entry | None = None
     ai_run_id: UUID | None = None
     id: UUID

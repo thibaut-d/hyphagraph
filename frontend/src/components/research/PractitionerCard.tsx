@@ -99,6 +99,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
     evidence.data.stale.length > 0 ||
     !evidence.data.rows.length;
   const pending = !!latest?.submitted_at && !latest.decision;
+  const canApprove = pending && latest.qualification_current === true;
   const canEdit = !item.received && !pending && !blocked;
   const writing = editing && canEdit;
   return (
@@ -144,6 +145,9 @@ export function PractitionerCard({ item, reading, reload }: Props) {
         </SectionCard>
       )}
       {latest?.decision?.action === 'revise' && <Rationale card={latest} />}
+      {latest?.decision?.action === 'approve' && !latest.qualification_current && (
+        <Alert severity="warning">{t('qualification.historical')}</Alert>
+      )}
       {writing ? (
         <SectionCard>
           <Stack gap={2}>
@@ -347,6 +351,22 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             <Typography component="h2" fontWeight={700} id="editorial-choice">
               {t(key + 'decision', { number: latest.number })}
             </Typography>
+            {canApprove ? (
+              <Typography variant="body2">{t('qualification.available')}</Typography>
+            ) : (
+              <Alert severity="info" sx={{ overflowWrap: 'anywhere' }}>
+                {t('qualification.required')}
+                <Typography variant="body2">
+                  {t('qualification.topic')} · {item.version.entity_id}
+                </Typography>
+                <Typography variant="body2">
+                  {t('qualification.draft')} · {latest.id}
+                </Typography>
+                <Button onClick={reload} disabled={busy}>
+                  {t('reviewGraph.refresh')}
+                </Button>
+              </Alert>
+            )}
             <RadioGroup
               aria-labelledby="editorial-choice"
               value={action}
@@ -359,13 +379,13 @@ export function PractitionerCard({ item, reading, reload }: Props) {
                 label={t(key + 'revise')}
               />
               <FormControlLabel
-                disabled={busy}
+                disabled={busy || !canApprove}
                 value="approve"
                 control={<Radio />}
                 label={t(key + 'approve')}
               />
             </RadioGroup>
-            {action === 'approve' && (
+            {canApprove && action === 'approve' && (
               <FormControlLabel
                 label={t('publication.confirmHuman', { number: latest.number })}
                 control={
@@ -389,7 +409,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             />
             <Button
               variant="contained"
-              disabled={busy || !action || !reason.trim()}
+              disabled={busy || !action || !reason.trim() || (action === 'approve' && !canApprove)}
               onClick={() =>
                 action &&
                 send({
@@ -413,7 +433,7 @@ function Wording({ card, historical = false }: { card: CardRevision; historical?
   const { t } = useTranslation();
   return (
     <Stack gap={1.25} sx={{ whiteSpace: 'pre-wrap' }}>
-      {card.ai_run_id && !card.decision?.human_confirmed && (
+      {card.ai_run_id && !(card.decision?.human_confirmed && card.qualification_current) && (
         <Alert severity="warning">{t('care.warning')}</Alert>
       )}
       <Typography
