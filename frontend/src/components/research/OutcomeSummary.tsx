@@ -4,6 +4,7 @@ import { Alert, Box, Button, Divider, ListItemButton, Stack, Typography } from '
 import Next from '@mui/icons-material/ChevronRightRounded';
 import Back from '@mui/icons-material/ArrowBackRounded';
 import { useSearchParams } from 'react-router-dom';
+import { publicReadingParams } from './discoveryLinks';
 import { SectionCard } from '../ui';
 import {
   formatClaimComparators,
@@ -119,7 +120,7 @@ export function OutcomeSummary({
       </>
     );
   const open = (claim: ClaimInference, relation?: string, against?: string) => {
-    const next = new URLSearchParams(params);
+    const next = publicReadingParams(params);
     for (const k of ['relation', 'against', 'layer', 'via', 'branch', 'panel']) next.delete(k);
     next.set('claim', claim.claim_id);
     if (relation) next.set('relation', relation);

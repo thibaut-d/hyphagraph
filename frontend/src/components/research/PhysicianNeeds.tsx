@@ -1,11 +1,12 @@
 import { Box, ListItemButton, Stack, Typography } from '@mui/material';
 import Next from '@mui/icons-material/ChevronRightRounded';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SectionCard } from '../ui';
 import { matchingNeeds } from './physicianDiscovery';
 
 export function PhysicianNeeds({ query = '' }: { query?: string }) {
+  const [params] = useSearchParams();
   const { t } = useTranslation();
   const links = matchingNeeds(query, (entry) =>
     ['fr', 'en'].map((lng) => t('physicianNeeds.' + entry, { lng })).join(' '),
@@ -32,6 +33,7 @@ export function PhysicianNeeds({ query = '' }: { query?: string }) {
                 mode: 'physician',
                 topic,
                 context,
+                ...(params.get('goal') === 'guidance' ? { goal: 'guidance', first: 'need' } : {}),
                 ...(query ? { q: query } : {}),
               })
             }

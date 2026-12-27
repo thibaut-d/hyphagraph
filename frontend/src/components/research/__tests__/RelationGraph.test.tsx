@@ -72,20 +72,29 @@ function Viewer() {
     </>
   );
 }
-function open(sourceId: string) {
+function open(sourceId: string, extra = '') {
   vi.mocked(getExplanation).mockResolvedValueOnce({
     entity_id: 'shared',
     claim: matches[1],
     source_chain: [{ ...b.source, source_id: sourceId }],
   } as unknown as ExplanationRead);
   render(
-    <MemoryRouter initialEntries={['/?topic=t&context=ctx&claim=a']}>
+    <MemoryRouter initialEntries={['/?topic=t&context=ctx&claim=a' + extra]}>
       <Viewer />
     </MemoryRouter>,
   );
   fireEvent.click(screen.getByRole('button', { name: 'research.expandNode shared' }));
 }
 describe('inspect an adjacent hyperrelation', () => {
+  it('carries the discovery selection to another concept without a stale claim or private state', async () => {
+    open('b', '&area=pain&goal=study&first=need&catalog=&q=neck&fromReview=secret');
+    const link = await screen.findByRole('link', { name: 'research.allNode shared' });
+    expect(link).toHaveAttribute(
+      'href',
+      '/?topic=shared&q=neck&area=pain&goal=study&first=need&catalog=',
+    );
+    expect(screen.getByRole('status')).not.toHaveTextContent('secret');
+  });
   it('resolves both citations and makes refocusing reversible', async () => {
     open('b');
     expect(await screen.findByRole('link', { name: 'Paper b' })).toHaveAttribute(

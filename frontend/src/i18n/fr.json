@@ -745,7 +745,7 @@
     "followup": "Quels outils de suivi partager avec une personne atteinte de fibromyalgie ?"
   },
   "physicianFind": {
-    "browseMore": "Parcourir les autres questions étudiées",
+    "browseMore": "Toutes les questions étudiées",
     "filter": "Filtrer ces questions",
     "filterExample": "Migraine, fibromyalgie, TMD…",
     "clearFilter": "Effacer le filtre",
@@ -768,7 +768,7 @@
     "graph": "Voir les résultats du sujet en mode Chercheur",
     "guideTitle": "Retrouver une lecture par sujet",
     "guideText": "Sur l’accueil Médecin, recherchez « SII » ou « lombalgie ». Sous la question, ouvrez le repère institutionnel pour connaître sa portée, puis « Comment cette lecture a été construite » pour consulter les versions. Chaque résultat donne accès à l’article et au détail en mode Chercheur.",
-    "guideMore": "Les quatre besoins ouvrent les passages indexés des recommandations HAS. Les exercices sur cas fictifs sont séparés. Pour les autres études, ouvrez « Parcourir les autres questions étudiées » sur l’accueil Médecin.",
+    "guideMore": "Sur l’accueil Médecin, choisissez un besoin ou un thème. « Consulter les recommandations HAS » mène aux passages indexés et aux exercices sur cas fictifs, présentés séparément. « Toutes les questions étudiées » donne accès au catalogue complet.",
     "open": "Rechercher dans l’espace Médecin",
     "cases": "Exercice HAS sur un cas fictif"
   },
@@ -843,7 +843,7 @@
     "research": "Chercheur",
     "prepare": "Préparer",
     "review": "Relire",
-    "physicianTitle": "Consulter une question clinique",
+    "physicianTitle": "Explorer les questions cliniques",
     "physicianHint": "Choisissez une question pour comparer les résultats et lire les articles. Ces lectures ne permettent pas de décider de soins individuels.",
     "readHAS": "Lire la position de la HAS · Accord d’experts, p. 172",
     "status": "Document de recherche sans validation clinique par l’équipe. Aucune décision individuelle.",
@@ -1122,8 +1122,8 @@
     "namesMissing": "Certains noms traduits sont indisponibles. Les identifiants sont affichés.",
     "explore": "Explorer les données scientifiques",
     "hint": "Choisissez une question ou recherchez un concept pour ouvrir son graphe. Suivez une branche jusqu’aux résultats et à leurs sources.",
-    "search": "Rechercher un concept",
-    "example": "Acupuncture, fibromyalgie, douleur…",
+    "search": "Rechercher un thème, une question ou un concept",
+    "example": "Migraine, sommeil, activité physique…",
     "start": "Concepts les plus documentés",
     "matches": "Concepts trouvés",
     "all": "Rechercher dans tout le corpus",

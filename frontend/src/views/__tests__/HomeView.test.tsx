@@ -71,11 +71,11 @@ describe("HomeView", () => {
     });
   });
 
-  it.each(["/", "/?mode=physician"])("lists the remaining questions by subject in the current mode at %s", async (path) => {
+  it.each(["/", "/?mode=physician"])("introduces needs before showing the complete catalogue in the current mode at %s", async (path) => {
     const studies = studyTopics();
     // Popularity differs from the compilation order, including a newer topic in the six.
     const favourites = studies.slice(-6);
-    const others = studies.slice(0, -6);
+
     vi.mocked(entitiesApi.listEntities).mockResolvedValue({
       items: favourites.map(({ slug, entity }) => ({
         slug, id: entity, status: "confirmed", created_at: "", updated_at: "",
@@ -86,29 +86,33 @@ describe("HomeView", () => {
     const toggle = await screen.findByText(/physicianFind.browseMore/);
     const panel = toggle.closest("details")!;
     expect(panel.open).toBe(false);
+    expect(screen.getByText("By topic")).toBeVisible();
+    expect(screen.getByText("By need")).toBeVisible();
+    for(const study of favourites) expect(screen.queryByText(study.question.en)).toBeNull();
     fireEvent.click(toggle);
     expect(panel.open).toBe(true);
     const links = panel.querySelectorAll("a[href]");
-    expect(links).toHaveLength(others.length);
-    for (const [index, study] of others.entries()) {
+    expect(links).toHaveLength(studies.length);
+    for (const [index, study] of studies.entries()) {
       const link = links[index];
-      expect(link).toHaveAttribute("href", path + (path === "/" ? "?" : "&") + "topic=" + study.slug);
+      expect(link).toHaveAttribute("href", path + (path === "/" ? "?" : "&") + "topic=" + study.slug + "&catalog=");
       const label = studySubject(study.slug, "en")!;
       expect(link).toHaveTextContent(label);
       expect(link).toHaveTextContent(study.question.en);
-      if (index === 0 || index === others.length - 1) {
+      if (index === 0 || index === studies.length - 1) {
         expect(link).toHaveAccessibleName(label + " " + study.question.en);
       }
     }
     for (const study of favourites) {
       expect(screen.getAllByText(study.question.en)).toHaveLength(1);
-      expect(within(panel).queryByText(study.question.en)).toBeNull();
+      expect(within(panel).getByText(study.question.en)).toBeVisible();
     }
+    fireEvent.click(toggle);
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "migraine" } });
     expect(screen.queryByText(/physicianFind.browseMore/)).toBeNull();
   });
 
-  it.each(["/", "/?mode=physician"])("filters only the other questions and restores the catalogue at %s", async (path) => {
+  it.each(["/", "/?mode=physician"])("filters all questions including popular topics and restores the catalogue at %s", async (path) => {
     const studies = studyTopics();
     const favourites = studies.slice(0, 6);
     vi.mocked(entitiesApi.listEntities).mockResolvedValue({
@@ -134,7 +138,7 @@ describe("HomeView", () => {
     expect(slugs()).toContain("erenumab");
     filter("fibromyalgie");
     expect(slugs()).toContain("exercise-therapy");
-    expect(slugs()).not.toContain("fibromyalgia");
+    expect(slugs()).toContain("fibromyalgia");
     expect(screen.getByText(favourites[0].question.en)).toBeVisible();
     filter("TMD");
     expect(slugs()).toEqual(expect.arrayContaining(["temporomandibular-disorder", "maximum-mouth-opening", "occlusal-splints"]));
@@ -145,12 +149,12 @@ describe("HomeView", () => {
     expect(list.getByRole("status")).toHaveTextContent("physicianFind.noneFiltered");
     expect(slugs()).toEqual([]);
     fireEvent.keyDown(input, { key: "Escape" });
-    expect(slugs()).toHaveLength(studies.length - favourites.length);
+    expect(slugs()).toHaveLength(studies.length);
     filter("Érénumab");
     expect(slugs()).toContain("erenumab");
     fireEvent.click(list.getByRole("button", { name: "physicianFind.clearFilter" }));
     expect(input).toHaveValue("");
-    expect(screen.getByRole("searchbox")).toHaveValue("");
+    expect(screen.queryByRole("searchbox")).toBeNull();
     expect(entitiesApi.listEntities).toHaveBeenCalledTimes(requests);
   });
 

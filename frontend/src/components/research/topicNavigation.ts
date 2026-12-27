@@ -1,3 +1,5 @@
+import { discoverySelection } from './discoveryLinks';
+
 export function focusQuestionPart(id: string, openPassage = false) {
   const part = document.getElementById(id);
   // A reader may have closed this passage since its last selection.
@@ -10,17 +12,9 @@ export function focusQuestionPart(id: string, openPassage = false) {
 // Only the public topic filters survive a detour through the concept record.
 // A selected result, private graph or editorial task has its own return path.
 export function topicQuery(topic: string, params: URLSearchParams) {
-  const query = new URLSearchParams({ topic });
-  for (const key of [
-    'q',
-    'catalog',
-    'context',
-    'opposed',
-    'view',
-    'node',
-    'nodeRole',
-    'groupPage',
-  ]) {
+  const q = params.get('q');
+  const query = new URLSearchParams({ topic, ...(q ? { q } : {}), ...discoverySelection(params) });
+  for (const key of ['context', 'opposed', 'view', 'node', 'nodeRole', 'groupPage']) {
     const value = params.get(key);
     if (value) query.set(key, value);
   }

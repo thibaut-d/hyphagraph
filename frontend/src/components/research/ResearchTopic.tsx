@@ -3,6 +3,7 @@ import { DocumentMemory, type Snapshot } from './documentMemory';
 import { QuestionGraph } from './QuestionGraph';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { physicianSelection } from './physicianLinks';
+import { discoveryOrigin, publicReadingParams } from './discoveryLinks';
 import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import {
@@ -55,10 +56,10 @@ export function ResearchTopic({ topic }: { topic: string }) {
 }
 
 function TopicReader({ topic, work }: { topic: string; work: boolean }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [params] = useSearchParams();
   const q = params.get('q');
-  const catalogue = params.get('catalog');
+  const discovery = discoveryOrigin(params);
   const researchDetail =
     params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
   // Start the one matching bundle alongside the API. UUID search results and
@@ -80,7 +81,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
     detail.loading && (params.get('mode') === 'physician' || params.get('view') === 'question');
   return (
     <Stack gap={2} sx={{ mx: 'auto', maxWidth: 1050, overflowWrap: 'anywhere' }}>
-      {params.get('fromReview') && (
+      {params.get('fromReview') && (work || !discovery) && (
         <Button
           component={RouterLink}
           startIcon={<Back />}
@@ -90,28 +91,30 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
           {t('reviewGraph.back')}
         </Button>
       )}
-      {!work && !(request.data && researchDetail) && (
+      {!work && (discovery || !(request.data && researchDetail)) && (
         <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
           <Button
             component={RouterLink}
             to={
               '/?' +
               new URLSearchParams({
-                ...(q ? { q } : {}),
-                ...(catalogue ? { catalog: catalogue } : {}),
-                ...physicianSelection(params),
+                ...(discovery ?? { ...(q ? { q } : {}), ...physicianSelection(params) }),
                 ...(params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
               })
             }
             startIcon={<Back />}
           >
-            {t(
-              params.has('care') && params.get('mode') === 'physician'
-                ? 'care.back'
-                : 'research.topics',
-            )}
+            {discovery
+              ? i18n.language.startsWith('fr')
+                ? 'Retour à mon parcours'
+                : 'Back to my selection'
+              : t(
+                  params.has('care') && params.get('mode') === 'physician'
+                    ? 'care.back'
+                    : 'research.topics',
+                )}
           </Button>
-          {request.data && params.get('mode') !== 'physician' && (
+          {request.data && !researchDetail && params.get('mode') !== 'physician' && (
             <Button
               component={RouterLink}
               to={entityPath(request.data.entity)}
@@ -252,7 +255,7 @@ function Groups({
       : outcomeIndex(reading, matches, slug, context);
   const selected = matches.find((c) => c.claim_id === active);
   const change = (key: string, value: string | null) => {
-    const next = new URLSearchParams(params);
+    const next = publicReadingParams(params);
     for (const k of ['claim', 'relation', 'layer', 'against', 'panel', 'via', 'branch'])
       next.delete(k);
     if (key === 'context' || key === 'opposed') {
@@ -266,7 +269,7 @@ function Groups({
     update(next);
   };
   const backToSummary = () => {
-    const next = new URLSearchParams(params);
+    const next = publicReadingParams(params);
     for (const key of ['layer', 'against', 'panel']) next.delete(key);
     update(next);
   };

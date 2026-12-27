@@ -31,6 +31,7 @@ import CompareIcon from '@mui/icons-material/CompareArrowsRounded';
 import { PublicationComparison } from './PublicationComparison';
 import { pairFor, researchQuestion } from './comparison';
 import { bindEvidence } from './researchSelection';
+import { publicReadingParams } from './discoveryLinks';
 
 export function ResearchEvidence({
   reading,
@@ -44,7 +45,8 @@ export function ResearchEvidence({
   matches: ClaimInference[];
 }) {
   const { t, i18n } = useTranslation();
-  const [params, update] = useSearchParams();
+  const [query, update] = useSearchParams();
+  const params = publicReadingParams(query);
   const relationTab = useRef<HTMLButtonElement>(null);
   const request = useAsyncResource({
     deps: [reading, claim],
