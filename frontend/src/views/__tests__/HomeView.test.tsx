@@ -9,12 +9,13 @@ import * as entitiesApi from "../../api/entities";
 import * as sourcesApi from "../../api/sources";
 import * as relationsApi from "../../api/relations";
 import { getSuggestions } from "../../api/search";
+import { listEntityTerms } from "../../api/entityTerms";
 
 vi.mock("../../api/entities");
 vi.mock("../../api/sources");
 vi.mock("../../api/relations");
 vi.mock("../../api/search");
-vi.mock("../../api/entityTerms", () => ({ listEntityTerms: async () => [] }));
+vi.mock("../../api/entityTerms", () => ({ listEntityTerms: vi.fn(async () => []) }));
 vi.mock("../../api/physicianExamples", () => ({ listPhysicianExamples: async () => [] }));
 const authState = vi.hoisted(() => ({ user: null as null | { is_superuser: boolean } }));
 vi.mock("../../auth/AuthContext", () => ({ useAuthContext: () => ({ user: authState.user }) }));
@@ -197,6 +198,28 @@ describe("HomeView", () => {
     fireEvent.click(container.querySelector('a[href*="area=migraine"]')!);
     expect(box).toHaveValue("");
     expect(container.querySelector('a[href*="area=migraine"][href*="goal=treatments"]')).toBeVisible();
+  });
+
+  const firstPath = "/?mode=physician&goal=consultation&facet=consultation-08";
+
+  it("opens FiRST without concept names and restores them on return", async () => {
+    const { slug, entity } = studyTopics()[0];
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+      items: [{ slug, id: entity, status: "confirmed", created_at: "", updated_at: "" }],
+      total: 1, limit: 1, offset: 0,
+    });
+    const { container } = renderView(firstPath);
+    await waitFor(() => expect(container.querySelector('[data-consultation="consultation-08"]')).toBeVisible());
+    expect(listEntityTerms).not.toHaveBeenCalled();
+    fireEvent.click(within(container.querySelector<HTMLElement>("[data-discovery]")!).getByText("Home"));
+    await waitFor(() => expect(listEntityTerms).toHaveBeenCalledWith(entity));
+  });
+
+  it.each([false, true])("guards direct consultation access when unavailable (failure %s)", async (failed) => {
+    if (failed) vi.mocked(entitiesApi.listEntities).mockRejectedValue(new Error("offline"));
+    const { container } = renderView(firstPath);
+    expect(await screen.findByText(failed ? "research.problem" : /No data yet/)).toBeVisible();
+    expect(container.querySelector("[data-consultation]")).toBeNull();
   });
 
   it("does not advertise local questions on an empty physician graph", async () => {
