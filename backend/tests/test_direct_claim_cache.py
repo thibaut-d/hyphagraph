@@ -16,12 +16,13 @@ from app.models.relation import Relation
 from app.models.source_revision import SourceRevision
 from app.repositories.relation_repo import RelationRepository
 from app.schemas.entity import EntityWrite
-from app.schemas.inference import InferenceRead
+from app.schemas.inference import GraphEvidenceRead, InferenceRead, TopicGraphRead
 from app.schemas.relation import RelationWrite, RoleRevisionWrite
 from app.schemas.source import SourceWrite
 from app.services import inference_service
 from app.services.entity_service import EntityService
 from app.services.inference import response_cache
+from app.services.inference.graph_projection import graph_overview
 from app.services.inference.read_models import relation_reads
 from app.services.inference.response_cache import ReadingCache, reading_key
 from app.services.relation_service import RelationService
@@ -93,6 +94,65 @@ async def graph(db_session, monkeypatch, request):
         reading = InferenceRead.model_validate_json(result.content)
         loaded.clear()
         yield client, reading, cache, graph_state, rows, loaded
+
+
+def test_graph_preserves_anchor_ambiguity_and_passage_warnings():
+    row = {"id": "r", "source_id": "doc", "roles": [], "direction": "neutral",
+           "scope": {"comparator": "usual care", "population": "adults"},
+           "passage": {"assessment": "conflict"}, "transcription_ref": {"article": {"block": "T"}}}
+    candidate = {**row, "id": "other", "transcription_ref": {"article_candidate": {"block": "P"}}}
+    original = {"entity_id": "subject", "claim_inferences": [], "relations_by_kind": {
+        "one": [row, candidate], "two": [{**row, "transcription_ref": None}],
+    }}
+    projected = json.loads(graph_overview(json.dumps(original).encode()))
+    assert projected["study_rows"] == [candidate]
+    edge = projected["relations_by_kind"]["one"][0]
+    assert edge["scope"] == {"comparator": "usual care"}
+    assert edge["direction"] == "neutral"
+    assert edge["passage"] == row["passage"]
+    assert "transcription_ref" not in edge
+
+
+async def test_progressive_graph_and_bounded_evidence(graph):
+    client, reading, cache, state, _, loaded = graph
+    url = f"/api/inferences/entity/{reading.entity_id}/graph"
+    response = await client.get(url)
+    assert response.status_code == 200
+    view = TopicGraphRead.model_validate_json(response.content)
+    assert view.claim_inferences == reading.claim_inferences
+    assert (await client.get(url)).content == response.content
+    assert len(response.content) < len((await client.get(url.removesuffix("/graph"))).content)
+    assert not loaded
+    for kind, rows in reading.relations_by_kind.items():
+        for edge, row in zip(view.relations_by_kind[kind], rows, strict=True):
+            assert (edge.id, edge.source_id) == (row.id, row.source_id)
+            assert [(r.entity_id, r.role_type) for r in edge.roles] == [
+                (r.entity_id, r.role_type) for r in row.roles
+            ]
+    claims = [c.claim_id for c in reading.claim_inferences]
+    assert len(claims) == 2
+
+    async def evidence(keys, snapshot=view.snapshot):
+        return await client.get(url + "/evidence", params={"claim": keys, "snapshot": snapshot})
+
+    for count in (1, 2):
+        result = await evidence(claims[:count])
+        assert result.status_code == 200
+        details = GraphEvidenceRead.model_validate_json(result.content)
+        assert details.snapshot == view.snapshot
+        ids = {rid for c in reading.claim_inferences[:count] for rid in c.relation_ids}
+        assert details.rows == [r for group in reading.relations_by_kind.values()
+                                for r in group if r.id in ids]
+    assert (await evidence(["missing"])).status_code == 404
+    assert (await evidence(claims + ["extra"])).status_code == 422
+    assert (await evidence(claims, "0" * 64)).status_code == 409
+    assert not loaded
+    key = reading_key("graph", reading.entity_id, None)
+    assert cache.get(key, state["stamp"]) == response.content
+    state["stamp"] += 1
+    refreshed = await client.get(url)
+    assert refreshed.status_code == 200
+    assert cache.get(key, state["stamp"]) == refreshed.content
 
 
 def path(reading, count=3):

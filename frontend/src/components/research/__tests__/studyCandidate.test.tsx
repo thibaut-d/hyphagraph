@@ -22,7 +22,14 @@ vi.mock('../../../api/entities', () => ({
   getEntity: async () => ({ slug: topic.slug, id: topic.entity }),
 }));
 vi.mock('../../../api/inferences', () => ({
-  getInferenceForEntity: async () => makeCandidate().reading,
+  getTopicGraph: async () => {
+    const { reading } = makeCandidate();
+    return {
+      ...reading,
+      snapshot: 'a'.repeat(64),
+      study_rows: reading.relations_by_kind.findings,
+    };
+  },
 }));
 beforeEach(() => vi.stubGlobal('crypto', webcrypto));
 afterEach(() => vi.unstubAllGlobals());

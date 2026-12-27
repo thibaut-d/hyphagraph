@@ -19,7 +19,8 @@ import { useLeadBranch } from './useLeadBranch';
 import { Contribute } from './Contribute';
 import type { ReadingTrail } from './readingTrail';
 import { getExplanation } from '../../api/explanations';
-import type { ClaimInference, InferenceRead } from '../../types/inference';
+import type { ClaimInference, TopicRead } from '../../types/inference';
+import { useGraphEvidence } from './useGraphEvidence';
 import { claimPath } from '../../utils/claimPresentation';
 import { ClaimSummary } from './ClaimSummary';
 import { useAsyncResource } from '../../hooks/useAsyncResource';
@@ -38,7 +39,7 @@ export function ResearchEvidence({
   slug,
   matches,
 }: {
-  reading: InferenceRead;
+  reading: TopicRead;
   claim: ClaimInference;
   slug: string;
   matches: ClaimInference[];
@@ -51,9 +52,11 @@ export function ResearchEvidence({
     load: () => getExplanation(reading.entity_id, claim.claim_id),
   });
   const lead = useLeadBranch(reading, matches, claim, request);
+  const evidence = useGraphEvidence(reading, claim, lead.selected?.claim);
   if (!request.data) return <ReadingState request={request} />;
-  const rows = bindEvidence(reading, claim, request.data);
-  if (!rows?.length)
+  if (!evidence.data && !evidence.stale) return <ReadingState request={evidence} />;
+  const rows = evidence.data && bindEvidence(evidence.data, claim, request.data);
+  if (!evidence.data || !rows?.length)
     return (
       <Alert
         severity="warning"
@@ -230,7 +233,8 @@ export function ResearchEvidence({
             <Contribute key={id} entity={reading.entity_id} claim={claim.claim_id} row={current} />
             <RelationGraph
               lead={lead}
-              reading={reading}
+              reading={evidence.data}
+              navigation={reading}
               claim={claim}
               matches={matches}
               current={current}

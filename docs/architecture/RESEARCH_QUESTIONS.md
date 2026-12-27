@@ -1,5 +1,32 @@
 # Research questions and common references
 
+## Progressive reading of a public topic
+
+The research graph uses two read-only views of the same serialized entity inference.
+Deploy the API before the corresponding frontend. Existing clients can keep requesting
+the full inference. The physician, list and work views use the full reading. Once it is
+available the research graph reuses it for this topic.
+
+- `GET /inferences/entity/{ref}/graph` supplies the unchanged claim groups, recorded
+  role membership, source IDs, directions, comparator labels and passage warnings.
+  Compact edges are for navigation only. The separate `study_rows` retain complete
+  relations with article anchors or candidates for revision and excerpt checks.
+  Ambiguous IDs cannot establish a study match.
+- `GET /inferences/entity/{ref}/graph/evidence?snapshot={digest}&claim={id}` returns
+  the complete rows for the selected group. Repeat `claim` once for a connected
+  group. The browser requests these rows alongside the explanations. It discards
+  responses to abandoned selections and checks the entity, digest, member IDs
+  and source chains before displaying evidence.
+- The snapshot is SHA-256 of the full response bytes for the same scope. A different
+  snapshot or ambiguous row set produces HTTP 409. An unknown claim produces 404.
+  Reload the reading before using these details. The digest is a consistency check,
+  independent of review status and the document and excerpt hashes.
+
+Both views inherit the existing graph stamp, visibility rules and bounded reading cache.
+The overview consumes space in that cache. Selecting evidence still incurs a server-side
+scan of the full serialized reading on each request. Measure cache misses, peak memory
+and concurrent use separately from client transfer costs when sizing a deployment.
+
 ## Two levels of overlap
 
 The branch reader compares whole bibliographies. The publication comparison view compares study inclusion tables. Each view labels its own scope. Neither assigns a particular trial to a pooled outcome by association, modifies the graph or computes an additional vote.

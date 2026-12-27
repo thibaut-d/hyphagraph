@@ -16,7 +16,11 @@ import { ArticlePassage } from './ArticlePassage';
 
 type Props = { relation: RelationRead };
 
-export function FindingDirection({ relation }: Props) {
+export function FindingDirection({
+  relation,
+}: {
+  relation: Pick<Props['relation'], 'passage' | 'direction'>;
+}) {
   const { t } = useTranslation();
   return relation.passage?.assessment === 'conflict' ? (
     <Chip size="small" color="warning" variant="outlined" label={t('passage.conflict')} />
