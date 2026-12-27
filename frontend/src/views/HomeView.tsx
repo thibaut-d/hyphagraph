@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -6,6 +6,7 @@ import {
   Box,
   Button,
   Divider,
+  IconButton,
   InputAdornment,
   Link,
   ListItemButton,
@@ -14,6 +15,8 @@ import {
   Typography,
 } from '@mui/material';
 import Search from '@mui/icons-material/SearchRounded';
+import Clear from '@mui/icons-material/CloseRounded';
+import Filter from '@mui/icons-material/FilterListRounded';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import { getSuggestions } from '../api/search';
 import { listEntityTerms } from '../api/entityTerms';
@@ -53,6 +56,8 @@ function ResearchHome() {
   const physician = params.get('mode') === 'physician';
   const inPathway = params.has('care') || params.has('published');
   const [input, setInput] = useState(query);
+  const [catalogueText, setCatalogueText] = useState(() => params.get('catalog') ?? '');
+  const catalogueInput = useRef<HTMLInputElement>(null);
   useEffect(() => setInput(query), [query]);
   useEffect(() => {
     if (query === input.trim()) return;
@@ -144,6 +149,21 @@ function ResearchHome() {
           (study) => !concepts.some((item) => item.id === study.entity || item.slug === study.slug),
         )
       : [];
+  // Keep the catalogue query separate from q, which triggers a graph search.
+  const catalogueOpen = params.has('catalog');
+  const filter = catalogueOpen && otherQuestions.length ? catalogueText.trim() : '';
+  const matched = filter && new Set(matchingStudies(filter, []).map((s) => s.entity));
+  const visibleQuestions = matched
+    ? otherQuestions.filter((s) => matched.has(s.entity))
+    : otherQuestions;
+  function setCatalogue(value: string | null) {
+    // Router transitions can lag behind successive keystrokes.
+    setCatalogueText(value ?? '');
+    const next = new URLSearchParams(params);
+    if (value === null) next.delete('catalog');
+    else next.set('catalog', value);
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
   function questionLink(study: (typeof otherQuestions)[number]) {
     const subject =
       studySubject(study.slug, language) ??
@@ -152,6 +172,7 @@ function ResearchHome() {
       ...(physician ? { mode: 'physician' } : {}),
       topic: study.slug,
       ...(term ? { q: term } : {}),
+      ...(filter ? { catalog: filter } : {}),
     });
     return (
       <ListItemButton
@@ -220,14 +241,74 @@ function ResearchHome() {
         />
       </Box>
       {otherQuestions.length > 0 && (
-        <Box component="details" sx={{ bgcolor: 'background.paper', borderRadius: 2, px: 2 }}>
+        <Box
+          component="details"
+          open={catalogueOpen}
+          sx={{ bgcolor: 'background.paper', borderRadius: 2, px: 2 }}
+        >
           <Box
             component="summary"
-            sx={{ cursor: 'pointer', color: 'primary.main', fontWeight: 700, py: 1.5 }}
+            onClick={(event) => {
+              event.preventDefault();
+              setCatalogue(catalogueOpen ? null : '');
+            }}
+            sx={{
+              cursor: 'pointer',
+              color: 'primary.main',
+              fontWeight: 700,
+              py: 1.5,
+              textWrap: 'balance',
+            }}
           >
-            {t('physicianFind.browseMore')} ({otherQuestions.length})
+            {t('physicianFind.browseMore')}&nbsp;({otherQuestions.length})
           </Box>
-          <Stack divider={<Divider />}>{otherQuestions.map(questionLink)}</Stack>
+          {catalogueOpen && (
+            <Stack sx={{ pt: 1, pb: 1.5 }} gap={1}>
+              <TextField
+                size="small"
+                label={t('physicianFind.filter')}
+                placeholder={t('physicianFind.filterExample')}
+                inputRef={catalogueInput}
+                value={catalogueText}
+                onChange={(event) => setCatalogue(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape' && catalogueText) setCatalogue('');
+                }}
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <Filter />
+                      </InputAdornment>
+                    ),
+                    endAdornment: catalogueText ? (
+                      <InputAdornment position="end">
+                        <IconButton
+                          edge="end"
+                          aria-label={t('physicianFind.clearFilter')}
+                          onClick={() => {
+                            setCatalogue('');
+                            catalogueInput.current?.focus();
+                          }}
+                        >
+                          <Clear />
+                        </IconButton>
+                      </InputAdornment>
+                    ) : null,
+                  },
+                }}
+              />
+              <Typography role="status" variant="body2" color="text.secondary">
+                {visibleQuestions.length
+                  ? t('physicianFind.filtered', {
+                      count: visibleQuestions.length,
+                      total: otherQuestions.length,
+                    })
+                  : t('physicianFind.noneFiltered')}
+              </Typography>
+              <Stack divider={<Divider />}>{visibleQuestions.map(questionLink)}</Stack>
+            </Stack>
+          )}
         </Box>
       )}
       {physician && (term || inPathway) && (

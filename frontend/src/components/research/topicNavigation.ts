@@ -2,7 +2,16 @@
 // A selected result, private graph or editorial task has its own return path.
 export function topicQuery(topic: string, params: URLSearchParams) {
   const query = new URLSearchParams({ topic });
-  for (const key of ['q', 'context', 'opposed', 'view', 'node', 'nodeRole', 'groupPage']) {
+  for (const key of [
+    'q',
+    'catalog',
+    'context',
+    'opposed',
+    'view',
+    'node',
+    'nodeRole',
+    'groupPage',
+  ]) {
     const value = params.get(key);
     if (value) query.set(key, value);
   }

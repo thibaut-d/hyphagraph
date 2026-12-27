@@ -102,6 +102,52 @@ describe("HomeView", () => {
     expect(screen.queryByText(/physicianFind.browseMore/)).toBeNull();
   });
 
+  it.each(["/", "/?mode=physician"])("filters only the other questions and restores the catalogue at %s", async (path) => {
+    const studies = studyTopics();
+    const favourites = studies.slice(0, 6);
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+      items: favourites.map(({ slug, entity }) => ({
+        slug, id: entity, status: "confirmed", created_at: "", updated_at: "",
+      })),
+      total: studies.length, limit: 6, offset: 0,
+    });
+    const base = path + (path === "/" ? "?" : "&");
+    renderView(base + "catalog=migraine");
+    const panel = (await screen.findByText(/physicianFind.browseMore/)).closest("details")!;
+    const list = within(panel);
+    const input = list.getByRole("textbox");
+    const filter = (value: string) => fireEvent.change(input, { target: { value } });
+    const slugs = () => list.queryAllByRole("link").map((link) =>
+      new URL(link.getAttribute("href")!, "https://example.test").searchParams.get("topic"));
+    expect(panel.open).toBe(true);
+    expect(input).toHaveValue("migraine");
+    expect(slugs()).toContain("atogepant");
+    expect(slugs()).not.toContain("exercise-therapy");
+    const requests = vi.mocked(entitiesApi.listEntities).mock.calls.length;
+    filter("migraine erenumab");
+    expect(slugs()).toContain("erenumab");
+    filter("fibromyalgie");
+    expect(slugs()).toContain("exercise-therapy");
+    expect(slugs()).not.toContain("fibromyalgia");
+    expect(screen.getByText(favourites[0].question.en)).toBeVisible();
+    filter("TMD");
+    expect(slugs()).toEqual(expect.arrayContaining(["temporomandibular-disorder", "maximum-mouth-opening", "occlusal-splints"]));
+    const question = studies.find((s) => s.slug === "occlusal-splints")!;
+    expect(list.getByText(question.question.en).closest("a")).toHaveAttribute("href",
+      base + "topic=occlusal-splints&catalog=TMD");
+    filter("zzzzzz");
+    expect(list.getByRole("status")).toHaveTextContent("physicianFind.noneFiltered");
+    expect(slugs()).toEqual([]);
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(slugs()).toHaveLength(studies.length - favourites.length);
+    filter("Érénumab");
+    expect(slugs()).toContain("erenumab");
+    fireEvent.click(list.getByRole("button", { name: "physicianFind.clearFilter" }));
+    expect(input).toHaveValue("");
+    expect(screen.getByRole("searchbox")).toHaveValue("");
+    expect(entitiesApi.listEntities).toHaveBeenCalledTimes(requests);
+  });
+
   it("does not advertise local questions on an empty physician graph", async () => {
     renderView("/?mode=physician");
     expect(await screen.findByText(/No data yet/)).toBeVisible();

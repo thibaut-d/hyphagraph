@@ -55,6 +55,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const q = params.get('q');
+  const catalogue = params.get('catalog');
   const researchDetail =
     params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
   useEffect(() => {
@@ -89,6 +90,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
               '/?' +
               new URLSearchParams({
                 ...(q ? { q } : {}),
+                ...(catalogue ? { catalog: catalogue } : {}),
                 ...physicianSelection(params),
                 ...(params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
               })
