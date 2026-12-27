@@ -5,6 +5,9 @@ import type { PhysicianExample } from './physicianExamples';
 
 export interface PublicationPlan {
   extract_revision?: string | null;
+  extract_kind?: 'abstract' | 'pdf' | 'txt' | 'web' | null;
+  can_attach?: boolean;
+  documents?: number;
   title: string;
   fingerprint: string;
   topics: { id: string; label: string; count: number }[];
@@ -16,6 +19,7 @@ export interface PublicationPlan {
 
 export interface Preparation {
   abstract_only?: boolean;
+  document_only?: boolean;
   issue: 'conflict' | 'missing' | 'changed' | 'unsupported' | 'size' | null;
   omitted: number;
   model: string | null;
@@ -31,7 +35,14 @@ export interface Preparation {
       source: string;
       source_revision: string;
       wording: string;
-      origin?: 'abstract' | 'passage';
+      origin?: 'abstract' | 'passage' | 'document';
+      document?: {
+        kind: 'pdf' | 'txt' | 'web' | 'pmc';
+        sha256: string;
+        start: number;
+        end: number;
+        excerpt: string;
+      } | null;
       condition?: string | null;
       alternative?: string | null;
       quote: string;
@@ -70,7 +81,7 @@ const post = (path: string, data: object) =>
   apiFetch<GraphSnapshot>(path, { method: 'POST', body: JSON.stringify(data) });
 
 export const researchGraphs = {
-  extractAbstract: (source: string, revision: string) =>
+  extractPublication: (source: string, revision: string) =>
     apiFetch<{ preview: DocumentExtractionPreview; omitted: number }>(
       publication(source) + '/extraction/' + encodeURIComponent(revision),
       { method: 'POST' },

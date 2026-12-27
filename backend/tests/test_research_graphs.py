@@ -1495,8 +1495,9 @@ async def test_publication_drift_while_generating_does_not_create_graph(
     assert (await client.get(URL, headers=owner)).json() == []
 
 
-async def test_new_pubmed_abstract_requires_exact_span_and_explicit_save(
-    graph_case, db_session, monkeypatch
+@pytest.mark.parametrize("kind", ["abstract", "pdf", "txt", "web"])
+async def test_publication_requires_exact_span_and_explicit_save(
+    graph_case, db_session, monkeypatch, kind
 ):
     from app.api import document_extraction_dependencies
     from app.llm.schemas import ExtractedEntity, ExtractedRelation
@@ -1508,7 +1509,7 @@ async def test_new_pubmed_abstract_requires_exact_span_and_explicit_save(
     )
     from app.services.pubmed_fetcher import PubMedArticle
 
-    client, (owner, _), _ = graph_case
+    client, (owner, reviewer), _ = graph_case
     monkeypatch.setattr(document_extraction_dependencies, "is_llm_available", lambda: True)
     quote = "The difference in sleep between exercise and control was small after four weeks."
     article = PubMedArticle(
@@ -1522,14 +1523,36 @@ async def test_new_pubmed_abstract_requires_exact_span_and_explicit_save(
         abstract=quote,
         full_text="Sleep report" + HEADER + quote,
     )
-    sid = await create_source_from_pubmed_article(
-        db_session,
-        article=article,
-        user_id=UUID(decode_access_token_payload(owner["Authorization"].split()[1])["sub"]),
-        trust_level=0.7,
-    )
+    actor = UUID(decode_access_token_payload(owner["Authorization"].split()[1])["sub"])
+    original = quote
+    if kind == "abstract":
+        sid = await create_source_from_pubmed_article(
+            db_session, article=article, user_id=actor, trust_level=0.7
+        )
+    else:
+        sources = SourceService(db_session)
+        sid = (
+            await sources.create(
+                SourceWrite(kind="study", title="Sleep", url="https://example.org/study")
+            )
+        ).id
+        empty = (await client.get(f"{URL}/publications/{sid}/preparation", headers=owner)).json()
+        assert empty["can_attach"] and not empty["extract_revision"]
+        original = (
+            "Introduction. "
+            + quote.replace("between exercise", "between\nexercise")
+            + " Other text."
+        )
+        await sources.add_document_to_source(
+            source_id=sid,
+            document_text=original,
+            document_format="pdf" if kind == "pdf" else "txt",
+            document_file_name="web_content.txt" if kind == "web" else f"study.{kind}",
+            user_id=actor,
+        )
     path = f"{URL}/publications/{sid}/preparation"
     plan = (await client.get(path, headers=owner)).json()
+    assert plan["extract_kind"] == kind and not plan["can_attach"]
     revision = plan["extract_revision"]
     assert revision and not plan["topics"]
     extraction = path + "/extraction/" + revision
@@ -1572,7 +1595,7 @@ async def test_new_pubmed_abstract_requires_exact_span_and_explicit_save(
     extract.assert_not_called()
     response = await client.post(extraction, headers=owner)
     assert response.status_code == 200, response.text
-    assert extract.call_args.kwargs["text"] == quote
+    assert extract.call_args.kwargs["text"] == original
     preview = response.json()["preview"]
     assert response.json()["omitted"] == 1
     assert preview["relation_count"] == 1
@@ -1610,9 +1633,85 @@ async def test_new_pubmed_abstract_requires_exact_span_and_explicit_save(
     assert len(staged) == 1
     assert staged[0].extraction_data["evidence_context"]["assertion_text"] == "Model paraphrase"
     updated = (await client.get(path, headers=owner)).json()
-    assert not updated["extract_revision"] and updated["abstracts"] == 1 and updated["topics"]
+    assert not updated["extract_revision"] and updated["topics"]
+    assert updated["abstracts"] == int(kind == "abstract")
+    assert updated["documents"] == int(kind != "abstract")
     assert (await client.post(extraction, headers=owner)).status_code == 422
     extract.assert_called_once()
+    if kind != "abstract":
+        provider = AsyncMock()
+        monkeypatch.setattr(physician_preparation, "get_llm_provider", lambda: provider)
+        provider.generate.return_value = LLMResponse(
+            content=json.dumps(
+                dict(
+                    entry="followup",
+                    scope="Study",
+                    limits="One result",
+                    findings=[
+                        dict(
+                            index=1,
+                            wording="Small difference.",
+                            quote="between exercise and control",
+                        )
+                    ],
+                )
+            ),
+            model="test",
+            usage={},
+        )
+        command = dict(
+            topic=updated["topics"][0]["id"],
+            fingerprint=updated["fingerprint"],
+            language="en",
+            question="Which findings?",
+        )
+        result = await client.post(path, headers=owner, json=command)
+        assert result.status_code == 201, result.text
+        prompt = provider.generate.call_args.kwargs["prompt"]
+        assert quote in prompt and "Other text" not in prompt and "Model paraphrase" not in prompt
+        url = f"{URL}/{result.json()['graph_id']}/versions/1/preparation"
+        draft = (await client.get(url, headers=owner)).json()
+        assert draft["document_only"] and not draft["abstract_only"]
+        [citation] = draft["proposal"]["citations"]
+        assert citation["origin"] == "document" and citation["source_revision"] == revision
+        doc = citation["document"]
+        assert original[doc["start"] : doc["end"]] == doc["excerpt"]
+        assert "between\nexercise" in doc["excerpt"] and doc["kind"] == kind
+        assert citation["url"].startswith(f"/sources/{sid}#relation-")
+        # A document quote can support a private draft, even after graph clearance.
+        # It cannot enter the wording approval flow or inherit a verification.
+        reviewer_id = decode_access_token_payload(reviewer["Authorization"].split()[1])["sub"]
+        submission = dict(
+            graph_id=result.json()["graph_id"],
+            number=1,
+            reviewer_id=reviewer_id,
+            question="Check this selection",
+        )
+        sent = await client.post(REVIEWS, headers=owner, json=submission)
+        assert sent.status_code == 201, sent.text
+        review_url = REVIEWS + "/" + sent.json()["id"]
+        cleared = await client.post(
+            review_url + "/decision",
+            headers=reviewer,
+            json=dict(action="ready", reason="Selection checked"),
+        )
+        assert cleared.status_code == 201, cleared.text
+        rejected = await client.post(
+            review_url + "/cards", headers=owner, json=dict(CARD, ai_run_id=draft["run_id"])
+        )
+        assert rejected.status_code == 422, rejected.text
+        assert (await client.get(review_url, headers=reviewer)).json()["cards"] == []
+        assert (await client.get(PUBLIC + "followup")).json() == []
+        # Even a same-ID text change must invalidate the restored run and stale plan.
+        await db_session.execute(
+            sa.update(SourceRevision)
+            .where(SourceRevision.id == UUID(revision))
+            .values(document_text=original + " Added.")
+        )
+        await db_session.commit()
+        assert (await client.get(url, headers=owner)).json()["issue"] == "changed"
+        assert (await client.post(path, headers=owner, json=command)).status_code == 422
+        provider.generate.assert_awaited_once()
 
 
 async def test_imported_abstract_stays_private_and_never_uses_notes(

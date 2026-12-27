@@ -1,3 +1,20 @@
+## Document originals and scoped review · 27 December 2026
+
+- [x] UX-DEC-11 · `backend/app/services/research_review.py:438`. Integrate
+  `aa52953` with 059. Test the transition from automatically located passages
+  to the editor. An approval of another revision and graph clearance must
+  never elevate a private PDF, TXT or web match. Recheck exact quotes, stale
+  sources, review decisions, bilingual displays and migration head. Isolated
+  data and recorded fixtures only. No live model or deployment.
+  Result · Automatic matches stayed private for all three types after
+  graph clearance. Verified the full backend (1,333 passed), 189 UI tests,
+  TypeScript, targeted lint and Vite. Rechecked Chrome administration and
+  anonymous reading in FR and EN, 320, 390 and 1280 px. No schema change.
+  Five reimported findings gave four located passages and one held conflict.
+  Replayed the archived Fig. 3A test proposal on its exact quotation. Checked
+  stored output, source locator, model, same-run reopening, edited limits,
+  approval and replacement. This simulation does not close JAN-02e.
+
 ## Integrate revised corrections · 27 December 2026
 
 - [x] UX-DEC-10 · `backend/alembic/versions/059_checks_corrections.py:3`.
@@ -188,9 +205,20 @@ workbench TODO. Use documentary examples and private graph selections only. No p
 - [x] JAN-02g · Localized extraction labels and roles. Preserved original
   excerpts and selection keys. 19 tests passed. Replayed PMID 35885703
   at 375 and 1280 px and checked preview text wrapping at 320 px.
-- [ ] JAN-02e · Remaining work covers other document formats, original
-  passages and recorded generation on the integrated corpus. Preserve
-  the boundary between working notes and evidence.
+- [ ] JAN-02e · Replay recorded physician draft generation on the integrated
+  corpus. Check wording, model, run and edits against the original passages.
+- [x] JAN-02h · Reused upload, extraction review and private drafts for
+  text-based PDF, TXT, stored web text and indexed PMC passages. Bound exact
+  excerpts to source and relation revisions, digest and offsets. Automatic
+  matches stay private. Excluded working transcriptions without a verified
+  original location. No inferred PDF pagination.
+  Checked stale sources, ambiguous spans, changed signs, missing negation,
+  PMC table headers and graph saves. Replayed a real HAS PDF through SQLite
+  with simulated AI responses. Chrome at 375 and 1280 px checked upload,
+  quotation, graph focus and reopening with the saved API responses.
+  Passed 1,325 backend and 50 targeted frontend tests, TypeScript, targeted
+  lint and build. Rechecked 122 backend tests after adding PMC column context.
+  No live model, deployment or shared database writes.
 - [x] JAN-02f · First support one PMID in Prepare. Use the existing
   PubMed importer and extraction preview, match statements to the stored
   abstract and require an explicit shared graph save. Test a new import,

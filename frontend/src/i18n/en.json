@@ -430,6 +430,16 @@
     "confirm": "This removes the draft from your list without sending it. Unsaved changes will be lost."
   },
   "publicationDraft": {
+    "attachHint": "Attach the original publication to this shared source. Use a text-based PDF or TXT file up to 10 MB. Exclude working notes and personal data.",
+    "chooseFile": "Choose a PDF or text file",
+    "attach": "Attach {{name}} to the source",
+    "truncated": "The file exceeds the reading limit. Only the first 50,000 characters were stored.",
+    "documentHint": "AI will receive the stored text ({{kind}}). Check that it matches the original publication. You choose which findings to add to the shared graph.",
+    "document": "The passage was matched automatically. The proposal stays private. Check the meaning of the quote in context.",
+    "original": "View original passage",
+    "quoted": "Excerpt quoted by AI",
+    "stored": "Stored text · characters {{start}} to {{end}} · text digest",
+    "indexed": "PMC article block · characters {{start}} to {{end}} · document digest",
     "start": "Prepare a card from a publication",
     "search": "Publication title or PMID to import",
     "import": "Import PMID {{pmid}} into the corpus",
@@ -437,7 +447,7 @@
     "importFailed": "Import failed. Check the PMID or try again later.",
     "extractHint": "AI will look for findings in the imported PubMed abstract. You choose which findings to save in the shared graph.",
     "extract": "Extract findings with AI",
-    "unmatched": "No finding could be quoted exactly from this abstract. Check the full publication.",
+    "unmatched": "No finding had a unique, exact quote in the stored text. Check the publication.",
     "review": "Check the quotes and proposed links before saving to the shared graph. The card stays private.",
     "omitted": "Findings excluded from the draft ({{count}}).",
     "links": "Check proposed concepts ({{linked}} to link, {{created}} to create)",
@@ -449,7 +459,7 @@
     "browse": "Browse sources or import a publication",
     "change": "Change publication",
     "topic": "Card topic and number of findings",
-    "coverage": "Checked passages ({{passages}}) · Abstract excerpts ({{abstracts}}) · Findings excluded without excerpts ({{missing}})",
+    "coverage": "Checked passages ({{passages}}) · Document excerpts ({{documents}}) · Abstract excerpts ({{abstracts}}) · Findings excluded without excerpts ({{missing}})",
     "none": "No confirmed finding with a usable excerpt. Open the source to inspect findings or start extraction.",
     "conflict": "An extraction conflicts with the original passage. Open the publication to inspect the discrepancy before preparing a card.",
     "abstract": "PubMed abstract excerpts are matched automatically. Any proposal using them stays private and cannot be transferred into the reviewed card.",
@@ -458,6 +468,7 @@
     "alternative": "Alternative"
   },
   "preparation": {
+    "uploadFailed": "Could not attach the file. Check its format and size, and confirm it contains readable text.",
     "locate": "Locate this relation in the graph",
     "title": "Prepare a physician card",
     "generate": "Prepare with AI",
@@ -2378,7 +2389,7 @@
       "check": "In Refer, open “How was this card made?”. Compare the AI addition with the original passage and the correction. The six attempts cover a single passage and cannot measure general model reliability.",
       "scope": "On a published card, check the limits, version and omitted findings. Your team decides whether to reuse, adapt or reject each proposal according to its own criteria. This screen does not transfer content to DoloClic.",
       "contribute": "Contributors · Prepare and publish",
-      "start": "Sign in and open Prepare. Choose a publication or saved graph and ask a question without personal data. Request an AI draft.",
+      "start": "In Prepare, choose a publication or saved graph. If the source is empty, attach the original PDF or text file. Check the AI’s suggested quotes before adding them to the shared graph. Ask a question without personal data to get a draft. Automatic matches identify the passage and its source version and keep the draft private.",
       "verify": "Check each sentence against its excerpt. Request review of the graph selection, correct the text and save a private version. Once the selection is cleared, accept or change the proposed entry and confirm publication.",
       "review": "For optional review, submit the text. A reviewer verified for this topic and version can approve the wording. Their personal confirmation removes the warning while verification remains current. Requesting changes withdraws the card. Each new version has its own review and publication.",
       "open": "Open Prepare with an account"

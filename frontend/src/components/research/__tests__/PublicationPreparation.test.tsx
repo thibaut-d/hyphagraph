@@ -4,17 +4,17 @@ import { beforeEach, describe, it, expect, vi } from 'vitest';
 import { researchGraphs, type GraphSnapshot } from '../../../api/researchGraphs';
 import { listSources } from '../../../api/sources';
 import { bulkImportPubMed } from '../../../api/pubmed';
-import { saveExtraction } from '../../../api/extraction';
+import { saveExtraction, uploadDocument } from '../../../api/extraction';
 import { PublicationPreparation } from '../PublicationPreparation';
 
 vi.mock('../../../api/sources', () => ({ listSources: vi.fn() }));
 vi.mock('../../../api/pubmed', () => ({ bulkImportPubMed: vi.fn() }));
-vi.mock('../../../api/extraction', () => ({ saveExtraction: vi.fn() }));
+vi.mock('../../../api/extraction', () => ({ saveExtraction: vi.fn(), uploadDocument: vi.fn() }));
 vi.mock('../../../api/researchGraphs', () => ({
   researchGraphs: {
     inspectPublication: vi.fn(),
     preparePublication: vi.fn(),
-    extractAbstract: vi.fn(),
+    extractPublication: vi.fn(),
   },
 }));
 vi.mock('react-i18next', () => ({
@@ -47,6 +47,44 @@ describe('Publication preparation', () => {
     vi.mocked(listSources).mockResolvedValue({ items: [], total: 0, limit: 10, offset: 0 });
     vi.mocked(researchGraphs.inspectPublication).mockResolvedValue(plan);
   });
+  it('attaches the selected original before an explicit extraction and discloses truncation', async () => {
+    vi.mocked(researchGraphs.inspectPublication)
+      .mockResolvedValueOnce({ ...plan, can_attach: true, topics: [] })
+      .mockResolvedValueOnce({
+        ...plan,
+        extract_revision: 'new-revision',
+        extract_kind: 'pdf',
+        topics: [],
+      });
+    vi.mocked(uploadDocument).mockResolvedValueOnce({
+      source_id: 'paper',
+      document_text_preview: 'Results',
+      document_format: 'pdf',
+      character_count: 50000,
+      truncated: true,
+      warnings: [],
+    });
+    vi.mocked(researchGraphs.extractPublication).mockResolvedValueOnce({
+      preview: { source_id: 'paper', relation_count: 0 } as Awaited<
+        ReturnType<typeof researchGraphs.extractPublication>
+      >['preview'],
+      omitted: 1,
+    });
+    open();
+    const file = new File(['report'], 'study.pdf', { type: 'application/pdf' });
+    fireEvent.change(await screen.findByLabelText('publicationDraft.chooseFile'), {
+      target: { files: [file] },
+    });
+    expect(uploadDocument).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('publicationDraft.attach'));
+    expect(await screen.findByText('publicationDraft.documentHint')).toBeVisible();
+    expect(screen.getByText('publicationDraft.truncated')).toBeVisible();
+    expect(uploadDocument).toHaveBeenCalledWith('paper', file);
+    expect(researchGraphs.extractPublication).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('publicationDraft.extract'));
+    expect(await screen.findByText('publicationDraft.unmatched')).toBeVisible();
+    expect(researchGraphs.extractPublication).toHaveBeenCalledWith('paper', 'new-revision');
+  });
   it('imports one PMID, reviews an exact quotation, then reloads the selection without generating automatically', async () => {
     vi.mocked(bulkImportPubMed).mockResolvedValue({
       total_requested: 1,
@@ -61,7 +99,7 @@ describe('Publication preparation', () => {
       extract_revision: 'edition',
     });
     const slugs = ['exercise', 'sleep', 'pain'];
-    vi.mocked(researchGraphs.extractAbstract).mockResolvedValue({
+    vi.mocked(researchGraphs.extractPublication).mockResolvedValue({
       omitted: 1,
       preview: {
         source_id: 'paper',
@@ -120,10 +158,10 @@ describe('Publication preparation', () => {
     fireEvent.click(await screen.findByText('publicationDraft.import'));
     const extract = await screen.findByText('publicationDraft.extract');
     expect(bulkImportPubMed).toHaveBeenCalledWith({ pmids: ['12345'] });
-    expect(researchGraphs.extractAbstract).not.toHaveBeenCalled();
+    expect(researchGraphs.extractPublication).not.toHaveBeenCalled();
     fireEvent.click(extract);
     expect(await screen.findByText('care.warning')).toBeVisible();
-    expect(researchGraphs.extractAbstract).toHaveBeenCalledWith('paper', 'edition');
+    expect(researchGraphs.extractPublication).toHaveBeenCalledWith('paper', 'edition');
     expect(saveExtraction).not.toHaveBeenCalled();
     expect(screen.queryByText('extraction_preview.quick_save')).toBeNull();
     const boxes = screen.getAllByRole('checkbox');
@@ -163,7 +201,7 @@ describe('Publication preparation', () => {
       topics: [],
       extract_revision: 'edition',
     });
-    vi.mocked(researchGraphs.extractAbstract).mockResolvedValue({
+    vi.mocked(researchGraphs.extractPublication).mockResolvedValue({
       omitted: 2,
       preview: {
         source_id: 'paper',

@@ -2,28 +2,28 @@
 
 from uuid import UUID
 
-from sqlalchemy import func, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
 
 from app.llm.base import LLMError
 from app.models.source_revision import SourceRevision
 from app.schemas.physician_preparation import (
-    AbstractPreview,
+    ExtractionPreview,
     PublicationPlan,
     PublicationQuestion,
     TopicChoice,
 )
 from app.schemas.research_graph import FindingRef, GraphCreate, GraphSnapshot
-from app.services.abstract_location import (
-    MAX_IMPORT_PREFIX,
-    ImportedAbstract,
-    candidate_text,
-    imported_abstract,
-)
+from app.services.abstract_location import ImportedAbstract
 from app.services.document_extraction_processing import build_extraction_preview
 from app.services.inference.claims import statement_kind
 from app.services.inference_service import InferenceService
-from app.services.physician_preparation import Anchor, anchor, bind_abstracts, generate
+from app.services.physician_preparation import Anchor, bind_anchors, generate, resolve_anchors
+from app.services.preparation_text import (
+    DOCUMENT_KINDS,
+    StoredText,
+    exact_finding,
+    preparation_texts,
+)
 from app.services.publication_passages import digest
 from app.services.relation_service import RelationService
 from app.services.research_graph import ChangedEvidence, _snapshot
@@ -31,56 +31,24 @@ from app.services.research_review import ResearchReviewService
 from app.utils.errors import AppException, ErrorCode, LLMServiceUnavailableException
 
 
-async def _abstract(db: AsyncSession, source: UUID, revision: UUID) -> ImportedAbstract | None:
-    sr = SourceRevision
-    row = (
-        await db.execute(
-            select(
-                sr.title,
-                sr.url,
-                sr.source_metadata,
-                sr.document_file_name,
-                func.substr(sr.document_text, 1, MAX_IMPORT_PREFIX + 1).label("prefix"),
-            ).where(
-                sr.source_id == source,
-                sr.id == revision,
-                sr.is_current.is_(True),
-                sr.status == "confirmed",
-                sr.document_format == "txt",
-                sr.url.like("https://pubmed.ncbi.nlm.nih.gov/%"),
-            )
-        )
-    ).one_or_none()
-    if not row:
-        return None
-    return imported_abstract(
-        revision=revision,
-        title=row.title,
-        url=row.url,
-        metadata=row.source_metadata,
-        filename=row.document_file_name,
-        prefix=row.prefix,
-    )
-
-
-async def extract_abstract(
+async def extract_publication_text(
     journal: ResearchReviewService, source_id: UUID, revision: UUID
-) -> AbstractPreview:
+) -> ExtractionPreview:
     """Stage original AI output. Offer only verbatim findings for explicit graph insertion."""
     plan, _ = await publication_plan(journal, source_id)
     if plan.extract_revision != revision:
         raise ChangedEvidence()
     db = journal.db
-    abstract = await _abstract(db, source_id, revision)
-    if not abstract:
+    document = (await preparation_texts(db, {source_id})).get(source_id)
+    if not document or document.revision != revision:
         raise ChangedEvidence()
     try:
         preview = await build_extraction_preview(
-            db, source_id=source_id, text=abstract.text, commit=False
+            db, source_id=source_id, text=document.text, commit=False
         )
     except LLMError as error:
         raise LLMServiceUnavailableException() from error
-    if await _abstract(db, source_id, revision) != abstract:
+    if (await preparation_texts(db, {source_id})).get(source_id) != document:
         raise ChangedEvidence()
 
     accepted = []
@@ -89,8 +57,8 @@ async def extract_abstract(
         if not context or context.statement_kind != "finding":
             continue
         # A model paraphrase is not a quotation. Check the original span independently.
-        text = candidate_text({"assertion_text": relation.text_span})
-        if not text or len(text) > 500 or not abstract.bounds(text):
+        text = exact_finding(document, relation.text_span)
+        if not text:
             continue
         accepted.append(
             relation.model_copy(
@@ -111,7 +79,7 @@ async def extract_abstract(
         }
     )
     await db.commit()
-    return AbstractPreview(preview=selection, omitted=len(preview.relations) - len(accepted))
+    return ExtractionPreview(preview=selection, omitted=len(preview.relations) - len(accepted))
 
 
 async def publication_plan(
@@ -119,7 +87,12 @@ async def publication_plan(
 ) -> tuple[PublicationPlan, list[Anchor]]:
     edition = (
         await journal.db.execute(
-            select(SourceRevision.id, SourceRevision.title).where(
+            select(
+                SourceRevision.id,
+                SourceRevision.title,
+                SourceRevision.kind,
+                SourceRevision.document_text.is_(None).label("empty"),
+            ).where(
                 SourceRevision.source_id == source_id,
                 SourceRevision.is_current.is_(True),
                 SourceRevision.status == "confirmed",
@@ -130,7 +103,7 @@ async def publication_plan(
         raise AppException(404, ErrorCode.NOT_FOUND, "Publication unavailable")
     rows = await RelationService(journal.db).list_by_source(source_id)
     findings = sorted((r for r in rows if statement_kind(r) == "finding"), key=lambda r: r.id)
-    eligible = [a for r in findings if (a := anchor(r))]
+    eligible = await resolve_anchors(journal.db, findings)
     conflicts = sum(1 for r in findings if r.passage and r.passage.assessment == "conflict")
     # Graphs are scoped to one participant. Offer each distinct selection once.
     members: dict[UUID, set[UUID]] = {}
@@ -163,20 +136,42 @@ async def publication_plan(
                 for r in findings
             ],
             "topics": [c.model_dump(mode="json") for c in choices],
+            "documents": [
+                [str(a.row.id), a.document.model_dump(), a.locator, a.url]
+                for a in eligible
+                if a.document
+            ],
         }
     )
     abstracts = sum(item.abstract for item in eligible)
-    extract_revision = None
-    if not findings and await _abstract(journal.db, source_id, edition.id):
-        extract_revision = edition.id
+    documents = sum(item.document is not None for item in eligible)
+    extract = None
+    if not eligible and not conflicts and not edition.empty:
+        original = (await preparation_texts(journal.db, {source_id})).get(source_id)
+        if (
+            original
+            and original.revision == edition.id
+            and (not findings or isinstance(original, StoredText))
+        ):
+            extract = original
     return PublicationPlan(
         title=edition.title,
-        extract_revision=extract_revision,
+        extract_revision=extract.revision if extract else None,
+        extract_kind="abstract"
+        if isinstance(extract, ImportedAbstract)
+        else extract.kind
+        if extract
+        else None,
+        can_attach=edition.empty
+        and edition.kind in DOCUMENT_KINDS
+        and not eligible
+        and not conflicts,
+        documents=documents,
         topics=choices,
         fingerprint=fingerprint,
         missing=len(findings) - len(eligible) - conflicts,
         conflicts=conflicts,
-        passages=len(eligible) - abstracts,
+        passages=len(eligible) - abstracts - documents,
         abstracts=abstracts,
     ), eligible
 
@@ -218,7 +213,7 @@ async def start_from_publication(
     context, flagged, _ = await journal.evidence(snapshot)
     if flagged:
         raise ChangedEvidence()
-    bind_abstracts(context, rows)
+    bind_anchors(context, rows)
     run.revision_id = revision.id
     run.context = context
     journal.db.add(run)

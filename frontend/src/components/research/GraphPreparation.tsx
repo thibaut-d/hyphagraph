@@ -68,6 +68,7 @@ export function GraphPreparation({ version, editorQuestion, disabled, onApply }:
       )}
       {issue && <Alert severity="warning">{t('preparation.' + issue)}</Alert>}
       {result.abstract_only && <Alert severity="info">{t('publicationDraft.abstract')}</Alert>}
+      {result.document_only && <Alert severity="info">{t('publicationDraft.document')}</Alert>}
       {!blocked && (
         <>
           {onApply ? (
@@ -129,18 +130,54 @@ export function GraphPreparation({ version, editorQuestion, disabled, onApply }:
                   component="summary"
                   sx={{ cursor: 'pointer', color: 'primary.main', py: 0.75 }}
                 >
-                  {t(c.origin === 'abstract' ? 'publicationDraft.viewAbstract' : 'care.source')} ·{' '}
-                  {c.locator}
+                  {t(
+                    c.document
+                      ? 'publicationDraft.original'
+                      : c.origin === 'abstract'
+                        ? 'publicationDraft.viewAbstract'
+                        : 'care.source',
+                  )}{' '}
+                  · {c.locator}
                 </Box>
                 <Typography
                   component="blockquote"
-                  sx={{ m: 0, bgcolor: 'action.hover', borderRadius: 2, p: 1.5 }}
+                  sx={{
+                    m: 0,
+                    bgcolor: 'action.hover',
+                    borderRadius: 2,
+                    p: 1.5,
+                    whiteSpace: 'pre-wrap',
+                    overflowWrap: 'anywhere',
+                  }}
                 >
-                  {c.quote}
+                  {c.document?.excerpt ?? c.quote}
                 </Typography>
+                {c.document && (
+                  <Stack gap={0.75} sx={{ mt: 1, overflowWrap: 'anywhere' }}>
+                    {c.document.excerpt !== c.quote && (
+                      <Typography variant="body2">
+                        {t('publicationDraft.quoted')} · {c.quote}
+                      </Typography>
+                    )}
+                    <Typography variant="caption" color="text.secondary">
+                      {t(
+                        c.document.kind === 'pmc'
+                          ? 'publicationDraft.indexed'
+                          : 'publicationDraft.stored',
+                        { start: c.document.start + 1, end: c.document.end },
+                      )}
+                      <br />
+                      SHA-256 · {c.document.sha256}
+                    </Typography>
+                  </Stack>
+                )}
                 <Stack direction="row" flexWrap="wrap" alignItems="center" gap={1} py={1}>
                   <Link href={c.url} target="_blank" rel="noopener noreferrer">
-                    {t('passage.open')}
+                    {t(
+                      c.document && c.document.kind !== 'pmc'
+                        ? 'publication.inspect'
+                        : 'passage.open',
+                    )}
                   </Link>
                   {!onApply && (
                     <Button onClick={() => showGraph(c.revision)}>{t('preparation.locate')}</Button>
@@ -161,7 +198,7 @@ export function GraphPreparation({ version, editorQuestion, disabled, onApply }:
             <Typography variant="caption" color="text.secondary">
               {t('preparation.run')} · {result.model} · {run_id}
             </Typography>
-            {onApply && !result.abstract_only && (
+            {onApply && !result.abstract_only && !result.document_only && (
               <Button
                 disabled={disabled}
                 variant="outlined"
