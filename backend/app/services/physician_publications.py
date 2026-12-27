@@ -18,7 +18,7 @@ from app.models.research_graph import (
 )
 from app.schemas.research_review import Entry, PublishedCard, PublishedEvidence
 from app.services.practitioner_card import publishable
-from app.services.research_graph import ChangedEvidence, ResearchGraphService, _snapshot, utc
+from app.services.research_graph import ChangedEvidence, ResearchGraphService, utc
 from app.services.research_review import ResearchReviewService
 from app.services.reviewer_checks import current_checks
 
@@ -69,9 +69,10 @@ async def published_cards(
     for publication, text, review, owner_graph, revision, opinion, model, qualified in rows:
         if opinion and opinion.action != "approve":
             continue
-        snapshot = _snapshot(owner_graph, revision)
         journal = ResearchReviewService(ResearchGraphService(db, owner_graph.owner_id))
         try:
+            # Recheck the original evidence behind private readings without exposing them.
+            snapshot = await journal.graphs.snapshot(owner_graph, revision)
             context, _, findings = await journal.evidence(snapshot, include_omitted=True)
         except ChangedEvidence:
             # A stale link must not show a different revision or outdated interpretation.

@@ -1,4 +1,5 @@
 import { apiFetch } from './client';
+import type { FindingRequest } from './findingRequests';
 import type { DocumentExtractionPreview } from '../types/extraction';
 import type { CardText } from './researchReviews';
 import type { PhysicianExample } from './physicianExamples';
@@ -71,7 +72,18 @@ export interface GraphVersion {
   count: number;
 }
 
+export interface SupportingLocation {
+  label: string;
+  block?: string | null;
+}
+export interface SelectedReading {
+  support?: SupportingLocation | null;
+  request_id: string | null;
+  wording: string;
+  evidence: FindingRequest['evidence'];
+}
 export interface GraphSnapshot extends GraphVersion {
+  readings?: SelectedReading[];
   pins: FindingRef[];
 }
 
@@ -98,6 +110,19 @@ export const researchGraphs = {
       versions(version.graph_id) + '/' + version.number + '/preparation',
       data ? { method: 'POST', body: JSON.stringify(data) } : {},
     ),
+  selectProposal: (
+    id: string,
+    target: ({ name: string } | { graph_id: string; expected_version: number }) & {
+      support?: SupportingLocation;
+    },
+  ) => post(root + '/requests/' + encodeURIComponent(id) + '/select', target),
+  detach: (graph: GraphSnapshot, relation: string) =>
+    post(versions(graph.graph_id), {
+      expected_version: graph.number,
+      based_on: graph.number,
+      pins: graph.pins,
+      drop_readings: [relation],
+    }),
   all: () => apiFetch<GraphVersion[]>(root),
   library: (topic: string) =>
     apiFetch<GraphVersion[]>(root + '?entity_id=' + encodeURIComponent(topic)),

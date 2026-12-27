@@ -1,4 +1,4 @@
-"""Private questions about one extracted statement. No graph or card writes."""
+"""Private questions, replies and explicit attachment to an author's selection."""
 
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
@@ -6,8 +6,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import or_, select, update
 from sqlalchemy.exc import IntegrityError
 
-from app.models.research_graph import FindingDraft, FindingRequest
-from app.models.source_revision import SourceRevision
+from app.models.research_graph import FindingDraft, FindingRequest, SelectionReading
 from app.schemas.finding_request import (
     Activity,
     Correction,
@@ -15,12 +14,19 @@ from app.schemas.finding_request import (
     DraftWrite,
     Evidence,
     Preview,
-    RecordedContext,
     Reply,
     RequestRead,
     SendRequest,
     Target,
 )
+from app.schemas.research_graph import (
+    ExistingSelection,
+    GraphAppend,
+    GraphCreate,
+    GraphSnapshot,
+    NewSelection,
+)
+from app.services.finding_evidence import current_evidence
 from app.services.publication_passages import digest
 from app.services.research_graph import ChangedEvidence, utc
 from app.services.research_review import ResearchReviewService
@@ -29,10 +35,6 @@ from app.utils.errors import AppException, ErrorCode
 
 def _conflict() -> AppException:
     return AppException(409, ErrorCode.DATABASE_CONSTRAINT_VIOLATION, "Check existing requests")
-
-
-def _text(value: object) -> str | None:
-    return value if isinstance(value, str) and value.strip() else None
 
 
 class FindingRequests:
@@ -47,44 +49,72 @@ class FindingRequests:
         row = next(
             r for group in reading.relations_by_kind.values() for r in group if r.id == pin.relation
         )
-        source = await self.db.scalar(
-            select(SourceRevision).where(
-                SourceRevision.source_id == pin.source,
-                SourceRevision.is_current.is_(True),
-                SourceRevision.status == "confirmed",
-            )
-        )
-        original = (row.evidence_context or {}).get("assertion_text")
-        scope = row.scope or {}
-        locations = [ref for ref in (row.passage, row.abstract_match, row.transcription_ref) if ref]
-        if (
-            not source
-            or not isinstance(original, str)
-            or not original.strip()
-            or len(locations) > 1
-            or any(
-                ref.source_revision_id != source.id or ref.relation_revision_id != pin.revision
-                for ref in locations
-            )
-        ):
-            raise ChangedEvidence()
-        evidence = Evidence(
-            entity_id=target.entity_id,
-            pin=pin,
-            source_revision=source.id,
-            title=source.title,
-            original=original,
-            passage=row.passage,
-            abstract_match=row.abstract_match,
-            transcription_ref=row.transcription_ref,
-            context=RecordedContext(
-                timeframe=_text(scope.get("timeframe")),
-                comparator=_text(scope.get("comparator")),
-                outcome_measure=_text(scope.get("outcome_measure")),
-                statistical_support=_text((row.evidence_context or {}).get("statistical_support")),
-            ),
-        )
+        evidence = await current_evidence(self.db, target, row)
         return Preview(evidence=evidence, fingerprint=digest(evidence.model_dump(mode="json")))
+
+    async def select_proposal(
+        self, key: UUID, data: NewSelection | ExistingSelection
+    ) -> GraphSnapshot:
+        request = await self._answered(key)
+        evidence = Evidence.model_validate(request.evidence)
+        pin = evidence.pin
+        if not request.proposal or not request.response or pin.revision != request.revision_id:
+            raise AppException(422, ErrorCode.VALIDATION_ERROR, "An answered proposal is required")
+        if (
+            data.support
+            and data.support.block
+            and not (evidence.transcription_ref and evidence.transcription_ref.pmcid)
+        ):
+            raise AppException(422, ErrorCode.VALIDATION_ERROR, "An article reference is required")
+        if (await self.activity(pin.revision)).draft_version:
+            raise _conflict()
+        graphs = self.journal.graphs
+        pins = [pin]
+        if isinstance(data, ExistingSelection):
+            graph, base = await graphs.owned_version(data.graph_id, data.expected_version)
+            if not base.is_current or graph.entity_id != evidence.entity_id:
+                raise _conflict()
+            saved = await graphs.snapshot(graph, base)
+            if any(r.request_id == key and r.support == data.support for r in saved.readings):
+                raise _conflict()
+            pins = list(saved.pins)
+            if pin not in pins:
+                if any(p.relation == pin.relation for p in pins):
+                    raise ChangedEvidence()
+                pins.append(pin)
+        reading = await graphs.checked_reading(evidence.entity_id, pins)
+        row = next(
+            r for group in reading.relations_by_kind.values() for r in group if r.id == pin.relation
+        )
+        fresh = await current_evidence(self.db, evidence, row)
+        if fresh != evidence.model_copy(update={"focus": None}):
+            raise ChangedEvidence()
+        if isinstance(data, ExistingSelection):
+            revision = await graphs.stage_revision(
+                graph,
+                GraphAppend(
+                    pins=pins,
+                    expected_version=base.number,
+                    based_on=base.number,
+                    drop_readings=[pin.relation],
+                ),
+            )
+        else:
+            graph, revision = await graphs.stage_graph(
+                GraphCreate(entity_id=evidence.entity_id, name=data.name, pins=pins)
+            )
+        self.db.add(
+            SelectionReading(
+                revision_id=revision.id,
+                relation_id=pin.relation,
+                request_id=key,
+                support=data.support.model_dump() if data.support else None,
+            )
+        )
+        await self.db.flush()
+        result = await graphs.snapshot(graph, revision)
+        await self.db.commit()
+        return result
 
     async def activity(self, revision: UUID) -> Activity:
         """Return only the sender's own navigation targets for this exact revision."""

@@ -21,7 +21,7 @@ import {
   reviewPath,
   type ReviewDetail,
   type CardRevision,
-  type CardText,
+  type CitedCardText,
   type CardCommand,
   type EditorialAction,
 } from '../../api/researchReviews';
@@ -32,6 +32,7 @@ import { FindingDirection, OriginalPassage } from './OriginalPassage';
 import { formatClaimStatement } from '../../utils/claimPresentation';
 import { ReadingState } from './ReadingState';
 import { GraphPreparation } from './GraphPreparation';
+import { CitationEditor, ReadingSources } from './SelectionReadings';
 import { publicationPath } from './physicianLinks';
 import type { CareEntry } from '../../api/physicianExamples';
 import {
@@ -66,11 +67,12 @@ export function PractitionerCard({ item, reading, reload }: Props) {
   const [aiRun, setAiRun] = useState(latest?.ai_run_id);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [text, setText] = useState<CardText>({
+  const [text, setText] = useState<CitedCardText>({
     question: latest?.question ?? '',
     scope: latest?.scope ?? '',
     wording: latest?.wording ?? '',
     limits: latest?.limits ?? '',
+    citations: latest?.citations,
   });
   const [action, setAction] = useState<EditorialAction | ''>('');
   const [human, setHuman] = useState(false);
@@ -155,6 +157,12 @@ export function PractitionerCard({ item, reading, reload }: Props) {
               {t(key + (latest ? 'edit' : 'start'))}
             </Typography>
             <Typography variant="body2">{t(key + 'hint')}</Typography>
+            <CitationEditor
+              readings={item.version.readings}
+              text={text}
+              setText={setText}
+              busy={busy}
+            />
             {fields.map(([name, maxLength]) => (
               <Stack key={name} gap={2}>
                 <TextField
@@ -205,6 +213,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
         latest && (
           <SectionCard>
             <Wording card={latest} />
+            <ReadingSources card={latest} item={item} />
           </SectionCard>
         )
       )}
@@ -306,7 +315,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
             disabled={busy}
             onClick={() => {
               const { question, scope, wording, limits } = latest;
-              setText({ question, scope, wording, limits });
+              setText({ question, scope, wording, limits, citations: latest.citations });
               setAiRun(latest.ai_run_id);
               setEditing(true);
             }}
@@ -339,6 +348,7 @@ export function PractitionerCard({ item, reading, reload }: Props) {
                 </Typography>
                 <Rationale card={card} />
                 <Wording card={card} historical />
+                <ReadingSources card={card} item={item} />
                 <Attribution card={card} />
               </Stack>
             ))}

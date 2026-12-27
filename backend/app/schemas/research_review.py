@@ -28,6 +28,7 @@ class Decision(Schema):
 
 
 class DecisionCommand(Decision):
+    accept_readings: list[UUID] = Field(default_factory=list)
     accept_correction_for: UUID | None = None
 
 
@@ -58,6 +59,11 @@ class RecordedDecision(Decision):
 CardTextField = Literal["question", "scope", "wording", "limits"]
 
 
+class Citation(Schema):
+    relation: UUID
+    field: Literal["wording", "limits"]
+
+
 class CardText(Schema):
     question: Text = Field(max_length=240)
     scope: Text = Field(max_length=500)
@@ -65,7 +71,13 @@ class CardText(Schema):
     limits: Text = Field(max_length=900)
 
 
-class SaveCard(CardText):
+class CitedCardText(CardText):
+    """Links to accepted private readings belong only to editorial revisions."""
+
+    citations: list[Citation] = Field(default_factory=list)
+
+
+class SaveCard(CitedCardText):
     ai_run_id: UUID | None = None
     action: Literal["save"]
     previous: UUID | None
@@ -106,7 +118,7 @@ class EditorialRecord(DecideCard):
     created_at: datetime
 
 
-class CardRevision(CardText):
+class CardRevision(CitedCardText):
     qualification_current: bool = False
     suggested_entry: Entry | None = None
     ai_run_id: UUID | None = None

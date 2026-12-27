@@ -14,6 +14,10 @@ check existing citations, origins, decisions and qualification links,
 test explicit acceptance, independent review, re-opening and withdrawal.
 Run backend suite, related UI tests, build, type and lint checks and replay
 the recorded examples locally. No live model, deployment or shared DB.
+First pass · Joined `f9ba53f` at 060. Eleven migration, citation and
+AI provenance cases passed along with TypeScript. Research now has
+`c0ab420` with 057_selection_sources. Integrate its committed snapshot,
+then verify the latest head from the previous join and the research path.
 
 ## Keep private annotations separate from wording · 27 December 2026
 
@@ -194,6 +198,15 @@ reviewer's declaration for a qualification.
   expertise. Remove the AI warning only with a personal declaration too.
   Expiry, revocation, inactive accounts, old decisions and replacements
   cannot support a current validation. Requests for changes remain available.
+
+## From a reviewed suggestion to a cited practitioner draft · 27 December 2026 UTC
+
+- [x] ALG-CORE-21 · [Private selection](docs/product/UX.md#using-a-reviewed-suggestion-in-a-practitioner-draft). Only the author can attach the latest answered proposal. Add to a new or existing selection. Carry links on identical pins when editing or restoring. Removing the proposal keeps the original finding. Preserve the request and previous revisions.
+- [x] ALG-CORE-22 · [Selection readings](docs/architecture/DATABASE_SCHEMA.md#selection-readings-and-card-citations-055). Require explicit drafting clearance of the attached readings. Keep citations per card version and field, including paraphrases. A reply is never a clearance. Unrelated recipients cannot see the earlier request ID or correspondence. No common graph update, automatic export, publication or clinical validation.
+- [x] ALG-CORE-22a · [Supporting location](docs/architecture/DATABASE_SCHEMA.md#supporting-locations-056). Store the author's optional pointer on the selection. Only a fragment of the same identified PMC article can become a link. Distinguish it from the frozen extraction. The target and interpretation still require inspection.
+- [x] ALG-CORE-23 · Ruff, 1,306 backend tests including reversible migrations, ownership and changes in evidence. 85 research UI tests, targeted ESLint, TypeScript and Vite (large chunk warning). Protected dev in Chrome with disposable accounts at 390 and 320 px. Rehearsed the technical drafting gate with an explicit automated reason. Saved, reloaded and submitted a paraphrased limitation, then returned to the original request. A browser assertion now targets the visible timing field separately from the folded table context. Verified separate pointers for PMID 35140516, table 1 for timing alongside supplementary figure 1B and table 2 row 9 column 4 for the pooled value. No editorial approval. All temporary accounts and records removed. Public Chrome checks were read-only in FR/EN at 320, 390, 820 and 1366 px. Verified pain and sleep article coordinates, graph navigation, login and HTTP 401 on private routes, including selection versions and reviews.
+
+Deployment · Protected dev then public `demo-20261227-142740` at `8aecf3f0e74a6be3cea143790b26efb2de34329d` on `codex/research-integration`, schema 054 → 056. Both public services healthy. Verified selection link constraints, matching row fingerprints across seven scientific tables (27,140 relations and 3,430 sources) and eight private research and editorial tables. No private test records in public. Backup `hyphagraph-20261227T142813Z-pre-demo-20261227-142740.dump` read fully. Previous deployment `demo-20261227-140600`. Preserve proposal links, supporting locations, citations and later writes before any downgrade.
 
 ## From a reply to a revised proposal · 27 December 2026 UTC
 

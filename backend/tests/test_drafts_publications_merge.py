@@ -17,9 +17,14 @@ JOIN = "057_merge_drafts_publications"
 CHECKS = "058_reviewer_checks"
 CORRECTIONS = "054_correction_origin"
 COMBINED = "059_checks_corrections"
+READINGS = "055_selection_readings"
+SUPPORT = "056_reading_support"
+REVIEWED = "060_readings_checks"
 
 
-@pytest.mark.parametrize("start", [BASE, DRAFTS, PUBLICATIONS, CHECKS, CORRECTIONS])
+@pytest.mark.parametrize(
+    "start", [BASE, DRAFTS, PUBLICATIONS, CHECKS, CORRECTIONS, READINGS, SUPPORT, COMBINED]
+)
 def test_merge_keeps_existing_revisions(
     start: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -28,7 +33,7 @@ def test_merge_keeps_existing_revisions(
     config = Config()
     config.set_main_option("script_location", str(Path(__file__).parents[1] / "alembic"))
     scripts = ScriptDirectory.from_config(config)
-    assert scripts.get_current_head()
+    assert scripts.get_current_head() == REVIEWED
     assert JOIN in {step.revision for step in scripts.walk_revisions()}
 
     # Only the existing tables referenced by the two branches are needed.
@@ -47,6 +52,9 @@ def test_merge_keeps_existing_revisions(
         db.exec_driver_sql("INSERT INTO editorial_decisions VALUES ('approve')")
     command.stamp(config, BASE)
     command.upgrade(config, start)
+    if start in (READINGS, SUPPORT, COMBINED):
+        _check_reading_join(engine, config, start)
+        return
     if start in (CHECKS, CORRECTIONS):
         with engine.begin() as db:
             if start == CHECKS:
@@ -110,3 +118,42 @@ def test_merge_keeps_existing_revisions(
         assert db.exec_driver_sql("SELECT human_confirmed FROM editorial_decisions").one() == (0,)
     command.downgrade(config, JOIN)
     assert not sa.inspect(engine).has_table("reviewer_checks")
+
+
+def _check_reading_join(engine: sa.Engine, config: Config, start: str) -> None:
+    """Keep the other side's rows and never grant review by migration."""
+    citation = '[{"relation":"r","field":"limits"}]'
+    support = '{"label":"Table 1"}'
+    with engine.begin() as db:
+        if start == COMBINED:
+            db.exec_driver_sql(
+                "INSERT INTO reviewer_checks "
+                "(id,created_at,draft_id,topic_id,reviewer_id,verified_by,reference,expires_at) "
+                "VALUES ('v',CURRENT_TIMESTAMP,'original','t','r','a','private','2035-01-01')"
+            )
+            db.exec_driver_sql("UPDATE practitioner_drafts SET ai_run_id='run'")
+        else:
+            db.exec_driver_sql(
+                "INSERT INTO selection_readings (revision_id,relation_id,request_id) "
+                "VALUES ('original','r','original')"
+            )
+            db.exec_driver_sql("UPDATE practitioner_drafts SET citations=?", (citation,))
+            if start == SUPPORT:
+                db.exec_driver_sql("UPDATE selection_readings SET support=?", (support,))
+    command.upgrade(config, "head")
+    with engine.connect() as db:
+        assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalars().all() == [
+            REVIEWED
+        ]
+        assert db.exec_driver_sql("SELECT human_confirmed FROM editorial_decisions").one() == (0,)
+        checks = db.exec_driver_sql("SELECT reference, decision_id FROM reviewer_checks").all()
+        links = db.exec_driver_sql(
+            "SELECT revision_id,relation_id,request_id,support FROM selection_readings"
+        ).all()
+        draft = db.exec_driver_sql("SELECT ai_run_id,citations FROM practitioner_drafts").one()
+        if start == COMBINED:
+            assert checks == [("private", None)] and draft == ("run", None) and not links
+        else:
+            assert not checks and draft == (None, citation)
+            expected = support if start == SUPPORT else None
+            assert links == [("original", "r", "original", expected)]

@@ -34,6 +34,16 @@ Save edits before sending a specific version. Submission requires an explicitly 
 
 A reply closes one request. It cannot change a scientific assertion, validate a clinical card or authorize reuse. Test on protected dev with disposable accounts. Public checks are read-only.
 
+### Using a reviewed suggestion in a practitioner draft
+
+1. Open a reply in Prepare. For the latest answered suggestion with no active draft, choose Add to a selection. The author can name a new private selection or append to one on the same topic. Review the reply first. It may disagree with the author's wording. A question without proposed wording can be revised first.
+2. Inspect the proposal next to the selection. Check the original extraction and publication. Removing the proposal keeps the documentary finding in a new revision. A separate copy of the pins starts without private proposals.
+3. Submit the exact selection to a named reviewer. The reviewer can return it or explicitly accept the attached readings for drafting. Opening the private exchange still requires original participation. The common graph and research synthesis retain the extracted findings, including contradictions.
+4. In the practitioner draft, cite a cleared proposal in the message or limitations. The editor inserts the wording when it fits. Longer wording can be paraphrased with the reference attached. Check the meaning before saving. Removing a reference keeps the author's text. Each saved version retains its own citations.
+5. The editorial reviewer sees only submitted versions. Open the cited correction to inspect the frozen source, selected field and original extraction, then return to the exchange if authorized. The graph decision and the editorial decision have separate actors, timestamps and reasons. Nothing in this workflow publishes guidance or certifies clinical validity.
+
+The optional supporting location is shared with the proposal. For a table result, identify a supplementary figure or a different table that clarifies the interpretation. The editor accepts a section link only for the same recorded PMC article. The author-supplied location appears separately from the extraction, including on historical cards. In the acupuncture example, compare the trials from supplementary figure 1B with table 1 for timing and table 2 for the pooled value.
+
 ### Checking one extracted field
 
 The sender chooses the whole result or an available measure, comparator or time point. Display the selected value unchanged beside the proposal in the private exchange. Preserve the source and relation revision IDs, source title, original assertion, the three context strings, statistical support and the available evidence pointer in the same request. The server rebuilds the preview before sending and rejects drift. Only the sender chooses the field and the proposed change. Missing fields are unavailable as targets. A general request remains possible.

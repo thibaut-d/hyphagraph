@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SelectionReadings } from './SelectionReadings';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -238,6 +239,11 @@ function ReviewPage({ id }: { id: string }) {
           </Stack>
         </SectionCard>
       )}
+      <SelectionReadings
+        snapshot={version}
+        received={item.received}
+        accepted={item.action === 'ready' && !item.changed}
+      />
       <ReviewCorrection item={item} reading={reading} reload={request.reload} />
       {eligible && (
         <Button
@@ -311,7 +317,15 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
     if (!action || !reason.trim() || busy) return;
     setBusy(true);
     try {
-      if (item.correction && action === 'ready') {
+      if (item.version.readings?.length && action === 'ready') {
+        await researchReviews.decide(
+          item.id,
+          action,
+          reason.trim(),
+          item.correction?.parent_id,
+          item.version.readings.map((r) => r.evidence.pin.relation),
+        );
+      } else if (item.correction && action === 'ready') {
         await researchReviews.decide(item.id, action, reason.trim(), item.correction.parent_id);
       } else {
         await researchReviews.decide(item.id, action, reason.trim());
@@ -345,7 +359,13 @@ function DecisionForm({ item, reload }: { item: ReviewDetail; reload: () => Prom
               disabled={busy}
               value="ready"
               control={<Radio />}
-              label={t(item.correction ? 'correction.accept' : 'reviewGraph.allow')}
+              label={t(
+                item.version.readings?.length
+                  ? 'selectionReading.clear'
+                  : item.correction
+                    ? 'correction.accept'
+                    : 'reviewGraph.allow',
+              )}
             />
           )}
         </RadioGroup>

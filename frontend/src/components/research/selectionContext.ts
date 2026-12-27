@@ -5,7 +5,7 @@ import type { GraphSnapshot } from '../../api/researchGraphs';
 
 export interface Draft {
   pins: Pin[];
-  base?: { id: string; name: string; number: number; latest: number };
+  base?: { id: string; name: string; number: number; latest: number; hasReadings?: boolean };
   dirty: boolean;
 }
 interface Selection extends Draft {
