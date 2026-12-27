@@ -222,9 +222,17 @@ export function Physician({
           </Stack>
         </SectionCard>
       )}
+      {!selection && !example && !cards.length && !located.length && (
+        <Typography color="text.secondary">{t('physicianFind.next')}</Typography>
+      )}
       <Button component={RouterLink} variant="outlined" to={'/?' + research}>
-        {t('journeys.explore')}
+        {t(!selection && !example ? 'physicianFind.graph' : 'journeys.explore')}
       </Button>
+      {!selection && !example && (
+        <Link component={RouterLink} to="/about/physician">
+          {t('care.guide')}
+        </Link>
+      )}
     </>
   );
 }

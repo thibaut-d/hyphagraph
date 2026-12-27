@@ -12,6 +12,14 @@ export function AboutPhysicianView() {
     <Stack gap={4} sx={{ maxWidth: 860 }}>
       <AboutTitle lead={t('about.physician.lead')}>{t('about.physician.title')}</AboutTitle>
       <Box component="section">
+        <SectionTitle>{t('physicianFind.guideTitle')}</SectionTitle>
+        <Typography sx={{ mb: 1.5 }}>{t('physicianFind.guideText')}</Typography>
+        <Typography>{t('physicianFind.guideMore')}</Typography>
+        <Button component={RouterLink} to="/?mode=physician" variant="outlined" sx={{ mt: 2 }}>
+          {t('physicianFind.open')}
+        </Button>
+      </Box>
+      <Box component="section">
         <SectionTitle>{t('about.physician.read')}</SectionTitle>
         <Stack divider={<Divider />} sx={{ mb: 2 }}>
           {entries.map((entry) => (

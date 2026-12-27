@@ -31,6 +31,7 @@ import { ReadingState } from '../components/research/ReadingState';
 import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
 import { studyFor } from '../components/research/studyReading';
+import { matchingStudies } from '../components/research/physicianDiscovery';
 
 export function HomeView() {
   const [params] = useSearchParams();
@@ -77,6 +78,7 @@ function ResearchHome() {
           if (entry.type === 'entity' && !distinct.has(entry.id))
             distinct.set(entry.id, entry.label);
         return {
+          query,
           items: Array.from(distinct, ([id, label]) => ({
             id,
             slug: id,
@@ -94,6 +96,7 @@ function ResearchHome() {
       });
       const names = await Promise.allSettled(items.map((item) => listEntityTerms(item.id)));
       return {
+        query,
         items: items.map((item, index) => {
           const terms = names[index];
           const label =
@@ -119,6 +122,20 @@ function ResearchHome() {
     ?.slice(0, 2)
     .every((result) => result.status === 'fulfilled' && result.value.total === 0);
   const searchPath = '/search?q=' + encodeURIComponent(input.trim());
+  const term = input.trim();
+  const ready =
+    !entities.loading && term === query && entities.data?.query === query ? entities.data : null;
+  const suggestions = ready?.items ?? [];
+  const questions =
+    physician && !emptyGraph
+      ? matchingStudies(
+          term,
+          suggestions.map((item) => item.id),
+        )
+      : [];
+  const concepts = suggestions.filter(
+    (item) => !questions.some((study) => study.entity === item.id),
+  );
   return (
     <Stack spacing={2.5} sx={{ maxWidth: 1000, mx: 'auto', overflowWrap: 'anywhere' }}>
       <Stack spacing={1}>
@@ -131,7 +148,7 @@ function ResearchHome() {
         </Typography>
         <ReadingModes />
         <Typography color="text.secondary">
-          {t(physician ? 'journeys.physicianHint' : 'research.hint')}
+          {t(physician ? 'physicianFind.intro' : 'research.hint')}
         </Typography>
       </Stack>
       {physician && inPathway && <PhysicianPathways />}
@@ -140,14 +157,16 @@ function ResearchHome() {
         role="search"
         onSubmit={(event) => {
           event.preventDefault();
-          if (input.trim()) navigate(searchPath);
+          if (!term) return;
+          if (physician) setParams({ mode: 'physician', q: term });
+          else navigate(searchPath);
         }}
       >
         <TextField
           fullWidth
           type="search"
-          label={t('research.search')}
-          placeholder={t('research.example')}
+          label={t(physician ? 'physicianFind.label' : 'research.search')}
+          placeholder={t(physician ? 'physicianFind.example' : 'research.example')}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           sx={{ '& .MuiOutlinedInput-root': { bgcolor: 'background.paper' } }}
@@ -162,6 +181,48 @@ function ResearchHome() {
           }}
         />
       </Box>
+      {physician && (term || inPathway) && (
+        <Link
+          component={RouterLink}
+          to="/?mode=physician"
+          onClick={() => setInput('')}
+          sx={{ alignSelf: 'start' }}
+        >
+          {t('physicianFind.reset')}
+        </Link>
+      )}
+      {questions.length > 0 && (
+        <SectionCard title={t('physicianFind.questions')} subtitle={t('physicianFind.hint')}>
+          <Stack divider={<Divider />}>
+            {questions.map((study) => (
+              <ListItemButton
+                key={study.slug}
+                component={RouterLink}
+                to={'/?' + new URLSearchParams({ topic: study.slug, mode: 'physician', q: term })}
+                sx={{ px: 0, minHeight: 48, gap: 1 }}
+              >
+                <Stack flex={1}>
+                  <Typography
+                    fontWeight={700}
+                    sx={{ '&::first-letter': { textTransform: 'uppercase' } }}
+                  >
+                    {suggestions.find((item) => item.id === study.entity)?.label}
+                  </Typography>
+                  <Typography color="primary" variant="body2">
+                    {study.question[language === 'fr' ? 'fr' : 'en']}
+                  </Typography>
+                </Stack>
+                <Next color="primary" />
+              </ListItemButton>
+            ))}
+          </Stack>
+        </SectionCard>
+      )}
+      {physician && !inPathway && (
+        <SectionCard title={t('physicianFind.paths')} subtitle={t('physicianFind.pathInfo')}>
+          <PhysicianPathways query={term} />
+        </SectionCard>
+      )}
       {!query && !emptyGraph && !physician && (
         <Button
           component={RouterLink}
@@ -190,14 +251,25 @@ function ResearchHome() {
           alignItems: 'start',
         }}
       >
-        <SectionCard title={t(query ? 'research.matches' : 'research.start')}>
+        <SectionCard
+          title={t(
+            questions.length
+              ? 'physicianFind.other'
+              : query
+                ? 'research.matches'
+                : 'research.start',
+          )}
+        >
           <ReadingState request={entities} />
-          {!entities.loading && input.trim() === query && entities.data && (
+          {ready && (
             <Stack divider={<Divider />}>
-              {entities.data.namesMissing && (
-                <Alert severity="warning">{t('research.namesMissing')}</Alert>
+              {ready.namesMissing && <Alert severity="warning">{t('research.namesMissing')}</Alert>}
+              {physician && query && !questions.length && (
+                <Typography color="text.secondary" variant="body2">
+                  {t('physicianFind.noQuestion')}
+                </Typography>
               )}
-              {entities.data.items.map((item) => {
+              {concepts.map((item) => {
                 const study = !query && studyFor(item.slug, item.id);
                 return (
                   <ListItemButton
@@ -243,14 +315,16 @@ function ResearchHome() {
                   </ListItemButton>
                 );
               })}
-              {!entities.data.items.length && (
+              {!concepts.length && (
                 <Typography>
-                  {emptyGraph
-                    ? t(
-                        'home.empty_graph',
-                        'No data yet. Create entities and relationships to start building the graph.',
-                      )
-                    : t('research.empty')}
+                  {questions.length
+                    ? t('physicianFind.noOther')
+                    : emptyGraph
+                      ? t(
+                          'home.empty_graph',
+                          'No data yet. Create entities and relationships to start building the graph.',
+                        )
+                      : t('research.empty')}
                 </Typography>
               )}
             </Stack>
@@ -260,11 +334,6 @@ function ResearchHome() {
           </Button>
         </SectionCard>
         <Stack gap={2}>
-          {physician && !inPathway && (
-            <SectionCard title={t('study.guidance')} subtitle={t('study.guidanceHint')}>
-              <PhysicianPathways />
-            </SectionCard>
-          )}
           <SectionCard title={t('research.corpus')}>
             <Stack divider={<Divider />}>
               {['entities', 'sources', 'relations'].map((key, i) => {

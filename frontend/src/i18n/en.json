@@ -736,6 +736,27 @@
     "stale": "This revision or option is unavailable. Select an entry to read the current card.",
     "warning": "AI-generated content without human validation."
   },
+  "physicianFind": {
+    "label": "Search by topic or clinical task",
+    "example": "Low back pain, IBS, referral, fibromyalgia follow-up…",
+    "intro": "Explore studies by topic or choose a clinical task for a HAS exercise. These readings cannot guide individual care.",
+    "paths": "HAS exercises by clinical task",
+    "pathInfo": "These fictional cases illustrate guidance. Published cards appear separately when available.",
+    "noExercise": "No HAS exercise matches these terms.",
+    "reset": "See all four tasks and topics",
+    "questions": "Study questions",
+    "hint": "Open a question to check the findings and their limitations against the articles.",
+    "other": "Other concepts in the corpus",
+    "noQuestion": "No prepared question matches these terms. You can still search the corpus.",
+    "noOther": "No other concepts found.",
+    "next": "Switch to Researcher to explore available findings and their sources for this topic. A study alone cannot establish a recommendation.",
+    "graph": "See topic results in Researcher mode",
+    "guideTitle": "Find a reading by topic",
+    "guideText": "On the Physician home page, search for “IBS” or “low back pain”. Under the question, check the scope of the institutional source, then open “How this reading was built” to see the versions. Each result links to the article and the full Researcher view.",
+    "guideMore": "The four tasks below open HAS exercises with fictional cases. If your topic has no card, you can still explore results in Researcher mode.",
+    "open": "Search the Physician space",
+    "cases": "HAS exercise with a fictional case"
+  },
   "studyGuidance": {
     "added": "Reference added on {{date}} after the studies were compiled. The check applies to the cited edition.",
     "direct": "Guidance on the intervention",

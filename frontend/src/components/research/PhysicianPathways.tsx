@@ -10,6 +10,7 @@ import { useAsyncResource } from '../../hooks/useAsyncResource';
 import { SectionCard } from '../ui';
 import { ReadingState } from './ReadingState';
 import { PublishedCards } from './PublishedCards';
+import { matchingExercises } from './physicianDiscovery';
 
 const icons = { diagnosis: Diagnose, treatment: Treat, referral: Refer, followup: Follow };
 
@@ -63,14 +64,14 @@ function ReferralReplay({
   );
 }
 
-export function PhysicianPathways() {
+export function PhysicianPathways({ query = '' }: { query?: string }) {
   const [params] = useSearchParams();
   const { t, i18n } = useTranslation();
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const request = useAsyncResource({ deps: [], load: listPhysicianExamples });
   if (!request.data) return <ReadingState request={request} />;
 
-  const cards = request.data;
+  const cards = matchingExercises(query, request.data);
   const published = params.get('published');
   const card = cards.find((item) => item.entry === params.get('care'));
   const branch = params.has('option')
@@ -86,12 +87,16 @@ export function PhysicianPathways() {
 
   return (
     <Stack gap={2}>
+      {!cards.length && <Typography>{t('physicianFind.noExercise')}</Typography>}
       <Box
         component="nav"
         aria-label={t('care.navigation')}
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
+          gridTemplateColumns: {
+            xs: cards.length === 1 ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+            md: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))',
+          },
           gap: 1.25,
         }}
       >
@@ -140,6 +145,9 @@ export function PhysicianPathways() {
       ) : card && branch && current ? (
         <SectionCard title={card.question[lang]}>
           <Stack gap={1.5}>
+            <Typography variant="subtitle2" color="text.secondary">
+              {t('physicianFind.cases')}
+            </Typography>
             <Typography>{card.context[lang]}</Typography>
             <Stack
               direction="row"

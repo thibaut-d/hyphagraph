@@ -736,6 +736,27 @@
     "stale": "Cette version ou cette option est indisponible. Choisissez une entrée pour consulter la fiche actuelle.",
     "warning": "Contenu généré par IA et non validé par un humain."
   },
+  "physicianFind": {
+    "label": "Rechercher un sujet ou un besoin",
+    "example": "Lombalgie, SII, orienter, suivi de la fibromyalgie…",
+    "intro": "Explorez les études par sujet ou choisissez un besoin pour consulter les exercices HAS. Ces lectures ne permettent pas de décider de soins individuels.",
+    "paths": "Exercices HAS par besoin",
+    "pathInfo": "Ces cas fictifs illustrent les recommandations. Les fiches publiées, lorsqu’elles existent, sont indiquées séparément.",
+    "noExercise": "Aucun exercice HAS ne correspond à ces termes.",
+    "reset": "Revoir les quatre entrées et les sujets",
+    "questions": "Questions étudiées",
+    "hint": "Ouvrez une question pour vérifier les résultats et leurs limites dans les articles.",
+    "other": "Autres concepts du corpus",
+    "noQuestion": "Aucune question préparée ne correspond à ces termes. La recherche dans le corpus reste disponible.",
+    "noOther": "Aucun autre concept trouvé.",
+    "next": "En mode Chercheur, examinez les résultats disponibles sur ce sujet et leurs sources. Une étude ne suffit pas à établir une recommandation.",
+    "graph": "Voir les résultats du sujet en mode Chercheur",
+    "guideTitle": "Retrouver une lecture par sujet",
+    "guideText": "Sur l’accueil Médecin, recherchez « SII » ou « lombalgie ». Sous la question, ouvrez le repère institutionnel pour connaître sa portée, puis « Comment cette lecture a été construite » pour consulter les versions. Chaque résultat donne accès à l’article et au détail en mode Chercheur.",
+    "guideMore": "Les quatre entrées ci-dessous ouvrent des exercices HAS sur des cas fictifs. Si votre sujet n’a pas de fiche, vous pouvez consulter les résultats du graphe en mode Chercheur.",
+    "open": "Rechercher dans l’espace Médecin",
+    "cases": "Exercice HAS sur un cas fictif"
+  },
   "studyGuidance": {
     "added": "Repère ajouté le {{date}} après la compilation des études. Le contrôle porte sur l’édition citée.",
     "direct": "Recommandation sur l’intervention",
