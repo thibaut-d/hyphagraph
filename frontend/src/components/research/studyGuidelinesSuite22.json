@@ -8,15 +8,15 @@
       "edition": "2025-06",
       "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
-      "locator": "§ 2.2.2 · R.32–33 · pp. 16–17",
-      "scope": "context",
+      "locator": "p. 16 · R.31",
+      "scope": "direct",
       "statement": {
-        "fr": "La HAS préconise une activité physique adaptée lorsque les niveaux d’activité sont insuffisants et que la pratique autonome en sécurité est difficile. Une évaluation médicale précède la prescription.",
-        "en": "HAS advises adapted physical activity when activity levels are insufficient and safe independent exercise is difficult. Medical assessment precedes prescription."
+        "fr": "La HAS recommande une activité physique progressive et adaptée à la tolérance. Elle évoque un effet protecteur possible sur le stress, l’anxiété, le sommeil et les troubles de l’humeur.",
+        "en": "HAS recommends gradual physical activity tailored to tolerance. It notes a possible protective effect on stress, anxiety, sleep and mood disorders."
       },
       "limits": {
-        "fr": "Le programme adapté de la HAS ne correspond pas à un sous-groupe précis de la revue.",
-        "en": "HAS adapted activity is not a specific subgroup in this review."
+        "fr": "Une protection possible contre les troubles de l’humeur ne démontre pas une amélioration du score mental du SF-36 aux deux échéances de la revue.",
+        "en": "Possible protection against mood disorders does not establish an improvement in the SF-36 mental component at either follow-up."
       },
       "checked_on": "2026-12-27"
     },
@@ -26,15 +26,15 @@
       "edition": "2025-06",
       "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
-      "locator": "§ 2.2.2 · R.32–33 · pp. 16–17",
+      "locator": "p. 16 · R.31",
       "scope": "context",
       "statement": {
-        "fr": "La HAS préconise une activité physique adaptée lorsque les niveaux d’activité sont insuffisants et que la pratique autonome en sécurité est difficile. Une évaluation médicale précède la prescription.",
-        "en": "HAS advises adapted physical activity when activity levels are insufficient and safe independent exercise is difficult. Medical assessment precedes prescription."
+        "fr": "La HAS recommande une activité physique progressive et adaptée à la tolérance. Elle évoque un effet protecteur possible sur le stress, l’anxiété, le sommeil et les troubles de l’humeur.",
+        "en": "HAS recommends gradual physical activity tailored to tolerance. It notes a possible protective effect on stress, anxiety, sleep and mood disorders."
       },
       "limits": {
-        "fr": "Le programme adapté de la HAS ne correspond pas à un sous-groupe précis de la revue.",
-        "en": "HAS adapted activity is not a specific subgroup in this review."
+        "fr": "La HAS parle de l’activité physique en général. Elle ne distingue pas les circuits d’exercice des autres formats.",
+        "en": "HAS discusses physical activity in general. It does not distinguish circuit training from other formats."
       },
       "checked_on": "2026-12-27"
     },
@@ -43,16 +43,16 @@
       "source": "Haute Autorité de santé (HAS)",
       "edition": "2025-06",
       "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
-      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
-      "locator": "§ 2.2.2 · R.32–33 · pp. 16–17",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+      "locator": "p. 30 · R.107",
       "scope": "context",
       "statement": {
-        "fr": "La HAS préconise une activité physique adaptée lorsque les niveaux d’activité sont insuffisants et que la pratique autonome en sécurité est difficile. Une évaluation médicale précède la prescription.",
-        "en": "HAS advises adapted physical activity when activity levels are insufficient and safe independent exercise is difficult. Medical assessment precedes prescription."
+        "fr": "La HAS évoque une amélioration modeste à court terme de la douleur et des capacités fonctionnelles avec certaines pratiques comme le tai-chi et le Pilates. Elle souligne l’apprentissage et la formation des intervenants.",
+        "en": "HAS notes possible modest short-term improvements in pain and function with practices such as tai chi and Pilates. It stresses learning the techniques and having appropriately trained instructors."
       },
       "limits": {
-        "fr": "Le programme adapté de la HAS ne correspond pas à un sous-groupe précis de la revue.",
-        "en": "HAS adapted activity is not a specific subgroup in this review."
+        "fr": "La recommandation ne mesure ni l’anxiété ni le retentissement global du groupe de techniques réuni dans la revue.",
+        "en": "This recommendation does not measure anxiety or overall impact for the set of techniques pooled in the review."
       },
       "checked_on": "2026-12-27"
     },
@@ -115,16 +115,16 @@
       "source": "Haute Autorité de santé (HAS)",
       "edition": "2025-06",
       "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
-      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
-      "locator": "p. 29 · § 2.9.2 · R.99",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=14",
+      "locator": "p. 14 · R.28",
       "scope": "context",
       "statement": {
-        "fr": "La HAS estime que la stimulation magnétique transcrânienne répétée du cortex moteur peut être envisagée pour ses effets à court et moyen terme sur la douleur et la qualité de vie. Les séances en établissement nécessitent une équipe formée et dédiée.",
-        "en": "HAS considers repetitive transcranial magnetic stimulation of the motor cortex an option for short- and medium-term effects on pain and quality of life. Delivery in a healthcare facility requires dedicated, trained staff."
+        "fr": "Pour suivre l’évolution avec la personne, la HAS cite le questionnaire d’impact de la fibromyalgie (QIF) pour le retentissement et l’impression globale de changement pour l’évolution perçue.",
+        "en": "For shared monitoring, HAS lists the Fibromyalgia Impact Questionnaire (FIQ) to assess impact and the global impression of change to assess perceived progress."
       },
       "limits": {
-        "fr": "Cette position vise le cortex moteur. Elle ne compare pas les sites ni les résultats par questionnaire.",
-        "en": "This position concerns motor cortex stimulation. It does not compare sites or individual questionnaires."
+        "fr": "La HAS précise comment suivre le retentissement. Elle ne compare ici ni les protocoles de stimulation ni les versions FIQ et FIQR.",
+        "en": "HAS describes how to track impact. This passage compares neither stimulation protocols nor the FIQ and FIQR versions."
       },
       "checked_on": "2026-12-27"
     },

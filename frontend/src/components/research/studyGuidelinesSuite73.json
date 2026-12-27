@@ -8,15 +8,15 @@
       "edition": "2025-06",
       "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
       "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
-      "locator": "p. 30 · § 2.9.4 · R.106",
+      "locator": "p. 30 · R.110",
       "scope": "context",
       "statement": {
-        "fr": "La HAS juge les résultats sur la douleur contradictoires. Faute d’études de qualité décrivant suffisamment les séances et la formation des intervenants, elle ne peut recommander l’acupuncture dans la fibromyalgie.",
-        "en": "HAS finds conflicting results for pain. Without high-quality studies adequately describing sessions and practitioner training, it cannot recommend acupuncture for fibromyalgia."
+        "fr": "La HAS estime que les études de qualité manquent pour conclure sur l’efficacité des massages, de la fasciathérapie, de l’ostéopathie ou de la chiropraxie dans la fibromyalgie.",
+        "en": "HAS considers that high-quality studies are lacking to draw conclusions on massage, fascial therapy, osteopathy or chiropractic care for fibromyalgia."
       },
       "limits": {
-        "fr": "Cette conclusion concerne uniquement l’acupuncture pour la douleur liée à la fibromyalgie. Contexte indépendant. Ce passage ne valide ni les comparaisons ni les chiffres de cette revue.",
-        "en": "This conclusion concerns only acupuncture for fibromyalgia pain. Independent context. This passage does not validate the comparisons or estimates in this review."
+        "fr": "La HAS ne juge pas ici l’association du massage et de l’acupuncture. Les résultats combinés ne permettent pas d’isoler l’effet du massage.",
+        "en": "HAS does not assess massage combined with acupuncture here. Combined outcomes do not isolate the effect of massage."
       },
       "checked_on": "2026-12-27"
     },

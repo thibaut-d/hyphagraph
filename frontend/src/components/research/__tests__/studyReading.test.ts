@@ -8,6 +8,30 @@ import suite11 from '../studySelectionsSuite11.json';
 import suite12 from '../studySelectionsSuite12.json';
 import suite13 from '../studySelectionsSuite13.json';
 
+// A direct link requires the intervention itself to be addressed in the cited passage.
+const exerciseGuidance = new Map([
+  ['sf-36-mental-component-score', 31],
+  ['mental-health', 31],
+  ['health-status', 31],
+  ['resistance-exercise', 35],
+  ['aerobic-plus-resistance-exercise', 35],
+  ['maximal-strength', 35],
+  ['physical-fitness', 35],
+  ['six-minute-walk-test', 35],
+  ['active-therapy-based-training', 35],
+]);
+function expectedGuidance(slug: string) {
+  const number = slug === 'low-dose-naltrexone' ? 85 : exerciseGuidance.get(slug);
+  if (!number) return { scope: 'context' };
+  const page = number === 85 ? 27 : number === 31 ? 16 : 17;
+  return {
+    scope: 'direct',
+    source: 'Haute Autorité de santé (HAS)',
+    locator: expect.stringContaining('R.' + number),
+    url: expect.stringMatching(new RegExp('#page=' + page + '$')),
+  };
+}
+
 describe('Documentary selections', () => {
   it.each([
     ['fibromyalgia', '31534469', '42577540', 'study.correction'],
@@ -73,7 +97,7 @@ describe('Documentary selections', () => {
     expect(new Set(pins.map((pin) => pin.pmcid + '#' + pin.block)).size).toBe(164);
     for (const study of studies.slice(42)) {
       const entries = study.guidance.entries.filter((e) => e.slug === study.slug);
-      expect(entries).toMatchObject([{ scope: 'context' }]);
+      expect(entries).toMatchObject([expectedGuidance(study.slug)]);
       if (catalogue().find((t) => t.slug === study.slug)?.batch === 24) {
         expect(entries[0].locator).toBe('CG61 · p. 12 · 1.1.1.4');
         expect(entries[0].url).toMatch(/#page=12$/);
@@ -142,7 +166,7 @@ describe('Documentary selections', () => {
     expect(added.flatMap((s) => s.alerts ?? [])).toHaveLength(expected.alerts);
     for (const study of added) {
       expect(study.guidance.entries.filter((e) => e.slug === study.slug)).toMatchObject([
-        { scope: 'context' },
+        expectedGuidance(study.slug),
       ]);
       expect(studyFlags(study).flagged).toBe(true);
       for (const lang of ['fr', 'en'] as const) {
