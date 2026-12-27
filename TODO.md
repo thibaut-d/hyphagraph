@@ -212,6 +212,13 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   sets equal. Schema 065 unchanged. Anonymous private GET and POST return
   401, all locks free. No new editorial or clinical history event.
 
+- [ ] LIB-PASSAGE · Next integration window. Commit `d145669c` on public
+  `34e40194` applies cleanly to `33926063` in a dry run. Verify the question
+  graph, both exact claim and relation anchors, source excerpts, full graph
+  and return to R.106 with catalogue and document filters in FR and EN.
+  Keep the four study strings, stale and filtered cases, and separate HAS
+  context. The handoff records offline checks only. No deployment yet.
+
 - [x] LIB-EXT14–33 · Check the handoffs offline and share the sequence with
   Extraction and project coordination in lib-i/reprise-14-33.md. Verified
   60 handoff hashes, 400 distinct links and 69 exact-topic pairs. The
