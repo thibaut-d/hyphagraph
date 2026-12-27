@@ -182,9 +182,20 @@ class PublishedEvidence(Schema):
     passage: PassageRead | None
 
 
+PublicationChange = Literal[CardTextField, "entry", "origin"]
+
+
+class PriorPublication(Schema):
+    """Public events only. No prior text, identity, version pointer or review details."""
+
+    published_at: datetime
+    changes_in_next: list[PublicationChange]
+
+
 class PublishedCard(PublicationRef, CardText):
     topic: UUID | None
     published_at: datetime
+    previous_publications: list[PriorPublication] = Field(default_factory=list)
     origin: Literal["ai", "author"]
     model: str | None
     validated_at: datetime | None

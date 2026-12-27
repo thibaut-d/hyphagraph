@@ -1,0 +1,23 @@
+{
+  "title": "Historique de la fiche",
+  "earlier": "Publication antérieure",
+  "current": "Édition en ligne",
+  "only": "Aucune autre publication connue pour cette fiche.",
+  "unavailable": "L’historique des publications précédentes est indisponible.",
+  "scope": "Ces publications reposent sur les mêmes sources. Les brouillons et les anciens textes restent privés.",
+  "changed": "Changements depuis l’édition précédente de cette liste",
+  "unchanged": "Nouvelle publication sans changement des rubriques comparées.",
+  "fields": {
+    "question": "question",
+    "scope": "périmètre",
+    "wording": "formulation",
+    "limits": "limites",
+    "entry": "entrée du parcours médecin",
+    "origin": "mode de préparation"
+  },
+  "ai": "Cette édition est issue d’une préparation par IA.",
+  "author": "Aucune préparation par IA n’est enregistrée pour cette édition.",
+  "guidance": "Recommandations citées dans cette édition",
+  "studies": "Résultats du graphe retenus pour cette édition",
+  "source": "Voir la source du résultat"
+}

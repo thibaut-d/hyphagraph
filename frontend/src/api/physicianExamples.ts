@@ -44,10 +44,15 @@ export interface PublicationRef {
   entry: CareEntry;
   number: number;
 }
+export interface PriorPublication {
+  published_at: string;
+  changes_in_next: (keyof CardText | 'origin' | 'entry')[];
+}
 export interface PublishedCard extends PublicationRef, CardText {
   topic: string | null;
   citations?: NonNullable<Preparation['proposal']>['citations'];
   published_at: string;
+  previous_publications?: PriorPublication[];
   origin: 'ai' | 'author';
   model: string | null;
   validated_at: string | null;
