@@ -36,20 +36,37 @@ def pages_for(card: Example, pdf: bytes) -> dict[int, str]:
     return {p: " ".join(reader.pages[p - 1].extract_text().split()) for p in sorted(pages)}
 
 
-def checked_draft(card: Example, pages: dict[int, str], raw: str) -> Example:
+def checked_draft(card: Example, pages: dict[int, str], raw: str) -> tuple[Example, list[dict]]:
+    """Keep offsets in the whitespace-normalized PDF page, never in the AI answer."""
     proposals = TypeAdapter(list[Proposal]).validate_json(raw)
     if [p.id for p in proposals] != [b.id for b in card.branches]:
         raise ValueError("Missing or unexpected option")
     draft = card.model_copy(deep=True)
     # A new generation is independent of the historical referral extraction.
     draft.replay = None
+    citations = []
     for branch, proposal in zip(draft.branches, proposals, strict=True):
-        if not any(s.url.endswith(f"#page={proposal.page}") for s in branch.sources):
+        source = next((s for s in branch.sources if s.url.endswith(f"#page={proposal.page}")), None)
+        if not source or proposal.page not in pages:
             raise ValueError("Citation outside the selected pages")
-        if " ".join(proposal.quote.split()) not in pages[proposal.page]:
-            raise ValueError("Unlocated source quote")
+        quote = " ".join(proposal.quote.split())
+        page = pages[proposal.page]
+        start = page.find(quote)
+        if len(quote) < 12 or start < 0 or page.find(quote, start + 1) >= 0:
+            raise ValueError("Missing or ambiguous source quote")
+        citations.append(
+            {
+                "id": branch.id,
+                "url": source.url,
+                "document_sha256": source.document_sha256,
+                "page": proposal.page,
+                "start": start,
+                "end": start + len(quote),
+                "quote": quote,
+            }
+        )
         branch.answer = proposal.answer
-    return draft
+    return draft, citations
 
 
 async def prepare(card: Example, pages: dict[int, str]) -> dict:
@@ -58,7 +75,11 @@ async def prepare(card: Example, pages: dict[int, str]) -> dict:
         "pages below. Preserve conditions, uncertainty and alternatives. Never assume "
         "exclusivity, diagnose, advise an individual, change a score or impute missing data. "
         "Keep fictional observations separate from guidance. For each option in order, "
-        "supply one short verbatim French anchor from an assigned page. Return only a JSON "
+        "supply a unique verbatim French quote that supports the answer from an assigned page. "
+        "Copy characters exactly including PDF hyphens and spacing. Only mention guidance "
+        "supported by the cited passage. Do not invent a visit interval or complete a score. "
+        "If a response is missing, distinguish this exercise rule from the source criteria. "
+        "Return only a JSON "
         'array of {"id":"...", "answer":{"fr":"...","en":"..."}, "page":6, '
         '"quote":"12 to 150 characters"}. If unsupported return [].\n'
         + card.model_dump_json()
@@ -74,10 +95,10 @@ async def prepare(card: Example, pages: dict[int, str]) -> dict:
         "raw": response.content,
     }
     try:
-        draft = checked_draft(card, pages, response.content)
+        draft, citations = checked_draft(card, pages, response.content)
     except ValueError as exc:
         return {**record, "held": str(exc)}
-    return {**record, "draft": draft.model_dump()}
+    return {**record, "draft": draft.model_dump(), "citations": citations}
 
 
 if __name__ == "__main__":
