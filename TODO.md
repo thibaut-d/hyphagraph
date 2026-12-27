@@ -1,3 +1,5 @@
+[Reprendre un chantier](docs/PLANNING_GUIDE.md#resume-an-assignment) · [Chantiers dédiés](#chantiers-dédiés)
+
 ## Security: e2e stack exposed to the Internet (2026-12-02)
 
 While screenshotting the redesign, `docker-compose.e2e.yml` was started on the
