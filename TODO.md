@@ -212,29 +212,45 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   sets equal. Schema 065 unchanged. Anonymous private GET and POST return
   401, all locks free. No new editorial or clinical history event.
 
-- [ ] LIB-PERF · Integrate the tested graph/API delivery with LIB-PASSAGE
+- [x] LIB-PERF · Integrate the tested graph/API delivery with LIB-PASSAGE
   first, then the light index, verified batches 14–33 and dated histories.
   Extraction owns the sequential snapshot window. Announce pauses and
   openings in lib-i/avancement.md. Preserve the private dev tree and
   the 42 published URLs. Check source pairs, graph, filters and both
   modes, and confirm the 40 tables, write protection and rollback at
   every switch. Dates must come from the actual public release.
-- [ ] LIB-WEB · Rehearse a temporary web upstream on an isolated network.
+  Public `cc44af60`, VPS tag `demo-20261227-192723`, 27 December 2026.
+  Published 20:28:28 Paris, writes restored 20:29:21. 116 backend tests,
+  227 frontend tests and 18 offline warm-up cases passed. The detached
+  runner used the exact script blob `16e5ed71` and warmed 8 of 8 readings
+  in 19 seconds. The operating tree remained at `b6f58e81`. The two
+  backups passed checks, with an isolated restore and all four 40-table
+  digests equal. All locks free, private GET and POST still return 401.
+  First observed opening of the Fibromyalgia path via Pain took 1.12 s,
+  previously 8.27 s, on one live comparison, not a latency guarantee.
+- [x] LIB-WEB · Rehearse a temporary web upstream on an isolated network.
   Keep the API unchanged only when its files and deployment settings match.
   Check continuous reads, assets of already open tabs, gate and rollback.
   Use the full versioned release if this cannot be verified in time.
 
-- [ ] LIB-PASSAGE · Next integration window. Commit `d145669c` on public
+  The first isolated run passed 224 reads and rollback. Rehearsal with
+  a forced failure verified automatic web recovery and prior asset URLs,
+  but one of 220 connections reset. No relay used on production.
+- [x] LIB-PASSAGE · Next integration window. Commit `d145669c` on public
   `34e40194` applies cleanly to `33926063` in a dry run. Verify the question
   graph, both exact claim and relation anchors, source excerpts, full graph
   and return to R.106 with catalogue and document filters in FR and EN.
   Keep the four study strings, stale and filtered cases, and separate HAS
-  context. The handoff records offline checks only. No deployment yet.
+  context. Released with `ee05415f` in `cc44af60`. Both acupuncture results
+  and their precise links verified in Chrome FR and EN. Independent checks
+  of both fibromyalgia excerpts on mobile and desktop also passed.
 
 - [x] LIB-EXT14–33 · Check the handoffs offline and share the sequence with
   Extraction and project coordination in lib-i/reprise-14-33.md. Verified
   60 handoff hashes, 400 distinct links and 69 exact-topic pairs. The
-  other 131 topics still require their own snapshots. No bulk deployment.
+  remaining 131 subjects subsequently matched their own snapshots. All
+  400 exact links, claims, source and relation revisions, PMC anchors and
+  excerpt hashes checked in lib-i/controle-direct-14-33.cjs.
 - [ ] LIB-EXT14–33 · Start with the 13 subjects of batch 14, then the
   other confirmed pairs. Preserve both revisions, shared article and all
   warnings. Measure initial loading with deferred text, rehearse a web-only

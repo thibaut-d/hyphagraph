@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { studyTopics } from '../studyReading';
+import { studyTopics } from './allStudies';
 import { fixture } from './studyFixture';
 import { questionLabels } from '../questionLabels';
 

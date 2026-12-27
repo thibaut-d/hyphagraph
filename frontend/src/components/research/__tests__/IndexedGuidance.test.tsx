@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { getSource, getSourcesBatch } from '../../../api/sources';
 import { listRelationsBySource } from '../../../api/relations';
@@ -226,13 +226,15 @@ describe('Indexed public guidance', () => {
       fireEvent.click(link);
       const back = await screen.findByRole('link', { name: en.back });
       expect(back).toHaveAttribute('href', '/?' + query);
-      expect(scroll.mock.instances[0]).toBe(document.getElementById('relation-' + id));
+      await waitFor(() =>
+        expect(scroll.mock.instances[0]).toBe(document.getElementById('relation-' + id)),
+      );
       fireEvent.click(back);
       expect(await screen.findByText('Texte indexé 22')).toBeVisible();
       expect(screen.getByRole('searchbox')).toHaveValue('R22');
       expect(screen.queryByText('Texte indexé 17')).toBeNull();
       const row = document.getElementById('guidance-' + id);
-      expect(row).toHaveFocus();
+      await waitFor(() => expect(row).toHaveFocus());
       expect(scroll.mock.instances[scroll.mock.instances.length - 1]).toBe(row);
       expect(scroll).toHaveBeenLastCalledWith({ behavior: 'instant', block: 'center' });
     } finally {
