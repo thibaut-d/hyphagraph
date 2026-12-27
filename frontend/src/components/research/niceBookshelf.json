@@ -40,5 +40,117 @@
       "en": "The April 2017 NICE edition includes these three recommendations from 2015."
     },
     "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "anxiety",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "book": "NBK579533",
+    "anchor": "cha.lt318",
+    "label": "NG206 · § 1.12.28–1.12.29",
+    "note": {
+      "fr": "Édition NICE du 29 octobre 2021, encadré 5.",
+      "en": "NICE edition of 29 October 2021, box 5."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "cognitive-behavioural-therapy",
+    "edition": "2021-10-29",
+    "original_url": "https://www.nice.org.uk/guidance/ng206/chapter/Recommendations",
+    "original_locator": "NG206 · 1.12.28–1.12.29 · Box 5",
+    "book": "NBK579533",
+    "anchor": "cha.lt318",
+    "label": "NG206 · § 1.12.28–1.12.29",
+    "note": {
+      "fr": "Édition NICE du 29 octobre 2021, encadré 5.",
+      "en": "NICE edition of 29 October 2021, box 5."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "basmi",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "book": "NBK553609",
+    "anchor": "lt156",
+    "label": "NG65 · § 1.5.1",
+    "note": {
+      "fr": "Édition NICE de juin 2017.",
+      "en": "NICE edition of June 2017."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "basfi",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "book": "NBK553609",
+    "anchor": "lt156",
+    "label": "NG65 · § 1.5.1",
+    "note": {
+      "fr": "Édition NICE de juin 2017.",
+      "en": "NICE edition of June 2017."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "basdai",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "book": "NBK553609",
+    "anchor": "lt156",
+    "label": "NG65 · § 1.5.1",
+    "note": {
+      "fr": "Édition NICE de juin 2017.",
+      "en": "NICE edition of June 2017."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "aerobic-exercise",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "book": "NBK553609",
+    "anchor": "lt156",
+    "label": "NG65 · § 1.5.1",
+    "note": {
+      "fr": "Édition NICE de juin 2017.",
+      "en": "NICE edition of June 2017."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "neuromuscular-training",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "book": "NBK553609",
+    "anchor": "lt156",
+    "label": "NG65 · § 1.5.1",
+    "note": {
+      "fr": "Édition NICE de juin 2017.",
+      "en": "NICE edition of June 2017."
+    },
+    "checked_on": "2026-12-27"
+  },
+  {
+    "slug": "physical-therapy",
+    "edition": "2017 · NG65",
+    "original_url": "https://www.nice.org.uk/guidance/NG65/chapter/Recommendations",
+    "original_locator": "NG65 · 1.5.1 · 2017",
+    "book": "NBK553609",
+    "anchor": "lt156",
+    "label": "NG65 · § 1.5.1",
+    "note": {
+      "fr": "Édition NICE de juin 2017.",
+      "en": "NICE edition of June 2017."
+    },
+    "checked_on": "2026-12-27"
   }
 ]

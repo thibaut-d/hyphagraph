@@ -1,9 +1,31 @@
 import type { CareEntry, PhysicianExample } from '../../api/physicianExamples';
 import { studyTopics } from './studyReading';
+import { studySubject } from './studySubject';
 
 // These terms only link to a question. studyReading still checks the exact
 // graph identity, revisions and excerpts before displaying either result.
 const topics: Record<string, string> = {
+  'occlusal-splints': 'ATM TMD mâchoire temporo mandibulaires bite guards',
+  galcanezumab: 'injection réactions au point effets indésirables Emgality side effects',
+  'repetitive-transcranial-magnetic-stimulation': 'rTMS SMT dépression depression',
+  'fecal-microbiota-transplantation': 'SII IBS TMF FMT greffe fécale faecal',
+  'gluten-free-diet': 'SII IBS alimentation exclusion gluten',
+  anxiety: 'EM SFC ME CFS cognitive behavioral behavioural therapy',
+  'cognitive-behavioural-therapy':
+    'EM SFC ME CFS thérapie cognitivo comportementale dépression depression behavioral',
+  atogepant: 'Aquipta prévention traitement préventif prevention',
+  nausea: 'Aquipta effets indésirables side effects',
+  constipation: 'Aquipta effets indésirables side effects',
+  fatigue: 'Aquipta effets indésirables side effects',
+  erenumab: 'Aimovig antécédents prévention migraine prevention',
+  'migraine-treatment-response': 'Aimovig répondeurs réduction 50 pour cent responders',
+  'acute-migraine-specific-medication-days': 'Aimovig médicaments de crise traitement spécifique',
+  basmi: 'axSpA rachis',
+  basfi: 'axSpA fonction HIIT',
+  basdai: 'axSpA HIIT',
+  'aerobic-exercise': 'axSpA BASDAI BASFI endurance',
+  'neuromuscular-training': 'axSpA BASDAI BASFI exercices exercise',
+  'physical-therapy': 'axSpA BASDAI BASMI kiné physiothérapie rééducation',
   'adverse-events': 'sécukinumab effets indésirables tolérance sécurité safety side effects',
   'exercise-therapy': 'exercice thérapeutique activité physique fibromyalgie FIQ physical activity',
   disability:
@@ -77,7 +99,17 @@ export function matchingStudies(query: string, ids: string[]) {
   return studyTopics().filter(
     ({ entity, slug, question }) =>
       ids.includes(entity) ||
-      matches(topic, [slug, topics[slug], question.fr, question.en].join(' ')),
+      matches(
+        topic,
+        [
+          slug,
+          topics[slug],
+          studySubject(slug, 'fr'),
+          studySubject(slug, 'en'),
+          question.fr,
+          question.en,
+        ].join(' '),
+      ),
   );
 }
 

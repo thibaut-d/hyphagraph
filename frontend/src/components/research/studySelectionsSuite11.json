@@ -1,0 +1,375 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-27",
+  "outputSha256": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+  "topics": [
+    {
+      "slug": "atogepant",
+      "entity": "40e7b6c1-2f71-48a7-aca4-769580e1a973",
+      "question": {
+        "fr": "L’atogépant réduit-il les jours de migraine aux semaines 4 et 12 ?",
+        "en": "Does atogepant reduce migraine days at weeks 4 and 12?"
+      },
+      "answer": {
+        "fr": "La revue rapporte une réduction plus importante que sous placebo aux deux périodes. Les écarts standardisés ne donnent pas un nombre de jours.",
+        "en": "The review reports greater reductions than placebo in both periods. Standardised differences cannot be read as day counts."
+      },
+      "limits": {
+        "fr": "Les figures réutilisent des témoins entre doses. La précision peut être surestimée. Les deux périodes ne sont pas comparées directement.",
+        "en": "Plots reuse controls across doses. Precision may be overstated. The two periods were not compared directly."
+      },
+      "alerts": [
+        {
+          "fr": "Les figures réutilisent des témoins entre doses. La précision peut être surestimée. Les deux périodes ne sont pas comparées directement.",
+          "en": "Plots reuse controls across doses. Precision may be overstated. The two periods were not compared directly."
+        }
+      ],
+      "results": [
+        {
+          "claim": "670154d62ff55e9e",
+          "relation": "651d10c9-e8e2-4688-bfef-2b53083bdc35",
+          "revision": "d6490596-d561-4fe6-937b-9b9536653acc",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "2c7b92d2b9a3cce631ea0b05bdf114c9b79dd7512034d71a22895c561eb332f2",
+          "direction": "supports",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Figure 5",
+            "en": "Figure 5"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaines 1 à 4",
+            "en": "Weeks 1 to 4"
+          },
+          "finding": {
+            "fr": "Jours de migraine · différence moyenne standardisée de −0,47 (IC à 95 % de −0,53 à −0,41) · I² = 3 %",
+            "en": "Migraine days · standardised mean difference −0.47 (95% CI −0.53 to −0.41) · I² = 3%"
+          },
+          "i2": 3
+        },
+        {
+          "claim": "670154d62ff55e9e",
+          "relation": "28a180f8-c10f-47c1-bdd2-9c0b81a12240",
+          "revision": "107ab0a1-a6eb-4c59-93b6-e8a0bf36793b",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Sec10",
+          "position": 1,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "2c7b92d2b9a3cce631ea0b05bdf114c9b79dd7512034d71a22895c561eb332f2",
+          "direction": "supports",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Figure 7",
+            "en": "Figure 7"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "Semaines 9 à 12",
+            "en": "Weeks 9 to 12"
+          },
+          "finding": {
+            "fr": "Jours de migraine · différence moyenne standardisée de −0,27 (IC à 95 % de −0,33 à −0,21) · I² = 22 %",
+            "en": "Migraine days · standardised mean difference −0.27 (95% CI −0.33 to −0.21) · I² = 22%"
+          },
+          "i2": 22
+        }
+      ]
+    },
+    {
+      "slug": "nausea",
+      "entity": "030e715d-7c1c-44d3-bf92-624c44d46273",
+      "question": {
+        "fr": "Les nausées sont-elles plus fréquentes sous atogépant en prévention de la migraine ?",
+        "en": "Is nausea more frequent with atogepant for migraine prevention?"
+      },
+      "answer": {
+        "fr": "La revue observe davantage de nausées toutes doses confondues. Pour 30 mg une fois par jour, l’intervalle reste compatible avec une absence de différence.",
+        "en": "The review found more nausea across doses. For 30 mg once daily, the interval remains compatible with no difference."
+      },
+      "limits": {
+        "fr": "Le sous-groupe fait partie du total. Les témoins peuvent être comptés plusieurs fois entre doses, ce qui fragilise la précision.",
+        "en": "The subgroup is part of the total. Controls may be counted across doses, limiting precision."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe fait partie du total. Les témoins peuvent être comptés plusieurs fois entre doses, ce qui fragilise la précision.",
+          "en": "The subgroup is part of the total. Controls may be counted across doses, limiting precision."
+        }
+      ],
+      "results": [
+        {
+          "claim": "452b3966a3bdc145",
+          "relation": "d4e7f2b0-718b-4217-9aec-ed0a7c8700cf",
+          "revision": "36ce6086-62e0-4161-bb87-0b37db7149fb",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 25,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "26f8b981a4514bcdfb645caf7c9cf9c81e0a16c4022e7f37a1e538fea2e480b7",
+          "direction": "supports",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · Nausées · ligne 25",
+            "en": "Table 2 · Nausea · row 25"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Toutes doses · risque relatif de 2,19 (IC à 95 % de 1,67 à 2,87) · I² = 0 %",
+            "en": "All doses · risk ratio 2.19 (95% CI 1.67 to 2.87) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "13c8f77ac3c0a717",
+          "relation": "1d455bef-441b-4c3e-89f7-9604aa8516fd",
+          "revision": "4673a6c0-1ffc-463a-8926-eeac8e4264b6",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 27,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "9ce94260314b9b8e533e5064a967cb1d3069542fec279fe3a3ea14637e4752fe",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · Atogepant 30 mg QD · ligne 27",
+            "en": "Table 2 · Atogepant 30 mg QD · row 27"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "30 mg une fois par jour · risque relatif de 1,77 (IC à 95 % de 0,91 à 3,44) · I² = 0 %",
+            "en": "30 mg once daily · risk ratio 1.77 (95% CI 0.91 to 3.44) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "constipation",
+      "entity": "d5201a8a-dd41-45c8-bedb-90845bccdd44",
+      "question": {
+        "fr": "L’atogépant augmente-t-il le risque de constipation dans les essais sur la migraine ?",
+        "en": "Does atogepant increase constipation risk in migraine trials?"
+      },
+      "answer": {
+        "fr": "La constipation est plus fréquente que sous placebo toutes doses confondues et dans le sous-groupe à 30 mg une fois par jour. L’ampleur exacte reste incertaine.",
+        "en": "Constipation was more frequent than with placebo across doses and in the 30 mg once-daily subgroup. The exact magnitude is uncertain."
+      },
+      "limits": {
+        "fr": "Le sous-groupe fait partie du total. Les témoins peuvent être comptés plusieurs fois entre doses, ce qui fragilise la précision.",
+        "en": "The subgroup is part of the total. Controls may be counted across doses, limiting precision."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe fait partie du total. Les témoins peuvent être comptés plusieurs fois entre doses, ce qui fragilise la précision.",
+          "en": "The subgroup is part of the total. Controls may be counted across doses, limiting precision."
+        }
+      ],
+      "results": [
+        {
+          "claim": "2591e67f35f8ec8a",
+          "relation": "80ca51a8-70f1-40c0-88d2-e37616636a23",
+          "revision": "341491ee-599f-43d9-8651-d8ea9319a68b",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 19,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "52ad73ae06958b4899b02ead2f72b49ed497c1d8f67049987dcd72ffd95230de",
+          "direction": "supports",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · Constipation · ligne 19",
+            "en": "Table 2 · Constipation · row 19"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Toutes doses · risque relatif de 2,55 (IC à 95 % de 1,91 à 3,41) · I² = 0 %",
+            "en": "All doses · risk ratio 2.55 (95% CI 1.91 to 3.41) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "d961639e90a4c4e3",
+          "relation": "c2c7fd2f-c911-435f-a4af-af3c045d1f9b",
+          "revision": "f897001c-5628-43d5-8069-80ab6eaf5521",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 21,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "e6ba7be974205aaabc6815de81775b484c0f1643b38408bfec406a214c8d5e54",
+          "direction": "supports",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · Atogepant 30 mg QD · ligne 21",
+            "en": "Table 2 · Atogepant 30 mg QD · row 21"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "30 mg une fois par jour · risque relatif de 2,14 (IC à 95 % de 1,10 à 4,18) · I² = 0 %",
+            "en": "30 mg once daily · risk ratio 2.14 (95% CI 1.10 to 4.18) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    },
+    {
+      "slug": "fatigue",
+      "entity": "29f7e3fc-eac0-4ff3-a215-7d5a131023cd",
+      "question": {
+        "fr": "La fatigue est-elle plus fréquente sous atogépant que sous placebo dans la migraine ?",
+        "en": "Is fatigue more frequent with atogepant than placebo in migraine?"
+      },
+      "answer": {
+        "fr": "La revue ne montre pas de différence nette pour la fatigue seule, toutes doses confondues ou à 60 mg une fois par jour. Une hausse reste possible.",
+        "en": "The review found no clear difference for fatigue alone across doses or at 60 mg once daily. An increase remains possible."
+      },
+      "limits": {
+        "fr": "Le sous-groupe fait partie du total. Les témoins peuvent être comptés plusieurs fois entre doses, ce qui fragilise la précision.",
+        "en": "The subgroup is part of the total. Controls may be counted across doses, limiting precision."
+      },
+      "alerts": [
+        {
+          "fr": "Le sous-groupe fait partie du total. Les témoins peuvent être comptés plusieurs fois entre doses, ce qui fragilise la précision.",
+          "en": "The subgroup is part of the total. Controls may be counted across doses, limiting precision."
+        }
+      ],
+      "results": [
+        {
+          "claim": "249d4105f45c1ce4",
+          "relation": "11fd9f60-602d-4cdb-ae32-c904c8b30282",
+          "revision": "d389f40b-8e0d-409a-a420-8eb875369b40",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 31,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "4877ce7785edbc3defe562b84aaebc8c397504f1a194e91f46c365130fd0a05c",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · Fatigue · ligne 31",
+            "en": "Table 2 · Fatigue · row 31"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "Toutes doses · risque relatif de 1,06 (IC à 95 % de 0,75 à 1,51) · I² = 0 %",
+            "en": "All doses · risk ratio 1.06 (95% CI 0.75 to 1.51) · I² = 0%"
+          },
+          "i2": 0
+        },
+        {
+          "claim": "c0fa7ea59869632e",
+          "relation": "6b2e262e-15b9-4aac-92e6-cfae8762674c",
+          "revision": "bbc4396f-058c-400a-8c9e-cf21fd09c398",
+          "source": "c3a8c197-0472-4622-b841-9a562b258b27",
+          "sourceRevision": "24da0f53-d0db-4b03-badc-2b56ab6b28d5",
+          "pmid": "39030528",
+          "pmcid": "PMC11264921",
+          "block": "Tab2",
+          "position": 34,
+          "column": null,
+          "document": "7a3d8349fcdf2c68328294a08ae681d399cb8d928341bbb3fdc58a5bb03dae5a",
+          "excerpt": "8f80ae35b1006b6906d0cab073bbaf841f4cdd42fbbdb8273ee710227b2c1753",
+          "direction": "contradicts",
+          "author": "Hou",
+          "year": "2024",
+          "locator": {
+            "fr": "Tableau 2 · Atogepant 60 mg QD · ligne 34",
+            "en": "Table 2 · Atogepant 60 mg QD · row 34"
+          },
+          "comparator": {
+            "fr": "Placebo",
+            "en": "Placebo"
+          },
+          "timeframe": {
+            "fr": "12 semaines",
+            "en": "12 weeks"
+          },
+          "finding": {
+            "fr": "60 mg une fois par jour · risque relatif de 1,02 (IC à 95 % de 0,57 à 1,84) · I² = 0 %",
+            "en": "60 mg once daily · risk ratio 1.02 (95% CI 0.57 to 1.84) · I² = 0%"
+          },
+          "i2": 0
+        }
+      ]
+    }
+  ]
+}

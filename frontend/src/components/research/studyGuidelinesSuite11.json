@@ -1,0 +1,82 @@
+{
+  "compilationSha256": "413fd4513e0c69341f7f10874b017a58db47d43c66c67696063e191495bd480a",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 5.1",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 5.1 · ELEVATE · 12 weeks",
+      "statement": {
+        "fr": "Le RCP décrit l’essai ELEVATE sur 12 semaines chez des adultes avec migraine épisodique et échecs préventifs antérieurs.",
+        "en": "Product information describes the 12-week ELEVATE trial in adults with episodic migraine and prior preventive treatment failures."
+      },
+      "slug": "atogepant",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Cet essai porte sur une population particulière et ne représente pas toutes les doses de la revue.",
+        "en": "This trial concerns a specific population and does not represent every dose in the review."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "nausea",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Les fréquences réglementaires ne sont pas des risques relatifs par dose.",
+        "en": "Regulatory frequencies are not dose-specific risk ratios."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "constipation",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Les fréquences réglementaires ne sont pas des risques relatifs par dose.",
+        "en": "Regulatory frequencies are not dose-specific risk ratios."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "RCP · § 4.8",
+      "title": "AQUIPTA (atogepant)",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/aquipta-epar-product-information_en.pdf",
+      "locator": "§ 4.8 · Undesirable effects · Summary of the safety profile",
+      "statement": {
+        "fr": "Le RCP européen mentionne notamment nausées, constipation et fatigue ou somnolence dans les essais de prévention.",
+        "en": "European product information lists nausea, constipation and fatigue or somnolence in prevention trials."
+      },
+      "slug": "fatigue",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Le RCP regroupe fatigue et somnolence. La revue isole la fatigue.",
+        "en": "Product information combines fatigue and somnolence. The review examines fatigue separately."
+      },
+      "kind": "regulatory"
+    }
+  ]
+}

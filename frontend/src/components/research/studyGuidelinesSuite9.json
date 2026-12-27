@@ -1,0 +1,98 @@
+{
+  "compilationSha256": "82775dbf3590115c8293af7ebb4cf6ba75e045d0ba2d9c1bfa9f25e3f6e396e7",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "occlusal-splints",
+      "source": "National Institute of Dental and Craniofacial Research (NIH/NIDCR)",
+      "edition": "2026-09",
+      "title": "TMD",
+      "url": "https://www.nidcr.nih.gov/health-info/tmd",
+      "locator": "Treatment · Intraoral Appliances",
+      "scope": "context",
+      "statement": {
+        "fr": "Le NIDCR décrit les gouttières parmi les dispositifs intra-oraux et rappelle que ces dispositifs ne doivent pas modifier durablement l’occlusion dentaire.",
+        "en": "NIDCR lists splints among intraoral appliances and cautions against devices designed to permanently change the bite."
+      },
+      "limits": {
+        "fr": "Le NIDCR souligne le peu de preuves de soulagement de la douleur malgré le résultat favorable de cette revue.",
+        "en": "NIDCR notes limited evidence for pain relief despite the favourable result in this review."
+      },
+      "checked_on": "2026-12-27",
+      "kind": "information"
+    },
+    {
+      "source": "European Medicines Agency (EMA)",
+      "edition": "EPAR",
+      "title": "Emgality (galcanezumab)",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/emgality",
+      "locator": "Overview · Risks · injection site reactions",
+      "statement": {
+        "fr": "L’EMA cite les réactions locales, dont la rougeur, parmi les effets les plus fréquents.",
+        "en": "EMA lists local reactions including redness among the most frequent side effects."
+      },
+      "slug": "galcanezumab",
+      "checked_on": "2026-12-27",
+      "scope": "context",
+      "limits": {
+        "fr": "Ce résumé de sécurité ne chiffre pas les deux risques relatifs étudiés.",
+        "en": "This safety overview does not quantify the two risk ratios studied."
+      },
+      "kind": "regulatory"
+    },
+    {
+      "slug": "repetitive-transcranial-magnetic-stimulation",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+      "locator": "p. 29 · § 2.9.2 · R.99",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS estime que la stimulation magnétique transcrânienne répétée du cortex moteur peut être envisagée pour ses effets à court et moyen terme sur la douleur et la qualité de vie. Les séances en établissement nécessitent une équipe formée et dédiée.",
+        "en": "HAS considers repetitive transcranial magnetic stimulation of the motor cortex an option for short- and medium-term effects on pain and quality of life. Delivery in a healthcare facility requires dedicated, trained staff."
+      },
+      "limits": {
+        "fr": "La HAS traite de la douleur et de la qualité de vie, sans conclusion ici sur le score de Beck.",
+        "en": "HAS addresses pain and quality of life without drawing conclusions here on Beck scores."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "source": "American Gastroenterological Association (AGA)",
+      "edition": "2024",
+      "title": "AGA Clinical Practice Guideline on Fecal Microbiota-Based Therapies for Select Gastrointestinal Diseases",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38395525/",
+      "locator": "Recommendation 7 · Abstract · Results · IBS",
+      "statement": {
+        "fr": "L’AGA suggère de ne pas utiliser la transplantation fécale conventionnelle chez l’adulte avec un syndrome de l’intestin irritable hors essai clinique.",
+        "en": "AGA suggests against conventional faecal microbiota transplantation for adults with IBS outside clinical trials."
+      },
+      "slug": "fecal-microbiota-transplantation",
+      "checked_on": "2026-12-27",
+      "scope": "direct",
+      "limits": {
+        "fr": "Position conditionnelle, sans sélection des patients selon leur transit.",
+        "en": "Conditional guidance without selection by bowel habit."
+      }
+    },
+    {
+      "slug": "gluten-free-diet",
+      "source": "British Society of Gastroenterology (BSG)",
+      "edition": "2021",
+      "title": "British Society of Gastroenterology guidelines on the management of irritable bowel syndrome",
+      "url": "https://socgastro.org.br/novo/wp-content/uploads/2021/08/1214.full_.pdfBRITANICOSII.pdf#page=2",
+      "locator": "Gut 70 · p. 1215, 1227 · Gluten-free diet · PDF pp. 2, 14",
+      "scope": "direct",
+      "statement": {
+        "fr": "La BSG ne recommande pas le régime sans gluten dans le syndrome de l’intestin irritable. Cette recommandation est faible et les preuves de très faible qualité.",
+        "en": "BSG does not recommend a gluten-free diet in IBS. This is a weak recommendation based on very low quality evidence."
+      },
+      "limits": {
+        "fr": "Cette position concerne le syndrome de l’intestin irritable et ne se substitue pas à la prise en charge de la maladie cœliaque.",
+        "en": "This IBS guidance does not address management of coeliac disease."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}
