@@ -105,7 +105,11 @@ async def topic_graph(
             "inference", entity_id, scope, stamp,
             lambda: service.infer_for_entity(entity_id, scope_filter=scope),
         )
-        body = graph_overview(full)
+
+        def store_index(index: bytes) -> None:
+            READINGS.put(reading_key("graph_ranges", entity_id, scope), stamp, index)
+
+        body = graph_overview(full, store_index=store_index if stamp is not None else None)
         READINGS.put(key, stamp, body)
     return Response(content=body, media_type="application/json")
 
@@ -122,11 +126,14 @@ async def topic_evidence(
     """Fetch complete records for the selected group and optional connected group."""
     entity_id = await entity_service.resolve_ref_to_id(entity_ref)
     scope = query.scope_filter
+    stamp = await graph_stamp(service.db)
     full = await _reading_bytes(
-        "inference", entity_id, scope, await graph_stamp(service.db),
+        "inference", entity_id, scope, stamp,
         lambda: service.infer_for_entity(entity_id, scope_filter=scope),
     )
-    return Response(content=graph_evidence(full, snapshot, claim), media_type="application/json")
+    index = READINGS.get(reading_key("graph_ranges", entity_id, scope), stamp)
+    body = graph_evidence(full, snapshot, claim, index=index)
+    return Response(content=body, media_type="application/json")
 
 
 @router.get("/entity/{entity_ref}/rollups", response_model=list[ClaimInference])

@@ -2,11 +2,13 @@
 
 import json
 import time
+from hashlib import sha256
 from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from pydantic_core import to_json
 from sqlalchemy import event, select
 
 from app.api import explain, inferences
@@ -21,12 +23,13 @@ from app.schemas.relation import RelationWrite, RoleRevisionWrite
 from app.schemas.source import SourceWrite
 from app.services import inference_service
 from app.services.entity_service import EntityService
-from app.services.inference import response_cache
-from app.services.inference.graph_projection import graph_overview
+from app.services.inference import graph_projection, response_cache
+from app.services.inference.graph_projection import graph_evidence, graph_overview
 from app.services.inference.read_models import relation_reads
 from app.services.inference.response_cache import ReadingCache, reading_key
 from app.services.relation_service import RelationService
 from app.services.source_service import SourceService
+from app.utils.errors import AppException
 
 
 @pytest.fixture
@@ -111,6 +114,79 @@ def test_graph_preserves_anchor_ambiguity_and_passage_warnings():
     assert edge["direction"] == "neutral"
     assert edge["passage"] == row["passage"]
     assert "transcription_ref" not in edge
+
+
+def test_evidence_ranges_preserve_order_shared_rows_and_revision_identity():
+    first = {"id": "a", "source_id": "doc", "roles": [],
+             "passage": {"excerpt": 'Évaluation },{ "μ"', "revision": "old"}}
+    last = {**first, "id": "z"}
+    reading = {
+        "entity_id": "topic",
+        "claim_inferences": [
+            {"claim_id": "left", "relation_ids": ["z", "a"]},
+            {"claim_id": "right", "relation_ids": ["a"]},
+            {"claim_id": "missing", "relation_ids": ["unknown"]},
+            {"claim_id": "duplicate", "relation_ids": ["z"]},
+            {"claim_id": "duplicate", "relation_ids": ["a"]},
+            {"claim_id": "ambiguous", "relation_ids": ["dup"]},
+        ],
+        "relations_by_kind": {"one": [first, {**first, "id": "dup"}],
+                              "two": [last, {**last, "id": "dup"}]},
+    }
+    body = to_json(reading)
+    snapshot = sha256(body).hexdigest()
+    indices = []
+    graph_overview(body, store_index=indices.append)
+    index, = indices
+    for keys in (["right", "left"], ["right", "right"]):
+        detail = graph_evidence(body, snapshot, keys, index=index)
+        assert detail == graph_evidence(body, snapshot, keys)
+        assert json.loads(detail)["rows"] == ([first, last] if "left" in keys else [first])
+    for key, status in (("missing", 409), ("duplicate", 404), ("ambiguous", 409)):
+        for ranges in (None, index):
+            with pytest.raises(AppException) as exc:
+                graph_evidence(body, snapshot, [key], index=ranges)
+            assert exc.value.status_code == status
+
+    changed = body.replace(b'"old"', b'"new revision"')
+    with pytest.raises(AppException) as exc:
+        graph_evidence(changed, snapshot, ["right"], index=index)
+    assert exc.value.status_code == 409
+    updated = sha256(changed).hexdigest()
+    assert graph_evidence(changed, updated, ["right"], index=index) == graph_evidence(
+        changed, updated, ["right"]
+    )
+    # Noncanonical documents still resolve through the complete reading.
+    formatted = json.dumps(reading, indent=2).encode()
+    graph_overview(formatted, store_index=indices.append)
+    assert indices == [index]
+
+
+async def test_evidence_uses_cached_ranges_only_for_matching_reading(graph, monkeypatch):
+    client, reading, cache, state, _, _ = graph
+    url = f"/api/inferences/entity/{reading.entity_id}/graph"
+    snapshot = (await client.get(url)).json()["snapshot"]
+    params = {"claim": [c.claim_id for c in reading.claim_inferences], "snapshot": snapshot}
+    key = reading_key("graph_ranges", reading.entity_id, None)
+    index = cache.get(key, state["stamp"])
+    full = cache.get(reading_key("inference", reading.entity_id, None), state["stamp"])
+    assert index and full
+    assert cache.get(reading_key("graph_ranges", reading.entity_id, {"population": "a"}),
+                     state["stamp"]) is None
+    decoded = []
+    decode = graph_projection.from_json
+
+    def trace(data):
+        decoded.append(data)
+        return decode(data)
+
+    monkeypatch.setattr(graph_projection, "from_json", trace)
+    result = await client.get(url + "/evidence", params=params)
+    assert result.status_code == 200 and index in decoded and full not in decoded
+    # Invalidate just the index. The endpoint must still work without it.
+    assert cache.get(key, state["stamp"] + 1) is None
+    assert (await client.get(url + "/evidence", params=params)).content == result.content
+    assert full in decoded
 
 
 async def test_progressive_graph_and_bounded_evidence(graph):

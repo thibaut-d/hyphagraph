@@ -23,9 +23,13 @@ available the research graph reuses it for this topic.
   independent of review status and the document and excerpt hashes.
 
 Both views inherit the existing graph stamp, visibility rules and bounded reading cache.
-The overview consumes space in that cache. Selecting evidence still incurs a server-side
-scan of the full serialized reading on each request. Measure cache misses, peak memory
-and concurrent use separately from client transfer costs when sizing a deployment.
+The overview and its optional row offsets share the existing byte limit with the
+full response. Building the overview locates complete, byte-identical serialized
+rows in source order. The index contains identifiers and positions only. Each
+selection hashes the current full response before using any offsets. If the
+index is absent, evicted, or belongs to another snapshot, selection reads the
+current full response. Ambiguous or missing evidence still fails the request.
+Measure cold projection, cache misses and concurrent use separately from transfer costs.
 
 ## Two levels of overlap
 
