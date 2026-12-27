@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixture } from './studyFixture';
-import { loadStudy, studyFlags, studyTopics as catalogue } from '../studyReading';
+import { loadStudy, studyFlags, studyNotices, studyTopics as catalogue } from '../studyReading';
 import { studyFor, studyTopics } from './allStudies';
 import selections from '../studySelections.json';
 import suite5 from '../studySelectionsSuite5.json';
@@ -64,6 +64,44 @@ describe('Documentary selections', () => {
       'mismatch',
     );
   });
+  it('keeps the exact results, articles, anchors and contextual references across batches 0–33', () => {
+    const studies = studyTopics().filter((_, i) => catalogue()[i].batch <= 33);
+    expect(studies).toHaveLength(242);
+    const pins = studies.flatMap((t) => t.results);
+    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(484);
+    expect(new Set(pins.map((pin) => pin.pmid)).size).toBe(75);
+    expect(new Set(pins.map((pin) => pin.pmcid + '#' + pin.block)).size).toBe(164);
+    for (const study of studies.slice(42)) {
+      const entries = study.guidance.entries.filter((e) => e.slug === study.slug);
+      expect(entries).toMatchObject([{ scope: 'context' }]);
+      if (catalogue().find((t) => t.slug === study.slug)?.batch === 24) {
+        expect(entries[0].locator).toBe('CG61 · p. 12 · 1.1.1.4');
+        expect(entries[0].url).toMatch(/#page=12$/);
+      }
+    }
+  });
+  it.each(['fr', 'en'] as const)(
+    'shows each caution once per section while keeping every flag (%s)',
+    (lang) => {
+      const added = studyTopics().filter(
+        (_, i) => catalogue()[i].batch >= 14 && catalogue()[i].batch <= 33,
+      );
+      expect(added.flatMap((study) => study.alerts ?? [])).toHaveLength(208);
+      for (const study of added) {
+        expect(studyFlags(study).flagged).toBe(true);
+        const notices = studyNotices(study, lang);
+        expect(notices[0]).toBe(study.limits[lang]);
+        for (const alert of study.alerts!)
+          expect(notices.filter((text) => text === alert[lang])).toHaveLength(1);
+      }
+      const discordant = added.find((study) => study.slug === 'pain-response')!;
+      expect(studyFlags(discordant).correction).toBeUndefined();
+      expect(studyNotices(discordant, lang)).toEqual([expect.stringContaining('32364348')]);
+      const alert = { fr: discordant.limits.fr, en: 'A different caution' };
+      const changed = { ...discordant, alerts: [alert] };
+      expect(studyNotices(changed, lang)).toHaveLength(lang === 'fr' ? 1 : 2);
+    },
+  );
   it('keeps unique topics and the original six in order', () => {
     const topics = studyTopics().filter((_, i) => catalogue()[i].batch <= 13);
     expect(topics).toHaveLength(42);
