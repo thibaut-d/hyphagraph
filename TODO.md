@@ -1,6 +1,6 @@
 ## Integrate the research migrations · 27 December 2026
 
-UX-DEC-16 in progress · Work only on `codex/december-ux-integration` from
+UX-DEC-16 · Work only on `codex/december-ux-integration` from
 `09d97cc`. Research snapshot `f9ba53f` contains 055_selection_readings and
 056_reading_support. Join these to 059 without changing either ancestry.
 Reconcile service, API, reviewer UI and translations. Check the research
@@ -42,13 +42,32 @@ adding private suggestions to two selections. No new generation.
   limits and their originals showed no differences. 88 backend tests,
   TypeScript, targeted ESLint and Ruff passed. This compatibility check
   neither runs the other branch's migration nor integrates its API.
-- [ ] UX-DEC-16 · `backend/alembic/versions/059_checks_corrections.py:4`
+- [x] UX-DEC-16 · `backend/alembic/versions/059_checks_corrections.py:4`
   and `backend/app/services/research_review.py:426`. Research at `8aecf3f`
   now has another migration head, `056_reading_support`. Reconcile cleared
   reading citations with archived AI provenance and scoped review, retaining
   the private boundary. Test both migration paths, source changes and the
   anonymous response before any rollout. Coordinate with ALG-CORE-24,
   which is changing those same review and revision contracts.
+  Result · `d8ccff9`, `b84ce67` and `3f9129f` bring the integration to
+  061_selection_editions with the committed source tracking and the prior
+  review link. 1,347 backend tests, 139 UI tests, TypeScript, targeted
+  ESLint and Vite passed with the existing bundle warning. The edited
+  version retains both its source run and a private citation. Verified
+  anonymous reading and reviewer attribution in FR and EN at 320, 390
+  and 1280 px in Chrome. The Research deployment described below applies
+  only to its own 057 schema. This combined branch is local.
+  Data preservation · Populated four fresh PostgreSQL databases with
+  their own earlier code at `f9ba53f`, `09d97cc`, `d8ccff9` and `c0ab420`.
+  Ordered fingerprints of every original application column matched
+  after upgrading all 341 fixture rows. Identical 378 columns, 131 indexes
+  and 136 constraints on each path. The temporary server was stopped.
+- [ ] UX-DEC-17 · `backend/scripts/prepare_physician.py:39`. Integrate
+  the physician session's recorded `e534eb54` only. Recheck all six HAS
+  responses and three bilingual examples against their archived prompts
+  and PDF editions on 061. Keep background evidence outside the research
+  vote and public approval. Use disposable files and the existing mock
+  provider. Leave the ongoing JAN-02n picker in its owner's worktree.
 
 ## Recorded proposals and scoped review · 27 December 2026
 
@@ -207,11 +226,15 @@ reviewer's declaration for a qualification.
   Expiry, revocation, inactive accounts, old decisions and replacements
   cannot support a current validation. Requests for changes remain available.
 
-## Reassessment after a publication revision · implementation plan
+## Reassessment after a publication revision · 27 December 2026 UTC
 
-- [ ] ALG-CORE-24 · Track the source editions of new private selections. Compare the retained and omitted evidence of submitted reviews against current revisions in batches. Respect private draft visibility, distinguish changed records from scientific conclusions, and keep the original evidence inspectable.
-- [ ] ALG-CORE-25 · Group work by publication in Prepare and Review. Show affected selections, accessible card versions and cited sections. Prevent reuse of stale decisions. Let the owner start a new private revision for a fresh review while preserving the original and leaving outdated interpretations behind.
-- [ ] ALG-CORE-26 · Test new editions, missing evidence, permissions, concurrency, immutable history and a mobile rehearsal on real acupuncture material. Simulate the change outside the public corpus. Verify dev before promotion and perform read-only checks on the public site.
+- [x] ALG-CORE-24 · [Source edition baseline](docs/architecture/DATABASE_SCHEMA.md#selection-source-editions-057). New private selections remember confirmed source versions. Review boundaries retain selected and omitted evidence. Batch the comparison by authorized revision and publication. Unknown historical baselines remain unknown.
+- [x] ALG-CORE-25 · [Reassessment](docs/product/UX.md#reassessing-work-after-a-publication-changes). Group affected work in Prepare and Review. Count the latest visible selection once, limit cards to the viewer's grants, mark affected citations and keep prior decisions read-only. Recheck the editions before starting an owner-only private successor. Leave changed interpretations and all decisions in history. Require manual selection if selected findings change or sources are unavailable.
+- [x] ALG-CORE-26 · 1,311 backend tests, including actual source revision changes, a pinned correction, omitted context, concurrent versions and reversible migration. 89 research UI tests, targeted ESLint, TypeScript, Vite (large chunk warning) and Ruff. Mobile rehearsal caught the French zero-card pluralization issue. The corrected label is covered for counts zero, one and two in both languages.
+
+Protected dev · Replayed the stored 21 to 24 December import change for Zheng et al. (2022), PMID 35140516, only in disposable users' private baselines. No change to scientific rows or external publishers. The imported text changed from 1,797 to 5,489 characters. The pain extraction revision remained identical. The author's two selections (sleep and pain) included one submitted card. The reviewer saw only the pain selection. Checked the affected limitations, read-only state, private successor, access to the old citation, queue counts and fresh submission for review. Removed all temporary accounts and records. No human or clinical validation.
+
+Deployment · Protected dev then public `demo-20261227-145144` at `6a92e6b25609b79172cb3258c54e50b9c78399ce` on `codex/research-integration`, schema 056 → 057. Compared row counts and content fingerprints across seven scientific and eight research/editorial tables, excluding only the new nullable column. No changes to existing rows (3,430 sources, 8,524 source revisions, 27,140 relations). All eight workflow tables empty before and after. Public containers healthy. Read the full archive `hyphagraph-20261227T145215Z-pre-demo-20261227-145144.dump` with pg_restore. Previous deployment `demo-20261227-142740`. Preserve subsequent writes and edition baselines before any downgrade. Public Chrome checks were read-only in FR/EN at 320, 390, 820 and 1366 px. Verified pain and sleep coordinates, return to graph, login and HTTP 401 on private resources.
 
 ## From a reviewed suggestion to a cited practitioner draft · 27 December 2026 UTC
 
