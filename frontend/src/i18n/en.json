@@ -295,6 +295,8 @@
   },
   "practitionerCard": {
     "title": "Practitioner card",
+    "changedFields": "Fields changed since the AI proposal",
+    "unchanged": "The text matches the original AI proposal.",
     "graph": "Graph version {{number}}",
     "revision": "Text version {{number}}",
     "inbox": {

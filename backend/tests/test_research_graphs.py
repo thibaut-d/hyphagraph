@@ -1110,6 +1110,7 @@ async def test_personal_declaration_before_058_is_history_only(graph_case, db_se
     await db_session.commit()
     card = (await client.get(root, headers=reviewer)).json()["cards"][0]
     assert card["decision"]["human_confirmed"] and not card["qualification_current"]
+    assert card["ai_model"] is None and card["ai_changed_fields"] is None
     assert (await client.get(PUBLIC + "diagnosis")).json()[0]["validated_at"] is None
     headers = await _admin_headers(db_session)
     late = await client.post(
@@ -1328,12 +1329,16 @@ async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
     assert saved["wording"] == "Texte modifié" and saved["ai_run_id"] == run["run_id"]
     assert record.proposal["card"]["wording"] == "Sommeil amélioré."
     assert saved["suggested_entry"] == "treatment"
+    assert saved["ai_model"] == run["model"]
+    assert saved["ai_changed_fields"] == ["wording"]
+    assert (await client.get(path, headers=reviewer)).json()["cards"] == []
     cards = path + "/cards"
     publish = dict(action="publish", draft_id=saved["id"], entry="treatment", replaces=None)
     assert (await client.post(cards, headers=owner, json=publish)).status_code == 201
     response = await client.get(PUBLIC + "treatment")
     [public] = response.json()
     assert public["origin"] == "ai" and public["model"] == "test-model"
+    assert "ai_changed_fields" not in public and "ai_model" not in public
     assert not public["validated_at"] and public["wording"] == "Texte modifié"
     assert public["evidence"][0]["passage"]["excerpt"] == entry.passage.excerpt
     assert run["run_id"] not in response.text and "Sommeil amélioré." not in response.text
@@ -1370,7 +1375,19 @@ async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
     assert (await client.get("/api/physician/publications?topic=" + public["topic"])).json()[0][
         "validated_at"
     ] is None
-    historical = (await client.get(path, headers=reviewer)).json()["cards"][0]
+    provider.generate.return_value = LLMResponse(
+        content=raw.replace("Sommeil amélioré.", "Proposition privée ultérieure."),
+        model="later-model",
+        usage={},
+    )
+    later = (await client.post(url, headers=owner, json=command)).json()
+    assert later["run_id"] != run["run_id"]
+    shared = await client.get(path, headers=reviewer)
+    historical = shared.json()["cards"][0]
+    assert historical["ai_model"] == run["model"]
+    assert historical["ai_changed_fields"] == ["wording"]
+    assert "Sommeil amélioré." not in shared.text and "later-model" not in shared.text
+    assert "Proposition privée ultérieure." not in shared.text
     assert historical["decision"]["human_confirmed"] and not historical["qualification_current"]
     late = await client.post(
         _check_path(submission), headers=admin_headers, json=_document(graph_case, saved)
@@ -1379,6 +1396,9 @@ async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
     edit = dict(CARD, previous=saved["id"], wording="New wording")
     second = (await client.post(cards, headers=owner, json=edit)).json()["cards"][0]
     assert second["ai_run_id"] == run["run_id"]
+    assert second["ai_model"] == run["model"]
+    assert second["ai_changed_fields"] == ["question", "scope", "wording", "limits"]
+    assert (await client.get(path, headers=reviewer)).json()["cards"] == [historical]
     replace = dict(publish, entry="followup", draft_id=second["id"], replaces=public["id"])
     assert (await client.post(cards, headers=owner, json=replace)).status_code == 201
     assert (await client.get(PUBLIC + "treatment")).json() == []
@@ -1390,9 +1410,9 @@ async def test_private_ai_preparation_tracks_real_graph_and_edited_card(
     revise = dict(action="revise", draft_id=second["id"], reason="Review again")
     assert (await client.post(cards, headers=reviewer, json=revise)).status_code == 201
     assert (await client.get(PUBLIC + "followup")).json() == []
-    third = (
-        await client.post(cards, headers=owner, json=dict(card, previous=second["id"]))
-    ).json()["cards"][0]
+    restored = dict(card, previous=second["id"], wording=run["proposal"]["card"]["wording"])
+    third = (await client.post(cards, headers=owner, json=restored)).json()["cards"][0]
+    assert third["ai_model"] == run["model"] and third["ai_changed_fields"] == []
     last = (
         await client.post(cards, headers=owner, json=dict(publish, draft_id=third["id"]))
     ).json()["publication"]

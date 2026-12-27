@@ -459,7 +459,7 @@ function Attribution({ card }: { card: CardRevision }) {
   const { t, i18n } = useTranslation();
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
   return (
-    <Box component="details">
+    <Box component="details" sx={{ overflowWrap: 'anywhere' }}>
       <Box component="summary" sx={{ cursor: 'pointer', color: 'primary.main', py: 1 }}>
         {t('reviewGraph.trace')}
       </Box>
@@ -468,9 +468,21 @@ function Attribution({ card }: { card: CardRevision }) {
         {card.author_id ?? t('reviewGraph.removed')}
       </Typography>
       {card.ai_run_id && (
-        <Typography variant="body2">
-          {t('preparation.run')} · {card.ai_run_id}
-        </Typography>
+        <>
+          <Typography variant="body2">
+            {t('preparation.run')} · {card.ai_model && `${card.ai_model} · `}
+            {card.ai_run_id}
+          </Typography>
+          {card.ai_changed_fields && (
+            <Typography variant="body2">
+              {card.ai_changed_fields.length
+                ? t(key + 'changedFields') +
+                  ' · ' +
+                  card.ai_changed_fields.map((field) => t(key + field)).join(', ')
+                : t(key + 'unchanged')}
+            </Typography>
+          )}
+        </>
       )}
       {card.decision && (
         <Typography variant="body2">

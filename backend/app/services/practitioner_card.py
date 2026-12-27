@@ -19,6 +19,7 @@ from app.schemas.research_review import (
     CardCommand,
     CardRevision,
     CardStage,
+    CardText,
     DecideCard,
     EditorialRecord,
     PublicationRef,
@@ -73,6 +74,8 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             PractitionerDraft,
             EditorialDecision,
             PhysicianRun.proposal["entry"].as_string(),
+            PhysicianRun.model,
+            PhysicianRun.proposal["card"],
             PractitionerDraft.id.in_(checked),
         )
         .outerjoin(PhysicianRun, PhysicianRun.id == PractitionerDraft.ai_run_id)
@@ -87,6 +90,12 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             number=draft.number,
             clearance_id=clearance,
             ai_run_id=draft.ai_run_id,
+            ai_model=model,
+            ai_changed_fields=[
+                field for field in CardText.model_fields if getattr(draft, field) != original[field]
+            ]
+            if original is not None
+            else None,
             suggested_entry=entry,
             author_id=draft.author_id,
             question=draft.question,
@@ -106,7 +115,7 @@ async def history(db: AsyncSession, actor: UUID, clearance: UUID) -> list[CardRe
             if decision
             else None,
         )
-        for draft, decision, entry, qualified in rows
+        for draft, decision, entry, model, original, qualified in rows
     ]
 
 

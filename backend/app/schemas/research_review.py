@@ -107,6 +107,8 @@ class CardRevision(CardText):
     qualification_current: bool = False
     suggested_entry: Entry | None = None
     ai_run_id: UUID | None = None
+    ai_model: str | None = None
+    ai_changed_fields: list[Literal["question", "scope", "wording", "limits"]] | None = None
     id: UUID
     number: int
     clearance_id: UUID

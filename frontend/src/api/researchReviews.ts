@@ -24,6 +24,8 @@ export interface CardRevision extends CardText {
   qualification_current?: boolean;
   suggested_entry?: CareEntry | null;
   ai_run_id?: string | null;
+  ai_model?: string | null;
+  ai_changed_fields?: (keyof CardText)[] | null;
   id: string;
   clearance_id: string;
   number: number;

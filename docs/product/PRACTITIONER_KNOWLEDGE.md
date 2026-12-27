@@ -38,6 +38,7 @@ The suggested topic groups as many eligible results from the publication as poss
 2. Enter a documentary question and choose **Préparer avec l’IA**. This sends the question, language and the selected excerpts with their direction and scope notes to the configured provider. Keep personal data out of the question. Opening the dossier again retrieves the latest run without another model call.
 3. Check the proposed entry, sentences and limits. Expand **Voir la source** to compare a quote with the publication or locate its exact revision in the hypergraph. Matching a quotation checks its origin only. It cannot certify the proposed interpretation.
 4. After the existing evidence clearance, use **Remplir les champs avec ce brouillon** in the editor. Edits create private revisions linked to the original run. Neither generation nor a review decision publishes the card.
+5. Expand the attribution on a saved version to see its model, run and the fields that differ from that run’s proposal. Returning a field to its original value removes it from this list. The assigned reviewer sees this comparison only for submitted versions. The original private proposal stays with the author. A match says nothing about the accuracy of the text.
 
 The authenticated `GET` and `POST` routes under `/api/research-graphs/{id}/versions/{number}/preparation` require [migration 054](../architecture/DATABASE_SCHEMA.md#private-physician-preparations-054). The public physician examples are separate.
 

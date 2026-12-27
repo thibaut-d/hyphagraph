@@ -295,6 +295,8 @@
   },
   "practitionerCard": {
     "title": "Fiche praticien",
+    "changedFields": "Champs modifiés depuis la proposition de l’IA",
+    "unchanged": "Le texte reprend la proposition de l’IA sans modification.",
     "graph": "Graphe, version {{number}}",
     "revision": "Texte, version {{number}}",
     "inbox": {

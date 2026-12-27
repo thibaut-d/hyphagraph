@@ -233,6 +233,37 @@ async function cardPage(data: ReviewDetail) {
 
 describe('practitioner wording', () => {
   beforeEach(() => vi.clearAllMocks());
+  it('shows the linked model and edited field names without fetching a private proposal', async () => {
+    await cardPage({
+      ...clearance,
+      card_stage: 'submitted',
+      cards: [
+        {
+          ...draft,
+          ai_run_id: 'first-run',
+          ai_model: 'recorded-model',
+          ai_changed_fields: ['wording', 'limits'],
+        },
+      ],
+    });
+    fireEvent.click(screen.getByText('reviewGraph.trace', { selector: 'summary' }));
+    expect(screen.getByText(/recorded-model · first-run/)).toBeVisible();
+    expect(
+      screen.getByText(
+        'practitionerCard.changedFields · practitionerCard.wording, practitionerCard.limits',
+      ),
+    ).toBeVisible();
+    expect(researchGraphs.preparation).not.toHaveBeenCalled();
+  });
+  it('distinguishes unchanged AI wording from an unavailable comparison', async () => {
+    await cardPage({
+      ...clearance,
+      card_stage: 'submitted',
+      cards: [{ ...draft, ai_run_id: 'run', ai_model: 'recorded-model', ai_changed_fields: [] }],
+    });
+    fireEvent.click(screen.getByText('reviewGraph.trace', { selector: 'summary' }));
+    expect(screen.getByText('practitionerCard.unchanged')).toBeVisible();
+  });
   it('lets the author edit AI wording without detaching the original run', async () => {
     const author = { ...clearance, received: false, author_id: 'viewer', reviewer_id: 'peer' };
     const card = { question: 'Sleep?', scope: 'Adults', wording: 'Initial', limits: 'One study' };
@@ -363,6 +394,8 @@ describe('practitioner wording', () => {
       ],
     });
     expect(screen.getByText('qualification.historical')).toBeVisible();
+    expect(screen.queryByText('practitionerCard.unchanged')).toBeNull();
+    expect(screen.queryByText(/practitionerCard.changedFields/)).toBeNull();
     expect(screen.getByText('care.warning')).toBeVisible();
     expect(screen.getByText('Document checked')).toBeVisible();
   });

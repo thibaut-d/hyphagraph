@@ -1,3 +1,40 @@
+## Recorded proposals and scoped review · 27 December 2026
+
+- [x] UX-DEC-12 · `backend/app/services/physician_preparation.py:254` and
+  `backend/app/services/research_review.py:426`. Check JAN-02e independently
+  with the integrated reviewer rules. Copy the archived outputs and scientific
+  snapshot read-only. Rebuild selections and match prompts, exact passages,
+  source revisions and generated text. Check the original after an edit and
+  qualification, withdrawal and replacement on disposable accounts. Keep
+  automatic and abstract-only matches private. Check for ambiguous quotations
+  and lost run attribution. Verify targeted tests and repeat the offline run
+  after fixes. No provider, deployment, human verification or shared writes.
+  The physician branch owns the corpus run and its preparation changes.
+  First archive on the prompt of `67cf089` · Five exact request hashes and
+  responses, 11 citations against original texts. Three private holds and
+  two simulated review cycles with revocation and replacement. The first
+  abstract gave the same comparator for two findings. See JAN-02j below.
+  Separate KW-11 replay on a private copy matched all 18 archived rows.
+- [x] UX-DEC-13 · `frontend/src/components/research/PractitionerCard.tsx:470`
+  and `backend/app/services/practitioner_card.py:65`. Trace currently gives
+  only an ID. Show the recorded model and changed field names on each visible
+  revision. Compare with that revision's linked proposal, even after a later
+  generation. Test private visibility, submissions, unchanged text and edits,
+  legacy and manual cards, FR/EN wrapping and unchanged anonymous responses.
+  Never share raw generation, private wording or prior unsubmitted versions.
+  Result · Two API scenarios and 17 review UI tests passed, TypeScript,
+  ESLint, Ruff and Vite passed with existing tooling and bundle warnings.
+  Checked both languages at 320, 390 and 1280 px in offline Chrome with
+  archived wording and simulated review. Returning to the original text
+  clears the difference list. Later private runs stay private.
+- [ ] UX-DEC-14 · `backend/app/services/physician_preparation.py:196`.
+  Integrate the physician session's committed `6e04170` on this branch
+  only. Replay the final five responses under their exact prompt hashes
+  with UX-DEC-13. Verify rejection of the old ambiguous quote, distinction
+  between repeated endpoints, privacy after edits and scoped review, test
+  the two clients and repeat the French presentation on simulated displays.
+  A browser rehearsal cannot close JAN-05b on physical equipment.
+
 ## Document originals and scoped review · 27 December 2026
 
 - [x] UX-DEC-11 · `backend/app/services/research_review.py:438`. Integrate
