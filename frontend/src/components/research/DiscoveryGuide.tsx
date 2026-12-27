@@ -18,6 +18,8 @@ import {
   type Language,
 } from './discovery';
 import { discoveryCopy } from './discoveryCopy';
+import physicianFacets from './physicianFacets.json';
+import { physicianExplanation } from './physicianReading';
 import type { StudyEntry } from './studyReading';
 import { ConsultationGuide, ConsultationLink } from './ConsultationGuide';
 import styles from './DiscoveryGuide.module.css';
@@ -84,6 +86,7 @@ export function DiscoveryGuide({
     invalid,
   } = discoveryView(params);
   const x = discoveryCopy(lang, physician);
+  const facetLabels: typeof facetNames = physician ? physicianFacets : facetNames;
   const start = discoveryPath(physician);
   const root = !(area || goal || facet);
   const first = needFirst ? 'need' : undefined;
@@ -148,7 +151,7 @@ export function DiscoveryGuide({
     (facet
       ? facet === 'all'
         ? x.all
-        : facetNames[facet][lang]
+        : facetLabels[facet][lang]
       : area && goal
         ? needFirst
           ? areaName
@@ -251,6 +254,7 @@ export function DiscoveryGuide({
   const list = (items: StudyEntry[]) => <div className={styles.card}>{renderQuestions(items)}</div>;
   const questions = routes.filter((item) => item.area === area);
   const grouping = !facet && results.length > 10 && facets.size > 1;
+  const studyOnly = physician && !results.some((entry) => physicianExplanation(entry.slug));
   const shortcut = !!area && !physician && graphCard;
   const themeJump = (
     <button
@@ -370,7 +374,15 @@ export function DiscoveryGuide({
       {trail}
       {!goal && !facet && consult}
       <div className={styles.sectionTitle}>
-        <h3>{grouping ? x.refine : x.results}</h3>
+        <h3>
+          {grouping
+            ? x.refine
+            : studyOnly
+              ? lang === 'fr'
+                ? 'Ce que les études ont mesuré'
+                : 'What the studies measured'
+              : x.results}
+        </h3>
       </div>
       {grouping ? (
         <div className={styles.panel}>
@@ -382,7 +394,7 @@ export function DiscoveryGuide({
                 className={styles.row}
                 to={discoveryPath(physician, { area, goal, first, facet: id })}
               >
-                <span>{facetNames[id][lang]}</span>
+                <span>{facetLabels[id][lang]}</span>
                 <small>{x.count(size)}</small>
                 <Next />
               </Link>
@@ -399,6 +411,7 @@ export function DiscoveryGuide({
       ) : (
         list(results)
       )}
+      {physician && studyOnly && !grouping && !!goal && consult}
       {shortcut}
     </>,
   );

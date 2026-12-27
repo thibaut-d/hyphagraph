@@ -1,6 +1,7 @@
 import type { CareEntry, PhysicianExample } from '../../api/physicianExamples';
 import { studyTopics } from './studyReading';
 import { studySubject } from './studySubject';
+import { physicianExplanation } from './physicianReading';
 import { extended } from 'virtual:study-catalogue';
 
 // These terms only link to a question. studyReading still checks the exact
@@ -95,10 +96,13 @@ function matchesTokens(tokens: string[], terms: string[]) {
 
 // Normalize long bilingual labels once, only when the visitor starts searching.
 const searchable = new WeakMap<object, string[]>();
-function studyTerms(study: ReturnType<typeof studyTopics>[number]) {
-  let terms = searchable.get(study);
+const clinicalSearch = new WeakMap<object, string[]>();
+function studyTerms(study: ReturnType<typeof studyTopics>[number], physician: boolean) {
+  const index = physician ? clinicalSearch : searchable;
+  let terms = index.get(study);
   if (!terms) {
     const { slug, question } = study;
+    const clinical = physician ? physicianExplanation(slug)?.question : undefined;
     terms = words(
       [
         slug,
@@ -108,14 +112,16 @@ function studyTerms(study: ReturnType<typeof studyTopics>[number]) {
         studySubject(slug, 'en'),
         question.fr,
         question.en,
+        clinical?.fr,
+        clinical?.en,
       ].join(' '),
     );
-    searchable.set(study, terms);
+    index.set(study, terms);
   }
   return terms;
 }
 
-export function matchingStudies(query: string, ids: string[]) {
+export function matchingStudies(query: string, ids: string[], physician = false) {
   if (!query) return [];
   const tokens = searchTokens(query).filter(
     (word) =>
@@ -124,7 +130,7 @@ export function matchingStudies(query: string, ids: string[]) {
       ),
   );
   return studyTopics().filter(
-    (study) => ids.includes(study.entity) || matchesTokens(tokens, studyTerms(study)),
+    (study) => ids.includes(study.entity) || matchesTokens(tokens, studyTerms(study, physician)),
   );
 }
 

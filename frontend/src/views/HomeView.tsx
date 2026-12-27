@@ -37,7 +37,8 @@ import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
 import { DiscoveryGuide } from '../components/research/DiscoveryGuide';
 import { discoverySelection } from '../components/research/discoveryLinks';
-import { areas, discoveryPath } from '../components/research/discovery';
+import { areas, discoveryPath, tagged } from '../components/research/discovery';
+import { physicianExplanation } from '../components/research/physicianReading';
 import { studyTopics } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
 import { studySubject } from '../components/research/studySubject';
@@ -184,7 +185,9 @@ function ResearchHome() {
   const searchPath = '/search?q=' + encodeURIComponent(input.trim());
   const term = input.trim();
   const ready =
-    !entities.loading && term === query && entities.data?.query === query &&
+    !entities.loading &&
+    term === query &&
+    entities.data?.query === query &&
     entities.data.consultation === consultation
       ? entities.data
       : null;
@@ -194,6 +197,7 @@ function ResearchHome() {
       ? matchingStudies(
           term,
           suggestions.map((item) => item.id),
+          physician,
         )
       : [];
   const concepts = suggestions.filter(
@@ -223,7 +227,7 @@ function ResearchHome() {
       : [];
   // Keep the catalogue query separate from q, which triggers a graph search.
   const filter = catalogueOpen && catalogue.length ? catalogueText.trim() : '';
-  const matched = filter && new Set(matchingStudies(filter, []).map((s) => s.entity));
+  const matched = filter && new Set(matchingStudies(filter, [], physician).map((s) => s.entity));
   const visibleQuestions = matched ? catalogue.filter((s) => matched.has(s.entity)) : catalogue;
   function setCatalogue(value: string | null) {
     // Router transitions can lag behind successive keystrokes.
@@ -234,6 +238,8 @@ function ResearchHome() {
     setParams(next, { replace: true, preventScrollReset: true });
   }
   function questionLink(study: (typeof catalogue)[number]) {
+    const lang = isFrench ? 'fr' : 'en';
+    const explanation = physician && !catalogueOpen ? physicianExplanation(study.slug) : null;
     const subject =
       studySubject(study.slug, language) ??
       suggestions.find((item) => item.id === study.entity)?.label;
@@ -247,13 +253,62 @@ function ResearchHome() {
       ...(!physician ? { view: 'question' } : {}),
     });
     return (
-      <RouterLink key={study.slug} to={'/?' + link}>
+      <RouterLink key={study.slug} to={'/?' + link} onClick={chooseLocalResult}>
         <span>
-          {subject && <strong>{subject}</strong>}
-          <span>{study.question[language === 'fr' ? 'fr' : 'en']}</span>
+          {explanation ? (
+            <>
+              {term && <span>{areas[tagged(study).area][lang]}</span>}
+              <strong>{explanation.question[lang]}</strong>
+            </>
+          ) : physician && !catalogueOpen ? (
+            <strong>{subject ?? study.question[lang]}</strong>
+          ) : (
+            <>
+              {subject && <strong>{subject}</strong>}
+              <span>{study.question[lang]}</span>
+            </>
+          )}
         </span>
         <Next />
       </RouterLink>
+    );
+  }
+  function questionList(entries: typeof questions) {
+    const readings = physician
+      ? entries.filter((entry) => physicianExplanation(entry.slug))
+      : entries;
+    const measures = physician ? entries.filter((entry) => !physicianExplanation(entry.slug)) : [];
+    return (
+      <>
+        {readings.length > 0 && <QuestionLinks>{readings.map(questionLink)}</QuestionLinks>}
+        {measures.length > 0 && (
+          <Box
+            component="details"
+            key={params.toString()}
+            data-study-details=""
+            sx={{
+              py: 0.5,
+              '& > summary': {
+                color: 'primary.main',
+                cursor: 'pointer',
+                fontWeight: 600,
+                minHeight: 44,
+                py: 1.25,
+              },
+            }}
+          >
+            <summary>
+              {isFrench ? 'Détails des études' : 'Study details'} ({measures.length})
+            </summary>
+            <Typography variant="body2" color="text.secondary" sx={{ pb: 1 }}>
+              {isFrench
+                ? 'Ces résultats portent sur des mesures précises. Ouvrez une mesure pour voir ce qui a été comparé et retrouver la publication.'
+                : 'These are individual study measures. Select one to see what was compared and open the original paper.'}
+            </Typography>
+            <QuestionLinks>{measures.map(questionLink)}</QuestionLinks>
+          </Box>
+        )}
+      </>
     );
   }
   return (
@@ -322,7 +377,7 @@ function ResearchHome() {
         <DiscoveryGuide
           physician={physician}
           lang={isFrench ? 'fr' : 'en'}
-          renderQuestions={(items) => <QuestionLinks>{items.map(questionLink)}</QuestionLinks>}
+          renderQuestions={questionList}
           guidance={
             <Stack spacing={2}>
               <PhysicianNeeds />
@@ -363,7 +418,12 @@ function ResearchHome() {
               textWrap: 'balance',
             }}
           >
-            {t('physicianFind.browseMore')}&nbsp;({catalogue.length})
+            {physician
+              ? isFrench
+                ? 'Catalogue détaillé des études'
+                : 'Detailed study catalogue'
+              : t('physicianFind.browseMore')}
+            &nbsp;({catalogue.length})
           </Box>
           {catalogueOpen && (
             <Stack sx={{ pt: 1, pb: 1.5 }} gap={1}>
@@ -445,7 +505,22 @@ function ResearchHome() {
           physician={physician}
         />
       )}
-      {questions.length > 0 && (
+      {questions.length > 0 && physician && (
+        <SectionCard
+          title={
+            questions.some((entry) => physicianExplanation(entry.slug))
+              ? isFrench
+                ? 'Pour la consultation'
+                : 'For the consultation'
+              : isFrench
+                ? 'Ce que les études ont mesuré'
+                : 'What the studies measured'
+          }
+        >
+          {questionList(questions)}
+        </SectionCard>
+      )}
+      {questions.length > 0 && !physician && (
         <SectionCard title={t('physicianFind.questions')} subtitle={t('physicianFind.hint')}>
           <QuestionLinks>{questions.slice(0, 8).map(questionLink)}</QuestionLinks>
           {questions.length > 8 && (

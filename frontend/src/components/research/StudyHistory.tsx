@@ -6,6 +6,7 @@ import { topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import { ArticlePassage } from './ArticlePassage';
 import { StudyAnchorNotice } from './StudyAnchorNotice';
+import { physicianEdition, physicianExplanation } from './physicianReading';
 import { opposed } from './researchSelection';
 import { studyFlags, studyNotices, type StudyReading } from './studyReading';
 import fr from './studyHistory.fr.json';
@@ -288,6 +289,7 @@ function HistoryBody({
   const [params] = useSearchParams();
   const base = '/?' + topicQuery(study.slug, params);
   const x = copy[lang];
+  const physician = physicianExplanation(study.slug);
   const events =
     study.history.find(
       (item) =>
@@ -303,11 +305,37 @@ function HistoryBody({
           {x.selection}
         </Typography>
         <Typography fontWeight={600}>{study.question[lang]}</Typography>
+        <Typography variant="body2">{study.answer[lang]}</Typography>
         <Typography variant="body2">
           {x.method} {samePaper ? x.shared : x.separate}
         </Typography>
       </Stack>
       <ReleaseHistory lang={lang} events={events} />
+      {physician && (
+        <Stack gap={0.75} data-physician-version={physician.version}>
+          <Typography component="h3" variant="subtitle1" fontWeight={700}>
+            {lang === 'fr'
+              ? 'Explication pour la consultation'
+              : 'Explanation for the consultation'}
+          </Typography>
+          <Typography variant="body2">
+            {displayDate(physicianEdition.date, lang)} · {physicianEdition.model}
+          </Typography>
+          <Typography variant="body2">
+            {lang === 'fr'
+              ? 'Reformulation par IA des deux résultats ci-dessous, sans validation clinique. La date concerne le texte explicatif. Les données de l’étude sont inchangées.'
+              : 'AI wording of the two findings below, without clinical validation. This date refers to the explanation. The study data are unchanged.'}
+          </Typography>
+          <Typography fontWeight={600}>{physician.question[lang]}</Typography>
+          <Typography variant="body2" sx={{ whiteSpace: 'pre-line' }}>
+            {physician.answer[lang]}
+          </Typography>
+          <Typography variant="body2">{physician.limits[lang]}</Typography>
+          <Typography variant="caption" color="text.secondary">
+            SHA-256 · {physician.version}
+          </Typography>
+        </Stack>
+      )}
       <Stack gap={1.5}>
         <Typography component="h3" variant="subtitle1" fontWeight={700}>
           {x.extraction}

@@ -19,6 +19,7 @@ import { StudyPanel } from './StudyPanel';
 import { IndexedGuidance } from './IndexedGuidance';
 import type { StudyReading } from './studyReading';
 import { physicianNeed } from './physicianDiscovery';
+import { areas, tagged } from './discovery';
 
 export function ReadingModes({ selection }: { selection?: StudyReading }) {
   const { t } = useTranslation();
@@ -151,6 +152,8 @@ export function Physician({
   const research = publicReadingParams(params);
   research.delete('mode');
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
+  const studyArea =
+    selection && !selection.stale ? areas[tagged(selection.study).area][lang] : null;
   return (
     <>
       <ReadingNotice example={!!example || !!(selection && !selection.stale)} />
@@ -159,7 +162,11 @@ export function Physician({
         component="h1"
         sx={{ fontSize: { xs: 21, sm: 30 }, textWrap: 'balance' }}
       >
-        {example ? example.pair.question[lang] : need ? t('physicianNeeds.' + need) : title}
+        {example
+          ? example.pair.question[lang]
+          : need
+            ? t('physicianNeeds.' + need)
+            : (studyArea ?? title)}
       </Typography>
       <ReadingModes selection={selection} />
       <StudyPanel selection={selection} physician />

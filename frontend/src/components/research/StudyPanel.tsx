@@ -11,6 +11,9 @@ import { studyFlags, type StudyReading } from './studyReading';
 import { StudyGuidance } from './StudyGuidance';
 import { StudyCautions, StudyHistory } from './StudyHistory';
 import { StudyAnchorNotice } from './StudyAnchorNotice';
+import { PhysicianSummary } from './PhysicianSummary';
+import { physicianExplanation } from './physicianReading';
+import { studySubject } from './studySubject';
 
 export function StudyPanel({
   selection,
@@ -39,6 +42,11 @@ export function StudyPanel({
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const base = '/?' + topicQuery(study.slug, params);
   const { retracted, correction, flagged } = studyFlags(study);
+  const clinical = physician && !retracted ? physicianExplanation(study.slug) : undefined;
+  const panelTitle =
+    physician && !retracted
+      ? (clinical?.question[lang] ?? studySubject(study.slug, lang) ?? study.question[lang])
+      : study.question[lang];
   const limitation = (
     <Alert severity={retracted ? 'error' : 'warning'} role="note">
       {retracted && <Typography fontWeight={700}>{study.answer[lang]}</Typography>}
@@ -84,9 +92,14 @@ export function StudyPanel({
     );
 
   return (
-    <SectionCard title={study.question[lang]}>
+    <SectionCard title={panelTitle}>
       <Stack gap={1.75}>
-        {!retracted && <Typography>{study.answer[lang]}</Typography>}
+        {!retracted &&
+          (physician ? (
+            <PhysicianSummary study={study} lang={lang} />
+          ) : (
+            <Typography>{study.answer[lang]}</Typography>
+          ))}
         {limitation}
         <Typography variant="body2" color="text.secondary">
           {t('study.scope')} · {study.compilation.model} · {study.compilation.date}

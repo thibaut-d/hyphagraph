@@ -17,6 +17,7 @@
     "fr": "Quels types d’exercice ont été étudiés ?",
     "en": "What types of exercise have been studied?",
     "slugs": [
+      "maximal-strength",
       "physical-fitness",
       "resistance-exercise",
       "aerobic-plus-resistance-exercise",
