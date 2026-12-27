@@ -234,6 +234,32 @@ Development stayed on `b6f58e81` and schema 064 behind authentication.
   400 relations and revisions. Only 30 of those have transcription excerpts,
   with 370 candidate matches to check separately before the next release.
 
+  Speed release `0d2a10a5`, VPS tag `demo-20261227-202212`. Published
+  21:23:26 Paris, writes restored 21:24:23. Restored copy and all four
+  40-table digests identical. Schema 065 unchanged, four locks released,
+  private GET and POST refused, 8/8 warm-ups. Both public catalogues,
+  two mobile languages, history, proof and graph return checked. Pilotage
+  observed 1.05 s then 0.24 s on the Fibromyalgia lead, compared with
+  1.14 s and 0.47 s before this change. Read-only SQL checked all 59
+  current sources, DOI, PMID, PMCID, import and 400 relation revisions.
+
+  Before accepting the data and API, check all revised inputs including
+  bloating in 35, credible intervals in 40, supervised exercise in 43,
+  the legend discrepancy and monotherapy dropout on row 11 in 53.
+  Keep the original snapshots separate from revised manifests, simulated
+  candidate responses and real public responses after the API release.
+
+  Combined candidate `6a191951` includes `bc387b9e`, `530abd0c` and
+  `06d3c4d2`. Tests passed on 161 backend and 748 frontend cases with
+  lint, TypeScript, build and both catalogues. Replayed 370 short passages
+  in 57 original JATS editions, independently checked 43 delivered files,
+  212 notices and 400 relation bindings. The 30 initial transcription
+  excerpts and 370 AI candidates have distinct provenance. The two
+  corrected group locations are the supervised arm at start 1276 (43)
+  and monotherapy dropout in row 11, 3 studies with 347 patients (53).
+  Await the publication receipt to date the 200 questions. Include
+  `41fe6f60` in the dated build for direct-link focus after verification.
+
 - [x] LIB-PERF · Integrate the tested graph/API delivery with LIB-PASSAGE
   first, then the light index, verified batches 14–33 and dated histories.
   Extraction owns the sequential snapshot window. Announce pauses and
