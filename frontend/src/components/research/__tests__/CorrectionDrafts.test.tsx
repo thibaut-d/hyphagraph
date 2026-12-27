@@ -10,6 +10,7 @@ vi.mock('react-i18next', async (importOriginal) => ({
 }));
 vi.mock('../../../api/findingRequests', () => ({
   findingRequests: {
+    list: vi.fn(),
     drafts: vi.fn(),
     preview: vi.fn(),
     save: vi.fn(),
@@ -101,6 +102,36 @@ describe('private correction draft', () => {
     );
     expect(await screen.findByText('?prepare=&draft=next')).toBeInTheDocument();
     expect(findingRequests.submit).not.toHaveBeenCalled();
+  });
+  it('shows feedback separately and blocks an unchanged second round', async () => {
+    vi.mocked(findingRequests.drafts).mockResolvedValue([
+      { ...draft, based_on_request_id: 'original' },
+    ]);
+    vi.mocked(findingRequests.list).mockResolvedValue([
+      {
+        ...draft,
+        id: 'original',
+        author_id: 'a',
+        reviewer_id: 'previous',
+        received: false,
+        response: 'Check the table',
+        answered_at: draft.created_at,
+      },
+    ]);
+    openDraft();
+    expect(await screen.findByText('Check the table')).toBeVisible();
+    expect(screen.getByText('correctionReply.exchange')).toHaveAttribute(
+      'href',
+      '/?prepare=&request=original',
+    );
+    const field = await screen.findByDisplayValue('Last visit');
+    expect(screen.getByText('correctionReply.editFirst')).toBeVisible();
+    expect(screen.getByLabelText('reviewGraph.reviewer')).toHaveValue('');
+    expect(screen.getByText('journeys.send')).toBeDisabled();
+    expect(screen.getByText('draftCorrection.update')).toBeDisabled();
+    fireEvent.change(field, { target: { value: 'Different visits' } });
+    expect(screen.getByText('draftCorrection.update')).toBeEnabled();
+    expect(screen.getByText('journeys.send')).toBeDisabled();
   });
   it('keeps stale wording readable and requires explicit confirmation to archive', async () => {
     vi.mocked(findingRequests.preview).mockResolvedValue({ ...draft, fingerprint: 'changed' });

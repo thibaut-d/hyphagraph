@@ -1,3 +1,9 @@
+## From a reply to a revised proposal · implementation plan
+
+- [ ] ALG-CORE-18 · `frontend/src/components/research/Contribute.tsx` and `backend/app/services/finding_request.py`. Return to the sender's open request or most recent reply from the same finding. Avoid duplicate pending submissions. Check anonymous access and other accounts.
+- [ ] ALG-CORE-19 · `frontend/src/components/research/CorrectionDrafts.tsx` and private draft storage. Let only the author start a private revision after a reply. Carry the original evidence and wording, leave the reviewer blank, reject stale evidence and unchanged resubmissions. Do not copy feedback into the text to be shared.
+- [ ] ALG-CORE-20 · `frontend/src/components/research/EditorialTasks.tsx`. Compare the previous and revised wording only for participants authorized on both requests. Verify another reviewer receives no earlier exchange, preserve an independent correction path, test the full mobile journey on dev and check public read-only access after promotion. No clinical validation, graph mutation or new recipient by default.
+
 ## Private correction drafts · 27 December 2026 UTC
 
 - [x] ALG-CORE-17 · P1 · [Private corrections](docs/product/UX.md#keeping-an-unsent-correction). Save without selecting a reviewer. Resume across sign-ins, inspect past versions, save edits before sending or archive the draft. Only the submitted wording enters the existing request flow.
