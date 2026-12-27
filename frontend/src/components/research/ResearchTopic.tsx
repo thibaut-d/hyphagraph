@@ -256,13 +256,14 @@ function Groups({
     for (const key of ['layer', 'against', 'panel']) next.delete(key);
     update(next);
   };
-  const studyAnchor = hash === '#topic-study' && !!detail;
+  const study = useStudyReading(detail, reading, params);
+  // The target only mounts after the candidate excerpts have been checked.
+  const studyAnchor = hash === '#topic-study' && !!study && !study.stale;
   useEffect(() => {
     if (studyAnchor && document.getElementById('topic-study')) return showStudy();
     document.scrollingElement?.scrollTo?.(0, 0);
   }, [active, comparing, outcome, relation, mode, graph, hash, questionView, studyAnchor]);
 
-  const study = useStudyReading(detail, reading, params);
   if (params.get('mode') === 'physician')
     return (
       <Physician

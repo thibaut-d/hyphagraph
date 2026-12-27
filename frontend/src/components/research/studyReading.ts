@@ -69,7 +69,8 @@ export async function excerptDigests(study: StudyDetail, reading: InferenceRead)
     for (const row of rows) {
       if (!wanted.has(row.id)) continue;
       const text = row.transcription_ref?.article_candidate?.excerpt;
-      if (typeof text === 'string' && text.trim()) texts.add(text);
+      if (typeof text === 'string' && text.trim() && Array.from(text).length <= 400)
+        texts.add(text);
     }
   }
   const digests = new Map<string, string>();
@@ -113,6 +114,8 @@ function candidateLocation(
     a.kind !== pin.contextKind ||
     a.column !== null ||
     'note_start' in a ||
+    (a.label != null && typeof a.label !== 'string') ||
+    (a.preceding_label != null && typeof a.preceding_label !== 'string') ||
     !/^[A-Za-z0-9._:-]+$/.test(a.block) ||
     !Number.isSafeInteger(a.position) ||
     a.position < 1 ||
@@ -121,6 +124,7 @@ function candidateLocation(
     ) ||
     typeof a.excerpt !== 'string' ||
     !a.excerpt.trim() ||
+    a.length > 400 ||
     Array.from(a.excerpt).length !== a.length ||
     a.context_sha256 !== pin.excerpt ||
     digests?.get(a.excerpt) !== a.excerpt_sha256 ||

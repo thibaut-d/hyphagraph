@@ -1,6 +1,6 @@
 import { createHash, webcrypto } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '../../../i18n';
@@ -9,11 +9,21 @@ import { studyTopics } from './allStudies';
 import { studyReading, excerptDigests } from '../studyReading';
 import { articleLocation } from '../readingTrail';
 import { StudyPanel } from '../StudyPanel';
+import { ResearchTopic } from '../ResearchTopic';
 import { useStudyReading } from '../useStudyReading';
 import fr from '../studyHistory.fr.json';
 import en from '../studyHistory.en.json';
 
 vi.unmock('react-i18next');
+vi.mock('../../../auth/AuthContext', () => ({
+  useAuthContext: () => ({ user: null, loading: false }),
+}));
+vi.mock('../../../api/entities', () => ({
+  getEntity: async () => ({ slug: topic.slug, id: topic.entity }),
+}));
+vi.mock('../../../api/inferences', () => ({
+  getInferenceForEntity: async () => makeCandidate().reading,
+}));
 beforeEach(() => vi.stubGlobal('crypto', webcrypto));
 afterEach(() => vi.unstubAllGlobals());
 
@@ -43,6 +53,23 @@ function Reading({
 }
 
 describe('JATS candidate passages in curated questions', () => {
+  it('focuses a direct study anchor after the asynchronous digest check', async () => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+    render(
+      <I18nextProvider i18n={i18n.cloneInstance({ lng: 'fr' })}>
+        <MemoryRouter initialEntries={['/?topic=pilates&catalog=pilates#topic-study']}>
+          <ResearchTopic topic={topic.slug} />
+        </MemoryRouter>
+      </I18nextProvider>,
+    );
+    await waitFor(() => expect(document.getElementById('topic-study')).toHaveFocus());
+  });
   it('requires the digest of the short UTF-8 JSON string, not a match in the transcription', async () => {
     const { reading, row, candidate } = makeCandidate();
     expect(articleLocation(row)).toBeUndefined();
@@ -63,6 +90,8 @@ describe('JATS candidate passages in curated questions', () => {
     expect(resolve()).toMatchObject({ stale: false });
     for (const mutation of [
       { status: 'confirmed' },
+      { label: { malformed: true } },
+      { preceding_label: 7 },
       { model: '' },
       { human_reviewed: true },
       { checked_on: '2026-02-31' },
