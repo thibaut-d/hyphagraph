@@ -81,7 +81,7 @@ describe('Guidance alongside study results', () => {
     ['atogepant', 'context', 12, 'ELEVATE', 'assessment'],
   ] as const)(
     'keeps the clinical scope and source page for %s',
-    (slug, scope, page, section, kind) => {
+    (slug, scope, page, section, kind?: 'assessment') => {
       const topic = studyTopics().find((s) => s.slug === slug)!;
       const item = topic.guidance.entries.find((s) => s.slug === slug)!;
       expect(item.locator).toContain(section);
