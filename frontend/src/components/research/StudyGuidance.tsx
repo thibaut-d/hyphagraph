@@ -6,6 +6,10 @@ import guidelines from './studyGuidelines.json';
 import suite from './studyGuidelinesSuite.json';
 import suite2 from './studyGuidelinesSuite2.json';
 import suite3 from './studyGuidelinesSuite3.json';
+import suite4 from './studyGuidelinesSuite4.json';
+import suite5 from './studyGuidelinesSuite5.json';
+import suite6 from './studyGuidelinesSuite6.json';
+import access from './guideAccess.json';
 
 type Localized = { fr: string; en: string };
 
@@ -22,6 +26,38 @@ export type StudyGuideline = {
   limits: Localized;
   checked_on: string;
 };
+
+function AdditionalAccess({ item }: { item: StudyGuideline }) {
+  const { t } = useTranslation();
+  const record = access.find(
+    (entry) =>
+      entry.slug === item.slug &&
+      entry.edition === item.edition &&
+      entry.original_url === item.url &&
+      entry.original_locator === item.locator,
+  );
+  if (!record) return null;
+  const pdf = publicationUrl(record.url);
+  if (!pdf?.startsWith('https://') || !pdf.endsWith('#page=' + record.page))
+    return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;
+  const external = { target: '_blank', rel: 'noopener noreferrer' };
+  return (
+    <Stack sx={{ '& a': { py: 1.25, minHeight: 44, alignSelf: 'start' } }}>
+      <Link {...external} href={pdf}>
+        {t('studyGuidance.' + record.access)} · {record.host} ·{' '}
+        {t('studyGuidance.page', { page: record.page })}
+      </Link>
+      <Typography variant="caption" color="text.secondary">
+        {t('studyGuidance.pdfHint', { date: record.checked_on })}
+      </Typography>
+      {record.pmid && (
+        <Link {...external} href={'https://pubmed.ncbi.nlm.nih.gov/' + record.pmid + '/'}>
+          {t('studyGuidance.abstract')} · PMID {record.pmid}
+        </Link>
+      )}
+    </Stack>
+  );
+}
 
 function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string }) {
   const { t, i18n } = useTranslation();
@@ -85,6 +121,7 @@ function Guideline({ item, addedOn }: { item: StudyGuideline; addedOn: string })
           <Typography variant="body2" color="text.secondary">
             {t('studyGuidance.publisher')}
           </Typography>
+          <AdditionalAccess item={item} />
         </Box>
         <Box>
           <Typography variant="body2">{t('studyGuidance.added', { date: addedOn })}</Typography>
@@ -107,7 +144,7 @@ export function StudyGuidance({
   entries?: StudyGuideline[];
 }) {
   const { t } = useTranslation();
-  const batch = [guidelines, suite, suite2, suite3].find(
+  const batch = [guidelines, suite, suite2, suite3, suite4, suite5, suite6].find(
     (record) => record.compilationSha256 === compilation,
   );
   if (!batch) return <Alert severity="warning">{t('studyGuidance.unavailable')}</Alert>;

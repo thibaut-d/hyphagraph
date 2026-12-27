@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Box, Divider, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import { ArticlePassage } from './ArticlePassage';
 import { opposed } from './researchSelection';
@@ -163,6 +164,8 @@ function HistoryBody({
 }) {
   const { t } = useTranslation();
   const { study, results } = reading;
+  const [params] = useSearchParams();
+  const base = '/?' + topicQuery(study.slug, params);
   const x = copy[lang];
 
   return (
@@ -216,14 +219,7 @@ function HistoryBody({
               </Link>
               <Link
                 component={RouterLink}
-                to={
-                  '/?' +
-                  new URLSearchParams({
-                    topic: study.slug,
-                    claim: pin.claim,
-                    relation: pin.relation,
-                  })
-                }
+                to={base + '&claim=' + pin.claim + '&relation=' + pin.relation}
                 aria-label={x.graph + ' · ' + pin.author + ' ' + (i + 1)}
                 sx={{ py: 1.25 }}
               >
@@ -244,6 +240,11 @@ function HistoryBody({
           {x.notice}
         </Typography>
         <Typography variant="body2">{study.limits[lang]}</Typography>
+        {study.alerts?.map((warning) => (
+          <Typography key={warning.fr} variant="body2">
+            {warning[lang]}
+          </Typography>
+        ))}
         <DocumentaryNotes reading={reading} lang={lang} />
       </Stack>
       <Stack gap={0.75}>

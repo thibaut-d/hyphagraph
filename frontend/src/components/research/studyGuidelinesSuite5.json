@@ -1,0 +1,42 @@
+{
+  "compilationSha256": "8f7ba8f23a6df39fdeb48fab8cab6222c8ea9bde7de0af4b6bc2276457dacc2d",
+  "addedOn": "2026-12-27",
+  "entries": [
+    {
+      "slug": "depression",
+      "source": "Haute Autorité de santé (HAS)",
+      "edition": "2025-06",
+      "title": "Fibromyalgie de l’adulte : conduite diagnostique et stratégie thérapeutique",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+      "locator": "p. 22 · R.57",
+      "scope": "context",
+      "statement": {
+        "fr": "La HAS recommande de rechercher un épisode dépressif caractérisé et d’en évaluer la sévérité dès le début de la prise en charge de la fibromyalgie et jusqu’à la stabilisation des symptômes.",
+        "en": "HAS recommends assessing for a major depressive episode and its severity from the start of fibromyalgia care until symptoms stabilise."
+      },
+      "limits": {
+        "fr": "Cette recommandation concerne l’évaluation de la dépression. Elle ne juge pas l’effet du biofeedback sur les symptômes dépressifs.",
+        "en": "This recommendation addresses depression assessment. It does not evaluate the effect of biofeedback on depressive symptoms."
+      },
+      "checked_on": "2026-12-27"
+    },
+    {
+      "slug": "acupuncture",
+      "source": "CNGOF et Haute Autorité de santé (HAS)",
+      "edition": "2017-12",
+      "title": "Prise en charge de l’endométriose",
+      "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=23",
+      "locator": "p. 23–24 · Acupuncture (NP4) · Accord d’experts (AE)",
+      "scope": "context",
+      "statement": {
+        "fr": "Le CNGOF et la HAS citent l’acupuncture parmi les approches susceptibles d’améliorer la qualité de vie. Un accord d’experts permet d’envisager ces approches en complément des soins médicaux.",
+        "en": "CNGOF and HAS list acupuncture among approaches that may improve quality of life. Expert consensus allows consideration of these approaches alongside medical care."
+      },
+      "limits": {
+        "fr": "La qualité de vie est un critère différent de la douleur pendant les règles. Ce texte de 2017 précède la revue de 2023 et ne confirme pas ses estimations.",
+        "en": "Quality of life is distinct from menstrual pain. This 2017 guidance predates the 2023 review and does not confirm its estimates."
+      },
+      "checked_on": "2026-12-27"
+    }
+  ]
+}

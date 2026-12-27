@@ -9,10 +9,11 @@ import type { InferenceRead } from '../../../types/inference';
 import { StudyHistory } from '../StudyHistory';
 import { studyReading, type StudyReading } from '../studyReading';
 import selections from '../studySelections.json';
+import extra from '../studySelectionsSuite5.json';
 import fr from '../studyHistory.fr.json';
 import en from '../studyHistory.en.json';
 
-function pair(study: (typeof selections.topics)[number]) {
+function pair(study: (typeof selections.topics)[number] | (typeof extra.topics)[number]) {
   const rows = study.results.map((pin, index) => ({
     id: pin.relation,
     source_id: pin.source,
@@ -56,16 +57,37 @@ function pair(study: (typeof selections.topics)[number]) {
   } as unknown as InferenceRead;
   return studyReading(study.slug, reading, new URLSearchParams());
 }
-function show(selection: StudyReading, lang = 'fr') {
+function show(selection: StudyReading, lang = 'fr', entry = '/') {
   return render(
     <I18nextProvider i18n={i18n.cloneInstance({ lng: lang })}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[entry]}>
         <StudyHistory selection={selection} />
       </MemoryRouter>
     </I18nextProvider>,
   );
 }
 describe('Public study history', () => {
+  it('preserves the query on both links without sharing work or review parameters', async () => {
+    const study = selections.topics[0];
+    const { container } = show(pair(study), 'fr', '/?q=fibrom&workNode=private&review=private');
+    fireEvent.click(screen.getByText(fr.title));
+    await screen.findByText(study.question.fr);
+    for (const pin of study.results) {
+      const link = container.querySelector('a[href*="relation=' + pin.relation + '"]');
+      expect(link).toHaveAttribute(
+        'href',
+        '/?topic=' + study.slug + '&q=fibrom&claim=' + pin.claim + '&relation=' + pin.relation,
+      );
+    }
+  });
+  it('preserves both cautions in the history of the biofeedback reading', async () => {
+    const study = extra.topics[0];
+    show(pair(study));
+    fireEvent.click(screen.getByText(fr.title));
+    for (const warning of study.alerts) {
+      expect(await screen.findByText(warning.fr)).toBeVisible();
+    }
+  });
   it('exposes no evidence for a missing or outdated selection', () => {
     const absent = show(null);
     expect(absent.container).toBeEmptyDOMElement();

@@ -30,9 +30,26 @@ readable. Isolated restore, before, after and final digests match on all
 40 tables at 065. 124 HAS passages, private access 401, zero API/web errors.
 Shared evidence under `.temp/pm-analgesia-20270112/lib-i/avancement.md` in the main tree.
 
-- [ ] LIB-I2 · Check and deploy the independent guidance index, four task
+- [x] LIB-I2 · Check and deploy the independent guidance index, four task
   links, topic returns and 12 readings with explicit source scopes and
   independent digests. Preserve current ranking, filters and full graph access.
+
+Second deployment from `54798257` to `49b1c6f1`, VPS tag `demo-20261227-171858`.
+Published at 18:20:10 Paris. Public writes reopened at 18:21:14 on 27 December.
+Integrated `0979b7f8`, `5509f525`, `be0ccdbd`, `450e39dc` and documentary
+inputs for batches 2 and 3. Each pair carries its own compilation digest.
+304 checks, then 89 targeted checks after catalogue and copy changes.
+TypeScript, ESLint and build passed. Public Chrome checks include R.17,
+four tasks with six HAS anchors at 375 px, and the four concept views
+and return to the exact research branch at 390 and 1366 px.
+Backups `20261227T171826Z-pre-lib-i-49b1c6f1` and `20261227T171929Z-pre-demo-20261227-171858`.
+Isolated restoration and all four comparisons identical across 40 tables.
+All locks free, 124 HAS passages, public 200 and anonymous private requests
+401 after reopening. Zero API, web or prewarming errors. Dev stays on 064.
+
+- [ ] LIB-I3 · Verify and publish the next six readings, keep the 6 home
+  ranks, separate the different acupuncture populations and check alternate
+  access to 4 guidance passages. Keep the original URL and label each PDF.
 
 ## LIB-H · Indexed guidance in the physician view
 

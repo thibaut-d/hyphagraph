@@ -5,6 +5,9 @@ import selections from '../studySelections.json';
 import suite from '../studySelectionsSuite.json';
 import suite2 from '../studySelectionsSuite2.json';
 import suite3 from '../studySelectionsSuite3.json';
+import suite4 from '../studySelectionsSuite4.json';
+import suite5 from '../studySelectionsSuite5.json';
+import suite6 from '../studySelectionsSuite6.json';
 
 function fixture(study: ReturnType<typeof studyTopics>[number]) {
   const keys = new Set(study.results.map((r) => r.claim));
@@ -54,7 +57,7 @@ function fixture(study: ReturnType<typeof studyTopics>[number]) {
 describe('Documentary selections', () => {
   it('keeps unique topics and the original six in order', () => {
     const topics = studyTopics();
-    expect(new Set(topics.map((item) => item.slug)).size).toBe(12);
+    expect(new Set(topics.map((item) => item.slug)).size).toBe(18);
     expect(topics.slice(0, 6)).toEqual(selections.topics);
     expect(topics.find((item) => item.slug === 'chronic-migraine')?.results[1].i2).toBeNull();
     expect(topics.find((item) => item.results[0].pmid === '36506258')?.alerts).toHaveLength(2);
@@ -67,7 +70,7 @@ describe('Documentary selections', () => {
       const pair = resolve('claim=' + pin.claim + '&relation=' + pin.relation);
       expect(pair && !pair.stale && pair.focus).toBe(index);
       expect(pair && !pair.stale && pair.study.compilation.outputSha256).toBe(
-        [selections, suite, suite2, suite3].find((batch) =>
+        [selections, suite, suite2, suite3, suite4, suite5, suite6].find((batch) =>
           batch.topics.some((topic) => topic.slug === study.slug),
         )?.outputSha256,
       );
@@ -106,6 +109,15 @@ describe('Documentary selections', () => {
         expect(resolve()).toEqual({ stale: true });
       }
     }
+  });
+  it('never inserts the endometriosis question in a filtered fibromyalgia reading', () => {
+    const study = suite5.topics.find((topic) => topic.slug === 'acupuncture')!;
+    const { resolve } = fixture(study);
+    const pin = study.results[0];
+    expect(resolve('context=fibromyalgia')).toBeNull();
+    expect(
+      resolve('context=fibromyalgia&claim=' + pin.claim + '&relation=' + pin.relation),
+    ).toBeNull();
   });
   it('rejects duplicate rows, missing claim membership and a changed finding direction', () => {
     const study = selections.topics[0];

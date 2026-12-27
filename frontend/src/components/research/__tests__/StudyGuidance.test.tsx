@@ -5,6 +5,8 @@ import selections from '../studySelections.json';
 import guidelines from '../studyGuidelines.json';
 import suite from '../studySelectionsSuite.json';
 import sources from '../studyGuidelinesSuite.json';
+import access from '../guideAccess.json';
+import { studyFor, studyTopics } from '../studyReading';
 
 const locale = vi.hoisted(() => ({ language: 'fr' }));
 vi.mock('react-i18next', () => ({
@@ -24,6 +26,31 @@ const example: StudyGuideline = {
 };
 describe('Guidance alongside study results', () => {
   const compilation = selections.outputSha256;
+  it.each(access)('keeps the publisher and identifies the precise PDF for $slug', (item) => {
+    const topic = studyTopics().find((study) => study.slug === item.slug)!;
+    const digest = studyFor(topic.slug, topic.entity)!.compilation.outputSha256;
+    const view = render(<StudyGuidance slug={item.slug} compilation={digest} />);
+    const links = Array.from(view.container.querySelectorAll('a'));
+    expect(links[0]).toHaveAttribute('href', item.original_url);
+    expect(links[1]).toHaveAttribute('href', item.url);
+    expect(links[1]).toHaveTextContent('studyGuidance.' + item.access);
+    expect(item.url).toMatch(new RegExp('#page=' + item.page + '$'));
+    if (item.pmid) {
+      expect(links[2]).toHaveTextContent('studyGuidance.abstract');
+      expect(links[2]).toHaveAttribute(
+        'href',
+        'https://pubmed.ncbi.nlm.nih.gov/' + item.pmid + '/',
+      );
+    } else expect(links).toHaveLength(2);
+    view.rerender(
+      <StudyGuidance
+        slug={item.slug}
+        compilation={digest}
+        entries={[{ ...example, slug: item.slug, url: item.original_url }]}
+      />,
+    );
+    expect(view.container.querySelectorAll('a')).toHaveLength(1);
+  });
   it.each(sources.entries)('uses the specific institutional source for $slug', (item) => {
     expect(suite.outputSha256).not.toBe(compilation);
     const view = render(<StudyGuidance slug={item.slug} compilation={suite.outputSha256} />);

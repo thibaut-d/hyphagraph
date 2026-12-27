@@ -767,6 +767,12 @@
     "cases": "HAS exercise with a fictional case"
   },
   "studyGuidance": {
+    "published_full_text_pdf": "Published full text (PDF)",
+    "accepted_manuscript_pdf": "Accepted manuscript (PDF, separate pagination)",
+    "official_pdf": "Official PDF",
+    "page": "page {{page}}",
+    "pdfHint": "Access checked on {{date}}. You may need to enter the page number in your PDF viewer.",
+    "abstract": "Bibliographic record on PubMed",
     "assessment": "Transparency Committee assessment",
     "assessmentScope": "This HAS assessment describes the role of the medicine. The numerical comparisons come from the meta-analysis.",
     "added": "Reference added on {{date}} after the studies were compiled. The check applies to the cited edition.",

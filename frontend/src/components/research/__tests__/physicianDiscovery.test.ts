@@ -17,6 +17,12 @@ describe('public physician discovery', () => {
     ['traiter le mal de dos', 'chronic-low-back-pain'],
     ['low back pain', 'chronic-low-back-pain'],
     ['migraine', 'migraine'],
+    ['SII FODMAP', 'quality-of-life'],
+    ['antidépresseurs SII', 'ibs-global-symptoms'],
+    ['lombalgie chronique non spécifique', 'chronic-non-specific-low-back-pain'],
+    ['spondyloarthrite axiale', 'axial-spondyloarthritis'],
+    ['biofeedback', 'depression'],
+    ['acupuncture endométriose', 'acupuncture'],
     ['migraine chronique', 'chronic-migraine'],
     ['fatigue chronique', 'myalgic-encephalomyelitis-chronic-fatigue-syndrome'],
     ['EM/SFC', 'myalgic-encephalomyelitis-chronic-fatigue-syndrome'],
@@ -29,6 +35,14 @@ describe('public physician discovery', () => {
     expect(slugs(query)).toContain(slug);
   });
 
+  it('lists the questions about acupuncture as separate readings', () => {
+    expect(slugs('acupuncture')).toEqual([
+      'fibromyalgia',
+      'chronic-prostatitis-chronic-pelvic-pain-syndrome',
+      'acupuncture',
+    ]);
+    expect(slugs('acupuncture fibromyalgie')).toEqual(['fibromyalgia']);
+  });
   it('finds further selections by slug, question and suggestion UUID without a favourites list', () => {
     const extra = {
       ...selections.topics[0],

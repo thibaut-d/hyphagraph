@@ -767,6 +767,12 @@
     "cases": "Exercice HAS sur un cas fictif"
   },
   "studyGuidance": {
+    "published_full_text_pdf": "Texte intégral publié (PDF)",
+    "accepted_manuscript_pdf": "Manuscrit accepté (PDF, pagination propre)",
+    "official_pdf": "PDF officiel",
+    "page": "page {{page}}",
+    "pdfHint": "Accès vérifié le {{date}}. Selon le lecteur PDF, il faut parfois saisir le numéro de page.",
+    "abstract": "Notice bibliographique sur PubMed",
     "assessment": "Avis de la Commission de la transparence",
     "assessmentScope": "Cet avis de la HAS précise la place du médicament. Les comparaisons chiffrées proviennent de la méta-analyse.",
     "added": "Repère ajouté le {{date}} après la compilation des études. Le contrôle porte sur l’édition citée.",

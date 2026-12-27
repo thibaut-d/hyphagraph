@@ -4,6 +4,12 @@ import { studyTopics } from './studyReading';
 // These terms only link to a question. studyReading still checks the exact
 // graph identity, revisions and excerpts before displaying either result.
 const topics: Record<string, string> = {
+  'quality-of-life': 'SII IBS qualité de vie FODMAP gluten',
+  'ibs-global-symptoms': 'SII IBS symptômes globaux tricycliques ISRS antidépresseurs',
+  'chronic-non-specific-low-back-pain': 'lombalgie chronique non spécifique exercice charge',
+  'axial-spondyloarthritis': 'spondyloarthrite axiale axSpA BASDAI BASFI',
+  depression: 'dépression biofeedback fibromyalgie',
+  acupuncture: 'acupuncture endométriose dysménorrhée',
   'chronic-migraine': 'migraine chronique botox',
   'myalgic-encephalomyelitis-chronic-fatigue-syndrome':
     'encéphalomyélite myalgique syndrome de fatigue chronique EM SFC ME CFS',
