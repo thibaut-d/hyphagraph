@@ -2003,6 +2003,710 @@
         "en": "If pain and function show no clear improvement within two months of starting treatment despite active participation in rehabilitation, initiate referral. This time frame is a guide. Severe cases warrant earlier care."
       },
       "revision": "f030b6628375ecdaa9d93a84b25503922c2c5dc224bb638c19709e5335441206"
+    },
+    {
+      "id": "fibromyalgia-initial-blood-tests",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Quel bilan sanguin demander devant une suspicion de fibromyalgie chez l’adulte ?",
+        "en": "Which blood tests are appropriate when fibromyalgia is suspected in an adult?"
+      },
+      "answer": {
+        "fr": "La HAS recommande un bilan sanguin minimal, quel que soit le résultat du questionnaire de dépistage. Il sert à rechercher d’autres maladies, notamment inflammatoires ou hormonales, qui peuvent provoquer des symptômes proches.",
+        "en": "French guidance recommends a basic set of blood tests regardless of the screening questionnaire result. The aim is to look for other conditions, including inflammatory and hormonal disorders, that can cause similar symptoms."
+      },
+      "action": {
+        "fr": "Demander une numération formule sanguine, la protéine C-réactive, la thyréostimuline, la créatine phosphokinase et les transaminases. Prévoir une consultation pour examiner les résultats avec le patient.",
+        "en": "Request a full blood count, C-reactive protein, thyroid-stimulating hormone, creatine kinase and transaminases. Arrange a follow-up visit to review the results with the patient."
+      },
+      "caution": {
+        "fr": "Ce bilan ne confirme pas à lui seul une fibromyalgie. Guider les autres examens par les symptômes rapportés, l’examen clinique et le jugement du médecin.",
+        "en": "Blood tests alone cannot confirm fibromyalgia. Further investigations should reflect the person’s symptoms, examination findings and clinical judgement."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=10",
+          "locator": {
+            "fr": "§ 1.5.2–1.5.3 · R.9–10, R.14 · p. 10 · Bilan biologique minimal et consultation suivante",
+            "en": "§ 1.5.2–1.5.3 · R.9–10, R.14 · p. 10 · Initial blood tests and follow-up visit"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=6",
+          "locator": {
+            "fr": "Messages clés · p. 6 · Diagnostic clinique",
+            "en": "Key messages · p. 6 · Clinical diagnosis"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "194013b405cefbd929cb036b6487fd769e5d6e4bb34b4386a9fd1fe3e6f59155"
+    },
+    {
+      "id": "fibromyalgia-explaining-diagnosis",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Comment annoncer une fibromyalgie à une personne qui craint que l’on minimise sa douleur ?",
+        "en": "How should I explain a fibromyalgia diagnosis to someone who fears their pain will be dismissed?"
+      },
+      "answer": {
+        "fr": "Commencer par reconnaître la souffrance de la personne et la légitimité de sa plainte. Prévoir le temps nécessaire, en une consultation longue ou en plusieurs rendez-vous dédiés.",
+        "en": "Start by acknowledging the person’s distress and taking their symptoms seriously. Allow time for the discussion in one longer appointment or several dedicated visits."
+      },
+      "action": {
+        "fr": "Expliquer la maladie en partant des symptômes qui limitent ses activités. Présenter les possibilités de traitement, puis lui demander ce qu’elle retient de l’échange. Reprendre les points qui restent flous et lui remettre un document écrit ou des ressources fiables.",
+        "en": "Explain the condition in terms of the symptoms that limit their daily activities. Discuss treatment options and ask the person to describe what they have understood in their own words. Clarify any uncertainties and provide written information or reliable resources."
+      },
+      "caution": {
+        "fr": "Rester attentif à ses réactions. N’associer les proches à cette discussion qu’avec son accord.",
+        "en": "Pay attention to how the person responds. Involve family members in this conversation only with the person’s consent."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=12",
+          "locator": {
+            "fr": "§ 1.7 · R.19–20 · p. 12 · Reconnaître la souffrance et annoncer le diagnostic",
+            "en": "§ 1.7 · R.19–20 · p. 12 · Acknowledging distress and explaining the diagnosis"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "61cfcea0f4e55a3e8383a62f44501c62417d6c3a835031ef0b6b244a702b5014"
+    },
+    {
+      "id": "fibromyalgia-care-priorities",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Douleur, fatigue, difficultés au quotidien… par quoi commencer avec une personne atteinte de fibromyalgie ?",
+        "en": "With pain, fatigue and everyday limitations, where should fibromyalgia care start?"
+      },
+      "answer": {
+        "fr": "Choisir ensemble un premier objectif réalisable à partir de ce qui compte le plus pour la personne aujourd’hui. Lui demander quelle activité elle aimerait retrouver et ce qui l’aide déjà.",
+        "en": "Agree on an achievable first goal based on what matters most to the person now. Ask which activity they would like to resume and what already helps them."
+      },
+      "action": {
+        "fr": "Revenir sur les soins essayés, les améliorations ressenties et ses préférences. Préciser avec elle qui peut l’aider, où les soins auront lieu et comment elle saura si elle se rapproche de son objectif.",
+        "en": "Review previous treatments, the changes they noticed and their preferences. Agree who can help, where care will take place and how the person will recognise progress towards their goal."
+      },
+      "caution": {
+        "fr": "Tenir compte des soutiens dont elle dispose réellement. Si l’objectif devient difficile à atteindre ou si ses priorités changent, le rediscuter avec elle.",
+        "en": "Consider what support is actually available. Revisit the goal together if it becomes difficult to achieve or the person’s priorities change."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=12",
+          "locator": {
+            "fr": "§ 1.8.1 · R.21 · p. 12 · Partager les décisions et construire le projet de soins",
+            "en": "§ 1.8.1 · R.21 · p. 12 · Shared decisions and care planning"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=13",
+          "locator": {
+            "fr": "§ 1.8.1 · R.22 · p. 13 · Objectifs et évaluation du projet de soins",
+            "en": "§ 1.8.1 · R.22 · p. 13 · Goals and review of the care plan"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "17897098a5a180f3098f5357bbef89e34dacdb7ade099c8852015460385809f9"
+    },
+    {
+      "id": "fibromyalgia-psychological-support",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Quand proposer un accompagnement psychologique à une personne atteinte de fibromyalgie ?",
+        "en": "When should psychological support be offered to someone with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Le proposer lorsque la personne peine à faire face à la douleur au quotidien, par exemple si la peur de bouger lui fait éviter des activités ou si elle se sent obligée de rester constamment occupée.",
+        "en": "Offer support when the person struggles to manage pain in everyday life. For example, they may avoid activities because they fear movement or feel compelled to keep busy all the time."
+      },
+      "action": {
+        "fr": "Explorer avec elle les situations difficiles et ce qu’elle voudrait pouvoir faire plus facilement. Proposer une évaluation par un psychologue clinicien ou un psychiatre expérimenté pour adapter l’accompagnement à cet objectif.",
+        "en": "Ask which situations are difficult and what the person would like to do more easily. Suggest an assessment by a clinical psychologist or an experienced psychiatrist to tailor support to that goal."
+      },
+      "caution": {
+        "fr": "Une thérapie cognitive et comportementale peut aider à développer des stratégies face à la douleur. Le choix de l’approche dépend de l’évaluation individuelle.",
+        "en": "Cognitive behavioural therapy is one option for developing ways to cope with pain. The choice of approach depends on the individual assessment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=20",
+          "locator": {
+            "fr": "§ 2.3.3 · R.46–47 · p. 20 · Approche spécialisée en cas de difficultés d’autogestion",
+            "en": "§ 2.3.3 · R.46–47 · p. 20 · Specialist support for difficulties with self-management"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "8c18ec9edcf977ac2c0425de7c8fd7cc1d0b3131430dfd05af21cd6527fae0ed"
+    },
+    {
+      "id": "back-pain-persistence-risk",
+      "area": "back-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Comment repérer dès la première consultation une lombalgie qui risque de durer ?",
+        "en": "How can I identify low back pain at risk of persisting at the first visit?"
+      },
+      "answer": {
+        "fr": "Une fois les signes d’alerte écartés, la HAS recommande de rechercher tôt les facteurs qui peuvent prolonger la douleur ou limiter les activités.",
+        "en": "Once warning signs have been ruled out, the French National Authority for Health recommends looking early for factors that may prolong pain or disability."
+      },
+      "action": {
+        "fr": "Demander ce que la personne craint en bougeant et ce qu’elle a cessé de faire. Explorer aussi l’anxiété, le découragement, l’isolement et les difficultés au travail. Le questionnaire STarT Back peut compléter cet échange pour estimer le risque.",
+        "en": "Ask what the person fears will happen with movement and which activities they have stopped. Explore anxiety, low mood, social withdrawal and problems at work. The STarT Back questionnaire can help estimate risk alongside this discussion."
+      },
+      "caution": {
+        "fr": "Ces indices signalent un risque, sans prédire l’évolution individuelle. Prévoir une réévaluation deux à quatre semaines après la poussée aiguë.",
+        "en": "These factors indicate risk without predicting an individual outcome. Arrange reassessment two to four weeks after the acute flare."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "locator": {
+            "fr": "p. 2, « Évaluation du risque de chronicité » et réévaluation après une poussée aiguë",
+            "en": "p. 2, Risk of persistence and reassessment after an acute flare"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=3",
+          "locator": {
+            "fr": "p. 3, « Drapeaux jaunes », facteurs psychosociaux",
+            "en": "p. 3, Yellow flags, psychosocial factors"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "3f220609e42733f7e22d5652e43ec1090e8712668f63c2b4b0337a0e0f137a6a"
+    },
+    {
+      "id": "back-pain-pain-relief",
+      "area": "back-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Que peut-on attendre des antalgiques lors d’une poussée de lombalgie commune ?",
+        "en": "What can pain medicines achieve during a flare of non-specific low back pain?"
+      },
+      "answer": {
+        "fr": "Selon la HAS, les antalgiques peuvent aider à soulager la douleur. Aucun n’a démontré qu’il modifiait l’évolution de la poussée à moyen terme.",
+        "en": "According to the French National Authority for Health, medicines may relieve pain. None has been shown to change the course of the flare in the medium term."
+      },
+      "action": {
+        "fr": "Revoir les antécédents, les effets des traitements déjà essayés et les préférences de la personne. Le paracétamol peut être envisagé pour soulager les symptômes. Avant de proposer un anti-inflammatoire non stéroïdien, peser le bénéfice attendu et les risques individuels.",
+        "en": "Review the person’s medical history, experience with previous pain medicines and preferences. Paracetamol may help with symptoms. Before considering a non-steroidal anti-inflammatory drug, weigh potential relief against individual risks."
+      },
+      "caution": {
+        "fr": "Si cet anti-inflammatoire est retenu, limiter son usage à la plus faible dose efficace et à la durée la plus courte possible.",
+        "en": "If an anti-inflammatory drug is chosen, use the lowest effective dose for the shortest possible time."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=6",
+          "locator": {
+            "fr": "p. 6, « Prise en charge médicamenteuse », introduction et tableau de première intention, paracétamol et anti-inflammatoires non stéroïdiens",
+            "en": "p. 6, Drug treatment, introductory paragraphs and first-line table, paracetamol and non-steroidal anti-inflammatory drugs"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "7430bb12805095176a315f8606a20416860f03b6c2bc6aac901d943bcf49468d"
+    },
+    {
+      "id": "back-pain-neck-urgent",
+      "area": "back-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Douleur du cou sans traumatisme chez l’adulte, quand appeler les urgences ?",
+        "en": "When does non-traumatic neck pain in an adult require an emergency call?"
+      },
+      "answer": {
+        "fr": "En France, l’Assurance Maladie conseille d’appeler immédiatement le 15 ou le 112 si une douleur violente du cou s’accompagne de troubles de la parole ou de la vue, d’une paralysie ou d’une difficulté à marcher.",
+        "en": "In France, national health insurance guidance advises calling 15 or 112 immediately for severe neck pain with changes in speech or vision, paralysis or difficulty walking."
+      },
+      "action": {
+        "fr": "Rechercher aussi une douleur soudaine avec fièvre, maux de tête, vomissements, frissons et gêne à la lumière. Cette association justifie le même appel urgent.",
+        "en": "Also check for sudden neck pain with fever, headache, vomiting, chills and sensitivity to light. This combination warrants the same emergency response."
+      },
+      "caution": {
+        "fr": "Même sans ces signes, une main devenue maladroite, des fourmillements dans un bras ou une douleur persistante qui réveille la nuit justifient un examen dans la journée.",
+        "en": "Even without those warning signs, new hand clumsiness, tingling in one arm or persistent neck pain that wakes the person at night warrants assessment that day."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Douleur du cou, torticolis : que faire et quand consulter ?",
+          "url": "https://www.ameli.fr/assure/sante/themes/cervicalgie/que-faire-quand-consulter",
+          "locator": {
+            "fr": "« Comment réagir en cas de cervicalgies ? », consultation dans la journée et appel au Samu",
+            "en": "How to respond to neck pain, same-day assessment and emergency calls"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "d10fd3b43d53c9eb21b2fd1c19d2430a7a173cce8b7865e21bcffcedd29def26"
+    },
+    {
+      "id": "back-pain-neck-mobility",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Faut-il porter un collier cervical ou continuer à bouger en cas de douleur commune du cou ?",
+        "en": "Should someone with uncomplicated neck pain wear a collar or keep moving?"
+      },
+      "answer": {
+        "fr": "En l’absence de traumatisme et de signe d’alerte, l’Assurance Maladie conseille de maintenir une activité physique, même légère, en adaptant les gestes du quotidien.",
+        "en": "When there is no injury or warning sign, French national health insurance guidance advises maintaining some physical activity, even if light, and adapting daily tasks."
+      },
+      "action": {
+        "fr": "Repérer avec la personne les positions les moins douloureuses. Éviter les postures figées prolongées et les mouvements brusques. Si la douleur est très intense, un collier cervical en mousse peut être utile, mais pas au-delà de deux à trois jours.",
+        "en": "Identify positions that cause less pain. Avoid prolonged fixed postures and sudden movements. For very intense pain, a soft foam collar may help, but its use should be limited to two or three days."
+      },
+      "caution": {
+        "fr": "Le port prolongé peut accentuer la raideur et affaiblir les muscles du cou. Cette conduite ne concerne pas les blessures cervicales.",
+        "en": "Prolonged use can increase stiffness and weaken neck muscles. This advice does not apply to neck injuries."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Douleur du cou, torticolis : que faire et quand consulter ?",
+          "url": "https://www.ameli.fr/assure/sante/themes/cervicalgie/que-faire-quand-consulter",
+          "locator": {
+            "fr": "« Que faire pour être soulagé(e) en cas de douleurs du cou ou cervicalgies communes ? », « Modifiez vos habitudes de vie »",
+            "en": "Relieving uncomplicated neck pain, changes to daily habits"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Assurance Maladie · Cervicalgies : consultation, traitement et évolution",
+          "url": "https://www.ameli.fr/assure/sante/themes/cervicalgie/consultation-traitement",
+          "locator": {
+            "fr": "« Le traitement des cervicalgies », « Un collier cervical porté sur une très courte durée »",
+            "en": "Treatment of neck pain, very short-term use of a cervical collar"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "7081d1e8c57c3c3fdfaf60898aa398c2fd9429b43c84456344cb861cc6d3d136"
+    },
+    {
+      "id": "endometriosis-first-imaging",
+      "area": "endometriosis",
+      "need": "assess",
+      "question": {
+        "fr": "Si l’examen clinique est normal, quelle imagerie demander devant une suspicion d’endométriose ?",
+        "en": "Which scan should I request if I suspect endometriosis despite a normal clinical examination?"
+      },
+      "answer": {
+        "fr": "Un examen clinique normal n’écarte pas une endométriose. Si les symptômes restent évocateurs, proposer en premier une échographie par voie vaginale, avec l’accord de la patiente.",
+        "en": "A normal clinical examination does not rule out endometriosis. If symptoms still suggest it, offer a transvaginal ultrasound first, with the patient’s consent."
+      },
+      "action": {
+        "fr": "Préciser sur la demande les symptômes qui motivent le bilan et adresser la patiente à un professionnel formé à cet examen. L’échographie recherche notamment des lésions des ovaires ou des lésions profondes.",
+        "en": "Describe the symptoms on the referral and arrange the scan with a trained practitioner. The scan can detect lesions affecting the ovaries as well as deep endometriosis."
+      },
+      "caution": {
+        "fr": "Une échographie normale peut laisser passer des lésions superficielles et certaines lésions profondes. Si la voie vaginale est impossible, la recommandation française prévoit d’emblée une imagerie par résonance magnétique du bassin.",
+        "en": "A normal scan can miss superficial disease and some deep lesions. If a transvaginal scan is not feasible, French guidance recommends pelvic magnetic resonance imaging as the first scan."
+      },
+      "sources": [
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=7",
+          "locator": {
+            "fr": "P. 7, § 1, Généralités, limites de l’examen clinique.",
+            "en": "P. 7, § 1, limitations of clinical examination."
+          }
+        },
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=8",
+          "locator": {
+            "fr": "P. 8, § 2.1 et 2.2, recommandations 1 et 2, choix et limites de l’imagerie.",
+            "en": "P. 8, §§ 2.1–2.2, recommendations 1 and 2, choice and limitations of imaging."
+          }
+        },
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=10",
+          "locator": {
+            "fr": "P. 10, Synthèse et algorithme décisionnel, première ligne.",
+            "en": "P. 10, Summary and decision algorithm, first-line assessment."
+          }
+        },
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=12",
+          "locator": {
+            "fr": "P. 12, § 4.3, consentement éclairé.",
+            "en": "P. 12, § 4.3, informed consent."
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "fd476e00665b9b6fd725da1b75e6ca2b49f179fb95d7799f3fec023f95d73ec5"
+    },
+    {
+      "id": "endometriosis-scan-consent",
+      "area": "endometriosis",
+      "need": "adapt",
+      "question": {
+        "fr": "Que proposer si la patiente redoute ou refuse l’échographie par voie vaginale pour rechercher une endométriose ?",
+        "en": "What if a patient is anxious about or declines a transvaginal ultrasound for suspected endometriosis?"
+      },
+      "answer": {
+        "fr": "La patiente peut refuser l’examen ou demander son arrêt à tout moment. Le suivi se poursuit dans les deux cas.",
+        "en": "The patient can decline the scan or ask to stop at any point. Care should continue in either case."
+      },
+      "action": {
+        "fr": "Demander ce qui l’inquiète et lui expliquer comment se passe l’examen. Prévoir du temps pour ses questions. Si cette voie n’est pas envisageable, discuter d’une imagerie par résonance magnétique du bassin dès le premier bilan.",
+        "en": "Ask about any concerns, describe what the scan involves and allow time for questions. If a transvaginal scan is not feasible, discuss pelvic magnetic resonance imaging as an initial option."
+      },
+      "caution": {
+        "fr": "L’accord oral se vérifie avant et pendant l’échographie, surtout en cas de douleur ou d’inconfort. Si la patiente retire son accord, arrêter immédiatement l’examen.",
+        "en": "Check verbal consent before and during the scan, particularly if the patient reports pain or discomfort. Stop immediately if the patient withdraws consent."
+      },
+      "sources": [
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=11",
+          "locator": {
+            "fr": "P. 11, § 4.1 et 4.2, inconfort, douleur, anxiété et information.",
+            "en": "P. 11, §§ 4.1–4.2, discomfort, pain, anxiety and patient information."
+          }
+        },
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=12",
+          "locator": {
+            "fr": "P. 12, § 4.3, consentement éclairé, recommandations 9 à 11.",
+            "en": "P. 12, § 4.3, informed consent, recommendations 9–11."
+          }
+        },
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=8",
+          "locator": {
+            "fr": "P. 8, § 2.2, recommandation 2, échographie non réalisable.",
+            "en": "P. 8, § 2.2, recommendation 2, when vaginal ultrasound is not feasible."
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "f9b2013846ff7893d6e493db61dd2af3236f782296888fbe32d48273d86e6eb5"
+    },
+    {
+      "id": "endometriosis-preoperative-review",
+      "area": "endometriosis",
+      "need": "refer",
+      "question": {
+        "fr": "Avant une opération pour endométriose, faut-il demander d’emblée des examens digestifs spécialisés ?",
+        "en": "Are specialised bowel tests routinely needed before surgery for endometriosis?"
+      },
+      "answer": {
+        "fr": "Ces examens ne sont pas systématiques. Lorsqu’une intervention est envisagée pour une endométriose pelvienne, l’imagerie par résonance magnétique du bassin aide à situer les lésions et à préparer l’opération.",
+        "en": "No. When surgery for pelvic endometriosis is being considered, pelvic magnetic resonance imaging helps map the lesions and plan the procedure."
+      },
+      "action": {
+        "fr": "Transmettre à l’équipe qui prépare l’intervention les symptômes digestifs et les comptes rendus d’imagerie. Elle peut discuter en réunion pluridisciplinaire de la nécessité d’examens complémentaires.",
+        "en": "Send the surgical team details of bowel symptoms and previous imaging reports. The team can discuss whether additional tests are needed at a multidisciplinary meeting."
+      },
+      "caution": {
+        "fr": "Une échographie réalisée depuis le rectum peut être utile si les résultats de l’échographie pelvienne et de l’imagerie par résonance magnétique divergent. Cette démarche concerne la préparation d’une chirurgie.",
+        "en": "An ultrasound scan from inside the rectum may help when pelvic ultrasound and magnetic resonance imaging findings disagree. This use of rectal ultrasound is specific to planning surgery for endometriosis."
+      },
+      "sources": [
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=9",
+          "locator": {
+            "fr": "P. 9, § 3, bilan préopératoire, recommandations 3 à 5.",
+            "en": "P. 9, § 3, preoperative imaging, recommendations 3–5."
+          }
+        },
+        {
+          "title": "HAS · Actualisation de la place des différents examens d’imagerie pour le diagnostic d’endométriose",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=10",
+          "locator": {
+            "fr": "P. 10, Synthèse et algorithme décisionnel, troisième ligne et concertation pluridisciplinaire.",
+            "en": "P. 10, Summary and decision algorithm, third-line multidisciplinary review."
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "b51feac4548bffa1bc8be086cfc9b38cea72b7c65ec9b1f2e5fa42733c15e41a"
+    },
+    {
+      "id": "arthritis-normal-tests",
+      "area": "arthritis",
+      "need": "assess",
+      "question": {
+        "fr": "Un bilan sanguin normal ou une radiographie normale permettent-ils d’écarter une spondyloarthrite axiale ?",
+        "en": "Can normal blood tests or a normal X-ray rule out axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Non. La protéine C-réactive et la vitesse de sédimentation, deux marqueurs sanguins de l’inflammation, peuvent être normales. L’absence du marqueur génétique HLA-B27 ne suffit pas non plus à écarter la maladie.",
+        "en": "No. Two blood markers of inflammation, C-reactive protein and the erythrocyte sedimentation rate, can be normal. A negative result for the genetic marker HLA-B27 does not rule out the condition either."
+      },
+      "action": {
+        "fr": "Si la suspicion persiste, reprendre avec le rhumatologue les résultats de la radiographie des articulations entre la colonne et le bassin. Si elle ne montre pas les anomalies requises, le guide britannique NICE prévoit une imagerie par résonance magnétique sans injection.",
+        "en": "If suspicion persists, review the X-ray of the joints between the spine and pelvis with the rheumatologist. If it does not show the required changes, UK guidance from NICE calls for a magnetic resonance scan without contrast."
+      },
+      "caution": {
+        "fr": "Ce parcours concerne le bilan spécialisé. Même une imagerie par résonance magnétique négative ne suffit pas à exclure la maladie.",
+        "en": "This is a specialist assessment pathway. Even a negative scan does not rule out the condition."
+      },
+      "sources": [
+        {
+          "title": "NICE NG65 · Spondyloarthritis in over 16s: diagnosis and management",
+          "edition": "2017",
+          "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=10",
+          "locator": {
+            "fr": "Diagnostic spécialisé et radiographie · § 1.2.2–1.2.5, p. 10",
+            "en": "Diagnosing spondyloarthritis in specialist care settings · Initial investigation using X-ray · § 1.2.2–1.2.5, p. 10"
+          }
+        },
+        {
+          "title": "NICE NG65 · Spondyloarthritis in over 16s: diagnosis and management",
+          "edition": "2017",
+          "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=11",
+          "locator": {
+            "fr": "Imagerie de la forme axiale suspectée · § 1.2.6–1.2.8, p. 11",
+            "en": "Imaging for suspected axial spondyloarthritis · Subsequent investigation using MRI · § 1.2.6–1.2.8, p. 11"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "7f367890526ea23edf8054f62f2415c7b6e3abf19769cab99f3ce5fb015b2107"
+    },
+    {
+      "id": "arthritis-peripheral-signs",
+      "area": "arthritis",
+      "need": "refer",
+      "question": {
+        "fr": "Un doigt gonflé sur toute sa longueur ou une douleur à l’attache d’un tendon justifient-ils un avis rhumatologique ?",
+        "en": "When does a swollen finger or pain where a tendon attaches to bone warrant a rheumatology referral?"
+      },
+      "answer": {
+        "fr": "Le guide britannique NICE recommande un avis pour toute dactylite, une inflammation qui fait gonfler tout un doigt ou un orteil.",
+        "en": "UK guidance from NICE recommends rheumatology assessment for dactylitis, inflammation that causes an entire finger or toe to swell."
+      },
+      "action": {
+        "fr": "Pour une enthésite, inflammation à l’attache d’un tendon ou d’un ligament, rechercher une cause mécanique. Si aucune n’est évidente, adresser la personne quand l’atteinte persiste, touche plusieurs sites ou s’accompagne d’un autre indice, par exemple un psoriasis actuel ou passé.",
+        "en": "For enthesitis, inflammation where a tendon or ligament attaches to bone, look for a mechanical cause. If none is apparent, refer if the problem persists, affects several sites or occurs with another clue such as current or previous psoriasis."
+      },
+      "caution": {
+        "fr": "Une douleur isolée ne suffit pas à identifier une enthésite. L’avis sert à rechercher une spondyloarthrite, sans préjuger du diagnostic.",
+        "en": "Pain alone does not establish enthesitis. The referral is to assess for possible spondyloarthritis and does not establish that diagnosis."
+      },
+      "sources": [
+        {
+          "title": "NICE NG65 · Spondyloarthritis in over 16s: diagnosis and management",
+          "edition": "2017",
+          "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=8",
+          "locator": {
+            "fr": "Orientation en cas de suspicion de forme périphérique · § 1.1.9–1.1.10, p. 8",
+            "en": "Referral for suspected psoriatic arthritis and other peripheral spondyloarthritides · § 1.1.9–1.1.10, p. 8"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "513a21042113c222921284aa94be44cca9d3cc6ce5d18a61f3361225c97e0d9a"
+    },
+    {
+      "id": "arthritis-flare-plan",
+      "area": "arthritis",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment préparer avec le patient la prochaine poussée de spondyloarthrite ?",
+        "en": "How can we help a patient prepare for the next spondyloarthritis flare?"
+      },
+      "answer": {
+        "fr": "Convenir à l’avance d’un plan adapté à la personne. Le guide britannique NICE propose de préciser qui joindre lors d’une poussée et comment accéder aux soins.",
+        "en": "Agree on an individual plan in advance. UK guidance from NICE suggests naming a person to contact during a flare and explaining how to get care."
+      },
+      "action": {
+        "fr": "Passer en revue les gestes pour protéger les articulations, les étirements possibles et les moyens de gérer douleur et fatigue. Discuter des adaptations au travail et des changements de traitement à envisager avec le prescripteur.",
+        "en": "Review ways to protect joints, suitable stretches and strategies for managing pain and fatigue. Discuss adjustments at work and possible treatment changes with the prescriber."
+      },
+      "caution": {
+        "fr": "En médecine générale, solliciter si nécessaire l’équipe spécialisée, notamment sous traitement de fond biologique ou synthétique ciblé, ou si une autre maladie complique la prise en charge.",
+        "en": "In primary care, seek specialist advice when needed, particularly if the person takes a biologic or targeted synthetic disease-modifying medicine, or if another condition complicates care."
+      },
+      "sources": [
+        {
+          "title": "NICE NG65 · Spondyloarthritis in over 16s: diagnosis and management",
+          "edition": "2017",
+          "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=14",
+          "locator": {
+            "fr": "Information sur les poussées · § 1.3.3–1.3.5, p. 14",
+            "en": "Information about disease flares · § 1.3.3–1.3.5, p. 14"
+          }
+        },
+        {
+          "title": "NICE NG65 · Spondyloarthritis in over 16s: diagnosis and management",
+          "edition": "2017",
+          "url": "https://www.nice.org.uk/guidance/ng65/resources/spondyloarthritis-in-over-16s-diagnosis-and-management-pdf-1837575441349#page=21",
+          "locator": {
+            "fr": "Prise en charge des poussées · § 1.7.1–1.7.2, p. 21",
+            "en": "Managing flares · § 1.7.1–1.7.2, p. 21"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "60073d6ce9a1df25e5600efc0357351551da3c6b4f56b51627b3cc91b8510b96"
+    },
+    {
+      "id": "jaw-painless-click",
+      "area": "jaw",
+      "need": "assess",
+      "question": {
+        "fr": "Faut-il traiter une mâchoire qui claque sans faire mal ?",
+        "en": "Does a painless jaw click need treatment?"
+      },
+      "answer": {
+        "fr": "Non. Chez un adulte qui ouvre et ferme la bouche normalement, un claquement isolé et indolore est fréquent. Le guide anglais recommande de rassurer la personne.",
+        "en": "No. In adults who can open and close their mouth normally, an isolated painless click is common. The English guideline recommends reassurance."
+      },
+      "action": {
+        "fr": "Demander de quel côté le bruit se produit et à quel moment du mouvement. Vérifier si la mâchoire se bloque parfois ou si une douleur accompagne le bruit, même lorsque le claquement ne se reproduit pas en consultation.",
+        "en": "Ask which side clicks and at what point in the movement. Check whether the jaw ever locks or the click is sometimes painful, even if the sound cannot be reproduced during the visit."
+      },
+      "caution": {
+        "fr": "Une douleur, un blocage ou une ouverture limitée mérite un examen. Le bruit seul ne justifie pas le port d’une gouttière.",
+        "en": "Pain, locking or restricted opening warrants an assessment. A dental splint is not indicated just to stop the clicking sound."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=28",
+          "locator": {
+            "fr": "Guide complet, p. 28, bruits articulaires, et p. 18, gouttières.",
+            "en": "Full guideline, p. 28, Joint noises, and p. 18, Splint therapy."
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "NIH / NIDCR · TMD",
+          "url": "https://www.nidcr.nih.gov/health-info/tmd",
+          "locator": {
+            "fr": "Rubriques sur les symptômes et le diagnostic, claquements, blocage et mobilité.",
+            "en": "Symptoms and Diagnosis, clicking, locking and range of movement."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "b7ffac5845b0b3966963fef2f2a20e4ff7d0a428c945c8f43931929d00acb251"
+    },
+    {
+      "id": "jaw-initial-imaging",
+      "area": "jaw",
+      "need": "assess",
+      "question": {
+        "fr": "Faut-il une radio ou une IRM avant de traiter une douleur de mâchoire ?",
+        "en": "Is an X-ray or MRI needed before treating jaw pain?"
+      },
+      "answer": {
+        "fr": "Pas systématiquement. Chez l’adulte sans signe d’alerte, le guide anglais privilégie l’examen clinique pour reconnaître une douleur de l’articulation ou des muscles de la mâchoire et commencer les soins.",
+        "en": "Not routinely. In adults without warning signs, the English guideline prioritises clinical examination to identify pain arising from the jaw joint or chewing muscles and to start care."
+      },
+      "action": {
+        "fr": "Préciser ce que l’imagerie doit éclaircir. Une radiographie dentaire peut aider si une dent semble en cause. Quand il faut localiser le disque situé dans l’articulation, l’IRM permet de voir sa position.",
+        "en": "Clarify the question that imaging would answer. Dental X-rays may help when a tooth is a possible source of pain. If the position of the disc inside the jaw joint matters, MRI can show it."
+      },
+      "caution": {
+        "fr": "Une radiographie panoramique montre mal certaines parties de l’articulation. Toute image doit être interprétée avec les symptômes et l’examen clinique.",
+        "en": "A panoramic dental X-ray gives a limited view of the joint. Interpret any imaging findings alongside symptoms and examination."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=32",
+          "locator": {
+            "fr": "Guide complet, p. 16, diagnostic et imagerie, puis pp. 32–33, imagerie et points clés de la section 13.",
+            "en": "Full guideline, p. 16, Assessment / Diagnosis / Imaging, and pp. 32–33, Imaging and section 13 key points."
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "bca89bc937b3aeeee3559e888fd2ca8396aff33b92cdda67ccb3c8cbf0e9c9bc"
+    },
+    {
+      "id": "jaw-emotional-support",
+      "area": "jaw",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment aider une personne dont la douleur de mâchoire pèse sur le moral ?",
+        "en": "How can I help someone whose persistent jaw pain is affecting their mood?"
+      },
+      "answer": {
+        "fr": "Le guide anglais propose de s’occuper à la fois de la douleur persistante à la mâchoire et de son retentissement sur le moral. L’anxiété ou la dépression peuvent prolonger la douleur sans en être la cause.",
+        "en": "The English guideline recommends addressing both persistent jaw pain and its impact on mood. Anxiety or depression may prolong the pain without being its cause."
+      },
+      "action": {
+        "fr": "Demander comment la douleur affecte les relations et les activités de la personne. Si elle souhaite un soutien, discuter d’une thérapie cognitivo-comportementale. Elle aide à repérer les pensées qui accentuent la détresse et à apprendre à y faire face.",
+        "en": "Ask how pain affects relationships and everyday activities. If the person would like support, discuss cognitive behavioural therapy. This approach helps people recognise distressing thought patterns and learn ways of coping with them."
+      },
+      "caution": {
+        "fr": "Des signes d’anxiété ou de dépression sévères justifient une évaluation médicale urgente. Poursuivre aussi les soins de la mâchoire.",
+        "en": "Severe symptoms of anxiety or depression call for urgent medical assessment. Continue care for the jaw problem as well."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · TMD v1.1",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=44",
+          "locator": {
+            "fr": "Guide complet, p. 44, soutien psychologique, et p. 36, conduite selon les symptômes anxieux ou dépressifs.",
+            "en": "Full guideline, p. 44, Psychological management options, and p. 36, response to anxiety or depression symptoms."
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "NIH / NIDCR · TMD",
+          "url": "https://www.nidcr.nih.gov/health-info/tmd",
+          "locator": {
+            "fr": "Traitement, accompagnement psychologique, paragraphe sur la thérapie cognitivo-comportementale.",
+            "en": "Treatment, Self-Management and Behavioral Health Approaches, paragraph on cognitive behavioral therapy."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "94cfac220241ed68cf2ba8136c37f584813b8092b2c2861d53fc78b7a3e87839"
     }
   ]
 }
