@@ -5894,6 +5894,350 @@
       ],
       "studies": [],
       "revision": "18c7c7db633240684eece3a11d1f100ff09b3aee3022512aea79a61a0e635abc"
+    },
+    {
+      "id": "fibromyalgia-diet-supplements",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez l’adulte, faut-il conseiller un régime ou des compléments alimentaires contre la fibromyalgie ?",
+        "en": "Should adults with fibromyalgia try a special diet or dietary supplements for their symptoms?"
+      },
+      "answer": {
+        "fr": "Une alimentation équilibrée et variée couvre généralement les besoins. Hors carence ou trouble digestif avéré, la HAS ne relève pas de bénéfice démontré des compléments alimentaires ou des régimes sans gluten ou sans lactose pour traiter la fibromyalgie.",
+        "en": "A varied, balanced diet generally meets nutritional needs. In the absence of a confirmed deficiency or digestive disorder, French guidance finds no demonstrated benefit from dietary supplements or gluten-free or lactose-free diets for treating fibromyalgia."
+      },
+      "action": {
+        "fr": "Demander quels aliments la personne évite, ce qu’elle a déjà essayé et ce qu’elle a ressenti. Revoir les compléments pris, les quantités cumulées et les interactions possibles avec ses médicaments.",
+        "en": "Ask which foods the person avoids, what they have tried and how they felt. Review supplements, the total amounts taken and possible interactions with medicines."
+      },
+      "caution": {
+        "fr": "Vérifier aussi le risque d’allergie. Une carence confirmée, par exemple en vitamine D, relève de sa prise en charge habituelle.",
+        "en": "Also consider allergy risks. A confirmed deficiency, such as vitamin D deficiency, should be managed according to the usual guidance for that deficiency."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=23",
+          "locator": {
+            "fr": "p. 23 · § 2.7 · R.60 · Nutrition, restrictions alimentaires et risques des compléments",
+            "en": "p. 23 · § 2.7 · R.60 · Nutrition, restrictive diets and supplement risks"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "ccf6d3fe37425a895f189d192a7899608d0d023ab010ccc3aafa219b7d9ead13"
+    },
+    {
+      "id": "fibromyalgia-common-painkillers",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Chez l’adulte atteint de fibromyalgie, quelle place pour le paracétamol ou les anti-inflammatoires au quotidien et ponctuellement ?",
+        "en": "What role do paracetamol and anti-inflammatory medicines have in everyday and occasional pain relief for adults with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Pour les douleurs continues de fibromyalgie, les données ne suffisent pas pour recommander le paracétamol en traitement de fond. La HAS déconseille les anti-inflammatoires non stéroïdiens en traitement de fond pour ces douleurs.",
+        "en": "For continuous fibromyalgia pain, evidence is insufficient to recommend regular paracetamol as maintenance treatment. French guidance advises against using non-steroidal anti-inflammatory drugs as maintenance treatment for this pain."
+      },
+      "action": {
+        "fr": "Préciser si la douleur est continue ou survient par épisodes aigus, par exemple à l’effort. Pour un épisode aigu, le médecin peut envisager ponctuellement le paracétamol, voire un anti-inflammatoire non stéroïdien, après vérification des contre-indications.",
+        "en": "Clarify whether pain is continuous or occurs in acute episodes, for example during exertion. For an acute episode, the clinician may consider occasional paracetamol or, in some cases, a non-steroidal anti-inflammatory drug after checking contraindications."
+      },
+      "caution": {
+        "fr": "Si la douleur relève d’une autre maladie, comme une arthrose, appliquer les recommandations propres à cette maladie.",
+        "en": "If another condition such as osteoarthritis is causing the pain, follow the guidance for that condition."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=25",
+          "locator": {
+            "fr": "p. 25 · § 2.8.3 · R.68–70 · Paracétamol et anti-inflammatoires non stéroïdiens",
+            "en": "p. 25 · § 2.8.3 · R.68–70 · Paracetamol and non-steroidal anti-inflammatory drugs"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+          "locator": {
+            "fr": "p. 24 · § 2.8.1 · R.62–63 · Douleurs associées, continues ou incidentes",
+            "en": "p. 24 · § 2.8.1 · R.62–63 · Coexisting conditions, continuous pain and acute episodes"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "fee3aa13ca724117b811a4a7073a3e55c279a6d7babe0e92aa28485026d23769"
+    },
+    {
+      "id": "fibromyalgia-unproven-therapy",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Comment évaluer avec un adulte atteint de fibromyalgie une méthode non médicamenteuse qui promet de faire disparaître ses douleurs ?",
+        "en": "How should I assess a non-drug therapy that promises to eliminate pain in an adult with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Une promesse de guérison ou un discours qui dénigre les soins en cours doit inciter à vérifier les bénéfices et les risques de la méthode non médicamenteuse avec un professionnel de santé.",
+        "en": "Promises of a cure or claims that discredit ongoing care are reasons to review the non-drug therapy’s benefits and risks with a healthcare professional."
+      },
+      "action": {
+        "fr": "Demander ce que la personne en attend. Examiner les données propres à la fibromyalgie, les risques, la formation de l’intervenant, le coût et le nombre de séances. En cas de doute, solliciter un médecin formé à la douleur chronique.",
+        "en": "Ask what the person hopes to achieve. Review evidence specific to fibromyalgia, potential harms, the practitioner’s training, costs and the number of sessions. If uncertain, seek advice from a doctor trained in chronic pain management."
+      },
+      "caution": {
+        "fr": "Évaluer régulièrement le soulagement avec la personne. Prévoir d’arrêter cette méthode non médicamenteuse si elle ne soulage pas comme prévu malgré une utilisation conforme.",
+        "en": "Review pain relief together regularly. Plan to stop this non-drug therapy if it fails to deliver the expected relief despite being used as intended."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=14",
+          "locator": {
+            "fr": "p. 14 · § 1.9 · R.29 · Promesses de guérison et risques de dérives",
+            "en": "p. 14 · § 1.9 · R.29 · Claims of a cure and misleading practices"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=28",
+          "locator": {
+            "fr": "p. 28 · § 2.9 · R.94 · Autres interventions non médicamenteuses, évaluation et arrêt",
+            "en": "p. 28 · § 2.9 · R.94 · Other non-drug interventions, review and stopping"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "2d77a06cade9c901834b6596eab31a3def8a47e2a8a9b796986551fa006dadbb"
+    },
+    {
+      "id": "bowel-gluten-before-tests",
+      "area": "bowel",
+      "need": "assess",
+      "question": {
+        "fr": "Devant des symptômes évoquant un intestin irritable, faut-il arrêter le gluten avant de rechercher une maladie cœliaque ?",
+        "en": "If symptoms suggest irritable bowel syndrome, should gluten be stopped before testing for coeliac disease?"
+      },
+      "answer": {
+        "fr": "Non. Si le bilan recherche une maladie cœliaque, conserver une alimentation contenant du gluten pendant les examens. Le supprimer avant le bilan peut rendre les résultats faussement négatifs.",
+        "en": "No. If coeliac disease is being investigated, keep gluten in the diet during testing. Cutting it out before the assessment can lead to falsely negative results."
+      },
+      "action": {
+        "fr": "Avant la prise de sang qui recherche des anticorps, demander si la personne consomme encore des aliments contenant du blé, de l’orge ou du seigle et si elle a déjà commencé un régime sans gluten.",
+        "en": "Before the blood test for antibodies, ask whether the person still eats foods containing wheat, barley or rye and whether they have already started a gluten-free diet."
+      },
+      "caution": {
+        "fr": "Si le gluten a déjà été supprimé, discuter de sa réintroduction avant les examens. Un résultat négatif obtenu sous régime sans gluten ne suffit pas à écarter la maladie.",
+        "en": "If gluten has already been excluded, discuss reintroducing it before testing. A negative result obtained while following a gluten-free diet is not enough to rule out coeliac disease."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Symptômes, diagnostic et évolution de l’intolérance au gluten",
+          "edition": "2026",
+          "url": "https://www.ameli.fr/assure/sante/themes/intolerance-gluten-maladie-coeliaque/symptomes-diagnostic-evolution-intolerance-gluten",
+          "locator": {
+            "fr": "Comment savoir si l’on est intolérant au gluten ? · Conditions indispensables pour des examens fiables et Une prise de sang",
+            "en": "How is coeliac disease diagnosed? · Requirements for reliable tests and Blood testing"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "fac963c32bfcf986b040bacc242a0309e4a4133e1682086acb2ee8c3a72163ac"
+    },
+    {
+      "id": "pelvic-period-pain-relief",
+      "area": "pelvic",
+      "need": "treat",
+      "question": {
+        "fr": "Que proposer sans médicament pour des règles douloureuses et quand revoir la patiente ?",
+        "en": "What can help period pain without medication, and when should the patient be reassessed?"
+      },
+      "answer": {
+        "fr": "Pour les douleurs habituelles des règles, proposer dès les premières crampes de la chaleur sur le ventre, par exemple une bouillotte, un bain ou une douche chaude.",
+        "en": "For familiar period pain, suggest warmth as soon as cramps start. Options include a hot water bottle on the abdomen, a warm bath or a warm shower."
+      },
+      "action": {
+        "fr": "Discuter aussi d’un massage du ventre ou d’une activité douce comme la marche ou la natation. Demander si la douleur oblige à manquer les cours ou le travail.",
+        "en": "Discuss abdominal massage or gentle activity such as walking or swimming. Ask whether pain is causing the patient to miss school or work."
+      },
+      "caution": {
+        "fr": "Réévaluer si la douleur apparaît à l’âge adulte, s’aggrave de façon inhabituelle ou perturbe fortement le quotidien. Une fièvre, des pertes vaginales inhabituelles ou des saignements entre les règles justifient aussi un examen médical.",
+        "en": "Reassess if pain first appears in adulthood, worsens unusually or seriously disrupts daily life. Fever, unusual vaginal discharge or bleeding between periods also warrant medical assessment."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Douleurs pendant les règles : que faire pour être soulagée ?",
+          "edition": "2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/regles-douloureuses/que-faire-quand-consulter",
+          "locator": {
+            "fr": "Que faire dès les premières douleurs des règles ? et Quand devez-vous consulter en cas de règles douloureuses ?",
+            "en": "What to do when period pain starts and When to seek medical advice for painful periods"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "e0c5453366f93621820d852d3945a338eb40cea442bba79d40a4a316655c3b02"
+    },
+    {
+      "id": "fatigue-routine-review",
+      "area": "fatigue",
+      "need": "assess",
+      "question": {
+        "fr": "Quel suivi prévoir chez un adulte dont le syndrome de fatigue chronique paraît stable ?",
+        "en": "How often should an adult with apparently stable ME/CFS be reviewed?"
+      },
+      "answer": {
+        "fr": "Le guide britannique NICE propose de revoir avec la personne son plan de soins et d’aide au moins une fois par an en médecine générale, même si son état paraît stable.",
+        "en": "UK NICE guidance recommends reviewing the care and support plan with the person in primary care at least once a year, even when their condition appears stable."
+      },
+      "action": {
+        "fr": "Reprendre les courriers spécialisés. Noter avec la personne ce qui a changé dans ses symptômes, ses activités et sa façon de gérer son énergie. Faire le point sur les aides disponibles, son moral, sa vie sociale et ses projets.",
+        "en": "Review specialist letters. Discuss and record changes in symptoms, daily activities and how the person manages their energy. Ask about available support, emotional and social wellbeing, and future plans."
+      },
+      "caution": {
+        "fr": "Rapprocher les consultations selon la sévérité et la complexité des troubles et l’efficacité des soins. Devant un symptôme nouveau, rechercher aussi une autre cause.",
+        "en": "Arrange more frequent reviews depending on symptom severity, complexity and how well care is working. Investigate whether a new symptom could have another cause."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=47",
+          "edition": "2021",
+          "locator": {
+            "fr": "Suivi en soins primaires chez l’adulte · §§ 1.15.1, 1.15.3–1.15.8, p. 47–48",
+            "en": "Review in primary care for adults · §§ 1.15.1, 1.15.3–1.15.8, pp. 47–48"
+          }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.15",
+          "edition": "2021",
+          "locator": {
+            "fr": "Même guide, version imprimable · Suivi en soins primaires chez l’adulte · §§ 1.15.1, 1.15.3–1.15.8",
+            "en": "Same guideline, printable version · Review in primary care for adults · §§ 1.15.1, 1.15.3–1.15.8"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "974c978bf110a180f4d5ee619d0a38a4b010d4062fcf169990bd2a709c9c01e3"
+    },
+    {
+      "id": "fatigue-nutrition",
+      "area": "fatigue",
+      "need": "refer",
+      "question": {
+        "fr": "Quand demander un avis diététique si un adulte atteint du syndrome de fatigue chronique peine à s’alimenter ?",
+        "en": "When should an adult with ME/CFS who struggles to eat see a dietitian?"
+      },
+      "answer": {
+        "fr": "Le guide britannique NICE recommande un bilan diététique dans les formes sévères ou très sévères, même sans perte de poids. Il le recommande aussi en cas de perte de poids avec risque de dénutrition, de prise de poids ou de régime restrictif.",
+        "en": "UK NICE guidance recommends dietetic assessment for severe or very severe ME/CFS even without weight loss. Other indications include losing weight with a risk of malnutrition, gaining weight or following a restrictive diet."
+      },
+      "action": {
+        "fr": "Demander ce qui complique les repas, des courses à la préparation des plats. Rechercher des nausées, une perte d’appétit ou des difficultés à mâcher ou à avaler. Orienter vers un diététicien connaissant la maladie.",
+        "en": "Ask what makes meals difficult, including buying and preparing food. Check for nausea, poor appetite and problems chewing or swallowing. Refer to a dietitian with a special interest in ME/CFS."
+      },
+      "caution": {
+        "fr": "Dans les formes sévères ou très sévères, surveiller particulièrement les personnes à risque de dénutrition ou de perte de poids involontaire.",
+        "en": "In severe or very severe disease, monitor people at risk of malnutrition or unintentional weight loss."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=40",
+          "edition": "2021",
+          "locator": {
+            "fr": "Alimentation, difficultés au repas et orientation diététique · §§ 1.12.19–1.12.22, p. 40–41",
+            "en": "Dietary management and referral · §§ 1.12.19–1.12.22, pp. 40–41"
+          }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.12",
+          "edition": "2021",
+          "locator": {
+            "fr": "Même guide, version imprimable · Alimentation, difficultés au repas et orientation diététique · §§ 1.12.19–1.12.22",
+            "en": "Same guideline, printable version · Dietary management and referral · §§ 1.12.19–1.12.22"
+          }
+        },
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=54",
+          "edition": "2021",
+          "locator": {
+            "fr": "Formes sévères ou très sévères, bilan et surveillance nutritionnelle · §§ 1.17.10–1.17.11, p. 54",
+            "en": "Severe or very severe ME/CFS, dietary assessment and monitoring · §§ 1.17.10–1.17.11, p. 54"
+          }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.17",
+          "edition": "2021",
+          "locator": {
+            "fr": "Même guide, version imprimable · Formes sévères ou très sévères, bilan et surveillance nutritionnelle · §§ 1.17.10–1.17.11",
+            "en": "Same guideline, printable version · Severe or very severe ME/CFS, dietary assessment and monitoring · §§ 1.17.10–1.17.11"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "528031ca3dc55f532628ebbc80fb6418471208a06261b8f417754f47158ed1db"
+    },
+    {
+      "id": "fatigue-work-return",
+      "area": "fatigue",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment préparer une reprise du travail avec un adulte atteint du syndrome de fatigue chronique ?",
+        "en": "How can an adult with ME/CFS prepare for a possible return to work?"
+      },
+      "answer": {
+        "fr": "Le guide britannique NICE invite à discuter des aménagements possibles et du risque que la reprise aggrave les symptômes. À certaines périodes, travailler peut rester impossible.",
+        "en": "UK NICE guidance recommends discussing possible adjustments and the risk that returning to work may worsen symptoms. There may be times when working is not possible."
+      },
+      "action": {
+        "fr": "Repérer avec la personne les tâches qu’elle peut réaliser et celles qui dépassent ses capacités. Proposer un échange avec le médecin du travail pour discuter des adaptations, avec son accord éclairé.",
+        "en": "Identify which tasks the person can manage and which exceed their current abilities. Offer to discuss adjustments with the occupational physician with the person’s informed consent."
+      },
+      "caution": {
+        "fr": "En France, la HAS recommande de préciser au préalable quelles informations seront partagées et avec qui. Limiter les échanges au strict nécessaire, en privilégiant les capacités et les difficultés fonctionnelles.",
+        "en": "In France, national health authority guidance recommends explaining beforehand what information would be shared and with whom. Share only necessary information, focusing on functional abilities and limitations."
+      },
+      "sources": [
+        {
+          "title": "HAS · Santé et maintien en emploi",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-02/reco271_recommandations_maintien_en_emploi_v1.pdf#page=10",
+          "edition": "2019",
+          "locator": {
+            "fr": "§§ 1.1–1.2, maintien en emploi, adaptations, consentement et confidentialité, p. 10–11",
+            "en": "§§ 1.1–1.2, job retention, workplace adjustments, consent and confidentiality, pp. 10–11"
+          }
+        },
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=26",
+          "edition": "2021",
+          "locator": {
+            "fr": "Accompagnement au travail, accord et adaptations · §§ 1.9.1–1.9.2, p. 26–27",
+            "en": "Supporting people in work, consent and adjustments · §§ 1.9.1–1.9.2, pp. 26–27"
+          }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.9",
+          "edition": "2021",
+          "locator": {
+            "fr": "Même guide, version imprimable · Accompagnement au travail, accord et adaptations · §§ 1.9.1–1.9.2",
+            "en": "Same guideline, printable version · Supporting people in work, consent and adjustments · §§ 1.9.1–1.9.2"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "9e20778ab9faefcf68bdb6d257b073b8b70313c1f4086690b73ad5fcd89fa7b4"
     }
   ]
 }
