@@ -7387,9 +7387,10 @@ The remaining 825 older sources are not batched yet.
   - Also PAIN-MA-237: the same merge for the serious adverse events row of 28717941.
   - Done 2026-12-29 (Claude Code, Opus 5.5). Checked every admitted relation whose drafted slug carried a
     severity, seriousness or setting qualifier that entity resolution could merge (215 relations, all batches,
-    from `verifie.csv`; scan in `.temp/pain-ma/PAIN-MA-221-scan.json`). On the demo, 54 still use the qualified
-    entity (aquatic and land-based exercise were not merged), 158 already carry the `subgroup.*` key (including
-    the PAIN-MA-210, 233 and 237 rows and the mild and severe COVID-19 rows of 38047738), 1 is rejected, and 2
+    from `verifie.csv`; scan in `.temp/pain-ma/PAIN-MA-221-scan.json`). On the demo, 50 still use the qualified
+    entity (aquatic and land-based exercise were not merged), 163 already carry the `subgroup.*` key (one on a
+    rejected relation; including the PAIN-MA-210, 233 and 237 rows and the mild and severe COVID-19 rows of
+    38047738), and 2
     lacked it: the moderate COVID-19 row of 38047738 and the moderate depressive episode row of 39166955
     (PAIN-MA-108).
   - Those two got a new revision with `subgroup.agent.severity` / `subgroup.target.severity` = moderate and a
