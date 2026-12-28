@@ -34,6 +34,11 @@ const decisionTerms: Record<string, string> = {
   'migraine-cycle-pattern': 'cataméniale menstruelle menstrual',
   'chronic-pain-medicines-check': 'polymédication polypharmacy',
   'chronic-pain-care-coordination': 'coordination',
+  'chronic-pain-hip-walking': 'arthrose coxarthrose',
+  'chronic-pain-knee-weight': 'gonarthrose',
+  'chronic-pain-joint-replacement': 'coxarthrose gonarthrose',
+  'chronic-pain-nerve-pain-review': 'douleur nerveuse nerve pain',
+  'chronic-pain-nerve-pain-stimulation': 'douleur neuropathique neuropathic pain TENS',
   'pelvic-return-of-pain': 'récidive rechute recurrence flare',
 };
 const topicTerms: Record<string, string> = {

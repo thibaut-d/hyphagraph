@@ -4505,6 +4505,825 @@
       ],
       "studies": [],
       "revision": "00eb3f8b14907e5f9d2cbc0dbde3ac8442e2872f9b4356ea8e2c28497f7855ca"
+    },
+    {
+      "id": "back-pain-lumbar-physiotherapy",
+      "area": "back-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Lombalgie commune, faut-il attendre trois mois avant de proposer une kinésithérapie ?",
+        "en": "Should physiotherapy for non-specific low back pain wait until three months have passed?"
+      },
+      "answer": {
+        "fr": "Non. La HAS recommande la kinésithérapie si la douleur du bas du dos dure depuis plus de trois mois ou, plus tôt, si le risque de persistance est élevé.",
+        "en": "No. The French National Authority for Health recommends physiotherapy when low back pain lasts longer than three months, or earlier if the risk of persistent symptoms is high."
+      },
+      "action": {
+        "fr": "Rechercher notamment une peur du mouvement qui conduit à renoncer aux activités. Demander au kinésithérapeute d’enseigner des exercices adaptés que la personne pourra poursuivre chez elle et de l’aider à reprendre confiance dans ses mouvements.",
+        "en": "Ask whether fear of movement has led the person to give up activities. Ask the physiotherapist to teach tailored exercises that the person can continue at home and help them regain confidence in movement."
+      },
+      "caution": {
+        "fr": "Les soins passifs seuls ne suffisent pas. Cette indication concerne la lombalgie commune, après avoir écarté les signes d’alerte.",
+        "en": "Passive treatments alone are insufficient. This guidance applies to non-specific low back pain after warning signs have been ruled out."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+          "locator": {
+            "fr": "p. 5, « Prise en charge non médicamenteuse », ligne « Kinésithérapie » et encadré « Prise en charge par kinésithérapie »",
+            "en": "p. 5, Non-drug management, physiotherapy row and physiotherapy guidance box"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=1",
+          "locator": {
+            "fr": "p. 1, définitions de la lombalgie commune, chronique et à risque de chronicité",
+            "en": "p. 1, Definitions of non-specific, chronic and high-risk low back pain"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=3",
+          "locator": {
+            "fr": "p. 3, « Drapeaux jaunes », évitement lié à la peur",
+            "en": "p. 3, Yellow flags, fear-related avoidance"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "93e1d794c95665101f9040b6d43e4ccae620e2c6e126872d7e756c6fd36d676f"
+    },
+    {
+      "id": "back-pain-neck-imaging",
+      "area": "back-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Douleur du cou sans traumatisme chez l’adulte, quand demander une imagerie et laquelle ?",
+        "en": "When should adults with non-traumatic neck pain have imaging, and which test is appropriate?"
+      },
+      "answer": {
+        "fr": "Selon la HAS, une cervicalgie commune sans signe d’alerte ne nécessite pas d’imagerie pendant les quatre à six premières semaines, même si la douleur suit le trajet d’un nerf dans le bras.",
+        "en": "The French National Authority for Health advises against imaging during the first four to six weeks of uncomplicated neck pain without warning signs, even when pain follows a nerve down the arm."
+      },
+      "action": {
+        "fr": "Si la douleur persiste au-delà de ce délai, discuter l’intérêt d’une imagerie. Si elle est retenue, privilégier une IRM en cas de douleur suivant le trajet d’un nerf et des radiographies dans le cas contraire.",
+        "en": "If symptoms persist beyond this period, discuss whether imaging would be useful. If indicated, choose magnetic resonance imaging for pain following a nerve into the arm and plain X-rays otherwise."
+      },
+      "caution": {
+        "fr": "Un signe d’alerte, comme une paralysie même partielle du bras, impose une évaluation et une imagerie sans attendre. Après un traumatisme, les indications sont différentes.",
+        "en": "A warning sign such as even partial arm paralysis requires immediate assessment and imaging. Different criteria apply after an injury."
+      },
+      "sources": [
+        {
+          "title": "HAS · Pertinence des actes d’imagerie cervicale chez l’adulte",
+          "url": "https://has-sante.fr/jcms/p_3217007/fr/pertinence-des-actes-d-imagerie-cervicale-chez-l-adulte-en-cas-de-cervicalgie-non-traumatique-ou-apres-un-traumatisme-cervical",
+          "locator": {
+            "fr": "« Pertinence de l’imagerie cervicale en cas de cervicalgie non traumatique », indications et choix de première intention",
+            "en": "Non-traumatic neck pain, imaging indications and first-line test selection"
+          },
+          "edition": "2020"
+        },
+        {
+          "title": "Assurance Maladie · Cervicalgies : consultation, traitement et évolution",
+          "url": "https://www.ameli.fr/assure/sante/themes/cervicalgie/consultation-traitement",
+          "locator": {
+            "fr": "« Quand faut-il faire des examens en cas de cervicalgie ? », « Cervicalgie sans traumatisme du cou »",
+            "en": "When to investigate neck pain, neck pain without injury"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "986ac9c08a665b71939bf55fe8779242135ab2b1dc7b6005cc9b3e10bda3c5b8"
+    },
+    {
+      "id": "back-pain-sciatica-first-days",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Sciatique sans signe d’urgence, que proposer les premiers jours ?",
+        "en": "What helps in the first few days of sciatica when there are no emergency signs?"
+      },
+      "answer": {
+        "fr": "Si la douleur dans la jambe reste supportable, l’Assurance Maladie conseille de poursuivre les activités en les adaptant, sans forcer. Le repos prolongé au lit est déconseillé.",
+        "en": "If leg pain is tolerable, French national health insurance guidance advises continuing daily activities with adjustments, without pushing through pain. Prolonged bed rest is discouraged."
+      },
+      "action": {
+        "fr": "Repérer les gestes qui déclenchent la douleur. Pour le repos sur le dos, proposer un soutien sous les genoux. La kinésithérapie n’est pas indiquée pendant la phase aiguë de la sciatique. Elle pourra se discuter ensuite selon l’évolution.",
+        "en": "Identify movements that trigger pain. Suggest supporting the knees when resting on the back. Physiotherapy is not indicated during the acute phase of sciatica. It may be considered later depending on progress."
+      },
+      "caution": {
+        "fr": "Revoir la personne si, après quelques jours d’automédication, la lombalgie ne s’améliore pas et gêne fortement le quotidien. Une perte de force dans la jambe impose une évaluation urgente.",
+        "en": "Reassess if, after several days of self-medication, low back pain has not improved and still seriously limits daily activities. Loss of leg strength requires urgent assessment."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Sciatique : comment être soulagé(e) et quand consulter ?",
+          "url": "https://www.ameli.fr/assure/sante/themes/sciatique/que-faire-quand-consulter",
+          "locator": {
+            "fr": "« Sciatique : adapter son mode de vie en restant le plus actif possible » et « Quand consulter en cas de sciatique ? »",
+            "en": "Adapting daily activities while staying active and when to seek care for sciatica"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Assurance Maladie · Consultation médicale et traitement de la sciatique",
+          "url": "https://www.ameli.fr/assure/sante/themes/sciatique/consultation-traitement",
+          "locator": {
+            "fr": "« Pas de kinésithérapie en cas de douleur aiguë de sciatique »",
+            "en": "No physiotherapy during acute sciatic pain"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "3b45b5d0e52a5da8032bdfde839c1086c4686fe29feceb2262072c4f81b015bb"
+    },
+    {
+      "id": "back-pain-sciatica-epidural",
+      "area": "back-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Quand discuter une infiltration pour une sciatique persistante ?",
+        "en": "When should an epidural injection be discussed for persistent sciatica?"
+      },
+      "answer": {
+        "fr": "Selon la HAS, une infiltration épidurale peut se discuter si la douleur qui suit le trajet du nerf dans la jambe reste intense et persistante malgré un traitement médical bien conduit.",
+        "en": "The French National Authority for Health says an epidural injection may be considered when pain along the nerve into the leg remains severe and persistent despite appropriate medical treatment."
+      },
+      "action": {
+        "fr": "Reprendre les traitements essayés et le soulagement obtenu. Si la douleur reste importante, discuter d’un avis rhumatologique. Avant l’infiltration, la HAS conseille si possible une imagerie, par IRM ou par scanner si l’IRM est contre-indiquée.",
+        "en": "Review treatments tried and the relief obtained. Discuss rheumatology referral if pain remains severe. When feasible, the French guidance advises magnetic resonance imaging before the procedure, or a CT scan if magnetic resonance imaging is contraindicated."
+      },
+      "caution": {
+        "fr": "En cas de douleur extrême, attendre l’imagerie ne doit pas retarder les soins. Discuter ensemble des risques et du soulagement temporaire. Une douleur lombaire isolée ne justifie généralement pas ce geste.",
+        "en": "If pain is extreme, do not delay care while waiting for imaging. Discuss the risks and temporary relief together. Isolated low back pain generally does not warrant an epidural injection."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+          "locator": {
+            "fr": "p. 7, « Infiltrations rachidiennes », indications, limites et décision partagée",
+            "en": "p. 7, Spinal injections, indications, limitations and shared decision-making"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "locator": {
+            "fr": "p. 2, imagerie avant un geste invasif, exception en cas de douleur extrême",
+            "en": "p. 2, Imaging before an invasive procedure and exception for extreme pain"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "Assurance Maladie · Consultation médicale et traitement de la sciatique",
+          "url": "https://www.ameli.fr/assure/sante/themes/sciatique/consultation-traitement",
+          "locator": {
+            "fr": "« Les médicaments de la sciatique », avis rhumatologique et durée du soulagement après infiltration",
+            "en": "Medicines for sciatica, rheumatology referral and duration of relief after injection"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "c85da6f63837cce4f19252a1e184a3c4a929b6b7fb5c496699e257526d450086"
+    },
+    {
+      "id": "fibromyalgia-new-symptom",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Chez l’adulte, peut-on attribuer un symptôme nouveau à une poussée de fibromyalgie ?",
+        "en": "In adults, can a new symptom be attributed to a fibromyalgia flare?"
+      },
+      "answer": {
+        "fr": "Pas d’emblée. Même lorsque la fibromyalgie est diagnostiquée, une autre maladie peut coexister et provoquer des symptômes proches. Il faut reprendre l’évaluation de ce qui a changé.",
+        "en": "Do not assume it is a flare. Even when fibromyalgia is established, another condition can coexist and cause similar symptoms. Reassess what has changed."
+      },
+      "action": {
+        "fr": "Demander à la personne en quoi le symptôme diffère de ses difficultés habituelles. Reprendre l’examen clinique et choisir les examens complémentaires en fonction des signes retrouvés et de l’entretien.",
+        "en": "Ask how the new symptom differs from the person’s usual difficulties. Examine the patient again and use the history and examination findings to decide which further tests are appropriate."
+      },
+      "caution": {
+        "fr": "Si une autre affection est identifiée, elle nécessite ses propres soins et son suivi. Si le nouveau symptôme reste difficile à interpréter, demander un avis spécialisé adapté.",
+        "en": "If another condition is identified, it needs its own treatment and follow-up. If the new symptom remains difficult to interpret, seek advice from the relevant specialist."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=9",
+          "locator": {
+            "fr": "§ 1.5.1 · R.8 · p. 9 · Maladies concomitantes",
+            "en": "§ 1.5.1 · R.8 · p. 9 · Coexisting conditions"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=10",
+          "locator": {
+            "fr": "§ 1.5.2 · R.10 · p. 10 · Choix des examens complémentaires",
+            "en": "§ 1.5.2 · R.10 · p. 10 · Selecting further investigations"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=13",
+          "locator": {
+            "fr": "§ 1.8.2 · R.24 · p. 13 · Avis en cas de nouveaux symptômes",
+            "en": "§ 1.8.2 · R.24 · p. 13 · Advice on new symptoms"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "d7614b6a354f35593fa458d84d9f4b596f3d09979559793cdb7c8aa9df581142"
+    },
+    {
+      "id": "fibromyalgia-daily-routine",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment aider un adulte atteint de fibromyalgie quand la fatigue l’empêche de finir ses tâches quotidiennes ?",
+        "en": "How can I help an adult with fibromyalgia when fatigue makes everyday tasks hard to finish?"
+      },
+      "answer": {
+        "fr": "Choisir avec elle une tâche qu’elle souhaite conserver et chercher comment la simplifier. Si nécessaire, la répartir en plusieurs étapes en alternant activité et repos.",
+        "en": "Choose a task the person wants to keep doing and look together for ways to simplify it. If needed, break it into stages and alternate activity with rest."
+      },
+      "action": {
+        "fr": "Prendre un exemple de sa journée, comme préparer le repas. Repérer ensemble ce qui lui coûte le plus, ce qu’elle arrive déjà à faire et à quel moment une pause serait utile.",
+        "en": "Take an example from their day, such as preparing a meal. Ask which part takes the most effort, what they can already manage and when a break would help."
+      },
+      "caution": {
+        "fr": "Adapter l’organisation à ses difficultés et à ses ressources. L’objectif est de préserver autant que possible ses activités, son sommeil et la régularité des repas.",
+        "en": "Adapt the plan to the person’s difficulties and resources. Aim to maintain everyday activities where possible while protecting sleep and regular mealtimes."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=19",
+          "locator": {
+            "fr": "§ 2.3.1 · R.42–43 · p. 19 · Adapter les activités quotidiennes et les habitudes de vie",
+            "en": "§ 2.3.1 · R.42–43 · p. 19 · Adapting daily tasks and routines"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "91944641aca695e9892283cf21e9d97dd37d77d69c03736141e33daf60651d96"
+    },
+    {
+      "id": "fibromyalgia-self-management-education",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Quand proposer des séances d’éducation thérapeutique à un adulte atteint de fibromyalgie ?",
+        "en": "When should I offer structured self-management education to an adult with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Les proposer si la personne souhaite mieux gérer sa maladie ou peine à s’y adapter. Des professionnels de santé animent ces séances avec la participation de patients formés à l’éducation thérapeutique.",
+        "en": "Offer sessions when the person wants to manage their condition more independently or has trouble adjusting. Health professionals lead sessions with the participation of patients trained in therapeutic patient education."
+      },
+      "action": {
+        "fr": "Demander quelle situation reste difficile malgré les conseils reçus et ce que la personne aimerait apprendre à faire seule. Après ce bilan, rechercher si possible une équipe de proximité formée à la fois à l’éducation thérapeutique et à la douleur chronique.",
+        "en": "Ask what remains hard despite the advice already received and what the person would like to manage independently. After assessing their needs, look for a local team trained in both therapeutic patient education and chronic pain care where possible."
+      },
+      "caution": {
+        "fr": "Le groupe facilite les échanges et peut rompre l’isolement. Le choix du cadre dépend de la situation de la personne.",
+        "en": "Group sessions can reduce isolation through shared experiences. Choose the setting according to the person’s circumstances."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=19",
+          "locator": {
+            "fr": "§ 2.3.2 · R.44–45 · p. 19 · Éducation thérapeutique et autonomie",
+            "en": "§ 2.3.2 · R.44–45 · p. 19 · Patient education and self-management"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "5a30d99860bdee033eb9e60cc137bbb74a243dbb35ac8378ac50c83f1def0710"
+    },
+    {
+      "id": "fibromyalgia-local-pain-tens",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Chez l’adulte, peut-on essayer la neurostimulation électrique à travers la peau lors d’une poussée douloureuse localisée de fibromyalgie ?",
+        "en": "Could electrical stimulation through the skin help an adult during a localised fibromyalgia pain flare?"
+      },
+      "answer": {
+        "fr": "Cette technique, appelée TENS, utilise des électrodes sur la peau. Elle peut soulager temporairement une douleur qui s’intensifie dans une zone précise du corps.",
+        "en": "Transcutaneous electrical nerve stimulation, or TENS, uses electrodes placed on the skin. It may temporarily ease pain that has intensified in a specific area of the body."
+      },
+      "action": {
+        "fr": "Recueillir les attentes de la personne. Avant une utilisation autonome, prévoir un avis pluridisciplinaire pour la prescription, des modalités précises, un essai pour vérifier le soulagement et un apprentissage de l’appareil.",
+        "en": "Ask what the person hopes to achieve. Before independent use, arrange multidisciplinary advice on prescribing, agree on precise instructions, trial the device to check for pain relief and teach the person how to use it."
+      },
+      "caution": {
+        "fr": "Réévaluer le bénéfice et arrêter si l’utilisation prévue ne procure pas le soulagement attendu. L’efficacité à long terme de cette technique sur les capacités physiques ou la qualité de vie n’a pas été démontrée.",
+        "en": "Review the benefit and stop if correct use fails to provide the expected relief. Long-term benefits of this technique for physical function or quality of life have not been demonstrated."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+          "locator": {
+            "fr": "§ 2.9.2 · R.98 · p. 29 · Neurostimulation électrique transcutanée",
+            "en": "§ 2.9.2 · R.98 · p. 29 · Transcutaneous electrical nerve stimulation"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "edition": "2025",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=28",
+          "locator": {
+            "fr": "§ 2.9 · R.94 · p. 28 · Attentes, évaluation du bénéfice et arrêt",
+            "en": "§ 2.9 · R.94 · p. 28 · Expectations, benefit review and stopping"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "60273b971b151241c2798d5cb932d6c839876b1f93791fbf208ee1b194ee993f"
+    },
+    {
+      "id": "chronic-pain-hip-walking",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment adapter la marche quand une hanche arthrosique devient douloureuse ?",
+        "en": "How should walking be adjusted when hip osteoarthritis becomes painful?"
+      },
+      "answer": {
+        "fr": "En dehors des poussées très douloureuses, favoriser la marche au quotidien. Si une seule hanche est atteinte, une canne tenue du côté opposé à la hanche douloureuse peut aider.",
+        "en": "Outside very painful flares, encourage everyday walking. When one hip is affected, using a cane in the hand opposite the painful hip may help with walking."
+      },
+      "action": {
+        "fr": "Demander quels trajets ou gestes sont difficiles. Discuter des moyens de limiter le port de charges lourdes et les stations debout prolongées. Le vélo est aussi une option en dehors des poussées.",
+        "en": "Ask which journeys or everyday tasks are difficult. Explore ways to avoid carrying heavy loads and standing for long periods. Cycling is another option outside flares."
+      },
+      "caution": {
+        "fr": "Lors d’une poussée inflammatoire, interrompre temporairement l’exercice et ménager la hanche. Limiter notamment les escaliers et les tâches ménagères qui sollicitent l’articulation.",
+        "en": "During an inflammatory flare, pause exercise temporarily and give the joint relative rest. Limit activities that put strain on the hip, such as climbing stairs and doing housework."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Traitement de l’arthrose de la hanche",
+          "edition": "2026",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-hanche/traitement",
+          "locator": {
+            "fr": "Coxarthrose, une prise en charge au quotidien · Garder une activité physique en l’adaptant aux douleurs de hanche de l’arthrose et Arthrose et activité physique",
+            "en": "Daily hip care · Adjusting activity to hip pain and Osteoarthritis and physical activity"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "6c14c9e5bca377418426dfdf8a5c819522324a14c839010ff2aa0422d98a8951"
+    },
+    {
+      "id": "chronic-pain-knee-weight",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Chez l’adulte en surpoids atteint d’arthrose du genou, faut-il perdre beaucoup de poids pour espérer un bénéfice ?",
+        "en": "Does an adult with knee osteoarthritis and excess weight need to lose a lot of weight to see a benefit?"
+      },
+      "answer": {
+        "fr": "Non. Chez les personnes en surpoids ou en situation d’obésité, même une perte de poids modeste peut aider à soulager la douleur, à mieux bouger et à améliorer la qualité de vie.",
+        "en": "No. For people living with overweight or obesity, even a modest weight loss may ease pain, improve physical function and help with quality of life."
+      },
+      "action": {
+        "fr": "Demander à la personne quel objectif lui paraît accessible. L’accompagner dans ce choix et expliquer qu’une perte plus importante peut apporter un bénéfice supplémentaire.",
+        "en": "Ask what goal feels achievable. Support the person in choosing a target and explain that losing more weight may bring additional benefit."
+      },
+      "caution": {
+        "fr": "Le guide britannique NICE présente ce bénéfice comme probable. Il ne fixe pas de seuil minimal de perte de poids à atteindre. Cette démarche concerne les personnes ayant un excès de poids.",
+        "en": "UK guidance from NICE describes benefit as likely. It does not set a minimum amount of weight to lose. This advice applies specifically to people with excess weight."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Traitement de l’arthrose du genou",
+          "edition": "2026",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-genou/traitement-medical-chirurgical",
+          "locator": {
+            "fr": "Le traitement médical · Perdre du poids pour soulager les articulations des genoux",
+            "en": "Medical treatment · Losing weight to relieve stress on the knees"
+          }
+        },
+        {
+          "title": "NICE NG226 · Osteoarthritis in over 16s: diagnosis and management",
+          "edition": "2022",
+          "url": "https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373#page=9",
+          "locator": {
+            "fr": "Gestion du poids · § 1.3.5, p. 9",
+            "en": "Weight management · § 1.3.5, p. 9"
+          }
+        },
+        {
+          "title": "NICE NG226 · NCBI Bookshelf",
+          "edition": "2022",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable#cha.s2.3.2",
+          "locator": {
+            "fr": "Même guide · Recommandations § 1.3.5",
+            "en": "Same guideline · Recommendations § 1.3.5"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "b39e9e93cd887e7a6e15c21b04450b673f71d033e2271150514ae860dbe60fa4"
+    },
+    {
+      "id": "chronic-pain-joint-replacement",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Chez l’adulte atteint d’arthrose, quand demander un avis pour une prothèse de hanche ou de genou ?",
+        "en": "When should an adult with hip or knee osteoarthritis be referred for possible joint replacement?"
+      },
+      "answer": {
+        "fr": "Discuter d’un avis orthopédique lorsque les symptômes altèrent nettement la qualité de vie et que les soins sans chirurgie ne soulagent pas suffisamment la personne. Le guide britannique NICE inclut aussi les situations où ces soins sont inadaptés.",
+        "en": "Discuss an orthopaedic opinion when symptoms substantially affect quality of life and non-surgical care has not provided enough relief. UK guidance from NICE also includes situations where non-surgical care is unsuitable."
+      },
+      "action": {
+        "fr": "Préciser ce que la douleur ou la raideur empêche de faire et les difficultés qui s’aggravent. Revoir les effets des exercices et des moyens utilisés pour soulager la douleur.",
+        "en": "Ask which activities pain or stiffness prevents and what is becoming harder. Review how exercise and pain relief measures have worked."
+      },
+      "caution": {
+        "fr": "Fonder l’orientation sur l’évaluation clinique globale. Un score de gravité ne suffit pas à décider de l’orientation. L’avis demandé ne préjuge pas de l’opération.",
+        "en": "Base referral on the overall clinical assessment. A numerical severity score alone should not determine referral. Seeking an opinion does not commit the person to surgery."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Traitement de l’arthrose de la hanche",
+          "edition": "2026",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-hanche/traitement",
+          "locator": {
+            "fr": "Arthrose de la hanche, chirurgie conservatrice et prothèse de hanche · introduction et Les prothèses de hanche pour coxarthrose",
+            "en": "Hip osteoarthritis, conservative surgery and hip replacement · introduction and Hip replacement for osteoarthritis"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Traitement de l’arthrose du genou",
+          "edition": "2026",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-genou/traitement-medical-chirurgical",
+          "locator": {
+            "fr": "Le traitement chirurgical de l’arthrose du genou · introduction et Les arthroplasties ou prothèses du genou",
+            "en": "Surgical treatment of knee osteoarthritis · introduction and Knee replacement"
+          }
+        },
+        {
+          "title": "NICE NG226 · Osteoarthritis in over 16s: diagnosis and management",
+          "edition": "2022",
+          "url": "https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373#page=15",
+          "locator": {
+            "fr": "Orientation pour une prothèse articulaire · § 1.6.1–1.6.2, p. 15",
+            "en": "Referral for joint replacement · § 1.6.1–1.6.2, p. 15"
+          }
+        },
+        {
+          "title": "NICE NG226 · NCBI Bookshelf",
+          "edition": "2022",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable#cha.s2.6",
+          "locator": {
+            "fr": "Même guide · Recommandations § 1.6.1–1.6.2",
+            "en": "Same guideline · Recommendations § 1.6.1–1.6.2"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "083beda3dc124e6f184b620d902cd762a741ad84e2a5d60c168d28573b5dec1b"
+    },
+    {
+      "id": "chronic-pain-nerve-pain-review",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Que vérifier après le début ou la modification d’un médicament contre une douleur neuropathique chez l’adulte ?",
+        "en": "What should be checked after starting or changing a medicine for neuropathic pain in an adult?"
+      },
+      "answer": {
+        "fr": "Selon le guide britannique NICE, prévoir un premier point rapidement pour vérifier comment la dose a évolué, si le médicament est bien toléré et quels effets indésirables sont apparus.",
+        "en": "UK guidance from NICE recommends an early review to check how the dose has changed, how well the person tolerates the medicine and whether any side effects have appeared."
+      },
+      "action": {
+        "fr": "Ensuite, évaluer régulièrement le soulagement de la douleur. Demander si elle perturbe moins le sommeil, les activités et la vie sociale. Évaluer aussi le bien-être physique et moral, les effets indésirables et la nécessité de poursuivre le traitement.",
+        "en": "At regular follow-ups, ask how well pain is controlled and whether it interferes less with sleep, daily tasks and social activities. Review physical and emotional wellbeing, side effects and whether treatment is still needed."
+      },
+      "caution": {
+        "fr": "Le guide ne fixe pas ici de délai unique. En cas d’arrêt ou de remplacement, prévoir une diminution progressive tenant compte de la dose et des éventuels symptômes de sevrage.",
+        "en": "The guideline gives no single review interval here. When stopping or switching, plan a gradual reduction accounting for the dose and any withdrawal symptoms."
+      },
+      "sources": [
+        {
+          "title": "NICE CG173 · Neuropathic pain in adults: pharmacological management in non-specialist settings",
+          "edition": "2020",
+          "url": "https://www.nice.org.uk/guidance/cg173/resources/neuropathic-pain-in-adults-pharmacological-management-in-nonspecialist-settings-pdf-35109750554053#page=11",
+          "locator": {
+            "fr": "Suivi après changement, réévaluation et arrêt · § 1.1.5–1.1.7, p. 11",
+            "en": "Early review, regular clinical reviews and withdrawal · § 1.1.5–1.1.7, p. 11"
+          }
+        },
+        {
+          "title": "NICE CG173 · NCBI Bookshelf",
+          "edition": "2020",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK552848/?report=printable#cha.s3.1.1",
+          "locator": {
+            "fr": "Même guide · Recommandations § 1.1.5–1.1.7",
+            "en": "Same guideline · Recommendations § 1.1.5–1.1.7"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "8523277786a2fa7e7ba1a7c39f610caee5a510cbaa7246134c818ccb15db8889"
+    },
+    {
+      "id": "chronic-pain-nerve-pain-stimulation",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Une douleur nerveuse limitée à une cicatrice peut-elle justifier un essai de stimulation électrique sur la peau ?",
+        "en": "Could localised nerve pain around a scar warrant a trial of electrical stimulation through the skin?"
+      },
+      "answer": {
+        "fr": "Oui, si la douleur chronique est liée à une atteinte des nerfs périphériques et reste localisée. La société française d’étude et du traitement de la douleur cite cette technique parmi les premières options, seule ou en complément des médicaments.",
+        "en": "Yes, if chronic pain is due to peripheral nerve damage and stays localised. The French pain society lists this technique among first-line options, either alone or alongside medication."
+      },
+      "action": {
+        "fr": "Expliquer que des électrodes adhésives sur la peau délivrent les impulsions. Organiser un essai avec un soignant formé pour apprendre à utiliser l’appareil, puis évaluer le soulagement.",
+        "en": "Explain that adhesive electrodes on the skin deliver electrical pulses. Arrange a trial with a trained healthcare professional to learn how to use the device, then review pain relief."
+      },
+      "caution": {
+        "fr": "Vérifier les contre-indications avant l’essai. La fiche française exclut notamment les zones de peau lésée ou insensible et l’utilisation chez une personne portant un dispositif médical implanté actif.",
+        "en": "Check contraindications before the trial. The French guidance specifically rules out placing electrodes on damaged or numb skin and using the device in people with an active implanted medical device."
+      },
+      "sources": [
+        {
+          "title": "SFETD · La neurostimulation électrique transcutanée",
+          "edition": "2020",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/02/TENS-en-pratique-modif-29122020-1.pdf#page=1",
+          "locator": {
+            "fr": "p. 1 · Introduction, cadre de mise en œuvre, indications et contre-indications",
+            "en": "p. 1 · Introduction, implementation, indications and contraindications"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "0525eac4771c26dfa51579fed546f487b644f0aa5e8ede314dd52b703ccc155c"
+    },
+    {
+      "id": "bowel-colonoscopy",
+      "area": "bowel",
+      "need": "assess",
+      "question": {
+        "fr": "Faut-il une coloscopie pour confirmer un syndrome de l’intestin irritable ?",
+        "en": "Is a colonoscopy needed to confirm irritable bowel syndrome?"
+      },
+      "answer": {
+        "fr": "Non, pas systématiquement. D’après l’Assurance Maladie, lorsque les symptômes sont typiques et sans signe d’alerte, l’entretien et l’examen clinique suffisent souvent. La coloscopie sert à rechercher une autre maladie du côlon.",
+        "en": "Not routinely. According to French national health insurance guidance, typical symptoms without warning signs can often be assessed through a medical history and examination. Colonoscopy looks for other diseases of the colon."
+      },
+      "action": {
+        "fr": "Préciser l’âge au début des troubles. S’ils débutent après 50 ans, surviennent la nuit ou s’accompagnent de sang dans les selles ou d’une perte de poids, rechercher une autre cause et choisir les examens en conséquence.",
+        "en": "Ask when symptoms first appeared. If they began after age 50, occur at night or are accompanied by blood in the stool or weight loss, investigate other causes and select tests accordingly."
+      },
+      "caution": {
+        "fr": "Ces situations ne rendent pas toutes la coloscopie obligatoire. Le dépistage du cancer colorectal garde ses propres indications.",
+        "en": "These findings do not all automatically require colonoscopy. Colorectal cancer screening has its own indications."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Syndrome de l’intestin irritable : la consultation médicale et le traitement",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "locator": {
+            "fr": "« Le syndrome de l’intestin irritable : un diagnostic lors de la consultation », motifs d’examens complémentaires",
+            "en": "Diagnosis at the consultation, reasons for further testing"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Société nationale française de gastro-entérologie · Syndrome de l’intestin irritable",
+          "url": "https://www.snfge.org/grand-public/maladies-digestives/syndrome-lintestin-irritable-sii",
+          "locator": {
+            "fr": "« Les examens », recherche d’une affection organique et place de la coloscopie",
+            "en": "Investigations, excluding underlying disease and the role of colonoscopy"
+          },
+          "edition": "2018"
+        },
+        {
+          "title": "FMC-HGE · POST’U · Recommandations sur la prise en charge du syndrome de l’intestin irritable",
+          "url": "https://www.fmcgastro.org/texte-postu/postu-2022/recommandations-sur-la-prise-en-charge-du-syndrome-de-lintestin-irritable-sii/",
+          "locator": {
+            "fr": "« Coloscopie », paragraphe sur le dépistage du cancer du côlon",
+            "en": "Colonoscopy, paragraph on colon cancer screening"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "revision": "55ce66cb6e014590c8346d679ef47b376c1b6b0d521db5a5f193d1508a65886f"
+    },
+    {
+      "id": "bowel-psychological-support",
+      "area": "bowel",
+      "need": "adapt",
+      "question": {
+        "fr": "Quand proposer un soutien psychologique ou une hypnose pour un intestin irritable ?",
+        "en": "When might psychological support or hypnotherapy help with irritable bowel syndrome?"
+      },
+      "answer": {
+        "fr": "Quand les troubles pèsent sur le quotidien, l’Assurance Maladie propose un soutien psychologique ou un groupe de parole pour aider la personne à exprimer ses difficultés. Si les symptômes résistent aux soins habituels, l’hypnose peut aussi se discuter.",
+        "en": "When symptoms disrupt everyday life, French national health insurance guidance suggests psychological support or a peer group to help people talk about their difficulties. Hypnotherapy is also an option to discuss when usual care has not relieved symptoms."
+      },
+      "action": {
+        "fr": "Demander ce qui gêne le plus la personne. Souhaite-t-elle parler du retentissement de la maladie, mieux gérer les crises ou réduire l’anxiété qui les accompagne ? Choisir avec elle l’approche adaptée à cet objectif.",
+        "en": "Ask what matters most to the person. Do they want to discuss the impact on daily life, manage flare-ups or ease associated anxiety? Match the approach to that goal together."
+      },
+      "caution": {
+        "fr": "Le bénéfice de l’hypnose sur les symptômes digestifs varie. Une modification récente des symptômes justifie une réévaluation médicale.",
+        "en": "Relief of digestive symptoms with hypnotherapy varies. A recent change in symptoms warrants medical reassessment."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Syndrome de l’intestin irritable : la consultation médicale et le traitement",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "locator": {
+            "fr": "« Syndrome de l’intestin irritable : se faire aider », soutien psychologique et gestion des crises",
+            "en": "Getting support, psychological help and coping with flare-ups"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Société nationale française de gastro-entérologie · Syndrome de l’intestin irritable",
+          "url": "https://www.snfge.org/grand-public/maladies-digestives/syndrome-lintestin-irritable-sii",
+          "locator": {
+            "fr": "« Les traitements », paragraphe sur l’hypnose en cas de symptômes réfractaires",
+            "en": "Treatment, paragraph on hypnosis for persistent symptoms despite treatment"
+          },
+          "edition": "2018"
+        },
+        {
+          "title": "Assurance Maladie · Syndrome de l’intestin irritable : que faire pour être soulagé et quand consulter ?",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/que-faire-quand-consulter",
+          "edition": "2025",
+          "locator": {
+            "fr": "« Quand consulter en cas de syndrome de l’intestin irritable ? », modification récente des symptômes",
+            "en": "When to seek medical advice, recent changes in symptoms"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "254ce100a62dac2cbfc734a832bce9fca1421a9d2eded3fa7561c8057e36d54e"
+    },
+    {
+      "id": "endometriosis-follow-up-after-relief",
+      "area": "endometriosis",
+      "need": "adapt",
+      "question": {
+        "fr": "Quel suivi proposer à une patiente traitée pour endométriose qui n’a plus de symptômes ?",
+        "en": "What follow-up is appropriate when a patient treated for endometriosis has no remaining symptoms?"
+      },
+      "answer": {
+        "fr": "Maintenir un suivi régulier pendant la période d’activité génitale. Chez une patiente traitée qui n’a plus de symptômes, les recommandations françaises déconseillent une imagerie de surveillance systématique.",
+        "en": "Continue regular follow-up during the reproductive years. French guidance advises against routine surveillance imaging in treated patients who are symptom-free."
+      },
+      "action": {
+        "fr": "Convenir du rythme des consultations avec la patiente et l’équipe qui la suit. Revoir l’efficacité et la tolérance du traitement. Lui demander de signaler sans délai le retour des douleurs ou des troubles urinaires inhabituels.",
+        "en": "Agree on the timing of appointments with the patient and care team. Review treatment effectiveness and side effects. Ask the patient to report any return of pain or unusual urinary symptoms promptly."
+      },
+      "caution": {
+        "fr": "Vérifier les consignes postopératoires. Après certaines reconstructions de l’uretère, le canal entre le rein et la vessie, une surveillance par imagerie peut rester nécessaire même sans douleur.",
+        "en": "Check postoperative instructions. After certain operations to reconstruct the ureter, the tube connecting the kidney to the bladder, imaging may still be needed even without pain."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Endométriose, suivi médical et vie quotidienne",
+          "edition": "2026",
+          "url": "https://www.ameli.fr/assure/sante/themes/endometriose/suivi-medical-vie-quotidienne",
+          "locator": {
+            "fr": "La surveillance médicale de l’endométriose · consultations et symptômes à signaler",
+            "en": "Medical follow-up for endometriosis · appointments and symptoms to report"
+          }
+        },
+        {
+          "title": "CNGOF et HAS · Prise en charge de l’endométriose",
+          "edition": "2017",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=8",
+          "locator": {
+            "fr": "§ 1 · p. 8 · Histoire naturelle, surveillance des patientes asymptomatiques",
+            "en": "§ 1 · p. 8 · Natural history, monitoring patients without symptoms"
+          }
+        },
+        {
+          "title": "CNGOF et HAS · Prise en charge de l’endométriose",
+          "edition": "2017",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=27",
+          "locator": {
+            "fr": "§ 7.4 · p. 27 · Endométriose profonde des uretères, surveillance après reconstruction",
+            "en": "§ 7.4 · p. 27 · Deep ureteral endometriosis, monitoring after reconstruction"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "37f0e4db83451034402116e08944e6323eb8fc46deccab2308ae0faf3a27d293"
+    },
+    {
+      "id": "endometriosis-recurrence-review",
+      "area": "endometriosis",
+      "need": "refer",
+      "question": {
+        "fr": "Les douleurs d’endométriose reviennent après une amélioration. Quand rediscuter le traitement avec l’équipe gynécologique ?",
+        "en": "Pain returns after endometriosis treatment initially helped. When should the gynaecology team review the plan?"
+      },
+      "answer": {
+        "fr": "Inviter la patiente à signaler sans délai le retour des douleurs pour refaire le point. En cas de récidive de l’endométriose, d’échec du premier traitement ou d’atteinte de plusieurs organes, demander une discussion associant les équipes médicales et chirurgicales.",
+        "en": "Ask the patient to report any return of pain promptly so the situation can be reassessed. Request a joint review by medical and surgical teams if endometriosis recurs, initial treatment fails or several organs are affected."
+      },
+      "action": {
+        "fr": "Préciser ce qui a changé, l’intensité et le type de douleur, le soulagement obtenu jusque-là et les effets indésirables. Reprendre avec la patiente ses attentes et son éventuel projet de grossesse.",
+        "en": "Clarify what has changed, the type and intensity of pain, how much relief previous treatment provided and any side effects. Ask about the patient’s expectations and plans for pregnancy."
+      },
+      "caution": {
+        "fr": "La concertation laisse plusieurs options ouvertes. La décision d’opérer dépend aussi de la localisation et de la gravité des lésions.",
+        "en": "A joint review leaves several options open. The decision to operate also depends on the location and severity of the lesions."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Endométriose, suivi médical et vie quotidienne",
+          "edition": "2026",
+          "url": "https://www.ameli.fr/assure/sante/themes/endometriose/suivi-medical-vie-quotidienne",
+          "locator": {
+            "fr": "La surveillance médicale de l’endométriose · consultations et symptômes à signaler",
+            "en": "Medical follow-up for endometriosis · appointments and symptoms to report"
+          }
+        },
+        {
+          "title": "CNGOF et HAS · Prise en charge de l’endométriose",
+          "edition": "2017",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=25",
+          "locator": {
+            "fr": "§ 7 · p. 25 · Traitement chirurgical, choix du traitement et concertation avant le § 7.1",
+            "en": "§ 7 · p. 25 · Surgical treatment, treatment choice and multidisciplinary review before section 7.1"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "60480e793ba16dfdfd38e693220f593f324d282a249247ba2b3e167a9078c7a8"
+    },
+    {
+      "id": "endometriosis-complementary-care",
+      "area": "endometriosis",
+      "need": "treat",
+      "question": {
+        "fr": "Que répondre à une patiente qui souhaite soulager ses douleurs d’endométriose par le yoga ou un régime alimentaire ?",
+        "en": "What should I tell a patient considering yoga or a special diet for endometriosis pain?"
+      },
+      "answer": {
+        "fr": "Le yoga peut se discuter en complément des soins médicaux pour améliorer la qualité de vie. Les données restent limitées et ne permettent pas de promettre une diminution de la douleur.",
+        "en": "Yoga can be discussed alongside medical care as a way to improve quality of life. Evidence is limited and pain relief cannot be promised."
+      },
+      "action": {
+        "fr": "Demander à la patiente quelle est l’intensité des douleurs, ce qu’elles l’empêchent de faire et ce qu’elle attend de cette approche. Si les douleurs sont chroniques, proposer une évaluation associant la gynécologie, une équipe douleur et, selon les besoins, d’autres professionnels.",
+        "en": "Ask about pain intensity, how it affects everyday activities and what the patient hopes to gain. For chronic pain, offer an assessment involving gynaecology, pain specialists and other professionals according to the patient’s needs."
+      },
+      "caution": {
+        "fr": "En 2017, le CNGOF et la HAS jugeaient les données insuffisantes pour conseiller un régime particulier ou des suppléments vitaminiques contre les douleurs d’endométriose.",
+        "en": "In 2017, CNGOF and HAS found insufficient evidence to recommend a specific diet or vitamin supplements for endometriosis pain."
+      },
+      "sources": [
+        {
+          "title": "CNGOF et HAS · Prise en charge de l’endométriose",
+          "edition": "2017",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=23",
+          "locator": {
+            "fr": "§ 6.2 · p. 23 · Options non médicamenteuses, alimentation, vitamines et yoga",
+            "en": "§ 6.2 · p. 23 · Non-drug options, diet, vitamins and yoga"
+          }
+        },
+        {
+          "title": "CNGOF et HAS · Prise en charge de l’endométriose",
+          "edition": "2017",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=24",
+          "locator": {
+            "fr": "§ 6.2 · p. 24 · Approches complémentaires et évaluation interdisciplinaire",
+            "en": "§ 6.2 · p. 24 · Complementary approaches and interdisciplinary assessment"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "ad060a958f499502a32f76850f7a6f243ed92fe46caea8592515ce96bd1eec86"
     }
   ]
 }

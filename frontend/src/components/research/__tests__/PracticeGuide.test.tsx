@@ -168,11 +168,35 @@ describe('Clinical decisions', () => {
       const ids = Array.from(container.querySelectorAll('[data-question]'), (el) =>
         el.getAttribute('data-question'),
       );
-      expect(ids.slice(0, 2)).toEqual(['back-pain-neck-urgent', 'back-pain-neck-mobility']);
+      expect(ids.slice(0, 3)).toEqual([
+        'back-pain-neck-urgent',
+        'back-pain-neck-imaging',
+        'back-pain-neck-mobility',
+      ]);
       expect(ids).not.toContain('back-pain-pain-relief');
       expect(ids).not.toContain('chronic-pain-opioids-taper');
     },
   );
+  it.each([
+    ['fr', 'arthrose hanche marche', 'hip-walking', 'knee-weight'],
+    ['en', 'hip osteoarthritis walking', 'hip-walking', 'knee-weight'],
+    ['fr', 'gonarthrose poids', 'knee-weight', 'hip-walking'],
+    ['fr', 'coxarthrose prothèse', 'joint-replacement', 'knee-weight'],
+    ['fr', 'douleur neuropathique cicatrice', 'nerve-pain-stimulation', 'nerve-pain-review'],
+    ['en', 'neuropathic pain scar', 'nerve-pain-stimulation', 'nerve-pain-review'],
+    ['fr', 'douleur nerveuse médicament', 'nerve-pain-review', 'hip-walking'],
+  ] as const)('targets %s clinical decisions for %s', (lang, term, expected, unrelated) => {
+    const { container } = render(
+      <MemoryRouter>
+        <PracticeMatches term={term} lang={lang} onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    const ids = Array.from(container.querySelectorAll('a[data-question]'), (a) =>
+      a.getAttribute('data-question'),
+    );
+    expect(ids[0]).toBe('chronic-pain-' + expected);
+    expect(ids).not.toContain('chronic-pain-' + unrelated);
+  });
   it('rejects a link combining a different population and decision', async () => {
     visit(practicePath('fatigue', exerciseId));
     expect(await screen.findByText(/Parcours indisponible/)).toBeVisible();
