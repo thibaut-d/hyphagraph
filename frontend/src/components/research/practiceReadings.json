@@ -3142,10 +3142,19 @@
             "fr": "Repos et sommeil, suite du § 1.12.1 et suivi · § 1.12.2–1.12.4, p. 36",
             "en": "Rest and sleep, continuation of 1.12.1 and review · § 1.12.2–1.12.4, p. 36"
           }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "edition": "2021",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.12.1",
+          "locator": {
+            "fr": "Même guide NICE en ligne · Repos et sommeil · § 1.12.1–1.12.4 (PDF p. 35–36)",
+            "en": "Same NICE guideline online · Rest and sleep · § 1.12.1–1.12.4 (PDF pp. 35–36)"
+          }
         }
       ],
       "studies": [],
-      "revision": "771a1942ae424270a191d2910719d56e2979e72c151e3a1e24b7e3129fabe489"
+      "revision": "76152a6bb7ec5630a84c94d18131c6f9e6fbaa13eae4cfe43cc0c205b0733d1b"
     },
     {
       "id": "fatigue-standing-symptoms",
@@ -3194,10 +3203,19 @@
             "fr": "Glossaire · Intolérance orthostatique, p. 59",
             "en": "Terms used in this guideline · Orthostatic intolerance, p. 59"
           }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "edition": "2021",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.12.3",
+          "locator": {
+            "fr": "Même guide NICE en ligne · Intolérance orthostatique et glossaire · § 1.12.9–1.12.11, 1.2.4 (PDF p. 38, 13–14, 59)",
+            "en": "Same NICE guideline online · Orthostatic intolerance and glossary · § 1.12.9–1.12.11, 1.2.4 (PDF pp. 38, 13–14, 59)"
+          }
         }
       ],
       "studies": [],
-      "revision": "b2eb25fc47e49cef3b227c4165c5da92cd0148b8f8bfd47ec8fc48b0ee447901"
+      "revision": "5044ca059e5b071e2e930919de9b14789f7a46657f0bd3caced2a0478f7aff25"
     },
     {
       "id": "fatigue-home-access",
@@ -3237,10 +3255,19 @@
             "fr": "Risques des contacts, évaluation spécialisée et accès aux soins · § 1.17.4–1.17.6, p. 52",
             "en": "Risk assessment, specialist care planning and access to care and support · § 1.17.4–1.17.6, p. 52"
           }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "edition": "2021",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.17",
+          "locator": {
+            "fr": "Même guide NICE en ligne · Formes sévères et accès aux soins · § 1.17.2, 1.17.4–1.17.6 (PDF p. 51–52)",
+            "en": "Same NICE guideline online · Severe ME/CFS and access to care · § 1.17.2, 1.17.4–1.17.6 (PDF pp. 51–52)"
+          }
         }
       ],
       "studies": [],
-      "revision": "9eda16196d191204648690cfc14054cc11245b6b9180b3672c2ce848eeecbb45"
+      "revision": "fc705dc947ce76c75f8a300899d6ea1629e8de98435f260d0d1c1a3ab862157c"
     },
     {
       "id": "bowel-symptom-treatment",
@@ -3723,10 +3750,19 @@
             "fr": "Suspicion, suite du bilan et examens ciblés · § 1.2.3, p. 13",
             "en": "Suspecting ME/CFS, investigations to exclude other diagnoses · § 1.2.3, p. 13"
           }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "edition": "2021",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.2",
+          "locator": {
+            "fr": "Même guide NICE en ligne · Suspicion et bilan initial · § 1.2.1, 1.2.3 (PDF p. 11–13)",
+            "en": "Same NICE guideline online · Suspecting ME/CFS and initial assessment · § 1.2.1, 1.2.3 (PDF pp. 11–13)"
+          }
         }
       ],
       "studies": [],
-      "revision": "89b393118fc674c690f70d99086cdcd8b42461d671c37976e5c8a03d6c73060b"
+      "revision": "fedf34ea56d4c697ae76c662916d0c7b1ef3bc60e07a5cf59217f2c54010ee68"
     },
     {
       "id": "fatigue-daily-living-aids",
@@ -3766,10 +3802,19 @@
             "fr": "Aides et aménagements · § 1.8.8–1.8.9, p. 26",
             "en": "Aids and adaptations · § 1.8.8–1.8.9, p. 26"
           }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "edition": "2021",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.8.2",
+          "locator": {
+            "fr": "Même guide NICE en ligne · Autonomie, aides et aménagements · § 1.8.5, 1.8.8–1.8.9 (PDF p. 25–26)",
+            "en": "Same NICE guideline online · Maintaining independence, aids and adaptations · § 1.8.5, 1.8.8–1.8.9 (PDF pp. 25–26)"
+          }
         }
       ],
       "studies": [],
-      "revision": "515231417d17484fa828508ae786a712b318811598aa7a03c9ea833bcf024c0a"
+      "revision": "3412d4eb820ac6c398688a0485095eae68b6b11d2a5a813c95366a20a8888b7a"
     },
     {
       "id": "fatigue-immobility-checks",
@@ -3800,10 +3845,19 @@
             "fr": "Fonction physique et mobilité · § 1.12.6–1.12.8, p. 37",
             "en": "Physical functioning and mobility · § 1.12.6–1.12.8, p. 37"
           }
+        },
+        {
+          "title": "NICE NG206 · NCBI Bookshelf",
+          "edition": "2021",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.12.2",
+          "locator": {
+            "fr": "Même guide NICE en ligne · Fonction physique et mobilité · § 1.12.6–1.12.8 (PDF p. 37–38)",
+            "en": "Same NICE guideline online · Physical functioning and mobility · § 1.12.6–1.12.8 (PDF pp. 37–38)"
+          }
         }
       ],
       "studies": [],
-      "revision": "3b9c2deec98fefd57154b5371eadb4f04941c93deec8be8bcfa2a34298cca153"
+      "revision": "15b3374ee7bf5f421840b1da431822081fafaa739ed8c20db584b649e003114e"
     },
     {
       "id": "regional-pain-explain",
