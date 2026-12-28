@@ -170,6 +170,54 @@ describe('Clinical decisions', () => {
     return ids;
   }
   it.each([
+    'period pain',
+    'Period-pains?',
+    'painful period',
+    'painful periods',
+    'menstrual pain',
+    'menstrual pains',
+  ])('matches both menstrual decisions for %s', (term) => {
+    const expected = ['endometriosis-period-pain', 'pelvic-period-pain-relief'];
+    for (const theme of ['', 'endometriosis', 'pelvic']) {
+      expect(searchIds(term, 'en', theme)).toEqual(expected.filter((id) => id.startsWith(theme)));
+    }
+  });
+  it.each(['fibromyalgie compléments', 'fibromyalgie complement'])(
+    'limits %s to supplements',
+    (term) => {
+      for (const theme of ['', 'fibromyalgia']) {
+        expect(searchIds(term, 'fr', theme)).toEqual(['fibromyalgia-diet-supplements']);
+      }
+    },
+  );
+  it.each([
+    ['en', 'standing long periods', ['chronic-pain-hip-walking']],
+    ['en', 'shorter periods', ['regional-pain-mobilisation']],
+    ['en', 'periods immobile', ['fatigue-immobility-checks']],
+    ['en', 'periods migraine', ['migraine-cycle-pattern']],
+    ['en', 'period pain fever', ['pelvic-period-pain-relief']],
+    ['en', 'period pain urinary', ['pelvic-period-pain-relief', 'endometriosis-period-pain']],
+    ['fr', 'règles douloureuses', ['endometriosis-period-pain', 'pelvic-period-pain-relief']],
+    [
+      'fr',
+      'examens complémentaires',
+      [
+        'fibromyalgia-new-symptom',
+        'fatigue-initial-workup',
+        'bowel-follow-up',
+        'endometriosis-preoperative-review',
+      ],
+    ],
+    [
+      'fr',
+      'compléments alimentaires',
+      ['fibromyalgia-diet-supplements', 'endometriosis-complementary-care'],
+    ],
+    ['fr', 'gluten maladie cœliaque', ['bowel-gluten-before-tests', 'fatigue-initial-workup']],
+  ] as const)('preserves the full list for %s %s', (lang, term, expected) => {
+    expect(searchIds(term, lang)).toEqual(expected);
+  });
+  it.each([
     ['fr', 'cervicalgie'],
     ['fr', 'CERVICALGIES'],
     ['fr', 'douleur du cou'],

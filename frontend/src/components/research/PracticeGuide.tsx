@@ -63,8 +63,7 @@ const normal = (text: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
-// Map only a standalone phrase to the existing cervicalgie subject. For a
-// longer query (e.g. "jaw pain neck mass"), keep matching all supplied words.
+// Only map standalone phrases. Longer queries keep symptoms and warnings.
 const neckPainAliases = new Set([
   'douleur du cou',
   'douleurs du cou',
@@ -82,6 +81,28 @@ const neckPainAliases = new Set([
   'neck ache',
   'neckache',
 ]);
+const periodPainAliases = new Set([
+  'period pain',
+  'period pains',
+  'painful period',
+  'painful periods',
+  'menstrual pain',
+  'menstrual pains',
+]);
+
+function searchPhrase(query: string) {
+  if (neckPainAliases.has(query)) return 'cervicalgie';
+  if (periodPainAliases.has(query)) return 'regles douloureuses';
+  return query;
+}
+
+function matchesWord(token: string, word: string) {
+  if (token === 'cou') return word === token;
+  // “Compléments” and “examens complémentaires” are distinct searches.
+  if (token === 'complement' || token === 'complements')
+    return word === 'complement' || word === 'complements';
+  return word.startsWith(token.length > 3 ? token.replace(/s$/, '') : token);
+}
 
 // Keep the decision visible for searches that mention the clinical situation
 // or a type of exercise. Exact scientific searches still have their own list.
@@ -95,7 +116,7 @@ export function PracticeMatches({
   onChoose: () => void;
 }) {
   const query = normal(term);
-  const tokens = (neckPainAliases.has(query) ? 'cervicalgie' : query)
+  const tokens = searchPhrase(query)
     .split(' ')
     .filter(
       (t) =>
@@ -142,14 +163,10 @@ export function PracticeMatches({
         ...c.sources.map((s) => ('issuer' in s ? s.issuer : s.title)),
       ].join(' '),
     );
-    const includes = (sentence: string) =>
-      tokens.every((t) =>
-        sentence
-          .split(' ')
-          .some((w) =>
-            t === 'cou' ? w === t : w.startsWith(t.length > 3 ? t.replace(/s$/, '') : t),
-          ),
-      );
+    const includes = (sentence: string) => {
+      const words = sentence.split(' ');
+      return tokens.every((t) => words.some((w) => matchesWord(t, w)));
+    };
     if (!includes(text)) return false;
     const exact = [c.question.fr, c.question.en].some((q) => normal(q) === query);
     scores.set(c.id, exact ? 0 : includes(subject) ? 1 : 2);
