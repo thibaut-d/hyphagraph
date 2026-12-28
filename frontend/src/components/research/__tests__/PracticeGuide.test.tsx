@@ -171,6 +171,22 @@ describe('Clinical decisions', () => {
     unmount();
     return ids;
   }
+  it.each(['fr', 'en'] as const)('finds both brain stimulation methods in %s', (lang) => {
+    const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
+    for (const theme of ['', 'fibromyalgia']) {
+      for (const term of ['rTMS', 'tDCS', topic + ' rtms', topic + ' tdcs']) {
+        expect(searchIds(term, lang, theme)).toEqual(['fibromyalgia-brain-stimulation-referral']);
+      }
+    }
+  });
+  it.each(['fr', 'en'] as const)('finds the low-dose naltrexone question in %s', (lang) => {
+    const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
+    for (const theme of ['', 'fibromyalgia']) {
+      for (const term of ['LDN', topic + ' ldn', topic + ' naltrexone', 'INNOVA']) {
+        expect(searchIds(term, lang, theme)).toEqual(['fibromyalgia-oral-options-evidence']);
+      }
+    }
+  });
   it.each(['fr', 'en'] as const)('keeps APA distinct from apaisement in %s', (lang) => {
     const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
     for (const theme of ['', 'fibromyalgia']) {
@@ -382,7 +398,10 @@ describe('Clinical decisions', () => {
     'limits %s to supplements',
     (term) => {
       for (const theme of ['', 'fibromyalgia']) {
-        expect(searchIds(term, 'fr', theme)).toEqual(['fibromyalgia-diet-supplements']);
+        expect(searchIds(term, 'fr', theme)).toEqual([
+          'fibromyalgia-diet-supplements',
+          'fibromyalgia-melatonin-carnitine',
+        ]);
       }
     },
   );
@@ -409,7 +428,11 @@ describe('Clinical decisions', () => {
     [
       'fr',
       'compléments alimentaires',
-      ['fibromyalgia-diet-supplements', 'endometriosis-complementary-care'],
+      [
+        'fibromyalgia-diet-supplements',
+        'fibromyalgia-melatonin-carnitine',
+        'endometriosis-complementary-care',
+      ],
     ],
     ['fr', 'gluten maladie cœliaque', ['bowel-gluten-before-tests', 'fatigue-initial-workup']],
   ] as const)('preserves the full list for %s %s', (lang, term, expected) => {

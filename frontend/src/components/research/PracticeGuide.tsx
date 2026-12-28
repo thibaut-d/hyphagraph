@@ -35,6 +35,8 @@ const decisionTerms: Record<string, string> = {
   'fibromyalgia-adapted-activity-review': 'APA',
   'fibromyalgia-brain-fog': 'difficultés de concentration trouble concentrating',
   'fibromyalgia-pain-mechanisms': 'allodynie allodynia',
+  'fibromyalgia-oral-options-evidence': 'LDN',
+  'fibromyalgia-brain-stimulation-referral': 'rTMS tDCS',
   'arthritis-nsaid-review': 'AINS NSAIDs',
   'chronic-pain-knee-follow-up': 'gonarthrose',
   'chronic-pain-knee-brace': 'gonarthrose',

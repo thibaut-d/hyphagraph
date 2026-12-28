@@ -9723,6 +9723,528 @@
       ],
       "studies": [],
       "revision": "8517073b5c846898007400a41b7926a5278a55a329ef7abf33fd2110c8bf83df"
+    },
+    {
+      "id": "fibromyalgia-cannabis-cbd",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Un adulte souhaite essayer le cannabis ou le CBD pour sa fibromyalgie. Que lui répondre ?",
+        "en": "An adult wants to try cannabis or CBD for fibromyalgia. What should I explain?"
+      },
+      "answer": {
+        "fr": "La HAS juge les données insuffisantes pour recommander les cannabinoïdes contre la fibromyalgie. Les produits au cannabidiol (CBD) vendus sans ordonnance dont elle parle ne sont pas des médicaments.",
+        "en": "The French health authority HAS finds insufficient evidence to recommend cannabinoids for fibromyalgia. The non-prescription cannabidiol (CBD) products discussed in its guidance are not medicines."
+      },
+      "action": {
+        "fr": "Demander quel soulagement la personne espère et quel produit elle envisage. Expliquer que sa composition réelle peut différer de l’étiquette. Des intoxications parfois graves ont été signalées, notamment avec des cannabinoïdes de synthèse non déclarés.",
+        "en": "Ask what relief the person hopes for and which product they are considering. Explain that its contents may differ from the label. Serious poisonings have been reported, especially with undeclared synthetic cannabinoids."
+      },
+      "caution": {
+        "fr": "Même en faible quantité, le THC présent dans certains produits au CBD peut provoquer une somnolence. L’Anses et l’ANSM déconseillent ces produits aux personnes qui conduisent ou utilisent des machines.",
+        "en": "Even small amounts of THC in some CBD products can cause drowsiness. The French agencies ANSES and ANSM advise people who drive or operate machinery against using these CBD products."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 27, § 2.8.6, R.84 · Cannabinoïdes et produits au CBD en vente libre",
+            "en": "P. 27, § 2.8.6, R.84 · Cannabinoids and non-prescription CBD products"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=12",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 12, R.21 · Attentes, priorités et bénéfices ressentis des soins déjà essayés",
+            "en": "P. 12, R.21 · Expectations, priorities and perceived benefits of previous care"
+          }
+        },
+        {
+          "title": "Anses et ANSM · Intoxications liées aux produits à base de CBD contenant d’autres substances",
+          "url": "https://www.anses.fr/fr/content/augmentation-des-intoxications-causees-par-des-produits-base-de-cbd-contenant-dautres",
+          "edition": "2025",
+          "locator": {
+            "fr": "19 juin, « Les risques des produits au CBD contenant d’autres substances » · Étiquetage, intoxications, somnolence et conduite",
+            "en": "19 June, risks of CBD products containing other substances · Labelling, poisoning, drowsiness and driving"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "40496e13d40aa0e69266dc74b4bb330b191167785f6aec73da0f40c61a2eae04"
+    },
+    {
+      "id": "fibromyalgia-melatonin-carnitine",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Fatigue et mauvais sommeil chez un adulte atteint de fibromyalgie. Que répondre à une demande de mélatonine ou de L-carnitine ?",
+        "en": "An adult with fibromyalgia reports fatigue and poor sleep. What should I say about melatonin or L-carnitine?"
+      },
+      "answer": {
+        "fr": "La HAS déconseille la mélatonine pour traiter la fibromyalgie. La fatigue seule ne justifie pas non plus de prescrire la solution buvable de L-carnitine. Un déficit en carnitine relève d’une évaluation distincte.",
+        "en": "French guidance advises against using melatonin to treat fibromyalgia. Fatigue alone does not justify prescribing L-carnitine oral solution either. Carnitine deficiency requires separate assessment."
+      },
+      "action": {
+        "fr": "Vérifier si la mélatonine proposée est un complément alimentaire ou un médicament. Si la personne prend déjà des médicaments, l’Anses recommande un avis médical avant tout complément à base de mélatonine.",
+        "en": "Check whether the melatonin product is a food supplement or a medicine. For people already taking medication, the French food safety agency recommends medical advice before using a melatonin supplement."
+      },
+      "caution": {
+        "fr": "Somnolence et vertiges ont été signalés avec les compléments de mélatonine. L’Anses les déconseille si une activité exige une vigilance soutenue et qu’une somnolence pourrait compromettre la sécurité.",
+        "en": "Drowsiness and dizziness have been reported with melatonin supplements. ANSES advises against taking these supplements if an activity requires sustained alertness and drowsiness could compromise safety."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 27, § 2.8.7, R.90–91 · L-carnitine en solution buvable et mélatonine",
+            "en": "P. 27, § 2.8.7, R.90–91 · Oral L-carnitine solution and melatonin"
+          }
+        },
+        {
+          "title": "Base de données publique des médicaments · Levocarnil, solution buvable",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67578132/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "Résumé des caractéristiques du produit, 15 juillet, § 4.1 · Indications métaboliques",
+            "en": "Product information, 15 July, § 4.1 · Metabolic indications"
+          }
+        },
+        {
+          "title": "Anses · Compléments alimentaires contenant de la mélatonine",
+          "url": "https://www.anses.fr/fr/actualite/lanses-recommande-certaines-populations-deviter-consommation-complements-alimentaires",
+          "edition": "2018",
+          "locator": {
+            "fr": "11 avril, signalements de nutrivigilance et « Les recommandations de l’Agence à l’attention des consommateurs » · Vigilance et traitements en cours",
+            "en": "11 April, adverse event reports and advice for consumers · Alertness and concurrent medication"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "caa558c5a2a003560da2b3d05d22b8f803fa43bf23e3e59d00382e23de926356"
+    },
+    {
+      "id": "fibromyalgia-homeopathy-mesotherapy",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Un adulte cherche une alternative aux antalgiques pour sa fibromyalgie. Peut-on compter sur l’homéopathie ou la mésothérapie ?",
+        "en": "An adult wants an alternative to painkillers for fibromyalgia. Can they rely on homeopathy or mesotherapy?"
+      },
+      "answer": {
+        "fr": "La HAS déconseille ces deux méthodes pour les douleurs de fibromyalgie. Les études sur les médicaments homéopathiques sont trop peu nombreuses pour conclure à un bénéfice sur la douleur.",
+        "en": "French guidance advises against both approaches for fibromyalgia pain. Too few studies of homeopathic medicines are available to establish whether they relieve this pain."
+      },
+      "action": {
+        "fr": "Demander ce que la personne souhaite éviter avec les antalgiques. Préciser que la mésothérapie consiste à injecter des médicaments dans ou sous la peau près de la zone douloureuse. Son efficacité clinique dans la fibromyalgie n’est pas démontrée.",
+        "en": "Ask what the person hopes to avoid by switching from painkillers. Explain that mesotherapy involves injecting medicines into or under the skin near the painful area. Clinical benefit for fibromyalgia has not been demonstrated."
+      },
+      "caution": {
+        "fr": "Les injections exposent à des réactions locales, à des infections et à des allergies parfois graves. Les effets des mélanges injectés sont difficiles à prévoir.",
+        "en": "The injections carry risks of local reactions, infection and sometimes severe allergic reactions. The effects of injected mixtures are difficult to predict."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=28",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 28, §§ 2.8.8–2.8.9, R.92–93 · Homéopathie, mésothérapie et risques des injections",
+            "en": "P. 28, §§ 2.8.8–2.8.9, R.92–93 · Homeopathy, mesotherapy and injection risks"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=12",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 12, R.21 · Attentes, priorités et bénéfices ressentis des soins déjà essayés",
+            "en": "P. 12, R.21 · Expectations, priorities and perceived benefits of previous care"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "b118a7c6d182a427c2ee04d185e310f0b12b7cf6ec69f1861c5292a595161457"
+    },
+    {
+      "id": "fibromyalgia-cryotherapy-hyperbaric-oxygen",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Que répondre à un adulte qui demande une cure de cryothérapie ou d’oxygène hyperbare pour sa fibromyalgie ?",
+        "en": "What should I tell an adult asking about a course of cryotherapy or hyperbaric oxygen for fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Les études ne permettent pas de conclure à l’efficacité de la cryothérapie du corps entier ou partiel. Dans la forme partielle, la tête reste hors de la cabine. Selon la HAS, l’oxygénothérapie hyperbare n’est pas indiquée pour la fibromyalgie.",
+        "en": "Studies cannot establish whether whole-body or partial-body cryotherapy works for fibromyalgia. In partial-body treatment the head stays outside the chamber. French guidance states that hyperbaric oxygen therapy is not indicated for fibromyalgia."
+      },
+      "action": {
+        "fr": "Préciser que le froid extrême peut provoquer des brûlures ou des lésions oculaires. En caisson hyperbare, la personne respire de l’oxygène sous pression. Les résultats sont contradictoires et les séances répétées contraignantes.",
+        "en": "Explain that extreme cold can cause burns or eye injuries. In a hyperbaric chamber, the person breathes oxygen under pressure. The findings for fibromyalgia are inconsistent and repeated sessions are demanding."
+      },
+      "caution": {
+        "fr": "La pression peut léser le tympan. Le caisson peut aussi déclencher une crise de claustrophobie.",
+        "en": "Pressure can damage the eardrum. Being inside the chamber can also trigger claustrophobia."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 30 · § 2.9.5, R.108–109 · Cryothérapie et oxygénothérapie hyperbare dans la fibromyalgie",
+            "en": "p. 30 · § 2.9.5, R.108–109 · Cryotherapy and hyperbaric oxygen therapy for fibromyalgia"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte · Argumentaire",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_argumentaire.pdf#page=174",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 174 · § 10.5.1, fin de la synthèse · Risques liés au froid pour les deux techniques",
+            "en": "p. 174 · § 10.5.1, end of summary · Risks of cold exposure with both forms of cryotherapy"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte · Argumentaire",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_argumentaire.pdf#page=175",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 175 · § 10.5.2 · Pression, effets indésirables et absence d’indication",
+            "en": "p. 175 · § 10.5.2 · Pressure, adverse effects and lack of an indication"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte · Argumentaire",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_argumentaire.pdf#page=177",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 177 · § 10.5.2, synthèse et recommandations · Résultats discordants et contraintes des séances",
+            "en": "p. 177 · § 10.5.2, summary and recommendations · Inconsistent findings and burden of repeated sessions"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "38640e1697fc4db32cdb9df8d117f9dd36124c82f786b0c30d14d63ef6e9dae2"
+    },
+    {
+      "id": "fibromyalgia-emdr-trauma",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Après un traumatisme, quand envisager l’EMDR chez un adulte atteint de fibromyalgie ?",
+        "en": "After trauma, when might EMDR be appropriate for an adult with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Rechercher un trouble de stress post-traumatique associé. Si ce trouble est confirmé, discuter de l’EMDR, une psychothérapie de désensibilisation et de retraitement par mouvements oculaires. La HAS ne la propose pas pour traiter la fibromyalgie elle-même.",
+        "en": "Assess for coexisting post-traumatic stress disorder (PTSD). If PTSD is confirmed, discuss eye movement desensitisation and reprocessing (EMDR), a psychological therapy for PTSD. French guidance does not recommend it for fibromyalgia itself."
+      },
+      "action": {
+        "fr": "Demander si la personne revit la scène, évite ce qui la lui rappelle ou reste constamment sur le qui-vive. Préciser sa détresse et les conséquences sur sa vie quotidienne.",
+        "en": "Ask whether the person relives the event, avoids reminders or feels constantly on guard. Explore how distressing these experiences are and how they affect daily life."
+      },
+      "caution": {
+        "fr": "Avoir vécu un traumatisme ne suffit pas à établir ce diagnostic. Un trouble associé ne prouve pas une origine psychologique des douleurs.",
+        "en": "Experiencing trauma alone does not establish a diagnosis of PTSD. Having PTSD alongside fibromyalgia does not establish a psychological cause for the pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=31",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 31 · § 2.9.5, R.111 · EMDR et syndrome de stress post-traumatique associé",
+            "en": "p. 31 · § 2.9.5, R.111 · EMDR and coexisting post-traumatic stress disorder"
+          }
+        },
+        {
+          "title": "OMS · Trouble de stress post-traumatique",
+          "url": "https://www.who.int/fr/news-room/fact-sheets/detail/post-traumatic-stress-disorder",
+          "edition": "2026",
+          "locator": {
+            "fr": "11 septembre · Symptômes et typologie, puis Traitement · Retentissement et place de l’EMDR",
+            "en": "11 September · Symptoms and presentation, then treatment · Functional impact and role of EMDR"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 16 · R.30, dernier point · Troubles psychiques associés et prudence sur les causes",
+            "en": "p. 16 · R.30, final point · Coexisting mental health conditions and caution about causation"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "d587eb4801bb0e07048478ac5f10e207c0ad19f85917141f63e64f32abea5872"
+    },
+    {
+      "id": "fibromyalgia-oral-options-evidence",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Si les douleurs de fibromyalgie persistent, que valent la naltrexone à faible dose et la mémantine ?",
+        "en": "If fibromyalgia pain persists, what is the evidence for low-dose naltrexone or memantine?"
+      },
+      "answer": {
+        "fr": "Le bénéfice reste incertain. En juin 2025, la HAS évoquait un soulagement possible avec la naltrexone orale à faible dose. Elle signalait alors l’absence de présentation sous 5 mg en France et jugeait les données insuffisantes pour recommander la mémantine.",
+        "en": "Benefit remains uncertain. In June 2025, France’s HAS noted possible pain relief with low-dose oral naltrexone and no marketed strength below 5 mg in France at that time. Evidence was insufficient to recommend memantine."
+      },
+      "action": {
+        "fr": "Le dossier lié reprend la revue de Nazir (2025), qui suggère moins de douleur sous naltrexone que sous placebo, avec des résultats variables. Dans un essai distinct, INNOVA (2026, 98 femmes randomisées), l’ajout de naltrexone aux soins habituels ne montre pas d’avantage significatif sur le placebo à trois mois pour la douleur, critère principal, ni à six ou douze mois.",
+        "en": "The linked dossier covers Nazir’s 2025 review, which suggested less pain with naltrexone than placebo, with variation across trials. In a separate trial, INNOVA (2026, 98 women randomised), naltrexone added to usual care showed no significant advantage over placebo for pain at three months, the primary endpoint, or at six or twelve months."
+      },
+      "caution": {
+        "fr": "Vérifier la prise d’opioïdes, contre-indiqués avec la naltrexone. En cas de douleur résistante, envisager un avis en structure douleur.",
+        "en": "Check for opioid use. Concurrent use with naltrexone is contraindicated. Consider a specialist pain service if pain remains resistant to treatment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
+          "locator": {
+            "fr": "p. 27 · R.85, R.87 · Naltrexone orale à faible dose et mémantine",
+            "en": "p. 27 · R.85, R.87 · Low-dose oral naltrexone and memantine"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Rodríguez-Freire et al. · INNOVA · European Journal of Pain",
+          "url": "https://ddd.uab.cat/pub/artpub/2026/331787/eurjoupai_a2026v30n6e70321iENG.pdf#page=6",
+          "locator": {
+            "fr": "PMID 42385209, résumé p. 1, ajout aux soins habituels p. 3, population p. 5, § 3.3 p. 6, évolution de la douleur à trois mois et suivi à six et douze mois",
+            "en": "PMID 42385209, abstract p. 1, add-on to usual care p. 3, population p. 5, § 3.3 p. 6, pain change at three months and follow-up at six and twelve months"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Base de données publique des médicaments · Naltrexone Viatris",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60370919/extrait",
+          "locator": {
+            "fr": "Résumé des caractéristiques du produit, §§ 4.1 et 4.3, indication et contre-indications liées aux opiacés",
+            "en": "Product information, §§ 4.1 and 4.3, indication and opioid contraindications"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=13",
+          "locator": {
+            "fr": "p. 13 · R.24 · Recours en cas de douleur chronique résistante",
+            "en": "p. 13 · R.24 · Referral for chronic pain unresponsive to treatment"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [
+        "low-dose-naltrexone"
+      ],
+      "revision": "87e6edacaea7dd76bc39eeb240b3a4668fbd31c162640c7c40bf232dd80251d6"
+    },
+    {
+      "id": "fibromyalgia-pain-infusions",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Si la douleur persiste malgré les soins de la fibromyalgie, faut-il demander une perfusion de kétamine ou de lidocaïne ?",
+        "en": "Should an adult with persistent fibromyalgia pain be referred for ketamine or lidocaine infusions?"
+      },
+      "answer": {
+        "fr": "Non. La HAS déconseille la kétamine et la lidocaïne intraveineuse pour traiter la fibromyalgie. Pour la lidocaïne appliquée sur la peau, elle juge les données insuffisantes pour la recommander.",
+        "en": "No. France’s HAS advises against ketamine and intravenous lidocaine for fibromyalgia. It considers the evidence insufficient to recommend lidocaine applied to the skin."
+      },
+      "action": {
+        "fr": "Si la douleur résiste aux soins, envisager un avis en structure douleur chronique. La kétamine Panpharma a une indication dans les douleurs neuropathiques sévères après échec des traitements recommandés. Cette indication ne s’étend pas à la fibromyalgie elle-même.",
+        "en": "If pain persists despite treatment, consider referral to a chronic pain service to reassess care. The indication for Kétamine Panpharma in severe neuropathic pain after recommended treatments have failed does not extend to fibromyalgia itself."
+      },
+      "caution": {
+        "fr": "Hors anesthésie, surtout en usage répété, la kétamine expose à des troubles de la perception, à une dépendance et à des atteintes graves du foie, des reins et des voies urinaires.",
+        "en": "Outside anaesthesia, especially with repeated use, ketamine can cause perceptual disturbances, dependence and serious harm to the liver, kidneys and urinary tract."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
+          "locator": {
+            "fr": "p. 27 · R.86, R.88–89 · Kétamine, risques et distinction entre les voies d’administration de la lidocaïne",
+            "en": "p. 27 · R.86, R.88–89 · Ketamine risks and distinction between intravenous and topical lidocaine"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=13",
+          "locator": {
+            "fr": "p. 13 · R.24 · Recours en cas de douleur chronique résistante",
+            "en": "p. 13 · R.24 · Referral for chronic pain unresponsive to treatment"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Base de données publique des médicaments · Kétamine Panpharma",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62768665/extrait",
+          "locator": {
+            "fr": "Résumé des caractéristiques du produit, § 4.1, douleur chronique, douleurs neuropathiques sévères après échec des traitements recommandés",
+            "en": "Product information, § 4.1, chronic pain, severe neuropathic pain after recommended treatments have failed"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "bd6f73843d26c00aadf472ef7c47eab5224a1cf99ff30874e7c7d28f99b25909"
+    },
+    {
+      "id": "fibromyalgia-brain-stimulation-referral",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Quand envisager une stimulation cérébrale si les douleurs de fibromyalgie persistent chez un adulte ?",
+        "en": "When might brain stimulation be considered for an adult with persistent fibromyalgia pain?"
+      },
+      "answer": {
+        "fr": "La HAS place la neurostimulation en troisième ligne. Réévaluer avec la personne les douleurs, les difficultés quotidiennes et les bénéfices des soins. Selon la technique, demander un avis pluridisciplinaire ou celui d’une structure spécialisée dans la douleur chronique.",
+        "en": "French guidance considers neurostimulation a third-line option. Review pain, daily difficulties and the benefits of care with the person. Depending on the technique, seek a multidisciplinary opinion or advice from a specialist chronic pain service."
+      },
+      "action": {
+        "fr": "Deux techniques non invasives peuvent améliorer la douleur et la qualité de vie à court et moyen terme. Il s’agit de la stimulation magnétique transcrânienne répétée du cortex moteur et de la stimulation transcrânienne à courant continu. L’effet sur la douleur est modéré pour le courant continu.",
+        "en": "Two non-invasive options may improve pain and quality of life in the short and medium term. These are repetitive transcranial magnetic stimulation of the motor cortex and transcranial direct current stimulation. The reported effect on pain with direct current is moderate."
+      },
+      "caution": {
+        "fr": "Les séances en établissement de santé nécessitent du personnel dédié et formé.",
+        "en": "Sessions in a healthcare facility require dedicated, trained staff."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+          "edition": "2025",
+          "locator": {
+            "fr": "§ 2.1 et R.30 · Réévaluation, troisième ligne et avis selon la technique, p. 16",
+            "en": "§ 2.1 and R.30 · Reassessment, third-line care and advice by technique, p. 16"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.99–100 · Stimulation magnétique (rTMS), courant continu (tDCS), effets et encadrement, p. 29",
+            "en": "R.99–100 · Magnetic stimulation (rTMS), direct current (tDCS), effects and staffing, p. 29"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "d9352ad384156aadefe738a3578c67992b30d5472c0bf38fbb51ada06b877850"
+    },
+    {
+      "id": "fibromyalgia-vagus-nerve-stimulation",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "La stimulation du nerf vague à l’oreille ou au cou peut-elle soulager les douleurs de fibromyalgie chez l’adulte ?",
+        "en": "Can stimulating the vagus nerve at the ear or neck relieve fibromyalgia pain in adults?"
+      },
+      "answer": {
+        "fr": "Selon la HAS, les études de bonne qualité manquent pour conclure à l’efficacité de cette stimulation ou préciser comment l’utiliser dans la fibromyalgie. La voie de stimulation, les réglages et la durée restent à préciser.",
+        "en": "French guidance finds too little good-quality evidence to determine whether vagus nerve stimulation works for fibromyalgia or how to use it. The best stimulation site, settings and duration remain unclear."
+      },
+      "action": {
+        "fr": "Demander quelle technique la personne envisage. La HAS décrit séparément la neurostimulation électrique à travers la peau (TENS), qui peut soulager temporairement une poussée de douleur localisée sous certaines conditions.",
+        "en": "Ask which technique the person is considering. The French guidance discusses transcutaneous electrical nerve stimulation (TENS) separately for possible short-term relief of localised pain flares under specific conditions."
+      },
+      "caution": {
+        "fr": "Les résultats encourageants de la stimulation du nerf vague dans d’autres douleurs chroniques ne démontrent pas un bénéfice dans la fibromyalgie.",
+        "en": "Encouraging findings for vagus nerve stimulation in other chronic pain conditions do not establish a benefit for people with fibromyalgia."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.101 et R.98 · Branches auriculaire et cervicale du nerf vague, distinction avec la TENS, p. 29",
+            "en": "R.101 and R.98 · Ear and neck branches of the vagus nerve and distinction from TENS, p. 29"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=28",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.94 · Attentes et modalités de l’intervention souhaitée, p. 28",
+            "en": "R.94 · Expectations and details of the requested intervention, p. 28"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "eb71229e8c10f9757ac449cf78c3c15bf344d0259ddb2bd69d59151cbaee2f0e"
+    },
+    {
+      "id": "fibromyalgia-wrist-device-evidence",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Que répondre à un adulte qui envisage un bracelet connecté pour soulager sa fibromyalgie ?",
+        "en": "What should I tell an adult considering a connected wristband for fibromyalgia relief?"
+      },
+      "answer": {
+        "fr": "Le 11 mars 2025, la commission de la HAS a rendu un avis défavorable au remboursement du bracelet à ondes millimétriques FIBROREM associé à son application. Elle a jugé son bénéfice clinique incertain.",
+        "en": "On 11 March 2025, the French health authority’s committee advised against reimbursement of the FIBROREM millimetre-wave wristband with its app. The committee found its clinical benefit uncertain."
+      },
+      "action": {
+        "fr": "Vérifier le dispositif proposé. La demande concernait les adultes atteints de fibromyalgie modérée à sévère, avec un score d’au moins 39 au questionnaire d’impact de la fibromyalgie (FIQ). L’étude retenue ne permettait pas d’isoler l’effet du bracelet de celui de l’accompagnement personnalisé.",
+        "en": "Check which device is being offered. The application concerned adults with moderate to severe fibromyalgia scoring at least 39 on the Fibromyalgia Impact Questionnaire (FIQ). The study considered could not separate the effect of the wristband from that of personalised support."
+      },
+      "caution": {
+        "fr": "Cet avis daté ne prouve pas l’inefficacité du bracelet et ne renseigne pas à lui seul sur le remboursement actuel.",
+        "en": "This dated opinion does not prove that the wristband is ineffective or establish its current reimbursement status."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=31",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.112 et note 36 · Avis de remboursement propre au bracelet et à son application, p. 31",
+            "en": "R.112 and footnote 36 · Reimbursement opinion for the specific wristband and app, p. 31"
+          }
+        },
+        {
+          "title": "HAS · CNEDiMTS · FIBROREM, avis du 11 mars 2025",
+          "url": "https://www.has-sante.fr/upload/docs/evamed/CNEDIMTS-7689_FIBROREM_7689_11%20mars%202025_%20avis.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "Indication demandée, FIQ ≥ 39 et service attendu insuffisant, p. 1",
+            "en": "Requested indication, FIQ ≥ 39 and insufficient expected benefit, p. 1"
+          }
+        },
+        {
+          "title": "HAS · CNEDiMTS · FIBROREM, avis du 11 mars 2025",
+          "url": "https://www.has-sante.fr/upload/docs/evamed/CNEDIMTS-7689_FIBROREM_7689_11%20mars%202025_%20avis.pdf#page=10",
+          "edition": "2025",
+          "locator": {
+            "fr": "Bilan des données · Limites de FIBREPIK et incertitude sur le bénéfice, p. 10",
+            "en": "Evidence summary · Limitations of FIBREPIK and uncertainty about benefit, p. 10"
+          }
+        },
+        {
+          "title": "HAS · CNEDiMTS · FIBROREM, avis du 11 mars 2025",
+          "url": "https://www.has-sante.fr/upload/docs/evamed/CNEDIMTS-7689_FIBROREM_7689_11%20mars%202025_%20avis.pdf#page=12",
+          "edition": "2025",
+          "locator": {
+            "fr": "Conclusion sur le service attendu pour l’inscription au remboursement, p. 12",
+            "en": "Conclusion on expected benefit for reimbursement listing, p. 12"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "91eb2a97410f36670127cdbe8ed456fa4760a245d5add28c54b260c6d1552c3b"
     }
   ]
 }
