@@ -7215,6 +7215,737 @@
       ],
       "studies": [],
       "revision": "8f5c61c11a3f3af726a82a4e9a70e41e3d44e1a339766acbe94ea1ed4b2cf537"
+    },
+    {
+      "id": "fibromyalgia-persistent-insomnia",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Après le bilan du sommeil, que proposer à un adulte atteint de fibromyalgie si l’insomnie persiste ?",
+        "en": "What can I offer an adult with fibromyalgia if insomnia persists after a sleep assessment?"
+      },
+      "answer": {
+        "fr": "En cas d’insomnie chronique, discuter d’une thérapie cognitive et comportementale centrée sur le sommeil. Poursuivre en parallèle les soins des troubles qui perturbent les nuits.",
+        "en": "For chronic insomnia, discuss cognitive behavioural therapy focused on sleep. Continue to address any underlying conditions that are disrupting the person’s sleep."
+      },
+      "action": {
+        "fr": "Demander à la personne comment elle organise son temps au lit et ce qu’elle redoute après une mauvaise nuit. Expliquer que la thérapie travaille sur ces habitudes et ces inquiétudes et peut inclure des exercices de relaxation.",
+        "en": "Ask how the person organises their time in bed and what they worry about after a poor night. Explain that therapy addresses both these habits and these worries and may include relaxation techniques."
+      },
+      "caution": {
+        "fr": "Les somnifères de la famille des benzodiazépines ou apparentés ne sont pas indiqués dans l’insomnie chronique. Un avis spécialisé en sommeil peut être utile.",
+        "en": "Benzodiazepine sleeping tablets and related drugs are not indicated for chronic insomnia. Consider referral to a sleep specialist if needed."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 22 · R.55–56 · Sommeil, orientation et limites des hypnotiques",
+            "en": "p. 22 · R.55–56 · Sleep assessment, referral and limits of hypnotics"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Traitement de l’insomnie",
+          "url": "https://www.ameli.fr/assure/sante/themes/insomnie-adulte/traitement-medical",
+          "edition": "2026",
+          "locator": {
+            "fr": "10 novembre · Traitement des causes et psychothérapie en cas d’insomnie chronique",
+            "en": "10 November · Treating underlying causes and psychotherapy for chronic insomnia"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "f875a029510df85f8c82689bb10f652b65d940f1fb7357a71731b55db42a986a"
+    },
+    {
+      "id": "fibromyalgia-weight-goals",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Quel objectif de poids discuter avec un adulte atteint de fibromyalgie en cas de surpoids ou d’obésité ?",
+        "en": "What weight goal should I discuss with an adult who has fibromyalgia and overweight or obesity?"
+      },
+      "answer": {
+        "fr": "La HAS propose de viser d’abord la stabilisation du poids. Si le surpoids ou l’obésité a des conséquences sur la santé, définir ensuite un objectif personnalisé avec la personne.",
+        "en": "French guidance recommends aiming for weight stability first. If excess weight is affecting the person’s health, agree on an individual weight goal together as the next step."
+      },
+      "action": {
+        "fr": "Faire le point sur les repas, le sommeil, le temps passé assis et les médicaments susceptibles de favoriser une prise de poids. Associer les changements alimentaires à une activité régulière et à une réduction du temps sédentaire.",
+        "en": "Review eating habits, sleep, time spent sitting and medicines that may contribute to weight gain. Combine dietary changes with regular physical activity and less time spent sitting."
+      },
+      "caution": {
+        "fr": "Rechercher et prendre en charge les troubles du comportement alimentaire éventuels. Réévaluer les difficultés avec la personne et associer si nécessaire un diététicien ou un médecin nutritionniste.",
+        "en": "Assess and address any eating disorders. Review ongoing difficulties together and involve a dietitian or a physician specialising in nutrition if needed."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=23",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 23 · § 2.7 · R.59 · Surpoids, obésité et objectifs de poids",
+            "en": "p. 23 · § 2.7 · R.59 · Overweight, obesity and weight goals"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "3f9bc0a3691ef37c2ac1fb54b40a86a9f413c12272f1eaa80a8c90791059bb42"
+    },
+    {
+      "id": "chronic-pain-knee-follow-up",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez l’adulte avec une arthrose du genou non opérée, faut-il programmer le suivi ou laisser la personne recontacter le cabinet ?",
+        "en": "For an adult with knee osteoarthritis managed without surgery, should follow-up be booked or left to the patient to request?"
+      },
+      "answer": {
+        "fr": "Le guide britannique NICE propose un suivi à la demande dans la plupart des cas. Prévoir plutôt un rendez-vous si le traitement nécessite une surveillance ou si la personne risque de ne pas pouvoir demander de l’aide.",
+        "en": "UK guidance from NICE suggests patient-initiated follow-up in most cases. Consider booking a review if treatment needs monitoring or the person may find it difficult to seek help."
+      },
+      "action": {
+        "fr": "Tenir compte de ses préférences, de son travail et des gestes devenus difficiles. Convenir du délai pour juger si les mesures prises apportent un soulagement suffisant.",
+        "en": "Take the person’s preferences, work and difficulties with everyday activities into account. Agree how long to try the plan before deciding whether it provides enough relief."
+      },
+      "caution": {
+        "fr": "Inviter à reprendre contact si le résultat reste insuffisant dans ce délai ou si les mesures sont difficiles à appliquer. Revoir aussi la personne si le genou gonfle et devient très douloureux ou si le handicap augmente.",
+        "en": "Ask the person to get back in touch if the plan is hard to follow or does not help enough within that time. Also review a swollen, very painful knee or increasing disability."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Vivre avec une arthrose de genou",
+          "edition": "2024",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-genou/vivre-arthrose-genou",
+          "locator": {
+            "fr": "Genou non opéré · Ne pas oublier le suivi",
+            "en": "Non-operated knee · Follow-up"
+          }
+        },
+        {
+          "title": "NICE NG226 · Osteoarthritis in over 16s",
+          "edition": "2022",
+          "url": "https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373#page=14",
+          "locator": {
+            "fr": "§ 1.5.1–1.5.3 · Follow-up appointments · p. 14",
+            "en": "§ 1.5.1–1.5.3 · Follow-up appointments · p. 14"
+          }
+        },
+        {
+          "title": "NICE NG226 · NCBI Bookshelf",
+          "edition": "2022",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable#cha.s2.5.1",
+          "locator": {
+            "fr": "Même guide · § 1.5.1–1.5.3 · Follow-up appointments",
+            "en": "Same guideline · § 1.5.1–1.5.3 · Follow-up appointments"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "f8c0f2b0cd931f8f6ea4c7f92cc10cd42a2ef65333e809fe7cd430d305c7f815"
+    },
+    {
+      "id": "chronic-pain-knee-brace",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Quand envisager une genouillère chez un adulte atteint d’arthrose du genou ?",
+        "en": "When is a knee brace worth considering for an adult with knee osteoarthritis?"
+      },
+      "answer": {
+        "fr": "Une genouillère ne se propose pas systématiquement. Le guide britannique NICE invite à l’envisager seulement si trois conditions sont réunies.",
+        "en": "A knee brace is not a routine treatment. UK guidance from NICE suggests considering one only when three conditions are met."
+      },
+      "action": {
+        "fr": "Vérifier d’abord si le genou est instable ou si les charges se répartissent anormalement sur l’articulation. Déterminer ensuite si les exercices thérapeutiques sans cette aide sont inefficaces ou inadaptés.",
+        "en": "First, check whether the affected knee joint is unstable or weight is distributed abnormally across the joint. Then assess whether therapeutic exercise without the brace is ineffective or unsuitable."
+      },
+      "caution": {
+        "fr": "Enfin, il faut pouvoir attendre de la genouillère une amélioration des mouvements et des activités, par exemple de la marche. La douleur seule ne suffit pas à justifier cette aide.",
+        "en": "Finally, the brace should be likely to improve movement and everyday function, such as walking. Pain alone is not enough to justify offering this support."
+      },
+      "sources": [
+        {
+          "title": "NICE NG226 · Osteoarthritis in over 16s",
+          "edition": "2022",
+          "url": "https://www.nice.org.uk/guidance/ng226/resources/osteoarthritis-in-over-16s-diagnosis-and-management-pdf-66143839026373#page=11",
+          "locator": {
+            "fr": "§ 1.3.11 · Devices · p. 11",
+            "en": "§ 1.3.11 · Devices · p. 11"
+          }
+        },
+        {
+          "title": "NICE NG226 · NCBI Bookshelf",
+          "edition": "2022",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable#cha.s2.3.6",
+          "locator": {
+            "fr": "Même guide · § 1.3.11 · Devices",
+            "en": "Same guideline · § 1.3.11 · Devices"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "5ee74304b5cdd8c0988617f9f5d8a9300cf23ef9c556f9b8e626be022f5cba9b"
+    },
+    {
+      "id": "chronic-pain-knee-falls",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Que modifier à domicile quand une arthrose du genou non opérée rend la marche moins sûre ?",
+        "en": "What changes at home can help when knee osteoarthritis managed without surgery makes walking less steady?"
+      },
+      "answer": {
+        "fr": "Si la douleur gêne la marche, discuter du risque de chute et des aménagements possibles. Commencer par les trajets fréquents, notamment entre la chambre et les toilettes la nuit.",
+        "en": "If pain makes walking difficult, discuss the risk of falling and possible changes at home. Start with frequent routes, particularly between the bedroom and the bathroom at night."
+      },
+      "action": {
+        "fr": "Repérer les obstacles avec la personne. Dégager les passages, retirer les tapis, ranger les fils et prévoir un éclairage nocturne. Discuter de barres d’appui dans la salle de bains et les toilettes.",
+        "en": "Ask the person to identify obstacles. Clear walkways, remove loose rugs, tidy cables and add night lighting. Discuss grab rails in the bathroom and beside the toilet."
+      },
+      "caution": {
+        "fr": "Placer les objets usuels à portée de main pour éviter de monter sur une chaise. Si les difficultés quotidiennes augmentent malgré ces adaptations, réévaluer le genou en consultation.",
+        "en": "Keep frequently used items within reach to avoid climbing on a chair. If everyday tasks become harder despite these changes, arrange a clinical review of the knee."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Vivre avec une arthrose de genou",
+          "edition": "2024",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-genou/vivre-arthrose-genou",
+          "locator": {
+            "fr": "Genou non opéré · Aménager son domicile pour faciliter les déplacements et Ne pas oublier le suivi",
+            "en": "Non-operated knee · Home adaptations and follow-up"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "285bb05d6ed915559ada380a91ef89252a85aa9b6325fe8643612374e6194eea"
+    },
+    {
+      "id": "chronic-pain-shoulder-rehab",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "La douleur persiste malgré la rééducation des tendons de la coiffe. Quand demander l’avis d’un spécialiste de l’épaule ?",
+        "en": "When should an adult with persistent pain despite rotator cuff rehabilitation be referred to a shoulder specialist?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte présentant une tendinopathie de la coiffe sans traumatisme ni calcification, demander l’avis d’un spécialiste de l’épaule si les premiers soins sans chirurgie ont été bien conduits et restent insuffisants.",
+        "en": "For adults with rotator cuff tendon pain without injury or calcium deposits, seek a shoulder specialist’s opinion if appropriate initial non-surgical care has not helped enough."
+      },
+      "action": {
+        "fr": "Si l’amélioration est insuffisante, faire une réévaluation médicale avant de décider de poursuivre la rééducation. Revoir le bilan du kinésithérapeute, les exercices de mobilité et de renforcement progressif et les contraintes professionnelles.",
+        "en": "If improvement is insufficient, carry out a medical reassessment before deciding whether to continue rehabilitation. Review the physiotherapist’s findings, mobility and progressive strengthening exercises, and work demands."
+      },
+      "caution": {
+        "fr": "La HAS attend une amélioration en 6 semaines à 3 mois. Ce repère ne fixe pas de délai minimal avant de demander un avis. Consulter un spécialiste ne signifie pas qu’une opération est nécessaire.",
+        "en": "The French health authority expects improvement within 6 weeks to 3 months. This is not a minimum waiting period for referral. Seeing a specialist does not mean surgery is needed."
+      },
+      "sources": [
+        {
+          "title": "HAS · Épaule douloureuse non traumatique et tendinopathies de la coiffe des rotateurs",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-08/conduite_diagnostique_devant_une_epaule_douloureuse_non_traumatique_de_ladulte_et_prise_en_charge_des_tendinopathies_de_la_c.pdf#page=18",
+          "locator": {
+            "fr": "§ 6.5 · Kinésithérapie, p. 18",
+            "en": "§ 6.5 · Physiotherapy, p. 18"
+          }
+        },
+        {
+          "title": "HAS · Épaule douloureuse non traumatique et tendinopathies de la coiffe des rotateurs",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-08/conduite_diagnostique_devant_une_epaule_douloureuse_non_traumatique_de_ladulte_et_prise_en_charge_des_tendinopathies_de_la_c.pdf#page=19",
+          "locator": {
+            "fr": "§ 6.7 · Place du spécialiste de l’épaule, p. 19",
+            "en": "§ 6.7 · Role of the shoulder specialist, p. 19"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "25f05e93019537448387d4a5e399d9e21142bed32f507f50030e5db8ee0c5c69"
+    },
+    {
+      "id": "arthritis-nsaid-review",
+      "area": "arthritis",
+      "need": "treat",
+      "question": {
+        "fr": "Que revoir si le premier anti-inflammatoire soulage peu la spondyloarthrite axiale ?",
+        "en": "What if the first anti-inflammatory drug gives little relief in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Réévaluer avec le prescripteur le soulagement et la tolérance. Le guide britannique NICE propose d’envisager un autre anti-inflammatoire non stéroïdien si la douleur reste insuffisamment soulagée après deux à quatre semaines à la dose maximale tolérée.",
+        "en": "Review pain relief and tolerability with the prescriber. UK guidance from NICE suggests considering another non-steroidal anti-inflammatory drug if pain relief remains inadequate after two to four weeks at the maximum tolerated dose."
+      },
+      "action": {
+        "fr": "Reprendre les douleurs, les réveils nocturnes et la raideur matinale. Vérifier les risques digestifs et rénaux ainsi que le besoin d’une protection gastrique.",
+        "en": "Review pain, night waking and morning stiffness. Check gastrointestinal and kidney risks and whether stomach protection is needed."
+      },
+      "caution": {
+        "fr": "Ce repère ne justifie pas d’augmenter soi-même la dose. Dans la spondylarthrite ankylosante qui reste active malgré les anti-inflammatoires, l’Assurance Maladie décrit une discussion avec le rhumatologue sur un traitement de fond.",
+        "en": "This benchmark is no reason to increase the dose independently. For ankylosing spondylitis that remains active despite anti-inflammatory drugs, French national health insurance describes discussing disease-modifying treatment with a rheumatologist."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Spondylarthrite ankylosante",
+          "url": "https://www.ameli.fr/assure/sante/themes/spondylarthrite-ankylosante/traitement-medical",
+          "locator": {
+            "fr": "Les anti-inflammatoires non stéroïdiens, suivi de l’efficacité et traitement de fond",
+            "en": "Non-steroidal anti-inflammatory drugs, review of response and disease-modifying treatment"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "NICE · NG65",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553609/?report=printable",
+          "locator": {
+            "fr": "§§ 1.4.1–1.4.2 · Spondyloarthrite axiale, anti-inflammatoires",
+            "en": "§§ 1.4.1–1.4.2 · Axial spondyloarthritis, NSAIDs"
+          },
+          "edition": "2017"
+        }
+      ],
+      "studies": [],
+      "revision": "4d8fe4b60244f9febe44a95f144684edc86e1d020bd2c67f2213625777d756ac"
+    },
+    {
+      "id": "arthritis-rehab-goals",
+      "area": "arthritis",
+      "need": "adapt",
+      "question": {
+        "fr": "Que travailler en kinésithérapie quand la spondyloarthrite axiale raidit le dos et le thorax ?",
+        "en": "What should physiotherapy target when the back and rib cage stiffen in axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Si les médicaments ne stabilisent pas la maladie et qu’une raideur limite la mobilité du dos ou du thorax, la Haute Autorité de santé propose une rééducation personnalisée. Elle associe travail des postures, assouplissements et exercices respiratoires.",
+        "en": "When medication has not stabilised the disease and stiffness limits spinal or rib cage mobility, the French National Authority for Health proposes individualised rehabilitation. This combines posture work, stretching and breathing exercises."
+      },
+      "action": {
+        "fr": "Préciser avec le kinésithérapeute les mouvements limités et les faiblesses musculaires. Adapter le renforcement et l’endurance aux capacités de la personne. Le travail d’endurance peut se faire sur terre ou dans l’eau.",
+        "en": "Identify restricted movements and muscle weakness with the physiotherapist. Tailor strengthening and endurance exercises to the person’s abilities. Endurance training can take place on land or in water."
+      },
+      "caution": {
+        "fr": "Le guide britannique NICE envisage la balnéothérapie en complément pour soulager la douleur et préserver la capacité à bouger. Elle reste facultative.",
+        "en": "UK guidance from NICE considers hydrotherapy an optional addition to help with pain and maintain function. It does not replace the individual exercise programme."
+      },
+      "sources": [
+        {
+          "title": "HAS · Spondylarthrite axiale",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-04/synthese_aps_spondylarthrite_axiale.pdf#page=2",
+          "locator": {
+            "fr": "p. 2, maladie non stabilisée par les médicaments et déficience, rééducation de niveau 1",
+            "en": "p. 2, disease not stabilised by medication with impairment, level 1 rehabilitation"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "NICE · NG65",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553609/?report=printable",
+          "locator": {
+            "fr": "§§ 1.5.1–1.5.2 · Programme individualisé et hydrothérapie",
+            "en": "§§ 1.5.1–1.5.2 · Individual exercise programme and hydrotherapy"
+          },
+          "edition": "2017"
+        }
+      ],
+      "studies": [],
+      "revision": "86a518fbe92e3784820371a1aba07302a88db8137a3f03ee15142bb0638c4e9b"
+    },
+    {
+      "id": "arthritis-smoking-support",
+      "area": "arthritis",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment aborder le tabac si une personne atteinte de spondylarthrite ankylosante hésite à arrêter ?",
+        "en": "How can a GP discuss smoking with someone who has ankylosing spondylitis and is unsure about quitting?"
+      },
+      "answer": {
+        "fr": "L’Assurance Maladie signale des poussées douloureuses plus fréquentes chez les personnes qui fument et une moins bonne réponse aux traitements biologiques de la classe des anti-TNF. Proposer une aide à l’arrêt en tenant compte des hésitations de la personne.",
+        "en": "French national health insurance reports more frequent painful flares and a poorer response to biological treatments called TNF inhibitors in people who smoke. Offer support to quit while acknowledging any hesitation."
+      },
+      "action": {
+        "fr": "La Haute Autorité de santé suggère d’explorer ses craintes, les bénéfices qu’elle attend de l’arrêt et sa confiance dans sa capacité à y parvenir. Si elle hésite, discuter d’une réduction comme première étape.",
+        "en": "The French National Authority for Health suggests exploring concerns, the benefits the person expects from quitting and their confidence in doing so. If they are unsure, discuss cutting down as a possible first step."
+      },
+      "caution": {
+        "fr": "Si elle se sent prête, convenir ensemble d’un objectif. Éviter de promettre que l’arrêt fera disparaître les poussées.",
+        "en": "If they feel ready, agree on a goal together. Avoid promising that quitting will eliminate flares."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Spondylarthrite ankylosante",
+          "url": "https://www.ameli.fr/assure/sante/themes/spondylarthrite-ankylosante/traitement-medical",
+          "locator": {
+            "fr": "L’arrêt du tabac, poussées et réponse aux anti-TNF",
+            "en": "Smoking cessation, flares and response to TNF inhibitors"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "HAS · Arrêt de la consommation de tabac",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2014-01/recommandations_-_arret_de_la_consommation_de_tabac.pdf#page=19",
+          "locator": {
+            "fr": "p. 19, stades de l’intention et de la décision",
+            "en": "p. 19, intention and decision stages"
+          },
+          "edition": "2014"
+        }
+      ],
+      "studies": [],
+      "revision": "b1d03825044578c48b45de093ffda0471ab1cc3907e07b08e109fc6b3f7d09cb"
+    },
+    {
+      "id": "pelvic-vulvar-care",
+      "area": "pelvic",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment limiter les irritations au quotidien quand une vulvodynie a été diagnostiquée ?",
+        "en": "What everyday changes can help reduce irritation after a diagnosis of vulvodynia?"
+      },
+      "answer": {
+        "fr": "Le service de santé britannique propose de réduire les frottements et d’éviter les produits irritants sur la vulve. Essayer des sous-vêtements amples en coton et éviter de rester longtemps assise dans la même position.",
+        "en": "The UK National Health Service suggests reducing friction and avoiding irritants around the vulva. Try loose cotton underwear and change position regularly when sitting for long periods."
+      },
+      "action": {
+        "fr": "Demander quels produits la patiente utilise pour sa toilette. Éviter les savons parfumés, les déodorants intimes et les douches vaginales. Si les tampons sont douloureux, discuter de serviettes périodiques à la place.",
+        "en": "Ask what the patient uses for washing. Avoid scented soaps, intimate deodorants and cleaning inside the vagina. If tampons are painful, discuss using sanitary pads instead during periods."
+      },
+      "caution": {
+        "fr": "Ces adaptations peuvent aider sans suffire à soulager la douleur. Proposer une nouvelle consultation si la douleur persiste ou revient, notamment si elle gêne les rapports sexuels.",
+        "en": "These changes may help without fully relieving pain. Offer a review if pain persists or returns, particularly if it makes sex difficult."
+      },
+      "sources": [
+        {
+          "title": "NHS · Vulvodynia (vulval pain)",
+          "edition": "2024",
+          "url": "https://www.nhs.uk/conditions/vulvodynia/",
+          "locator": {
+            "fr": "Gestes pour soulager la vulvodynie et motifs de consultation",
+            "en": "Things you can do to help with vulvodynia · Do and Don’t, and See a GP if"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "851722710d899b59e7f92614092b30f7235eddaffb59dd20f0c6a7e21b9a56d9"
+    },
+    {
+      "id": "pelvic-perineal-wound",
+      "area": "pelvic",
+      "need": "refer",
+      "question": {
+        "fr": "Après un accouchement, quand réexaminer une cicatrice douloureuse du périnée ou réorienter vers la maternité ?",
+        "en": "After childbirth, when should a painful perineal wound be examined or referred back to maternity services?"
+      },
+      "answer": {
+        "fr": "Si la plaie se rouvre, demander une évaluation en maternité le jour même. Le guide britannique NICE recommande aussi un avis urgent en maternité si des inquiétudes sur la cicatrisation persistent.",
+        "en": "If the wound reopens, arrange assessment by maternity services the same day. UK guidance from NICE also recommends urgent maternity referral if concerns about healing persist."
+      },
+      "action": {
+        "fr": "À chaque contact après l’accouchement, demander si la douleur diminue, si la patiente a besoin de davantage d’antalgiques ou si elle remarque un gonflement, des pertes malodorantes ou une ouverture de la plaie.",
+        "en": "At each postnatal contact, ask whether pain is easing, whether more pain relief is needed and whether the patient has noticed swelling, foul-smelling discharge or separation of the wound edges."
+      },
+      "caution": {
+        "fr": "En cas de doute sur la cicatrisation, ou si la patiente souhaite être rassurée, proposer un examen du périnée par une sage-femme ou un médecin. Tenir compte de l’allaitement pour discuter du soulagement.",
+        "en": "Offer an examination by a midwife or doctor if there are concerns about healing or the patient wants reassurance. Take breastfeeding into account when discussing pain relief."
+      },
+      "sources": [
+        {
+          "title": "NICE NG194 · Postnatal care",
+          "edition": "2026",
+          "url": "https://www.nice.org.uk/guidance/ng194/resources/postnatal-care-pdf-66142082148037#page=18",
+          "locator": {
+            "fr": "Santé périnéale · § 1.2.15 à 1.2.20, p. 17–18",
+            "en": "Perineal health · § 1.2.15–1.2.20, pp. 17–18"
+          }
+        },
+        {
+          "title": "NICE NG194 · NCBI Bookshelf",
+          "edition": "2021",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK571646/?report=printable#cha.s2.2.3",
+          "locator": {
+            "fr": "Même section · Santé périnéale, § 1.2.15 à 1.2.20",
+            "en": "Same section · Perineal health, § 1.2.15–1.2.20"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "28e671af697ffe37f133bba532e3ba16e408eeca3794ab7e67ed538f0e6fe166"
+    },
+    {
+      "id": "migraine-prevention-duration",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte dont le traitement de fond oral de la migraine fonctionne, quand envisager une diminution ?",
+        "en": "When can an adult with migraine consider reducing an effective oral preventive treatment?"
+      },
+      "answer": {
+        "fr": "Si le traitement est efficace et bien toléré, les recommandations françaises proposent de le poursuivre pendant six à douze mois, puis de le diminuer progressivement avant d’envisager son arrêt.",
+        "en": "If the treatment works well and is well tolerated, French guidance suggests continuing it for six to twelve months, then reducing it gradually before considering stopping it."
+      },
+      "action": {
+        "fr": "À chaque visite, reprendre avec la personne son calendrier de migraines. Vérifier la régularité des prises, les effets indésirables et la fréquence des crises. Si elles redeviennent plus fréquentes pendant la diminution ou après l’arrêt, discuter de la reprise du même traitement.",
+        "en": "Review the migraine diary together at each visit. Check how regularly the person takes the medicine, any side effects and how often attacks occur. If attacks become more frequent during tapering or after stopping, discuss restarting the same treatment."
+      },
+      "caution": {
+        "fr": "Vérifier la durée autorisée pour le médicament concerné. En France, la prescription de flunarizine est limitée à six mois.",
+        "en": "Check the duration permitted for the specific medicine. In France, flunarizine use is limited to six months."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Traitement préventif de la migraine",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-le-diagnostic-et-la-prise-en-charge_2022_traitement-preventif.pdf#page=3",
+          "edition": "2022",
+          "locator": {
+            "fr": "PDF p. 3, p. 414, fig. 1, RT25–26 · Résumé des recommandations pour la prophylaxie pharmacologique, suivi, diminution et reprise",
+            "en": "PDF p. 3, p. 414, fig. 1, RT25–26 · Summary of pharmacological prevention recommendations, review, tapering and restarting"
+          }
+        },
+        {
+          "title": "SFEMC · Traitement préventif de la migraine",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-le-diagnostic-et-la-prise-en-charge_2022_traitement-preventif.pdf#page=2",
+          "edition": "2022",
+          "locator": {
+            "fr": "PDF p. 2, p. 413 · Flunarizine, limite de durée en France",
+            "en": "PDF p. 2, p. 413 · Flunarizine duration limit in France"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "ccf0b3ad1bec46d090f98f9df7b68704a5364bd9e1fa8afe7ab628709986b9a0"
+    },
+    {
+      "id": "migraine-topiramate-pregnancy",
+      "area": "migraine",
+      "need": "refer",
+      "question": {
+        "fr": "Une patiente adulte sous topiramate pour prévenir les migraines souhaite une grossesse. Quand revoir le traitement ?",
+        "en": "An adult taking topiramate to prevent migraine is planning a pregnancy. When should treatment be reviewed?"
+      },
+      "answer": {
+        "fr": "En France, vérifier d’abord si le topiramate traite aussi une épilepsie. Dans ce cas, ne pas arrêter le topiramate sans avis médical. Dès le projet de grossesse, consulter le spécialiste avant tout arrêt de la contraception.",
+        "en": "In France, first check whether topiramate also treats epilepsy. If so, do not stop topiramate without medical advice. Arrange specialist review as soon as pregnancy is planned, before stopping contraception."
+      },
+      "action": {
+        "fr": "Le topiramate est contre-indiqué pour prévenir la migraine pendant la grossesse. Discuter des alternatives. Pour cette indication, maintenir une contraception hautement efficace pendant le traitement et au moins quatre semaines après l’arrêt du topiramate.",
+        "en": "Topiramate is contraindicated for migraine prevention during pregnancy. Discuss alternatives. For this indication, maintain highly effective contraception throughout treatment and for at least four weeks after stopping topiramate."
+      },
+      "caution": {
+        "fr": "En cas de grossesse suspectée ou confirmée, contacter le spécialiste en urgence dans les deux cas. Pour la prévention de la migraine seule, arrêter immédiatement le topiramate. En cas d’épilepsie, ne pas arrêter le topiramate sans avis médical.",
+        "en": "If pregnancy is suspected or confirmed, contact the specialist urgently in either case. For migraine prevention alone, stop topiramate immediately. If epilepsy is involved, do not stop topiramate without medical advice."
+      },
+      "sources": [
+        {
+          "title": "ANSM · EPITOMAX 100 mg · topiramate",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/61913385/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 18 septembre 2025, § 4.3, 4.4 et 4.6 · Indications et contraception. Notice du même jour, § 2 · Projet de grossesse, grossesse suspectée ou confirmée, migraine et épilepsie",
+            "en": "Product information, 18 September 2025, sections 4.3, 4.4 and 4.6 · Indications and contraception. Leaflet of the same date, section 2 · Planned, suspected or confirmed pregnancy, migraine and epilepsy"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "f61a208d05cd6b750c16a9e19b74b1d9dfc54f52a896aa9429938f516bf5cadc"
+    },
+    {
+      "id": "fatigue-pain-assessment",
+      "area": "fatigue",
+      "need": "assess",
+      "question": {
+        "fr": "Faut-il attribuer une nouvelle douleur au syndrome de fatigue chronique ?",
+        "en": "Should new pain be attributed to myalgic encephalomyelitis or chronic fatigue syndrome (ME/CFS)?"
+      },
+      "answer": {
+        "fr": "Non, pas d’emblée. L’Assurance Maladie cite les douleurs musculaires, articulaires et les maux de tête parmi les manifestations possibles. Une autre affection peut aussi nécessiter des soins spécifiques.",
+        "en": "Not automatically. French national health insurance lists muscle and joint pain and headaches among possible symptoms. A coexisting condition may also require specific care."
+      },
+      "action": {
+        "fr": "Préciser ce qui est nouveau ou différent, examiner la personne et rechercher une autre cause. Le guide britannique NICE renvoie à des prises en charge distinctes pour les maux de tête et pour les douleurs liées à une atteinte des nerfs.",
+        "en": "Clarify what is new or different, examine the person and investigate other causes. UK guidance from NICE points to separate approaches for headaches and for pain related to nerve damage."
+      },
+      "caution": {
+        "fr": "Ne pas banaliser une douleur parce que le diagnostic est connu. Envisager un avis spécialisé en douleur si la situation le justifie.",
+        "en": "Do not dismiss pain because ME/CFS has already been diagnosed. Consider referral to a specialist pain service when appropriate."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Syndrome de fatigue chronique",
+          "url": "https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/un-cas-particulier-le-syndrome-de-fatigue-chronique-ou-encephalomyelite-myalgique",
+          "locator": {
+            "fr": "Des symptômes multiples et diagnostic, maladies associées",
+            "en": "Multiple symptoms and diagnosis, coexisting conditions"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.12.4",
+          "locator": {
+            "fr": "§§ 1.12.12–14 · Douleur",
+            "en": "§§ 1.12.12–14 · Pain"
+          },
+          "edition": "2021"
+        },
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.15",
+          "locator": {
+            "fr": "§ 1.15.8 · Symptômes nouveaux ou modifiés",
+            "en": "§ 1.15.8 · New or changed symptoms"
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "7ceadf6544c165e1c7747c5b84ac31f4a579684708ae06d817d85e8780df274a"
+    },
+    {
+      "id": "fatigue-medicine-tolerance",
+      "area": "fatigue",
+      "need": "treat",
+      "question": {
+        "fr": "Que revoir quand un adulte atteint du syndrome de fatigue chronique supporte mal ses médicaments ?",
+        "en": "What should a GP review when an adult with chronic fatigue syndrome tolerates medicines poorly?"
+      },
+      "answer": {
+        "fr": "Revoir les traitements avec la personne. Le guide britannique NICE signale que certains patients peuvent être plus sensibles aux effets indésirables. L’Assurance Maladie recommande une introduction ou un changement très progressif des médicaments.",
+        "en": "Review medicines together. UK guidance from NICE notes that some people with this condition may tolerate medicines less well. French national health insurance advises introducing or changing medicines very gradually."
+      },
+      "action": {
+        "fr": "Pour chaque traitement, préciser le symptôme visé, le soulagement obtenu et les effets gênants. Pour un nouveau médicament, NICE propose d’envisager une dose initiale plus faible que d’habitude et de ne l’augmenter que progressivement, si elle est bien tolérée.",
+        "en": "For each medicine, identify the target symptom, relief obtained and troublesome effects. When starting a new medicine, NICE suggests considering a lower initial dose than usual and increasing it gradually only if tolerated."
+      },
+      "caution": {
+        "fr": "L’objectif est de soulager les symptômes. Aucun médicament ou complément ne doit être présenté comme un moyen de guérir la maladie.",
+        "en": "The aim is symptom relief. No medicine or supplement should be offered as a cure."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Syndrome de fatigue chronique",
+          "url": "https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/un-cas-particulier-le-syndrome-de-fatigue-chronique-ou-encephalomyelite-myalgique",
+          "locator": {
+            "fr": "Soulager les symptômes de l’encéphalomyélite myalgique",
+            "en": "Relieving symptoms of myalgic encephalomyelitis"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.12.5",
+          "locator": {
+            "fr": "§§ 1.12.15–17 · Médicaments et tolérance",
+            "en": "§§ 1.12.15–17 · Medicines and tolerability"
+          },
+          "edition": "2021"
+        },
+        {
+          "title": "NICE · NG5",
+          "url": "https://www.nice.org.uk/guidance/ng5/resources/medicines-optimisation-the-safe-and-effective-use-of-medicines-to-enable-the-best-possible-outcomes-51041805253#page=21",
+          "edition": "2015",
+          "locator": {
+            "fr": "§ 1.4.3, revue structurée des médicaments, p. 21 · original NICE",
+            "en": "§ 1.4.3, structured medication review, p. 21 · NICE original"
+          }
+        },
+        {
+          "title": "NICE · NG5 (NCBI Bookshelf)",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK618153/pdf/Bookshelf_NBK618153.pdf#page=21",
+          "edition": "2015",
+          "locator": {
+            "fr": "§ 1.4.3, revue structurée des médicaments, p. 21 · accès alternatif au même texte",
+            "en": "§ 1.4.3, structured medication review, p. 21 · alternative access to the same text"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "b7c2e0df86a6283fb9529c7ce1e525cb7d1a8ceaf7155ebfea353fa5ffe1a87f"
+    },
+    {
+      "id": "fatigue-memory",
+      "area": "fatigue",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment aider un adulte atteint du syndrome de fatigue chronique qui oublie ses rendez-vous à cause du brouillard cérébral ?",
+        "en": "How can an adult with chronic fatigue syndrome who misses appointments because of brain fog be supported?"
+      },
+      "answer": {
+        "fr": "Proposer une aide simple qui demande peu d’effort mental. Les centres américains de prévention des maladies (CDC) citent un carnet pour noter les tâches et les rendez-vous, ou des rappels sur téléphone pour les consultations et les prises de médicaments.",
+        "en": "Discuss a simple memory aid that takes little mental effort. The US Centers for Disease Control and Prevention (CDC) describe using a notebook for tasks and appointments or phone reminders for visits and medicines."
+      },
+      "action": {
+        "fr": "Choisir avec la personne un outil qu’elle peut utiliser. Prévoir du repos après une tâche demandant de la concentration, car l’effort mental peut aussi aggraver les symptômes.",
+        "en": "Choose a tool the person can manage. Plan rest after tasks requiring concentration, as mental effort can also worsen symptoms."
+      },
+      "caution": {
+        "fr": "Ces aides peuvent faciliter le quotidien sans corriger le trouble de mémoire. Si les difficultés apparaissent ou changent, rechercher une autre cause.",
+        "en": "These aids may help with everyday tasks without resolving the memory problem. Investigate other causes if the difficulties are new or have changed."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Syndrome de fatigue chronique",
+          "url": "https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/un-cas-particulier-le-syndrome-de-fatigue-chronique-ou-encephalomyelite-myalgique",
+          "locator": {
+            "fr": "Des symptômes multiples, mémoire et malaise après effort cognitif",
+            "en": "Multiple symptoms, memory and worsening after mental effort"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "CDC · Strategies to Prevent Worsening of Symptoms",
+          "url": "https://www.cdc.gov/me-cfs/hcp/clinical-care/treating-the-most-disruptive-symptoms-first-and-preventing-worsening-of-symptoms.html",
+          "locator": {
+            "fr": "Memory and Concentration Problems, information clinique américaine",
+            "en": "Memory and Concentration Problems, US clinical information"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.15",
+          "locator": {
+            "fr": "§ 1.15.8 · Symptômes nouveaux ou modifiés",
+            "en": "§ 1.15.8 · New or changed symptoms"
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "6f7f14b025710e7a20f96de8748c12bef05ed1326c0ef2c9af70ef884a98bee1"
+    },
+    {
+      "id": "fatigue-cbt-choice",
+      "area": "fatigue",
+      "need": "adapt",
+      "question": {
+        "fr": "Quelle place pour une thérapie cognitivo-comportementale dans le syndrome de fatigue chronique ?",
+        "en": "What role can cognitive behavioural therapy play in chronic fatigue syndrome?"
+      },
+      "answer": {
+        "fr": "Le guide britannique NICE recommande de discuter des bénéfices et des risques possibles avec l’adulte et de ne proposer cette thérapie que s’il le souhaite. Cette thérapie peut l’aider à vivre avec ses symptômes et vise à réduire la détresse liée à la maladie.",
+        "en": "UK guidance from NICE advises clinicians to discuss potential benefits and risks with the adult and offer therapy only if they want it. Therapy may help people manage symptoms and aims to reduce distress associated with living with the illness."
+      },
+      "action": {
+        "fr": "Laisser la personne choisir ses objectifs au quotidien. Si elle souhaite essayer, rechercher un professionnel de santé formé et expérimenté dans cette approche pour le syndrome de fatigue chronique, avec une supervision clinique spécialisée.",
+        "en": "Let the person choose their own goals for daily life. If they wish to try therapy, seek a healthcare professional trained and experienced in this therapy for chronic fatigue syndrome, with specialist clinical supervision."
+      },
+      "caution": {
+        "fr": "Cette approche ne guérit pas la maladie. Elle ne suppose pas que les croyances ou les comportements de la personne en soient la cause.",
+        "en": "This therapy is not a cure. It does not assume that the person’s beliefs or behaviour caused the illness."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG206",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/?report=printable#cha.s2.12.8",
+          "locator": {
+            "fr": "§§ 1.12.28–29, 1.12.31–33 · Thérapie cognitivo-comportementale et encadré 5",
+            "en": "§§ 1.12.28–29, 1.12.31–33 · Cognitive behavioural therapy and Box 5"
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "fc4cffc3e5ac31c7a728ea1e586284420cab2525abd31acd4f037e07418f1977"
     }
   ]
 }

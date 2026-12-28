@@ -27,6 +27,14 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'arthritis-nsaid-review': 'AINS NSAIDs',
+  'chronic-pain-knee-follow-up': 'gonarthrose',
+  'chronic-pain-knee-brace': 'gonarthrose',
+  'chronic-pain-knee-falls': 'gonarthrose',
+  'fatigue-cbt-choice': 'TCC CBT',
+  'fatigue-medicine-tolerance': 'effets secondaires side effects',
+  'migraine-prevention-duration': 'durée prévention prevention duration',
+  'pelvic-perineal-wound': 'postpartum post-partum',
   'back-pain-lumbar-recurrence': 'lumbago à répétition recurrent low back pain',
   'back-pain-lumbar-belt': 'back brace',
   'back-pain-lumbar-manual-therapy': 'manipulation lombaire manual therapy',
@@ -60,6 +68,7 @@ const decisionTerms: Record<string, string> = {
   'pelvic-return-of-pain': 'récidive rechute recurrence flare',
 };
 const topicTerms: Record<string, string> = {
+  arthritis: 'spondylarthrite',
   bowel: 'SII IBS intestin irritable irritable bowel',
   jaw: 'TMD ATM mâchoire temporomandibulaire',
   'regional-pain': 'SDRC CRPS algodystrophie',
@@ -108,6 +117,7 @@ const periodPainAliases = new Set([
 ]);
 
 function searchPhrase(query: string) {
+  if (/^malaises? post effort$/.test(query)) return 'malaise apres effort';
   if (neckPainAliases.has(query)) return 'cervicalgie';
   if (periodPainAliases.has(query)) return 'regles douloureuses';
   // “Periods of relief” in a bowel history describes time, not menstrual pain.
@@ -159,6 +169,7 @@ export function PracticeMatches({
     );
   if (!tokens.length) return null;
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
+  const sexualPainPhrase = /^douleurs? pendant les rapports$/.test(query);
   const scores = new Map<string, number>();
   const matches = allQuestions.filter((c) => {
     if (query === 'first') return [c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'));
@@ -187,6 +198,8 @@ export function PracticeMatches({
     const includes = (sentence: string) => {
       // Scattered words such as “get back” and “low intensity” describe other topics.
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
+      // The singular in “par rapport aux habitudes” has a different meaning.
+      if (sexualPainPhrase) return /\bdouleurs?\b/.test(sentence) && /\brapports\b/.test(sentence);
       const words = sentence.split(' ');
       return tokens.every((t) => words.some((w) => matchesWord(t, w)));
     };

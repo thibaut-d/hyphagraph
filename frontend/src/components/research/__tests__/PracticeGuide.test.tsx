@@ -201,6 +201,52 @@ describe('Clinical decisions', () => {
     const area = readings.find((c) => c.id === id)!.area;
     for (const theme of ['', area]) expect(searchIds(term, lang, theme)[0]).toBe(id);
   });
+  it.each(['malaise post effort', 'Malaises post-effort'])(
+    'retrieves the two post-exertional decisions for %s',
+    (term) => {
+      for (const theme of ['', 'fatigue']) {
+        expect(searchIds(term, 'fr', theme)).toEqual(['fatigue-recognition', 'fatigue-energy']);
+      }
+    },
+  );
+  it.each(['douleur pendant les rapports', 'douleurs pendant les rapports'])(
+    'keeps the readings about painful intercourse for %s',
+    (term) => {
+      expect(searchIds(term, 'fr')).toEqual([
+        'pelvic-sexual-pain',
+        'endometriosis-period-pain',
+        'pelvic-vulvar-care',
+      ]);
+      expect(searchIds(term, 'fr', 'pelvic')).toEqual(['pelvic-sexual-pain', 'pelvic-vulvar-care']);
+      expect(searchIds(term, 'fr', 'endometriosis')).toEqual(['endometriosis-period-pain']);
+    },
+  );
+  it('keeps longer queries specific', () => {
+    expect(searchIds('douleur pendant les rapports endométriose', 'fr')).toEqual([
+      'endometriosis-period-pain',
+    ]);
+    expect(searchIds('malaise après effort journal', 'fr')).toEqual(['fatigue-energy']);
+  });
+  it('finds the same theme with both French spellings', () => {
+    for (const theme of ['', 'arthritis']) {
+      const expected = searchIds('spondyloarthrite', 'fr', theme);
+      expect(expected).toContain('arthritis-peripheral-signs');
+      expect(searchIds('spondylarthrite', 'fr', theme)).toEqual(expected);
+    }
+  });
+  it.each([
+    ['fr', 'gonarthrose genouillère', 'chronic-pain-knee-brace'],
+    ['fr', 'gonarthrose chute', 'chronic-pain-knee-falls'],
+    ['fr', 'gonarthrose rendez-vous', 'chronic-pain-knee-follow-up'],
+    ['fr', 'fatigue chronique TCC', 'fatigue-cbt-choice'],
+    ['en', 'chronic fatigue CBT', 'fatigue-cbt-choice'],
+    ['fr', 'fatigue chronique effets secondaires', 'fatigue-medicine-tolerance'],
+    ['en', 'migraine prevention duration', 'migraine-prevention-duration'],
+    ['en', 'spondyloarthritis NSAIDs', 'arthritis-nsaid-review'],
+    ['en', 'postpartum perineal pain', 'pelvic-perineal-wound'],
+  ] as const)('prioritises the consultation question for %s %s', (lang, term, id) => {
+    expect(searchIds(term, lang)[0]).toBe(id);
+  });
   it('distinguishes CRPS from CRP in both languages', () => {
     const all = [...readings, ...consultations];
     const regional = Object.values(clinicalOrder)
@@ -264,7 +310,11 @@ describe('Clinical decisions', () => {
     ['en', 'periods migraine', ['migraine-cycle-pattern']],
     ['en', 'period pain hip', ['chronic-pain-hip-walking']],
     ['en', 'period pain fever', ['pelvic-period-pain-relief']],
-    ['en', 'period pain urinary', ['pelvic-period-pain-relief', 'endometriosis-period-pain']],
+    [
+      'en',
+      'period pain urinary',
+      ['pelvic-period-pain-relief', 'endometriosis-period-pain', 'pelvic-vulvar-care'],
+    ],
     ['fr', 'règles douloureuses', ['endometriosis-period-pain', 'pelvic-period-pain-relief']],
     [
       'fr',
