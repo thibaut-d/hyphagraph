@@ -37,6 +37,19 @@ const decisionTerms: Record<string, string> = {
   'fibromyalgia-pain-mechanisms': 'allodynie allodynia',
   'fibromyalgia-oral-options-evidence': 'LDN',
   'fibromyalgia-brain-stimulation-referral': 'rTMS tDCS',
+  'fibromyalgia-common-painkillers': 'AINS NSAIDs',
+  'fibromyalgia-nsaid-safety': 'AINS NSAIDs',
+  'fibromyalgia-assessment-priorities':
+    'chronologie attentes habitudes de vie symptom timeline lifestyle expectations',
+  'fibromyalgia-coexisting-pain':
+    'maladie connue douleurs associées existing condition coexisting pain',
+  'fibromyalgia-sensory-symptoms':
+    'paresthésies troubles sensoriels points sensibles sensory symptoms pins and needles',
+  'fibromyalgia-borderline-criteria': 'score limite seuil borderline score threshold',
+  'fibromyalgia-depression-interview': 'entretien questionnaire interview',
+  'fibromyalgia-antiepileptic-switch': 'antiepileptics',
+  'fibromyalgia-medicine-or-flare': 'effets cumulés cumulative effects',
+  'fibromyalgia-pregabalin-alert': 'surdosage overdose',
   'arthritis-nsaid-review': 'AINS NSAIDs',
   'chronic-pain-knee-follow-up': 'gonarthrose',
   'chronic-pain-knee-brace': 'gonarthrose',
@@ -136,9 +149,9 @@ function searchPhrase(query: string) {
 }
 
 function matchesWord(token: string, word: string) {
-  // The S in CRPS is part of the acronym. CRP is a separate search.
+  // Keep the final S in CRPS and AINS to avoid matching CRP and "ainsi".
   // APA is adapted physical activity. The prefix also occurs in "apaisement".
-  if (['cou', 'crp', 'crps', 'acr', 'apa'].includes(token)) return word === token;
+  if (['cou', 'crp', 'crps', 'acr', 'apa', 'ains'].includes(token)) return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';
@@ -198,6 +211,8 @@ export function PracticeMatches({
     );
   if (!tokens.length) return null;
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
+  const painfulPeriods = /\bregles douloureuses\b/.test(phrase);
+  const firstVisit = /\bfirst visits?\b/.test(phrase);
   const scores = new Map<string, number>();
   // A standalone FiRST screen can be qualified by its topic. Keep "first visit" free.
   const firstScreen =
@@ -234,6 +249,10 @@ export function PracticeMatches({
     const includes = (sentence: string) => {
       // Scattered words such as “get back” and “low intensity” describe other topics.
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
+      // A diagnostic rule ("règle") is not a menstrual period ("règles").
+      if (painfulPeriods && !/\bregles\b/.test(sentence)) return false;
+      // A first prescription and a separate follow-up visit are different events.
+      if (firstVisit && !/\bfirst (?:few follow up )?visits?\b/.test(sentence)) return false;
       // The singular in “par rapport aux habitudes” has a different meaning.
       if (sexualPain && !(/\bdouleurs?\b/.test(sentence) && /\brapports\b/.test(sentence)))
         return false;

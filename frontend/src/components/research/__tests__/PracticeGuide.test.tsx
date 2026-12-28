@@ -179,6 +179,39 @@ describe('Clinical decisions', () => {
       }
     }
   });
+  it('distinguishes AINS from ainsi and preserves NSAID searches', () => {
+    for (const theme of ['', 'fibromyalgia']) {
+      expect(searchIds('fibromyalgie ainsi', 'fr', theme)).toContain(
+        'fibromyalgia-pain-mechanisms',
+      );
+      for (const drug of ['AINS', 'NSAID', 'NSAIDs']) {
+        for (const lang of ['fr', 'en'] as const) {
+          const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
+          expect(searchIds(topic + ' ' + drug, lang, theme)).toEqual([
+            'fibromyalgia-common-painkillers',
+            'fibromyalgia-nsaid-safety',
+          ]);
+        }
+      }
+    }
+    expect(searchIds('spondylarthrite AINS', 'fr')).toEqual(['arthritis-nsaid-review']);
+  });
+  it('keeps a diagnostic rule searchable separately from painful periods', () => {
+    expect(searchIds('règle française', 'fr')).toContain('fibromyalgia-borderline-criteria');
+    expect(searchIds('règles douloureuses', 'fr', 'fibromyalgia')).toEqual([]);
+    expect(searchIds('period pain', 'en', 'fibromyalgia')).toEqual([]);
+  });
+  it('keeps first visits separate from a first prescription with later follow-up', () => {
+    expect(searchIds('first visit', 'en')).toEqual([
+      'fibromyalgia-first-visit',
+      'back-pain-imaging',
+      'back-pain-persistence-risk',
+      'fibromyalgia-follow-up-interval',
+    ]);
+    for (const term of ['first prescription', 'follow-up visit']) {
+      expect(searchIds(term, 'en', 'fibromyalgia')).toContain('fibromyalgia-short-term-hypnotics');
+    }
+  });
   it.each(['fr', 'en'] as const)('finds the low-dose naltrexone question in %s', (lang) => {
     const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
     for (const theme of ['', 'fibromyalgia']) {
@@ -212,6 +245,7 @@ describe('Clinical decisions', () => {
         expect(searchIds(term, lang, theme)).toEqual([
           'fibromyalgia-first-result',
           'consultation-08',
+          'fibromyalgia-borderline-criteria',
         ]);
       }
       for (const term of ['ACR', lang === 'fr' ? 'critères ACR' : 'ACR criteria']) {
@@ -223,10 +257,14 @@ describe('Clinical decisions', () => {
       expect(searchIds(topic + ' tramadol', lang, theme)).toEqual([
         'fibromyalgia-tramadol-ongoing',
         'fibromyalgia-tramadol-episode',
+        'fibromyalgia-pregnancy-treatment-review',
+        'fibromyalgia-medicine-or-flare',
       ]);
       const urgent = lang === 'fr' ? 'idées suicidaires' : 'suicidal thoughts';
       expect(searchIds(topic + ' ' + urgent, lang, theme)).toEqual([
         'fibromyalgia-suicidal-thoughts',
+        'fibromyalgia-depression-interview',
+        'fibromyalgia-depression-care',
       ]);
       expect(searchIds('fibromyalgia first visit', 'en', theme)).toEqual([
         'fibromyalgia-first-visit',
