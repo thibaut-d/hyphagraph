@@ -8469,6 +8469,16 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,733 active relations, 532 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-304/verifie.csv`.
   - PMIDs: 8227702, 7865642, 7802058, 1980310, 1826967.
+- [x] PAIN-MA-305 Merge the three entities naming PDCD1 PD-1.9 C/T (rs2227982) on the demo: `pd-1-rs2227982` (3 roles, PAIN-MA-271)
+  and `pdcd1-pd1-9-polymorphism` (2 roles, PAIN-MA-272) into `pdcd1-pd-1-9-c-t` (8 roles, PAIN-MA-272), as noted in PAIN-MA-271.
+  - Owner: Claude Code (Opus 5.5), asked by Thibaut | Status: done | Claimed: 2026-12-28T22:23:01Z
+  - Merged with `EntityMergeService.merge_entities` (run label PAIN-MA-305, reason recorded), script
+    `.temp/pain-ma/PAIN-MA-305/merge_pd1.py`, dry run first, after a demo backup
+    (`hyphagraph-20261228T222358Z-pre-pain-ma-305.dump`). 3 + 2 roles moved; both old slugs kept as terms.
+  - Read back: `pdcd1-pd-1-9-c-t` holds 13 current relations from 3 sources (24942602, 25270018,
+    26232179); the public API resolves both old slugs to it. Readings warmed (160, no error).
+  - The 26232179 rows stay uncertain (same pooled data as 25270018, PAIN-MA-271), so the merge
+    shows the overlap without counting it twice.
 
 ## Knowledge workbench
 
