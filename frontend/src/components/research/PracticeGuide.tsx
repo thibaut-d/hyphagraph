@@ -27,6 +27,9 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'fibromyalgia-first-visit': 'diagnostic diagnosis brouillard mental brain fog',
+  'fibromyalgia-clinical-confirmation': 'diagnostic diagnosis ACR WPI SSS',
+  'fibromyalgia-initial-impact': 'QIF FIQ',
   'arthritis-nsaid-review': 'AINS NSAIDs',
   'chronic-pain-knee-follow-up': 'gonarthrose',
   'chronic-pain-knee-brace': 'gonarthrose',
@@ -127,7 +130,7 @@ function searchPhrase(query: string) {
 
 function matchesWord(token: string, word: string) {
   // The S in CRPS is part of the acronym. CRP is a separate search.
-  if (token === 'cou' || token === 'crp' || token === 'crps') return word === token;
+  if (['cou', 'crp', 'crps', 'acr'].includes(token)) return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';
@@ -188,8 +191,12 @@ export function PracticeMatches({
   if (!tokens.length) return null;
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
   const scores = new Map<string, number>();
+  // A standalone FiRST screen can be qualified by its topic. Keep "first visit" free.
+  const firstScreen =
+    tokens.includes('first') &&
+    tokens.every((t) => ['first', 'fibromyalgie', 'fibromyalgia'].includes(t));
   const matches = allQuestions.filter((c) => {
-    if (query === 'first') return [c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'));
+    if (firstScreen && ![c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'))) return false;
     const title = normal([c.question.fr, c.question.en].join(' '));
     const area = normal(searchSubject(c));
     const subject = normal(

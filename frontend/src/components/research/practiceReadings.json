@@ -7946,6 +7946,725 @@
       ],
       "studies": [],
       "revision": "fc4cffc3e5ac31c7a728ea1e586284420cab2525abd31acd4f037e07418f1977"
+    },
+    {
+      "id": "fibromyalgia-first-visit",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Douleurs diffuses depuis plusieurs mois chez un adulte, comment mener la première consultation pour une possible fibromyalgie ?",
+        "en": "How should I assess an adult with several months of widespread pain and possible fibromyalgia at the first visit?"
+      },
+      "answer": {
+        "fr": "Recevoir la personne en présentiel. Reconnaître sa douleur et lui demander ce qui la gêne le plus. Préciser les zones douloureuses, l’intensité, les fluctuations, ce qui aggrave ou soulage et les conséquences au quotidien. Rechercher les mécanismes de douleur qui peuvent coexister.",
+        "en": "Arrange a face-to-face consultation. Acknowledge their pain and ask what bothers them most. Map painful areas and explore pain intensity, fluctuations, aggravating and relieving factors and the impact on daily life. Consider whether several pain mechanisms coexist."
+      },
+      "action": {
+        "fr": "Explorer fatigue, sommeil, difficultés de concentration, humeur et troubles digestifs. Revoir les médicaments. Distinguer à l’examen une sensibilité accrue au toucher d’un déficit moteur ou sensitif ou d’une articulation gonflée.",
+        "en": "Ask about fatigue, sleep, concentration, mood and bowel symptoms. Review medicines. On examination, distinguish sensitivity to touch from motor or sensory deficits or joint swelling."
+      },
+      "caution": {
+        "fr": "Une autre maladie peut expliquer les douleurs ou coexister avec la fibromyalgie. Expliquer les hypothèses à la personne et convenir avec elle de la suite du bilan.",
+        "en": "Another condition may explain the pain or coexist with fibromyalgia. Discuss the possible explanations with the person and agree on the next steps together."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=8",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 8–9 · R.1–5 et tableau 1 · Entretien, examen et signes associés",
+            "en": "pp. 8–9 · R.1–5 and table 1 · Interview, examination and associated symptoms"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=9",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 9 · R.7–8 · Information et maladies concomitantes",
+            "en": "p. 9 · R.7–8 · Communication and coexisting conditions"
+          }
+        },
+        {
+          "title": "HAS · Étapes de la démarche diagnostique en soins primaires",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._etapes_de_la_demarche_diagnostique_en_soins_primaires.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Bilan initial et recherche des maladies concomitantes",
+            "en": "p. 1 · Initial assessment and coexisting conditions"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "04b790f9319dca90ea3d7b1ce8650549853c1ad3bee73a81c13fb31a50486033"
+    },
+    {
+      "id": "fibromyalgia-first-result",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Comment interpréter un résultat positif, négatif ou douteux au questionnaire FiRST chez l’adulte ?",
+        "en": "How should I interpret a positive, negative or uncertain FiRST result in an adult?"
+      },
+      "answer": {
+        "fr": "Chez un adulte qui a des douleurs articulaires, musculaires ou tendineuses depuis au moins trois mois, cinq ou six réponses positives sur six au questionnaire de dépistage FiRST font fortement suspecter une fibromyalgie.",
+        "en": "In an adult with joint, muscle or tendon pain for at least three months, five or six positive answers out of six on the FiRST screening questionnaire strongly suggest fibromyalgia."
+      },
+      "action": {
+        "fr": "En dessous de cinq, la fibromyalgie est moins probable. Poursuivre la recherche de la cause des douleurs. Quel que soit le résultat, prévoir le bilan sanguin minimal et adapter les autres examens aux signes cliniques.",
+        "en": "With fewer than five positive answers, fibromyalgia is less likely. Continue investigating the cause of the pain. Whatever the result, arrange the basic blood tests and tailor further investigations to the clinical findings."
+      },
+      "caution": {
+        "fr": "Le jugement clinique reste déterminant. Un résultat positif ne confirme pas à lui seul le diagnostic et un résultat négatif ne l’exclut pas formellement.",
+        "en": "Clinical judgement remains essential. A positive screen alone cannot confirm the diagnosis and a negative screen cannot definitively rule it out."
+      },
+      "sources": [
+        {
+          "title": "HAS · Aide au dépistage par autoquestionnaire FiRST",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/aide_au_depistage_de_la_fibromyalgie._auto-questionnaire_fibromyalgia_rapid_screening_tool_first.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Population, six questions et interprétation du dépistage",
+            "en": "p. 1 · Population, six items and screening interpretation"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=9",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 9 · R.6 et tableau 1 · Seuil et jugement clinique",
+            "en": "p. 9 · R.6 and table 1 · Threshold and clinical judgement"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=10",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 10 · R.9–10 · Bilan quel que soit le résultat",
+            "en": "p. 10 · R.9–10 · Investigations regardless of screening result"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "bc96ee444ad8b11ff867ba7759178d1a550006f210de5bd0e883b3fcf52d5a13"
+    },
+    {
+      "id": "fibromyalgia-second-visit",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "En cas de suspicion de fibromyalgie chez l’adulte, comment préparer la deuxième consultation sans alourdir le quotidien ?",
+        "en": "How can I prepare for a second visit with an adult who may have fibromyalgia without adding to their burden?"
+      },
+      "answer": {
+        "fr": "Proposer un carnet facultatif limité à quelques mois. Y noter les variations des symptômes, les déclencheurs, les activités devenues difficiles, les moyens de soulagement, le moral et les changements familiaux ou professionnels.",
+        "en": "Offer an optional diary for a few months at most. Record symptom changes, triggers, difficulties with activities, ways of coping, mood and changes at home or work."
+      },
+      "action": {
+        "fr": "Encourager une activité adaptée, des pauses dans les périodes assises et, si possible, la poursuite du travail. Au retour, revoir ensemble le carnet et les résultats sanguins. Réexaminer tout symptôme nouveau et rechercher anxiété ou dépression sans présumer une cause psychologique.",
+        "en": "Encourage manageable activity, breaks from sitting and continued work where possible. At follow-up, review the diary and blood results together. Examine any new symptoms and assess anxiety and depression without assuming a psychological cause."
+      },
+      "caution": {
+        "fr": "Éviter le carnet si la personne se focalise sur ses symptômes, imagine systématiquement le pire ou se sent obligée de rester occupée. La surveillance peut accentuer le stress.",
+        "en": "Avoid a diary if the person dwells on symptoms, routinely expects the worst or feels compelled to stay busy. Tracking can increase stress."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=10",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 10–11 · § 1.5.3, R.12–14 · Carnet, précautions, activité et réévaluation",
+            "en": "pp. 10–11 · § 1.5.3, R.12–14 · Diary, cautions, activity and reassessment"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "a42e6c2552c801be3f8e505fced84daec21baffd6e00448990218b4a21a494a0"
+    },
+    {
+      "id": "fibromyalgia-clinical-confirmation",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Après un dépistage très évocateur, comment utiliser les critères de 2016 pour confirmer cliniquement une fibromyalgie chez l’adulte ?",
+        "en": "After a strongly suggestive screen, how should I use the 2016 criteria to assess an adult for fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Selon Wolfe et coll., vérifier cliniquement des symptômes généralement présents depuis au moins trois mois et des douleurs dans au moins quatre régions sur cinq. Un autoquestionnaire seul ne suffit pas.",
+        "en": "Wolfe and colleagues require a clinical assessment. Symptoms should generally have been present for at least three months, with pain in at least four of five regions. Self-report alone is insufficient."
+      },
+      "action": {
+        "fr": "Croiser le nombre de sites douloureux sur 19 la semaine passée (WPI) et la sévérité des symptômes sur 12 (SSS). Il faut WPI ≥ 7 et SSS ≥ 5, ou WPI de 4 à 6 et SSS ≥ 9. Exclure mâchoires, thorax et abdomen du décompte régional uniquement.",
+        "en": "Combine the past week’s painful site count out of 19 (WPI) with symptom severity out of 12 (SSS). Require WPI ≥ 7 and SSS ≥ 5, or WPI 4–6 and SSS ≥ 9. Exclude jaw, chest and abdomen only from the regional count."
+      },
+      "caution": {
+        "fr": "R.15 cite la tête. L’annexe HAS et Wolfe retiennent la région axiale (cou et dos). L’annexe indique plus de trois mois. Pour les céphalées, la dépression et les douleurs ou crampes abdominales, elle interroge la semaine passée. Wolfe retient six mois et précise le bas-ventre.",
+        "en": "HAS recommendation 15 mentions the head. The HAS appendix and Wolfe use the axial region (neck and back). The appendix specifies over three months. For headaches, depression and abdominal pain or cramps, it asks about the past week. Wolfe uses six months and specifies the lower abdomen."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=11",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 11 · R.15 · Confirmation clinique, régions et durée",
+            "en": "p. 11 · R.15 · Clinical confirmation, regions and duration"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=36",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 36–37 · Annexe 3 · Schéma des régions, scores et périodes",
+            "en": "pp. 36–37 · Appendix 3 · Regional map, scores and time frames"
+          }
+        },
+        {
+          "title": "HAS · Critères de diagnostic de l’American College of Rheumatology révisés en 2016",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/criteres_de_diagnostic_de_lamerican_college_of_rheumatology_acr_revises_2016.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1–2 · Parties 1 à 3 · Zones et conditions diagnostiques",
+            "en": "pp. 1–2 · Parts 1–3 · Pain sites and diagnostic criteria"
+          }
+        },
+        {
+          "title": "Wolfe et coll. · 2016 revisions · DOI 10.1016/j.semarthrit.2016.08.012",
+          "url": "https://www.fai2r.org/wp-content/uploads/2018/11/Anx_tuto_fibromyalgie_FAI2R-wolfe2016.pdf#page=8",
+          "edition": "2016",
+          "locator": {
+            "fr": "p. 326, PDF p. 8 · Tableau 3 · Critères, calcul et exclusions régionales",
+            "en": "p. 326, PDF p. 8 · Table 3 · Criteria, scoring and regional exclusions"
+          }
+        },
+        {
+          "title": "Wolfe et coll. · PubMed 27916278",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27916278/",
+          "edition": "2016",
+          "locator": {
+            "fr": "Résumé · Conclusions · Limite de l’autoquestionnaire individuel",
+            "en": "Abstract · Conclusions · Limits of self-report for individual diagnosis"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "df0d5b9c43c9b608aad39289a74f7653692cb6fbf235b22752f4432c83af4261"
+    },
+    {
+      "id": "fibromyalgia-initial-impact",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Au diagnostic de fibromyalgie chez l’adulte, comment repérer ce qui limite le plus la vie quotidienne ?",
+        "en": "When an adult is diagnosed with fibromyalgia, how can I identify what limits daily life most?"
+      },
+      "answer": {
+        "fr": "Demander à la personne quelles activités sont devenues difficiles. Pour compléter l’entretien, lui proposer de remplir le questionnaire d’impact de la fibromyalgie (QIF). Il aide à préciser les conséquences de la maladie sur sa qualité de vie.",
+        "en": "Ask which everyday activities have become difficult. To complement the interview, offer the French Fibromyalgia Impact Questionnaire (QIF). It helps clarify how the condition affects the person’s quality of life."
+      },
+      "action": {
+        "fr": "Reprendre ensemble les réponses sur le bien-être, la douleur, la fatigue, la raideur, le réveil et l’humeur des sept derniers jours. Si la personne travaille, préciser ses absences et la gêne au travail pendant cette période.",
+        "en": "Discuss well-being, pain, fatigue, stiffness, how the person felt on waking and mood over the past seven days. If employed, ask about time off and difficulties at work during that period."
+      },
+      "caution": {
+        "fr": "Le questionnaire est facultatif. Il évalue le retentissement et ne confirme pas le diagnostic. Partir de la difficulté prioritaire pour choisir ensemble un premier objectif concret.",
+        "en": "The questionnaire is optional. It measures impact and cannot establish the diagnosis. Choose a practical first goal together based on the difficulty that matters most to the person."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=11",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 11 · R.15–16 · Diagnostic et retentissement initial",
+            "en": "p. 11 · R.15–16 · Diagnosis and initial impact assessment"
+          }
+        },
+        {
+          "title": "HAS · Questionnaire auto-administré d’impact de la fibromyalgie (QIF)",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/questionnaire_auto-administre_dimpact_de_la_fibromyalgie_qif.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1–2 · Questions 1 à 10 · Activités, travail et symptômes",
+            "en": "pp. 1–2 · Items 1–10 · Function, work and symptoms"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=12",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 12–13 · R.21–22 · Priorités et objectifs partagés",
+            "en": "pp. 12–13 · R.21–22 · Shared priorities and goals"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "8aa5cbe802b24500c61d51cc889b6675cdcd85572120859c2e3bb1f5f5a311e2"
+    },
+    {
+      "id": "fibromyalgia-initial-vulnerabilities",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Au bilan initial de fibromyalgie chez l’adulte, quelles difficultés peuvent freiner les soins ?",
+        "en": "At the first assessment of an adult with fibromyalgia, what might make it hard to engage in care?"
+      },
+      "answer": {
+        "fr": "Demander comment la personne vit la douleur et ce qui complique ses soins. Rechercher une anxiété, une baisse du moral, un isolement ou des difficultés matérielles.",
+        "en": "Ask how pain affects the person emotionally and what makes it harder to take part in care. Explore anxiety, low mood, isolation and financial difficulties."
+      },
+      "action": {
+        "fr": "Aborder aussi les difficultés au travail, le harcèlement et les violences passées ou actuelles, y compris au sein du couple. Selon les besoins, approfondir le bilan avec un psychologue, un psychiatre, un travailleur social ou le médecin du travail, en lien avec le médecin traitant.",
+        "en": "Ask about difficulties at work, harassment and past or current violence, including from a partner. Depending on the issues raised, involve a psychologist, psychiatrist, social worker or occupational physician in a fuller assessment coordinated with the GP."
+      },
+      "caution": {
+        "fr": "Repérer une souffrance psychique ne permet pas de conclure que la douleur est d’origine psychologique.",
+        "en": "Emotional distress does not establish a psychological cause for the pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte, conduite diagnostique et stratégie thérapeutique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=11",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 11, fin du § 1.5.3 (R.14) et § 1.6.3, R.17 · Douleur et retentissement émotionnel",
+            "en": "P. 11, end of § 1.5.3 (R.14) and § 1.6.3, R.17 · Pain and emotional impact"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte, conduite diagnostique et stratégie thérapeutique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=12",
+          "edition": "2025",
+          "locator": {
+            "fr": "§ 1.6.3, p. 12, R.17–18 · Vulnérabilités et évaluation approfondie",
+            "en": "§ 1.6.3, p. 12, R.17–18 · Vulnerability and further assessment"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "e7fbeef04f942edc71de95b79f8e04dd9e51711b18e6b9ee0960c029cdb8751c"
+    },
+    {
+      "id": "fibromyalgia-depression-follow-up",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez l’adulte atteint de fibromyalgie, quand rechercher une dépression ou une rechute ?",
+        "en": "When should a GP check for depression or relapse in an adult with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Dès le début des soins et jusqu’à stabilisation des symptômes, rechercher un épisode dépressif et en évaluer la sévérité pour guider le traitement. Ensuite, à chaque consultation, vérifier si des troubles de l’humeur apparaissent ou reviennent.",
+        "en": "From the start of care until symptoms stabilise, look for a depressive episode and assess its severity to guide treatment. At every follow-up visit, check for new or returning mood symptoms."
+      },
+      "action": {
+        "fr": "Interroger la personne sur son humeur, la perte d’intérêt, la durée des symptômes et leurs effets sur la vie quotidienne. Adapter les soins à leur intensité et à ce retentissement.",
+        "en": "Ask about mood, loss of interest, how long symptoms have lasted and how they affect daily life. Tailor care to symptom intensity and impact."
+      },
+      "caution": {
+        "fr": "La fatigue seule ne suffit pas au diagnostic. En cas de dépression, évaluer le risque suicidaire dès le bilan et le réévaluer régulièrement.",
+        "en": "Fatigue alone does not establish depression. In people with depression, assess suicide risk at the outset and reassess it regularly."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte, conduite diagnostique et stratégie thérapeutique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=22",
+          "edition": "2025",
+          "locator": {
+            "fr": "§ 2.6, p. 22, R.57 · Repérage et sévérité avant stabilisation",
+            "en": "§ 2.6, p. 22, R.57 · Detection and severity before symptoms stabilise"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte, conduite diagnostique et stratégie thérapeutique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=23",
+          "edition": "2025",
+          "locator": {
+            "fr": "§ 2.6, p. 23, R.58 · Suivi de l’humeur et orientation psychiatrique",
+            "en": "§ 2.6, p. 23, R.58 · Mood monitoring and psychiatric referral"
+          }
+        },
+        {
+          "title": "HAS · Dépression de l’adulte – Repérage et prise en charge initiale",
+          "url": "https://www.has-sante.fr/jcms/pprd_2974237/fr/",
+          "edition": "2019",
+          "locator": {
+            "fr": "Définition de l’épisode, démarche diagnostique, évaluation de la sévérité et du risque suicidaire",
+            "en": "Definition of a depressive episode, diagnostic interview, severity and suicide risk assessment"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "a621b8581f95788ccbef43d235094a41da00a179ce890688c06432c36f40e15a"
+    },
+    {
+      "id": "fibromyalgia-suicidal-thoughts",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Un adulte atteint de fibromyalgie évoque des idées suicidaires. Comment agir en consultation en France ?",
+        "en": "An adult with fibromyalgia reports suicidal thoughts. What should the clinician do in France?"
+      },
+      "answer": {
+        "fr": "Évaluer immédiatement le danger. En cas d’idées envahissantes, de passage à l’acte planifié ou d’accès aux moyens envisagés, appeler le 15 ou le 112. Si le passage à l’acte paraît imminent, rester avec la personne. Même sans danger immédiat, organiser sans délai une orientation vers un psychiatre.",
+        "en": "Assess danger immediately. In France, call 15 or 112 for overwhelming suicidal thoughts, a suicide plan or access to the intended means. Stay with the person if they may act imminently. Even without immediate danger, arrange psychiatric referral without delay."
+      },
+      "action": {
+        "fr": "Demander directement à quelle fréquence ces pensées surviennent, avec quelle intensité, si la personne a fait des préparatifs et quand elle envisage d’agir.",
+        "en": "Ask directly how frequent and intense the thoughts are, whether the person has made preparations and when they might act."
+      },
+      "caution": {
+        "fr": "En cas de dépression avec risque suicidaire élevé, une hospitalisation en urgence est indiquée. Ne pas attendre un rendez-vous.",
+        "en": "Depression with high suicide risk warrants emergency hospital admission. Do not wait for an outpatient appointment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte, conduite diagnostique et stratégie thérapeutique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=23",
+          "edition": "2025",
+          "locator": {
+            "fr": "§ 2.6, p. 23, R.58 · Suivi de l’humeur et orientation psychiatrique",
+            "en": "§ 2.6, p. 23, R.58 · Mood monitoring and psychiatric referral"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Crise suicidaire, agir avant la tentative de suicide",
+          "url": "https://www.ameli.fr/assure/sante/urgence/pathologies/crise-suicidaire-tentative-suicide",
+          "edition": "2026",
+          "locator": {
+            "fr": "« Aider un proche qui a des idées suicidaires » et « En cas de risque de suicide avéré et imminent »",
+            "en": "Helping someone with suicidal thoughts and responding to clear and imminent suicide risk"
+          }
+        },
+        {
+          "title": "HAS · Dépression de l’adulte – Repérage et prise en charge initiale",
+          "url": "https://www.has-sante.fr/jcms/pprd_2974237/fr/",
+          "edition": "2019",
+          "locator": {
+            "fr": "« Comment évaluer le risque suicidaire ? » · Entretien et hospitalisation en urgence",
+            "en": "Assessing suicide risk · Interview and emergency admission"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "aa86844f3645a05b5bcb8eed28a4daaee8a04bafb6943159775d869349b1d456"
+    },
+    {
+      "id": "fibromyalgia-background-choice",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Comment choisir un traitement de fond si les douleurs de fibromyalgie restent continues ?",
+        "en": "How should ongoing treatment be chosen for persistent fibromyalgia pain?"
+      },
+      "answer": {
+        "fr": "En deuxième intention, la HAS estime que les médicaments modulant la douleur sont probablement plus adaptés aux douleurs continues. Le bénéfice attendu reste modeste. Les études ne montrent pas de supériorité nette d’une molécule sur la douleur.",
+        "en": "For second-line treatment, the French National Authority for Health (HAS) suggests that medicines that modulate pain may be more appropriate for continuous pain. Expected benefit is modest. Studies show no clear advantage of one drug over another for pain."
+      },
+      "action": {
+        "fr": "En cas d’épisode aigu, le paracétamol peut se discuter ponctuellement à la dose efficace la plus faible, après vérification des contre-indications. Pour le traitement de fond, comparer les risques et tenir compte du sommeil, de l’anxiété et de la dépression.",
+        "en": "Distinguish acute episodes, when occasional paracetamol at the lowest effective dose may be considered after checking contraindications. For ongoing care, consider sleep, anxiety, depression, adverse effects and contraindications for each medicine."
+      },
+      "caution": {
+        "fr": "En 2025, la HAS ne relevait aucune autorisation de mise sur le marché spécifique à la fibromyalgie en France. Vérifier l’indication visée, notamment en cas de maladie associée.",
+        "en": "In 2025, HAS reported no medicine specifically authorised for fibromyalgia in France. Check the exact indication for the product. Distinguish treatment for a coexisting condition."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+          "locator": {
+            "fr": "p. 24 · § 2.8, R.61–66 · Indication, type de douleur, choix et instauration",
+            "en": "p. 24 · § 2.8, R.61–66 · Indication, pain pattern, selection and initiation"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=25",
+          "locator": {
+            "fr": "p. 25 · R.67–70 · Réévaluation et douleur incidente",
+            "en": "p. 25 · R.67–70 · Review and incident pain"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "a7cea8ddf8fc27e833fbb2c3b2556445776a0ac43126c23eb7f1d21dcf1435a0"
+    },
+    {
+      "id": "fibromyalgia-antidepressant-choice",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Quel antidépresseur discuter si la fibromyalgie perturbe aussi le sommeil ?",
+        "en": "Which antidepressant might be discussed when fibromyalgia also disrupts sleep?"
+      },
+      "answer": {
+        "fr": "En deuxième intention, la HAS envisage l’amitriptyline orale à faible dose pour la douleur et le sommeil. La prudence s’impose chez la personne âgée. La préparation à appliquer sur la peau est déconseillée.",
+        "en": "As a second-line option, French guidance from HAS considers low-dose oral amitriptyline for pain and sleep. Older adults need particular caution. Compounded topical amitriptyline is discouraged."
+      },
+      "action": {
+        "fr": "Si la douleur domine, la duloxétine et le milnacipran sont mieux documentés que la venlafaxine. Vérifier les effets indésirables, les contre-indications et l’indication autorisée en France.",
+        "en": "If pain predominates, duloxetine and milnacipran have stronger supporting evidence than venlafaxine. Check adverse effects, contraindications and the authorised indication in France."
+      },
+      "caution": {
+        "fr": "Les inhibiteurs sélectifs de la recapture de la sérotonine sont déconseillés pour cette douleur. Ils peuvent se discuter pour une anxiété ou une dépression associée. Les données manquent pour recommander la mirtazapine.",
+        "en": "Selective serotonin reuptake inhibitors are not recommended for this pain. They may be considered for coexisting anxiety or depression. Evidence is insufficient to recommend mirtazapine for fibromyalgia."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+          "locator": {
+            "fr": "p. 24 · § 2.8, R.61–66 · Indication, type de douleur, choix et instauration",
+            "en": "p. 24 · § 2.8, R.61–66 · Indication, pain pattern, selection and initiation"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=26",
+          "locator": {
+            "fr": "p. 26 · R.76–80 · Antidépresseurs et autres psychotropes",
+            "en": "p. 26 · R.76–80 · Antidepressants and other psychotropic medicines"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "599b8426ed9f538cdb86b7bd0ffeb59093d352c07e126556724381eefb7e4aff"
+    },
+    {
+      "id": "fibromyalgia-gabapentinoid-choice",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Gabapentine ou prégabaline pour les douleurs continues de fibromyalgie ?",
+        "en": "Gabapentin or pregabalin for continuous fibromyalgia pain?"
+      },
+      "answer": {
+        "fr": "En deuxième intention, les deux peuvent se discuter contre la douleur. Le groupe de travail de la HAS préfère commencer par la gabapentine dans cette classe en raison du risque de mésusage de la prégabaline.",
+        "en": "Both can be considered as second-line options for pain. Within this class, the French HAS working group favours trying gabapentin first because of the risk of pregabalin misuse."
+      },
+      "action": {
+        "fr": "Pour la prégabaline, rechercher un mésusage à chaque prescription et renouvellement. En France, l’ordonnance doit être sécurisée et la prescription aussi courte que possible, sans dépasser six mois.",
+        "en": "Check for misuse at every pregabalin prescription and renewal. In France, pregabalin requires a secure prescription for the shortest possible period, with a six-month limit per prescription."
+      },
+      "caution": {
+        "fr": "Avec un opioïde, la prégabaline peut entraîner une dépression respiratoire. Une contraception efficace est requise chez les femmes en âge de procréer. Pendant la grossesse, l’éviter sauf bénéfice maternel clairement supérieur au risque fœtal.",
+        "en": "Combining pregabalin with opioids can cause respiratory depression. Women of childbearing potential need effective contraception. Avoid pregabalin during pregnancy unless maternal benefit clearly outweighs potential fetal risk."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+          "locator": {
+            "fr": "p. 24 · § 2.8, R.61–66 · Indication, type de douleur, choix et instauration",
+            "en": "p. 24 · § 2.8, R.61–66 · Indication, pain pattern, selection and initiation"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=26",
+          "locator": {
+            "fr": "p. 26 · R.82 · Choix, mésusage et arrêt des gabapentinoïdes",
+            "en": "p. 26 · R.82 · Gabapentinoid selection, misuse and withdrawal"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Base de données publique des médicaments · Prégabaline HCS",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64862526/extrait",
+          "locator": {
+            "fr": "Conditions de prescription et résumé des caractéristiques du produit, §§ 4.1, 4.4–4.6, opioïdes et grossesse",
+            "en": "Prescribing conditions and product information, §§ 4.1, 4.4–4.6, opioids and pregnancy"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "f0b65ad2dc6dadc5211af1f28e615d78c3861344eb8ec705c6943a657479b87f"
+    },
+    {
+      "id": "fibromyalgia-background-taper",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment débuter un traitement de fond de la fibromyalgie et préparer son arrêt s’il aide peu ?",
+        "en": "How should ongoing fibromyalgia medication be started and withdrawal planned if it helps little?"
+      },
+      "answer": {
+        "fr": "Pour limiter les effets indésirables, la HAS recommande de commencer à faible dose puis d’augmenter progressivement avec prudence. Convenir avant l’essai d’un objectif réaliste, par exemple reprendre une activité précise.",
+        "en": "To limit adverse effects, French guidance from HAS recommends starting low and increasing gradually and cautiously. Agree on a realistic goal before the trial, such as resuming a specific activity."
+      },
+      "action": {
+        "fr": "À chaque consultation, comparer le soulagement ressenti, la capacité à réaliser cette activité et les effets indésirables. Si le bénéfice ne justifie plus le traitement, discuter de son arrêt avec le prescripteur.",
+        "en": "At every visit, compare perceived relief, ability to perform that activity and adverse effects. If the benefit no longer justifies treatment, discuss stopping with the prescriber."
+      },
+      "caution": {
+        "fr": "Pour l’amitriptyline, la gabapentine ou la prégabaline, prévoir une diminution progressive avec le prescripteur. Un arrêt brutal expose à des symptômes de sevrage.",
+        "en": "For amitriptyline, gabapentin or pregabalin, plan a gradual reduction with the prescriber. Abrupt discontinuation risks withdrawal symptoms."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+          "locator": {
+            "fr": "p. 24 · § 2.8, R.61–66 · Indication, type de douleur, choix et instauration",
+            "en": "p. 24 · § 2.8, R.61–66 · Indication, pain pattern, selection and initiation"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=25",
+          "locator": {
+            "fr": "p. 25 · R.67–70 · Réévaluation et douleur incidente",
+            "en": "p. 25 · R.67–70 · Review and incident pain"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=26",
+          "locator": {
+            "fr": "p. 26 · R.76 et R.82 · Arrêt progressif de l’amitriptyline et des gabapentinoïdes",
+            "en": "p. 26 · R.76 and R.82 · Gradual withdrawal of amitriptyline and gabapentinoids"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "fe9ef154d2c559fec75c3b8107243fceedb7cfe98634233322e3531d2825dff5"
+    },
+    {
+      "id": "fibromyalgia-tramadol-episode",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Une douleur aiguë à l’effort justifie-t-elle du tramadol dans la fibromyalgie ?",
+        "en": "Does a sudden episode of pain during exertion justify tramadol for fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Pas systématiquement. La HAS envisage le tramadol ponctuellement pour une douleur aiguë survenant par épisodes. Elle déconseille les autres opioïdes, dont la codéine et la morphine, pour la fibromyalgie.",
+        "en": "Not routinely. French guidance from HAS allows consideration of occasional tramadol for acute episodes of pain. It advises against other opioids, including codeine and morphine, for fibromyalgia."
+      },
+      "action": {
+        "fr": "Vérifier l’indication, le risque de mésusage et les interactions, notamment avec les antidépresseurs et la prégabaline. Convenir du bénéfice attendu et de l’arrêt. À chaque renouvellement, rechercher un mésusage et réévaluer douleur, autonomie, qualité de vie et effets indésirables.",
+        "en": "Check the indication, risk of misuse and interactions, particularly with antidepressants and pregabalin. Agree on expected benefits and a stopping plan. At each renewal check for misuse and reassess pain, function, quality of life and adverse effects."
+      },
+      "caution": {
+        "fr": "En France, pour le tramadol oral, inscrire dosage, posologie et durée en toutes lettres sur ordonnance sécurisée. Viser la durée minimale, sans dépasser douze semaines par prescription.",
+        "en": "In France, oral tramadol requires a secure prescription with strength, dosing and duration written in words. Keep treatment as short as possible, up to twelve weeks per prescription."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+          "locator": {
+            "fr": "p. 24 · § 2.8, R.61–66 · Indication, type de douleur, choix et instauration",
+            "en": "p. 24 · § 2.8, R.61–66 · Indication, pain pattern, selection and initiation"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=25",
+          "locator": {
+            "fr": "p. 25 · R.71–74 · Tramadol et autres opioïdes",
+            "en": "p. 25 · R.71–74 · Tramadol and other opioids"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Base de données publique des médicaments · Tramadol EG",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66098792/extrait",
+          "locator": {
+            "fr": "Conditions de prescription et résumé des caractéristiques du produit, §§ 4.1–4.2, 4.4–4.5",
+            "en": "Prescribing conditions and product information, §§ 4.1–4.2, 4.4–4.5"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Légifrance · Arrêté du 13 janvier 2020",
+          "url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000041405873",
+          "edition": "2020",
+          "locator": {
+            "fr": "Article 1, tramadol oral, limite par prescription",
+            "en": "Article 1, oral tramadol, limit per prescription"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Prescription du tramadol",
+          "url": "https://www.ameli.fr/medecin/exercice-liberal/regles-de-prescription-et-formalites/medicaments-et-dispositifs/prescription-tramadol-anti-addiction",
+          "edition": "2026",
+          "locator": {
+            "fr": "Ordonnance sécurisée depuis mars 2025, mentions en toutes lettres",
+            "en": "Secure prescription since March 2025, details in words"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "abb2620b31a47c2212dc7249fe31a0ff5bf3d93483d36e7d89f95952833d4bc2"
+    },
+    {
+      "id": "fibromyalgia-tramadol-ongoing",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Que faire si un adulte prend déjà du tramadol au long cours pour sa fibromyalgie ?",
+        "en": "What if an adult already takes tramadol long term for fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Revoir l’indication et solliciter une consultation en structure douleur chronique. Selon la HAS, un traitement prolongé pour la fibromyalgie reste exceptionnel et ne peut être envisagé qu’après avis spécialisé.",
+        "en": "Review the indication and seek assessment by a specialist chronic pain service. French guidance from HAS considers long-term use for fibromyalgia exceptional and only after specialist advice."
+      },
+      "action": {
+        "fr": "Vérifier le bénéfice quotidien, les effets indésirables et les signes de mésusage. Si la douleur persiste, en rechercher la cause et organiser son soulagement avant une réduction.",
+        "en": "Check everyday benefit, adverse effects and signs of misuse. If pain persists, investigate its cause and arrange pain relief before reducing treatment."
+      },
+      "caution": {
+        "fr": "Éviter l’arrêt brutal. Si le traitement n’est plus nécessaire, planifier une diminution progressive avec le prescripteur pour limiter le sevrage. Si un trouble de l’usage accompagne la dépendance physique, coordonner les soins avec les équipes douleur et addictologie.",
+        "en": "Avoid abrupt discontinuation. If treatment is no longer needed, plan a gradual reduction with the prescriber to limit withdrawal. When physical dependence coexists with opioid use disorder, coordinate care with pain and addiction services."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=25",
+          "locator": {
+            "fr": "p. 25 · R.71–74 · Tramadol et autres opioïdes",
+            "en": "p. 25 · R.71–74 · Tramadol and other opioids"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "Base de données publique des médicaments · Tramadol EG",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66098792/extrait",
+          "locator": {
+            "fr": "Conditions de prescription et résumé des caractéristiques du produit, §§ 4.1–4.2, 4.4–4.5",
+            "en": "Prescribing conditions and product information, §§ 4.1–4.2, 4.4–4.5"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=36",
+          "locator": {
+            "fr": "§ 2.4, p. 36, dépendance physique, douleur résiduelle et réduction",
+            "en": "§ 2.4, p. 36, physical dependence, residual pain and tapering"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "revision": "039c7dfd3b4728b75fa57e79334740298fa8957f8e6b9ee71b3db90274110763"
     }
   ]
 }

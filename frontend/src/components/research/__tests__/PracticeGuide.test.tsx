@@ -171,6 +171,34 @@ describe('Clinical decisions', () => {
     unmount();
     return ids;
   }
+  it.each(['fr', 'en'] as const)('distinguishes screening and diagnosis in %s', (lang) => {
+    const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
+    for (const theme of ['', 'fibromyalgia']) {
+      for (const term of ['FiRST', topic + ' FiRST']) {
+        expect(searchIds(term, lang, theme)).toEqual([
+          'fibromyalgia-first-result',
+          'consultation-08',
+        ]);
+      }
+      for (const term of ['ACR', lang === 'fr' ? 'critères ACR' : 'ACR criteria']) {
+        expect(searchIds(term, lang, theme)).toEqual([
+          'fibromyalgia-clinical-confirmation',
+          'consultation-16',
+        ]);
+      }
+      expect(searchIds(topic + ' tramadol', lang, theme)).toEqual([
+        'fibromyalgia-tramadol-ongoing',
+        'fibromyalgia-tramadol-episode',
+      ]);
+      const urgent = lang === 'fr' ? 'idées suicidaires' : 'suicidal thoughts';
+      expect(searchIds(topic + ' ' + urgent, lang, theme)).toEqual([
+        'fibromyalgia-suicidal-thoughts',
+      ]);
+      expect(searchIds('fibromyalgia first visit', 'en', theme)).toEqual([
+        'fibromyalgia-first-visit',
+      ]);
+    }
+  });
   it.each([
     ['fr', 'lumbago à répétition', 'back-pain-lumbar-recurrence'],
     ['en', 'recurrent low back pain', 'back-pain-lumbar-recurrence'],

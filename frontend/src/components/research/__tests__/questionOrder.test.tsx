@@ -56,7 +56,9 @@ describe('Physician ranking', () => {
     const input = [...rows].reverse();
     const before = input.slice();
     const list = ordered(input, { ...defaults, theme: 'fibromyalgia' }, 'fr').map((r) => r.item);
-    expect(list.slice(0, 2)).toEqual(['consultation-08', 'fibromyalgia-exercise']);
+    expect(list.slice(0, 2)).toEqual(['consultation-08', 'fibromyalgia-suicidal-thoughts']);
+    expect(clinicalPriority('fibromyalgia-suicidal-thoughts').level).toBe('general');
+    expect(list.indexOf('consultation-08')).toBeLessThan(list.indexOf('fibromyalgia-exercise'));
     expect(list.indexOf('fibromyalgia-exercise-level')).toBeLessThan(
       list.indexOf('fibromyalgia-exercise-tension'),
     );
