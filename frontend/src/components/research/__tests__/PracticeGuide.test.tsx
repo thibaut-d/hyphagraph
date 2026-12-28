@@ -209,19 +209,55 @@ describe('Clinical decisions', () => {
       }
     },
   );
-  it.each(['douleur pendant les rapports', 'douleurs pendant les rapports'])(
-    'keeps the readings about painful intercourse for %s',
-    (term) => {
-      expect(searchIds(term, 'fr')).toEqual([
-        'pelvic-sexual-pain',
-        'endometriosis-period-pain',
-        'pelvic-vulvar-care',
-      ]);
-      expect(searchIds(term, 'fr', 'pelvic')).toEqual(['pelvic-sexual-pain', 'pelvic-vulvar-care']);
-      expect(searchIds(term, 'fr', 'endometriosis')).toEqual(['endometriosis-period-pain']);
-    },
-  );
+  it.each([
+    'douleur pendant les rapports',
+    'douleurs pendant les rapports',
+    'douleur pendant le rapport',
+  ])('keeps the readings about painful intercourse for %s', (term) => {
+    expect(searchIds(term, 'fr')).toEqual([
+      'pelvic-sexual-pain',
+      'endometriosis-period-pain',
+      'pelvic-vulvar-care',
+    ]);
+    expect(searchIds(term, 'fr', 'pelvic')).toEqual(['pelvic-sexual-pain', 'pelvic-vulvar-care']);
+    expect(searchIds(term, 'fr', 'endometriosis')).toEqual(['endometriosis-period-pain']);
+  });
+  it.each([
+    'douleur pendant les rapports personne âgée',
+    'personne âgée douleurs pendant les rapports',
+    'douleurs pendant le rapport personne âgée',
+  ])('does not imply an age-specific reading for %s', (term) => {
+    for (const theme of ['', 'pelvic', 'endometriosis', 'chronic-pain'])
+      expect(searchIds(term, 'fr', theme)).toEqual([]);
+  });
+  it.each([
+    'period pain urinary',
+    'urinary period pains',
+    'period pains urinary',
+    'painful periods urinary',
+    'painful periods urinary symptoms',
+    'menstrual pain urinary',
+  ])('requires urinary content for %s', (term) => {
+    for (const theme of ['', 'endometriosis'])
+      expect(searchIds(term, 'en', theme)).toEqual(['endometriosis-period-pain']);
+    expect(searchIds(term, 'en', 'pelvic')).toEqual([]);
+  });
   it('keeps longer queries specific', () => {
+    expect(searchIds('vulvodynia', 'en')).toEqual(['pelvic-vulvar-care', 'pelvic-vulvar-burning']);
+    expect(searchIds('douleur pendant un soin', 'fr')).toEqual([
+      'chronic-pain-pain-behaviour',
+      'pelvic-return-of-pain',
+      'chronic-pain-pain-clinic-handover',
+    ]);
+    expect(searchIds('personne âgée comportement', 'fr')).toEqual(['chronic-pain-pain-behaviour']);
+    expect(searchIds('period pain endometriosis', 'en')).toEqual([
+      'endometriosis-period-pain',
+      'endometriosis-work-adjustments',
+    ]);
+    expect(searchIds('period pain urinary fever', 'en')).toEqual([]);
+    expect(searchIds('vulvodynie douleurs pendant les rapports', 'fr')).toEqual([
+      'pelvic-vulvar-care',
+    ]);
     expect(searchIds('douleur pendant les rapports endométriose', 'fr')).toEqual([
       'endometriosis-period-pain',
     ]);
@@ -310,11 +346,7 @@ describe('Clinical decisions', () => {
     ['en', 'periods migraine', ['migraine-cycle-pattern']],
     ['en', 'period pain hip', ['chronic-pain-hip-walking']],
     ['en', 'period pain fever', ['pelvic-period-pain-relief']],
-    [
-      'en',
-      'period pain urinary',
-      ['pelvic-period-pain-relief', 'endometriosis-period-pain', 'pelvic-vulvar-care'],
-    ],
+    ['en', 'period pain urinary', ['endometriosis-period-pain']],
     ['fr', 'règles douloureuses', ['endometriosis-period-pain', 'pelvic-period-pain-relief']],
     [
       'fr',

@@ -134,6 +134,23 @@ function matchesWord(token: string, word: string) {
   return word.startsWith(token.length > 3 ? token.replace(/s$/, '') : token);
 }
 
+// Keep qualifiers on either side of the phrase. A theme label alone cannot
+// establish that a menstrual pain question discusses urinary symptoms.
+function qualifiedPhrase(query: string) {
+  const phrase = query.replace(
+    /\bdouleurs? pendant (?:le rapport|les rapports)\b/,
+    'douleur rapports',
+  );
+  const menstrual = /\burinary\b/.test(query)
+    ? [...periodPainAliases].find((alias) => (' ' + query + ' ').includes(' ' + alias + ' '))
+    : undefined;
+  return {
+    phrase: menstrual ? phrase.replace(menstrual, searchPhrase(menstrual)) : searchPhrase(phrase),
+    sexualPain: phrase !== query,
+    requireUrinary: Boolean(menstrual),
+  };
+}
+
 // Keep the decision visible for searches that mention the clinical situation
 // or a type of exercise. Exact scientific searches still have their own list.
 export function PracticeMatches({
@@ -146,7 +163,8 @@ export function PracticeMatches({
   onChoose: () => void;
 }) {
   const query = normal(term);
-  const tokens = searchPhrase(query)
+  const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(query);
+  const tokens = phrase
     .split(' ')
     .filter(
       (t) =>
@@ -169,7 +187,6 @@ export function PracticeMatches({
     );
   if (!tokens.length) return null;
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
-  const sexualPainPhrase = /^douleurs? pendant les rapports$/.test(query);
   const scores = new Map<string, number>();
   const matches = allQuestions.filter((c) => {
     if (query === 'first') return [c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'));
@@ -186,12 +203,16 @@ export function PracticeMatches({
           : '',
       ].join(' '),
     );
+    const body = [
+      c.answer[lang],
+      'action' in c ? c.action[lang] + ' ' + c.caution[lang] : c.limits[lang],
+    ];
+    if (requireUrinary && !/\burinary\b/.test(normal([title, ...body].join(' ')))) return false;
     const text = normal(
       [
         subject,
         ...needs.filter((n) => tasksFor(c).includes(n.id)).map((n) => n[lang]),
-        c.answer[lang],
-        'action' in c ? c.action[lang] + ' ' + c.caution[lang] : c.limits[lang],
+        ...body,
         ...c.sources.map((s) => ('issuer' in s ? s.issuer : s.title)),
       ].join(' '),
     );
@@ -199,7 +220,8 @@ export function PracticeMatches({
       // Scattered words such as “get back” and “low intensity” describe other topics.
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
       // The singular in “par rapport aux habitudes” has a different meaning.
-      if (sexualPainPhrase) return /\bdouleurs?\b/.test(sentence) && /\brapports\b/.test(sentence);
+      if (sexualPain && !(/\bdouleurs?\b/.test(sentence) && /\brapports\b/.test(sentence)))
+        return false;
       const words = sentence.split(' ');
       return tokens.every((t) => words.some((w) => matchesWord(t, w)));
     };
