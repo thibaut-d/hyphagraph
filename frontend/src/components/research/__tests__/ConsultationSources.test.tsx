@@ -2,11 +2,68 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ConsultationSources, type ConsultationSource } from '../ConsultationSources';
 import readings from '../consultationReadings.json';
+import registry from '../consultationPdfChecks.json';
+import { checkedPdfPassage } from '../consultationPdfChecks';
 
 const documents = readings.filter((item) => item.status === 'document');
 const sources: ConsultationSource[] = documents.flatMap((item) => item.sources);
 
 describe('Source passages for consultation questions', () => {
+  it.each(['fr', 'en'] as const)('separates the later PDF check from extraction in %s', (lang) => {
+    const fr = lang === 'fr';
+    const expected = new Set(['R.5', 'R.6', 'R.11', 'R.28', 'R.103', 'R.104']);
+    const { container } = render(
+      <>
+        {documents.map((item) => (
+          <ConsultationSources key={item.id} sources={item.sources} lang={lang} />
+        ))}
+      </>,
+    );
+    const checks = container.querySelectorAll('time[datetime="2026-12-28"]');
+    expect(checks).toHaveLength(4);
+    for (const date of Array.from(checks)) {
+      expect(date).not.toBeVisible();
+      const details = date.closest('details')!;
+      fireEvent.click(details.querySelector('summary')!);
+      expect(date).toBeVisible();
+      expect(date).toHaveTextContent(fr ? '28 décembre 2026' : 'December 28, 2026');
+      expect(details).toHaveTextContent(fr ? 'Vérification automatique' : 'Automated check');
+      expect(details).toHaveTextContent(fr ? 'non renseignée' : 'does not specify');
+      expect(details).toHaveTextContent(fr ? 'fin exclue' : 'end excluded');
+      expect(details).toHaveTextContent('pypdf 6.5.0');
+      expect(within(details).getAllByText(registry.pdfSha256)).toHaveLength(1);
+      for (const row of within(details).getAllByRole('listitem')) {
+        const [label] = row.textContent!.split(' · ');
+        expect(expected.delete(label)).toBe(true);
+        const pin = registry.passages.find((p) => p.locator === label)!;
+        expect(row).toHaveTextContent(`p. ${pin.page} · ${pin.start}–${pin.end}`);
+        expect(details).toHaveTextContent(pin.relation_revision_id);
+        expect(details).toHaveTextContent(pin.span_sha256);
+      }
+    }
+    expect(expected.size).toBe(0);
+    expect(screen.getAllByText(registry.pdfSha256)).toHaveLength(4);
+  });
+
+  it('only binds exact archived references, including when a second passage differs', () => {
+    const [first, other] = documents.find((item) => item.id === 'consultation-08')!.sources;
+    expect(sources.filter((s) => checkedPdfPassage(s, registry))).toHaveLength(6);
+    for (const field of Object.keys(first)) {
+      expect(
+        checkedPdfPassage({ ...first, [field]: other.relation_id }, registry),
+        field,
+      ).toBeUndefined();
+    }
+    const repeated = [...registry.passages, registry.passages[0]];
+    expect(checkedPdfPassage(first, { ...registry, passages: repeated })).toBeUndefined();
+    const changed = { ...other, span_sha256: first.span_sha256 };
+    render(<ConsultationSources sources={[first, changed]} lang="fr" />);
+    fireEvent.click(screen.getByText('Historique technique'));
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+    expect(screen.getByRole('listitem')).toHaveTextContent('R.5 · p. 8 · 2031–2316');
+    expect(screen.getByText(other.relation_revision_id)).toBeVisible();
+  });
+
   it.each(['fr', 'en'] as const)(
     'retains the recorded passages, grading and origin in %s',
     (lang) => {

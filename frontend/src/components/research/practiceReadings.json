@@ -12147,6 +12147,58 @@
       ],
       "studies": [],
       "revision": "8cd08027e780295d0dd56c55e5e65690e6681f0b3736bd0630b1e63158d3b161"
+    },
+    {
+      "id": "chronic-pain-procedural-pain",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte ayant une douleur chronique, comment anticiper et réévaluer la douleur pendant un soin répété, comme un changement de pansement ?",
+        "en": "For an adult with chronic pain, how can we anticipate and reassess pain during care such as repeated dressing changes?"
+      },
+      "answer": {
+        "fr": "Avant le soin, demander ce qui a fait mal et ce qui a soulagé la personne la dernière fois. Vérifier les antalgiques déjà prescrits. Expliquer le geste et installer la personne confortablement.",
+        "en": "Before the procedure, ask what hurt and what helped last time. Check which pain medicines have already been prescribed. Explain the procedure and help the person get comfortable."
+      },
+      "action": {
+        "fr": "Si un antalgique est prévu, respecter son délai d’action. Avant, pendant et après le soin, utiliser la même échelle. Privilégier l’autoévaluation si la personne peut noter sa douleur, sinon utiliser une échelle d’observation. Consigner les résultats et ce qui aide. Si le soin reste douloureux malgré la prévention, revoir les mesures prévues avec le médecin avant le prochain soin.",
+        "en": "If pain medication is planned, allow time for it to take effect. Use the same scale before, during and after care. Ask the person to rate their pain if they can. Otherwise, use an observational pain scale. Record ratings and what helped. If the procedure still hurts despite preventive measures, review the plan with the doctor before the next procedure."
+      },
+      "caution": {
+        "fr": "Lors d’un soin long et douloureux, la personne peut demander une pause. Hors urgence vitale, un report peut être envisagé.",
+        "en": "During a long, painful procedure, the person can ask for a break. Unless there is a life-threatening emergency, postponement can be considered."
+      },
+      "sources": [
+        {
+          "title": "OMéDIT Centre-Val de Loire · Prévention de la douleur induite par les soins chez l’adulte",
+          "url": "https://www.omedit-centre.fr/medias/Prevention-douleur-soins_Sujet-adulte.pdf#page=1",
+          "edition": "2019",
+          "locator": {
+            "fr": "P. 1 · Objectifs, évaluation avant, pendant et après le soin, vérification des antalgiques prescrits",
+            "en": "P. 1 · Objectives, assessment before, during and after care, review of prescribed pain medicines"
+          }
+        },
+        {
+          "title": "SFETD et CNRD · La douleur en questions",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2019/08/livret-la_douleur-final-2018.pdf#page=49",
+          "edition": "2018",
+          "locator": {
+            "fr": "Chap. 8, p. 47–48 · Soins répétés, pansements, report hors urgence vitale, information et installation",
+            "en": "Ch. 8, pp. 47–48 · Repeated procedures, dressings, postponement outside life-threatening emergencies, explanation and positioning"
+          }
+        },
+        {
+          "title": "SFETD et CNRD · La douleur en questions",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2019/08/livret-la_douleur-final-2018.pdf#page=51",
+          "edition": "2018",
+          "locator": {
+            "fr": "Chap. 8, p. 49 · Et si le soin reste douloureux malgré le traitement préventif ?",
+            "en": "Ch. 8, p. 49 · What if the procedure still hurts despite preventive treatment?"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "c42596cab07f26b1037a1246844d057266dc76c85fd66af0cff02aff836de1fc"
     }
   ]
 }

@@ -77,6 +77,8 @@ const decisionTerms: Record<string, string> = {
   'bowel-explain-diagnosis': 'colopathie fonctionnelle bilan normal normal tests',
   'bowel-evacuation-difficulty':
     'dyschésie constipation terminale évacuation incomplète incomplete evacuation',
+  'chronic-pain-procedural-pain':
+    'douleur procédurale procedural pain soin de plaie réfection de pansement wound care',
   'chronic-pain-pain-behaviour': 'hétéroévaluation non communicante nonverbal behavior',
   'chronic-pain-frailty-access': 'évaluation à domicile housebound home assessment',
   'chronic-pain-carer-respite': 'aidant familial épuisement répit caregiver burnout respite',

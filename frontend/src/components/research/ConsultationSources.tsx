@@ -2,6 +2,8 @@ import { useId } from 'react';
 import { Box, Divider, Link, Stack, Typography } from '@mui/material';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import { publicationUrl } from './readingTrail';
+import registry from './consultationPdfChecks.json';
+import { checkedPdfPassage } from './consultationPdfChecks';
 
 export type ConsultationSource = {
   title: string;
@@ -40,6 +42,13 @@ const copy = {
     dateUnavailable: 'Date d’enregistrement indisponible',
     reference: 'Empreinte de la référence',
     passage: 'Empreinte du passage · SHA-256',
+    found: 'Passages retrouvés dans le PDF',
+    check: 'Vérification automatique du',
+    checkedWith: 'avec',
+    limit: 'La révision utilisée lors de l’extraction reste inconnue.',
+    offsets:
+      'Positions en caractères Unicode dans la page, à partir de 0, fin exclue. Les blancs en début et fin de page sont retirés, les autres regroupés en une espace.',
+    pdfHash: 'Empreinte du PDF · SHA-256',
   },
   en: {
     title: 'Sources and passages',
@@ -59,6 +68,13 @@ const copy = {
     dateUnavailable: 'Recording date unavailable',
     reference: 'Reference digest',
     passage: 'Passage digest · SHA-256',
+    found: 'Passages found in the PDF',
+    check: 'Automated check on',
+    checkedWith: 'using',
+    limit: 'The revision used for extraction remains unknown.',
+    offsets:
+      'Unicode character positions on the page, starting at 0, end excluded. Leading and trailing whitespace is removed and other whitespace runs are reduced to a single space.',
+    pdfHash: 'PDF digest · SHA-256',
   },
 };
 
@@ -114,6 +130,39 @@ function Passage({ source, lang }: { source: ConsultationSource; lang: Props['la
         </Typography>
       )}
     </Stack>
+  );
+}
+
+function DocumentCheck({ sources, lang }: Props) {
+  const found = sources.flatMap((source) => checkedPdfPassage(source, registry) ?? []);
+  if (!found.length) return null;
+  const x = copy[lang];
+  const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
+  return (
+    <Box>
+      <Typography variant="subtitle2" component="h5">
+        {x.found} · {registry.source.issuer} {registry.source.edition}
+      </Typography>
+      {x.check}{' '}
+      <time dateTime={registry.checkedOn}>{date.format(new Date(registry.checkedOn))}</time>{' '}
+      {x.checkedWith} {registry.reader}. {x.limit}
+      <Box component="ul" sx={{ my: 0.75, pl: 2.5 }}>
+        {found.map((entry) => (
+          <li key={entry.relation_id}>
+            {entry.locator} · p. {entry.page} · {entry.start}–{entry.end}
+          </li>
+        ))}
+      </Box>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 0.75 }}>
+        {x.offsets}
+      </Typography>
+      <dl>
+        <dt>{x.pdfHash}</dt>
+        <dd>
+          <code>{registry.pdfSha256}</code>
+        </dd>
+      </dl>
+    </Box>
   );
 }
 
@@ -189,6 +238,7 @@ function Trace({ sources, lang }: Props) {
             </dl>
           </Box>
         ))}
+        <DocumentCheck sources={sources} lang={lang} />
       </Stack>
     </Box>
   );

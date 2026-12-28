@@ -384,17 +384,32 @@ describe('Clinical decisions', () => {
     'douleur pendant des soins',
     'douleurs lors des soins',
     'douleur lors d’un soin',
-    'personne âgée douleur pendant les soins',
-    'douleur pendant un soin comportement',
+    'douleur pendant un soin répété',
   ])('requires pain during care in context for %s', (term) => {
     for (const theme of ['', 'chronic-pain'])
-      expect(searchIds(term, 'fr', theme)).toEqual(['chronic-pain-pain-behaviour']);
+      expect(searchIds(term, 'fr', theme)).toEqual([
+        'chronic-pain-procedural-pain',
+        'chronic-pain-pain-behaviour',
+      ]);
     for (const theme of ['fibromyalgia', 'pelvic']) expect(searchIds(term, 'fr', theme)).toEqual([]);
   });
 
   it('preserves care qualifiers and the distinct reasons for seeking care', () => {
     expect(searchIds('douleur pendant un soin enfant', 'fr')).toEqual([]);
-    expect(searchIds('pain during care', 'en')).toEqual(['chronic-pain-pain-behaviour']);
+    const adult = 'chronic-pain-procedural-pain';
+    const older = 'chronic-pain-pain-behaviour';
+    for (const theme of ['', 'chronic-pain']) {
+      expect(searchIds('pain during care', 'en', theme)).toEqual([adult, older]);
+      expect(searchIds('pain during care behaviour', 'en', theme)).toEqual([older]);
+      expect(searchIds('personne âgée douleur pendant les soins', 'fr', theme)).toEqual([older]);
+      expect(searchIds('douleur pendant un soin comportement', 'fr', theme)).toEqual([older]);
+      expect(searchIds('procedural pain', 'en', theme)).toEqual([adult]);
+      for (const term of ['soin de plaie', 'réfection de pansement', 'douleur induite par les soins'])
+        expect(searchIds(term, 'fr', theme)).toEqual([adult]);
+    }
+    expect(searchIds('wound care', 'en')).toEqual([adult, 'pelvic-perineal-wound']);
+    expect(searchIds('wound care', 'en', 'pelvic')).toEqual(['pelvic-perineal-wound']);
+    expect(searchIds('procedural pain', 'en', 'fibromyalgia')).toEqual([]);
     expect(searchIds('pain during care older person', 'en')).toEqual(['chronic-pain-pain-behaviour']);
     expect(searchIds('pain during care child', 'en')).toEqual([]);
     expect(searchIds('soins médicaux réadaptation', 'fr')).toEqual(['fibromyalgia-education-setting']);
