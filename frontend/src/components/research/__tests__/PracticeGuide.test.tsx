@@ -384,7 +384,6 @@ describe('Clinical decisions', () => {
     'douleur pendant des soins',
     'douleurs lors des soins',
     'douleur lors d’un soin',
-    'douleur pendant un soin répété',
   ])('requires pain during care in context for %s', (term) => {
     for (const theme of ['', 'chronic-pain'])
       expect(searchIds(term, 'fr', theme)).toEqual([
@@ -392,6 +391,25 @@ describe('Clinical decisions', () => {
         'chronic-pain-pain-behaviour',
       ]);
     for (const theme of ['fibromyalgia', 'pelvic']) expect(searchIds(term, 'fr', theme)).toEqual([]);
+  });
+
+  it.each([
+    'soin douloureux répété',
+    'soins douloureux répétés',
+    'douleur pendant un soin répété',
+    'douleurs pendant les soins répétés',
+  ])('distinguishes repeated care from instructions to repeat an assessment for %s', (term) => {
+    for (const theme of ['', 'chronic-pain'])
+      expect(searchIds(term, 'fr', theme)).toEqual(['chronic-pain-procedural-pain']);
+    expect(searchIds(term, 'fr', 'regional-pain')).toEqual([]);
+  });
+
+  it('retains the verb répéter and additional qualifications', () => {
+    expect(searchIds('répéter observation', 'fr')).toEqual(['chronic-pain-pain-behaviour']);
+    expect(searchIds('répéter imagerie', 'fr')).toEqual(['back-pain-imaging', 'regional-pain-imaging']);
+    expect(searchIds('imagerie SDRC', 'fr')).toEqual(['regional-pain-imaging']);
+    expect(searchIds('douleur pendant un soin répété personne âgée', 'fr')).toEqual([]);
+    expect(searchIds('soin douloureux répété enfant', 'fr')).toEqual([]);
   });
 
   it('preserves care qualifiers and the distinct reasons for seeking care', () => {

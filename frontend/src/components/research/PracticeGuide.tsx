@@ -210,6 +210,9 @@ export function PracticeMatches({
   const carePain = carePainPhrase.test(phrase);
   const painDuringCare = /\bpain during care\b/.test(phrase);
   const search = carePain ? phrase.replace(duringCare, 'soin') : phrase;
+  const repeatedCare =
+    /\bsoins? douloureux repetes?\b/.test(phrase) ||
+    (carePain && /\bsoins? repetes?\b/.test(phrase));
   const tokens = search
     .split(' ')
     .filter(
@@ -286,6 +289,8 @@ export function PracticeMatches({
     const includes = (sentence: string) => {
       // Scattered words such as “get back” and “low intensity” describe other topics.
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
+      // Repeated care ("répété") is distinct from an instruction to repeat ("répéter").
+      if (repeatedCare && !/\brepetes?\b/.test(sentence)) return false;
       // A diagnostic rule ("règle") is not a menstrual period ("règles").
       if (painfulPeriods && !/\bregles\b/.test(sentence)) return false;
       // A first prescription and a separate follow-up visit are different events.
