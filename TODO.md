@@ -8442,11 +8442,32 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,712 active relations, 537 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-302/verifie.csv`.
   - PMIDs: 15606387, 15495035, 14974049, 12519555, 12057720, 12056293, 12030961, 11586143, 11397610, 11355435.
-- [ ] PAIN-MA-303 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-303 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-28T22:05:07Z | Done: 2026-12-28T22:10:51Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-303/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 190k tokens in all.
+    `batch-tools/export.py` now reads 7-digit PMIDs (it matched 8 digits only, which first mattered here).
+  - group a: no relation. 10749947 (effect sizes not printed), 10499139 (narrative), 10361661 (qualitative evidence levels), 10190797 (narrative, three trials) and 9848302 (summary ROC described without values; fertstert.org answered a Cloudflare 403) stay without relation. Unpaywall: four closed, one bronze (blocked).
+  - group b: set to uncertain the three pentosan polysulfate rows of 9218016 (the nocturia estimate of the same abstract may have lost its sign). 9820394 (ranges), 8902660 (narrative; no DOI), 8584149 (uncontrolled case series) and 8357117 (decision model) stay without relation. Unpaywall: four closed, one not checked.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (no printed estimates, narrative, ranges, case series, decision model).
+  - Admitted 3 of 3 under the ingestion lock, after a demo backup (`hyphagraph-20261228T220746Z-pre-pain-ma-303.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 3: 3 uncertain.
+  - Entity resolution: pain-intensity -> pain (1). New slugs to watch: none.
+  - Corpus after: 21,715 active relations, 536 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-303/verifie.csv`.
   - PMIDs: 10749947, 10499139, 10361661, 10190797, 9848302, 9820394, 9218016, 8902660, 8584149, 8357117.
-- [ ] PAIN-MA-304 Review 5 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-304 Review 5 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-28T22:05:11Z | Done: 2026-12-28T22:10:55Z
+  - One Claude sub-agent drafted under `.temp/pain-ma/PAIN-MA-304/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 105k tokens in all.
+    `batch-tools/export.py` now reads 7-digit PMIDs (it matched 8 digits only, which first mattered here).
+  - group a (single group; five sources): set to uncertain the two Dutch survey prevalences of 8227702 (single primary survey; the pooled prevalences are kept), the three smooth muscle relaxant rows of 7865642 (P given as an inequality only; its conclusion denies the adverse-event difference it reports) and the two null safety rows of 1980310 drafted as contradicting (no DOI). The sulfasalazine efficacy rows of 1980310 are kept, and the single-surgeon cohort rows of 7802058 are neutral (erratum values already in the abstract). 1826967 (methodological commentary) stays without relation. Unpaywall: four closed, one not checked.
+  - All five sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (narrative, agreement between instruments, no estimates, sensitivity analyses).
+  - Admitted 18 of 18 under the ingestion lock, after a demo backup (`hyphagraph-20261228T220931Z-pre-pain-ma-304.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 18: 7 uncertain, 6 supports, 5 neutral.
+  - Entity resolution: pain-intensity -> pain (1), perceived-temporomandibular-dysfunction -> temporomandibular-dysfunction (2). New slugs to watch: perceived and clinically assessed TMD prevalence targets (the perceived one merged into temporomandibular-dysfunction; the assessment stays in scope), smooth-muscle-relaxants, cumulative-pregnancy-rate, morning-stiffness-severity, dutch-adult-population.
+  - Corpus after: 21,733 active relations, 532 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-304/verifie.csv`.
   - PMIDs: 8227702, 7865642, 7802058, 1980310, 1826967.
 
 ## Knowledge workbench
