@@ -182,6 +182,16 @@ describe('Clinical decisions', () => {
       expect(searchIds(term, 'en', theme)).toEqual(expected.filter((id) => id.startsWith(theme)));
     }
   });
+  it.each([
+    'period pain relief',
+    'period pain without medication',
+    'What can help period pain without medication, and when should the patient be reassessed?',
+  ])('finds only the pelvic decision for %s with or without a theme', (term) => {
+    for (const theme of ['', 'pelvic']) {
+      expect(searchIds(term, 'en', theme)).toEqual(['pelvic-period-pain-relief']);
+    }
+    expect(searchIds(term, 'en', 'endometriosis')).toEqual([]);
+  });
   it.each(['fibromyalgie compléments', 'fibromyalgie complement'])(
     'limits %s to supplements',
     (term) => {
@@ -195,6 +205,7 @@ describe('Clinical decisions', () => {
     ['en', 'shorter periods', ['regional-pain-mobilisation']],
     ['en', 'periods immobile', ['fatigue-immobility-checks']],
     ['en', 'periods migraine', ['migraine-cycle-pattern']],
+    ['en', 'period pain hip', ['chronic-pain-hip-walking']],
     ['en', 'period pain fever', ['pelvic-period-pain-relief']],
     ['en', 'period pain urinary', ['pelvic-period-pain-relief', 'endometriosis-period-pain']],
     ['fr', 'règles douloureuses', ['endometriosis-period-pain', 'pelvic-period-pain-relief']],

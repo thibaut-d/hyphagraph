@@ -40,6 +40,7 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-joint-replacement': 'coxarthrose gonarthrose',
   'chronic-pain-nerve-pain-review': 'douleur nerveuse nerve pain',
   'chronic-pain-nerve-pain-stimulation': 'douleur neuropathique neuropathic pain TENS',
+  'pelvic-period-pain-relief': 'relief',
   'pelvic-return-of-pain': 'récidive rechute recurrence flare',
 };
 const topicTerms: Record<string, string> = {
