@@ -377,14 +377,40 @@ describe('Clinical decisions', () => {
       expect(searchIds(term, 'en', theme)).toEqual(['endometriosis-period-pain']);
     expect(searchIds(term, 'en', 'pelvic')).toEqual([]);
   });
+  it.each([
+    'douleur pendant un soin',
+    'douleur pendant le soin',
+    'douleurs pendant les soins',
+    'douleur pendant des soins',
+    'douleurs lors des soins',
+    'douleur lors d’un soin',
+    'personne âgée douleur pendant les soins',
+    'douleur pendant un soin comportement',
+  ])('requires pain during care in context for %s', (term) => {
+    for (const theme of ['', 'chronic-pain'])
+      expect(searchIds(term, 'fr', theme)).toEqual(['chronic-pain-pain-behaviour']);
+    for (const theme of ['fibromyalgia', 'pelvic']) expect(searchIds(term, 'fr', theme)).toEqual([]);
+  });
+
+  it('preserves care qualifiers and the distinct reasons for seeking care', () => {
+    expect(searchIds('douleur pendant un soin enfant', 'fr')).toEqual([]);
+    expect(searchIds('pain during care', 'en')).toEqual(['chronic-pain-pain-behaviour']);
+    expect(searchIds('pain during care older person', 'en')).toEqual(['chronic-pain-pain-behaviour']);
+    expect(searchIds('pain during care child', 'en')).toEqual([]);
+    expect(searchIds('soins médicaux réadaptation', 'fr')).toEqual(['fibromyalgia-education-setting']);
+    expect(searchIds('continuité des soins', 'fr')).toEqual(['chronic-pain-pain-clinic-handover']);
+    expect(searchIds('douleur pelvienne revient', 'fr')).toContain('pelvic-return-of-pain');
+    for (const prefix of ['', 'fibromyalgie ']) {
+      expect(searchIds(prefix + 'ETP', 'fr')).toEqual([
+        'fibromyalgia-self-management-education',
+        'fibromyalgia-education-setting',
+      ]);
+      expect(searchIds(prefix + 'éducation thérapeutique', 'fr')).toContain('fibromyalgia-education-setting');
+    }
+  });
+
   it('keeps longer queries specific', () => {
     expect(searchIds('vulvodynia', 'en')).toEqual(['pelvic-vulvar-care', 'pelvic-vulvar-burning']);
-    expect(searchIds('douleur pendant un soin', 'fr')).toEqual([
-      'chronic-pain-pain-behaviour',
-      'pelvic-return-of-pain',
-      'chronic-pain-pain-clinic-handover',
-      'fibromyalgia-education-setting',
-    ]);
     expect(searchIds('personne âgée comportement', 'fr')).toEqual(['chronic-pain-pain-behaviour']);
     expect(searchIds('period pain endometriosis', 'en')).toEqual([
       'endometriosis-period-pain',

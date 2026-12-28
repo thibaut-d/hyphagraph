@@ -172,6 +172,9 @@ function matchesWord(token: string, word: string) {
   return word.startsWith(token.length > 3 ? token.replace(/s$/, '') : token);
 }
 
+const duringCare = /\b(?:pendant (?:(?:un|le|les|des) )?|lors (?:d un|du|des) )soins?\b/;
+const carePainPhrase = new RegExp('\\bdouleurs? ' + duringCare.source);
+
 // Keep qualifiers on either side of the phrase. A theme label alone cannot
 // establish that a menstrual pain question discusses urinary symptoms.
 function qualifiedPhrase(query: string) {
@@ -202,7 +205,10 @@ export function PracticeMatches({
 }) {
   const query = normal(term);
   const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(query);
-  const tokens = phrase
+  const carePain = carePainPhrase.test(phrase);
+  const painDuringCare = /\bpain during care\b/.test(phrase);
+  const search = carePain ? phrase.replace(duringCare, 'soin') : phrase;
+  const tokens = search
     .split(' ')
     .filter(
       (t) =>
@@ -252,6 +258,21 @@ export function PracticeMatches({
       'action' in c ? c.action[lang] + ' ' + c.caution[lang] : c.limits[lang],
     ];
     if (requireUrinary && !/\burinary\b/.test(normal([title, ...body].join(' ')))) return false;
+    // A stay in a care facility or skills learned during treatment do not
+    // establish pain during care. Look for an explicit link or assessment.
+    if (carePain || painDuringCare) {
+      const relevant = [c.question[lang], ...body].some((field) =>
+        field.split(/[.!?;]/).some((part) => {
+          const sentence = normal(part);
+          return carePain
+            ? carePainPhrase.test(sentence) ||
+                (/\b(?:rechercher|reperer|evaluer) (?:une|la) douleur\b/.test(sentence) &&
+                  duringCare.test(sentence))
+            : /\bpain\b/.test(sentence) && /\bduring care\b/.test(sentence);
+        }),
+      );
+      if (!relevant) return false;
+    }
     const text = normal(
       [
         subject,
