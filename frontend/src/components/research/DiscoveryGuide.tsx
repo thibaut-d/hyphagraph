@@ -28,6 +28,9 @@ import styles from './DiscoveryGuide.module.css';
 
 const icons = { treatments: Therapy, impact: Trends, risks: Safety, understanding: Insights };
 const PracticeGuide = lazy(() => import('./PracticeGuide'));
+const PracticeStart = lazy(async () => ({
+  default: (await import('./PracticeGuide')).PracticeStart,
+}));
 const practiceIcons = [Trends, Therapy, Adjust, Refer];
 
 function Network() {
@@ -307,58 +310,65 @@ export function DiscoveryGuide({
   );
   if (root)
     return frame(
-      <div className={styles.columns}>
-        <div>
-          <div className={styles.sectionTitle}>
-            <h2>{x.needs}</h2>
-            {themeJump}
-          </div>
-          {physician ? (
-            <>
-              <div className={styles.needs}>
-                {needs.map((need, i) => {
-                  const Icon = practiceIcons[i];
-                  return (
-                    <Link
-                      key={need.id}
-                      to={practicePath('', need.id)}
-                      className={styles.need}
-                      data-goal={goals[i]}
-                    >
-                      <span className={styles.icon}>
-                        <Icon />
-                      </span>
-                      <span>
-                        <strong>{need[lang]}</strong>
-                        <small>{need.hint[lang]}</small>
-                      </span>
-                      <Next />
-                    </Link>
-                  );
-                })}
-              </div>
-              <div className={styles.lead}>
+      <>
+        {physician && (
+          <Suspense fallback={<Box sx={{ minHeight: 54 }} />}>
+            <PracticeStart lang={lang} />
+          </Suspense>
+        )}
+        <div className={styles.columns}>
+          <div>
+            <div className={styles.sectionTitle}>
+              <h2>{x.needs}</h2>
+              {themeJump}
+            </div>
+            {physician ? (
+              <>
+                <div className={styles.needs}>
+                  {needs.map((need, i) => {
+                    const Icon = practiceIcons[i];
+                    return (
+                      <Link
+                        key={need.id}
+                        to={practicePath('', need.id)}
+                        className={styles.need}
+                        data-goal={goals[i]}
+                      >
+                        <span className={styles.icon}>
+                          <Icon />
+                        </span>
+                        <span>
+                          <strong>{need[lang]}</strong>
+                          <small>{need.hint[lang]}</small>
+                        </span>
+                        <Next />
+                      </Link>
+                    );
+                  })}
+                </div>
+                <div className={styles.lead}>
+                  {consult}
+                  {careCard}
+                </div>
+              </>
+            ) : (
+              <>
+                <div className={styles.lead}>{graphCard}</div>
+                {needLinks}
                 {consult}
-                {careCard}
-              </div>
-            </>
-          ) : (
-            <>
-              <div className={styles.lead}>{graphCard}</div>
-              {needLinks}
-              {consult}
-            </>
-          )}
-        </div>
-        <div>
-          <div className={styles.sectionTitle}>
-            <h2 tabIndex={-1} ref={themes}>
-              {x.subjects}
-            </h2>
+              </>
+            )}
           </div>
-          {subjectLinks}
+          <div>
+            <div className={styles.sectionTitle}>
+              <h2 tabIndex={-1} ref={themes}>
+                {x.subjects}
+              </h2>
+            </div>
+            {subjectLinks}
+          </div>
         </div>
-      </div>,
+      </>,
     );
 
   if ((graph && physician) || (care && !physician))
@@ -394,16 +404,7 @@ export function DiscoveryGuide({
     (route?.id === exerciseId ||
       (area === 'fibromyalgia' && goal === 'treatments' && facet === 'exercise'))
   )
-    return frame(
-      practice(
-        exerciseId,
-        list(
-          [...results].sort(
-            (a, b) => Number(a.slug === 'maximal-strength') - Number(b.slug === 'maximal-strength'),
-          ),
-        ),
-      ),
-    );
+    return frame(practice(exerciseId, list(results)));
   if (physician && !goal && !route)
     return frame(
       practice(

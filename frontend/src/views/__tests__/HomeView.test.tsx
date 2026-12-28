@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 
 import { HomeView } from "../HomeView";
 import { studyTopics } from "../../components/research/studyReading";
+import { studyPriority } from "../../components/research/questionOrder";
 import { studySubject } from "../../components/research/studySubject";
 import * as entitiesApi from "../../api/entities";
 import * as sourcesApi from "../../api/sources";
@@ -96,7 +97,10 @@ describe("HomeView", () => {
     expect(panel.open).toBe(true);
     const links = panel.querySelectorAll("a[href]");
     expect(links).toHaveLength(studies.length);
-    for (const [index, study] of studies.entries()) {
+    const displayed = path === "/" ? studies : [...studies].sort(
+      (a, b) => studyPriority(a.slug).priority - studyPriority(b.slug).priority,
+    );
+    for (const [index, study] of displayed.entries()) {
       const link = links[index];
       const target = path === "/" ? "/?topic=" + study.slug + "&catalog=&view=question"
         : "/?mode=physician&topic=" + study.slug + "&catalog=";

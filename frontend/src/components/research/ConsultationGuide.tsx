@@ -4,6 +4,7 @@ import Next from '@mui/icons-material/ChevronRightRounded';
 import Assignment from '@mui/icons-material/AssignmentOutlined';
 import { areas, discoveryPath, type Language } from './discovery';
 import { ConsultationSources } from './ConsultationSources';
+import { ClinicalList, ClinicalReturn } from './ClinicalList';
 import readings from './consultationReadings.json';
 import styles from './DiscoveryGuide.module.css';
 
@@ -87,6 +88,7 @@ export function ConsultationGuide({ lang, physician, area, facet }: { facet: str
             </span>
           )}
         </nav>
+        {card && physician && <ClinicalReturn lang={lang} />}
         <div className={styles.current}>
           <h2>{card?.question[lang] ?? step?.[lang] ?? heading}</h2>
         </div>
@@ -112,30 +114,34 @@ export function ConsultationGuide({ lang, physician, area, facet }: { facet: str
               ? 'Chaque question renvoie aux passages des guides, formulaires ou fiches d’information qui la documentent.'
               : 'Each question links to the relevant guidance, form or information sheet.'}
           </Typography>
-          <div className={styles.panel}>
-            {area || step
-              ? selection.map((item) => (
-                  <Link
-                    className={styles.row}
-                    to={consultationPath(physician, area, item.id)}
-                    key={item.id}
-                  >
-                    <span>{item.question[lang]}</span>
-                    <Next />
-                  </Link>
-                ))
-              : steps.map((s) => (
-                  <Link
-                    className={styles.row}
-                    to={consultationPath(physician, undefined, s.key)}
-                    key={s.key}
-                  >
-                    <span>{s[lang]}</span>
-                    <small>{items.filter((i) => i.need === s.key).length} questions</small>
-                    <Next />
-                  </Link>
-                ))}
-          </div>
+          {physician && (area || step) ? (
+            <ClinicalList lang={lang} items={selection} area={area} />
+          ) : (
+            <div className={styles.panel}>
+              {area || step
+                ? selection.map((item) => (
+                    <Link
+                      className={styles.row}
+                      to={consultationPath(physician, area, item.id)}
+                      key={item.id}
+                    >
+                      <span>{item.question[lang]}</span>
+                      <Next />
+                    </Link>
+                  ))
+                : steps.map((s) => (
+                    <Link
+                      className={styles.row}
+                      to={consultationPath(physician, undefined, s.key)}
+                      key={s.key}
+                    >
+                      <span>{s[lang]}</span>
+                      <small>{items.filter((i) => i.need === s.key).length} questions</small>
+                      <Next />
+                    </Link>
+                  ))}
+            </div>
+          )}
           {area && (
             <Link className={styles.all} to={consultationPath(physician)}>
               {fr ? 'Tous les repères de consultation' : 'All consultation resources'}

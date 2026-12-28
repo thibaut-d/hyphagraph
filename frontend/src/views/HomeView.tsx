@@ -36,13 +36,19 @@ import { ReadingState } from '../components/research/ReadingState';
 import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
 import { DiscoveryGuide } from '../components/research/DiscoveryGuide';
-import { discoverySelection } from '../components/research/discoveryLinks';
+import {
+  discoverySelection,
+  listSelection,
+  searchRouteKey,
+} from '../components/research/discoveryLinks';
 import { areas, discoveryPath, tagged } from '../components/research/discovery';
 import { physicianExplanation } from '../components/research/physicianReading';
 import { studyTopics } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
 import { studySubject } from '../components/research/studySubject';
 import { PhysicianNeeds } from '../components/research/PhysicianNeeds';
+import { RankedList } from '../components/research/RankedList';
+import { studyPriority, keys } from '../components/research/questionOrder';
 
 const PracticeMatches = lazy(async () => ({
   default: (await import('../components/research/PracticeGuide')).PracticeMatches,
@@ -101,9 +107,10 @@ function ResearchHome() {
   }
   const [catalogueText, setCatalogueText] = useState(() => params.get('catalog') ?? '');
   const catalogueInput = useRef<HTMLInputElement>(null);
-  // A local result can be chosen before the debounced search reaches the URL.
-  // Stop the pending query from replacing the visitor's new destination.
-  useEffect(() => setInput(query), [query, params]);
+  // Reset on navigation, but never let a filter-only router transition
+  // overwrite the next keystroke in the same search.
+  const searchKey = searchRouteKey(params);
+  useEffect(() => setInput(query), [query, searchKey]);
   const catalogParam = params.get('catalog');
   useEffect(() => setCatalogueText(catalogParam ?? ''), [catalogParam]);
   useEffect(() => {
@@ -113,6 +120,7 @@ function ResearchHome() {
         setParams(
           {
             ...(inPathway ? physicianSelection(params) : {}),
+            ...(physician && input.trim() ? listSelection(params) : {}),
             ...(input.trim() ? { q: input.trim() } : {}),
             ...(physician ? { mode: 'physician' } : {}),
           },
@@ -241,8 +249,10 @@ function ResearchHome() {
     // Router transitions can lag behind successive keystrokes.
     setCatalogueText(value ?? '');
     const next = new URLSearchParams(params);
-    if (value === null) next.delete('catalog');
-    else next.set('catalog', value);
+    if (value === null) {
+      next.delete('catalog');
+      for (const key of Object.values(keys('study'))) next.delete(key);
+    } else next.set('catalog', value);
     setParams(next, { replace: true, preventScrollReset: true });
   }
   function questionLink(study: (typeof catalogue)[number]) {
@@ -255,7 +265,7 @@ function ResearchHome() {
       ...(physician ? { mode: 'physician' } : {}),
       topic: study.slug,
       ...(term ? { q: term } : {}),
-      ...(!term ? discoverySelection(params) : {}),
+      ...(!term ? discoverySelection(params) : physician ? listSelection(params) : {}),
       // The leading branch of a broad concept can concern another condition.
       // Only a link labelled with a study question requests its verified graph.
       ...(!physician ? { view: 'question' } : {}),
@@ -281,12 +291,39 @@ function ResearchHome() {
       </RouterLink>
     );
   }
+  function studyList(entries: typeof questions) {
+    const lang = isFrench ? 'fr' : 'en';
+    const search = normalize(filter || term);
+    const rows = entries.map((item) => {
+      const { area, goal } = tagged(item);
+      const title =
+        (!catalogueOpen && physicianExplanation(item.slug)?.question[lang]) ||
+        studySubject(item.slug, lang) ||
+        item.question[lang];
+      return {
+        item,
+        area,
+        needs: [goal],
+        title,
+        ...studyPriority(item.slug),
+        match:
+          search && [item.slug, title, item.question[lang]].some((s) => normalize(s) === search)
+            ? 0
+            : 1,
+      };
+    });
+    return (
+      <RankedList kind="study" lang={lang} entries={rows} term={term}>
+        {(items) => <QuestionLinks>{items.map(questionLink)}</QuestionLinks>}
+      </RankedList>
+    );
+  }
   function questionList(entries: typeof questions) {
     if (!physician) return <QuestionLinks>{entries.map(questionLink)}</QuestionLinks>;
     return (
       <Box
         component="details"
-        key={params.toString()}
+        key={[params.get('area'), params.get('goal'), params.get('facet'), term].join('/')}
         data-study-details=""
         sx={{
           py: 0.5,
@@ -307,7 +344,7 @@ function ResearchHome() {
             ? 'Ces résultats portent sur des mesures précises. Ouvrez une mesure pour voir ce qui a été comparé et retrouver la publication.'
             : 'These are individual study measures. Select one to see what was compared and open the original paper.'}
         </Typography>
-        <QuestionLinks>{entries.map(questionLink)}</QuestionLinks>
+        {studyList(entries)}
       </Box>
     );
   }
@@ -338,7 +375,7 @@ function ResearchHome() {
           onSubmit={(event) => {
             event.preventDefault();
             if (!term) return;
-            if (physician) setParams({ mode: 'physician', q: term });
+            if (physician) setParams({ mode: 'physician', q: term, ...listSelection(params) });
             else navigate(searchPath);
           }}
         >
@@ -461,15 +498,21 @@ function ResearchHome() {
                   },
                 }}
               />
-              <Typography role="status" variant="body2" color="text.secondary">
-                {visibleQuestions.length
-                  ? t('physicianFind.filtered', {
-                      count: visibleQuestions.length,
-                      total: catalogue.length,
-                    })
-                  : t('physicianFind.noneFiltered')}
-              </Typography>
-              <QuestionLinks>{visibleQuestions.map(questionLink)}</QuestionLinks>
+              {physician && visibleQuestions.length > 0 ? (
+                studyList(visibleQuestions)
+              ) : (
+                <>
+                  <Typography role="status" variant="body2" color="text.secondary">
+                    {visibleQuestions.length
+                      ? t('physicianFind.filtered', {
+                          count: visibleQuestions.length,
+                          total: catalogue.length,
+                        })
+                      : t('physicianFind.noneFiltered')}
+                  </Typography>
+                  <QuestionLinks>{visibleQuestions.map(questionLink)}</QuestionLinks>
+                </>
+              )}
             </Stack>
           )}
         </Box>
@@ -502,7 +545,7 @@ function ResearchHome() {
           {isFrench ? 'Explorer le thème' : 'Explore topic'} · {a[isFrench ? 'fr' : 'en']}
         </Button>
       ))}
-      {term && !emptyGraph && (
+      {term && !emptyGraph && !physician && (
         <ConsultationMatches
           onChoose={chooseLocalResult}
           term={term}

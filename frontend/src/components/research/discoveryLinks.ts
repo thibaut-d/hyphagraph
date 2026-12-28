@@ -1,4 +1,24 @@
 import { physicianSelection } from './physicianLinks';
+import { keys } from './questionOrder';
+
+const listKeys = [...Object.values(keys('clinical')), ...Object.values(keys('study'))];
+export function listSelection(params: URLSearchParams) {
+  const filters: Record<string, string> = {};
+  for (const key of listKeys) {
+    const value = params.get(key);
+    if (value) filters[key] = value;
+  }
+  return filters;
+}
+
+// Changing a list control can also reorder the existing search parameters.
+// Neither operation should restart a search while the user is still typing.
+export function searchRouteKey(params: URLSearchParams) {
+  const route = new URLSearchParams(params);
+  for (const key of listKeys) route.delete(key);
+  route.sort();
+  return route.toString();
+}
 
 // An empty catalog keeps the catalogue open. q is a separate concept search.
 export function discoverySelection(params: URLSearchParams): Record<string, string> {
@@ -9,7 +29,7 @@ export function discoverySelection(params: URLSearchParams): Record<string, stri
     if (key === 'first' && value !== 'need') continue;
     selection[key] = value;
   }
-  return selection;
+  return { ...selection, ...listSelection(params) };
 }
 
 export function discoveryOrigin(params: URLSearchParams) {

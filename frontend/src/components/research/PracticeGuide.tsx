@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Box, Typography } from '@mui/material';
+import { ClinicalList, ClinicalReturn } from './ClinicalList';
+import { clinicalPriority } from './questionOrder';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import { useRef, type ReactNode } from 'react';
 import { areas, discoveryPath, type Language } from './discovery';
-import { exerciseId, needs, practicePath } from './practiceNav';
+import { exerciseId, needs, practicePath, areaLabel as label, tasksFor } from './practiceNav';
 import { studyTopics, type StudyEntry } from './studyReading';
 import consultations from './consultationReadings.json';
 import data from './practiceReadings.json';
@@ -13,14 +14,10 @@ import css from './PracticeGuide.module.css';
 
 type Card = (typeof data.readings)[number];
 const exercisePart = (c: Card) => c.id.startsWith(exerciseId + '-');
-const label = (area: string, lang: Language) =>
-  areas[area]?.[lang] ??
-  (lang === 'fr' ? 'Douleur et autres situations' : 'Pain and other conditions');
-const existingNeeds: Record<string, string> = {
-  assessment: 'assess',
-  referral: 'refer',
-  'follow-up': 'adapt',
-};
+const allQuestions = [...data.readings, ...consultations];
+export function PracticeStart({ lang }: { lang: Language }) {
+  return <ClinicalList lang={lang} items={allQuestions} start />;
+}
 const topicTerms: Record<string, string> = {
   bowel: 'SII IBS intestin irritable irritable bowel',
   jaw: 'TMD ATM mâchoire temporomandibulaire',
@@ -68,49 +65,52 @@ export function PracticeMatches({
           'can',
         ].includes(t),
     );
-  if (!tokens.length || normal(term) === 'first') return null;
-  const matches = data.readings.filter((c) => {
-    const words = normal(
+  if (!tokens.length) return null;
+  const scores = new Map<string, number>();
+  const matches = allQuestions.filter((c) => {
+    if (normal(term) === 'first')
+      return [c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'));
+    const title = normal([c.question.fr, c.question.en].join(' '));
+    const area = normal([label(c.area, 'fr'), label(c.area, 'en'), topicTerms[c.area]].join(' '));
+    const subject = normal(
       [
-        areas[c.area].fr,
-        areas[c.area].en,
-        topicTerms[c.area],
-        needs.find((n) => n.id === c.need)?.[lang],
-        c.question.fr,
-        c.question.en,
-        c.answer[lang],
-        c.action[lang],
-        c.caution[lang],
-        exercisePart(c) || c.id === exerciseId
-          ? 'exercice exercise activite physique physical activity'
-          : '',
+        title,
+        area,
+        c.id.startsWith(exerciseId) ? 'exercice exercise activite physique physical activity' : '',
         c.id === exerciseId + '-strength'
           ? 'force maximale resistance musculation strength training'
           : '',
       ].join(' '),
     );
-    return tokens.every((t) => words.includes(t.replace(/s$/, '')));
+    const text = normal(
+      [
+        subject,
+        ...needs.filter((n) => tasksFor(c).includes(n.id)).map((n) => n[lang]),
+        c.answer[lang],
+        'action' in c ? c.action[lang] + ' ' + c.caution[lang] : c.limits[lang],
+        ...c.sources.map((s) => ('issuer' in s ? s.issuer : s.title)),
+      ].join(' '),
+    );
+    const includes = (sentence: string) =>
+      tokens.every((t) =>
+        sentence.split(' ').some((w) => w.startsWith(t.length > 3 ? t.replace(/s$/, '') : t)),
+      );
+    if (!includes(text)) return false;
+    const exact = [c.question.fr, c.question.en].some((q) => normal(q) === normal(term));
+    scores.set(c.id, exact ? 0 : includes(subject) ? 1 : 2);
+    return true;
   });
   if (!matches.length) return null;
   return (
     <section data-practice-search="">
-      <Typography variant="h6" component="h2">
-        {lang === 'fr' ? 'En pratique' : 'In practice'}
-      </Typography>
-      {matches.map((c) => (
-        <Box
-          component={Link}
-          key={c.id}
-          onClick={onChoose}
-          to={practicePath(c.area, c.id)}
-          sx={{ display: 'block', py: 1.2, color: 'primary.main', minHeight: 44 }}
-        >
-          <Typography variant="body2" color="text.secondary">
-            {label(c.area, lang)}
-          </Typography>
-          {c.question[lang]}
-        </Box>
-      ))}
+      <ClinicalList
+        lang={lang}
+        items={matches}
+        match={scores}
+        title={lang === 'fr' ? 'En pratique' : 'In practice'}
+        term={term}
+        onChoose={onChoose}
+      />
     </section>
   );
 }
@@ -186,17 +186,13 @@ export default function PracticeGuide({
   const card = data.readings.find((c) => c.id === facet && c.area === area);
   const parent = first && card ? needs.find((n) => n.id === card.need) : undefined;
   const exercise = card && (exercisePart(card) || card.id === exerciseId);
-  const list = data.readings.filter(
-    (c) => (!area || c.area === area) && (!need || c.need === need.id),
+  const list = allQuestions.filter(
+    (c) => (!area || c.area === area) && (!need || tasksFor(c).includes(need.id)),
   );
-  const other = consultations.filter(
-    (c) => (!area || c.area === area) && (!need || existingNeeds[c.need] === need.id),
-  );
-  const needTopics = new Set([...list, ...other].map((c) => c.area));
+  const needTopics = new Set(list.map((c) => c.area));
   if (
     (area && !Object.prototype.hasOwnProperty.call(areas, area)) ||
     (facet && !need && !card) ||
-    (!area && !need) ||
     (need && !needTopics.size)
   )
     return (
@@ -228,7 +224,11 @@ export default function PracticeGuide({
     );
   const related =
     card?.studies.map((slug: string) => studyTopics().find((s) => s.slug === slug)!) ?? [];
-  const more = exercise ? list.filter((c) => exercisePart(c) && c !== card) : [];
+  const more = exercise
+    ? data.readings
+        .filter((c) => exercisePart(c) && c !== card)
+        .sort((a, b) => clinicalPriority(a.id).priority - clinicalPriority(b.id).priority)
+    : [];
   return (
     <div className={css.guide} data-practice-guide="">
       <div>
@@ -245,8 +245,12 @@ export default function PracticeGuide({
             exercisePart(card) &&
             crumb(practicePath(area, exerciseId), fr ? 'Activité physique' : 'Physical activity')}
         </nav>
+        {card && <ClinicalReturn lang={lang} />}
         <h2 className={css.heading}>
-          {card?.question[lang] ?? (area ? label(area, lang) : need?.[lang])}
+          {card?.question[lang] ??
+            (area
+              ? label(area, lang)
+              : (need?.[lang] ?? (fr ? 'Toutes les questions' : 'All questions')))}
         </h2>
       </div>
 
@@ -299,57 +303,37 @@ export default function PracticeGuide({
           </Link>
         </>
       ) : !area && need ? (
-        <div className={styles.panel}>
-          {Object.keys(areas)
-            .filter((a) => needTopics.has(a))
-            .map((a) => (
-              <Link key={a} to={practicePath(a, need.id)} className={styles.row}>
-                <span>{label(a, lang)}</span>
-                <Next />
-              </Link>
-            ))}
-          {other
-            .filter((c) => c.area === 'chronic-pain')
-            .map((c) => (
-              <Link
-                key={c.id}
-                to={discoveryPath(true, { goal: 'consultation', facet: c.id })}
-                className={styles.row}
-              >
-                <span>{c.question[lang]}</span>
-                <Next />
-              </Link>
-            ))}
-        </div>
+        <>
+          <div className={styles.panel}>
+            {Object.keys(areas)
+              .filter((a) => needTopics.has(a))
+              .map((a) => (
+                <Link key={a} to={practicePath(a, need.id)} className={styles.row}>
+                  <span>{label(a, lang)}</span>
+                  <Next />
+                </Link>
+              ))}
+          </div>
+          {needTopics.has('chronic-pain') && (
+            <ClinicalList
+              lang={lang}
+              items={list.filter((c) => c.area === 'chronic-pain')}
+              title={label('chronic-pain', lang)}
+            />
+          )}
+        </>
       ) : (
         <>
-          {list.length > 0 && (
-            <div>
-              <h3 className={css.sub}>
-                {need?.[lang] ?? (fr ? 'Questions de consultation' : 'Clinical questions')}
-              </h3>
-              {links(list.filter((c) => need || !exercisePart(c)))}
-            </div>
-          )}
-          {other.length > 0 && (
-            <div>
-              <h3 className={css.sub}>
-                {list.length ? (fr ? 'Autres situations' : 'Other situations') : need?.[lang]}
-              </h3>
-              <div className={styles.panel}>
-                {other.map((c) => (
-                  <Link
-                    key={c.id}
-                    to={discoveryPath(true, { area, goal: 'consultation', facet: c.id })}
-                    className={styles.row}
-                  >
-                    <span>{c.question[lang]}</span>
-                    <Next />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+          <ClinicalList
+            lang={lang}
+            items={list}
+            area={area}
+            first={need ? 'need' : undefined}
+            title={
+              need?.[lang] ??
+              (area ? (fr ? 'Questions de consultation' : 'Clinical questions') : undefined)
+            }
+          />
           {need && (
             <Link className={styles.all} to={discoveryPath(true, { area })}>
               {fr ? 'Toutes les questions du thème' : 'All questions on this topic'}

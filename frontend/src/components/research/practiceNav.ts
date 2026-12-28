@@ -1,4 +1,4 @@
-import { discoveryPath, routes, tagged, type Language } from './discovery';
+import { areas, discoveryPath, routes, tagged, type Language } from './discovery';
 
 export const needs = [
   {
@@ -34,6 +34,33 @@ export const needs = [
 ];
 
 export const exerciseId = 'fibromyalgia-exercise';
+
+const existing: Record<string, string> = {
+  assessment: 'assess',
+  referral: 'refer',
+  'follow-up': 'adapt',
+};
+
+// Several questions support more than one consultation task. The source
+// record and its original navigation remain unchanged.
+const also: Record<string, string[]> = {
+  'migraine-consider-prevention': ['treat'],
+  'fibromyalgia-medicine-review': ['adapt'],
+  'consultation-fibromyalgia-self-hypnosis': ['treat'],
+  'consultation-hip-exercise': ['treat'],
+  'arthritis-back-pain': ['refer'],
+  'back-pain-return-to-work': ['refer'],
+};
+export function tasksFor(c: { id: string; need: string }) {
+  return [existing[c.need] ?? c.need, ...(also[c.id] ?? [])];
+}
+
+export function areaLabel(area: string, lang: Language) {
+  return (
+    areas[area]?.[lang] ??
+    (lang === 'fr' ? 'Douleur chronique et autres situations' : 'Chronic pain and other conditions')
+  );
+}
 
 export function practicePath(area: string, facet: string, first?: string) {
   return discoveryPath(true, { area, goal: 'practice', facet, first });
