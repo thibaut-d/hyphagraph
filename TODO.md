@@ -7364,7 +7364,8 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 19,598 active relations, 1,049 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-220/verifie.csv`.
   - PMIDs: 35718532, 35675616, 35642461, 35641437, 35636518, 35635651, 35588467, 35583389, 35532971, 35531738.
-- [ ] PAIN-MA-221 Restore the COVID-19 severity lost by entity resolution in PAIN-MA-204 (source 38047738).
+- [x] PAIN-MA-221 Restore the COVID-19 severity lost by entity resolution in PAIN-MA-204 (source 38047738).
+  - Owner: Claude Code (Opus 5.5), asked by Thibaut | Status: done | Claimed: 2026-12-28T22:58:58Z
   - Problem: entity resolution merged `moderate-covid-19` and `severe-covid-19` into `covid-19`. The
     two disease-activity relations of 38047738 (RR 1.19 and 1.30 for IBS) now have the same agent and
     identical scope, so the reader cannot tell them apart or from the overall COVID-19 relation. The
@@ -7384,6 +7385,21 @@ The remaining 825 older sources are not batched yet.
     also has plain adverse-event rows; seriousness survives only in `outcome_measure`. Add
     `subgroup.target.seriousness` = serious to those three revisions.
   - Also PAIN-MA-237: the same merge for the serious adverse events row of 28717941.
+  - Done 2026-12-29 (Claude Code, Opus 5.5). Checked every admitted relation whose drafted slug carried a
+    severity, seriousness or setting qualifier that entity resolution could merge (215 relations, all batches,
+    from `verifie.csv`; scan in `.temp/pain-ma/PAIN-MA-221-scan.json`). On the demo, 54 still use the qualified
+    entity (aquatic and land-based exercise were not merged), 158 already carry the `subgroup.*` key (including
+    the PAIN-MA-210, 233 and 237 rows and the mild and severe COVID-19 rows of 38047738), 1 is rejected, and 2
+    lacked it: the moderate COVID-19 row of 38047738 and the moderate depressive episode row of 39166955
+    (PAIN-MA-108).
+  - Those two got a new revision with `subgroup.agent.severity` / `subgroup.target.severity` = moderate and a
+    note citing this item (old revisions kept; script and undo register in `.temp/pain-ma/PAIN-MA-221/`),
+    after a rolled-back preview and a demo backup (`hyphagraph-20261228T231406Z-pre-pain-ma-221.dump`).
+    Read back: both current revisions carry the key and their 2 roles. Readings warmed.
+  - The brief rule (qualifier in a slug must also be a `subgroup.*` key) was already in
+    `batch-tools/nopmc-brief.py` and `agent-prompt.txt`.
+  - Not in scope: merges that change the measured concept (abdominal-pain -> pain, monthly-migraine-days ->
+    migraine, jaw-function -> function) are a separate question, already noted for PAIN-MA-119.
 - [x] PAIN-MA-222 Review 10 endometriosis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T20:50:37Z | Done: 2026-12-26T20:58:24Z
   - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-222/BRIEF.md` (endometriosis brief as in
