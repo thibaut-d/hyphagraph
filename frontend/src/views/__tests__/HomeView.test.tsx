@@ -10,12 +10,16 @@ import * as entitiesApi from "../../api/entities";
 import * as sourcesApi from "../../api/sources";
 import * as relationsApi from "../../api/relations";
 import { getSuggestions } from "../../api/search";
+import { readings } from "../../components/research/practiceReadings.json";
 import { listEntityTerms } from "../../api/entityTerms";
 
 vi.mock("../../api/entities");
 vi.mock("../../api/sources");
 vi.mock("../../api/relations");
-vi.mock("../../api/search");
+vi.mock("../../api/search", async (importOriginal) => ({
+  ...await importOriginal<typeof import("../../api/search")>(),
+  getSuggestions: vi.fn(),
+}));
 vi.mock("../../api/entityTerms", () => ({ listEntityTerms: vi.fn(async () => []) }));
 vi.mock("../../api/physicianExamples", () => ({ listPhysicianExamples: async () => [] }));
 const authState = vi.hoisted(() => ({ user: null as null | { is_superuser: boolean } }));
@@ -188,6 +192,26 @@ describe("HomeView", () => {
       }
     },
   );
+
+  it.each(["fr", "en"] as const)("keeps long %s questions searchable without concept requests", async (lang) => {
+    const card = readings.find((c) => c.id === "regional-pain-explain")!;
+    const query = card.question[lang];
+    expect(Array.from(query).length).toBeGreaterThan(100);
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({ items: [], total: 1, limit: 1, offset: 0 });
+    const { container } = renderView("/?mode=physician&clinicalLevel=general&q=" + encodeURIComponent(query));
+    const row = () => container.querySelector('[data-question="regional-pain-explain"]');
+    await waitFor(() => expect(row()).toBeVisible());
+    expect(screen.getByRole("searchbox")).toHaveValue(query);
+    expect(getSuggestions).not.toHaveBeenCalled();
+    expect(entitiesApi.listEntities).not.toHaveBeenCalledWith(expect.objectContaining({ search: query }));
+  });
+
+  it("keeps the complete 100-code-point prefix for suggestions", async () => {
+    const query = "a".repeat(99) + "🔎";
+    vi.mocked(getSuggestions).mockResolvedValue({ query, suggestions: [] });
+    renderView("/?q=" + encodeURIComponent(query));
+    await waitFor(() => expect(getSuggestions).toHaveBeenCalledWith(query, ["entity"], 12));
+  });
 
   it("keeps a topic selected before search debounce completes", async () => {
     const {slug,entity}=studyTopics()[0];

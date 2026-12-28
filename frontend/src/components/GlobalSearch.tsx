@@ -13,7 +13,7 @@ import {
   Paper,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
-import { getSuggestions, SearchSuggestion } from "../api/search";
+import { getSuggestions, SearchSuggestion, suggestionQueryState } from "../api/search";
 import { useDebounce } from "../hooks/useDebounce";
 
 /**
@@ -32,11 +32,16 @@ export function GlobalSearch() {
 
   // Debounce input to reduce API calls
   const debouncedQuery = useDebounce(inputValue, 300);
+  const activeQuery =
+    inputValue === debouncedQuery && suggestionQueryState(inputValue) === "eligible"
+      ? inputValue
+      : "";
 
   // Fetch suggestions when debounced query changes
   useEffect(() => {
-    if (!debouncedQuery || debouncedQuery.length < 3) {
+    if (!activeQuery) {
       setSuggestions([]);
+      setLoading(false);
       return;
     }
 
@@ -45,7 +50,7 @@ export function GlobalSearch() {
     const fetchSuggestions = async () => {
       setLoading(true);
       try {
-        const response = await getSuggestions(debouncedQuery, undefined, 10, controller.signal);
+        const response = await getSuggestions(activeQuery, undefined, 10, controller.signal);
         if (!controller.signal.aborted) {
           setSuggestions(response.suggestions);
         }
@@ -63,7 +68,7 @@ export function GlobalSearch() {
 
     fetchSuggestions();
     return () => controller.abort();
-  }, [debouncedQuery]);
+  }, [activeQuery]);
 
   const handleSelect = useCallback(
     (_event: React.SyntheticEvent, value: string | SearchSuggestion | null) => {
@@ -121,7 +126,7 @@ export function GlobalSearch() {
   return (
     <Autocomplete
       freeSolo
-      open={open && suggestions.length > 0}
+      open={open && !!activeQuery && suggestions.length > 0}
       onOpen={() => setOpen(true)}
       onClose={() => setOpen(false)}
       options={suggestions}

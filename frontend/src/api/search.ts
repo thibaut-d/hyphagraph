@@ -100,6 +100,14 @@ export function search(filters: SearchFilters): Promise<SearchResponse> {
   });
 }
 
+// Start typeahead at three characters. SearchSuggestionRequest caps the prefix
+// at 100 Unicode code points, which can occupy more than 100 UTF-16 code units.
+export function suggestionQueryState(query: string) {
+  const length = Array.from(query).length;
+  if (length < 3) return "short";
+  return length > 100 ? "long" : "eligible";
+}
+
 /**
  * Get autocomplete suggestions for search query.
  */

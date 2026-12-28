@@ -20,7 +20,7 @@ import Search from '@mui/icons-material/SearchRounded';
 import Clear from '@mui/icons-material/CloseRounded';
 import Filter from '@mui/icons-material/FilterListRounded';
 import Next from '@mui/icons-material/ChevronRightRounded';
-import { getSuggestions } from '../api/search';
+import { getSuggestions, suggestionQueryState } from '../api/search';
 import { listEntityTerms } from '../api/entityTerms';
 import { listEntities } from '../api/entities';
 import { listSources } from '../api/sources';
@@ -141,7 +141,9 @@ function ResearchHome() {
   const entities = useAsyncResource({
     deps: [query, language, consultation],
     load: async () => {
-      if (query.length >= 3) {
+      const state = suggestionQueryState(query);
+      if (state === 'long') return { query, consultation, items: [], namesMissing: false };
+      if (state === 'eligible') {
         const { suggestions } = await getSuggestions(query, ['entity'], 12);
         const distinct = new Map<string, string>();
         for (const entry of suggestions)
