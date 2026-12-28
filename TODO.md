@@ -2895,12 +2895,16 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   eligibility review for the 480 candidates and the records outside selection,
   especially 719 secondary matches. Check full texts for unresolved cases and
   cross-check other databases before claiming comprehensive coverage.
-- [ ] PAIN-MA-5 `backend/scripts/ingest.py:218` Only 184 selected sources have
+- [x] PAIN-MA-5 `backend/scripts/ingest.py:218` Only 184 selected sources have
   current relations (1,429 relations). Screen the 2,710 with no staged relation
   before extraction. Process by source ID and restrict admission to the new
   staged IDs. Reconcile residual and partial extractions, including the 147
   pending relations. PMID 22739992 already has five pending and none admitted.
   Check overlaps such as 27849389 and 23284879 before reusing trial results.
+  - Closed 2026-12-29 (Claude Code, Opus 5.5): superseded. Batches PAIN-MA-70 to PAIN-MA-304 put every
+    corpus source without an admitted relation through a reviewed batch (check against the demo after
+    PAIN-MA-302: 0 such sources outside a TODO batch). 22739992 now has 5 current relations and no
+    pending proposal. Remaining pending proposals are tracked in PAIN-MA-11.
 - [ ] PAIN-MA-6 `backend/app/llm/spend.py:13` Only Anthropic usage is metered.
   Before a paid bulk run, confirm the spending limit and account for every
   enabled provider, including retries, or use a provider-side hard limit.
@@ -2943,6 +2947,10 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   no sufficiently clear proposal during the rule-based pass, and 23 require
   more specific roles, full text or review-version reconciliation. These
   states do not establish an absence of evidence.
+  - State on 2026-12-29 (Claude Code, Opus 5.5, read on the demo): 892 relation proposals created on
+    2026-12-01 to 04 are still `PENDING` in `staged_extractions`, on 215 sources; 8 of these sources have no
+    admitted relation (they went through a later batch, which admitted none). 40359286 holds 3 of them
+    (PAIN-MA-38). Approve, reject or archive each against its source's current relations.
 - [x] PAIN-MA-12 Screened 2,535 sources in five lots of 500 and one of 35.
   Staged 60 verified proposals across 57 sources and admitted 55 on 53 sources.
   Five proposals remain pending. The other abstracts require further reading,
@@ -2952,7 +2960,7 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   69 sources initially in review. Admitted 10 unchanged proposals and nine
   corrected replacements. Closed 12 incorrectly attributed proposals and
   superseded nine originals. 47 proposals remain pending.
-- [ ] PAIN-MA-14 The first pass has left 2,532 corpus sources without an
+- [x] PAIN-MA-14 The first pass has left 2,532 corpus sources without an
   admitted relation, including 43 with pending proposals. Continue source
   reading and resolve the remaining ambiguities. Use
   `.temp/pain-ma/sol-remaining-register.csv` for current per-source state and
@@ -2961,6 +2969,9 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   new graph relations across 72 sources. The shared weekly meter read
   41% before the run and 42% after the first pass, admission and review.
   No separately billed API calls.
+  - Closed 2026-12-29 (Claude Code, Opus 5.5): superseded by batches PAIN-MA-70 to PAIN-MA-304, which
+    reviewed every source left without a relation; 532 sources stay without relation, each with its reason
+    in its batch entry. Remaining pending proposals are tracked in PAIN-MA-11.
 - [x] PAIN-MA-15 Sol Medium follow-up. Corrected and replaced 36 pending
   proposals, preserving original records and marking them superseded. Added
   25 relations from 21 additional publications. Verified 61 exact passages,
@@ -2969,9 +2980,11 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   API charges. Register and relation IDs are in
   `.temp/pain-ma/sol-followup-register.csv` and
   `.temp/pain-ma/sol-followup-relations.csv`.
-- [ ] PAIN-MA-16 After PAIN-MA-34, 2,305 selected sources still lack an
+- [x] PAIN-MA-16 After PAIN-MA-34, 2,305 selected sources still lack an
   admitted relation. Continue reading the source queue and reconcile
   overlapping review versions and estimates requiring full text.
+  - Closed 2026-12-29 (Claude Code, Opus 5.5): superseded by batches PAIN-MA-70 to PAIN-MA-304 (see
+    PAIN-MA-14); review-version overlaps were handled per batch under the version rule.
 - [x] PAIN-MA-17 Admitted and verified 51 relations from 50 sources with Sol
   Medium, including five corrections to earlier proposals and one correction
   during this run. Preserved the six superseded proposals in the review
@@ -2988,10 +3001,12 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   See `.temp/pain-ma/sol-500-second-outcome.csv`,
   `.temp/pain-ma/sol-500-second-register.csv` and
   `.temp/pain-ma/sol-500-second-final.csv`.
-- [ ] PAIN-MA-19 Resolve the remaining pelvic-pain proposal for PMID 39862640.
+- [x] PAIN-MA-19 Resolve the remaining pelvic-pain proposal for PMID 39862640.
   The journal lists the pelvic-pain plot as Figure 1. Its public preview
   did not expose the plot values. Obtain the plot or a correction and check
   whether the reported p-value tests heterogeneity before admitting the contrast.
+  - Closed 2026-12-29 (Claude Code, Opus 5.5): no pending proposal remains for 39862640 on the demo
+    (8 current relations). The open check of its P values against the forest plots stays in PAIN-MA-39.
 - [x] PAIN-MA-20 Screened 500 further sources with Sol Medium and admitted
   66 relations from 66 sources. Checked the exact passage for every
   admission and read four relations through the public API. The weekly
@@ -3003,10 +3018,11 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   already had a relation in PAIN-MA-20. The 500-source lot now has 98
   admitted relations. See `.temp/pain-ma/sol-500-third-multi-register.csv`
   and `.temp/pain-ma/sol-500-third-multi-final.csv`.
-- [ ] PAIN-MA-22 Continue the multi-outcome pass for the rest of the
+- [x] PAIN-MA-22 Continue the multi-outcome pass for the rest of the
   500-source lot. Verify distinct results, comparators and populations
   against their evidence passages, including neutral findings and harms.
   Covered within the corpus-wide review in PAIN-MA-25.
+  - Closed 2026-12-29 (Claude Code, Opus 5.5): duplicate; the completeness recheck stays open in PAIN-MA-25.
 - [x] PAIN-MA-23 `backend/app/services/extraction_canonicalizer.py:97`
   Same-role findings with the same polarity were deduplicated across distinct
   populations, comparators and timeframes. Include applicability qualifiers
