@@ -58,6 +58,11 @@ const also: Record<string, string[]> = {
   'back-pain-neck-urgent': ['assess'],
   'chronic-pain-opioids-taper': ['treat'],
   'regional-pain-work-plan': ['refer'],
+  'regional-pain-care-while-waiting': ['refer'],
+  'pelvic-urgent-lower-pain': ['assess'],
+  'migraine-aura-contraception': ['assess'],
+  'chronic-pain-medicines-check': ['adapt'],
+  'fatigue-immobility-checks': ['adapt'],
 };
 export function tasksFor(c: { id: string; need: string }) {
   return [existing[c.need] ?? c.need, ...(also[c.id] ?? [])];

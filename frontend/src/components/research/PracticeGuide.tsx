@@ -26,6 +26,16 @@ const allQuestions = [...data.readings, ...consultations];
 export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
+const decisionTerms: Record<string, string> = {
+  'fatigue-immobility-checks': 'alitement immobilité bedbound immobility',
+  'regional-pain-care-while-waiting': 'attente waiting',
+  'migraine-daily-prevention': 'hygiène de vie lifestyle',
+  'migraine-aura-contraception': 'contraception contraceptif birth control',
+  'migraine-cycle-pattern': 'cataméniale menstruelle menstrual',
+  'chronic-pain-medicines-check': 'polymédication polypharmacy',
+  'chronic-pain-care-coordination': 'coordination',
+  'pelvic-return-of-pain': 'récidive rechute recurrence flare',
+};
 const topicTerms: Record<string, string> = {
   bowel: 'SII IBS intestin irritable irritable bowel',
   jaw: 'TMD ATM mâchoire temporomandibulaire',
@@ -90,6 +100,7 @@ export function PracticeMatches({
       [
         title,
         area,
+        decisionTerms[c.id],
         c.id.startsWith(exerciseId) ? 'exercice exercise activite physique physical activity' : '',
         c.id === exerciseId + '-strength'
           ? 'force maximale resistance musculation strength training'

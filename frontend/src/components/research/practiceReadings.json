@@ -3666,6 +3666,791 @@
         "antibiotics"
       ],
       "revision": "9acc46be3eef0420b0efb5f73e208dfbb60da5fe87a4692bc2e517c50e104086"
+    },
+    {
+      "id": "fatigue-initial-workup",
+      "area": "fatigue",
+      "need": "assess",
+      "question": {
+        "fr": "Quel bilan initial proposer chez un adulte quand on soupçonne un syndrome de fatigue chronique ?",
+        "en": "What initial assessment is appropriate for an adult with suspected chronic fatigue syndrome?"
+      },
+      "answer": {
+        "fr": "Rechercher d’abord une autre explication à la fatigue. Aucun examen ne confirme à lui seul un syndrome de fatigue chronique.",
+        "en": "First look for other explanations for the fatigue. No single test can confirm chronic fatigue syndrome."
+      },
+      "action": {
+        "fr": "Reprendre les antécédents et les médicaments, explorer le sommeil et l’humeur, puis examiner la personne. Rechercher notamment une anémie ou un ralentissement de la thyroïde. Le guide britannique NICE cite aussi le dosage des réserves en fer, le bilan du foie et le dépistage de la maladie cœliaque, liée au gluten.",
+        "en": "Review the medical history and medicines, ask about sleep and mood, and examine the person. Check for causes such as anaemia or an underactive thyroid. UK guidance from NICE also lists tests of iron stores, liver function and screening for coeliac disease, a condition triggered by gluten."
+      },
+      "caution": {
+        "fr": "Ces exemples ne couvrent pas tout le bilan. Adapter les examens complémentaires au contexte, par exemple les tests d’anticorps en cas d’antécédent infectieux.",
+        "en": "These examples are not a complete work-up. Tailor further tests to the clinical history, for example antibody testing when a previous infection is relevant."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Asthénie (fatigue) : la consultation médicale et le traitement",
+          "edition": "2026",
+          "url": "https://www.ameli.fr/assure/sante/themes/asthenie-fatigue/consultation-medicale-traitement",
+          "locator": {
+            "fr": "La consultation pour asthénie · 7 août 2026",
+            "en": "Consultation for fatigue · La consultation pour asthénie · 7 August 2026"
+          }
+        },
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=11",
+          "locator": {
+            "fr": "Suspicion et absence de test diagnostique · § 1.2.1, p. 11",
+            "en": "Suspecting ME/CFS, absence of a diagnostic test · § 1.2.1, p. 11"
+          }
+        },
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=12",
+          "locator": {
+            "fr": "Suspicion, évaluation clinique · § 1.2.3, p. 12",
+            "en": "Suspecting ME/CFS, medical assessment · § 1.2.3, p. 12"
+          }
+        },
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=13",
+          "locator": {
+            "fr": "Suspicion, suite du bilan et examens ciblés · § 1.2.3, p. 13",
+            "en": "Suspecting ME/CFS, investigations to exclude other diagnoses · § 1.2.3, p. 13"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "89b393118fc674c690f70d99086cdcd8b42461d671c37976e5c8a03d6c73060b"
+    },
+    {
+      "id": "fatigue-daily-living-aids",
+      "area": "fatigue",
+      "need": "adapt",
+      "question": {
+        "fr": "Quand proposer des aides techniques à domicile dans le syndrome de fatigue chronique ?",
+        "en": "When should aids at home be considered for someone with chronic fatigue syndrome?"
+      },
+      "answer": {
+        "fr": "Dès que la personne a besoin d’aide chez elle, évaluer ce qui limite son autonomie. Le guide britannique NICE propose d’envisager du matériel adapté dès les formes modérées.",
+        "en": "Assess what limits independence as soon as the person needs support at home. UK guidance from NICE suggests considering equipment for people with moderate, severe or very severe illness."
+      },
+      "action": {
+        "fr": "Demander comment elle passe du lit au fauteuil, se lave, accède aux toilettes ou utilise les escaliers. Repérer les risques de chute et vérifier quels aménagements sont possibles dans son logement.",
+        "en": "Ask how the person moves from bed to chair, washes, reaches the toilet and manages stairs. Identify fall risks and check which adaptations are feasible in the home."
+      },
+      "caution": {
+        "fr": "Peser avec elle les avantages et les risques d’un fauteuil roulant ou d’un monte-escalier selon ses besoins. Inscrire les aides retenues dans le plan de soins et organiser leur mise à disposition sans délai.",
+        "en": "Weigh the benefits and risks of options such as a wheelchair or stairlift with the person. Record agreed aids in the care plan and arrange prompt access to those identified in the needs assessment."
+      },
+      "sources": [
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=25",
+          "locator": {
+            "fr": "Préserver l’autonomie · § 1.8.5, p. 25",
+            "en": "Maintaining independence · § 1.8.5, p. 25"
+          }
+        },
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=26",
+          "locator": {
+            "fr": "Aides et aménagements · § 1.8.8–1.8.9, p. 26",
+            "en": "Aids and adaptations · § 1.8.8–1.8.9, p. 26"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "515231417d17484fa828508ae786a712b318811598aa7a03c9ea833bcf024c0a"
+    },
+    {
+      "id": "fatigue-immobility-checks",
+      "area": "fatigue",
+      "need": "assess",
+      "question": {
+        "fr": "Quelles complications rechercher chez une personne atteinte du syndrome de fatigue chronique qui reste longtemps immobile ?",
+        "en": "What complications should be checked for when someone with chronic fatigue syndrome spends long periods immobile?"
+      },
+      "answer": {
+        "fr": "À chaque contact, rechercher les zones de peau exposées aux plaies de pression, appelées escarres. Évaluer aussi la possibilité d’un caillot dans une veine profonde et le risque de rétractions qui limitent les mouvements des articulations.",
+        "en": "At each contact, check which areas of skin are at risk of pressure sores. Assess for a blood clot in a deep vein and for the risk of tissues tightening and restricting joint movement."
+      },
+      "action": {
+        "fr": "Expliquer à la personne et, si nécessaire, à ses proches comment repérer et prévenir ces complications. Revoir avec eux l’aide nécessaire pour changer de position au lit ou passer au fauteuil.",
+        "en": "Explain to the person and, where appropriate, their carers how to recognise and prevent these complications. Review the support needed to change position in bed or move from bed to chair."
+      },
+      "caution": {
+        "fr": "Le guide britannique NICE prévoit cette surveillance en cas d’immobilité prolongée, mais aussi dans toute forme sévère ou très sévère de la maladie.",
+        "en": "UK guidance from NICE calls for these checks during prolonged immobility and also in anyone with severe or very severe illness."
+      },
+      "sources": [
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=37",
+          "locator": {
+            "fr": "Fonction physique et mobilité · § 1.12.6–1.12.8, p. 37",
+            "en": "Physical functioning and mobility · § 1.12.6–1.12.8, p. 37"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "3b9c2deec98fefd57154b5371eadb4f04941c93deec8be8bcfa2a34298cca153"
+    },
+    {
+      "id": "regional-pain-explain",
+      "area": "regional-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Comment expliquer une douleur intense après une blessure mineure à un adulte atteint d’un syndrome douloureux régional complexe ?",
+        "en": "How can I explain to an adult with complex regional pain syndrome why pain can be so severe after a minor injury?"
+      },
+      "answer": {
+        "fr": "Reconnaître que la douleur est réelle. Expliquer que le système nerveux peut amplifier les signaux douloureux. Même une blessure légère peut précéder ce syndrome, dont les mécanismes restent mal compris.",
+        "en": "Acknowledge that the pain is real. Explain that the nervous system can amplify pain signals. Even a minor injury can precede this condition, and the mechanisms are still poorly understood."
+      },
+      "action": {
+        "fr": "Partir des changements observés par la personne, comme un gonflement ou une main plus chaude ou plus froide. Expliquer comment les soins visent à soulager la douleur et à retrouver l’usage du membre.",
+        "en": "Start with changes the person has noticed, such as swelling or a hand that feels warmer or colder. Describe how care aims to relieve pain and restore use of the limb."
+      },
+      "caution": {
+        "fr": "L’évolution est souvent favorable, mais le délai varie. Éviter de promettre une date de guérison. Chez certaines personnes, la douleur ou la gêne persistent.",
+        "en": "Many people improve, but the timing varies. Avoid promising recovery by a specific date. Some people continue to have pain or difficulty using the limb."
+      },
+      "sources": [
+        {
+          "title": "SFETD · Recommandations de Lille · 10.3166/dea-2019-0074",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=6",
+          "locator": {
+            "fr": "p. 160, « Prise en charge éducative » et tableau 3, information à donner aux patients. Voir aussi p. 159 sur l’évolution.",
+            "en": "p. 160, patient education and Table 3 on information for patients. See also p. 159 on the course of the condition."
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "European Pain Federation · EFIC 10.1002/ejp.1362",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=6",
+          "locator": {
+            "fr": "p. 646, section 3.4, standard 8, information sur les causes, l’évolution et les soins.",
+            "en": "p. 646, section 3.4, standard 8, information on causes, course and treatment."
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "Royal College of Physicians · Complex regional pain syndrome in adults",
+          "url": "https://www.rcp.ac.uk/media/4uijppdz/complex-regional-pain-syndrome-in-adults-second-edition_0.pdf#page=11",
+          "locator": {
+            "fr": "p. 1, introduction, intensité du traumatisme et reconnaissance de la douleur. Voir p. 3, « Treatment approach ».",
+            "en": "p. 1, Introduction, injury severity and acknowledging pain. See p. 3, Treatment approach."
+          },
+          "edition": "2018"
+        }
+      ],
+      "studies": [],
+      "revision": "717fd2dd511669070cf479c7b5adb0c55f05c97b1d4436e75667c5eeae3db990"
+    },
+    {
+      "id": "regional-pain-care-while-waiting",
+      "area": "regional-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment suivre en ville un adulte atteint d’un syndrome douloureux régional complexe en attendant la consultation douleur ?",
+        "en": "How should I follow up an adult with complex regional pain syndrome while they wait for a pain clinic appointment?"
+      },
+      "answer": {
+        "fr": "Le médecin traitant coordonne le suivi. Le guide britannique conseille des consultations régulières pendant l’attente pour soulager la douleur. Si une rééducation est indiquée, l’organiser avec le kinésithérapeute sans attendre ce rendez-vous.",
+        "en": "The primary care clinician coordinates care. UK guidance recommends regular reviews for pain relief while the person waits. If rehabilitation is indicated, arrange it with the physiotherapist before the specialist visit."
+      },
+      "action": {
+        "fr": "Reprendre avec la personne les consignes déjà reçues. Si elles se contredisent, contacter les professionnels concernés pour clarifier le programme. En cas de difficulté, solliciter un avis à distance de la structure douleur si elle le propose.",
+        "en": "Go through the advice the person has received. If instructions conflict, contact the clinicians involved to clarify the plan. If difficulties arise, ask the pain service for remote advice where available."
+      },
+      "caution": {
+        "fr": "Si les symptômes s’aggravent, réévaluer la situation et solliciter une équipe pluridisciplinaire sans attendre la date prévue.",
+        "en": "If symptoms worsen, reassess the situation and seek help from a multidisciplinary team without waiting for the scheduled visit."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=6",
+          "locator": {
+            "fr": "p. 6, « Le niveau 1 », coordination et appui à distance. Voir aussi p. 2 et 3, points 5 à 7.",
+            "en": "p. 6, Level 1, coordinating care and remote advice. See also pp. 2–3, points 5–7."
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "SFETD · Recommandations de Lille · 10.3166/dea-2019-0074",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=3",
+          "locator": {
+            "fr": "p. 157, tableau 1, recommandations 8a et 9a à 9c, rééducation en ville et aggravation.",
+            "en": "p. 157, Table 1, recommendations 8a and 9a–9c, community rehabilitation and worsening symptoms."
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "Royal College of Physicians · Complex regional pain syndrome in adults",
+          "url": "https://www.rcp.ac.uk/media/4uijppdz/complex-regional-pain-syndrome-in-adults-second-edition_0.pdf#page=18",
+          "locator": {
+            "fr": "p. 8, « Primary care », suivi pendant l’attente et communication entre soignants.",
+            "en": "p. 8, Primary care, review while waiting and communication between clinicians."
+          },
+          "edition": "2018"
+        }
+      ],
+      "studies": [],
+      "revision": "783d08e25a7815bb055764b49effd55263886f849edcdc6801c5c1c975c9c1c8"
+    },
+    {
+      "id": "regional-pain-distress",
+      "area": "regional-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Quand proposer un soutien psychologique si un adulte atteint d’un syndrome douloureux régional complexe redoute le moindre contact ?",
+        "en": "When should I offer psychological support to an adult with complex regional pain syndrome who fears even light touch?"
+      },
+      "answer": {
+        "fr": "Proposer un avis auprès d’un psychologue ou d’un psychiatre si le contact provoque une peur intense ou si la personne présente une anxiété, une humeur dépressive ou une détresse.",
+        "en": "Offer an assessment by a psychologist or psychiatrist if the person has an intense fear of being touched or experiences anxiety, low mood or distress."
+      },
+      "action": {
+        "fr": "Distinguer la douleur ressentie à l’effleurement de la peur de ce contact. Demander quels gestes la personne évite et comment cela affecte ses relations. Revenir sur ces difficultés au cours du suivi.",
+        "en": "Distinguish pain caused by light touch from fear of being touched. Ask which activities the person avoids and how this affects relationships. Revisit these concerns during follow-up."
+      },
+      "caution": {
+        "fr": "En cas de stress post-traumatique ou d’isolement social majeur, les recommandations françaises jugent cet avis nécessaire. Poursuivre aussi le suivi médical du membre et de la douleur.",
+        "en": "French guidance considers this assessment necessary if there is post-traumatic stress or severe social isolation. Continue medical care for the affected limb and the pain alongside psychological support."
+      },
+      "sources": [
+        {
+          "title": "SFETD · Recommandations de Lille · 10.3166/dea-2019-0074",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=3",
+          "locator": {
+            "fr": "p. 157 et 158, tableau 1, recommandations 13c, 13d, 14a et 14b. Voir p. 159, tableau 2, sensibilité, et p. 161, prise en charge psychologique.",
+            "en": "pp. 157–158, Table 1, recommendations 13c, 13d, 14a and 14b. See p. 159, Table 2, sensory signs, and p. 161 on psychological care."
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "European Pain Federation · EFIC 10.1002/ejp.1362",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=7",
+          "locator": {
+            "fr": "p. 647, section 3.7, standards 16 et 17, repérage de la détresse et soutien psychologique.",
+            "en": "p. 647, section 3.7, standards 16 and 17, identifying and treating distress."
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "e1d71aec2d6fbefe285244aba0c815937c0691256b69e6ba611470e8fa91256c"
+    },
+    {
+      "id": "migraine-daily-prevention",
+      "area": "migraine",
+      "need": "treat",
+      "question": {
+        "fr": "Quelles habitudes proposer pour prévenir les migraines sans médicament ?",
+        "en": "Which everyday habits can help prevent migraine without medication?"
+      },
+      "answer": {
+        "fr": "L’Assurance Maladie recommande notamment un sommeil suffisant à horaires réguliers et une activité d’endurance régulière, comme la marche rapide ou le vélo.",
+        "en": "French national health insurance guidance recommends getting enough sleep at regular times and taking regular endurance exercise, such as brisk walking or cycling."
+      },
+      "action": {
+        "fr": "Reprendre avec la personne les circonstances des crises. Les horaires de sommeil changent-ils en fin de semaine ? Des repas sont-ils sautés ? Discuter de repas réguliers, d’une hydratation suffisante et de moments de détente si le stress intervient.",
+        "en": "Ask about the circumstances around attacks. Do sleep patterns change at weekends? Are meals sometimes missed? Discuss regular meals, adequate hydration and ways to relax if stress is a factor."
+      },
+      "caution": {
+        "fr": "Les facteurs déclenchants varient selon les personnes. Éviter les régimes d’exclusion systématiques. Ces mesures peuvent accompagner un traitement antimigraineux.",
+        "en": "Triggers differ from person to person. Avoid routinely cutting out foods. These measures can be used alongside migraine treatment."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Migraine : consultation médicale et traitement",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "locator": {
+            "fr": "« Le traitement de la crise migraineuse », « Éliminer, si possible, les facteurs déclenchant un épisode de migraine »",
+            "en": "Treating a migraine attack, reducing identified triggers where possible"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Assurance Maladie · Migraine : symptômes, facteurs déclenchants et évolution",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/symptomes-facteurs-declenchants-evolution",
+          "locator": {
+            "fr": "« Les facteurs déclenchant une crise de migraine », variations du rythme de vie",
+            "en": "Migraine triggers, changes in daily routine"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "4b5ee3d0e901a14a962efd32c67b827cc7c0b49c3e25955abfaf0168dcf76189"
+    },
+    {
+      "id": "migraine-aura-contraception",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Une pilule combinée est-elle possible en cas de migraine avec aura ?",
+        "en": "Can someone with migraine with aura use the combined pill?"
+      },
+      "answer": {
+        "fr": "Non. En France, la Haute Autorité de santé indique que la pilule associant un œstrogène et un progestatif est contre-indiquée en cas de migraine avec aura, quel que soit l’âge.",
+        "en": "No. In France, the national health authority lists migraine with aura as a contraindication to pills containing both an oestrogen and a progestogen, regardless of age."
+      },
+      "action": {
+        "fr": "Avant de choisir une contraception, préciser si les crises comportent une aura, par exemple des phénomènes visuels transitoires comme des points lumineux. En cas d’aura confirmée, discuter d’une méthode progestative seule ou d’une autre contraception adaptée.",
+        "en": "Before choosing contraception, ask about aura, such as temporary visual symptoms like bright spots. If aura is confirmed, discuss a progestogen-only method or another suitable contraceptive option."
+      },
+      "caution": {
+        "fr": "Les pilules progestatives ont leurs propres contre-indications. En l’absence d’aura, l’âge et les autres facteurs de risque restent à examiner.",
+        "en": "Progestogen-only pills have their own contraindications. Even without aura, age and other risk factors still need to be considered."
+      },
+      "sources": [
+        {
+          "title": "HAS · Contraception hormonale orale : dispensation en officine",
+          "url": "https://www.has-sante.fr/jcms/c_1720982/fr/contraceptifs-oraux-estroprogestatifs-preferez-les-pilules-de-1re-ou-2e-generation",
+          "locator": {
+            "fr": "« Contre-indications », « Progestatifs seuls » et « Estroprogestatifs »",
+            "en": "Contraindications, progestogen-only and combined oral contraceptives"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "Assurance Maladie · Migraine : consultation médicale et traitement",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "locator": {
+            "fr": "« Migraine et contraception », âge, aura et choix de la méthode",
+            "en": "Migraine and contraception, age, aura and method choice"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Assurance Maladie · Migraine : symptômes, facteurs déclenchants et évolution",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/symptomes-facteurs-declenchants-evolution",
+          "locator": {
+            "fr": "« La migraine avec “aura” », troubles visuels",
+            "en": "Migraine with aura, visual symptoms"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "d0630968f1295609ab38c3340adaf940e5f762ec65c28e976eabdae7c40c32ca"
+    },
+    {
+      "id": "migraine-cycle-pattern",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Des migraines qui surviennent aussi en dehors des règles peuvent-elles être liées au cycle ?",
+        "en": "Can migraine attacks be related to periods if they also occur at other times?"
+      },
+      "answer": {
+        "fr": "Oui. Pour les migraines sans aura, la classification internationale retient cette forme si des crises surviennent autour des règles lors d’au moins deux cycles sur trois, ainsi qu’à d’autres moments du cycle.",
+        "en": "Yes. For migraine without aura, the international classification recognises this pattern when attacks occur around menstruation in at least two out of three cycles and also at other times in the cycle."
+      },
+      "action": {
+        "fr": "Sur le calendrier des crises, noter le premier jour du saignement. Pour chaque cycle, rechercher des crises pendant les deux jours qui précèdent les règles ou les trois premiers jours de saignement. Repérer aussi les crises hors de cette période.",
+        "en": "Mark the first day of bleeding in the migraine diary. Check for attacks in the two days before bleeding starts or on the first three days of bleeding. Also identify attacks outside this window."
+      },
+      "caution": {
+        "fr": "Une seule coïncidence ne suffit pas. Si les crises surviennent uniquement dans cette période, il s’agit d’une forme distincte.",
+        "en": "A single coincidence is insufficient. Attacks confined to this window represent a distinct pattern."
+      },
+      "sources": [
+        {
+          "title": "International Headache Society · ICHD-3 A1.1.2",
+          "url": "https://ichd-3.org/appendix/a1-migraine/a1-1-migraine-without-aura/a1-1-2-menstrually-related-migraine-without-aura/",
+          "locator": {
+            "fr": "Annexe A1.1.2, migraine sans aura liée aux règles, critères A et B et notes 2 et 3",
+            "en": "Appendix A1.1.2, menstrually-related migraine without aura, criteria A and B and notes 2 and 3"
+          },
+          "edition": "2018"
+        },
+        {
+          "title": "Assurance Maladie · Migraine : consultation médicale et traitement",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "locator": {
+            "fr": "« La consultation en cas de migraine », calendrier des crises et date des règles",
+            "en": "Migraine consultation, attack diary and dates of periods"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Assurance Maladie · Migraine : symptômes, facteurs déclenchants et évolution",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/symptomes-facteurs-declenchants-evolution",
+          "locator": {
+            "fr": "« Les facteurs déclenchant une crise de migraine », facteurs hormonaux et forme pure",
+            "en": "Migraine triggers, hormonal factors and pure menstrual migraine"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "2b1c9b62a5c21c540dd6a7682a317ce5624e14ed3a1f41181d77f7909e9f5a6c"
+    },
+    {
+      "id": "chronic-pain-physiotherapy-goals",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Que demander au kinésithérapeute quand une douleur chronique limite la marche ou les gestes quotidiens ?",
+        "en": "What should a physiotherapist assess when chronic pain limits walking or everyday tasks?"
+      },
+      "answer": {
+        "fr": "Demander un bilan des mouvements difficiles et de la condition physique pour préciser ce que la rééducation peut apporter. Retrouver la capacité de faire ses courses, par exemple, peut être un objectif à part entière.",
+        "en": "Ask for an assessment of movement difficulties and physical fitness to clarify how rehabilitation might help. Being able to go shopping again, for instance, can be a goal in its own right."
+      },
+      "action": {
+        "fr": "Repérer avec la personne le geste ou le déplacement qui lui manque le plus. Préciser cette difficulté au kinésithérapeute et discuter des moyens de faciliter le mouvement et de soulager la douleur.",
+        "en": "Ask which task or journey the person most wants to manage again. Describe that difficulty to the physiotherapist and discuss ways to improve movement and ease pain."
+      },
+      "caution": {
+        "fr": "Choisir les techniques selon la maladie en cause. Un gain dans les gestes du quotidien peut compter même si la douleur persiste.",
+        "en": "Choose approaches supported for the underlying condition. Better function in daily life can matter even when pain persists."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=27",
+          "locator": {
+            "fr": "§ 2.4 · p. 27 · Prise en charge au premier niveau, objectifs et traitements non médicamenteux",
+            "en": "§ 2.4 · p. 27 · Primary care goals and non-drug treatments"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=29",
+          "locator": {
+            "fr": "§ 2.5 · p. 29 · Masseur-kinésithérapeute, bilan des mouvements et des capacités",
+            "en": "§ 2.5 · p. 29 · Physiotherapist, assessment of movement and function"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=30",
+          "locator": {
+            "fr": "§ 2.5 · p. 30 · Masseur-kinésithérapeute, rééducation et réadaptation",
+            "en": "§ 2.5 · p. 30 · Physiotherapist, rehabilitation goals"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "a9461e8f024b0cc0b5c5e2c47b01df1367da500565bd2b286836cd042a59bf9c"
+    },
+    {
+      "id": "chronic-pain-medicines-check",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Plusieurs traitements contre la douleur se cumulent. Que vérifier avec le pharmacien ?",
+        "en": "When several pain medicines are being used, what should I check with the pharmacist?"
+      },
+      "answer": {
+        "fr": "Reconstituer avec la personne ce qu’elle prend réellement, y compris les médicaments achetés sans ordonnance. Le pharmacien peut repérer des interactions entre traitements et des effets indésirables liés à leur utilisation.",
+        "en": "Establish what the person actually takes, including medicines bought without a prescription. The pharmacist can identify interactions between treatments and potential harm from the way medicines are used."
+      },
+      "action": {
+        "fr": "Demander à la personne comment elle utilise chaque médicament et ce qui rend les prises difficiles. Avec le pharmacien, comparer ces usages aux prescriptions, rechercher les prises non prévues et clarifier les consignes qui prêtent à confusion.",
+        "en": "Ask how the person takes each medicine and what makes the instructions difficult to follow. With the pharmacist, compare actual use with the prescriptions, check for unplanned doses and clarify confusing instructions."
+      },
+      "caution": {
+        "fr": "Un risque lié à une association de médicaments ou une utilisation préoccupante justifie un échange avec le prescripteur.",
+        "en": "If a combination poses a risk or the way a medicine is taken raises concerns, discuss this with the prescriber."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=30",
+          "locator": {
+            "fr": "§ 2.5 · p. 30 · Pharmacien d’officine, dispensation et sécurité des traitements antalgiques",
+            "en": "§ 2.5 · p. 30 · Community pharmacist, dispensing and safe use of pain medicines"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "b859bb42cc63d944d0fe2625c63445ce0ee259b1d0261305177e34f8ceb7a582"
+    },
+    {
+      "id": "chronic-pain-psychological-care",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Douleur chronique et détresse psychologique, quand proposer un psychologue ou un psychiatre ?",
+        "en": "When chronic pain causes distress, when should I involve a psychologist or a psychiatrist?"
+      },
+      "answer": {
+        "fr": "Un psychologue clinicien formé à la douleur peut aider à comprendre et à traiter les difficultés émotionnelles associées. Un avis psychiatrique peut être utile lorsqu’un trouble psychiatrique associé ou une addiction nécessite une évaluation médicale.",
+        "en": "A clinical psychologist trained in pain care can help assess and address emotional difficulties associated with pain. Psychiatric input can be useful when a coexisting mental health condition or addiction needs medical assessment."
+      },
+      "action": {
+        "fr": "Demander comment la douleur affecte le moral et quelles inquiétudes pèsent sur le quotidien. Discuter avec la personne de l’objectif de la consultation, par exemple apprendre à faire face à l’anxiété ou évaluer une dépression.",
+        "en": "Ask how pain affects mood and which worries interfere with everyday life. Discuss the purpose of the consultation, such as learning to cope with anxiety or assessing possible depression."
+      },
+      "caution": {
+        "fr": "Ces interventions peuvent se compléter. La prise en charge psychologique s’intègre aux soins de la douleur.",
+        "en": "These roles can complement each other. Psychological care is part of the wider pain management plan."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=27",
+          "locator": {
+            "fr": "§ 2.4 · p. 27 · Prise en charge au premier niveau, objectifs et traitements non médicamenteux",
+            "en": "§ 2.4 · p. 27 · Primary care goals and non-drug treatments"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=30",
+          "locator": {
+            "fr": "§ 2.5 · p. 30 · Psychologue clinicien, évaluation et accompagnement en ville",
+            "en": "§ 2.5 · p. 30 · Clinical psychologist, assessment and treatment in the community"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=31",
+          "locator": {
+            "fr": "§ 2.5 · p. 31 · Médecin psychiatre en ville, troubles associés et addictions",
+            "en": "§ 2.5 · p. 31 · Community psychiatrist, coexisting conditions and addiction"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "a92c18f8f9a27733167765b9eb3fa2af6894bddcddf27f968e19cb4b30830d71"
+    },
+    {
+      "id": "chronic-pain-care-coordination",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Qui peut coordonner les soins quand une personne douloureuse chronique multiplie les intervenants ?",
+        "en": "Who can coordinate care when someone with chronic pain sees several professionals?"
+      },
+      "answer": {
+        "fr": "En France, le médecin traitant coordonne le parcours. Si la situation est complexe, il peut désigner comme référent un soignant de son équipe compétent en coordination clinique et en douleur chronique.",
+        "en": "In France, the patient’s usual doctor coordinates care. In complex situations, the doctor can designate a healthcare professional on the team with expertise in clinical care coordination and chronic pain as the main contact."
+      },
+      "action": {
+        "fr": "Préciser en équipe les actions prévues et qui s’en charge. Le référent rassemble les informations, suit la mise en œuvre du projet et signale les difficultés au médecin traitant.",
+        "en": "Agree as a team on the planned actions and who will carry them out. The designated contact brings information together, follows progress and alerts the doctor to difficulties."
+      },
+      "caution": {
+        "fr": "Lorsque les obstacles dépassent le seul cadre médical, un dispositif d’appui à la coordination peut aider à mobiliser les services sociaux et sanitaires locaux.",
+        "en": "When complex barriers extend beyond medical care, a local coordination support service can help connect health and social services."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=21",
+          "locator": {
+            "fr": "§ 1.2.1 · p. 21 · Référent parcours douleur en ville, rôle et suivi du projet",
+            "en": "§ 1.2.1 · p. 21 · Community pain care coordinator, responsibilities and follow-up"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=22",
+          "locator": {
+            "fr": "§ 1.2.3 · p. 22 · Référent du dispositif d’appui à la coordination",
+            "en": "§ 1.2.3 · p. 22 · Local coordination support service"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "3cfe7d129d2dcddc1739be0eee161584f6572efa928b661d11c60c5a2f61964b"
+    },
+    {
+      "id": "pelvic-urgent-lower-pain",
+      "area": "pelvic",
+      "need": "refer",
+      "question": {
+        "fr": "Douleur du bas-ventre, quand appeler immédiatement les urgences ?",
+        "en": "When does lower abdominal pain warrant an emergency call?"
+      },
+      "answer": {
+        "fr": "En France, appeler le 15 ou le 112 devant une douleur brutale et intense du bas-ventre, un ventre très dur et douloureux ou une douleur inhabituelle pendant une grossesse.",
+        "en": "In France, call 15 or 112 for sudden, severe lower abdominal pain, a rigid and painful abdomen, or a new type of abdominal pain during pregnancy."
+      },
+      "action": {
+        "fr": "Préciser le début de la douleur. Une douleur apparue juste après un traumatisme ou accompagnée d’un malaise avec fièvre justifie aussi un appel immédiat.",
+        "en": "Ask when the pain started. Also call immediately for abdominal pain that started just after an injury, or if the person has a fever and feels faint or has fainted."
+      },
+      "caution": {
+        "fr": "Si une grossesse est possible, faire évaluer la douleur en urgence. Une douleur d’un seul côté, parfois associée à de faibles saignements vaginaux, peut révéler une grossesse qui se développe hors de l’utérus.",
+        "en": "If pregnancy is possible, arrange urgent assessment of the pain. One-sided pain, sometimes with light vaginal bleeding, can be a sign of a pregnancy developing outside the uterus."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Mal de ventre",
+          "url": "https://www.ameli.fr/assure/sante/themes/mal-ventre/que-faire-cas-faut-consulter",
+          "locator": {
+            "fr": "Comment réagir en cas de douleur abdominale ? Situations justifiant un appel au 15 ou au 112.",
+            "en": "How to respond to abdominal pain, situations requiring a call to 15 or 112."
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Assurance Maladie · Grossesse extra-utérine",
+          "url": "https://www.ameli.fr/assure/sante/devenir-parent/grossesse/difficultes-et-maladies-pendant-la-grossesse/grossesse-extra-uterine",
+          "locator": {
+            "fr": "Définition, puis symptômes et diagnostic, motifs de consultation urgente.",
+            "en": "Definition, then symptoms and diagnosis, indications for urgent assessment."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "8e51e9c7d9e64f119d84c1b6190ac213bf0cc7890a25a15b569f971493fef9b2"
+    },
+    {
+      "id": "pelvic-normal-results",
+      "area": "pelvic",
+      "need": "assess",
+      "question": {
+        "fr": "Faut-il refaire une échographie si la douleur pelvienne persiste malgré un bilan rassurant ?",
+        "en": "Does persistent pelvic pain warrant another ultrasound after reassuring tests?"
+      },
+      "answer": {
+        "fr": "Pas systématiquement. Une fois les causes qui nécessitent un traitement recherchées, répéter une échographie pour rassurer peut apporter peu d’information. La douleur reste réelle même si les examens n’en expliquent pas l’origine.",
+        "en": "Not routinely. Once treatable causes have been investigated, repeating an ultrasound for reassurance may add little information. Pain is real even when tests do not explain its cause."
+      },
+      "action": {
+        "fr": "Demander quelle maladie la personne craint encore. Reprendre avec elle les résultats et préciser quelle question un nouvel examen permettrait de trancher.",
+        "en": "Ask whether the person is worried that a particular condition has been missed. Go through the findings together and identify what question a further test could answer."
+      },
+      "caution": {
+        "fr": "Cette réponse concerne une douleur chronique déjà évaluée. Si les symptômes changent, réexaminer le diagnostic et choisir les examens en fonction des nouveaux signes.",
+        "en": "This applies to chronic pain that has already been assessed. If symptoms change, review the diagnosis and investigate the new findings as appropriate."
+      },
+      "sources": [
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/diagnostic-evaluation",
+          "locator": {
+            "fr": "§§ 4.1.1.a et 4.1.2, inquiétudes et examen clinique. §§ 4.2.4 et 4.5.1, limites de l’échographie et recherche d’une cause traitable.",
+            "en": "§§ 4.1.1.a and 4.1.2, concerns and physical evaluation. §§ 4.2.4 and 4.5.1, Ultrasound and the search for treatable causes."
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=reader",
+          "locator": {
+            "fr": "Guide britannique, §§ 1.1.6, 1.1.15–16 et 1.1.22–23, évolution des symptômes, résultats normaux et réévaluation.",
+            "en": "UK guidance, §§ 1.1.6, 1.1.15–16 and 1.1.22–23, changes in symptoms, normal results and reassessment."
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "bff442da732a62b0f4e9b63292ac89f048b27ad1a69872a9384d8acd1ac1f226"
+    },
+    {
+      "id": "pelvic-treatment-review",
+      "area": "pelvic",
+      "need": "adapt",
+      "question": {
+        "fr": "Que vérifier avant de changer un traitement qui soulage peu la douleur pelvienne chronique ?",
+        "en": "What should I check before changing treatment for persistent pelvic pain?"
+      },
+      "answer": {
+        "fr": "Si la douleur persiste au niveau des organes du bassin sans maladie identifiée, préciser ce que la personne a pu essayer. Comparer la douleur et les activités possibles avant et après les soins.",
+        "en": "For chronic pain felt in the pelvic organs without an identified underlying disease, review what the person has been able to try and what has changed in both pain and everyday activities."
+      },
+      "action": {
+        "fr": "Si elle prend un médicament, demander comment elle le prend et quels effets indésirables elle a remarqués. Si elle a interrompu la rééducation, en rechercher les raisons et reprendre le bilan du kinésithérapeute.",
+        "en": "If the person takes medication, ask how they take it and whether they have noticed side effects. If physiotherapy ended early, ask why and review the physiotherapist’s report."
+      },
+      "caution": {
+        "fr": "Si les soins bien conduits restent insuffisants, discuter d’une autre approche et d’un avis spécialisé. En France, le médecin traitant continue d’assurer le suivi.",
+        "en": "If treatment has been carried out as planned and relief is still inadequate, discuss other approaches and specialist advice. In France, the person’s usual doctor continues to provide follow-up."
+      },
+      "sources": [
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/evaluation-of-treatment-results",
+          "locator": {
+            "fr": "§§ 6.1 et 6.1.1.a–b, évaluation du traitement, solutions de remplacement et orientation après échec.",
+            "en": "§§ 6.1 and 6.1.1.a–b, Evaluation of treatment, Alternative treatment and referral when treatment has not been effective."
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "HAS · Parcours de santé et douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=6",
+          "locator": {
+            "fr": "Fiche, pp. 2–3, point 5, continuité du suivi, et p. 6, soins en ville et douleurs rebelles.",
+            "en": "Summary, pp. 2–3, point 5, continuity of care, and p. 6, primary care and pain persisting despite treatment."
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [],
+      "revision": "888a8310652887a4e154e98e6da5b46f54e3f44a54aa359afd5337686cc96ace"
+    },
+    {
+      "id": "pelvic-return-of-pain",
+      "area": "pelvic",
+      "need": "adapt",
+      "question": {
+        "fr": "Après une amélioration, que prévoir si la douleur pelvienne revient ?",
+        "en": "After an improvement, what should we plan for if pelvic pain returns?"
+      },
+      "answer": {
+        "fr": "Préparer ensemble un plan pour les prochaines poussées. Si la même douleur revient, l’Association européenne d’urologie propose de reprendre tôt les gestes appris pendant les soins qui avaient soulagé la personne.",
+        "en": "Agree on a plan for future flare-ups. If the same pain returns, the European Association of Urology suggests using the self-management skills learned during successful treatment as soon as the pain recurs."
+      },
+      "action": {
+        "fr": "Identifier ensemble ce que la personne peut refaire seule. Lors d’une poussée, reprendre le plan avec elle et chercher ce qui a pu favoriser la douleur, sans toujours pouvoir identifier un déclencheur.",
+        "en": "Identify what the person can do independently. During a flare-up, review the plan together and discuss what may have contributed. A trigger may not be identifiable."
+      },
+      "caution": {
+        "fr": "Ce conseil concerne la même douleur chronique des organes du bassin, déjà évaluée sans maladie identifiée. Proposer une nouvelle consultation lors d’une poussée et examiner tout symptôme nouveau ou différent.",
+        "en": "This advice applies to the same chronic pain in the pelvic organs, already assessed with no underlying disease identified. Offer reassessment during a flare-up and look into any new or different symptoms."
+      },
+      "sources": [
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/evaluation-of-treatment-results",
+          "locator": {
+            "fr": "§§ 6.1 et 6.1.2, douleur viscérale chronique primaire et retour de la même douleur après un traitement efficace.",
+            "en": "§§ 6.1 and 6.1.2, Evaluation of treatment for chronic primary visceral pain and recurrence of the same pain after effective treatment."
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=reader",
+          "locator": {
+            "fr": "Guide britannique, §§ 1.1.15, 1.1.17 et 1.1.22–23, préparation du plan de soins et réévaluation des poussées.",
+            "en": "UK guidance, §§ 1.1.15, 1.1.17 and 1.1.22–23, care planning and reassessing flare-ups."
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "revision": "00eb3f8b14907e5f9d2cbc0dbde3ac8442e2872f9b4356ea8e2c28497f7855ca"
     }
   ]
 }

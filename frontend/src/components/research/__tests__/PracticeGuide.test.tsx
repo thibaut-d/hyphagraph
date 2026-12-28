@@ -5,7 +5,8 @@ import { areas, discoveryPath, tagged } from '../discovery';
 import { DiscoveryGuide } from '../DiscoveryGuide';
 import { PracticeMatches } from '../PracticeGuide';
 import { commonArea, exerciseId, needs, practicePath, studyPracticeLink } from '../practiceNav';
-import { readings } from '../practiceReadings.json';
+import { createHash } from 'node:crypto';
+import { author, date, readings } from '../practiceReadings.json';
 import { studyTopics } from '../studyReading';
 const visibleText = (s: string) => s.replace(/\s+/gu, ' ');
 
@@ -36,7 +37,9 @@ describe('Clinical decisions', () => {
     );
     for (const c of readings) {
       expect(needs.map((n) => n.id)).toContain(c.need);
-      expect(c.revision).toMatch(/^[a-f0-9]{64}$/);
+      const { revision, ...content } = c;
+      const fingerprint = createHash('sha256').update(JSON.stringify([date, author, content]));
+      expect(revision, c.id).toBe(fingerprint.digest('hex'));
       for (const slug of c.studies) expect(tagged({ slug }).area).toBe(c.area);
       expect(c.sources.length).toBeGreaterThan(0);
       for (const lang of ['fr', 'en'] as const) {
@@ -118,6 +121,25 @@ describe('Clinical decisions', () => {
     expect(
       container.querySelector('a[href*="facet=fibromyalgia-exercise-' + part + '"]'),
     ).toBeVisible();
+  });
+  it.each([
+    ['fatigue alitement', 'fatigue-immobility-checks'],
+    ['SDRC peur', 'regional-pain-distress'],
+    ['migraine cataméniale', 'migraine-cycle-pattern'],
+    ['migraine birth control', 'migraine-aura-contraception'],
+    ['chronic pain polypharmacy', 'chronic-pain-medicines-check'],
+    ['douleur pelvienne récidive', 'pelvic-return-of-pain'],
+  ])('links the clinical search %s to the intended decision', (term, id) => {
+    const { container } = render(
+      <MemoryRouter>
+        <PracticeMatches term={term} lang="fr" onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    const card = readings.find((c) => c.id === id)!;
+    expect(container.querySelector(`a[data-question="${id}"]`)).toHaveAttribute(
+      'href',
+      practicePath(card.area, id),
+    );
   });
   it('opens both new decisions and earlier source records from the chronic pain list', async () => {
     const { container } = visit('/?mode=physician');

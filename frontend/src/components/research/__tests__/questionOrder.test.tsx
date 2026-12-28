@@ -66,6 +66,12 @@ describe('Physician ranking', () => {
       ordered(rows, { ...defaults, need: 'treat', theme: 'migraine' }, 'fr').map((r) => r.item),
     ).toContain('migraine-consider-prevention');
   });
+  it('retains the pelvic safety question in both assessment and referral filters', () => {
+    for (const need of ['assess', 'refer']) {
+      const results = ordered(rows, { ...defaults, theme: 'pelvic', level: 'general', need }, 'fr');
+      expect(results[0].item).toBe('pelvic-urgent-lower-pain');
+    }
+  });
   it('keeps explicit search intent first, and sorts the chosen label in the selected locale', () => {
     const target = readings.find((c) => c.id === 'fibromyalgia-exercise-tension')!;
     const { container } = render(
