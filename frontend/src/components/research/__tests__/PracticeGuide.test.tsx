@@ -221,6 +221,31 @@ describe('Clinical decisions', () => {
     expect(ids[0]).toBe('chronic-pain-' + expected);
     expect(ids).not.toContain('chronic-pain-' + unrelated);
   });
+  it.each([
+    ['fr', 'migraine surconsommation'],
+    ['en', 'migraine medication overuse'],
+  ] as const)('keeps risk, assessment and support available for %s %s', (lang, term) => {
+    const matches = searchIds(term, lang, 'migraine');
+    expect(matches).toEqual(
+      expect.arrayContaining([
+        'consultation-14',
+        'migraine-overuse-headache',
+        'migraine-overuse-support',
+      ]),
+    );
+    expect(matches.indexOf('migraine-overuse-headache')).toBeLessThan(
+      matches.indexOf('migraine-overuse-support'),
+    );
+  });
+  it.each([
+    ['fr', 'spondyloarthrite sport', 'arthritis-sport-safety'],
+    ['en', 'spondyloarthritis fracture', 'arthritis-fall'],
+    ['fr', 'cancer rémission', 'chronic-pain-cancer-remission'],
+    ['en', 'social worker', 'chronic-pain-social-support'],
+  ] as const)('finds the follow-up decision for %s %s', (lang, term, id) => {
+    const area = readings.find((c) => c.id === id)!.area;
+    expect(searchIds(term, lang, area)).toContain(id);
+  });
   it('rejects a link combining a different population and decision', async () => {
     visit(practicePath('fatigue', exerciseId));
     expect(await screen.findByText(/Parcours indisponible/)).toBeVisible();

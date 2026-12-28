@@ -5324,6 +5324,576 @@
       ],
       "studies": [],
       "revision": "ad060a958f499502a32f76850f7a6f243ed92fe46caea8592515ce96bd1eec86"
+    },
+    {
+      "id": "arthritis-fall",
+      "area": "arthritis",
+      "need": "refer",
+      "question": {
+        "fr": "Chez un adulte atteint de spondyloarthrite axiale, faut-il craindre une fracture si le dos devient douloureux après une chute ?",
+        "en": "Could new back pain after a fall in an adult with axial spondyloarthritis indicate a fracture?"
+      },
+      "answer": {
+        "fr": "Oui. La HAS souligne que, dans les formes sévères où la colonne est devenue rigide, même une chute mineure peut provoquer une fracture instable. Une nouvelle douleur après un choc mérite une évaluation médicale.",
+        "en": "Yes. The French National Authority for Health warns that even a minor fall can cause an unstable spinal fracture in severe disease with a rigid spine. New pain after injury warrants medical assessment."
+      },
+      "action": {
+        "fr": "Préciser le traumatisme et la localisation de la douleur. Si une fracture de la colonne est suspectée, le guide britannique NICE recommande une évaluation spécialisée pour vérifier sa présence et sa stabilité.",
+        "en": "Ask how the injury happened and where it hurts. If a spinal fracture is suspected, UK NICE guidance recommends specialist assessment to confirm the fracture and check stability."
+      },
+      "caution": {
+        "fr": "Sur une colonne ankylosée, une douleur du cou après un traumatisme cervical non pénétrant nécessite une évaluation urgente. La HAS indique une imagerie cervicale en urgence. En cas de grossesse, son indication se discute au cas par cas.",
+        "en": "With a fused spine, neck pain after a non-penetrating neck injury requires urgent assessment. French guidance indicates emergency cervical imaging. In pregnancy, the decision to image is made case by case."
+      },
+      "sources": [
+        {
+          "title": "HAS · Spondylarthrite axiale et activité physique · synthèse",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-04/synthese_aps_spondylarthrite_axiale.pdf#page=2",
+          "locator": {
+            "fr": "p. 2, « Les contre-indications et points de vigilance », formes sévères ankylosantes et chutes",
+            "en": "p. 2, Precautions, advanced spinal fusion and falls"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "NICE · NG65 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553609/",
+          "locator": {
+            "fr": "§§ 1.8.6 et 1.6.2, consultation après chute et évaluation de la stabilité d’une fracture suspectée",
+            "en": "§§ 1.8.6 and 1.6.2, assessment after falls and stability of suspected spinal fractures"
+          },
+          "edition": "2017"
+        },
+        {
+          "title": "HAS · Imagerie cervicale après un traumatisme non pénétrant chez l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2020-11/app_356_fiche_pertinence_imagerie_cervicalgie_post_trauma_mel.pdf#page=1",
+          "locator": {
+            "fr": "p. 1–2, imagerie en urgence, rachis ankylosé même après traumatisme mineur et réserve en cas de grossesse",
+            "en": "pp. 1–2, emergency imaging, ankylosed spine even after minor trauma and pregnancy exception"
+          },
+          "edition": "2020"
+        }
+      ],
+      "studies": [],
+      "revision": "f83a031efb341071a5683ec9b92dc9c562afbb0b1fe115fd90036ab85b32a96d"
+    },
+    {
+      "id": "arthritis-routine-review",
+      "area": "arthritis",
+      "need": "adapt",
+      "question": {
+        "fr": "Que vérifier entre les poussées de spondyloarthrite axiale chez l’adulte, même si le dos va mieux ?",
+        "en": "What should I check between axial spondyloarthritis flares in adults, even when back pain improves?"
+      },
+      "answer": {
+        "fr": "Le suivi dépasse la douleur. Le guide britannique NICE recommande de discuter les facteurs de risque cardiovasculaire et propose d’évaluer régulièrement la fragilité osseuse. Il faut aussi surveiller les effets indésirables des traitements.",
+        "en": "Review more than pain. UK NICE guidance recommends discussing cardiovascular risk factors and suggests regular assessment for osteoporosis, a condition that weakens bones. Also check for adverse effects of treatment."
+      },
+      "action": {
+        "fr": "Reprendre avec la personne les examens prévus avec le rhumatologue. Pour la spondylarthrite ankylosante, l’Assurance Maladie cite le contrôle des reins sous anti-inflammatoires non stéroïdiens prolongés et des globules blancs sous biothérapie.",
+        "en": "Review the tests planned with the rheumatologist. For ankylosing spondylitis, French national health insurance guidance mentions kidney function during long-term use of non-steroidal anti-inflammatory drugs and white blood cell counts during biologic treatment."
+      },
+      "caution": {
+        "fr": "Adapter les contrôles au traitement. Sous biothérapie, une fièvre supérieure à 38 °C justifie un avis médical très rapide, sans attendre la prochaine visite.",
+        "en": "Tailor monitoring to treatment. A fever above 38°C during biologic treatment warrants prompt medical advice. Do not wait for the next appointment."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Vivre avec une spondylarthrite ankylosante",
+          "url": "https://www.ameli.fr/assure/sante/themes/spondylarthrite-ankylosante/vie-quotidien",
+          "locator": {
+            "fr": "« Ne pas oublier ses rendez-vous » et « Spondylarthrite ankylosante : quand consulter rapidement ? »",
+            "en": "Scheduled appointments and when to seek prompt medical advice"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "NICE · NG65 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553609/",
+          "locator": {
+            "fr": "§§ 1.8.2, 1.8.4 et 1.8.5, surveillance des traitements, risque cardiovasculaire et ostéoporose",
+            "en": "§§ 1.8.2, 1.8.4 and 1.8.5, drug monitoring, cardiovascular risk and osteoporosis"
+          },
+          "edition": "2017"
+        }
+      ],
+      "studies": [],
+      "revision": "95cf21831cbce05d00137866095b6c0a9733c2888f080d266a3e8b1df8da25e4"
+    },
+    {
+      "id": "arthritis-sport-safety",
+      "area": "arthritis",
+      "need": "adapt",
+      "question": {
+        "fr": "Quelles précautions prendre avant de reprendre un sport avec une spondyloarthrite axiale ?",
+        "en": "What precautions are needed before returning to sport with axial spondyloarthritis?"
+      },
+      "answer": {
+        "fr": "Pour une activité d’intensité modérée à élevée, la HAS recommande une consultation préalable. La sécurité dépend notamment de la mobilité de la colonne et du risque de chute dans le sport envisagé.",
+        "en": "The French National Authority for Health recommends a medical assessment before moderate to vigorous activity. Safety depends in part on spinal mobility and the risk of falling in the chosen sport."
+      },
+      "action": {
+        "fr": "Évaluer la condition physique, la douleur, la raideur, la fatigue et le risque cardiovasculaire. Adapter l’effort par étapes selon les articulations touchées et l’activité de la maladie.",
+        "en": "Assess fitness, pain, stiffness, fatigue and cardiovascular risk. Increase activity gradually, taking account of the joints involved and how active the disease is."
+      },
+      "caution": {
+        "fr": "Si la colonne est très raide du fait d’une fusion des vertèbres, demander un avis spécialisé préalable. Dans ces formes sévères, les sports exposant à une fracture de la colonne, notamment les sports de combat ou à risque de chute, sont contre-indiqués.",
+        "en": "Seek specialist advice first if the spine is severely fused. In these severe forms, sports that pose a spinal fracture risk, including combat sports and activities with a risk of falling, are contraindicated."
+      },
+      "sources": [
+        {
+          "title": "HAS · Spondylarthrite axiale et activité physique · synthèse",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-04/synthese_aps_spondylarthrite_axiale.pdf#page=1",
+          "locator": {
+            "fr": "p. 1, « La consultation médicale d’AP », intensité, condition physique et risque cardiovasculaire",
+            "en": "p. 1, Medical consultation for physical activity, intensity, fitness and cardiovascular risk"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "HAS · Spondylarthrite axiale et activité physique · synthèse",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-04/synthese_aps_spondylarthrite_axiale.pdf#page=2",
+          "locator": {
+            "fr": "p. 2, « Les contre-indications et points de vigilance » et « Conseils et prescription d’AP », formes sévères et progression par paliers",
+            "en": "p. 2, Contraindications and precautions, advice on physical activity, severe forms and gradual progression"
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [],
+      "revision": "a241f30d6bddf4e138dcf495411eead0e7f22feb0861cae9374dd09af7a730f1"
+    },
+    {
+      "id": "chronic-pain-cancer-opioid-review",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Que vérifier après le début d’un traitement opioïde pour une douleur liée au cancer ?",
+        "en": "What should be checked after starting an opioid for cancer pain?"
+      },
+      "answer": {
+        "fr": "Prévoir des points réguliers et rapprochés pour vérifier le soulagement et la tolérance. Demander si la douleur de fond a diminué et si la personne peut dormir et reprendre ses activités habituelles.",
+        "en": "Arrange frequent, regular reviews to check pain relief and side effects. Ask whether background pain has eased and whether the person can sleep and resume their usual activities."
+      },
+      "action": {
+        "fr": "Préciser combien de crises douloureuses persistent et si leur traitement les soulage. Rechercher les effets indésirables. Demander aussi si la personne a des difficultés à réfléchir ou à se souvenir.",
+        "en": "Ask how often pain still breaks through and whether treatment for these episodes helps. Check for side effects. Also ask whether the person has difficulty thinking or remembering."
+      },
+      "caution": {
+        "fr": "Tout au long du suivi, faire expliquer les prises pour repérer une incompréhension ou une erreur. La Haute Autorité de santé ne fixe pas ici d’intervalle unique entre les consultations.",
+        "en": "Throughout follow-up, ask the person to explain how they take the medicine to identify misunderstandings or errors. The French health authority does not specify a single review interval here."
+      },
+      "sources": [
+        {
+          "title": "HAS · Traitement antalgique opioïde de la douleur liée au cancer",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=1",
+          "locator": {
+            "fr": "Objectifs à l’instauration, douleur de fond et sommeil · p. 1",
+            "en": "Initial goals, background pain and sleep · p. 1"
+          }
+        },
+        {
+          "title": "HAS · Traitement antalgique opioïde de la douleur liée au cancer",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=2",
+          "locator": {
+            "fr": "Suite des objectifs, crises, activités et tolérance · p. 2",
+            "en": "Initial goals continued, episodes, activities and tolerability · p. 2"
+          }
+        },
+        {
+          "title": "HAS · Traitement antalgique opioïde de la douleur liée au cancer",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=3",
+          "locator": {
+            "fr": "Instauration et suivi, puis mesures de prévention spécifiques du trouble de l’usage · p. 3",
+            "en": "Starting and monitoring treatment, then prevention of opioid use disorder · p. 3"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "fe7863fce8246b8161026366104865fe51ada12968f00c1cb2d5384b3f46d4fb"
+    },
+    {
+      "id": "chronic-pain-cancer-home-support",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Qui solliciter pour gérer à domicile une douleur liée au cancer devenue complexe ?",
+        "en": "Who can help manage complex cancer pain at home?"
+      },
+      "answer": {
+        "fr": "Chez une personne atteinte de cancer, une douleur qui évolue rapidement est une urgence à traiter immédiatement. Pour le suivi à domicile, le médecin traitant peut solliciter rapidement le service spécialisé, y compris à distance.",
+        "en": "Rapidly changing pain in a person with cancer is an emergency requiring immediate treatment. For care at home, the GP can seek prompt support from the treating specialist service, including remotely."
+      },
+      "action": {
+        "fr": "En France, le médecin traitant poursuit le suivi et doit recevoir des nouvelles régulières. Prévoir avec l’équipe un plan écrit pour soulager la douleur en cas d’aggravation.",
+        "en": "In France, the GP continues follow-up and should receive regular updates. Agree a written plan with the team for managing episodes of worsening pain."
+      },
+      "caution": {
+        "fr": "Selon les besoins, discuter d’une hospitalisation à domicile ou de l’intervention d’une équipe mobile spécialisée dans la douleur, les soins palliatifs ou les soins de support en cancérologie. Ces recours ne sont pas systématiques.",
+        "en": "Depending on the person’s needs, consider hospital care at home or a mobile team specialising in pain, palliative care or supportive cancer care. These options are not required in every case."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Fiche",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=18",
+          "locator": {
+            "fr": "§ 4, point 2 · urgence en cas de douleur rapidement évolutive · p. 18",
+            "en": "Section 4, point 2 · emergency treatment of rapidly changing pain · p. 18"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Fiche",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=19",
+          "locator": {
+            "fr": "Douleur et cancer, niveau 1 en ville et continuité du suivi · p. 19",
+            "en": "Cancer pain, primary care and continuity of follow-up · p. 19"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "615ebb96a0fc5668f68d3b1c621f73c5ba5a4485ed8a5d9a14879dc35d4c28fa"
+    },
+    {
+      "id": "chronic-pain-cancer-remission",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Après la rémission d’un cancer, que revoir si la douleur persiste ?",
+        "en": "What should be reassessed if pain persists after cancer remission?"
+      },
+      "answer": {
+        "fr": "Reprendre l’enquête sur la cause de la douleur et son mécanisme avant de reconduire le traitement. La rémission est l’occasion de vérifier si le médicament reste nécessaire ou doit être adapté.",
+        "en": "Reassess the cause and mechanism of the pain before renewing treatment. Remission is an opportunity to check whether pain medication is still needed or should be adjusted."
+      },
+      "action": {
+        "fr": "Demander ce qui reste difficile au quotidien et comment la douleur affecte le moral et la vie sociale. Revoir les traitements déjà essayés et leurs résultats pour ajuster l’ensemble des soins.",
+        "en": "Ask which daily tasks remain difficult and how pain affects mood and social life. Review previous treatments and how well they worked, then adjust the overall care plan."
+      },
+      "caution": {
+        "fr": "Après rémission ou guérison, la Haute Autorité de santé réserve les opioïdes au long cours aux douleurs persistantes qui altèrent fortement la qualité de vie malgré les traitements habituels.",
+        "en": "After remission or recovery, the French health authority reserves long-term opioids for persistent pain that substantially impairs quality of life despite usual treatment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Fiche",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=19",
+          "locator": {
+            "fr": "Cancer, point 8, rémission et persistance de la douleur · p. 19",
+            "en": "Cancer, item 8, remission and persistent pain · p. 19"
+          }
+        },
+        {
+          "title": "HAS · Traitement antalgique opioïde de la douleur liée au cancer",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=3",
+          "locator": {
+            "fr": "Mesures de prévention spécifiques, alinéa sur la rémission ou la guérison · p. 3",
+            "en": "Specific prevention measures, paragraph on remission or recovery · p. 3"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "5fa9042a68f2475a62142cd37a3cb337aebabd24008b7f7c6a3d8d9c21b13110"
+    },
+    {
+      "id": "chronic-pain-social-support",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Quand proposer l’aide d’un assistant de service social à une personne qui vit avec une douleur chronique ?",
+        "en": "When should a person living with chronic pain be offered help from a social worker?"
+      },
+      "answer": {
+        "fr": "Proposer un contact si la personne rencontre des difficultés financières, familiales, de logement ou d’insertion sociale. L’assistant de service social peut évaluer la situation avec elle et l’accompagner dans ses démarches.",
+        "en": "Offer a referral if the person faces financial, family or housing difficulties or barriers to social inclusion. A social worker can assess the situation with them and help them take practical steps."
+      },
+      "action": {
+        "fr": "Demander quelle difficulté pèse le plus sur le quotidien. En France, identifier avec la personne un service social de la commune, du territoire ou de l’établissement de santé qui la suit.",
+        "en": "Ask which difficulty has the greatest impact on daily life. In France, help the person identify a social worker through the municipality, local services or the healthcare facility providing their care."
+      },
+      "caution": {
+        "fr": "Expliquer que ce professionnel est tenu au secret. Il peut conseiller et orienter la personne selon ses besoins. Cette évaluation ne garantit pas l’attribution d’une aide financière.",
+        "en": "Explain that social workers have a professional duty of confidentiality. They can provide advice and guidance tailored to the person’s needs. An assessment does not guarantee financial assistance."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Guide",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=32",
+          "locator": {
+            "fr": "Acteurs de ville, paragraphe sur l’assistant de service social · p. 32",
+            "en": "Community professionals, paragraph on the social worker · p. 32"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "da5973601d1f5f3eb849a6da1516c9205dbffd196990b238cf94ecff028878c9"
+    },
+    {
+      "id": "chronic-pain-pain-clinic-handover",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après une consultation en structure douleur, comment reprendre le suivi en ville ?",
+        "en": "How should primary care follow up after a specialist pain clinic visit?"
+      },
+      "answer": {
+        "fr": "Reprendre avec le patient les conclusions de la consultation et convenir des soins à poursuivre en ville. Le médecin traitant assure la continuité des soins, y compris pendant le suivi spécialisé.",
+        "en": "Review the clinic’s findings with the patient and agree which care will continue in the community. The general practitioner remains responsible for continuity of care, including while specialist follow-up continues."
+      },
+      "action": {
+        "fr": "Après une évaluation ciblée, utiliser le compte rendu pour compléter le bilan. Adapter le plan de soins s’il existe. Après une évaluation globale, la synthèse de l’équipe constitue le nouveau plan personnalisé.",
+        "en": "After a focused assessment, use the report to update the initial assessment and adapt any existing care plan. After a comprehensive assessment, the team’s summary forms the new personalised care plan."
+      },
+      "caution": {
+        "fr": "Dans le parcours français, le relais se prépare avec la structure douleur et les professionnels de ville après l’évaluation ou à la fin de la prise en charge spécialisée.",
+        "en": "In the French care pathway, the pain clinic and community professionals coordinate the handover after assessment or when specialist care ends."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Guide",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=29",
+          "locator": {
+            "fr": "Douleurs chroniques rebelles, missions du médecin et continuité · p. 29",
+            "en": "Refractory chronic pain, physician responsibilities and continuity · p. 29"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Guide",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=38",
+          "locator": {
+            "fr": "Coordination entre ville et structure douleur, évaluations spécifique et globale · p. 38",
+            "en": "Coordination with the pain clinic, focused and comprehensive assessments · p. 38"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Guide",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=40",
+          "locator": {
+            "fr": "Organisation du relais en ville, premier alinéa · p. 40",
+            "en": "Community handover, opening paragraph · p. 40"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "b2f2eaece46980b312be7036ab3de9beb737b949281d76e9ec88d5f315ab94aa"
+    },
+    {
+      "id": "migraine-chronic-pattern",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Des maux de tête presque quotidiens chez un adulte migraineux évoquent-ils une migraine chronique ?",
+        "en": "Could near-daily headaches in an adult with migraine indicate chronic migraine?"
+      },
+      "answer": {
+        "fr": "Évoquer une migraine chronique si, pendant plus de trois mois, la personne a mal à la tête au moins 15 jours par mois, dont au moins 8 jours avec des caractéristiques migraineuses.",
+        "en": "Consider chronic migraine if headaches occur on at least 15 days a month, including at least 8 days with migraine features, for more than three months."
+      },
+      "action": {
+        "fr": "Vérifier les antécédents d’au moins cinq crises répondant aux critères de migraine. Reprendre le calendrier avec la personne. Certains jours, la douleur peut ressembler à une céphalée de tension et compter parmi les 15 jours.",
+        "en": "Check for a history of at least five attacks meeting migraine criteria. Review the diary together. Headaches resembling tension-type headaches can count towards the 15 days."
+      },
+      "caution": {
+        "fr": "Ces nombres seuls ne suffisent pas. Rechercher une autre explication et vérifier les prises de médicaments de crise. Une céphalée liée à leur surconsommation peut coexister.",
+        "en": "Counts alone do not establish the diagnosis. Look for another explanation and review acute medication use. Medication-overuse headache can coexist with chronic migraine."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Diagnostic et évaluation de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=5",
+          "locator": {
+            "fr": "p. 5 · Encadré 3, migraine chronique",
+            "en": "p. 5 · Box 3, chronic migraine"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "International Headache Society · ICHD-3 § 1.3",
+          "url": "https://ichd-3.org/1-migraine/1-3-chronic-migraine/",
+          "locator": {
+            "fr": "Migraine chronique, critères A à D et notes 2 et 5",
+            "en": "Chronic migraine, criteria A–D and notes 2 and 5"
+          },
+          "edition": "2018"
+        }
+      ],
+      "studies": [],
+      "revision": "5b38e3366e2eff3ab56289c41fe96a0be4c61988143af3e434e972a2c2043d2c"
+    },
+    {
+      "id": "migraine-impact-referral",
+      "area": "migraine",
+      "need": "refer",
+      "question": {
+        "fr": "Chez l’adulte, quand demander un avis spécialisé pour des migraines peu fréquentes mais invalidantes ?",
+        "en": "When should an adult with infrequent but disabling migraine attacks see a specialist?"
+      },
+      "answer": {
+        "fr": "Une migraine qui perturbe fortement la vie quotidienne peut justifier un avis spécialisé même si les crises sont peu fréquentes. Le médecin traitant peut orienter vers un spécialiste des céphalées, souvent un neurologue.",
+        "en": "Migraine that substantially disrupts daily life can warrant specialist advice even when attacks are infrequent. A GP can refer to a headache specialist, often a neurologist."
+      },
+      "action": {
+        "fr": "À chaque visite, évaluer le retentissement avec le HIT-6, un questionnaire en six questions. Demander quelles activités ont été interrompues et si la fatigue ou les difficultés de concentration ont limité le travail.",
+        "en": "At each visit, assess the impact using the six-question Headache Impact Test (HIT-6). Ask which activities were interrupted and whether fatigue or difficulty concentrating interfered with work."
+      },
+      "caution": {
+        "fr": "Un score de 60 ou plus indique un retentissement majeur. La décision d’orientation tient aussi compte du vécu de la personne et de la réponse aux traitements.",
+        "en": "A score of 60 or more indicates a major impact. Consider the person’s experience and response to treatment when deciding on referral."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Diagnostic et évaluation de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=6",
+          "locator": {
+            "fr": "p. 6 · Évaluer le handicap, HIT-6 et encadré 5",
+            "en": "p. 6 · Assessing disability, HIT-6 and Box 5"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "SFEMC · Échelle HIT",
+          "url": "https://sfemc.fr/patients/preparer-sa-consultation/echelle-hit/",
+          "locator": {
+            "fr": "Questions 2, 4 et 6, activités, fatigue et concentration",
+            "en": "Questions 2, 4 and 6, activities, fatigue and concentration"
+          },
+          "edition": "sans date"
+        },
+        {
+          "title": "SFEMC · Interprétation HIT",
+          "url": "https://sfemc.fr/wp-content/uploads/2022/05/sfemc_interpretation_hit_2022.pdf#page=1",
+          "locator": {
+            "fr": "p. 1 · Score supérieur ou égal à 60",
+            "en": "p. 1 · Score of 60 or higher"
+          },
+          "edition": "sans date"
+        },
+        {
+          "title": "SFEMC · Quand et qui consulter quand on a des maux de tête ?",
+          "url": "https://sfemc.fr/quand-et-qui-consulter-quand-on-a-des-maux-de-tete/",
+          "locator": {
+            "fr": "Qui consulter ? Gêne quotidienne ou crises résistantes",
+            "en": "Who to consult, daily impairment or resistant attacks"
+          },
+          "edition": "2023"
+        }
+      ],
+      "studies": [],
+      "revision": "097f34a9b45fdc386f6d8d3aa5a2931872e2b7d7c13b6db3910bfe95c25ebd04"
+    },
+    {
+      "id": "migraine-overuse-headache",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Quand suspecter que les traitements de crise entretiennent les maux de tête d’un adulte migraineux ?",
+        "en": "When might acute medication be maintaining headaches in an adult with migraine?"
+      },
+      "answer": {
+        "fr": "Y penser chez une personne qui avait déjà des céphalées, a désormais mal à la tête au moins 15 jours par mois et utilise régulièrement trop de médicaments de crise depuis plus de trois mois.",
+        "en": "Consider medication-overuse headache in someone with a pre-existing headache disorder who now has headaches on at least 15 days a month and has regularly overused acute medication for more than three months."
+      },
+      "action": {
+        "fr": "Compter les jours de prise par mois. Le seuil est de 10 jours pour les triptans, les opioïdes ou les antalgiques combinés et de 15 jours pour les antalgiques simples non opioïdes comme le paracétamol.",
+        "en": "Count days of use per month. The threshold is 10 days for triptans, opioids or combination analgesics and 15 days for simple non-opioid painkillers such as paracetamol."
+      },
+      "caution": {
+        "fr": "Si la personne alterne plusieurs classes, vérifier aussi le cumul des jours. Écarter une meilleure explication. Une migraine chronique peut coexister.",
+        "en": "If several drug classes are used, also review the combined days of use. Rule out a better explanation. Chronic migraine can coexist."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Diagnostic et évaluation de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=6",
+          "locator": {
+            "fr": "p. 6 · Encadré 4, céphalées par abus médicamenteux et coexistence avec la migraine chronique",
+            "en": "p. 6 · Box 4, medication-overuse headache and coexistence with chronic migraine"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "International Headache Society · ICHD-3 en français",
+          "url": "https://sfemc.fr/wp-content/uploads/2022/05/ichd-3-1.pdf#page=270",
+          "locator": {
+            "fr": "PDF p. 270–271 · § 8.2, critères A à C et note 2 sur plusieurs classes",
+            "en": "PDF pp. 270–271 · Section 8.2, criteria A–C and note 2 on multiple classes"
+          },
+          "edition": "2018"
+        }
+      ],
+      "studies": [],
+      "revision": "cc73724ed3a8e5713d8aa174dc24b5899c16bb36b650cf086dfc2fa21357fa7d"
+    },
+    {
+      "id": "migraine-overuse-support",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment accompagner un adulte migraineux après avoir identifié une céphalée par surconsommation de médicaments ?",
+        "en": "How can I support an adult with migraine after identifying medication-overuse headache?"
+      },
+      "answer": {
+        "fr": "Expliquer sans culpabiliser que des prises très fréquentes peuvent entretenir les céphalées. En cas de migraine chronique associée, discuter dès le départ de la prévention des crises et de l’accompagnement du sevrage.",
+        "en": "Explain without blame that very frequent use of acute medication can perpetuate headaches. If chronic migraine coexists, discuss preventive treatment alongside support for withdrawal from the outset."
+      },
+      "action": {
+        "fr": "Demander si la crainte d’une crise pousse la personne à prendre un médicament avant même d’avoir mal. Revoir ensemble comment reconnaître ses crises et prévoir un suivi pour réévaluer les céphalées après le sevrage.",
+        "en": "Ask whether fear of an attack leads the person to take medication before pain starts. Review how to recognise their attacks and arrange follow-up to reassess headaches after withdrawal."
+      },
+      "caution": {
+        "fr": "Prévenir qu’une aggravation transitoire est possible. Le rebond varie selon le médicament. Les modalités du sevrage se discutent avec le médecin.",
+        "en": "Explain that headaches can temporarily worsen. Rebound symptoms vary by medication. Agree on the withdrawal plan with the treating clinician."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Diagnostic et évaluation de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=6",
+          "locator": {
+            "fr": "p. 6 · Surconsommation médicamenteuse, risque de stigmatisation",
+            "en": "p. 6 · Medication overuse and risk of stigma"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "SFEMC · Traitement préventif de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-le-diagnostic-et-la-prise-en-charge_2022_traitement-preventif.pdf#page=7",
+          "locator": {
+            "fr": "p. 7 · Traitement prophylactique de la céphalée associée à une surconsommation, derniers paragraphes",
+            "en": "p. 7 · Prevention in medication overuse, final paragraphs"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "SFEMC · Comment se fait le sevrage ?",
+          "url": "https://sfemc.fr/comment-se-fait-le-sevrage/",
+          "locator": {
+            "fr": "Objectifs éducatifs et céphalée de rebond",
+            "en": "Education goals and rebound headache"
+          },
+          "edition": "2023"
+        },
+        {
+          "title": "International Headache Society · ICHD-3 § 1.3",
+          "url": "https://ichd-3.org/1-migraine/1-3-chronic-migraine/",
+          "locator": {
+            "fr": "Migraine chronique, critères A à D et notes 2 et 5",
+            "en": "Chronic migraine, criteria A–D and notes 2 and 5"
+          },
+          "edition": "2018"
+        }
+      ],
+      "studies": [],
+      "revision": "18c7c7db633240684eece3a11d1f100ff09b3aee3022512aea79a61a0e635abc"
     }
   ]
 }

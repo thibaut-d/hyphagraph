@@ -32,6 +32,7 @@ const decisionTerms: Record<string, string> = {
   'migraine-daily-prevention': 'hygiène de vie lifestyle',
   'migraine-aura-contraception': 'contraception contraceptif birth control',
   'migraine-cycle-pattern': 'cataméniale menstruelle menstrual',
+  'migraine-overuse-headache': 'surconsommation abus médicamenteux medication overuse',
   'chronic-pain-medicines-check': 'polymédication polypharmacy',
   'chronic-pain-care-coordination': 'coordination',
   'chronic-pain-hip-walking': 'arthrose coxarthrose',
