@@ -1,3 +1,2778 @@
+## Priorités ANALGESIA
+
+[Reprendre un chantier](docs/PLANNING_GUIDE.md#resume-an-assignment) · [Mise en ligne](#mise-en-ligne-du-prototype) · [Suivi des missions](#suivi-des-missions) · [Atelier de recherche](#knowledge-workbench) · [Chantiers dédiés](#chantiers-dédiés)
+
+**28 décembre 2026 · Rendez-vous du mardi 12 janvier 2027, 15 h – 16 h.**
+Thibaut donne la priorité au projet HyphaGraph, à la présentation et à l'usage autonome du site
+avant et après le rendez-vous. Les autres développements peuvent avancer
+en parallèle. Le pilotage arbitre les conflits de ressources, les risques
+et les dépendances avérées. Il ne suspend pas un sujet du seul fait qu'il
+ne figure pas dans la présentation.
+
+**À essayer sur le site.** [Médecin](https://algiagraph.com/?mode=physician)
+→ [Fibromyalgie](https://algiagraph.com/?mode=physician&area=fibromyalgia)
+→ [Bénéfice de l'exercice et précautions](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-exercise)
+→ [adapter l'effort](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-exercise-level),
+[forme sévère](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-exercise-intolerance)
+ou [tensions musculaires](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-exercise-tension).
+[Renforcement](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-exercise-strength)
+→ Détails des études, tests de force, historique et passages. [Chercheur](https://algiagraph.com/)
+→ [Comparaison des exercices](https://algiagraph.com/?area=fibromyalgia&goal=treatments&facet=exercise&first=need)
+→ graphe de la question, graphe complet puis retour. La recherche libre
+reste utilisable à chaque entrée.
+
+**Point du 28 décembre · en ligne sur `14a54b61` depuis 22 h 40 min 30 s, Paris.** [290 questions de consultation](https://algiagraph.com/?mode=physician&goal=practice),
+261 fiches pratiques et [29 consultations documentaires](https://algiagraph.com/?mode=physician&goal=consultation).
+148 questions générales, 124 ciblées et 18 spécialisées, avec 677 renvois sur 342 URL distinctes.
+Dans le dossier ANALGESIA, [l’index 26](.temp/pm-analgesia-20270112/fibro-precisions/index/26-Questions-de-consultation-290.html) donne accès aux 290 questions hors ligne. [Le rapport 27](.temp/pm-analgesia-20270112/fibro-precisions/couverture/couverture-14a54b61-8d20395d.html) compare quatre versions et relie chaque besoin aux fiches et aux références. Le [rapport 23](.temp/pm-analgesia-20270112/audit-fibromyalgie/rapport/audit-09022b69-ef521b43.html), l’index 24 et le [rapport 25](.temp/pm-analgesia-20270112/fibro-clinique/couverture/couverture-a903b203-443fc937.html) sont conservés.
+Les documents originaux et la navigation dans le site nécessitent une connexion.
+
+**[Fibromyalgie en consultation](#p0--fibromyalgie-en-consultation).** Les deux derniers lots ont porté le thème de 73 à 112 questions, dont [une pour les jeunes](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-child-school-referral), avec 283 renvois sur 109 URL. Essayer le [bilan près du seuil](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-borderline-criteria), la [reprise après une poussée](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-flare-recovery) et les [comparateurs d’acupuncture](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-acupuncture-comparator). La lecture documentaire par IA retrouve une réponse aux 114 recommandations HAS pour l’adulte. La validation par des professionnels reste à faire. La recette publique des [lots D](.temp/pm-analgesia-20270112/fibro-precisions/couverture/comparaison-D-28f3b680.md) et [E](.temp/pm-analgesia-20270112/fibro-precisions/couverture/comparaison-E-14a54b61.md) a abouti dans les deux langues. Le parcours [naltrexone](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-oral-options-evidence) mène au [graphe des deux résultats](https://algiagraph.com/?topic=low-dose-naltrexone&area=fibromyalgia&goal=practice&facet=fibromyalgia-oral-options-evidence&view=question) et distingue l’essai séparé de 2026.
+
+**Deux recherches à essayer.** Choisir d’abord la langue de l’interface. Le paramètre `q` du lien transmet les mots recherchés sans changer la langue.
+
+- En français, [douleur pendant les rapports](https://algiagraph.com/?mode=physician&q=douleur+pendant+les+rapports) retrouve trois fiches. [Avec la précision « personne âgée »](https://algiagraph.com/?mode=physician&q=douleur+pendant+les+rapports+personne+%C3%A2g%C3%A9e), aucune fiche ne traite cette combinaison.
+- En anglais, [period pain urinary](https://algiagraph.com/?mode=physician&q=period+pain+urinary) retrouve uniquement la fiche sur l’endométriose. Le [filtre endometriosis](https://algiagraph.com/?mode=physician&q=period+pain+urinary&clinicalTheme=endometriosis) la conserve. Le [filtre pelvic](https://algiagraph.com/?mode=physician&q=period+pain+urinary&clinicalTheme=pelvic) ne donne aucun résultat.
+- Pour les soins en cas de vulvodynie, [vulvodynia irritation](https://algiagraph.com/?mode=physician&q=vulvodynia+irritation) ouvre l’accès à la fiche. [Vulvodynia self-care](https://algiagraph.com/?mode=physician&q=vulvodynia+self-care) reste sans résultat, comme avant cette correction.
+
+**Dix-sept nouvelles décisions pour adapter les soins.** [Six points d’entrée](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/liens-et-recherches.json) vérifiés en français sur mobile et en anglais sur ordinateur.
+
+- [Migraine · réévaluer le topiramate devant un projet de grossesse](https://algiagraph.com/?mode=physician&area=migraine&goal=practice&facet=migraine-topiramate-pregnancy)
+- [Fibromyalgie · que proposer si l’insomnie persiste après le bilan du sommeil](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-persistent-insomnia)
+- [Douleur chronique · quand orienter pour une douleur de l’épaule malgré la rééducation](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-shoulder-rehab)
+- [Spondyloarthrite axiale · revoir un premier anti-inflammatoire peu efficace](https://algiagraph.com/?mode=physician&area=arthritis&goal=practice&facet=arthritis-nsaid-review)
+- [Douleurs pelviennes · limiter les irritations en cas de vulvodynie](https://algiagraph.com/?mode=physician&area=pelvic&goal=practice&facet=pelvic-vulvar-care)
+- [EM/SFC · aider une personne qui oublie ses rendez-vous à cause du brouillard cérébral](https://algiagraph.com/?mode=physician&area=fatigue&goal=practice&facet=fatigue-memory)
+
+**Vingt nouvelles décisions pour le généraliste.** [Six points d’entrée vérifiés](.temp/pm-analgesia-20270112/lib-i/parcours-783799bb-live-J2JGpf/liens-et-recherches.json) en français sur mobile et en anglais sur ordinateur.
+
+- [Repérer la douleur chez une personne âgée qui ne parvient pas à la décrire](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-pain-behaviour)
+- [Reconnaître les signes d’alerte devant une lombalgie](https://algiagraph.com/?mode=physician&area=back-pain&goal=practice&facet=back-pain-lumbar-alerts)
+- [Orienter après une échographie évoquant une endométriose profonde](https://algiagraph.com/?mode=physician&area=endometriosis&goal=practice&facet=endometriosis-specialist-centre)
+- [Examiner l’oreille en cas de douleur de la mâchoire](https://algiagraph.com/?mode=physician&area=jaw&goal=practice&facet=jaw-ear-symptoms)
+- [Expliquer les douleurs de l’intestin irritable après un bilan rassurant](https://algiagraph.com/?mode=physician&area=bowel&goal=practice&facet=bowel-explain-diagnosis)
+- [Évoquer un syndrome douloureux régional complexe sans traumatisme évident](https://algiagraph.com/?mode=physician&area=regional-pain&goal=practice&facet=regional-pain-atypical-onset)
+
+**Recherche vérifiée en anglais.** [Period pain relief](https://algiagraph.com/?q=period+pain+relief&mode=physician)
+et [la même recherche limitée aux douleurs pelviennes](https://algiagraph.com/?clinicalTheme=pelvic&q=period+pain+relief&mode=physician)
+retrouvent uniquement la fiche sur le soulagement des règles douloureuses. Le filtre endométriose l’écarte.
+
+**Huit nouvelles décisions du second volet.** Pour la fibromyalgie, [paracétamol et anti-inflammatoires](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-common-painkillers),
+[régimes et compléments](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-diet-supplements) et [méthode qui promet la guérison](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-unproven-therapy).
+Pour l’EM/SFC, [suivi régulier](https://algiagraph.com/?mode=physician&area=fatigue&goal=practice&facet=fatigue-routine-review), [reprise du travail](https://algiagraph.com/?mode=physician&area=fatigue&goal=practice&facet=fatigue-work-return)
+et [avis diététique](https://algiagraph.com/?mode=physician&area=fatigue&goal=practice&facet=fatigue-nutrition). Deux autres points de départ,
+[gluten avant un bilan cœliaque](https://algiagraph.com/?mode=physician&area=bowel&goal=practice&facet=bowel-gluten-before-tests) et [règles douloureuses](https://algiagraph.com/?mode=physician&area=pelvic&goal=practice&facet=pelvic-period-pain-relief).
+
+**Douze décisions du premier volet vérifiées en français et en anglais.** Essayer [migraine et surconsommation](https://algiagraph.com/?mode=physician&q=migraine%20surconsommation),
+puis [repérage](https://algiagraph.com/?mode=physician&area=migraine&goal=practice&facet=migraine-overuse-headache) et [accompagnement](https://algiagraph.com/?mode=physician&area=migraine&goal=practice&facet=migraine-overuse-support).
+Autres entrées directes, [spondyloarthrite après une chute](https://algiagraph.com/?mode=physician&area=arthritis&goal=practice&facet=arthritis-fall),
+[suivi entre les poussées](https://algiagraph.com/?mode=physician&area=arthritis&goal=practice&facet=arthritis-routine-review),
+[douleur liée au cancer à domicile](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-cancer-home-support)
+et [relais après consultation douleur](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-pain-clinic-handover).
+
+**Lot précédent · 18 ajouts et recherche cervicale.** [Contrôle bilingue sur `533cd232`](.temp/pm-analgesia-20270112/lib-i/generaliste-533cd232-live-8yd4Fe/comparison.json).
+[Douleur du cou](https://algiagraph.com/?mode=physician&q=douleur%20du%20cou) retrouve les trois décisions sur les urgences, l’imagerie et la mobilité.
+[Masse du cou](https://algiagraph.com/?mode=physician&q=masse%20du%20cou) conserve l’accès à la fiche sur les signes d’alerte.
+
+**Six accès directs vérifiés sur mobile et ordinateur.** [Nouveau symptôme en cas de fibromyalgie](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-new-symptom),
+[imagerie du cou](https://algiagraph.com/?mode=physician&area=back-pain&goal=practice&facet=back-pain-neck-imaging), [marche et arthrose de hanche](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-hip-walking),
+[poids et arthrose du genou](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-knee-weight), [place de la coloscopie](https://algiagraph.com/?mode=physician&area=bowel&goal=practice&facet=bowel-colonoscopy)
+et [suivi de l’endométriose après amélioration](https://algiagraph.com/?mode=physician&area=endometriosis&goal=practice&facet=endometriosis-follow-up-after-relief).
+Les 18 expressions françaises et leurs équivalents anglais ont chacune fait apparaître la décision attendue en tête.
+
+**Lot précédent · 17 décisions, dont 11 générales.** Quatre sur les douleurs pelviennes,
+dont [faut-il refaire une échographie après un bilan rassurant ?](https://algiagraph.com/?mode=physician&area=pelvic&goal=practice&facet=pelvic-normal-results),
+trois sur le SDRC, dont [le suivi en attendant la consultation douleur](https://algiagraph.com/?mode=physician&area=regional-pain&goal=practice&facet=regional-pain-care-while-waiting).
+Les questions générales passent de 1 à 5 sur les douleurs pelviennes et de 1 à 3 sur le SDRC.
+Trois ajouts portent sur le syndrome de fatigue chronique (EM/SFC), dont [le bilan initial](https://algiagraph.com/?mode=physician&area=fatigue&goal=practice&facet=fatigue-initial-workup),
+trois sur la migraine, dont [la pilule combinée en cas d’aura](https://algiagraph.com/?mode=physician&area=migraine&goal=practice&facet=migraine-aura-contraception),
+et quatre sur la douleur chronique, dont [le cumul des traitements à revoir avec le pharmacien](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-medicines-check).
+
+Les [642 dossiers d'études et 729 événements documentaires](.temp/pm-analgesia-20270112/lib-642-verification/AlgiaGraph-642-729.html)
+restent accessibles séparément, avec 1 284 résultats.
+Les 74 repères HAS actualisés ont été vérifiés dans les deux espaces sur
+leurs versions datées. Les résultats compilés par IA restent sans validation clinique.
+
+### P0 · Couverture de la fibromyalgie pour la consultation
+
+**LIB-FIBRO-AUDIT · 28 décembre 2026 · AlgiaGraph `09022b69`.** [Rapport 23 · Fibromyalgie de l’adulte](.temp/pm-analgesia-20270112/audit-fibromyalgie/rapport/audit-09022b69-ef521b43.html) remis. 28 questions de consultation. Sur les 114 recommandations HAS, 19 sont couvertes, 45 partiellement traitées et 50 sans réponse exploitable. Les trois décisions prioritaires concernent la confirmation du diagnostic, l’humeur et le risque suicidaire, et la sécurité médicamenteuse. Les dix actions ci-dessous restent ouvertes. Aucun changement de contenu ni déploiement.
+
+**Méthode.** Partir des recommandations et passages originaux, puis vérifier question, réponse, conduite, limites, langue et lien vers la source. Une mention, un document cité ou une étude apparentée peuvent ne couvrir qu’une partie de la décision. Distinguer une lacune d’une différence de population, d’indication, de pays, de date ou d’un document inaccessible. Garder les divergences et les incertitudes visibles. Ne pas additionner des référentiels de portée différente. Le contrôle par IA ne vaut pas validation clinique.
+
+- [x] LIB-FIBRO-AUDIT-INV · Retour source · [Inventaire](.temp/pm-analgesia-20270112/audit-fibromyalgie/inventaire.md) et [données vérifiées](.temp/pm-analgesia-20270112/audit-fibromyalgie/inventaire.json). 24 fiches pratiques et quatre documentaires, 50 renvois sur 25 adresses et cinq documents. Les fiches citent 52 numéros du guide, dont trois sans réponse à la décision, R.37, R.38 et R.40. Les [52 dossiers scientifiques](.temp/pm-analgesia-20270112/audit-fibromyalgie/historique-etudes.json) constituent un ensemble distinct. [Navigation sur copie](.temp/pm-analgesia-20270112/audit-fibromyalgie/navigation.json) dans les deux langues.
+- [x] LIB-FIBRO-AUDIT-HAS · Deux relecteurs HAS · [R.1 à R.60](.temp/pm-analgesia-20270112/audit-fibromyalgie/has-1.md) et [R.61 à R.114](.temp/pm-analgesia-20270112/audit-fibromyalgie/has-2.md) contrôlées sans omission ni répétition. R.90 et R.102 reclassées absentes. R.15 et R.28 gardent les différences de formulation entre texte et annexes. Une citation peut porter sur une plage sans couvrir toute la décision.
+- [x] LIB-FIBRO-AUDIT-OUTILS · Historique public · [Dix outils et document usager](.temp/pm-analgesia-20270112/audit-fibromyalgie/outils.json) comparés au [dossier HAS](https://www.has-sante.fr/jcms/p_3634512/fr/fibromyalgie-de-l-adulte-conduite-diagnostique-et-strategie-therapeutique). Deux sujets couverts et neuf partiels. Aucun lien direct vers ces documents séparés parmi les 50 renvois des 28 fiches. Traductions et documents de méthode exclus du décompte des recommandations.
+- [x] LIB-FIBRO-AUDIT-USA · Référent États-Unis · [Lecture sur 34 questions](.temp/pm-analgesia-20270112/audit-fibromyalgie/usa.md). Chez l’adulte, 16 réponses couvrent la décision, six sont partielles et neuf absentes. Une question pédiatrique absente et deux comparaisons réglementaires hors périmètre français sont isolées. Le feuillet ACR de février 2025 précède la décision de la FDA concernant TONMYA.
+- [x] LIB-FIBRO-AUDIT-INT · Référent Europe et Canada · [38 décisions](.temp/pm-analgesia-20270112/audit-fibromyalgie/international.md), 16 couvertes, 14 partielles et huit absentes. Le statut porte sur le besoin du médecin français, y compris si un comparateur diverge. Différences explicites sur la neurostimulation, l’acupuncture et le thermalisme.
+- [x] LIB-FIBRO-AUDIT-REVUE · Historique public et pilotage · [Contre-lecture](.temp/pm-analgesia-20270112/audit-fibromyalgie/controle.md) des 114 repères HAS et des statuts sensibles. Réserves sur les sources, les accès parfois indirects au NIAMS, au Canada et à EULAR, les dates et la transposition entre populations. Aucun avis médical humain déduit de l’audit.
+- [x] LIB-FIBRO-AUDIT-SUIVI · Suivi et pilotage · Neuf groupes de décisions et un contrôle de provenance inscrits ci-dessous. Lignes vérifiées sur `09022b69`. La clôture de la comparaison ne clôture pas les corrections à apporter.
+- [x] LIB-FIBRO-AUDIT-23 · Suivi · [Rapport autonome](.temp/pm-analgesia-20270112/audit-fibromyalgie/rapport/audit-09022b69-ef521b43.html) dans le dossier OneDrive local `ANALGESIA-2027-01-12/23-Audit-fibromyalgie.html`. [Livraison](.temp/pm-analgesia-20270112/audit-fibromyalgie/rapport/livraison-ef521b43.json), 359 060 octets, SHA-256 `ef521b43168f975e114ddec9f01c372e8b633081f34130126f3eb154a0b54515`. Les 21 fichiers numérotés précédents gardent leurs empreintes.
+  [Essai de structure](.temp/pm-analgesia-20270112/audit-fibromyalgie/rapport/test-structure.cjs), [contrôle de la copie](.temp/pm-analgesia-20270112/audit-fibromyalgie/rapport/verification-ef521b43.json) et [relecture du fichier livré](.temp/pm-analgesia-20270112/audit-fibromyalgie/rapport/verification-ef521b43-livre.json) à 320, 390 et 1 366 px. Les 28 accès directs, les correspondances des documents, 39 options de filtre, la remise à zéro, les liens internes et le mode impression concordent hors réseau. Les sept captures sont identiques. La disponibilité future des sites tiers n’est pas garantie.
+
+Dossier de travail partagé `.temp/pm-analgesia-20270112/audit-fibromyalgie/`.
+
+### P0 · Fibromyalgie en consultation
+
+**LIB-FIBRO-CLINIQUE · Plan du 28 décembre 2026 · Base AlgiaGraph `09022b69`.** Pilotage répartit les rédactions et les contre-lectures, arbitre les écarts et autorise chaque bascule. Suivi tient le présent bloc. Dossier commun `.temp/pm-analgesia-20270112/fibro-clinique/`. Hypothèse à vérifier sur les 28 fiches du thème et les décisions transversales parmi les 206 questions de consultation, une même réponse peut couvrir plusieurs recommandations. Compléter une réponse existante si l’intention est identique. Les références étrangères n’élargissent pas les indications françaises.
+
+- [x] LIB-FIBRO-CLINIQUE-A · Rédacteurs et contre-lecteurs distincts · Accord documentaire en français et anglais sur 14 décisions et 41 renvois. [Diagnostic](.temp/pm-analgesia-20270112/fibro-clinique/revue-diagnostic.md) `29ffaa9e`, 5 décisions et 15 renvois après deux précisions, écarts de formulation R.15 et SSS signalés sans calcul automatique. [Humeur et urgence](.temp/pm-analgesia-20270112/fibro-clinique/revue-humeur.md) `e78f6198`, 3 décisions et 8 renvois. [Médicaments](.temp/pm-analgesia-20270112/fibro-clinique/revue-medicaments.md) `569734df`, 6 décisions et 18 renvois, repère limité à R.76–80 et cadre français du tramadol oral vérifié. R.75, R.81, R.83 et le projet de grossesse au-delà de la mise en garde sur la prégabaline étaient à reprendre dans le lot B.
+- [x] LIB-FIBRO-CLINIQUE-B · Rédacteurs et contre-lecteurs distincts · Six remises, 21 décisions et 59 renvois. Accords documentaires sur le [suivi](.temp/pm-analgesia-20270112/fibro-clinique/revue-suivi.md) `399dcc52`, l’[activité](.temp/pm-analgesia-20270112/fibro-clinique/revue-activite.md) `c2f39481`, le [partage avec les proches et les associations](.temp/pm-analgesia-20270112/fibro-clinique/suite/revue-partage.md) `a44199a7`, la [vie professionnelle](.temp/pm-analgesia-20270112/fibro-clinique/suite/revue-vie-sociale.md) `a40b7559`, les [approches complémentaires](.temp/pm-analgesia-20270112/fibro-clinique/suite/revue-complements.md) `c704b745` et les [précautions médicamenteuses](.temp/pm-analgesia-20270112/fibro-clinique/suite/revue-precautions.md) `e82830de`. La fiche de suivi distingue à R.28 l’évaluation du clinicien et celle de la personne. Le projet de grossesse est abordé avec la prégabaline. R.75 est traitée, R.81 et R.83 demeurent partielles.
+- [x] LIB-FIBRO-CLINIQUE-COMPARAISON · Suivi · [Suivi corrigé des lots A et B](.temp/pm-analgesia-20270112/fibro-clinique/delta-has.md) et [justifications par numéro](.temp/pm-analgesia-20270112/fibro-clinique/delta-has.json). [Contre-lecture de la simulation initiale](.temp/pm-analgesia-20270112/fibro-clinique/contrelecture-delta.md) retenue par Pilotage. R.78 reste partielle, la fiche compare la solidité des preuves sans décrire le sens du résultat pour la venlafaxine. R.43 et R.94 conservent leurs nuances. Le décompte des 114 recommandations passe de 19 couvertes, 45 partielles et 50 absentes à 42, 36 et 36 après A, puis 70, 27 et 17 après B. Les 97 numéros cités se comptent séparément. Les 17 renvois vers les dix outils HAS et le document usager rejoignent les bonnes pages sur les originaux français. Les contrôles publics cumulés et les limites du lecteur PDF figurent sous LIB-FIBRO-OUTILS.
+- [x] LIB-FIBRO-CLINIQUE-C · Rédacteurs et contre-lecteurs distincts · Accord sur 10 décisions et 30 renvois pour les 17 absences résiduelles après A et B. Sous `fibro-clinique/demandes/`, [Produits](.temp/pm-analgesia-20270112/fibro-clinique/demandes/revue-produits.md) `55cb93a9` pour R.84 et R.90–93, [Douleurs](.temp/pm-analgesia-20270112/fibro-clinique/demandes/revue-douleurs.md) `0e842f08` pour R.85–89, [Dispositifs](.temp/pm-analgesia-20270112/fibro-clinique/demandes/revue-dispositifs.md) `21673224` pour R.99–101 et R.112, [Autres demandes](.temp/pm-analgesia-20270112/fibro-clinique/demandes/revue-autres.md) `047b577c` pour R.108–109 et R.111. Les cinq décisions de douleurs et dispositifs sont conformes aux originaux en français et anglais. La revue de Nazir (2025) et INNOVA (2026, hors compilation) sont distingués. Le seuil FIQ ≥ 39 appartient à la seule demande de remboursement de FIBROREM. [Contre-lecture de C](.temp/pm-analgesia-20270112/fibro-clinique/demandes/contrelecture-c.md) confirmée, 16 absences comblées et R.90 partielle, R.30 complétée. [Bilan des contenus](.temp/pm-analgesia-20270112/fibro-clinique/couverture/delta-has.md) et [correspondances](.temp/pm-analgesia-20270112/fibro-clinique/couverture/delta-has.json) sur `a903b203`, 87 recommandations couvertes et 27 partielles. Les 114 sont citées. R.90 distingue la fatigue d’un déficit sans nommer les déficits primaires visés.
+- [x] LIB-FIBRO-CLINIQUE-24 · Rédacteur diagnostic · [24-Questions-de-consultation-251.html](.temp/pm-analgesia-20270112/fibro-clinique/index/24-Questions-de-consultation-251.html) déposé et relu dans le dossier OneDrive local ANALGESIA-2027-01-12, `83abf1be` sur `a903b203`. [Trois largeurs](.temp/pm-analgesia-20270112/fibro-clinique/index/index-a903b2038b443ecf.json), 502 titres bilingues, 240 combinaisons par largeur, [251 accès directs et 574 renvois](.temp/pm-analgesia-20270112/fibro-clinique/index/direct-a903b2038b443ecf.json) et [33 parcours comparés](.temp/pm-analgesia-20270112/fibro-clinique/index/comparaison-a903b2038b443ecf.json).
+- [x] LIB-FIBRO-CLINIQUE-25 · Suivi · [25-Couverture-fibromyalgie.html](.temp/pm-analgesia-20270112/fibro-clinique/couverture/couverture-a903b203-443fc937.html) `443fc937` sur `a903b203`. [Contrôles](.temp/pm-analgesia-20270112/fibro-clinique/couverture/443fc937-controle.json) réussis à 320, 390 et 1 366 px, 114 numéros, 245 rapprochements, 73 questions, 180 renvois, 11 supports, 52 dossiers de recherche et 16 besoins adultes internationaux à préciser. [Copie OneDrive vérifiée](.temp/pm-analgesia-20270112/fibro-clinique/couverture/443fc937-livre-controle.json) aux trois largeurs. Les quatre [liens documentaires](.temp/pm-analgesia-20270112/fibro-clinique/couverture/routes-documentaires.json) avec ou sans thème ouvrent les mêmes décisions que dans le fichier 24. Les [empreintes des trois fichiers](.temp/pm-analgesia-20270112/fibro-clinique/couverture/remise-25.json) sont identiques aux copies conservées, y compris le rapport 23 `ef521b43`. La comparaison A/B d’origine est archivée.
+- [x] LIB-FIBRO-CLINIQUE-USA · [Lecture des remises confrontées aux repères américains](.temp/pm-analgesia-20270112/fibro-clinique/demandes/delta-usa.md) · Sur 31 décisions adultes, 24 couvertes, 6 partielles et 1 absence (US-30, bain passif isolé), contre 16, 6 et 9 au départ. Les besoins restants sont rattachés au diagnostic, au suivi, aux médicaments et aux approches complémentaires ci-dessous. US-31 reste à étudier en pédiatrie à part. US-33 et US-34 portent sur la réglementation américaine, hors du bilan adulte des soins français.
+- [x] LIB-FIBRO-CLINIQUE-INT · [Lecture des remises confrontées aux repères européens et canadiens](.temp/pm-analgesia-20270112/fibro-clinique/demandes/delta-international.md) · 29 décisions couvertes sur 38, 9 réponses partielles, contre 16 couvertes, 14 partielles et 8 absentes au départ. Les neuf précisions restantes sont rattachées aux décisions ci-dessous. Les populations et les indications restent celles de chaque source.
+- [x] LIB-FIBRO-CLINIQUE-INDEX · Index, seul éditeur de la branche · Trois commits remis à Pilotage. [Comparaison](.temp/pm-analgesia-20270112/fibro-clinique/demandes/bilan-ABC.json) de 45 ajouts et 130 renvois. Contrôle bilingue sur copie, 206 anciennes questions et 444 renvois d’origine intacts, révisions recalculées identiques, 642 dossiers et 729 événements conservés. Les contrôles de publication figurent séparément.
+- [x] LIB-FIBRO-CLINIQUE-INDEX-A · Index · `038d54fb` sur `09022b69`, 220 questions et 485 renvois sur 275 adresses, dont 42 questions et 91 renvois sur la fibromyalgie. Anciennes fiches identiques et 14 révisions recalculées conformes. 957 tests, TypeScript, ESLint, 74 modules identiques, 440 titres, 271 retours, 84 premiers blocs et 269 recherches. Conservation des catalogues de 642 lectures et des 729 événements. [Bilan](.temp/pm-analgesia-20270112/fibro-clinique/validation-index.json), [continuité](.temp/pm-analgesia-20270112/fibro-clinique/continuity.json), [parcours](.temp/pm-analgesia-20270112/fibro-clinique/suite-final-copy-55LHgv/report.json), [lecture indépendante](.temp/pm-analgesia-20270112/fibro-clinique/recette.md) et [répétition d’Intégration](.temp/pm-analgesia-20270112/lib-i/fibro-previewA-copy-KEwNDR/report.json).
+- [x] LIB-FIBRO-CLINIQUE-INDEX-B · Index · [Compilation et parcours sur copie](.temp/pm-analgesia-20270112/fibro-clinique/suite/assemblage-index.md) réussis. 959 tests et 355 retours. `4d3485d7` sur `038d54fb` transmis à Intégration. 21 décisions supplémentaires et leurs révisions contrôlées, total 241 dont 63 dans le thème et 544 renvois dont 150 dans le thème. [Parcours](.temp/pm-analgesia-20270112/fibro-clinique/suite/suite-final-copy-8no8lA/report.json) et [17 renvois HAS](.temp/pm-analgesia-20270112/fibro-clinique/suite/outils-final.json). Le contrôle du graphe d’acupuncture figure dans la recette publique B.
+- [x] LIB-FIBRO-CLINIQUE-SIGLES · P1 · Index et Intégration · `a903b203`, `frontend/src/components/research/practiceReadings.json:10103,10137–10138`. Les sigles rTMS et tDCS ne figurent que dans les repères R.99–100, en dehors du texte indexé. Ajout ciblé aux mots de recherche de la fiche dans `frontend/src/components/research/PracticeGuide.tsx:39,214`, contrôle sur `frontend/src/components/research/__tests__/PracticeGuide.test.tsx:177–178`. Sur copie, 16 retours réussis avec résultat unique, sigle seul ou avec le nom de la maladie, avec et sans thème. En [recette publique](.temp/pm-analgesia-20270112/lib-i/ldn-a903b203-ErWhAT/report.json), les deux sigles donnent chacun la seule décision de stimulation cérébrale en français et anglais. LDN retrouve celle sur la naltrexone. Aucun changement de texte clinique.
+- [x] LIB-FIBRO-CLINIQUE-INDEX-C · Index · [Remise](.temp/pm-analgesia-20270112/fibro-clinique/demandes/assemblage-index.md) `a903b203` sur `4d3485d7`, `dist-sigles` et `index-DYepceLi.js`. 251 questions et 574 renvois sur 310 adresses, dont 73 questions et 180 renvois dans le thème. 963 tests, TypeScript, ESLint, [502 titres, 373 recherches et 74 modules](.temp/pm-analgesia-20270112/fibro-clinique/demandes/validation-sigles.json) et [quatre passages entre modes](.temp/pm-analgesia-20270112/fibro-clinique/demandes/modes-sigles.json). « urinary pain » conserve ses 19 réponses et ajoute en dernier la précaution urinaire liée aux perfusions. « period pain urinary » reste inchangé.
+- [x] LIB-FIBRO-CLINIQUE-PROD · Intégration · Trois déploiements successifs sur signal de Pilotage et trois recettes publiques conclues. Les 45 ajouts et leurs 130 renvois ont été contrôlés sur les versions respectives en français à 390 px et en anglais à 1 366 px. Les 19 recommandations déjà couvertes le restent. Sur les 50 absences initiales, 45 réponses sont couvertes et 5 partielles. Sur les 45 réponses initialement partielles, 23 sont désormais couvertes. Cette lecture documentaire par IA reste à distinguer d’une validation clinique humaine.
+- [x] LIB-FIBRO-CLINIQUE-PROD-A · Intégration · `038d54fb` publié le 28 décembre à 20 h 31 min 44 s Paris, `demo-20261228-193101`, `index-Bd9Kp0KI.js`. Écritures rouvertes à 20 h 32 min 11 s. [Copie du paquet](.temp/pm-analgesia-20270112/lib-i/fibro-038d54fb-copy-FiEYen/report.json), [contrôles](.temp/pm-analgesia-20270112/lib-i/validation-038d54fb.txt) et [journal](.temp/pm-analgesia-20270112/lib-i/avancement.md). Les deux sauvegardes sont lisibles, restauration témoin conforme, 40 tables inchangées, 94 fichiers contrôlés, 8 lectures chargées. [Recette publique](.temp/pm-analgesia-20270112/lib-i/fibro-038d54fb-live-BMccMd/report.json) à 20 h 35 min 15 s, 14 ajouts et 5 témoins, 53 renvois et deux catalogues de 642 études en français à 390 px et en anglais à 1 366 px. Recherches, historiques, filtres et retours réussis. Trois réponses françaises demandent de faire défiler la page, sans coupure. [État final](.temp/pm-analgesia-20270112/lib-i/final-038d54fb.txt) à 20 h 35 min 29 s, créneau libéré à 20 h 35 min 49 s.
+- [x] LIB-FIBRO-CLINIQUE-PROD-B · Intégration · `4d3485d7` publié le 28 décembre à 20 h 44 min 25 s Paris, `demo-20261228-194342`, `index-BeOpIPya.js`. Écritures rouvertes à 20 h 44 min 54 s. [Copie du paquet](.temp/pm-analgesia-20270112/lib-i/fibro-4d3485d7-copy-JzpTZs/report.json), [contrôles](.temp/pm-analgesia-20270112/lib-i/validation-4d3485d7.txt) et [journal](.temp/pm-analgesia-20270112/lib-i/avancement.md), 40 tables inchangées. [Acupuncture](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-acupuncture-guidance) vers le graphe, quatre [explications](.temp/pm-analgesia-20270112/lib-i/acupuncture-4d3485d7-rwVMfp/report.json) des relations des PMID 35140516 et 31534469 ouvertes en français et anglais, HTTP 200, passages et retours réussis. [Recette publique](.temp/pm-analgesia-20270112/lib-i/fibro-4d3485d7-live-qnVZ5B/report.json) des 21 ajouts et 5 témoins sur les deux formats, 71 renvois par langue. Premières réponses lisibles, accès directs, historiques, recherches, filtres et retours réussis, deux catalogues de 642 positions. [État final](.temp/pm-analgesia-20270112/lib-i/final-4d3485d7.txt) à 20 h 49 min 16 s, trois services sains, écritures normales et quatre verrous disponibles.
+- [x] LIB-FIBRO-CLINIQUE-PROD-C · Intégration · `a903b203` sur `4d3485d7`, après la recette B. [Copie du paquet](.temp/pm-analgesia-20270112/lib-i/fibro-a903b203-copy-OmFw9c/report.json) et [répétition isolée](.temp/pm-analgesia-20270112/lib-i/isolated-a903b203.txt) conformes. Publié le 28 décembre à 20 h 54 min 16 s Paris, `demo-20261228-195334`, `index-BT458XNo.js`. Écritures rouvertes à 20 h 54 min 45 s. [Contrôles](.temp/pm-analgesia-20270112/lib-i/validation-a903b203.txt) et [journal](.temp/pm-analgesia-20270112/lib-i/avancement.md), 94 fichiers vérifiés, deux sauvegardes lisibles, restauration témoin conforme et 40 tables inchangées. De la [fiche naltrexone](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-oral-options-evidence) au [graphe de la question](https://algiagraph.com/?topic=low-dose-naltrexone&area=fibromyalgia&goal=practice&facet=fibromyalgia-oral-options-evidence&view=question) puis retour, [quatre explications HTTP 200](.temp/pm-analgesia-20270112/lib-i/ldn-a903b203-ErWhAT/report.json) des deux résultats de la revue de 2025 (PMID 40337423) en français et anglais. L’essai distinct INNOVA de 2026 est repéré p. 6, hors compilation. [Recette publique](.temp/pm-analgesia-20270112/lib-i/fibro-a903b203-live-aOHZE6/report.json) terminée à 20 h 56 min 59 s. Par format, dix ajouts et cinq témoins, 42 renvois, dix recherches par titre et dix par mot-clé, liens directs, historiques, retours et deux catalogues de 642 positions conformes. [Services et écritures](.temp/pm-analgesia-20270112/lib-i/final-a903b203.txt) normaux à 20 h 57 min 12 s, quatre verrous disponibles. Créneau libéré à 20 h 57 min 28 s.
+
+### Fibromyalgie · décisions cliniques à compléter après l’audit
+
+**LIB-FIBRO-PREC · Bilan du 28 décembre 2026 · Base `a903b203`.** Sur 251 consultations, 73 portent sur la fibromyalgie avec 180 renvois. Sur cette base, 27 recommandations HAS étaient partielles, 7 besoins américains adultes et 9 européens ou canadiens restaient à préciser, avec une question pédiatrique distincte. Les 39 décisions ajoutées en deux lots répondent à plusieurs référentiels. D et E sont publiés et les deux parcours publics ont été vérifiés en français sur mobile et anglais sur ordinateur. Deux points restent ouverts, l’identification des anciennes révisions de source et un quatrième résultat indirect pour « douleur pendant un soin ». Les divergences, populations et limites nationales restent explicites. Aucune révision de source déduite des PDF actuels. Les six révisions de relation et les historiques existants sont intacts. Dossier `.temp/pm-analgesia-20270112/fibro-precisions/`.
+
+- [x] LIB-FIBRO-PREC-D · Rédacteurs et contre-lecteurs distincts · 14 décisions et 45 renvois en français et anglais. [Diagnostic](.temp/pm-analgesia-20270112/fibro-precisions/D/revue-diagnostic.md) `e6ed91c7` après deux corrections, R.4, R.7, R.8, US-07, US-08, INT-02, INT-05. Humeur et sommeil R.17, R.55–57, US-17. [Médicaments](.temp/pm-analgesia-20270112/fibro-precisions/D/revue-medicaments.md) `05959491`, 20 renvois, R.70, R.78, R.81–83, INT-25, US-32. Avant publication, remplacement de la référence Teva dont l’autorisation était abrogée par [Ibuprofène Biogaran Conseil CIS 61788736](https://base-donnees-publique.medicaments.gouv.fr/medicament/61788736/extrait), autorisation vérifiée et résumé du 22 janvier 2025. Les indications de la spécialité restent distinctes de la fibromyalgie. [Humeur](.temp/pm-analgesia-20270112/fibro-precisions/D/revue-humeur.md) `e13203ab` relue, accord sur 4 décisions et 12 renvois.
+- [x] LIB-FIBRO-PREC-E · Rédacteurs et contre-lecteurs distincts · 25 décisions et 58 renvois en français et anglais. Suivi R.23, R.24, R.42, R.43, R.59, R.60, INT-16. [Activité](.temp/pm-analgesia-20270112/fibro-precisions/E/revue-activite.md) `002cbd92`, R.31, R.33, INT-19, INT-21. [Vie quotidienne](.temp/pm-analgesia-20270112/fibro-precisions/E/revue-vie.md) `1ee43d4d`, R.46, R.48, INT-09. [Partage](.temp/pm-analgesia-20270112/fibro-precisions/E/revue-partage.md) `13a05067`, R.45, INT-08 et pédiatrie US-31 séparée. [Approches complémentaires](.temp/pm-analgesia-20270112/fibro-precisions/E/revue-complements.md) `b3893de9` après ajout du rectificatif et [contrôle des liens PMC](.temp/pm-analgesia-20270112/fibro-precisions/E/controle-pmc.md), R.29, R.90, R.94, R.104, US-26, US-27, US-30 et INT-31. [Suivi](.temp/pm-analgesia-20270112/fibro-precisions/E/revue-suivi.md) `6d9bf3d1`, sept décisions et 14 renvois contrôlés en français et anglais, réserve de la note 7 et suite de R.60 p. 24 confirmées.
+- [x] LIB-FIBRO-PREC-KIM · P1 · Compléments et Index · US-27, `frontend/src/components/research/practiceReadings.json:11996,12036,12045` sur `14a54b61`. La fiche inclut désormais le [rectificatif 42577540](https://pubmed.ncbi.nlm.nih.gov/42577540/) déjà signalé pour la [revue 31534469](https://pubmed.ncbi.nlm.nih.gov/31534469/) dans `frontend/src/components/research/StudyHistory.tsx:154` et `frontend/src/components/research/studyReading.ts:231` sur `a903b203`. Le correctif de 2026 concerne la comparaison de sous-groupes selon la simulation utilisée. Le résultat moyen de la revue de 2019 et sa relation historique restent inchangés. Le relecteur a contrôlé les PDF eux-mêmes, puis les deux destinations dans Edge. Les captures grises du lecteur intégré ne prouvent pas le positionnement. Les deux textes HTML ont été lus par le relecteur, [§ 3.3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6732586/#sec3.3) et [rectificatif](https://pmc.ncbi.nlm.nih.gov/articles/PMC13454541/). Le remplacement de ces deux URL et des repères associés explique entièrement le changement de `eef55d13` à `b3893de9`. Les [deux liens et leurs repères](.temp/pm-analgesia-20270112/fibro-precisions/recette/E-rectificatif-20261228T211945.json) sont visibles sur copie dans les deux langues. Ce contrôle de l’affichage est distinct de la lecture des originaux. [Parcours public réussi en français et anglais](.temp/pm-analgesia-20270112/lib-i/precisions-E-termes-14a54b61-live-WwPEvP/report.json) entre la [décision d’acupuncture](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-acupuncture-guidance), l’historique, le § 3.3 et le retour. Empreinte de l’extrait `de67b90a`, PMID 31534469 et 42577540 vérifiés. Les deux premiers essais du script lisaient le volet trop tôt ou attendaient le lien avant d’ouvrir la sous-rubrique. L’attente et le clic du script ont été corrigés sans changement du produit.
+- [x] LIB-FIBRO-PREC-INDEX-D · Index · [Assemblage `28f3b680`](.temp/pm-analgesia-20270112/fibro-precisions/D/assemblage-index.md) sur `a903b203` le 28 décembre 2026 à 22 h 12 min 14 s à Paris, 265 consultations et 619 renvois sur 329 adresses, dont 87 fiches et 225 renvois en fibromyalgie. [Validation](.temp/pm-analgesia-20270112/fibro-precisions/D/validation-index.json) sur copie, 966 tests, TypeScript, ESLint, 530 titres, 450 recherches et 451 retours. [14 ajouts et aucune fiche existante modifiée](.temp/pm-analgesia-20270112/fibro-precisions/D/suite-final-copy-rD984M/report.json), [continuité](.temp/pm-analgesia-20270112/fibro-precisions/D/continuity.json) et [moteur du prochain index](.temp/pm-analgesia-20270112/fibro-precisions/D/controle-index26.json) vérifiés. Les sources sans date restent signalées.
+- [x] LIB-FIBRO-PREC-AINS · P1 · Index et Intégration · `a903b203`, `frontend/src/components/research/PracticeGuide.tsx:40,138–145,214,241`. Le retrait du s final puis la recherche par préfixe associent AINS à « ainsi ». Le moteur reconnaît les sigles entiers AINS, NSAID et NSAIDs en préservant « ainsi ». [28 essais sur copie](.temp/pm-analgesia-20270112/fibro-precisions/D/ains-final.json) et [14 recherches et 28 retours publics](.temp/pm-analgesia-20270112/lib-i/alertes-D-28f3b680-live-CuESGv/report.json), avec et sans thème. Les dix alertes initiales sont visibles. « spondylarthrite AINS » donne une seule décision pertinente.
+- [x] LIB-FIBRO-PREC-REGLES · P1 · Index et Intégration · Copie D, `frontend/src/components/research/PracticeGuide.tsx:214,251–254`. La « règle française » du seuil de confirmation pouvait satisfaire « règles douloureuses ». Le pluriel est requis pour l’intention menstruelle, sans perdre la règle diagnostique. Les résultats des [six recherches en ligne](.temp/pm-analgesia-20270112/lib-i/temoins-D-28f3b680-live-LEGx0u/report.json) concordent avec la [copie](.temp/pm-analgesia-20270112/lib-i/temoins-D-28f3b680-copy-JXaEJF/report.json). « règles douloureuses » et « period pain » retrouvent chacune les deux fiches pertinentes et aucune fiche de fibromyalgie. Témoins dans `frontend/src/components/research/__tests__/PracticeGuide.test.tsx:199–203,454`.
+- [x] LIB-FIBRO-PREC-FIRST · P1 · Index et Intégration · Copie D, `frontend/src/components/research/PracticeGuide.tsx:215–222,253–255`. La première prescription et une visite ultérieure font ressortir à tort la fiche des somnifères pour « first visit ». Le rapprochement dans le contexte de consultation préserve le questionnaire FiRST. Sur copie et en ligne, « first visit » donne quatre fiches sans les somnifères, « first prescription » quatre, « follow-up visit » quinze. Les deux dernières conservent la fiche de somnifères. Témoins dans `frontend/src/components/research/__tests__/PracticeGuide.test.tsx:204–213,269`.
+- [x] LIB-FIBRO-PREC-PROD-D · Intégration · [Publication `28f3b680`](.temp/pm-analgesia-20270112/lib-i/validation-28f3b680.txt) le 28 décembre 2026 à 22 h 18 min 28 s à Paris, `demo-20261228-211745`, `index-B8oasYd3.js`. Écritures rouvertes à 22 h 18 min 53 s, 40 tables, 94 fichiers et 8 lectures prioritaires vérifiés, trois services sains. [Que faire près du seuil diagnostique ?](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-borderline-criteria) [Recette publique](.temp/pm-analgesia-20270112/lib-i/precisions-D-28f3b680-live-cfEIaP/report.json) à 22 h 23 min 36 s. Dans chaque format, français à 390 px et anglais à 1 366 px, 14 nouveautés et cinq témoins, 57 renvois dont 20 références médicaments exactes (titre, édition, repère, URL et révision), 14 titres, 14 requêtes, 14 liens directs et deux catalogues de 642 positions. [Les 14 révisions et 45 nouveaux renvois](.temp/pm-analgesia-20270112/fibro-precisions/couverture/rapprochement-public-28f3b680.json) concordent avec Git dans les deux langues. [État final](.temp/pm-analgesia-20270112/lib-i/final-28f3b680.txt) à 22 h 24 min 10 s, services sains, 5 078 Mio disponibles, écritures normales et quatre verrous libres. [Clôture consignée](.temp/pm-analgesia-20270112/lib-i/avancement.md) à 22 h 24 min 30 s.
+- [x] LIB-FIBRO-PREC-INDEX-E · Index · [Version `14a54b61`](.temp/pm-analgesia-20270112/fibro-precisions/E/assemblage-index.md) sur `28f3b680`, 25 décisions et 58 renvois ajoutés, 968 tests, TypeScript et ESLint réussis, avertissement sur la taille du paquet. [290 consultations et 677 renvois sur 342 URL](.temp/pm-analgesia-20270112/fibro-precisions/E/validation-index.json), niveaux 148/124/18 sans déplacement des 265 antérieures. [Continuité](.temp/pm-analgesia-20270112/fibro-precisions/E/bilan-DE.json) des 642 lectures, des 729 événements et des 11 supports. Lors du passage très rapide de `coexisting-pain` à `sensory-symptoms` en anglais, divergence transitoire, [32 répétitions alternées](.temp/pm-analgesia-20270112/fibro-precisions/E/rapid-pair.json) conformes. Après attente de la requête dans l’URL, [580 titres](.temp/pm-analgesia-20270112/fibro-precisions/E/relief-final.json) et 551 retours corrects. Aucun défaut produit reproduit.
+  - Sur la [copie `index-DgtYAEYc.js`](.temp/pm-analgesia-20270112/fibro-precisions/E/suite-final-copy-B5h9MP/report.json), la [vérification indépendante](.temp/pm-analgesia-20270112/fibro-precisions/recette.md) couvre par langue 25 nouveautés et 11 témoins, 86 renvois dont 58 nouveaux. La [copie définitive `index-CdgAa6ju.js`](.temp/pm-analgesia-20270112/fibro-precisions/couverture/controle-copie-CdgAa6ju.json) a les mêmes 290 objets compilés, les mêmes renvois et les 74 modules de recherche inchangés. [1 831 comparaisons de listes et titres](.temp/pm-analgesia-20270112/fibro-precisions/E/validation-termes.json) avec le moteur de l’index. Les deux séries de contrôles portent sur des copies distinctes.
+- [x] LIB-FIBRO-PREC-CHILD · P1 · Index et Intégration · `frontend/src/components/research/practiceReadings.json:8461`, `frontend/src/components/research/PracticeGuide.tsx:138–145` sur `a903b203`. La recherche « fibromyalgia child » pouvait retrouver « childbearing » et la fiche adulte sur la prégabaline. Sur `14a54b61`, `frontend/src/components/research/PracticeGuide.tsx:164–168` et [essais publics](.temp/pm-analgesia-20270112/lib-i/precisions-E-termes-14a54b61-live-WwPEvP/report.json) avec et sans thème. Les expressions « fibromyalgie enfant », « fibromyalgia child » et « fibromyalgia children » donnent uniquement la fiche pédiatrique, hors du guide adulte. « fibromyalgia childbearing » conserve la précaution adulte. La fiche sur les jeunes peut rester secondaire pour « fibromyalgie adulte » car elle précise la limite du guide adulte.
+- [x] LIB-FIBRO-PREC-TERMES · P1 · Index et Intégration · `frontend/src/components/research/PracticeGuide.tsx:63–65` et `frontend/src/components/research/__tests__/PracticeGuide.test.tsx:176–184`. Les résultats de « fibromyalgie rééducation », « fibromyalgie prise en charge complexe » et « fibromyalgia exercise depression » étaient vides faute de synonyme. Les trois termes ajoutés retrouvent chacun une décision sur la [comparaison de 1 725 listes](.temp/pm-analgesia-20270112/fibro-precisions/E/delta-termes.json), les 1 722 autres sont identiques. [24 parcours sur copie](.temp/pm-analgesia-20270112/lib-i/precisions-E-termes-preview-copy-zbDNvP/report.json) réussis. Les [24 listes en ligne](.temp/pm-analgesia-20270112/lib-i/precisions-E-termes-14a54b61-live-WwPEvP/report.json) sont identiques à la [copie du paquet](.temp/pm-analgesia-20270112/lib-i/precisions-E-termes-14a54b61-copy-hxeEXu/report.json). Les trois termes ciblés conduisent chacun à la décision attendue, avec et sans thème. Les recherches sur les bains seuls et l’activité en piscine conservent leurs décisions distinctes.
+- [ ] LIB-FIBRO-PREC-SOIN · P2 · Pertinence des recherches composées · Sur `14a54b61`, `frontend/src/components/research/PracticeGuide.tsx:255–278`, la recherche par mots séparés rapproche « structure spécialisée douleur chronique » et « pendant un séjour en soins » de `frontend/src/components/research/practiceReadings.json:11713,11721`. « douleur pendant un soin » donne ainsi au quatrième rang la fiche `fibromyalgia-education-setting`, consacrée à l’éducation thérapeutique. Lors du prochain travail sur les requêtes composées, distinguer la douleur éprouvée pendant le soin de la simple cooccurrence des mots, sans exclusion par identifiant. Adapter `frontend/src/components/research/__tests__/PracticeGuide.test.tsx:382–387` pour garder dans l’ordre les trois premiers résultats (`chronic-pain-pain-behaviour`, `pelvic-return-of-pain`, `chronic-pain-pain-clinic-handover`), retrouver la fiche par « éducation thérapeutique » et « ETP » et contrôler les retours avec ou sans filtre. [Reproduction à 390 et 1 366 px](.temp/pm-analgesia-20270112/fibro-precisions/couverture/soin-index-CdgAa6ju.js.json) sur `index-CdgAa6ju.js`, quatrième place confirmée. « fibromyalgie ETP » et « fibromyalgie éducation thérapeutique » donnent bien accès à cette fiche.
+- [x] LIB-FIBRO-PREC-PROD-E · Intégration · [Publication `14a54b61`](.temp/pm-analgesia-20270112/lib-i/validation-14a54b61.txt) le 28 décembre 2026 à 22 h 40 min 30 s à Paris, `demo-20261228-213938`, `index-CBUAulw1.js`. Écritures normales à 22 h 40 min 52 s, 40 tables, 94 fichiers, 8 lectures prioritaires conformes, trois services sains et 5 293 Mio disponibles. [Recette principale terminée à 22 h 46 min 44 s](.temp/pm-analgesia-20270112/lib-i/precisions-E-14a54b61-live-NCA1u2/report.json). Dans chaque format, français à 390 px et anglais à 1 366 px, 25 nouveautés et cinq témoins, 70 renvois, 25 titres, 25 requêtes, 25 liens directs, retours, historiques, filtres sur les 112 fiches et deux catalogues de 642. [Révisions](.temp/pm-analgesia-20270112/fibro-precisions/couverture/rapprochement-public-14a54b61.json) et [58 nouveaux renvois par format](.temp/pm-analgesia-20270112/fibro-precisions/couverture/renvois-publics-14a54b61.json) conformes à Git, ordre, URL, titre, édition et repère localisé. Sur mobile, la fin du premier paragraphe peut demander de faire défiler la page pour le pronostic individuel, la réadaptation combinée et l’orientation scolaire. [24 recherches et parcours Kim](.temp/pm-analgesia-20270112/lib-i/precisions-E-termes-14a54b61-live-WwPEvP/report.json) réussis à 22 h 47 min 28 s. [État à 22 h 47 min 42 s](.temp/pm-analgesia-20270112/lib-i/final-14a54b61.txt), trois services sains, 5 168 Mio disponibles, aucune tâche en cours ou en attente, écritures normales et quatre verrous libres. [Créneau libéré, clôture consignée à 22 h 48](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+- [x] LIB-FIBRO-PREC-COMPARAISON · Suivi · [Référence `a903b203`](.temp/pm-analgesia-20270112/fibro-precisions/couverture/reference-a903b203.json), [bilan D](.temp/pm-analgesia-20270112/fibro-precisions/couverture/comparaison-D-28f3b680.md), [bilan E](.temp/pm-analgesia-20270112/fibro-precisions/couverture/comparaison-E-14a54b61.md) et [186 lignes avec statuts, justification, fiches et références](.temp/pm-analgesia-20270112/fibro-precisions/couverture/comparaison-E-14a54b61.json) rapprochés des commits. Sur les quatre versions, la lecture documentaire par IA retrouve une réponse avec les limites essentielles pour respectivement 19, 87, 99 puis 114 des 114 recommandations HAS. Les 114 étaient déjà citées avant D. Les 31 besoins américains adultes évoluent de 16 à 24, 28 puis 31, et les 38 européens et canadiens de 16 à 29, 32 puis 38. Les 43 écarts adultes initiaux (27, 7 et 9) se recoupent entre référentiels. US-31 reçoit séparément une réponse sur les jeunes en E. [Veille FDA](.temp/pm-analgesia-20270112/fibro-precisions/veille-us.md) hors périmètre des soins en France pour US-33 et US-34. Une validation clinique par des professionnels reste à faire.
+- [x] LIB-FIBRO-PREC-26 · Auteur de l’index · [Index 26](.temp/pm-analgesia-20270112/fibro-precisions/index/26-Questions-de-consultation-290.html) sur `14a54b61`, 290 questions et 677 renvois. [Dépôt à 22 h 41 min 36 s et empreinte vérifiée](.temp/pm-analgesia-20270112/fibro-precisions/index/depot-26-14a54b61.json) dans le dossier OneDrive local ANALGESIA-2027-01-12, `010eafe5`.
+- [x] LIB-FIBRO-PREC-27 · Suivi · [Rapport 27 figé sur `14a54b61`](.temp/pm-analgesia-20270112/fibro-precisions/couverture/couverture-14a54b61-8d20395d.html) et [vérifié hors ligne](.temp/pm-analgesia-20270112/fibro-precisions/couverture/8d20395d-controle.json) à 320, 390 et 1 366 px. Par largeur, 186 recherches par numéro, 81 combinaisons de filtres, 534 correspondances entre besoins et fiches, 112 questions et 283 renvois. [16 ouvertures sur copie](.temp/pm-analgesia-20270112/fibro-precisions/couverture/routes-documentaires.json) des quatre décisions documentaires avec et sans thème. [Rapprochement définitif des deux fichiers](.temp/pm-analgesia-20270112/fibro-precisions/couverture/rapprochement-14a54b61.json) conforme sur ces 112 questions et 283 renvois, [contrôle de l’assemblage](.temp/pm-analgesia-20270112/fibro-precisions/couverture/8d20395d-assemblage-recette.json) terminé. [Copie déposée et relue](.temp/pm-analgesia-20270112/fibro-precisions/couverture/8d20395d-livraison-recette.json) dans ce même dossier sous `27-Couverture-fibromyalgie.html`, empreinte `8d20395d`, documents 23 à 25 inchangés. [Le lien relatif ouvre bien l’index 26](.temp/pm-analgesia-20270112/fibro-precisions/couverture/lien-27-26-14a54b61.json) hors ligne à 390 et 1 366 px.
+
+**Référence `a903b203` · Pilotage et rédaction clinique.** Les parcours initiaux figurent dans les trois lots ci-dessus. [La comparaison sur les quatre versions](.temp/pm-analgesia-20270112/fibro-clinique/couverture/delta-has.md) détaille les 27 réponses alors partielles du [guide HAS de juin 2025](https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf). Les repères [US](.temp/pm-analgesia-20270112/fibro-clinique/demandes/delta-usa.md) et [INT](.temp/pm-analgesia-20270112/fibro-clinique/demandes/delta-international.md) ont leur propre périmètre. P0 pour la sécurité et le raisonnement clinique, P1 pour le suivi et l’autonomie. Les points ci-dessous reprennent les [résultats D et E](.temp/pm-analgesia-20270112/fibro-precisions/couverture/comparaison-E-14a54b61.md) après examen des sources, puis vérification des parcours sur copie et en ligne. Les cases clôturées attestent les contrôles documentaires et techniques. La validation clinique reste à faire.
+
+- [x] LIB-FIBRO-DIAG · P0 · Majeur · **Comment conduire le premier bilan et quand réexaminer un doute ?** `28f3b680`, `frontend/src/components/research/practiceReadings.json:10250,10302,10345,10406`. Les réponses R.4, R.7 et R.8 relient chronologie, habitudes, attentes, outils, information dans le temps et risques d’erreur devant une maladie connue. Les décisions US-07, US-08, INT-02 et INT-05 distinguent troubles sensoriels, douleurs associées, rôle historique des points sensibles et [réévaluation près du seuil](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-borderline-criteria). Les écarts de formulation de R.15 avec le [tableau 3 de Wolfe, p. 326](https://www.fai2r.org/wp-content/uploads/2018/11/Anx_tuto_fibromyalgie_FAI2R-wolfe2016.pdf#page=8) restent visibles, durée, région axiale et période du score de sévérité. Aucun score automatisé.
+- [x] LIB-FIBRO-HUMEUR · P0 · Critique · **Comment articuler évaluation de l’humeur et choix des soins ?** `28f3b680`, `frontend/src/components/research/practiceReadings.json:10467,10528,10589,10632`. Les réponses R.17 et R.57 distinguent [entretien et autoquestionnaire](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-depression-interview), précisent le rôle de la gravité et les relais urgents en France. R.55, R.56 et US-17 abordent l’humeur, l’environnement nocturne, la réévaluation du sommeil et les limites de sécurité des somnifères.
+- [x] LIB-FIBRO-MEDICAMENTS · P0 · Critique · **Quels risques et limites préciser pour chaque choix médicamenteux ?** `28f3b680`, `frontend/src/components/research/practiceReadings.json:10675,10727,10779,10831,10892,10953`. Les fiches traitent de la dose minimale efficace des [anti-inflammatoires](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-nsaid-safety) selon l’indication (R.70), de l’incertitude pour la venlafaxine sans inférer de supériorité (R.78), des inhibiteurs de la monoamine oxydase, des signes neurologiques graves et de la portée pour les autres antiépileptiques (R.81–83). Les situations de symptômes cumulatifs (INT-25) et de grossesse hors du cas de la prégabaline (US-32) ont des décisions distinctes.
+- [x] LIB-FIBRO-SUIVI · P1 · Majeur · **Quand réévaluer les soins et organiser les relais ?** `14a54b61`, `frontend/src/components/research/practiceReadings.json:11005,11048,11082,11125,11159,11193,11254,11306`. Les fiches distinguent exercice coordonné, restrictions sur la délégation et appui aux cas complexes (R.23–24). Elles relient émotions, habitudes et réduction du temps assis (R.42–43), allégations autorisées, maladies associées et preuves sur les régimes et probiotiques (R.59–60). La [reprise après une poussée](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-flare-recovery) répond à INT-16. Le sommeil relève du lot D. R.28 conserve la distinction entre la CGI du clinicien et la PGI-C de la personne.
+- [x] LIB-FIBRO-OUTILS · P1 · Majeur · **Quel outil utiliser et où le trouver ?** `frontend/src/components/research/practiceReadings.json:7951,8003,8089,8159,8670,8722,8774,8860,8912,8955,9059,9111,9154,9215`. Dix outils HAS et document destiné à la personne contrôlés sur les originaux. Les [17 renvois sur 14 fiches](.temp/pm-analgesia-20270112/fibro-clinique/recette/outils-publics.json) ont été vérifiés en français et anglais sur les publications successives, quatre en A et treize en B. Les tests publics vérifient les adresses et repères. Une [vérification distincte des originaux](.temp/pm-analgesia-20270112/fibro-clinique/recette/outils-has.md) confirme les 14 URL, HTTP 200, les 17 repères et le début des pages dans Chrome 159 sur ordinateur. Un défilement peut être nécessaire.
+- [x] LIB-FIBRO-ACTIVITE · P1 · Majeur · **Quels effets attendre de la reprise d’activité ?** `14a54b61`, `frontend/src/components/research/practiceReadings.json:11306,11349,11410,11453,11505`. Les décisions R.31 et R.33 abordent les interruptions du temps assis, les effets psychiques possibles, la place de l’activité en cas de dépression légère à modérée et les limites des approches passives. L’incertitude sur la durée du bénéfice d’un programme combiné (INT-19) et la [reprise après arrêt prolongé](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-rehabilitation-return-to-work) (INT-21) sont explicites.
+- [x] LIB-FIBRO-VULNERABILITES · P1 · Majeur · **Quels appuis mobiliser si le quotidien ou l’emploi se fragilise ?** `14a54b61`, `frontend/src/components/research/practiceReadings.json:11557,11600,11643`. Les trois décisions explicitent les pensées catastrophiques et les séances avec un professionnel formé (R.46), les obstacles et conséquences d’arrêts longs ou répétés (R.48), le repérage de l’[épuisement du proche](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-carer-strain) et le relais proposé (INT-09).
+- [x] LIB-FIBRO-COMPLEMENTS · P1 · Majeur · **Quelles précautions prendre pour les approches complémentaires ?** `14a54b61`, `frontend/src/components/research/practiceReadings.json:11833,11876,11919,11953,11996,12057,12100`. Les fiches distinguent vigilance continue, motivations et pratiques peu standardisées (R.29 et R.94), déficits primaires concernés (R.90), avis psychiatrique en hypnose (R.104), pleine conscience (US-26) et comparateurs d’acupuncture (US-27). Le [bain passif isolé](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-passive-bathing) est comparé à la cure et à l’exercice en piscine (US-30, [NCCIH](https://www.nccih.nih.gov/health/fibromyalgia-in-depth)). Sommeil et somnolence, cannabinoïde prescrit au Canada et CBD commercialisé sont distingués (INT-31).
+- [x] LIB-FIBRO-PARTAGE · P1 · Majeur · **Comment accompagner une personne dans la durée ?** `14a54b61`, `frontend/src/components/research/practiceReadings.json:11713,11747,11790`. Les fiches présentent les possibilités d’éducation thérapeutique en réadaptation ou en structure douleur (R.45), l’incertitude du pronostic individuel et les améliorations possibles (INT-08). Le [besoin pédiatrique](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-child-school-referral) US-31 fait l’objet d’une décision distincte, hors du guide français de l’adulte.
+- [ ] LIB-FIBRO-PROVENANCE · P1 · Majeur · **Quelle version de la source appuie la décision ?** `frontend/src/components/research/consultationReadings.json:346,401,625,1179`. Les six renvois des quatre consultations documentaires portent un identifiant de révision de relation. Aucun identifiant de révision de source n’est renseigné. Rechercher la version enregistrée de chaque document, n’associer que les versions attestées et afficher explicitement les cas inconnus. Contrôler les six liens, les empreintes des passages, la distinction des deux historiques et la conservation des identifiants existants. [Contrôle des pièces disponibles](.temp/pm-analgesia-20270112/fibro-clinique/provenance.md) sur `09022b69`, les six révisions des relations sont attestées. Aucune preuve ne relie ces relations à une révision historique de source. Laisser les six champs à `null` en l’absence de pièce d’origine.
+
+**LIB-FIBRO-F · Plan du 28 décembre 2026 après E, départ `14a54b61`.** Deux sujets à vérifier séparément pour les visites autonomes d’ANALGESIA. Les décisions cliniques et les lectures restent inchangées. Dossier `.temp/pm-analgesia-20270112/fibro-precisions/F/`. Pilotage arbitre et donne seul le signal de déploiement.
+
+- [ ] LIB-FIBRO-F-PERTINENCE · Index seul sur le produit, Retour source en contrôle indépendant. Reproduire LIB-FIBRO-PREC-SOIN sur le moteur et l’index hors ligne, corriger la cause et comparer les listes avant et après. Conserver les trois premières réponses, l’accès à l’éducation thérapeutique par ses termes et les requêtes voisines, y compris les recherches plus précises. Contrôler les retours, filtres, témoins français et anglais sur mobile et ordinateur. Éviter les exclusions forcées et les pertes de réponses utiles.
+- [ ] LIB-FIBRO-F-PREUVES · Historique public examine les traces locales à froid. Intégration seule vérifie les pièces historiques sur l’instance en lecture seule. Suivi recoupe les rapports avec le schéma et les copies pour LIB-FIBRO-PROVENANCE. Pour chacun des six renvois, contrôler identifiants, passages, empreintes et lien historique documenté. Un document actuel identique ne suffit pas à dater une révision. Conserver `source_revision_id` à `null` si la version d’origine est indémontrable, distinguer la révision de relation et rendre la limite visible. Distinguer une enquête terminée de la récupération effective des six preuves.
+- [ ] LIB-FIBRO-F-CONTINUITE · Index et Suivi · Vérifier sur le commit livré les 290 consultations, leurs 677 renvois, l’ordre des niveaux, les 642 dossiers des deux catalogues et les 729 événements. Conserver révisions, indications, liens, accès au graphe et historique. Bloquer toute perte ou réattribution non attestée. Comparer les tests ciblés, la compilation et les deux formats sur copie.
+- [ ] LIB-FIBRO-F-PROD · Intégration seule après contrôle et signal de Pilotage. Consigner version, heure de Paris, URL, contrôles et réouverture. Confirmer les recherches corrigées et les témoins, l’affichage des limites et les retours publics en français et anglais avant de clore les points résolus.
+- [ ] LIB-FIBRO-F-28 · Auteur de l’index · Préparer une version 28 sur le moteur livré. Contrôler titres, liens, recherche, filtres et correspondance avec le site. Vérifier la copie déposée dans le dossier ANALGESIA sans écraser les fichiers 26 ou 27.
+
+### P0 · Adapter les soins au fil des consultations
+
+**LIB-ADAPT · 28 décembre 2026 · Base AlgiaGraph `783799bb`.** Retenir les décisions
+de suivi qui manquent encore au généraliste. Pour chaque proposition, préciser
+ce qui a changé pour la personne, ce que le médecin peut réévaluer, quand
+adapter les soins et quelles limites la source impose. Les six thèmes sont
+des pistes sans quota. Écarter les doublons, les extrapolations et les propositions
+sans passage vérifiable. Les relectures par IA ne valent pas validation clinique.
+
+- [x] LIB-ADAPT-BASE · Suivi · [Inventaire bilingue](.temp/pm-analgesia-20270112/consultation-adaptation/suivi-base.json) rapproché de `frontend/src/components/research/clinicalOrder.json:2` et des [contrôles d’Index](.temp/pm-analgesia-20270112/consultation-adaptation/baseline-index.json). 160 fiches pratiques et 29 documentaires classées une fois chacune. Les six thèmes de travail comprennent 26 entrées sur la fibromyalgie, 16 sur la migraine, 15 sur les douleurs pelviennes, 36 sur la douleur chronique, 10 sur les spondyloarthrites et 13 sur l’EM/SFC. [Décisions voisines et limites](.temp/pm-analgesia-20270112/consultation-adaptation/controle-a.md).
+- [x] LIB-ADAPT-FIBRO · Rédaction fibromyalgie · [Deux décisions relues sur `ccd52179`](.temp/pm-analgesia-20270112/consultation-adaptation/fibromyalgia.json), insomnie persistante après bilan et objectifs en cas de surpoids ou d’obésité. Trois repères vérifiés. Les deux langues évitent toute promesse d’effet antalgique lié au poids.
+- [x] LIB-ADAPT-MIGRAINE · Rédaction migraine · [Deux décisions relues sur `0f759574`](.temp/pm-analgesia-20270112/consultation-adaptation/migraine.json) sur la durée du traitement oral préventif et le projet de grossesse sous topiramate. Trois repères vérifiés, dont la figure 1 de la SFEMC, p. 414, lignes RT25 et RT26. La réponse courte distingue en français et anglais la prévention de la migraine et l’indication épilepsie.
+- [x] LIB-ADAPT-PELVIS · Rédaction douleurs pelviennes · [Deux décisions relues sur `5b0e022d`](.temp/pm-analgesia-20270112/consultation-adaptation/pelvic.json) sur les gestes quotidiens en cas de vulvodynie et le réexamen après accouchement. Les trois renvois et l’origine britannique des repères concordent dans les deux langues.
+- [x] LIB-ADAPT-CHRONIQUE · Rédaction douleur chronique · [Quatre décisions sur `34cad5d9`](.temp/pm-analgesia-20270112/consultation-adaptation/chronic-pain.json), suivi de l’arthrose du genou, genouillère, sécurité à domicile et avis spécialisé pour l’épaule. Huit renvois sur sept adresses.
+- [x] LIB-ADAPT-SPONDYLO · Rédaction spondyloarthrites · [Trois décisions sur `381b675a`](.temp/pm-analgesia-20270112/consultation-adaptation/arthritis.json), réponse insuffisante au premier anti-inflammatoire, objectifs de kinésithérapie et accompagnement face au tabac. Six renvois sur quatre adresses.
+- [x] LIB-ADAPT-FATIGUE · Rédaction EM/SFC · [Quatre décisions sur `f02eeb95`](.temp/pm-analgesia-20270112/consultation-adaptation/fatigue.json), douleur nouvelle, tolérance des médicaments, troubles de mémoire et choix de la thérapie cognitivo-comportementale. Onze renvois sur huit adresses, dont un accès complémentaire au guide NG5.
+- [x] LIB-ADAPT-A · Suivi · [Relecture indépendante et corrections A](.temp/pm-analgesia-20270112/consultation-adaptation/controle-a.md) sur six décisions. Neuf renvois vérifiés sur six documents indépendants. Les mêmes limites et périmètres figurent dans les deux langues.
+- [x] LIB-ADAPT-B · Historique public · [Relecture indépendante et corrections B](.temp/pm-analgesia-20270112/consultation-adaptation/controle-b.md), onze décisions et 25 renvois sur 19 adresses. Pour les deux relectures réunies, 17 décisions et 34 renvois sur 28 adresses.
+  Accès aux sources à distinguer du contenu. Lors du contrôle dans Chrome, quatre liens NICE ont affiché du HTML avec le statut 202, NG226 p. 11 et 14, NG5 p. 21 et NG194 p. 18. Chacune des quatre fiches propose un accès NCBI vérifié aux mêmes passages. Le PDF NG194 a aussi pu être lu directement hors navigateur. Les deux accès à un même guide comptent pour une seule source.
+- [x] LIB-ADAPT-EFFORT · Index · [Sur `783799bb`](.temp/pm-analgesia-20270112/consultation-adaptation/probes-base.json), « malaise post effort » restait vide. `frontend/src/components/research/PracticeGuide.tsx:120` sur `73e2117a` reconnaît l’expression avec ou sans tiret. Les deux mêmes fiches EM/SFC ressortent pour « malaise après effort », « malaise post-effort », « malaises post-effort » et « post exertional malaise ».
+- [x] LIB-ADAPT-RAPPORTS · Index · `frontend/src/components/research/PracticeGuide.tsx:191` sur `783799bb` associait des mots épars de `practiceReadings.json:7063`. Sur `73e2117a`, les lignes 172 et 202 de `PracticeGuide.tsx` recherchent les mots entiers pour l’expression isolée. « Douleur pendant les rapports » retrouve les trois fiches attendues sur les rapports douloureux, l’endométriose et la vulvodynie. « Personne âgée non communicante » conserve sa fiche.
+- [x] LIB-ADAPT-SPONDYLO-NOM · Index · Sur `783799bb`, « spondylarthrite » omettait trois des dix fiches du thème. Sur `73e2117a`, `frontend/src/components/research/PracticeGuide.tsx:71` ajoute la variante. Les deux graphies et « spondyloarthritis » retrouvent les mêmes treize questions. La recherche « spondylarthrite poussée » en donne cinq.
+  Résultats concordants [sur copie](.temp/pm-analgesia-20270112/consultation-adaptation/intentions-final.json), [dans le fichier 22](.temp/pm-analgesia-20270112/consultation-adaptation/index/intentions-73e2117a.json) et [dans les parcours publics](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/report.json). Les deux vérifications suivantes concernent uniquement les combinaisons plus longues.
+- [x] LIB-ADAPT-URINARY · Index · [Sur la copie de `73e2117a`](.temp/pm-analgesia-20270112/consultation-adaptation/relief-final.json), « period pain urinary » associait à tort le thème de `frontend/src/components/research/discovery.ts:45` aux protections périodiques de `practiceReadings.json:7611`. Sur `09022b69`, `PracticeGuide.tsx:139–151,206–210` exige une mention urinaire dans le titre ou le corps de la fiche. [En anglais sur le site](.temp/pm-analgesia-20270112/lib-i/precisions-09022b69-live-k8jYsy/liens.json), seule `endometriosis-period-pain` répond, y compris avec le filtre endométriose. Le filtre des douleurs pelviennes donne une liste vide.
+- [x] LIB-ADAPT-RAPPORTS-LONG · Index · [Sur `73e2117a`](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/report.json), « douleur pendant les rapports personne âgée » rapprochait « pendant un soin » et « par rapport aux habitudes » de `frontend/src/components/research/practiceReadings.json:7063`. Sur `09022b69`, `PracticeGuide.tsx:139–151,223` conserve le groupe de mots et les qualificatifs. [Contrôle public](.temp/pm-analgesia-20270112/lib-i/precisions-09022b69-live-k8jYsy/report.json), aucune fiche avec la précision d’âge, trois pour le rapport ou les rapports sans âge, une avec l’endométriose. La recherche sur le comportement de la personne âgée garde sa fiche.
+  **Deuxième passage sur `73e2117a` · les deux combinaisons ont été corrigées.** Index a conservé les données et le classement clinique. La recherche s’appuie sur les mots employés, sans exclure d’identifiant. Les contrôles portent sur les listes complètes, les filtres par thème, l’ouverture et le retour, puis la reformulation si aucune fiche ne correspond.
+  Suivi a vérifié la [sauvegarde du premier fichier 22](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/sauvegarde-73e2117a/22-Questions-de-consultation-206.html) et [ses preuves](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/sauvegarde-73e2117a/manifest.json), 46 fichiers au total.
+  [Avant correction](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/index-controle-base-73e2117a.json), 30 listes concordent avec la [copie du site](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/focus-base.json) et quatre autres vérifient la place des qualificatifs et le pluriel. À chaque largeur, 29 ouvertures et retours, cinq recherches vides retestées après effacement. Les modes automatique et explicite concordent. Les deux erreurs sont reproduites.
+  **Correctif de recherche [`09022b69`](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/remise.md) sur `73e2117a`.** Deux fichiers modifiés, `PracticeGuide.tsx` et son test. À partir de la ligne 139, les qualificatifs avant et après l’expression restent pris en compte. Les lignes 206–210 exigent le mot « urinary » dans le titre ou le corps de la fiche pour la combinaison menstruelle. À la ligne 223, la mention « par rapport » ne suffit plus à rapprocher une fiche d’une recherche sur les rapports sexuels.
+  [946 tests dans 11 fichiers](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/final-tests.log), TypeScript et Vite conformes. [Comparaison des listes](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/comparaison.json), 35 cas ciblés dont 13 modifiés, 191 recherches inchangées. Sur les 215 retours, seule la liste de « period pain urinary » change. Les 412 recherches par titre et les quatre vues des catalogues de 642 études sont inchangées.
+  [Contrôle de la recherche dans le fichier 22](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/index-controle-final-09022b69.json), 60 listes à chacune des trois largeurs. Les douze combinaisons menstruelles avec « urinary » isolent la question sur l’endométriose. « Douleur pendant le rapport » retrouve les trois fiches, les huit variantes d’âge n’en donnent aucune. Le filtre de thème et les retours conservent les résultats.
+  [Fichier 22 actualisé sur `09022b69`](.temp/pm-analgesia-20270112/consultation-adaptation/index-precisions/AlgiaGraph-206-consultations-09022b69.html) au même chemin OneDrive local, 653 271 octets, SHA-256 `4abfb37c2ffcd26565647c1d09a43823401834adfe62a116bf797cd6efbbffb9`. [Livraison](.temp/pm-analgesia-20270112/consultation-adaptation/index-precisions/livraison-09022b69.json), contenu des 206 fiches identique et 20 fichiers antérieurs intacts. [Relecture du fichier remis](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/index-controle-livre-09022b69.json), 41 ouvertures et retours, 19 recherches vides retestées par largeur. [Filtres, 444 renvois et limites restantes](.temp/pm-analgesia-20270112/consultation-adaptation/index-precisions/README.md).
+  [Recette publique de `09022b69`](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/integration.md) terminée à 19 h 41 min 20 s. [Les 66 listes du site](.temp/pm-analgesia-20270112/lib-i/precisions-09022b69-live-k8jYsy/comparison.json) correspondent au [fichier 22 relu aux trois largeurs](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/index-controle-copie-09022b69.json). [Journal et limites de vocabulaire](#en-ligne-le-28-décembre-2026--recherches-de-consultation).
+- [x] LIB-ADAPT-LOCAL · Index · [Remise `73e2117a` sur `783799bb`](.temp/pm-analgesia-20270112/consultation-adaptation/assemblage-index.md), branche `codex/medecin-classement`. [936 tests dans 11 fichiers](.temp/pm-analgesia-20270112/consultation-adaptation/final-tests.log), TypeScript, Vite et Chrome conformes. 74 modules identiques. [Validation sur copie](.temp/pm-analgesia-20270112/consultation-adaptation/validation-index.json), 34 formulations en tête, 215 retours, 412 titres, 51 parcours aux trois largeurs, 74 saisies avec filtres et [12 contrôles du premier paragraphe](.temp/pm-analgesia-20270112/consultation-adaptation/topiramate-final.json).
+  [Assemblage des six remises](.temp/pm-analgesia-20270112/consultation-adaptation/assembly-verify.json), 206 questions, 111 générales, 80 ciblées et 15 spécialisées. 444 renvois sur 261 adresses distinctes. Les 189 décisions précédentes et leur classement relatif sont conservés, ainsi que les deux catalogues de 642 études et les 729 événements d’historique.
+- [x] LIB-ADAPT-INDEX · Suivi · [Fichier 22 des 206 questions](.temp/pm-analgesia-20270112/consultation-adaptation/index/AlgiaGraph-206-consultations-73e2117a.html) sur `73e2117a` remis dans le dossier OneDrive local `ANALGESIA-2027-01-12/22-Questions-de-consultation-206.html`. [Livraison contrôlée](.temp/pm-analgesia-20270112/consultation-adaptation/index/livraison-73e2117a.json), 652 533 octets, SHA-256 `acf94523b8e2ebc28ab234994afc79411f43e2e28c01a23c27e1b62aeb0d8966`, 20 fichiers antérieurs inchangés.
+  [Contrôles à 320, 390 et 1 366 px](.temp/pm-analgesia-20270112/consultation-adaptation/index/README.md), 412 titres FR/EN, 240 combinaisons de filtres et 140 recherches sur le fichier remis. [206 ouvertures et 444 renvois](.temp/pm-analgesia-20270112/consultation-adaptation/index/direct-73e2117a.json) conformes à la copie compilée, [trois recherches corrigées](.temp/pm-analgesia-20270112/consultation-adaptation/index/intentions-73e2117a.json) concordantes et [premier paragraphe sur le topiramate](.temp/pm-analgesia-20270112/consultation-adaptation/index/livre-migraine-73e2117a-320.png) lisible en entier avec la mention de la France et de l’épilepsie.
+  [Répétition sur `783799bb`](.temp/pm-analgesia-20270112/consultation-adaptation/index/index-783799bb.json) identique au 21, 378 titres et 240 filtres par largeur. [147 listes](.temp/pm-analgesia-20270112/consultation-adaptation/index/listes-783799bb.json) et [137 recherches complémentaires](.temp/pm-analgesia-20270112/consultation-adaptation/index/sondes-783799bb.json) concordent sur la version de départ.
+- [x] LIB-ADAPT-PROD · Retour source · [Version `73e2117a` en ligne à 19 h 16 min 26 s](#en-ligne-le-28-décembre-2026--adaptation-des-soins), écritures rouvertes à 19 h 16 min 57 s. [Contrôles publics terminés à 19 h 24](.temp/pm-analgesia-20270112/consultation-adaptation/integration.md). Les 17 décisions ajoutées, 11 témoins, 59 renvois par langue, historiques, filtres, recherches et retours concordent avec la copie. [État sain](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-73e2117a.txt), créneau libéré à 19 h 24 min 30 s.
+
+Chaque auteur travaille séparément dans `.temp/pm-analgesia-20270112/consultation-adaptation/`.
+La révision livrée doit correspondre aux textes, aux sources et aux réserves relus.
+Le point du jour conserve la version effectivement en ligne.
+
+### P0 · Parcours de soins en médecine générale
+
+**LIB-PARCOURS-MG · 28 décembre 2026 · Départ `95bfbcd1`.** Un généraliste doit pouvoir
+retrouver sa question, comprendre la décision et ses limites, puis ouvrir le passage
+qui la justifie. Vérifier les manques supposés en première consultation et dans
+l’orientation pour six thèmes. Aucun quota. Écarter toute proposition redondante,
+sans source adaptée ou qui étend la portée d’une recommandation.
+L’IA contrôle la documentation. La validation clinique reste à faire.
+
+- [x] LIB-PARCOURS-MG-BASE · Suivi · `frontend/src/components/research/clinicalOrder.json:2` · [Inventaire bilingue sur la version déployée](.temp/pm-analgesia-20270112/consultation-parcours/suivi-base.json), 140 fiches pratiques et 29 documentaires réparties une fois chacune, 357 renvois. [Méthode](.temp/pm-analgesia-20270112/consultation-parcours/suivi-base.cjs). Les 642 lectures scientifiques se comptent séparément.
+- [x] LIB-PARCOURS-MG-ENDO · Rédaction endométriose · [Trois décisions relues](.temp/pm-analgesia-20270112/consultation-parcours/controle-a.md) sur le dosage du CA 125, l’orientation initiale vers un centre et l’aménagement du travail. [Remise `8a920a81`](.temp/pm-analgesia-20270112/consultation-parcours/endometriosis.json) après précision du périmètre et ajout de deux accès au texte NICE. Sept renvois sur cinq URL.
+- [x] LIB-PARCOURS-MG-INTESTIN · Rédaction intestin · [Trois décisions `da86deba`](.temp/pm-analgesia-20270112/consultation-parcours/bowel.json), expliquer les symptômes après un bilan rassurant, répondre à un test alimentaire par IgG, rechercher un trouble de l’évacuation. Dix renvois sur huit adresses.
+- [x] LIB-PARCOURS-MG-AGE · Rédaction douleur chronique · [Trois décisions `0d223697`](.temp/pm-analgesia-20270112/consultation-parcours/chronic-pain.json), repérer la douleur chez une personne âgée qui communique difficilement, organiser les soins de proximité et aider un proche épuisé. Dix renvois sur neuf adresses. Le guide général sur le répit est distingué du parcours douleur.
+- [x] LIB-PARCOURS-MG-DOS · Rédaction dos et cou · [Quatre décisions `4bb1518c`](.temp/pm-analgesia-20270112/consultation-parcours/back-pain.json), onze renvois sur sept adresses. Précision sur les limites d’un signe isolé vérifiée.
+- [x] LIB-PARCOURS-MG-MACHOIRE · Rédaction mâchoire · [Quatre décisions `55e31025`](.temp/pm-analgesia-20270112/consultation-parcours/jaw.json), dix renvois sur dix adresses.
+- [x] LIB-PARCOURS-MG-SDRC · Rédaction syndrome douloureux régional complexe · [Trois décisions `ca36fc8b`](.temp/pm-analgesia-20270112/consultation-parcours/regional-pain.json), cinq renvois sur quatre adresses. Point de départ du délai de suivi précisé.
+- [x] LIB-PARCOURS-MG-A · Suivi · [Relecture indépendante et corrections A](.temp/pm-analgesia-20270112/consultation-parcours/controle-a.md) des neuf décisions, 27 renvois. Le texte du guide britannique BSG est vérifié sur l’original indexé. Ses deux URL de page dans Gut affichent un écran gris dans le navigateur testé. Les textes SNFGE et ACG restent lisibles. Le niveau de preuve britannique est attribué au seul BSG.
+- [x] LIB-PARCOURS-MG-B · Historique public · [Relecture indépendante et corrections B](.temp/pm-analgesia-20270112/consultation-parcours/controle-b.md) des onze décisions, 26 renvois. La date de révision annoncée de la fiche du NHS est dépassée. La désensibilisation est recoupée avec le Royal College of Physicians.
+  Les six remises portent le total à 189 intitulés distincts dans chaque langue, dont 20 ajouts. Après intégration, 410 renvois sur 241 adresses.
+- [x] LIB-PARCOURS-MG-CRPS · Index · `frontend/src/components/research/PracticeGuide.tsx:100–105` sur `95bfbcd1`. [Avant](.temp/pm-analgesia-20270112/consultation-parcours/relief-base.json), le retrait du « s » de CRPS ajoutait une fiche digestive. [Sur le site](.temp/pm-analgesia-20270112/lib-i/parcours-783799bb-live-J2JGpf/report.json), la comparaison par mot entier donne les mêmes 14 décisions pour CRPS et SDRC dans chaque langue. CRP retrouve uniquement `consultation-13`.
+- [x] LIB-PARCOURS-MG-DOS-EN · Index · `frontend/src/components/research/PracticeGuide.tsx:94–105,167–170` sur `95bfbcd1`. [Avant](.temp/pm-analgesia-20270112/consultation-parcours/relief-base.json), des mots dispersés associaient à tort le genou à « low back pain ». Sur le site, « low back pain » et « lombalgie » retrouvent les 15 décisions attendues avec les opioïdes, sans le genou. Le pluriel et les requêtes longues sont contrôlés [sur copie et dans le fichier 21](.temp/pm-analgesia-20270112/consultation-parcours/index/listes-783799bb.json).
+  [Répétition à trois largeurs](.temp/pm-analgesia-20270112/consultation-parcours/index/listes-95bfbcd1.json), les 67 listes de référence sont reproduites hors ligne. CRP et CRPS donnent les mêmes douze résultats avant correction. Le singulier et le pluriel anglais ajoutent la fiche du genou. « Low back pain opioids » conserve une seule réponse.
+- [x] LIB-PARCOURS-MG-RELIEF · Index · `frontend/src/components/research/practiceReadings.json:6903` et `PracticeGuide.tsx:110–116`. [Sur la première copie](.temp/pm-analgesia-20270112/consultation-parcours/relief-witness-tests.log), une période d’accalmie digestive apparaissait pour « period pain relief ». La règle ciblée sur l’expression isolée conserve sur le site la seule fiche pelvienne attendue, également trouvée avec « period pain without medication ». Même résultat au pluriel « period pains relief » sur copie et dans le fichier 21.
+- [x] LIB-PARCOURS-MG-LOCAL · Index seul sur le produit · [Remise `783799bb`](.temp/pm-analgesia-20270112/consultation-parcours/assemblage-index.md) sur `95bfbcd1`, branche `codex/medecin-classement`. [189 questions](.temp/pm-analgesia-20270112/consultation-parcours/assembly-verify.json), 160 pratiques et 29 documentaires. 100 générales, 74 ciblées et 15 spécialisées. 169 anciennes fiches et leur ordre relatif, 642 études et 729 événements conservés. [921 tests dans 11 fichiers](.temp/pm-analgesia-20270112/consultation-parcours/final-tests.log), TypeScript, ESLint, Vite et Chrome conformes, 74 modules identiques.
+  [Copie locale](.temp/pm-analgesia-20270112/consultation-parcours/suite-final-copy-c7Fq1F/report.json) avec `index-CxpgFgRY.js`. [Validation](.temp/pm-analgesia-20270112/consultation-parcours/validation-index.json) de 40 expressions courtes, 147 retours et [112 recherches supplémentaires](.temp/pm-analgesia-20270112/consultation-parcours/probes-final.json). Les contrôles publics restent distincts.
+  [Limites de la recherche libre](.temp/pm-analgesia-20270112/consultation-parcours/relief-final.json). « Periods of relief » réunit une question pelvienne et une digestive. Préciser « IBS periods of relief » ou filtrer sur l’intestin. « Period pain endometriosis » conserve les règles douloureuses en tête puis affiche le travail, qui évoque les périodes prolongées en station debout.
+- [x] LIB-PARCOURS-MG-INDEX · Suivi · [Fichier 21 des 189 questions](.temp/pm-analgesia-20270112/consultation-parcours/index/AlgiaGraph-189-consultations-783799bb.html) sur `783799bb`. [Copie locale vérifiée](.temp/pm-analgesia-20270112/consultation-parcours/index/livraison-783799bb.json) dans `ANALGESIA-2027-01-12/21-Questions-de-consultation-189.html`, 599 456 octets. Les 19 fichiers numérotés antérieurs conservent leurs empreintes. [189 ouvertures et 410 repères concordants](.temp/pm-analgesia-20270112/consultation-parcours/index/direct-783799bb.json) sur la copie compilée. [Utilisation, langues et limites](.temp/pm-analgesia-20270112/consultation-parcours/index/README.md).
+  Sur `783799bb`, [378 titres et 240 filtres](.temp/pm-analgesia-20270112/consultation-parcours/index/index-783799bb.json) par largeur. [147 listes](.temp/pm-analgesia-20270112/consultation-parcours/index/listes-783799bb.json) et [112 sondes](.temp/pm-analgesia-20270112/consultation-parcours/index/sondes-783799bb.json) identiques à la copie, en automatique et dans la langue choisie.
+- [x] LIB-PARCOURS-MG-LANGUE · Suivi · `consultation-parcours/index/make-index.cjs:63–73` · [Deux écarts sur la première copie du 21](.temp/pm-analgesia-20270112/consultation-parcours/index/sondes-tmp-e716.json), le cumul français et anglais ajoutait un résultat pour « ATM dents » et « mâchoire dents ». Le sélecteur conserve une liste du site. En automatique, il retient celle qui compte le plus de fiches, en français à égalité. La langue retenue est affichée et modifiable. Contrôles aux trois largeurs réussis.
+  [Répétition sur la base de 169](.temp/pm-analgesia-20270112/consultation-parcours/index/index-95bfbcd1.json), fichier identique au 20, 338 titres, 65 listes et 240 combinaisons de filtres à 320, 390 et 1 366 px. Aucune requête externe.
+- [x] LIB-PARCOURS-MG-PROD · Retour source · [Recette publique de `783799bb`](.temp/pm-analgesia-20270112/consultation-parcours/integration.md) terminée à 15 h 07 min 37 s. Les 31 fiches et les 72 renvois contrôlés par langue, les filtres, les retours et les deux catalogues concordent avec la copie. [État sain](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-783799bb.txt) puis créneau libéré à 15 h 09 min 50 s. [Journal de livraison](#en-ligne-le-28-décembre-2026--parcours-de-soins-en-médecine-générale).
+
+Les remises et les preuves locales sont dans `.temp/pm-analgesia-20270112/consultation-parcours/`.
+Les rédacteurs travaillent séparément. Chaque relecteur confirme les corrections
+sur la dernière version de la remise avant assemblage.
+
+### P0 · Questions de suivi et d’orientation en premier recours
+
+**Plan du 28 décembre · Deux publications successives sur AlgiaGraph à partir de `533cd232`.** Un médecin doit pouvoir
+retrouver une situation de consultation, le prochain geste à envisager,
+ses limites et le passage source. Vérifier les manques supposés en migraine,
+spondyloarthrite et accompagnement de la douleur parmi les 149 questions.
+Aucun quota. Écarter les doublons, les extrapolations et les propositions
+sans source adaptée. Une relecture par IA reste un contrôle documentaire.
+
+Les rédacteurs travaillent séparément dans `.temp/pm-analgesia-20270112/consultation-suivi/`.
+Le second volet se prépare dans le sous-dossier `suite/` sur le dernier état confirmé.
+Chaque mise en ligne attend sa propre relecture et ses tests. Terminer la première
+recette avant toute deuxième bascule. Un seul fichier 20 reprendra la dernière version.
+Chaque relecteur vérifie les corrections avant assemblage. Index est seul
+sur le code de `codex/medecin-classement` dans `.temp/workbench/lib-discovery`.
+Retour source assure seul le déploiement et la recette publique.
+Préserver les liens existants, les versions datées et le classement des deux espaces.
+
+**Volet 1 · Migraine, spondyloarthrite et accompagnement**
+
+- [x] LIB-SUIVI-BASE · Suivi · `frontend/src/components/research/clinicalOrder.json:2` · Comparer les 120 fiches pratiques aux 29 consultations documentaires par thème, niveau et besoin. Distinguer les lectures d’études des questions cliniques.
+  [Répartition des 149 questions](.temp/pm-analgesia-20270112/consultation-suivi/couverture.md) et [relevé bilingue](.temp/pm-analgesia-20270112/consultation-suivi/baseline.json). Les 311 renvois couvrent 188 URL distinctes. Les filtres retrouvent 46 questions pour évaluer, 34 pour traiter, 50 pour adapter ou suivre et 38 pour orienter. Dix-neuf questions répondent à deux besoins.
+  [Au niveau général](.temp/pm-analgesia-20270112/consultation-suivi/themes-index.md), la spondyloarthrite compte trois questions, aucune sous « traiter » ou « adapter ». Les deux besoins figurent au niveau ciblé. En migraine et douleur chronique, les quatre besoins sont déjà représentés. Comparer les nouvelles décisions aux réponses complètes.
+- [x] LIB-SUIVI-MIGRAINE · Rédaction migraine · `consultation-suivi/migraine.json:1` · Retenir uniquement les décisions absentes des parcours existants et étayées par les originaux.
+- [x] LIB-SUIVI-MIGRAINE-PORTEE · Rédaction migraine · `consultation-suivi/migraine.json:49–50` · Population adulte harmonisée en français et anglais pour l’orientation. La [note](.temp/pm-analgesia-20270112/consultation-suivi/migraine.md) distingue le seuil inclusif des critères SFEMC et ICHD-3 du paragraphe narratif divergent.
+- [x] LIB-SUIVI-SPONDYLO · Rédaction spondyloarthrite · `consultation-suivi/arthritis.json:1` · Identifier les décisions de premier recours manquantes. Préciser la forme et la population visées.
+- [x] LIB-SUIVI-SPONDYLO-PORTEE · Rédaction spondyloarthrite · `consultation-suivi/arthritis.json:7–8,19–20,45–46,58–59` · Préciser la population adulte pour la chute et le suivi. Conserver l’urgence après traumatisme cervical et préciser l’indication d’imagerie au cas par cas en cas de grossesse, avec le [repère HAS p. 2](https://www.has-sante.fr/upload/docs/application/pdf/2020-11/app_356_fiche_pertinence_imagerie_cervicalgie_post_trauma_mel.pdf#page=2).
+- [x] LIB-SUIVI-ACCOMPAGNEMENT · Rédaction douleur chronique · `consultation-suivi/chronic-pain.json:1` · Distinguer l’accompagnement en consultation du bilan, des soins et de l’orientation déjà couverts.
+- [x] LIB-SUIVI-ACCOMPAGNEMENT-PORTEE · Rédaction douleur chronique · `consultation-suivi/chronic-pain.json:15–20,62–71,175–188` · Difficultés cognitives et erreurs repérées sans présumer leur cause, suivi à domicile distingué de l’urgence, reprise du plan après évaluation spécialisée précisée.
+- [x] LIB-SUIVI-REVUE-A · Suivi · `consultation-suivi/controle-a.md:1` · Comparer les deux langues des fiches migraine et spondyloarthrite aux originaux actuels. Vérifier périmètre, réserves, liens, éditions, passages, corrections et absence de doublons.
+  [Sept décisions et 19 renvois contrôlés](.temp/pm-analgesia-20270112/consultation-suivi/controle-a.md) sur les remises corrigées. Le risque, la suspicion clinique et l’accompagnement après identification d’une surconsommation sont distingués.
+- [x] LIB-SUIVI-REVUE-B · historique_public · `consultation-suivi/controle-b.md:1` · Appliquer les mêmes vérifications indépendantes aux décisions d’accompagnement de la douleur chronique.
+  [Cinq décisions et onze renvois contrôlés](.temp/pm-analgesia-20270112/consultation-suivi/controle-b.md). [Les quatre liens du guide HAS 2023](.temp/pm-analgesia-20270112/consultation-suivi/controle-b-has.md) ont également été vérifiés visuellement sous Chrome à 100 % dans quatre contextes vierges. Chaque lien a répondu HTTP 200 et a ouvert directement la page attendue, 29, 32, 38 ou 40 sur 110.
+- [x] LIB-SUIVI-MIGRAINE-RECHERCHE · Index, Retour source et Suivi · `frontend/src/components/research/PracticeGuide.tsx:35` · La requête « migraine surconsommation » omettait la fiche de repérage. Alias ajouté pendant les essais. Vérifier en français et en anglais le risque, le repérage puis l’accompagnement sur copie, sur le site et dans le fichier 20. Contrôle de l’ordre dans `frontend/src/components/research/__tests__/PracticeGuide.test.tsx:224–238`.
+  [Recette sur copie](.temp/pm-analgesia-20270112/consultation-suivi/journey-final.json) réussie pour « migraine surconsommation » à 320 et 390 px et « migraine medication overuse » à 1 366 px. Les deux expressions placent le risque, le repérage puis l’accompagnement en tête dans le [fichier 20 livré](.temp/pm-analgesia-20270112/consultation-suivi/index/livraison-a84fe7d8.json). [Sur le site](.temp/pm-analgesia-20270112/lib-i/suivi-2ebc5384-live-iAxObA/report.json), les deux langues affichent les quatre mêmes résultats dans le même ordre, la migraine chronique en quatrième position.
+- [x] LIB-SUIVI-LOCAL · Index · `frontend/src/components/research/PracticeGuide.tsx:1` · Assembler les décisions relues. Tester sur copie les recherches, niveaux, filtres, accès directs, retours, sources et historiques en français et anglais. Contrôler les identifiants, les empreintes et les deux catalogues.
+  [Assemblage des 12 décisions](.temp/pm-analgesia-20270112/consultation-suivi/assembly-verify.json), 161 questions et 341 renvois sur 205 URL, 85 générales, 61 ciblées et 15 spécialisées. [869 tests réussis](.temp/pm-analgesia-20270112/consultation-suivi/final-tests.log), [contrôle bilingue sur copie](.temp/pm-analgesia-20270112/consultation-suivi/suite-final-copy-Bih7si/report.json), [64 parcours avec requêtes longues](.temp/pm-analgesia-20270112/consultation-suivi/long-final.json) et [74 modules d’études identiques](.temp/pm-analgesia-20270112/consultation-suivi/final-studies.json).
+  [Remise `2ebc5384`](.temp/pm-analgesia-20270112/consultation-suivi/assemblage-index.md), parent `533cd232`. TypeScript et Vite réussis, [36 parcours courts](.temp/pm-analgesia-20270112/consultation-suivi/journey-final.json) et [accès par intitulés](.temp/pm-analgesia-20270112/consultation-suivi/titles-final.json) réussis. Les textes et les sources sont conformes aux remises, avec une espace fine insécable avant le point d’interrogation en français.
+- [x] LIB-SUIVI-PROD · Retour source · `docs/DEPLOY.md:33` · [Mise en ligne de `2ebc5384`](.temp/pm-analgesia-20270112/lib-i/validation-2ebc5384.txt) à 13 h 10 min 28 s, Paris. [Recette bilingue](.temp/pm-analgesia-20270112/lib-i/suivi-2ebc5384-live-iAxObA/comparison.json) conforme à la copie, clôturée à 13 h 14 min 45 s. Sur mobile en français et ordinateur en anglais, les 12 ajouts et six témoins ont été ouverts avec 46 renvois dans chaque langue. [Historique et catalogues conservés](.temp/pm-analgesia-20270112/lib-i/continuite-2ebc5384.json).
+  [Précontrôle de l’instance](.temp/pm-analgesia-20270112/lib-i/preflight-2ebc5384-runner.txt) repris avec le lanceur corrigé `ea5adde7` après l’incident de `make demo-status` sur `b6f58e81`. Version antérieure confirmée, services sains, quatre verrous libres. Aucune modification de l’instance par ce contrôle.
+
+**Volet 2 · Fibromyalgie, intestin, douleurs pelviennes et fatigue**
+
+- [x] LIB-SUIVI-2-FIBRO · Rédaction fibromyalgie · `consultation-suivi/suite/fibromyalgia.json:1` · Vérifier les décisions absentes des 23 questions et distinguer l’accompagnement propre à la fibromyalgie des conseils transversaux.
+- [x] LIB-SUIVI-2-FIBRO-PORTEE · Rédaction fibromyalgie · `consultation-suivi/suite/fibromyalgia.json:82–83` · Préciser en français et anglais que l’évaluation de la méthode et son arrêt éventuel concernent les interventions non médicamenteuses conformément à la recommandation HAS R.94.
+- [x] LIB-SUIVI-2-INTESTIN · Rédaction troubles intestinaux · `consultation-suivi/suite/bowel.json:1` · Vérifier les manques parmi les dix questions, avec la population et les limites exactes du guide cité.
+- [x] LIB-SUIVI-2-PELVIS · Rédaction douleurs pelviennes · `consultation-suivi/suite/pelvic.json:1` · Distinguer les besoins généraux des 14 questions existantes et des situations d’endométriose.
+- [x] LIB-SUIVI-2-FATIGUE · Rédaction fatigue · `consultation-suivi/suite/fatigue.json:1` · Vérifier les besoins non couverts par les dix questions, en séparant fatigue persistante et EM/SFC.
+- [x] LIB-SUIVI-2-FATIGUE-PORTEE · Rédaction fatigue · `consultation-suivi/suite/fatigue.json:19–20,129–130` · Intégrer la complexité des symptômes dans l’adaptation du suivi et préciser les deux paragraphes HAS sur le maintien en emploi. Corrections vérifiées en français et anglais.
+- [x] LIB-SUIVI-2-REVUE-A · Suivi · `consultation-suivi/suite/controle-a.md:1` · Contrôler les originaux, la portée, les repères et les corrections en français et anglais pour fibromyalgie, intestin et pelvis. Comparer les propositions au premier volet.
+  [Cinq décisions et sept renvois contrôlés](.temp/pm-analgesia-20270112/consultation-suivi/suite/controle-a.md), trois sur la fibromyalgie, une sur les conditions du bilan cœliaque et une sur les règles douloureuses habituelles.
+- [x] LIB-SUIVI-2-REVUE-B · historique_public · `consultation-suivi/controle-b.md:21` · [Trois décisions et neuf renvois vérifiés](.temp/pm-analgesia-20270112/consultation-suivi/controle-b.md) sur la fatigue.
+- [x] LIB-SUIVI-2-LOCAL · Index · `frontend/src/components/research/PracticeGuide.tsx:1` · Assembler sur la révision confirmée du premier volet. Répéter les contrôles bilingues, préserver les liens, l’ordre relatif, les historiques et les sources de chaque volet.
+  [Remise `a84fe7d8` sur `2ebc5384`](.temp/pm-analgesia-20270112/consultation-suivi/suite/assemblage-index.md). Huit questions et seize renvois ajoutés, 169 questions dont 140 pratiques et 29 documentaires, 357 renvois sur 215 URL distinctes. [Classement vérifié](.temp/pm-analgesia-20270112/consultation-suivi/suite/assembly-verify.json), 91 générales, 63 ciblées et 15 spécialisées.
+  [869 tests réussis](.temp/pm-analgesia-20270112/consultation-suivi/suite/final-tests.log), TypeScript, Vite et [74 modules identiques](.temp/pm-analgesia-20270112/consultation-suivi/suite/final-studies.json). Sur [copie locale bilingue](.temp/pm-analgesia-20270112/consultation-suivi/suite/suite-final-copy-x63NAE/report.json), [24 parcours](.temp/pm-analgesia-20270112/consultation-suivi/suite/journey-final.json), [56 recherches longues](.temp/pm-analgesia-20270112/consultation-suivi/suite/long-final.json) et [accès par intitulés](.temp/pm-analgesia-20270112/consultation-suivi/suite/titles-final.json).
+- [x] LIB-SUIVI-2-PROD · Retour source · `docs/DEPLOY.md:33` · [Publication de `a84fe7d8`](.temp/pm-analgesia-20270112/lib-i/validation-a84fe7d8.txt) à 13 h 20 min 47 s, Paris, après clôture du premier volet. [Contrôle bilingue sur le site](.temp/pm-analgesia-20270112/lib-i/suivi-a84fe7d8-live-hOXBEw/comparison.json) conforme à la copie. Dans chaque langue, 14 fiches dont huit nouvelles, 30 renvois et 17 ouvertures directes. [Continuité des catalogues et historiques](.temp/pm-analgesia-20270112/lib-i/continuite-a84fe7d8.json). Créneau libéré à 13 h 24 min 42 s.
+- [x] LIB-SUIVI-INDEX · Suivi · `consultation-suivi/index/make-index.cjs:1` · Produire le fichier 20 sur le commit livré, préserver les anciens index. Contrôler le classement, chaque lien de fiche sur copie, les références, les recherches et les filtres à trois largeurs. Vérifier la copie locale du rendez-vous.
+  [Première version du fichier 20 pour 169 consultations](.temp/pm-analgesia-20270112/consultation-suivi/index/AlgiaGraph-169-consultations-a84fe7d8.html) sur `a84fe7d8`, [copie initiale vérifiée](.temp/pm-analgesia-20270112/consultation-suivi/index/livraison-a84fe7d8.json) dans le dossier OneDrive du rendez-vous, 481 938 octets. Les 18 fichiers numérotés antérieurs dont le 19 ont conservé leur empreinte.
+  [169 ouvertures sur la copie](.temp/pm-analgesia-20270112/consultation-suivi/index/direct-a84fe7d8.json) `index-aKpRBxpR.js`, 357 renvois sur 215 URL. [Contrôle hors ligne](.temp/pm-analgesia-20270112/consultation-suivi/index/index-a84fe7d8.json) à 320, 390 et 1 366 px, 240 combinaisons de filtres, 338 intitulés en français et anglais et 61 recherches par largeur. Aucun appel au site.
+  [Répétition sur la base de 149 questions](.temp/pm-analgesia-20270112/consultation-suivi/index/index-533cd232.json) à 320, 390 et 1 366 px. Les 240 combinaisons de filtres et les 298 titres bilingues ont été testés à chaque largeur, sans requête extérieure.
+
+### P0 · Pertinence des résultats secondaires en consultation
+
+Les [tests en français et en anglais](.temp/pm-analgesia-20270112/lib-i/suivi-a84fe7d8-live-hOXBEw/report.json) sur `a84fe7d8` ont relevé des correspondances hors sujet pour deux expressions. Les listes complètes ont été comparées sur copie, sur le site et dans [l’index hors ligne](.temp/pm-analgesia-20270112/consultation-suivi/index/livraison-a84fe7d8.json).
+
+- [x] LIB-PERTINENCE · Index · `frontend/src/components/research/PracticeGuide.tsx:133–155` · Sur `a84fe7d8`, « period pain » affichait après les deux décisions pertinentes trois autres résultats en anglais. Dans `practiceReadings.json:1922,4575,4876`, « period » ou « periods » désigne une durée. Distinguer l’expression menstruelle des durées et vérifier que les deux questions de règles douloureuses restent accessibles.
+  Même contrôle dans `frontend/src/components/research/PracticeGuide.tsx:145–155` · « fibromyalgie compléments » retrouvait aussi la question sur les symptômes nouveaux à cause de « examens complémentaires » dans `practiceReadings.json:4712`. Distinguer ces deux sens et tester les recherches explicites sur les examens et sur les compléments alimentaires.
+  Index corrige sur `a84fe7d8`. Suivi reprend les mêmes règles dans une copie du fichier 20 et sauvegarde l’original. Retour source assure seul la bascule et la vérification publique. Conserver les liens, l’ordre de traitement des surconsommations et les recherches cervicales.
+  [Correctif `8f6e1dc3`](.temp/pm-analgesia-20270112/consultation-suivi/suite/period.md) sur `a84fe7d8`, [887 tests réussis](.temp/pm-analgesia-20270112/consultation-suivi/suite/period-tests.log). Les six expressions anglaises isolées retrouvent les deux questions de règles douloureuses. « Fibromyalgie compléments » retrouve la fiche alimentaire. « Examens complémentaires » garde quatre résultats et « compléments alimentaires » en garde deux, dont l’endométriose.
+  [Fichier 20 corrigé](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/AlgiaGraph-169-consultations-8f6e1dc3.html), même emplacement OneDrive local, [530 126 octets et empreinte vérifiée](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/livraison-8f6e1dc3.json). Les 18 anciens fichiers dont le 19 restent inchangés. [Première version sauvegardée](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/sauvegarde-a84fe7d8/20-Questions-de-consultation-169.html) avec [ses preuves](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/sauvegarde.json).
+  La [fonction de recherche de Médecin](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/engine.cjs) est extraite du code de cette révision. À 320, 390 et 1 366 px, [40 listes complètes identiques à la copie](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/livre-listes-8f6e1dc3.json) et [37 expressions comparées avant et après correction](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/controle-livre-8f6e1dc3.json). [169 fiches et 357 renvois](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/direct-8f6e1dc3.json) sur copie. [Contrôle hors ligne](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/index-8f6e1dc3.json) des recherches, titres et filtres.
+  [Recette de `8f6e1dc3`](.temp/pm-analgesia-20270112/lib-i/sens-8f6e1dc3-live-SkCbRo/report.json) réussie en français à 390 px et en anglais à 1 366 px. Les 56 listes concordent avec la copie et les 57 retours restituent la recherche. [Contrôle final](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-8f6e1dc3.txt) à 13 h 38 min 10 s.
+
+- [x] LIB-RELIEF · Index · `frontend/src/components/research/practiceReadings.json:6053,6058` · [« period pain relief » restait vide sur `a84fe7d8` et `8f6e1dc3`](.temp/pm-analgesia-20270112/consultation-suivi/index-pertinence/controle-livre-8f6e1dc3.json). Le mot « relief » est dans l’identifiant, absent des champs recherchés. Ajouter ce seul terme à `decisionTerms` dans `frontend/src/components/research/PracticeGuide.tsx:29`. Préserver les données cliniques et les règles de recherche.
+  Tester l’expression, « period pain without medication » et le titre complet, avec et sans thème. Contrôler la seule fiche pelvienne attendue, les autres recherches, le retour et les liens sur copie puis, par Retour source, sur le site. Suivi sauvegarde le fichier 20 et ses preuves avant de reprendre une seule fois la règle livrée.
+  [Échec reproduit](.temp/pm-analgesia-20270112/consultation-suivi/suite/relief-before-tests.log) et [correction `95bfbcd1`](.temp/pm-analgesia-20270112/consultation-suivi/suite/relief.md) limitée au synonyme « relief » et à son test. [891 tests réussis](.temp/pm-analgesia-20270112/consultation-suivi/suite/relief-tests.log) et [47 ouvertures et retours sur copie](.temp/pm-analgesia-20270112/consultation-suivi/suite/relief-chrome-relief.json). Les listes des 338 titres restent identiques.
+  [Index 20 sur `95bfbcd1`](.temp/pm-analgesia-20270112/consultation-suivi/index-relief/AlgiaGraph-169-consultations-95bfbcd1.html) et [copie locale vérifiée](.temp/pm-analgesia-20270112/consultation-suivi/index-relief/livraison-95bfbcd1.json), 530 173 octets. [Sauvegarde de `8f6e1dc3`](.temp/pm-analgesia-20270112/consultation-suivi/index-relief/sauvegarde-8f6e1dc3/20-Questions-de-consultation-169.html) et [preuves](.temp/pm-analgesia-20270112/consultation-suivi/index-relief/sauvegarde.json) conservées. Les 18 anciens fichiers dont le 19 restent inchangés.
+  [47 listes conformes à la copie](.temp/pm-analgesia-20270112/consultation-suivi/index-relief/livre-listes-95bfbcd1.json) à 320, 390 et 1 366 px. Parmi [40 expressions comparées avant et après correction](.temp/pm-analgesia-20270112/consultation-suivi/index-relief/controle-livre-95bfbcd1.json), seule « period pain relief » a changé. [169 fiches et 357 renvois](.temp/pm-analgesia-20270112/consultation-suivi/index-relief/direct-95bfbcd1.json) sur copie. [Vérifications hors ligne](.temp/pm-analgesia-20270112/consultation-suivi/index-relief/index-95bfbcd1.json) des 338 titres et des filtres.
+  [Recette publique confirmée sur `95bfbcd1`](.temp/pm-analgesia-20270112/lib-i/sens-95bfbcd1-live-VkLsJ8/report.json). La requête corrigée, « period pain without medication » et le titre complet renvoient à la seule fiche pelvienne attendue, avec et sans filtre pelvien. Les retours conservent la requête et le filtre.
+
+### P0 · Décisions de premier recours en consultation
+
+**Plan du 28 décembre · base `662e077f`.** Un généraliste doit pouvoir
+partir de la situation de la personne, comprendre la décision proposée,
+en connaître les limites et retrouver le passage du guide qui la fonde.
+Hypothèse à vérifier pour chaque thème, des situations usuelles restent
+sans réponse malgré les 131 consultations. Aucun quota. Écarter les
+doublons, les affirmations sans source adéquate et les extrapolations.
+
+**Responsabilités.** Pilotage répartit les remises et arbitre les écarts.
+Un rédacteur par thème travaille dans le [dossier du lot](.temp/pm-analgesia-20270112/consultation-generaliste/).
+Suivi tient le TODO et prépare le prochain index hors ligne. Index assure
+seul les changements applicatifs et l’assemblage dans `.temp/workbench/lib-discovery`.
+Retour source assure seul le déploiement et la recette publique en série.
+
+- [x] LIB-GEN-BASE · Suivi · `frontend/src/components/research/clinicalOrder.json:2` · Comparer les 102 fiches pratiques aux 29 consultations documentaires. Les cinq thèmes comptent 66 questions, dont 37 générales. [Version de départ](.temp/pm-analgesia-20270112/lib-i/rapprochement-662e077f.json) avec 270 renvois dans l’ensemble du catalogue.
+- [x] LIB-GEN-FIBRO · Rédaction fibromyalgie · `consultation-generaliste/fibromyalgia.json:1` · Chercher les premières décisions encore absentes des 19 fiches, dont dix générales.
+- [x] LIB-GEN-FIBRO-PORTEE · Rédaction fibromyalgie · `consultation-generaliste/fibromyalgia.json:6,57,90,95–96,123,136` · [Précisions vérifiées](.temp/pm-analgesia-20270112/consultation-generaliste/controle-a.md) sur la portée adulte en français et anglais, la participation de patients formés à l’éducation thérapeutique et le bénéfice durable non démontré de la neurostimulation.
+- [x] LIB-GEN-DOS · Rédaction dos et cou · `consultation-generaliste/back-pain.json:1` · Distinguer les questions de lombalgie et de cervicalgie des neuf fiches existantes.
+- [x] LIB-GEN-ENDO · Rédaction endométriose · `consultation-generaliste/endometriosis.json:1` · Compléter les besoins non couverts par les sept fiches, dont trois générales.
+- [x] LIB-GEN-INTESTIN · Rédaction troubles intestinaux · `consultation-generaliste/bowel.json:1` · Comparer les motifs de consultation aux huit fiches existantes et respecter le diagnostic visé par chaque source.
+- [x] LIB-GEN-CHRONIQUE · Rédaction arthrose et douleur neuropathique · `consultation-generaliste/chronic-pain.json:1` · Distinguer les nouvelles décisions des 23 fiches transversales, notamment le repérage, l’orientation, l’imagerie et l’exercice.
+- [x] LIB-GEN-CHRONIQUE-ACCES · Rédaction arthrose et douleur neuropathique · `consultation-generaliste/chronic-pain.json:77,137,179` · Corrections sur les adultes et le suivi du soulagement confirmées. Les trois liens imprimables NCBI ouvrent les sections NICE attendues dans Chrome. Les PDF d’origine restent accessibles depuis les fiches.
+- [x] LIB-GEN-REVUE-A · Suivi · `consultation-generaliste/controle-a.md:1` · Contrôler les originaux actuels pour la fibromyalgie, l’arthrose et les douleurs neuropathiques. Comparer les deux langues, les populations, les exceptions, les éditions, les liens et les passages. Faire corriger les écarts avant assemblage.
+  [Série A contrôlée](.temp/pm-analgesia-20270112/consultation-generaliste/controle-a.md). Quatre décisions de fibromyalgie, trois d’arthrose et deux de douleur neuropathique, 18 renvois dont trois accès complémentaires NCBI.
+- [x] LIB-GEN-REVUE-B · historique_public · `frontend/src/components/research/practiceReadings.json:4` · Appliquer les mêmes vérifications au dos et au cou, à l’endométriose et aux troubles intestinaux. Distinguer contrôle documentaire par IA et validation clinique.
+  [Série B contrôlée](.temp/pm-analgesia-20270112/consultation-generaliste/controle-b.md). Quatre décisions pour le dos et le cou, trois pour l’endométriose et deux pour l’intestin irritable, 23 renvois sur 19 destinations. Les deux langues précisent le délai après automédication pour la lombalgie, l’exception en cas de douleur extrême, la date et l’auteur de l’avis sur les régimes et vitamines et la prise en compte des symptômes nocturnes sans réveil.
+  [Assemblage des deux séries](.temp/pm-analgesia-20270112/consultation-generaliste/assembly-verify.json) sur copie. Les 18 ajouts portent le total à 149 questions, dont 78 générales, 56 ciblées et 15 spécialisées. Les 311 renvois comprennent les accès complémentaires aux mêmes guides.
+- [x] LIB-GEN-LOCAL · Index · `frontend/src/components/research/PracticeGuide.tsx:148` · Assembler les décisions relues, vérifier classement, identifiants, empreintes et liens. Tester en français et anglais la recherche longue, les filtres par besoin, thème et niveau, le retour, les historiques et l’accès aux sources.
+  [Remise `784d6af4`](.temp/pm-analgesia-20270112/consultation-generaliste/assemblage.md) vérifiée sur copie, [850 tests réussis](.temp/pm-analgesia-20270112/consultation-generaliste/final-tests.log), [74 modules scientifiques inchangés](.temp/pm-analgesia-20270112/consultation-generaliste/final-studies.json).
+  [149 fiches et 311 renvois dans chacune des deux langues](.temp/pm-analgesia-20270112/consultation-generaliste/suite-final-copy-EfghnK/report.json), [54 parcours avec recherche et retour](.temp/pm-analgesia-20270112/consultation-generaliste/journey-final.json) et [76 questions complètes](.temp/pm-analgesia-20270112/consultation-generaliste/long-final.json), sans erreur sur copie.
+- [x] LIB-GEN-COU · Index · `frontend/src/components/research/PracticeGuide.tsx:80,102–134` · Sur `662e077f` et `784d6af4`, « douleur du cou » propose aussi la mâchoire. La recherche combine « douleur » dans le titre et « cou » dans la réponse de `frontend/src/components/research/practiceReadings.json:1421,1425`. Réserver les requêtes cervicales explicites aux trois décisions du cou, sans perdre les résultats pour « masse du cou » et « douleur mâchoire ».
+  Remplacer le contrôle limité aux trois premiers résultats de `frontend/src/components/research/__tests__/PracticeGuide.test.tsx:171` par une vérification de la liste complète. Comparer les quatre requêtes sur l’index hors ligne, la copie corrigée et la version publique après déploiement.
+  [Fichier 19 d’origine](.temp/pm-analgesia-20270112/consultation-generaliste/index/cou-19.json) à 320, 390 et 1 366 px. « Douleur du cou » propose les trois fiches cervicales puis une alerte mâchoire. Les autres recherches donnent les résultats attendus, trois pour « cervicalgie », un pour « masse du cou » et onze pour « douleur mâchoire ». La copie de contrôle reprend les formulations du site.
+  [Correction sur `533cd232`](.temp/pm-analgesia-20270112/consultation-generaliste/cervicalgie.md), [863 tests réussis](.temp/pm-analgesia-20270112/consultation-generaliste/neck-tests.log), 60 recherches et 28 retours contrôlés sur copie. [Résultats identiques](.temp/pm-analgesia-20270112/consultation-generaliste/index-cou/comparaison-533cd232.json) entre l’index corrigé et la copie du site pour les quatre requêtes.
+  [Recette publique de `533cd232`](.temp/pm-analgesia-20270112/lib-i/neck-533cd232-live-SOeSRl/report.json) terminée à 03 h 25 min 58 s. 34 recherches en français et 16 retours, 26 recherches en anglais et 14 retours. Les 60 listes correspondent à la [copie](.temp/pm-analgesia-20270112/lib-i/neck-533cd232-copy-cpQ5hM/report.json), dans le même ordre. Les quatre recherches du fichier 19 concordent à chaque largeur avec le site, avec et sans filtre thématique.
+- [x] LIB-GEN-PROD · Retour source · `docs/DEPLOY.md:33` · Publier les 18 décisions de premier recours. Consigner version, heure de Paris, lien et preuves. Comparer la copie au site sur mobile et ordinateur, vérifier les anciens liens, les 642 dossiers, l’ordre Chercheur et les 729 événements.
+  [Recette de `784d6af4`](.temp/pm-analgesia-20270112/lib-i/generaliste-784d6af4-live-NDdREc/comparison.json) terminée à 03 h 17 min 13 s, Paris. En français à 390 px et en anglais à 1 366 px, 18 ajouts et quatre témoins ouverts, 49 renvois affichés et 20 recherches avec retour par langue. [642 entrées dans chaque catalogue et 729 événements conservés](.temp/pm-analgesia-20270112/lib-i/continuite-784d6af4.json).
+  [Contrôle complémentaire](.temp/pm-analgesia-20270112/lib-i/generaliste-784d6af4-queries-live-JL5Y0A/report.json) des 18 expressions, des 18 titres avec filtres et des six accès directs par langue. Retours réussis, aucune réponse HTTP 422. La quatrième suggestion sur la mâchoire pour « douleur du cou » et « neck pain » a été retirée dans `533cd232` (LIB-GEN-COU).
+- [x] LIB-GEN-INDEX · Suivi · `consultation-generaliste/index/check-index.cjs:1` · Générer sur le commit livré un nouvel index français sans écraser les précédents. Vérifier les liens directs sur copie, les références, le classement, les recherches et les filtres hors connexion à 320, 390 et 1 366 px. Comparer l’empreinte au fichier remis pour ANALGESIA.
+  [Fichier 19 corrigé](.temp/pm-analgesia-20270112/consultation-generaliste/index-cou/AlgiaGraph-149-consultations-533cd232.html) sur `533cd232` au même emplacement OneDrive local, [334 969 octets et empreintes vérifiées](.temp/pm-analgesia-20270112/consultation-generaliste/index-cou/livraison-533cd232.json). [Sauvegarde de la première version](.temp/pm-analgesia-20270112/consultation-generaliste/index-cou/sauvegarde-784d6af4/19-Questions-de-consultation-149.html) conservée séparément, fichier 18 inchangé.
+  [Contrôle du fichier livré](.temp/pm-analgesia-20270112/consultation-generaliste/index-cou/cou-19-533cd232.json) à 320, 390 et 1 366 px. Trois décisions pour « douleur du cou » comme pour « cervicalgie », une pour « masse du cou » et onze pour « douleur mâchoire ». [Les 15 variantes du site](.temp/pm-analgesia-20270112/consultation-generaliste/index-cou/index-533cd232.json) sont reprises automatiquement. [149 fiches et 311 renvois](.temp/pm-analgesia-20270112/consultation-generaliste/index-cou/direct-533cd232.json) vérifiés sur la copie corrigée.
+  [Première version du fichier 19](.temp/pm-analgesia-20270112/consultation-generaliste/index/AlgiaGraph-149-consultations-784d6af4.html) sur `784d6af4`, [contrôle de la copie initiale](.temp/pm-analgesia-20270112/consultation-generaliste/index/livraison-19.json) dans le dossier du rendez-vous, 334 586 octets. L’empreinte du fichier 18 est inchangée.
+  [Contrôle hors connexion](.temp/pm-analgesia-20270112/consultation-generaliste/index/index-784d6af4.json) à chaque largeur, 240 combinaisons de filtres, 298 titres en français et anglais et 41 recherches ciblées. « Arthrose » et « douleur neuropathique » retrouvent les cinq nouvelles fiches concernées. Les requêtes cervicales excluent les fiches lombaires.
+  [149 liens de fiches et 311 renvois](.temp/pm-analgesia-20270112/consultation-generaliste/index/direct-784d6af4.json) vérifiés sur copie sans erreur. Vérification des adresses et repères affichés, distincte de la recette publique.
+
+### P0 · Douleurs pelviennes, SDRC et autres décisions de médecine générale
+
+**Plan du 28 décembre · base `4e53b52c`.** Un médecin doit pouvoir partir
+d’une situation courante, trouver une décision et remonter au passage
+qui la justifie. Sur les 114 questions, une seule est classée générale
+pour les douleurs pelviennes (sur 10) et une pour le syndrome douloureux
+régional complexe ou SDRC (sur 8). Hypothèse à vérifier pour chaque ajout,
+la décision manque réellement aux deux catalogues et les textes accessibles
+permettent de la documenter. Le nombre d’ajouts dépend de cette vérification.
+
+**Responsabilités.** Pilotage répartit les tâches et arbitre les écarts.
+Les rédacteurs travaillent séparément [hors ligne](.temp/pm-analgesia-20270112/pratique-suite/).
+Index assure seul le code et l’assemblage dans `.temp/workbench/lib-discovery`.
+Retour source a assuré les deux publications et les contrôles publics. Créneau libéré à 02 h 48, Paris.
+Suivi tient le TODO principal, assure le [contrôle documentaire indépendant](.temp/pm-analgesia-20270112/pratique-suite/controle-documentaire.md)
+à chaque remise avec Retour source, qui a livré l’index hors ligne.
+
+- [x] LIB-PRAT-SUITE-BASE · Suivi · `frontend/src/components/research/clinicalOrder.json:2` · Recouper le classement local des 114 questions avec le [bilan public d’Intégration](.temp/pm-analgesia-20270112/lib-i/avancement.md). 56 générales, 43 ciblées, 15 spécialisées et 224 renvois.
+- [x] LIB-PRAT-SUITE-PELVIC · Rédaction · `pratique-suite/pelvic.json:1` · Compléter les premières décisions devant une douleur pelvienne, en distinguant les populations concernées.
+- [x] LIB-PRAT-SUITE-SDRC · Rédaction · `pratique-suite/regional-pain.json:1` · Compléter les décisions de premier recours pour le SDRC sans doubler les fiches de diagnostic et d’orientation.
+- [x] LIB-PRAT-SUITE-FATIGUE · Rédaction · `pratique-suite/fatigue.json:1` · Vérifier les besoins encore absents des sept questions, dont deux générales.
+- [x] LIB-PRAT-SUITE-MIGRAINE · Rédaction · `pratique-suite/migraine.json:1` · Chercher les situations distinctes des neuf questions générales existantes.
+- [x] LIB-PRAT-SUITE-TRANSVERSAL · Rédaction · `pratique-suite/chronic-pain.json:1` · Compléter les décisions communes à plusieurs douleurs parmi les besoins non couverts par les 19 questions transversales.
+- [x] LIB-PRAT-SUITE-REVUE · Suivi et rédacteurs croisés · `frontend/src/components/research/practiceReadings.json:4` · Avant publication, confronter les deux langues aux originaux datés, tracer les passages, le pays, la population et les limites. Signaler tout doublon, extrapolation ou divergence. Distinguer compilation IA et validation clinique.
+  [17 décisions relues](.temp/pm-analgesia-20270112/pratique-suite/controle-documentaire.md) sur cinq thèmes. Portée adulte du SDRC explicitée, base de la note EM/SFC corrigée, [trois précisions vérifiées](.temp/pm-analgesia-20270112/pratique-suite/controle-pelvic-chronic.md) sur les urgences pelviennes, les récidives et la coordination.
+- [x] LIB-PRAT-SUITE-LOCAL · Index · `frontend/src/components/research/PracticeGuide.tsx:148` · Assembler les fiches relues, vérifier classement, identifiants, empreintes et liens. Tester en français et anglais la recherche, les filtres par besoin, thème et niveau, le retour, l’historique et l’accès aux sources.
+  Premier [assemblage local `8b75adb8`](.temp/pm-analgesia-20270112/pratique-suite/integration.md) non déployé. 131 questions et 264 renvois, [825 tests réussis](.temp/pm-analgesia-20270112/pratique-suite/final-tests.log).
+  Dans [`12f67207`](.temp/pm-analgesia-20270112/pratique-suite/NG206.md), six liens NCBI complètent les PDF NICE dont Chrome restreint parfois l’accès. Les dix fiches EM/SFC disposent maintenant de cet accès texte. Vingt recommandations et une définition comparées au PDF, six ancres ouvertes sur mobile, [six empreintes mises à jour](.temp/pm-analgesia-20270112/pratique-suite/ng-report.json) et 125 autres fiches inchangées.
+  [825 tests](.temp/pm-analgesia-20270112/pratique-suite/ng6-tests.log) réussis sur cet assemblage, [74 modules scientifiques identiques](.temp/pm-analgesia-20270112/pratique-suite/ng6-studies.json), [18 ouvertures, recherches et retours](.temp/pm-analgesia-20270112/pratique-suite/journey-ng6.json) sur copie. 131 questions et 270 renvois.
+- [x] LIB-PRAT-SUITE-PROD · Retour source · `docs/DEPLOY.md:33` · Déployer les fiches et le correctif et vérifier la version en ligne. Consigner version, heure de Paris, lien et preuves. Comparer les fiches publiques à la copie sur mobile et ordinateur, vérifier les anciens liens, les 642 dossiers, l’ordre Chercheur et les 729 événements.
+  La [première recette](.temp/pm-analgesia-20270112/lib-i/suite-12f67207-live-6PXajU/report.json) de `12f67207` a révélé douze erreurs sur les suggestions. Les [mêmes parcours publics](.temp/pm-analgesia-20270112/lib-i/suite-662e077f-live-3FwSYb/report.json) ont réussi sur `662e077f`, en français à 390 px et en anglais à 1 366 px.
+  Dans chaque langue, les 17 ajouts, trois révisions et quatre témoins ont été ouverts. Contrôles sur 61 renvois affichés, les repères, les historiques, 20 recherches avec retour et les 642 positions de chaque catalogue. Les sites institutionnels n’ont pas été rouverts pendant cette recette.
+  [131 fiches et 270 renvois sur copie](.temp/pm-analgesia-20270112/lib-i/suite-662e077f-copy-0bpQli/report.json), [729 événements conservés](.temp/pm-analgesia-20270112/lib-i/continuite-662e077f.json). Le contenu, le classement et les liens n’ont pas changé depuis `12f67207`. Le fichier 18 reste à jour.
+- [x] LIB-PRAT-SUITE-422 · Index · `frontend/src/views/HomeView.tsx:144–145` et `frontend/src/components/GlobalSearch.tsx:38–48` · [Douze réponses HTTP 422](.temp/pm-analgesia-20270112/lib-i/rapprochement-12f67207.json) sur `/api/search/suggestions`, six questions longues par langue. Les deux appels via `frontend/src/api/search.ts:118` dépassaient la limite de `backend/app/schemas/search.py:75–79`.
+  Le [correctif `662e077f`](.temp/pm-analgesia-20270112/pratique-suite/suggestions.md) conserve la saisie complète et écarte les suggestions distantes au-delà de 100 points de code Unicode. [843 tests réussis](.temp/pm-analgesia-20270112/pratique-suite/long-checked-tests.log), dont le contrôle des seuils. Sur copie, [35 questions longues](.temp/pm-analgesia-20270112/lib-i/longues-662e077f-copy-WkORQk/report.json) avec retour exact, sans appel de suggestions. Les suggestions courtes restent visibles.
+  Le [rapprochement final](.temp/pm-analgesia-20270112/lib-i/rapprochement-662e077f.json) confirme la disparition des douze erreurs HTTP 422 sur les deux parcours publics.
+- [x] LIB-PRAT-SUITE-INDEX · Retour source · `pratique-suite/index-131/check-index.cjs:41` · Générer un index français distinct à partir du commit vérifié. Comparer les totaux, le classement, chaque lien et chaque référence. Rejouer les filtres hors connexion à 320, 390 et 1 366 px. Conserver les anciens fichiers.
+  [Fichier 18 du dossier ANALGESIA](.temp/pm-analgesia-20270112/pratique-suite/index-131/AlgiaGraph-131-consultations-12f67207.html) livré sur `12f67207`. [131 liens directs et 270 renvois](.temp/pm-analgesia-20270112/pratique-suite/index-131/direct-12f67207.json) contrôlés sur copie, [classement et textes préservés](.temp/pm-analgesia-20270112/pratique-suite/index-131/comparison.json).
+  [240 combinaisons de filtres et 34 recherches par largeur](.temp/pm-analgesia-20270112/pratique-suite/index-131/index-12f67207.json), sans erreur ni appel externe. Les versions antérieures ont été conservées.
+
+### P0 · Compléter les décisions de consultation sur les principaux thèmes
+
+**Plan du 28 décembre.** Base publique `371e71db`. Partir des 76 questions,
+repérer les décisions absentes et privilégier les motifs de consultation
+fréquents. Hypothèse de travail, dix thèmes d’accueil et les questions
+transversales. Intégrer d’abord les séries prêtes, puis les compléments.
+Pilotage assemble dans `.temp/workbench/lib-discovery`. Intégration publie
+chaque lot vérifié et coordonne les créneaux sur le site.
+
+**Contrôles.** Comparer chaque synthèse aux passages des textes publics,
+préciser le pays, la population et les limites, éviter doublons et
+extrapolations. Vérifier les deux langues, les références, les empreintes
+et le classement. Rejouer recherche, historique, filtres et retour sur
+téléphone et ordinateur avant et après publication. Conserver les anciens
+liens, les 642 dossiers et l’ordre Chercheur.
+
+- [x] LIB-SUITE-PRIORITES · Pilotage et rédaction · `frontend/src/components/research/practiceReadings.json:4` · Approfondir les premières décisions sur la fibromyalgie, la migraine, les douleurs du dos et du cou et la douleur chronique.
+- [x] LIB-SUITE-THEMES · Rédaction et Pilotage · `frontend/src/components/research/clinicalOrder.json:2` · Compléter les sept autres thèmes, classer les apports et vérifier les limites des sources.
+- [x] LIB-SUITE-PARCOURS · Pilotage · `frontend/src/components/research/PracticeGuide.tsx:185` · Vérifier les entrées par besoin et par thème, le retour, le détail des sources et les révisions.
+- [x] LIB-SUITE-A · Intégration et Pilotage · `frontend/src/components/research/practiceReadings.json:4` · Publier et contrôler 17 décisions supplémentaires dans cinq thèmes.
+  `92325087` sur `371e71db`. [17 fiches et 31 renvois](.temp/pm-analgesia-20270112/consultations/a.json) dans huit documents.
+  [Fibromyalgie](.temp/pm-analgesia-20270112/consultations/fibromyalgia.md), [dos et cou](.temp/pm-analgesia-20270112/consultations/back-pain.md),
+  [endométriose](.temp/pm-analgesia-20270112/consultations/endometriosis.md), [spondyloarthrite](.temp/pm-analgesia-20270112/consultations/arthritis.md)
+  et [mâchoire](.temp/pm-analgesia-20270112/consultations/jaw.md).
+  [53 tests](.temp/pm-analgesia-20270112/consultations/a-test.log), TypeScript et [compilation](.temp/pm-analgesia-20270112/consultations/a-build.log) réussis.
+  [34 ouvertures sur copie](.temp/pm-analgesia-20270112/consultations/copy-a.json), 390 px en français et 1 366 px en anglais.
+  [Continuité du catalogue](.temp/pm-analgesia-20270112/lib-i/ordre-92325087-live.json) et [729 événements](.temp/pm-analgesia-20270112/lib-i/continuite-92325087.json) contrôlés. Dix questions générales de fibromyalgie.
+  [34 ouvertures publiques sur les 17 ajouts](.temp/pm-analgesia-20270112/consultations/live-92325087.json),
+  textes, références, historique, classement et retour conformes. [Bilan de fibromyalgie](.temp/pm-analgesia-20270112/consultations/live-92325087-390-fr-fibromyalgia.png).
+- [x] LIB-SUITE-B · Pilotage et Intégration · `frontend/src/components/research/practiceNav.ts:66` · Vérifier les 21 ajouts, la recherche de cervicalgies et les deux types de fiches transversales.
+  [21 fiches et 48 renvois](.temp/pm-analgesia-20270112/consultations/b.json) dans 28 documents.
+  [Migraine](.temp/pm-analgesia-20270112/consultations/migraine.md), [douleur chronique](.temp/pm-analgesia-20270112/consultations/chronic-pain.md),
+  [EM/SFC](.temp/pm-analgesia-20270112/consultations/fatigue.md), [intestin irritable](.temp/pm-analgesia-20270112/consultations/bowel.md),
+  [SDRC](.temp/pm-analgesia-20270112/consultations/regional-pain.md) et [douleurs pelviennes](.temp/pm-analgesia-20270112/consultations/pelvic.md).
+  `4e53b52c` sur `92325087`. [166 tests dans dix suites](.temp/pm-analgesia-20270112/consultations/b-test.log), TypeScript,
+  ESLint et [compilation](.temp/pm-analgesia-20270112/consultations/b-build.log) réussis. [42 ouvertures réussies sur la copie](.temp/pm-analgesia-20270112/consultations/copy-b.json).
+  [38 ajouts par thème et 79 renvois](.temp/pm-analgesia-20270112/consultations/evidence.json) au total. Sur les 36 documents des
+  deux séries, [32 accessibles en lecture directe](.temp/pm-analgesia-20270112/consultations/links.json), quatre liens SFEMC
+  en 404 ou 406 avec le lecteur automatique mais [ouverts sous Chrome](.temp/pm-analgesia-20270112/consultations/browser-check.json).
+  Bascule suspendue puis reprise après affichage des pages sur l’aura et
+  l’imagerie, du [PDF diagnostic p. 3](.temp/pm-analgesia-20270112/consultations/source-3.png) et de [l’agenda](.temp/pm-analgesia-20270112/consultations/source-1.png).
+  [42 ouvertures publiques](.temp/pm-analgesia-20270112/consultations/live-4e53b52c.json) conformes à la copie. Accès [sur mobile simulé](.temp/pm-analgesia-20270112/consultations/live-4e53b52c-390-fr-migraine.png)
+  en français à 390 px, [sur ordinateur](.temp/pm-analgesia-20270112/consultations/live-4e53b52c-1366-en-chronic-pain.png) en anglais à 1 366 px.
+  Les textes, les liens, les localisations et les empreintes des nouvelles fiches correspondent aux fichiers publiés.
+- [x] LIB-SUITE-PROD · Pilotage et Intégration · `frontend/src/components/research/ClinicalList.tsx:107` · Livrer par lots, vérifier le site et actualiser les liens du dossier ANALGESIA.
+  Les deux versions sont livrées et les 76 ouvertures sur le site concordent
+  avec les copies. [Catalogue public et recherche](.temp/pm-analgesia-20270112/lib-i/ordre-4e53b52c-live.json),
+  642 identifiants Médecin, ordre Chercheur conservé sur 642 positions,
+  [729 événements inchangés](.temp/pm-analgesia-20270112/lib-i/continuite-4e53b52c.json).
+  Dix questions générales de fibromyalgie. Dix-neuf questions transversales,
+  dont onze générales. Deux questions retrouvées pour « cervicalgie ».
+  Au total, 224 renvois dans les 114 fiches, 70 URL distinctes hors fragments.
+  [Index hors ligne des 114 questions](.temp/pm-analgesia-20270112/consultations/index/AlgiaGraph-114-consultations.html) dans le dossier du 12 janvier,
+  fichier 17. Les précédents fichiers et les archives restent inchangés.
+  [240 combinaisons par largeur](.temp/pm-analgesia-20270112/consultations/index/index.json) en 320, 390 et 1 366 px.
+  [114 liens directs et 224 références](.temp/pm-analgesia-20270112/consultations/direct.json) comparés à la copie compilée.
+  [Trois parcours sur copie](.temp/pm-analgesia-20270112/consultations/walk.json) depuis le thème transversal, les deux types
+  de fiches, les besoins secondaires, la [recherche cervicalgie](.temp/pm-analgesia-20270112/consultations/neck-390.png)
+  et [l’agenda migraine dans l’index](.temp/pm-analgesia-20270112/consultations/agenda-index-390.png).
+  Les 38 ajouts ont été relus par IA à partir des textes cités. La fiche sur
+  les antibiotiques distingue traitement initial et renouvellement. La
+  restriction européenne est visible avant le renvoi aux résultats d’étude.
+
+### P0 · Classement pratique dans l’espace Médecin
+
+**Besoin.** L'ordre d'arrivée d'une fiche ne préjuge pas de son utilité en
+consultation. Placer d'abord les décisions générales, puis les situations
+ciblées et enfin les questions spécialisées. Une requête explicite doit
+retrouver sa cible. Conserver les alertes et l'accès aux sources.
+
+**Plan et hypothèses.** Un classement éditorial explicite et contrôlable
+est préférable en l'absence de statistiques d'usage fiables. Unifier les
+listes de 47 et 29 questions. Séparer les 642 dossiers d'études. Offrir
+un seul bouton discret par liste et un retour simple au réglage initial.
+Vérifier la navigation au clavier, sur téléphone et ordinateur, en français
+et en anglais, le retour aux résultats et les anciennes URL. Risques à
+surveiller, perte de dossiers et confusion entre utilité et niveau de preuve.
+
+- [x] LIB-ORDRE-MEDECIN · Pilotage et Index · `frontend/src/components/research/PracticeGuide.tsx:185` · Remplacer l'ordre des fichiers par un classement commun aux thèmes, besoins, recherches et listes. Traiter les études séparément.
+  `371e71db` sur `1fc242bf`. [Règles de classement](.temp/pm-analgesia-20270112/classement/ordre.md)
+  et [classement des études](.temp/pm-analgesia-20270112/classement/studyOrder.md). Les 76 questions sont
+  réparties en 35 générales, 29 ciblées et 12 spécialisées.
+  Les 642 dossiers d'études sont classés séparément, 57, 340 et 245.
+  Les identifiants sont vérifiés dans les deux sens, sans changement
+  des contenus, des révisions ni de l’ordre Chercheur.
+- [x] LIB-ORDRE-FILTRES · Pilotage · `frontend/src/views/HomeView.tsx:274` · Proposer tri, filtres, nombre de résultats et réinitialisation. Conserver le contexte au retour sans modifier les liens scientifiques.
+  [1 128 tests ciblés](.temp/pm-analgesia-20270112/classement/rankTests4.log), TypeScript, ESLint et
+  [compilation](.temp/pm-analgesia-20270112/classement/newCheck4.log) réussis. [Cinq parcours Chrome](.temp/pm-analgesia-20270112/classement/copy.json),
+  FR 320, 390 et 1 366 px, EN 390 et 1 366 px. Tri pratique, sujets
+  spécialisés en premier et A–Z, filtres combinés, annulation au clavier,
+  retour, absence de résultat et réinitialisation vérifiés. [Saisie rapide](.temp/pm-analgesia-20270112/classement/navigation.json)
+  conservée sur huit répétitions après correction de la comparaison des URL.
+  [Bouton](.temp/pm-analgesia-20270112/classement/copy-390-fr-start.png), [filtres](.temp/pm-analgesia-20270112/classement/copy-320-fr-dialog.png)
+  et [résultats](.temp/pm-analgesia-20270112/classement/copy-390-fr-filtered.png).
+  Les [76 liens du dossier de présentation](.temp/pm-analgesia-20270112/classement/direct.json) ont été rejoués sur la copie à 320 px.
+  Les titres et les 145 renvois aux sources sont conservés.
+- [x] LIB-ORDRE-PROD · Pilotage et Intégration · `frontend/src/components/research/DiscoveryGuide.tsx:302` · Vérifier les 76 questions et les 642 dossiers, livrer et tester le parcours réel dans les deux langues.
+  `371e71db` · [Deux parcours publics réussis](.temp/pm-analgesia-20270112/classement/live-371e71db.json) dans Chrome sans compte, mobile simulé FR à 390 px et ordinateur EN à 1 366 px.
+  Les listes des 76 questions et des 642 dossiers Médecin correspondent
+  au classement attendu. Sur les 15 questions de fibromyalgie, le filtre
+  [Général](https://algiagraph.com/?mode=physician&goal=practice&clinicalTheme=fibromyalgia&clinicalLevel=general) en retient sept. Accès de l'exercice au renforcement,
+  détails de l’étude de force maximale et historique vérifiés. Tri A–Z,
+  sujets spécialisés en premier, filtres combinés, retour et réinitialisation réussis.
+  [Les 642 positions du catalogue Chercheur](.temp/pm-analgesia-20270112/lib-i/ordre76-live.json) sont identiques à celles de `1fc242bf`.
+  [L’ouverture directe du lien filtré](.temp/pm-analgesia-20270112/lib-i/filtre-live-371e71db.png) avec `goal=practice` est vérifiée.
+  [Liste filtrée](.temp/pm-analgesia-20270112/classement/live-371e71db-390-fr-filtered.png) · [Détails des études](.temp/pm-analgesia-20270112/classement/live-371e71db-390-fr-exercise.png) · [Tri sur ordinateur](.temp/pm-analgesia-20270112/classement/live-371e71db-1366-en-dialog.png).
+
+### P0 · Décider en consultation avant de lire les études
+
+**Objectif et hypothèse.** Un médecin commence par une situation clinique,
+puis cherche une conduite à discuter, ses limites et le texte de référence.
+Une question de recherche utile au spécialiste reste accessible au second niveau.
+
+**Plan.** Partir des recommandations et de scénarios de consultation dans
+les dix thèmes. Préserver les 29 consultations, les 642 dossiers, leurs
+révisions et le mode Chercheur. Vérifier les risques de généralisation,
+les réserves des sources, les retours, la recherche et les anciens liens en
+français et en anglais, en local puis sur le site après livraison.
+
+- [x] LIB-PRATIQUE-SOURCES · Pilotage et rédaction · `frontend/src/components/research/practiceReadings.json` · Traiter les cinq situations d’exercice de Thibaut et les décisions généralistes des dix thèmes, avec limites, sources précises et provenance IA.
+  `1fc242bf` · 47 questions bilingues, 89 renvois vers 36 documents.
+  Sept situations sur [l'exercice](.temp/pm-analgesia-20270112/pratique/exercice.md) et quatre sur
+  [les autres décisions dans la fibromyalgie](.temp/pm-analgesia-20270112/pratique/fibro-other.md).
+  Quatre par autre thème. [Migraine et dos](.temp/pm-analgesia-20270112/pratique/controle-migraine-lombalgie.md),
+  [endométriose et intestin](.temp/pm-analgesia-20270112/pratique/endometriosis-bowel-verification.md),
+  [spondyloarthrite et EM/SFC](.temp/pm-analgesia-20270112/pratique/arthritis-fatigue.md),
+  [mâchoire et bassin](.temp/pm-analgesia-20270112/pratique/jaw-pelvic.md), [SDRC](.temp/pm-analgesia-20270112/pratique/regional-pain.md).
+  Chaque fiche a une date de rédaction, des références localisées et une
+  empreinte du texte bilingue. Le PDF britannique sur le SII a connu des
+  restrictions de lecture automatisée. Liens français complémentaires.
+  Aucune validation clinique humaine.
+- [x] LIB-PRATIQUE-PARCOURS · Pilotage · `frontend/src/components/research/DiscoveryGuide.tsx` et `frontend/src/views/HomeView.tsx` · Classer les questions pratiques avant les mesures spécialisées, y compris dans les résultats de recherche et les liens historiques.
+  [1 117 tests](.temp/pm-analgesia-20270112/pratique/testingPrEnd.log), TypeScript, ESLint et
+  [compilation](.temp/pm-analgesia-20270112/pratique/buildingPrEnd.log) réussis. [235 ouvertures en local](.temp/pm-analgesia-20270112/pratique/copy.json),
+  47 par configuration, 320, 390 et 1 366 px, en français et anglais.
+  Les 95 lectures reformulées et les 547 autres mesures restent au second niveau.
+  Recherche « force maximale », ancien favori, historique, renvois aux deux
+  résultats, graphe et retour vérifiés. [Vue mobile](.temp/pm-analgesia-20270112/pratique/copy-390-fr-fibromyalgia-exercise.png)
+  et [ordinateur](.temp/pm-analgesia-20270112/pratique/copy-1366-fr-fibromyalgia-exercise.png).
+  [Index de 76 questions hors ligne](.temp/pm-analgesia-20270112/pratique/AlgiaGraph-76-consultations.html)
+  ajouté dans le dossier du 12 janvier, fichier 16, sans modifier l'archive
+  de présentation. [Filtres et clavier](.temp/pm-analgesia-20270112/pratique/index.json)
+  et [76 liens directs et 145 renvois sur la copie](.temp/pm-analgesia-20270112/pratique/direct.json)
+  vérifiés. Ce contrôle compare les adresses affichées, sans attester la
+  disponibilité permanente des sites externes.
+- [x] LIB-PRATIQUE-PROD · Intégration et Pilotage · `frontend/src/components/research/Journeys.tsx` · Tester les renvois dans les deux sens, le graphe, les sources et la navigation mobile et ordinateur, livrer et vérifier sur le site.
+  Assemblage `1fc242bf` sur `56e20920`. [94 consultations sur la copie](.temp/pm-analgesia-20270112/lib-i/integration-1fc242bf.json).
+  [40 consultations publiques](.temp/pm-analgesia-20270112/pratique/live-1fc242bf.json), 11 sur la fibromyalgie
+  et une par autre thème dans les deux formats. Recherche, lien historique,
+  [fiche d'exercice](.temp/pm-analgesia-20270112/pratique/live-1fc242bf-390-fr-fibromyalgia-exercise.png),
+  [renforcement](.temp/pm-analgesia-20270112/pratique/live-1fc242bf-390-fr-strength.png), deux extraits
+  et retour testés. [54 contrôles complémentaires](.temp/pm-analgesia-20270112/lib-i/extra-1fc242bf.json)
+  après correction du script de navigation sur la liste Migraine.
+  [Rapprochement des 94 visites](.temp/pm-analgesia-20270112/pratique/coverage-1fc242bf.json)
+  sur le même fichier public, sans doublon par format. 47 fiches en français
+  à 390 px et 47 en anglais à 1 366 px, vérification des 89 renvois dans
+  chaque format, FiRST et graphe de la question conservés.
+
+### P0 · 28 décembre · De la question de consultation aux résultats
+
+**Objectif.** Un médecin doit comprendre pour qui, par rapport à quoi
+et à quelle échéance un résultat a été observé. La capture de Thibaut
+montre deux tests de force présentés comme une réponse de consultation.
+Une mesure technique n'est pas une nouvelle question clinique.
+
+**Plan et hypothèses.** Réserver les formulations cliniques aux questions
+dont les deux résultats permettent une explication sourcée. Distinguer
+les autres mesures, accessibles sur demande. Préserver les données de
+l'étude, les liens directs et la vue Chercheur. Bloquer les reformulations
+si les révisions changent. Risques à vérifier en FR et EN sur téléphone
+simulé et ordinateur, perte des réserves, confusion entre comparateurs,
+retour à la recherche et attribution des textes IA.
+
+- [x] LIB-MEDECIN-FORCE · Pilotage · `frontend/src/components/research/studySelectionsSuite68.json`,
+  `maximal-strength`, PMID 24362925. Expliquer le renforcement musculaire,
+  les durées, les témoins, la portée des tests et les incertitudes.
+  [Revue Cochrane](https://www.cochrane.org/evidence/CD010884_resistance-training-such-weight-lifting-fibromyalgia),
+  [texte FR et EN](.temp/pm-analgesia-20270112/clinique/force.json).
+  La fiche distingue la force, les gestes quotidiens et la douleur.
+  Lien explicite vers `resistance-exercise`, autre revue sur la marche.
+- [x] LIB-MEDECIN-CLINIQUE · Contenu · `frontend/src/components/research/StudyPanel.tsx:83`.
+  Vérifier les questions de départ, relier les explications aux résultats
+  et à leur version, conserver les alertes et l'historique original.
+  `e632fa01`, 95 reformulations de résultats d'étude FR et EN. La mesure
+  des 260 réponses elliptiques est précisée avec la durée et le témoin,
+  dont 23 reformulées individuellement et 237 expliquées par critère.
+  Les 25 parcours de départ sont couverts. La fiche de lombalgie portant
+  une alerte de rétractation conserve sa présentation documentaire.
+  [Fibromyalgie](.temp/pm-analgesia-20270112/clinique/fibro.md) ·
+  [vie quotidienne](.temp/pm-analgesia-20270112/clinique/quotidien-sources.md) ·
+  [migraine](.temp/pm-analgesia-20270112/clinique/migraine.md) ·
+  [dos et endométriose](.temp/pm-analgesia-20270112/clinique/dos.md) ·
+  [intestin, mâchoire et fatigue](.temp/pm-analgesia-20270112/clinique/intestin.md) ·
+  [spondyloarthrite et douleurs pelviennes](.temp/pm-analgesia-20270112/clinique/mobilite.md) ·
+  [SDRC après AVC](https://pubmed.ncbi.nlm.nih.gov/34833449/).
+- [x] LIB-MEDECIN-MESURES · Navigation · `frontend/src/views/HomeView.tsx:235`,
+  `frontend/src/components/research/DiscoveryGuide.tsx:358`. Séparer
+  les besoins de consultation, les lectures expliquées et les critères
+  de recherche. Garder la recherche explicite et le catalogue exhaustif.
+  [93 sous-thèmes](.temp/pm-analgesia-20270112/clinique/facets-index.md)
+  et volet « Détails des études ». Catalogue détaillé conservé dans les deux
+  espaces. Vocabulaire de consultation réservé à la recherche Médecin.
+- [x] LIB-MEDECIN-RECETTE · Intégration · Contrôler la capture en FR et EN,
+  les liens vers l'historique, les comparaisons et le retour, puis déployer
+  et vérifier publiquement. Poursuivre les six consultations, la mesure
+  du graphe et FiRST dans les lots confiés à Intégration.
+  [1 081 tests ciblés](.temp/pm-analgesia-20270112/clinique/target2.log),
+  compilation, TypeScript et ESLint réussis. [74 modules identiques](.temp/pm-analgesia-20270112/clinique/archive-check.json).
+  [Quatre parcours de la capture](.temp/pm-analgesia-20270112/clinique/copy.json)
+  et [quatre sur l'assemblage à 29 consultations](.temp/pm-analgesia-20270112/lib-i/clinique-56e20920.json).
+  [190 lectures Chrome sur archives](.temp/pm-analgesia-20270112/clinique/all.json)
+  sur les 95 textes d'étude. [Méthode](.temp/pm-analgesia-20270112/clinique/REMISE.md).
+  [1 099 tests sur le lot assemblé](.temp/pm-analgesia-20270112/lib-i/tests-56e20920.log)
+  et [116 visites hors ligne des 29 consultations](.temp/pm-analgesia-20270112/lib-i/qa-consultations-56e20920.json).
+  [25 parcours de départ à 320 et 1 366 px](.temp/pm-analgesia-20270112/clinique/routes.json).
+  Version `56e20920` en ligne à 00 h 36 min 44 s, Paris.
+  [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-56e20920.txt)
+  et [écritures rouvertes](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-56e20920.txt).
+  [Quatre contrôles publics](.temp/pm-analgesia-20270112/clinique/live-56e20920.json),
+  capture en [français](.temp/pm-analgesia-20270112/clinique/live-56e20920-390-fr-summary.png)
+  et [anglais](.temp/pm-analgesia-20270112/clinique/live-56e20920-390-en-summary.png).
+  Titres, explication, comparaison avec la version initiale dans l'historique,
+  deux résultats du même article, retour au parcours et ouverture des mesures vérifiés.
+  [58 consultations publiques](.temp/pm-analgesia-20270112/lib-i/qa-live-consultations-56e20920.json)
+  et 112 renvois sur la même version. Accès FiRST réussi en français
+  et en anglais, sans chronométrage individuel dans cette série.
+- [ ] LIB-MEDECIN-TRI · Pilotage et Contenu · `frontend/src/components/research/physicianReadings.json:4`.
+  [Couverture par thème et par type de lecture](.temp/pm-analgesia-20270112/clinique/coverage.json).
+  Dans les 642 dossiers, retenir pour chaque décision les études qui
+  précisent le bénéfice, les limites ou les incertitudes de prise en charge.
+  Priorité au suivi de la douleur, au sommeil, à la fonction et à la
+  tolérance. Distinguer populations, échéances et comparateurs. Éviter
+  de multiplier les questions pour chaque mesure technique. Conserver
+  les résultats discordants, les alertes et les révisions d'origine.
+
+### P0 · 27 et 28 décembre 2026 · Découverte progressive et questions de consultation
+
+**Objectif.** Permettre de partir d'un besoin ou d'un sujet puis de
+choisir une question précise, sans connaître le vocabulaire d'une étude.
+Conserver la recherche, les accès directs aux graphes, les parcours
+HAS et les deux espaces. Le choix d'une rubrique ne vaut pas réponse
+médicale. Un regroupement n'augmente pas le nombre de fiches scientifiques.
+
+**Hypothèses et risques.** Partir de la copie locale à 642, `0e17f6d7`.
+Distinguer manque de contenu et difficulté à retrouver une question.
+Éviter de perdre le contexte en changeant d'espace, d'ouvrir 74 lots à
+l'accueil, d'associer une recommandation à une population inadéquate ou
+d'exposer une fiche sans ses sources. Essais et assemblage hors serveur.
+
+- [x] LIB-DECOUVERTE-INDEX · Données · `frontend/src/components/research/discoveryMap.json`.
+  Classer les questions selon le sujet, le besoin et les sous-thèmes.
+  Vérifier la couverture des 642 lectures et les cas mixtes.
+  [Classement vérifié](.temp/pm-analgesia-20270112/LIB-DISCOVERY-MAP.md) à `d7b0c287`,
+  10 thèmes, 4 besoins, 93 sous-thèmes. Chaque lecture a une place.
+- [x] LIB-DECOUVERTE-ENTREE · Pilotage · `frontend/src/views/HomeView.tsx:72`.
+  Remplacer les exemples isolés de la première page par un parcours qui
+  se resserre à chaque choix, dans les deux sens. Préserver la recherche
+  et les accès directs. Montrer les résultats et les raccourcis pertinents.
+- [x] LIB-DECOUVERTE-RETOUR · Navigation · `frontend/src/components/research/ResearchTopic.tsx:61`.
+  Conserver les choix et le filtre au retour d'une fiche ou du graphe,
+  au changement d'espace et à la réouverture d'un lien.
+  [Navigation vérifiée](.temp/pm-analgesia-20270112/LIB-DISCOVERY-RETURN.md) à `7fc6c9cc`.
+- [x] LIB-DECOUVERTE-QUESTIONS · Contenu · Distinguer les questions de départ
+  couvertes par des études et les manques à combler en priorité.
+  [25 questions de départ](.temp/pm-analgesia-20270112/LIB-DISCOVERY-GAPS.md)
+  et [19 questions de consultation](.temp/pm-analgesia-20270112/LIB-DISCOVERY-CONSULTATION.md).
+  Les premières ouvrent des études existantes, les secondes demandent
+  une vérification documentaire avant publication.
+- [x] LIB-DECOUVERTE-CONTROLE · Pilotage · Tests ciblés, revue du rendu en
+  FR/EN sur mobile et ordinateur, clavier, recherche libre, réponses vides,
+  liens partagés, historique, passages et accès au graphe. Fournir un
+  [aperçu interactif hors ligne](.temp/pm-analgesia-20270112/Parcours-AlgiaGraph.html).
+  [Bilan avant mise en ligne](.temp/pm-analgesia-20270112/LIB-DISCOVERY.md).
+  `64dfe906`, 55 tests, 52 étapes dans Chrome sur copie. Le chargement
+  des 74 lots reste à la demande. Intégration a reçu la branche complète.
+- [x] LIB-DECOUVERTE-PROD · P0 · Intégration et Pilotage · Publier l'accueil sur
+  algiagraph.com dès les 642 disponibles, indépendamment du lot API. Contrôler
+  les deux modes, l'ouverture et le retour, le filtre et les accès directs.
+  [Deux parcours publics sans compte](.temp/pm-analgesia-20270112/discovery/public-f385e2ae-both.json)
+  sur `index-C5s3sS21.js`, 11 étapes. Entrée par le sujet sur mobile
+  simulé [Médecin](.temp/pm-analgesia-20270112/discovery/public-f385e2ae-390-fibromyalgie.png),
+  par le besoin sur ordinateur [Chercheur](.temp/pm-analgesia-20270112/discovery/public-f385e2ae-1366-home.png).
+  Les deux modes ont retrouvé l'étude sur l'exercice et la fibromyalgie,
+  [son historique](.temp/pm-analgesia-20270112/discovery/public-f385e2ae-1366-historique.png),
+  les renvois aux sources et la sélection au retour. Aucune erreur.
+- [x] LIB-CONSULTATION-13 · Contenu et Contrôle · Relire les questions 03–09
+  et 12–17 sur les passages d'origine. Exposer les repères vérifiés par
+  sujet avec leurs limites, références et historique hors du compteur des 642.
+  [Contrôle des 25 passages dans neuf sources](.temp/pm-analgesia-20270112/LIB-CONSULTATION-CONTROLE.md).
+  `3e2efae2` reprend les corrections 06, 14 et 15 et les précisions 07,
+  09, 12, 13, 16, 17. Les fiches mentionnent les 24 révisions de relation
+  et l'absence de révision de source. Les portées d'archive sont en français.
+  [52 lectures locales dans Chrome](.temp/pm-analgesia-20270112/discovery/qa-consultations-consult3.json)
+  et 100 liens contrôlés, consultation depuis le thème ou une recherche.
+- [x] LIB-CONSULTATION-PROD · Intégration · Reprendre le commit `3e2efae2`
+  sur le registre daté. Contrôler « Préparer une consultation », la
+  recherche FiRST et le retour, le périmètre et les liens aux guides.
+  Les 13 repères sont distincts des 642 lectures scientifiques.
+  [Contrôle de la copie assemblée](.temp/pm-analgesia-20270112/discovery/qa-consultations-copy-dfb885a4.json)
+  sur 26 parcours de lecture des 13 questions et changement par thème ou recherche.
+  Prise en charge confirmée par Intégration à 23 h 19.
+  [Lot couplé prévu](.temp/pm-analgesia-20270112/lib-i/LIB-PROGRESSIF-INTEGRATION.md).
+  [71 tests passés](.temp/pm-analgesia-20270112/discovery/check-3e2efae2.log),
+  compilation et TypeScript vérifiés.
+  [Réouverture à 23 h 32 min 11 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-dfb885a4.txt).
+  [Vérification publique](.temp/pm-analgesia-20270112/discovery/qa-consultations-dfb885a4.json)
+  sur les 13 questions dans chaque espace, 50 renvois et références contrôlés.
+  Médecin FR 390 px, Chercheur EN 1 366 px, sélection par besoin,
+  Fibromyalgie et recherche FiRST. Aucun échec JavaScript.
+- [ ] LIB-CONSULTATION-6 · Extraction · Compléter les sources et révisions
+  de 01–02 et 10–11, vérifier l'actualité et les textes intégraux de 18–19.
+  Les résumés seuls ne suffisent pas à documenter tout le parcours.
+  [Révision des six propositions](.temp/pm-analgesia-20270112/LIB-DISCOVERY-CONSULTATION-R2.md).
+  Pour 01 et 02, rattacher les nouveaux passages sans reprendre les
+  révisions de la fiche sur la rééducation. Limiter les autres à la
+  portée vérifiable des documents obtenus.
+- [ ] LIB-CONSULTATION-SDRC · Contenu · Une seule lecture après AVC.
+  Documenter aussi les questions sur l'imagerie, la prévention et la
+  rééducation avec leurs désaccords et leur population.
+  [Trois questions et cinq textes originaux](.temp/pm-analgesia-20270112/discovery-sdrc/LIB-DISCOVERY-SDRC.md).
+  Les rattachements aux sources restent à faire.
+- [x] LIB-CONSULTATION-12 · Extraction et Contrôle · [Fiches 20–31](.temp/pm-analgesia-20270112/LIB-DISCOVERY-CONSULTATION-20-31.md).
+  Mâchoire, douleurs pelviennes, fatigue. Vérifier les douze propositions,
+  corriger la portée de la fiche 26 et distinguer les six questions dont les
+  passages sont déjà enregistrés des six sans révision confirmée.
+  [Relecture indépendante](.temp/pm-analgesia-20270112/LIB-CONSULTATION-CONTROLE-20-31.md).
+  21, 22, 23, 25, 26 corrigée et 27 reprises dans `f0ef4702`. Pour
+  20 et 28–31, la qualification documentaire est terminée.
+- [ ] LIB-CONSULTATION-ANCRES · Extraction · Avant de publier les 20 et
+  28–31, rattacher les passages, et pour 28 distinguer les critères IOM
+  de la page générale. Pour 24, obtenir le texte intégral de l'AUA.
+- [x] LIB-DOLOCLIC · Contenu · [Besoins décrits par ANALGESIA](https://www.fondation-analgesia.org/projets-recherche-douleur-france/outil-diagnostic-douleur-chronique-doloclic/).
+  Couvrir réévaluation des opioïdes, fonction, risques et orientation
+  avec repères institutionnels, puis relier les options non médicamenteuses.
+  Le DN4 est dans la question 12, la céphalée par surconsommation
+  médicamenteuse dans la 14. Garder les journées de migraine et de
+  céphalée distinctes des prises de médicament.
+  [Trois questions et treize passages HAS documentés](.temp/pm-analgesia-20270112/discovery-doloclic/LIB-DISCOVERY-DOLOCLIC.md).
+  Vérifier la présentation bilingue, conserver les limites et les rattacher
+  à la navigation sur l'évaluation et l'orientation.
+  Les six questions documentées du lot 20–31 et les trois DoloClic
+  sont confiées ensemble à Extraction pour la remise des neuf suivantes.
+  [Neuf repères préparés](.temp/pm-analgesia-20270112/consultation-9-revision/controle.json)
+  et [tests isolés](.temp/pm-analgesia-20270112/consultation-9-revision/tests.log).
+  Les documents transversaux sur la douleur chronique restent accessibles
+  par besoin et par recherche. Aucun thème scientifique artificiel.
+  [Remise de neuf questions à Intégration](.temp/pm-analgesia-20270112/LIB-CONSULTATION-9-REMISE.md).
+  `f0ef4702`, 17 renvois vers 16 révisions distinctes. Les quatre
+  textes de contexte restent à part. Fiche 26 corrigée. Les 13 questions
+  précédentes restent inchangées.
+- [x] LIB-CONSULTATION-22 · Intégration · Ajouter les neuf questions de
+  `f0ef4702` après la bascule des 13 et tester les 22 par besoin, thème et
+  recherche, en particulier la recherche « opioïdes » sans thème imposé.
+  [44 ouvertures publiques](.temp/pm-analgesia-20270112/lib-i/qa-live-consultations-faabf4f3.json),
+  22 en FR Médecin 390 px, 22 en EN Chercheur 1 366 px, 42 renvois dans
+  chaque espace avec révision de relation et empreinte. [Contrôle de la
+  version](.temp/pm-analgesia-20270112/lib-i/validation-faabf4f3.txt),
+  [écritures rouvertes à 23 h 39 min 21 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-faabf4f3.txt).
+  Recherche opioïdes vérifiée sur copie, pas de révision de document inventée.
+- [x] LIB-DECOUVERTE-FOCUS · Index · `frontend/src/components/research/ResearchTopic.tsx:80`.
+  [Contrôle en ligne](.temp/pm-analgesia-20270112/LIB-INDEX642-PUBLIC.md).
+  Le graphe général ouvert depuis la prévalence du SII proposait d'abord
+  les troubles de la mâchoire. La question sélectionnée détermine
+  désormais la première vue, y compris depuis la recherche.
+  [Correction ciblée](.temp/pm-analgesia-20270112/LIB-INDEX642-QUESTION.md)
+  `a7889d4d` publiée dans `b43577ac`. 51 tests et sept
+  parcours locaux. Les liens de concept gardent le graphe large. Le
+  28 décembre à 00 h 02 sur `5f903822`, deux relations attendues dès
+  l'ouverture, SII en 347 ms sur mobile simulé et TMD en 221 ms sur
+  ordinateur. Graphe complet, branche, URL et ordre conservés au retour.
+- [x] LIB-ANALGESIA-PORTEE · Médecin · `frontend/src/components/research/discoveryMap.json:2`
+  et `frontend/src/components/research/studyGuidelinesSuite68.json:6`.
+  Sur la fiche insomnie, le passage de contexte sur l'acupuncture R.106
+  a été remplacé par le passage sur le sommeil R.55, p. 22. Le repère
+  reste contextuel. Base avant mise à jour, 10 directs et 632 de contexte.
+  Vérifier la concordance avec la question avant toute présentation comme
+  recommandation. Chercher des sources directes pour le suivi fonctionnel,
+  le sommeil et l'humeur. Distinguer jours de migraine, jours de céphalée
+  et jours de traitement dans les propositions documentées.
+  [Premier lot fibromyalgie](.temp/pm-analgesia-20270112/lib-642-verification/has-changes.json)
+  `cff120de`, [918 tests](.temp/pm-analgesia-20270112/lib-642-verification/has-test.log)
+  et [comparaison avec la version déployée](.temp/pm-analgesia-20270112/pm-has30-cff120de.json).
+  Sur 30 repères précédemment contextuels, 11 deviennent directs et 19
+  restent contextuels. Sur `5f903822`, 21 directs et 621 contextuels.
+  Aucun changement de lecture, des 1 284 résultats, des révisions des
+  articles, des 22 consultations ou des 655 événements existants.
+  [Bilan des deux séries HAS](.temp/pm-analgesia-20270112/lib-642-verification/LIB-ANALGESIA-PORTEE.md).
+  [74 fiches dans les deux espaces](.temp/pm-analgesia-20270112/lib-642-verification/AlgiaGraph-74-controles.json),
+  148 résultats reliés à 45 publications et 77 passages distincts.
+  Après les deux publications, 37 repères institutionnels directs sur
+  642, dont 26 recommandations HAS et quatre avis HAS. Les 605 autres
+  restent du contexte. La portée directe ne préjuge pas du sens de l'avis.
+- [x] LIB-HAS-FIBRO-PROD · Intégration puis Médecin · Assembler `cff120de`
+  avec `a7889d4d`. Vérifier les 30 liens HAS et leur portée dans les deux
+  espaces. Après le premier constat public, inscrire exactement 30 nouveaux
+  événements `guideChanged` avec le commit et l'heure réels. Recontrôler le
+  registre de 685 événements et le retour du graphe.
+  [60 parcours sur copie](.temp/pm-analgesia-20270112/lib-642-verification/has-fm-offline-research-b43577ac-390-fr-0-30.json)
+  et [948 tests sur l'assemblage](.temp/pm-analgesia-20270112/lib-i/tests-b43577ac.log).
+  Publication observée à 23 h 51 min 41 s. Contrôle du registre terminé
+  sur `5f903822`, les 30 événements portent uniquement `guideChanged` avec
+  l'heure exacte et le commit `b43577ac`. [60 ouvertures publiques](.temp/pm-analgesia-20270112/lib-642-verification/has-report-5f903822-live-fr.json)
+  réussies, 30 en Médecin sur ordinateur et 30 en Chercheur sur mobile
+  simulé. Les 60 résultats scientifiques sont identiques dans les deux espaces.
+- [x] LIB-HAS-44 · Intégration et Médecin · Après fibromyalgie, ajouter
+  [30 lombalgies, 10 endométrioses et quatre avis migraine](.temp/pm-analgesia-20270112/lib-642-verification/has-next-combined.json).
+  Assemblage `e0032a83` avec `98b56220`, `eb901268` et la consultation
+  sur l'autohypnose. 959 tests réussis. Correctif de typage du seul test
+  `b5382760` inclus dans `55f92aaf`. [Comparaison des 642 lectures](.temp/pm-analgesia-20270112/pm-has44-55f92aaf.json).
+  [88 parcours FR](.temp/pm-analgesia-20270112/lib-642-verification/has-report-e0032a83-offline-fr.json)
+  et [88 EN](.temp/pm-analgesia-20270112/lib-642-verification/has-report-e0032a83-offline-en.json)
+  sur copie dans les deux espaces, 88 résultats inchangés.
+  [Contrôle sur la branche de contenu](.temp/pm-analgesia-20270112/pm-has44-eb901268.json),
+  44 changements dont 16 directs et 28 contextuels. Les quatre avis
+  de la Commission gardent le type `assessment`. Au total, 37 repères directs
+  et 605 contextuels publiés dans `55f92aaf`. [Comparaison indépendante de la copie datée](.temp/pm-analgesia-20270112/pm-has44-62906fc6.json)
+  `62906fc6`, 729 événements dont les 685 précédents à l'identique.
+  [88 parcours publics et 1 284 liens de catalogue](.temp/pm-analgesia-20270112/lib-642-verification/has-report-62906fc6-live-fr.json)
+  contrôlés après réouverture le 28 décembre. [Comparaison des deux espaces](.temp/pm-analgesia-20270112/pm-pairs44-62906fc6.json),
+  dates, liens paginés, type des avis, portée et 88 résultats concordants.
+- [x] LIB-CONSULTATION-23 · Intégration · `frontend/src/components/research/consultationReadings.json:1179`.
+  Publier la question sur l'autohypnose avec les deux passages R.103 et
+  R.104 et vérifier le retour au parcours. [92 ouvertures sur copie](.temp/pm-analgesia-20270112/lib-i/qa-consultations-e0032a83.json).
+  Les 22 fiches précédentes sont identiques, 44 renvois sur les 23 fiches.
+  [46 parcours publics réussis sur `55f92aaf`](.temp/pm-analgesia-20270112/lib-i/qa-live-consultations-55f92aaf.json).
+  Médecin FR 390 px et Chercheur EN 1 366 px, 44 renvois contrôlés
+  par espace, avec révision de relation et empreinte, dont R.103 et R.104.
+  Le script attend la sélection FiRST jusqu'à l'affichage effectif.
+- [x] LIB-ANALGESIA-CIBLES · Médecin · `frontend/src/components/research/consultationReadings.json:439`.
+  Le DN4 porte sur le repérage. Distinguer les lacunes sur l'orientation
+  en cas de douleur neuropathique, l'autohypnose et la douleur liée au
+  cancer. Ne compter un sujet comme couvert qu'avec une question
+  vérifiable, ses limites et le passage source correspondant.
+  Le 27 décembre à 23 h 37, priorité HAS. Médecin est responsable des
+  modifications documentaires sur les lectures, d'abord la fibromyalgie.
+  Extraction examine l'orientation neuropathique et la douleur du cancer.
+  Index transmet les repères migraine à Médecin. Le pilotage fait vérifier
+  séparément autohypnose et arthrose. Intégration date, publie et coordonne
+  la recette publique sans modifier la révision des études inchangées.
+  [Autohypnose](.temp/pm-analgesia-20270112/has-autohypnose/REMISE.md),
+  R.103 et R.104 avec deux révisions. Vérification des deux passages
+  et de la distinction avec la réalité virtuelle sur `ba9d5e0a`. Suivi
+  public dans LIB-CONSULTATION-23. [Arthrose](.temp/pm-analgesia-20270112/has-arthrose/REMISE.md),
+  deux passages sur le genou et la hanche à indexer, distincts des
+  lectures actuelles sur l'articulation de la mâchoire.
+- [ ] LIB-CONSULTATION-ATTENTE · Navigation · `frontend/src/views/HomeView.tsx:94`.
+  [À 390 px](.temp/pm-analgesia-20270112/lib-i/live-55f92aaf-390-c-nav-error.png)
+  et [à 1 366 px](.temp/pm-analgesia-20270112/lib-i/live-55f92aaf-1366-c-nav-error.png),
+  le clic depuis la recherche FiRST aboutit mais le chargement se poursuit
+  après 500 ms. À proximité de `HomeView.tsx:204`, `guideOpen` dépend
+  de la lecture des six noms de concepts, y compris pour un guide local.
+  Recherche prend en charge les mesures avant et après sur `62906fc6`.
+  Éviter cette attente, garder les états d'erreur et de corpus vide,
+  vérifier le retour et la sélection. Publication distincte du lot API.
+  [Correctif `4ae04074` et 33 tests](.temp/pm-analgesia-20270112/LIB-CONSULTATION-ATTENTE.md).
+  Sur copie avec 600 ms de latence simulée pour les noms, cinq essais
+  par version, mobile 762 → 154 ms, ordinateur 758 → 153 ms. Vérifier
+  les deux langues et les temps réels après déploiement. Accès public
+  dans les deux langues confirmé à 00 h 39. Il reste à chronométrer
+  la sélection FiRST sur le réseau réel pour quantifier le gain.
+- [x] LIB-CONSULTATION-29 · Extraction, Index et Intégration · `frontend/src/components/research/consultationReadings.json:1179`.
+  [Quatre questions sur l'orientation neuropathique et la douleur du cancer](.temp/pm-analgesia-20270112/has-neuro-cancer/REMISE.md)
+  et [deux sur l'arthrose du genou et de la hanche](.temp/pm-analgesia-20270112/has-arthrose/REMISE.md)
+  préparées hors catalogue. Les cinq passages du premier groupe et les
+  deux passages du second exigent des rattachements vérifiables. Missions
+  [transmises à 00 h 06](.temp/pm-analgesia-20270112/lib-i/consultation-29.md).
+  Extraction prépare les imports, Index relit les
+  textes indépendamment. Intégration confirmera les révisions réelles
+  puis vérifiera les nouvelles fiches et les retours dans les deux espaces.
+  Publier chaque groupe dès qu'il est vérifié, sans l'ajouter aux 642 lectures
+  scientifiques ni reprendre les révisions d'une autre fiche.
+  [Réécritures A et B](.temp/pm-analgesia-20270112/LIB-CONSULTATION-29-EXTRACTION.md)
+  et [deux simulations d'import sur la base de la version déployée](.temp/pm-analgesia-20270112/consultation-29/test-deploy.log).
+  Index a contrôlé les nouvelles formulations en français et anglais
+  des [quatre premiers textes](.temp/pm-analgesia-20270112/consultation-29/A/questions.json)
+  et [deux suivants](.temp/pm-analgesia-20270112/consultation-29/B/questions.json).
+  [Accord documentaire sur les deux empreintes](.temp/pm-analgesia-20270112/lib-i/consultation-29.md).
+  [Import et publication de `5cdaaa7f`](.temp/pm-analgesia-20270112/lib-i/validation-5cdaaa7f.txt)
+  le 28 à 00 h 32 min 11 s. [12 parcours, 24 liens et huit destinations](.temp/index642/sources29/live-5cdaaa7f-all.json)
+  vérifiés dans les deux espaces. Les 23 consultations précédentes restent intactes.
+  [Relecture indépendante et corrections à contrôler](.temp/pm-analgesia-20270112/LIB-CONSULTATION-29-INDEX.md).
+- [x] LIB-CONSULTATION-29-ORIENTATION · `.temp/pm-analgesia-20270112/has-neuro-cancer/questions.json:77`.
+  La phrase d'orientation mélange le tableau et le contexte général de
+  la p. 17. Séparer ces deux sources ou limiter la réponse à la ligne du tableau.
+- [x] LIB-CONSULTATION-29-CANCER · `.temp/pm-analgesia-20270112/has-neuro-cancer/questions.json:150`
+  et ligne 202. Rétablir en FR et EN la population du document dédié et
+  distinguer l'évaluation de la douleur des accès paroxystiques.
+- [x] LIB-CONSULTATION-29-HANCHE · `.temp/pm-analgesia-20270112/has-neuro-cancer/arthrose.json:47`.
+  Les précisions bibliographiques ne figurent pas dans le passage cité.
+  Les sourcer séparément ou les retirer dans les deux langues.
+- [x] LIB-CONSULTATION-29-GENOU · `.temp/pm-analgesia-20270112/has-neuro-cancer/arthrose.json:15`.
+  Harmoniser le lien FR avec l'anglais. La page indique les autres examens
+  possibles et ne donne pas la liste des contre-indications.
+- [x] LIB-CONSULTATION-29-POSITIONS · `.temp/pm-analgesia-20270112/LIB-CONSULTATION-29-INDEX.md:87`.
+  Sur les p. 17 et 31, la position varie avec la version de pypdf. Rejouer
+  la version déclarée ou réextraire et revérifier les passages par empreinte
+  avant de rattacher les révisions attribuées par le registre.
+  [Import et nouvelle lecture](.temp/pm-analgesia-20270112/lib-i/live-29-refs.json)
+  terminés par Intégration. 16 passages existants inchangés, sept nouveaux
+  avec révision de relation et empreinte, sans emprunter une révision historique.
+- [x] LIB-ANALGESIA-REVISIONS · Données · `frontend/src/components/research/ConsultationSources.tsx:158`
+  et `frontend/src/components/research/consultationReadings.json:17`.
+  Sur les 22 questions de `f0ef4702`, les 42 renvois portent l'empreinte
+  du passage et l'identifiant de révision de relation. Aucune révision de
+  source n'est fournie. Lors de la reprise DoloClic, vérifier la révision
+  du document dans le registre d'origine. Conserver l'absence explicite
+  si elle n'est pas attestée. Ne pas déduire la révision de l'année d'édition.
+  [Contrôle des 11 documents](.temp/pm-analgesia-20270112/lib-i/consultation-revisions-faabf4f3.json).
+  Deux versions portant la même empreinte existaient lors de chaque
+  enregistrement. L'identifiant actuel ne prouve pas quelle révision était
+  utilisée. Conserver cette incertitude sur les 42 renvois.
+- [x] LIB-DECOUVERTE-CLIC · Pilotage · `frontend/src/views/HomeView.tsx:94`.
+  Un clic sur la suggestion « Migraine » en moins de 300 ms pouvait
+  être remplacé par la requête. Annuler la saisie différée quand le lien
+  est activé, vérifier avant et après le délai dans les deux espaces.
+  Annulation explicite du délai et synchronisation au changement de lien
+  dans `3e2efae2`. Contrôle local par saisie puis ouverture immédiate
+  d'une suggestion, avant et après le délai, en FR et EN. En ligne
+  depuis la publication de `dfb885a4`.
+  [16 essais avant et après le délai](.temp/pm-analgesia-20270112/discovery/qa-quick-search.json)
+  sur les entrées « Migraine » et « FiRST » dans les deux espaces.
+
+### En ligne le 28 décembre 2026 · Recherches de consultation
+
+**Version `09022b69` · 19 h 38 min 37 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-09022b69.txt)
+et [reprise des écritures à 19 h 39 min 08 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-09022b69.txt).
+`demo-20261228-183753`, [module `index-jI8SkbZJ.js`](.temp/pm-analgesia-20270112/lib-i/release-09022b69.json). Deux sauvegardes lisibles et restauration témoin conforme. Les 40 tables du schéma 065 restent identiques. 94 réponses HTTP et 74 modules vérifiés, huit lectures prioritaires préchargées à 19 h 38 min 55 s.
+
+Le premier processus Node [s’est arrêté à la fermeture de libuv](.temp/pm-analgesia-20270112/lib-i/build-09022b69-libuv.log) après écriture des fichiers sous Windows. Seule la compilation isolée terminée normalement a servi à la livraison. Les [94 fichiers des deux sorties](.temp/pm-analgesia-20270112/lib-i/compared-09022b69.txt) et de l’archive concordent.
+[Continuité](.temp/pm-analgesia-20270112/lib-i/continuite-09022b69.json) des 206 questions, 444 renvois, quatre classements de 642 positions et 729 événements d’historique.
+
+[Recette publique terminée à 19 h 41 min 20 s](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/integration.md). [66 recherches et 66 retours](.temp/pm-analgesia-20270112/lib-i/precisions-09022b69-live-k8jYsy/report.json), 31 en français à 390 px et 35 en anglais à 1 366 px. Les 32 essais filtrés conservent le thème au retour. Pour les 22 recherches sans fiche, la reformulation puis la ressaisie confirment la liste vide dans le même périmètre. Les 44 autres ont ouvert directement la première réponse. Aucun défaut de navigation ni réponse 422.
+[Comparaison à la copie](.temp/pm-analgesia-20270112/lib-i/precisions-09022b69-live-k8jYsy/comparison.json) et [au fichier 22](.temp/pm-analgesia-20270112/consultation-adaptation/precisions/index-controle-copie-09022b69.json), les listes concordent dans les deux langues. [URL testées](.temp/pm-analgesia-20270112/lib-i/precisions-09022b69-live-k8jYsy/liens.json), le paramètre `q` conserve la langue de l’interface. En anglais, « vulvodynia self-care » était déjà sans réponse. « Vulvodynia irritation » retrouve les soins.
+[État à 19 h 41 min 41 s](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-09022b69.txt), trois services sains, aucune tâche en attente et quatre verrous disponibles.
+[Créneau libéré à 19 h 42 min 07 s](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+
+### En ligne le 28 décembre 2026 · Adaptation des soins
+
+**Version `73e2117a` · 19 h 16 min 26 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-73e2117a.txt)
+et [reprise des écritures à 19 h 16 min 57 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-73e2117a.txt).
+`demo-20261228-181536`, [module `index-CgxjejOH.js`](.temp/pm-analgesia-20270112/lib-i/release-73e2117a.json). Deux sauvegardes lisibles, restauration témoin conforme, 40 tables du schéma 065 inchangées.
+94 fichiers et 74 modules vérifiés. Les huit lectures prioritaires ont terminé leur préchargement à 19 h 16 min 46 s.
+[Continuité](.temp/pm-analgesia-20270112/lib-i/continuite-73e2117a.json) des 189 questions précédentes, des deux classements de 642 études et des 729 événements d’historique.
+[Paquet vérifié sur copie](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-copy-187hsI/comparison.json), 17 décisions supplémentaires et 34 renvois sur 28 adresses. Les 412 recherches par titre et les 34 formulations courtes retrouvent les listes attendues.
+
+La [première répétition isolée](.temp/pm-analgesia-20270112/lib-i/isolation-73e2117a.txt) s’est arrêtée avant la bascule. Le contrôle avait reçu l’empreinte de l’archive à la place du reçu.
+Le [reçu du lanceur d’origine](.temp/pm-analgesia-20270112/lib-i/receipts-73e2117a-server.txt) a été recoupé pour la [même archive](.temp/pm-analgesia-20270112/lib-i/transport-73e2117a-receipt.sha256).
+La [seconde répétition](.temp/pm-analgesia-20270112/lib-i/isolation-73e2117a-receipt.txt) a validé les 94 réponses HTTP sans interruption de `783799bb`.
+
+[Recette publique terminée à 19 h 24](.temp/pm-analgesia-20270112/consultation-adaptation/integration.md). En français à 390 px et en anglais à 1 366 px, [28 fiches et 59 renvois dans chaque langue](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/report.json), dont les 17 ajouts et 11 témoins.
+[Les 17 recherches courtes par langue placent la bonne fiche en tête](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/liens-et-recherches.json).
+[Comparaison au paquet](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/comparison.json), 17 combinaisons de filtres, 19 retours par titre dont huit longs, 28 liens directs avec retour au thème, 18 recherches témoins et deux catalogues de 642 positions par langue. Aucune erreur 422.
+Les 23 contrôles d’expressions avec ouverture et retour se répartissent entre 19 en français et quatre en anglais. Deux combinaisons longues restent à préciser dans le [suivi des adaptations](#p0--adapter-les-soins-au-fil-des-consultations).
+Les captures du premier paragraphe sur le topiramate sont identiques à la copie [en français](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/fr-topiramate.png) et [en anglais](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/en-topiramate.png). Sur les [six vues de thème en anglais](.temp/pm-analgesia-20270112/lib-i/adaptation-73e2117a-live-8nF6Um/differences-en.json), seul un repère de 10 × 6 px du menu latéral diffère.
+Les contrôles des références portent sur les liens et passages affichés. L’accès aux originaux a été vérifié séparément.
+[État à 19 h 24 min 17 s](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-73e2117a.txt), trois services sains, aucune tâche en attente et quatre verrous disponibles.
+[Créneau libéré à 19 h 24 min 30 s](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+
+### En ligne le 28 décembre 2026 · Parcours de soins en médecine générale
+
+**Version `783799bb` · 14 h 59 min 48 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-783799bb.txt)
+et [reprise des écritures à 15 h 00 min 24 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-783799bb.txt).
+`demo-20261228-135904`, module `index-Bt7f_3IA.js`. Deux sauvegardes lisibles, restauration témoin conforme, 40 tables inchangées.
+94 fichiers, 74 modules et huit lectures prioritaires vérifiés. [Continuité](.temp/pm-analgesia-20270112/lib-i/continuite-783799bb.json)
+des 169 fiches antérieures, des deux classements de 642 études et des 729 événements d’historique.
+[Paquet vérifié sur copie](.temp/pm-analgesia-20270112/lib-i/parcours-783799bb-copy-slFqjK/comparison.json), 20 décisions supplémentaires et 53 renvois.
+Les 378 recherches par titre et les 40 formulations courtes retrouvent les listes attendues.
+[Recette publique terminée à 15 h 07 min 37 s](.temp/pm-analgesia-20270112/consultation-parcours/integration.md).
+En français à 390 px et en anglais à 1 366 px, [31 fiches et 72 renvois par langue](.temp/pm-analgesia-20270112/lib-i/parcours-783799bb-live-J2JGpf/report.json)
+dont les 20 ajouts et leurs 53 renvois. Historique, destinations, repères et éditions affichés vérifiés. Relecture des originaux distincte de la recette.
+[Les 20 recherches courtes par langue placent la bonne fiche en tête](.temp/pm-analgesia-20270112/lib-i/parcours-783799bb-live-J2JGpf/liens-et-recherches.json).
+[Comparaison à la copie](.temp/pm-analgesia-20270112/lib-i/parcours-783799bb-live-J2JGpf/comparison.json), 22 titres avec retour, 18 listes témoins, 20 filtres, 31 liens directs et deux catalogues de 642 positions par langue. Aucune erreur 422.
+Les 169 questions antérieures et leurs 357 renvois sont préservés. Seul un petit repère du menu latéral diffère sur les captures sur ordinateur.
+[État à 15 h 09 min 07 s](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-783799bb.txt), trois services sains, aucune tâche en attente et quatre verrous libres.
+[Créneau libéré à 15 h 09 min 50 s](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+
+### En ligne le 28 décembre 2026 · Suivi en premier recours
+
+**Version `95bfbcd1` · 13 h 42 min 18 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-95bfbcd1.txt)
+et [reprise des écritures à 13 h 42 min 50 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-95bfbcd1.txt).
+`demo-20261228-124136`, module `index-8R4X7kNB.js`. Deux sauvegardes lisibles, restauration témoin conforme et 40 tables inchangées.
+94 fichiers, 74 modules et huit lectures prioritaires vérifiés. [Continuité](.temp/pm-analgesia-20270112/lib-i/continuite-95bfbcd1.json)
+des 169 questions, 357 renvois et 729 événements. [Sur le site](.temp/pm-analgesia-20270112/lib-i/sens-95bfbcd1-live-VkLsJ8/report.json),
+les trois listes en français à 390 px et les onze en anglais à 1 366 px concordent avec [la copie](.temp/pm-analgesia-20270112/lib-i/sens-95bfbcd1-copy-9xIdq3/report.json).
+13 ouvertures avec historique, sources et retour, quatre recherches par titre et deux catalogues de 642 entrées dans chaque langue.
+[Aucune erreur 422](.temp/pm-analgesia-20270112/consultation-suivi/integration.md). Contrôle des adresses et repères affichés, sans nouvelle lecture des documents externes.
+[État à 13 h 43 min 46 s](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-95bfbcd1.txt), trois services sains, quatre verrous libres et aucune tâche en attente.
+[Créneau libéré à 13 h 44 min 04 s](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+
+**Version `8f6e1dc3` · 13 h 35 min 25 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-8f6e1dc3.txt)
+et [reprise des écritures à 13 h 35 min 53 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-8f6e1dc3.txt).
+`demo-20261228-123442`, module `index-BdMnG56I.js`. Deux sauvegardes lisibles,
+restauration de contrôle et 40 tables inchangées. 94 fichiers, 74 modules et huit lectures prioritaires vérifiés.
+[Sur copie](.temp/pm-analgesia-20270112/lib-i/sens-8f6e1dc3-copy-h2okqE/report.json), les deux recherches sur les règles douloureuses
+et les compléments sont corrigées. Les 169 questions, les 357 renvois et les 729 événements sont conservés.
+[Sur le site](.temp/pm-analgesia-20270112/lib-i/sens-8f6e1dc3-live-SkCbRo/report.json), 20 listes en français et 36 en anglais concordent avec la copie.
+Les 57 ouvertures et retours, 22 titres complets dont quatre longs et les deux catalogues de 642 entrées dans chaque langue sont vérifiés.
+[Period pain](https://algiagraph.com/?q=period+pain&mode=physician) donne les deux décisions attendues.
+[Fibromyalgie compléments](https://algiagraph.com/?q=fibromyalgie+compl%C3%A9ments&mode=physician) retrouve une seule fiche,
+[examens complémentaires](https://algiagraph.com/?q=examens+compl%C3%A9mentaires&mode=physician) en conserve quatre.
+[Clôture à 13 h 38 min 10 s](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-8f6e1dc3.txt), trois services sains, quatre verrous libres. Le cas « period pain relief » est traité séparément sous LIB-RELIEF.
+
+**Version `a84fe7d8` · 13 h 20 min 47 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-a84fe7d8.txt)
+et [reprise des écritures à 13 h 21 min 18 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-a84fe7d8.txt).
+`demo-20261228-122004`, module `index-DMLIE6lz.js`. Deux sauvegardes lisibles,
+restauration de contrôle et 40 tables inchangées. 94 fichiers, 74 modules et huit lectures prioritaires vérifiés.
+[Sur copie](.temp/pm-analgesia-20270112/lib-i/suivi-a84fe7d8-copy-5TCZg9/comparison.json), chaque langue couvre 169 questions et 357 renvois.
+[Continuité](.temp/pm-analgesia-20270112/lib-i/continuite-a84fe7d8.json) des 161 questions précédentes et de leur ordre relatif,
+140 empreintes recalculées, 29 fiches documentaires, 642 entrées dans chaque catalogue et 729 événements conservés.
+
+[Recette publique](.temp/pm-analgesia-20270112/lib-i/suivi-a84fe7d8-live-hOXBEw/comparison.json) en français à 390 px et en anglais à 1 366 px.
+Dans chaque format, 14 fiches dont huit ajouts et six témoins, 30 renvois, dix recherches par titre complet,
+neuf expressions courtes, quatre recherches sur le cou ou les signes d’alerte, huit filtres et 17 ouvertures directes avec retour.
+[Les résultats correspondent à la copie](.temp/pm-analgesia-20270112/lib-i/suivi-a84fe7d8-live-hOXBEw/report.json). Les cibles des neuf expressions sont parmi les deux premières, sept en tête dans chaque langue.
+Aucune erreur HTTP 422. L’ordre des quatre résultats de la recherche sur la surconsommation reste inchangé.
+Les adresses et repères affichés ont été vérifiés dans le site. Les originaux ont fait l’objet de [contrôles documentaires séparés](.temp/pm-analgesia-20270112/consultation-suivi/integration.md), sans validation clinique humaine.
+[À 13 h 24 min 20 s](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-a84fe7d8.txt), trois services sains, quatre verrous libres et aucune tâche en cours ou en attente.
+[Créneau libéré à 13 h 24 min 42 s](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+
+**Version `2ebc5384` · 13 h 10 min 28 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-2ebc5384.txt)
+et [écritures rouvertes à 13 h 10 min 59 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-2ebc5384.txt).
+`demo-20261228-120944`, module `index-BsWLXQxD.js`. Deux sauvegardes lisibles,
+restauration de contrôle et 40 tables inchangées. 94 fichiers, 74 modules et huit lectures prioritaires vérifiés.
+[161 fiches et 341 renvois sur copie](.temp/pm-analgesia-20270112/lib-i/suivi-2ebc5384-copy-6ymh9X/comparison.json).
+[Contrôle public](.temp/pm-analgesia-20270112/lib-i/suivi-2ebc5384-live-iAxObA/comparison.json) à 390 px en français et à 1 366 px en anglais.
+Par langue, 18 fiches dont 12 ajouts, 46 renvois, 14 intitulés recherchés avec retour,
+12 recherches courtes, 12 filtres et 18 ouvertures directes. Les témoins varient entre les deux parcours.
+[Résultats détaillés](.temp/pm-analgesia-20270112/lib-i/suivi-2ebc5384-live-iAxObA/report.json) conformes à la copie. Pour les recherches courtes, la décision attendue est
+première 10 fois en français et neuf fois en anglais, toujours parmi les trois premières.
+La recherche [migraine surconsommation](https://algiagraph.com/?mode=physician&q=migraine%20surconsommation)
+retrouve le risque, le repérage puis l’accompagnement en tête dans les deux langues. Aucune réponse HTTP 422.
+[Continuité](.temp/pm-analgesia-20270112/lib-i/continuite-2ebc5384.json) des 149 questions initiales, 642 entrées dans chaque catalogue et 729 événements.
+[Clôture à 13 h 14 min 45 s](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-2ebc5384.txt), trois services sains et quatre verrous libres.
+
+### En ligne le 28 décembre 2026 · 149 questions de consultation et 642 dossiers d'étude
+
+**Version `533cd232` · 03 h 22 min 48 s, Paris.** [Correction de la recherche cervicale](.temp/pm-analgesia-20270112/lib-i/validation-533cd232.txt)
+et [reprise des écritures à 03 h 23 min 16 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-533cd232.txt).
+`demo-20261228-022205`, module `index-BWe9BhA3.js`. Deux sauvegardes lisibles,
+restauration de contrôle et 40 tables inchangées. 94 fichiers, 74 modules et huit lectures prioritaires vérifiés.
+[149 fiches et 311 renvois sur copie, 22 fiches, 49 liens et 20 retours par langue sur le site](.temp/pm-analgesia-20270112/lib-i/generaliste-533cd232-live-8yd4Fe/comparison.json).
+Les deux catalogues ont chacun 642 entrées. [Les 729 événements sont conservés](.temp/pm-analgesia-20270112/lib-i/continuite-533cd232.json).
+[60 recherches et 30 retours exacts](.temp/pm-analgesia-20270112/lib-i/neck-533cd232-live-SOeSRl/report.json), aucune réponse HTTP 422.
+Recette terminée à 03 h 25 min 58 s. [Trois services sains et quatre verrous libres](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-533cd232.txt)
+à 03 h 26 min 09 s. [Créneau libéré](.temp/pm-analgesia-20270112/lib-i/avancement.md) à 03 h 26 min 35 s.
+[Bilan des deux publications](.temp/pm-analgesia-20270112/consultation-generaliste/integration.md).
+
+**Version `784d6af4` · 03 h 12 min 24 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-784d6af4.txt)
+et [écritures rouvertes à 03 h 12 min 54 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-784d6af4.txt).
+`demo-20261228-021138`, module `index-DQ7GjVnY.js`. Deux sauvegardes lisibles,
+restauration sur 40 tables, 94 fichiers et huit lectures prioritaires vérifiés.
+[Recette des 18 ajouts](.temp/pm-analgesia-20270112/lib-i/generaliste-784d6af4-live-NDdREc/comparison.json) terminée à 03 h 17 min 13 s,
+[services contrôlés à 03 h 17 min 26 s](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-784d6af4.txt).
+Les [recherches de consultation](.temp/pm-analgesia-20270112/lib-i/generaliste-784d6af4-queries-live-JL5Y0A/report.json) ont abouti sans erreur technique.
+Le résultat supplémentaire pour une douleur du cou est suivi séparément dans LIB-GEN-COU.
+
+**Version `662e077f` · 02 h 45 min 21 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-662e077f.txt)
+et [écritures rouvertes à 02 h 45 min 54 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-662e077f.txt).
+`demo-20261228-014438`, module `index-CBmOUNaJ.js`. Deux sauvegardes lisibles,
+restauration sur 40 tables, 94 fichiers et huit lectures prioritaires vérifiés.
+[Recette publique](.temp/pm-analgesia-20270112/lib-i/suite-662e077f-live-3FwSYb/report.json) terminée à 02 h 47 min 32 s.
+Les douze réponses 422 ont disparu. [Dernier contrôle](.temp/pm-analgesia-20270112/lib-i/ressources-cloture-662e077f.txt)
+à 02 h 47 min 44 s, services sains, quatre verrous libres. [Créneau libéré à 02 h 48](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+[Recherche et retour sur une question longue du SDRC](https://algiagraph.com/?mode=physician&area=regional-pain&goal=practice&facet=regional-pain-explain).
+
+**Version `12f67207` · 02 h 32 min 44 s, Paris.** [Publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-12f67207.txt)
+et [écritures rouvertes à 02 h 33 min 16 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-12f67207.txt).
+`demo-20261228-013200`, module `index-q9lwMwAS.js`. Les deux sauvegardes sont lisibles.
+La restauration d’essai et la bascule ont préservé les 40 tables. Les contrôles
+portent sur 94 fichiers, 74 modules et huit lectures prioritaires réussies sur huit.
+[Essai sur copie en français et anglais](.temp/pm-analgesia-20270112/lib-i/suite-12f67207-copy-dRHLWd/report.json)
+et [contrôle de continuité](.temp/pm-analgesia-20270112/lib-i/continuite-12f67207.json)
+pour 17 décisions ajoutées, trois anciennes fiches EM/SFC complétées, 642 dossiers et 729 événements.
+[Douleur du bas-ventre et urgence](https://algiagraph.com/?mode=physician&area=pelvic&goal=practice&facet=pelvic-urgent-lower-pain).
+Les erreurs de suggestions de cette première recette ont été corrigées dans `662e077f` (LIB-PRAT-SUITE-422).
+
+**Version `4e53b52c` · 01 h 55 min 08 s, Paris.** [Vérification de la publication](.temp/pm-analgesia-20270112/lib-i/validation-4e53b52c.txt)
+et [réouverture à 01 h 55 min 38 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-4e53b52c.txt).
+[Agenda des migraines](https://algiagraph.com/?mode=physician&area=migraine&goal=practice&facet=migraine-count-days)
+et [projet de soins en cas de douleur chronique](https://algiagraph.com/?mode=physician&area=chronic-pain&goal=practice&facet=chronic-pain-care-plan).
+Voir LIB-SUITE-B.
+
+**Version `92325087` · 01 h 47 min 37 s, Paris.** [Vérification de la publication](.temp/pm-analgesia-20270112/lib-i/validation-92325087.txt)
+et [réouverture à 01 h 48 min 08 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-92325087.txt).
+[Choisir le bilan initial](https://algiagraph.com/?mode=physician&area=fibromyalgia&goal=practice&facet=fibromyalgia-initial-blood-tests)
+ou [examiner une douleur du cou](https://algiagraph.com/?mode=physician&area=back-pain&goal=practice&facet=back-pain-neck-urgent). Voir LIB-SUITE-A.
+
+**Version `371e71db` · 01 h 31 min 26 s, Paris.** [Vérification de la publication](.temp/pm-analgesia-20270112/lib-i/validation-371e71db.txt)
+et [écritures rouvertes à 01 h 31 min 59 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-371e71db.txt).
+[Questions de consultation](https://algiagraph.com/?mode=physician&goal=practice) et [dossiers d’étude](https://algiagraph.com/?mode=physician&catalog=) triés séparément dans l’espace Médecin.
+Le bouton « Trier et filtrer » permet de changer l’ordre ou de limiter les résultats.
+Voir LIB-ORDRE-PROD.
+
+**Version `1fc242bf` · 00 h 59 min 29 s, Paris.** [Vérification de la publication](.temp/pm-analgesia-20270112/lib-i/validation-1fc242bf.txt)
+et [écritures rouvertes à 01 h 00 min 04 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-1fc242bf.txt).
+Quatre décisions à l'accueil Médecin, accès par thème ou par recherche.
+Les mesures de recherche s'ouvrent à la demande. Voir LIB-PRATIQUE-PROD.
+
+**Version `56e20920` · 00 h 36 min 44 s.** [Tester la fiche signalée](https://algiagraph.com/?mode=physician&topic=maximal-strength&area=fibromyalgia&facet=fibromyalgia-exercise)
+ou [partir de l'exercice](https://algiagraph.com/?mode=physician&area=fibromyalgia&facet=fibromyalgia-exercise).
+95 explications rédigées en français et anglais sur 61 publications.
+Les 29 consultations documentaires restent distinctes des 642 lectures
+scientifiques. Voir LIB-MEDECIN-RECETTE pour les vérifications.
+
+**Version `5cdaaa7f` · 00 h 32 min 11 s.** [Écritures rouvertes à 00 h 33 min 07 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-5cdaaa7f.txt).
+Six nouveaux sujets dont l'orientation neuropathique, la douleur liée
+au cancer, le genou et la hanche. Optimisation du parcours FiRST.
+
+**Version datée `62906fc6` en ligne à 00 h 12 min 19 s, heure de Paris.**
+[Publication](.temp/pm-analgesia-20270112/lib-i/validation-62906fc6.txt),
+[réouverture](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-62906fc6.txt),
+[959 tests](.temp/pm-analgesia-20270112/lib-i/tests-62906fc6.log).
+Les 729 événements incluent 44 changements datés de la première mise
+en ligne des repères. 176 ouvertures sur copie datée dans les deux espaces
+en [français](.temp/pm-analgesia-20270112/lib-642-verification/has-report-62906fc6-offline-fr.json)
+et [anglais](.temp/pm-analgesia-20270112/lib-642-verification/has-report-62906fc6-offline-en.json).
+
+**Version `55f92aaf` publique à 00 h 06 min 28 s, heure de Paris.**
+[Publication contrôlée](.temp/pm-analgesia-20270112/lib-i/validation-55f92aaf.txt),
+40 tables inchangées, deux sauvegardes lisibles. 44 repères HAS actualisés
+et [nouvelle question sur l'autohypnose](https://algiagraph.com/?mode=physician&goal=consultation&facet=consultation-fibromyalgia-self-hypnosis).
+37 repères directement liés à la question, dont 26 recommandations HAS
+et quatre avis d'évaluation HAS. 605 repères de contexte.
+
+**Version datée `5f903822` en ligne le 27 décembre à 23 h 57 min 54 s.**
+[Contrôle de la publication](.temp/pm-analgesia-20270112/lib-i/validation-5f903822.txt),
+[écritures rouvertes à 23 h 58 min 27 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-5f903822.txt).
+685 événements dans le registre public. La publication initiale à
+23 h 51 min 41 s sur `b43577ac` contient
+[30 repères HAS actualisés](.temp/pm-analgesia-20270112/lib-i/has-changes-b43577ac.json)
+et [publication vérifiée](.temp/pm-analgesia-20270112/lib-i/validation-b43577ac.txt).
+21 repères directs et 621 de contexte. Les liens portant le libellé d'une
+question ouvrent le graphe de cette question côté Chercheur, avec accès
+au graphe complet. [Écritures rouvertes à 23 h 52 min 38 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-b43577ac.txt).
+[Comparaison du registre daté](.temp/pm-analgesia-20270112/pm-has30-5f903822.json)
+sur copie `5f903822`, 685 événements dont les 655 antérieurs à l'identique.
+
+**Version `faabf4f3` depuis 23 h 38 min 19 s, Paris.** Accueil par besoin
+ou par thème, recherche libre et chargement progressif du graphe.
+[Préparer une consultation](https://algiagraph.com/?mode=physician&goal=consultation) ·
+[Évaluation](https://algiagraph.com/?mode=physician&goal=consultation&facet=assessment) ·
+[Suivi des opioïdes](https://algiagraph.com/?mode=physician&goal=consultation&facet=consultation-opioids-reassessment).
+Les 642 lectures scientifiques et leurs 655 événements sont inchangés.
+Les résumés par IA restent sans validation clinique.
+
+**Accueil et historiques datés disponibles depuis 23 h 14 min 40 s, Paris.**
+Version `f385e2ae`, [92 fichiers conformes](.temp/pm-analgesia-20270112/lib-i/validation-f385e2ae.txt) et
+[écritures rouvertes à 23 h 15 min 15 s](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-f385e2ae.txt).
+[Accueil Médecin](https://algiagraph.com/?mode=physician) ·
+[Accueil Chercheur](https://algiagraph.com/) ·
+[Fibromyalgie et gêne au quotidien](https://algiagraph.com/?mode=physician&area=fibromyalgia&facet=fibromyalgia-daily-life).
+[Index des 642 questions et 729 événements](.temp/pm-analgesia-20270112/lib-642-verification/AlgiaGraph-642-729.html).
+Copie identique dans le dossier ANALGESIA sous `14-Index-642-questions.html`.
+Vérifié au clavier, à 390 et 1 366 px, avec les filtres par nature de texte
+et les liens Chercheur centrés sur la question.
+[Archive à 685 événements](.temp/pm-analgesia-20270112/lib-642-verification/AlgiaGraph-642-685.html),
+[archive à 655 événements](.temp/pm-analgesia-20270112/lib-642-verification/AlgiaGraph-642.html)
+et [contrôles à trois largeurs](.temp/pm-analgesia-20270112/lib-642-verification/index-public.json).
+[Note de préparation du 12 janvier](.temp/pm-analgesia-20270112/lib-642-verification/ANALGESIA-12-janvier.pdf)
+copiée dans le dossier sous `15-Note-preparation-Analgesia.pdf`. Les
+propositions de démonstration sont distinguées des projets annoncés.
+**À 23 h 31 min 35 s**, `dfb885a4` ajoute le graphe progressif et
+[13 questions de consultation](https://algiagraph.com/?mode=physician&goal=consultation)
+aux 642 lectures. La publication suivante ajoute les neuf autres.
+
+**Première publication à 22 h 59 min 52 s, heure de Paris.** [Ouverture de la version](.temp/pm-analgesia-20270112/lib-i/ressources-ouverture-0e17f6d7.txt)
+`0e17f6d7`, 91 fichiers, 74 lots de lectures. La vérification des 40 tables
+et la réouverture des écritures se sont terminées à 23 h 01 min 45 s.
+Le registre daté et le nouvel accueil ont suivi dans la publication ci-dessus.
+
+**Reprise à 22 h 53, heure de Paris.** Maintenance terminée d'après
+Thibaut via Index. Intégration coordonne seul les changements serveur.
+Priorité aux 642, puis au parcours en entonnoir. Les contrôles de charge
+se font en série. Sur `7e7f7328`, avant le chargement progressif, les
+médianes de trois passages Chrome sans cache sont de 4 446 ms sur mobile
+simulé et 1 554 ms sur ordinateur pour le graphe Fibromyalgie.
+**État antérieur à 22 h 15.**
+[Dernier contrôle à 22 h 15 min 49 s](.temp/pm-analgesia-20270112/lib-i/ressources-fin-controles.txt).
+Accueil et API accessibles, 1 323 Mio disponibles. Aucune opération
+en cours ou en attente côté HyphaGraph, aucune relance de déploiement.
+Une intervention sur l'hôte interromprait aussi les autres sessions.
+
+[Voir les 442 questions et leurs sources](.temp/pm-analgesia-20270112/lib-442-verification/AlgiaGraph-442.html) ·
+[Fiche Médecin](https://algiagraph.com/?mode=physician&topic=dropout-rate) ·
+[Graphe et étude en mode Chercheur](https://algiagraph.com/?topic=pilates#topic-study).
+Les 200 nouvelles questions ont été publiées à 21 h 36 min 13 s.
+Le registre daté et le retour sur l'étude avaient été publiés sur `7e7f7328`.
+Les 370 passages repérés par IA restent signalés comme à vérifier dans
+l'article. Les guides sont contextuels. Aucune validation clinique déduite des tests.
+
+- [x] LIB-442-DISPO · P0 · Intégration · `scripts/demo.sh:112–116`.
+  [Journal de reprise](.temp/pm-analgesia-20270112/lib-i/avancement.md) et [bilan mémoire](.temp/pm-analgesia-20270112/lib-i/LIB-442-RESSOURCES.md).
+  Pendant la compilation, il restait 243 Mio de RAM disponible sur
+  7 751 Mio sans swap. L'accueil et l'API ont dépassé 10 s à 21 h 48.
+  À 21 h 50 min 23 s, le noyau a arrêté un processus faute de RAM.
+  Le journal ne permet pas de l'attribuer à un projet. Accueil et API
+  rétablis avant 21 h 51, écritures rouvertes à 21 h 52 min 45 s.
+- [x] LIB-442-NETTOYAGE · Intégration · `scripts/demo.sh:110`.
+  [Cinq copies de travail temporaires propres et inutilisées retirées](.temp/pm-analgesia-20270112/lib-i/ressources-nettoyage.txt).
+  Gain net de 73,89 Mio. Disque à 51 %, environ 82 Go libres. Données,
+  versions de reprise, sauvegardes, caches et autres projets conservés.
+- [x] LIB-442-BUILD · P0 · Exploitation · `frontend/Dockerfile.prod:17`.
+  [Copie statique de secours hors serveur](.temp/pm-analgesia-20270112/LIB-442-BUILD.md).
+  Les 71 fichiers sont contrôlés, dont le même script d'entrée que sur le
+  [serveur](.temp/pm-analgesia-20270112/lib-i/ressources-identite-web.txt).
+  [Mesure pendant les visites](.temp/pm-analgesia-20270112/lib-i/ressources-recette-3.txt).
+  Pendant le contrôle en série, 1 673 à 1 751 Mio disponibles, puis
+  [1 777 Mio après les visites](.temp/pm-analgesia-20270112/lib-i/ressources-apres-recette.txt).
+  Les 8 Go ont suffi aux visites en série. La restauration de contrôle
+  a ensuite montré le besoin de marge sur cet hôte partagé.
+  [État de reprise à 22 h 09](.temp/pm-analgesia-20270112/lib-i/ressources-reprise.txt).
+  1 796 Mio disponibles après 200 lectures supplémentaires, compteur
+  d'arrêts par manque de mémoire inchangé. Deux sauvegardes lisibles.
+  Docker et containerd sont activés au démarrage. Web, API, base et
+  proxy sont actifs avec reprise automatique sauf arrêt explicite.
+  Aucun redémarrage provoqué pour tester ces réglages.
+- [x] LIB-442-PUBLICATION · P0 · Intégration · `scripts/demo.sh:112–116`.
+  Publication externe confirmée avec les 642 sur `0e17f6d7`. Voir LIB-642-PROD.
+  Préparer la publication sans compiler sur le serveur. Tester le refus
+  des artefacts non concordants, préserver le contrôle des versions, les
+  sauvegardes, la reprise et la vérification des données avant remise en ligne.
+  [Préparation du lanceur](.temp/pm-analgesia-20270112/lib-i/LIB-STATIC.md).
+  [Essai indépendant hors site](.temp/pm-analgesia-20270112/pm-preparation-d0a2dd06.json).
+  71 fichiers identiques, refus du script modifié et du montage manquant,
+  nouvelle vérification réussie après rétablissement des fichiers.
+  Lanceur `fb6aeba4`, six tests Python et cinq scénarios simulés.
+  [Essai isolé de l'image réelle](.temp/pm-analgesia-20270112/lib-i/test-isole-resultat.txt).
+  71 fichiers et 71 réponses HTTP conformes. 6,7 Mio observés pour
+  nginx seul. Conteneur d'essai retiré, services publics inchangés.
+  [État avant intervention](.temp/pm-analgesia-20270112/lib-i/ressources-avant-statique.txt).
+  À 22 h 14, sans compilation, 646 Mio disponibles pendant la restauration
+  isolée, 1 096 Mio après retrait. Le contrôle préalable a arrêté la procédure
+  sous sa marge de précaution de 1 200 000 Kio. Les 40 tables concordent.
+  Écritures réouvertes à 22 h 14 min 20 s sans changer la version ni
+  les conteneurs. [Quatre verrous libérés](.temp/pm-analgesia-20270112/lib-i/ressources-apres-garde.txt).
+- [x] LIB-RAM · P0 · Pilotage et Intégration · `scripts/demo.sh:171`.
+  Fenêtre d'intervention terminée. Vérifier les ressources, services et
+  écritures à la reprise puis suivre la RAM pendant la restauration.
+  Après reprise, 5 090 Mio disponibles sur 7 751 Mio à la réouverture.
+  [Mesure pendant la bascule](.temp/pm-analgesia-20270112/lib-i/bascule-0e17f6d7.txt).
+  L'augmentation à 16 Go n'est pas constatée. Le déploiement sans
+  compilation sur l'hôte est passé avec les ressources disponibles.
+- [x] LIB-PREMIER-GRAPHE · Recherche · `frontend/src/components/research/ResearchTopic.tsx:206`.
+  [18 paires hors ligne](.temp/pm-analgesia-20270112/LIB-PREMIER-GRAPHE.md).
+  Médianes mobile 3 123 → 2 758 ms et ordinateur 1 439 → 1 321 ms.
+  L'assemblage `d0a2dd06` conserve les [455 événements](.temp/pm-analgesia-20270112/registre-d0a2dd06.json)
+  et [les 884 résultats](.temp/pm-analgesia-20270112/pm-trace-d0a2dd06-53.json).
+  Inclus dans `0e17f6d7`. [Mesures publiques](.temp/pm-analgesia-20270112/LIB-PROGRESSIF-PROD.md)
+  sur 642 fiches, avant et après le chargement progressif. Les deux
+  versions contiennent `5bb71fe1`, son gain isolé reste mesuré hors ligne.
+- [x] LIB-GRAPHE-PROGRESSIF · Recherche · `frontend/src/components/research/ResearchTopic.tsx:206`.
+  Charger progressivement les détails scientifiques. Mesurer la fibromyalgie
+  avant et après sur mobile et ordinateur. Vérifier les liens directs, la
+  version des preuves, les erreurs, les fiches et le retour. Prévoir une
+  livraison de l'API distincte de la publication de fichiers statiques.
+  `656e742d` sur `d0a2dd06`, hors site. 64 tests serveur et 552 interface,
+  442 copies et 884 extraits contrôlés. Mesurer aussi la mémoire du cache
+  et le coût de la sélection d'un résultat avant de programmer sa livraison.
+  Sur `f385e2ae`, médiane de 5 mesures sur Fibromyalgie avant le chargement
+  progressif, 4,87 s sur mobile émulé et 1,28 s sur ordinateur. Contrôler
+  sur `dfb885a4` avec les mêmes 74 lots de lectures.
+  [42 chargements locaux sur fibromyalgie](.temp/pm-analgesia-20270112/LIB-PROGRESSIF.md).
+  Médianes avant, premier calcul, puis vue déjà calculée. Mobile
+  2 451 / 2 137 / 1 888 ms, ordinateur 1 258 / 1 238 / 989 ms.
+  API et interface publiées ensemble sur `dfb885a4`. 5 essais Chrome sans
+  cache par format et version sur la fibromyalgie. [Avant](.temp/pm-analgesia-20270112/lib-h/prod-progressive/before-f385e2ae.json)
+  et [après](.temp/pm-analgesia-20270112/lib-h/prod-progressive/after-dfb885a4.json).
+  Ouverture médiane mobile émulé 4 874 → 3 296 ms, ordinateur 1 283 → 1 121 ms.
+  L'affichage de la première piste à deux explications passe de 1 543 à
+  1 314 ms sur mobile, de 275 à 426 ms sur ordinateur.
+- [x] LIB-GRAPHE-DETAIL · Recherche · `backend/app/services/inference/graph_projection.py:56`.
+  [Mesures sur 20 ouvertures](.temp/pm-analgesia-20270112/LIB-PROGRESSIF-PROD.md).
+  Hausse de 151 ms au premier clic sur ordinateur. Profiler la lecture
+  complète dans `graph_evidence`, tester un accès ciblé aux lignes à
+  empreinte identique. Préserver le gain d'ouverture et les révisions.
+  Cumul médian ouverture et première piste, mobile émulé 6 397 → 4 623 ms,
+  ordinateur 1 555 → 1 544 ms. RAM disponible au moins 5 116 Mio pendant
+  les dix ouvertures après livraison. Aucune nouvelle saturation observée.
+  Le profil local attribue environ 141 ms au décodage de 13,34 Mo pour
+  13 lignes. Les lectures partent déjà en parallèle. Tester le coût d'un
+  index dans le budget de cache actuel avant de choisir une solution.
+  [Essai avec l'accueil et 642](.temp/pm-analgesia-20270112/LIB-PROGRESSIF-PREFLIGHT.md).
+  [Résultats hors ligne](.temp/pm-analgesia-20270112/LIB-PAIR-OFFSETS.md) pour
+  `475ca171`, 69 tests et 1 284 résultats contrôlés. Sur 16 paires, lecture
+  des 13 lignes en 19,3 ms contre 109,9 ms, mais premier calcul de la vue
+  en 254,6 ms contre 174,5 ms. Coût additionnel de 0,45 Mio pour ce sujet.
+  Lot API distinct après les 44 repères. Mesurer en ligne l'ouverture,
+  la première piste et la mémoire avant et après publication.
+  [Publié le 28 à 00 h 19 min 42 s sur `85f0adb8`](.temp/pm-analgesia-20270112/lib-i/LIB-PAIR-OFFSETS-PROD.md).
+  Sur cinq essais par format et par version, premier clic mobile simulé
+  743 → 566 ms, ordinateur 406 → 237 ms. Ouverture avec premier clic
+  2 695 → 2 342 ms et 1 368 → 1 044 ms. Au moins 5 285 Mio disponibles
+  après mise en ligne. Même paire, 54 divergences préservées.
+
+### Détail des lots 54 à 73 · 642 questions
+
+[Aperçu de travail antérieur à la publication](.temp/pm-analgesia-20270112/lib-642-verification/Apercu-642-R2.html).
+Copie vérifiée dans le dossier ANALGESIA, `13-Apercu-642-hors-ligne.html`.
+[Contrôle indépendant](.temp/pm-analgesia-20270112/pm-index642.json)
+sur `0e17f6d7`, révision R2 comprise. Les 442 dossiers publiés ont 884 liens vers les deux
+espaces. Les 200 autres sont consultables sur la copie sans liens vers
+des fiches publiques inexistantes. 1 284 liens vers les passages et
+630 mentions de repérage par IA. Les six avertissements Monticone
+renvoient à l'essai et à l'avis dans l'aperçu. Le site reste à vérifier.
+
+Demande adressée à la session Médecin. Préparer les lots 54 à 73 sans
+modifier les 442 historiques ni réutiliser une date de publication fictive.
+Les travaux sur les données avancent en parallèle de la réduction de la
+charge serveur. Intégration coordonne les créneaux publics en série.
+
+- [x] LIB-642-DIRECT · Extraction · Sélectionner 200 questions distinctes,
+  recouper les références, les 400 relations et leurs propres révisions
+  avec les réponses des sujets. Conserver les entrées et les corrections.
+  [Sélection](.temp/pm-analgesia-20270112/LIB-642-EXTRACTION.md)
+  et [contrôle indépendant des XML](.temp/pm-analgesia-20270112/pm-selection642.json).
+  200 sujets et 400 relations distincts des précédents, 168 publications
+  dont 20 déjà utilisées. Les 400 contextes et triplets ont été retrouvés.
+  [Collecte des réponses](.temp/pm-analgesia-20270112/LIB-EXT-54-73-propres.md).
+  [200 réponses contrôlées indépendamment](.temp/pm-analgesia-20270112/pm-direct642.json)
+  de 22 h 04 à 22 h 08. Les 400 relations, leurs révisions et sources
+  sont présentes. Première publication confirmée sous LIB-642-PROD.
+- [x] LIB-642-ANCRES · Ancres · `backend/data/article_candidates.json:1`.
+  Vérifier la nature de l'intervalle, le bras comparé, le critère, la
+  ligne et le contexte dans le document original, y compris les occurrences
+  multiples. Rendre explicites les propositions de l'IA et les écarts.
+  Présélection de 140 transcriptions et de 260 passages candidats. Pour
+  136 résultats, les trois valeurs seules renvoient à plusieurs emplacements.
+  Lot 61, conserver les lignes 1 et 2 du tableau T4 de PMID 34630293
+  avec leur groupe et les deux colonnes présentant les mêmes valeurs.
+  [Contrat de rattachement](.temp/pm-analgesia-20270112/LIB-642-ANCRES.md).
+  `78aa02bd`, 63 tests et 630 propositions dont les 370 antérieures.
+  [Simulation](.temp/pm-analgesia-20270112/lib-642-ancres-simulees/) conforme
+  sur 140 transcriptions et 260 propositions (84 lignes et 176 paragraphes).
+  Les 5 positions corrigées sont reprises dans le manifeste. Contrôle
+  public à effectuer sous LIB-642-CONTROLE.
+  [Rejeu des 1 284 références du service](.temp/pm-analgesia-20270112/LIB-642-ANCRES.md).
+  Les 1 820 contrôles négatifs sont passés. Les 884 références des dossiers
+  précédents concordent avec les anciennes copies.
+- [x] LIB-642-GROUPES · Extraction et Ancres · `.temp/pm-analgesia-20270112/lib-642-extraction/selection.json:623,701,735,2255`.
+  Vérifier la distinction douleur et fonction sur les trois résultats du
+  lot 55 (PMID 41760141, T3 lignes 16, 1 et 2) et le sens de la comparaison
+  du lot 57 (PMID 35184742, tableau 2 ligne 12). Réviser les copies,
+  les positions et les empreintes des passages après vérification.
+  [Cinq positions corrigées](.temp/pm-analgesia-20270112/lib-642-extraction/overrides-r3.json)
+  et [contrôle des contextes](.temp/pm-analgesia-20270112/pm-selection642-r3.json).
+  [Positions confirmées sur les premiers lots](.temp/pm-analgesia-20270112/pm-trace-snapshots-57.json).
+- [x] LIB-642-DISPERSION · Extraction · `.temp/pm-analgesia-20270112/lib-642-extraction/selection.json:4233,4270`.
+  Conserver les deux moyennes et les dispersions dans chaque comparaison
+  du lot 59, les unités et le seuil de p. Écarter toute lecture en IC.
+- [x] LIB-642-MESURE · Extraction · `.temp/pm-analgesia-20270112/lib-642-extraction/selection.json:9714,9747`.
+  Lot 66, PMID 41011167. Deux estimations négatives sont décrites comme
+  des odds ratios dans l'article. Signaler l'incohérence sans proposer
+  de mesure de remplacement ni interprétation clinique.
+  [Réponse, deux résultats et avertissement](.temp/pm-analgesia-20270112/medecin-suite-66.json)
+  corrigés à la source dans les deux langues. Rendu à revoir au contrôle des espaces.
+- [x] LIB-642-RR · Extraction · `.temp/pm-analgesia-20270112/lib-642-extraction/selection.json:4348`.
+  Lot 59, conserver la divergence entre le libellé « Pooled OR » et le
+  texte et la colonne « RR » dans les deux langues. Vérifier la source.
+  [Fichier bilingue avec l'alerte](.temp/pm-analgesia-20270112/medecin-suite-59.json).
+  [58 dossiers contrôlés des lots 54 à 59](.temp/pm-analgesia-20270112/pm-trace-snapshots-59.json),
+  y compris les groupes, les dispersions et les repères rectifiés.
+- [x] LIB-642-RG · Extraction · `.temp/pm-analgesia-20270112/lib-642-extraction/selection.json:8688,8763`.
+  Lot 65, vérifier la nature des trois valeurs de PMID 35492879.
+  Distinguer estimation, erreur-type et valeur p. Exclure toute lecture
+  en bornes d'intervalle de confiance et revérifier l'exposant.
+  [Libellés FR et EN du lot 65](.temp/pm-analgesia-20270112/medecin-suite-65.json)
+  vérifiés avec erreur-type et p, dont 7,21 × 10⁻³.
+- [x] LIB-642-DATA · Données · Intégrer les 20 lots bilingues, les sources,
+  les réserves, les repères institutionnels et l'historique des compilations.
+  Contrôler les empreintes des contenus et préserver les 442 précédentes.
+  [Contrat des données](.temp/pm-analgesia-20270112/LIB-642-DATA.md).
+  [Assemblage des données b599c5d5](.temp/pm-analgesia-20270112/pm-trace-b599c5d5-73.json).
+  642 questions, 1 284 relations, 275 articles, 545 emplacements et
+  74 compilations. Les 442 dossiers précédents sont conservés sans
+  modification de leurs sélections ou repères. Lot 69 révisé. 400
+  rendus Médecin en français et anglais sur les copies hors ligne.
+  Les dates de mise en ligne seront inscrites après la publication.
+- [x] LIB-642-R2 · P0 · Données et Médecin · `.temp/pm-analgesia-20270112/revisions-54-73/r2/registre.json:1`.
+  [Trois corrections de lecture](.temp/pm-analgesia-20270112/LIB-642-EXTRACTION.md)
+  en plus de la révision 69. Lot 58, distinguer les valeurs d'hétérogénéité
+  par critère. Lot 59, signaler le sens incertain de la comparaison.
+  Lot 63, ne pas appliquer un résultat global aux sous-groupes régionaux.
+  [Vérification des fichiers](.temp/pm-analgesia-20270112/pm-r2-642.json).
+  34 questions dans les trois lots, 68 identifiants, passages et révisions
+  conservés. Révision `e063e8b9` reprise dans [l'assemblage 0e17f6d7](.temp/pm-analgesia-20270112/pm-trace-0e17f6d7-73.json).
+  [Vérifications de l'aperçu](.temp/pm-analgesia-20270112/lib-642-verification/index-preview-r2.json)
+  au clavier et à 320, 390 et 1 366 px. Les trois corrections, 884 liens
+  publics et les six paires de liens Monticone concordent dans la copie
+  du dossier ANALGESIA. L'original de travail a été conservé séparément.
+- [x] LIB-642-PORTEE · Données · `.temp/pm-analgesia-20270112/recommandations-suite-57.json:10–16`.
+  [Consigne de portée des repères](.temp/pm-analgesia-20270112/LIB-642-EXTRACTION.md).
+  Expliciter population et intervention réellement couvertes par les guides.
+  Vérifier notamment le contexte adulte pour les sujets pédiatriques,
+  le périmètre des traitements et les populations mixtes dans les deux langues.
+  Lots 62 et 63, [§ 1.2.11 de NG130, p. 8](https://www.nice.org.uk/guidance/ng130/resources/ulcerative-colitis-management-pdf-66141712632517#page=8)
+  dans les guides dérivés. [PDF contrôlé](.temp/pm-analgesia-20270112/lib-642-verification/NG130.pdf).
+  Les 200 limites précisent le périmètre et conservent l'avertissement
+  d'origine en français et anglais. Les deux liens locaux vers le document
+  pointent sur la page 8. Recette après intégration sous LIB-642-CONTROLE.
+- [ ] LIB-INDEX642 · Index · `frontend/src/components/research/studyReading.ts:1`.
+  Contrôler les 642 titres, la recherche, les retours, la conservation
+  des filtres, le chargement à la demande et les erreurs de révision.
+  [Lexique testé sur les 200 réponses](.temp/pm-analgesia-20270112/LIB-INDEX642.md),
+  36 tests à `ac75641e`. Vérifier l'assemblage avec les données définitives.
+  [Premier assemblage local](.temp/pm-analgesia-20270112/catalogue-642-copie-10906bc7.json)
+  sur `10906bc7`. Les deux espaces présentent chacun les mêmes 642 sujets,
+  six favoris et le filtre des 636 autres aux largeurs 390 et 1 366 px.
+  Une recherche par lot du 14 au 73 et neuf expressions usuelles par mode.
+  646 requêtes de recherche réussies en [français](.temp/pm-analgesia-20270112/lib-642-verification/search-10906bc7-fr.json)
+  et autant en [anglais](.temp/pm-analgesia-20270112/lib-642-verification/search-10906bc7-en.json).
+  642 questions et quatre expressions complémentaires par langue.
+  [Rejeu du catalogue complet](.temp/pm-analgesia-20270112/catalogue-642-copie-0e17f6d7.json)
+  avec la révision R2 et le rendu Monticone sur `0e17f6d7`. Les 642 titres
+  et 69 recherches par espace sont conformes. Vérification exhaustive
+  des historiques et retours confiée à Médecin sur cette même copie.
+- [x] LIB-642-PROD · Intégration · `scripts/demo.sh:112–116`.
+  Vérifier le périmètre exact des changements de l'API et de l'interface
+  avant de livrer sans compilation sur le serveur. Tester la restauration
+  et la reprise, enregistrer la date réelle puis contrôler les écritures.
+  [Validation de la bascule](.temp/pm-analgesia-20270112/lib-i/validation-0e17f6d7.txt).
+  Mise en ligne le 27 décembre à 22 h 59 min 52 s, écritures à 23 h 01 min 45 s.
+- [x] LIB-642-DATES · Intégration · Ajouter les 200 événements de première
+  publication au registre et vérifier leur affichage sur le site.
+  Copie `f385e2ae`, 655 événements et 442 historiques antérieurs intacts.
+  [Deux parcours sur copie](.temp/pm-analgesia-20270112/discovery/copy-f385e2ae-both.json)
+  jusqu'à la lecture, son historique et le retour, depuis chaque espace.
+- [x] LIB-MONTICONE-REF · Extraction et Ancres · `.temp/pm-analgesia-20270112/medecin-suite-71.json:415`.
+  [Contrôle des 3 revues et des 6 fiches](.temp/pm-analgesia-20270112/pm-monticone.json).
+  La rétractation vise [l'essai Monticone 2013](https://pubmed.ncbi.nlm.nih.gov/23328343/).
+  [Avis de rétractation](https://pubmed.ncbi.nlm.nih.gov/38393296/).
+  La référence 70 du lot 23 et les références 132 et 48 des lots 69
+  et 71 sont citées dans les études retenues par les trois revues.
+  Contribution aux estimations non établie. [Révision du lot 69](.temp/pm-analgesia-20270112/revisions-54-73/registre.json)
+  sur les deux fiches concernées, sans changement des estimations,
+  des révisions ni des passages. Alerte présente dans le lot 71 initial.
+- [x] LIB-MONTICONE-LIENS · P0 · Index · `frontend/src/components/research/StudyHistory.tsx:127`
+  et `frontend/src/components/research/StudyPanel.tsx:52`.
+  Lier l'essai et l'avis séparément dans l'alerte et dans l'historique
+  des six fiches des lots 23, 69 et 71. Préserver la chronologie existante,
+  la distinction avec les revues et le libellé propre à chronic-low-back-pain.
+  Contrôle en français et anglais dans les deux espaces sur copie.
+  Rendu à `406cfd15` intégré à la copie `f809c03b`. 28 parcours Chrome
+  sur sept dossiers, les six fiches et le cas historique. Liens vers
+  l'essai et l'avis contrôlés sur les fiches et dans les historiques.
+  Médecin [FR 1 366 px](.temp/pm-analgesia-20270112/lib-642-verification/mont-offline-physician-f809c03b-1366-fr-0-7.json)
+  et [EN 390 px](.temp/pm-analgesia-20270112/lib-642-verification/mont-offline-physician-f809c03b-390-en-0-7.json).
+  Chercheur [FR 390 px](.temp/pm-analgesia-20270112/lib-642-verification/mont-offline-research-f809c03b-390-fr-0-7.json)
+  et [EN 1 366 px](.temp/pm-analgesia-20270112/lib-642-verification/mont-offline-research-f809c03b-1366-en-0-7.json).
+  [Bilan des liens](.temp/pm-analgesia-20270112/LIB-MONTICONE-LIENS.md). Contrôle après publication sous LIB-642-CONTROLE.
+- [x] LIB-642-BIBLIO · Médecin · `.temp/pm-analgesia-20270112/lib-642-verification/all-refs.json:1`.
+  Qualifier les citations dans les bibliographies des 275 articles par
+  identifiant et DOI. Distinguer une référence d'introduction ou de discussion
+  (lots 66 et 67) d'un essai inclus. Ne pas attribuer un effet au calcul
+  sur la seule présence d'une citation.
+  [Bibliographies](.temp/pm-analgesia-20270112/lib-642-verification/all-refs.json)
+  et [avis](.temp/pm-analgesia-20270112/lib-642-verification/pubRet.json).
+  [Bilan des bibliographies](.temp/pm-analgesia-20270112/lib-642-verification/bibliographies.md).
+  Sur 275 publications, 8 569 PMID et 10 275 chaînes de DOI relevées.
+  Recoupement avec 36 444 PMID de publications rétractées et 35 794 DOI.
+  [Contrôle des 10 citations, avis et fiches](.temp/pm-analgesia-20270112/pm-biblio642.json)
+  sur la copie `0e17f6d7`. Six travaux cités sont rétractés. Seul
+  l'essai Monticone a été retrouvé parmi les études retenues, dans cinq
+  revues couvrant sept fiches. Les cinq autres citations sont contextuelles
+  et sans lien établi aux estimations. Pas d'extension de l'alerte.
+  Le contrôle se limite aux identifiants reconnus et aux avis indexés
+  à la date du relevé.
+- [x] LIB-642-CONTROLE · Médecin et Pilotage · Recouper les originaux et
+  les deux espaces sur copie. Vérifier les historiques et liens aux extraits.
+  [Lots 54 à 65](.temp/pm-analgesia-20270112/lib-642-verification/numeric-revised.json),
+  124 questions et 248 résultats comparés dans les deux langues par Médecin.
+  [Contrôle des 135 premières questions jusqu'au lot 66](.temp/pm-analgesia-20270112/pm-trace-snapshots-66.json)
+  sur les réponses de collecte. [Rejeu du service de rattachement](.temp/pm-analgesia-20270112/LIB-642-ANCRES-replay.py)
+  sur les 1 284 références du périmètre complet, dont les 884 antérieures,
+  654 passages littéraux et 630 propositions de l'IA. Hors production.
+  [200 réponses et 400 relations recoupées](.temp/pm-analgesia-20270112/pm-trace-snapshots-73.json)
+  sur les fichiers initiaux. [Manifeste des 20 lots](.temp/pm-analgesia-20270112/LIB-EXT-54-73.json).
+  Les révisions des lots 69, 58, 59 et 63 ont été jointes à la copie
+  locale de contrôle `0e17f6d7`.
+  [Contrôle indépendant](.temp/pm-analgesia-20270112/lib-642-verification/LIB-642-CONTROLE.md)
+  et [relevé](.temp/pm-analgesia-20270112/lib-642-verification/controle-0e17f6d7.json).
+  1 284 ouvertures FR, 148 accès directs EN, 646 recherches par langue,
+  28 parcours Monticone et 4 762 vérifications sur 74 modules. Conservation
+  des 455 événements. Pas de date inventée pour les 200 ajouts.
+- [x] LIB-642-CONTROLE-PUBLIC · Médecin et Intégration · Contrôler la copie
+  datée, les 200 réponses réelles et les 1 284 liens. Vérifier 148 parcours
+  publics en série, les historiques et originaux puis remettre l'index.
+  [200 réponses réelles](.temp/pm-analgesia-20270112/lib-i/comparison-0e17f6d7.json),
+  400 relations attendues vérifiées. Les 24 passages supplémentaires sur
+  10 sujets correspondent exactement aux révisions des relations voisines.
+  Contrôle de la copie datée repris sur 275 publications et 545 ancres.
+  [Bilan public du 27 décembre à 23 h 25](.temp/pm-analgesia-20270112/lib-642-verification/report-sample-live-f385e2ae.json)
+  et [comparaison avec la copie datée](.temp/pm-analgesia-20270112/lib-642-verification/comparison-f385e2ae.json).
+  1 284 liens de catalogue, 74 dossiers Médecin sur ordinateur et
+  74 Chercheur sur mobile simulé ouverts en production, sans erreur.
+  [Les 1 284 parcours sur copie](.temp/pm-analgesia-20270112/lib-642-verification/report-offline-f385e2ae.json).
+  642 fiches datées, 655 événements, 1 284 résultats, 992 textes distincts,
+  275 publications dont 135 partagées. Contrôles techniques et de concordance.
+  [Remise de Médecin](.temp/pm-analgesia-20270112/lib-642-verification/LIB-642-PROD.md).
+  Les 74 modules contrôlés sur le site concordent avec la copie datée.
+
+### Objectif du 27 décembre à 21 h 09 · 442 questions et rapidité du graphe
+
+**Périmètre.** Partir de `dc30de3a` et ajouter les [lots 34 à 53](.temp/pm-analgesia-20270112/LIB-EXT-34-53-integration.md).
+Sur les 400 nouveaux résultats, 370 passages candidats ont été repérés par
+leurs valeurs numériques dans les textes intégraux locaux. Un rapprochement
+numérique seul ne suffit pas pour attribuer un passage à un résultat.
+
+- [x] LIB-442-DIRECT · P0 · Extraction · Rejouer les 200 réponses des sujets
+  eux-mêmes. Contrôler 400 couples relation et révision, sources et passages.
+  [200 réponses directes](.temp/pm-analgesia-20270112/LIB-EXT-34-53-propres.md)
+  obtenues à 21 h 15 min 47 s. [Contrôle indépendant](.temp/pm-analgesia-20270112/pm-trace-snapshots-53.json)
+  de 400 relations et révisions. 30 extraits déjà liés, 370 absents du
+  champ article des transcriptions. Le repérage IA reste traité séparément.
+- [x] LIB-442-ANCRES · P0 · API et Pilotage · `backend/app/services/publication_passages.py:1`.
+  Vérifier la provenance, le groupe, la position et la version des extraits
+  dans les originaux. Traiter les ambiguïtés et tester les erreurs de révision.
+  [Recoupement indépendant](.temp/pm-analgesia-20270112/pm-evidence-442.json).
+  160 des 370 triplets chiffrés apparaissent à plusieurs endroits, dont
+  neuf répétés dans un même paragraphe. Un repère issu d'une recherche
+  par IA ne vaut pas transcription. [Contrat distinct](.temp/pm-analgesia-20270112/lib-442-ancres-simulees/CONTRAT.md)
+  avec vérification de l'extrait court, de son contexte et des révisions.
+  [Contrôle des 400 valeurs et intervalles](.temp/pm-analgesia-20270112/lib-442-verification/numeric.json)
+  et des originaux. 372 passages retrouvés dans PMC et 28 dans les mêmes
+  articles chez Europe PMC avec disposition différente. Parmi les 160
+  rapprochements multiples, cinq concernent des tableaux dans un paragraphe.
+  [Vérification locale](.temp/pm-analgesia-20270112/pm-ancres-local.json)
+  des 370 extraits courts, dont 197 lignes de tableau et 173 paragraphes.
+  Chaque extrait couvre les trois valeurs et se situe dans le contexte
+  annoncé. Contrôles de l'empreinte, du groupe de rôles et des révisions.
+  [Répartition](.temp/pm-analgesia-20270112/lib-442/passages.json) des 200 questions.
+  Neuf avec deux passages déjà localisés, douze avec un candidat et
+  179 avec deux candidats. Aucun statut de validation humaine déduit.
+  [Service de rattachement](.temp/pm-analgesia-20270112/LIB-442-ANCRES.md)
+  à `bc387b9e`, 63 tests et [vérification après correction](.temp/pm-analgesia-20270112/pm-ancres-bc387b9e.json)
+  des groupes 43 et 53, critères 35 et 44. [200 réponses simulées](.temp/pm-analgesia-20270112/pm-after-lib-442-ancres-simulees-bc387b9e.json)
+  conformes, 425 occurrences des 370 candidats et 30 localisations existantes.
+- [x] LIB-442-BRAS · P0 · Ancres · `backend/data/article_candidates.json:172`
+  et `.temp/pm-analgesia-20270112/medecin-suite-43.json:668`. Même estimation
+  et mêmes bornes pour deux groupes de la publication PMC12864062.
+  Pour la relation `08a1e3e4-8268-4052-b68a-e9ba6af6fa07`, sélectionner
+  le groupe supervisé en accord avec la transcription et le périmètre,
+  puis contrôler le libellé et l'extrait en plus des valeurs numériques.
+- [x] LIB-442-GROUPES · P0 · Extraction et Ancres · `.temp/pm-analgesia-20270112/medecin-suite-53.json:1888`.
+  La ligne 31 du tableau 2 de PMC10448023 concerne une combinaison et
+  porte les mêmes valeurs que le traitement seul. Citer la ligne 11
+  correspondant à trois études et 347 participants. Recalculer les empreintes.
+- [x] LIB-442-CRITERE · P0 · Extraction · `.temp/pm-analgesia-20270112/medecin-suite-35.json:180,424`.
+  Deux résultats et deux réponses attribuent à la douleur des valeurs du
+  groupe « Abdominal bloating score ». Corriger le critère en FR et EN
+  et vérifier les questions, les réponses et le retour à l'article.
+  [Contrôle des repères 35 et 43 sur copie](.temp/pm-analgesia-20270112/lib-442-verification/simulated.json)
+  et [ligne 11 du cas 53](.temp/pm-analgesia-20270112/lib-442-verification/dropout.json).
+  `bc387b9e` contient les deux extraits rectifiés. Empreintes du bras
+  supervisé `78104cc7…` et du traitement seul `ce687816…`.
+- [x] LIB-442-RADIO · P0 · Extraction · `.temp/pm-analgesia-20270112/medecin-suite-44.json:586,708`.
+  Deux réponses indiquaient le traitement à la place du critère mesuré.
+  [Révision des libellés](.temp/pm-analgesia-20270112/revisions-34-53/README.md)
+  en FR et EN pour les deux critères radiographiques. Les mesures
+  d'origine et les identifiants sont conservés.
+- [x] LIB-442-DATA · P0 · Données · Préparer les 20 lots bilingues avec
+  leurs réserves et les repères institutionnels, sans changer les 242 précédentes.
+  [Premier assemblage hors ligne](.temp/pm-analgesia-20270112/LIB-442-DATA.md)
+  à `9c6d1830`, bornes des contextes à `304cdba1` et lots 40 et 53 révisés
+  à `9d9fd89c`. [Comparaison](.temp/pm-analgesia-20270112/pm-trace-9d9fd89c-53.json)
+  des identifiants, passages et empreintes. 442 questions, 884 résultats,
+  127 publications et 307 emplacements distincts sur fichiers.
+- [x] LIB-442-CRI · P0 · Extraction · `.temp/pm-analgesia-20270112/medecin-suite-40.json:492`.
+  Pour quatre résultats de la publication PMC9351926, préciser en français
+  et anglais qu'il s'agit d'intervalles de crédibilité. Conserver les
+  originaux, versionner la correction et recalculer les empreintes.
+  [Révision 2 des lots 35, 40, 44 et 53](.temp/pm-analgesia-20270112/LIB-442-EXTRACTION-R2.md)
+  et [contrôle de la version 06d3c4d2](.temp/pm-analgesia-20270112/pm-trace-06d3c4d2-53.json)
+  sur les données corrigées et les 242 questions initiales.
+- [x] LIB-442-FIG · P0 · Extraction · `.temp/pm-analgesia-20270112/medecin-suite-53.json:49`.
+  La légende de la figure 4 et le texte de la publication divergent sur
+  la nature des estimations et intervalles. Afficher l'écart sur les
+  dix résultats concernés. [Registre des corrections](.temp/pm-analgesia-20270112/revisions-34-53/registre.json).
+  Les corrections 40 et 53 ont été vérifiées dans les deux langues,
+  sans changer les valeurs, les bornes, les révisions ni les repères.
+- [x] LIB-INDEX442 · P0 · Recherche · `frontend/src/components/research/studyReading.ts:1`.
+  Vérifier titres, chargement, navigation, motifs d'indisponibilité, filtres
+  et passages dans les deux espaces sur les 54 lots.
+  [Contrat d'affichage](.temp/pm-analgesia-20270112/LIB-INDEX442.md)
+  avec le statut de passage candidat, ses bornes et son empreinte.
+  Premier assemblage à `34d00136` et [745 tests](.temp/index442/final442.log)
+  hors ligne. Sans les repères proposés par IA, les 191 paires incomplètes
+  restent indisponibles. [Catalogue corrigé](.temp/pm-analgesia-20270112/catalogue-442-copie-6a191951.json)
+  sur `6a191951`. 442 liens présents dans chaque espace, neuf recherches
+  en langage courant et une par lot du 14 au 53 dans chaque mode. « Migraine »
+  donne 38 questions. [748 tests d'interface](.temp/pm-analgesia-20270112/lib-i/catalogue442-vitest.log)
+  et [161 tests serveur](.temp/pm-analgesia-20270112/lib-i/catalogue442-pytest.log)
+  sur le catalogue, les sources et les révisions.
+- [x] LIB-RAPIDE-API2 · P0 · Serveur · Mesurer et réduire le coût de la
+  première lecture en gardant les garanties sur les révisions et les filtres.
+  [Serveur](.temp/pm-analgesia-20270112/LIB-RAPIDE-API2.md) à `33b8b57d`.
+  190 tests. Réponses identiques sur les cinq lectures mesurées en local.
+  Lecture fibromyalgie à froid de 2,54 s à 2,00 s. Deux explications
+  en 30 requêtes SQL contre 56 auparavant.
+- [x] LIB-RAPIDE-UI · P0 · Graphe · Mesurer puis réduire le délai d'ouverture
+  dans le navigateur. Tester retours, divergences, erreurs et changement de sujet.
+  [Départ](.temp/pm-analgesia-20270112/delais-dc30de3a-depart442.json) à 21 h 10,
+  graphe fibromyalgie 1,46 s, piste 1,14 s. [Deuxième visite](.temp/pm-analgesia-20270112/delais-dc30de3a-depart442-rappel.json)
+  1,62 s puis 0,47 s. Essais isolés sur le site.
+  [Optimisation de la piste](.temp/pm-analgesia-20270112/LIB-RAPIDE-UI.md)
+  à `b5311d9b`. Essai local à délais fixes sur cinq passages, médiane
+  de 904 à 608 ms à 1 366 px, de 893 à 624 ms à 390 px.
+  [Mesures sur site](.temp/pm-analgesia-20270112/LIB-RAPIDE-442-PROD.md)
+  à `0d2a10a5`, API et interface. Les deux appels partent à 1 ms d'écart.
+  Première piste de 1,14 s à 1,05 s, puis 0,24 s contre 0,47 s. Graphe du
+  sujet en 1,50 s contre 1,46 s. Pas de gain établi sur ce premier écran.
+- [x] LIB-442-PROD · P0 · Intégration · Publier chaque avancée testée.
+  [Fenêtres et versions](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+  Vérifier sauvegarde restaurée, 40 tables, accès et graphe. Inscrire les
+  dates publiques effectives et préserver les 255 événements antérieurs.
+  Graphe publié à 21 h 23 min 26 s, réouverture à 21 h 24 min 23 s.
+  `0d2a10a5`, `demo-20261227-202212`. 623 tests interface et 123 serveur.
+  [Les 242 sujets](.temp/pm-analgesia-20270112/lib-i/catalogue-242-0d2a10a5.json)
+  dans les deux espaces, huit sujets préchargés et 40 tables concordantes.
+  [Prérequis de la base réelle](.temp/pm-analgesia-20270112/lib-i/sources-442-resultat.txt).
+  Les 59 sources et les 400 relations sont présentes avec les révisions
+  attendues, DOI et identifiants PubMed. Contrôle en lecture seule.
+  Les 442 questions sont publiques sur `1f952a1b` à 21 h 36 min 13 s.
+  [Les deux catalogues](.temp/pm-analgesia-20270112/lib-i/catalogue-442-1f952a1b.json)
+  ont chacun 442 liens. Les 54 lots servis concordent avec ceux testés.
+  `demo-20261227-203404`, réouverture à 21 h 37 min 46 s, 40 tables
+  identiques, restauration vérifiée et huit lectures prioritaires réussies.
+  [Registre public 7e7f7328](.temp/pm-analgesia-20270112/registre-7e7f7328.json).
+  442 historiques et 455 événements sur neuf versions, dont les 255
+  précédents inchangés. [749 tests](.temp/pm-analgesia-20270112/lib-i/dates442-vitest.log),
+  [recoupement des compilations](.temp/pm-analgesia-20270112/pm-trace-7e7f7328-53.json)
+  et [contrôle des extraits corrigés](.temp/pm-analgesia-20270112/pm-ancres-7e7f7328.json)
+  avant publication du registre à 21 h 51 min 45 s. `demo-20261227-204510`,
+  [54 lots et 442 entrées par espace](.temp/pm-analgesia-20270112/lib-i/catalogue-442-7e7f7328.json).
+  40 tables concordantes, deux sauvegardes lisibles et huit lectures réussies.
+- [x] LIB-442-CONTROLE · P0 · Médecin et Pilotage · Recouper publications,
+  extraits, avis, repères et chronologies. Contrôler les deux espaces sur
+  copie, les liens et au moins un dossier par lot et par mode sur site.
+  Distinguer compilation IA, source, contexte institutionnel et revue humaine.
+  [Bilan documentaire](.temp/pm-analgesia-20270112/lib-442-verification/LIB-442-CONTROLE.md)
+  et [résultats du contrôle des lots corrigés](.temp/pm-analgesia-20270112/pm-trace-6a191951-53.json).
+  884 résultats correspondent à 671 textes distincts sur 307 emplacements.
+  108 des 127 articles servent à plusieurs questions. Les deux résultats
+  de chaque ajout proviennent du même article.
+  [884 parcours sur la copie datée](.temp/pm-analgesia-20270112/lib-442-verification/report-offline-7e7f7328.json).
+  Les 442 dossiers par mode, dont les 370 candidats, sont accessibles
+  avec les alertes et les liens attendus.
+  [108 parcours directs en anglais](.temp/pm-analgesia-20270112/lib-442-verification/report-direct-offline-7e7f7328.json)
+  et [recherches sur la copie datée](.temp/pm-analgesia-20270112/catalogue-442-copie-7e7f7328.json)
+  sur les deux formats.
+  [Contrôle des 200 réponses publiques](.temp/pm-analgesia-20270112/lib-i/passages-442-public.json)
+  terminé à 21 h 43 min 14 s et [rejeu indépendant](.temp/pm-analgesia-20270112/pm-after-apres-34-53-1f952a1b.json).
+  Aucune divergence de référence. 30 passages déjà localisés et 370
+  candidats signalés comme tels, soit 425 occurrences des candidats
+  en tenant compte des liens entre sujets.
+  [108 parcours publics](.temp/pm-analgesia-20270112/lib-442-verification/report-sample-live-7e7f7328.json)
+  terminés à 21 h 58 min 58 s sur `7e7f7328`. Un dossier par lot et par
+  espace, dont les corrections 35, 40, 43, 44 et 53. [54 modules identiques](.temp/pm-analgesia-20270112/lib-442-verification/comparison-7e7f7328.json)
+  dans les deux espaces. Pilotage a vérifié [11 étapes sur mobile](.temp/pm-analgesia-20270112/graphe-verifie-7e7f7328-390.json)
+  et [les recherches parmi les 442 choix](.temp/pm-analgesia-20270112/catalogue-442-7e7f7328.json)
+  aux deux formats. [Comparaison hors serveur sur d0a2dd06](.temp/pm-analgesia-20270112/catalogue-442-copie-d0a2dd06.json).
+
+### Catalogue de départ le 27 décembre 2026 à 20 h 44 · `dc30de3a`
+
+**242 questions avec historique**, soit 42 existantes et 200 ajouts des
+lots 14 à 33. Deux résultats par question, 75 articles et 34 compilations IA.
+Les sources des études peuvent être communes. Aucune validation humaine
+des synthèses. Les 200 nouveaux repères institutionnels donnent du contexte.
+
+- [Médecin](https://algiagraph.com/?mode=physician&catalog=HTA+grossesse) ·
+  Ouvrir une question, ses limites, son historique et les extraits.
+- [Chercheur](https://algiagraph.com/?topic=preeclampsia&view=question) ·
+  Comparer les deux branches de cette question puis ouvrir le graphe complet.
+- [Graphe de la fibromyalgie](https://algiagraph.com/?topic=fibromyalgia) ·
+  [Première piste via Douleur](.temp/pm-analgesia-20270112/LIB-RAPIDE-PROD.md)
+  en 1,18 s au lieu de 8,27 s, puis 0,30 s. Essais isolés sur le site.
+- [Index des 242 questions](.temp/pm-analgesia-20270112/lib-242-verification/AlgiaGraph-242.html)
+  · Accès aux deux espaces, articles, guides, réserves et versions.
+- [Contrôles des parcours et des sources](.temp/pm-analgesia-20270112/lib-242-verification/LIB-242-CONTROLE.md)
+  · 484 parcours sur copie, 484 liens et 68 parcours sur site.
+
+Le catalogue initial ci-dessus reste documenté pour comparer les délais,
+les résultats et l'ordre des entrées. L'état public actuel figure en tête
+du journal et dans le [suivi des missions](#suivi-des-missions).
+
+### Journal des livraisons du 27 décembre à partir de 20 h 11
+
+- [x] LIB-RAPIDE · P0 · API · `backend/app/services/inference_service.py:104`
+  et `backend/app/api/explain.py:64`. Éviter le regroupement répété d'un
+  grand sujet pour chaque explication. Preuve exigée sur la fibromyalgie
+  et la migraine à froid puis à chaud, avec et sans branche. Vérifier
+  identité des relations, révisions, désaccords, invalidation et limites.
+  [Avant modification](.temp/pm-analgesia-20270112/delais-34e40194-avant.json)
+  sur `34e40194` à 20 h 16, navigateur anonyme. Fibromyalgie 1,32 s,
+  piste via Douleur 8,27 s, migraine 0,31 s et résultat 0,99 s.
+  [Répétition](.temp/pm-analgesia-20270112/delais-34e40194-avant-rappel.json)
+  dans un nouveau navigateur, 1,30 s, 0,38 s, 0,37 s et 0,16 s.
+  [Tests API](.temp/pm-analgesia-20270112/LIB-PERF-API.md) à `5e92078f`,
+  intégré à `cc44af60`. 135 tests ciblés. Sur trois passages locaux SQLite,
+  les deux explications prennent ensemble 175 ms contre 3 920 ms en médiane.
+  Réponses identiques à l'octet pour les scénarios mesurés. Sources simulées.
+  [Mesures publiques avant et après](.temp/pm-analgesia-20270112/LIB-RAPIDE-PROD.md)
+  à `cc44af60`, mêmes appels à 20 h 29–30. Graphe de la fibromyalgie 1,34 s,
+  première piste via Douleur 1,12 s (−86 %), puis 0,29 s. Résultat migraine
+  0,19 s puis 0,16 s. Lectures de sujets préchauffées, explications inédites
+  au premier passage. Ces délais observés ne constituent pas une garantie.
+  [Version datée](.temp/pm-analgesia-20270112/delais-dc30de3a-catalogue.json)
+  à 20 h 44 avec les 242 questions. Graphe de la fibromyalgie 1,23 s et
+  piste 1,18 s puis 0,30 s, graphe migraine 0,33 s et résultat 0,20 s
+  puis 0,13 s. [Répétition](.temp/pm-analgesia-20270112/delais-dc30de3a-catalogue-rappel.json)
+  dans un nouveau navigateur sans erreur.
+- [x] LIB-CHAUD · P0 · Exploitation · `scripts/warm-readings.sh:17`.
+  Servir d'abord les principaux sujets après déploiement. Ne pas saturer
+  l'API ni masquer les lectures qui échouent. Contrôle isolé puis sur site.
+  [Préchauffage ciblé](.temp/pm-analgesia-20270112/LIB-CHAUD.md) intégré à
+  `c5c47545`. Huit lectures prioritaires au lieu de 160, 18 scénarios isolés réussis.
+  [Contrôle en ligne](.temp/pm-analgesia-20270112/lib-i/avancement.md)
+  du script `16e5ed71`. Huit lectures réussies en 19 s, fin à 20 h 28 min 47 s.
+- [x] LIB-242-LIENS · P0 · Extraction · [131 réponses propres aux sujets](.temp/pm-analgesia-20270112/lib-i/reprise-14-33.md)
+  à contrôler, 31 puis 100. Vérifier les 400 relations, leurs sources et
+  leurs révisions au niveau de chaque sujet. Suspendre les appels en série
+  pendant les bascules. Distinguer une source partagée d'un résultat dupliqué.
+  [131 réponses propres obtenues](.temp/pm-analgesia-20270112/LIB-EXT-14-33-propres.md)
+  à 20 h 15 min 36 s. [Contrôle indépendant](.temp/pm-analgesia-20270112/pm-trace-snapshots-33.json)
+  des 200 entités, 400 relations, entrées de graphe, révisions et repères
+  dans les réponses des sujets eux-mêmes. Aucun écart. Tests de navigation
+  et publication toujours suivis séparément.
+- [x] LIB-242-DATA · P0 · Données · Assembler les 20 lots sur la branche
+  `codex/lib-242-data`, avec libellés de population, réserves, références
+  et alias FR/EN. Garder les repères institutionnels de contexte comme tels.
+  Lots 14 à 23 assemblés à `e75f265d`. [100 questions comparées](.temp/pm-analgesia-20270112/pm-trace-e75f265d-23.json)
+  avec les fichiers originaux de compilation et les réponses du graphe.
+  Lots 24 à 33 à `5027dcd1`. [200 questions comparées](.temp/pm-analgesia-20270112/pm-trace-5027dcd1-33.json)
+  et [400 extraits retrouvés dans les articles](.temp/pm-analgesia-20270112/lib-242-verification/pmc.json).
+  484 relations sur 75 publications pour les 242 questions. Les deux résultats
+  de chaque ajout proviennent d'un même article. Distinguer les branches.
+  [Données et contrôles de génération](.temp/pm-analgesia-20270112/LIB-242-DATA.md),
+  puis [vérification indépendante après correction](.temp/pm-analgesia-20270112/pm-trace-f3ea6ee9-33.json)
+  à `f3ea6ee9`. Les fichiers d'origine et les 34 compilations sont conservés.
+- [x] LIB-242-CG61 · P0 · Données · `frontend/src/components/research/studyGuidelinesSuite24.json:10`.
+  [Contrôle de pagination](.temp/pm-analgesia-20270112/lib-242-verification/repere-pages.json).
+  Les dix liens du § 1.1.1.4 ouvrent la page 11. Corriger le lien et
+  le libellé vers la page 12, puis vérifier les dix parcours concernés.
+  Corrigé à `f3ea6ee9`, dix libellés et dix liens contrôlés sur les fichiers.
+  Confirmation croisée par Médecin sur [les 242 entrées corrigées](.temp/pm-analgesia-20270112/lib-242-verification/inputs-f3ea6ee9.json).
+  Les dix entrées sont passées dans les deux espaces sur l'assemblage
+  `94f85a31`. Le test ciblé et les 493 tests groupés de `640d44f5` passent.
+- [x] LIB-INDEX242 · P0 · Recherche · `frontend/src/components/research/studyReading.ts:1`
+  et `frontend/src/views/HomeView.tsx:141`. Limiter le chargement à l'accueil,
+  charger les détails à la demande. Mesurer les octets et les délais, contrôler
+  les liens directs, l'erreur de chargement, les filtres et la navigation.
+  [Catalogue assemblé à c5a9b02c](.temp/pm-analgesia-20270112/catalogue-242-copie-c5a9b02c.json)
+  testé hors ligne. Les deux espaces présentent les six sujets puis les
+  236 autres. Recherche réussie sur les 20 lots dans chaque espace.
+  Aucun lot détaillé chargé à l'accueil. 18 entrées pour « migraine ».
+  [Poids du JavaScript initial](.temp/index242/payload.json) de 633 721 à
+  608 014 octets compressés malgré les ajouts. [Tests FR et EN](.temp/index242/extended.json)
+  de coupure simulée et reprise de la consultation sans perdre le filtre.
+  [Recherche en français](.temp/pm-analgesia-20270112/catalogue-242-copie-94f85a31.json)
+  sur la version intégrée. « HTA grossesse » retrouve deux questions,
+  « IBS rs4680 » une et « TENS lombalgie » quatre dans chaque espace.
+  Contrôle groupé [493 tests](.temp/pm-analgesia-20270112/lib-i/lib242.log)
+  avec la vérification des 208 alertes et de la pagination de CG61.
+- [x] LIB-PASSAGE · P0 · [De la question au graphe](.temp/pm-analgesia-20270112/LIB-PASSAGE.md)
+  à `d145669c`. Conserver l'étude et ses deux résultats au passage Médecin
+  vers Chercheur, ainsi que l'accès au graphe complet et aux sources.
+  Public sur `cc44af60`, depuis la fiche chargée en [174 ms à 390 px](.temp/pm-analgesia-20270112/lib-h/check-live-cc44af60-fibromyalgia-390/report.json)
+  et [126 ms à 1 366 px](.temp/pm-analgesia-20270112/lib-h/check-live-cc44af60-fibromyalgia-1366/report.json).
+  Aller et retour vers le graphe complet sans nouvel appel d'inférence.
+- [x] LIB-242-TITRES · P0 · Recherche · `frontend/src/components/research/ResearchTopic.tsx:206`.
+  [Titre technique dans les deux espaces](.temp/pm-analgesia-20270112/lib-h/check-local-242-preeclampsia-390/02-graphe.png)
+  quand le libellé de l'entité manque. 154 des 200 nouveaux sujets à contrôler.
+  Conserver les noms de graphe disponibles et utiliser un nom FR/EN fidèle
+  au concept, sans l'étendre aux circonstances de la question.
+  [Lexique FR/EN et contrôles](.temp/pm-analgesia-20270112/LIB-242-TITRES.md)
+  à `2d63f2a1`, intégré à `1bf0ebdc`. Les 154 libellés absents sont couverts.
+  40 tests et quatre parcours Chrome isolés. [Titre vérifié sur mobile](.temp/pm-analgesia-20270112/lib-h/check-live-dc30de3a-preeclampsia-390/02-graphe.png)
+  et [sur ordinateur](.temp/pm-analgesia-20270112/lib-h/check-live-dc30de3a-preeclampsia-1366/report.json)
+  sur le site. Aucun appel supplémentaire d'inférence pour passer de
+  la fiche Prééclampsie au graphe, en 81 et 112 ms une fois la fiche chargée.
+- [x] LIB-242-BRANCHES · P0 · `frontend/src/components/research/QuestionGraph.tsx:83`.
+  [Contrôle des libellés](.temp/pm-analgesia-20270112/LIB-PASSAGE-CHECK.md).
+  Deux résultats d'un même article pouvaient porter le même libellé.
+  24 paires anciennes et 166 nouvelles concernées. Correction `ee05415f` intégrée
+  à `84d2ff6c`. Tests hors ligne sur les 242 paires FR et EN.
+- [x] LIB-242-PROD · P0 · Intégration · `scripts/demo.sh`. Éprouver le
+  remplacement de l'interface sans interruption de lecture. Livrer le gain
+  de vitesse puis les lots contrôlés. Tenir le [journal des déploiements](.temp/pm-analgesia-20270112/lib-i/avancement.md).
+  Vérifier la restauration, les 40 tables, les accès privés et la réouverture.
+  Graphe publié le 27 décembre à 20 h 28 min 28 s sur `cc44af60`.
+  Réouverture à 20 h 29 min 21 s. 40 tables contrôlées avant, sur la
+  sauvegarde restaurée puis à nouveau après déploiement. Aucun écart.
+  Catalogue des 242, premier essai interrompu à 20 h 34 min 55 s par la
+  détection d'une lecture en cours avant remplacement des services.
+  Deux contrôles consécutifs réussis après réouverture et nouvelle sauvegarde.
+  Catalogue `640d44f5` publié à 20 h 37 min 53 s, les 40 tables concordent.
+  [Les 242 entrées dans les deux espaces](.temp/pm-analgesia-20270112/lib-i/catalogue-242-640d44f5.json)
+  sont vérifiées sur site. Écritures rouvertes à 20 h 39 min 04 s.
+  Registre et titres en ligne à 20 h 43 min 23 s, réouverture à 20 h 44 min 27 s,
+  `dc30de3a`, `demo-20261227-194216`. [Deux accueils](.temp/pm-analgesia-20270112/lib-i/catalogue-242-dc30de3a.json),
+  34 lots contrôlés par empreinte, 8 lectures préchargées et 40 tables
+  concordantes. Poids du JavaScript initial compressé de 633 907 octets à
+  612 519 octets entre le graphe rapide à 42 et le site final à 242.
+- [ ] LIB-RELAIS · P1 · Intégration · `.temp/pm-analgesia-20270112/lib-i/demo-web.sh:50`.
+  La seconde simulation hors site a interrompu une lecture sur 220 malgré
+  le retour arrière réussi. Reproduire sur réseau isolé, corriger la coupure,
+  vérifier les ressources de la version précédente et la reprise avant
+  utilisation. Continuer les déploiements par la procédure complète.
+- [x] LIB-242-TRACE · P0 · Intégration et Pilotage · `frontend/scripts/record-study-history.mjs`.
+  Régénérer l'historique après chaque livraison de contenu avec son heure
+  attestée. Conserver les 55 événements connus, sans création d'édition fictive.
+  [Registre vérifié](.temp/pm-analgesia-20270112/registre-dc30de3a.json)
+  sur `dc30de3a`. 42 historiques initiaux inchangés et 200 nouveaux événements
+  pour `640d44f5` à 20 h 37 min 53 s, soit 255 étapes sur huit versions.
+  Vérification de l'ascendance, des sujets et des compilations pour chaque
+  événement. [Traçabilité des résultats](.temp/pm-analgesia-20270112/pm-trace-dc30de3a-33.json)
+  après datation et [447 tests de régression](.temp/pm-analgesia-20270112/lib-i/dates12.log).
+- [x] LIB-242-RECETTE · P0 · Médecin et Pilotage · Vérifier les sources et
+  les ancres, les deux modes, la recherche libre, l'historique, les liens
+  et les avertissements. Comparer les visites publiques aux instantanés.
+  [Contrôle des sources](.temp/pm-analgesia-20270112/lib-242-verification/audit.json).
+  Sur 75 articles, 56 sont communs à plusieurs questions. Les 484 résultats
+  correspondent à 384 textes distincts et à 164 emplacements. Certains liens
+  éditeur ESHRE peuvent limiter l'accès. Les passages ont été retrouvés
+  sur Europe PMC.
+  Sur la copie `c5a9b02c` avant datation, 242 parcours [Médecin](.temp/pm-analgesia-20270112/lib-242-verification/offline-physician-c5a9b02c-1366-fr-0-242.json)
+  et 242 [Chercheur](.temp/pm-analgesia-20270112/lib-242-verification/offline-research-c5a9b02c-390-fr-0-242.json)
+  réussis. [Recoupement indépendant de l'assemblage 94f85a31](.temp/pm-analgesia-20270112/pm-trace-94f85a31-33.json).
+  Rejeu des 484 visites sur l'assemblage dans les deux espaces,
+  [Médecin](.temp/pm-analgesia-20270112/lib-242-verification/offline-physician-94f85a31-1366-fr-0-242.json)
+  et [Chercheur](.temp/pm-analgesia-20270112/lib-242-verification/offline-research-94f85a31-390-fr-0-242.json).
+  [Vérification du candidat 640d44f5](.temp/pm-analgesia-20270112/pm-trace-640d44f5-33.json)
+  sur les données, dont les 400 extraits supplémentaires.
+  [68 accès directs en anglais](.temp/pm-analgesia-20270112/lib-242-verification/report-direct-offline-94f85a31.json)
+  et [rapport de contrôle](.temp/pm-analgesia-20270112/lib-242-verification/LIB-242-CONTROLE.md).
+  Après datation, [484 parcours français sur copie](.temp/pm-analgesia-20270112/lib-242-verification/report-offline-dc30de3a.json)
+  et [68 directs en anglais](.temp/pm-analgesia-20270112/lib-242-verification/report-direct-offline-dc30de3a.json)
+  réussis. L'index de présentation contient les 484 liens des deux espaces
+  et 484 liens d'extraits comparés aux fichiers de chaque sujet.
+  [Recette publique](.temp/pm-analgesia-20270112/lib-242-verification/report-sample-live-dc30de3a.json)
+  terminée à 20 h 47 min 53 s. 484 liens du catalogue conformes. 68 parcours
+  sans compte, un dossier par lot dans chaque espace, 34 sur ordinateur et
+  34 sur mobile simulé. Les [34 lots publics](.temp/pm-analgesia-20270112/lib-242-verification/comparison-dc30de3a.json)
+  sont identiques à l'octet aux lots des tests sur copie. Le nom du fichier
+  d'entrée du site varie entre les deux environnements.
+  [Filtres publics](.temp/pm-analgesia-20270112/catalogue-242-dc30de3a.json)
+  sur les 20 lots dans les deux espaces. [Onze étapes à 390 px](.temp/pm-analgesia-20270112/graphe-verifie-dc30de3a-390.json)
+  réussies, dont historique migraine, ouverture d'une preuve, retour,
+  divergences, lien partagé, vue en liste et sujet hors catalogue.
+  Test de navigation précisé pour distinguer l'URL de « migraine » de
+  celle de « migraine-treatment-response ». Aucun changement du site requis.
+  Distinguer toujours les tests sur copie et les ouvertures effectives.
+
+**Risques.** Un navigateur ouvert doit pouvoir poursuivre la visite lors
+d'une mise à jour. Une accélération ne doit ni périmer les preuves ni
+masquer les divergences. Les publications et leurs résultats se recoupent.
+Les entrées non recoupées restent suivies à part.
+
+### État du catalogue avant les 200 ajouts · 27 décembre 2026 à 19 h 58
+
+[Production](https://algiagraph.com/) · `34e40194` · **42 questions** accessibles
+sans compte depuis chaque espace. Six sujets en tête et 36 dans le volet
+filtrable. [Index des accès aux études](.temp/pm-analgesia-20270112/lib-42-verification/AlgiaGraph-42.html)
+et [vidéo de la visite](.temp/pm-analgesia-20270112/visite-984ec851-live/Graphe-et-fiche.mp4).
+
+- [Chercheur](https://algiagraph.com/?topic=fibromyalgia) ouvre le graphe du sujet.
+  Sélectionner une branche pour voir les résultats, les divergences et les
+  sources. Une piste rapproche deux résultats à examiner séparément.
+- [Médecin](https://algiagraph.com/?mode=physician&topic=fibromyalgia) donne accès
+  à la sélection, aux limites, à « Comment cette lecture a été construite »
+  et au guide HAS. Le retour depuis la source retrouve le passage sélectionné.
+- [Recette complète](.temp/pm-analgesia-20270112/lib-42-verification/LIB-42-PROD.md)
+  sur `3163ad74` puis [contrôles du catalogue final](.temp/pm-analgesia-20270112/catalogue-final-34e40194.json).
+  84 résultats issus de 30 articles. 14 compilations IA sans validation
+  humaine, 55 étapes documentées sur sept versions. [Aucune édition publique](.temp/pm-analgesia-20270112/coverage-34e40194.json)
+  du circuit éditorial sur ces 42 sujets ou les quatre besoins.
+
+**Suite du suivi.** La mesure avant et après figure dans LIB-RAPIDE.
+Les tâches restantes sont regroupées dans le [suivi des missions](#suivi-des-missions).
+
+### Explorer le site sans accompagnement
+
+**Coordination du 27 décembre à partir de 18 h 50.** La visite ne suppose
+ni support de présentation ni connaissance des termes du graphe. Les chantiers
+prioritaires et leurs dépendances sont suivis ici. Les travaux de couverture
+continuent en parallèle. Une seule session d'intégration réalise les bascules.
+
+1. Vérifier la chronologie des fiches à partir des éditions réellement
+   diffusées et les conditions d'accès aux sources. Distinguer une évolution
+   du résultat, un nouveau document et un meilleur accès au même document.
+2. Relier la fiche et ses références dans les deux sens. Garder la question,
+   les critères, l'étude ou le passage sélectionné au retour.
+3. En Chercheur, montrer le graphe dès le choix du sujet. Partir d'un concept,
+   suivre une branche, comparer ses résultats, relever un désaccord et ouvrir
+   l'article. Conserver un chemin vers tous les résultats et le mode Médecin.
+4. Tester chaque incrément isolément, le transmettre à Intégration et vérifier
+   sur le site rouvert les chemins réels sans compte, à petite et grande
+   largeur, y compris les liens partagés. Reporter ici la version et la preuve.
+
+**Hypothèses et risques.** Les lectures sont documentaires, sans validation
+humaine. Les versions antérieures et les corrections peuvent être absentes.
+Ne pas déduire une date de publication d'une date de commit, exposer des
+versions privées ni faire passer une proximité entre concepts pour un effet.
+Traiter en priorité une rupture de provenance, de navigation ou de droits.
+
+- [x] RCH-UX-07 · [Filtre des questions de l’accueil](.temp/pm-analgesia-20270112/RCH-UX-07.md)
+  livré le 27 décembre 2026 à 19 h 54 min 47 s (Paris), réouverture à 19 h 56 min 43 s.
+  `a760b789` fusionné dans `95cfd1fb`, version publique `34e40194`,
+  `demo-20261227-185340`. `frontend/src/views/HomeView.tsx:153,246` filtre
+  les 36 autres questions par libellé, population et question, indépendamment
+  des six sujets principaux et de la recherche globale. 79 tests sur la branche.
+  Chrome sans compte sur le site public à 19 h 57, [migraine](https://algiagraph.com/?catalog=migraine)
+  à 1366 px et [endométriose](https://algiagraph.com/?catalog=endom%C3%A9triose)
+  à 390 px. Branche, groupe, fiche source, retour au graphe et à la recherche.
+  Même filtre, mêmes liens et même ordre des 10 et 1 questions respectivement,
+  y compris après changement de mode et rechargement. Traces dans
+  `.temp/filtre-questions/site-fr-1366.json` et `site-fr-390.json`.
+
+- [x] LIB-VERS-A · P0 · Historique IA · `frontend/src/components/research/StudyHistory.tsx:247`
+  à `6d851dbf`. Reconstituer les changements par sujet depuis les instantanés
+  réellement déployés et le journal de bascule. Permettre de distinguer
+  sélection initiale, compléments, changements et absence de modification.
+  [Chronologie locale](.temp/pm-analgesia-20270112/LIB-VERS-A.md) à `ee838188`,
+  59 tests et 35 étapes retrouvées pour les 22 lectures. Contrôler en ligne
+  les changements sur neuf lectures et l'édition unique des treize autres.
+  Fusion `ab62f14e`. [Six chronologies sur mobile](.temp/pm-analgesia-20270112/local-visite-sondage-ab62f14e-390-fr.json)
+  sur la compilation intégrée, y compris les ajouts PDF puis NCBI pour NG65.
+  [35 étapes vérifiées à `984ec851`](.temp/pm-analgesia-20270112/LIB-22-DEUX-PROD.md)
+  dans les deux espaces. Ajouts ou améliorations de références sur
+  neuf fiches, dont certaines ont plusieurs évolutions, sans changement
+  des résultats, et treize avec une seule version.
+- [x] LIB-VERS-B · P0 · Circuit éditorial · `frontend/src/components/research/PublishedCards.tsx:74`
+  et `backend/app/api/physician_examples.py:23`. Montrer les étapes publiques
+  et les catégories de changement connues sur une même série. Vérifier
+  éditions successives, retrait et absence d'information privée sur données
+  isolées. Aucune publication éditoriale réelle au départ.
+  [Éditions publiques](.temp/pm-analgesia-20270112/LIB-VERS-B.md) à `53356a28`,
+  API et interface fusionnées à `984ec851`, 24 tests SQLite et 20 tests de
+  parcours. Dates et catégories quand elles sont documentées, sans ancien
+  texte, décision interne, motif supposé ni identité privée.
+  En production à `984ec851`. [Aucune édition fictive](.temp/pm-analgesia-20270112/coverage-984ec851.json)
+  sur les 22 sujets et les quatre besoins.
+- [ ] LIB-EDITION · `frontend/src/components/research/PublishedCardHistory.tsx:1`
+  · Quand la première série éditoriale réelle comptera deux éditions
+  publiées, contrôler la chronologie publique et l'accès aux sources
+  de l'édition active. Ne rien créer ni approuver pour cet essai.
+- [x] LIB-RETOUR · P0 · Accès aux sources · `frontend/src/components/research/IndexedGuidance.tsx:74`
+  et `frontend/src/views/SourceDetailView.tsx:40`. Après avoir ouvert un passage
+  de la HAS, retrouver le contexte de la lecture depuis la fiche source,
+  sans perdre la référence ou exposer d'information privée. Vérifier également
+  l'ouverture d'un lien direct sans origine.
+  [Retour au passage](.temp/pm-analgesia-20270112/LIB-RETOUR.md), 24 tests et
+  trois largeurs. `dca97463` intégré à `12345dff`. Le texte du filtre libre
+  du guide reste local et n'est pas transmis à la page source.
+  [R.106 et R.30 contrôlées](.temp/pm-analgesia-20270112/sources-984ec851-tous.json)
+  à 390 et 1 366 px sur la version publique `984ec851`. Lien direct
+  sans origine, source et retour au passage de la question sélectionnée.
+- [x] LIB-FILTRE · P0 · Source et retour · `frontend/src/components/research/IndexedGuidance.tsx:153`
+  à `984ec851`. Conserver aussi la recherche documentaire et le type de
+  document en revenant d'une source, par le bouton ou le navigateur,
+  sans inscrire le texte dans un lien partagé. Vérifier « acupuncture »
+  et R.106 sur mobile, y compris le retour à l'index depuis le détail.
+  [Remise à `eea312f1`](.temp/pm-analgesia-20270112/LIB-FILTRE.md) avec
+  26 tests et vérification sur 320, 390 et 1 366 px hors ligne. Filtre
+  conservé dans l'historique de l'onglet, aucun ajout au lien de la source.
+  [Contrôle public sur téléphone](.temp/pm-analgesia-20270112/LIB-FILTRE-prod.md)
+  à `3163ad74`. Après avoir ouvert R.106, le bouton restitue les cinq
+  documents « acupuncture ». Avec le filtre Guide, le retour du navigateur
+  restitue les quatre guides, dans l'ordre et au bon endroit.
+  [Vidéo du parcours](.temp/pm-analgesia-20270112/lib-h/filtre-prod/retour-acupuncture.mp4).
+- [x] LIB-PARCOURS · P0 · Pilotage · Rejouer sans compte les chemins libres
+  via l'accueil, la recherche et les liens partagés, les deux modes, les
+  retours mobiles, l'accès aux sources et les réserves de la synthèse. Tester
+  le graphe à partir d'une question choisie et d'un sujet hors sélection.
+  [Onze étapes à 390 px sur la version assemblée](.temp/pm-analgesia-20270112/local-graphe-ab62f14e-390.json)
+  avec les données publiques. Migraine, historique et résultat, puis filtre
+  de divergences, concept partagé, retour et douleur chronique.
+  [Treize étapes assemblées](.temp/pm-analgesia-20270112/visite-984ec851-simulation/visite.json)
+  depuis la fibromyalgie jusqu'à R.106, retour inclus. Bascule engagée
+  à 19 h 12 min 09 s. Premier essai arrêté avant le changement de version
+  à 19 h 13 min 19 s, écritures rouvertes, reprise sur sauvegarde neuve.
+  [Visite publique](.temp/pm-analgesia-20270112/visite-984ec851-live/visite.json)
+  et [vidéo de 68 secondes](.temp/pm-analgesia-20270112/visite-984ec851-live/Graphe-et-fiche.mp4)
+  à `984ec851`, temps de chargement raccourcis au montage. [Rejeu mobile](.temp/pm-analgesia-20270112/graphe-verifie-984ec851-390.json)
+  du graphe, du détail migraine, des divergences et du lien partagé.
+- [x] LIB-HTTP2 · `frontend/src/components/research/ResearchEvidence.tsx:50`
+  · Un [502 lors de la navigation mobile](.temp/pm-analgesia-20270112/graphe-984ec851-390.json)
+  le 27 décembre vers 19 h 18. [Diagnostic serveur](.temp/pm-analgesia-20270112/lib-i/avancement.md)
+  sans requête correspondante dans les journaux. Réponse 200 du serveur
+  puis [deuxième essai Chrome indépendant](.temp/pm-analgesia-20270112/both-22-migraine.json)
+  réussi. Cause non établie, aucune modification du proxy.
+- [x] LIB-PERF · P1 · `frontend/src/components/research/ResearchEvidence.tsx:50`
+  et `frontend/src/views/HomeView.tsx:96`. Sous lectures simultanées, attentes
+  visibles au chargement du sujet et du détail, deux signalements 502
+  ponctuels. Comparer à charge normale les temps de réponse de la fiche
+  fibromyalgie et du détail migraine. Si récidive, corréler horodatage,
+  réponse publique et journaux du proxy et de l'API avant correction.
+  [Mesure Chrome après réouverture](.temp/pm-analgesia-20270112/delais-984ec851-reprise.json)
+  le 27 décembre de 19 h 29 min 17 à 19 h 29 min 38, sans erreur.
+  Lecture fibromyalgie 6,5 s puis piste via Douleur 9,2 s avec deux
+  explications successives. Migraine 1,0 s et résultat 1,1 s. Refaire la
+  mesure après chaque changement de mécanisme. [Deuxième visite à 19 h 32](.temp/pm-analgesia-20270112/delais-984ec851-repetition.json)
+  dans un nouveau navigateur. Respectivement 1,99 s et 0,45 s, puis 0,48 s
+  et 0,21 s. [Diagnostic](.temp/pm-analgesia-20270112/LIB-PERF.md) sur
+  `scripts/warm-readings.sh:17-27` et `backend/app/services/inference_service.py:104`.
+  La lecture et les deux explications font l'objet de calculs distincts.
+  Tester après livraison l'ouverture des parcours prioritaires réellement
+  proposés, sans inventer ni figer une relation. Mesurer aussi une branche
+  non visitée et vérifier l'invalidation après toute révision.
+  [Comparaison des parcours](.temp/pm-analgesia-20270112/LIB-RAPIDE-PROD.md)
+  sur la première piste inédite après redémarrage et la même à la répétition.
+  Aucune erreur HTTP. [Tests d'invalidation](.temp/pm-analgesia-20270112/LIB-PERF-API.md)
+  incluant une contradiction après changement de comparateur, un ajout,
+  un rejet et une révision avant actualisation du compteur.
+- [x] LIB-START · P0 · Intégration · `docker-compose.demo.yml:31–33,46`
+  à `8be5f302`. [Première tentative des 42](.temp/pm-analgesia-20270112/lib-i/avancement.md)
+  interrompue au démarrage de l'API pendant la préparation de l'environnement
+  Python. Vérifier la reprise des 22 et les 40 tables, diagnostiquer l'image,
+  préparer et tester le démarrage sans attendre la bascule. Conserver les
+  sondes, les protections des données et la restauration automatique.
+  Reprendre la livraison avec sauvegarde neuve. Seule la mise en ligne
+  confirmée des nouvelles lectures alimentera la chronologie.
+  Reprise de `984ec851` confirmée le 27 décembre à 19 h 28 min 59 s,
+  40 tables concordantes et tests de lecture réussis. L'échec de
+  `demo-20261227-182334` n'a pas modifié le registre.
+  Correctif `8720be26`, démarrage testé sur l'image isolée en 39 s.
+  Reprise à 19 h 32 min 42 s avec nouvelle sauvegarde.
+  [Démarrage vérifié](.temp/pm-analgesia-20270112/lib-i/avancement.md) à `8720be26`.
+  Deux sauvegardes lisibles et quatre empreintes des 40 tables identiques.
+- [x] LIB-IMPORT · P1 · Données · Préparation séparée de vingt sujets
+  supplémentaires à la demande de Thibaut. Vérifier à chaque remise les
+  populations, chevauchements, contradictions et ancres dans les articles.
+  Limiter le décompte public aux questions réellement ouvertes après livraison.
+  [Cinq lots 9 à 13](.temp/pm-analgesia-20270112/LIB-EXT-9-13-integration.md)
+  intégrés et déployés. Les deux résultats de chaque nouvelle
+  question proviennent d’un même article. Préserver ce lien explicite.
+  [Recoupement indépendant des 13 lots](.temp/pm-analgesia-20270112/recoupement-13.json)
+  sur fichiers. Au total 42 questions, 84 relations distinctes, 30 articles,
+  dix repères directs et 32 de contexte. Les 42 questions sont en ligne.
+  [Assemblage des cinq lots](.temp/pm-analgesia-20270112/LIB-IMPORT.md)
+  à `4115f122` remis à Intégration. 186 tests, 40 nouveaux extraits et
+  douze ancres distinctes contrôlés hors ligne. Les noms des instantanés
+  des lots 10 à 13 suivent les manifestes, sans déduire le préfixe du lot.
+  [42 liens sur chacun des deux accueils](.temp/pm-analgesia-20270112/accueils-8720be26.json)
+  sur la version `8720be26` à 19 h 38. Même ordre et mode conservé à 390 et
+  1 366 px. Registre à `3163ad74` recoupé avec les sept versions sources,
+  55 étapes, dont 20 premières publications à `8720be26`.
+- [x] LIB-P42 · P0 · Pilotage et Médecin · [84 parcours complets](.temp/pm-analgesia-20270112/lib-42-verification/LIB-42-PROD.md)
+  à `3163ad74` entre 19 h 45 et 19 h 51. Toutes les questions depuis
+  [Médecin à 1 366 px](.temp/pm-analgesia-20270112/lib-42-verification/all-physician-3163ad74-1366-fr.json)
+  et [Chercheur à 390 px](.temp/pm-analgesia-20270112/lib-42-verification/all-research-3163ad74-390-fr.json)
+  sans compte. Aucune différence de question, de compilation, d'étape,
+  de résultat ou de repère institutionnel. 168 empreintes d'extraits
+  concordantes. [Vérification des 84 extraits](.temp/pm-analgesia-20270112/lib-42-verification/passages.json)
+  à 42 emplacements de 30 publications après normalisation typographique.
+  [Index filtrable](.temp/pm-analgesia-20270112/lib-42-verification/AlgiaGraph-42.html)
+  vérifié sur téléphone et ordinateur, y compris les 84 liens vers le site,
+  les 84 renvois PMC et les 42 repères. Pour le guide AGA, seule la notice
+  a été contrôlée.
+- [x] LIB-EXT100 · P1 · Extraction · Cent nouvelles questions demandées
+  en parallèle des 42. Sur chaque lot, vérifier les sources originales,
+  les révisions, les populations, les alertes et les recouvrements entre
+  questions. Séparer références de contexte et résultats. Ne compter que
+  les lectures livrées et testées sur les deux accueils. Pendant les
+  déploiements [annoncés par Intégration](.temp/pm-analgesia-20270112/lib-i/avancement.md),
+  poursuivre sur les données enregistrées. Reprendre les appels publics à
+  rythme réduit après réouverture et coordonner chaque campagne de lecture.
+  [Cent questions bilingues](.temp/pm-analgesia-20270112/LIB-EXT-14-23-integration.md)
+  remises en dix lots (14 à 23). 200 nouveaux résultats sur 22 articles,
+  deux résultats du même article par question. Les 31 réponses directes
+  manquantes ont été retrouvées. Les 100 sujets sont en ligne et contrôlés
+  dans les deux catalogues sur `dc30de3a` (LIB-242-RECETTE).
+- [x] LIB-EXT200 · P1 · Extraction · Nouvelle série de cent demandée le
+  27 décembre vers 19 h 30. Exclure les sujets et relations des lots 1 à 23.
+  [Reprise des lots 14 à 33](.temp/pm-analgesia-20270112/lib-i/reprise-14-33.md)
+  avec Intégration. Les 200 réponses directes ont été recoupées.
+  Contrôler le chargement à la demande et les lectures pendant les bascules.
+  [Dix lots 24 à 33](.temp/pm-analgesia-20270112/LIB-EXT-24-33-integration.md)
+  remis sur fichiers, 200 relations et 38 articles. Les 100 réponses propres
+  sont disponibles. Réserves et alertes vérifiées sur copie complète,
+  complétées par les contrôles publics par lot (LIB-242-RECETTE).
+  [Rejeu des 33 lots](.temp/pm-analgesia-20270112/recoupement-33.json)
+  sur fichiers. 242 questions, 484 relations distinctes dans 75 articles
+  en incluant les 42 initiales. Ensemble publié sur `640d44f5` et daté
+  sur `dc30de3a`. Ne pas additionner les effectifs des études.
+- [x] LIB-EXT400 · P1 · Extraction · [Deux cents sujets supplémentaires](.temp/pm-analgesia-20270112/LIB-EXT-34-53-integration.md)
+  des lots 34 à 53 publiés et recoupés sur les 200 réponses des sujets.
+  [Contrôle sur le site](.temp/pm-analgesia-20270112/LIB-EXT-34-53-apres.md).
+  Sept des 59 articles étaient déjà mobilisés dans les 242 questions.
+
+- [x] RCH-UX-01b · P0 · En ligne dans `984ec851`, `demo-20261227-181504`.
+  Réouverture le 27 décembre 2026 à 19 h 17 min 37 s (Paris).
+  `05a85b86c3e54ab1ccd71c99862d35ea5b0c9ff0` après `b45a42ba`.
+  `frontend/src/components/research/TopicGraph.tsx:175` ne proposait aucune
+  piste sur les trois sujets dont le premier groupe mélangeait contexte et
+  résultats. Le lecteur examine les trois groupes visibles et part du premier
+  éligible. Ouverture et retour vérifiés à 19 h 19 sur le site public à 390 px,
+  [Fibromyalgie](https://algiagraph.com/?topic=fibromyalgia) puis « Explorer une
+  piste via Douleur », [Douleur](https://algiagraph.com/?topic=pain) et
+  [Limitations fonctionnelles](https://algiagraph.com/?topic=disability).
+  Frontend seul. Trace `.temp/graphe-defaut/prod-mixed-mobile.log`.
+- [x] RCH-UX-01 · P0 · En ligne le 27 décembre 2026 à 19 h 17 min 37 s
+  (Paris), `984ec851`, `demo-20261227-181504`, contrôle public à 19 h 18.
+  `codex/chercheur-graphe` · `b45a42bad37982dca3ac5edcb9dfb4a6541448cb`
+  sur `a66acb6c` (lots 7, 8 et NICE inclus). `frontend/src/components/research/ResearchTopic.tsx:224`
+  ouvre le graphe par défaut, puis le groupe ou la piste et les sources.
+  Frontend seul, aucune modification des données, droits, calculs ou du schéma.
+  304 tests, TypeScript, ESLint et Vite validés. Chrome public sans compte
+  FR/EN, [graphe de la paire](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia),
+  divergences, « Liste » (48 groupes classés sur 55), deux résultats gardés,
+  synthèse, hypergraphe et retour. Sur téléphone, recherche « fibrom », passage
+  PMC, détour Médecin, retour de la fiche du concept et [sujet sans sélection IA](https://algiagraph.com/?topic=sleep-quality).
+  Sur les 22 sujets à 19 h 20, graphe et piste visibles, deux liens de résultats
+  et un extrait d’article ouvert par sujet. Traces et commandes dans
+  `.temp/pm-analgesia-20270112/RCH-UX-01.md`.
+
+**Objectif produit.** Un clinicien ou chercheur arrivant sans compte ni
+support de réunion peut choisir un besoin, chercher un sujet en français,
+ouvrir une fiche, comprendre ce qui l'étaye et ce qui reste incertain,
+retrouver une méta-analyse et une recommandation quand elles existent,
+puis revenir à la fiche. Expliquer comment et quand chaque lecture a été
+produite, quels changements sont documentés et où la trace s'arrête.
+L'historique public préserve les accès privés et la provenance des auteurs.
+
+**Lecture des chiffres.** Plusieurs résultats peuvent provenir du même
+article ou du même passage. Les 42 lectures comprennent dix repères directs
+et 32 de contexte. Les conditions d'accès dépendent de l'éditeur. Pour le
+guide AGA, seule la notice a été confirmée. [Passages et références](.temp/pm-analgesia-20270112/lib-42-verification/LIB-42-PROD.md).
+
+
+**Point de départ sur le site public, 27 décembre à 17 h 46.** Le graphe
+contient 3 430 sources. Six sélections IA présentent deux résultats chacune.
+Les quatre entrées de soins offrent dix variantes d'exercice. Le
+[relevé anonyme des publications](.temp/pm-analgesia-20270112/coverage-live.json)
+ne renvoie encore aucune fiche du circuit de publication éditoriale.
+Mesurer séparément la disponibilité des lectures IA, des recommandations,
+des fiches publiées et de leur historique. Le nombre de relations ne
+permet pas de conclure à la couverture des besoins médicaux.
+
+- [x] LIB-M · P0 · Médecin · `frontend/src/views/HomeView.tsx:205` à
+  `677018cc`. [Avant modification](.temp/pm-analgesia-20270112/initial-discovery.json),
+  les suggestions de la recherche libre masquent la question préparée.
+  [Recherche des lectures et des exercices](.temp/pm-analgesia-20270112/LIB-M.md)
+  livrée à `8e25f4a3` et intégrée à `d52b33f8`. 69 tests et
+  [28 contrôles FR/EN sur les données publiques](.temp/pm-analgesia-20270112/lib-m-checks.json).
+  Vérification de toutes les recherches en production suivie dans LIB-P.
+- [x] LIB-H · P0 · Recherche · [Historique public](.temp/pm-analgesia-20270112/LIB-H.md)
+  livré sur branche isolée à `6f6b3294`. 164 tests réussis, deux modes et
+  trois tailles contrôlés sur les réponses publiques enregistrées.
+  L'affichage distingue les dates du graphe et de la compilation, ses limites
+  et les alertes. Vérification en production suivie dans LIB-I et LIB-P.
+- [x] LIB-SRC · P0 · Extraction · [Six repères cliniques](.temp/pm-analgesia-20270112/recommandations.json)
+  et [contrôles](.temp/pm-analgesia-20270112/recommandations-controles.json)
+  remis à Intégration. Trois positions directes et trois éléments de
+  contexte recoupés avec les textes officiels. Ces repères sont postérieurs
+  aux sélections. L'accès automatisé au texte complet varie selon l'éditeur.
+- [x] LIB-IDX · P0 · Recherche · `frontend/src/components/research/Journeys.tsx:127`
+  à `677018cc`. Les énoncés institutionnels indexés sont difficiles à retrouver.
+  [Index livré sur branche isolée](.temp/pm-analgesia-20270112/LIB-H-guidance.md)
+  à `0979b7f8`. Six tests ciblés et 24 configurations Chrome. 480 identifiants
+  distincts sur 24 documents dans l'échantillon testé. Contrôle du contexte
+  et de la page liée après assemblage inscrit dans LIB-NEEDS et LIB-P.
+- [x] LIB-EXT · P0 · Extraction et Intégration · Ajouter deux lectures hors
+  accueil, migraine et troubles temporomandibulaires. [Sélections](.temp/pm-analgesia-20270112/medecin-suite.json),
+  [repères EMA et NIH](.temp/pm-analgesia-20270112/recommandations-suite.json)
+  et [contrôles](.temp/pm-analgesia-20270112/controles-suite.json) remis à
+  `d609fe9f`. Pour chaque question, les deux résultats proviennent d'une
+  même revue. Huit [parcours locaux sur le corpus public](.temp/pm-analgesia-20270112/autonomie-local-complet.json)
+  réussis. [Vérification publique](.temp/pm-analgesia-20270112/autonomie-complet.json)
+  à `54798257` après réouverture des écritures. Huit recherches, historique,
+  identifiants de révision et liens vers les 16 passages, accès aux repères
+  et retour Médecin après ouverture de Chercheur, à 390 ou 1 366 px.
+- [x] LIB-EXT2 · P1 · Extraction · Documenter séparément la migraine
+  chronique et l'EM/SFC. [Lectures](.temp/pm-analgesia-20270112/medecin-suite-2.json),
+  [repères](.temp/pm-analgesia-20270112/recommandations-suite-2.json) et
+  [vérifications](.temp/pm-analgesia-20270112/controles-suite-2.json)
+  remis à `9a21a82b`. [Références contrôlées](.temp/pm-analgesia-20270112/recoupement-suites.json).
+  Les deux lectures en ligne à `49b1c6f1` conservent les réserves de population
+  et l'écart de direction du graphe. Voir la recette LIB-P.
+- [x] LIB-EXT3 · P1 · Extraction · Vérifier deux sujets supplémentaires
+  du catalogue, douleur pelvienne chronique masculine et syndrome douloureux
+  régional complexe après AVC. [Sélections](.temp/pm-analgesia-20270112/medecin-suite-3.json),
+  [repères](.temp/pm-analgesia-20270112/recommandations-suite-3.json) et
+  [vérifications](.temp/pm-analgesia-20270112/controles-suite-3.json)
+  remis à `1420ad64`. Deux lectures déployées à `49b1c6f1` avec alertes
+  sur les chiffres de Qin et les limites des associations après AVC.
+- [x] LIB-EXT4 · P1 · Extraction et Intégration · Élargir la recherche à
+  la [lombalgie chronique non spécifique et la spondyloarthrite axiale](.temp/pm-analgesia-20270112/medecin-suite-4.json).
+  [Deux références de contexte](.temp/pm-analgesia-20270112/recommandations-suite-4.json)
+  et [contrôles](.temp/pm-analgesia-20270112/controles-suite-4.json) remis à
+  `8410788d`. Distinguer ces populations des sujets voisins de l'accueil.
+- [x] LIB-EXT5 · P1 · Extraction et Intégration · [Biofeedback et symptômes
+  dépressifs dans la fibromyalgie, acupuncture dans l'endométriose](.temp/pm-analgesia-20270112/medecin-suite-5.json).
+  [Repères de contexte](.temp/pm-analgesia-20270112/recommandations-suite-5.json)
+  et [contrôles](.temp/pm-analgesia-20270112/controles-suite-5.json) remis à `44455e4b`.
+  Montrer les dates de mesure différentes et les discordances de l'article.
+  Tester les deux questions sur l'acupuncture et préserver le lien contextuel
+  vers la fibromyalgie sans y présenter les données d'endométriose.
+- [x] LIB-EXT6 · P1 · Extraction et Intégration · [Deux autres questions
+  sur le syndrome de l'intestin irritable](.temp/pm-analgesia-20270112/medecin-suite-6.json)
+  et [repères](.temp/pm-analgesia-20270112/recommandations-suite-6.json) à
+  `c00cb67a`. [Contrôles des estimations](.temp/pm-analgesia-20270112/controles-suite-6.json).
+  Tester les requêtes de qualité de vie et de symptômes globaux et garder
+  les alertes sur les comparaisons et les effectifs discordants.
+- [x] LIB-EXT7 · P1 · Extraction et Intégration · [TENS et limitations
+  dans la lombalgie, gouttières et ouverture maximale de la bouche](.temp/pm-analgesia-20270112/medecin-suite-7.json).
+  [Deux repères](.temp/pm-analgesia-20270112/recommandations-suite-7.json) et
+  [contrôles](.temp/pm-analgesia-20270112/controles-suite-7.json) à `dbad94c2`,
+  mis en ligne à `a66acb6c`. Réserves sur les chiffres discordants,
+  les témoins communs et les écarts-types estimés conservées. Voir LIB-P22.
+- [x] LIB-EXT8 · P1 · Extraction et Intégration · [Effets indésirables
+  dans la spondylarthrite et retentissement de la fibromyalgie](.temp/pm-analgesia-20270112/medecin-suite-8.json).
+  [Deux repères](.temp/pm-analgesia-20270112/recommandations-suite-8.json)
+  et [contrôles](.temp/pm-analgesia-20270112/controles-suite-8.json) à `a66acb6c`.
+  Populations, échéances, limites et liens vérifiés dans LIB-P22.
+- [x] LIB-ACC · P0 · Extraction et Intégration ·
+  `frontend/src/components/research/StudyGuidance.tsx:71` à `49b1c6f1`.
+  [La navigation automatique](.temp/pm-analgesia-20270112/med-check-publishers.json)
+  a rencontré une protection chez trois éditeurs. Compléter les liens
+  d'origine BSG, ASAS–EULAR et NICE avec un autre accès au même texte ou
+  une notice clairement identifiée, après vérification. [Page 42 du PDF
+  NICE](https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathychronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=42)
+  [retrouvée](.temp/pm-analgesia-20270112/acces-alternatifs.json).
+  À `48c678b`, [quatre liens pour trois documents](.temp/pm-analgesia-20270112/acces-guides.json)
+  vérifiés. Le PDF publié de la BSG, le manuscrit accepté ASAS–EULAR et le
+  PDF officiel du NICE ont leur libellé et leur page dans la version en ligne.
+  Les protections de lecture du NICE varient selon le mode de consultation.
+- [x] LIB-NICE · P1 · Médecin et Intégration · `frontend/src/components/research/StudyGuidance.tsx:31`
+  à `c3dd24ea`. Pour les trois questions avec accès automatisé variable,
+  garder l'original et proposer le texte également disponible dans NCBI
+  Bookshelf pour [NG206](https://www.ncbi.nlm.nih.gov/sites/books/NBK579533/#cha.lt318),
+  [NG65](https://www.ncbi.nlm.nih.gov/sites/books/NBK553609/#lt156) et
+  [CG61](https://www.ncbi.nlm.nih.gov/sites/books/NBK553734/#cha.lt83).
+  [Repères retrouvés](.temp/pm-analgesia-20270112/nice-anchors.json).
+  [Essais publics](.temp/pm-analgesia-20270112/LIB-NICE.md) à `a66acb6c`
+  sur ordinateur FR et mobile EN. Les trois renvois complémentaires
+  ouvrent le premier paragraphe ciblé. L'accès original reste disponible.
+- [x] LIB-P22 · P0 · Pilotage et Intégration · `a66acb6c`, 139 tests,
+  [sept parcours FR à 390 px](.temp/pm-analgesia-20270112/visite-ajouts-a66acb6c-390-fr.json)
+  depuis les 22 choix Médecin. 14 extraits conformes aux empreintes,
+  révisions, articles et accès au graphe retrouvés. [Catalogue éditorial](.temp/pm-analgesia-20270112/coverage-22.json)
+  vérifié sur les 22 sujets et les quatre besoins.
+- [ ] LIB-REV · P1 · Données · `.temp/pm-analgesia-20270112/controles-suite-2.json:107,142`
+  (PMID 31315864, révisions `1560784b` et `6e3152f0`). Les deux directions
+  neutres du graphe divergent des [estimations de la publication](https://bmjopen.bmj.com/content/9/7/e027953).
+  Garder cette différence visible et documenter la revue de ces relations
+  avant toute nouvelle révision, sans modifier la publication d'origine.
+  Même vérification pour les deux relations de l'étude sur l'endométriose
+  (PMID 38033648, `.temp/pm-analgesia-20270112/controles-suite-5.json:108,143`).
+- [x] LIB-P18 · P0 · Pilotage · [Six lectures supplémentaires](.temp/pm-analgesia-20270112/recoupement-suites.json)
+  ajoutées à la branche commune à `5f8a7119`. [117 tests ciblés](.temp/pm-analgesia-20270112/lib-i/lib18-final.log).
+  [Contrôle public à `c3dd24ea`](.temp/pm-analgesia-20270112/LIB-18-PROD.md).
+  Dix-huit historiques, sept empreintes de compilation, 36 extraits recalculés.
+  [Parcours au clavier](.temp/pm-analgesia-20270112/catalogue-18.json),
+  [quatre liens PDF complémentaires et six nouvelles recherches](.temp/pm-analgesia-20270112/autonomie-extensions.json),
+  [intitulés et filtre Acupuncture × Fibromyalgie](.temp/pm-analgesia-20270112/contexts.json)
+  contrôlés. Les 22 articles ont été retrouvés. Pour les documents complémentaires,
+  douze liens principaux et trois PDF supplémentaires ont répondu dans Chrome.
+  Pour les trois questions NICE, le navigateur de test n'a pas ouvert les documents.
+  [Contrôle distinct des PDF officiels](.temp/pm-analgesia-20270112/acces-nice.json)
+  réussi sur les trois textes aux paragraphes attendus, NG206 p. 42,
+  NG65 p. 20 et CG61 p. 16. L'accès peut dépendre de l'éditeur.
+- [x] LIB-HTTP · Pilotage et Intégration · `frontend/src/views/HomeView.tsx:96`
+  à `c3dd24ea`. Un HTTP 502 transitoire sur les termes d'endométriose en
+  test. [Quatre nouveaux contrôles](.temp/pm-analgesia-20270112/termes-public.json)
+  réussis et [diagnostic des journaux](.temp/pm-analgesia-20270112/lib-i/avancement.md)
+  avec 21 réponses 200 pour ces termes, aucun 502 retrouvé côté API.
+  Cause indéterminée. Si récidive, relever date, chemin et réponse du proxy.
+- [x] LIB-ANCRE · P0 · Intégration · `frontend/src/views/SourceDetailView.tsx:113`
+  à `c3dd24ea`. Sur mobile, la cible HAS R.106, bien sélectionnée, sort de
+  l'écran après chargement de la liste des relations. Stabiliser le défilement
+  et vérifier l'arrivée sans geste manuel en français et anglais.
+  Correctif `94a99ffd` et [38 tests](.temp/pm-analgesia-20270112/lib-i/lib-anchor2.log).
+  [Mesure sur le site rouvert](.temp/pm-analgesia-20270112/ancre.json)
+  à 375 px en français, 390 px en anglais et 1 366 px en français.
+  La [cible R.106](.temp/pm-analgesia-20270112/ancre-375-fr.png) reste visible
+  sans geste manuel. Les deux liens officiels NG65 ont été retrouvés.
+- [x] LIB-I · P0 · Intégration · Réunir les contributions sur la version
+  commune à partir de `aa2fcf58`. Tester liens directs, retours, alertes,
+  changement de révision et anciennes entrées. Déployer les incréments
+  significatifs et vérifier le comportement public. Première livraison
+  `54798257`, huit lectures, 227 tests. Deuxième version `49b1c6f1`,
+  douze lectures et quatre parcours par besoin, [304 tests](.temp/pm-analgesia-20270112/lib-i/lib12.log)
+  et [89 tests ciblés après ajustement](.temp/pm-analgesia-20270112/lib-i/lib12-check.log).
+  Les vérifications des autres sessions
+  sur le serveur s'interrompent pendant chaque bascule.
+- [x] LIB-P · P0 · Pilotage · [Recette sur le site sans compte](.temp/pm-analgesia-20270112/LIB-TOUTES-PROD.md)
+  à `49b1c6f1`. Douze questions ouvertes et douze historiques consultés,
+  24 empreintes d'extraits concordantes, 19 emplacements vérifiés dans
+  16 publications originales. [Parcours mobile complet](.temp/pm-analgesia-20270112/LIB-H-prod.md)
+  et [vidéo de 74 secondes](.temp/pm-analgesia-20270112/lib-h/prod-mobile/acupuncture-medecin.mp4).
+  Les trois accès institutionnels à compléter relèvent de LIB-ACC.
+- [x] LIB-LABEL · P0 · Médecin · `frontend/src/views/HomeView.tsx:242`
+  à `49b1c6f1`. Une question trouvée par « acupuncture » peut s'afficher
+  sans nom de pathologie si le moteur ne propose pas son entité. Afficher
+  le sujet localisé pour chaque question et distinguer les populations.
+  Vérifier la lisibilité FR/EN sur mobile sans modifier les sélections.
+  [Remise](.temp/pm-analgesia-20270112/LIB-LABEL.md) à `fe1790b1`. Intégré
+  à `19e37ce2` après 55 tests et [essais locaux](.temp/pm-analgesia-20270112/lib-label-checks.json).
+- [x] LIB-KIND · P1 · Recherche · `frontend/src/components/source-detail/SourceRelationsSection.tsx:162,237,302`
+  à `49b1c6f1`. La fiche HAS R.106 affiche le code « other ». Localiser le
+  libellé de la cible, du groupe et de la relation, sans changer les données.
+  [Remise à Intégration](.temp/pm-analgesia-20270112/LIB-KIND.md) à `9e49776f`
+  après 22 tests ciblés. Intégré à `c3dd24ea`.
+  [Cible R.106 vérifiée](.temp/pm-analgesia-20270112/source-R106.png) en ligne.
+  Le positionnement initial est suivi à part dans LIB-ANCRE.
+- [x] LIB-TERMS · P1 · Recherche · `frontend/src/components/source-detail/SourceRelationsSection.tsx:339,351`
+  à `c3dd24ea`. Le [détail de R.106](.temp/pm-analgesia-20270112/lib-h/kind/fr-target.png)
+  affiche les identifiants anglais des concepts et des rôles comme
+  « fibromyalgia (Condition) » et « acupuncture (Target) ». Réutiliser
+  les noms localisés du graphe et traduire les rôles connus. Préserver
+  l'énoncé source, les liens, les ancres et la filiation des concepts.
+  [Version locale](.temp/pm-analgesia-20270112/LIB-TERMS.md) `619d4d87`,
+  41 tests. [Liens et centrage contrôlés à 390 px](.temp/pm-analgesia-20270112/LIB-TERMS-selection-prod.md).
+- [x] LIB-REPERE · P1 · Recherche · `frontend/src/components/source-detail/SourceRelationsSection.tsx:301,323`
+  à `12345dff`. « Autre relation » et « Demandée depuis la trace des preuves »
+  ne disent pas quel passage est ouvert. Donner le repère du document et
+  signaler la sélection, sans attribuer un repère manquant. Vérifier la
+  source R.106 à partir de la fiche acupuncture sur téléphone.
+  [Libellés de sélection](.temp/pm-analgesia-20270112/LIB-TERMS-selection.md)
+  à `635fb807`, intégrés à `9bf987ff`. Vérifier « Votre sélection », le
+  numéro et la page du guide en plus des deux concepts.
+  [R.106 sur le site](.temp/pm-analgesia-20270112/lib-h/selection-prod/13-source.png)
+  à `984ec851`. Les anciens libellés ont disparu, références et liens vérifiés.
+- [x] LIB-TOUTES · P0 · Médecin · `frontend/src/views/HomeView.tsx:93`
+  à `54798257`. L'accueil montre six sujets. Les autres questions
+  documentées supposent d'en connaître les termes. Donner un accès
+  visible à l'ensemble des questions depuis Médecin, sans saisir de mot,
+  en gardant les six entrées et le classement du corpus. Tester à partir
+  du catalogue intégré en français et anglais, au clavier et sur mobile.
+  [Composant](.temp/pm-analgesia-20270112/LIB-TOUTES.md) livré à `450e39dc`
+  avec 40 tests et [essais sur données enregistrées](.temp/pm-analgesia-20270112/lib-toutes-checks.json).
+  [Douze questions distinctes et ouverture au clavier](.temp/pm-analgesia-20270112/catalogue.json)
+  sur le site public à `49b1c6f1`, mobile FR et ordinateur EN.
+- [x] RCH-UX-04 · **En ligne et vérifié le 27 décembre 2026 à 18 h 23** ·
+  Fusion `7e3d02cd`, [livraison LIB-I](.temp/pm-analgesia-20270112/lib-i/avancement.md)
+  `49b1c6f13bf03e594f6482201fde25451fc67599` · `demo-20261227-171858`,
+  publiée à 18 h 20 min 10 s, réouverture à 18 h 21 min 14 s (Paris).
+  [Contrôle anonyme du site](.temp/point-chercheur-27/verification-site.log)
+  à 390 et 1 366 px, [fiche mobile](.temp/point-chercheur-27/public-fiche-390.png)
+  et [Mon graphe](.temp/point-chercheur-27/public-graphe-1366.png).
+  [Remise à Intégration](.temp/pm-analgesia-20270112/RCH-UX-04.md) ·
+  `codex/chercheur-continuite` à `be0ccdbdf60db6c5bf3e337908da2f4b35d6d16b`
+  (correctif `82574d147f10011497b310a9298fb68180bc4c5b` puis retrait de deux
+  imports inutilisés). Base `d52b33f8`, fusion simulée sans conflit avec
+  `54798257`. 332 tests ciblés réussis et [parcours des six questions](.temp/point-chercheur-27/liens-82574.log).
+  Après le retrait des imports, ESLint passe sur les treize fichiers et
+  les 33 tests des vues concernées passent de nouveau. Build identique.
+  Frontend seul, aucune modification de données, d’API, de droits ou de
+  calcul. Les [contrôles locaux](.temp/point-chercheur-27/verif-82574.log)
+  et publics concordent. Vérifications effectuées sans compte.
+  - Sur `677018cc`, `frontend/src/components/research/StudyPanel.tsx:24` perdait
+    la recherche. [Saisir « fibrom »](https://algiagraph.com/), ouvrir le sujet,
+    examiner le résultat 1, revoir la paire et changer de concept. La saisie demeure.
+  - `frontend/src/components/research/ResearchTopic.tsx:96` ouvrait la fiche sans
+    retour. Depuis [la paire](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia),
+    visiter les quatre onglets de « Fiche du concept » puis « Retour à l’exploration ».
+    La paire et la requête sont conservées. `frontend/src/components/layout/Navbar.tsx:58`
+    précise la lecture, « Mon graphe » et les actions éditoriales. Depuis une
+    source ou « Mon graphe », la reprise restitue la branche et ses deux résultats.
+  - À 390 px les groupes de synthèse et de désaccords débordaient de 32 et 62 px.
+    Aucun débordement constaté après correction. Libellé de confiance en français dans
+    `frontend/src/components/synthesis/SynthesisRelationsSection.tsx:80` et
+    `frontend/src/components/disagreements/DisagreementsGroupsSection.tsx:167`.
+- [ ] RCH-UX-05 · Recherche libre · `backend/app/services/search_service.py:131`
+  et `frontend/src/views/HomeView.tsx:79` à `677018cc`. Dans le lecteur en
+  français, « fibrom » suggère « Fibromyalgia » pour la même entité que la
+  carte « Fibromyalgie ». Résoudre le nom d’affichage dans la langue active
+  lors de la requête groupée de suggestions. Garder l’identifiant et le terme
+  apparié, vérifier les synonymes et les résultats sans libellé traduit.
+- [x] RCH-UX-06 · Découverte des sujets · `frontend/src/views/HomeView.tsx:141`
+  à `49b1c6f1`. Six des douze questions étudiées supposent de connaître
+  les termes de recherche côté Chercheur. Réutiliser la liste dépliable
+  de LIB-TOUTES pour les autres questions dans la lecture active, avec
+  des liens directs vers le sujet. Préserver les six rangs, la recherche
+  libre et le graphe complet. Vérifier la navigation au clavier et sur mobile.
+  [Remis à Intégration](.temp/pm-analgesia-20270112/RCH-UX-06.md) à `e4e39201`,
+  49 tests et 32 contrôles Chrome locaux. Intégré sur branche à `457f279a`.
+  [Accueil sur les deux appareils](.temp/pm-analgesia-20270112/LIB-22-DEUX-PROD.md)
+  à `984ec851`. Le graphe est accessible après chacun des 22 choix Chercheur.
+
+**[Couverture documentaire sur les 42 questions et la douleur chronique](.temp/pm-analgesia-20270112/coverage-unified-42.json).**
+Vingt des 42 sujets de lecture ne présentent pas d'énoncé institutionnel
+indexé dans l'instantané du graphe. Les liens vers un guide complémentaire
+restent distincts de l'indexation de ses passages. [Détail du premier
+ensemble](.temp/pm-analgesia-20270112/coverage-unified-22.json) ci-dessous.
+Comptage des sources distinctes par sujet à partir des réponses du graphe
+public du 27 décembre. La colonne « Méta-analyses » compte les sources ayant
+au moins un résultat classé `meta_analysis`. La colonne suivante exige en
+plus une transcription rattachée à l'article sans indicateur d'ambiguïté
+(`transcription_ref.article`). Même définition sur les vingt-trois lignes.
+Les énoncés institutionnels incluent
+les documents d'information. Ne pas additionner ces lignes ni les assimiler
+à des lectures publiées ou à autant d'essais indépendants.
+
+| Sujet | Sources | Méta-analyses | Avec passage localisé | Énoncés institutionnels indexés |
+|---|---:|---:|---:|---:|
+| Fibromyalgie | 463 | 308 | 22 | 172 |
+| Douleur | 905 | 724 | 48 | 2 |
+| Endométriose | 340 | 335 | 59 | 0 |
+| Syndrome de l'intestin irritable | 349 | 344 | 42 | 46 |
+| Spondylarthrite ankylosante | 215 | 213 | 36 | 0 |
+| Douleur lombaire chronique | 229 | 193 | 18 | 52 |
+| Troubles temporomandibulaires | 169 | 161 | 15 | 13 |
+| Migraine | 84 | 73 | 12 | 5 |
+| Migraine chronique | 61 | 53 | 8 | 5 |
+| Douleur chronique | 106 | 29 | 0 | 206 |
+| Encéphalomyélite myalgique / syndrome de fatigue chronique | 62 | 56 | 13 | 0 |
+| Prostatite chronique et syndrome douloureux pelvien chronique | 29 | 28 | 6 | 1 |
+| Syndrome douloureux régional complexe | 39 | 30 | 1 | 9 |
+| Lombalgie chronique non spécifique | 96 | 93 | 13 | 0 |
+| Spondyloarthrite axiale | 51 | 50 | 8 | 0 |
+| Dépression | 178 | 148 | 14 | 2 |
+| Acupuncture | 110 | 91 | 16 | 11 |
+| Qualité de vie | 215 | 141 | 14 | 3 |
+| Symptômes globaux du syndrome de l'intestin irritable | 76 | 76 | 20 | 0 |
+| Limitations fonctionnelles | 197 | 149 | 16 | 1 |
+| Ouverture maximale de la bouche | 70 | 70 | 11 | 0 |
+| Événements indésirables | 252 | 220 | 34 | 2 |
+| Exercice thérapeutique | 57 | 48 | 5 | 0 |
+
+**Suite produit, ouverte en parallèle.** Préserver les parcours déjà
+disponibles. Le critère de succès pour une visite libre est de pouvoir
+répondre à ces questions sur une fiche choisie par le visiteur.
+
+1. Quelle population et quel besoin concernent les résultats ?
+2. Quel passage et quelle version de chaque étude justifient le résumé ?
+3. Quelle recommandation a effectivement servi à la fiche, et laquelle
+   a été ajoutée pour situer les résultats ?
+4. Qu'est-ce qui a changé depuis la lecture précédente et pourquoi ?
+
+- [ ] LIB-COV · P0 · Données · Compléter l'indexation des recommandations
+  pour l'endométriose et la spondylarthrite. Distinguer les liens de
+  contexte de LIB-SRC des énoncés effectivement intégrés au graphe.
+  Contrôler les droits de reprise, les passages, les versions et les doublons.
+  [Examen des trois instantanés](.temp/pm-analgesia-20270112/LIB-COV.md)
+  et [contrôles](.temp/pm-analgesia-20270112/LIB-COV-checks.json) terminés.
+  Aucun énoncé institutionnel indexé dans ces résultats. ESHRE et ASAS–EULAR
+  restent des liens de contexte. Le manuscrit accepté est déjà accessible
+  page 11. Ne pas dupliquer ces liens ni ajouter des extraits non autorisés.
+  L'indexation scientifique et sa vérification restent à mener.
+- [x] LIB-NEEDS · P0 · Médecin · `frontend/src/components/research/PhysicianPathways.tsx:84`
+  à `677018cc`. Les recherches de besoin ramènent les quatre exercices.
+  Distinguer cas fictifs et [entrées documentaires réelles](.temp/pm-analgesia-20270112/besoins.json).
+  Tester le dépistage FiRST (HAS R.6), l'activité physique (R.30 et 31),
+  les niveaux de recours (points 8 et 9) et le suivi (R.28). Livrer les
+  accès documentaires avec LIB-IDX. [Remise Médecin](.temp/pm-analgesia-20270112/LIB-NEEDS.md)
+  à `5509f525`, 79 tests ciblés et [42 contrôles de navigation](.temp/pm-analgesia-20270112/lib-m-needs.json).
+  [Trajets sur la version assemblée](.temp/pm-analgesia-20270112/lib-i/local-lib-m12-375-needs.json).
+  Le message de `frontend/src/components/research/Journeys.tsx:163` à
+  `7e3d02cd` pouvait contredire l'index. Le libellé porte maintenant sur
+  les exercices. [Huit vérifications publiques](.temp/pm-analgesia-20270112/besoins-live.json)
+  à `49b1c6f1`, saisie libre, quatre contextes, liens partagés, six couples
+  relation / page HAS et retours à la recherche à 390 et 1 366 px.
+- [x] LIB-VERS · P0 · Recherche · Étendre l'historique aux changements
+  successifs d'une lecture IA et, séparément, de fiches éditoriales.
+  Distinguer une source corrigée, une sélection modifiée et un repère
+  ajouté. Présenter l'avant et l'après, la date et le motif public
+  disponibles. Rendre explicite l'absence de version antérieure connue.
+  Tester sur copie isolée le retrait et la comparaison de deux éditions,
+  sans publier un brouillon ou une identité privée pour la démonstration.
+  Déployés dans LIB-VERS-A et B. Le contrôle sur une série éditoriale
+  réelle, conditionné à sa publication, reste suivi dans LIB-EDITION.
+
+**Objectif de la réunion.**
+Proposer aux cliniciens-chercheurs de choisir une question pilote, un relecteur,
+un modèle de fiche et une date de retour.
+Montrer comment DoloClic pourrait récupérer des données d'AlgiaGraph.
+Le format de reprise et le gain de temps restent à évaluer avec ANALGESIA.
+
+### Démonstration sur les six sujets en tête du site
+
+**P0 · 27 décembre · Demande de Thibaut.** En partant d'[AlgiaGraph](https://algiagraph.com),
+choisir un sujet, lire la question et ses limites côté Médecin, retrouver le
+même résultat côté Chercheur et ouvrir son emplacement dans la publication.
+Pour la discussion avec DoloClic, distinguer les données réutilisables de
+leur interprétation. L'exercice HAS et la relecture privée restent séparés.
+
+Périmètre relevé en navigation anonyme dans les deux modes, dans l'ordre du
+site public. Les nombres sont ceux des relations affichées à l'accueil,
+sans décompte d'études indépendantes. Revoir la liste à chaque répétition.
+
+| Sujet | Relations | Accès au corpus |
+|---|---:|---|
+| Fibromyalgie | 4 190 | [Médecin](https://algiagraph.com/?topic=fibromyalgia&mode=physician) · [Chercheur](https://algiagraph.com/?topic=fibromyalgia) |
+| Douleur | 3 259 | [Médecin](https://algiagraph.com/?topic=pain&mode=physician) · [Chercheur](https://algiagraph.com/?topic=pain) |
+| Endométriose | 2 418 | [Médecin](https://algiagraph.com/?topic=endometriosis&mode=physician) · [Chercheur](https://algiagraph.com/?topic=endometriosis) |
+| Syndrome de l'intestin irritable | 2 287 | [Médecin](https://algiagraph.com/?topic=irritable-bowel-syndrome&mode=physician) · [Chercheur](https://algiagraph.com/?topic=irritable-bowel-syndrome) |
+| Spondylarthrite ankylosante | 2 186 | [Médecin](https://algiagraph.com/?topic=ankylosing-spondylitis&mode=physician) · [Chercheur](https://algiagraph.com/?topic=ankylosing-spondylitis) |
+| Douleur lombaire chronique | 1 600 | [Médecin](https://algiagraph.com/?topic=chronic-low-back-pain&mode=physician) · [Chercheur](https://algiagraph.com/?topic=chronic-low-back-pain) |
+
+- [x] JAN-DATA-0 · Pilotage · Vérifier les six liens de chaque accueil sur
+  la production dans Chrome, sans compte. Les sujets du site de développement
+  diffèrent. Ne pas s'en servir comme liste de référence.
+- [x] JAN-DATA-R · Recherche · [Douze résultats et leurs sources](.temp/pm-analgesia-20270112/recherche.json)
+  vérifiés dans Chrome et dans les articles, relevé `2d8d087c`. Les fichiers
+  XML consultés diffèrent des copies indexées, le texte des passages coïncide.
+- [x] JAN-DATA-M · Extraction · [Six lectures Médecin en français et anglais](.temp/pm-analgesia-20270112/medecin.json)
+  compilées par IA. Douze références revérifiées, relevé `4ba08ad`.
+- [x] JAN-DATA-I · Intégration · [Version publique et contrôles](.temp/pm-analgesia-20270112/integration.md).
+  Les six questions de l'accueil mènent aux deux lectures. Le panneau se
+  désactive si les révisions ou les passages ne correspondent plus.
+  1 376 tests serveur et 185 tests d'interface réussis avant la bascule.
+  En production, 36 vérifications des passages (français à 390 et 1 366 px,
+  anglais à 320 px), 50 essais HAS et 10 contrôles d'accès privé réussis.
+- [x] JAN-DATA-P · Pilotage · [Guide de réunion](C:/Users/thiba/OneDrive/Documents/ChatGPT/HyphaGraph/ANALGESIA-2027-01-12/08-Presentation/Ouvrir.html)
+  et [six fiches PDF](C:/Users/thiba/OneDrive/Documents/ChatGPT/HyphaGraph/ANALGESIA-2027-01-12/08-Presentation/09-Parcours/Six-questions.pdf).
+  Les deux lectures concordent sur 12 identifiants, estimations, bornes
+  et révisions. Le ZIP local du 27 décembre contient 25 fichiers vérifiés
+  après extraction. En mode hors connexion, 24 liens locaux, 18 vues à
+  390 et 1 366 px, six JSON et six pages imprimées contrôlés.
+- [ ] JAN-DATA-D · Pilotage · La copie Google Drive privée ne contient
+  pas encore les six parcours. Le contrôle automatique a refusé le
+  remplacement du ZIP sans accord explicite. Accord demandé à Thibaut.
+  Utiliser entre-temps l'archive du dossier local, empreinte SHA-256
+  `6646b70a1a42d3fb6fb5af08072e7c17ab0234272a3d903b704736eb3530dcec`.
+- [x] JAN-DATA-S · Pilotage · [Essai anonyme de la production](.temp/pm-analgesia-20270112/acceptance-prod.json)
+  le 27 décembre à partir de 17 h 35, heure de Paris. Les six questions de
+  l'accueil et les textes Médecin concordent avec le support. Les douze
+  résultats côté Chercheur renvoient aux passages attendus. Révisions des
+  sources et résultats, empreintes des extraits et de la compilation IA,
+  liens du correctif et de la rétractation, retour Médecin contrôlés dans
+  Chrome à 390 et 1 366 px. Les appareils physiques restent à tester.
+
+**Points à montrer.** Les douze relations sélectionnées sont dans
+le corpus et les dix articles archivés contiennent les passages attendus.
+Deux paires proviennent chacune d'une seule méta-analyse. Signaler l'échéance
+à relire de Zheng et Zhou (tableaux 1 et 2) et l'écart entre le classement
+du graphe et le résultat BASDAI contre soins habituels de Gravaldi (§ 3.3.1).
+Le [correctif Kim](https://pubmed.ncbi.nlm.nih.gov/42577540/) vise des sous-groupes.
+Les figures 3 de Yang et 2 de Petrucci incluent le même [essai rétracté](https://pubmed.ncbi.nlm.nih.gov/38393296/).
+Garder la lombalgie pour la traçabilité, sans déduire une efficacité.
+
+**Relecture des données du graphe.** Les limites sont déjà intégrées aux
+fiches. Archiver la version utilisée pour la répétition et poursuivre les
+corrections traçables. Rejouer les sélections concernées après toute révision.
+Repères dans `frontend/src/components/research/studySelections.json` à
+`677018cc` sur la branche d'intégration.
+
+- [ ] JAN-REV-01 · Ligne 24, PMID 35140516. Les délais ne partent pas tous
+  de la dernière séance. Revoir la provenance du champ temporel avec le
+  tableau 1, conserver la valeur du tableau 2 et tracer le motif.
+- [ ] JAN-REV-02 · Ligne 144, PMID 35624957. Vérifier le nombre de séances
+  des quatre essais douleur (10 à 15) séparément de la revue (10 à 16)
+  dans le tableau 1 et la figure 3 avant de préciser le champ du graphe.
+- [ ] JAN-REV-03 · Ligne 368, PMID 35052296. Le groupe I est classé neutre
+  malgré l'écart rapporté. Conserver les deux effectifs concurrents
+  (629 dans le résumé, 1 246 au § 3.3.1), vérifier la figure 3 et soumettre
+  la polarité et l'effectif à relecture sans modifier le groupe II.
+- [ ] JAN-REV-04 · Lignes 454 et 488, PMID 35345623 et 35010319.
+  Les deux analyses incluent l'essai rétracté PMID 23328343. Conserver le
+  lien vers l'avis PMID 38393296 hors sélection guidée, y compris à la
+  reprise des relations. Ne pas traiter les deux estimations comme indépendantes.
+
+**Critères de passage.** Montrer l'origine IA sans validation humaine
+dès le premier écran et sur les copies. Lier chaque chiffre à sa population,
+son unité, son critère, son échéance si précisée, son article et ses révisions.
+Expliciter les informations manquantes, désaccords et limites de comparaison.
+Ne pas transformer un résultat de recherche en prescription, attribuer une
+validation à un humain ni présenter la sélection comme une revue exhaustive.
+
+### Mise en ligne du prototype
+
+**Décision de Thibaut du 27 décembre 2026.** Il évalue le prototype sur
+[algiagraph.com](https://algiagraph.com). Déployer dès qu'un changement
+significatif est intégré et vérifié, y compris pendant la préparation
+d'ANALGESIA. La répétition fixe un scénario et une copie de secours.
+Elle ne gèle pas le site. Le report au 13 janvier est annulé.
+
+- Un changement est significatif si Thibaut peut évaluer un nouveau parcours,
+  une amélioration visible, une correction de comportement ou un changement
+  de résultat. Les seuls travaux de documentation ou de test restent hors ligne.
+- Dès les contrôles ciblés réussis, transmettre à Intégration le commit exact,
+  le parcours à vérifier et les effets sur les données. Intégration assure
+  la mise en ligne dans la foulée, une seule bascule à la fois, selon le
+  [guide de déploiement](docs/DEPLOY.md#day-to-day-process).
+- Consigner sur la tâche le statut en production, le commit, le tag, l'heure,
+  la vérification publique et le lien à essayer. Si la mise en ligne bloque,
+  garder la livraison ouverte, signaler la cause et reprendre dès sa résolution.
+  Le déploiement du logiciel laisse les brouillons et les décisions de
+  publication des fiches sous le contrôle de leurs auteurs.
+
+**Coordination.** Chacun annonce le résultat visé, les fichiers partagés
+et la vérification prévue. Livrer par étapes testables. Continuer les
+travaux utiles autorisés, y compris en dehors du parcours du 12 janvier.
+Signaler immédiatement tout incident de sécurité, de perte de données ou
+de provenance. Les protections existantes restent en vigueur.
+
+### Suivi des missions
+
+**27 décembre · Catalogue en production.** `7e7f7328` depuis 21 h 51 min 45 s.
+442 questions datées, dont les 200 ajouts du soir.
+Sur [l'accueil Médecin](https://algiagraph.com/?mode=physician), les six
+premières questions sont visibles sans recherche. On peut aussi chercher
+[migraine](https://algiagraph.com/?topic=migraine&mode=physician) ou
+[troubles temporomandibulaires](https://algiagraph.com/?topic=temporomandibular-disorder&mode=physician).
+Autre entrée vérifiée au-dessus de la liste, [acupuncture et fibromyalgie](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia).
+Les groupes de résultats et divergences côté Chercheur renvoient à une
+[lecture Médecin](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia&mode=physician)
+avec les liens HAS R.106 (page 30) et argumentaire (page 172). Pour les
+exercices distincts, ouvrir le [guide Médecin](https://algiagraph.com/about/physician)
+puis [Orienter](https://algiagraph.com/?mode=physician&care=referral).
+
+| État et responsable | Dernier résultat vérifié | Travail en cours |
+|---|---|---|
+| Intégration · `codex/december-ux-integration` | `7e7f7328`, accès rétablis. Restauration de contrôle conforme, publication suivante reportée. | Vérifier la marge mémoire et la reprise avant toute bascule. |
+| Recherche | [Piste via Douleur](.temp/pm-analgesia-20270112/LIB-RAPIDE-442-PROD.md) ouverte en 0,92 s puis 0,28 s sur deux essais. | Vérifier le gain du premier affichage sur le site. |
+| Historique et sources | [455 événements sur neuf versions](.temp/pm-analgesia-20270112/registre-7e7f7328.json). | Contrôler la prochaine édition publique réelle. |
+| Médecin | [442 choix par espace](.temp/pm-analgesia-20270112/lib-i/catalogue-442-7e7f7328.json), quatre besoins et six passages HAS. | Suivre les accès institutionnels et les avis sur les études. |
+| Extraction | Les 400 résultats des 200 ajouts correspondent aux réponses des 200 sujets. | Suivre les repères institutionnels et divergences, LIB-COV et LIB-REV. |
+| Pilotage · `codex/evidence-workbench-ux` | [Traçabilité des résultats](.temp/pm-analgesia-20270112/pm-trace-7e7f7328-53.json) vérifiée. | Coordonner les livraisons et les parcours anonymes. |
+
+**Périmètre des vérifications**
+
+- **[Filtre du catalogue](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `34e40194`, tag `demo-20261227-185340`, mise en ligne à 19 h 54 min 47 s
+  de Paris. 113 tests, huit parcours ciblés, contenu inchangé depuis
+  `3163ad74`. Contrôle sans compte des 42 choix et de la saisie rapide,
+  « migraine » (10), « TMD » (3), « erenumab », liste vide, effacement et
+  fermeture à 390 et 1 366 px. Les 40 tables concordent.
+- **[Dates et retour filtré](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `3163ad74`, tag `demo-20261227-184213`, mise en ligne à 19 h 43 min 19 s
+  de Paris. 118 tests. 55 événements sur sept versions sources, 22 chronologies
+  inchangées et 20 premières publications à 19 h 36 min 34 s.
+- **[Catalogue des 42](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `8720be26`, tag `demo-20261227-183441`, mise en ligne à 19 h 36 min 34 s
+  de Paris. 216 tests, [contrôles ciblés](.temp/pm-analgesia-20270112/lib-i/public-42-390.json)
+  et [deux accueils publics](.temp/pm-analgesia-20270112/accueils-8720be26.json).
+- **[Graphe, historiques et retour](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `984ec851`, tag `demo-20261227-181504`, mise en ligne à 19 h 16 min 12 s
+  de Paris. Restauration contrôlée, 40 tables concordantes, 111 tests API et
+  139 tests frontend. [44 visites](.temp/pm-analgesia-20270112/LIB-22-DEUX-PROD.md).
+- **[22 lectures et accès NICE](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `a66acb6c`, tag `demo-20261227-175425`, en ligne à 18 h 55 min 30 s
+  de Paris. Restauration isolée, quatre comparaisons des 40 tables conformes.
+- **[Centrage et accès à NG65](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `94a99ffd`, tag `demo-20261227-174252`, réouverture à 18 h 44 min 57.
+  [R.106](https://algiagraph.com/sources/3fdb6ec1-6e6e-417c-8579-7653a5743e52?relation=2114cb1a-3258-49ad-b531-7adda8820070#relation-2114cb1a-3258-49ad-b531-7adda8820070)
+  et [spondyloarthrite axiale](https://algiagraph.com/?mode=physician&topic=axial-spondyloarthritis)
+  vérifiées après réouverture. Même corpus et mêmes dix-huit questions.
+- **[Troisième déploiement](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `c3dd24ea`, tag `demo-20261227-173302`, à 18 h 34 min 10.
+  Dix-huit questions, distinction des populations, quatre liens supplémentaires
+  et traduction dans le détail des sources. Sauvegardes contrôlées,
+  restauration isolée et données des 40 tables concordantes. Révision 065.
+- **[Deuxième déploiement LIB-I](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `49b1c6f1`, tag `demo-20261227-171858`, à 18 h 20 min 10.
+  Douze questions, index des recommandations, liens par besoin, historique
+  et retour aux filtres. Sauvegarde restaurée à part, 40 tables inchangées.
+- **[Premier déploiement LIB-I](.temp/pm-analgesia-20270112/lib-i/avancement.md)**
+  · `54798257`, tag `demo-20261227-170655`, à 18 h 08 min 01.
+  227 tests et huit parcours sur mobile public. Sauvegarde restaurée à part,
+  données des 40 tables identiques, révision 065 et droits d'accès préservés.
+  [Recherche mobile anonyme](.temp/pm-analgesia-20270112/extended-discovery.json)
+  après réouverture des écritures. Huit questions retrouvées sur huit.
+  Chacun des quatre besoins amène à l'exercice correspondant. Le complément
+  vers les passages des recommandations est suivi dans LIB-NEEDS.
+- **Déploiement public JAN-DATA-I** · Passage de 064 à 065. Restauration
+  testée en environnement isolé. Les empreintes des 40 tables concordent
+  avant et après migration, y compris les 3 430 sources et les 27 140
+  relations. Aucune modification du graphe ni validation de fiche.
+  Le site de développement protégé reste sur `b6f58e81` en 064.
+- **Intégration** · [Guide sur dev protégé](https://dev.algiagraph.com/about/physician),
+  schéma 064. Les 39 tables antérieures ont conservé leurs données. Dix
+  parcours illustratifs vérifiés, accès privés protégés. Les publications
+  et retraits ont été testés sur copie isolée. Aucune fiche publiée sur dev.
+  La démo publique et ses données restent distinctes.
+- **Déploiement public UX-DEC-23** · `b6f58e81` sur `algiagraph.com`.
+  Restauration de la sauvegarde 058 testée sur copie isolée. Les 36 tables
+  antérieures ont conservé leurs données après passage à 064. Les 50 essais
+  Médecin et le parcours Recherche ont réussi. Liens ci-dessus revérifiés
+  dans Chrome à 390 et 1366 px, en lecture seule.
+  [Relevé de la bascule](.temp/workbench/december-ux-integration/docs/DEPLOY_064.md#résultat-de-la-bascule)
+  · 27 140 relations conservées en base, dont 26 713 affichées à l'accueil
+  après filtrage des révisions courantes, confirmées et non rejetées.
+- **Recherche** · Sur instance isolée à `b9d3f12a`, la correction reste privée
+  avant soumission. Le relecteur retrouve l'original, la nouvelle échéance,
+  le tableau 1 et l'avis précédent. L'estimation du tableau 2 est inchangée.
+  Dix captures intégrées à `.temp/workbench/core/ALG-CORE-32-mobile.html`
+  (relevé `126d4998`). Le commit fait partie de 064. La soumission mobile
+  a été rejouée sur 059 avec des comptes de test, pas sur le serveur partagé.
+- [x] **ALG-CORE-35 · Intégration de la relecture** · `70d0d82e` intégré via
+  `6e9270ab` dans `677018cc`. Migration `065_join_field_checks` testée depuis
+  060 et 064. [Relecture mobile sur copie isolée](.temp/workbench/core/ALG-CORE-35-mobile.html)
+  et contrôle des accès privés en production. Le motif concernant le graphe
+  reste distinct de l'avis sur la fiche. Aucune soumission, décision
+  éditoriale ou validation humaine sur le site partagé.
+- **Médecin** · Quatre générations IA enregistrées sur copie isolée de
+  `53f62371`, sans validation humaine. Les sept fichiers extraits sont
+  identiques à ceux de l'archive JAN-02p. Distinguer la fiche sur les niveaux
+  de recours (p. 3) de l'exercice sur les deux pièces d'adressage (p. 6).
+
+**Répétition proposée.** Extraire [le dossier complet](C:/Users/thiba/OneDrive/Documents/ChatGPT/HyphaGraph/ANALGESIA-2027-01-12/AlgiaGraph-ANALGESIA-12-janvier.zip)
+et ouvrir `Ouvrir.html` à sa racine. En séance, laisser choisir
+[un des six sujets](C:/Users/thiba/OneDrive/Documents/ChatGPT/HyphaGraph/ANALGESIA-2027-01-12/08-Presentation/09-Parcours/Ouvrir.html).
+Montrer en trois minutes le passage de Médecin à Chercheur, puis à l'article.
+Pour la fibromyalgie, poursuivre avec la correction enregistrée (captures
+7 à 9). Choisir « Orienter en 6 min » dans les fiches HAS, puis ouvrir
+« Reprise » pour discuter des données dont ANALGESIA aurait besoin pour
+DoloClic. Ne pas présenter le téléchargement JSON comme un connecteur.
+Les supports fonctionnent sans réseau. Les articles externes et la lecture
+en direct demandent une connexion.
+
+**Extraction isolée, indépendante du déploiement.** ALG-16f à 16i,
+`codex/pain-sd-proof` à `966dee19` · Les 58 mesures du lot de développement
+ont été retrouvées après correction. Le résultat initial de 0/58 reste
+archivé. ALG-16j (`636287ad`) n'a fourni aucun cas positif indépendant
+pour les quatre formats rares. ALG-16k a examiné 912 tableaux d'annexes
+sans trouver de cas admissible pour ces formats. Aucun import partagé.
+
+**Passage de relais.** Le responsable note dans son suivi l'identifiant,
+le commit ou le fichier, l'environnement, le contrôle réalisé et la limite
+restante. En cas de blocage, indiquer ce qui manque et qui peut le résoudre.
+En attendant, avancer sur les sujets indépendants. Le pilotage consolide ici.
+Conserver ce tableau en tête du fichier. Les sessions de développement
+coordonnent les mises en ligne avec la session Intégration.
+Les journaux des branches restent des traces techniques. Choisir la suite
+en fonction de la valeur pour les utilisateurs et des dépendances réelles.
+
+### Échéances proposées
+
+- [ ] JAN-PM-02 · P0 · 30 décembre · Thibaut. Confirmer l'affichage et le
+  téléphone disponibles. Essayer une question au choix et les six minutes
+  d'orientation avec le [conducteur et les supports](#analgesia-meeting--12-january-2027).
+- [ ] JAN-PM-03 · P0 · 4 janvier · Pilotage avec Intégration. Consigner le
+  scénario, la version publique testée et l'archive hors connexion.
+  Comparer la liste d'accueil aux six sujets couverts par JAN-DATA.
+  Rejouer les liens publics et vérifier séparément les étapes privées sur
+  données isolées. Conserver cette copie pour la répétition. À chaque mise
+  en ligne qui touche ces parcours, revérifier les étapes concernées.
+- [ ] JAN-05b · P0 · 7 janvier · Thibaut. Chronométrer et enregistrer sur
+  projecteur et téléphone physiques. Vérifier les deux destinations, les deux
+  PDF HAS, le retour à la correction et l'avertissement anonyme. Refaire le
+  parcours sans réseau. Noter le matériel non testé. Les simulations d'écran
+  ne clôturent pas cette tâche.
+- [ ] JAN-PM-04 · P0 · 11 janvier · Thibaut. Sur le portable de la réunion,
+  rouvrir les liens, l'enregistrement, les PDF, la capture et l'exercice local.
+  Confirmer le scénario utilisable avec et sans réseau.
+
+**Travaux parallèles autorisés dès maintenant.** Les lots PAIN-MA et ALG,
+l'extension du corpus, l'ergonomie, Neo4j, DoloClic (DC-01 à 04), les études
+indépendantes et la montée en charge (KW-15/16) suivent leurs dépendances
+propres. Privilégier les ajouts qui comblent une lacune de lecture ou de
+preuve. Le 12 janvier sert à recueillir de nouveaux besoins. Les sujets
+de sécurité SEC-2 et SEC-3 gardent leur priorité propre.
+
+- [ ] ALG-CORE-32a · Hors parcours principal · `frontend/src/components/research/EvidenceImpact.tsx:233`
+  sur Recherche. L'ancien avis invite encore à soumettre une sélection
+  après réception de la suivante. Pour la présentation, montrer la réception
+  dans la boîte du relecteur. Prévoir un libellé historique sans divulguer
+  l'existence d'une version privée. Tester les deux niveaux d'accès.
+
 ## Security: e2e stack exposed to the Internet (2026-12-02)
 
 While screenshotting the redesign, `docker-compose.e2e.yml` was started on the
@@ -88,8 +2863,8 @@ identifiers, abstracts, provenance, null results and conflicting claims.
 Risks include false matches, retractions, double counting, incomplete abstracts,
 cost of model calls and approving unrelated pending work.
 
-Agents continuing PAIN-MA-25 can claim a batch in
-[Parallel extraction assignments](#parallel-extraction-assignments).
+New batch claims are paused under [Priorités ANALGESIA](#priorités-analgesia).
+When resumed, use [Parallel extraction assignments](#parallel-extraction-assignments).
 
 - [x] PAIN-MA-1 [Search and screening register](backend/ingestion/pain_meta_20261221/README.md).
   Verified all 30 queries and 3,973 unique PubMed records. Matched 2,895 selected
@@ -753,10 +3528,14 @@ Agents continuing PAIN-MA-25 can claim a batch in
 
 ### Parallel extraction assignments
 
-The last verified snapshot (`2026-12-27`, after PAIN-MA-294) contains 2,895
-selected sources, 21,565 active relations, 566 sources with zero admitted
+**Paused for ANALGESIA.** Unassigned batches remain queued. Apply the
+claim procedure below only when [project priorities](#priorités-analgesia)
+reopen this work or Thibaut specifically requests a batch.
+
+The last verified snapshot (`2026-12-28`, after PAIN-MA-298) contains 2,895
+selected sources, 21,629 active relations, 554 sources with zero admitted
 relations, and three geographic proposals awaiting evidence under PAIN-MA-38.
-The snapshot is `.temp/pain-ma/PAIN-MA-294/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
+The snapshot is `.temp/pain-ma/PAIN-MA-298/corpus-after.jsonl`. All batches PAIN-MA-70 to PAIN-MA-77 are done. Use the live graph to confirm
 eligibility before staging. PAIN-MA-25 tracks coverage of the whole corpus.
 
 **Claim a task before starting.** Read the shared copy of this TODO. On the
@@ -4775,8 +7554,15 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 20,017 active relations, 955 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-235/verifie.csv`.
   - PMIDs: 31478944, 31355676, 31313609, 31165930, 31012756, 30911810, 30689477, 30605008, 30497278, 30450610.
-- [ ] PAIN-MA-236 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
-  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: in progress | Claimed: 2026-12-26T21:38:12Z
+- [x] PAIN-MA-236 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:38:12Z | Reconciled: 2026-12-27
+  - The status remained open after `e7bb4512`. Checked the ten abstract-only decisions in
+    `.temp/pain-ma/PAIN-MA-236/disposition.csv` against the assigned PMIDs. Six contributed
+    19 relations (11 supporting, 5 uncertain, 3 neutral). Four yielded none. Retain the
+    recorded deferrals, including inconsistent intervals and unquantified results.
+  - All 19 IDs in `pain-ma-236-commit.log` match `verifie.csv`. Source revisions, IDs and
+    finding polarities match both `live-after.jsonl` and the later PAIN-MA-294 snapshot.
+    Automated verification only. No new import or change to the graph.
   - PMIDs: 30398028, 30322951, 30262694, 30220240, 30200745, 30187695, 30057049, 29944013, 29691688, 29589132.
 - [x] PAIN-MA-237 Review 10 axial spondyloarthritis sources without PMC full text (publisher text or abstract; titles in `new-batches-222.json`).
   - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-26T21:51:18Z | Done: 2026-12-26T22:10:06Z
@@ -5564,14 +8350,47 @@ The remaining 825 older sources are not batched yet.
   - Corpus after: 21,536 active relations, 577 sources uncovered. Readings re-warmed with no
     API error. Register `PAIN-MA-296/verifie.csv`.
   - PMIDs: 19888478, 18548838, 16385422, 12535488, 12524600, 12160256, 12045761, 11881629, 11809325, 11458263.
-- [ ] PAIN-MA-297 Review 10 neuropathic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-297 Review 10 neuropathic pain sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T01:04:24Z | Done: 2026-12-28T21:54:14Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-297/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all;
+    interrupted by the weekly usage limit and resumed after its reset.
+  - group a: set to uncertain the bone scintigraphy accuracy row of 26479506 (best-fitting Bayesian model only, imperfect reference tests, number of studies not stated). 26891396 (narrative grading), 26247347 (Epistemonikos summary of one trial, read at medwave.cl, estimate only in an image), 25478803 (significance statements; Elsevier page needs JavaScript) and 25234478 (contrasts without estimates; Maastricht repository answered 403) stay without relation. Unpaywall: two closed, one gold, one bronze, one green.
+  - group b: the motor cortex rows of 24035350 (read in the University of Adelaide accepted manuscript, not the version of record) are all neutral; its main SICI finding is deferred because text and figure intervals differ. The significant somatosensory cortex rows of 23726046 (revised author manuscript from the same repository) are set to uncertain; one contradicts the abstract's statement of no difference in activation. 23959684 (Cochrane pub3, updated by 27467116; no estimates), 23042687 (grading) and 22177715 (no values) stay without relation. Unpaywall: three closed, two bronze.
+  - Seven sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (narrative, no estimates, text and figure values that differ, single studies).
+  - Admitted 15 of 15 under the ingestion lock, after a demo backup (`hyphagraph-20261228T215205Z-pre-pain-ma-297.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 15: 11 neutral, 4 uncertain.
+  - Entity resolution: complex-regional-pain-syndrome-type-1 -> crps-i (1). New slugs to watch: motor-evoked-potential-amplitude, motor-threshold, short-interval-intracortical-inhibition and five primary cortex representation slugs.
+  - Corpus after: 21,589 active relations, 560 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-297/verifie.csv`.
   - PMIDs: 26891396, 26479506, 26247347, 25478803, 25234478, 24035350, 23959684, 23726046, 23042687, 22177715.
-- [ ] PAIN-MA-298 Review 10 ME/CFS sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-298 Review 10 ME/CFS sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T01:04:26Z | Done: 2026-12-28T21:54:16Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-298/BRIEF.md` (ME/CFS brief as in
+    PAIN-MA-103, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all;
+    interrupted by the weekly usage limit and resumed after its reset.
+  - group a: set to uncertain all rows of the Cochrane exercise review CD003200 pub3, pub4 and pub5 (25674924, 26852189, 27339435): their abstract is identical to pub7 28444695, which already holds these relations, so they are kept visible, not counted twice. 26075755 (no estimates) and 23916911 (d without interval; ScienceDirect answered 403, the Southampton copy 401) stay without relation. Unpaywall: four closed, one hybrid (unreachable).
+  - group b: the exercise row of 21304571 (read in the Tidsskriftet version of record) is neutral; its fatigue estimate lies outside its own interval and is deferred. The acupuncture rows of 20209981 (control not stated; no DOI) are uncertain, and the placebo-response proportion of 15784798 is set to uncertain (precedent PAIN-MA-126). 20943713 (no interval) and 18060672 (d without interval) stay without relation. Unpaywall: three closed, one gold, one not checked.
+  - Nine sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (no estimates, estimates without interval, estimate off its interval, single studies, meta-regression).
+  - Admitted 40 of 40 under the ingestion lock, after a demo backup (`hyphagraph-20261228T215304Z-pre-pain-ma-298.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 40: 39 uncertain, 1 neutral.
+  - Entity resolution: fatigue-scale-score -> fatigue (1). New slugs to watch: placebo-response.
+  - Corpus after: 21,629 active relations, 554 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-298/verifie.csv`.
   - PMIDs: 27339435, 26852189, 26075755, 25674924, 23916911, 21304571, 20943713, 20209981, 18060672, 15784798.
-- [ ] PAIN-MA-299 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
-  - Owner: unassigned
+- [x] PAIN-MA-299 Review 10 other-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
+  - Owner: Claude Code (Opus 5.5), Codex paused, drafting by Claude sub-agents instead of Sol Medium | Status: done | Claimed: 2026-12-27T01:04:27Z | Done: 2026-12-28T21:54:12Z
+  - Two Claude sub-agents drafted under `.temp/pain-ma/PAIN-MA-299/BRIEF.md` (mixed chronic-pain-adjacent brief as in
+    PAIN-MA-180, no-PMC rule as in PAIN-MA-181, Unpaywall and version checks required), about 210k tokens in all;
+    interrupted by the weekly usage limit and resumed after its reset.
+  - group a: set to uncertain the symptom-disability correlations of 26976801 (exact P, no interval, level of analysis not stated) and the supporting NFKB1 rows of 21155719 (Asian subgroup of mixed autoimmune and inflammatory diseases). 26112761 (estimates without interval), 25654537 (ratio without interval, orientation unclear) and 21920661 (no SMD printed) stay without relation. Unpaywall: five closed.
+  - group b: set to uncertain the heart rate variability row of 19463887 (the funnel-plot corrected estimate of the same abstract is null; functional somatic disorders pooled). 15179561 and 11433856 (narrative), 14609871 (case-series percentages) and 12883101 (no effect sizes) stay without relation. Unpaywall: five closed.
+  - All ten sources are abstract only (Europe PMC lists none in PMC). Drafters' deferrals accepted: see disposition.csv (estimates without interval, narrative, case series, publication bias).
+  - Admitted 9 of 9 under the ingestion lock, after a demo backup (`hyphagraph-20261228T214952Z-pre-pain-ma-299.dump`) and a clean
+    rolled-back preview at the first attempt. Read back 9: 7 uncertain, 2 neutral.
+  - Entity resolution: psychological-distress -> psychological-issues (1). New slugs to watch: functional-somatic-disorder, parasympathetic-nervous-system-activity, autoimmune-and-inflammatory-diseases, nfkb1-94ins-delattg.
+  - Corpus after: 21,574 active relations, 563 sources uncovered. Readings re-warmed with no
+    API error. Register `PAIN-MA-299/verifie.csv`.
   - PMIDs: 26976801, 26112761, 25654537, 21920661, 21155719, 19463887, 15179561, 14609871, 12883101, 11433856.
 - [ ] PAIN-MA-300 Review 10 mixed-topic sources without PMC full text (publisher text or abstract; titles in `new-batches-262.json`).
   - Owner: unassigned
@@ -5590,6 +8409,54 @@ The remaining 825 older sources are not batched yet.
   - PMIDs: 8227702, 7865642, 7802058, 1980310, 1826967.
 
 ## Knowledge workbench
+
+### Chercheur · Parcourir le graphe pour faire une revue ou explorer une piste · 27 décembre 2026
+
+- [x] RCH-UX-00 · [Bilan des deux parcours](docs/ideas/chercheur-parcours-graphe.md).
+  Comparer le lecteur intégré `b6f58e81`, les maquettes et la feuille de route.
+  Vérifier la navigation, les recoupements et les limites de la sélection
+  sans confondre citation, essai et résultat. 58 tests Recherche et un test
+  de la feuille de route réussis. Rejeu React local en français sur réponses
+  publiques anonymes de UX-DEC-23, de la comparaison à « Mon graphe ».
+  Traces dans `.temp/point-chercheur-27/replay.log`. Aucun essai utilisateur,
+  changement applicatif ou déploiement pour ce bilan.
+
+- [x] RCH-UX-00a · [Essai de conception sur cinq résultats](docs/ideas/chercheur-parcours-graphe.md#essai-du-parcours-sur-cinq-résultats).
+  Parcourir le graphe, trier les sources et reprendre une piste. Distinguer
+  les liens documentés de l’historique des clics. Vérifié sur le relevé de
+  `b6f58e81` et les quatre rapports de l’exemple Deare / Zhang. Les extraits,
+  dix révisions, trois tables de correspondances et huit moyennes concordent
+  avec leurs relevés. Chromium isolé en français à 320, 390, 736, 820 et
+  1 024 px. Navigation au clavier dans la liste, exclusion motivée, résultat
+  divergent hors sélection, retour à Karatay après changement de branche et
+  reprise après rechargement. Contrôles dans `.temp/point-chercheur-27/`
+  (`mock-sources.cjs`, `mock-test.cjs`, `maquette.log`). Exercice uniquement,
+  sans intégration, écriture sur le site ni test avec des chercheurs.
+
+- [x] RCH-UX-00b · `docs/ideas/chercheur-parcours-graphe.md:9` et
+  `docs/product/UX.md:62`. Les onglets de l’exercice faisaient croire à un
+  deuxième espace. [Rattacher les tâches au lecteur existant](docs/ideas/chercheur-parcours-graphe.md#un-seul-parcours-chercheur).
+  Sur `677018cc`, contrôler les douze résultats depuis les deux lectures,
+  l’accès éditorial anonyme et les retours depuis la source et « Mon graphe »
+  à 390 et 1 366 px. 196 tests ciblés réussis. Traces dans
+  `.temp/point-chercheur-27/coherence-public.log` et `coherence-tests.log`.
+  Les corrections applicatives sont suivies séparément dans RCH-UX-04.
+
+Propositions à arbitrer après le rendez-vous, sans affectation ni échéance.
+Les chemins ci-dessous désignent la version intégrée `b6f58e81`.
+
+Le parcours de graphe par défaut, RCH-UX-01, est suivi dans les
+[priorités en cours](#priorités-analgesia).
+- [ ] RCH-UX-02 · `frontend/src/components/research/WorkingSelection.tsx:16`
+  et `frontend/src/components/research/summaryText.ts:38`.
+  La sélection par sujet ne retrace pas le tri
+  d’une revue. Dans « Mon graphe », conserver périmètre, branches et motifs d’exclusion par
+  question. Vérifier la reprise et le décompte des essais partagés.
+- [ ] RCH-UX-03 · `backend/app/services/trial_search.py:110` et
+  `backend/data/trial_search.json:1`. Une seule paire de critères ouvre
+  l’index de trois rapports. Dans « Mes questions », permettre de garder
+  la piste, les contre-exemples et la vérification à mener en distinguant
+  explicitement une couverture inconnue d’un résultat négatif.
 
 ### AlgiaGraph and DoloClic · 26 December 2026
 
@@ -5625,68 +8492,222 @@ does not imply clinical validation or adoption by DoloClic.
 
 #### ANALGESIA meeting · 12 January 2027
 
-Show all four entries and follow **Orienter** end to end. Aim to rehearse
-by 7 January with a recorded run and no patient data. Reuse the four roles,
-direct passages and private review from ALG-INT-04. Integration paths below
-refer to `codex/research-integration` at `683589b` (deployment record
-`58ee831`). KW-11 paths refer to this branch.
+**[Current assignments and dates](#priorités-analgesia) · 27 December 2026.**
+The invitation prioritizes researchers, especially clinicians. The materials
+below support a discussion of one possible editorial pilot.
+
+UX-DEC-23 brought `b6f58e81` (schema 064) to the public site after
+UX-DEC-21 on protected dev. The public upgrade from `0dd969bb` preserved
+3,430 sources and 27,140 relations. This build combines JAN-02o at
+`53f62371` and private Research corrections at `b9d3f12a`. The two servers
+use separate datasets. Quote public counts only for the public snapshot.
+
+Start with [the six questions](https://algiagraph.com/?mode=physician)
+or use the [offline package and checks](#démonstration-sur-les-six-sujets-en-tête-du-site).
+Follow one question to the two results and the exact passage in each paper.
+For the correction exercise open [the public research example](https://algiagraph.com/?topic=fibromyalgia&claim=282437f2171d1406&relation=58b10d30-f3d4-40ba-b533-f1a4ee025d48).
+Can the reviewer interpret “latest follow-up” without checking the trial dates?
+Open Table 2, row 9, column 4, then compare the timing in Table 1. Show how
+to propose a correction without submitting one. Separately show all four local
+physician entries. Follow **Orienter** to HAS p. 6, the two destinations, the
+unsupported exclusivity and the proposed correction. Keep the AI warning.
+Use archived examples, no patient records, live model calls or private reviews.
+
+- [x] JAN-PM-01 · Checked public reading in French through the table cell,
+  the PMC link and the correction action. Checked the timing and estimate in
+  the archived PMC8820460 XML, tables 1 and 2. Replayed the separate offline
+  physician guide, ten variants, referral trace and anonymous warning at
+  320, 375, 1024 and 1280 px. Matched the pathway PDF to the recorded digest
+  and checked the blank adult form. The source links still require Internet.
+  The local player does not demonstrate a connected publication workflow.
+- [x] JAN-PM-01a · Prepared the two-page internal briefing and checked the
+  six local files in `ANALGESIA-2027-01-12` in the project documents folder.
+  Use the four-entry exercise in place of the 26 Dec three-entry mock-up.
+
+Keep the two-page pilot proposal for discussion. Historical integration
+references below belong to their individual checks. KW-11 paths refer to
+this branch. The portable workbench in `docs/product/knowledge-workbench/presentation.md`
+is a different exercise from the January physician guide.
 
 - [x] JAN-00 · Reviewed the physician and evidence screens against DES-92.
   The same 29 reader and review tests passed twice. Replayed all 18 KW-11
   outputs offline with matching identifiers and digests. The five indexed
   study passages have separate provenance. Zhang Figure 3A and Table 2
   cannot share an extraction record solely because their DOI matches.
-- [ ] JAN-01 · P0 · Integration `frontend/src/views/HomeView.tsx:162` and
-  `frontend/src/components/research/Journeys.tsx:70` · Change the existing
-  `mode=physician` landing page and reading only. Put the four entries
-  before concept search. Replace the single hard-coded topic pair with
-  a shared card selected by question and revision. Show the answer, conditions
-  and limits first. Open **Voir la source** or **Comment cette fiche a été
-  construite ?** in at most two actions. Preserve entry, branch and evidence
-  on search, deep link, switch to Chercheur and return. Test old links and
-  the other three roles unchanged. Avoid an empty page for uncovered topics.
-- [ ] JAN-02 · P0 · `backend/scripts/kw11_sources.py:52` and integration
-  `frontend/src/components/research/Journeys.tsx:106` · Replace fixed wording
-  with **Préparer avec l’IA**. Starting from a source and a question, have AI
-  suggest the relevant entries, extract claims, conditions, alternatives
-  and exact citations, flag gaps and propose concise wording. Build the card
-  and graph from the same eligible assertions. No manual drawing or retyping.
-  Preserve the source revision, original proposal, model, run and edits.
-- [ ] JAN-03 · P0 · Integration `backend/app/services/research_review.py:386`
-  and `frontend/src/components/Layout.tsx:139` · Private cards require a
-  reviewed selection today. Keep that boundary. Expose only the deliberately
-  published revision and permitted evidence to Médecin, independent of the
-  private review and recipient export. Include provenance and human decision
-  status from the backend. Adapt the existing generic notice for the current
-  physician publication so it shows a single accurate banner. Check anonymous
-  access, direct links, AI-only review, exact human validation and a subsequent
-  AI revision. Never expose a private note or treat a verified account as approval.
-- [ ] JAN-04 · P0 · Integration `docs/product/PRACTITIONER_KNOWLEDGE.md:7` ·
-  The current reading excludes scoring. Extend only the fictional exercise.
-  For Diagnostiquer show why a validated instrument applies, vary one FiRST
-  answer around the threshold, test missing input and highlight the resulting
-  path from the backend calculation. Screening cannot establish diagnosis.
-  For Traiter compare sourced drug and non-drug options for an established
-  diagnosis, including the limits of the acupuncture evidence. For Suivre
-  show what changes at a second fictional visit, who reassesses and which
-  source supports each criterion. Leave unstated intervals unspecified.
-  Test Orienter in JAN-05. No patient records. Broader simulation stays in DC-03.
-- [ ] JAN-05 · P0 · Integration `docs/product/REVIEWED_REUSE.md:21` and
-  `docs/product/knowledge-workbench/presentation.md:3` · Rehearse in French on
-  a projector and phone. In Orienter, switch between the two destinations
-  and check each document. Open HAS p. 6, replay the labelled AI draft and
-  show how the existing check holds the unsupported exclusivity found in all
-  six runs. Inspect the correction, return to the same branch and show its
-  sources. Check missing citations and stale inputs. No live model call or
-  DoloClic connector required.
-
-- [ ] JAN-06 · P1 · Integration `frontend/src/views/about/aboutPages.ts` ·
-  Update the live platform guide in French and English alongside the physician
-  pilot. Give decision-makers a short tour of provenance, limitations and
-  independent reuse decisions. Show users the four entries, warning, evidence
-  and fictional cases. Walk contributors through AI preparation, corrections
-  and human review of a specific revision. Check links on mobile and desktop
-  against the published screens and distinguish available features from plans.
+- [x] JAN-01 · P0 · `codex/physician-journeys` at `f751a77` · The four
+  entries precede concept search. Topic reading now links specific published
+  versions from the graph. Every cited relation must match a selected second
+  concept. Both topic orders reuse the sourced example. Checked search,
+  old links, source inspection, switching modes and an unrelated migraine
+  context with local data at 375 and 1280 px. Passed 40 backend and 149
+  frontend tests. See JAN-INT for combined verification.
+- [x] JAN-02a · `codex/physician-journeys` at `8fca848` · **Préparer avec
+  l’IA** now works from a saved graph and a question in the private dossier
+  and existing card editor. Each sentence points to its passage and exact
+  relation revision. Preserve proposals, failed checks and edited lineage
+  with migration 054. The public examples remain separate.
+- [x] JAN-02b · Verified on five acupuncture findings reimported into an
+  isolated database. Four quotations matched and one extraction conflict
+  was held. Chrome at 375 and 1280 px replayed those results with a simulated
+  provider. 1,282 backend and 91 frontend tests passed. No deployment.
+- [x] JAN-02c · `codex/physician-journeys` at `481bcdb` · Start in Prepare
+  or on a confirmed publication. A question and the suggested selection
+  create a private graph and an AI draft together. Link conditions and
+  alternatives to the cited evidence. Recheck revisions after generation.
+- [x] JAN-02d · Distinguish exact PubMed abstract matches from checked
+  passages and keep proposals using abstracts private. Reimported five
+  acupuncture publications into isolated SQLite. Four drafts linked to
+  original passages and one conflicting extraction was held. Replayed in
+  Chrome at 375 and 1280 px with a simulated provider. 1,300 backend and
+  119 frontend tests passed. No deployment or shared database writes.
+- [x] JAN-02f · `codex/physician-journeys` at `b7cbcdb` · Enter one PMID in
+  Prepare, import it, extract from its stored abstract and confirm selected
+  quotations before saving findings to the shared graph. Only the draft
+  stays private. Check the source revision, pending extraction and verbatim
+  text. Preserve the original staged model output. Replayed PMID 35885703
+  with its recorded finding and simulated generation in isolated SQLite.
+  Verified both entry paths at 375 and 1280 px. Passed 1,301 backend and
+  124 targeted frontend tests plus 10 focused checks after simplifying review.
+  No live model or PubMed request, deployment or shared database writes.
+- [x] JAN-02h · `codex/physician-journeys` at `aa52953` · Extended private
+  preparation to text-based PDF, TXT, stored web text and indexed PMC
+  paragraphs, table rows and captions. Preserved original excerpts,
+  offsets, digests and revision links. Working transcriptions alone do
+  not qualify. Checked the HAS PDF with simulated AI in isolated SQLite
+  and replayed the saved API responses in Chrome at 375 and 1280 px.
+  Passed 1,325 backend and 50 targeted frontend tests, TypeScript, lint
+  on changed areas and build. Rechecked 122 backend and 33 frontend
+  tests after adjustments. Clean test merge with `219efba`. No deployment.
+- [x] JAN-02e · P0 · `codex/physician-journeys` at `6e04170` · Read-only
+  snapshot of 10 integrated publications and 363 confirmed relations.
+  Generated five French treatment drafts three times with gpt-6.2-sol
+  (configured relay after Anthropic credits ran out). Final replay checked
+  11 citations against 7 archived sources, exact model output, prompt hash,
+  unchanged graph revision IDs, conflict blocking, drift and local edits.
+  No shared data writes, human validation, deployment or publication.
+  Browser checks at 375/1280 px on all five, 123 backend tests, 50 UI tests,
+  targeted lint, TypeScript, build and clean test merge with `67cf089`.
+  Local UX-DEC-12 handoff under `.temp/` · `jan26-evidence.json` contains
+  the isolated snapshot, `jan26-prompts.json` and `jan26-final.jsonl` the
+  matching request hashes and responses. Run `jan26-check.py final` from
+  the physician worktree's backend for offline replay. See
+  `AlgiaGraph-controle-fiches.html` for context, versions and review notes.
+- [x] JAN-02i · `backend/app/services/physician_preparation.py:145` · Two
+  drafts confused original article passages and abstracts. Added source
+  type and locator and separated study comparators from care alternatives.
+- [x] JAN-02j · `backend/app/services/physician_preparation.py:196` and
+  `frontend/src/components/research/GraphPreparation.tsx:143` · Shared
+  comparator-only quotes obscured different results. Reject ambiguous
+  quotations, show the full passage and identify the graph note separately.
+- [x] JAN-02k · `backend/app/services/physician_preparation.py:168` · Asked
+  the model to retain available scales and use outcome names. Confirmed
+  both in the final series. Comparator overlap and abbreviations still
+  deserve editorial attention. This sample covers treatment only.
+- [x] JAN-02l · `codex/physician-journeys` at `e534eb5` · Read-only copy of
+  124 HAS guidance passages checked against two pinned PDF editions.
+  Two live gpt-6.2-sol drafts per remaining entry, all six classified
+  correctly. Verified 11 original citations, source and relation revisions.
+  The local generator received the indexed background passages directly.
+  They remain outside the study finding selection. See the full R.11 and
+  R.28 passages alongside the shorter quotations in the local report.
+- [x] JAN-02m · `backend/scripts/prepare_physician.py:39` on that branch ·
+  Stored page offsets and PDF digests per option. Held ambiguous matches.
+  Three additional live bilingual examples, seven options verified in
+  Chrome FR/EN at 375/1280 px, 57 backend tests, Ruff and test merge with
+  `4ade387`. No shared data writes, human validation or publication.
+  Local report · `.temp/AlgiaGraph-Diagnostiquer-Orienter-Suivre.html`.
+  Offline receipts · `.temp/jan3-initial.jsonl`, `.temp/jan3-examples.jsonl`
+  and matching prompt files. Replay with `jan3-verify.py initial replay`
+  and `jan3-pilot.py examples replay` from the physician backend.
+- [x] JAN-02q · 27 décembre 2026 · Présentation du 12 janvier harmonisée avec
+  les échanges ANALGESIA et les supports de décembre. [Guide et démonstrations](C:/Users/thiba/OneDrive/Documents/ChatGPT/HyphaGraph/ANALGESIA-2027-01-12/08-Presentation/Ouvrir.html)
+  et [dossier Drive privé](https://drive.google.com/drive/folders/1sYcjiaL7ew3Q0gMuFTgkd21ncRPRpp2B).
+  PowerPoint et PDF de dix diapositives avec Recherche avant Médecin,
+  puis proposition de pilote. Annexes historiques séparées du parcours.
+  Les deux démonstrations rejouent les copies isolées `b9d3f12a` et
+  `53f62371`. Archive extraite et testée dans Chrome hors connexion,
+  15 liens locaux, quatre entrées et bandeau IA vérifiés. Les cinq fichiers
+  Drive sont identiques aux copies locales. Originaux et partages inchangés.
+  Le choix de version et la répétition physique restent ouverts.
+- [x] JAN-02p · 27 décembre 2026 · Démonstration médecin portable sur copie
+  isolée de `53f62371` (schéma 063). [Ouvrir la démonstration](C:/Users/thiba/OneDrive/Documents/ChatGPT/HyphaGraph/ANALGESIA-2027-01-12/06-Demo-HAS/Ouvrir.html)
+  puis choisir **Orienter en 6 min**. [Conducteur et quatre fiches](C:/Users/thiba/OneDrive/Documents/ChatGPT/HyphaGraph/ANALGESIA-2027-01-12/06-Demo-HAS/Conducteur.pdf)
+  et [ZIP à extraire intégralement](C:/Users/thiba/OneDrive/Documents/ChatGPT/HyphaGraph/ANALGESIA-2027-01-12/AlgiaGraph-HAS-12-janvier.zip).
+  Empreinte SHA-256 du ZIP · `a7864e9208ddc3b31359b41ce533f9d36e496308783d34ccecbee7150fa329b1`.
+  - Quatre générations réelles gpt-6.2-sol. Nouvelle génération Traiter
+    (R.33 et R.34, p. 17) et trois réponses archivées, Diagnostiquer
+    (R.6 et R.15, p. 9 et 11), Orienter (points 8 et 9, p. 3) et Suivre
+    (R.23 et R.25, p. 13). Le support rejoue les réponses et montre les
+    écrans enregistrés. Traces.json conserve requêtes, réponses, versions
+    du graphe, positions pypdf 6.5.0 et empreintes des trois PDF locaux.
+  - Chrome et API isolée · quatre publications de test, lecture anonyme,
+    bandeau IA, huit citations uniques vérifiées et retrait de Suivre
+    sans substitution. ZIP extrait hors connexion à 320, 375, 1024 et
+    1366 px. Vingt captures, huit renvois et six étapes vérifiés.
+    L’exercice d’adressage p. 6 et son formulaire vierge sont distincts
+    de la fiche p. 3. Les six supports existants sont intacts.
+  - Aucun appel IA pendant la réunion, aucune publication sur site,
+    aucun déploiement ni validation humaine ou clinique. Les liens externes
+    HAS sont facultatifs. Choix de version JAN-PM-03 et répétition chronométrée
+    sur le matériel physique JAN-05b encore ouverts.
+- [x] JAN-02o · `codex/physician-journeys` · Use `53f62371` with UX-DEC-19
+  (`4766b356`) and head `063_has_publications`. Publish explicitly to any of
+  four physician entries. Original PDF passages, source and relation revisions,
+  optional independent review, expiry, revocation, stale checks and withdrawal.
+  PostgreSQL 16 rehearsal from 062 with 124 background relations and six
+  recorded generations. Published and withdrew each in isolation. Suivre in
+  Chrome at 375 and 1280 px exercised the anonymous warning, both citations,
+  simulated reviewer confirmation, revocation and correction. 1363 backend
+  and 89 focused UI tests passed, types, lint and build OK. No clinical
+  validation, new model calls, shared data changes or site deployment.
+  See `.temp/hp-published-375.png` and `.temp/hp-confirm.png` for the local
+  walkthrough. Meeting version selection stays with JAN-PM-03.
+- [x] JAN-02n · `codex/physician-journeys` at `982b06e` · Préparer →
+  Recommandations HAS selects 1–8 verified passages per edition. Private
+  drafts link each sentence to the original PDF page and graph revisions.
+  No study votes, automatic publication or new migration. Verified 114 + 10
+  passages on an isolated corpus copy, replayed six real model outputs
+  and checked 11 quotes in the PDFs. Chrome + API at 375 and 1280 px,
+  1329 backend and 66 UI tests passed. Git merge simulation was clean
+  against `codex/december-ux-integration` at `114363a5`. No deployment.
+- [x] JAN-02g · `codex/physician-journeys` at `1b5e751` · French labels for
+  extraction review, including the 17 relation types and participant roles.
+  Preserved selected relations, scientific values and original excerpts.
+  Passed 19 focused tests. Replayed PMID 35885703 on desktop and mobile
+  using the stored finding and simulated generation. Verified 320 px wrapping.
+- [x] JAN-INT · P0 · `codex/december-ux-integration` at `3b59863` includes
+  `2cf7390`, `f751a77` and `1b5e751`. Checked an isolated copy of that tree
+  with one Alembic head (057), 49 backend and 82 targeted frontend tests.
+  Five imported findings yielded four located passages and one held conflict.
+  Chrome at 375 and 1280 px replayed publication, scoped topic links, a
+  correction and replacement, and the French guide with simulated generation
+  and review. Also checked extraction wrapping at 320 px. Local checks only.
+- [x] JAN-03 · P0 · `codex/physician-journeys` at `4be925f` · The author
+  can publish, replace or withdraw one version in a suggested or chosen
+  physician entry after selection clearance. Anonymous readers see sources,
+  limits and omitted findings, with no private review notes. AI text retains
+  one warning until the assigned reviewer personally confirms that version.
+  A correction request withdraws it. A replacement has its own link and review.
+  Passed 1,306 backend and 115 targeted UI tests. Checked desktop and mobile
+  using local graph data and simulated generation and review. No clinical
+  validation. Migration 056 joins the private correction history at 057.
+- [x] JAN-04 · P0 · `codex/physician-journeys` at `2cf7390` · Rechecked
+  all three fictional FiRST outcomes. Compare the three treatment options
+  and two fictional visits in place. Follow-up links now distinguish HAS
+  R.23, R.25, R.27 and p. 15. Checked each recommendation against the
+  pinned PDF. No patient record or individual diagnosis.
+- [x] JAN-05a · P0 · `2cf7390` · Replayed the archived extraction ledger
+  on a private copy. All six HAS readings matched both documents and added
+  unsupported exclusivity. The newer check held all six. Removing the
+  field on copies cleared that check. Orienter shows one original field,
+  model and digest, the reason and the corrected proposal per destination.
+  Verified HAS p. 6, the adult form, both destinations, missing citations,
+  stale links and return to the same branch. No live model or clinical approval.
+- [x] JAN-06 · P1 · `2cf7390` · Added the bilingual guide at
+  `/about/physician` for readers, decision-makers and contributors.
+  Checked all four examples and the sign-in path for preparation using
+  Chrome at 375 and 1280 px. Passed 40 backend and 54 targeted UI tests.
+  Recheck on the integrated deployment as part of JAN-05b.
 
 - [x] JAN-PILOT · Isolated implementation in `codex/physician-journeys`
   at `8b9e5c7` from `d24d469`. Four bilingual, source-linked examples,
@@ -5695,8 +8716,7 @@ refer to `codex/research-integration` at `683589b` (deployment record
   pinned HAS pages and holds unlocated quotes. Verified with the two PDFs,
   a simulated model, 34 UI tests, 4 backend tests and Chrome at 375 and
   1280 px using local API examples and simulated graph responses.
-  No deployment. JAN-01–05 remain open for integration, AI preparation in
-  the UI, shared assertions, human decisions and the full rehearsal.
+  No deployment. See the JAN items above for subsequent implementation.
 
 #### Wider product work · after the meeting pilot
 
@@ -6590,6 +9610,204 @@ Silent scope merging, losing a negation, information leakage through prior views
 ### Status
 
 23 December 2026 · KW-13 and KW-14 implemented in the isolated pilot. KW-15 awaits independent human evaluation. KW-16 has a tested registry adapter, scale measurements and a documented refresh process. See the [extension report](docs/product/knowledge-workbench/extensions.md). No clinical validation, publication or deployment. Existing work below remains independent.
+
+### December redesign inventory · 27 December 2026
+
+- [x] UX-DEC-22 · [Plan de production](.temp/workbench/december-ux-integration/docs/DEPLOY_064.md) et
+  [contrôle des 36 tables](.temp/workbench/december-ux-integration/scripts/verify-058-to-064.sql). Plan local `a1e5cfb7`. Cible exacte
+  `b6f58e81`. Production observée le 27 décembre à 15 h 42 UTC,
+  `demo-20261227-151455`, `0dd969bb`, `058_evidence_opinions`.
+  Passage direct vers `064_fields_has` répété sur PostgreSQL 16 isolé,
+  avec 80 lignes de test conservées, deuxième exécution identique et
+  récupération d’un instantané 058 vérifiée. Preuve locale dans
+  `.temp/releve-decembre-2026/prod-064/rehearsal.log`.
+  Lectures seules sur le VPS. Empreintes des deux guides HAS et des
+  124 révisions associées concordantes. Conserver les 27 140 relations
+  publiques, sans remplacer la base par les 25 488 relations de dev.
+  À la préparation, le dernier dump vérifié précédait 058. Voir UX-DEC-23
+  pour la nouvelle sauvegarde et la mise en ligne.
+- [x] UX-DEC-23 · `scripts/demo.sh:89` · En ligne le 27 décembre 2026 à
+  17 h 04 min 04 s à Paris (16 h 04 min 04 s UTC). Tag sur le VPS
+  `demo-20261227-160205`, commit `b6f58e81bb1452134ed4cb435066814a7172ebfc`.
+  Passage de `demo-20261227-151455` à `064_fields_has` sur la base publique.
+  Deux sauvegardes 058 relues dont une restaurée en isolation. Empreintes
+  des 36 tables identiques avant, sur la copie, après et avant réouverture.
+  Les 3 430 sources et 27 140 relations en base sont conservées. Dev inchangé.
+  **Écritures rétablies à 17 h 05 min 17 s à Paris.** Verrous libérés,
+  proxy rétabli, services sains. Les sept lectures et trois actions privées
+  exigent une connexion (401). Les 124 passages HAS sont disponibles.
+  Chrome FR/EN, 50 essais sur 10 variantes, citations, bandeau IA, trace de
+  correction et retour à l’article vérifiés. Aucune fiche publiée. Le retrait
+  a été testé en isolation. Captures dans `.temp/releve-decembre-2026/prod-064/release/`.
+  Essayer le [guide](https://algiagraph.com/about/physician),
+  [Orienter](https://algiagraph.com/?mode=physician&care=referral) et
+  [Recherche · tableau 2, ligne 9, colonne 4](https://algiagraph.com/?topic=acupuncture&context=fibromyalgia&claim=282437f2171d1406&relation=58b10d30-f3d4-40ba-b533-f1a4ee025d48).
+
+- [x] UX-DEC-20 · `docs/DEPLOY.md:12`. Protected dev upgraded 15:23 UTC
+  from Research `0dd969bb` (058_evidence_opinions) to `4766b356` on
+  `codex/december-ux-integration` (062_review_opinions). Verified both
+  dumps in `/srv/backups/dev-20261227-before-062-4766b356`. Counts and
+  fingerprints matched for 36 prior tables. All 124 HAS passages present.
+  No inherited approvals, no public deployment. Private routes and Vite
+  require authentication. Do not switch dev back to the Research-only
+  code or refresh its database. It cannot resolve the current migration.
+- [x] UX-DEC-21 · `backend/alembic/versions/064_fields_has.py:4`.
+  [Protected dev](https://dev.algiagraph.com/about/physician) serves
+  `b6f58e81bb1452134ed4cb435066814a7172ebfc` on
+  `codex/december-ux-integration` (parents `53f62371` and `b9d3f12a`).
+  Deployed at 15:36 UTC on 27 December. Rechecked at 15:38 UTC.
+  No concurrent edits or active jobs at the switch. Verified both private
+  archives in `/srv/backups/dev-20261227-before-064-b6f58e81`. All 39
+  prior tables matched before and after the migration and again after
+  Chrome, including 3,430 sources and 25,488 relations. New HAS journal
+  empty. The frozen demo and its database were not touched.
+  HTTPS verified the protected frontend and ten private API denials (401).
+  Both HAS editions were available (114 + 10 passages). Checked all ten
+  illustrative paths in Chrome, FR at 320/390/1366 px, EN at 390/1366 px,
+  anonymous warning, archived referral trace, missing card and login gates.
+  Local evidence under `.temp/releve-decembre-2026/dev-064/` includes
+  `fr-390-guide.png`, `fr-390-trace-centre.png` and `fr-390-unavailable.png`.
+  Isolated checks · 1,369 backend and 152 UI tests passed, with TypeScript,
+  lint and build. Three PostgreSQL 16 rehearsal paths (062, 063 and Research
+  059_graph_fields) preserved 245 fixture rows. Six archived HAS responses
+  exercised publication, qualification and withdrawal on disposable data.
+  Chrome verified R.23/R.25 PDF passages, page links, revisions and digest,
+  restoration of the AI warning after revocation and no private reason after
+  withdrawal. See `hp-published-375.png`, `hp-withdrawn-375.png` and
+  `pg-results.log` in the same folder. No provider call or real validation.
+  No deployment blocker. No actual publication on dev. Research owns its
+  isolated correction exercise. Meeting choice and physical rehearsal remain
+  separate under JAN-PM-03 and JAN-05b.
+
+Scope and plan · Compare Horizon, DES and KW screens with the separate research
+and physician branches. Check deployment records, replay examples offline and
+run focused tests. Treat a simulation, a private decision and a deployed route
+separately. Preserve the active branches. Local evidence in
+`.temp/releve-decembre-2026/` (releve.md and galerie.html).
+Status · Inventory recorded across the workbench, integration, physician
+and extensions branches. Offline gallery and physician examples checked
+on mobile and desktop. Gallery includes 79 entries and 99 images.
+The original inventory used `67cf089`. See UX-DEC-20 and UX-DEC-21
+above for the protected deployment and the subsequent integration.
+Plan · Profile role queries, isolate locale and asynchronous rendering
+failures, then repeat the same journeys together. Map DES to the integrated
+reader and verify authorized selection and omissions in the isolated API.
+Rehearse the two migration histories on disposable data only. Recheck
+concurrent changes before any handoff. No change to public routes or data.
+
+- [x] UX-DEC-01 · Major · Local `219efba`, `backend/app/services/reviewer_checks.py:48`.
+  Require documented expertise checked by an independent verified administrator
+  for the assigned reviewer, topic and submitted text. Keep the personal
+  declaration distinct. Expiry or withdrawal restores the public AI warning.
+  Migration 058 keeps old decisions as history. No account was granted real
+  authority. PostgreSQL 16, 1,321 backend tests, 181 selected UI tests, Chrome
+  FR and EN at 320, 390 and 1280 px. No deployment.
+- [x] UX-DEC-10 · `360a11a` · `backend/alembic/versions/059_checks_corrections.py:3`.
+  Joined `054_correction_origin` from `7a6424c` with `058_reviewer_checks`.
+  Three isolated PostgreSQL upgrades reached 059 with identical columns
+  and indexes. Six concurrent attempts at duplicate verification produced
+  only one record each. Neither order of approval and revocation left a
+  current validation. All 1,327 backend and 184 selected UI tests passed.
+- [x] UX-DEC-11 · `67cf089` · `backend/app/services/research_review.py:438`.
+  Combined `aa52953` with 059. Automatic PDF, TXT and web matches remain
+  private after graph clearance. 1,333 backend and 189 UI tests passed.
+  Five reimported findings gave four located passages and one held conflict.
+  Replayed the archived Fig. 3A simulation on the original quotation and
+  verified the saved run, wording, edited limits, approval and replacement.
+  See UX-DEC-12 and UX-DEC-14 for recorded outputs. No deployment.
+- [x] UX-DEC-12 · `backend/app/services/physician_preparation.py:254` on
+  `codex/december-ux-integration`. Replayed the first five JAN-02e requests
+  against their original prompts. Confirmed the shared comparator issue.
+  Separate KW-11 run on a private SQLite copy reproduced all 18 receipts.
+- [x] UX-DEC-13 · `c579fff` · `frontend/src/components/research/PractitionerCard.tsx:470`.
+  Show the model and differences from the linked proposal for each visible
+  revision. Another private run does not change attribution. No private text
+  shared. Rechecked submitted history and anonymous reading in FR and EN
+  at 320, 390 and 1280 px on disposable data.
+- [x] UX-DEC-14 · `759fb47` includes the physician session's `6e04170`.
+  `backend/app/services/physician_preparation.py:196` · Five final archived
+  responses, 11 exact citations across seven sources, ambiguous original
+  rejected. Three stayed private, two exercised simulated approval, revocation,
+  replacement and editing. 88 backend and 65 UI tests, TypeScript, targeted
+  lint and build passed. No live generation, publication or deployment in
+  this replay. Local guide, ten branches, source links and warning checked.
+  Offline rehearsal at `.temp/releve-decembre-2026/repetition-medecin.html`
+  uses public examples and a fictional card. Physical JAN-05b remains open.
+- [x] UX-DEC-15 · `09d97cc` · `backend/app/services/practitioner_card.py:95`.
+  Restrict the comparison to four wording fields. Replayed both edits against
+  an additional private annotation in an isolated test. Reran 88 backend
+  tests, TypeScript, targeted lint and the bilingual browser check.
+- [x] UX-DEC-16 · Major · `backend/alembic/versions/061_selection_editions.py:4`
+  and `backend/app/services/research_review.py:67` in the isolated
+  `codex/december-ux-integration` worktree. Joined 056_reading_support and
+  057_selection_sources to scoped review without renumbering (`d8ccff9`,
+  `b84ce67`, `3f9129f`). Four populated PostgreSQL 16 upgrades to 061
+  preserved all 341 fixture rows. Verified explicit citations, private AI
+  provenance, scoped approval, source changes and anonymous output in
+  both languages. No shared database writes or deployment.
+- [x] UX-DEC-17 · `backend/scripts/prepare_physician.py:39` at `114363a`.
+  Replayed six archived responses for the other three physician paths,
+  checked 124 passages in two HAS editions, 11 citations and seven options.
+- [x] UX-DEC-18 · `frontend/src/components/research/EvidenceImpact.tsx:56`
+  on the integration branch. Same-day revisions displayed identical dates
+  separated by an arrow. `9f381a3` restores missing UTC offsets and labels
+  distinct versions on one day. Verified in two time zones, FR and EN.
+- [x] UX-DEC-19 · `backend/alembic/versions/062_review_opinions.py:4`.
+  Research `221285d0`, mobile comparison `0dd969bb` and the HAS picker
+  `982b06e0` joined on `codex/december-ux-integration` at `4766b356`.
+  All six populated PostgreSQL paths reached 062 with 511 fixture rows
+  unchanged. 1,356 backend tests, 143 UI tests, build, types and lint
+  passed. Eleven archived responses replayed without provider access.
+  Verified owner-only draft recovery and separate graph and card advice
+  without clearance at 320, 390 and 1280 px in both languages. No rollout.
+- [x] UX-DEC-02 · Major · `frontend/src/views/WorkbenchView.tsx:176` and
+  `backend/app/api/workbench.py:1`. [Mapped the DES exercises](docs/product/knowledge-workbench/handoff.md#what-carries-over-to-the-reader--27-december-2026)
+  to the research and physician implementations. Retain the full manual
+  editor, multi-card alerts and general multi-goal comparisons as simulations.
+  The isolated R17 withdrawal kept R19, excluded R18 and preserved the
+  same reasons through paging and export. All 21 selected backend tests passed.
+- [x] UX-DEC-03 · Minor · `frontend/src/views/__tests__/HomeView.test.tsx:99`.
+  Preserve the thousands separator when matching the rendered count.
+  Verified the exact 1,234 total in Chrome with fr-FR and en-US formatting.
+  The entry checks also wait for the statistics to finish loading.
+- [x] UX-DEC-04 · Major · `frontend/src/views/__tests__/WorkbenchHome.test.tsx:206`,
+  `frontend/src/views/__tests__/WorkbenchView.test.tsx:1273` and
+  `frontend/src/views/__tests__/workbenchJourney.ts:5`. Profiling showed
+  expensive accessible-name queries behind dialogs. Scope button searches
+  to the active dialog and allow 60 s for those two journey suites only.
+  Retain continuous session and end-to-end assertions. All 99 tests in
+  five files passed together with two workers in 788 s. TypeScript passed.
+
+- [x] UX-DEC-05 · Major · Local integration `f8de35c` on
+  `codex/december-ux-integration`. Both 053 and 054 descend from 052.
+  `backend/alembic/versions/057_merge_drafts_publications.py:3`
+  joins 053 and 056. Verified upgrades from 052, 053 and 056 on three
+  fresh PostgreSQL 16 databases with identical columns and indexes. SQLite
+  fixtures retained private drafts and public versions without promoting
+  pre-existing decisions. The temporary server was stopped. No deployment.
+
+- [x] UX-DEC-06 · Minor · `frontend/src/components/entity/__tests__/OutcomeDomainSection.test.tsx:101`.
+  Wait for React to process the resolved domain reading inside `act`
+  before checking the empty state. All 13 domain and Home tests passed
+  without the update warning. Targeted ESLint passed.
+
+- [x] UX-DEC-07 · Integration `3b59863`, `frontend/src/components/research/Reviews.tsx:124`.
+  Preserve private correction drafts and physician preparation in Prepare.
+  Verified that Review does not fetch private drafts. See JAN-INT above.
+- [x] UX-DEC-08 · Integration `04f9d00`, `frontend/src/i18n/fr.json:261`
+  and `frontend/src/i18n/en.json:261`. Describe the declaration without
+  implying verified expertise. Verified the warning, declaration and new
+  revision in Chrome at 320, 390 and 1280 px in both languages. All 174
+  targeted UI tests passed. See UX-DEC-01 for the subsequent verification rule.
+- [x] UX-DEC-09 · Integration `04f9d00`, `backend/tests/test_entity_service_simple.py:73`
+  and `backend/tests/test_services_final.py:70`. Model synchronous add and
+  asynchronous flush and rollback correctly. All 1,319 backend tests
+  passed with runtime warnings treated as errors.
+
+Existing work stays under JAN, DES, KW and DC above. The research branch
+recorded deployment of correction history at `7a6424c` under ALG-CORE-18–20.
+Track cold detail reads under
+[RDS-E2](TODO-redesign.md#phase-3--composants-partagés).
 
 ## Synonym resolution of new entities (2026-12-03)
 
