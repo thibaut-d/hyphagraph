@@ -404,6 +404,30 @@ describe('Clinical decisions', () => {
     expect(searchIds(term, 'fr', 'regional-pain')).toEqual([]);
   });
 
+  it('distinguishes painful care from a painful condition or a primary care setting', () => {
+    const adult = 'chronic-pain-procedural-pain';
+    const older = 'chronic-pain-pain-behaviour';
+    for (const theme of ['', 'chronic-pain']) {
+      for (const term of ['soin douloureux', 'soins douloureux', 'soin douloureux adulte', 'geste douloureux', 'gestes douloureux'])
+        expect(searchIds(term, 'fr', theme)).toEqual([adult]);
+      for (const term of ['painful care', 'painful procedure', 'painful procedures'])
+        expect(searchIds(term, 'en', theme)).toEqual([adult]);
+      expect(searchIds('soin douloureux personne âgée', 'fr', theme)).toEqual([older]);
+      expect(searchIds('soins douloureux comportement', 'fr', theme)).toEqual([older]);
+      expect(searchIds('painful care older person', 'en', theme)).toEqual([older]);
+      expect(searchIds('gestes douloureux personne âgée', 'fr', theme)).toEqual([older]);
+      expect(searchIds('painful procedure behaviour', 'en', theme)).toEqual([older]);
+    }
+    expect(searchIds('soin douloureux enfant', 'fr')).toEqual([]);
+    expect(searchIds('geste douloureux enfant', 'fr')).toEqual([]);
+    expect(searchIds('gestes douloureux travail', 'fr')).toContain('regional-pain-work-plan');
+    expect(searchIds('DN4 soins primaires', 'fr')).toContain('consultation-12');
+    expect(searchIds('painful procedure child', 'en')).toEqual([]);
+    expect(searchIds('soin douloureux', 'fr', 'regional-pain')).toEqual([]);
+    expect(searchIds('scintigraphie SDRC', 'fr')).toEqual(['regional-pain-imaging']);
+    expect(searchIds('syndrome douloureux régional complexe', 'fr')).toEqual(searchIds('SDRC', 'fr'));
+  });
+
   it('retains the verb répéter and additional qualifications', () => {
     expect(searchIds('répéter observation', 'fr')).toEqual(['chronic-pain-pain-behaviour']);
     expect(searchIds('répéter imagerie', 'fr')).toEqual(['back-pain-imaging', 'regional-pain-imaging']);

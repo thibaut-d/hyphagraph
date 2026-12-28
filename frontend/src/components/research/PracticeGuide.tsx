@@ -177,6 +177,9 @@ function matchesWord(token: string, word: string) {
 const duringCare = /\b(?:pendant (?:(?:un|le|les|des) )?|lors (?:d un|du|des) )soins?\b/;
 const carePainPhrase = new RegExp('\\bdouleurs? ' + duringCare.source);
 
+const painfulCare = /\bsoins? douloureux\b/;
+const painfulProcedure = /\bpainful (?:care|procedures?)\b/;
+
 // Keep qualifiers on either side of the phrase. A theme label alone cannot
 // establish that a menstrual pain question discusses urinary symptoms.
 function qualifiedPhrase(query: string) {
@@ -206,12 +209,22 @@ export function PracticeMatches({
   onChoose: () => void;
 }) {
   const query = normal(term);
-  const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(query);
-  const carePain = carePainPhrase.test(phrase);
-  const painDuringCare = /\bpain during care\b/.test(phrase);
+  // Keep the adjective for the procedure itself. Searches about recognising
+  // pain in older people also need the observation during care.
+  const observation = /\b(?:agees?|comportements?|older|elderly|behaviou?rs?)\b/.test(query);
+  // A qualified "geste" may instead describe a movement at work or at home.
+  const care = observation || /^gestes? douloureux$/.test(query)
+    ? query.replace(/\bgestes? douloureux\b/, 'soin douloureux')
+    : query;
+  const intent = observation
+    ? care.replace(painfulCare, 'douleur pendant un soin').replace(painfulProcedure, 'pain during care')
+    : care;
+  const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(intent);
+  const carePain = carePainPhrase.test(phrase) || painfulCare.test(phrase);
+  const painDuringCare = /\bpain during care\b/.test(phrase) || painfulProcedure.test(phrase);
   const search = carePain ? phrase.replace(duringCare, 'soin') : phrase;
   const repeatedCare =
-    /\bsoins? douloureux repetes?\b/.test(phrase) ||
+    /\bsoins? douloureux repetes?\b/.test(query) ||
     (carePain && /\bsoins? repetes?\b/.test(phrase));
   const tokens = search
     .split(' ')
