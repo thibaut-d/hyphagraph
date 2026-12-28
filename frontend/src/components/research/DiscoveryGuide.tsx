@@ -21,7 +21,14 @@ import {
 } from './discovery';
 import { discoveryCopy } from './discoveryCopy';
 import physicianFacets from './physicianFacets.json';
-import { exerciseId, needs, practicePath } from './practiceNav';
+import {
+  areaLabel,
+  clinicalAreaPath,
+  commonArea,
+  exerciseId,
+  needs,
+  practicePath,
+} from './practiceNav';
 import type { StudyEntry } from './studyReading';
 import { ConsultationGuide, ConsultationLink } from './ConsultationGuide';
 import styles from './DiscoveryGuide.module.css';
@@ -246,6 +253,12 @@ export function DiscoveryGuide({
 
   const subjectLinks = (
     <div className={styles.panel}>
+      {physician && root && (
+        <Link className={styles.row} to={clinicalAreaPath(commonArea)}>
+          <span>{areaLabel(commonArea, lang)}</span>
+          <Next />
+        </Link>
+      )}
       {Object.entries(areas)
         .filter(([id]) => byArea.has(id))
         .map(([id, a]) => (

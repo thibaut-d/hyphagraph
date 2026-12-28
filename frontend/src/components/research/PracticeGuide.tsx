@@ -5,7 +5,15 @@ import Next from '@mui/icons-material/ChevronRightRounded';
 import Open from '@mui/icons-material/OpenInNewRounded';
 import { useRef, type ReactNode } from 'react';
 import { areas, discoveryPath, type Language } from './discovery';
-import { exerciseId, needs, practicePath, areaLabel as label, tasksFor } from './practiceNav';
+import {
+  clinicalAreaPath,
+  commonArea,
+  exerciseId,
+  needs,
+  practicePath,
+  areaLabel as label,
+  tasksFor,
+} from './practiceNav';
 import { studyTopics, type StudyEntry } from './studyReading';
 import consultations from './consultationReadings.json';
 import data from './practiceReadings.json';
@@ -23,8 +31,14 @@ const topicTerms: Record<string, string> = {
   jaw: 'TMD ATM mâchoire temporomandibulaire',
   'regional-pain': 'SDRC CRPS algodystrophie',
   fatigue: 'EM SFC ME CFS',
-  'back-pain': 'lombalgie bas du dos low back pain',
 };
+function searchSubject(c: (typeof allQuestions)[number]) {
+  if (c.area === 'back-pain')
+    return c.id.startsWith('back-pain-neck-')
+      ? 'cervicalgie douleurs du cou neck pain'
+      : 'lombalgie douleurs du dos bas du dos low back pain';
+  return [label(c.area, 'fr'), label(c.area, 'en'), topicTerms[c.area]].join(' ');
+}
 const normal = (text: string) =>
   text
     .normalize('NFD')
@@ -71,7 +85,7 @@ export function PracticeMatches({
     if (normal(term) === 'first')
       return [c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'));
     const title = normal([c.question.fr, c.question.en].join(' '));
-    const area = normal([label(c.area, 'fr'), label(c.area, 'en'), topicTerms[c.area]].join(' '));
+    const area = normal(searchSubject(c));
     const subject = normal(
       [
         title,
@@ -93,7 +107,11 @@ export function PracticeMatches({
     );
     const includes = (sentence: string) =>
       tokens.every((t) =>
-        sentence.split(' ').some((w) => w.startsWith(t.length > 3 ? t.replace(/s$/, '') : t)),
+        sentence
+          .split(' ')
+          .some((w) =>
+            t === 'cou' ? w === t : w.startsWith(t.length > 3 ? t.replace(/s$/, '') : t),
+          ),
       );
     if (!includes(text)) return false;
     const exact = [c.question.fr, c.question.en].some((q) => normal(q) === normal(term));
@@ -191,7 +209,7 @@ export default function PracticeGuide({
   );
   const needTopics = new Set(list.map((c) => c.area));
   if (
-    (area && !Object.prototype.hasOwnProperty.call(areas, area)) ||
+    (area && area !== commonArea && !Object.prototype.hasOwnProperty.call(areas, area)) ||
     (facet && !need && !card) ||
     (need && !needTopics.size)
   )
@@ -238,7 +256,7 @@ export default function PracticeGuide({
           {parent && crumb(practicePath('', parent.id), parent[lang])}
           {card &&
             crumb(
-              parent ? practicePath(area, parent.id) : discoveryPath(true, { area }),
+              parent ? practicePath(area, parent.id) : clinicalAreaPath(area),
               label(area, lang),
             )}
           {card &&
@@ -296,7 +314,7 @@ export default function PracticeGuide({
           </div>
           {children ??
             (related.length > 0 && <div className={styles.card}>{renderQuestions(related)}</div>)}
-          <Link to={discoveryPath(true, { area })} className={styles.all}>
+          <Link to={clinicalAreaPath(area)} className={styles.all}>
             {fr ? 'Toutes les questions de consultation' : 'All clinical questions'} ·{' '}
             {label(area, lang)}
             <Next />
@@ -314,11 +332,11 @@ export default function PracticeGuide({
                 </Link>
               ))}
           </div>
-          {needTopics.has('chronic-pain') && (
+          {needTopics.has(commonArea) && (
             <ClinicalList
               lang={lang}
-              items={list.filter((c) => c.area === 'chronic-pain')}
-              title={label('chronic-pain', lang)}
+              items={list.filter((c) => c.area === commonArea)}
+              title={label(commonArea, lang)}
             />
           )}
         </>
@@ -335,7 +353,7 @@ export default function PracticeGuide({
             }
           />
           {need && (
-            <Link className={styles.all} to={discoveryPath(true, { area })}>
+            <Link className={styles.all} to={clinicalAreaPath(area)}>
               {fr ? 'Toutes les questions du thème' : 'All questions on this topic'}
               <Next />
             </Link>

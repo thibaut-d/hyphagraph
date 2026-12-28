@@ -2707,6 +2707,965 @@
       ],
       "studies": [],
       "revision": "94cfac220241ed68cf2ba8136c37f584813b8092b2c2861d53fc78b7a3e87839"
+    },
+    {
+      "id": "chronic-pain-care-plan",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur chronique, que proposer en plus des médicaments ?",
+        "en": "What can help with chronic pain alongside medication?"
+      },
+      "answer": {
+        "fr": "Partir d’une priorité de la personne, par exemple refaire ses courses ou reprendre une activité professionnelle. Le projet de soins peut viser à la fois un soulagement acceptable pour elle et un gain d’autonomie.",
+        "en": "Start with something the person wants to do again, such as shopping or returning to work. A care plan can aim both for pain relief the person finds acceptable and for greater independence."
+      },
+      "action": {
+        "fr": "Selon la cause de la douleur, discuter de rééducation, d’activité physique adaptée ou de soutien psychothérapeutique. Choisir ensemble une première étape et préciser quel professionnel accompagnera la personne. Si le travail pose problème, associer le médecin du travail.",
+        "en": "Depending on the underlying condition, discuss rehabilitation, adapted physical activity or psychological therapy. Choose a first step together and agree who will help the person take it. Involve occupational health if work is difficult."
+      },
+      "caution": {
+        "fr": "Retenir des approches évaluées pour la situation concernée. Un avis en centre de la douleur ne dispense pas de poursuivre le suivi en ville.",
+        "en": "Choose approaches supported by evidence for the specific condition. Continue primary care follow-up when a pain service becomes involved."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé et douleur chronique",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=27",
+          "locator": {
+            "fr": "§ 2.4 · p. 27 · Soins de premier recours, objectifs et coordination",
+            "en": "§ 2.4 · p. 27 · Primary care, goals and coordination"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "af3e9b54425b97dd296a6011e891eadd9b2bd82acc0bebab4376aabbee161ddd"
+    },
+    {
+      "id": "chronic-pain-neuropathic-signs",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Brûlures ou décharges électriques, que rechercher à l’examen pour repérer une douleur neuropathique ?",
+        "en": "Burning or electric shocks, what should I check for possible neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Préciser où la personne ressent ces sensations. Dans la même zone, rechercher des fourmillements, un engourdissement ou une sensation douloureuse de froid. Un seul symptôme ne suffit pas pour conclure.",
+        "en": "Ask the person to show where they feel these sensations. In the same area, ask about tingling, numbness or painful cold. A single symptom is insufficient to draw a conclusion."
+      },
+      "action": {
+        "fr": "Examiner la sensibilité au toucher et à la piqûre. Vérifier si un frottement provoque ou accentue la douleur. Le questionnaire DN4 associe les réponses de la personne à ces constatations cliniques.",
+        "en": "Check for reduced sensation to touch and pinprick. Find out whether brushing the skin triggers or increases pain. The DN4 questionnaire combines the person’s account with these examination findings."
+      },
+      "caution": {
+        "fr": "Sur les dix éléments du DN4 complet, quatre réponses positives ou plus orientent vers une composante neuropathique. Le score seul ne précise ni la cause ni le traitement à choisir.",
+        "en": "Four or more positive items out of ten on the full DN4 suggest a neuropathic component. The score alone does not identify the cause or determine treatment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Douleur neuropathique en 4 questions",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/questionnaire_dn4.pdf#page=1",
+          "locator": {
+            "fr": "p. 1 · Questionnaire DN4, examen et mode d’emploi",
+            "en": "p. 1 · DN4 questionnaire, examination and scoring"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "b8a01e86379b3aef7c4a9d3827ad3d3e2845296c33aa4ac09269831acea335e0"
+    },
+    {
+      "id": "chronic-pain-opioids-start",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur chronique hors cancer, quand envisager un premier traitement opioïde ?",
+        "en": "When might an opioid be considered for chronic non-cancer pain?"
+      },
+      "answer": {
+        "fr": "La HAS réserve cette option à certaines situations, en dernier recours, après essai des autres traitements médicamenteux et non médicamenteux. Cela peut concerner certaines lombalgies chroniques ou douleurs d’arthrose.",
+        "en": "French HAS guidance reserves this option for selected situations, as a last resort after other medicines and non-drug approaches have been tried. Examples include some cases of chronic low back pain or osteoarthritis pain."
+      },
+      "action": {
+        "fr": "Reprendre les traitements déjà essayés et leurs effets sur le quotidien. Rechercher un risque de trouble de l’usage et les associations à risque, notamment avec les benzodiazépines ou les gabapentinoïdes. Définir ensemble un bénéfice réaliste, comme retrouver une activité.",
+        "en": "Review previous treatments and their effect on daily life. Assess the risk of opioid use disorder and check for risky combinations, particularly with benzodiazepines or gabapentinoids. Agree on a realistic goal such as resuming an activity."
+      },
+      "caution": {
+        "fr": "L’intensité de la douleur ne suffit pas à justifier un opioïde. La HAS déconseille cette option pour la douleur chronique liée à une migraine.",
+        "en": "Pain intensity alone is insufficient to justify an opioid. French HAS guidance advises against opioids for chronic pain related to migraine."
+      },
+      "sources": [
+        {
+          "title": "HAS · Opioïdes et douleur chronique non cancéreuse",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_chronique_non_cancereuse_-_fiche.pdf#page=1",
+          "locator": {
+            "fr": "p. 1 · Indications et précautions avant de commencer",
+            "en": "p. 1 · Indications and assessment before starting treatment"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "c20f21e5be6d892d6b977beb99b735462bbaf40ec18ee0c7d4ab0497ea32a6ca"
+    },
+    {
+      "id": "chronic-pain-opioids-taper",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment préparer une diminution d’un antalgique opioïde pris au long cours ?",
+        "en": "How can I plan a reduction in a long-term opioid pain medicine?"
+      },
+      "answer": {
+        "fr": "En cas de dépendance physique sans trouble de l’usage ni facteur de risque associé, vérifier d’abord si la douleur initiale persiste. Si elle a disparu, proposer une réduction lente et planifiée avec la personne.",
+        "en": "For physical dependence without opioid use disorder or associated risk factors, first check whether the original pain persists. If it has resolved, plan a slow reduction with the person."
+      },
+      "action": {
+        "fr": "Si la douleur persiste, en rechercher la cause et organiser son soulagement avant de diminuer les doses. Expliquer qu’une baisse trop rapide peut elle-même provoquer des douleurs de sevrage.",
+        "en": "If pain persists, reassess its cause and arrange pain relief before reducing the dose. Explain that reducing too quickly can itself cause pain as a withdrawal symptom."
+      },
+      "caution": {
+        "fr": "Il n’existe pas de calendrier universel. En cas de difficulté, solliciter un spécialiste de la douleur. Si un trouble de l’usage est associé, coordonner les soins avec les équipes douleur et addictologie.",
+        "en": "There is no universal schedule. Seek pain specialist advice if difficulties arise. If opioid use disorder is also present, coordinate care with both pain and addiction services."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=36",
+          "locator": {
+            "fr": "§ 2.4 · p. 36 · Dépendance physique, douleurs résiduelles et réduction",
+            "en": "§ 2.4 · p. 36 · Physical dependence, residual pain and dose reduction"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "50c0ca146febe535957fe8ce797d2464ae5b94bd5f48c95aca5cd2783cc34aa9"
+    },
+    {
+      "id": "chronic-pain-knee-exercise",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Arthrose du genou, comment aider une personne peu active à reprendre l’exercice ?",
+        "en": "How can a person with knee osteoarthritis get back to exercise after inactivity?"
+      },
+      "answer": {
+        "fr": "En dehors d’une poussée congestive, l’activité physique adaptée fait partie des premiers traitements. Associer quelques exercices simples pour renforcer les muscles et mobiliser le genou à une activité d’endurance.",
+        "en": "Outside an acute inflammatory flare, adapted physical activity is a first-line treatment. Combine a few simple strengthening and knee mobility exercises with an endurance activity."
+      },
+      "action": {
+        "fr": "Pour une personne très sédentaire, commencer par des séances courtes et peu intenses. Augmenter progressivement la durée. Avant de prescrire un effort au moins modéré, évaluer notamment le risque cardiovasculaire.",
+        "en": "For someone who has been very inactive, start with short, low-intensity sessions. Gradually increase their duration. Assess cardiovascular risk as part of the medical review before prescribing moderate or more intense exercise."
+      },
+      "caution": {
+        "fr": "Lors d’une poussée congestive de l’arthrose, suspendre les exercices et mettre le genou au repos relatif. Éviter notamment la station debout prolongée et le port de charges lourdes.",
+        "en": "During an acute inflammatory flare of osteoarthritis, pause exercise and allow relative rest for the knee. In particular, avoid prolonged standing and carrying heavy loads."
+      },
+      "sources": [
+        {
+          "title": "HAS · Arthroses périphériques et activité physique",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_aps_arthrose_vf.pdf#page=2",
+          "locator": {
+            "fr": "p. 2 · Conseils et prescription d’activité physique",
+            "en": "p. 2 · Exercise advice and prescription"
+          }
+        },
+        {
+          "title": "HAS · Arthroses périphériques et activité physique",
+          "edition": "2022",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_aps_arthrose_vf.pdf#page=1",
+          "locator": {
+            "fr": "p. 1 · Consultation médicale et poussée congestive",
+            "en": "p. 1 · Medical assessment and acute joint flare"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "8141c4e7e923b9e4bda33cf1359fa530eaec9de3205285f0712c9ab71c049fab"
+    },
+    {
+      "id": "migraine-recognise-without-aura",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Comment reconnaître une migraine sans aura chez l’adulte ?",
+        "en": "How can a GP recognise migraine without aura in an adult?"
+      },
+      "answer": {
+        "fr": "Le diagnostic suppose au moins cinq crises de 4 à 72 heures sans traitement efficace. Quatre questions aident à caractériser la douleur. Touche-t-elle un seul côté ? Bat-elle comme le pouls ? Est-elle modérée à forte ? L’activité habituelle l’aggrave-t-elle ou la personne l’évite-t-elle ? Deux réponses positives au moins sont nécessaires.",
+        "en": "Diagnosis requires at least five attacks lasting 4 to 72 hours without effective treatment. Ask four questions about the pain. Is it one-sided? Does it throb? Is it moderate to severe? Does it worsen with routine activity or lead the person to avoid it? At least two answers must be yes."
+      },
+      "action": {
+        "fr": "Demander aussi si la douleur s’accompagne de nausées, de vomissements ou d’une gêne à la fois au bruit et à la lumière. Une de ces situations est nécessaire.",
+        "en": "Ask whether the headache comes with nausea, vomiting or sensitivity to both sound and light. At least one of these patterns is required."
+      },
+      "caution": {
+        "fr": "Écarter une autre cause. Avant la cinquième crise, une migraine reste probable si les autres critères sont réunis.",
+        "en": "Check for another cause. With fewer than five attacks, migraine is probable if the other criteria are met."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Diagnostic et évaluation de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=3",
+          "locator": {
+            "fr": "p. 3 · Encadré 1, critères de migraine sans aura",
+            "en": "p. 3 · Box 1, migraine without aura"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "International Headache Society · ICHD-3 § 1.1",
+          "url": "https://ichd-3.org/1-migraine/1-1-migraine-without-aura/",
+          "locator": {
+            "fr": "Critères diagnostiques et note 1, moins de cinq crises",
+            "en": "Diagnostic criteria and note 1, fewer than five attacks"
+          },
+          "edition": "2018"
+        }
+      ],
+      "studies": [],
+      "revision": "486c4cff810371ca936eeb8bacc7b33df3000ad538e9633c91a4784354506066"
+    },
+    {
+      "id": "migraine-count-days",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Quel agenda proposer pour distinguer les jours de migraine des jours de prise de médicaments ?",
+        "en": "What diary can help distinguish migraine days from days when acute medication is taken?"
+      },
+      "answer": {
+        "fr": "Un calendrier avec une ligne par jour permet de compter les jours de mal de tête, dont les jours de migraine. Compter aussi, séparément, les jours de prise d’un médicament de crise.",
+        "en": "Use a calendar with one row per day. Count all headache days and identify those with migraine. Keep a separate count of days when the person took acute medication."
+      },
+      "action": {
+        "fr": "Noter chaque jour la durée, l’intensité, les symptômes associés et les activités perturbées. Inscrire le nom des médicaments, le nombre de prises et le soulagement obtenu. Inclure les maux de tête légers ou différents des crises habituelles.",
+        "en": "Record each day’s pain duration, intensity, other symptoms and disrupted activities. Include the names of medicines taken, the number of doses and the relief they provided. Record mild headaches and headaches that differ from the usual migraine as well."
+      },
+      "caution": {
+        "fr": "Une migraine qui dure du lundi au mardi compte pour deux jours de migraine. Deux prises le lundi seulement comptent pour un seul jour de traitement.",
+        "en": "For example, one migraine lasting from Monday through Tuesday counts as two migraine days. Two doses taken on Monday alone count as one medication day."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Agenda de la migraine",
+          "url": "https://sfemc.fr/wp-content/uploads/2022/05/agenda_sfemc_a4_2022.pdf#page=1",
+          "locator": {
+            "fr": "p. 1 · Grille semestrielle, durée, intensité et médicaments",
+            "en": "p. 1 · Six-month diary, duration, intensity and medicines"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "Assurance Maladie · Consultation pour migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "locator": {
+            "fr": "La consultation en cas de migraine, calendrier et examen clinique",
+            "en": "Migraine consultation, symptom diary and clinical examination"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "International Headache Society · 10.1177/0333102421989247",
+          "url": "https://ihs-headache.org/wp-content/uploads/2025/04/Health-technology-assessment-for-the-acute-and-preventive-treatment-of-migraine-A-position-statement-of-the-International-Headache-Society.pdf#page=4",
+          "locator": {
+            "fr": "p. 4 du PDF · Définition du jour de migraine",
+            "en": "PDF p. 4 · Definition of a migraine day"
+          },
+          "edition": "2021"
+        },
+        {
+          "title": "SFEMC · Diagnostic et évaluation de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=7",
+          "locator": {
+            "fr": "p. 7 · Évaluer l’efficacité et la tolérance du traitement de la crise, jours de prise",
+            "en": "p. 7 · Reviewing acute treatment, days of use"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "revision": "6563129184f02bdb4d51eaaef3b71c394fed8d93dcb97c9455a59f93be7f891f"
+    },
+    {
+      "id": "migraine-aura-pattern",
+      "area": "migraine",
+      "need": "refer",
+      "question": {
+        "fr": "Des troubles visuels ou des fourmillements évoquent-ils une aura migraineuse typique ?",
+        "en": "Do visual changes or tingling fit a typical migraine aura?"
+      },
+      "answer": {
+        "fr": "Une aura typique peut entraîner des zigzags lumineux, des fourmillements ou des difficultés à trouver les mots. Ces signes disparaissent complètement. Ils s’installent souvent progressivement et peuvent se succéder, même sans mal de tête.",
+        "en": "A typical aura can cause bright zigzags, tingling or difficulty finding words. These symptoms resolve completely. They often build up gradually and may follow one another, even without a headache."
+      },
+      "action": {
+        "fr": "Faire décrire l’ordre des symptômes et la durée de chacun, souvent de 5 à 60 minutes. Une faiblesse musculaire ou une perte de vision limitée à un œil sort du cadre d’une aura typique.",
+        "en": "Ask about the order of symptoms and how long each lasted, often 5 to 60 minutes. Muscle weakness or loss of vision confined to one eye falls outside the typical aura pattern."
+      },
+      "caution": {
+        "fr": "En France, devant une faiblesse, une perte de vision ou un trouble de la parole d’apparition brutale, appeler immédiatement le 15 ou le 112, même si tout est rentré dans l’ordre.",
+        "en": "In France, sudden weakness, loss of vision or a speech problem warrants an immediate call to 15 or 112, even if the symptoms have resolved."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Diagnostic et évaluation de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=3",
+          "locator": {
+            "fr": "p. 3–4 · L’aura typique et encadré 2, durée de chaque symptôme",
+            "en": "pp. 3–4 · Typical aura and box 2, duration of individual symptoms"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "SFEMC · C’est quoi une aura migraineuse ?",
+          "url": "https://sfemc.fr/c-est-quoi-une-aura-migraineuse/",
+          "locator": {
+            "fr": "Signes visuels, sensitifs et difficultés à trouver ses mots",
+            "en": "Visual and sensory symptoms and difficulty finding words"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "International Headache Society · ICHD-3 § 1.2.1",
+          "url": "https://ichd-3.org/1-migraine/1-2-migraine-with-aura/1-2-1-migraine-with-typical-aura/",
+          "locator": {
+            "fr": "Aura typique, critère B, signes exclus",
+            "en": "Typical aura, criterion B, excluded symptoms"
+          },
+          "edition": "2018"
+        },
+        {
+          "title": "Assurance Maladie · Signes d’accident vasculaire cérébral",
+          "url": "https://www.ameli.fr/assure/sante/urgence/pathologies/avc",
+          "locator": {
+            "fr": "Premiers symptômes et accident ischémique transitoire, appel au 15 ou 112",
+            "en": "Stroke warning signs and transient ischaemic attack, calling 15 or 112"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "884ef50e7ebb42bf16e58328d8109eb7c33eeba5cd27657518ee30ba027442a2"
+    },
+    {
+      "id": "migraine-brain-imaging",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Quand peut-on éviter un scanner ou une IRM devant des migraines répétées ?",
+        "en": "When can an adult with recurrent migraine avoid a brain scan?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, l’imagerie cérébrale est inutile pour confirmer une migraine si les crises sont typiques et inchangées, que l’examen neurologique est normal et qu’il n’y a aucun signe d’alerte.",
+        "en": "If attacks follow a typical, unchanged pattern, the neurological examination is normal and there are no warning signs, a CT or MRI scan is unnecessary to confirm migraine."
+      },
+      "action": {
+        "fr": "Comparer la dernière crise aux précédentes. Reprendre le déroulement des symptômes, examiner la personne et vérifier sa tension artérielle. Expliquer qu’une image du cerveau ne distingue pas la migraine des autres maux de tête sans maladie sous-jacente.",
+        "en": "Compare the latest attack with previous ones. Review how symptoms developed, examine the person and check their blood pressure. Explain that scans cannot distinguish migraine from other types of headache without an underlying disease."
+      },
+      "caution": {
+        "fr": "Devant une douleur inhabituelle ou un examen anormal, rechercher une autre cause. Selon les signes d’alerte, le bilan peut nécessiter une imagerie ou d’autres examens.",
+        "en": "If the headache is unusual or the examination is abnormal, investigate other causes. Depending on the warning signs, this may require imaging or other tests."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Diagnostic et évaluation de la migraine de l’adulte",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=7",
+          "locator": {
+            "fr": "p. 7 · Réaliser un examen physique et discuter des examens complémentaires",
+            "en": "p. 7 · Physical examination and considering further tests"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "Assurance Maladie · Consultation pour migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "locator": {
+            "fr": "La consultation en cas de migraine, calendrier et examen clinique",
+            "en": "Migraine consultation, symptom diary and clinical examination"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "SFEMC · Dois-je faire des examens si je suis migraineux ?",
+          "url": "https://sfemc.fr/dois-je-faire-des-examens-si-je-suis-migraineux/",
+          "locator": {
+            "fr": "Diagnostic certain et mal de tête inhabituel",
+            "en": "Established diagnosis and an unfamiliar headache"
+          },
+          "edition": "2023"
+        }
+      ],
+      "studies": [],
+      "revision": "0bf6cb96e059426dd41bcabd3a63b040e1cdfc146b60c9d68ca962ac1720e4fe"
+    },
+    {
+      "id": "fatigue-rest-sleep",
+      "area": "fatigue",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment concilier repos en journée et sommeil nocturne dans l’encéphalomyélite myalgique ou syndrome de fatigue chronique ?",
+        "en": "How can daytime rest and night-time sleep be balanced in myalgic encephalomyelitis or chronic fatigue syndrome?"
+      },
+      "answer": {
+        "fr": "Conserver des temps de repos adaptés aux besoins de la personne. Le guide britannique NICE propose de tenir compte du sommeil nocturne et de modifier progressivement les habitudes de sommeil.",
+        "en": "Keep rest periods that meet the person’s needs. UK guidance from NICE recommends taking night-time sleep into account and introducing changes to sleep patterns gradually."
+      },
+      "action": {
+        "fr": "Demander si le sommeil est fragmenté, léger, décalé ou très prolongé. Discuter de la fréquence et de la durée des pauses en journée, puis revoir régulièrement leurs effets sur le repos et le sommeil.",
+        "en": "Ask whether sleep is broken, light, shifted to different hours or unusually long. Discuss how often the person rests during the day and for how long. Regularly review how well they rest and sleep."
+      },
+      "caution": {
+        "fr": "Si ces ajustements n’améliorent ni le sommeil ni le repos, rechercher un trouble du sommeil associé et discuter d’un avis spécialisé.",
+        "en": "If sleep and rest do not improve with these changes, consider an underlying sleep disorder and whether a specialist assessment would help."
+      },
+      "sources": [
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=35",
+          "locator": {
+            "fr": "Repos et sommeil, place des pauses · § 1.12.1, p. 35",
+            "en": "Rest and sleep, role of rest periods · § 1.12.1, p. 35"
+          }
+        },
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=36",
+          "locator": {
+            "fr": "Repos et sommeil, suite du § 1.12.1 et suivi · § 1.12.2–1.12.4, p. 36",
+            "en": "Rest and sleep, continuation of 1.12.1 and review · § 1.12.2–1.12.4, p. 36"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "771a1942ae424270a191d2910719d56e2979e72c151e3a1e24b7e3129fabe489"
+    },
+    {
+      "id": "fatigue-standing-symptoms",
+      "area": "fatigue",
+      "need": "refer",
+      "question": {
+        "fr": "Dans le syndrome de fatigue chronique, quand adresser une personne qui fait des malaises debout ?",
+        "en": "When should someone with chronic fatigue syndrome who feels faint on standing be referred?"
+      },
+      "answer": {
+        "fr": "Le guide britannique NICE recommande un avis spécialisé si les symptômes sont sévères, s’aggravent ou font craindre une autre cause.",
+        "en": "UK guidance from NICE recommends specialist referral if symptoms are severe, are getting worse or raise concern about another underlying condition."
+      },
+      "action": {
+        "fr": "Demander si les étourdissements, les palpitations ou le voile devant les yeux apparaissent ou augmentent en se levant et diminuent en position assise ou allongée. Ce tableau évoque une intolérance à la position debout, dite orthostatique.",
+        "en": "Ask whether light-headedness, palpitations or dimming of vision start or worsen on standing and ease on sitting or lying down. This pattern suggests difficulty tolerating an upright position, known as orthostatic intolerance."
+      },
+      "caution": {
+        "fr": "Ces manifestations ne sont pas spécifiques du syndrome de fatigue chronique. Tout traitement médicamenteux de cette intolérance doit être prescrit ou supervisé par un professionnel qui en a l’expertise.",
+        "en": "These symptoms are not specific to chronic fatigue syndrome. Any medication for orthostatic intolerance should be prescribed or supervised by a clinician with expertise in that condition."
+      },
+      "sources": [
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=38",
+          "locator": {
+            "fr": "Intolérance orthostatique · § 1.12.9–1.12.11, p. 38",
+            "en": "Orthostatic intolerance · § 1.12.9–1.12.11, p. 38"
+          }
+        },
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=13",
+          "locator": {
+            "fr": "Suspicion de syndrome de fatigue chronique, symptômes associés · § 1.2.4, p. 13",
+            "en": "Suspecting ME/CFS, associated symptoms · § 1.2.4, p. 13"
+          }
+        },
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=59",
+          "locator": {
+            "fr": "Glossaire · Intolérance orthostatique, p. 59",
+            "en": "Terms used in this guideline · Orthostatic intolerance, p. 59"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "b2eb25fc47e49cef3b227c4165c5da92cd0148b8f8bfd47ec8fc48b0ee447901"
+    },
+    {
+      "id": "fatigue-home-access",
+      "area": "fatigue",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment organiser les soins si un syndrome de fatigue chronique sévère empêche de venir au cabinet ?",
+        "en": "How can care be arranged when severe chronic fatigue syndrome prevents someone from attending the clinic?"
+      },
+      "answer": {
+        "fr": "Pour les formes sévères ou très sévères, le guide britannique NICE prévoit que l’équipe spécialisée propose une visite à domicile pour le bilan global et le plan de soins.",
+        "en": "For severe or very severe illness, UK guidance from NICE recommends that the specialist team offer a home visit to assess the person’s overall needs and develop a care plan."
+      },
+      "action": {
+        "fr": "Demander quel niveau de lumière, de bruit et d’échanges la personne tolère. Selon ses besoins, proposer pour le suivi des échanges écrits, par téléphone ou en vidéo. Si elle le souhaite, une personne de confiance peut l’aider à communiquer.",
+        "en": "Ask how much light, sound and interaction the person can tolerate. Depending on their needs, offer written communication, phone calls or video consultations for follow-up. Someone they choose can help them communicate if they wish."
+      },
+      "caution": {
+        "fr": "Avant chaque contact, mettre en balance son utilité et le risque d’aggraver les symptômes, en gardant les besoins de la personne au centre des décisions.",
+        "en": "Before each contact, weigh its likely benefits against the risk of worsening symptoms. Keep the person’s needs at the centre of decisions."
+      },
+      "sources": [
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=51",
+          "locator": {
+            "fr": "Formes sévères ou très sévères, environnement et communication · § 1.17.2, p. 51",
+            "en": "Severe or very severe ME/CFS, environment and communication · § 1.17.2, p. 51"
+          }
+        },
+        {
+          "title": "NICE NG206 · Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management",
+          "edition": "2021",
+          "url": "https://www.nice.org.uk/guidance/ng206/resources/myalgic-encephalomyelitis-or-encephalopathy-chronic-fatigue-syndrome-diagnosis-and-management-pdf-66143718094021#page=52",
+          "locator": {
+            "fr": "Risques des contacts, évaluation spécialisée et accès aux soins · § 1.17.4–1.17.6, p. 52",
+            "en": "Risk assessment, specialist care planning and access to care and support · § 1.17.4–1.17.6, p. 52"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "9eda16196d191204648690cfc14054cc11245b6b9180b3672c2ce848eeecbb45"
+    },
+    {
+      "id": "bowel-symptom-treatment",
+      "area": "bowel",
+      "need": "treat",
+      "question": {
+        "fr": "Intestin irritable, quel traitement discuter selon le symptôme le plus gênant ?",
+        "en": "Which treatment should I discuss for the most troublesome symptom of irritable bowel syndrome?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, cibler d’abord ce qui gêne le plus la personne. Un antispasmodique peut être envisagé si les douleurs ou les ballonnements dominent.",
+        "en": "In adults, first identify the symptom that bothers the person most. An antispasmodic may help when pain or bloating predominates."
+      },
+      "action": {
+        "fr": "Si le transit est la principale difficulté, préciser le sens du trouble pendant la poussée. En cas de constipation, l’Assurance Maladie privilégie un laxatif qui attire l’eau dans l’intestin. En cas de diarrhée, un médicament qui ralentit le transit peut se discuter pour une courte durée.",
+        "en": "If bowel habits are the main concern, ask which problem is present during the flare. For constipation, French health insurance guidance favours a laxative that draws water into the bowel. For diarrhoea, consider a short course of medication that slows bowel movements."
+      },
+      "caution": {
+        "fr": "Les laxatifs qui augmentent le volume des selles peuvent accentuer les ballonnements. Réévaluer le bénéfice et arrêter un traitement symptomatique inefficace.",
+        "en": "Bulk-forming laxatives may worsen bloating. Review the benefit and stop symptomatic medication that does not help."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Syndrome de l’intestin irritable, la consultation médicale et le traitement",
+          "edition": "2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "locator": {
+            "fr": "Quels médicaments pour être soulagé d’un syndrome de l’intestin irritable ? Traitement des poussées et troubles du transit.",
+            "en": "Medicines for symptom relief, treatment during flares and changes in bowel habits."
+          }
+        },
+        {
+          "title": "NICE · CG61 · Irritable bowel syndrome in adults: diagnosis and management",
+          "edition": "2017",
+          "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=15",
+          "locator": {
+            "fr": "P. 15, § 1.2.2, choix selon les symptômes dominants et antispasmodiques.",
+            "en": "P. 15, § 1.2.2, pharmacological therapy, predominant symptoms and antispasmodics."
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "de14855a53af1872aeecfddabd954bb00229175c70e32c685d675a82eca906e6"
+    },
+    {
+      "id": "bowel-probiotic-trial",
+      "area": "bowel",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment évaluer un essai de probiotiques pour un intestin irritable ?",
+        "en": "How can I assess a trial of probiotics for irritable bowel syndrome?"
+      },
+      "answer": {
+        "fr": "Si un adulte souhaite essayer un probiotique, convenir dès le départ d’un symptôme à suivre et d’un moment pour faire le point. L’Assurance Maladie propose un essai limité dans le temps.",
+        "en": "If an adult wants to try a probiotic, agree on a symptom to track and when to review it. French health insurance information suggests a time-limited trial."
+      },
+      "action": {
+        "fr": "Choisir par exemple les ballonnements et noter leur évolution. Le guide britannique conseille de suivre l’effet du produit pendant au moins quatre semaines, en respectant les indications du fabricant sur la quantité à prendre.",
+        "en": "For example, record how bloating changes. UK guidance advises monitoring the effect while taking the product for at least four weeks at the amount recommended by the manufacturer."
+      },
+      "caution": {
+        "fr": "Cette durée est un repère britannique pour évaluer un essai. Elle ne garantit pas de bénéfice et ne permet pas de choisir une souche plutôt qu’une autre.",
+        "en": "This UK timeframe helps assess a trial. It does not guarantee improvement or identify a preferred strain."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Syndrome de l’intestin irritable, la consultation médicale et le traitement",
+          "edition": "2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "locator": {
+            "fr": "Probiotiques et menthe poivrée gastro-résistante, durée définie pour évaluer l’amélioration.",
+            "en": "Probiotics and enteric-coated peppermint oil, defined trial period to assess improvement."
+          }
+        },
+        {
+          "title": "NICE · CG61 · Irritable bowel syndrome in adults: diagnosis and management",
+          "edition": "2017",
+          "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=15",
+          "locator": {
+            "fr": "P. 15, § 1.2.1.6, essai de probiotiques et observation des effets.",
+            "en": "P. 15, § 1.2.1.6, probiotic trial and monitoring its effect."
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "0408c3384ebca91b37e7e45970a22d57799072239356d8a625e1060bf2325e37"
+    },
+    {
+      "id": "bowel-follow-up",
+      "area": "bowel",
+      "need": "adapt",
+      "question": {
+        "fr": "Quand revoir un adulte suivi pour un syndrome de l’intestin irritable ?",
+        "en": "When should I review an adult with irritable bowel syndrome?"
+      },
+      "answer": {
+        "fr": "Fixer avec la personne le prochain rendez-vous selon l’évolution de ses symptômes après les mesures essayées. Le guide britannique propose aussi de faire le point lors du bilan annuel.",
+        "en": "Agree on the next review with the person according to how symptoms respond to the measures tried. UK guidance also suggests discussing symptoms at the annual review."
+      },
+      "action": {
+        "fr": "Reprendre le symptôme que la personne souhaitait soulager et ce qui a changé depuis la dernière visite. Demander si les troubles ont récemment changé de caractère ou surviennent désormais la nuit.",
+        "en": "Revisit the symptom the person wanted to improve and ask what has changed since the last appointment. Check for a recent change in the pattern of symptoms or new symptoms at night."
+      },
+      "caution": {
+        "fr": "En cas de sang dans les selles, de perte de poids involontaire ou de symptômes nocturnes, réévaluer la situation sans attendre le bilan prévu. Des examens complémentaires ou un avis spécialisé peuvent être nécessaires.",
+        "en": "Blood in the stool, unintended weight loss or night-time symptoms warrant reassessment without waiting for the scheduled review. Further tests or specialist referral may be needed."
+      },
+      "sources": [
+        {
+          "title": "NICE · CG61 · Irritable bowel syndrome in adults: diagnosis and management",
+          "edition": "2017",
+          "url": "https://www.nice.org.uk/guidance/cg61/resources/irritable-bowelsyndrome-in-adults-diagnosis-and-management-975562917829#page=17",
+          "locator": {
+            "fr": "P. 17, § 1.2.5.1, suivi selon la réponse et nouveaux signes d’alerte.",
+            "en": "P. 17, § 1.2.5.1, follow-up according to response and new red flags."
+          }
+        },
+        {
+          "title": "Assurance Maladie · Syndrome de l’intestin irritable, que faire pour être soulagé et quand consulter ?",
+          "edition": "2025",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/que-faire-quand-consulter",
+          "locator": {
+            "fr": "Quand consulter en cas de syndrome de l’intestin irritable ? Changements récents et signes d’alerte.",
+            "en": "When to seek medical advice, recent changes and warning signs."
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "41e36a2d7d8c1090fc9e62bfe4dce105cefec22a428915d129042d0e9ded5966"
+    },
+    {
+      "id": "regional-pain-imaging",
+      "area": "regional-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Après une fracture, faut-il une scintigraphie pour confirmer un syndrome douloureux régional complexe ?",
+        "en": "After a fracture, is a bone scan needed to confirm complex regional pain syndrome?"
+      },
+      "answer": {
+        "fr": "Non. Le diagnostic repose sur l’examen clinique. Une scintigraphie osseuse, un examen d’imagerie des os, ne confirme pas à elle seule ce syndrome. Une imagerie normale ne l’exclut pas non plus.",
+        "en": "No. Diagnosis rests on clinical assessment. A bone scan is an imaging test that cannot confirm the syndrome on its own. Normal imaging does not rule it out either."
+      },
+      "action": {
+        "fr": "Avant de demander un examen, préciser quelle autre cause pourrait expliquer les symptômes. Selon le tableau, rechercher par exemple un défaut de consolidation de la fracture ou une infection.",
+        "en": "Before ordering a test, identify what else might explain the symptoms. Depending on the findings, possibilities include a fracture that has failed to heal or an infection."
+      },
+      "caution": {
+        "fr": "Le guide britannique signale qu’une scintigraphie systématique risque de retarder les soins. Répéter l’imagerie uniquement pour suivre l’évolution du syndrome n’est pas utile.",
+        "en": "The UK guideline warns that routine bone scanning can delay care. Repeating imaging solely to track the course of the syndrome is not useful."
+      },
+      "sources": [
+        {
+          "title": "SFETD · Recommandations de Lille · 10.3166/dea-2019-0074",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=5",
+          "locator": {
+            "fr": "p. 159, paragraphe sur les examens complémentaires, recommandation 3, tableau 1 p. 157",
+            "en": "p. 159, diagnostic tests paragraph, recommendation 3 in Table 1, p. 157"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "European Pain Federation · EFIC 10.1002/ejp.1362",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=4",
+          "locator": {
+            "fr": "p. 644, standard 2, et p. 645, encadré 1 sur les autres causes possibles",
+            "en": "p. 644, standard 2, and p. 645, Box 1 on differential diagnoses"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "Royal College of Physicians · Complex regional pain syndrome in adults",
+          "url": "https://www.rcp.ac.uk/media/4uijppdz/complex-regional-pain-syndrome-in-adults-second-edition_0.pdf#page=24",
+          "locator": {
+            "fr": "p. 14, pratique chirurgicale, paragraphe sur la scintigraphie avant « Management »",
+            "en": "p. 14, surgical practice, bone scan paragraph immediately before Management"
+          },
+          "edition": "2018"
+        }
+      ],
+      "studies": [],
+      "revision": "a4b7224fb53dc218175ca69fb82141173cefa1da40cae24215148df803056687"
+    },
+    {
+      "id": "regional-pain-splint",
+      "area": "regional-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Une attelle peut-elle aider quand un syndrome douloureux régional complexe rend la main très douloureuse ?",
+        "en": "Can a splint help when complex regional pain syndrome makes the hand very painful?"
+      },
+      "answer": {
+        "fr": "Une attelle temporaire peut parfois soulager la douleur et faciliter la reprise de mouvements doux. Le guide britannique envisage cet usage au début du syndrome, dans le cadre des soins orthopédiques.",
+        "en": "A temporary splint may ease pain and help the person start moving the hand gently again. The UK guideline describes this option early in the condition in an orthopaedic care setting."
+      },
+      "action": {
+        "fr": "Vérifier avec l’équipe qui suit la main pourquoi l’attelle est nécessaire et quels mouvements sont autorisés. En l’absence de contre-indication, discuter avec le kinésithérapeute ou l’ergothérapeute d’une position qui protège la main.",
+        "en": "Check with the team caring for the hand why the splint is needed and which movements are safe. If rehabilitation is appropriate, discuss protective positioning with the physiotherapist or occupational therapist."
+      },
+      "caution": {
+        "fr": "L’immobilisation prolongée expose à une raideur durable. Les recommandations françaises déconseillent aussi les attelles qui recouvrent le membre entier.",
+        "en": "Prolonged immobilisation can cause lasting stiffness. French guidance also advises against splints that cover the entire limb."
+      },
+      "sources": [
+        {
+          "title": "SFETD · Recommandations de Lille · 10.3166/dea-2019-0074",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=7",
+          "locator": {
+            "fr": "p. 161, premier paragraphe sur les attelles. Voir aussi p. 157, tableau 1, recommandations 6 et 11",
+            "en": "p. 161, first paragraph on splints. See also p. 157, Table 1, recommendations 6 and 11"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "Royal College of Physicians · Complex regional pain syndrome in adults",
+          "url": "https://www.rcp.ac.uk/media/4uijppdz/complex-regional-pain-syndrome-in-adults-second-edition_0.pdf#page=24",
+          "locator": {
+            "fr": "p. 14, « Management », rééducation, attelle temporaire et note sur les soins de la main",
+            "en": "p. 14, Management, physiotherapy, temporary splinting and footnote on hand therapy"
+          },
+          "edition": "2018"
+        }
+      ],
+      "studies": [],
+      "revision": "2cad1735dea2af5883871af12c821051411f828b8454751475cb767a88c81a7e"
+    },
+    {
+      "id": "regional-pain-work-plan",
+      "area": "regional-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment préparer le retour au travail quand un syndrome douloureux régional complexe limite encore l’usage de la main ?",
+        "en": "How can I help someone plan a return to work when complex regional pain syndrome still limits hand use?"
+      },
+      "answer": {
+        "fr": "Commencer à préparer la reprise dès que la gêne au travail est repérée. Demander quels gestes restent possibles avec la main atteinte et quelles tâches du poste sont devenues difficiles.",
+        "en": "Start planning as soon as difficulties at work become apparent. Ask which movements the person can still perform with the affected hand and which job tasks have become difficult."
+      },
+      "action": {
+        "fr": "En France, proposer au salarié en arrêt de préparer avec le médecin du travail les adaptations du poste ou des horaires. Prévoir ensemble comment vérifier si ces aménagements permettent de réaliser les tâches visées.",
+        "en": "In France, suggest that employees on sick leave discuss changes to duties or working hours with their occupational physician. Agree how to check whether the adjustments allow them to carry out the tasks in question."
+      },
+      "caution": {
+        "fr": "Réévaluer les possibilités de la main au fil du temps. Si un appui supplémentaire est nécessaire, envisager un accompagnement spécialisé pour reprendre une activité professionnelle.",
+        "en": "Reassess what the person can do with their hand over time. If they need more help, consider specialist support to return to work."
+      },
+      "sources": [
+        {
+          "title": "European Pain Federation · EFIC 10.1002/ejp.1362",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=7",
+          "locator": {
+            "fr": "p. 647, section 3.6, standard 13, participation au travail et réadaptation professionnelle",
+            "en": "p. 647, section 3.6, standard 13, participation at work and vocational rehabilitation"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Santé et maintien en emploi",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-02/fs_sante_maintien_emploi_v1.pdf#page=3",
+          "locator": {
+            "fr": "Synthèse, p. 2, adaptation du poste, et p. 3, « Les phases du plan de retour au travail »",
+            "en": "Summary, p. 2, adapting job demands, and p. 3, stages of the return-to-work plan"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "Assurance Maladie · Reprendre le travail après un arrêt maladie",
+          "url": "https://www.ameli.fr/assure/droits-demarches/maladie-accident-hospitalisation/arret-travail-maladie/reprendre-travail-apres-arret-maladie",
+          "locator": {
+            "fr": "Pendant l’arrêt de travail, « La visite de préreprise », poste et temps de travail",
+            "en": "Planning during sick leave, pre-return visit, duties and working hours"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "569923ea5bc1e177de94966eac13bc555ef2f2b652a151692be31819e2874f00"
+    },
+    {
+      "id": "pelvic-vulvar-burning",
+      "area": "pelvic",
+      "need": "assess",
+      "question": {
+        "fr": "Quand évoquer une vulvodynie devant des brûlures persistantes de la vulve ?",
+        "en": "When should persistent vulvar burning raise suspicion of vulvodynia?"
+      },
+      "answer": {
+        "fr": "Penser à une vulvodynie si la douleur de la vulve dure depuis plus de trois mois et qu’aucune cause identifiée ne suffit à l’expliquer. La douleur peut être spontanée ou déclenchée par le contact.",
+        "en": "Consider vulvodynia when vulvar pain has lasted more than three months and no identified condition fully explains it. Pain may occur on its own or be triggered by touch."
+      },
+      "action": {
+        "fr": "Demander où la patiente ressent la brûlure, notamment à l’entrée du vagin. Vérifier si le contact des vêtements ou l’utilisation d’un tampon la déclenche. Expliquer le but de l’examen et recueillir son accord.",
+        "en": "Ask where the burning occurs, including whether it affects the vaginal opening. Check whether clothing or inserting a tampon triggers it. Explain the purpose of the examination and ask for consent."
+      },
+      "caution": {
+        "fr": "Rechercher notamment une infection, une maladie inflammatoire de la peau, une cicatrice douloureuse ou une lésion précancéreuse ou cancéreuse.",
+        "en": "Consider other causes, including infection, an inflammatory skin condition, a painful scar or a precancerous or cancerous lesion."
+      },
+      "sources": [
+        {
+          "title": "Société française de dermatologie · Groupe MAG · Vulvodynie",
+          "url": "https://www.sfdermato.org/media/pdf/mini-site/vulvodynie-vf-cb07b740c58659e4d36eb9baeb64f3ec.pdf#page=1",
+          "locator": {
+            "fr": "Pp. 1–2, définition, autres causes, diagnostic, zones douloureuses et caractères de la douleur.",
+            "en": "Pp. 1–2, definition, other causes, diagnosis, pain sites and characteristics."
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/introduction",
+          "locator": {
+            "fr": "Chapitre 1, tableau 2, douleurs vulvaires primaires, formes localisées et généralisées.",
+            "en": "Chapter 1, table 2, primary vulvar pain syndrome, localised and generalised forms."
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/diagnostic-evaluation",
+          "locator": {
+            "fr": "§ 4.1.2, examen physique, explications et consentement.",
+            "en": "§ 4.1.2, Physical evaluation, explanation and consent."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "c80735788b852b5cad31b26d53ed589fc56aaa63b8aae3dd35945b58c68f38cb"
+    },
+    {
+      "id": "pelvic-sexual-pain",
+      "area": "pelvic",
+      "need": "adapt",
+      "question": {
+        "fr": "Que proposer quand une douleur pelvienne chronique rend les rapports sexuels douloureux ?",
+        "en": "What can help when chronic pelvic pain makes sex painful?"
+      },
+      "answer": {
+        "fr": "Chez une femme qui présente des douleurs pelviennes et des troubles urinaires ou génitaux, l’Association européenne d’urologie propose d’adapter l’activité sexuelle et d’envisager tôt une consultation de sexologie.",
+        "en": "For women with pelvic pain and urinary or genital symptoms, the European Association of Urology suggests adapting sexual activity and considering early referral for sexual counselling."
+      },
+      "action": {
+        "fr": "Demander où et quand la douleur survient, y compris après les rapports. Selon les souhaits de la patiente, discuter d’un changement de position, d’une intimité sans pénétration ou d’un rythme qui évite de déclencher la douleur.",
+        "en": "Ask where and when pain occurs, including after sex. Depending on the patient’s preferences, discuss different positions, intimacy without penetration or pacing activity to avoid triggering pain."
+      },
+      "caution": {
+        "fr": "La recommandation en faveur de ces adaptations est faible. Les données manquent chez l’homme. Une douleur pendant les rapports ne suffit pas à en identifier la cause.",
+        "en": "The recommendation for these changes is weak. Evidence in men is lacking. Pain during sex alone does not identify the underlying cause."
+      },
+      "sources": [
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+          "locator": {
+            "fr": "§ 5.1.1, troubles sexuels et douleur pelvienne chronique, et § 5.4.8, accompagnement de la vie sexuelle.",
+            "en": "§ 5.1.1, Treatment of sexual dysfunctions and chronic pelvic pain, and § 5.4.8, Management of sexological aspects in chronic pelvic pain."
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/introduction",
+          "locator": {
+            "fr": "Chapitre 1, rubrique sur les douleurs pendant les rapports, avant le tableau 2.",
+            "en": "Chapter 1, Dyspareunia, before table 2."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "revision": "51c11791b7daf0873762ce3b1a1b0183d9f1e19fc99ccb77ad8703d3f9b78719"
+    },
+    {
+      "id": "pelvic-prostate-antibiotics",
+      "area": "pelvic",
+      "need": "treat",
+      "question": {
+        "fr": "Faut-il renouveler un antibiotique sans effet sur une douleur chronique de la prostate ?",
+        "en": "Should an ineffective antibiotic be repeated for chronic prostate pain?"
+      },
+      "answer": {
+        "fr": "Éviter de renouveler automatiquement un antibiotique inefficace. En cas de prostatite chronique non bactérienne, l’Agence européenne des médicaments exclut les fluoroquinolones, une famille d’antibiotiques.",
+        "en": "Avoid automatically repeating an ineffective antibiotic. The European Medicines Agency advises against using fluoroquinolone antibiotics for chronic non-bacterial prostatitis."
+      },
+      "action": {
+        "fr": "Reprendre le bilan à la recherche d’une cause précise. Évaluer les troubles urinaires, les difficultés sexuelles et l’impact de la douleur sur la vie quotidienne pour adapter les soins.",
+        "en": "Review the assessment for a specific cause. Ask about urinary symptoms, sexual difficulties and the impact of pain on daily life to guide further care."
+      },
+      "caution": {
+        "fr": "L’Association européenne d’urologie conseille de discuter d’autres options après l’échec d’une première cure de six semaines par quinolone ou tétracycline. Ce repère concerne un traitement déjà reçu. Une infection confirmée relève d’une autre prise en charge. L’étude ci-dessous ne porte pas sur le renouvellement.",
+        "en": "The European Association of Urology advises discussing other options after an unsuccessful six-week course of a quinolone or tetracycline. This refers to treatment already given. Confirmed infection requires separate management. The study below does not address repeat treatment."
+      },
+      "sources": [
+        {
+          "title": "Agence européenne des médicaments · Fluoroquinolones",
+          "url": "https://www.ema.europa.eu/en/news/fluoroquinolone-antibiotics-reminder-measures-reduce-risk-long-lasting-disabling-potentially-irreversible-side-effects",
+          "locator": {
+            "fr": "Restrictions d’utilisation, deuxième point sur la prostatite chronique non bactérienne, et information aux professionnels.",
+            "en": "Restrictions on use, second bullet on non-bacterial chronic prostatitis, and Information for healthcare professionals."
+          },
+          "edition": "2023"
+        },
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/management",
+          "locator": {
+            "fr": "§ 5.2.1.b, antibiothérapie du syndrome douloureux prostatique primaire après échec, et § 5.4.1, patients jamais traités.",
+            "en": "§ 5.2.1.b, Primary prostate pain syndrome, Antibiotic therapy after an unsuccessful course, and § 5.4.1 on treatment-naïve patients."
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "EAU · Chronic Pelvic Pain",
+          "url": "https://uroweb.org/guidelines/chronic-pelvic-pain/chapter/diagnostic-evaluation",
+          "locator": {
+            "fr": "§ 4.5.2, évaluation du syndrome douloureux prostatique primaire, symptômes et qualité de vie.",
+            "en": "§ 4.5.2, Diagnostic evaluation of primary prostate pain syndrome, symptoms and quality of life."
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [
+        "antibiotics"
+      ],
+      "revision": "9acc46be3eef0420b0efb5f73e208dfbb60da5fe87a4692bc2e517c50e104086"
     }
   ]
 }

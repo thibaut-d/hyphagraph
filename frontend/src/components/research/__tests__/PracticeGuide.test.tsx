@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { areas, discoveryPath, tagged } from '../discovery';
 import { DiscoveryGuide } from '../DiscoveryGuide';
 import { PracticeMatches } from '../PracticeGuide';
-import { exerciseId, needs, practicePath, studyPracticeLink } from '../practiceNav';
+import { commonArea, exerciseId, needs, practicePath, studyPracticeLink } from '../practiceNav';
 import { readings } from '../practiceReadings.json';
 import { studyTopics } from '../studyReading';
 const visibleText = (s: string) => s.replace(/\s+/gu, ' ');
@@ -30,12 +30,15 @@ function visit(path: string, lang: 'fr' | 'en' = 'fr') {
 }
 
 describe('Clinical decisions', () => {
-  it('covers the ten areas and preserves a route from every study', () => {
-    expect(new Set(readings.map((c) => c.area))).toEqual(new Set(Object.keys(areas)));
+  it('covers the ten study areas and the cross-cutting clinical decisions', () => {
+    expect(new Set(readings.map((c) => c.area))).toEqual(
+      new Set([...Object.keys(areas), commonArea]),
+    );
     for (const c of readings) {
       expect(needs.map((n) => n.id)).toContain(c.need);
       expect(c.revision).toMatch(/^[a-f0-9]{64}$/);
       for (const slug of c.studies) expect(tagged({ slug }).area).toBe(c.area);
+      expect(c.sources.length).toBeGreaterThan(0);
       for (const lang of ['fr', 'en'] as const) {
         expect(c.question[lang]).toMatch(/\?$/);
         for (const text of [c.answer, c.action, c.caution])
@@ -50,18 +53,23 @@ describe('Clinical decisions', () => {
     for (const study of studyTopics())
       expect(studyPracticeLink(study.slug, 'fr').to).toContain('area=' + tagged(study).area);
   });
-  it.each(Object.keys(areas))('leads with practical questions on %s', async (area) => {
-    const { container } = visit(discoveryPath(true, { area }));
-    const first = readings.find((c) => c.area === area)!;
-    expect(await screen.findByText(visibleText(first.question.fr))).toBeVisible();
-    expect(container.querySelector('a[href*="topic="]')).toBeNull();
-    fireEvent.click(screen.getByText(visibleText(first.question.fr)));
-    expect(await screen.findByText(first.answer.fr)).toBeVisible();
-    expect(screen.getByText(first.caution.fr)).toBeVisible();
-    expect(
-      Array.from(container.querySelectorAll('article a'), (a) => a.getAttribute('href')),
-    ).toEqual(first.sources.map((s) => s.url));
-  });
+  it.each([...Object.keys(areas), commonArea])(
+    'leads with practical questions on %s',
+    async (area) => {
+      const { container } = visit(
+        area === commonArea ? practicePath(area, '') : discoveryPath(true, { area }),
+      );
+      const first = readings.find((c) => c.area === area)!;
+      expect(await screen.findByText(visibleText(first.question.fr))).toBeVisible();
+      expect(container.querySelector('a[href*="topic="]')).toBeNull();
+      fireEvent.click(screen.getByText(visibleText(first.question.fr)));
+      expect(await screen.findByText(first.answer.fr)).toBeVisible();
+      expect(screen.getByText(first.caution.fr)).toBeVisible();
+      expect(
+        Array.from(container.querySelectorAll('article a'), (a) => a.getAttribute('href')),
+      ).toEqual(first.sources.map((s) => s.url));
+    },
+  );
   it.each(['fr', 'en'] as const)(
     'leads from exercise to dose, tolerance, tension and individual types in %s',
     async (lang) => {
@@ -111,6 +119,38 @@ describe('Clinical decisions', () => {
       container.querySelector('a[href*="facet=fibromyalgia-exercise-' + part + '"]'),
     ).toBeVisible();
   });
+  it('opens both new decisions and earlier source records from the chronic pain list', async () => {
+    const { container } = visit('/?mode=physician');
+    const link = await screen.findByRole('link', { name: /Douleur chronique et autres/ });
+    fireEvent.click(link);
+    const first = await screen.findByText(
+      visibleText(readings.find((c) => c.id === 'chronic-pain-care-plan')!.question.fr),
+    );
+    fireEvent.click(first);
+    expect(await screen.findByText('Historique de cette fiche')).toBeVisible();
+    fireEvent.click(screen.getByText(/Toutes les questions de consultation/));
+    await screen.findByText('Douleur chronique et autres situations');
+    fireEvent.click(container.querySelector('[data-question="consultation-12"]')!);
+    expect(container.querySelector('[data-consultation="consultation-12"]')).toBeVisible();
+    fireEvent.click(screen.getByText(/Retour aux questions/));
+    expect(await screen.findByText('Douleur chronique et autres situations')).toBeVisible();
+  });
+  it.each(['cervicalgie', 'neck pain', 'douleur du cou'])(
+    'keeps lumbar decisions out of %s',
+    (term) => {
+      const { container } = render(
+        <MemoryRouter>
+          <PracticeMatches term={term} lang="fr" onChoose={() => {}} />
+        </MemoryRouter>,
+      );
+      const ids = Array.from(container.querySelectorAll('[data-question]'), (el) =>
+        el.getAttribute('data-question'),
+      );
+      expect(ids.slice(0, 2)).toEqual(['back-pain-neck-urgent', 'back-pain-neck-mobility']);
+      expect(ids).not.toContain('back-pain-pain-relief');
+      expect(ids).not.toContain('chronic-pain-opioids-taper');
+    },
+  );
   it('rejects a link combining a different population and decision', async () => {
     visit(practicePath('fatigue', exerciseId));
     expect(await screen.findByText(/Parcours indisponible/)).toBeVisible();

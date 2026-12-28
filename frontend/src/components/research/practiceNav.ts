@@ -50,6 +50,14 @@ const also: Record<string, string[]> = {
   'consultation-hip-exercise': ['treat'],
   'arthritis-back-pain': ['refer'],
   'back-pain-return-to-work': ['refer'],
+  'fibromyalgia-care-priorities': ['treat'],
+  'fibromyalgia-psychological-support': ['treat'],
+  'migraine-aura-pattern': ['assess'],
+  'endometriosis-scan-consent': ['assess'],
+  'arthritis-peripheral-signs': ['assess'],
+  'back-pain-neck-urgent': ['assess'],
+  'chronic-pain-opioids-taper': ['treat'],
+  'regional-pain-work-plan': ['refer'],
 };
 export function tasksFor(c: { id: string; need: string }) {
   return [existing[c.need] ?? c.need, ...(also[c.id] ?? [])];
@@ -64,6 +72,12 @@ export function areaLabel(area: string, lang: Language) {
 
 export function practicePath(area: string, facet: string, first?: string) {
   return discoveryPath(true, { area, goal: 'practice', facet, first });
+}
+
+// Cross-cutting decisions have no corresponding collection of graph studies.
+export const commonArea = 'chronic-pain';
+export function clinicalAreaPath(area: string) {
+  return area === commonArea ? practicePath(area, '') : discoveryPath(true, { area });
 }
 
 // Links into the scientific catalogue keep their exact study. Offer a route

@@ -2,7 +2,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { Box, Typography } from '@mui/material';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import { discoveryPath, type Language } from './discovery';
-import { practicePath, areaLabel, tasksFor } from './practiceNav';
+import { practicePath, areaLabel, tasksFor, commonArea } from './practiceNav';
 import { clinicalPriority } from './questionOrder';
 import { listSelection } from './discoveryLinks';
 import { RankedList } from './RankedList';
@@ -112,7 +112,11 @@ export function ClinicalList({
               state={linksToList ? { clinicalList: origin.toString() } : undefined}
               to={
                 c.id.startsWith('consultation-')
-                  ? discoveryPath(true, { area, goal: 'consultation', facet: c.id })
+                  ? discoveryPath(true, {
+                      area: area === commonArea ? undefined : area,
+                      goal: 'consultation',
+                      facet: c.id,
+                    })
                   : practicePath(c.area, c.id, first)
               }
             >
