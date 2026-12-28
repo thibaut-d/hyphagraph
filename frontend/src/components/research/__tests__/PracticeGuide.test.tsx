@@ -157,26 +157,50 @@ describe('Clinical decisions', () => {
     fireEvent.click(screen.getByText(/Retour aux questions/));
     expect(await screen.findByText('Douleur chronique et autres situations')).toBeVisible();
   });
-  it.each(['cervicalgie', 'neck pain', 'douleur du cou'])(
-    'keeps lumbar decisions out of %s',
-    (term) => {
-      const { container } = render(
-        <MemoryRouter>
-          <PracticeMatches term={term} lang="fr" onChoose={() => {}} />
-        </MemoryRouter>,
-      );
-      const ids = Array.from(container.querySelectorAll('[data-question]'), (el) =>
-        el.getAttribute('data-question'),
-      );
-      expect(ids.slice(0, 3)).toEqual([
+  function searchIds(term: string, lang: 'fr' | 'en', theme = '') {
+    const { container, unmount } = render(
+      <MemoryRouter initialEntries={['/?mode=physician&clinicalTheme=' + theme]}>
+        <PracticeMatches term={term} lang={lang} onChoose={() => {}} />
+      </MemoryRouter>,
+    );
+    const ids = Array.from(container.querySelectorAll('[data-question]'), (el) =>
+      el.getAttribute('data-question'),
+    );
+    unmount();
+    return ids;
+  }
+  it.each([
+    ['fr', 'cervicalgie'],
+    ['fr', 'CERVICALGIES'],
+    ['fr', 'douleur du cou'],
+    ['fr', 'Douleurs au cou ?'],
+    ['fr', 'douleurs cervicales'],
+    ['fr', 'mal au cou'],
+    ['en', 'neck pain'],
+    ['en', 'Neck-pain'],
+    ['en', 'pain in the neck'],
+    ['en', 'neck ache'],
+  ] as const)('returns only neck decisions for %s %s, with and without a theme', (lang, term) => {
+    for (const theme of ['', 'back-pain']) {
+      expect(searchIds(term, lang, theme)).toEqual([
         'back-pain-neck-urgent',
         'back-pain-neck-imaging',
         'back-pain-neck-mobility',
       ]);
-      expect(ids).not.toContain('back-pain-pain-relief');
-      expect(ids).not.toContain('chronic-pain-opioids-taper');
-    },
-  );
+    }
+  });
+  it.each([
+    ['fr', 'masse du cou'],
+    ['fr', 'douleur mâchoire'],
+    ['fr', 'douleur du cou masse'],
+    ['en', 'neck mass'],
+    ['en', 'jaw pain'],
+    ['en', 'neck pain jaw'],
+  ] as const)('retains the jaw warning for %s %s', (lang, term) => {
+    for (const theme of ['', 'jaw']) {
+      expect(searchIds(term, lang, theme)).toContain('jaw-warning-signs');
+    }
+  });
   it.each([
     ['fr', 'arthrose hanche marche', 'hip-walking', 'knee-weight'],
     ['en', 'hip osteoarthritis walking', 'hip-walking', 'knee-weight'],

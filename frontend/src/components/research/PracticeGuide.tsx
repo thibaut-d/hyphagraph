@@ -62,6 +62,26 @@ const normal = (text: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+// Map only a standalone phrase to the existing cervicalgie subject. For a
+// longer query (e.g. "jaw pain neck mass"), keep matching all supplied words.
+const neckPainAliases = new Set([
+  'douleur du cou',
+  'douleurs du cou',
+  'douleur au cou',
+  'douleurs au cou',
+  'douleur cou',
+  'douleurs cou',
+  'douleur cervicale',
+  'douleurs cervicales',
+  'mal au cou',
+  'neck pain',
+  'neck pains',
+  'pain in the neck',
+  'pain in neck',
+  'neck ache',
+  'neckache',
+]);
+
 // Keep the decision visible for searches that mention the clinical situation
 // or a type of exercise. Exact scientific searches still have their own list.
 export function PracticeMatches({
@@ -73,7 +93,8 @@ export function PracticeMatches({
   lang: Language;
   onChoose: () => void;
 }) {
-  const tokens = normal(term)
+  const query = normal(term);
+  const tokens = (neckPainAliases.has(query) ? 'cervicalgie' : query)
     .split(' ')
     .filter(
       (t) =>
@@ -97,8 +118,7 @@ export function PracticeMatches({
   if (!tokens.length) return null;
   const scores = new Map<string, number>();
   const matches = allQuestions.filter((c) => {
-    if (normal(term) === 'first')
-      return [c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'));
+    if (query === 'first') return [c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'));
     const title = normal([c.question.fr, c.question.en].join(' '));
     const area = normal(searchSubject(c));
     const subject = normal(
@@ -130,7 +150,7 @@ export function PracticeMatches({
           ),
       );
     if (!includes(text)) return false;
-    const exact = [c.question.fr, c.question.en].some((q) => normal(q) === normal(term));
+    const exact = [c.question.fr, c.question.en].some((q) => normal(q) === query);
     scores.set(c.id, exact ? 0 : includes(subject) ? 1 : 2);
     return true;
   });
