@@ -8665,6 +8665,1064 @@
       ],
       "studies": [],
       "revision": "039c7dfd3b4728b75fa57e79334740298fa8957f8e6b9ee71b3db90274110763"
+    },
+    {
+      "id": "fibromyalgia-adapted-activity-assessment",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Quel bilan faire avant de prescrire une activité physique adaptée à un adulte atteint de fibromyalgie ?",
+        "en": "What assessment is needed before prescribing adapted physical activity for an adult with fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Si l’activité, renforcement musculaire compris, reste en deçà des repères de l’Organisation mondiale de la santé et que la personne peine à pratiquer seule en sécurité, la HAS recommande un programme encadré. Le médecin prescripteur doit d’abord l’examiner.",
+        "en": "If the person falls short of World Health Organization physical activity targets, including muscle strengthening, and struggles to exercise safely on their own, French guidance recommends a supervised programme. The prescribing doctor must examine the person first."
+      },
+      "action": {
+        "fr": "Faire un examen complet, notamment du cœur, des poumons, de la peau, des muscles et des articulations. Explorer les activités courantes, les préférences et les obstacles au mouvement. Si besoin, demander au kinésithérapeute un bilan de mobilité, de force, de souplesse, d’équilibre et d’endurance, en notant les symptômes ressentis.",
+        "en": "Perform a full examination, including the heart, lungs, skin, muscles and joints. Explore daily activities, preferences and barriers to activity. If needed, ask a physiotherapist to assess mobility, strength, flexibility, balance and endurance, recording any symptoms experienced."
+      },
+      "caution": {
+        "fr": "Vérifier les contre-indications avant la prescription. Le kinésithérapeute transmet son bilan au prescripteur.",
+        "en": "Check for contraindications before prescribing. The physiotherapist sends the assessment to the prescriber."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=16",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.32 · Indication du programme, p. 16",
+            "en": "R.32 · When to prescribe a programme, p. 16"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.33 · Évaluation préalable et bilan du kinésithérapeute, p. 17",
+            "en": "R.33 · Initial medical and physiotherapy assessments, p. 17"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie · Prescription et mise en œuvre de l’activité physique adaptée",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._prescription_et_mise_en_oeuvre_de_lactivite_physique_adaptee.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "Encadré 1 · Consultation avant prescription, p. 1",
+            "en": "Box 1 · Assessment before prescribing, p. 1"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "7b885331d163b699718844758aa3f88912ca937401f678000283acca296acad8"
+    },
+    {
+      "id": "fibromyalgia-adapted-activity-programme",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Qui encadre l’activité physique adaptée dans la fibromyalgie et comment organiser les séances ?",
+        "en": "Who supervises adapted physical activity for fibromyalgia and how should sessions be organised?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, l’encadrement revient le plus souvent à un enseignant en activité physique adaptée ou à un kinésithérapeute. La HAS prévoit une à trois séances par semaine pendant trois mois, en groupe ou individuellement.",
+        "en": "For adults, an adapted physical activity instructor or physiotherapist usually supervises the programme. French guidance describes one to three sessions a week for three months, in groups or individually."
+      },
+      "action": {
+        "fr": "Préciser avec la personne les exercices, leur fréquence, leur durée, leur intensité, la quantité totale d’activité et la progression. Dès le début et à chaque séance, lui apprendre à reconnaître ses limites et à ajuster ses efforts.",
+        "en": "Agree on exercises, frequency, duration, intensity, total activity and progression with the person. At every session, starting with the first, help them recognise their limits and adjust their effort."
+      },
+      "caution": {
+        "fr": "Adapter les séances aux disponibilités, à la fatigue, à la récupération et aux douleurs qui persistent entre les séances. Si la personne est déjà très active, revoir l’intensité pour éviter une aggravation.",
+        "en": "Adapt sessions to the person’s availability, fatigue, recovery and any pain that persists between sessions. If the person is already very active, review intensity to avoid worsening symptoms."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.34–35, encadré 2 et note 16 · Encadrement et rythme, p. 17",
+            "en": "R.34–35, Box 2 and note 16 · Supervision and scheduling, p. 17"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=18",
+          "edition": "2025",
+          "locator": {
+            "fr": "Fin de l’encadré 2 et R.36 · Intensité et autonomie, p. 18",
+            "en": "End of Box 2 and R.36 · Intensity and independence, p. 18"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie · Prescription et mise en œuvre de l’activité physique adaptée",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._prescription_et_mise_en_oeuvre_de_lactivite_physique_adaptee.pdf#page=2",
+          "edition": "2025",
+          "locator": {
+            "fr": "Encadrés 3 et 4 · Progression et organisation du programme, p. 2",
+            "en": "Boxes 3 and 4 · Progression and programme structure, p. 2"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "2ba8e98d9f841d01d4a3816b3cb4a92c78f5d6b68e196fbd6d65acf18fb45a6b"
+    },
+    {
+      "id": "fibromyalgia-adapted-activity-review",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "À la fin des trois mois d’activité physique adaptée, faut-il renouveler les séances pour un adulte atteint de fibromyalgie ?",
+        "en": "After three months of adapted physical activity for an adult with fibromyalgia, should supervised sessions continue?"
+      },
+      "answer": {
+        "fr": "Si les progrès restent insuffisants à la fin du programme, la HAS propose de renouveler les séances pour trois mois, de compléter les soins ou d’associer les deux.",
+        "en": "If improvement remains insufficient at the end of the programme, French guidance suggests renewing sessions for three months, adding other care or doing both."
+      },
+      "action": {
+        "fr": "Avec la personne et à partir des bilans transmis par le professionnel, revoir les douleurs, la fatigue, les capacités physiques, les tâches quotidiennes et la possibilité de pratiquer en autonomie et en sécurité.",
+        "en": "With the person, review pain, fatigue, physical function, daily tasks and their ability to exercise safely on their own. Use reports from the professional supervising the programme."
+      },
+      "caution": {
+        "fr": "Quand les symptômes sont stabilisés, organiser un relais, par exemple dans une maison sport-santé. La personne continue à adapter la durée et l’intensité de l’effort, avec l’appui de proches si elle le souhaite.",
+        "en": "Once symptoms are stable, arrange ongoing support, for example through a French community sport and health centre. The person continues to adjust duration and intensity, with support from family or friends if they wish."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.35 · Durée initiale du programme, p. 17",
+            "en": "R.35 · Initial programme duration, p. 17"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=18",
+          "edition": "2025",
+          "locator": {
+            "fr": "R.37–38 · Renouvellement et relais après stabilisation, p. 18",
+            "en": "R.37–38 · Renewal and ongoing support after stabilisation, p. 18"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie · Prescription et mise en œuvre de l’activité physique adaptée",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._prescription_et_mise_en_oeuvre_de_lactivite_physique_adaptee.pdf#page=3",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 3 · Transmission au prescripteur avant l’encadré 5, puis contenu des évaluations intermédiaires dans cet encadré",
+            "en": "P. 3 · Reporting to the prescriber before Box 5, then contents of interim assessments in Box 5"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "c947b228fdef082708272443e8056f4a1a30ee261081e874d932f592438e42e7"
+    },
+    {
+      "id": "fibromyalgia-rehabilitation-pathway",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Quand proposer une réadaptation à un adulte atteint de fibromyalgie, et où peut-elle se faire ?",
+        "en": "When should an adult with fibromyalgia be referred for rehabilitation, and where can it take place?"
+      },
+      "answer": {
+        "fr": "Si les difficultés persistent ou si la personne perd des capacités physiques par manque d’activité, l’orienter vers un spécialiste en médecine physique et de réadaptation ou une consultation spécialisée en douleur chronique.",
+        "en": "If difficulties persist or inactivity leads to loss of physical function, refer the person to a physical and rehabilitation medicine specialist or a chronic pain clinic."
+      },
+      "action": {
+        "fr": "Plusieurs professionnels évaluent ensemble la situation. Si la personne a besoin d’une équipe de soins coordonnée par un médecin spécialiste en médecine physique et de réadaptation, le programme peut se dérouler en ville lorsque l’offre suffit, ou en établissement en hospitalisation partielle ou complète.",
+        "en": "Several professionals assess the situation together. If the person needs a team coordinated by a physical and rehabilitation medicine physician, the programme can take place in the community where adequate services are available, or in a rehabilitation facility as a day patient or inpatient."
+      },
+      "caution": {
+        "fr": "Après le séjour, poursuivre le projet de soins pour préserver les acquis, notamment l’apprentissage d’une activité autonome et l’adaptation à la maladie.",
+        "en": "After discharge, continue the care plan to maintain gains, including learning to exercise independently and adjusting to the illness."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=18",
+          "edition": "2025",
+          "locator": {
+            "fr": "§ 2.2.4 · R.39–41 et note 20 · Évaluation, lieux de soins et suites du séjour, p. 18",
+            "en": "§ 2.2.4 · R.39–41 and note 20 · Assessment, settings and care after discharge, p. 18"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "daeba4e13a6b37a04bfd24a5ff1782e8494854e0b61ea503ac133ecbb81bf94b"
+    },
+    {
+      "id": "fibromyalgia-follow-up-interval",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "À quel rythme revoir un adulte qui commence des soins pour sa fibromyalgie ?",
+        "en": "How often should I see an adult starting care for fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Prévoir des rendez-vous rapprochés dès le début des soins et jusqu’à stabilisation des symptômes. Ensuite, si l’évolution est favorable, proposer une consultation tous les trois à six mois.",
+        "en": "Arrange more frequent appointments when care starts and until symptoms stabilise. After that, if the person is doing well, offer a review every three to six months."
+      },
+      "action": {
+        "fr": "Proposer une consultation longue ou plusieurs rendez-vous centrés sur les priorités de la personne. Écouter ses difficultés, la rassurer et chercher ensemble des solutions. Si besoin, prévoir un échange avec les autres soignants.",
+        "en": "Offer a longer appointment or several visits focused on the person’s priorities. Listen to their concerns, offer reassurance and work out solutions together. Allow time to coordinate with the other clinicians if needed."
+      },
+      "caution": {
+        "fr": "La HAS ne fixe pas d’intervalle unique pour les premières consultations de suivi de la fibromyalgie.",
+        "en": "French guidance does not set a fixed interval for the first few follow-up visits for fibromyalgia."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=13",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 13 · § 1.9, R.25 · Fréquence selon la stabilisation et l’évolution",
+            "en": "p. 13 · § 1.9, R.25 · Timing according to symptom stability and progress"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=14",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 14 · R.26 · Consultations dédiées, soutien et coordination",
+            "en": "p. 14 · R.26 · Dedicated appointments, support and coordination"
+          }
+        },
+        {
+          "title": "HAS · Stratégie thérapeutique graduée",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._strategie_therapeutique_graduee.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Proposer un suivi et réévaluer les effets des soins",
+            "en": "p. 1 · Follow-up and regular review of treatment effects"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "54348160416233f7ae01bb0fbbaea04f2409009bf599fd7a624be6d64a12a925"
+    },
+    {
+      "id": "fibromyalgia-care-plan-review",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment décider avec un adulte atteint de fibromyalgie si ses soins sont encore adaptés ?",
+        "en": "How can I review with an adult whether their fibromyalgia care plan still meets their needs?"
+      },
+      "answer": {
+        "fr": "Comparer les bénéfices ressentis aux priorités actuelles. Revoir douleur, humeur, capacités, activité physique, temps assis, vie familiale et sociale, travail et qualité de vie.",
+        "en": "Compare perceived benefits with current priorities. Review pain, mood, function, physical activity, time spent sitting, family and social life, work and quality of life."
+      },
+      "action": {
+        "fr": "Identifier ce qui aide au quotidien. Reprendre les médicaments, y compris l’automédication. Adapter le projet aux difficultés et demandes. Pour suivre un épisode dépressif caractérisé, proposer le questionnaire PHQ-9.",
+        "en": "Ask what helps day to day. Review medicines, including self-medication. Adapt the plan to the person’s difficulties and requests. For an established depressive episode, consider the PHQ-9 questionnaire to monitor symptoms."
+      },
+      "caution": {
+        "fr": "La recommandation 28 mentionne l’impression clinique globale (CGI). L’annexe 8 fournit le PGI-C, où la personne juge elle-même le changement en sept niveaux, par exemple pour ses activités.",
+        "en": "Recommendation 28 mentions Clinical Global Impression (CGI). Appendix 8 provides the PGI-C, a seven-point scale for people to rate their own change, for example in daily activities."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=14",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 14 · R.27, encadré 1 et R.28 · Bilan partagé, PHQ-9 et mention CGI",
+            "en": "p. 14 · R.27, box 1 and R.28 · Shared review, PHQ-9 and reference to CGI"
+          }
+        },
+        {
+          "title": "HAS · Perception des améliorations et de la réponse au traitement",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._perception_des_ameliorations_et_de_la_reponse_au_traitement.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Annexe 8, PGI-C · Domaine choisi et sept réponses possibles",
+            "en": "p. 1 · Appendix 8, PGI-C · Choice of domain and seven response options"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "23d956fb034195205c5b48e4e457bc689b8c223389881842a0f81dac06d8a82f"
+    },
+    {
+      "id": "fibromyalgia-flare-plan",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Quel plan préparer avec un adulte pour une poussée de ses douleurs habituelles de fibromyalgie ?",
+        "en": "What plan can I make with an adult for a flare-up of their usual fibromyalgia pain?"
+      },
+      "answer": {
+        "fr": "Préparer ensemble une courte liste facile à retrouver. Repérer les signes annonciateurs, les facteurs aggravants possibles et les gestes qui ont déjà soulagé la personne.",
+        "en": "Write a short plan together and keep it handy. Identify early warning signs, possible triggers and actions that have helped the person before."
+      },
+      "action": {
+        "fr": "Choisir un petit objectif pour la journée, fractionner les tâches et prévoir des pauses. Si la personne le souhaite, convenir avec un proche de l’aide qu’il pourrait apporter.",
+        "en": "Choose a small goal for the day, break tasks into steps and plan rest breaks. If the person wishes, discuss with a friend or relative what help they could provide."
+      },
+      "caution": {
+        "fr": "Ce plan concerne les fluctuations connues. Face à un symptôme nouveau, reprendre l’examen clinique et en chercher la cause avant de l’attribuer à la fibromyalgie.",
+        "en": "This plan is for familiar fluctuations. If a new symptom appears, examine the person again and investigate its cause before attributing it to fibromyalgia."
+      },
+      "sources": [
+        {
+          "title": "HAS · Éducation thérapeutique du patient",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._education_therapeutique_du_patient.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Compétences d’autosoins et d’adaptation · Fluctuations, alertes, activités et entourage",
+            "en": "p. 1 · Self-care and coping skills · Fluctuations, warning signs, activities and support"
+          }
+        },
+        {
+          "title": "Cambridge University Hospitals · Flare-up and setback management",
+          "url": "https://www.cuh.nhs.uk/patient-information/flare-up-and-setback-management/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Douleur chronique · Guidelines for managing a flare-up et Developing your own coping plan, points 1–8",
+            "en": "Chronic pain · Guidelines for managing a flare-up and Developing your own coping plan, items 1–8"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=11",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 11 · Suite de R.14 · Nouvel examen en cas de symptôme nouveau",
+            "en": "p. 11 · R.14 continued · Re-examination for new symptoms"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "11f3029a95ae63dd01fb578570544f99ce1943551ca507761725539be4146b10"
+    },
+    {
+      "id": "fibromyalgia-brain-fog",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment aider un adulte atteint de fibromyalgie quand le brouillard mental gêne sa vie quotidienne ?",
+        "en": "How can I help an adult with fibromyalgia when brain fog gets in the way of daily life?"
+      },
+      "answer": {
+        "fr": "Demander ce qui pose problème, par exemple rester concentré ou se souvenir d’un rendez-vous. Choisir avec la personne une aide adaptée à cette difficulté.",
+        "en": "Ask what is difficult, such as staying focused or remembering appointments. Help the person choose a practical way to manage that particular difficulty."
+      },
+      "action": {
+        "fr": "Proposer de réserver les tâches importantes aux moments où l’esprit est plus clair et de faire une chose à la fois, au calme. Pour les oublis, essayer un rappel sur le téléphone ou résumer la consultation par écrit.",
+        "en": "Suggest scheduling important tasks when thinking is clearer and doing one thing at a time in a quiet place. For forgetfulness, try a phone reminder or a written summary of the visit."
+      },
+      "caution": {
+        "fr": "Ces aides sont générales. Un trouble nouveau demande un examen et une recherche de sa cause avant de l’attribuer à la fibromyalgie.",
+        "en": "These are general coping tips. Assess any new symptom clinically and look for its cause before attributing it to fibromyalgia."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=9",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 9 · Tableau 1 · Concentration, mémoire et brouillard mental",
+            "en": "p. 9 · Table 1 · Concentration, memory and brain fog"
+          }
+        },
+        {
+          "title": "CHUM · Le brouillard cérébral",
+          "url": "https://www.chumontreal.qc.ca/sites/default/files/2026-04/1284-1-Le-brouillard-cerebral.pdf#page=4",
+          "edition": "2026",
+          "locator": {
+            "fr": "p. 4 · Annexe · Organiser ses journées et créer un environnement favorable, conseils généraux",
+            "en": "p. 4 · Appendix · Organising the day and creating a supportive environment, general tips"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=11",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 11 · Suite de R.14 · Examiner tout symptôme nouveau et en rechercher l’origine",
+            "en": "p. 11 · R.14 continued · Examine new symptoms and assess their cause"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "682c45a996ec036011a774add77109ea5384d7b6fb8251ff598185db6f0e9570"
+    },
+    {
+      "id": "fibromyalgia-pain-mechanisms",
+      "area": "fibromyalgia",
+      "need": "assess",
+      "question": {
+        "fr": "Comment expliquer à un adulte atteint de fibromyalgie pourquoi un simple contact peut faire mal et si cela va durer ?",
+        "en": "How can I explain to an adult with fibromyalgia why even light touch can hurt and whether this will last?"
+      },
+      "answer": {
+        "fr": "La douleur est réelle. Dans la fibromyalgie, le cerveau et la moelle épinière détectent et régulent différemment les signaux douloureux. Un contact habituellement indolore peut ainsi devenir douloureux. La cause exacte de la maladie reste inconnue.",
+        "en": "The pain is real. In fibromyalgia, the brain and spinal cord process and regulate pain signals differently. Even a touch that would normally be painless can hurt. The exact cause of the condition remains unknown."
+      },
+      "action": {
+        "fr": "Demander comment la douleur varie et ce qu’elle empêche de faire. Expliquer que son intensité et la gêne dans la vie quotidienne peuvent évoluer différemment d’une personne à l’autre.",
+        "en": "Ask how the pain varies and what it prevents the person from doing. Explain that both pain intensity and its effects on daily activities can change over time and vary between people."
+      },
+      "caution": {
+        "fr": "La fatigue et la douleur peuvent peser sur le moral. Une anxiété ou une dépression associée ne suffit pas à expliquer l’origine des douleurs.",
+        "en": "Pain and fatigue can affect mood. Coexisting anxiety or depression does not establish a psychological cause for the pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Informations à échanger avec le patient",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._informations_a_echanger_avec_le_patient.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Origine, symptômes et retentissement sur la qualité de vie",
+            "en": "p. 1 · Origins, symptoms and effects on quality of life"
+          }
+        },
+        {
+          "title": "HAS · Comprendre la maladie pour mieux vivre avec ses symptômes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-09/dir12/fu_fibromyalgie_230925.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Sensibilité à la douleur et humeur",
+            "en": "p. 1 · Pain sensitivity and mood"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Définition et causes de la fibromyalgie",
+          "url": "https://www.ameli.fr/assure/sante/themes/fibromyalgie/comprendre-fibromyalgie",
+          "edition": "2025",
+          "locator": {
+            "fr": "30 juillet · Les causes de la fibromyalgie, perception douloureuse du toucher",
+            "en": "30 July · Causes of fibromyalgia and pain from light touch"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "565248a5623486399ab2bdbaadf7e0a0dabce091cce86d327ab5e08de64bfa48"
+    },
+    {
+      "id": "fibromyalgia-sleep-rhythm",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte atteint de fibromyalgie, quels changements du matin au soir peuvent aider à retrouver un rythme de sommeil régulier ?",
+        "en": "What everyday changes can help an adult with fibromyalgia restore a regular sleep schedule?"
+      },
+      "answer": {
+        "fr": "Commencer par des horaires de lever et de coucher réguliers. Le matin, proposer de s’exposer à la lumière du jour et de bouger selon ses possibilités pour aider à régler l’horloge biologique.",
+        "en": "Start with regular times for getting up and going to bed. Suggest getting daylight in the morning and moving as much as feels manageable to help set the body clock."
+      },
+      "action": {
+        "fr": "Garder des repas réguliers. Placer l’activité physique dans la journée, à distance du coucher. Le soir, limiter les écrans. Selon les habitudes, discuter d’une réduction du café, du tabac ou de l’alcool.",
+        "en": "Keep meals regular. Plan physical activity during the day and avoid it for several hours before bed. Limit screen use in the evening. Where relevant, discuss cutting down on coffee, tobacco or alcohol."
+      },
+      "caution": {
+        "fr": "Dès que la personne signale un sommeil de mauvaise qualité, insuffisant ou non réparateur, rechercher systématiquement des signes d’apnées du sommeil et de syndrome des jambes sans repos. Ces troubles peuvent nécessiter des soins spécifiques.",
+        "en": "As soon as the person reports poor, insufficient or unrefreshing sleep, routinely check for signs of both sleep apnoea and restless legs syndrome. These conditions may need specific treatment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=21",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 21–22 · R.54–55 · Rythme veille-sommeil et réveil non réparateur",
+            "en": "pp. 21–22 · R.54–55 · Sleep schedule and waking unrefreshed"
+          }
+        },
+        {
+          "title": "HAS · Habitudes de vie, repères pour les améliorer",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._habitudes_de_vie._reperes_pour_les_ameliorer_2025-07-09_10-04-9_167.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Dormir suffisamment, repères du matin, du soir et de la nuit",
+            "en": "p. 1 · Getting enough sleep, morning, evening and night routines"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "3308a256b088cf897ea47e56020478423011d1bf898c3f5a6a1a4a2478191707"
+    },
+    {
+      "id": "fibromyalgia-family-support",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment aider un adulte atteint de fibromyalgie à expliquer à ses proches ce dont il a besoin à la maison ?",
+        "en": "How can I help an adult with fibromyalgia explain to family members what support they need at home?"
+      },
+      "answer": {
+        "fr": "Demander à la personne si elle souhaite associer un proche à la discussion. Partir d’un changement concret qu’elle aimerait lui expliquer, par exemple la nécessité de faire des pauses pendant une tâche.",
+        "en": "Ask whether the person would like someone close to them to join the conversation. Start with one change they would like to explain, such as needing breaks during a household task."
+      },
+      "action": {
+        "fr": "L’aider à décrire ce qui est devenu difficile, ce qu’elle peut encore faire et l’aide qu’elle aimerait demander. Avec son accord, chercher ensemble comment simplifier ou fractionner cette tâche et préserver sa participation.",
+        "en": "Help the person describe what has become difficult, what they can still do and what help they would like to request. With their agreement, explore ways to simplify the task or break it into stages so they can stay involved."
+      },
+      "caution": {
+        "fr": "Respecter son choix de parler seule. Lui proposer le document destiné aux patients pour poursuivre la discussion chez elle si elle le souhaite.",
+        "en": "Respect their choice to speak privately. Offer the patient guide so they can continue the discussion at home if they wish."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=12",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 12 · R.19–20 · Accord, échange avec les proches et support écrit",
+            "en": "p. 12 · R.19–20 · Consent, involving family and written information"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=19",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 19 · R.42–43 · Adaptation des tâches et habitudes",
+            "en": "p. 19 · R.42–43 · Adapting activities and routines"
+          }
+        },
+        {
+          "title": "HAS · Comprendre la maladie pour mieux vivre avec ses symptômes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-09/dir12/fu_fibromyalgie_230925.pdf#page=3",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 3 · Préserver votre vie familiale et sociale et prendre soin de vous",
+            "en": "p. 3 · Family and social life and self-care"
+          }
+        },
+        {
+          "title": "HAS · Éducation thérapeutique du patient",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._education_therapeutique_du_patient.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Solliciter son entourage et développer la communication",
+            "en": "p. 1 · Seeking help from others and communication skills"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "35be4201faf28dbd592b9ad9386280c453b164ecb0cfc4411a24ba8b1d3b29b8"
+    },
+    {
+      "id": "fibromyalgia-peer-support",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Un adulte atteint de fibromyalgie souhaite parler à d’autres patients. Que proposer et quel est le rôle d’un patient partenaire ?",
+        "en": "An adult with fibromyalgia wants to meet others with the condition. What can I suggest and what does a patient partner do?"
+      },
+      "answer": {
+        "fr": "Si la personne le souhaite, proposer une association locale ou nationale. Elle peut y partager son vécu, trouver du soutien et échanger sur les moyens de vivre avec la maladie ou sur les risques de certaines pratiques.",
+        "en": "If the person wishes, suggest a local or national patient association. They can share experiences, find support and discuss ways to live with the condition or recognise risks associated with certain practices."
+      },
+      "action": {
+        "fr": "Demander quelle difficulté elle souhaite aborder. En éducation thérapeutique, un patient partenaire peut contribuer à préparer et à animer avec un soignant un atelier, par exemple sur la façon de reconnaître ses limites.",
+        "en": "Ask what difficulty they would like to discuss. In a structured patient education programme, a patient partner can help design and co-lead a workshop with a healthcare professional, for example on recognising personal limits."
+      },
+      "caution": {
+        "fr": "Le partage d’expérience est ouvert aux patients. Pour intervenir dans les séances d’éducation thérapeutique ou les coanimer, une formation préalable à cette éducation est nécessaire.",
+        "en": "Patients can share their experiences with peers. Taking part as an educator or co-leading structured patient education sessions requires prior training in patient education."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=32",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 32 · R.113–114 · Associations, conception et coanimation",
+            "en": "p. 32 · R.113–114 · Associations, design and co-facilitation"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=19",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 19–20 · R.44–45 · Besoins éducatifs et patients formés",
+            "en": "pp. 19–20 · R.44–45 · Education needs and trained patients"
+          }
+        },
+        {
+          "title": "HAS · Comprendre la maladie pour mieux vivre avec ses symptômes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-09/dir12/fu_fibromyalgie_230925.pdf#page=3",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 3–4 · Patients ressources et contacts associatifs",
+            "en": "pp. 3–4 · Peer support and association contacts"
+          }
+        },
+        {
+          "title": "HAS · Éducation thérapeutique du patient",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie._education_therapeutique_du_patient.pdf#page=1",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 1 · Connaître ses capacités et ses limites, ateliers",
+            "en": "p. 1 · Recognising abilities and limits, workshops"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "406ec6a162859709981905abcce43faf5a2509069a5e260379563f3219c56967"
+    },
+    {
+      "id": "fibromyalgia-job-redeployment",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Un salarié atteint de fibromyalgie ne peut plus tenir son poste malgré les aménagements. Que préparer avec lui ?",
+        "en": "What can a GP discuss with an employee who still struggles at work despite adjustments for fibromyalgia?"
+      },
+      "answer": {
+        "fr": "Si les aménagements pertinents ont échoué ou sont impossibles, envisager avec le salarié et le médecin du travail une formation ou une réorientation pour faciliter un reclassement. L’objectif est de rester en emploi si possible.",
+        "en": "If suitable adjustments have failed or are not feasible, discuss training or career guidance with the employee and the occupational physician to explore redeployment. The aim is to stay in employment where possible."
+      },
+      "action": {
+        "fr": "En France, après plus de 30 jours d’arrêt, le médecin traitant peut demander avec l’accord du salarié une visite de préreprise pour étudier ces options avant le retour. Associer si besoin le service social de l’Assurance Maladie.",
+        "en": "In France, after more than 30 days of sick leave, the GP can request a pre-return occupational health visit with the employee’s agreement to explore these options before work resumes. Involve the health insurance social service if needed."
+      },
+      "caution": {
+        "fr": "Cette visite prépare la reprise sans garantir un autre poste.",
+        "en": "This visit helps plan a return to work. It does not guarantee another position."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte, conduite diagnostique et stratégie thérapeutique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=21",
+          "edition": "2025",
+          "locator": {
+            "fr": "§ 2.4, p. 21, R.48–52 · Maintien en emploi et reclassement",
+            "en": "§ 2.4, p. 21, R.48–52 · Job retention and redeployment"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Prescrire un arrêt de travail, les situations particulières",
+          "url": "https://www.ameli.fr/exercice-coordonne/exercice-professionnel/prescription-prise-charge/regles-de-prescription-et-formalites/arret-de-travail/prescrire-un-arret-de-travail-les-situations-particulieres",
+          "edition": "2026",
+          "locator": {
+            "fr": "La visite de pré-reprise · Durée de l’arrêt, accord et objectifs",
+            "en": "Pre-return visit · Sick leave duration, consent and purpose"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Visite de préreprise",
+          "url": "https://www.ameli.fr/entreprise/vos-salaries/retour-emploi/visite-pre-reprise",
+          "edition": "2025",
+          "locator": {
+            "fr": "Initiative de la visite, dont celle du médecin traitant",
+            "en": "Who can request the visit, including the GP"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "0df8d5c362df2ad298201fd9db2ef2e6c67329cac1a92547a7a417ed466099f2"
+    },
+    {
+      "id": "fibromyalgia-disability-at-work",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Fibromyalgie chez un salarié du régime général en France. Quelle différence entre RQTH et pension d’invalidité ?",
+        "en": "For an employee with fibromyalgia under France’s general scheme, how does RQTH differ from an invalidity pension?"
+      },
+      "answer": {
+        "fr": "La reconnaissance de la qualité de travailleur handicapé (RQTH) facilite l’accès ou le maintien dans l’emploi. Si une limitation fonctionnelle réduit ces possibilités, discuter d’une demande à la maison départementale des personnes handicapées.",
+        "en": "Recognition as a disabled worker (RQTH) supports finding or keeping work. If a functional impairment limits these prospects, discuss applying to the local disability office (MDPH)."
+      },
+      "action": {
+        "fr": "Pour compenser une perte de revenus liée à une maladie non professionnelle, vérifier avec l’Assurance Maladie les conditions de pension. La capacité de travail ou de gain doit diminuer d’au moins deux tiers. Vérifier aussi l’âge, l’affiliation et l’activité ou les cotisations.",
+        "en": "For lost earnings due to a non-occupational illness, check pension eligibility with the French health insurance fund. A reduction of at least two thirds in work or earning capacity is required, alongside age, insurance and employment or contribution conditions."
+      },
+      "caution": {
+        "fr": "Le diagnostic seul ne suffit pas. L’invalidité de première catégorie reste compatible avec le travail.",
+        "en": "Diagnosis alone does not establish entitlement. People in the first invalidity category can still work."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte, conduite diagnostique et stratégie thérapeutique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=21",
+          "edition": "2025",
+          "locator": {
+            "fr": "§ 2.4, p. 21, R.53 · RQTH et invalidité de première catégorie",
+            "en": "§ 2.4, p. 21, R.53 · RQTH and first-category invalidity"
+          }
+        },
+        {
+          "title": "Service Public · Reconnaissance de la qualité de travailleur handicapé (RQTH)",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1650",
+          "edition": "2026",
+          "locator": {
+            "fr": "Bénéficiaires et demande auprès de la MDPH",
+            "en": "Eligibility and application to the local disability office"
+          }
+        },
+        {
+          "title": "Assurance Maladie · La pension d’invalidité, définition et conditions d’accès",
+          "url": "https://www.ameli.fr/assure/droits-demarches/invalidite-handicap/invalidite/pension-invalidite-definition-conditions",
+          "edition": "2026",
+          "locator": {
+            "fr": "Conditions pour les salariés, capacité de travail ou de gain et tableau des trois catégories des salariés",
+            "en": "Employee eligibility, work or earning capacity and table of three employee categories"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "20e96c7fb11661c2d71b7d779b0889f967ad623721c75105c9e20b5e529643e6"
+    },
+    {
+      "id": "fibromyalgia-acupuncture-guidance",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Peut-on recommander l’acupuncture pour soulager les douleurs de la fibromyalgie ?",
+        "en": "Can acupuncture be recommended for fibromyalgia pain?"
+      },
+      "answer": {
+        "fr": "En France, la HAS ne peut pas recommander l’acupuncture pour la fibromyalgie. Les résultats sont contradictoires et les modalités des séances souvent mal décrites.",
+        "en": "France’s national health authority (HAS) cannot recommend acupuncture for fibromyalgia. Results conflict and treatment protocols are often poorly described."
+      },
+      "action": {
+        "fr": "Distinguer deux résultats. En fin de traitement, la revue de Kim rapporte moins de douleur en moyenne qu’avec l’acupuncture simulée. Au dernier suivi, la revue de Zheng rapporte en moyenne moins de douleur avec l’acupuncture que dans les groupes témoins. Les délais varient et le résultat dépend des essais retenus.",
+        "en": "Distinguish two findings. At treatment end, Kim’s review found less pain on average than with sham acupuncture. At the last follow-up, Zheng’s review found less pain on average with acupuncture than in the control groups. Follow-up times varied and the finding depended on which trials were included."
+      },
+      "caution": {
+        "fr": "Le bénéfice à un an reste incertain. Le NICE britannique envisage un cycle unique sous conditions pour la douleur chronique primaire en général.",
+        "en": "Benefit at one year remains uncertain. UK guidance from NICE allows consideration of one course under specific conditions for chronic primary pain in general."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+          "locator": {
+            "fr": "p. 30 · R.106 · Acupuncture, bénéfices contradictoires",
+            "en": "p. 30 · R.106 · Acupuncture, conflicting findings"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/",
+          "locator": {
+            "fr": "§ 1.2.5, acupuncture pour douleur chronique primaire à partir de 16 ans, conditions britanniques",
+            "en": "§ 1.2.5, acupuncture for chronic primary pain from age 16, UK conditions"
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [
+        "fibromyalgia"
+      ],
+      "revision": "5bcd54b48a37f3952e71b4f0cc31d7877dc1e9f93d47e48d7d58413995f44ad1"
+    },
+    {
+      "id": "fibromyalgia-mindful-movement",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Le tai-chi ou le yoga peuvent-ils aider un adulte atteint de fibromyalgie à reprendre une activité ?",
+        "en": "Could tai chi or yoga help an adult with fibromyalgia become active again?"
+      },
+      "answer": {
+        "fr": "Selon la HAS, le tai-chi ou le yoga peuvent apporter une amélioration modérée à court terme de la douleur et de la capacité à bouger. Leur pratique autonome demande un apprentissage.",
+        "en": "French guidance from HAS suggests that tai chi or yoga may moderately improve pain and physical function in the short term. People need to learn the techniques before practising independently."
+      },
+      "action": {
+        "fr": "Vérifier la formation de l’intervenant, les exercices prévus, le nombre de séances, leur durée et leur fréquence. Commencer à un niveau adapté aux capacités actuelles.",
+        "en": "Check the instructor’s training, planned exercises, number of sessions, duration and frequency. Start at a level suited to current abilities."
+      },
+      "caution": {
+        "fr": "Dans un programme d’activité physique adaptée, vérifier la récupération entre les séances. Revoir l’effort si les douleurs persistent ou si l’activité est mal tolérée.",
+        "en": "In an adapted physical activity programme, check recovery between sessions. Review the effort if pain persists or activity is poorly tolerated."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+          "locator": {
+            "fr": "p. 30 · R.107 · Pratiques corporelles et mouvement",
+            "en": "p. 30 · R.107 · Mind–body and movement practices"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=17",
+          "locator": {
+            "fr": "p. 17 · R.33–35 · Adaptation de l’activité et progression",
+            "en": "p. 17 · R.33–35 · Tailoring activity and progression"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "d994a8144bbbd4b371b3dde280ce8e4b0921ad2416276a71dba3cdb4a9b890bf"
+    },
+    {
+      "id": "fibromyalgia-relaxation-meditation",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Relaxation ou méditation pour mieux vivre avec la fibromyalgie, comment choisir ?",
+        "en": "How should an adult with fibromyalgia choose between relaxation and meditation?"
+      },
+      "answer": {
+        "fr": "La HAS envisage les deux approches. Les résultats encourageants viennent surtout d’autres douleurs chroniques. Pour la relaxation, les études ne permettent pas de privilégier une technique particulière.",
+        "en": "French guidance from HAS considers both options. Encouraging results come mainly from other chronic pain conditions. Evidence does not establish a preferred relaxation technique."
+      },
+      "action": {
+        "fr": "Demander si la personne recherche surtout un moment d’apaisement ou souhaite apprendre à pratiquer seule. Préciser avec un intervenant formé la méthode, le nombre, la durée et la fréquence des séances ainsi que l’apprentissage prévu.",
+        "en": "Ask whether the person wants a way to feel calmer or would like to learn to practise independently. Clarify the method, number, length and frequency of sessions and what training a qualified practitioner will provide."
+      },
+      "caution": {
+        "fr": "Ne pas promettre de soulagement de la douleur. Revoir régulièrement le bénéfice ressenti et arrêter si la méthode suivie comme prévu n’apporte pas le soulagement attendu.",
+        "en": "Avoid promising pain relief. Review perceived benefit regularly and stop if the approach does not provide the expected relief when used as planned."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+          "locator": {
+            "fr": "p. 29 · R.102 · Relaxation, début de la recommandation",
+            "en": "p. 29 · R.102 · Relaxation, start of recommendation"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+          "locator": {
+            "fr": "p. 30 · R.102, R.105 · Suite de la relaxation et méditation",
+            "en": "p. 30 · R.102, R.105 · Relaxation continued and meditation"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=28",
+          "locator": {
+            "fr": "p. 28 · R.94 · Attentes, conditions, réévaluation et arrêt",
+            "en": "p. 28 · R.94 · Expectations, delivery, review and stopping"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "88f0fe6e8394315ea7f6511632a560334a08064f473f369b4e18c301c013afe6"
+    },
+    {
+      "id": "fibromyalgia-spa-care",
+      "area": "fibromyalgia",
+      "need": "refer",
+      "question": {
+        "fr": "Quand discuter une cure thermale pour la fibromyalgie et que prévoir après le séjour ?",
+        "en": "When might spa therapy be discussed for fibromyalgia and what follow-up is needed?"
+      },
+      "answer": {
+        "fr": "La HAS envisage une cure notamment si la fibromyalgie est modérée et stable. Les soins thermaux étudiés associent systématiquement des exercices supervisés en piscine. Les bénéfices sur la douleur ou les capacités physiques sont modérés et limités au court et moyen terme.",
+        "en": "French guidance from HAS considers spa therapy particularly for moderate, stable fibromyalgia. The programmes described combine spa treatments with supervised pool exercise. Benefits for pain or physical function are moderate and limited to the short and medium term."
+      },
+      "action": {
+        "fr": "Vérifier la motivation, la fatigue liée au programme, les contraintes familiales et les frais de transport et d’hébergement. Une éducation intégrée au séjour pourrait aider à maintenir les bénéfices.",
+        "en": "Discuss motivation, fatigue from the programme, family commitments, travel and accommodation costs. Education during the stay might help preserve benefits."
+      },
+      "caution": {
+        "fr": "Préparer avec l’équipe thermale la poursuite des soins et de l’activité autonome. Ces données ne démontrent pas que la cure est supérieure à la piscine seule.",
+        "en": "Plan continued care and independent physical activity with the spa team. These findings do not establish that spa therapy is superior to pool exercise alone."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=28",
+          "locator": {
+            "fr": "p. 28 · R.95 · Soins thermaux, bénéfices et conditions",
+            "en": "p. 28 · R.95 · Spa care, benefits and conditions"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=29",
+          "locator": {
+            "fr": "p. 29 · R.95–97 · Contraintes, éducation et suite du séjour",
+            "en": "p. 29 · R.95–97 · Burden, education and follow-up"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "98d93b9c8c7936f16ad3ddc41d93b4935af045915092925902b6e79898183cb2"
+    },
+    {
+      "id": "fibromyalgia-manual-therapy",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Que répondre à un adulte atteint de fibromyalgie qui demande des massages ou de l’ostéopathie ?",
+        "en": "What should a GP tell an adult with fibromyalgia who asks about massage or osteopathy?"
+      },
+      "answer": {
+        "fr": "Selon la HAS, les études de bonne qualité manquent pour conclure à l’efficacité des massages ou de l’ostéopathie dans la fibromyalgie. Cette incertitude concerne également la chiropraxie et la fasciathérapie.",
+        "en": "According to French guidance from HAS, good-quality studies are lacking to determine whether massage or osteopathy helps fibromyalgia. The same uncertainty applies to chiropractic and fascial therapies."
+      },
+      "action": {
+        "fr": "Demander si un contact habituellement indolore, comme un effleurement, provoque une douleur. Cette sensibilité, appelée allodynie, peut rendre certaines techniques manuelles difficiles à supporter.",
+        "en": "Ask whether normally painless contact, such as light touch, hurts. This sensitivity, called allodynia, can make some manual techniques difficult to tolerate."
+      },
+      "caution": {
+        "fr": "Discuter des attentes, des risques, de la formation de l’intervenant et du coût. Si la personne essaie cette approche, réévaluer le soulagement et arrêter si l’effet attendu manque malgré une utilisation conforme.",
+        "en": "Discuss expectations, risks, practitioner training and cost. If the person tries this approach, review relief and stop if the expected benefit is absent despite using it as planned."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=30",
+          "locator": {
+            "fr": "p. 30 · R.110 · Thérapies manuelles, efficacité incertaine",
+            "en": "p. 30 · R.110 · Manual therapies, uncertain effectiveness"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=31",
+          "locator": {
+            "fr": "p. 31 · R.110 · Suite, tolérance en cas d’allodynie",
+            "en": "p. 31 · R.110 · Continued, tolerability with allodynia"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=28",
+          "locator": {
+            "fr": "p. 28 · R.94 · Attentes, conditions, réévaluation et arrêt",
+            "en": "p. 28 · R.94 · Expectations, delivery, review and stopping"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "revision": "166a2ccce6526013c7b7a489ec88b4bf91ae0e29cc21cd175a1d37603d48cac3"
+    },
+    {
+      "id": "fibromyalgia-pregnancy-planning",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Que revoir quand une patiente adulte traitée pour une fibromyalgie envisage une grossesse ?",
+        "en": "What should be reviewed when an adult receiving treatment for fibromyalgia is planning a pregnancy?"
+      },
+      "answer": {
+        "fr": "Proposer une consultation préconceptionnelle dès le projet de grossesse. Avec la patiente, reprendre chaque traitement, sa raison d’être et les alternatives possibles, y compris non médicamenteuses.",
+        "en": "Offer a preconception appointment as soon as the patient starts planning a pregnancy. Review each treatment together, why it is used and possible alternatives, including non-drug options."
+      },
+      "action": {
+        "fr": "Si elle prend de la prégabaline, revoir sa nécessité avant la conception. Une contraception efficace est requise pendant le traitement. Pendant la grossesse, son usage doit rester exceptionnel, en cas de nécessité absolue et de bénéfices maternels nettement supérieurs aux risques potentiels pour le fœtus.",
+        "en": "If she takes pregabalin, review the need for it before conception. Effective contraception is required during treatment. During pregnancy, pregabalin should only be used if absolutely necessary and the benefits to the mother clearly outweigh potential risks to the fetus."
+      },
+      "caution": {
+        "fr": "Si une grossesse est découverte sous prégabaline, demander rapidement un avis médical. Ne pas arrêter la prégabaline brutalement. Si son arrêt est décidé, prévoir une diminution progressive avec le prescripteur.",
+        "en": "If pregnancy is discovered while taking pregabalin, seek prompt medical advice. Do not stop pregabalin abruptly. If withdrawal is agreed, plan a gradual reduction with the prescriber."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Médicaments et grossesse",
+          "url": "https://www.ameli.fr/node/716568",
+          "edition": "2026",
+          "locator": {
+            "fr": "16 novembre, bons réflexes avant et pendant la grossesse, consultation préconceptionnelle et revue des traitements",
+            "en": "16 November, precautions before and during pregnancy, preconception visit and treatment review"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=26",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 26, R.82 · Place de la prégabaline et arrêt progressif",
+            "en": "P. 26, R.82 · Role of pregabalin and gradual withdrawal"
+          }
+        },
+        {
+          "title": "Base de données publique des médicaments · Prégabaline HCS",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64862526/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "Fiche du 30 novembre 2026, résumé des caractéristiques du produit du 29 mars 2024, §§ 4.1, 4.2, 4.4 et 4.6 · Indications, arrêt, contraception et grossesse",
+            "en": "Entry dated 30 November 2026, product information dated 29 March 2024, §§ 4.1, 4.2, 4.4 and 4.6 · Indications, withdrawal, contraception and pregnancy"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "7110719034a096f159e8ce182c19836ec233db9e1780f562e6ba83793c6fae17"
+    },
+    {
+      "id": "fibromyalgia-separate-indications",
+      "area": "fibromyalgia",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte, faut-il renouveler pour la seule fibromyalgie un médicament prescrit pour une autre maladie ?",
+        "en": "Should a medicine prescribed for another condition be renewed solely for fibromyalgia in an adult?"
+      },
+      "answer": {
+        "fr": "Vérifier d’abord avec la personne ce que le médicament devait traiter. Par exemple, la HAS déconseille de prescrire un corticoïde ou un relaxant musculaire pour la fibromyalgie seule.",
+        "en": "First check with the person what the medicine was intended to treat. For example, French guidance advises against prescribing a corticosteroid or muscle relaxant for fibromyalgia alone."
+      },
+      "action": {
+        "fr": "Revoir avec le prescripteur si l’autre indication persiste, le bénéfice ressenti et les effets indésirables. Pour la fibromyalgie, la HAS déconseille aussi certains antiépileptiques comme la lamotrigine, faute de données d’efficacité et compte tenu des risques.",
+        "en": "Review the original indication, perceived benefit and side effects with the prescriber. For fibromyalgia, French guidance also advises against certain antiseizure medicines such as lamotrigine because evidence of efficacy is lacking and side effects are possible."
+      },
+      "caution": {
+        "fr": "Pour la quétiapine, les données sont insuffisantes pour la recommander dans la fibromyalgie. Ces réserves ne justifient pas d’arrêter de soi-même un traitement destiné à une autre maladie.",
+        "en": "Evidence is insufficient to recommend quetiapine for fibromyalgia. These cautions do not justify stopping treatment for another condition without medical advice."
+      },
+      "sources": [
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=24",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 24, R.62 · Affection douloureuse associée et recommandations propres",
+            "en": "P. 24, R.62 · Separate guidance for coexisting painful conditions"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=25",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 25, R.67 et R.75 · Réévaluation, corticoïdes et myorelaxants",
+            "en": "P. 25, R.67 and R.75 · Reassessment, corticosteroids and muscle relaxants"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=26",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 26, R.81 · Données insuffisantes pour la quétiapine",
+            "en": "P. 26, R.81 · Insufficient evidence for quetiapine"
+          }
+        },
+        {
+          "title": "HAS · Fibromyalgie de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 27, R.83 · Autres antiépileptiques dont la lamotrigine",
+            "en": "P. 27, R.83 · Other antiseizure medicines including lamotrigine"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "8517073b5c846898007400a41b7926a5278a55a329ef7abf33fd2110c8bf83df"
     }
   ]
 }

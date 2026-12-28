@@ -171,6 +171,24 @@ describe('Clinical decisions', () => {
     unmount();
     return ids;
   }
+  it.each(['fr', 'en'] as const)('keeps APA distinct from apaisement in %s', (lang) => {
+    const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
+    for (const theme of ['', 'fibromyalgia']) {
+      for (const term of ['APA', topic + ' apa']) {
+        expect(searchIds(term, lang, theme)).toEqual([
+          'fibromyalgia-adapted-activity-assessment',
+          'fibromyalgia-adapted-activity-review',
+          'fibromyalgia-adapted-activity-programme',
+        ]);
+      }
+      expect(searchIds('apaisement', 'fr', theme)).toContain('fibromyalgia-relaxation-meditation');
+      const touch = lang === 'fr' ? 'allodynie' : 'allodynia';
+      expect(searchIds(topic + ' ' + touch, lang, theme)).toEqual([
+        'fibromyalgia-pain-mechanisms',
+        'fibromyalgia-manual-therapy',
+      ]);
+    }
+  });
   it.each(['fr', 'en'] as const)('distinguishes screening and diagnosis in %s', (lang) => {
     const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
     for (const theme of ['', 'fibromyalgia']) {
@@ -196,6 +214,7 @@ describe('Clinical decisions', () => {
       ]);
       expect(searchIds('fibromyalgia first visit', 'en', theme)).toEqual([
         'fibromyalgia-first-visit',
+        'fibromyalgia-follow-up-interval',
       ]);
     }
   });

@@ -30,6 +30,11 @@ const decisionTerms: Record<string, string> = {
   'fibromyalgia-first-visit': 'diagnostic diagnosis brouillard mental brain fog',
   'fibromyalgia-clinical-confirmation': 'diagnostic diagnosis ACR WPI SSS',
   'fibromyalgia-initial-impact': 'QIF FIQ',
+  'fibromyalgia-adapted-activity-assessment': 'APA',
+  'fibromyalgia-adapted-activity-programme': 'APA',
+  'fibromyalgia-adapted-activity-review': 'APA',
+  'fibromyalgia-brain-fog': 'difficultés de concentration trouble concentrating',
+  'fibromyalgia-pain-mechanisms': 'allodynie allodynia',
   'arthritis-nsaid-review': 'AINS NSAIDs',
   'chronic-pain-knee-follow-up': 'gonarthrose',
   'chronic-pain-knee-brace': 'gonarthrose',
@@ -130,7 +135,8 @@ function searchPhrase(query: string) {
 
 function matchesWord(token: string, word: string) {
   // The S in CRPS is part of the acronym. CRP is a separate search.
-  if (['cou', 'crp', 'crps', 'acr'].includes(token)) return word === token;
+  // APA is adapted physical activity. The prefix also occurs in "apaisement".
+  if (['cou', 'crp', 'crps', 'acr', 'apa'].includes(token)) return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';
