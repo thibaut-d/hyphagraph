@@ -50,6 +50,19 @@ const decisionTerms: Record<string, string> = {
   'fibromyalgia-antiepileptic-switch': 'antiepileptics',
   'fibromyalgia-medicine-or-flare': 'effets cumulés cumulative effects',
   'fibromyalgia-pregabalin-alert': 'surdosage overdose',
+  'fibromyalgia-child-school-referral':
+    'enfant ado pédiatrique children childhood pediatric paediatric',
+  'fibromyalgia-education-setting': 'ETP',
+  'fibromyalgia-self-management-education': 'ETP',
+  'fibromyalgia-sitting-breaks': 'sédentarité temps assis pause active sedentary sitting time',
+  'fibromyalgia-pain-catastrophising':
+    'catastrophisme pensées catastrophiques catastrophising catastrophizing',
+  'fibromyalgia-carer-strain': 'aidant épuisement caregiver burnout',
+  'fibromyalgia-passive-bathing': 'bains passifs passive bathing',
+  'fibromyalgia-acupuncture-comparator': 'sham acupuncture',
+  'fibromyalgia-combined-rehabilitation-effects': 'réadaptation combinée rééducation',
+  'fibromyalgia-complex-care-support': 'prise en charge complexe',
+  'fibromyalgia-activity-depression': 'exercise',
   'arthritis-nsaid-review': 'AINS NSAIDs',
   'chronic-pain-knee-follow-up': 'gonarthrose',
   'chronic-pain-knee-brace': 'gonarthrose',
@@ -151,7 +164,8 @@ function searchPhrase(query: string) {
 function matchesWord(token: string, word: string) {
   // Keep the final S in CRPS and AINS to avoid matching CRP and "ainsi".
   // APA is adapted physical activity. The prefix also occurs in "apaisement".
-  if (['cou', 'crp', 'crps', 'acr', 'apa', 'ains'].includes(token)) return word === token;
+  // "Childbearing potential" is an adult precaution, not a paediatric indication.
+  if (['cou', 'crp', 'crps', 'acr', 'apa', 'ains', 'child'].includes(token)) return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';

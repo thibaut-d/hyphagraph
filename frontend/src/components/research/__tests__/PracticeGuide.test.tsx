@@ -171,6 +171,39 @@ describe('Clinical decisions', () => {
     unmount();
     return ids;
   }
+  it('finds the relevant rehabilitation, coordination and activity decisions with familiar terms', () => {
+    for (const theme of ['', 'fibromyalgia']) {
+      expect(searchIds('fibromyalgie rééducation', 'fr', theme)).toEqual([
+        'fibromyalgia-combined-rehabilitation-effects',
+      ]);
+      expect(searchIds('fibromyalgie prise en charge complexe', 'fr', theme)).toEqual([
+        'fibromyalgia-complex-care-support',
+      ]);
+      expect(searchIds('fibromyalgia exercise depression', 'en', theme)).toEqual([
+        'fibromyalgia-activity-depression',
+      ]);
+    }
+  });
+
+  it('distinguishes paediatric fibromyalgia from precautions for adults', () => {
+    const child = 'fibromyalgia-child-school-referral';
+    for (const theme of ['', 'fibromyalgia']) {
+      for (const term of ['child', 'children', 'childhood', 'pediatric', 'paediatric']) {
+        expect(searchIds('fibromyalgia ' + term, 'en', theme)).toEqual([child]);
+      }
+      for (const term of ['enfant', 'ado', 'adolescent', 'pédiatrique']) {
+        expect(searchIds('fibromyalgie ' + term, 'fr', theme)).toEqual([child]);
+      }
+      expect(searchIds('fibromyalgia childbearing', 'en', theme)).toEqual([
+        'fibromyalgia-gabapentinoid-choice',
+      ]);
+      expect(searchIds('fibromyalgie adulte', 'fr', theme)[0]).toBe('consultation-08');
+      expect(searchIds('fibromyalgie ETP', 'fr', theme)).toEqual([
+        'fibromyalgia-self-management-education',
+        'fibromyalgia-education-setting',
+      ]);
+    }
+  });
   it.each(['fr', 'en'] as const)('finds both brain stimulation methods in %s', (lang) => {
     const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
     for (const theme of ['', 'fibromyalgia']) {
@@ -265,6 +298,7 @@ describe('Clinical decisions', () => {
         'fibromyalgia-suicidal-thoughts',
         'fibromyalgia-depression-interview',
         'fibromyalgia-depression-care',
+        'fibromyalgia-activity-depression',
       ]);
       expect(searchIds('fibromyalgia first visit', 'en', theme)).toEqual([
         'fibromyalgia-first-visit',
@@ -349,6 +383,7 @@ describe('Clinical decisions', () => {
       'chronic-pain-pain-behaviour',
       'pelvic-return-of-pain',
       'chronic-pain-pain-clinic-handover',
+      'fibromyalgia-education-setting',
     ]);
     expect(searchIds('personne âgée comportement', 'fr')).toEqual(['chronic-pain-pain-behaviour']);
     expect(searchIds('period pain endometriosis', 'en')).toEqual([
@@ -438,6 +473,7 @@ describe('Clinical decisions', () => {
       for (const theme of ['', 'fibromyalgia']) {
         expect(searchIds(term, 'fr', theme)).toEqual([
           'fibromyalgia-diet-supplements',
+          'fibromyalgia-supplement-claims',
           'fibromyalgia-melatonin-carnitine',
         ]);
       }
@@ -468,6 +504,7 @@ describe('Clinical decisions', () => {
       'compléments alimentaires',
       [
         'fibromyalgia-diet-supplements',
+        'fibromyalgia-supplement-claims',
         'fibromyalgia-melatonin-carnitine',
         'endometriosis-complementary-care',
       ],
