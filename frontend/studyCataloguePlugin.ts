@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
+import { practiceRecord } from './src/components/research/practiceRecord';
 
 const catalogue = 'virtual:study-catalogue';
 const batchPrefix = 'virtual:study-lot-';
@@ -154,9 +155,10 @@ export function studyCataloguePlugin() {
       // optional further reading and never determine the clinical conclusion.
       const practice = read('practiceReadings.json');
       const clinicalIds = new Set<string>();
-      for (const { revision, ...card } of practice.readings) {
+      for (const reading of practice.readings) {
+        const { revision, date, content: card } = practiceRecord(reading, practice.date);
         const digest = createHash('sha256')
-          .update(JSON.stringify([practice.date, practice.author, card]))
+          .update(JSON.stringify([date, practice.author, card]))
           .digest('hex');
         if (
           digest !== revision ||

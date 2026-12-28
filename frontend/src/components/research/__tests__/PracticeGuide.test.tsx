@@ -7,6 +7,7 @@ import { PracticeMatches } from '../PracticeGuide';
 import { commonArea, exerciseId, needs, practicePath, studyPracticeLink } from '../practiceNav';
 import { createHash } from 'node:crypto';
 import { author, date, readings } from '../practiceReadings.json';
+import { practiceRecord } from '../practiceRecord';
 import clinicalOrder from '../clinicalOrder.json';
 import consultations from '../consultationReadings.json';
 import { studyTopics } from '../studyReading';
@@ -32,6 +33,45 @@ function visit(path: string, lang: 'fr' | 'en' = 'fr') {
   );
 }
 
+describe('Clinical reading dates', () => {
+  const card = { id: 'example', revision: 'example' };
+
+  it.each(['fr', 'en'] as const)('shows the date of the individual summary in %s', async (lang) => {
+    for (const [id, expected] of [
+      ['migraine-acute-treatment', '2026-12-28'],
+      ['migraine-acute-plan', '2026-12-29'],
+    ]) {
+      const { container, unmount } = visit(practicePath('migraine', id), lang);
+      const item = readings.find((entry) => entry.id === id)!;
+      await screen.findByText(item.answer[lang]);
+      const history = container.querySelector('[data-practice] details')!;
+      fireEvent.click(history.querySelector('summary')!);
+      expect(history.querySelector('time')).toHaveAttribute('datetime', expected);
+      expect(history.querySelector('time')).toHaveTextContent(expected);
+      expect(history.querySelector('code')).toHaveTextContent(item.revision);
+      unmount();
+    }
+  });
+
+  it('uses the original batch date only when there is no individual date', () => {
+    const original = practiceRecord(card, '2026-12-28');
+    const next = practiceRecord({ ...card, date: '2026-12-29' }, '2026-12-28');
+    expect(original.date).toBe('2026-12-28');
+    expect(next.date).toBe('2026-12-29');
+    expect(next.content).toEqual({ id: card.id });
+    expect(original.content).toEqual(next.content);
+    expect(practiceRecord(card, '2024-02-29').date).toBe('2024-02-29');
+  });
+
+  it.each(['', '2026-02-29', '2026-04-31', '2026-13-01', '2026-12-28T23:00:00Z'])(
+    'rejects invalid calendar date %s instead of using the batch date',
+    (value) => {
+      expect(() => practiceRecord({ ...card, date: value }, date)).toThrow(/reading date/);
+      expect(() => practiceRecord(card, value)).toThrow(/reading date/);
+    },
+  );
+});
+
 describe('Clinical decisions', () => {
   it('covers the ten study areas and the cross-cutting clinical decisions', () => {
     expect(new Set(readings.map((c) => c.area))).toEqual(
@@ -39,8 +79,8 @@ describe('Clinical decisions', () => {
     );
     for (const c of readings) {
       expect(needs.map((n) => n.id)).toContain(c.need);
-      const { revision, ...content } = c;
-      const fingerprint = createHash('sha256').update(JSON.stringify([date, author, content]));
+      const { revision, date: recorded, content } = practiceRecord(c, date);
+      const fingerprint = createHash('sha256').update(JSON.stringify([recorded, author, content]));
       expect(revision, c.id).toBe(fingerprint.digest('hex'));
       for (const slug of c.studies) expect(tagged({ slug }).area).toBe(c.area);
       expect(c.sources.length).toBeGreaterThan(0);
@@ -171,6 +211,19 @@ describe('Clinical decisions', () => {
     unmount();
     return ids;
   }
+  it('distinguishes a new diabetic foot wound and a review of unchanged pain', () => {
+    expect(searchIds('urgence neurologique', 'fr').slice(0, 2)).toEqual([
+      'chronic-pain-neuropathy-urgent',
+      'migraine-unusual-headache',
+    ]);
+    expect(searchIds('neurological emergency', 'en')[0]).toBe('chronic-pain-neuropathy-urgent');
+    for (const theme of ['', 'chronic-pain']) {
+      expect(searchIds('diabetic foot wound', 'en', theme)[0]).toBe('chronic-pain-diabetic-foot-wound');
+      expect(searchIds('douleur intensité inchangée', 'fr', theme)[0]).toBe('chronic-pain-goal-review');
+    }
+    expect(searchIds('diabetic foot wound', 'en', 'migraine')).toEqual([]);
+    expect(searchIds('douleur intensité inchangée', 'fr', 'migraine')).toEqual([]);
+  });
   it('finds the relevant rehabilitation, coordination and activity decisions with familiar terms', () => {
     for (const theme of ['', 'fibromyalgia']) {
       expect(searchIds('fibromyalgie rééducation', 'fr', theme)).toEqual([
@@ -446,10 +499,18 @@ describe('Clinical decisions', () => {
       expect(searchIds('personne âgée douleur pendant les soins', 'fr', theme)).toEqual([older]);
       expect(searchIds('douleur pendant un soin comportement', 'fr', theme)).toEqual([older]);
       expect(searchIds('procedural pain', 'en', theme)).toEqual([adult]);
-      for (const term of ['soin de plaie', 'réfection de pansement', 'douleur induite par les soins'])
+      for (const term of ['réfection de pansement', 'douleur induite par les soins'])
         expect(searchIds(term, 'fr', theme)).toEqual([adult]);
+      for (const term of ['soin de plaie', 'soins de plaies'])
+        expect(searchIds(term, 'fr', theme)).toEqual([adult, 'chronic-pain-diabetic-foot-wound']);
     }
-    expect(searchIds('wound care', 'en')).toEqual([adult, 'pelvic-perineal-wound']);
+    expect(searchIds('wound care', 'en')).toEqual([
+      adult,
+      'chronic-pain-diabetic-foot-wound',
+      'pelvic-perineal-wound',
+    ]);
+    expect(searchIds('risque de plaie', 'fr')).toContain('chronic-pain-diabetic-neuropathy');
+    expect(searchIds('diabetes monofilament', 'en')).toEqual(['chronic-pain-diabetic-neuropathy']);
     expect(searchIds('wound care', 'en', 'pelvic')).toEqual(['pelvic-perineal-wound']);
     expect(searchIds('procedural pain', 'en', 'fibromyalgia')).toEqual([]);
     expect(searchIds('pain during care older person', 'en')).toEqual(['chronic-pain-pain-behaviour']);
@@ -464,6 +525,31 @@ describe('Clinical decisions', () => {
       ]);
       expect(searchIds(prefix + 'éducation thérapeutique', 'fr')).toContain('fibromyalgia-education-setting');
     }
+  });
+
+  it('keeps excluded populations separate from positive migraine pregnancy searches', () => {
+    const excluded = [
+      'migraine-acute-plan',
+      'migraine-aura-timing',
+      'migraine-sumatriptan-response',
+      'migraine-recurrent-attacks',
+    ];
+    for (const theme of ['', 'migraine']) {
+      for (const term of ['migraine grossesse', 'grossesse migraine', 'migraine enceinte'])
+        expect(searchIds(term, 'fr', theme)).toEqual(['migraine-topiramate-pregnancy']);
+      for (const term of ['migraine pregnancy', 'migraine pregnant'])
+        expect(searchIds(term, 'en', theme)).toEqual(['migraine-topiramate-pregnancy']);
+      expect(searchIds('migraine hors grossesse', 'fr', theme)).toEqual(excluded);
+      expect(searchIds('migraine not pregnant', 'en', theme)).toEqual(excluded);
+    }
+    for (const id of excluded) {
+      const card = readings.find((c) => c.id === id)!;
+      for (const lang of ['fr', 'en'] as const) {
+        expect(searchIds(card.question[lang], lang)[0]).toBe(id);
+      }
+    }
+    expect(searchIds('complément alimentaire', 'fr')).toEqual(searchIds('compléments alimentaires', 'fr'));
+    expect(searchIds('opioïde constipation', 'fr')[0]).toBe('chronic-pain-opioid-constipation');
   });
 
   it('keeps longer queries specific', () => {

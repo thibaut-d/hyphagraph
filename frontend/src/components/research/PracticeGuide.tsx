@@ -17,6 +17,7 @@ import {
 import { studyTopics, type StudyEntry } from './studyReading';
 import consultations from './consultationReadings.json';
 import data from './practiceReadings.json';
+import { practiceRecord } from './practiceRecord';
 import styles from './DiscoveryGuide.module.css';
 import css from './PracticeGuide.module.css';
 
@@ -80,6 +81,9 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-procedural-pain':
     'douleur procédurale procedural pain soin de plaie réfection de pansement wound care',
   'chronic-pain-pain-behaviour': 'hétéroévaluation non communicante nonverbal behavior',
+  'chronic-pain-diabetic-foot-wound': 'diabetic foot wound',
+  'chronic-pain-neuropathy-urgent': 'urgence neurologique neurological emergency',
+  'chronic-pain-goal-review': 'intensité inchangée',
   'chronic-pain-frailty-access': 'évaluation à domicile housebound home assessment',
   'chronic-pain-carer-respite': 'aidant familial épuisement répit caregiver burnout respite',
   'endometriosis-ca125': 'prise de sang marqueur sanguin serum marker',
@@ -251,6 +255,11 @@ export function PracticeMatches({
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
   const painfulPeriods = /\bregles douloureuses\b/.test(phrase);
   const firstVisit = /\bfirst visits?\b/.test(phrase);
+  const pregnancy =
+    /\b(?:grossesse|enceinte|pregnant|pregnancy)\b/.test(phrase) &&
+    !/\b(?:hors grossesse|not pregnant)\b/.test(phrase);
+  const foodSupplement = /\bcomplements? alimentaires?\b/.test(phrase);
+  const woundCare = /\bsoins? de plaies?\b/.test(phrase);
   const scores = new Map<string, number>();
   // A standalone FiRST screen can be qualified by its topic. Keep "first visit" free.
   const firstScreen =
@@ -311,8 +320,21 @@ export function PracticeMatches({
       // The singular in “par rapport aux habitudes” has a different meaning.
       if (sexualPain && !(/\bdouleurs?\b/.test(sentence) && /\brapports\b/.test(sentence)))
         return false;
-      const words = sentence.split(' ');
-      return tokens.every((t) => words.some((w) => matchesWord(t, w)));
+      // Separate a dietary supplement from a treatment added to dietary measures.
+      if (
+        foodSupplement &&
+        !/\b(?:complements? alimentaires?|supplements? vitaminiques?)\b/.test(sentence)
+      ) return false;
+      // A scope exclusion or a risk alone cannot answer a positive query.
+      let eligible = sentence;
+      if (pregnancy) eligible = eligible.replace(/\b(?:hors grossesse|not pregnant)\b/g, '');
+      if (woundCare) eligible = eligible.replace(/\brisques? de plaies?\b/g, '');
+      const words = eligible.split(' ');
+      return tokens.every((t) => {
+        if (pregnancy && t === 'pregnant' && words.includes('pregnancy')) return true;
+        if (pregnancy && t === 'enceinte' && words.includes('grossesse')) return true;
+        return words.some((w) => matchesWord(t, w));
+      });
     };
     if (!includes(text)) return false;
     const exact = [c.question.fr, c.question.en].some((q) => normal(q) === query);
@@ -336,6 +358,7 @@ export function PracticeMatches({
 
 function Answer({ card, lang }: { card: Card; lang: Language }) {
   const fr = lang === 'fr';
+  const { date } = practiceRecord(card, data.date);
   return (
     <article data-practice={card.id} className={styles.card + ' ' + css.article}>
       <p className={css.answer}>{card.answer[lang]}</p>
@@ -361,7 +384,7 @@ function Answer({ card, lang }: { card: Card; lang: Language }) {
       <details className={css.proof}>
         <summary>{fr ? 'Historique de cette fiche' : 'History of this summary'}</summary>
         <p>
-          {data.date} · {data.author} ·{' '}
+          <time dateTime={date}>{date}</time> · {data.author} ·{' '}
           {fr
             ? 'Lecture des passages indiqués, rédaction et traduction assistées par IA. Les dossiers d’étude ont leur propre historique.'
             : 'AI-assisted reading of the cited sections, drafting and translation. Study records have their own histories.'}

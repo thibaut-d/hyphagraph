@@ -12199,6 +12199,825 @@
       ],
       "studies": [],
       "revision": "c42596cab07f26b1037a1246844d057266dc76c85fd66af0cff02aff836de1fc"
+    },
+    {
+      "id": "migraine-acute-plan",
+      "area": "migraine",
+      "need": "treat",
+      "question": {
+        "fr": "Migraine sans aura chez l’adulte hors grossesse, quel traitement prévoir dès le début de la crise ?",
+        "en": "How should adults who are not pregnant plan acute treatment for migraine without aura?"
+      },
+      "answer": {
+        "fr": "Pour une crise habituelle, discuter d’un anti-inflammatoire non stéroïdien (AINS) dès le début de la douleur si rien ne le contre-indique. Un triptan peut être envisagé pour une crise modérée à sévère ou si le premier traitement ne suffit pas.",
+        "en": "For a typical attack, discuss a non-steroidal anti-inflammatory drug (NSAID) early in the headache if there are no contraindications. Consider a triptan for moderate to severe attacks or if initial treatment is inadequate."
+      },
+      "action": {
+        "fr": "Vérifier les interactions et les contre-indications avant de choisir. Pour un triptan, rechercher notamment angine de poitrine, antécédent d’AVC et hypertension mal contrôlée.",
+        "en": "Check interactions and contraindications before choosing treatment. For a triptan, ask specifically about angina, previous stroke and poorly controlled high blood pressure."
+      },
+      "caution": {
+        "fr": "Les opioïdes sont déconseillés. Ils aggravent les nausées et exposent au mésusage et aux céphalées par surconsommation.",
+        "en": "Opioids are not recommended. They worsen nausea and carry risks of misuse and medication-overuse headache."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Diagnostic et traitement de la migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "edition": "2026",
+          "locator": {
+            "fr": "Le traitement de la crise de migraine · Antalgiques non spécifiques et triptans",
+            "en": "Acute treatment · Non-specific analgesics and triptans"
+          }
+        },
+        {
+          "title": "SFEMC · Traitement des crises",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-2021-pour-le-diagnostic-et-la-prise-en-ch_2022_la-presse-m-d.pdf#page=2",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 405 · Antalgiques, paragraphe sur les opioïdes",
+            "en": "p. 405 · Analgesics, paragraph on opioids"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "4b4eb726555dcf19e2064132702dc2981cea1265a44f090c48f386b7f2b94bba"
+    },
+    {
+      "id": "migraine-aura-timing",
+      "area": "migraine",
+      "need": "treat",
+      "question": {
+        "fr": "Chez l’adulte hors grossesse, faut-il prendre le triptan dès l’aura habituelle ?",
+        "en": "Should adults who are not pregnant take their triptan as soon as their usual aura starts?"
+      },
+      "answer": {
+        "fr": "Non. Pour une migraine avec aura typique déjà diagnostiquée, la SFEMC situe la prise du triptan prescrit au début du mal de tête, même si l’aura persiste. Avant la douleur, son efficacité est improbable.",
+        "en": "No. For established migraine with typical aura, the French Headache Society advises taking the prescribed triptan when the headache starts, even if the aura continues. It is unlikely to work before pain begins."
+      },
+      "action": {
+        "fr": "Distinguer avec la personne les premiers signes de l’aura et le début de la douleur. Un anti-inflammatoire non stéroïdien peut se discuter dès l’aura après vérification des contre-indications. Aucun médicament n’a démontré qu’il interrompait l’aura.",
+        "en": "Distinguish the first aura symptoms from the onset of pain. A non-steroidal anti-inflammatory drug may be considered at aura onset after checking contraindications. No medicine has been shown to stop aura."
+      },
+      "caution": {
+        "fr": "En France, devant une faiblesse brutale ou un trouble soudain de la parole, appeler immédiatement le 15 ou le 112, même si les signes disparaissent.",
+        "en": "In France, call 15 or 112 immediately for sudden weakness or speech problems, even if they resolve."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Traitement des crises",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-2021-pour-le-diagnostic-et-la-prise-en-ch_2022_la-presse-m-d.pdf#page=2",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 405 · Encadré 1, § 1, crise avec aura",
+            "en": "p. 405 · Box 1, section 1, attacks with aura"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Diagnostic et traitement de la migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "edition": "2026",
+          "locator": {
+            "fr": "Le traitement de la crise de migraine · Antalgiques non spécifiques et triptans",
+            "en": "Acute treatment · Non-specific analgesics and triptans"
+          }
+        },
+        {
+          "title": "Assurance Maladie · AVC et AIT",
+          "url": "https://www.ameli.fr/assure/sante/urgence/pathologies/avc",
+          "edition": "2026",
+          "locator": {
+            "fr": "Signes d’alerte et appel au 15 ou au 112, même si les signes disparaissent",
+            "en": "Warning signs and calling 15 or 112 even if symptoms resolve"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b05d81a1edc453e324b91ab3d1a940039bcc999494188b5b160c34f8f4c2a01c"
+    },
+    {
+      "id": "migraine-sumatriptan-response",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez l’adulte de 18 à 65 ans hors grossesse, peut-on reprendre du sumatriptan oral si la migraine persiste ou revient ?",
+        "en": "Can adults aged 18 to 65 who are not pregnant repeat oral sumatriptan if migraine pain persists or returns?"
+      },
+      "answer": {
+        "fr": "Pour le comprimé de SUMATRIPTAN TEVA 50 mg, distinguer deux situations. Sans soulagement initial, ne pas reprendre de comprimé pour cette crise. Après soulagement puis retour des symptômes, une nouvelle prise est possible sous conditions.",
+        "en": "For SUMATRIPTAN TEVA 50 mg tablets, distinguish two situations. If there was no initial relief, do not repeat the dose for that attack. If symptoms returned after relief, another dose may be possible under specific conditions."
+      },
+      "action": {
+        "fr": "Vérifier l’heure de prise, le soulagement obtenu et le cumul sur 24 heures. En cas de retour des symptômes, respecter au moins deux heures entre prises et le plafond du résumé des caractéristiques du produit.",
+        "en": "Check timing, relief and total intake over 24 hours. If symptoms recur, allow at least two hours between doses and respect the maximum in the product information."
+      },
+      "caution": {
+        "fr": "Ne pas associer deux triptans. Si les symptômes évoquent une ischémie cardiaque, ne pas reprendre de sumatriptan et demander une évaluation immédiate. En France, au moindre doute sur un infarctus, appeler immédiatement le 15 ou le 112.",
+        "en": "Do not combine triptans. If symptoms suggest cardiac ischaemia, withhold further sumatriptan and arrange immediate assessment. In France, call 15 or 112 immediately for a suspected heart attack, even if unsure."
+      },
+      "sources": [
+        {
+          "title": "ANSM · SUMATRIPTAN TEVA 50 mg, comprimé",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65103126/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "Résumé des caractéristiques du produit, § 4.2 à 4.4 · Adultes, contre-indications, symptômes thoraciques",
+            "en": "Summary of product characteristics, sections 4.2–4.4 · Adults, contraindications and chest symptoms"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Reconnaître un infarctus",
+          "url": "https://www.ameli.fr/assure/sante/themes/infarctus-myocarde/reconnaitre-infarctus-agir",
+          "edition": "2026",
+          "locator": {
+            "fr": "Douleur thoracique évocatrice et appel au 15 ou au 112 en cas de doute",
+            "en": "Suspected heart attack and calling 15 or 112 if in doubt"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "d6f401c1a09e6fe8193a7a626d4b9e8656d6b3eb9279fa2a6a44126b0689eba9"
+    },
+    {
+      "id": "migraine-recurrent-attacks",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Migraine de l’adulte hors grossesse, que changer pour les prochaines crises si le triptan déçoit souvent ?",
+        "en": "What can adults who are not pregnant try for future attacks if a triptan often provides inadequate relief?"
+      },
+      "answer": {
+        "fr": "Un échec avec un triptan ne signifie pas que tous échoueront. Distinguer une réponse insuffisante d’un soulagement suivi d’une réapparition des symptômes dans les 48 heures.",
+        "en": "Failure of one triptan does not mean all will fail. Distinguish inadequate relief from improvement followed by symptoms returning within 48 hours."
+      },
+      "action": {
+        "fr": "En cas de réponse insuffisante, discuter pour une prochaine crise d’une prise plus précoce dès le mal de tête, d’une autre forme ou d’un autre triptan. Les preuves sont de niveau moyen.",
+        "en": "If relief is inadequate, discuss taking treatment earlier once headache begins, trying a different formulation or switching triptans for a future attack. Evidence is moderate."
+      },
+      "caution": {
+        "fr": "La HAS réserve l’association fixe sumatriptan et naproxène à la deuxième intention si le triptan seul échoue ou si les récidives sont intenses. Vérifier notamment les contre-indications cardiaques et cérébrovasculaires. Aucun progrès démontré selon la HAS.",
+        "en": "France’s HAS places fixed-dose sumatriptan plus naproxen second line if a triptan alone fails or recurrences are intense. Check cardiac and cerebrovascular contraindications in particular. HAS found no added clinical value."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Traitement des crises",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-2021-pour-le-diagnostic-et-la-prise-en-ch_2022_la-presse-m-d.pdf#page=6",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 409 · Réponse insuffisante et récurrence après triptan",
+            "en": "p. 409 · Insufficient response and recurrence after a triptan"
+          }
+        },
+        {
+          "title": "HAS · NOMANESIT, avis de la Commission de la transparence",
+          "url": "https://www.has-sante.fr/jcms/p_3577027/fr/nomanesit-sumatriptan/naproxene-migraine",
+          "edition": "2024",
+          "locator": {
+            "fr": "Avis du 18 décembre, publié en janvier 2025 · Quel progrès ? Quelle place dans la stratégie thérapeutique ?",
+            "en": "18 December opinion, published January 2025 · Added benefit and place in therapy"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "2f17c648822ab3528813c97feb427a79cf08be4d6f78a2bcb577a7bf13505ca0"
+    },
+    {
+      "id": "migraine-prevention-failure",
+      "area": "migraine",
+      "need": "refer",
+      "question": {
+        "fr": "Après l’échec d’un premier traitement de fond chez l’adulte, faut-il attendre pour adresser au neurologue ?",
+        "en": "After a first preventive treatment fails in an adult, should referral to a neurologist wait?"
+      },
+      "answer": {
+        "fr": "Une gêne quotidienne importante ou des crises qui résistent au traitement peuvent déjà justifier un avis spécialisé. L’échec d’un seul médicament ne suffit pas à qualifier la migraine de résistante.",
+        "en": "Substantial daily impairment or attacks persisting despite treatment can already justify specialist advice. One unsuccessful medicine is insufficient to classify migraine as resistant."
+      },
+      "action": {
+        "fr": "Reprendre le calendrier, la régularité des prises, les doses et la durée de chaque essai. Distinguer inefficacité et mauvaise tolérance. Discuter une adaptation ou un changement avec le prescripteur.",
+        "en": "Review the diary, adherence, doses and duration of each trial. Distinguish poor efficacy from intolerance. Discuss adjusting or changing treatment with the prescriber."
+      },
+      "caution": {
+        "fr": "Pour l’avis spécialisé, préciser combien de jours par mois les céphalées empêchent les activités et depuis combien de mois. Les critères de résistance portent sur plusieurs classes préventives et la durée du handicap. Ne pas attendre de les réunir pour orienter.",
+        "en": "For referral, record how many days each month headaches prevent usual activities and how long this has lasted. Resistance criteria involve several preventive drug classes and sustained disability. Referral need not wait until those criteria are met."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Diagnostic et traitement de la migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "edition": "2026",
+          "locator": {
+            "fr": "Évaluation de l’efficacité du traitement de la migraine · Calendrier et modification du traitement de fond",
+            "en": "Evaluating treatment effectiveness · Diary and changes to prevention"
+          }
+        },
+        {
+          "title": "SFEMC · Diagnostic et évaluation",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=7",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 401 · Migraine résistante ou réfractaire et encadrés 6–7",
+            "en": "p. 401 · Resistant and refractory migraine and boxes 6–7"
+          }
+        },
+        {
+          "title": "SFEMC · Quand et qui consulter ?",
+          "url": "https://sfemc.fr/quand-et-qui-consulter-quand-on-a-des-maux-de-tete/",
+          "edition": "2023",
+          "locator": {
+            "fr": "Rôle du médecin traitant · Crises résistantes et gêne quotidienne",
+            "en": "Role of primary care · Persistent attacks and daily impairment"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "f8f892c7b1d967be7d9ce73566e26376a567f267c14707a9a762500285868c5f"
+    },
+    {
+      "id": "migraine-diary-review",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un adulte migraineux qui renonce à ses projets malgré peu de jours de céphalée, que rechercher ?",
+        "en": "What should a clinician explore when an adult reports few headache days but avoids making plans?"
+      },
+      "answer": {
+        "fr": "Le nombre de jours douloureux ne dit pas si la personne ose prévoir une sortie ou une journée de travail. Explorer la confiance dans le traitement et les répercussions émotionnelles des crises.",
+        "en": "The number of headache days does not show whether someone feels able to plan a day at work or an outing. Explore confidence in treatment and the emotional impact of attacks."
+      },
+      "action": {
+        "fr": "Reprendre les jours de céphalée et de prise dans l’agenda. Le questionnaire M-TOQ aide à demander si le soulagement est fiable, durable et bien toléré, et si la personne peut reprendre et planifier ses activités.",
+        "en": "Review headache and medication days in the diary. The M-TOQ questionnaire helps assess reliable, sustained relief, tolerability and the ability to resume and plan activities."
+      },
+      "caution": {
+        "fr": "Rechercher aussi une dépression. Un score élevé à l’échelle d’anxiété et de dépression HAD peut refléter les conséquences des crises, un trouble psychique ou les deux. Il ne tranche pas seul.",
+        "en": "Also screen for depression. A high Hospital Anxiety and Depression Scale score may reflect the effects of migraine, a mental health condition or both. It cannot distinguish these on its own."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Diagnostic et évaluation",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=6",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 400 · Facteurs de risque modifiables et outils, agenda et échelle HAD",
+            "en": "p. 400 · Modifiable risk factors and tools, diary and HAD scale"
+          }
+        },
+        {
+          "title": "SFEMC · Diagnostic et évaluation",
+          "url": "https://sfemc.fr/wp-content/uploads/2023/02/recommandations-pour-la-prise-en-charge-de-la-migraine-_2022_la-presse-m-dic.pdf#page=7",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 401 · Réévaluation du traitement de crise, encadré 8, M-TOQ",
+            "en": "p. 401 · Acute treatment review, box 8, M-TOQ"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "54559ed027ffd17aee09d85e763dcd957af15510e6e4b3da2b2ec01d1018facb"
+    },
+    {
+      "id": "chronic-pain-neuropathy-urgent",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Fourmillements et faiblesse des deux jambes qui s’aggrave rapidement chez l’adulte, peut-on attendre un rendez-vous en neurologie ?",
+        "en": "Can an adult with tingling and rapidly worsening weakness in both legs wait for a routine neurology appointment?"
+      },
+      "answer": {
+        "fr": "Non. Une faiblesse des deux jambes qui progresse rapidement, parfois jusqu’aux bras, peut annoncer un syndrome de Guillain-Barré. Dès la suspicion, adresser la personne en urgence à l’hôpital.",
+        "en": "No. Rapidly worsening weakness in both legs, sometimes spreading to the arms, may indicate Guillain–Barré syndrome. Arrange emergency hospital assessment as soon as it is suspected."
+      },
+      "action": {
+        "fr": "Préciser la vitesse de perte de force. Rechercher immédiatement une gêne respiratoire, des difficultés à avaler et des signes de dysfonctionnement du système nerveux autonome, sans retarder le transfert.",
+        "en": "Establish how quickly strength has declined. Immediately check for breathing difficulties, trouble swallowing and signs of autonomic nervous system dysfunction without delaying transfer."
+      },
+      "caution": {
+        "fr": "Les réflexes peuvent encore être présents au début. Ne pas attendre la confirmation par un électroneuromyogramme ou une analyse du liquide céphalorachidien, parfois normaux à ce stade.",
+        "en": "Tendon reflexes may still be present early on. Do not wait for confirmation from nerve conduction studies and electromyography or cerebrospinal fluid analysis. These tests can be normal at first."
+      },
+      "sources": [
+        {
+          "title": "FILNEMUS · Syndrome de Guillain-Barré, synthèse du PNDS pour le médecin traitant",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2021-11/synthese_mg_syndrome_de_guillain_barre.pdf#page=2",
+          "edition": "2021",
+          "locator": {
+            "fr": "P. 2 · Premiers symptômes, examen et transfert hospitalier urgent dès la suspicion",
+            "en": "P. 2 · Early symptoms, examination and emergency hospital referral on suspicion"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "8df787d030346a831ca4a2339795b679a1b0d7a7fb5c30048189db3cef335453"
+    },
+    {
+      "id": "chronic-pain-neuropathy-workup",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Après le repérage d’une possible polyneuropathie chez l’adulte, faut-il demander systématiquement un électroneuromyogramme ?",
+        "en": "Does every adult with suspected polyneuropathy need nerve conduction studies and electromyography?"
+      },
+      "answer": {
+        "fr": "Non. Hors urgence, rechercher une atteinte du cerveau ou de la moelle et vérifier si la répartition des signes et leur évolution concordent avec la cause supposée. Une polyneuropathie touche plusieurs nerfs périphériques.",
+        "en": "No. Outside emergencies, look for signs of brain or spinal cord disease. Check whether the pattern and progression fit the suspected cause. Polyneuropathy affects multiple peripheral nerves."
+      },
+      "action": {
+        "fr": "Rechercher notamment un diabète, une consommation excessive d’alcool, des médicaments toxiques pour les nerfs et des antécédents familiaux. Sans cause évidente, le bilan initial comprend notamment glycémie à jeun, numération sanguine et exploration rénale et thyroïdienne.",
+        "en": "Ask about diabetes, excessive alcohol use, medicines that may damage nerves and family history. If there is no clear cause, initial tests include fasting blood glucose, a full blood count and kidney and thyroid function tests."
+      },
+      "caution": {
+        "fr": "En cas de doute ou de discordance, demander un avis neurologique et un électroneuromyogramme. Si les troubles sensitifs se limitent aux jambes, cet examen aide à distinguer une atteinte des racines ou de la moelle.",
+        "en": "If uncertain or findings do not fit, seek neurological advice and electrodiagnostic testing. When sensory symptoms affect only the legs, this testing helps distinguish peripheral neuropathy from nerve root or spinal cord disease."
+      },
+      "sources": [
+        {
+          "title": "HAS · Prise en charge diagnostique des neuropathies périphériques",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/diagnostic_neuropathies_peripheriques_recommandations.pdf#page=9",
+          "edition": "2007",
+          "locator": {
+            "fr": "P. imprimées 7–8, PDF 9–10 · Diagnostic différentiel et § 2.3, bilan initial et indications de l’ENMG",
+            "en": "Printed pp. 7–8, PDF 9–10 · Differential diagnosis and § 2.3, initial tests and indications for electrodiagnosis"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "654ae02b1117cb2ee070335eab9c614be00b0a76e39a8578355900b001e02384"
+    },
+    {
+      "id": "chronic-pain-diabetic-neuropathy",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un adulte diabétique de type 2, comment examiner des pieds qui brûlent ou deviennent insensibles ?",
+        "en": "How should I assess burning or numb feet in an adult with type 2 diabetes?"
+      },
+      "answer": {
+        "fr": "La HAS recommande de rechercher une neuropathie dès le diagnostic du diabète puis au moins une fois par an. Interroger sur les symptômes, tester les réflexes des jambes et la perception des vibrations au diapason de 128 Hz.",
+        "en": "French guidance recommends checking for neuropathy at diagnosis and at least annually thereafter. Ask about symptoms, test lower limb reflexes and assess vibration perception with a 128 Hz tuning fork."
+      },
+      "action": {
+        "fr": "Pour apprécier le risque de plaie, tester la pression au monofilament de 10 g en trois points sous chaque pied, en évitant les callosités et les ulcères.",
+        "en": "To assess ulcer risk, test pressure sensation with a 10 g monofilament at three sites on the sole of each foot, avoiding calluses and ulcers."
+      },
+      "caution": {
+        "fr": "Le DN4 aide à caractériser la douleur. Rechercher aussi une autre cause, comme une carence en vitamine B12, une hypothyroïdie ou une exposition à l’alcool. En cas de doute diagnostique, demander un avis neurologique.",
+        "en": "The DN4 questionnaire helps characterise pain. Look for other causes such as vitamin B12 deficiency, hypothyroidism or alcohol exposure. Seek neurological advice if the diagnosis is uncertain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de soins du patient adulte vivant avec un diabète de type 2",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2025-07/parcours_de_soins_du_patient_adulte_vivant_avec_un_diabete_de_type_2_-_guide_2025-07-15_16-42-8_797.pdf#page=44",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 44–45, § 6.1.2 · Modalités de diagnostic, autres causes et recours au neurologue",
+            "en": "Pp. 44–45, § 6.1.2 · Clinical assessment, alternative causes and neurology referral"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "e12f40bc9cce344c5d213615dad69a3e0f616989f4b329165264e1e0d34120db"
+    },
+    {
+      "id": "chronic-pain-diabetic-foot-wound",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Une plaie du pied peu douloureuse chez un adulte avec diabète de type 2 et perte de sensibilité protectrice peut-elle attendre ?",
+        "en": "Can a nearly painless foot wound wait in an adult with type 2 diabetes and loss of protective sensation?"
+      },
+      "answer": {
+        "fr": "Non. Chez ce patient à risque, toute nouvelle plaie du pied est une urgence médico-chirurgicale. La neuropathie peut masquer la douleur. Adresser directement aux urgences en cas de signes généraux, de gravité locale ou si le centre spécialisé est indisponible.",
+        "en": "No. A new foot wound in this at-risk patient is a medical and surgical emergency. Neuropathy can mask pain. Refer directly to the emergency department for systemic symptoms, severe local signs or if specialist care is unavailable."
+      },
+      "action": {
+        "fr": "Examiner sans délai la profondeur, les signes d’infection, les pouls et la couleur du pied. Supprimer la cause et mettre le pied au repos sans appui. Hors indication hospitalière immédiate, organiser un avis spécialisé multidisciplinaire sous 24 à 48 heures.",
+        "en": "Immediately assess depth, infection signs, pulses and skin colour. Remove the cause and offload the foot. Unless immediate hospital care is needed, arrange multidisciplinary specialist assessment within 24 to 48 hours."
+      },
+      "caution": {
+        "fr": "Une nécrose ou une infection cutanée rapidement progressive impose l’hospitalisation. Ne pas attendre une radiographie ou un prélèvement pour orienter.",
+        "en": "Necrosis or rapidly spreading skin infection requires hospital admission. Do not delay referral for an X-ray or a wound sample."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de soins du patient adulte vivant avec un diabète de type 2",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2025-07/parcours_de_soins_du_patient_adulte_vivant_avec_un_diabete_de_type_2_-_guide_2025-07-15_16-42-8_797.pdf#page=53",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 53–54, § 6.2.5 · Mesures immédiates, délais et signes de gravité imposant l’hospitalisation",
+            "en": "Pp. 53–54, § 6.2.5 · Immediate measures, referral times and criteria for hospital admission"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "a697084e4fad8194ab6b15f9645f7cf496d7a7fb995de881354e9e75c70efd88"
+    },
+    {
+      "id": "chronic-pain-diabetic-nerve-pain-treatment",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Quelles premières options discuter chez un adulte avec diabète de type 2 et neuropathie douloureuse confirmée ?",
+        "en": "Which initial options can I discuss with an adult who has type 2 diabetes and confirmed painful neuropathy?"
+      },
+      "answer": {
+        "fr": "En parallèle du suivi de la glycémie, de la tension et des lipides, un traitement de la douleur peut être nécessaire. La HAS cite notamment la gabapentine et certains antidépresseurs comme la duloxétine.",
+        "en": "Alongside managing blood glucose, blood pressure and blood lipids, pain treatment may be needed. French guidance lists options including gabapentin and certain antidepressants such as duloxetine."
+      },
+      "action": {
+        "fr": "Si la douleur reste localisée, discuter aussi la stimulation électrique transcutanée. Vérifier les interactions et effets indésirables possibles. Pour les alternatives, solliciter un spécialiste de la douleur ou de la réadaptation.",
+        "en": "Check whether pain is localised. If so, electrical nerve stimulation through the skin is another option to assess. Check for potential drug interactions and adverse effects. Consider a pain or rehabilitation specialist to explore alternatives."
+      },
+      "caution": {
+        "fr": "Exclure notamment la stimulation sur peau lésée ou insensible ou en présence d’un implant médical actif. En cas de neuropathie autonome, les tricycliques et antihypertenseurs majorent le risque de chute de tension au lever.",
+        "en": "Avoid stimulation on damaged or numb skin or with an active implanted medical device. In autonomic neuropathy, tricyclic antidepressants and blood pressure medicines increase the risk of a blood pressure drop on standing."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de soins du patient adulte vivant avec un diabète de type 2",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2025-07/parcours_de_soins_du_patient_adulte_vivant_avec_un_diabete_de_type_2_-_guide_2025-07-15_16-42-8_797.pdf#page=45",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 45, § 6.1.2 · Principes de prise en charge, neuropathie périphérique et hypotension orthostatique",
+            "en": "P. 45, § 6.1.2 · Management principles, peripheral neuropathy and orthostatic hypotension"
+          }
+        },
+        {
+          "title": "SFETD · La neurostimulation électrique transcutanée",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/02/TENS-en-pratique-modif-29122020-1.pdf#page=1",
+          "edition": "2020",
+          "locator": {
+            "fr": "P. 1 · Contre-indications à la neurostimulation électrique transcutanée",
+            "en": "P. 1 · Contraindications to transcutaneous electrical nerve stimulation"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "67c95c2608a1324a006f4944cffbb9148c03efb02bc454d7b704187d009bc449"
+    },
+    {
+      "id": "chronic-pain-nerve-pain-psychotherapy",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Une psychothérapie peut-elle compléter un traitement qui soulage en partie la douleur neuropathique chronique chez l’adulte ?",
+        "en": "Can psychological therapy complement treatment that partly relieves chronic neuropathic pain in an adult?"
+      },
+      "answer": {
+        "fr": "Oui. En deuxième intention, les recommandations françaises proposent de discuter une thérapie cognitive et comportementale ou une thérapie de pleine conscience en complément des traitements efficaces déjà en place.",
+        "en": "Yes. French guidance suggests discussing cognitive behavioural therapy or mindfulness-based therapy as a second-line option alongside treatments that already help."
+      },
+      "action": {
+        "fr": "Avant de commencer, prévoir une évaluation psychologique et rechercher les troubles psychiques actuels ou passés pour adapter la prise en charge. Porter une attention particulière aux antécédents de traumatisme psychique.",
+        "en": "Arrange a psychological assessment before starting. Check for current or previous mental health conditions to tailor care, paying particular attention to a history of psychological trauma."
+      },
+      "caution": {
+        "fr": "La recommandation est faible. Les six études retenues étaient de qualité modérée et les modalités variaient. Le bénéfice peut se prolonger après les séances, sans garantie individuelle ni preuve équivalente pour une utilisation isolée.",
+        "en": "The recommendation is weak. The six studies reviewed were of moderate quality and used different approaches. Benefits may persist after therapy ends, but individual results vary and the evidence does not establish equivalent benefits from therapy alone."
+      },
+      "sources": [
+        {
+          "title": "SFETD · Traitements pharmacologiques et non pharmacologiques de la douleur neuropathique, synthèse des recommandations françaises",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/02/synth%C3%A8se-RECOS-DN-langue-fran%C3%A7aise1.pdf#page=5",
+          "edition": "2020",
+          "locator": {
+            "fr": "PDF p. 5 · Psychothérapie, six études et force de la recommandation",
+            "en": "PDF p. 5 · Psychotherapy, six studies and strength of recommendation"
+          }
+        },
+        {
+          "title": "SFETD · Traitements pharmacologiques et non pharmacologiques de la douleur neuropathique, synthèse des recommandations françaises",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/02/synth%C3%A8se-RECOS-DN-langue-fran%C3%A7aise1.pdf#page=10",
+          "edition": "2020",
+          "locator": {
+            "fr": "PDF p. 10 · Discussion, évaluation préalable, psychotraumatisme et deuxième intention",
+            "en": "PDF p. 10 · Discussion, prior assessment, psychological trauma and second-line use"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "aee627e18dbb891d0f3346d985e6d2e1c69c03ded7d0cd9fdd1a51a01f064da7"
+    },
+    {
+      "id": "chronic-pain-between-visits",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Douleur chronique chez l’adulte, que noter entre deux consultations pour préparer le prochain rendez-vous ?",
+        "en": "What can an adult with chronic pain record between appointments to prepare for the next visit?"
+      },
+      "answer": {
+        "fr": "Proposer quelques repères tirés du questionnaire de la HAS. Sur la semaine écoulée, quel soulagement les traitements ont-ils apporté ? Dans quelle mesure la douleur a-t-elle gêné la marche, les activités habituelles et le sommeil ?",
+        "en": "Use a few prompts from the French HAS questionnaire. Over the past week, how much relief did treatment provide? How much did pain interfere with walking, usual activities and sleep?"
+      },
+      "action": {
+        "fr": "Demander d’apporter la dernière ordonnance. Pour chaque médicament contre la douleur, relever la date de début, les prises quotidiennes, le bénéfice ressenti et les effets indésirables éventuels.",
+        "en": "Ask the person to bring their latest prescription. For each pain medicine, note the start date, daily use, perceived benefit and possible side effects."
+      },
+      "caution": {
+        "fr": "Ce sont des repères pour la discussion. Le questionnaire ne demande pas de tenir un journal quotidien. Distinguer la gêne liée à la douleur des effets attribués au traitement.",
+        "en": "These prompts support discussion. The questionnaire does not require a daily diary. Separate the impact of pain on daily life from possible side effects of treatment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Auto-questionnaire d’un adulte présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/auto_questionnaire_dun_adulte_presentant_une_douleur_chronique.pdf#page=4",
+          "locator": {
+            "fr": "P. 4 · Questionnaire concis de la douleur, questions 7–9, soulagement, activité et marche",
+            "en": "P. 4 · Brief Pain Inventory, questions 7–9, relief, activity and walking"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "HAS · Auto-questionnaire d’un adulte présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/auto_questionnaire_dun_adulte_presentant_une_douleur_chronique.pdf#page=5",
+          "locator": {
+            "fr": "P. 5 · Question 9, suite, sommeil",
+            "en": "P. 5 · Question 9 continued, sleep"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "HAS · Auto-questionnaire d’un adulte présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/auto_questionnaire_dun_adulte_presentant_une_douleur_chronique.pdf#page=7",
+          "locator": {
+            "fr": "P. 7 · Ordonnance, traitements actuels, efficacité et effets secondaires",
+            "en": "P. 7 · Prescription, current treatments, effectiveness and side effects"
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "53b20be499a43165b725f6ed03dbea4371c6a51cec7ac812d081cd1801f507f0"
+    },
+    {
+      "id": "chronic-pain-goal-review",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "La douleur chronique d’un adulte reste aussi intense, mais il reprend ses activités. Faut-il changer les soins ?",
+        "en": "An adult with chronic pain is more active but pain intensity is unchanged. Should care change?"
+      },
+      "answer": {
+        "fr": "Pas sur ce seul constat. Selon le NICE britannique, la qualité de vie peut progresser même si la douleur reste inchangée. La HAS retient aussi l’autonomie et un soulagement acceptable pour la personne.",
+        "en": "That finding alone is not enough. UK guidance from NICE notes that quality of life can improve even when pain stays the same. French HAS guidance also values function and relief the person finds acceptable."
+      },
+      "action": {
+        "fr": "Reprendre l’objectif choisi ensemble. Par exemple, la personne peut-elle à nouveau faire ses courses ? Vérifier si ce gain compte pour elle, si la douleur reste supportable et quels inconvénients les soins entraînent. Décider ensemble de la suite.",
+        "en": "Revisit the agreed goal. Can the person go shopping again, for example? Check whether that gain matters to them, whether pain is tolerable and what downsides care has brought. Agree on next steps together."
+      },
+      "caution": {
+        "fr": "Si les soins échouent, la HAS invite à revoir le diagnostic ou le projet thérapeutique et, si nécessaire, à solliciter un avis spécialisé.",
+        "en": "If care fails, HAS advises reconsidering the diagnosis or care plan and seeking specialist input if needed."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=27",
+          "locator": {
+            "fr": "P. 27 · § 2.4, soulagement acceptable, fonction et qualité de vie",
+            "en": "P. 27 · § 2.4, acceptable relief, function and quality of life"
+          },
+          "edition": "2023"
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=28",
+          "locator": {
+            "fr": "P. 28 · § 2.5, missions du médecin traitant, urgences, suivi et réévaluation",
+            "en": "P. 28 · § 2.5, GP responsibilities, emergencies, follow-up and reassessment"
+          },
+          "edition": "2023"
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "locator": {
+            "fr": "§ 1.1.15, 1.1.17–19 · Qualité de vie, priorités et balance entre bénéfices et risques",
+            "en": "§ 1.1.15, 1.1.17–19 · Quality of life, priorities, benefits and risks"
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "6a05da77e530ee32c08624a0450df349e00e92f656901a75b42b03113489bb59"
+    },
+    {
+      "id": "chronic-pain-flare-review",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "La douleur chronique d’un adulte s’aggrave entre deux consultations. Quand reprendre le bilan ?",
+        "en": "An adult’s chronic pain worsens between appointments. When should the problem be reassessed?"
+      },
+      "answer": {
+        "fr": "Un changement des symptômes justifie une réévaluation, même si la personne connaît déjà des poussées. Rechercher d’abord une urgence. Demander ce qui diffère des épisodes habituels et si de nouveaux symptômes sont apparus.",
+        "en": "Offer reassessment when symptoms change, even if the person has had previous flare-ups. First check for an emergency. Ask what is different from usual and whether any new symptoms have appeared."
+      },
+      "action": {
+        "fr": "Selon le NICE britannique, envisager d’explorer et de traiter les symptômes nouveaux. Discuter des facteurs possibles, par exemple un sommeil perturbé ou des changements d’activité, sans présumer de la cause. Revoir ensemble les soins et prévoir comment réagir à une nouvelle poussée.",
+        "en": "UK guidance from NICE advises considering investigation and treatment of new symptoms. Discuss possible contributors such as disrupted sleep or changes in activity without assuming a cause. Review care together and plan how to handle future flares."
+      },
+      "caution": {
+        "fr": "La cause peut rester inconnue. Si les soins échouent, la HAS invite à reconsidérer le diagnostic ou le projet de soins.",
+        "en": "The cause may remain unclear. If care fails, French guidance from HAS supports revisiting the diagnosis or care plan."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=28",
+          "locator": {
+            "fr": "P. 28 · § 2.5, missions du médecin traitant, urgences, suivi et réévaluation",
+            "en": "P. 28 · § 2.5, GP responsibilities, emergencies, follow-up and reassessment"
+          },
+          "edition": "2023"
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "locator": {
+            "fr": "§ 1.1.8, 1.1.22–23 · Vie quotidienne, sommeil et réévaluation des poussées",
+            "en": "§ 1.1.8, 1.1.22–23 · Daily life, sleep and flare-up reassessment"
+          },
+          "edition": "2021"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "c98416c625fa98a5e6ec588062d49f399fe98f89ee1c70a02f1b81d1747e9721"
+    },
+    {
+      "id": "chronic-pain-opioid-constipation",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte traité par opioïde pour une douleur chronique hors cancer, faut-il attendre la constipation pour agir ?",
+        "en": "Should constipation prevention wait until symptoms appear in an adult taking an opioid for chronic non-cancer pain?"
+      },
+      "answer": {
+        "fr": "Non. La HAS recommande de prévenir systématiquement la constipation sous opioïde. Les mesures d’hygiène de vie peuvent nécessiter un complément par laxatif, souvent utile lors d’un traitement prolongé.",
+        "en": "No. French HAS guidance recommends routinely preventing opioid-induced constipation. Lifestyle measures may need to be supplemented by a laxative, often needed during long-term treatment."
+      },
+      "action": {
+        "fr": "Discuter d’une hydratation adaptée aux éventuelles restrictions médicales et d’une augmentation progressive des fibres alimentaires. Si une constipation apparaît, prévoir un avis médical dans les jours qui suivent.",
+        "en": "Discuss adequate fluids within any medical restrictions and a gradual increase in dietary fibre. If constipation develops, arrange medical review within the next few days."
+      },
+      "caution": {
+        "fr": "Selon l’Assurance Maladie, une fièvre avec de fortes douleurs abdominales justifie une consultation le jour même. En France, appeler sans délai le 15 ou le 112 en cas de vomissements avec douleur abdominale et impossibilité d’émettre des gaz.",
+        "en": "French health insurance guidance advises same-day assessment for fever with severe abdominal pain. In France, call 15 or 112 immediately for vomiting with abdominal pain and inability to pass gas."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=14",
+          "locator": {
+            "fr": "P. 14 · Constipation sous opioïdes, prévention et place des laxatifs",
+            "en": "P. 14 · Opioid-induced constipation, prevention and role of laxatives"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "Assurance Maladie · Constipation de l’adulte",
+          "url": "https://www.ameli.fr/assure/sante/themes/constipation-adulte/que-faire-quand-consulter",
+          "locator": {
+            "fr": "7 mars, quand consulter, médicaments favorisants, signes d’urgence, fibres et hydratation",
+            "en": "7 March, when to seek care, medicines causing constipation, warning signs, fibre and fluid intake"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "73506a8e583c9b20497bcc2451664ae7d679336f5f2cd3504a15c6bb9842f4ff"
+    },
+    {
+      "id": "chronic-pain-opioid-naloxone",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte qui prend un opioïde pour une douleur chronique hors cancer, quand prévoir de la naloxone à domicile ?",
+        "en": "When should an adult taking an opioid for chronic non-cancer pain have naloxone at home?"
+      },
+      "answer": {
+        "fr": "La HAS recommande d’évaluer à chaque prescription l’intérêt d’un kit de naloxone prêt à l’emploi. Cet antidote peut sauver la vie en cas de surdose, en attendant les secours.",
+        "en": "French HAS guidance recommends considering a ready-to-use naloxone kit whenever prescribing an opioid. This antidote can save a life while emergency help is on its way."
+      },
+      "action": {
+        "fr": "Rechercher notamment une surdose antérieure, une perte de tolérance après une interruption ou une association avec de l’alcool ou des benzodiazépines. En cas de risque, organiser l’accès au kit et former la personne et ses proches à reconnaître une surdose et à utiliser le kit.",
+        "en": "Check particularly for previous overdose, loss of tolerance after a break, or use with alcohol or benzodiazepines. Where risk is identified, arrange access to a kit and teach the person and those close to them to recognise overdose and use the kit."
+      },
+      "caution": {
+        "fr": "Garder le kit accessible aux personnes susceptibles d’intervenir. En France, appeler le 15 avant d’utiliser la naloxone. Son effet est temporaire.",
+        "en": "Keep the kit accessible to potential responders. In France, call 15 before using naloxone. Its effect is temporary."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=12",
+          "locator": {
+            "fr": "P. 12 · Prescription et dispensation de naloxone, évaluation systématique",
+            "en": "P. 12 · Prescribing and dispensing naloxone, routine assessment"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=28",
+          "locator": {
+            "fr": "P. 28 · Douleur chronique non cancéreuse, risque de surdose et entourage",
+            "en": "P. 28 · Chronic non-cancer pain, overdose risk and family"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=49",
+          "locator": {
+            "fr": "P. 49 · § 3.2.1, populations à risque, information et accès à la naloxone",
+            "en": "P. 49 · § 3.2.1, risk groups, education and naloxone access"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "locator": {
+            "fr": "P. 50 · Accessibilité du kit et § 3.2.2, appel préalable au SAMU et effet bref",
+            "en": "P. 50 · Kit accessibility and § 3.2.2, calling emergency services first and short duration"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "1b7a1eca934b81e241e755e225309454e67189e1f68400a54ad20859019bad7a"
+    },
+    {
+      "id": "chronic-pain-opioid-overdose",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Douleur chronique hors cancer chez l’adulte, que dire aux proches pour réagir à une possible surdose d’opioïde ?",
+        "en": "What should relatives do if they suspect an opioid overdose in an adult treated for chronic non-cancer pain?"
+      },
+      "answer": {
+        "fr": "En France, appeler immédiatement le 15 ou le 112 dès qu’une surdose est suspectée. Une personne difficile à réveiller qui respire très lentement et superficiellement doit alerter. Ses pupilles peuvent être très petites.",
+        "en": "In France, call 15 or 112 immediately if overdose is suspected. Difficulty waking the person and very slow, shallow breathing are warning signs. The pupils may be very small."
+      },
+      "action": {
+        "fr": "Après l’appel, utiliser la naloxone si un kit est disponible, suivant les consignes reçues. Vérifier la conscience et la respiration. Si la personne ne réagit pas et ne respire pas normalement, commencer sans délai le massage cardiaque. Si elle reste inconsciente mais respire normalement, la placer sur le côté.",
+        "en": "After calling, use naloxone if a kit is available, following instructions. Check responsiveness and breathing. If the person is unresponsive and not breathing normally, start chest compressions immediately. If unconscious but breathing normally, place them on their side."
+      },
+      "caution": {
+        "fr": "Surveiller jusqu’à l’arrivée des secours, même en cas d’amélioration. L’effet de la naloxone peut s’estomper.",
+        "en": "Keep watching until help arrives, even if the person improves. The effect of naloxone can wear off."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "locator": {
+            "fr": "P. 50 · § 3.2.2, suspicion de surdose, appel, naloxone, gestes d’urgence et surveillance",
+            "en": "P. 50 · § 3.2.2, suspected overdose, call, naloxone, first aid and monitoring"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "Drogues Info Service · Opioïdes",
+          "url": "https://www.drogues-info-service.fr/Tout-savoir-sur-les-drogues/Le-dico-des-drogues/Opioides",
+          "locator": {
+            "fr": "Signes de surdose et réduction des risques, appel au 15 ou au 112, utilisation par un proche formé",
+            "en": "Overdose signs and risk reduction, calling 15 or 112 and use by a trained bystander"
+          },
+          "edition": "sans date"
+        },
+        {
+          "title": "Assurance Maladie · Infarctus et arrêt cardiaque",
+          "url": "https://www.ameli.fr/assure/sante/urgence/pathologies/infarctus-myocarde-reagir",
+          "locator": {
+            "fr": "3 juin, reconnaître un arrêt cardiaque et réagir, absence de réaction, respiration absente ou très irrégulière, massage",
+            "en": "3 June, recognising and responding to cardiac arrest, unresponsiveness, absent or very irregular breathing and compressions"
+          },
+          "edition": "2026"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "33e63b5c7f88c00cfc9744e9d096a5a1c7c3667cda50110b8f1c0d558e966fb8"
     }
   ]
 }
