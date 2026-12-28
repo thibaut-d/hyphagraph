@@ -7,6 +7,8 @@ import { PracticeMatches } from '../PracticeGuide';
 import { commonArea, exerciseId, needs, practicePath, studyPracticeLink } from '../practiceNav';
 import { createHash } from 'node:crypto';
 import { author, date, readings } from '../practiceReadings.json';
+import clinicalOrder from '../clinicalOrder.json';
+import consultations from '../consultationReadings.json';
 import { studyTopics } from '../studyReading';
 const visibleText = (s: string) => s.replace(/\s+/gu, ' ');
 
@@ -170,6 +172,56 @@ describe('Clinical decisions', () => {
     return ids;
   }
   it.each([
+    ['fr', 'lumbago à répétition', 'back-pain-lumbar-recurrence'],
+    ['en', 'recurrent low back pain', 'back-pain-lumbar-recurrence'],
+    ['fr', 'manipulation lombaire', 'back-pain-lumbar-manual-therapy'],
+    ['en', 'back brace', 'back-pain-lumbar-belt'],
+    ['fr', 'centre expert', 'endometriosis-specialist-centre'],
+    ['fr', 'kyste endométriosique', 'endometriosis-specialist-centre'],
+    ['fr', 'endométriose prise de sang', 'endometriosis-ca125'],
+    ['fr', 'endométriose marqueur sanguin', 'endometriosis-ca125'],
+    ['en', 'endometriosis serum marker', 'endometriosis-ca125'],
+    ['fr', 'endométriose médecine du travail', 'endometriosis-work-adjustments'],
+    ['en', 'endometriosis occupational health', 'endometriosis-work-adjustments'],
+    ['en', 'endometriosis workplace adjustments', 'endometriosis-work-adjustments'],
+    ['fr', 'mâchoire alimentation', 'jaw-meals'],
+    ['en', 'jaw eating', 'jaw-meals'],
+    ['en', 'jaw physical therapy', 'jaw-physiotherapy'],
+    ['fr', 'SDRC spontané', 'regional-pain-atypical-onset'],
+    ['en', 'CRPS allodynia', 'regional-pain-touch'],
+    ['fr', 'SII bilan normal', 'bowel-explain-diagnosis'],
+    ['fr', 'dyschésie', 'bowel-evacuation-difficulty'],
+    ['en', 'IBS incomplete evacuation', 'bowel-evacuation-difficulty'],
+    ['fr', 'hétéroévaluation', 'chronic-pain-pain-behaviour'],
+    ['en', 'housebound older person', 'chronic-pain-frailty-access'],
+    ['fr', 'aidant répit', 'chronic-pain-carer-respite'],
+    ['fr', 'aidant familial', 'chronic-pain-carer-respite'],
+    ['en', 'caregiver burnout', 'chronic-pain-carer-respite'],
+  ] as const)('finds the intended decision for %s %s', (lang, term, id) => {
+    const area = readings.find((c) => c.id === id)!.area;
+    for (const theme of ['', area]) expect(searchIds(term, lang, theme)[0]).toBe(id);
+  });
+  it('distinguishes CRPS from CRP in both languages', () => {
+    const all = [...readings, ...consultations];
+    const regional = Object.values(clinicalOrder)
+      .flat()
+      .filter((id) => all.some((c) => c.id === id && c.area === 'regional-pain'));
+    for (const lang of ['fr', 'en'] as const) {
+      expect(searchIds('CRPS', lang)).toEqual(regional);
+      expect(searchIds('SDRC', lang)).toEqual(regional);
+      expect(searchIds('CRP', lang)).toEqual(['consultation-13']);
+      expect(searchIds('CRP calprotectin', lang)).toEqual(['consultation-13']);
+    }
+  });
+  it.each(['low back pain', 'Low-back pains'])('keeps the complete lumbar list for %s', (term) => {
+    const lumbar = searchIds('lombalgie', 'fr', 'back-pain');
+    expect(lumbar).toContain('back-pain-imaging');
+    expect(searchIds(term, 'en', 'back-pain')).toEqual(lumbar);
+    expect(searchIds(term, 'en')).toEqual([...lumbar, 'chronic-pain-opioids-start']);
+    expect(searchIds('low back pain opioids', 'en')).toEqual(['chronic-pain-opioids-start']);
+    expect(searchIds('knee low intensity exercise', 'en')).toContain('chronic-pain-knee-exercise');
+  });
+  it.each([
     'period pain',
     'Period-pains?',
     'painful period',
@@ -184,6 +236,7 @@ describe('Clinical decisions', () => {
   });
   it.each([
     'period pain relief',
+    'period pains relief',
     'period pain without medication',
     'What can help period pain without medication, and when should the patient be reassessed?',
   ])('finds only the pelvic decision for %s with or without a theme', (term) => {
@@ -191,6 +244,10 @@ describe('Clinical decisions', () => {
       expect(searchIds(term, 'en', theme)).toEqual(['pelvic-period-pain-relief']);
     }
     expect(searchIds(term, 'en', 'endometriosis')).toEqual([]);
+  });
+  it('keeps the temporal meaning of periods of relief in the bowel theme', () => {
+    expect(searchIds('periods of relief', 'en', 'bowel')).toEqual(['bowel-explain-diagnosis']);
+    expect(searchIds('periods of relief', 'en')).toContain('bowel-explain-diagnosis');
   });
   it.each(['fibromyalgie compléments', 'fibromyalgie complement'])(
     'limits %s to supplements',
@@ -201,7 +258,7 @@ describe('Clinical decisions', () => {
     },
   );
   it.each([
-    ['en', 'standing long periods', ['chronic-pain-hip-walking']],
+    ['en', 'standing long periods', ['chronic-pain-hip-walking', 'endometriosis-work-adjustments']],
     ['en', 'shorter periods', ['regional-pain-mobilisation']],
     ['en', 'periods immobile', ['fatigue-immobility-checks']],
     ['en', 'periods migraine', ['migraine-cycle-pattern']],
@@ -216,6 +273,7 @@ describe('Clinical decisions', () => {
         'fibromyalgia-new-symptom',
         'fatigue-initial-workup',
         'bowel-follow-up',
+        'regional-pain-atypical-onset',
         'endometriosis-preoperative-review',
       ],
     ],

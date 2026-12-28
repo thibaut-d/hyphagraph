@@ -6238,6 +6238,983 @@
       ],
       "studies": [],
       "revision": "9e20778ab9faefcf68bdb6d257b073b8b70313c1f4086690b73ad5fcd89fa7b4"
+    },
+    {
+      "id": "endometriosis-ca125",
+      "area": "endometriosis",
+      "need": "assess",
+      "question": {
+        "fr": "Faut-il doser le CA 125 pour confirmer ou écarter une endométriose chez l’adulte ?",
+        "en": "Should I order a CA125 blood test to confirm or rule out endometriosis in an adult?"
+      },
+      "answer": {
+        "fr": "Non. Le guide britannique NICE déconseille d’utiliser le dosage sanguin du CA 125 pour diagnostiquer une endométriose. Un résultat normal ne permet donc pas de clore le bilan.",
+        "en": "No. UK guidance from NICE advises against using a blood test for CA125 to diagnose endometriosis. A normal result is therefore no reason to stop the assessment."
+      },
+      "action": {
+        "fr": "Si les symptômes restent évocateurs, proposer avec l’accord de la patiente une échographie par voie vaginale. En France, si cet examen est impossible, une imagerie par résonance magnétique du bassin est recommandée d’emblée.",
+        "en": "If symptoms suggest endometriosis, offer a transvaginal ultrasound with the patient’s consent. French guidance recommends a pelvic magnetic resonance imaging scan as the first test if a transvaginal scan is not feasible."
+      },
+      "caution": {
+        "fr": "Une échographie normale peut laisser passer des lésions superficielles ou certaines atteintes profondes. Cette réponse concerne uniquement la recherche d’une endométriose.",
+        "en": "A normal ultrasound may miss superficial lesions or some deep lesions. This advice about CA125 applies specifically to investigating suspected endometriosis."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG73",
+          "url": "https://www.nice.org.uk/guidance/ng73/resources/endometriosis-diagnosis-and-management-pdf-1837632548293#page=13",
+          "edition": "2024",
+          "locator": {
+            "fr": "p. 13 · § 1.5.8 · Dosage sanguin du CA 125",
+            "en": "p. 13 · § 1.5.8 · Serum CA125 for diagnosis"
+          }
+        },
+        {
+          "title": "HAS · Imagerie de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=8",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 8 · R.1–2 · Échographie endovaginale et IRM",
+            "en": "p. 8 · R.1–2 · Transvaginal ultrasound and MRI"
+          }
+        },
+        {
+          "title": "NICE · NG73 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK604070/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Même guide en texte intégral · § 1.5.8 · Dosage sanguin du CA 125",
+            "en": "Same guideline in full text · § 1.5.8 · Serum CA125"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "674a1d05606d7e87dc405ca6c2dadcd6032cd206b50295017ad877686e095526"
+    },
+    {
+      "id": "endometriosis-specialist-centre",
+      "area": "endometriosis",
+      "need": "refer",
+      "question": {
+        "fr": "Chez l’adulte, l’échographie évoque un endométriome ou une endométriose profonde. Faut-il attendre un échec du traitement pour orienter ?",
+        "en": "An adult’s ultrasound suggests an endometrioma or deep endometriosis. Should referral wait until treatment fails?"
+      },
+      "answer": {
+        "fr": "Non. Au Royaume-Uni, le NICE recommande un avis dans un centre spécialisé dès la suspicion d’un endométriome, un kyste ovarien lié à l’endométriose, ou d’une atteinte profonde.",
+        "en": "No. UK guidance from NICE recommends referral to a specialist endometriosis centre as soon as an endometrioma, an ovarian cyst associated with endometriosis, or deep disease is suspected."
+      },
+      "action": {
+        "fr": "Repérer sur le compte rendu une éventuelle atteinte de l’intestin, de la vessie ou de l’uretère, le canal entre rein et vessie. Organiser l’avis en parallèle du bilan et des premiers soins.",
+        "en": "Check the report for possible involvement of the bowel, bladder or ureter, the tube connecting the kidney to the bladder. Arrange referral alongside further investigations and initial care."
+      },
+      "caution": {
+        "fr": "Ce repère britannique vaut aussi pour les localisations hors du bassin. Une demande d’avis spécialisé ne préjuge pas d’une opération.",
+        "en": "This UK referral recommendation also covers suspected disease outside the pelvis. Referral for assessment does not commit the patient to surgery."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG73",
+          "url": "https://www.nice.org.uk/guidance/ng73/resources/endometriosis-diagnosis-and-management-pdf-1837632548293#page=12",
+          "edition": "2024",
+          "locator": {
+            "fr": "p. 12 · § 1.5.1–2 · Bilan et orientation en parallèle",
+            "en": "p. 12 · § 1.5.1–2 · Parallel investigation and referral"
+          }
+        },
+        {
+          "title": "NICE · NG73",
+          "url": "https://www.nice.org.uk/guidance/ng73/resources/endometriosis-diagnosis-and-management-pdf-1837632548293#page=13",
+          "edition": "2024",
+          "locator": {
+            "fr": "p. 13 · § 1.5.6 · Orientation vers un centre spécialisé",
+            "en": "p. 13 · § 1.5.6 · Specialist endometriosis service referral"
+          }
+        },
+        {
+          "title": "NICE · NG73 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK604070/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Même guide en texte intégral · § 1.5.1–2 et 1.5.6 · Bilan et orientation vers un centre spécialisé",
+            "en": "Same guideline in full text · §§ 1.5.1–2 and 1.5.6 · Investigations and specialist referral"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "92e2008145b9e823304ee2da0c2967da122bd570ad673b22abeeb88177e17253"
+    },
+    {
+      "id": "endometriosis-work-adjustments",
+      "area": "endometriosis",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment aider une salariée dont l’endométriose gêne le travail ?",
+        "en": "How can I support an employee whose endometriosis affects her work?"
+      },
+      "answer": {
+        "fr": "En France, proposer une consultation avec le médecin du travail pour examiner les difficultés avec la salariée et envisager des aménagements adaptés à son poste.",
+        "en": "In France, offer referral to an occupational physician to review the difficulties with the employee and discuss adjustments suited to her specific job."
+      },
+      "action": {
+        "fr": "Demander ce qui devient difficile au fil de la journée. Préciser le rôle de la fatigue, des trajets, des changements de position ou du maintien prolongé en position assise ou debout.",
+        "en": "Ask which tasks become difficult as the day goes on. Explore fatigue, commuting, changes in posture and pain when sitting or standing for long periods."
+      },
+      "caution": {
+        "fr": "Selon les contraintes du métier, le médecin du travail peut proposer de modifier les tâches ou les horaires, ou envisager le télétravail. Aucune mesure n’est automatique.",
+        "en": "Depending on the demands of the job, the occupational physician may suggest changes to tasks or working hours, or explore working from home. No single adjustment is automatic."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Endométriose et vie quotidienne",
+          "url": "https://www.ameli.fr/assure/sante/themes/endometriose/suivi-medical-vie-quotidienne",
+          "edition": "2026",
+          "locator": {
+            "fr": "9 avril · Endométriose, quel impact sur le travail ? · Arrêts de travail, aménagements",
+            "en": "9 April · Impact on work · Sick leave and workplace adjustments"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "8a488489e3db14b712ec3c39eb8f7666a7bbe25686bbbdc90c4f67bd4f266e09"
+    },
+    {
+      "id": "back-pain-lumbar-alerts",
+      "area": "back-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Sans sciatique, quand faut-il chercher une autre cause qu’un simple lumbago ?",
+        "en": "When should I look beyond a simple episode of low back pain without sciatica?"
+      },
+      "answer": {
+        "fr": "Même si la douleur reste dans le bas du dos, la HAS recommande de rechercher des signes d’alerte à chaque épisode récent et lorsque les symptômes changent ou s’aggravent.",
+        "en": "Even when pain stays in the lower back, the French National Authority for Health recommends checking for warning signs with every recent episode and whenever symptoms change or worsen."
+      },
+      "action": {
+        "fr": "Demander si la douleur augmente progressivement et persiste au repos, surtout la nuit. Rechercher une fièvre, une perte de poids inexpliquée, un traumatisme important, un antécédent de cancer ou une prise prolongée de corticoïdes.",
+        "en": "Ask whether pain is progressively worsening and persists at rest, especially at night. Check for fever, unexplained weight loss, significant trauma, previous cancer and prolonged corticosteroid use."
+      },
+      "caution": {
+        "fr": "Ces signes peuvent nécessiter des soins spécifiques ou urgents. Un signe d’alerte pris isolément peut avoir plusieurs explications. Interpréter les signes ensemble, sans attendre qu’ils soient tous présents.",
+        "en": "These findings may require specific or urgent care. Individual signs have limited specificity. Consider the overall picture without waiting for every sign to appear."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "locator": {
+            "fr": "p. 2, « Évaluation clinique d’une douleur lombaire », recherche et interprétation des signes d’alerte",
+            "en": "p. 2, Clinical assessment of low back pain, timing and interpretation of red flags"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=3",
+          "locator": {
+            "fr": "p. 3, « Drapeaux rouges », douleur non mécanique et signes associés",
+            "en": "p. 3, Red flags, non-mechanical pain and associated features"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "cc05705d85415f6e6f862113b5e8115680e3c39b4f8151308e4fa36dd9ec7a9a"
+    },
+    {
+      "id": "back-pain-lumbar-recurrence",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Un nouveau lumbago dans l’année change-t-il la prise en charge ?",
+        "en": "Does another episode of low back pain within a year change management?"
+      },
+      "answer": {
+        "fr": "Oui. Pour la HAS, une lombalgie qui revient dans les douze mois est à risque de devenir persistante, même si le premier épisode a disparu.",
+        "en": "Yes. French guidance considers low back pain recurring within twelve months to be at risk of becoming persistent, even if the previous episode resolved."
+      },
+      "action": {
+        "fr": "Dater la poussée précédente et vérifier que les symptômes actuels restent ceux d’une lombalgie commune. Pour réduire le risque de nouvelle crise, choisir avec la personne une activité physique régulière ou des exercices à poursuivre à domicile. Une kinésithérapie active peut aider à apprendre ces exercices.",
+        "en": "Establish when the last episode occurred and check that the current presentation still fits non-specific low back pain. To reduce recurrence, agree on regular physical activity the person enjoys or exercises to continue at home. A physiotherapist can teach these exercises."
+      },
+      "caution": {
+        "fr": "Une récidive ne signifie pas que la douleur est déjà chronique. La HAS réserve ce terme à une lombalgie qui dure plus de trois mois.",
+        "en": "Recurrence does not mean the pain is already chronic. French guidance defines chronic low back pain as lasting more than three months."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=1",
+          "locator": {
+            "fr": "p. 1, définitions de la lombalgie chronique et récidivante",
+            "en": "p. 1, Definitions of chronic and recurrent low back pain"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+          "locator": {
+            "fr": "p. 7, « Aspects de prévention secondaire », activité régulière et autorééducation",
+            "en": "p. 7, Secondary prevention, regular activity and self-directed exercise"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+          "locator": {
+            "fr": "p. 5, « Prise en charge par kinésithérapie », apprentissage des exercices",
+            "en": "p. 5, Physiotherapy, teaching exercises for home practice"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "locator": {
+            "fr": "p. 2, « Évaluation clinique d’une douleur lombaire », nouvelle poussée",
+            "en": "p. 2, Clinical assessment of a new flare"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "8d36982ce584c54c2d5efeabe69cdbb3b68f18a3e1eb6e77040bd9b65b977a78"
+    },
+    {
+      "id": "back-pain-lumbar-belt",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Une ceinture lombaire peut-elle aider à reprendre une activité ?",
+        "en": "Can a lumbar support belt help someone resume an activity?"
+      },
+      "answer": {
+        "fr": "Pour une lombalgie commune, la HAS envisage un port bref pour faciliter la reprise d’une activité. Cet avis repose sur un accord d’experts. La ceinture n’a pas démontré qu’elle modifiait l’évolution du mal de dos.",
+        "en": "For non-specific low back pain, French guidance allows consideration of brief use to help resume activity. This is expert opinion. Belts have not been shown to alter the course of low back pain."
+      },
+      "action": {
+        "fr": "Préciser quelle activité la personne souhaite reprendre. Expliquer que les recommandations divergent. Le guide britannique NICE déconseille les ceintures et les corsets, avec ou sans sciatique.",
+        "en": "Identify the activity the person wants to resume. Explain that guidelines differ. UK NICE guidance advises against belts and corsets for low back pain with or without sciatica."
+      },
+      "caution": {
+        "fr": "Chez l’adulte ayant une lombalgie chronique sans autre cause identifiée, l’Organisation mondiale de la santé déconseille leur usage systématique. Cette recommandation conditionnelle repose sur des preuves très incertaines.",
+        "en": "For adults with chronic primary low back pain, the World Health Organization advises against routine use. This conditional recommendation rests on very uncertain evidence."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+          "locator": {
+            "fr": "p. 7, « Prises en charge non médicamenteuses », ceinture lombaire ou corset",
+            "en": "p. 7, Non-drug care, lumbar belts or corsets"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "NICE · NG59 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK562933/?report=printable",
+          "locator": {
+            "fr": "§ 1.2.3, orthèses, ceintures et corsets",
+            "en": "§ 1.2.3, Orthotics, belts and corsets"
+          },
+          "edition": "2020"
+        },
+        {
+          "title": "OMS / WHO · Chronic primary low back pain · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK599213/",
+          "locator": {
+            "fr": "§ B.8, recommandation sur les ceintures et soutiens lombaires chez l’adulte",
+            "en": "§ B.8, recommendation on lumbar braces, belts and supports in adults"
+          },
+          "edition": "2023"
+        }
+      ],
+      "studies": [],
+      "revision": "12ac60d4597d1a1b2a6047decd4f66888211cb121fa378f10f09d18b8012107f"
+    },
+    {
+      "id": "back-pain-lumbar-manual-therapy",
+      "area": "back-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Des manipulations du dos peuvent-elles remplacer les exercices pour une lombalgie commune ?",
+        "en": "Can spinal manipulation replace exercise for non-specific low back pain?"
+      },
+      "answer": {
+        "fr": "Non. La HAS place l’exercice au centre du traitement. Elle envisage les manipulations ou les mobilisations du bas du dos en deuxième intention, uniquement dans une prise en charge comprenant des exercices supervisés.",
+        "en": "No. French guidance puts exercise at the centre of treatment. It considers spinal manipulation or mobilisation a second-line option only as part of care that includes supervised exercise."
+      },
+      "action": {
+        "fr": "Si la personne demande des séances de thérapie manuelle, vérifier avec elle quels exercices seront encadrés par un professionnel et lesquels elle pourra ensuite refaire chez elle.",
+        "en": "If someone requests manual therapy, discuss which exercises a professional will supervise and which the person can then continue at home."
+      },
+      "caution": {
+        "fr": "Une série de séances où la personne reste passive ne suffit pas. Le guide britannique NICE associe lui aussi les techniques manuelles à un programme comprenant des exercices.",
+        "en": "A course of purely passive treatment is insufficient. UK NICE guidance also considers manual techniques only as part of a programme that includes exercise."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune · fiche mémo",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+          "locator": {
+            "fr": "p. 5, « Prise en charge non médicamenteuse », deuxième intention, techniques manuelles et encadré kinésithérapie",
+            "en": "p. 5, Non-drug management, second-line manual techniques and physiotherapy box"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "NICE · NG59 · NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK562933/?report=printable",
+          "locator": {
+            "fr": "§ 1.2.7, thérapies manuelles avec exercices",
+            "en": "§ 1.2.7, Manual therapy with exercise"
+          },
+          "edition": "2020"
+        }
+      ],
+      "studies": [],
+      "revision": "b2be482c60dad6e96e3b3cda9deb2eaecab2c592f6d63244f162f0cf1f9c05ef"
+    },
+    {
+      "id": "jaw-meals",
+      "area": "jaw",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment préserver les apports alimentaires quand mâcher fait mal ?",
+        "en": "How can patients stay well nourished when chewing hurts?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte suivi pour un trouble de la mâchoire, adapter temporairement la texture des repas pendant une poussée. Les guides anglais conseillent de conserver tous les grands groupes d’aliments et de boire suffisamment d’eau.",
+        "en": "For adults with a diagnosed jaw disorder, temporarily change food textures during a flare. English guidance advises including all major food groups and drinking enough water."
+      },
+      "action": {
+        "fr": "Demander quels aliments la personne évite. Proposer par exemple une omelette ou des pâtes. Revenir progressivement aux textures habituelles quand la douleur se rapproche de son niveau habituel.",
+        "en": "Ask which foods the person is avoiding. Consider softer options such as an omelette or pasta. Gradually return to usual textures as pain settles towards its usual level."
+      },
+      "caution": {
+        "fr": "Si un déplacement du disque de l’articulation bloque sévèrement l’ouverture et empêche de couvrir les besoins nutritionnels, le guide anglais recommande un avis urgent en chirurgie maxillo-faciale.",
+        "en": "If a displaced joint disc severely restricts mouth opening and prevents adequate food intake, the English guideline recommends urgent assessment by an oral and maxillofacial surgery team."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · Management of painful temporomandibular disorder in adults",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=40",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 40 · Diet and nutrition",
+            "en": "p. 40 · Diet and nutrition"
+          }
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · Management of painful temporomandibular disorder in adults",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=75",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 75 · Step 3 instructions for patients",
+            "en": "p. 75 · Step 3 instructions for patients"
+          }
+        },
+        {
+          "title": "University College London Hospitals NHS · Temporomandibular disorder",
+          "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/temporomandibular-disorder",
+          "edition": "2026",
+          "locator": {
+            "fr": "Gérer une poussée · les deux premiers conseils",
+            "en": "Managing an increase in pain (a flare up) · first two bullets"
+          }
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · Management of painful temporomandibular disorder in adults",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=36",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 36 · § 15, Table 7 · Severe disc displacement without reduction (closed lock)",
+            "en": "p. 36 · § 15, Table 7 · Severe disc displacement without reduction (closed lock)"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "90d56200a84815991f4a054d64b3aba19f265b22717207ad96bf2d0ca5a77728"
+    },
+    {
+      "id": "jaw-physiotherapy",
+      "area": "jaw",
+      "need": "treat",
+      "question": {
+        "fr": "Quand proposer une kinésithérapie pour une douleur de la mâchoire chez l’adulte ?",
+        "en": "When should physiotherapy be considered for an adult with jaw pain?"
+      },
+      "answer": {
+        "fr": "Le guide anglais propose d’en discuter pour les troubles douloureux des muscles ou de l’articulation de la mâchoire, notamment si les gestes appris pour gérer la douleur ne suffisent pas.",
+        "en": "English guidance suggests considering physiotherapy for painful disorders of the jaw joint or muscles, particularly when the strategies the person has learned to manage pain are not enough."
+      },
+      "action": {
+        "fr": "Préciser quels mouvements restent difficiles. Rechercher un kinésithérapeute formé à ces troubles pour adapter les exercices de mobilité, le travail de la posture et, si nécessaire, les techniques manuelles.",
+        "en": "Identify which movements remain difficult. Look for a physiotherapist trained in jaw disorders who can tailor mobility exercises, posture training and, where appropriate, hands-on techniques."
+      },
+      "caution": {
+        "fr": "Le bénéfice attendu est une diminution possible de la douleur et une meilleure mobilité. Si l’ouverture de la bouche diminue progressivement, demander un avis spécialisé rapide sans attendre les effets de la rééducation.",
+        "en": "Treatment may ease pain and improve jaw movement. If mouth opening becomes progressively more restricted, seek prompt specialist assessment without waiting for physiotherapy to take effect."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · Management of painful temporomandibular disorder in adults",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=17",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 17 · Manual therapy/physiotherapy /exercise/diet modification",
+            "en": "p. 17 · Manual therapy/physiotherapy /exercise/diet modification"
+          }
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · Management of painful temporomandibular disorder in adults",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=41",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 41 · Manual therapy, exercise therapy and movement re-education",
+            "en": "p. 41 · Manual therapy, exercise therapy and movement re-education"
+          }
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · TMD, guide abrégé",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Prof-ultrabrief-guide-TMD.pdf#page=2",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 2 · Signes d’alerte, avant le § 3",
+            "en": "p. 2 · Red flags before § 3"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "0120eee4ffa42496464c5dfc64c993801147e1096aa24531d5ac0de40467d7e3"
+    },
+    {
+      "id": "jaw-ear-symptoms",
+      "area": "jaw",
+      "need": "assess",
+      "question": {
+        "fr": "Douleur de mâchoire et oreille bouchée, faut-il examiner l’oreille ?",
+        "en": "Should the ear be examined when jaw pain comes with a blocked ear sensation?"
+      },
+      "answer": {
+        "fr": "Chez l’adulte, le guide anglais invite d’abord à préciser les symptômes de l’oreille. S’ils sont au premier plan, le généraliste doit rechercher une affection de l’oreille avant de les attribuer à la mâchoire.",
+        "en": "In adults, English guidance advises asking about ear symptoms first. If they are a major concern, the GP should investigate possible ear disease before attributing them to the jaw."
+      },
+      "action": {
+        "fr": "Préciser le côté atteint et rechercher une douleur, des bourdonnements ou une sensation de pression. Demander un avis spécialisé en oto-rhino-laryngologie si nécessaire.",
+        "en": "Ask which ear is affected and check for pain, ringing or a feeling of fullness. Seek an ear, nose and throat specialist’s opinion if needed."
+      },
+      "caution": {
+        "fr": "Si une maladie de l’oreille est écartée, envisager avec le dentiste une cause dentaire ou un trouble de la mâchoire. Traiter la mâchoire ne fait pas toujours disparaître les symptômes de l’oreille.",
+        "en": "If ear disease has been ruled out, consider dental causes or a jaw disorder with the dentist. Treating the jaw does not necessarily relieve ear symptoms."
+      },
+      "sources": [
+        {
+          "title": "NHS England GIRFT / RCS England · Management of painful temporomandibular disorder in adults",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=25",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 25 · Ear symptoms",
+            "en": "p. 25 · Ear symptoms"
+          }
+        },
+        {
+          "title": "NHS England GIRFT / RCS England · Management of painful temporomandibular disorder in adults",
+          "url": "https://www.rcseng.ac.uk/-/media/FDS/Comprehensive-guideline-Management-of-painful-Temporomandibular-disorder-in-adults.pdf#page=61",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 61 · Appendix 3 · Template letter to facilitate referral to GP for exploration of ear symptoms",
+            "en": "p. 61 · Appendix 3 · Template letter to facilitate referral to GP for exploration of ear symptoms"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "30c3eb7afad4326081cf8de4a95a5d9cb06e240f26a41ebca1fbd74ea0ba4c6a"
+    },
+    {
+      "id": "jaw-bite-change",
+      "area": "jaw",
+      "need": "treat",
+      "question": {
+        "fr": "Faut-il modifier la façon dont les dents se rejoignent pour soulager une douleur de mâchoire ?",
+        "en": "Should the way the teeth meet be changed to relieve jaw pain?"
+      },
+      "answer": {
+        "fr": "Pour soulager un trouble des muscles ou de l’articulation de la mâchoire, l’institut américain de recherche dentaire conseille d’éviter les traitements qui modifient durablement le contact entre les dents, appelé occlusion.",
+        "en": "For pain from a jaw muscle or joint disorder, the US National Institute of Dental and Craniofacial Research advises against treatments that permanently change the way the teeth meet, known as the bite."
+      },
+      "action": {
+        "fr": "Demander quel est le but du geste proposé. Il peut s’agir de meuler des dents, de poser des couronnes ou de déplacer des dents par orthodontie.",
+        "en": "Ask what the proposed dental work aims to achieve. It might involve grinding down teeth, placing crowns or moving teeth with braces."
+      },
+      "caution": {
+        "fr": "Les preuves de soulagement sont insuffisantes et les symptômes peuvent s’aggraver. Cette réserve concerne le traitement de la douleur de mâchoire. Elle ne tranche pas une indication dentaire indépendante.",
+        "en": "Evidence of pain relief is insufficient and symptoms can worsen. This caution concerns treatment for jaw pain. It does not address dental work needed for a separate reason."
+      },
+      "sources": [
+        {
+          "title": "NIDCR · TMD (Temporomandibular Disorders)",
+          "url": "https://www.nidcr.nih.gov/health-info/tmd",
+          "edition": "2026",
+          "locator": {
+            "fr": "Traitement · traitements occlusaux et causes",
+            "en": "Treatment · Occlusal Treatments and Causes"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "062917442cee203880fd9e65ae2e9bc1320cd682f130d75745c211f32b4ad690"
+    },
+    {
+      "id": "regional-pain-atypical-onset",
+      "area": "regional-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Une algodystrophie peut-elle commencer sans traumatisme ou toucher plusieurs membres d’emblée ?",
+        "en": "Can complex regional pain syndrome (CRPS) start without injury or affect several limbs from the outset?"
+      },
+      "answer": {
+        "fr": "Oui. Selon la Fédération européenne de la douleur, ces présentations nécessitent une vigilance particulière. C’est aussi le cas lorsque les troubles prédominent près du tronc, par exemple à l’épaule.",
+        "en": "Yes. The European Pain Federation calls for particular care in considering other diagnoses in these situations. This also applies when symptoms mainly affect an area close to the trunk, such as the shoulder."
+      },
+      "action": {
+        "fr": "Selon l’examen, rechercher notamment une inflammation articulaire, une thrombose ou une compression nerveuse. La Société française d’étude et de traitement de la douleur réserve les examens complémentaires à la recherche d’autres causes, si nécessaire.",
+        "en": "Depending on the examination, consider joint inflammation, thrombosis or nerve compression. French pain society guidance advises further tests when needed to investigate alternative causes."
+      },
+      "caution": {
+        "fr": "Même si plusieurs signes évoquent un syndrome douloureux régional complexe (SDRC), ne pas retenir ce diagnostic si une autre cause explique mieux le tableau.",
+        "en": "Even if several features suggest CRPS, do not diagnose it if another condition better explains the findings."
+      },
+      "sources": [
+        {
+          "title": "SFETD · Recommandations de Lille",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2021/03/2019-SDRC_reco-de-Lille.pdf#page=5",
+          "locator": {
+            "fr": "p. 159, recommandation 3 et tableau 2, critère 4",
+            "en": "p. 159, recommendation 3 and Table 2, criterion 4"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "European Pain Federation · EFIC",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=5",
+          "locator": {
+            "fr": "p. 645, encadré 1, points 1, 2 et 5 et dernier paragraphe",
+            "en": "p. 645, Box 1, items 1, 2 and 5 and final paragraph"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "9143fd0061c59db535685e2196c9db98a5c0a34e060e4b6e7d7f3ca5fc86df71"
+    },
+    {
+      "id": "regional-pain-complications",
+      "area": "regional-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Que faire si un SDRC s’étend à un autre membre ou si la peau du membre atteint s’ulcère ?",
+        "en": "What if CRPS spreads to another limb or a skin ulcer develops on the affected limb?"
+      },
+      "answer": {
+        "fr": "La Fédération européenne de la douleur recommande d’engager une orientation vers une équipe ayant une expertise particulière du syndrome douloureux régional complexe (SDRC). Une extension du syndrome, une ulcération ou une infection du membre atteint justifient cette démarche.",
+        "en": "The European Pain Federation recommends initiating referral to a team with specific expertise in complex regional pain syndrome (CRPS). Spread of the syndrome, skin ulceration or infection in the affected limb warrants this referral."
+      },
+      "action": {
+        "fr": "Réexaminer les nouveaux signes, notamment pour rechercher une infection locale. Une douleur dans un autre membre ne prouve pas à elle seule une extension du SDRC.",
+        "en": "Reassess the new findings, looking in particular for local infection. Pain in another limb alone does not establish that CRPS has spread."
+      },
+      "caution": {
+        "fr": "Le repère de deux mois après le début du traitement concerne l’absence de progrès nets sur la douleur et le fonctionnement malgré une rééducation bien suivie. Ne pas attendre devant ces complications.",
+        "en": "The two-month benchmark runs from the start of treatment and concerns a lack of clear progress in pain and function despite good engagement in rehabilitation. Do not wait when these complications develop."
+      },
+      "sources": [
+        {
+          "title": "European Pain Federation · EFIC",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=5",
+          "locator": {
+            "fr": "p. 645, standards 5 et 6, commentaire sur les équipes expertes et encadré 1",
+            "en": "p. 645, standards 5 and 6, commentary on specialist services and Box 1"
+          },
+          "edition": "2019"
+        }
+      ],
+      "studies": [],
+      "revision": "54699824f63ae22005718c66f461e3db43e8a6c885d9601fd0d71504fe4adaf1"
+    },
+    {
+      "id": "regional-pain-touch",
+      "area": "regional-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Quand le simple contact d’un vêtement devient douloureux avec un SDRC, quelle aide proposer ?",
+        "en": "What can help when even clothing touching the skin hurts in CRPS?"
+      },
+      "answer": {
+        "fr": "La Fédération européenne de la douleur préconise un accès précoce à la kinésithérapie ou à l’ergothérapie. Pour la douleur au toucher, le service de santé britannique (NHS) décrit une technique de rééducation appelée désensibilisation.",
+        "en": "The European Pain Federation recommends early access to physiotherapy or occupational therapy. For painful touch, the UK National Health Service (NHS) describes a rehabilitation technique called desensitisation."
+      },
+      "action": {
+        "fr": "En discuter avec un professionnel habitué au syndrome douloureux régional complexe (SDRC). Le principe est de reconnaître la sensation de différentes textures sur une zone voisine non douloureuse, puis de les appliquer progressivement sur la zone sensible.",
+        "en": "Discuss this with a therapist experienced in complex regional pain syndrome (CRPS). The idea is to notice how different textures feel on a nearby unaffected area, then gradually introduce the same textures to the sensitive area."
+      },
+      "caution": {
+        "fr": "Le contact peut être pénible au début. Le NHS décrit une amélioration possible de la tolérance au toucher, sans garantie de résultat.",
+        "en": "Contact can be uncomfortable at first. The NHS describes a possible improvement in tolerance to touch, with no guarantee of benefit."
+      },
+      "sources": [
+        {
+          "title": "European Pain Federation · EFIC",
+          "url": "https://crps.europeanpainfederation.eu/wp-content/uploads/2023/04/ejp1362.pdf#page=7",
+          "locator": {
+            "fr": "p. 647, standard 14, accès à la rééducation",
+            "en": "p. 647, standard 14, access to rehabilitation"
+          },
+          "edition": "2019"
+        },
+        {
+          "title": "NHS · Complex regional pain syndrome",
+          "url": "https://www.nhs.uk/conditions/complex-regional-pain-syndrome/treatment/",
+          "locator": {
+            "fr": "Treatment, rubriques Physical rehabilitation et Desensitisation, information destinée au public",
+            "en": "Treatment, Physical rehabilitation and Desensitisation, patient information"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "revision": "e5236648ca92d0da28174094756805af86ce5f57398d0f5f372de94a6d34e464"
+    },
+    {
+      "id": "bowel-explain-diagnosis",
+      "area": "bowel",
+      "need": "assess",
+      "question": {
+        "fr": "Comment expliquer à un adulte que ses douleurs d’intestin irritable sont réelles malgré un bilan rassurant ?",
+        "en": "How can I explain to an adult why irritable bowel syndrome causes real pain despite reassuring test results?"
+      },
+      "answer": {
+        "fr": "On peut souvent reconnaître le syndrome de l’intestin irritable à partir des symptômes et de l’examen clinique. Une sensibilité accrue de l’intestin peut rendre douloureux des phénomènes digestifs habituels.",
+        "en": "Doctors can often identify irritable bowel syndrome from the symptom pattern and clinical examination. Increased sensitivity in the gut can make ordinary digestive processes painful."
+      },
+      "action": {
+        "fr": "Expliquer comment l’intestin et le cerveau communiquent. Reprendre avec la personne les liens entre ses douleurs et les changements de transit. Les crises peuvent alterner avec des périodes d’accalmie.",
+        "en": "Explain how the gut and brain communicate. Discuss how the person’s pain relates to changes in their bowel habits. Flare-ups can alternate with periods of relief."
+      },
+      "caution": {
+        "fr": "Ce syndrome n’augmente pas le risque de cancer du côlon. Du sang dans les selles ou une perte de poids involontaire imposent toutefois de rechercher une autre cause.",
+        "en": "The condition does not increase the risk of colon cancer. Blood in the stool or unintentional weight loss still calls for assessment of other causes."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Reconnaître le syndrome de l’intestin irritable",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/reconnaitre-syndrome-intestin-irritable",
+          "edition": "2025",
+          "locator": {
+            "fr": "22 janvier · Axe cerveau-intestin, sensibilité intestinale et évolution du syndrome",
+            "en": "22 January · Gut–brain axis, intestinal sensitivity and course of the condition"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Colopathie fonctionnelle",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "edition": "2025",
+          "locator": {
+            "fr": "23 avril · L’examen médical suffit le plus souvent, critères et indications d’examens complémentaires",
+            "en": "23 April · Clinical diagnosis and indications for further testing"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "2b4d4a54d76284da4f0f52a3c4b556c11b8bad5ee256333d50af3089c3a17f93"
+    },
+    {
+      "id": "bowel-food-igg",
+      "area": "bowel",
+      "need": "assess",
+      "question": {
+        "fr": "Un adulte atteint d’intestin irritable apporte un test d’intolérance alimentaire par IgG. Faut-il supprimer les aliments signalés ?",
+        "en": "An adult with irritable bowel syndrome brings an IgG food intolerance test. Should they avoid the foods it flags?"
+      },
+      "answer": {
+        "fr": "Non. Les anticorps appelés immunoglobulines G (IgG) peuvent être présents sans symptôme. Leur détection ne prouve pas une allergie et ne permet pas de choisir les aliments à exclure.",
+        "en": "No. Antibodies called immunoglobulin G (IgG) can be present without symptoms. A positive result does not establish a food allergy or identify foods that need to be avoided."
+      },
+      "action": {
+        "fr": "Demander quel aliment est suspecté et si la même réaction se reproduit après sa consommation. Si cette histoire évoque une allergie, discuter d’un bilan ciblé, par exemple en cas d’urticaire répétée après le même aliment.",
+        "en": "Ask which food is suspected and whether the same reaction occurs repeatedly after eating it. Discuss a targeted assessment if the history suggests allergy, for example repeated hives after the same food."
+      },
+      "caution": {
+        "fr": "Des exclusions inutiles peuvent déséquilibrer l’alimentation. Même en cas de suspicion d’allergie, le dosage des IgG alimentaires n’est pas indiqué.",
+        "en": "Unnecessary restrictions can compromise nutrition. Even when a food allergy is suspected, testing for food-specific IgG is inappropriate."
+      },
+      "sources": [
+        {
+          "title": "SNFGE · IgG dirigées contre les aliments",
+          "url": "https://www.snfge.org/actualites/aucune-utilite-clinique-tests-sanguins-depistage-dune-allergie-alimentaire-dosage",
+          "edition": "s. d.",
+          "locator": {
+            "fr": "Avis sur les IgG alimentaires · introduction et trois derniers paragraphes, évictions et diagnostic",
+            "en": "Food IgG statement · opening and final three paragraphs on exclusions and diagnosis"
+          }
+        },
+        {
+          "title": "BSG · 10.1136/gutjnl-2021-324598",
+          "url": "https://gut.bmj.com/content/gutjnl/early/2021/04/27/gutjnl-2021-324598.full.pdf#page=2",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 2 · Recommandations diététiques · évictions fondées sur les IgG",
+            "en": "p. 2 · Dietary recommendations · IgG-based elimination diets"
+          }
+        },
+        {
+          "title": "American College of Gastroenterology · IBS",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=3",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 3 · Tableau 2, n° 8 · symptômes reproductibles et suspicion d’allergie",
+            "en": "p. 3 · Table 2, item 8 · reproducible symptoms suggesting allergy"
+          }
+        },
+        {
+          "title": "American College of Gastroenterology · IBS",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=11",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 11 · Allergie alimentaire · réactions reproductibles, dont urticaire",
+            "en": "p. 11 · Food allergy · reproducible reactions including urticaria"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "7e135f98328936ba64a5b1bd237d44c94b64de2e3f7f450fac18b8331ca84ae3"
+    },
+    {
+      "id": "bowel-evacuation-difficulty",
+      "area": "bowel",
+      "need": "refer",
+      "question": {
+        "fr": "Intestin irritable avec constipation chez l’adulte, quand rechercher un trouble de l’évacuation des selles ?",
+        "en": "When should I investigate difficulty passing stool in an adult with irritable bowel syndrome and constipation?"
+      },
+      "answer": {
+        "fr": "Y penser si la personne doit pousser fortement, ressent un blocage ou garde l’impression de ne pas avoir vidé son rectum. Lui demander si elle doit parfois s’aider des doigts pour évacuer les selles.",
+        "en": "Consider an evacuation disorder if the person strains, feels a blockage or has a persistent sense of incomplete emptying after passing stool. Ask whether they sometimes need to use their fingers to help pass stool."
+      },
+      "action": {
+        "fr": "Si les troubles persistent malgré les soins habituels, discuter avec le gastro-entérologue d’examens du fonctionnement de l’anus et du rectum. Ils peuvent aider à repérer qui bénéficierait d’une rééducation ciblée des muscles du périnée par biofeedback.",
+        "en": "If symptoms persist despite usual care, discuss tests of anal and rectal function with a gastroenterologist. The results may help identify people who could benefit from targeted pelvic floor training using biofeedback."
+      },
+      "caution": {
+        "fr": "Ces symptômes sont fréquents dans la constipation et ne suffisent pas à confirmer ce trouble. La recommandation britannique est faible et les preuves limitées.",
+        "en": "These symptoms are common in constipation and cannot confirm the disorder on their own. The British recommendation is weak and the evidence is limited."
+      },
+      "sources": [
+        {
+          "title": "BSG · 10.1136/gutjnl-2021-324598",
+          "url": "https://gut.bmj.com/content/gutjnl/early/2021/04/27/gutjnl-2021-324598.full.pdf#page=10",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 10 · Troubles de l’évacuation · symptômes, explorations et rééducation, références 136–138",
+            "en": "p. 10 · Defaecatory disorders · symptoms, testing and biofeedback, references 136–138"
+          }
+        },
+        {
+          "title": "BSG · 10.1136/gutjnl-2021-324598",
+          "url": "https://gut.bmj.com/content/gutjnl/early/2021/04/27/gutjnl-2021-324598.full.pdf#page=2",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 2 · Explorations anorectales et biofeedback · recommandation faible",
+            "en": "p. 2 · Anorectal physiology and biofeedback · weak recommendation"
+          }
+        },
+        {
+          "title": "American College of Gastroenterology · IBS",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=3",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 3 · Tableau 2, n° 9 · explorations anorectales et troubles du plancher pelvien",
+            "en": "p. 3 · Table 2, item 9 · anorectal physiology and pelvic floor disorders"
+          }
+        },
+        {
+          "title": "American College of Gastroenterology · IBS",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=12",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 12 · Synthèse du n° 9 · soins usuels, troubles persistants et biofeedback",
+            "en": "p. 12 · Summary of item 9 · standard care, refractory symptoms and biofeedback"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "c9013faa77d21fad9f4c55edcc403785d4690c864749b09d49e0115df533386c"
+    },
+    {
+      "id": "chronic-pain-pain-behaviour",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Comment repérer une douleur chez une personne âgée qui ne parvient pas à la décrire ?",
+        "en": "How can pain be recognised in an older person who cannot describe it?"
+      },
+      "answer": {
+        "fr": "Rechercher une douleur devant tout changement de comportement, qu’il survienne spontanément ou pendant un soin. Demander aux professionnels de proximité ce qui a changé par rapport aux habitudes de la personne.",
+        "en": "Look for pain whenever behaviour changes, whether spontaneously or during care. Ask the people providing day-to-day care what has changed compared with the person’s usual behaviour."
+      },
+      "action": {
+        "fr": "Si la personne ne peut pas évaluer elle-même sa douleur, utiliser une grille d’observation validée pour cette population. Un aidant ou un soignant peut aussi aider à remplir le questionnaire.",
+        "en": "If the person cannot rate their own pain, use an observational pain scale validated for this population. A carer or healthcare professional can also help complete the questionnaire."
+      },
+      "caution": {
+        "fr": "Répéter l’observation et noter l’évolution des scores. Un changement de comportement fait suspecter une douleur sans en établir la cause. Compléter l’évaluation par un examen clinique et rechercher l’origine de la douleur.",
+        "en": "Repeat the assessment and record how scores change. A change in behaviour raises suspicion of pain without establishing its cause. Complete the assessment with a clinical examination and investigate the cause of the pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Fiche",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=15",
+          "locator": {
+            "fr": "p. 15 · § 3, points 2 et 4 · Outils validés et modification du comportement",
+            "en": "p. 15 · § 3, points 2 and 4 · Validated tools and behaviour change"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Guide",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=26",
+          "locator": {
+            "fr": "p. 26 · Évaluation en ville · Note sur les personnes dyscommunicantes",
+            "en": "p. 26 · Community assessment · Note on communication difficulties"
+          }
+        },
+        {
+          "title": "ANAES / HAS · Douleur chez les personnes âgées ayant des troubles de la communication verbale",
+          "edition": "2000",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/Douleur_sujet_age_Recos.pdf#page=6",
+          "locator": {
+            "fr": "p. 6 · § III · Évaluation de la douleur et suivi des scores",
+            "en": "p. 6 · § III · Pain assessment and tracking scores"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "ecdcc9877e14de802e02212561e6524e5ffd1492a8de0cc0f0eddfe5a4a74950"
+    },
+    {
+      "id": "chronic-pain-frailty-access",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment évaluer une douleur persistante si une personne âgée fragile ou dépendante se déplace difficilement ?",
+        "en": "How can persistent pain be assessed when an older person living with frailty or dependence has difficulty travelling?"
+      },
+      "answer": {
+        "fr": "Prendre l’initiative du contact et organiser une évaluation au plus tôt, sur le lieu de vie ou à proximité si la qualité des soins peut être préservée.",
+        "en": "Reach out and arrange an assessment as soon as possible, where the person lives or nearby if this can be done without compromising care."
+      },
+      "action": {
+        "fr": "Repérer ce qui empêche la consultation et les ressources disponibles sur place. En France, mobiliser l’équipe de soins de proximité. Si une téléconsultation est adaptée, un soignant, un proche ou un interprète peut accompagner la personne.",
+        "en": "Identify what makes attending an appointment difficult and what support is available locally. In France, involve the local primary care team. If a video consultation is appropriate, a healthcare professional, relative or interpreter can assist the person."
+      },
+      "caution": {
+        "fr": "Si nécessaire, solliciter une équipe mobile ou une consultation de proximité assurée par une structure douleur. Limiter les déplacements ne doit pas retarder une évaluation plus complète lorsqu’elle est nécessaire.",
+        "en": "Consider a mobile team or an outreach clinic run by a pain service when needed. Reducing travel should not delay a more comprehensive assessment when one is necessary."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Fiche",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=15",
+          "locator": {
+            "fr": "p. 15 · § 3, points 1 et 3 à 5 · Personne vulnérable, accès et proximité",
+            "en": "p. 15 · § 3, points 1 and 3–5 · Vulnerability and access to local care"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Fiche",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=16",
+          "locator": {
+            "fr": "p. 16 · § 3, suite du point 5 · Coopérations et équipes mobiles",
+            "en": "p. 16 · § 3, continuation of point 5 · Collaboration and mobile teams"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "0a8ea3b20dd6c711cf39cb77f95938f454c42b1cf54c2b2e0a039d4d566a1b5e"
+    },
+    {
+      "id": "chronic-pain-carer-respite",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Lors du suivi d’une douleur chronique, comment aider un proche qui semble s’épuiser ?",
+        "en": "How can a clinician support a family carer who seems exhausted during chronic pain follow-up?"
+      },
+      "answer": {
+        "fr": "Le proche qui aide la personne au quotidien peut lui aussi avoir besoin de soutien. Lui demander comment il vit ce rôle et s’il souhaite faire le point sur ses propres besoins.",
+        "en": "Someone providing day-to-day care may also need support. Ask how they feel about their caring role and whether they would like to discuss their own needs."
+      },
+      "action": {
+        "fr": "Avec son accord, explorer la fatigue, la dégradation du sommeil, l’isolement ou les soins qu’il reporte pour lui-même. Chercher avec lui quel relais lui permettrait de souffler et qui pourrait en coordonner la mise en place.",
+        "en": "With their consent, ask about exhaustion, worsening sleep, isolation or healthcare they are postponing for themselves. Discuss what would give them a break and who could coordinate that support."
+      },
+      "caution": {
+        "fr": "Respecter ses souhaits et son rythme. Ces repères concernent les proches aidants en général. La solution de répit dépend de leur situation, pas de la seule intensité de la douleur du patient.",
+        "en": "Respect their preferences and pace. This guidance applies to carers generally. Respite arrangements depend on the carer’s own circumstances and cannot be determined from the patient’s pain intensity alone."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique · Guide",
+          "edition": "2023",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=27",
+          "locator": {
+            "fr": "p. 27 · Accompagnement socio-familial · Place de l’aidant",
+            "en": "p. 27 · Social and family support · Role of the carer"
+          }
+        },
+        {
+          "title": "HAS · Le répit des aidants",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-06/rbpp_repit_aidants-recommandations.pdf#page=18",
+          "locator": {
+            "fr": "p. 18 · § 1 · Vécu du rôle et épuisement physique",
+            "en": "p. 18 · § 1 · Caring role and physical exhaustion"
+          }
+        },
+        {
+          "title": "HAS · Le répit des aidants",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-06/rbpp_repit_aidants-recommandations.pdf#page=19",
+          "locator": {
+            "fr": "p. 19 · § 1 · Signes d’alerte, sommeil, isolement et rupture de soins",
+            "en": "p. 19 · § 1 · Sleep, isolation and disruption of care"
+          }
+        },
+        {
+          "title": "HAS · Le répit des aidants",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-06/rbpp_repit_aidants-recommandations.pdf#page=23",
+          "locator": {
+            "fr": "p. 23 · § 2.1 · Consentement et rythme de l’aidant",
+            "en": "p. 23 · § 2.1 · Consent and individual pace"
+          }
+        },
+        {
+          "title": "HAS · Le répit des aidants",
+          "edition": "2024",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-06/rbpp_repit_aidants-recommandations.pdf#page=29",
+          "locator": {
+            "fr": "p. 29 · § 3 · Accompagner dans la mise en œuvre des solutions de répit",
+            "en": "p. 29 · § 3 · Coordinating respite support"
+          }
+        }
+      ],
+      "studies": [],
+      "revision": "8f5c61c11a3f3af726a82a4e9a70e41e3d44e1a339766acbe94ea1ed4b2cf537"
     }
   ]
 }

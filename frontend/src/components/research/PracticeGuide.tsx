@@ -27,7 +27,23 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'back-pain-lumbar-recurrence': 'lumbago à répétition recurrent low back pain',
+  'back-pain-lumbar-belt': 'back brace',
+  'back-pain-lumbar-manual-therapy': 'manipulation lombaire manual therapy',
+  'bowel-explain-diagnosis': 'colopathie fonctionnelle bilan normal normal tests',
+  'bowel-evacuation-difficulty':
+    'dyschésie constipation terminale évacuation incomplète incomplete evacuation',
+  'chronic-pain-pain-behaviour': 'hétéroévaluation non communicante nonverbal behavior',
+  'chronic-pain-frailty-access': 'évaluation à domicile housebound home assessment',
+  'chronic-pain-carer-respite': 'aidant familial épuisement répit caregiver burnout respite',
+  'endometriosis-ca125': 'prise de sang marqueur sanguin serum marker',
+  'endometriosis-specialist-centre': 'kyste endométriosique centre expert specialist center',
+  'endometriosis-work-adjustments': 'médecine du travail occupational health workplace adjustments',
+  'jaw-meals': 'alimentation mastication eating diet',
+  'jaw-physiotherapy': 'physical therapy',
   'fatigue-immobility-checks': 'alitement immobilité bedbound immobility',
+  'regional-pain-atypical-onset': 'spontané spontaneous',
+  'regional-pain-touch': 'allodynie tactile allodynia',
   'regional-pain-care-while-waiting': 'attente waiting',
   'migraine-daily-prevention': 'hygiène de vie lifestyle',
   'migraine-aura-contraception': 'contraception contraceptif birth control',
@@ -94,11 +110,14 @@ const periodPainAliases = new Set([
 function searchPhrase(query: string) {
   if (neckPainAliases.has(query)) return 'cervicalgie';
   if (periodPainAliases.has(query)) return 'regles douloureuses';
+  // “Periods of relief” in a bowel history describes time, not menstrual pain.
+  if (/^period pains? relief$/.test(query)) return 'regles douloureuses relief';
   return query;
 }
 
 function matchesWord(token: string, word: string) {
-  if (token === 'cou') return word === token;
+  // The S in CRPS is part of the acronym. CRP is a separate search.
+  if (token === 'cou' || token === 'crp' || token === 'crps') return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';
@@ -139,6 +158,7 @@ export function PracticeMatches({
         ].includes(t),
     );
   if (!tokens.length) return null;
+  const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
   const scores = new Map<string, number>();
   const matches = allQuestions.filter((c) => {
     if (query === 'first') return [c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'));
@@ -165,6 +185,8 @@ export function PracticeMatches({
       ].join(' '),
     );
     const includes = (sentence: string) => {
+      // Scattered words such as “get back” and “low intensity” describe other topics.
+      if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
       const words = sentence.split(' ');
       return tokens.every((t) => words.some((w) => matchesWord(t, w)));
     };
