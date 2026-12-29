@@ -3184,6 +3184,8 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   remaining nonsignificant contrasts against the league tables and verify the
   direct pairwise estimates and comparators in Appendices 10–11. Keep network
   estimates, direct pairwise estimates and SUCRA rankings distinguishable.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-306): author copy read (rodin.uca.es); the league tables are images and Appendices 10-11 sit behind a ScienceDirect bot check, so the nonsignificant contrasts and the comparators of the 11 direct pairwise estimates (sections 3.3.1-3.3.2) remain unverified. Nothing drafted. Blocked on supplement access.
 - [x] PAIN-MA-37 `backend/ingestion/pain_meta_20261221/screening.csv:2010`
   Integrated all 28 numerical FIQ estimates from Figure 3 of PMID 34813518,
   including the nonsignificant flexibility and mind–body subgroups. The
@@ -3194,46 +3196,64 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   but supplies no estimates or denominators by country. Obtain the article's
   geographic results table and verify the estimates and Rome criteria before
   admitting the three remaining staged proposals.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-306): no open full text (no PMCID, Unpaywall closed). Blocked on article access.
 - [ ] PAIN-MA-39 `backend/ingestion/pain_meta_20261221/screening.csv:902`
   PMID 39862640 lists P values next to confidence intervals spanning zero
   for pelvic pain and dyspareunia. The extracted relations preserve the
   intervals and the reported nonsignificant pooled effects. Check the original
   forest plots to identify the tests those P values came from.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-306): no open full text. Each P value sits next to its I2, so they are most likely heterogeneity tests; not confirmed. Blocked on article access.
 - [ ] PAIN-MA-40 `backend/ingestion/pain_meta_20261221/screening.csv:175`
   PMID 42498214 gives postoperative hormonal-suppression reoperation rates
   of 4.40% versus 11.23% in the abstract and 4.57% versus 7.53% alongside
   Figure 3. Both pairs are recorded with their locators. Reconcile the
   included study sets or report versions against Figure 3 and the supplement
   before using one set of rates as the definitive estimate.
-- [ ] PAIN-MA-41 `backend/ingestion/pain_meta_20261221/screening.csv:51`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-306): the CC-BY publisher PDF sits behind a Cloudflare check; not reconciled. Also: admitted b1acf01f puts hormonal-suppression in the condition role of an associated_with with polarity supports on raw proportions; it should become decreases_risk with the suppression as agent and polarity uncertain unless a test is printed.
+- [x] PAIN-MA-41 `backend/ingestion/pain_meta_20261221/screening.csv:51`
   PMID 42997859 implies a quality-of-life benefit versus habitual diet in
   the abstract conclusion, but the full Results give quality-of-life
   estimates only versus traditional dietary advice and non-NICE active
   diets. Verify whether the habitual-diet comparison was analysed before
   extracting it.
-- [ ] PAIN-MA-42 `backend/ingestion/pain_meta_20261221/screening.csv:23`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: done
+  - Done 2026-12-29 (PAIN-MA-306, Claude sub-agent, full text PMC13743133): the Results pool quality of life only versus traditional dietary advice and non-NICE active diets (both already recorded); no habitual-diet analysis or estimate exists, so the abstract's habitual-diet claim stays unrecorded. Nothing drafted. Backup `hyphagraph-20261229T191004Z-pre-pain-ma-306.dump`; files `.temp/pain-ma/PAIN-MA-306/`.
+- [x] PAIN-MA-42 `backend/ingestion/pain_meta_20261221/screening.csv:23`
   PMID 43111221 leaves the acupuncture comparators for the SDS and SAS
   effects ambiguous in the abstract. Read the network league tables and
   extract each intervention, comparator and scale only when independently
   identified. The BDI-II estimate versus placebo has already been checked.
-- [ ] PAIN-MA-43 `backend/ingestion/pain_meta_20261221/screening.csv:26`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: done
+  - Done 2026-12-29 (PAIN-MA-306, full text PMC13839738): Results 3.4.1 and 3.4.4 name the contrasts; added acupuncture vs psychological therapy on SDS and vs psychological and conventional therapy on SAS, polarity uncertain (labelled SMD above 3). The abstract's -8.29 versus conventional drug therapy is given against psychological therapy only in the Results. The SAS contrast versus "NT" is left out: the article never defines NT. Backup `hyphagraph-20261229T191004Z-pre-pain-ma-306.dump`; files `.temp/pain-ma/PAIN-MA-306/`.
+- [x] PAIN-MA-43 `backend/ingestion/pain_meta_20261221/screening.csv:26`
   PMID 43105063 has regimen-level ASAS40 and ASDAS-LDA estimates still to
   extract. Check the supplementary effect table and Figure 4 for each
   regimen's comparator, interval and study support.
-- [ ] PAIN-MA-44 `backend/ingestion/pain_meta_20261221/screening.csv:86`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: done
+  - Done 2026-12-29 (PAIN-MA-306, full text PMC13812400 and Table1.xlsx from Europe PMC): 44 regimen-level estimates versus placebo (33 ASAS40, 11 ASDAS-LDA) with study support; 20 and 6 have intervals excluding 1, matching the text. Rankings and head-to-head cells deferred. Backup `hyphagraph-20261229T191004Z-pre-pain-ma-306.dump`; files `.temp/pain-ma/PAIN-MA-306/`.
+- [x] PAIN-MA-44 `backend/ingestion/pain_meta_20261221/screening.csv:86`
   PMID 42851751 has additional drug-by-outcome estimates in the BMJ
   supplements. Extract the remaining physical health, mental health and
   sleep findings by instrument, and complete the drug-level pain and safety
   comparisons with their certainty ratings and importance thresholds.
-- [ ] PAIN-MA-45 `backend/ingestion/pain_meta_20261221/screening.csv:63`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: done
+  - Done 2026-12-29 (PAIN-MA-306, full text PMC13647175 and the OSF result sheets the supplement links): 39 class-level estimates versus placebo or usual care (pain, physical and mental health, FIQ, sleep by instrument, discontinuation, serious adverse events) with GRADE certainty in scope. Deferred: four certainty ratings that differ between text and OSF, somatropin pain (no row), sleep interference scale, head-to-head and subgroup analyses. Open point: admitted a73a54a3 (cyclobenzaprine PGIC, RD +108/1000, 17 to 229) is neutral while other classes with an interval above the threshold are supports. Backup `hyphagraph-20261229T191004Z-pre-pain-ma-306.dump`; files `.temp/pain-ma/PAIN-MA-306/`.
+- [x] PAIN-MA-45 `backend/ingestion/pain_meta_20261221/screening.csv:63`
   PMID 42930579 reports an exploratory study-level difference between
   myogenous and mixed TMD in short-term pain. Check the stratified effect
   intervals and retain the ecological scope and classification sensitivity.
-- [ ] PAIN-MA-46 `backend/ingestion/pain_meta_20261221/screening.csv:56`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: done
+  - Done 2026-12-29 (PAIN-MA-306, full text PMC13706717): myogenous 2.16 (1.31 to 3.01) and mixed 0.33 (-0.50 to 1.16) short-term pain estimates added with the phenotype as subgroup and the ecological scope; interaction and leave-one-out tests deferred. Backup `hyphagraph-20261229T191004Z-pre-pain-ma-306.dump`; files `.temp/pain-ma/PAIN-MA-306/`.
+- [x] PAIN-MA-46 `backend/ingestion/pain_meta_20261221/screening.csv:56`
   PMID 42982894 includes chronic-only, component-level and follow-up
   comparisons beyond the immediate effects already extracted. Verify the
   distinct estimates and subgroup populations against Supplemental Data
   20 and 24, and check adverse-event reporting in Supplemental Data 21.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: done
+  - Done 2026-12-29 (PAIN-MA-306, full text PMC13736906 and MOESM1): added the chronic-only disability estimate for fully digital education + exercise + psychological intervention (MD -9.85, CrI -14.49 to -5.44). Component and subgroup values exist only in forest plots and rankings (Supplemental Data 20, 24), follow-up networks were not fitted, and adverse events are narrative (Data 21): deferred. Backup `hyphagraph-20261229T191004Z-pre-pain-ma-306.dump`; files `.temp/pain-ma/PAIN-MA-306/`.
 - [ ] PAIN-MA-47 `backend/ingestion/pain_meta_20261221/screening.csv:116`
   PMID 42715899 includes post-hoc cohorts and RCTs. Check the source cohorts
   contributing to each forest plot for shared participants, then extract
