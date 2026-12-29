@@ -3721,6 +3721,34 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     42478178 -> supports; 3 operative-time subgroups of 42830120 without interval -> low confidence. Note only:
     bc18ca7e (single study). Rolled-back preview 43/0 refused, demo backup
     `hyphagraph-20261229T200128Z-pre-pain-ma-309.dump`, read back (43 current, notes present). Readings warmed.
+- [x] PAIN-MA-310 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 30848504, 32455853, 32585738, 32604939, 32666804, 32878326, 32975190, 33141449, 34066603, 34285571.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
+  - 6 drafted by a Claude sub-agent from the restored abstract only, 6 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-310/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
+- [x] PAIN-MA-311 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 34308565, 34308686, 34309138, 34360122, 34461084, 34497047, 35144946, 35457480, 35667066, 36580149.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
+  - 13 drafted by a Claude sub-agent from the restored abstract only, 8 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-311/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
+- [x] PAIN-MA-312 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 36592455, 36707893, 36987403, 37130601, 37543251, 37793307, 37985188, 38150768, 38447497, 38452708.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
+  - 16 drafted by a Claude sub-agent from the restored abstract only, 16 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-312/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
+- [x] PAIN-MA-313 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 38769894, 38963034, 39025300, 39337962, 39367772, 39641330, 39715552, 39909546, 39919332, 40080656.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
+  - 22 drafted by a Claude sub-agent from the restored abstract only, 19 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-313/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
+- [x] PAIN-MA-314 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 40087077, 40230588, 40243102, 40563456, 40770927, 41199355, 41239760, 41291955, 41426559, 41429020.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
+  - 12 drafted by a Claude sub-agent from the restored abstract only, 12 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-314/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
+- [x] PAIN-MA-315 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 41488752, 41717450, 41743124, 41749492, 41789223, 41800983, 41893057, 41897881, 41948806, 41971896.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
+  - 21 drafted by a Claude sub-agent from the restored abstract only, 9 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-315/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
+- [x] PAIN-MA-316 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 41978692, 41999719, 42016900, 42030722, 42117614, 42238537, 42265781, 42290901, 42319630, 42430679.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
+  - 34 drafted by a Claude sub-agent from the restored abstract only, 25 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-316/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
+- [x] PAIN-MA-317 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 42516386, 42542268, 42707134, 42762505.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
+  - 2 drafted by a Claude sub-agent from the restored abstract only, 2 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-317/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
+- [ ] PAIN-MA-318 Enrich or correct the admitted relations that the AUTH-4 restored abstracts complete.
+  - Owner: unassigned | Status: open
+  - The PAIN-MA-310 to 317 sub-agents listed admitted relations whose estimate is now printed in the restored text (for example 42707134 HR 1.89 and 1.97, 37130601 three ORs, 38452708 MD -13.68, 41429020 -1.59 and -0.23, 30848504 dizziness RR 4.90), plus role errors not caused by the truncation (35457480 agent fibromyalgia, 40087077 agent `active`, 39641330 84bf62c8 polarity, 38769894 1cce7f28 harm as treats). Details per batch in `.temp/pain-ma/PAIN-MA-310..317/notes-a.md`. Correct with new revisions as in PAIN-MA-309.
+  - Totals PAIN-MA-310 to 317: 97 relations admitted on 74 sources (supports 55, neutral 39, contradicts 3; 33 at low confidence), read back in the database; 28 469 active relations after the batch; readings warmed.
 - [ ] PAIN-MA-71-A `backend/ingestion/pain_meta_20261221/screening.csv:218`
   PMID 42367289 reports sonication energy in joules in the full text but
   appends a percentage sign in the abstract. Verify units and the remaining
