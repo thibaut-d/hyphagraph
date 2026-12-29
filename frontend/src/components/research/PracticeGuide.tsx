@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+import { useMediaQuery, useTheme } from '@mui/material';
+import { Link, useLocation } from 'react-router-dom';
 import { ClinicalList, ClinicalReturn } from './ClinicalList';
 import { clinicalPriority } from './questionOrder';
 import Next from '@mui/icons-material/ChevronRightRounded';
 import Open from '@mui/icons-material/OpenInNewRounded';
-import { useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { areas, discoveryPath, type Language } from './discovery';
 import {
   clinicalAreaPath,
@@ -398,15 +399,22 @@ export function PracticeMatches({
 function Answer({ card, lang }: { card: Card; lang: Language }) {
   const fr = lang === 'fr';
   const { date } = practiceRecord(card, data.date);
+  const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
+  const action = (
+    <>
+      <h3>{fr ? 'En consultation' : 'In consultation'}</h3>
+      <p>{card.action[lang]}</p>
+    </>
+  );
   return (
     <article data-practice={card.id} className={styles.card + ' ' + css.article}>
       <p className={css.answer}>{card.answer[lang]}</p>
-      <h3>{fr ? 'En consultation' : 'In consultation'}</h3>
-      <p>{card.action[lang]}</p>
+      {!mobile && action}
       <div className={css.caution}>
         <h3>{fr ? 'Précautions et limites' : 'Precautions and limits'}</h3>
         <p>{card.caution[lang]}</p>
       </div>
+      {mobile && action}
       <h3>{fr ? 'Textes de référence' : 'Source documents'}</h3>
       {card.sources.map((s) => (
         <a
@@ -457,6 +465,7 @@ export default function PracticeGuide({
   children,
 }: Props) {
   const fr = lang === 'fr';
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const adjustRef = useRef<HTMLHeadingElement>(null);
   const typeRef = useRef<HTMLHeadingElement>(null);
   function jump(heading: HTMLHeadingElement | null) {
@@ -465,6 +474,11 @@ export default function PracticeGuide({
   }
   const need = needs.find((n) => n.id === facet);
   const card = data.readings.find((c) => c.id === facet && c.area === area);
+  const { key, hash, state } = useLocation();
+  const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
+  useLayoutEffect(() => {
+    if (card && mobile && !hash && !state?.clinicalSource) jump(titleRef.current);
+  }, [card, key, hash, mobile, state]);
   const parent = first && card ? needs.find((n) => n.id === card.need) : undefined;
   const exercise = card && (exercisePart(card) || card.id === exerciseId);
   const list = allQuestions.filter(
@@ -527,7 +541,7 @@ export default function PracticeGuide({
             crumb(practicePath(area, exerciseId), fr ? 'Activité physique' : 'Physical activity')}
         </nav>
         {card && <ClinicalReturn lang={lang} />}
-        <h2 className={css.heading}>
+        <h2 className={css.heading} ref={titleRef} tabIndex={card ? -1 : undefined}>
           {card?.question[lang] ??
             (area
               ? label(area, lang)

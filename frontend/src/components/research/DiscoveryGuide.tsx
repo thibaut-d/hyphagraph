@@ -111,8 +111,12 @@ export function DiscoveryGuide({
   useEffect(() => {
     if (previous.current === key) return;
     previous.current = key;
-    // Clinical navigation has already positioned the focused link.
-    if (section.current?.querySelector('[data-clinical-back]:focus, [data-question]:focus')) return;
+    // Clinical navigation has already positioned the focused element.
+    if (
+      section.current?.querySelector(
+        '[data-clinical-back]:focus, [data-question]:focus, [data-practice-guide] h2:focus',
+      )
+    ) return;
     section.current?.focus({ preventScroll: true });
     if (section.current && section.current.getBoundingClientRect().top < 80)
       section.current.scrollIntoView?.({ block: 'start' });

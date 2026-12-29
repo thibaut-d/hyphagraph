@@ -60,8 +60,19 @@ describe('Clinical question navigation', () => {
     expect(align).toHaveBeenCalledTimes(1);
   });
 
-  it('does not reposition a shared clinical question', async () => {
-    const { align, scroll } = visit(list + '&facet=' + id);
+  it('opens shared mobile questions at the title with precautions before actions', async () => {
+    const { align } = visit(list + '&facet=migraine-cgrp-injections');
+    const warning = await screen.findByText('Précautions et limites');
+    const heading = document.querySelector('[data-practice-guide] h2');
+    expect(heading).toHaveFocus();
+    expect(align.mock.contexts).toEqual([heading]);
+    expect(warning.compareDocumentPosition(screen.getByText('En consultation'))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
+  it('respects a shared link with an explicit anchor', async () => {
+    const { align, scroll } = visit(list + '&facet=' + id + '#references');
     await screen.findByText('Historique de cette fiche');
     expect(screen.queryByText(/Retour aux questions/)).not.toBeInTheDocument();
     expect(align).not.toHaveBeenCalled();

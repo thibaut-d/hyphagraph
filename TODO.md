@@ -1,3 +1,7 @@
+## LIB-CLIN-MOBILE-PRECAUTIONS · 29 décembre 2026
+
+Réponse puis précautions avant la démarche sur mobile. Accès direct cadré au titre, retour à la liste et ordre de bureau conservés. 213 tests ciblés, TypeScript et ESLint réussis. Suivi de livraison et mesures dans lib-i/avancement.md du dossier commun.
+
 ## LIB-I · Independent exploration · 27 December 2026
 
 The 12 January ANALGESIA meeting is the immediate priority. Before and after

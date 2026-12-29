@@ -37,7 +37,7 @@ export function ClinicalReturn({ lang }: { lang: Language }) {
       state={source ? { clinicalRestore: source } : undefined}
       to={'/?' + from.toString()}
       sx={{
-        scrollMarginTop: '104px',
+        scrollMarginTop: '80px',
         display: 'inline-flex',
         alignItems: 'center',
         color: 'primary.main',
