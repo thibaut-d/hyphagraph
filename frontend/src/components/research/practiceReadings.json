@@ -16518,6 +16518,414 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "adffcca6d67b3544de964989048b314099e1ea73c32e9e59de763e4d0a6e7103"
+    },
+    {
+      "id": "chronic-pain-cancer-neuropathy-alternatives",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Après chimiothérapie, faut-il passer à la gabapentine si la duloxétine échoue ou est contre-indiquée chez un adulte avec neuropathie douloureuse ?",
+        "en": "Should an adult with painful chemotherapy-induced neuropathy switch to gabapentin if duloxetine fails or is contraindicated after chemotherapy?"
+      },
+      "answer": {
+        "fr": "Pas systématiquement. L’essai de gabapentine dans cette neuropathie n’a pas montré de bénéfice significatif. Les experts européens envisagent aussi la prégabaline ou certains antidépresseurs tricycliques par analogie avec d’autres douleurs neuropathiques. Les données spécifiques restent trop faibles pour que la société américaine d’oncologie recommande ces options hors essai.",
+        "en": "Not routinely. A trial of gabapentin in this condition showed no significant benefit. European experts also discuss pregabalin or tricyclic antidepressants based on experience with other neuropathic pain. Evidence specific to chemotherapy is too limited for the American Society of Clinical Oncology to recommend these options outside trials."
+      },
+      "action": {
+        "fr": "Si la douleur résiste, rediscuter les options avec l’oncologue et l’équipe douleur. Avant d’envisager la gabapentine, vérifier la fonction rénale et le risque de dépression respiratoire, surtout sous opioïdes.",
+        "en": "For refractory pain, review options with the oncologist and a pain clinic. Before considering gabapentin, check kidney function and the risk of respiratory depression, especially with opioids."
+      },
+      "caution": {
+        "fr": "En France, l’indication de Neurontin couvre les douleurs neuropathiques périphériques de l’adulte sans démontrer son efficacité dans ce cas précis.",
+        "en": "In France, Neurontin is licensed for peripheral neuropathic pain in adults. This does not establish benefit in this specific setting."
+      },
+      "sources": [
+        {
+          "title": "AFSOS · Douleurs neuropathiques iatrogènes du cancer",
+          "url": "https://www.afsos.org/fiche-referentiel/douleurs-neuropathiques-iatrogenes-du-cancer/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Fiche et référentiel validé, p. 24, après traitement neurotoxique",
+            "en": "Overview and validated guidance, p. 24, after neurotoxic treatment"
+          }
+        },
+        {
+          "title": "SFETD · Neuropathic Pain Box K",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2025/02/Neuropathic%20BOX%20K%2011022025.pdf#page=82",
+          "edition": "2025",
+          "locator": {
+            "fr": "IV.5, p. 82–83, échec ou contre-indication et essais des antiépileptiques",
+            "en": "IV.5, pp. 82–83, treatment failure or contraindication and anticonvulsant trials"
+          }
+        },
+        {
+          "title": "ESMO–EONS–EANO · Systemic anticancer therapy-induced peripheral and central neurotoxicity",
+          "url": "https://www.oncodeva.net/upload/esmo-guidelines/paliatie/neurotoxicitatea.pdf#page=5",
+          "edition": "2020",
+          "locator": {
+            "fr": "P. 1310, anticonvulsivants et tricycliques, tableau 2",
+            "en": "P. 1310, anticonvulsants and tricyclic antidepressants, Table 2"
+          }
+        },
+        {
+          "title": "ASCO · Chemotherapy-Induced Peripheral Neuropathy",
+          "url": "https://eguideline.guidelinecentral.com/i/1475454-chemotherapy-induced-peripheral-neuropathy/6",
+          "edition": "2020",
+          "locator": {
+            "fr": "Recommandations 3.1–3.2 après chimiothérapie, limites hors essai clinique",
+            "en": "Recommendations 3.1–3.2 after chemotherapy, limits outside clinical trials"
+          }
+        },
+        {
+          "title": "ANSM · NEURONTIN 100 mg, gélule",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62678755/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP du 26 mai, § 4.1–4.4, indication, rein, contre-indication et risque respiratoire",
+            "en": "Product information dated 26 May, sections 4.1–4.4, indication, renal function, contraindication and respiratory risk"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=19",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 19, § 4, points 7–8, recours spécialisé et séquelles",
+            "en": "P. 19, section 4, points 7–8, specialist care and late effects"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "98551fd293b717a2c48e54c3a481cf65290d3454a31ec282b81745bc4c880eb8"
+    },
+    {
+      "id": "chronic-pain-cancer-neuropathy-function",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après chimiothérapie pour un cancer du sein, du côlon ou de la prostate, que proposer à un adulte dont la neuropathie douloureuse gêne la marche ou les gestes fins ?",
+        "en": "After chemotherapy for breast, colon or prostate cancer, what can help an adult whose painful neuropathy affects walking or fine movements?"
+      },
+      "answer": {
+        "fr": "Discuter une rééducation ciblée pour retrouver de l’aisance dans les gestes et prévenir les chutes. Les sociétés européennes proposent de travailler la coordination et la précision des mouvements, même si le soulagement de la douleur reste incertain.",
+        "en": "Discuss targeted rehabilitation to improve everyday movements and help prevent falls. European societies support working on coordination and fine motor skills, although pain relief remains uncertain."
+      },
+      "action": {
+        "fr": "Avant de commencer, évaluer la sensibilité à la position des pieds, l’équilibre et les difficultés articulaires ou musculaires. En cas de métastases osseuses connues, évaluer le risque de fracture.",
+        "en": "Before starting, assess how well the person senses the position of their feet, their balance and any joint or muscle problems. Assess fracture risk if bone metastases are known."
+      },
+      "caution": {
+        "fr": "Reporter l’exercice en cas de fièvre ou de fatigue extrême. La société américaine d’oncologie juge les données insuffisantes pour recommander l’exercice comme traitement de cette neuropathie hors essai clinique.",
+        "en": "Defer exercise in case of fever or extreme fatigue. The American Society of Clinical Oncology found insufficient evidence to recommend exercise as treatment for this neuropathy outside a clinical trial."
+      },
+      "sources": [
+        {
+          "title": "HAS · Prescription d’activité physique et sportive, cancers du sein, colorectal et de la prostate",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-07/app_247_ref_aps_cancers_cd_vf.pdf#page=6",
+          "edition": "2019",
+          "locator": {
+            "fr": "P. 6–7, tableaux 2 à 4, bilan après traitement, contre-indications, neuropathie et chutes",
+            "en": "Pp. 6–7, Tables 2–4, assessment after treatment, contraindications, neuropathy and falls"
+          }
+        },
+        {
+          "title": "ESMO–EONS–EANO · Systemic anticancer therapy-induced peripheral and central neurotoxicity",
+          "url": "https://www.oncodeva.net/upload/esmo-guidelines/paliatie/neurotoxicitatea.pdf#page=6",
+          "edition": "2020",
+          "locator": {
+            "fr": "P. 1311, Physical exercise, coordination, motricité fine et chutes",
+            "en": "P. 1311, Physical exercise, coordination, fine motor function and falls"
+          }
+        },
+        {
+          "title": "ASCO · Chemotherapy-Induced Peripheral Neuropathy",
+          "url": "https://eguideline.guidelinecentral.com/i/1475454-chemotherapy-induced-peripheral-neuropathy/6",
+          "edition": "2020",
+          "locator": {
+            "fr": "Recommandations 3.1–3.2 après chimiothérapie, limites hors essai clinique",
+            "en": "Recommendations 3.1–3.2 after chemotherapy, limits outside clinical trials"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "25dc2a5331a93dc1792c7b9d7c5c48d9ddd4059277c6b89e6233ef534ccb5c78"
+    },
+    {
+      "id": "migraine-pregnancy-rescue",
+      "area": "migraine",
+      "need": "treat",
+      "question": {
+        "fr": "Migraine connue chez une adulte enceinte, que discuter si le paracétamol échoue ?",
+        "en": "What if paracetamol fails for a pregnant adult with known migraine?"
+      },
+      "answer": {
+        "fr": "Évaluer en urgence toute céphalée brutale, persistante ou croissante et toute céphalée apparaissant après 20 semaines d’aménorrhée. Une fois les urgences écartées et la crise habituelle confirmée, le médecin peut discuter un triptan.",
+        "en": "Urgently assess sudden, persistent or worsening headache and any headache arising after 20 weeks’ gestation. Once emergencies are excluded and a typical attack is confirmed, the clinician can discuss a triptan."
+      },
+      "action": {
+        "fr": "Si nécessaire, le CRAT privilégie le sumatriptan, le mieux documenté. Vérifier les contre-indications, notamment maladie coronarienne ou antécédent d’AVC, et les interactions. Pas d’automédication.",
+        "en": "If needed, the French teratology service favours sumatriptan, the best documented triptan. Check contraindications, including coronary disease or previous stroke, and interactions. Avoid self-medication."
+      },
+      "caution": {
+        "fr": "Pour Imigrane oral, le bénéfice maternel attendu doit dépasser le risque fœtal possible. Les données du premier trimestre ne permettent pas de conclusion définitive. L’expérience est limitée aux deuxième et troisième trimestres.",
+        "en": "For oral Imigrane, expected maternal benefit must outweigh possible fetal risk. First trimester data are inconclusive. Experience in the second and third trimesters is limited."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Pré-éclampsie",
+          "url": "https://www.ameli.fr/assure/sante/devenir-parent/grossesse/difficultes-et-maladies-pendant-la-grossesse/preeclampsie/diagnostic-evolution",
+          "edition": "2025",
+          "locator": {
+            "fr": "24 juillet · Symptômes après 20 semaines d’aménorrhée, consultation urgente pour céphalée",
+            "en": "24 July · Symptoms after 20 weeks from the last menstrual period, urgent assessment for headache"
+          }
+        },
+        {
+          "title": "CDC · Hear Her",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "edition": "2024",
+          "locator": {
+            "fr": "15 mai · Key points et Headache that won’t go away or gets worse over time",
+            "en": "15 May · Key points and Headache that won’t go away or gets worse over time"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "edition": "2026",
+          "locator": {
+            "fr": "22 janvier · Migraine et grossesse",
+            "en": "22 January · Migraine et grossesse"
+          }
+        },
+        {
+          "title": "CRAT · Anti-migraineux – Grossesse",
+          "url": "https://www.lecrat.fr/10980/?print=print",
+          "edition": "2025",
+          "locator": {
+            "fr": "29 octobre · En pratique, traitement de la crise, triptans",
+            "en": "29 October · En pratique, acute treatment, triptans"
+          }
+        },
+        {
+          "title": "ANSM · IMIGRANE 50 mg, comprimé pelliculé",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64676030/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 30 octobre · §§ 4.3, 4.5 et 4.6, grossesse",
+            "en": "French SmPC, 30 October · Sections 4.3, 4.5 and 4.6, pregnancy"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "783e573cf0dcc51f7af3549af6364014c3c3432a9f132b8d406f5643c6d424bd"
+    },
+    {
+      "id": "migraine-pregnancy-prevention",
+      "area": "migraine",
+      "need": "refer",
+      "question": {
+        "fr": "Chez une adulte enceinte, quand demander un avis pour prévenir les migraines répétées ?",
+        "en": "When should a pregnant adult with recurrent migraine seek specialist advice on prevention?"
+      },
+      "answer": {
+        "fr": "Évaluer en urgence toute céphalée brutale, persistante ou croissante et toute céphalée apparaissant après 20 semaines d’aménorrhée. Si les crises habituelles se répètent malgré les mesures non médicamenteuses, demander un avis spécialisé avant une prévention médicamenteuse (NICE).",
+        "en": "Urgently assess sudden, persistent or worsening headache and any headache arising after 20 weeks’ gestation. If typical attacks recur despite non-drug measures, seek specialist advice before preventive medication (UK NICE)."
+      },
+      "action": {
+        "fr": "Pour le propranolol, vérifier les contre-indications, dont l’asthme même ancien. Décider au cas par cas avec l’équipe médicale, sans modification autonome. Le topiramate est contre-indiqué en prévention migraineuse pendant la grossesse.",
+        "en": "For propranolol, check contraindications including past asthma. Decide individually with the medical team. Do not change treatment independently. Topiramate is contraindicated for migraine prevention during pregnancy."
+      },
+      "caution": {
+        "fr": "La SFEMC (2023) conseille l’arrêt des bêtabloquants avant l’accouchement. Le CRAT (2026) envisage leur maintien jusqu’à la naissance. Dans ce cas, surveiller la croissance fœtale et prévenir la maternité pour surveiller fréquence cardiaque et glycémie du nouveau-né exposé au propranolol.",
+        "en": "SFEMC (2023) advises stopping beta blockers before delivery. CRAT (2026) considers the possibility of continuing until birth. In that case, monitor fetal growth and alert the maternity team to monitor heart rate and blood glucose in the newborn exposed to propranolol."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Pré-éclampsie",
+          "url": "https://www.ameli.fr/assure/sante/devenir-parent/grossesse/difficultes-et-maladies-pendant-la-grossesse/preeclampsie/diagnostic-evolution",
+          "edition": "2025",
+          "locator": {
+            "fr": "24 juillet · Symptômes après 20 semaines d’aménorrhée, consultation urgente pour céphalée",
+            "en": "24 July · Symptoms after 20 weeks from the last menstrual period, urgent assessment for headache"
+          }
+        },
+        {
+          "title": "CDC · Hear Her",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "edition": "2024",
+          "locator": {
+            "fr": "15 mai · Key points et Headache that won’t go away or gets worse over time",
+            "en": "15 May · Key points and Headache that won’t go away or gets worse over time"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "edition": "2026",
+          "locator": {
+            "fr": "22 janvier · Migraine et grossesse",
+            "en": "22 January · Migraine et grossesse"
+          }
+        },
+        {
+          "title": "NICE · CG150, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK553317/?report=printable",
+          "edition": "2025",
+          "locator": {
+            "fr": "§§ 1.3.32–33 · Grossesse, avis spécialisé pour la prévention",
+            "en": "Sections 1.3.32–33 · Treatment of migraine during pregnancy"
+          }
+        },
+        {
+          "title": "SFEMC · Migraine et grossesse",
+          "url": "https://sfemc.fr/migraine-et-grossesse/",
+          "edition": "2023",
+          "locator": {
+            "fr": "29 mars · Le traitement de fond de la migraine durant la grossesse, premier et dernier paragraphes",
+            "en": "29 March · Le traitement de fond de la migraine durant la grossesse, first and last paragraphs"
+          }
+        },
+        {
+          "title": "CRAT · Bêtabloquants – Grossesse",
+          "url": "https://www.lecrat.fr/7241/?print=print",
+          "edition": "2026",
+          "locator": {
+            "fr": "17 novembre · Dans la migraine, poursuite jusqu’à l’accouchement",
+            "en": "17 November · Dans la migraine, continuation until delivery"
+          }
+        },
+        {
+          "title": "ANSM · PROPRANOLOL BIOGARAN 40 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67122698/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 18 février · §§ 4.1, 4.3 et 4.6, grossesse",
+            "en": "French SmPC, 18 February · Sections 4.1, 4.3 and 4.6, pregnancy"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "e7df6fb1c320ba9f8193c1bbcf365442010f44df3b6713193ea8992a73446987"
+    },
+    {
+      "id": "migraine-postpartum-return",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Après l’accouchement, comment évaluer le retour des maux de tête chez une adulte migraineuse ?",
+        "en": "How should recurrent headache after childbirth be assessed in an adult with migraine?"
+      },
+      "answer": {
+        "fr": "En France, appeler le 15 ou le 112 devant une douleur explosive maximale d’emblée ou une céphalée brutale et violente avec déficit neurologique. Une douleur persistante, croissante ou avec vision floue impose aussi une évaluation immédiate.",
+        "en": "In France, call 15 or 112 for explosive pain that peaks immediately or a sudden severe headache with neurological deficits. Persistent or worsening headache or headache with blurred vision also warrants immediate assessment."
+      },
+      "action": {
+        "fr": "Contrôler la tension sans retarder les secours. Une pré-éclampsie peut débuter après l’accouchement, jusqu’à six semaines après la naissance, même si les migraines sont connues.",
+        "en": "Check blood pressure without delaying emergency care. Pre-eclampsia can first appear after delivery, up to six weeks after birth, even with a history of migraine."
+      },
+      "caution": {
+        "fr": "Une fois les causes urgentes écartées, envisager une récidive migraineuse dès les premiers jours. L’allaitement n’exclut pas une crise. Le délai de six semaines ne limite pas la vigilance.",
+        "en": "Once urgent causes are excluded, consider migraine recurrence even in the first few days. Breastfeeding does not rule out an attack. Remain alert beyond six weeks."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Mal de tête",
+          "url": "https://www.ameli.fr/assure/sante/themes/mal-tete/calmer-cas-faut-consulter",
+          "edition": "2026",
+          "locator": {
+            "fr": "29 juin · Quand consulter, appel au Samu",
+            "en": "29 June · When to call emergency services"
+          }
+        },
+        {
+          "title": "CDC · Hear Her",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "edition": "2024",
+          "locator": {
+            "fr": "15 mai · Key points et Headache that won’t go away or gets worse over time",
+            "en": "15 May · Key points and Headache that won’t go away or gets worse over time"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Pré-éclampsie",
+          "url": "https://www.ameli.fr/assure/sante/devenir-parent/grossesse/difficultes-et-maladies-pendant-la-grossesse/preeclampsie/definition-causes",
+          "edition": "2025",
+          "locator": {
+            "fr": "24 juillet · Pré-éclampsie après l’accouchement, est-ce possible ?",
+            "en": "24 July · Pré-éclampsie après l’accouchement, est-ce possible ?"
+          }
+        },
+        {
+          "title": "SFEMC · Migraine et grossesse",
+          "url": "https://sfemc.fr/migraine-et-grossesse/",
+          "edition": "2023",
+          "locator": {
+            "fr": "29 mars · Impact de la grossesse sur la migraine et Migraine et allaitement",
+            "en": "29 March · Impact de la grossesse sur la migraine and Migraine et allaitement"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "3acdfd0133d57cab3088c845c819fc4782dfdb16c4a98a42db84535441f8b708"
+    },
+    {
+      "id": "migraine-breastfeeding-sumatriptan",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Migraine chez une adulte qui allaite, comment organiser les tétées si le sumatriptan oral est envisagé ?",
+        "en": "How should a breastfeeding adult with migraine plan feeds if oral sumatriptan is being considered?"
+      },
+      "answer": {
+        "fr": "Après l’accouchement, évaluer en urgence toute céphalée brutale, persistante ou croissante. Pour une crise habituelle confirmée, le CRAT juge le sumatriptan utilisable pendant l’allaitement. Le passage dans le lait est faible.",
+        "en": "After delivery, urgently assess sudden, persistent or worsening headache. For a confirmed typical attack, the French teratology service considers sumatriptan compatible with breastfeeding. Transfer into milk is low."
+      },
+      "action": {
+        "fr": "Discuter avant la prise de la précaution du résumé des caractéristiques d’Imigrane en comprimé. Pour minimiser l’exposition, il propose de ne pas nourrir l’enfant au lait maternel pendant les douze heures suivant le traitement et demande de jeter le lait recueilli pendant cet intervalle.",
+        "en": "Before treatment, discuss the French product information for Imigrane tablets. To minimise exposure, it suggests avoiding breast milk feeds for twelve hours after treatment and directs that milk expressed during that interval be discarded."
+      },
+      "caution": {
+        "fr": "Les données chez les enfants allaités restent limitées. Ne pas généraliser cette fenêtre à tous les triptans.",
+        "en": "Data on breastfed infants remain limited. Do not extend this interval to all triptans."
+      },
+      "sources": [
+        {
+          "title": "CDC · Hear Her",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "edition": "2024",
+          "locator": {
+            "fr": "15 mai · Key points et Headache that won’t go away or gets worse over time",
+            "en": "15 May · Key points and Headache that won’t go away or gets worse over time"
+          }
+        },
+        {
+          "title": "CRAT · Sumatriptan – Allaitement",
+          "url": "https://www.lecrat.fr/4252/",
+          "edition": "2025",
+          "locator": {
+            "fr": "27 octobre · État des connaissances et En pratique",
+            "en": "27 October · État des connaissances and En pratique"
+          }
+        },
+        {
+          "title": "ANSM · IMIGRANE 50 mg, comprimé pelliculé",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64676030/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 30 octobre · § 4.6, allaitement",
+            "en": "French SmPC, 30 October · Section 4.6, breastfeeding"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b9bdb99a19ded3bb5bbe9edb47166dfc8c7004f2b41bc25d14889ec146d3661a"
     }
   ]
 }

@@ -574,18 +574,34 @@ describe('Clinical decisions', () => {
       'migraine-recurrent-attacks',
     ];
     for (const theme of ['', 'migraine']) {
+      const positive = [
+        'migraine-pregnancy-headache',
+        'migraine-topiramate-pregnancy',
+        'migraine-pregnancy-rescue',
+        'migraine-pregnancy-prevention',
+      ];
       for (const term of ['migraine grossesse', 'grossesse migraine', 'migraine enceinte'])
-        expect(searchIds(term, 'fr', theme)).toEqual(['migraine-pregnancy-headache', 'migraine-topiramate-pregnancy']);
+        expect(searchIds(term, 'fr', theme)).toEqual(positive);
       for (const term of ['migraine pregnancy', 'migraine pregnant'])
-        expect(searchIds(term, 'en', theme)).toEqual(['migraine-pregnancy-headache', 'migraine-topiramate-pregnancy']);
-      expect(searchIds('migraine hors grossesse', 'fr', theme)).toEqual(excluded);
+        expect(searchIds(term, 'en', theme)).toEqual(positive);
+      for (const term of ['migraine hors grossesse', 'migraine non enceinte', 'migraine pas enceinte'])
+        expect(searchIds(term, 'fr', theme)).toEqual(excluded);
+      expect(searchIds('migraine non enceinte vomissements', 'fr', theme)).toEqual([
+        'migraine-vomiting-route',
+      ]);
+      expect(searchIds('migraine pas enceinte sumatriptan', 'fr', theme)).toEqual(
+        searchIds('migraine not pregnant sumatriptan', 'en', theme),
+      );
+      expect(searchIds('migraine non enceinte topiramate', 'fr', theme)).toEqual([]);
       for (const term of ['migraine not pregnant', 'migraine non-pregnant'])
         expect(searchIds(term, 'en', theme)).toEqual(excluded);
       expect(searchIds('migraine topiramate grossesse', 'fr', theme)).toEqual([
         'migraine-topiramate-pregnancy',
+        'migraine-pregnancy-prevention',
       ]);
       expect(searchIds('migraine pregnancy topiramate', 'en', theme)).toEqual([
         'migraine-topiramate-pregnancy',
+        'migraine-pregnancy-prevention',
       ]);
     }
     for (const id of excluded) {
@@ -596,6 +612,32 @@ describe('Clinical decisions', () => {
     }
     expect(searchIds('complément alimentaire', 'fr')).toEqual(searchIds('compléments alimentaires', 'fr'));
     expect(searchIds('opioïde constipation', 'fr')[0]).toBe('chronic-pain-opioid-constipation');
+  });
+
+  it('ranks warning signs before treatment options in both pregnancy and postpartum searches', () => {
+    for (const theme of ['', 'migraine']) {
+      expect(searchIds('céphalée grossesse urgence', 'fr', theme)[0]).toBe('migraine-pregnancy-headache');
+      for (const term of ['pregnancy headache emergency', 'migraine pregnant emergency'])
+        expect(searchIds(term, 'en', theme)[0]).toBe('migraine-pregnancy-headache');
+      for (const term of ['céphalée post partum urgence', 'migraine accouchement urgence'])
+        expect(searchIds(term, 'fr', theme)[0]).toBe('migraine-postpartum-return');
+      expect(searchIds('migraine non enceinte urgence', 'fr', theme)).toEqual([]);
+      expect(searchIds('migraine not pregnant emergency', 'en', theme)).toEqual([]);
+    }
+    expect(searchIds('CIP', 'fr')).toEqual([]);
+  });
+
+  it('separates postpartum assessment, breastfeeding and post-chemotherapy options', () => {
+    for (const term of ['migraine post-partum', 'céphalée post partum', 'migraine après accouchement'])
+      expect(searchIds(term, 'fr')[0]).toBe('migraine-postpartum-return');
+    for (const term of ['postpartum', 'post partum'])
+      expect(searchIds(term, 'en')).toEqual(['migraine-postpartum-return', 'pelvic-perineal-wound']);
+    expect(searchIds('allaitement sumatriptan', 'fr')).toEqual(['migraine-breastfeeding-sumatriptan']);
+    expect(searchIds('gabapentine chimio', 'fr')).toEqual(['chronic-pain-cancer-neuropathy-alternatives']);
+    expect(searchIds('CIPN', 'en')).toEqual([
+      'chronic-pain-cancer-neuropathy-alternatives',
+      'chronic-pain-cancer-neuropathy-function',
+    ]);
   });
 
   it('requires pregnancy evidence beyond a theme and distinguishes INNOVA from innovation', () => {

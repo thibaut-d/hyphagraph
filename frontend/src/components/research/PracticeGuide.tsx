@@ -28,7 +28,13 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
-  'migraine-pregnancy-headache': 'grossesse pregnancy',
+  'migraine-pregnancy-rescue': 'grossesse pregnancy sumatriptan triptan',
+  'migraine-pregnancy-prevention': 'grossesse pregnancy traitement de fond propranolol',
+  'migraine-postpartum-return': 'céphalée post-partum postpartum mal de tête après naissance urgence emergency',
+  'migraine-breastfeeding-sumatriptan': 'allaitement',
+  'chronic-pain-cancer-neuropathy-alternatives': 'CIPN cancer',
+  'chronic-pain-cancer-neuropathy-function': 'CIPN',
+  'migraine-pregnancy-headache': 'grossesse pregnancy céphalée urgence emergency',
   'fibromyalgia-first-visit': 'diagnostic diagnosis brouillard mental brain fog',
   'fibromyalgia-clinical-confirmation': 'diagnostic diagnosis ACR WPI SSS',
   'fibromyalgia-initial-impact': 'QIF FIQ',
@@ -174,7 +180,7 @@ function matchesWord(token: string, word: string) {
   // Keep the final S in CRPS and AINS to avoid matching CRP and "ainsi".
   // APA is adapted physical activity. The prefix also occurs in "apaisement".
   // "Childbearing potential" is an adult precaution, not a paediatric indication.
-  if (['cou', 'crp', 'crps', 'acr', 'apa', 'ains', 'innova', 'child'].includes(token)) return word === token;
+  if (['cou', 'crp', 'crps', 'cip', 'acr', 'apa', 'ains', 'innova', 'child'].includes(token)) return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';
@@ -215,7 +221,9 @@ export function PracticeMatches({
   lang: Language;
   onChoose: () => void;
 }) {
-  const query = normal(term).replace(/\bnon pregnant\b/g, 'not pregnant');
+  const query = normal(term)
+    .replace(/\b(?:non|pas) enceinte\b/g, 'hors grossesse')
+    .replace(/\bnon pregnant\b/g, 'not pregnant');
   // Keep the adjective for the procedure itself. Searches about recognising
   // pain in older people also need the observation during care.
   const observation = /\b(?:agees?|comportements?|older|elderly|behaviou?rs?)\b/.test(query);
@@ -308,12 +316,14 @@ export function PracticeMatches({
       );
       if (!relevant) return false;
     }
+    // A reference about pregnancy can also be cited for a postpartum decision.
+    const sources = normal(c.sources.map((s) => ('issuer' in s ? s.issuer : s.title)).join(' '));
     const text = normal(
       [
         subject,
         ...needs.filter((n) => tasksFor(c).includes(n.id)).map((n) => n[lang]),
         ...body,
-        ...c.sources.map((s) => ('issuer' in s ? s.issuer : s.title)),
+        pregnancy ? sources.replace(/\b(?:grossesse|enceinte|pregnant|pregnancy)\b/g, ' ') : sources,
       ].join(' '),
     );
     const includes = (sentence: string) => {
