@@ -73,3 +73,17 @@ def test_parse_keeps_publication_types():
     </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"""
     article = PubMedFetcher()._parse_pubmed_xml(xml, "1")
     assert article.publication_types == ["Journal Article", "Meta-Analysis"]
+
+
+def test_pubmed_keeps_text_inside_and_after_inline_xml():
+    xml = """<PubmedArticleSet><PubmedArticle><MedlineCitation><Article>
+      <ArticleTitle>Vitamin D<sub>3</sub> and pain</ArticleTitle>
+      <Abstract>
+        <AbstractText><i>Methods:</i> Three studies.</AbstractText>
+        <AbstractText Label="Results">Pain did <b>not</b> improve (I<sup>2</sup> = 30%).</AbstractText>
+      </Abstract>
+    </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"""
+    article = PubMedFetcher()._parse_pubmed_xml(xml, "1")
+    assert article.title == "Vitamin D3 and pain"
+    assert article.abstract == "Methods: Three studies.\n\nResults: Pain did not improve (I2 = 30%)."
+    assert article.full_text.endswith(article.abstract)
