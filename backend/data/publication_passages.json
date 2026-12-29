@@ -416,5 +416,49 @@
         "en": "The attempt is included in the eight reported cases. These serious events do not establish causality or measure the effect of cannabis on pain."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41379283/",
+    "title": "Prevalence and Patterns of Off-Label Transmucosal Immediate-Release Fentanyl Use in French General Practice: A Mixed-Methods Study Based on a Voluntary Online Survey.",
+    "year": 2026,
+    "finding_sha256": "3b2f7c8858e5b9e6d8bbc7eb6b584b8936fa33855eaec20b1516ad46781c8a09",
+    "passage": {
+      "doi": "10.1007/s40122-025-00801-y",
+      "document_sha256": "843328f3257ed777488e761f449b4250c0c41743156f9697f5d621ccea62b8b5",
+      "block": "Sec13",
+      "position": 1,
+      "column": null,
+      "locator": "TIRF Prescribing · ¶ 1 · Procedural pain",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804524/#Sec13",
+      "excerpt": "244 GPs (36%, 95% CI 32–40) reported prescribing TIRFs for procedural pain",
+      "start": 102,
+      "assessment": "scope",
+      "note": {
+        "fr": "Enquête volontaire auprès de généralistes en France. Sur 685 réponses (taux annoncé de 10,2 %), 682 questionnaires ont été analysés. La prescription hors autorisation pour une douleur liée à un soin était le critère principal.",
+        "en": "Voluntary survey of GPs in France. Of 685 responses (reported response rate 10.2%), 682 questionnaires were analysed. The primary outcome was self-reported off-label prescribing for procedural pain."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41379283/",
+    "title": "Prevalence and Patterns of Off-Label Transmucosal Immediate-Release Fentanyl Use in French General Practice: A Mixed-Methods Study Based on a Voluntary Online Survey.",
+    "year": 2026,
+    "finding_sha256": "b33a60c38562d097b2b4ba97404084cb13e798ce5cda07659ccb5df68e0d191b",
+    "passage": {
+      "doi": "10.1007/s40122-025-00801-y",
+      "document_sha256": "843328f3257ed777488e761f449b4250c0c41743156f9697f5d621ccea62b8b5",
+      "block": "Sec13",
+      "position": 1,
+      "column": null,
+      "locator": "TIRF Prescribing · ¶ 1 · Swallowing disorders",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12804524/#Sec13",
+      "excerpt": "for swallowing disorders by 32% (95% CI 28–35)",
+      "start": 256,
+      "assessment": "scope",
+      "note": {
+        "fr": "Les troubles de la déglutition relevaient d’un critère secondaire. Les réponses peuvent se recouper. Ces déclarations n’établissent ni bénéfice ni sécurité chez les patients et ne justifient pas une prescription.",
+        "en": "Prescribing for swallowing disorders was a secondary outcome. Responses could overlap. Self-reports cannot establish patient benefit or safety or justify prescribing."
+      }
+    }
   }
 ]
