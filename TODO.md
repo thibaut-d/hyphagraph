@@ -3771,19 +3771,37 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     entity exists, so 41429020 a9bd69d0 keeps `tetrahydrocannabinol` with a note. Rolled-back preview 22/0 refused,
     demo backup `hyphagraph-20261229T231127Z-pre-pain-ma-319.dump`, read back (22 current, roles as planned, notes
     present), readings warmed.
-- [ ] PAIN-MA-71-A `backend/ingestion/pain_meta_20261221/screening.csv:218`
+- [x] PAIN-MA-71-A `backend/ingestion/pain_meta_20261221/screening.csv:218`
   PMID 42367289 reports sonication energy in joules in the full text but
   appends a percentage sign in the abstract. Verify units and the remaining
   intraoperative and adverse-event comparisons against the figures and annexes.
-- [ ] PAIN-MA-71-B `backend/ingestion/pain_meta_20261221/screening.csv:558`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-320 | Status: done 2026-12-30
+  - 42367289: the Results text gives sonication energy in joules, so the abstract's % is a typo; admitted energy relations are in J and consistent. 10 league-table contrasts against HIFU alone added from Tables S5-S10 (one dropped: estimate equal to its own bound). Irradiation durations deferred where text and Table S5 disagree. Admitted 6a1b5428 corrected in PAIN-MA-321. Demo backup `hyphagraph-20261229T234950Z-pre-pain-ma-320.dump`; files `.temp/pain-ma/PAIN-MA-320/`.
+- [x] PAIN-MA-71-B `backend/ingestion/pain_meta_20261221/screening.csv:558`
   PMID 41206447 reports some confidence intervals outside 0–100%. Retain
   the published intervals as flagged estimates. Verify denominators and
   methods in the forest plots, and extract the distinct Table 6 subgroups
   and separately reported embolization cohort.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-320 | Status: done 2026-12-30
+  - 41206447: 66 Table 6 subgroup prevalences added; the 18 with published intervals outside 0-100% kept as printed, uncertain, with a flag. The UAE cohort (one study of 6 women, no interval) and publication-year strata deferred. The 31 admitted Table 5 and 7 values match the tables. Demo backup `hyphagraph-20261229T234950Z-pre-pain-ma-320.dump`; files `.temp/pain-ma/PAIN-MA-320/`.
 - [ ] PAIN-MA-71-C `.temp/pain-ma/PAIN-MA-71/disposition.csv:2`
   Check the five abstract-only sources for exact effect sizes and
   follow-up by outcome. The same register records remaining full-text
   checks, including treatment timepoints and trial-level outcomes.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-320 | Status: partly done, open
+  - Full text read for 41987792 (Tables 2-3 agree with the text, nothing new), 41491769 (3 prevalences added; admitted values completed in PAIN-MA-321), 41375589 (all pooled estimates already admitted; Table 3 GRADE disagrees with the text for cae6ac5a and 1562f42e) and 41327644 (omitted timepoints only in figure images, deferred). Blocked on article access: 42600685 (jmig.org 403), 42030756 (rbmojournal.com 403), 41826089 and 41813372 (ScienceDirect bot check). 41813372 admitted relations re-encoded in PAIN-MA-321. Demo backup `hyphagraph-20261229T234950Z-pre-pain-ma-320.dump`; files `.temp/pain-ma/PAIN-MA-320/`.
+- [x] PAIN-MA-320 Full-text completion of the ten PAIN-MA-71 sources (tasks 71-A, 71-B, 71-C).
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-30
+  - 82 drafted by three Claude sub-agents, 79 admitted after review (42367289 x10, 41491769 x3, 41206447 x66; supports 55,
+    neutral 21, contradicts 3). Strict validation 0 held, rolled-back preview, demo backup
+    `hyphagraph-20261229T234950Z-pre-pain-ma-320.dump`, read back, readings warmed.
+- [x] PAIN-MA-321 Correct the admitted relations flagged by PAIN-MA-320.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-30
+  - 19 new revisions (previous kept, register `.temp/pain-ma/PAIN-MA-321/register.json`): 41813372 x14 microwave
+    ablation moved to agent, treats, uncertain (within-arm before/after); 42367289 6a1b5428 supports -> uncertain (text
+    and Table S6 disagree, the table interval crosses zero); 41327644 61372f61 increases_risk -> causes contradicts;
+    41491769 b4db8cb0 and e7efeedc -> supports with the full-text intervals in the note, 6deeb3cf note only. Rolled-back
+    preview 19/0, demo backup `hyphagraph-20261229T235537Z-pre-pain-ma-321.dump`, read back, readings warmed.
 - [x] PAIN-MA-90 `.temp/pain-ma/PAIN-MA-75/verifie.csv:2` PMID 42609299 reports
   conflicting contrasts. The Results text cites values that Supplementary League Table
   S5.1 places in other cells: it attributes Moxibustion+Cupping vs CT MD −1.05 (−2.07, −0.03)
