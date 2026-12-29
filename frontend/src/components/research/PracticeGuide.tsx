@@ -171,7 +171,7 @@ function matchesWord(token: string, word: string) {
   // Keep the final S in CRPS and AINS to avoid matching CRP and "ainsi".
   // APA is adapted physical activity. The prefix also occurs in "apaisement".
   // "Childbearing potential" is an adult precaution, not a paediatric indication.
-  if (['cou', 'crp', 'crps', 'acr', 'apa', 'ains', 'child'].includes(token)) return word === token;
+  if (['cou', 'crp', 'crps', 'acr', 'apa', 'ains', 'innova', 'child'].includes(token)) return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';
@@ -268,7 +268,8 @@ export function PracticeMatches({
   const matches = allQuestions.filter((c) => {
     if (firstScreen && ![c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'))) return false;
     const title = normal([c.question.fr, c.question.en].join(' '));
-    const area = normal(searchSubject(c));
+    // The theme also lists pregnancy, even for unrelated endometriosis decisions.
+    const area = normal(searchSubject(c)).replace(/\b(?:grossesse|pregnancy)\b/g, ' ');
     const subject = normal(
       [
         title,

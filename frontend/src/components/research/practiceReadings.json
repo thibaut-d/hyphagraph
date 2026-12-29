@@ -13018,6 +13018,1311 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "33e63b5c7f88c00cfc9744e9d096a5a1c7c3667cda50110b8f1c0d558e966fb8"
+    },
+    {
+      "id": "back-pain-lumbar-reassessment",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Deux à quatre semaines après un lumbago, que revoir si la douleur persiste ?",
+        "en": "What should be reviewed if back pain persists two to four weeks after a flare-up?"
+      },
+      "answer": {
+        "fr": "La HAS recommande de revoir la personne à ce stade. Si la douleur a changé ou s’est aggravée, rechercher à nouveau des signes d’alerte pouvant justifier des soins spécifiques ou urgents.",
+        "en": "French guidance from HAS recommends reassessment at this point. If pain has changed or worsened, check again for warning signs that may require specific or urgent care."
+      },
+      "action": {
+        "fr": "Si la lombalgie reste commune, demander quelles activités restent difficiles, ce qui inquiète la personne et ce qui freine la reprise du travail. En cas de risque de persistance, discuter d’exercices avec un kinésithérapeute et d’un suivi coordonné.",
+        "en": "If the pain remains non-specific, ask which activities are still difficult, what worries the person and what prevents a return to work. If pain is likely to persist, discuss exercises with a physiotherapist and coordinated follow-up."
+      },
+      "caution": {
+        "fr": "Ce rendez-vous ne doit pas retarder une évaluation urgente. Si les symptômes sont inchangés, la HAS déconseille de répéter l’imagerie.",
+        "en": "A scheduled visit must not delay urgent assessment. HAS advises against repeat imaging when symptoms are unchanged."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 2 · Signes d’alerte, réévaluation à 2–4 semaines, risque de chronicité et imagerie",
+            "en": "p. 2 · Warning signs, review at 2–4 weeks, persistence risk and imaging"
+          }
+        },
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=4",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 4 · Approche globale et concertation entre professionnels",
+            "en": "p. 4 · Overall assessment and coordination between professionals"
+          }
+        },
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 5 · Tableau 1 et encadré sur la kinésithérapie active",
+            "en": "p. 5 · Table 1 and active physiotherapy section"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b64ebba4f0b601bb55e35a0580f2175602add8e53cfd071a54ed20c39a2e0fb5"
+    },
+    {
+      "id": "back-pain-lumbar-relaxants",
+      "area": "back-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Le dos est bloqué. Un décontractant musculaire est-il utile en cas de lumbago ?",
+        "en": "Is a muscle relaxant useful for a sudden bout of non-specific low back pain?"
+      },
+      "answer": {
+        "fr": "Après avoir écarté les signes d’alerte, la HAS juge que les risques des décontractants musculaires dépassent leurs bénéfices dans la lombalgie commune. Cet avis repose sur un accord d’experts.",
+        "en": "Once warning signs have been ruled out, French guidance from HAS considers that risks outweigh benefits for muscle relaxants in non-specific low back pain. This judgement reflects expert consensus."
+      },
+      "action": {
+        "fr": "Reprendre avec la personne les activités possibles et les moyens de soulager la poussée. Le choix d’un antalgique tient compte de ses antécédents, de ses préférences et des effets des traitements déjà essayés.",
+        "en": "Discuss activities the person can manage and ways to relieve the flare-up. When considering pain relief, review their medical history, preferences and experience of previous treatments."
+      },
+      "caution": {
+        "fr": "Aux États-Unis, le guide VA/DoD juge les preuves insuffisantes pour trancher sur un traitement bref par un décontractant autre qu’une benzodiazépine en phase aiguë.",
+        "en": "In the United States, the VA/DoD guideline finds insufficient evidence for or against short-term use of a non-benzodiazepine muscle relaxant for acute low back pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 7 · Traitements médicamenteux sous conditions ou non recommandés, myorelaxants",
+            "en": "p. 7 · Conditional or non-recommended medicines, muscle relaxants"
+          }
+        },
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 5 · Tableau 1, reprise des activités quotidiennes",
+            "en": "p. 5 · Table 1, resuming daily activities"
+          }
+        },
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=6",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 6 · Choix des antalgiques lors d’une poussée",
+            "en": "p. 6 · Choice of pain relief during a flare-up"
+          }
+        },
+        {
+          "title": "VA/DoD · Low Back Pain, Provider Summary",
+          "url": "https://healthquality.va.gov/HEALTHQUALITY/guidelines/Pain/lbp/VADODLBPCPGProviderSummaryFinal508.pdf#page=9",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 9 · Recommandations 23 et 24, distinguer lombalgie aiguë et chronique",
+            "en": "p. 9 · Recommendations 23 and 24, acute versus chronic low back pain"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "98c5b4ce352ca410d710cf36c8d7842da177267f415aa0dfd1db9bcee59033ed"
+    },
+    {
+      "id": "back-pain-sciatica-gabapentinoids",
+      "area": "back-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Une sciatique justifie-t-elle un traitement par gabapentine ou prégabaline ?",
+        "en": "Does sciatica warrant gabapentin or pregabalin?"
+      },
+      "answer": {
+        "fr": "La HAS écarte ces médicaments lors d’une poussée aiguë de lombalgie, même avec sciatique. Si la douleur qui suit une racine nerveuse devient chronique, elle ne les envisage que pour une composante neuropathique, après examen des bénéfices et des risques.",
+        "en": "French guidance from HAS rules out these medicines in acute low back pain flares, even with sciatica. In chronic nerve root pain, HAS only considers them for a neuropathic component after weighing benefits and risks."
+      },
+      "action": {
+        "fr": "Pour repérer une atteinte nerveuse douloureuse, la HAS cite le questionnaire DN4. Le guide britannique NICE déconseille ces médicaments pour la sciatique, faute de bénéfice global et en raison des risques. Le guide américain VA/DoD juge les preuves insuffisantes pour trancher.",
+        "en": "HAS mentions the DN4 questionnaire to identify pain related to nerve damage. UK guidance from NICE advises against these medicines for sciatica given potential harm and no overall evidence of benefit. US guidance from VA/DoD finds insufficient evidence to decide either way."
+      },
+      "caution": {
+        "fr": "Si le traitement est déjà en cours, discuter des risques liés à sa poursuite et au sevrage avant tout changement.",
+        "en": "If already taking one, discuss the risks of continuing and possible withdrawal problems before any change."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=6",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 6 · Tableau 2, gabapentinoïdes, poussée aiguë et douleur radiculaire chronique, notes c–d",
+            "en": "p. 6 · Table 2, gabapentinoids, acute flares and chronic nerve root pain, notes c–d"
+          }
+        },
+        {
+          "title": "NICE · NG59",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK562933/?report=printable",
+          "edition": "2020",
+          "locator": {
+            "fr": "§§ 1.2.16 et 1.2.18–19, sciatique et sevrage, motifs des recommandations de 2020",
+            "en": "Sections 1.2.16 and 1.2.18–19, sciatica and withdrawal, 2020 rationale"
+          }
+        },
+        {
+          "title": "VA/DoD · Low Back Pain, Provider Summary",
+          "url": "https://healthquality.va.gov/HEALTHQUALITY/guidelines/Pain/lbp/VADODLBPCPGProviderSummaryFinal508.pdf#page=9",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 9 · Recommandation 20, gabapentine et prégabaline dans la lombalgie avec ou sans douleur radiculaire",
+            "en": "p. 9 · Recommendation 20, gabapentin and pregabalin for low back pain with or without radicular symptoms"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "91ec1c11c5a58ed133d13b1fca66daefa3bf40cb18bc8e058e92339094bf6840"
+    },
+    {
+      "id": "back-pain-lumbar-cbt",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "La peur de bouger persiste malgré les soins du dos. Quand associer une thérapie aux exercices ?",
+        "en": "When should psychological therapy be added to exercise if fear of movement persists despite care for back pain?"
+      },
+      "answer": {
+        "fr": "Si la peur du mouvement freine le rétablissement, discuter d’une thérapie cognitivo-comportementale. Cette approche aide à travailler sur les croyances et les gestes évités à cause de la douleur.",
+        "en": "If fear of movement is getting in the way of recovery, discuss cognitive behavioural therapy. This approach addresses beliefs about pain and the activities the person avoids because of it."
+      },
+      "action": {
+        "fr": "Repérer ensemble les activités abandonnées. Pour une lombalgie commune, la HAS envisage cette approche en deuxième intention, avec des exercices supervisés et un professionnel ou une équipe formés à cette thérapie pour la douleur.",
+        "en": "Identify activities the person has stopped doing. For non-specific low back pain, French guidance from HAS considers this a second-line option alongside supervised exercise, delivered by a professional or team trained in this therapy for pain."
+      },
+      "caution": {
+        "fr": "Selon NICE, un programme combiné peut aussi se discuter si les traitements précédents ont échoué. La thérapie seule ne correspond pas au programme proposé.",
+        "en": "NICE also considers a combined programme when previous treatments have failed. Therapy alone does not meet these criteria."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 5 · Tableau 1, deuxième intention, interventions psychologiques de type TCC et exercices supervisés",
+            "en": "p. 5 · Table 1, second-line psychological interventions using CBT and supervised exercise"
+          }
+        },
+        {
+          "title": "NICE · NG59",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK562933/?report=printable",
+          "edition": "2020",
+          "locator": {
+            "fr": "§§ 1.2.13–14, thérapie psychologique et programme combiné pour douleur persistante",
+            "en": "Sections 1.2.13–14, psychological therapy and combined programmes for persistent pain"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "07efd9341daa1ec5bbbecda0061ff482072ad9a36d4cc32351bacbfc95b6c918"
+    },
+    {
+      "id": "back-pain-lumbar-acupuncture",
+      "area": "back-pain",
+      "need": "treat",
+      "question": {
+        "fr": "L’acupuncture réduit-elle le recours aux antalgiques dans la lombalgie chronique ?",
+        "en": "Do fewer people with chronic low back pain use painkillers if they have acupuncture?"
+      },
+      "answer": {
+        "fr": "Ce bénéfice n’est pas établi. Dans une revue sur la lombalgie commune chronique, deux comparaisons portent sur la proportion de personnes utilisant des antalgiques. Chacune repose sur un seul essai, avec des preuves très incertaines.",
+        "en": "This benefit is not established. In a review of chronic non-specific low back pain, two comparisons looked at the proportion of people using painkillers. Each relied on one trial with very low certainty evidence."
+      },
+      "action": {
+        "fr": "Distinguer l’acupuncture seule des séances ajoutées aux soins non médicamenteux. Face aux soins non médicamenteux seuls, aucun écart net ne ressort dans ces deux comparaisons. Elles ne mesurent pas la quantité prise.",
+        "en": "Distinguish acupuncture alone from acupuncture added to non-drug care. Neither comparison showed a clear difference against non-drug care alone. These outcomes do not measure the amount taken."
+      },
+      "caution": {
+        "fr": "La HAS ne constate pas d’effet démontré sur l’évolution de la lombalgie. Le guide américain VA/DoD suggère l’acupuncture pour les formes chroniques, avec une recommandation faible.",
+        "en": "French guidance from HAS finds no proven effect on the course of low back pain. US guidance from VA/DoD makes a weak recommendation for acupuncture in chronic low back pain."
+      },
+      "sources": [
+        {
+          "title": "Integrative Medicine Research · PMID 37637183",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10448023/#tbl0002",
+          "edition": "2023",
+          "locator": {
+            "fr": "Tableau 2, recours aux antalgiques, acupuncture seule ou ajoutée aux soins non médicamenteux, comparaisons avec ces soins seuls, 172 et 52 participants",
+            "en": "Table 2, Analgesics use, acupuncture alone or added to non-pharmacological treatment versus that treatment alone, 172 and 52 participants"
+          }
+        },
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 7 · Approches non médicamenteuses, acupuncture et évolution de la lombalgie",
+            "en": "p. 7 · Non-drug approaches, acupuncture and course of low back pain"
+          }
+        },
+        {
+          "title": "VA/DoD · Low Back Pain, Provider Summary",
+          "url": "https://healthquality.va.gov/HEALTHQUALITY/guidelines/Pain/lbp/VADODLBPCPGProviderSummaryFinal508.pdf#page=10",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 10 · Recommandations 34–35, acupuncture, lombalgie chronique et aiguë",
+            "en": "p. 10 · Recommendations 34–35, acupuncture for chronic and acute low back pain"
+          }
+        }
+      ],
+      "studies": [
+        "analgesic-use"
+      ],
+      "date": "2026-12-29",
+      "revision": "c020490b337141330eac533ce49dc6dde4e5a3ddf88103c59c5e5774dae97ae0"
+    },
+    {
+      "id": "back-pain-sciatica-surgery",
+      "area": "back-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Sciatique par hernie discale, quand demander un avis chirurgical ?",
+        "en": "When should someone with sciatica from a herniated disc see a surgeon?"
+      },
+      "answer": {
+        "fr": "Une perte de force de la jambe, une insensibilité du périnée, des difficultés à uriner, des fuites d’urine ou de selles ou une douleur extrême malgré les antalgiques nécessitent une évaluation urgente.",
+        "en": "Loss of leg strength, numbness between the legs, difficulty passing urine, loss of bladder or bowel control or extreme pain despite painkillers require urgent assessment."
+      },
+      "action": {
+        "fr": "En dehors de l’urgence, demander un avis si la sciatique persiste, revient ou devient invalidante. Selon NICE, on peut discuter de libérer la racine nerveuse si les soins non chirurgicaux n’améliorent pas la douleur ou les capacités et si l’imagerie concorde avec les symptômes.",
+        "en": "Outside an emergency, seek a surgical opinion if sciatica persists, recurs or becomes disabling. NICE suggests considering surgery to relieve pressure on the nerve root if non-surgical care has not improved pain or function and imaging matches the symptoms."
+      },
+      "caution": {
+        "fr": "Expliquer que l’intervention vise surtout la douleur de jambe. Une douleur du bas du dos peut persister après l’opération.",
+        "en": "Explain that surgery mainly targets leg pain. Pain in the lower back may persist after the operation."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Sciatique et urgences",
+          "url": "https://www.ameli.fr/assure/sante/themes/sciatique/que-faire-quand-consulter",
+          "locator": {
+            "fr": "20 mars, signes justifiant une consultation en urgence",
+            "en": "20 March, signs requiring urgent assessment"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "Assurance Maladie · Traitement de la sciatique",
+          "url": "https://www.ameli.fr/assure/sante/themes/sciatique/consultation-traitement",
+          "edition": "2026",
+          "locator": {
+            "fr": "20 mars, indications opératoires et chirurgie de la hernie discale, urgences et suites",
+            "en": "20 March, indications for surgery and disc herniation surgery, emergencies and outcomes"
+          }
+        },
+        {
+          "title": "NICE · NG59",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK562933/?report=printable",
+          "edition": "2020",
+          "locator": {
+            "fr": "§ 1.3.8, décompression pour sciatique, symptômes et imagerie",
+            "en": "Section 1.3.8, spinal decompression for sciatica, symptoms and imaging"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "85d5df8599037d19359d6f334c4c29d7a59cdb79c71c91ae9a1ea3d68e906a82"
+    },
+    {
+      "id": "back-pain-lumbar-fusion",
+      "area": "back-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Pour une lombalgie chronique sans sciatique, que comparer avant d’envisager une fusion de vertèbres ?",
+        "en": "What should be compared before considering spinal fusion for chronic low back pain without sciatica?"
+      },
+      "answer": {
+        "fr": "Pour une lombalgie dégénérative liée aux disques ou aux petites articulations des vertèbres, la HAS indique que la fusion ne fait pas mieux qu’une rééducation intensive avec thérapie cognitive pour la douleur ou les capacités. Elle fait mieux que les soins sans rééducation intensive.",
+        "en": "In degenerative low back pain involving discs or facet joints, French guidance from HAS finds no advantage of spinal fusion over intensive rehabilitation with cognitive therapy for pain or function. It reports an advantage over care without intensive rehabilitation."
+      },
+      "action": {
+        "fr": "Revoir les soins essayés, l’avis spécialisé, les attentes et les risques. Discuter du programme intensif comme alternative.",
+        "en": "Review previous care, specialist assessment, expectations and risks. Discuss the intensive programme as an alternative."
+      },
+      "caution": {
+        "fr": "Cette comparaison exclut les douleurs de racine nerveuse, le glissement vertébral et le canal lombaire étroit. NICE réserve la fusion pour lombalgie aux essais randomisés.",
+        "en": "HAS excludes nerve root pain, vertebral slippage and narrowing of the spinal canal from this guidance. NICE restricts fusion for low back pain to randomised trials."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie chronique de l’adulte et chirurgie",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2016-03/fs_pertinence_chir-lombalgie.pdf#page=2",
+          "edition": "2015",
+          "locator": {
+            "fr": "p. 2 · Périmètre p. 1, indication opératoire et comparaison des résultats de l’arthrodèse p. 2",
+            "en": "p. 2 · Scope p. 1, surgical assessment and comparisons of spinal fusion outcomes p. 2"
+          }
+        },
+        {
+          "title": "NICE · NG59",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK562933/?report=printable",
+          "edition": "2020",
+          "locator": {
+            "fr": "§ 1.3.9, arthrodèse pour lombalgie",
+            "en": "Section 1.3.9, spinal fusion for low back pain"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "fc226653277f375ff3143369f1977dec76c4453dd71394500b2e3454d0bedeaa"
+    },
+    {
+      "id": "endometriosis-adolescent-referral",
+      "area": "endometriosis",
+      "need": "refer",
+      "question": {
+        "fr": "Une adolescente manque les cours à chaque période de règles douloureuses. Quand l’orienter pour une possible endométriose ?",
+        "en": "A teenager misses school every month because of painful periods. When should I refer her for suspected endometriosis?"
+      },
+      "answer": {
+        "fr": "Des absences scolaires qui reviennent avec les règles doivent faire envisager une endométriose. Au Royaume-Uni, le NICE recommande jusqu’à 17 ans inclus une orientation dès la suspicion, en gynécologie de l’adolescente ou dans un centre spécialisé en endométriose.",
+        "en": "When absences coincide with periods, consider endometriosis. In the UK, NICE recommends referral as soon as endometriosis is suspected in anyone aged 17 or younger, to a paediatric and adolescent gynaecology service or a specialist endometriosis centre."
+      },
+      "action": {
+        "fr": "Demander si la douleur du bas-ventre survient aussi hors des règles, avec des nausées, en urinant ou à la selle. Rechercher une endométriose chez une parente du premier degré. Organiser le bilan et l’orientation en parallèle.",
+        "en": "Ask about lower abdominal pain between periods, nausea and pain when passing urine or opening the bowels. Ask about endometriosis in first-degree relatives. Arrange assessment and referral in parallel."
+      },
+      "caution": {
+        "fr": "Les absences seules ne suffisent pas au diagnostic. Une échographie normale n’exclut pas la maladie.",
+        "en": "School absences alone cannot establish the diagnosis. A normal ultrasound scan does not rule out endometriosis."
+      },
+      "sources": [
+        {
+          "title": "ESHRE · Endometriosis",
+          "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_1.pdf#page=14",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 14–15 · R.70 à 72, antécédents, absentéisme et symptômes à l’adolescence",
+            "en": "pp. 14–15 · Recommendations 70–72, family history, school absence and symptoms in adolescents"
+          }
+        },
+        {
+          "title": "NICE · NG73, Endometriosis, version NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK604070/",
+          "edition": "2024",
+          "locator": {
+            "fr": "§§ 1.3.2, 1.5.1, 1.5.4 et 1.5.7 · Famille, bilan et orientation jusqu’à 17 ans",
+            "en": "Sections 1.3.2, 1.5.1, 1.5.4 and 1.5.7 · Family history, assessment and referral up to age 17"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "07dc90f9f1607a0470d10bd2b31ad18b3d1c5754ef417e058899982b9928821f"
+    },
+    {
+      "id": "endometriosis-renal-check",
+      "area": "endometriosis",
+      "need": "assess",
+      "question": {
+        "fr": "Une endométriose profonde vient d’être découverte. Faut-il vérifier les reins même sans plainte urinaire ?",
+        "en": "Deep endometriosis has just been found. Should I check the kidneys even without urinary symptoms?"
+      },
+      "answer": {
+        "fr": "Oui. Lors de la découverte d’une endométriose profonde du bassin, vérifier si les voies qui évacuent l’urine depuis les reins sont dilatées. La recommandation française prévoit de rechercher cette dilatation même en l’absence de plainte urinaire.",
+        "en": "Yes. When deep pelvic endometriosis is first detected, check for enlargement of the channels that drain urine from the kidneys. French guidance calls for this assessment even if the person has no urinary symptoms."
+      },
+      "action": {
+        "fr": "Relire le compte rendu du bilan échographique avec la patiente. Vérifier si une échographie des reins a été réalisée. Si une dilatation est décrite, demander un avis spécialisé pour évaluer son effet sur le rein.",
+        "en": "Review the ultrasound report with the patient. Check whether a kidney ultrasound was performed. If the report describes dilation, request a specialist assessment to determine how the kidney is affected."
+      },
+      "caution": {
+        "fr": "Une échographie pelvienne négative pour les tissus situés de chaque côté de l’utérus n’exclut pas une atteinte à cet endroit.",
+        "en": "A pelvic ultrasound showing no lesions in the tissue on either side of the uterus cannot exclude disease in that area."
+      },
+      "sources": [
+        {
+          "title": "HAS et CNGOF · Prise en charge de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=14",
+          "edition": "2017",
+          "locator": {
+            "fr": "p. 14–15 · Dilatation des voies urinaires dans l’endométriose pelvienne profonde et avis spécialisé",
+            "en": "pp. 14–15 · Urinary tract dilation in deep pelvic endometriosis and specialist review"
+          }
+        },
+        {
+          "title": "HAS · Imagerie et diagnostic de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-05/reco492_label_endometriose_imagerie_recommandations_ca.pdf#page=17",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 17 · R.37, compartiments latéraux et échographie rénale systématique lors du bilan échographique",
+            "en": "p. 17 · Recommendation 37, lateral compartments and routine kidney ultrasound during the ultrasound assessment"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "e45e74b51b9f243e21086499a0f2de8eba81ed612e25e131c36b94b828a36581"
+    },
+    {
+      "id": "endometriosis-laparoscopy",
+      "area": "endometriosis",
+      "need": "refer",
+      "question": {
+        "fr": "Les douleurs persistent malgré une imagerie normale. Faut-il une cœlioscopie pour rechercher une endométriose ?",
+        "en": "Pain persists despite normal imaging. Is a laparoscopy needed to look for endometriosis?"
+      },
+      "answer": {
+        "fr": "Pas systématiquement. Une échographie ou une IRM normale peut laisser passer des lésions superficielles. Si la suspicion persiste chez l’adulte, discuter avec l’équipe de gynécologie de l’intérêt d’une cœlioscopie, une opération qui permet d’examiner l’intérieur du bassin.",
+        "en": "Not routinely. Ultrasound or MRI can miss superficial lesions. If endometriosis is still suspected in an adult, discuss laparoscopy with a gynaecologist. This operation allows the surgeon to look inside the pelvis."
+      },
+      "action": {
+        "fr": "Préciser ce que l’intervention changerait pour les douleurs ou le bilan d’infertilité. Reprendre les traitements déjà tentés. Un échec ou l’impossibilité d’essayer un traitement peut peser dans la décision.",
+        "en": "Clarify what surgery would change for pain management or fertility assessment. Review previous treatments. A failed trial of treatment, or a situation where a trial is unsuitable, can influence the decision."
+      },
+      "caution": {
+        "fr": "Si l’imagerie montre déjà un kyste ovarien typique de l’endométriose (endométriome) ou des lésions profondes caractéristiques de la maladie, opérer uniquement pour confirmer le diagnostic est déconseillé.",
+        "en": "If imaging already shows an ovarian endometrioma or typical deep endometriosis lesions, French guidance advises against surgery solely to confirm the diagnosis."
+      },
+      "sources": [
+        {
+          "title": "HAS et CNGOF · Prise en charge de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=15",
+          "edition": "2017",
+          "locator": {
+            "fr": "p. 15 · § 3.4, indications et limites de la cœlioscopie diagnostique",
+            "en": "p. 15 · Section 3.4, indications and limits of diagnostic laparoscopy"
+          }
+        },
+        {
+          "title": "ESHRE · Endometriosis",
+          "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_1.pdf#page=9",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 9 · R.5 à 7 et discussion du traitement à l’essai ou de la cœlioscopie",
+            "en": "p. 9 · Recommendations 5–7 and discussion of empirical treatment versus laparoscopy"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "3190f76273b373457d914b763c1b0a94d2452770734698f930add0564b422d30"
+    },
+    {
+      "id": "endometriosis-saliva-test",
+      "area": "endometriosis",
+      "need": "assess",
+      "question": {
+        "fr": "Une patiente demande le test salivaire Endotest pour une possible endométriose. À qui le proposer en France ?",
+        "en": "A patient asks for the Endotest saliva test for suspected endometriosis. Who might qualify in France?"
+      },
+      "answer": {
+        "fr": "Ce test ne remplace pas l’imagerie initiale. En France, l’avis de la HAS concerne des symptômes très évocateurs et invalidants malgré une imagerie normale ou incertaine, par exemple des douleurs pelviennes intenses qui reviennent avec les règles.",
+        "en": "This test does not replace initial imaging. The French health authority assessed its use for highly suggestive, disabling symptoms despite normal or inconclusive imaging, such as severe pelvic pain recurring with periods."
+      },
+      "action": {
+        "fr": "Si la situation correspond, orienter la patiente vers un établissement participant pour vérifier son admissibilité et les conditions du forfait innovation, un financement temporaire sous conditions.",
+        "en": "If this fits the patient’s situation, refer her to a participating centre to check eligibility and access through France’s temporary innovation funding scheme."
+      },
+      "caution": {
+        "fr": "Les Hospices civils de Lyon indiquent un âge de 18 à 43 ans pour l’étude ENDOBEST. Ce seul critère ne garantit ni l’accès au test ni sa prise en charge.",
+        "en": "The Lyon study team reports an age range of 18 to 43 for the ENDOBEST study. Age alone guarantees neither access to the test nor coverage."
+      },
+      "sources": [
+        {
+          "title": "HAS · Avis 2024.0066/AC/SEAP sur Endotest",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-10/ac_2024_0066_fi_ziwig_endotest.pdf#page=1",
+          "edition": "2024",
+          "locator": {
+            "fr": "p. 1–2 · Avis du 17 octobre 2024, discordance entre symptômes et imagerie, prise en charge dérogatoire",
+            "en": "pp. 1–2 · Opinion of 17 October 2024, discordance between symptoms and imaging, conditional coverage"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Endométriose, symptômes et diagnostic",
+          "url": "https://www.ameli.fr/assure/sante/themes/endometriose/symptomes-diagnostic-evolution",
+          "edition": "2026",
+          "locator": {
+            "fr": "Rubrique « Ziwig Endotest® salivaire », pour qui, où le faire et prise en charge sous conditions",
+            "en": "Section on Ziwig Endotest, who may qualify, participating centres and conditional coverage"
+          }
+        },
+        {
+          "title": "Hospices civils de Lyon · Étude ENDOBEST",
+          "url": "https://recherche.chu-lyon.fr/experimentation-endotest-diagnostic-endometriose",
+          "edition": "2026",
+          "locator": {
+            "fr": "« Les HCL, un acteur clé de l’innovation depuis le début de l’étude » · Âge des participantes à ENDOBEST",
+            "en": "Section on the role of HCL from the start of the study · Age range in ENDOBEST"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "e21e72d8f023373ceba96679ade8c577f2aac49a55a0fc82ac9bd214e76fa8be"
+    },
+    {
+      "id": "endometriosis-nsaid-review",
+      "area": "endometriosis",
+      "need": "adapt",
+      "question": {
+        "fr": "Une adulte atteinte d’endométriose prend souvent de l’ibuprofène. Peut-elle le poursuivre au long cours ?",
+        "en": "An adult with endometriosis often takes ibuprofen. Is continuing it long term appropriate?"
+      },
+      "answer": {
+        "fr": "Les recommandations françaises déconseillent les anti-inflammatoires non stéroïdiens, comme l’ibuprofène, au long cours pour l’endométriose. Ils peuvent notamment provoquer des complications digestives et rénales.",
+        "en": "French guidance advises against long-term use of non-steroidal anti-inflammatory drugs, such as ibuprofen, for endometriosis. These medicines can cause serious stomach and kidney problems."
+      },
+      "action": {
+        "fr": "Faire préciser les prises, y compris sans ordonnance, le soulagement obtenu et ce que la douleur empêche encore de faire. Vérifier les antécédents d’ulcère, les autres traitements, notamment les anticoagulants, et une éventuelle grossesse.",
+        "en": "Ask how often the patient takes them, including over-the-counter products, how much they help and which activities pain still limits. Check for previous ulcers, other medicines, especially blood thinners, and possible pregnancy."
+      },
+      "caution": {
+        "fr": "Ne pas associer deux anti-inflammatoires non stéroïdiens. Si les douleurs persistent malgré un essai court, rediscuter les autres options et l’intérêt d’un avis spécialisé.",
+        "en": "Do not combine two non-steroidal anti-inflammatory drugs. If a short trial gives insufficient relief, review other options and consider referral for further assessment."
+      },
+      "sources": [
+        {
+          "title": "HAS et CNGOF · Prise en charge de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=23",
+          "edition": "2017",
+          "locator": {
+            "fr": "p. 23 · § 6.1, anti-inflammatoires au long cours et risques gastriques et rénaux",
+            "en": "p. 23 · Section 6.1, long-term anti-inflammatory treatment and stomach and kidney risks"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Bien utiliser les anti-inflammatoires non stéroïdiens",
+          "url": "https://www.ameli.fr/assure/sante/medicaments/utiliser-recycler-medicaments/utiliser-anti-inflammatoires",
+          "edition": "2026",
+          "locator": {
+            "fr": "Rubriques sur les contre-indications, la grossesse et la prise des anti-inflammatoires non stéroïdiens",
+            "en": "Sections on contraindications, pregnancy and taking non-steroidal anti-inflammatory drugs"
+          }
+        },
+        {
+          "title": "NICE · NG73, Endometriosis, version NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK604070/",
+          "edition": "2024",
+          "locator": {
+            "fr": "§§ 1.4.1 à 1.4.3 · Bénéfices, risques et réévaluation après un essai court",
+            "en": "Sections 1.4.1–1.4.3 · Benefits, risks and reassessment after a short trial"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "4a16305496c7afca9bb326e188f8b58eb70bf2020804793cf5804f61b9d5d4f2"
+    },
+    {
+      "id": "endometriosis-incidental-finding",
+      "area": "endometriosis",
+      "need": "treat",
+      "question": {
+        "fr": "Une endométriose est découverte par hasard pendant une opération chez une adulte sans symptômes. Faut-il la traiter ?",
+        "en": "Endometriosis is found by chance during surgery in an adult without symptoms. Does it need treatment?"
+      },
+      "answer": {
+        "fr": "En l’absence de douleurs pelviennes et d’infertilité, cette découverte ne justifie pas à elle seule un traitement. La société européenne ESHRE déconseille de retirer ou détruire systématiquement ces lésions pendant l’intervention.",
+        "en": "In the absence of pelvic pain and infertility, this finding alone does not warrant treatment. The European society ESHRE advises against routinely removing or destroying these lesions during the operation."
+      },
+      "action": {
+        "fr": "Expliquer à la patiente ce qui a été trouvé. Vérifier avec elle l’absence de symptômes et ses besoins de contraception. Sans demande de contraception, la HAS ne recommande pas de traitement hormonal pour cette découverte.",
+        "en": "Explain what was found. Check with the patient that she has no symptoms and ask about contraception. If contraception is not requested, French guidance does not recommend hormone treatment for this finding."
+      },
+      "caution": {
+        "fr": "Une surveillance par échographie peut se discuter selon l’ESHRE. Les données sur son intérêt sont très limitées. Cette situation diffère du suivi après traitement d’une forme douloureuse.",
+        "en": "ESHRE suggests that ultrasound monitoring may be considered. Evidence of its benefit is very limited. This situation differs from follow-up after treatment of painful disease."
+      },
+      "sources": [
+        {
+          "title": "HAS et CNGOF · Prise en charge de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=18",
+          "edition": "2017",
+          "locator": {
+            "fr": "p. 18 · § 5, endométriose asymptomatique et demande de contraception",
+            "en": "p. 18 · Section 5, asymptomatic endometriosis and requests for contraception"
+          }
+        },
+        {
+          "title": "ESHRE · Endometriosis",
+          "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_1.pdf#page=17",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 17 · R.97 à 100, découverte fortuite, information et surveillance",
+            "en": "p. 17 · Recommendations 97–100, incidental findings, counselling and monitoring"
+          }
+        },
+        {
+          "title": "ESHRE · Endometriosis",
+          "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_1.pdf#page=154",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 154–156 · Chapitre VIII, définition et incertitude sur la surveillance",
+            "en": "pp. 154–156 · Chapter VIII, definition and uncertainty about monitoring"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "f18d7bcb6710843c8237cb973355be5cb6225200c025ec23bcff4b6926d7df13"
+    },
+    {
+      "id": "endometriosis-postoperative-prevention",
+      "area": "endometriosis",
+      "need": "treat",
+      "question": {
+        "fr": "Après une opération pour un endométriome de l’ovaire, comment prévenir une récidive selon le projet de grossesse ?",
+        "en": "After surgery for an ovarian endometrioma, how do pregnancy plans affect the choice of treatment to prevent recurrence?"
+      },
+      "answer": {
+        "fr": "Si la patiente ne cherche pas à concevoir maintenant, discuter d’un traitement hormonal prolongé pour réduire le risque de retour du kyste lié à l’endométriose et des douleurs.",
+        "en": "If the patient is not trying to conceive now, discuss longer-term hormone treatment to reduce the risk of the ovarian cyst and endometriosis-related pain returning."
+      },
+      "action": {
+        "fr": "Revoir avec elle ses préférences et les contre-indications. Une contraception combinant œstrogène et progestatif est une option. Réévaluer sa tolérance et le projet de grossesse.",
+        "en": "Discuss her preferences and any contraindications. Combined oestrogen and progestogen contraception is one option. Review tolerability and whether her pregnancy plans have changed."
+      },
+      "caution": {
+        "fr": "Si elle cherche à concevoir, ce traitement n’augmente pas les chances de grossesse spontanée. La revue liée compare les hormones à un placebo ou à une surveillance au moins douze mois après chirurgie conservant au moins un ovaire. Le bénéfice global sur les récidives reste incertain pour les seuls endométriomes.",
+        "en": "For patients trying to conceive, this treatment does not improve the chance of spontaneous pregnancy. The linked review compares hormones with placebo or observation at least twelve months after surgery preserving at least one ovary. The overall reduction in recurrence remains uncertain for endometriomas alone."
+      },
+      "sources": [
+        {
+          "title": "HAS et CNGOF · Prise en charge de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=20",
+          "edition": "2017",
+          "locator": {
+            "fr": "p. 20 · § 5.5 et 5.5.1, prévention des récidives après chirurgie et tolérance",
+            "en": "p. 20 · Sections 5.5 and 5.5.1, preventing recurrence after surgery and tolerability"
+          }
+        },
+        {
+          "title": "ESHRE · Endometriosis",
+          "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_1.pdf#page=14",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 14 · R.66, traitement prolongé après chirurgie d’un endométriome en l’absence de projet immédiat",
+            "en": "p. 14 · Recommendation 66, long-term treatment after endometrioma surgery when not seeking immediate conception"
+          }
+        },
+        {
+          "title": "NICE · NG73, Endometriosis, version NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK604070/",
+          "edition": "2024",
+          "locator": {
+            "fr": "§ 1.10.4 · Traitement hormonal et chances de grossesse spontanée",
+            "en": "Section 1.10.4 · Hormonal treatment and spontaneous pregnancy rates"
+          }
+        },
+        {
+          "title": "Zakhari et coll. · Endometriosis recurrence following post-operative hormonal suppression",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7781224/pdf/#page=7",
+          "edition": "2020",
+          "locator": {
+            "fr": "PDF p. 7 · Analyse par type de lésion, sous-groupe endométriome, 6 études",
+            "en": "PDF p. 7 · Analysis by lesion type, endometrioma subgroup, 6 studies"
+          }
+        }
+      ],
+      "studies": [
+        "hormonal-suppression"
+      ],
+      "date": "2026-12-29",
+      "revision": "91c7a36df91462d8f3bd90c3037c24ea2008a9ca0386c73af0325aaf3cc61d7f"
+    },
+    {
+      "id": "chronic-pain-knee-infection",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Un genou arthrosique devient chaud et gonflé. Peut-on attendre en l’absence de fièvre ?",
+        "en": "A knee with osteoarthritis becomes hot and swollen. Can assessment wait if there is no fever?"
+      },
+      "answer": {
+        "fr": "Une infection articulaire reste possible sans fièvre. Devant un genou douloureux, chaud et gonflé sans traumatisme, la suspecter et organiser en urgence une évaluation spécialisée. Ne pas attendre les résultats de la prise de sang ou de l’imagerie.",
+        "en": "Joint infection is possible even without fever. Suspect infection in a hot, swollen, painful knee without trauma and arrange urgent specialist assessment. Do not wait for blood test or imaging results."
+      },
+      "action": {
+        "fr": "Chez l’adulte sans prothèse du genou, signaler notamment un geste récent sur le genou ou une baisse des défenses immunitaires. La HAS prévoit en urgence une ponction articulaire et des prélèvements de sang pour culture avant les antibiotiques.",
+        "en": "In adults without a knee replacement, flag recent knee procedures or reduced immunity. French guidance calls for urgent sampling of joint fluid and blood cultures before antibiotics."
+      },
+      "caution": {
+        "fr": "En cas de sepsis ou de choc septique, l’équipe doit commencer les antibiotiques au plus vite selon le protocole d’urgence.",
+        "en": "In sepsis or septic shock, the team must start antibiotics as soon as possible under the emergency protocol."
+      },
+      "sources": [
+        {
+          "title": "HAS · Gonalgie non traumatique chez l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-06/app_445_fiche_imagerie_gonalgie_non_trauma_mel_2022-06-24_12-03-4_460.pdf#page=4",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 4 · Éliminer une arthrite septique, conduite et encadré 1",
+            "en": "p. 4 · Ruling out septic arthritis, urgent action and box 1"
+          }
+        },
+        {
+          "title": "EBJIS · SANJO",
+          "url": "https://jbji.copernicus.org/articles/8/29/2023/",
+          "edition": "2023",
+          "locator": {
+            "fr": "Questions 1–3 et 12 · Fièvre, ponction et urgence en cas de sepsis",
+            "en": "Questions 1–3 and 12 · Fever, aspiration and urgency in sepsis"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "74d6bda7847ee5cc14cef03bdac6ce796f6ef799aec5778a037795c4ebee4cce"
+    },
+    {
+      "id": "chronic-pain-knee-first-xray",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Première douleur du genou sans traumatisme chez l’adulte, faut-il une radio ?",
+        "en": "First episode of knee pain without injury in an adult. Is an X-ray needed?"
+      },
+      "answer": {
+        "fr": "En France, si l’examen oriente vers l’articulation et qu’une infection n’est pas suspectée, la HAS recommande des radiographies en premier, y compris si l’on pense à une arthrose.",
+        "en": "In France, if the examination suggests a joint problem and infection is not suspected, HAS recommends X-rays first, including when osteoarthritis is suspected."
+      },
+      "action": {
+        "fr": "Pour ce premier bilan, prévoir des clichés des deux genoux, au moins de face et de profil en charge. La HAS déconseille l’IRM d’emblée.",
+        "en": "For this initial assessment, arrange X-rays of both knees, including at least front and side views while standing. HAS advises against starting with MRI."
+      },
+      "caution": {
+        "fr": "Au Royaume-Uni, dès 45 ans, NICE retient un diagnostic clinique sans imagerie si la douleur est liée à l’activité et la raideur matinale absente ou limitée à 30 minutes, sauf signes atypiques ou autre diagnostic envisagé.",
+        "en": "In the UK, NICE diagnoses typical osteoarthritis clinically without imaging from age 45 with activity-related pain and morning stiffness absent or lasting at most 30 minutes, unless features are atypical or another diagnosis is suspected."
+      },
+      "sources": [
+        {
+          "title": "HAS · Gonalgie non traumatique chez l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-06/app_445_fiche_imagerie_gonalgie_non_trauma_mel_2022-06-24_12-03-4_460.pdf#page=5",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 5 · Premier épisode ou douleur inhabituelle, atteinte articulaire",
+            "en": "p. 5 · First episode or unusual pain of suspected joint origin"
+          }
+        },
+        {
+          "title": "NICE · NG226, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable",
+          "edition": "2022",
+          "locator": {
+            "fr": "§§ 1.1.1–2 · Diagnostic clinique de l’arthrose et exceptions",
+            "en": "§§ 1.1.1–2 · Clinical diagnosis of osteoarthritis and exceptions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "c80a034f8b084b789c81ab007aaffd7006e3b2d2dffc10cdf2172837167f9328"
+    },
+    {
+      "id": "chronic-pain-hip-diagnosis",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Une douleur ressentie au genou peut-elle venir d’une arthrose de la hanche ?",
+        "en": "Could knee pain be coming from hip osteoarthritis?"
+      },
+      "answer": {
+        "fr": "Oui, plus rarement que la douleur du pli de l’aine qui peut descendre dans la cuisse. Une hanche arthrosique peut donner une douleur ressentie au genou, même si ce dernier est sain.",
+        "en": "Yes. This is less common than pain in the groin that can spread into the thigh. Pain from hip osteoarthritis can be felt at the knee even when that knee is healthy."
+      },
+      "action": {
+        "fr": "Demander quelle distance la personne peut parcourir sans douleur et si elle peine à monter les escaliers ou à enfiler ses chaussettes. Observer la marche puis examiner les deux hanches, leur mobilité et les mouvements douloureux.",
+        "en": "Ask how far the person can walk without pain and whether stairs or putting on socks are difficult. Watch them walk, then examine both hips for restricted movement and pain on movement."
+      },
+      "caution": {
+        "fr": "La localisation seule ne suffit pas. L’Assurance Maladie décrit la radiographie des deux hanches pour confirmer l’arthrose après l’examen.",
+        "en": "Pain location alone is insufficient. French health insurance information describes X-rays of both hips to confirm osteoarthritis following examination."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Diagnostic de l’arthrose de hanche",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-hanche/symptomes-diagnostic",
+          "edition": "2024",
+          "locator": {
+            "fr": "Symptômes, gêne ressentie, examen des deux hanches et radiographies",
+            "en": "Symptoms, functional limitations, examination of both hips and X-rays"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "2454e052c3361cad25b76eb6a49970a51b57169001fe4726478f59f2d4cfdb1e"
+    },
+    {
+      "id": "chronic-pain-knee-nsaids",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Arthrose du genou, faut-il essayer un gel anti-inflammatoire avant les comprimés ?",
+        "en": "For knee osteoarthritis, should an anti-inflammatory gel be tried before tablets?"
+      },
+      "answer": {
+        "fr": "Lorsqu’un anti-inflammatoire non stéroïdien est envisagé, NICE propose la voie locale en premier pour le genou. Le guide américain privilégie aussi cette voie, sous conditions.",
+        "en": "When considering a non-steroidal anti-inflammatory drug for the knee, NICE recommends a topical treatment first. The American guideline also conditionally favours topical over oral treatment."
+      },
+      "action": {
+        "fr": "Si elle est inadaptée ou inefficace, vérifier avant d’envisager une prise orale les autres médicaments, l’âge, une grossesse éventuelle et les risques digestifs, rénaux, hépatiques et cardiovasculaires. NICE prévoit aussi une protection de l’estomac.",
+        "en": "If this is unsuitable or ineffective, review other medicines, age, possible pregnancy, and risks to the stomach, kidneys, liver and cardiovascular system before considering tablets. NICE also recommends stomach protection."
+      },
+      "caution": {
+        "fr": "Ne pas associer plusieurs anti-inflammatoires non stéroïdiens. En France, pour ces douleurs, ils sont contre-indiqués dès le début du sixième mois de grossesse, même en gel. Éviter toute automédication pendant la grossesse.",
+        "en": "Do not combine non-steroidal anti-inflammatory drugs. In France they are contraindicated for this pain from the start of the sixth month of pregnancy, even as gels. Avoid self-medication throughout pregnancy."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG226, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable",
+          "edition": "2022",
+          "locator": {
+            "fr": "§§ 1.4.1–4 · Voie locale, voie orale et protection digestive",
+            "en": "§§ 1.4.1–4 · Topical and oral use and gastroprotection"
+          }
+        },
+        {
+          "title": "American College of Rheumatology · Synthèse des recommandations",
+          "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf#page=2",
+          "edition": "2026",
+          "locator": {
+            "fr": "p. 2 · Pharmacologic Approaches · Préférence conditionnelle pour la voie locale au genou",
+            "en": "p. 2 · Pharmacologic Approaches · Conditional preference for topical use in knee osteoarthritis"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Anti-inflammatoires non stéroïdiens",
+          "url": "https://www.ameli.fr/assure/sante/medicaments/utiliser-recycler-medicaments/utiliser-anti-inflammatoires",
+          "edition": "2026",
+          "locator": {
+            "fr": "Anti-inflammatoires et grossesse, puis précautions lors de la prise",
+            "en": "Anti-inflammatory drugs and pregnancy, then precautions for use"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b414448d7ddf4c30461db01f897a297c86d9c8afca5c49027b882660b44a8e70"
+    },
+    {
+      "id": "chronic-pain-joint-steroid-injection",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Arthrose du genou ou de la hanche, quand discuter une infiltration de corticoïde et pour combien de temps ?",
+        "en": "When might a steroid injection help knee or hip osteoarthritis, and how long could relief last?"
+      },
+      "answer": {
+        "fr": "NICE propose de discuter une injection de corticoïde dans l’articulation si les autres médicaments sont inefficaces ou inadaptés, ou pour faciliter les exercices de rééducation. Le soulagement attendu est bref, de deux à dix semaines.",
+        "en": "NICE suggests considering a steroid injection into the joint if other medicines are ineffective or unsuitable, or to help the person do therapeutic exercises. Expected pain relief is short term, lasting two to ten weeks."
+      },
+      "action": {
+        "fr": "Préciser le bénéfice attendu avec la personne. Pour la hanche, le guide américain recommande fortement de guider le geste par échographie, avec un faible niveau de preuve.",
+        "en": "Clarify the expected benefit with the person. For the hip, the American guideline strongly recommends ultrasound guidance for the injection, based on low-certainty evidence."
+      },
+      "caution": {
+        "fr": "Devant un gonflement récent du genou, établir le diagnostic et écarter les contre-indications avant toute infiltration de corticoïde.",
+        "en": "If the knee has recently become swollen, establish the diagnosis and rule out contraindications before any steroid injection."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG226, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable",
+          "edition": "2022",
+          "locator": {
+            "fr": "§ 1.4.10 · Indications et durée du soulagement",
+            "en": "§ 1.4.10 · When to consider an injection and duration of relief"
+          }
+        },
+        {
+          "title": "American College of Rheumatology · Synthèse des recommandations",
+          "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf#page=2",
+          "edition": "2026",
+          "locator": {
+            "fr": "p. 2 · Pharmacologic Approaches · Injections de corticoïdes et guidage pour la hanche",
+            "en": "p. 2 · Pharmacologic Approaches · Steroid injections and ultrasound guidance for the hip"
+          }
+        },
+        {
+          "title": "EULAR · Traitements intra-articulaires",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8458067/",
+          "edition": "2021",
+          "locator": {
+            "fr": "Tableau 2 · Gonflement aigu ou récent du genou",
+            "en": "Table 2 · Acute or recent onset swelling of the knee"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "8f0ddde38520e2b075c77e6b9caf42ec602b149339e70cc8b923e7f3cdfbf68b"
+    },
+    {
+      "id": "chronic-pain-joint-hyaluronate",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Que répondre à une personne qui demande une injection d’acide hyaluronique pour son arthrose du genou ?",
+        "en": "How should a request for a hyaluronic acid injection for knee osteoarthritis be addressed?"
+      },
+      "answer": {
+        "fr": "Pour le genou, la Société française de rhumatologie considère cette injection comme une option pour les symptômes ou la fonction. L’Assurance Maladie précise qu’elle ne modifie pas la structure du cartilage et ne la rembourse pas.",
+        "en": "For knee osteoarthritis, the French Society of Rheumatology considers this injection an option for symptoms or function. French health insurance states that the injection does not change cartilage structure and is not reimbursed."
+      },
+      "action": {
+        "fr": "Expliquer les avis divergents avant de décider. Au Royaume-Uni, NICE déconseille ces injections. Aux États-Unis, le guide de 2026 se prononce aussi contre leur utilisation, avec une recommandation conditionnelle.",
+        "en": "Explain the differences in guidance before deciding. In the UK, NICE advises against these injections. In the US, the 2026 guideline also recommends against them, but the recommendation is conditional."
+      },
+      "caution": {
+        "fr": "La position française citée concerne le genou. Le guide américain émet aussi un avis défavorable conditionnel pour la hanche.",
+        "en": "The French position cited here concerns the knee. The US guideline also makes a conditional recommendation against these injections for the hip."
+      },
+      "sources": [
+        {
+          "title": "Société française de rhumatologie · PMID 32931933",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32931933/",
+          "edition": "2020",
+          "locator": {
+            "fr": "Résumé, résultats · Objectifs généraux et injections pour le genou",
+            "en": "Abstract, Results · General aims and injections for knee osteoarthritis"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Traitement de l’arthrose du genou",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-genou/traitement-medical-chirurgical",
+          "edition": "2026",
+          "locator": {
+            "fr": "Traitement médical · Acide hyaluronique, cartilage et remboursement",
+            "en": "Medical treatment · Hyaluronic acid, cartilage and reimbursement"
+          }
+        },
+        {
+          "title": "NICE · NG226, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable",
+          "edition": "2022",
+          "locator": {
+            "fr": "§ 1.4.9 · Injections d’acide hyaluronique",
+            "en": "§ 1.4.9 · Hyaluronan injections"
+          }
+        },
+        {
+          "title": "American College of Rheumatology · Synthèse des recommandations",
+          "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf#page=3",
+          "edition": "2026",
+          "locator": {
+            "fr": "p. 3 · Acide hyaluronique intra-articulaire · Genou et hanche",
+            "en": "p. 3 · Intra-articular hyaluronic acid · Knee and hip"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "af3d6150c27acb0cfb2d86ed154445c7b77dc73c716be1127ba8ee4de1fe87d2"
+    },
+    {
+      "id": "bowel-calprotectin-review",
+      "area": "bowel",
+      "need": "adapt",
+      "question": {
+        "fr": "Calprotectine fécale légèrement élevée, faut-il conclure à une maladie inflammatoire chronique de l’intestin (MICI) plutôt qu’à un intestin irritable ?",
+        "en": "Stool calprotectin is slightly raised. Does this mean inflammatory bowel disease rather than irritable bowel syndrome?"
+      },
+      "answer": {
+        "fr": "Ce résultat isolé ne tranche pas. La calprotectine signale une inflammation possible. Une infection ou certains médicaments, notamment les anti-inflammatoires non stéroïdiens, peuvent aussi l’augmenter.",
+        "en": "This result alone cannot settle the diagnosis. Calprotectin may signal inflammation, but infection and certain medicines, including non-steroidal anti-inflammatory drugs, can also raise it."
+      },
+      "action": {
+        "fr": "Chez un adulte avec diarrhée chronique, vérifier les limites du laboratoire. Pour un résultat intermédiaire sans signe d’alerte, le guide britannique propose de répéter le dosage puis de demander un avis spécialisé si l’élévation persiste.",
+        "en": "In an adult with chronic diarrhoea, check the laboratory’s reference range. For a borderline result without warning signs, British guidance suggests repeating the test and referring for specialist assessment if it remains raised."
+      },
+      "caution": {
+        "fr": "Une valeur très élevée justifie un avis spécialisé urgent. La HAS a évalué ce test chez les moins de 50 ans sans signe d’alerte ni hausse de la protéine C réactive dans le sang.",
+        "en": "A very high result warrants urgent referral. The French health authority assessed this test in people under 50 without warning signs or raised blood C-reactive protein."
+      },
+      "sources": [
+        {
+          "title": "HAS · Calprotectine fécale dans les troubles digestifs chroniques",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2020-06/rapport_calprotectine_troubles_digestifs.pdf#page=1",
+          "edition": "2020",
+          "locator": {
+            "fr": "p. 1 et 4 · Population étudiée et caractère non spécifique du marqueur",
+            "en": "pp. 1 and 4 · Population assessed and non-specific nature of the marker"
+          }
+        },
+        {
+          "title": "HAS · Calprotectine fécale dans les troubles digestifs chroniques",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2020-06/rapport_calprotectine_troubles_digestifs.pdf#page=9",
+          "edition": "2020",
+          "locator": {
+            "fr": "p. 9–10 · Avis de la HAS, bénéfice envisagé et limites des données comparatives",
+            "en": "pp. 9–10 · HAS opinion, potential benefit and limits of comparative evidence"
+          }
+        },
+        {
+          "title": "British Society of Gastroenterology · Irritable bowel syndrome",
+          "url": "https://bspghan.org.uk/wp-content/uploads/2023/01/bsg-guideline-ibs.pdf#page=8",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 8 · Calprotectine fécale, valeurs intermédiaires, nouveau dosage et orientation",
+            "en": "p. 8 · Faecal calprotectin, borderline results, repeat testing and referral"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b33789bbab844db24d246828c5c278fffd0d4f39a6dce22a0f7c44ff596972a3"
+    },
+    {
+      "id": "bowel-microscopic-colitis",
+      "area": "bowel",
+      "need": "refer",
+      "question": {
+        "fr": "Une diarrhée très liquide réveille un adulte suivi pour intestin irritable. Une coloscopie d’aspect normal suffit-elle à rassurer ?",
+        "en": "An adult with irritable bowel syndrome wakes at night with watery diarrhoea. Is a normal-looking colonoscopy reassuring enough?"
+      },
+      "answer": {
+        "fr": "Non. Une diarrhée aqueuse persistante, même sans sang, peut révéler une colite microscopique. Cette inflammation du côlon passe parfois inaperçue à l’œil nu pendant la coloscopie.",
+        "en": "No. Persistent watery diarrhoea, even without blood, can be a sign of microscopic colitis. This inflammation of the colon can be invisible to the naked eye during colonoscopy."
+      },
+      "action": {
+        "fr": "Relire le compte rendu pour vérifier si des prélèvements ont été faits dans le côlon droit et gauche. Demander un avis gastro-entérologique. Signaler les épisodes nocturnes, une maladie auto-immune ou la prise d’anti-inflammatoires non stéroïdiens.",
+        "en": "Check the report for biopsies from both the right and left colon. Request gastroenterology assessment. Mention night-time symptoms, any autoimmune disease and use of non-steroidal anti-inflammatory medicines."
+      },
+      "caution": {
+        "fr": "Le diagnostic repose sur l’examen des prélèvements au microscope. Cette recherche ciblée ne justifie pas une coloscopie systématique chez tous les adultes ayant un intestin irritable.",
+        "en": "Diagnosis depends on examining the tissue samples under a microscope. This targeted investigation does not mean everyone with irritable bowel syndrome needs a colonoscopy."
+      },
+      "sources": [
+        {
+          "title": "British Society of Gastroenterology · Irritable bowel syndrome",
+          "url": "https://bspghan.org.uk/wp-content/uploads/2023/01/bsg-guideline-ibs.pdf#page=1",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 1 · Diagnostic, diarrhée atypique et facteurs de risque de colite microscopique",
+            "en": "p. 1 · Diagnosis, atypical diarrhoea and risk factors for microscopic colitis"
+          }
+        },
+        {
+          "title": "British Society of Gastroenterology · Chronic diarrhoea in adults, 3rd edition",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6204957/",
+          "edition": "2018",
+          "locator": {
+            "fr": "Résumé, « Common disorders » et § 5.2 · Biopsies droite et gauche et colite microscopique",
+            "en": "Summary, Common disorders, and section 5.2 · Right and left colon biopsies and microscopic colitis"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "d39489f583644b6f3e90f84a28c02bcf192a490a0e5a3c073ff9bf233f98a102"
+    },
+    {
+      "id": "bowel-bile-acid-diarrhoea",
+      "area": "bowel",
+      "need": "assess",
+      "question": {
+        "fr": "Une diarrhée persiste après l’ablation de la vésicule biliaire. Faut-il revoir le diagnostic d’intestin irritable ?",
+        "en": "Diarrhoea persists after gallbladder removal. Should the diagnosis of irritable bowel syndrome be reconsidered?"
+      },
+      "answer": {
+        "fr": "Oui. Chez l’adulte, une diarrhée liée aux acides biliaires peut ressembler à un intestin irritable avec diarrhée. Une opération de la vésicule biliaire est un indice à rechercher.",
+        "en": "Yes. In adults, bile acid diarrhoea can resemble irritable bowel syndrome with diarrhoea. Previous gallbladder removal is a reason to consider this possibility."
+      },
+      "action": {
+        "fr": "Préciser quand les troubles ont commencé et s’ils réveillent la personne la nuit. Discuter avec le gastro-entérologue d’un examen ciblé. Le guide britannique cite une scintigraphie appelée SeHCAT ou un dosage sanguin à jeun appelé C4, selon leur disponibilité.",
+        "en": "Ask when symptoms started and whether they wake the person at night. Discuss targeted testing with a gastroenterologist. British guidance describes a scan called SeHCAT or a fasting blood test called C4, depending on local availability."
+      },
+      "caution": {
+        "fr": "L’opération ne prouve pas la cause. Les données ne suffisent pas pour remplacer ce bilan par un traitement d’essai. Si la diarrhée persiste malgré les soins, rechercher aussi une autre explication.",
+        "en": "Prior surgery does not prove the cause. Evidence is insufficient to replace testing with a trial of treatment. If diarrhoea persists despite care, also look for other causes."
+      },
+      "sources": [
+        {
+          "title": "British Society of Gastroenterology · Irritable bowel syndrome",
+          "url": "https://bspghan.org.uk/wp-content/uploads/2023/01/bsg-guideline-ibs.pdf#page=1",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 1–2 · Diagnostic, diarrhée nocturne ou antécédent de cholécystectomie",
+            "en": "pp. 1–2 · Diagnosis, nocturnal diarrhoea or previous cholecystectomy"
+          }
+        },
+        {
+          "title": "British Society of Gastroenterology · Chronic diarrhoea in adults, 3rd edition",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6204957/",
+          "edition": "2018",
+          "locator": {
+            "fr": "Résumé, « Common disorders » et § 5.1 · Diarrhée aux acides biliaires, SeHCAT et C4 à jeun",
+            "en": "Summary, Common disorders, and section 5.1 · Bile acid diarrhoea, SeHCAT and fasting C4"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "ed4ba839a4c54d3db19e5dcbb7558179d35ca44c4b0ba500580bbffc1093b918"
+    },
+    {
+      "id": "bowel-restrictive-diet-risk",
+      "area": "bowel",
+      "need": "assess",
+      "question": {
+        "fr": "Un adulte qui souffre d’intestin irritable évite déjà beaucoup d’aliments. Faut-il en supprimer davantage ?",
+        "en": "An adult with irritable bowel syndrome already avoids many foods. Should they cut out more?"
+      },
+      "answer": {
+        "fr": "Avant toute nouvelle restriction, vérifier ce que la personne mange encore. Si elle risque de se dénutrir, a du mal à se procurer assez de nourriture ou présente un trouble du comportement alimentaire, un régime restrictif est mal adapté.",
+        "en": "Before suggesting further restrictions, ask what the person still eats. A restrictive diet is a poor fit if they are at risk of malnutrition, have difficulty getting enough food or have an eating disorder."
+      },
+      "action": {
+        "fr": "Dresser ensemble la liste des aliments écartés. Demander quels symptômes surviennent après les repas et ce qui a réellement changé depuis les exclusions. Solliciter un diététicien connaissant les troubles digestifs.",
+        "en": "Review the foods already excluded. Ask which symptoms follow meals and what has actually improved since the exclusions. Involve a dietitian experienced in digestive conditions."
+      },
+      "caution": {
+        "fr": "Si un essai alimentaire reste pertinent, convenir à l’avance de sa durée et du bénéfice attendu. En l’absence d’amélioration, abandonner cet essai et revoir les options.",
+        "en": "If a dietary trial is still appropriate, agree on its duration and the expected benefit beforehand. If symptoms do not improve, stop the trial and review other options."
+      },
+      "sources": [
+        {
+          "title": "American Gastroenterological Association · The role of diet in irritable bowel syndrome",
+          "url": "https://www.sigeitalia.it/multimedia/files/attivita-scientifica/linee-guida/nutrizione/agaclinicalpracticeupdateontheroleofdietiirritablebowel-syndrome-expert-review.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Avis d’experts 1 à 3 · Histoire alimentaire, accès à l’alimentation, dénutrition et arrêt d’un essai sans effet",
+            "en": "Best Practice Advice 1–3 · Dietary history, food insecurity, malnutrition and stopping an ineffective trial"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "d3bf49e73560799d89620387ec007f8b0e2c35e21988f013b5c91c9debc6e385"
+    },
+    {
+      "id": "bowel-pain-neuromodulators",
+      "area": "bowel",
+      "need": "treat",
+      "question": {
+        "fr": "Pourquoi discuter un antidépresseur contre des douleurs persistantes d’intestin irritable chez un adulte sans dépression ?",
+        "en": "Why discuss an antidepressant for persistent irritable bowel pain in an adult without depression?"
+      },
+      "answer": {
+        "fr": "Certains antidépresseurs, appelés tricycliques, peuvent atténuer la douleur en agissant sur les signaux entre l’intestin et le cerveau. Ils peuvent se discuter en deuxième intention si les premières mesures ne suffisent pas.",
+        "en": "Some antidepressants, called tricyclics, may reduce pain by changing how the gut and brain exchange signals. They may be considered as a second option when initial measures have not helped enough."
+      },
+      "action": {
+        "fr": "Préciser que l’objectif est digestif. Avant de décider, discuter notamment de la somnolence, de la sécheresse de la bouche et du risque d’aggraver une constipation. Vérifier les contre-indications cardiaques.",
+        "en": "Explain that the aim is to relieve bowel symptoms. Discuss drowsiness, dry mouth and the risk of worsening constipation before deciding. Check for heart conditions that rule out their use."
+      },
+      "caution": {
+        "fr": "La revue liée compare plusieurs familles d’antidépresseurs à un placebo pendant au moins quatre semaines. Son résultat sur l’ensemble des symptômes ne prédit pas le soulagement individuel de la douleur.",
+        "en": "The linked review compares several classes of antidepressants with placebo over at least four weeks. Its result for overall symptoms cannot predict pain relief for an individual."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Intestin irritable, consultation et traitement",
+          "url": "https://www.ameli.fr/assure/sante/themes/syndrome-intestin-irritable/consultation-medicale-traitement",
+          "edition": "2025",
+          "locator": {
+            "fr": "« Quels médicaments pour être soulagé » · Douleurs persistantes, deuxième intention",
+            "en": "Section on medicines for symptom relief · Persistent pain and second-line treatment"
+          }
+        },
+        {
+          "title": "American College of Gastroenterology · Management of irritable bowel syndrome",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=20",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 20 · R.23, tricycliques, symptômes globaux et mécanismes possibles sur la douleur",
+            "en": "p. 20 · Recommendation 23, tricyclics, global symptoms and proposed pain mechanisms"
+          }
+        },
+        {
+          "title": "American College of Gastroenterology · Management of irritable bowel syndrome",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=12",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 12 · Tableau 7, effets indésirables et restrictions cardiaques",
+            "en": "p. 12 · Table 7, side effects and cardiac restrictions"
+          }
+        },
+        {
+          "title": "British Society of Gastroenterology · Irritable bowel syndrome",
+          "url": "https://bspghan.org.uk/wp-content/uploads/2023/01/bsg-guideline-ibs.pdf#page=2",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 2 · Traitements de deuxième intention, tricycliques et signaux entre intestin et cerveau",
+            "en": "p. 2 · Second-line therapy, tricyclics as gut–brain neuromodulators"
+          }
+        }
+      ],
+      "studies": [
+        "antidepressants"
+      ],
+      "date": "2026-12-29",
+      "revision": "3a666a2b37a9b54b958ea95b075d3e914ab840939b3539a6c7d1c12e22f37625"
+    },
+    {
+      "id": "bowel-peppermint-oil",
+      "area": "bowel",
+      "need": "treat",
+      "question": {
+        "fr": "Que répondre à un adulte qui souhaite essayer la menthe poivrée pour ses douleurs d’intestin irritable ?",
+        "en": "What should I tell an adult considering peppermint for irritable bowel pain?"
+      },
+      "answer": {
+        "fr": "Certaines gélules d’huile de menthe poivrée dont l’enveloppe résiste à l’acidité de l’estomac peuvent aider. Les preuves restent limitées. Les résultats ne valent pas pour toutes les préparations.",
+        "en": "Some peppermint oil capsules with a coating that resists stomach acid may help. Evidence is limited, and the findings do not apply to every peppermint preparation."
+      },
+      "action": {
+        "fr": "Demander le nom du produit et vérifier ses contre-indications. En France, les gélules de Colpermin sont notamment contre-indiquées en cas d’allergie à l’arachide ou au soja, de maladie du foie ou de calculs biliaires.",
+        "en": "Ask which product the person has in mind and check its contraindications. In France, Colpermin capsules must not be used by people with peanut or soya allergy, liver disease or gallstones, among other contraindications."
+      },
+      "caution": {
+        "fr": "Suspendre ce médicament si les brûlures d’estomac s’aggravent. La revue liée compare les gélules à un placebo sur deux à douze semaines. Elle ne permet pas de promettre un bénéfice durable.",
+        "en": "Stop this medicine if heartburn worsens. The linked review compares capsules with placebo over two to twelve weeks. It cannot establish lasting relief beyond that period."
+      },
+      "sources": [
+        {
+          "title": "American College of Gastroenterology · Management of irritable bowel syndrome",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=3",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 3 · Tableau 2, R.13, recommandation conditionnelle sur la menthe poivrée",
+            "en": "p. 3 · Table 2, recommendation 13, conditional recommendation on peppermint"
+          }
+        },
+        {
+          "title": "American College of Gastroenterology · Management of irritable bowel syndrome",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=15",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 15 · Huile de menthe poivrée, brûlures d’estomac et limites selon la préparation",
+            "en": "p. 15 · Peppermint oil, heartburn and limits across formulations"
+          }
+        },
+        {
+          "title": "ANSM · Colpermin, résumé des caractéristiques du produit",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63070147/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP, §§ 4.1, 4.3 et 4.4 · Indications, contre-indications et aggravation des brûlures d’estomac",
+            "en": "Summary of product characteristics, sections 4.1, 4.3 and 4.4 · Indications, contraindications and worsening heartburn"
+          }
+        }
+      ],
+      "studies": [
+        "peppermint-oil"
+      ],
+      "date": "2026-12-29",
+      "revision": "6f8c0581104c7e877686da0b25e49ae42ed68b255ef639b3300704fb9742b529"
     }
   ]
 }

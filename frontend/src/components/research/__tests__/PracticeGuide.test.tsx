@@ -483,7 +483,11 @@ describe('Clinical decisions', () => {
 
   it('retains the verb répéter and additional qualifications', () => {
     expect(searchIds('répéter observation', 'fr')).toEqual(['chronic-pain-pain-behaviour']);
-    expect(searchIds('répéter imagerie', 'fr')).toEqual(['back-pain-imaging', 'regional-pain-imaging']);
+    expect(searchIds('répéter imagerie', 'fr')).toEqual([
+      'back-pain-imaging',
+      'back-pain-lumbar-reassessment',
+      'regional-pain-imaging',
+    ]);
     expect(searchIds('imagerie SDRC', 'fr')).toEqual(['regional-pain-imaging']);
     expect(searchIds('douleur pendant un soin répété personne âgée', 'fr')).toEqual([]);
     expect(searchIds('soin douloureux répété enfant', 'fr')).toEqual([]);
@@ -552,11 +556,26 @@ describe('Clinical decisions', () => {
     expect(searchIds('opioïde constipation', 'fr')[0]).toBe('chronic-pain-opioid-constipation');
   });
 
+  it('requires pregnancy evidence beyond a theme and distinguishes INNOVA from innovation', () => {
+    for (const [lang, term] of [
+      ['fr', 'douleur pelvienne grossesse'],
+      ['en', 'pelvic pain pregnancy'],
+    ] as const) {
+      expect(searchIds(term, lang)).toEqual(['pelvic-urgent-lower-pain']);
+      expect(searchIds(term, lang, 'endometriosis')).toEqual([]);
+      expect(searchIds('INNOVA', lang)).toEqual(['fibromyalgia-oral-options-evidence']);
+      expect(searchIds('innovation', lang)).toContain('endometriosis-saliva-test');
+    }
+    expect(searchIds('endométriose grossesse', 'fr')).toContain('endometriosis-trying-to-conceive');
+    expect(searchIds('endometriosis pregnancy', 'en')).toContain('endometriosis-trying-to-conceive');
+  });
   it('keeps longer queries specific', () => {
     expect(searchIds('vulvodynia', 'en')).toEqual(['pelvic-vulvar-care', 'pelvic-vulvar-burning']);
     expect(searchIds('personne âgée comportement', 'fr')).toEqual(['chronic-pain-pain-behaviour']);
     expect(searchIds('period pain endometriosis', 'en')).toEqual([
       'endometriosis-period-pain',
+      'endometriosis-adolescent-referral',
+      'endometriosis-saliva-test',
       'endometriosis-work-adjustments',
     ]);
     expect(searchIds('period pain urinary fever', 'en')).toEqual([]);
@@ -615,8 +634,12 @@ describe('Clinical decisions', () => {
     'painful periods',
     'menstrual pain',
     'menstrual pains',
-  ])('matches both menstrual decisions for %s', (term) => {
-    const expected = ['endometriosis-period-pain', 'pelvic-period-pain-relief'];
+  ])('matches the menstrual decisions for %s', (term) => {
+    const expected = [
+      'endometriosis-period-pain',
+      'endometriosis-adolescent-referral',
+      'pelvic-period-pain-relief',
+    ];
     for (const theme of ['', 'endometriosis', 'pelvic']) {
       expect(searchIds(term, 'en', theme)).toEqual(expected.filter((id) => id.startsWith(theme)));
     }
@@ -633,7 +656,7 @@ describe('Clinical decisions', () => {
     expect(searchIds(term, 'en', 'endometriosis')).toEqual([]);
   });
   it('keeps the temporal meaning of periods of relief in the bowel theme', () => {
-    expect(searchIds('periods of relief', 'en', 'bowel')).toEqual(['bowel-explain-diagnosis']);
+    expect(searchIds('periods of relief', 'en', 'bowel')).toEqual(['bowel-explain-diagnosis', 'bowel-peppermint-oil']);
     expect(searchIds('periods of relief', 'en')).toContain('bowel-explain-diagnosis');
   });
   it.each(['fibromyalgie compléments', 'fibromyalgie complement'])(
@@ -656,7 +679,7 @@ describe('Clinical decisions', () => {
     ['en', 'period pain hip', ['chronic-pain-hip-walking']],
     ['en', 'period pain fever', ['pelvic-period-pain-relief']],
     ['en', 'period pain urinary', ['endometriosis-period-pain']],
-    ['fr', 'règles douloureuses', ['endometriosis-period-pain', 'pelvic-period-pain-relief']],
+    ['fr', 'règles douloureuses', ['endometriosis-period-pain', 'endometriosis-adolescent-referral', 'pelvic-period-pain-relief']],
     [
       'fr',
       'examens complémentaires',
