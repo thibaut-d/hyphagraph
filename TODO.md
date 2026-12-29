@@ -2960,9 +2960,14 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     to uncertain. Rolled-back preview clean (145/0/747), demo backup
     `hyphagraph-20261229T142144Z-pre-pain-ma-11.dump`, commit read back: 145 current confirmed relations on
     47 sources, 0 relation proposals left `PENDING`. Readings warmed. Files: `.temp/pain-ma/PAIN-MA-11/`.
-  - Open point: some duplicates point to conclusion-level relations with no estimate, so the proposal's
-    printed estimate is not recorded (about 15 cases, e.g. 34862562, 39454286, 23076926, 42530408; listed in
-    `decisions-*.csv`). Re-admit them with the estimate if the graph should carry the numbers.
+  - Done 2026-12-29 (PAIN-MA-11b, Claude Code, Opus 5.5, asked by Thibaut: "admettre des études avec estimation
+    en baissant la confiance"). Of the 45 duplicates, 13 printed an estimate their admitted relation lacks
+    (42530408 x2, 23076926 x2, 34862562 x5, 39454286, 41841811, 38383157, 42744395). Each is now a separate
+    relation with that estimate at low confidence (0.4), keeping the coarse relation; the distinct comparator,
+    time point or measure is in scope, and the estimate sits beside an attributed abstract line. The 32 others
+    carry no estimate (methods, measures, conclusions) and stay closed. Strict validation 0 held, rolled-back
+    preview 13/0, demo backup `hyphagraph-20261229T174249Z-pre-pain-ma-11b.dump`, commit read back (13 current
+    confirmed, confidence 0.4, statistical support present). Readings warmed. Files: `.temp/pain-ma/PAIN-MA-11b/`.
 - [x] PAIN-MA-12 Screened 2,535 sources in five lots of 500 and one of 35.
   Staged 60 verified proposals across 57 sources and admitted 55 on 53 sources.
   Five proposals remain pending. The other abstracts require further reading,
