@@ -2968,6 +2968,16 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     carry no estimate (methods, measures, conclusions) and stay closed. Strict validation 0 held, rolled-back
     preview 13/0, demo backup `hyphagraph-20261229T174249Z-pre-pain-ma-11b.dump`, commit read back (13 current
     confirmed, confidence 0.4, statistical support present). Readings warmed. Files: `.temp/pain-ma/PAIN-MA-11b/`.
+  - Done 2026-12-29 (PAIN-MA-11b part 2, asked by Thibaut: "Repêche aussi les rejetés avec estimation en confiance
+    basse"). Of the 702 rejections, 187 carried a figure; most were bare P values, significance wording, GRADE
+    labels, ranges across studies, baseline traits or numbers that disagree, and stay rejected. 40 printed a value
+    without interval or test and are now admitted at low confidence (0.4): prevalences and rates (38079178,
+    27112310, 37165930, 26628607, 40788544, 41131391, 42744395), odds ratios without interval (41578948), dropout
+    rates (28087891, 28436583, neutral), arm percentage changes of a randomised trial (42225366), and within-arm
+    results set to uncertain (42093121, 31609391). Left out on purpose: the share of treatments at increased risk
+    in 34642179 (count across treatments, ambiguous agent) and the stimulator indications of 42235384. Strict
+    validation 0 held, rolled-back preview 40/0, demo backup `hyphagraph-20261229T183220Z-pre-pain-ma-11b-rescue.dump`,
+    commit read back (40 current confirmed, confidence 0.4). Readings warmed.
 - [x] PAIN-MA-12 Screened 2,535 sources in five lots of 500 and one of 35.
   Staged 60 verified proposals across 57 sources and admitted 55 on 53 sources.
   Five proposals remain pending. The other abstracts require further reading,
