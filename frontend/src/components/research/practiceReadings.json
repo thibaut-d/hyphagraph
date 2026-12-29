@@ -17678,6 +17678,696 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "bb7ccc391f0d414b26d6951be4adce1588112b939800a0a404b988b27d2a6200"
+    },
+    {
+      "id": "chronic-pain-cancer-neuropathy-prevention",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Avant la première chimiothérapie d’un adulte, que proposer pour prévenir une neuropathie périphérique ?",
+        "en": "Before an adult starts chemotherapy, what can be done to prevent peripheral neuropathy?"
+      },
+      "answer": {
+        "fr": "Aucun médicament préventif n’est recommandé par les sociétés américaine et européennes d’oncologie. Déconseiller l’acétyl-L-carnitine dans ce but. Une aggravation de la neuropathie a été observée sous chimiothérapie adjuvante par taxanes.",
+        "en": "US and European oncology guidelines recommend no drug for prevention. Discourage acetyl-L-carnitine for this purpose. Worsening neuropathy was reported during adjuvant taxane chemotherapy."
+      },
+      "action": {
+        "fr": "Avant un traitement susceptible de léser les nerfs, rechercher une neuropathie préexistante, un diabète ou des antécédents familiaux de neuropathie héréditaire. Noter les capacités initiales et discuter avec l’oncologue des bénéfices et risques du traitement.",
+        "en": "Before potentially nerve-damaging treatment, check for existing neuropathy, diabetes or a family history of inherited neuropathy. Document baseline function and discuss treatment benefits and risks with the oncologist."
+      },
+      "caution": {
+        "fr": "Les gants réfrigérés restent discutés. Les recommandations européennes les envisagent surtout avec les taxanes. En 2020, la société américaine ne se prononçait pas hors essai.",
+        "en": "Cooling gloves remain debated. European guidance considers them, with most evidence from taxanes. In 2020, the American society made no recommendation outside clinical trials."
+      },
+      "sources": [
+        {
+          "title": "SFETD · Neuropathic Pain Box K",
+          "url": "https://www.sfetd-douleur.org/wp-content/uploads/2025/02/Neuropathic%20BOX%20K%2011022025.pdf#page=80",
+          "edition": "2025",
+          "locator": {
+            "fr": "IV.4, p. 80–81, prévention médicamenteuse, acétyl-L-carnitine et cryothérapie",
+            "en": "IV.4, pp. 80–81, drug prevention, acetyl-L-carnitine and cryotherapy"
+          }
+        },
+        {
+          "title": "ASCO · Chemotherapy-Induced Peripheral Neuropathy",
+          "url": "https://eguideline.guidelinecentral.com/i/1475454-chemotherapy-induced-peripheral-neuropathy/2",
+          "edition": "2020",
+          "locator": {
+            "fr": "Prévention, recommandations 1.1–1.3, facteurs de risque et interventions",
+            "en": "Prevention, recommendations 1.1–1.3, risk factors and interventions"
+          }
+        },
+        {
+          "title": "ESMO–EONS–EANO · Systemic anticancer therapy-induced peripheral and central neurotoxicity",
+          "url": "https://www.oncodeva.net/upload/esmo-guidelines/paliatie/neurotoxicitatea.pdf#page=2",
+          "edition": "2020",
+          "locator": {
+            "fr": "PDF p. 2, p. 1307, Assessment/diagnosis, évolution et bilan fonctionnel initial",
+            "en": "PDF p. 2, p. 1307, Assessment/diagnosis, clinical course and baseline function"
+          }
+        },
+        {
+          "title": "ESMO–EONS–EANO · Systemic anticancer therapy-induced peripheral and central neurotoxicity",
+          "url": "https://www.oncodeva.net/upload/esmo-guidelines/paliatie/neurotoxicitatea.pdf#page=8",
+          "edition": "2020",
+          "locator": {
+            "fr": "PDF p. 8, p. 1313, Recommendations, médicaments préventifs et cryothérapie",
+            "en": "PDF p. 8, p. 1313, Recommendations, preventive drugs and cryotherapy"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "fe60d01176b35259c39e885bed8c35d64b15962aeee5a0c7a34c393cf80cc4ed"
+    },
+    {
+      "id": "chronic-pain-cancer-neuropathy-follow-up",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après la chimiothérapie, comment suivre en ville un adulte en rémission dont les pieds restent douloureux et engourdis ?",
+        "en": "After chemotherapy, how should primary care follow an adult in remission with persistent pain and numbness in the feet?"
+      },
+      "answer": {
+        "fr": "Une douleur rapidement évolutive impose une prise en charge immédiate. Signaler sans délai à l’équipe d’oncologie toute faiblesse, tout fourmillement inhabituel ou toute douleur des mains ou des pieds.",
+        "en": "Rapidly evolving pain requires immediate care. Report weakness, unusual tingling or pain in the hands or feet to the oncology team without delay."
+      },
+      "action": {
+        "fr": "Le médecin traitant reprend le bilan avant chimiothérapie, s’il existe. À chaque réévaluation, comparer la sensibilité, la marche, l’équilibre et les gestes fins, comme boutonner un vêtement. Transmettre à l’oncologue ce qui devient difficile.",
+        "en": "The GP should review the assessment made before chemotherapy if available. At each review, compare sensation, walking, balance and fine movements such as fastening buttons. Tell the oncologist which tasks are becoming harder."
+      },
+      "caution": {
+        "fr": "Une neuropathie peut encore s’aggraver après la dernière cure. Rechercher aussi une autre cause de douleur persistante. Si elle résiste au traitement, solliciter un avis spécialisé en douleur.",
+        "en": "Neuropathy can worsen after the final cycle. Reassess persistent pain for other causes too. Seek specialist pain advice if pain persists despite treatment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=18",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 18, § 4, points 1–3, réévaluation et urgence",
+            "en": "P. 18, section 4, points 1–3, reassessment and urgency"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=19",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 19, § 4, points 7–8, suivi en ville, recours spécialisé et rémission",
+            "en": "P. 19, section 4, points 7–8, GP follow-up, specialist support and remission"
+          }
+        },
+        {
+          "title": "ESMO–EONS–EANO · Systemic anticancer therapy-induced peripheral and central neurotoxicity",
+          "url": "https://www.oncodeva.net/upload/esmo-guidelines/paliatie/neurotoxicitatea.pdf#page=2",
+          "edition": "2020",
+          "locator": {
+            "fr": "PDF p. 2, p. 1307, Assessment/diagnosis, évolution et bilan fonctionnel initial",
+            "en": "PDF p. 2, p. 1307, Assessment/diagnosis, clinical course and baseline function"
+          }
+        },
+        {
+          "title": "American Cancer Society · Peripheral Neuropathy",
+          "url": "https://www.cancer.org/cancer/side-effects/pain/peripheral-neuropathy.html",
+          "edition": "2026",
+          "locator": {
+            "fr": "24 novembre, When to contact your care team et How might CIPN affect my daily life?, symptômes et gestes",
+            "en": "24 November, When to contact your care team and How might CIPN affect my daily life?, symptoms and daily tasks"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "c36261e2c7b3e24fb451968571c37861352090af83702ab53510ea1e5136c4a8"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-digital-entry",
+      "need": "assess",
+      "question": {
+        "fr": "Douleur chronique chez l’adulte, comment décider si un suivi par application comme eDOL est adapté ?",
+        "en": "How can clinicians decide whether an app such as eDOL suits an adult with chronic pain?"
+      },
+      "answer": {
+        "fr": "Si un examen physique est nécessaire, maintenir la consultation en présence. Avant de proposer une application, vérifier l’accord de la personne, son accès à un smartphone et son aisance pour lire et saisir les réponses.",
+        "en": "Keep an in-person appointment if a physical examination is needed. Before suggesting an app, check the person’s agreement, access to a smartphone and ability to read questions and enter answers."
+      },
+      "action": {
+        "fr": "Proposer de regarder ensemble un exemple de questionnaire. Demander quelle aide conviendrait et expliquer comment poursuivre le suivi en consultation sans application.",
+        "en": "Offer to review a sample questionnaire together. Ask what help would suit the person and explain how to continue follow-up in person without an app."
+      },
+      "caution": {
+        "fr": "La cohorte eDOL publiée concernait des adultes suivis en consultation douleur, utilisant régulièrement un smartphone et comprenant le français écrit. Ces critères de recherche ne définissent pas l’accès actuel.",
+        "en": "The published eDOL cohort included adults attending pain clinics who regularly used a smartphone and could read and understand French. These research criteria do not define current access."
+      },
+      "sources": [
+        {
+          "title": "HAS · Le télésoin",
+          "url": "https://www.has-sante.fr/jcms/p_3243852/fr/le-telesoin-un-acte-accessible-a-tous-simple-et-securise",
+          "edition": "2021",
+          "locator": {
+            "fr": "18 mars · Décision partagée, équipement, accompagnement et alternatives en télésoin",
+            "en": "18 March · Shared decision, equipment, support and alternatives in remote care"
+          }
+        },
+        {
+          "title": "Delage et al. · Cohorte française eDOL · JMIR e54579",
+          "url": "https://mhealth.jmir.org/2024/1/e54579/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Methods, Study Design and Population, inclusion et consentement",
+            "en": "Methods, Study Design and Population, inclusion and consent"
+          }
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.8 et 1.1.17–19, vie quotidienne, bien-être psychique et objectifs partagés",
+            "en": "Sections 1.1.8 and 1.1.17–19, everyday life, psychological wellbeing and shared goals"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "05889ad5e52d721a2d6b281b4dbaba7172cb4422ca8a985dda62150052e486d3"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-digital-dropout",
+      "need": "adapt",
+      "question": {
+        "fr": "Douleur chronique, que faire si un adulte cesse de remplir les questionnaires eDOL ?",
+        "en": "What if an adult with chronic pain stops completing eDOL questionnaires?"
+      },
+      "answer": {
+        "fr": "Une interruption des saisies ne suffit pas à conclure que la personne abandonne les soins. Utiliser le moyen de contact convenu et demander si elle a rencontré un problème technique, peine à répondre ou préfère arrêter l’application.",
+        "en": "A gap in entries does not establish that the person has stopped receiving care. Use the agreed contact method and ask whether there was a technical problem, answering became difficult or the person prefers to stop using the app."
+      },
+      "action": {
+        "fr": "Si elle souhaite continuer, identifier avec elle l’aide disponible et convenir du prochain contact. Sinon, proposer un rendez-vous sans application pour reprendre le suivi.",
+        "en": "If they wish to continue, identify available support together and agree on the next contact. Otherwise, offer a follow-up appointment without the app."
+      },
+      "caution": {
+        "fr": "Dans l’étude eDOL, les participants pouvaient joindre une équipe de recherche en cas de difficulté. Vérifier les contacts locaux actuels avant de les proposer.",
+        "en": "Participants in the eDOL study could contact research staff for help. Check which local contacts are available now before suggesting them."
+      },
+      "sources": [
+        {
+          "title": "Delage et al. · Cohorte française eDOL · JMIR e54579",
+          "url": "https://mhealth.jmir.org/2024/1/e54579/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Methods, Study Design and Population et fin de Educational Modules, assistance technique. Résumé, participation",
+            "en": "Methods, Study Design and Population and end of Educational Modules, technical help. Abstract, participation"
+          }
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.8 et 1.1.17–19, vie quotidienne, bien-être psychique et objectifs partagés",
+            "en": "Sections 1.1.8 and 1.1.17–19, everyday life, psychological wellbeing and shared goals"
+          }
+        },
+        {
+          "title": "Ministère de la Santé · Questions réponses sur la télésurveillance",
+          "url": "https://www.sante.gouv.fr/questions-reponses-sur-la-telesurveillance",
+          "edition": "2025",
+          "locator": {
+            "fr": "10 septembre · Dysfonctionnement du dispositif et refus de transmission en télésurveillance médicale",
+            "en": "10 September · Device malfunction and refusal to transmit data in medical remote monitoring"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "61703aefbe1f450540899abed9e0089748e9e398302e7714c582b3b9da68858f"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-qolibri-evidence",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur chronique hors cancer chez l’adulte, les chiffres d’utilisation de QoLibri prouvent-ils un bénéfice et une prise en charge anticipée ?",
+        "en": "In adults with chronic pain unrelated to cancer, do QoLibri usage figures establish benefit or early reimbursement in France?"
+      },
+      "answer": {
+        "fr": "Non. Le 8 décembre 2026, la Fondation ANALGESIA rapportait plus de 2 400 patients utilisateurs et plus de 500 médecins prescripteurs. Ces chiffres globaux, sans distinction d’âge ni d’indication, ne mesurent pas le soulagement.",
+        "en": "No. On 8 December 2026, the ANALGESIA Foundation reported over 2,400 patient users and over 500 prescribing doctors. These overall figures, without a breakdown by age or indication, do not measure pain relief."
+      },
+      "action": {
+        "fr": "Expliquer que, selon la HAS, les études sans groupe témoin ne permettent pas d’isoler le bénéfice de QoLibri. Lors de l’avis, les résultats comparatifs de QOLIDOC étaient attendus.",
+        "en": "Explain that the French HAS committee could not isolate QoLibri’s benefit from uncontrolled studies. Results from the controlled QOLIDOC study were pending at the time of the assessment."
+      },
+      "caution": {
+        "fr": "Avis défavorable à la prise en charge anticipée le 17 novembre 2026, publié le 18 décembre. Il vise les adultes dont la douleur chronique hors cancer retentit sur le quotidien, en complément du traitement médicamenteux. Vérifier toute décision ultérieure.",
+        "en": "The committee advised against early reimbursement on 17 November 2026, published on 18 December. The request concerned use alongside medication in adults whose chronic pain unrelated to cancer affects daily life. Check for subsequent decisions."
+      },
+      "sources": [
+        {
+          "title": "HAS · QoLibri",
+          "url": "https://www.has-sante.fr/jcms/p_4613847/fr/qolibri",
+          "edition": "2026",
+          "locator": {
+            "fr": "Avis du 17 novembre, mise en ligne du 18 décembre, demande de prise en charge anticipée",
+            "en": "Opinion dated 17 November, posted 18 December, early reimbursement request"
+          }
+        },
+        {
+          "title": "HAS · CNEDiMTS · QoLibri PECAN-26",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2026-12/dir1/qolibri_pecan-26_avis_de_la_cnedimts_du_17_11_2026.pdf#page=1",
+          "edition": "2026",
+          "locator": {
+            "fr": "17 novembre · p. 1 et 10, indication et avis, p. 8, limites de QOLIREAL et QOLIPRELIM, p. 9, étude QOLIDOC en cours et calendrier",
+            "en": "17 November · pp. 1 and 10, indication and opinion, p. 8, limitations of QOLIREAL and QOLIPRELIM, p. 9, ongoing QOLIDOC study and timeline"
+          }
+        },
+        {
+          "title": "Fondation ANALGESIA · QoLibri",
+          "url": "https://www.fondation-analgesia.org/actualites-recherche-douleur-france/douleur-de-lenfant-trois-actions-soutenues-par-analgesia-en-2026/",
+          "edition": "2026",
+          "locator": {
+            "fr": "8 décembre · Paragraphe QoLibri, chiffres annoncés pour le dispositif sans ventilation par population",
+            "en": "8 December · QoLibri paragraph, overall reported device counts without population breakdown"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "fffe40878a910f02c690129ba37bd8076d1b9cd4744e13ee82c25e927d220978"
+    },
+    {
+      "id": "chronic-pain-mixed-mechanisms",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un adulte qui a mal au dos et ressent des décharges dans la jambe, comment explorer une douleur mixte chronique ?",
+        "en": "How should possible mixed chronic pain be assessed in an adult with back pain and electric shocks in the leg?"
+      },
+      "answer": {
+        "fr": "Hors urgence, examiner chaque zone séparément. Une douleur liée aux tissus et une douleur due à une atteinte des voies sensitives peuvent coexister. Des décharges seules ne prouvent pas une lésion nerveuse.",
+        "en": "Once emergencies are excluded, examine each area separately. Pain from tissue injury and pain due to damage to sensory pathways can coexist. Electric shocks alone do not prove nerve damage."
+      },
+      "action": {
+        "fr": "Pour chaque zone, noter le début et le trajet de la douleur. Rechercher une maladie ou une lésion nerveuse compatible. Comparer la sensibilité au toucher et à la piqûre avec une zone indolore.",
+        "en": "For each area, record onset and distribution. Look for a plausible neurological disease or injury. Compare responses to light touch and pinprick with a pain-free area."
+      },
+      "caution": {
+        "fr": "Ne pas additionner dans un même DN4 des signes provenant de régions différentes. Si les symptômes changent, réévaluer chaque zone et rechercher une autre cause aux signes nouveaux.",
+        "en": "Do not combine findings from different areas in one DN4 score. If symptoms change, reassess each area and consider other causes for new findings."
+      },
+      "sources": [
+        {
+          "title": "HAS · Grille d’évaluation médicale en soins primaires de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=2",
+          "edition": "2024",
+          "locator": {
+            "fr": "p. 2 · Profil clinique actuel, dépistage selon le contexte et la description",
+            "en": "p. 2 · Current clinical profile, screening guided by history and description"
+          }
+        },
+        {
+          "title": "HAS · Douleur neuropathique en 4 questions – DN4",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/questionnaire_dn4.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Novembre, p. 1 · Même région, examen et mode d’emploi, dix réponses et performances",
+            "en": "November, p. 1 · Same region, examination, ten responses and test performance"
+          }
+        },
+        {
+          "title": "IASP · Identifying Neuropathic Pain in the Clinic",
+          "url": "https://www.iasp-pain.org/resources/fact-sheets/identifying-neuropathic-pain-in-the-clinic-a-guide-for-clinicians/",
+          "edition": "2026",
+          "locator": {
+            "fr": "6 avril · Approach to diagnosis et Different causes of chronic pain can coexist, exemple dos et jambe",
+            "en": "6 April · Approach to diagnosis and Different causes of chronic pain can coexist, back and leg example"
+          }
+        },
+        {
+          "title": "NICE · NG193, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.22–23 · Réévaluation en cas de changement, nouveaux symptômes",
+            "en": "Sections 1.1.22–23 · Reassessment following change, new symptoms"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "dd1bb1acdf5c928f1102c4ff321b9e8c54cbfd3cdd3e4d0afe7c60eb3a611c3b"
+    },
+    {
+      "id": "chronic-pain-dn4-discordance",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un adulte, que faire si le DN4 est incomplet ou contredit l’examen clinique ?",
+        "en": "What if an adult’s DN4 is incomplete or conflicts with clinical findings?"
+      },
+      "answer": {
+        "fr": "Un DN4 incomplet ne permet pas d’interpréter le score sur dix. Compléter l’entretien et l’examen de la même zone. Ne pas compter une réponse manquante comme négative.",
+        "en": "An incomplete DN4 cannot be interpreted as a score out of ten. Complete the interview and examination of the same area. Do not count a missing answer as negative."
+      },
+      "action": {
+        "fr": "Si le test est négatif malgré des signes évocateurs, reprendre le trajet douloureux et les antécédents neurologiques. Certains troubles sensitifs peuvent manquer le jour de l’examen.",
+        "en": "If the test is negative despite suggestive signs, review pain distribution and neurological history. Sensory abnormalities may be absent on examination that day."
+      },
+      "caution": {
+        "fr": "Si le test est positif mais peu concordant, vérifier si les anomalies sensitives sont reproductibles et compatibles avec la lésion suspectée. Envisager d’autres causes. Le score seul ne tranche pas. Orienter les examens complémentaires selon leur utilité pour la prise en charge.",
+        "en": "If a positive test fits poorly, check whether sensory findings are reproducible and consistent with the suspected lesion. Consider other causes. The score alone cannot decide the diagnosis. Choose further tests according to whether they would change care."
+      },
+      "sources": [
+        {
+          "title": "HAS · Grille d’évaluation médicale en soins primaires de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=2",
+          "edition": "2024",
+          "locator": {
+            "fr": "p. 2 · Profil clinique actuel, dépistage selon le contexte et la description",
+            "en": "p. 2 · Current clinical profile, screening guided by history and description"
+          }
+        },
+        {
+          "title": "HAS · Douleur neuropathique en 4 questions – DN4",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/questionnaire_dn4.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "Novembre, p. 1 · Même région, examen et mode d’emploi, dix réponses et performances",
+            "en": "November, p. 1 · Same region, examination, ten responses and test performance"
+          }
+        },
+        {
+          "title": "IASP · Identifying Neuropathic Pain in the Clinic",
+          "url": "https://www.iasp-pain.org/resources/fact-sheets/identifying-neuropathic-pain-in-the-clinic-a-guide-for-clinicians/",
+          "edition": "2026",
+          "locator": {
+            "fr": "6 avril · Approach to diagnosis, limites du dépistage et examen comparatif",
+            "en": "6 April · Approach to diagnosis, screening limitations and comparative examination"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "5d68dbae6f41727c8b76d5b37fe7a383722c604df768e7fe6865353f40ada293"
+    },
+    {
+      "id": "chronic-pain-tramadol-duration",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après une première prescription de tramadol aux urgences pour douleur aiguë chez un adulte sans opioïde en cours, faut-il renouveler ?",
+        "en": "Should a first tramadol prescription for acute pain from emergency care be renewed in an adult not previously taking opioids?"
+      },
+      "answer": {
+        "fr": "Si une surdose est suspectée, appeler immédiatement le 15 en France. Après cette première prescription, réévaluer le soulagement, la tolérance et les risques avant tout renouvellement.",
+        "en": "For suspected overdose in France, call 15 immediately. After this first prescription, reassess pain relief, tolerability and risks before considering renewal."
+      },
+      "action": {
+        "fr": "Dès la sortie, prévoir une consultation avec le médecin habituel sous sept jours au maximum, plus tôt et à plusieurs reprises chez la personne âgée. Revoir la cause et vérifier les prises avec le pharmacien.",
+        "en": "At discharge, arrange review with the usual doctor within seven days at most, earlier and repeatedly in older adults. Reassess the cause and review actual use with the pharmacist."
+      },
+      "caution": {
+        "fr": "Sept jours est le délai maximal de réévaluation. La HAS prévoit initialement deux à trois jours en libération immédiate après les urgences. Si les bénéfices dépassent encore les risques, limiter la poursuite et convenir du plan d’arrêt avec le prescripteur.",
+        "en": "Seven days is the review deadline. French HAS guidance initially specifies two to three days of immediate-release treatment after emergency care. If benefits still outweigh risks, keep any extension brief and agree a stopping plan with the prescriber."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 50, § 3.2.2 · Suspicion de surdose et appel au 15",
+            "en": "p. 50, section 3.2.2 · Suspected overdose and emergency call"
+          }
+        },
+        {
+          "title": "HAS · Douleur aiguë sans consommation d’opioïdes en cours",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_aigue_chez_les_patients_sans_consommation_dopioides_en_cours_-_fiche.pdf#page=3",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 3 · Lors de la sortie des urgences ou de l’hôpital, renouvellement et coopération",
+            "en": "p. 3 · Emergency or hospital discharge, renewal and coordination"
+          }
+        },
+        {
+          "title": "ANSM · TRAMADOL VIATRIS 50 mg, gélule",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69521824/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP du 6 octobre, §§ 4.2 et 4.4 · Objectifs, arrêt, signes de toxicité et trouble de l’usage",
+            "en": "French SmPC, 6 October, sections 4.2 and 4.4 · Goals, discontinuation, toxicity and use disorder"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "cf2743835c99325e132c85af593edfea826e03e4996975a13b5e482c049cb2f8"
+    },
+    {
+      "id": "chronic-pain-opioid-emotions",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Sous opioïde antalgique, un adulte dit « cela me calme ». Comment distinguer soulagement, effet sur l’humeur et changement d’usage ?",
+        "en": "An adult taking opioid pain medication says “it calms me down”. How can pain relief, mood effects and changes in use be distinguished?"
+      },
+      "answer": {
+        "fr": "Si une surdose est suspectée, appeler immédiatement le 15 en France. Sinon, demander ce que la personne cherche à soulager avant la prise et ce qui change ensuite, notamment douleur, anxiété, humeur et activité.",
+        "en": "For suspected overdose in France, call 15 immediately. Otherwise ask what the person hopes to relieve before taking the medicine and what changes afterwards, including pain, anxiety, mood and activity."
+      },
+      "action": {
+        "fr": "Reprendre sans jugement les quantités, les horaires, les prises hors prescription et les difficultés à les contrôler. Évaluer aussi la douleur insuffisamment soulagée et la souffrance psychique.",
+        "en": "Review amounts, timing, use outside the prescription and difficulty controlling use without judgement. Assess unresolved pain and psychological distress as well."
+      },
+      "caution": {
+        "fr": "Un changement d’humeur est décrit notamment sous tramadol. Sa survenue ne prouve pas sa cause. Prendre volontairement l’antalgique pour un autre motif que celui prescrit constitue un mésusage, sans suffire à diagnostiquer un trouble de l’usage.",
+        "en": "Mood changes are reported with tramadol, but timing alone cannot establish cause. Deliberately taking pain medication for another purpose than prescribed is misuse. It does not by itself establish opioid use disorder."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 50, § 3.2.2 · Suspicion de surdose et appel au 15",
+            "en": "p. 50, section 3.2.2 · Suspected overdose and emergency call"
+          }
+        },
+        {
+          "title": "HAS · Diagnostic du trouble de l’usage d’opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/diagnostic_du_trouble_de_lusage_dopioides_-_fiche.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "pp. 1–2 · Mésusage et douleur insuffisamment soulagée, pp. 3–4 · Entretien, santé psychique et critères",
+            "en": "pp. 1–2 · Misuse and undertreated pain, pp. 3–4 · Assessment, mental health and criteria"
+          }
+        },
+        {
+          "title": "ANSM · TRAMADOL VIATRIS 50 mg, gélule",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69521824/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP du 6 octobre, §§ 4.4 et 4.8 · Trouble de l’usage et effets indésirables psychiatriques",
+            "en": "French SmPC, 6 October, sections 4.4 and 4.8 · Use disorder and psychiatric adverse reactions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "45a6659e816dc2c1400cd302ec0303b0d0da910166fda8e512ecbb70659ac81c"
+    },
+    {
+      "id": "chronic-pain-child-tens-trial",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "À 14 ans, une douleur chronique persiste malgré les médicaments. Comment encadrer un essai de TENS ?",
+        "en": "A 14-year-old still has chronic pain despite medication. How should a TENS trial be supervised?"
+      },
+      "answer": {
+        "fr": "Pas d’essai en présence d’un stimulateur cardiaque ou d’un autre dispositif électrique cardiaque. Après évaluation de la douleur, discuter avec l’équipe pédiatrique d’une stimulation électrique par électrodes sur la peau (TENS). Vérifier que l’appareil convient à cet âge.",
+        "en": "Do not try TENS with a pacemaker or another electrical heart device. After assessing the pain, discuss transcutaneous electrical nerve stimulation (TENS) using skin electrodes with the paediatric team. Check that the device is suitable for this age."
+      },
+      "action": {
+        "fr": "En France, la prise en charge par l’Assurance Maladie exige notamment un avis médical pluridisciplinaire et un essai concluant, mesuré sur une échelle de douleur. Prévoir avec le prescripteur une démonstration pour le jeune et ses parents avant utilisation.",
+        "en": "In France, public insurance coverage requires, among other conditions, a multidisciplinary medical opinion and a successful trial measured on a pain scale. Arrange a demonstration with the prescriber for the teenager and their parents before use."
+      },
+      "caution": {
+        "fr": "Avec le prescripteur, réévaluer le soulagement, l’utilisation et la tolérance cutanée. Éviter la peau lésée. Signaler toute épilepsie avant l’essai.",
+        "en": "Review pain relief, device use and skin tolerance with the prescriber. Avoid broken skin. Tell the team about any epilepsy before the trial."
+      },
+      "sources": [
+        {
+          "title": "CHU de Nantes · Équipe mobile douleur pédiatrique",
+          "url": "https://www.chu-nantes.fr/equipe-mobile-douleur-pediatrique",
+          "edition": "s. d.",
+          "locator": {
+            "fr": "Présentation, approches non médicamenteuses et recours pour douleur non soulagée. Exemple de pratique locale.",
+            "en": "Service overview, non-drug approaches and referral for unrelieved pain. Local practice example."
+          }
+        },
+        {
+          "title": "HAS · Parcours douleur chronique, fiche",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=12",
+          "edition": "2024",
+          "locator": {
+            "fr": "PDF pp. 12–13, enfant et adolescent, points 1–3, 5 et 7. Évaluation, éducation avec les parents et recours pédiatrique.",
+            "en": "PDF pp. 12–13, children and adolescents, points 1–3, 5 and 7. Assessment, education involving parents and paediatric referral."
+          }
+        },
+        {
+          "title": "Alder Hey Children’s NHS · TENS",
+          "url": "https://www.alderhey.nhs.uk/conditions/patient-information-leaflets/tens-transcutaneous-electrical-nerve-stimulation/",
+          "edition": "2024",
+          "locator": {
+            "fr": "21 octobre, What does the treatment involve?, How to use the machine, contre-indications et effets indésirables.",
+            "en": "21 October, What does the treatment involve?, How to use the machine, contraindications and side effects."
+          }
+        },
+        {
+          "title": "Journal officiel · Arrêté du 17 octobre 2025, TENS",
+          "url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000052404087",
+          "edition": "2025",
+          "locator": {
+            "fr": "Art. 1, III.1, III.1.1, III.2–3 et IV.1–2. Conditions générales de prescription, essai, formation, suivi et prise en charge.",
+            "en": "Article 1, III.1, III.1.1, III.2–3 and IV.1–2. General prescribing, trial, training, follow-up and coverage requirements."
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "3be9d1ffcbd97cb8f4160a1fa3d621887c8095a148a0d5ccadf9bda10c7ad58a"
+    },
+    {
+      "id": "chronic-pain-child-vr-blood-draw",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Pour une prise de sang à 9 ans, faut-il privilégier un casque de réalité virtuelle ?",
+        "en": "For a blood draw in a 9-year-old, is a virtual reality headset preferable?"
+      },
+      "answer": {
+        "fr": "Pas systématiquement. Si l’enfant refuse, préfère voir le geste ou présente une contre-indication comme l’épilepsie, éviter le casque. Proposer par exemple un jeu sans casque. Garder les autres mesures prévues contre la douleur.",
+        "en": "Not routinely. Avoid the headset if the child declines, prefers to watch the procedure or has a contraindication such as epilepsy. Offer a game without a headset, for example. Keep the other planned pain relief measures."
+      },
+      "action": {
+        "fr": "Vérifier que le matériel convient à cet âge et rechercher les contre-indications. Avec l’accord de l’enfant et du parent, surveiller l’enfant pendant cette distraction. Arrêter dès le moindre inconfort, notamment nausée ou vertige.",
+        "en": "Check that the equipment is suitable for this age and screen for contraindications. With the child’s and parent’s agreement, supervise the child throughout the game. Stop at the first sign of discomfort, including nausea or dizziness."
+      },
+      "caution": {
+        "fr": "Chez 304 enfants de 5 à 9 ans, un essai n’a trouvé aucune différence significative de douleur entre le même jeu avec et sans casque. Cela ne prouve pas leur équivalence.",
+        "en": "In a trial of 304 children aged 5 to 9, pain did not differ significantly between the same game with and without a headset. This does not establish equivalence."
+      },
+      "sources": [
+        {
+          "title": "Anses · Réalité virtuelle et augmentée",
+          "url": "https://www.anses.fr/fr/content/realite-virtuelle-realite-augmentee-quels-risques-quelles-bonnes-pratiques-adopter",
+          "edition": "2021",
+          "locator": {
+            "fr": "24 juin, Adopter quelques bonnes pratiques. Personnes sensibles, épilepsie et arrêt dès les premiers symptômes.",
+            "en": "24 June, Adopter quelques bonnes pratiques. Susceptible users, epilepsy and stopping at the first symptoms."
+          }
+        },
+        {
+          "title": "Addab et Tsimicalis · Réalité virtuelle pendant un soin",
+          "url": "https://www.mcgill.ca/virtualrealityforchildcare/files/virtualrealityforchildcare/vr_general_pp_eng_24jan2024.pdf#page=3",
+          "edition": "2024",
+          "locator": {
+            "fr": "Procédure canadienne du 24 janvier, PDF pp. 2–5. Prélèvement, sécurité, contre-indications, choix de l’enfant et arrêt. Accord pp. 6–7.",
+            "en": "Canadian procedure dated 24 January, PDF pp. 2–5. Blood draw, safety, contraindications, child’s preference and stopping. Agreement pp. 6–7."
+          }
+        },
+        {
+          "title": "Société canadienne de pédiatrie · Brèves interventions diagnostiques et thérapeutiques",
+          "url": "https://cps.ca/fr/documents/position/la-gestion-de-la-douleur-et-de-lanxiete",
+          "edition": "2025",
+          "locator": {
+            "fr": "20 mars, Introduction et La distraction. Associer les moyens de soulagement, notamment le jeu interactif lors des piqûres.",
+            "en": "20 March, Introduction and La distraction. Combining pain relief strategies, including interactive games during needle procedures."
+          }
+        },
+        {
+          "title": "Czub et coll. · Essai randomisé multicentrique",
+          "url": "https://journals.sagepub.com/doi/10.1089/cyber.2023.0454",
+          "edition": "2024",
+          "locator": {
+            "fr": "Résumé, 304 enfants, trois groupes, douleur autoévaluée et comparaison du même jeu avec ou sans casque. PMID 38624238.",
+            "en": "Abstract, 304 children, three groups, self-reported pain and the same game with or without a headset. PMID 38624238."
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "11e423337368b087920b8c8550ddbc0f86b461ac16ae9929c050ba74dfbf97a2"
+    },
+    {
+      "id": "chronic-pain-waiting-for-clinic",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Un adulte attend son premier rendez-vous en consultation douleur. Qui assure le suivi si son état change ?",
+        "en": "An adult is waiting for a first pain clinic appointment. Who provides care if their condition changes?"
+      },
+      "answer": {
+        "fr": "En cas de signe d’alerte, évaluer l’urgence sans attendre le rendez-vous. En France, le médecin traitant et l’équipe de soins primaires continuent le suivi après l’envoi de la demande.",
+        "en": "If there are warning signs, assess the urgency without waiting for the appointment. In France, the patient’s usual doctor and primary care team continue to provide care after referral."
+      },
+      "action": {
+        "fr": "Si les symptômes changent, réévaluer la personne. En cas de poussée, revoir le plan de soins et envisager un bilan des symptômes nouveaux. En difficulté, le médecin peut demander un avis à distance à la structure douleur.",
+        "en": "Reassess the person if symptoms change. During a flare-up, review the care plan and consider investigating new symptoms. If the doctor needs support, they can ask the pain service for advice remotely."
+      },
+      "caution": {
+        "fr": "Si la situation justifie une consultation prioritaire, préciser à la structure ce qui a changé, par exemple une aggravation récente, et motiver la demande. La priorité n’est pas automatique.",
+        "en": "If a priority appointment is warranted, tell the pain service what has changed, such as recent worsening, and explain why priority is needed. It is not automatic."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours douleur chronique, fiche",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=2",
+          "edition": "2024",
+          "locator": {
+            "fr": "PDF pp. 2–3, points 1 et 5. Urgences, évolution et poursuite du suivi en soins primaires.",
+            "en": "PDF pp. 2–3, points 1 and 5. Red flags, changes and continuing primary care."
+          }
+        },
+        {
+          "title": "HAS · Parcours douleur chronique, fiche",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6",
+          "edition": "2024",
+          "locator": {
+            "fr": "PDF p. 6, niveau 1. Appui à distance et dispositif coupe-file en cas d’urgence relative.",
+            "en": "PDF p. 6, level 1. Remote support and fast-track referral for relative urgency."
+          }
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=reader",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.22–23, Flare-ups. Réévaluation en cas de changement, plan de soins et symptômes nouveaux dès 16 ans.",
+            "en": "Sections 1.1.22–23, Flare-ups. Reassessment after a change, care plan and new symptoms from age 16."
+          }
+        },
+        {
+          "title": "HAS · Demande en structure douleur, adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/formulaire_de_demande_pour_un_avis_ou_une_consultation_en_structure_douleur_chronique_dun_adulte_presentant_une_douleur_chro.pdf#page=2",
+          "edition": "2024",
+          "locator": {
+            "fr": "PDF pp. 2–3, justification du coupe-file et aggravation récente. P. 5, réponse du médecin de la structure.",
+            "en": "PDF pp. 2–3, reasons for a priority referral and recent worsening. P. 5, pain service clinician’s response."
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "febd1fec457efa5f2a95e04c9822961243565ea3b7bab017940e1494299cd022"
     }
   ]
 }

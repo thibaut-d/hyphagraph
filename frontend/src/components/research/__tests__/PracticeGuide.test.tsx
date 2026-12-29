@@ -692,6 +692,60 @@ describe('Clinical decisions', () => {
     expect(searchIds(fr ? 'alerte à distance' : 'remote alert', lang)).toEqual(['chronic-pain-remote-alert']);
   });
 
+  it.each(['fr', 'en'] as const)('prioritises overdose and keeps the alert pathway accessible in %s', (lang) => {
+    const fr = lang === 'fr';
+    const general = 'chronic-pain-opioid-overdose';
+    const cancer = 'chronic-pain-cancer-opioid-overdose';
+    for (const theme of ['', 'chronic-pain']) {
+      expect(searchIds(fr ? 'urgence opioïdes' : 'opioid emergency', lang, theme)[0]).toBe(general);
+      expect(searchIds(fr ? 'urgence opioïdes cancer' : 'opioid emergency cancer', lang, theme))
+        .toEqual([cancer]);
+      expect(searchIds(fr ? 'intoxication opioïdes cancer' : 'opioid poisoning cancer', lang, theme))
+        .toEqual([cancer]);
+      expect(searchIds(fr ? 'intoxication opioïdes' : 'opioid poisoning', lang, theme))
+        .toEqual([general, cancer]);
+      expect(searchIds(fr ? 'alertes à distance' : 'remote alerts', lang, theme))
+        .toEqual(['chronic-pain-remote-alert']);
+      expect(searchIds(fr ? 'avis à distance' : 'remote advice', lang, theme))
+        .toContain('chronic-pain-waiting-for-clinic');
+      expect(searchIds(fr ? 'signe d’alerte' : 'warning signs', lang, theme))
+        .toContain('chronic-pain-waiting-for-clinic');
+      expect(searchIds(fr ? 'prévention neuropathie chimio' : 'chemotherapy neuropathy prevention', lang, theme)[0])
+        .toBe('chronic-pain-cancer-neuropathy-prevention');
+      expect(searchIds(fr ? 'QoLibri remboursement' : 'QoLibri reimbursement', lang, theme))
+        .toEqual(['chronic-pain-qolibri-evidence']);
+      expect(searchIds('tramadol refill', 'en', theme)).toEqual(['chronic-pain-tramadol-duration']);
+      expect(searchIds(fr ? 'alerte à distance' : 'remote alert', lang, theme)[0])
+        .toBe('chronic-pain-remote-alert');
+      expect(searchIds(fr ? 'surdosage opioïdes cancer' : 'opioid poisoning cancer', lang, theme))
+        .toEqual([cancer]);
+      expect(searchIds(fr ? 'surdosage opioïdes hors cancer' : 'opioid poisoning non-cancer', lang, theme))
+        .toEqual([general]);
+      expect(searchIds(fr ? 'urgences tramadol' : 'tramadol emergency care', lang, theme)[0])
+        .toBe('chronic-pain-tramadol-duration');
+    }
+  });
+
+  it.each(['fr', 'en'] as const)('keeps device acronyms and mixed pain distinct in %s', (lang) => {
+    const fr = lang === 'fr';
+    expect(searchIds('TENS', lang)).toEqual([
+      'chronic-pain-nerve-pain-stimulation',
+      'chronic-pain-child-tens-trial',
+      'fibromyalgia-local-pain-tens',
+      'fibromyalgia-vagus-nerve-stimulation',
+    ]);
+    expect(searchIds(fr ? 'TENS ado' : 'TENS teenager', lang)).toEqual(['chronic-pain-child-tens-trial']);
+    expect(searchIds(fr ? 'VR enfant' : 'VR child', lang)).toEqual(['chronic-pain-child-vr-blood-draw']);
+    expect(searchIds(fr ? 'tendons' : 'tendon', lang)).toContain('chronic-pain-shoulder-rehab');
+    expect(searchIds(fr ? 'DN4 discordant' : 'discordant DN4', lang))
+      .toEqual(['chronic-pain-dn4-discordance']);
+    for (const term of fr ? ['douleur mixte', 'douleurs mixtes'] : ['mixed pain', 'mixed pains']) {
+      expect(searchIds(term, lang)).toEqual(['chronic-pain-mixed-mechanisms']);
+    }
+    expect(searchIds(fr ? 'consultation douleur mixte' : 'mixed pain clinic', lang))
+      .toContain('chronic-pain-child-pain-referral');
+  });
+
   it.each(['fr', 'en'] as const)('uses only labelled presentation codes in %s', (lang) => {
     const order = Object.values(clinicalOrder).flat();
     const codes = new Map<string, Set<string>>();
@@ -877,6 +931,7 @@ describe('Clinical decisions', () => {
         'fibromyalgia-new-symptom',
         'fatigue-initial-workup',
         'bowel-follow-up',
+        'chronic-pain-dn4-discordance',
         'regional-pain-atypical-onset',
         'endometriosis-preoperative-review',
       ],

@@ -29,8 +29,18 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
-  'chronic-pain-opioid-overdose': 'surdosage',
-  'chronic-pain-cancer-opioid-overdose': 'surdosage',
+  'chronic-pain-opioid-overdose': 'surdosage intoxication poisoning',
+  'chronic-pain-cancer-opioid-overdose': 'surdosage intoxication poisoning',
+  'chronic-pain-cancer-neuropathy-prevention': 'prévention prevention',
+  'chronic-pain-qolibri-evidence': 'remboursement reimbursement',
+  'chronic-pain-tramadol-duration': 'refill',
+  'chronic-pain-cancer-neuropathy-follow-up': 'suivi neuropathie après chimiothérapie neuropathy follow up',
+  'chronic-pain-digital-entry': 'accès access suivi numérique digital follow up',
+  'chronic-pain-digital-dropout': 'décrochage dropout suivi numérique digital follow up',
+  'chronic-pain-dn4-discordance': 'discordant discordance',
+  'chronic-pain-waiting-for-clinic': 'attente centre douleur',
+  'chronic-pain-child-tens-trial': 'enfant ado adolescent child children teenager neurostimulation',
+  'chronic-pain-child-vr-blood-draw': 'enfant child children casque réalité virtuelle virtual reality VR',
   'chronic-pain-cancer-spinal-emergency':
     'urgence douleur faiblesse jambes membres emergency leg limb weakness',
   'chronic-pain-pomi-settings': 'mésusage misuse cancer POMI5F',
@@ -195,7 +205,8 @@ function matchesWord(token: string, word: string) {
   // Keep the final S in CRPS and AINS to avoid matching CRP and "ainsi".
   // APA is adapted physical activity. The prefix also occurs in "apaisement".
   // "Childbearing potential" is an adult precaution, not a paediatric indication.
-  if (['cou', 'crp', 'crps', 'cip', 'acr', 'apa', 'ains', 'innova', 'child'].includes(token)) return word === token;
+  if (['cou', 'crp', 'crps', 'cip', 'acr', 'apa', 'ains', 'innova', 'child', 'tens', 'vr'].includes(token))
+    return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
     return word === 'complement' || word === 'complements';
@@ -263,7 +274,7 @@ export function PracticeMatches({
     .split(' ')
     .filter(
       (t) =>
-        t.length >= 3 &&
+        (t.length >= 3 || t === 'vr') &&
         ![
           'les',
           'des',
@@ -283,6 +294,10 @@ export function PracticeMatches({
   if (!tokens.length) return null;
   const menstrualMigraine = /^(?:migraine periods?|periods? migraine)$/.test(query);
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
+  const backache = /\bmal de dos\b/.test(phrase);
+  const mixedPain = /^(?:douleurs? mixtes?|mixed pains?)$/.test(query);
+  const remoteAlert = /^(?:alertes? a distance|remote alerts?)$/.test(query);
+  const opioidContext = /\b(?:opioides?|opioids?|fentanyl|surdosage|surdose|overdose|intoxication|poisoning)\b/.test(query);
   const painfulPeriods = /\bregles douloureuses\b/.test(phrase);
   const firstVisit = /\bfirst visits?\b/.test(phrase);
   const exclusion = phrase.match(/\b(?:hors grossesse|not pregnant)\b/)?.[0];
@@ -321,6 +336,8 @@ export function PracticeMatches({
         title,
         area,
         decisionTerms[c.id],
+        // Keep the emergency synonym specific to overdose, not every cancer emergency.
+        opioidContext && /\b(?:surdose|overdose)\b/.test(title) ? 'urgence emergency' : '',
         codes.length ? 'cip ' + codes.join(' ') : '',
         c.id.startsWith(exerciseId) ? 'exercice exercise activite physique physical activity' : '',
         c.id === exerciseId + '-strength'
@@ -367,6 +384,10 @@ export function PracticeMatches({
     const includes = (sentence: string) => {
       // Scattered words such as “get back” and “low intensity” describe other topics.
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
+      if (remoteAlert && !/\b(?:alertes? a distance|remote alerts?)\b/.test(sentence)) return false;
+      // A mixed paediatric/adult clinic does not describe mixed pain mechanisms.
+      if (mixedPain && !/\b(?:douleurs? (?:chroniques? )?mixtes?|mixed (?:chronic )?pains?)\b/.test(sentence))
+        return false;
       if (endOfDose && !/\b(?:fin de dose|end of dose)\b/.test(sentence)) return false;
       // Repeated care ("répété") is distinct from an instruction to repeat ("répéter").
       if (repeatedCare && !/\brepetes?\b/.test(sentence)) return false;
@@ -402,7 +423,8 @@ export function PracticeMatches({
       const words = eligible.split(' ');
       return tokens.every((t) => {
         // A dose or background pain is not a back symptom.
-        if (cancerScope && (t === 'dos' || t === 'back')) return words.includes(t);
+        if ((backache && t === 'dos') || (cancerScope && (t === 'dos' || t === 'back')))
+          return words.includes(t);
         if (pregnancy && t === 'pregnant' && words.includes('pregnancy')) return true;
         if (pregnancy && t === 'enceinte' && words.includes('grossesse')) return true;
         return words.some((w) => matchesWord(t, w));
