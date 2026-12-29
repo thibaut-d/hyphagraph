@@ -626,6 +626,72 @@ describe('Clinical decisions', () => {
     }
   });
 
+  it.each(['fr', 'en'] as const)('distinguishes opioid screening settings and versions in %s', (lang) => {
+    const settings = 'chronic-pain-pomi-settings';
+    const general = 'consultation-opioids-misuse';
+    const cancer = lang === 'fr' ? 'mésusage opioïdes cancer' : 'opioid misuse cancer';
+    const other = lang === 'fr' ? 'mésusage opioïdes hors cancer' : 'opioid misuse non-cancer';
+    for (const theme of ['', 'chronic-pain']) {
+      for (const term of ['POMI-5F', 'POMI 5F', 'POMI5F', cancer]) {
+        expect(searchIds(term, lang, theme)).toEqual([settings]);
+      }
+      expect(searchIds(other, lang, theme)).toEqual([general, settings]);
+      expect(searchIds('POMI', lang, theme)).toEqual([settings, general]);
+    }
+    expect(searchIds(cancer, lang, 'migraine')).toEqual([]);
+  });
+
+  it.each(['fr', 'en'] as const)('keeps flare timing distinct from fentanyl eligibility in %s', (lang) => {
+    const fr = lang === 'fr';
+    const timing = 'chronic-pain-cancer-flare-timing';
+    const prevention = 'chronic-pain-cancer-predictable-procedure';
+    const fentanyl = 'chronic-pain-cancer-transmucosal-fentanyl';
+    expect(searchIds(fr ? 'fin de dose' : 'end of dose', lang)).toEqual([timing]);
+    expect(searchIds(fr ? 'ADP fin de dose' : 'BTcP end of dose', lang)).toEqual([timing]);
+    expect(searchIds(fr ? 'ADP' : 'BTcP', lang)).toEqual([timing, fentanyl, prevention]);
+    expect(searchIds(fr ? 'geste prévisible cancer' : 'predictable procedure cancer', lang))
+      .toEqual([prevention]);
+    expect(searchIds('fentanyl', lang)).toEqual([
+      'chronic-pain-cancer-opioid-overdose',
+      fentanyl,
+      prevention,
+    ]);
+    expect(searchIds(fr ? 'fentanyl transmuqueux' : 'transmucosal fentanyl', lang))
+      .toEqual([fentanyl, prevention]);
+  });
+
+  it.each(['fr', 'en'] as const)('prioritises cancer emergencies without confusing dose and back pain in %s', (lang) => {
+    const fr = lang === 'fr';
+    const terms = fr
+      ? ['cancer mal de dos', 'cancer douleur dos', 'douleur cancer urgence', 'cancer faiblesse jambes']
+      : ['cancer back pain', 'back pain cancer', 'cancer pain emergency', 'cancer leg weakness'];
+    const general = 'chronic-pain-opioid-overdose';
+    const cancer = 'chronic-pain-cancer-opioid-overdose';
+    for (const theme of ['', 'chronic-pain']) {
+      for (const term of terms) {
+        const ids = searchIds(term, lang, theme);
+        expect(ids[0]).toBe('chronic-pain-cancer-spinal-emergency');
+        expect(ids).not.toContain('chronic-pain-cancer-flare-timing');
+      }
+      const overdose = fr ? 'surdose opioïdes' : 'opioid overdose';
+      expect(searchIds(overdose, lang, theme)[0]).toBe(general);
+      if (fr) expect(searchIds('surdosage opioïdes', lang, theme)[0]).toBe(general);
+      expect(searchIds(overdose + ' cancer', lang, theme)).toEqual([cancer]);
+      expect(searchIds(fr ? 'fentanyl surdosage' : 'fentanyl overdose', lang, theme)).toEqual([cancer]);
+      const outside = searchIds(fr ? 'surdose opioïdes hors cancer' : 'opioid overdose non-cancer', lang, theme);
+      expect(outside[0]).toBe(general);
+      expect(outside).not.toContain(cancer);
+    }
+  });
+
+  it.each(['fr', 'en'] as const)('separates missing diary data, mood and alerts in %s', (lang) => {
+    const fr = lang === 'fr';
+    expect(searchIds(fr ? 'eDOL journal incomplet' : 'eDOL incomplete diary', lang))
+      .toEqual(['chronic-pain-diary-gaps']);
+    expect(searchIds(fr ? 'eDOL moral' : 'eDOL mood', lang)).toEqual(['chronic-pain-activity-mood']);
+    expect(searchIds(fr ? 'alerte à distance' : 'remote alert', lang)).toEqual(['chronic-pain-remote-alert']);
+  });
+
   it.each(['fr', 'en'] as const)('uses only labelled presentation codes in %s', (lang) => {
     const order = Object.values(clinicalOrder).flat();
     const codes = new Map<string, Set<string>>();

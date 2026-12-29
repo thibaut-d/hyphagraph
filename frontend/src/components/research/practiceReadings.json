@@ -17227,6 +17227,457 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "da1fdeae69b185ad2355082904ac5751a232ee21b530ed41d4e9579ae130565a"
+    },
+    {
+      "id": "chronic-pain-pomi-settings",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Sous opioïdes chez l’adulte, peut-on interpréter le POMI de la même façon en centre douleur, en cabinet et en oncologie ?",
+        "en": "In adults taking opioids, can the POMI be interpreted the same way in pain clinics, primary care and oncology?"
+      },
+      "answer": {
+        "fr": "Non. Le POMI aide à repérer un possible mésusage. Un score seul ne diagnostique pas un trouble de l’usage. Vérifier la version et le contexte avant de conclure.",
+        "en": "No. The POMI screens for possible misuse. A score alone cannot diagnose opioid use disorder. Check the version and setting before interpreting it."
+      },
+      "action": {
+        "fr": "En centre douleur, le POMI-5F à cinq questions a été validé chez des adultes traités depuis au moins trois mois pour douleur chronique hors cancer. En médecine générale, les six questions étudiées ensemble se sont révélées insuffisamment fiables.",
+        "en": "Pain clinics validated the five-item POMI-5F in adults taking opioids for at least three months for chronic non-cancer pain. In primary care, a different six-item version showed insufficient reliability."
+      },
+      "caution": {
+        "fr": "En cancérologie, plusieurs versions, dont le POMI-5F, ont montré des limites de validité. Reprendre en entretien les prises réelles et les difficultés rencontrées, sans transposer un seuil.",
+        "en": "In oncology, several versions, including POMI-5F, lacked adequate validity. Discuss actual use and difficulties with the patient rather than transferring a cut-off between settings."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=38",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 38 · Réévaluation clinique répétée et rôle du POMI",
+            "en": "p. 38 · Repeated clinical assessment and role of POMI"
+          }
+        },
+        {
+          "title": "Delage et coll. · POMI-5F",
+          "url": "https://ofda.fr/wp-content/uploads/2025/07/article-POMI-5F-Delage-et-al-2022-non-surlignee.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "PDF pp. 1–2 · Résumé, méthodes et résultats",
+            "en": "PDF pp. 1–2 · Abstract, methods and results"
+          }
+        },
+        {
+          "title": "Laporte et coll. · POMI",
+          "url": "https://www.mdpi.com/1660-4601/19/22/14845/",
+          "edition": "2022",
+          "locator": {
+            "fr": "§§ 3.3.1 et 4.2 · Questions retirées et cohérence interne, conclusion du résumé",
+            "en": "Sections 3.3.1 and 4.2 · Excluded items and internal consistency, abstract conclusion"
+          }
+        },
+        {
+          "title": "Guastella et coll. · POMI",
+          "url": "https://link.springer.com/article/10.1007/s00520-025-09942-4",
+          "edition": "2025",
+          "locator": {
+            "fr": "Methods et Results, Reliability, Internal consistency · Versions et conclusion du résumé",
+            "en": "Methods and Results, Reliability, Internal consistency · Versions and abstract conclusion"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b739ad204d2d992550780eef34224d2dd944f22bd83cb34b390c6f8dba9b7329"
+    },
+    {
+      "id": "chronic-pain-cancer-flare-timing",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un adulte traité par opioïde pour un cancer, un pic douloureux avant la prochaine prise est-il un accès paroxystique ?",
+        "en": "In an adult taking opioids for cancer pain, is a flare before the next dose breakthrough pain?"
+      },
+      "answer": {
+        "fr": "Une douleur qui évolue rapidement impose une prise en charge immédiate. Si la douleur revient régulièrement juste avant la prise suivante, évoquer une fin de dose et réévaluer le traitement de fond.",
+        "en": "Rapidly evolving pain needs immediate care. If pain regularly returns just before the next scheduled dose, consider end-of-dose pain and reassess background treatment."
+      },
+      "action": {
+        "fr": "Reconstituer avec la personne les heures des prises et des pics, leur durée, les gestes déclencheurs et le soulagement entre les épisodes. Une douleur encore importante entre les pics évoque un contrôle insuffisant du fond.",
+        "en": "Review when medicines are taken, when flares occur, how long they last, what triggers them and how much relief there is between episodes. Substantial ongoing pain between flares suggests poorly controlled background pain."
+      },
+      "caution": {
+        "fr": "Un accès douloureux paroxystique est une aggravation passagère sur une douleur autrement contrôlée. Un horaire isolé ne suffit pas pour conclure.",
+        "en": "Breakthrough pain is a transient increase in otherwise controlled pain. The timing of one episode alone cannot establish the diagnosis."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=18",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 18, § 4, points 1–3, réévaluation et urgence",
+            "en": "P. 18, section 4, points 1–3, reassessment and urgency"
+          }
+        },
+        {
+          "title": "AFSOS, SFETD et SFAP · Mise au point sur le fentanyl transmuqueux, version courte",
+          "url": "https://www.ofma.fr/wp-content/uploads/2017/08/fentanyl_transmuqueux-cancer-sept-2011.pdf#page=3",
+          "edition": "2011",
+          "locator": {
+            "fr": "P. 3–4, définition des accès, déclencheurs et fin de dose",
+            "en": "Pp. 3–4, definition, triggers and end-of-dose pain"
+          }
+        },
+        {
+          "title": "INCa · Évaluer la douleur chez l’adulte",
+          "url": "https://www.cancer.fr/personnes-malades/parcours-de-soins/effets-indesirables/douleurs/evaluer-la-douleur/evaluer-la-douleur-chez-l-adulte",
+          "edition": "2015",
+          "locator": {
+            "fr": "26 janvier, questions sur les circonstances et moments de répit, suivi de l’évaluation",
+            "en": "26 January, questions on circumstances and periods of relief, follow-up assessment"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b471173ddfd9f6c1f7ecf4b49013b93876024c4d7a8cdadd272318e44769ecac"
+    },
+    {
+      "id": "chronic-pain-cancer-transmucosal-fentanyl",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Chez quel adulte atteint de cancer discuter un fentanyl transmuqueux pour des accès douloureux paroxystiques ?",
+        "en": "Which adults with cancer might be candidates for transmucosal fentanyl for breakthrough pain?"
+      },
+      "answer": {
+        "fr": "Sans traitement opioïde de fond, le fentanyl transmuqueux est contre-indiqué en raison du risque de dépression respiratoire. Il vise les accès passagers sur douleur cancéreuse chronique autrement contrôlée.",
+        "en": "Without maintenance opioid therapy, transmucosal fentanyl is contraindicated because of the risk of respiratory depression. It targets transient flares of otherwise controlled chronic cancer pain."
+      },
+      "action": {
+        "fr": "Avec l’équipe d’oncologie, vérifier que les prises réelles depuis au moins une semaine atteignent le seuil de tolérance défini pour la spécialité. Vérifier ses contre-indications, notamment respiratoires sévères, et les associations à risque, dont les sédatifs.",
+        "en": "With the oncology team, verify that actual opioid intake has met the product’s tolerance threshold for at least one week. Check product-specific contraindications, including severe respiratory conditions, and interactions, especially with sedatives."
+      },
+      "caution": {
+        "fr": "Ni pour corriger le fond ni pour une autre douleur aiguë. Ne pas substituer directement les formes. L’ajustement progressif exige une surveillance rapprochée pendant et après le traitement.",
+        "en": "Do not use it to control background pain or for other acute pain. Never switch formulations dose for dose. Individual titration requires close monitoring during and after treatment."
+      },
+      "sources": [
+        {
+          "title": "ANSM · ABSTRAL, comprimé sublingual",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60282999/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP du 27 février, § 4.1–4.4, tolérance, changement de forme et exclusions",
+            "en": "Product information dated 27 February, sections 4.1–4.4, tolerance, switching and exclusions"
+          }
+        },
+        {
+          "title": "ANSM · ACTIQ, comprimé avec applicateur buccal",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64417355/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 20 novembre, § 4.1–4.5, traitement préalable, surveillance, non-interchangeabilité et interactions",
+            "en": "Product information dated 20 November, sections 4.1–4.5, prior therapy, monitoring, non-interchangeability and interactions"
+          }
+        },
+        {
+          "title": "HAS · Traitement antalgique opioïde de la douleur liée au cancer",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=2",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 2, accès sur fond stabilisé, gestes douloureux et surveillance respiratoire",
+            "en": "P. 2, breakthrough pain with controlled background pain, procedures and respiratory monitoring"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=19",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 19, § 4, point 7, anticipation des crises, suivi et recours spécialisé",
+            "en": "P. 19, section 4, point 7, planning for flares, follow-up and specialist support"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "d30ef64c604a5316f0a34b1e531e9f8748c29abc3d7412624bbb0f2ac0b7bedf"
+    },
+    {
+      "id": "chronic-pain-cancer-predictable-procedure",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte atteint de cancer, comment anticiper un pic douloureux à chaque mobilisation pour un soin ?",
+        "en": "How can the care team plan for pain flares whenever an adult with cancer is moved for a procedure?"
+      },
+      "answer": {
+        "fr": "Le soin seul ne justifie pas le fentanyl transmuqueux. Une mobilisation qui accentue brièvement une douleur cancéreuse autrement contrôlée évoque un accès prévisible. Distinguer une douleur propre au geste.",
+        "en": "A procedure alone does not justify transmucosal fentanyl. Movement briefly worsening otherwise controlled cancer pain suggests predictable breakthrough pain. Distinguish pain caused by the procedure itself."
+      },
+      "action": {
+        "fr": "Identifier le mouvement déclencheur. Avec l’équipe d’oncologie, prévoir par écrit la prévention et son délai d’action. Évaluer et noter la douleur avant, pendant et après le soin pour ajuster le plan.",
+        "en": "Identify the triggering movement. Agree a written prevention plan with oncology, allowing time for it to take effect. Assess and record pain before, during and after care to adjust the plan."
+      },
+      "caution": {
+        "fr": "Pour un geste entraînant une douleur d’installation rapide et brève (moins de 90 minutes), la HAS envisage ce fentanyl sous surveillance respiratoire rapprochée. Les autorisations le réservent aux accès sur douleur cancéreuse contrôlée avec tolérance documentée au traitement opioïde de fond.",
+        "en": "For procedures causing rapid-onset pain lasting under 90 minutes, French HAS guidance considers this option with close respiratory monitoring. Product licences restrict it to breakthrough episodes in otherwise controlled cancer pain with documented tolerance to maintenance opioids."
+      },
+      "sources": [
+        {
+          "title": "AFSOS, SFETD et SFAP · Mise au point sur le fentanyl transmuqueux, version courte",
+          "url": "https://www.ofma.fr/wp-content/uploads/2017/08/fentanyl_transmuqueux-cancer-sept-2011.pdf#page=3",
+          "edition": "2011",
+          "locator": {
+            "fr": "P. 3–4, définition des accès, déclencheurs et fin de dose",
+            "en": "Pp. 3–4, definition, triggers and end-of-dose pain"
+          }
+        },
+        {
+          "title": "HAS · Traitement antalgique opioïde de la douleur liée au cancer",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_liee_au_cancer_-_fiche.pdf#page=2",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 2, accès sur fond stabilisé, gestes douloureux et surveillance respiratoire",
+            "en": "P. 2, breakthrough pain with controlled background pain, procedures and respiratory monitoring"
+          }
+        },
+        {
+          "title": "ANSM · ABSTRAL, comprimé sublingual",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60282999/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP du 27 février, § 4.1–4.4, tolérance, changement de forme et exclusions",
+            "en": "Product information dated 27 February, sections 4.1–4.4, tolerance, switching and exclusions"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=19",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 19, § 4, point 7, anticipation des crises, suivi et recours spécialisé",
+            "en": "P. 19, section 4, point 7, planning for flares, follow-up and specialist support"
+          }
+        },
+        {
+          "title": "INCa · Limiter les douleurs liées aux soins et aux actes médicaux",
+          "url": "https://www.cancer.fr/personnes-malades/parcours-de-soins/effets-indesirables/douleurs/gerer-la-douleur-au-quotidien/limiter-les-douleurs",
+          "edition": "2019",
+          "locator": {
+            "fr": "29 septembre, douleur préexistante et rubrique Éviter ou diminuer la douleur",
+            "en": "29 September, pre-existing pain and section on preventing or reducing pain"
+          }
+        },
+        {
+          "title": "OMéDIT Centre-Val de Loire · Prévention de la douleur liée aux soins chez l’adulte",
+          "url": "https://www.omedit-centre.fr/medias/Prevention-douleur-soins_Sujet-adulte.pdf#page=1",
+          "edition": "2019",
+          "locator": {
+            "fr": "P. 1, objectifs, évaluation répétée, traçabilité et ajustement",
+            "en": "P. 1, objectives, repeated assessment, documentation and adjustment"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "f2bca001c628176bf6b035a14c6de06f6886e22e1cce8ca6533566bbe7d49eb6"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-activity-mood",
+      "need": "assess",
+      "question": {
+        "fr": "Douleur chronique chez l’adulte, comment réagir si la marche s’améliore mais que le moral baisse dans eDOL ?",
+        "en": "How should a clinician respond when an adult with chronic pain walks better but reports lower mood in eDOL?"
+      },
+      "answer": {
+        "fr": "En cas de risque suicidaire élevé, la HAS recommande une hospitalisation en urgence. Un progrès à la marche ne suffit pas à rassurer sur le moral.",
+        "en": "French HAS guidance recommends emergency hospital admission for high suicide risk. Improved walking alone does not rule out distress."
+      },
+      "action": {
+        "fr": "Le médecin qui prend connaissance du signal peut reprendre les deux évolutions avec la personne. Demander ce qui a changé au quotidien et rechercher un épisode dépressif. Interroger directement sur les idées suicidaires, leur fréquence, leur intensité et d’éventuels préparatifs.",
+        "en": "The doctor who becomes aware of the concern can discuss both changes with the person. Ask what has changed in daily life and assess for depression. Ask directly about suicidal thoughts, their frequency and intensity, and any preparations to act on them."
+      },
+      "caution": {
+        "fr": "Le baromètre hebdomadaire du moral décrit dans la cohorte eDOL ne pose pas de diagnostic. Revoir ensemble les objectifs physiques et psychologiques.",
+        "en": "The weekly mood rating described in the eDOL cohort is not diagnostic. Review physical and psychological goals together."
+      },
+      "sources": [
+        {
+          "title": "HAS · Dépression de l’adulte",
+          "url": "https://www.has-sante.fr/jcms/pprd_2974237/fr/",
+          "edition": "2019",
+          "locator": {
+            "fr": "12 juin · Démarche diagnostique et évaluation du risque suicidaire",
+            "en": "12 June · Diagnostic assessment and assessing suicide risk"
+          }
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.8 et 1.1.17–19, vie quotidienne, bien-être psychique et objectifs partagés",
+            "en": "Sections 1.1.8 and 1.1.17–19, everyday life, psychological wellbeing and shared goals"
+          }
+        },
+        {
+          "title": "Delage et al. · Cohorte française eDOL · JMIR e54579",
+          "url": "https://mhealth.jmir.org/2024/1/e54579/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Methods, Weekly Meters, moral",
+            "en": "Methods, Weekly Meters, morale"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "de9b739b69fba6a8372b2ea461223c2aa62da8f3335bb368dcc6ce9e1b595b70"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-diary-gaps",
+      "need": "assess",
+      "question": {
+        "fr": "Douleur chronique, que conclure si une semaine du journal eDOL d’un adulte est vide ?",
+        "en": "What does a missing week in an adult’s eDOL chronic pain diary mean?"
+      },
+      "answer": {
+        "fr": "Une case vide ne signifie ni douleur nulle ni arrêt du suivi. Dans la cohorte eDOL, les personnes notaient leur douleur chaque semaine sur une échelle de 0 à 10. Une note de zéro est une réponse.",
+        "en": "A blank entry establishes neither absence of pain nor withdrawal from follow-up. In the eDOL cohort, people rated pain weekly on a scale from 0 to 10. A recorded zero is a response."
+      },
+      "action": {
+        "fr": "En consultation, distinguer les semaines renseignées des semaines sans réponse. Demander à la personne ce qu’elle a ressenti pendant la période manquante et si elle a pu saisir ses réponses.",
+        "en": "At the visit, identify which weeks have ratings and which are missing. Ask what the person experienced during the gap and whether they could enter their answers."
+      },
+      "caution": {
+        "fr": "Pour discuter de l’évolution, distinguer les souvenirs rapportés aujourd’hui des mesures enregistrées à l’époque. Ne pas inventer de score pour combler le blanc.",
+        "en": "When discussing trends, distinguish what the person recalls now from ratings recorded at the time. Do not assign a score to fill the gap."
+      },
+      "sources": [
+        {
+          "title": "Delage et al. · Cohorte française eDOL · JMIR e54579",
+          "url": "https://mhealth.jmir.org/2024/1/e54579/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Methods, Study Design and Population, Weekly Meters et Web Interface for Health Care Professionals. Résumé, résultats de participation",
+            "en": "Methods, Study Design and Population, Weekly Meters and Web Interface for Health Care Professionals. Abstract, completion results"
+          }
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.8 et 1.1.17–19, vie quotidienne, bien-être psychique et objectifs partagés",
+            "en": "Sections 1.1.8 and 1.1.17–19, everyday life, psychological wellbeing and shared goals"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "828d035e0421eefd52981f03cbdfa2b981cb1703a99926e3fe9c760da54d0b13"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-remote-alert",
+      "need": "adapt",
+      "question": {
+        "fr": "Douleur chronique chez l’adulte, qui lit une alerte à distance et que faire sans réponse en France ?",
+        "en": "Who reviews remote alerts for adults with chronic pain in France, and what if nobody replies?"
+      },
+      "answer": {
+        "fr": "En urgence, appeler le 15 sans attendre de réponse dans l’application. Selon le ministère de la Santé, en télésurveillance médicale, le médecin responsable interprète les alertes après filtrage, aux jours et heures prévus.",
+        "en": "In an emergency in France, call 15 without waiting for an app reply. According to the French health ministry, in medical remote monitoring the responsible doctor interprets alerts after screening at scheduled times."
+      },
+      "action": {
+        "fr": "Pour le suivi de la douleur, convenir avec l’équipe du responsable de lecture, du délai attendu et du numéro à appeler sans réponse. Hors urgence, prévoir un confrère ou un service relais en cas d’absence.",
+        "en": "For pain follow-up, agree with the team who reviews messages, when a reply is expected and which number to call if there is no response. For non-urgent needs during absences, arrange cover by another doctor or service."
+      },
+      "caution": {
+        "fr": "Les graphiques accessibles aux soignants dans l’étude eDOL ne démontrent ni alerte automatique ni surveillance continue. Vérifier l’organisation locale.",
+        "en": "The clinician charts described in the eDOL study do not establish automatic alerts or round-the-clock monitoring. Check local arrangements."
+      },
+      "sources": [
+        {
+          "title": "Ministère de la Santé · Questions réponses sur la télésurveillance",
+          "url": "https://www.sante.gouv.fr/questions-reponses-sur-la-telesurveillance",
+          "edition": "2025",
+          "locator": {
+            "fr": "10 septembre · Continuité des soins, distinction alerte et urgence, fréquence d’analyse",
+            "en": "10 September · Continuity of care, alerts versus emergencies, frequency of review"
+          }
+        },
+        {
+          "title": "Delage et al. · Cohorte française eDOL · JMIR e54579",
+          "url": "https://mhealth.jmir.org/2024/1/e54579/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Methods, Web Interface for Health Care Professionals",
+            "en": "Methods, Web Interface for Health Care Professionals"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "90373d94808d58dfb501ead649062c7ef23cbb383a40d6bfb93f01eb2ba6b3c0"
+    },
+    {
+      "id": "chronic-pain-cancer-opioid-overdose",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Cancer chez l’adulte, comment réagir si un proche soupçonne une surdose d’opioïdes, notamment de fentanyl ?",
+        "en": "How should relatives respond to a suspected opioid overdose, including fentanyl, in an adult with cancer?"
+      },
+      "answer": {
+        "fr": "En France, appelez immédiatement le 15 dès qu’une surdose est suspectée. Une somnolence extrême ou une respiration lente et superficielle doit alerter.",
+        "en": "In France, call 15 immediately if you suspect an overdose. Extreme drowsiness or slow, shallow breathing is a warning sign."
+      },
+      "action": {
+        "fr": "Suivez les consignes du 15. Utilisez la naloxone, l’antidote, si un kit est disponible. Si la personne ne réagit pas et ne respire pas normalement, commencez immédiatement le massage cardiaque. Si elle est inconsciente mais respire normalement, placez-la sur le côté. Surveillez-la jusqu’à l’arrivée des secours, même si elle va mieux.",
+        "en": "Follow the dispatcher’s instructions. Use naloxone, the antidote, if a kit is available. If the person is unresponsive and not breathing normally, start chest compressions immediately. If unconscious but breathing normally, place them on their side. Monitor them until help arrives, even if they improve."
+      },
+      "caution": {
+        "fr": "En cas de prise excessive de fentanyl sublingual ABSTRAL, si la personne est bien éveillée, demandez-lui de retirer elle-même tout comprimé restant dans sa bouche.",
+        "en": "If the person has taken too much ABSTRAL sublingual fentanyl and is alert, ask them to remove any remaining tablet from their own mouth."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 50, § 3.2.2, appel au 15, antidote, gestes et surveillance",
+            "en": "P. 50, section 3.2.2, calling 15, antidote, first aid and monitoring"
+          }
+        },
+        {
+          "title": "ANSM · ABSTRAL, comprimé sublingual",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60282999/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "Notice du 27 février, rubriques 1, 3 et 4, prise excessive, retrait du comprimé et signes d’alerte",
+            "en": "Patient leaflet dated 27 February, sections 1, 3 and 4, overdose, tablet removal and warning signs"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Infarctus et arrêt cardiaque",
+          "url": "https://www.ameli.fr/assure/sante/urgence/pathologies/infarctus-myocarde-reagir",
+          "edition": "2026",
+          "locator": {
+            "fr": "3 juin, reconnaître un arrêt cardiaque et réagir, respiration absente ou très irrégulière et massage",
+            "en": "3 June, recognising and responding to cardiac arrest, absent or very irregular breathing and chest compressions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "bb7ccc391f0d414b26d6951be4adce1588112b939800a0a404b988b27d2a6200"
     }
   ]
 }

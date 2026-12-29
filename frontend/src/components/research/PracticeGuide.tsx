@@ -29,6 +29,16 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'chronic-pain-opioid-overdose': 'surdosage',
+  'chronic-pain-cancer-opioid-overdose': 'surdosage',
+  'chronic-pain-cancer-spinal-emergency':
+    'urgence douleur faiblesse jambes membres emergency leg limb weakness',
+  'chronic-pain-pomi-settings': 'mésusage misuse cancer POMI5F',
+  'chronic-pain-cancer-flare-timing':
+    'ADP BTcP accès paroxystique fin de dose end of dose douleur de fond background pain',
+  'chronic-pain-cancer-transmucosal-fentanyl': 'ADP BTcP',
+  'chronic-pain-cancer-predictable-procedure': 'ADP BTcP geste prévisible predictable procedure',
+  'chronic-pain-diary-gaps': 'incomplet données manquantes incomplete missing data',
   'chronic-pain-home-self-hypnosis': 'auto hypnose à la maison home practice',
   'chronic-pain-self-hypnosis-audio': 'auto hypnose',
   'migraine-cgrp-injections': 'injection injections anticorps remboursement pharmacie prise en charge',
@@ -226,8 +236,9 @@ export function PracticeMatches({
   lang: Language;
   onChoose: () => void;
 }) {
-  // Keep the entire presentation code, including single-digit groups.
+  // Keep the version suffix and single-digit code groups before dropping short words.
   const query = normal(term)
+    .replace(/\bpomi 5f\b/g, 'pomi5f')
     .replace(/\b\d(?: *\d){12}\b/g, (code) => code.replace(/ /g, ''))
     .replace(/\b(?:non|pas) enceinte\b/g, 'hors grossesse')
     .replace(/\bnon pregnant\b/g, 'not pregnant');
@@ -280,6 +291,11 @@ export function PracticeMatches({
     !exclusion;
   const foodSupplement = /\bcomplements? alimentaires?\b/.test(phrase);
   const woundCare = /\bsoins? de plaies?\b/.test(phrase);
+  const endOfDose = /\b(?:fin de dose|end of dose)\b/.test(phrase);
+  const cancerScope = /\bcancer(?:euses?|eux)?\b/.test(phrase);
+  const outsideCancer =
+    /\b(?:(?:hors|non) cancer(?:euses?|eux)?|sans lien avec un cancer|unrelated to cancer)\b/g;
+  const nonCancer = Boolean(phrase.match(outsideCancer));
   const wantsCip = tokens.includes('cip') || tokens.some((t) => /^\d{13}$/.test(t));
   const scores = new Map<string, number>();
   // A standalone FiRST screen can be qualified by its topic. Keep "first visit" free.
@@ -317,6 +333,10 @@ export function PracticeMatches({
       'action' in c ? c.action[lang] + ' ' + c.caution[lang] : c.limits[lang],
     ];
     if (requireUrinary && !/\burinary\b/.test(normal([title, ...body].join(' ')))) return false;
+    // A reference about fentanyl can also be cited just to define a pain flare.
+    if (tokens.includes('fentanyl') && !/\bfentanyl\b/.test(normal([title, ...body].join(' '))))
+      return false;
+    if (nonCancer && !normal([title, ...body].join(' ')).match(outsideCancer)) return false;
     // A stay in a care facility or skills learned during treatment do not
     // establish pain during care. Look for an explicit link or assessment.
     if (carePain || painDuringCare) {
@@ -347,6 +367,7 @@ export function PracticeMatches({
     const includes = (sentence: string) => {
       // Scattered words such as “get back” and “low intensity” describe other topics.
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
+      if (endOfDose && !/\b(?:fin de dose|end of dose)\b/.test(sentence)) return false;
       // Repeated care ("répété") is distinct from an instruction to repeat ("répéter").
       if (repeatedCare && !/\brepetes?\b/.test(sentence)) return false;
       // A diagnostic rule ("règle") is not a menstrual period ("règles").
@@ -368,9 +389,20 @@ export function PracticeMatches({
       // Gestational dating alone does not describe migraine linked to periods.
       if (menstrualMigraine) eligible = eligible.replace(/\bfrom the last menstrual period\b/g, '');
       if (pregnancy) eligible = eligible.replace(/\b(?:hors grossesse|not pregnant)\b/g, '');
+      // “Hors indication” and a separate mention of cancer do not mean “hors cancer”.
+      if (cancerScope) {
+        if (nonCancer) {
+          if (!sentence.match(outsideCancer)) return false;
+          eligible += ' hors cancer non cancereuse';
+        } else {
+          eligible = eligible.replace(outsideCancer, '');
+        }
+      }
       if (woundCare) eligible = eligible.replace(/\brisques? de plaies?\b/g, '');
       const words = eligible.split(' ');
       return tokens.every((t) => {
+        // A dose or background pain is not a back symptom.
+        if (cancerScope && (t === 'dos' || t === 'back')) return words.includes(t);
         if (pregnancy && t === 'pregnant' && words.includes('pregnancy')) return true;
         if (pregnancy && t === 'enceinte' && words.includes('grossesse')) return true;
         return words.some((w) => matchesWord(t, w));
