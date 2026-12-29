@@ -206,6 +206,22 @@ describe("HomeView", () => {
     expect(entitiesApi.listEntities).not.toHaveBeenCalledWith(expect.objectContaining({ search: query }));
   });
 
+  it.each(["VR", "vr"])("finds %s locally without requesting suggestions", async (query) => {
+    const { container } = renderView("/?mode=physician&q=" + query);
+    await waitFor(() => expect(container.querySelector(
+      '[data-practice-search] [data-question="chronic-pain-child-vr-blood-draw"]',
+    )).toBeVisible());
+    expect(getSuggestions).not.toHaveBeenCalled();
+  });
+
+  it.each(["/?mode=physician&q=AB", "/?q=VR"])("keeps other short searches unchanged at %s", async (path) => {
+    const { container } = renderView(path);
+    const search = new URLSearchParams(path.split("?")[1]).get("q");
+    await waitFor(() => expect(entitiesApi.listEntities).toHaveBeenCalledWith(expect.objectContaining({ search })));
+    expect(container.querySelector("[data-practice-search]")).not.toBeInTheDocument();
+    expect(getSuggestions).not.toHaveBeenCalled();
+  });
+
   it("keeps the complete 100-code-point prefix for suggestions", async () => {
     const query = "a".repeat(99) + "🔎";
     vi.mocked(getSuggestions).mockResolvedValue({ query, suggestions: [] });

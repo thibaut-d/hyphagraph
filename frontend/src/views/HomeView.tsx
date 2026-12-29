@@ -536,7 +536,8 @@ function ResearchHome() {
           {t('physicianFind.reset')}
         </Link>
       )}
-      {physician && term.length >= 3 && !emptyGraph && (
+      {/* VR is a local clinical acronym. Remote suggestions still require three characters. */}
+      {physician && (term.length >= 3 || /^vr$/i.test(term)) && !emptyGraph && (
         <Suspense fallback={null}>
           <PracticeMatches term={term} lang={isFrench ? 'fr' : 'en'} onChoose={chooseLocalResult} />
         </Suspense>
