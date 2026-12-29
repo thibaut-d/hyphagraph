@@ -3753,14 +3753,19 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     exercise results and 32604939 three manual-therapy results -> uncertain; 39641330 84bf62c8 causes -> treats (higher
     pressure pain thresholds); 38769894 1cce7f28 harm treats -> causes, uncertain. Rolled-back preview 30/0 refused, demo
     backup `hyphagraph-20261229T225302Z-pre-pain-ma-318.dump`, read back (30 current, notes present), readings warmed.
-- [ ] PAIN-MA-319 Entity and kind corrections left from PAIN-MA-318 (need a different entity, not a revision of roles).
-  - Owner: unassigned | Status: open
-  - 35457480 91d4f5cd, 9bf9e7ee, e171a3bb: agent fibromyalgia and spa therapy; the intervention is therapeutic patient
-    education added to spa therapy. 40087077 0b989b62, 59a5704d, 8a73f276, 9632e6f2, a3e1000c: agent `active` (arm
-    label) instead of rTMS. 41429020 a9bd69d0: dronabinol coded as tetrahydrocannabinol. 41199355 a1673e6c, d8368a17:
-    kind `other`, no placebo comparator, P values not recorded. Enrichment still open: 42319630 shear-strain estimates,
-    38447497 follow-up estimates (7c411027, c55ad735), 41717450 yoga comparator, 32878326 vegan and low-FODMAP
-    statements without estimate. Details in `.temp/pain-ma/PAIN-MA-310..317/notes-a.md`.
+- [x] PAIN-MA-319 Entity and kind corrections left from PAIN-MA-318 (need a different entity, not a revision of roles).
+  - Owner: Claude Code (Opus 5.5), asked by Thibaut ("Oui, traite PAIN-MA-319") | Status: done 2026-12-30
+  - 22 relations received a new current revision (previous kept, register `.temp/pain-ma/PAIN-MA-319/register.json`,
+    `fix.py undo` restores them; the tool now also swaps a role's entity, drops a role and sets scope keys).
+    40087077 x5: agent `active` -> repetitive-transcranial-magnetic-stimulation. 35457480 x3: agent ->
+    therapeutic-patient-education, spa therapy stays control, duplicate agent `fibromyalgia` removed. 41199355:
+    a1673e6c, d8368a17 kind other -> treats with comparator, P values added there and to f2bc58df. 38447497
+    7c411027, c55ad735: follow-up estimates added, uncertain -> supports. 42319630: four estimates added, the two
+    within-subject ones set to uncertain. 41717450 yoga x2: comparator education and shared effect-size range, low
+    confidence. 32878326 vegan and low-FODMAP: supports -> uncertain (no estimate). Still open: no `dronabinol`
+    entity exists, so 41429020 a9bd69d0 keeps `tetrahydrocannabinol` with a note. Rolled-back preview 22/0 refused,
+    demo backup `hyphagraph-20261229T231127Z-pre-pain-ma-319.dump`, read back (22 current, roles as planned, notes
+    present), readings warmed.
 - [ ] PAIN-MA-71-A `backend/ingestion/pain_meta_20261221/screening.csv:218`
   PMID 42367289 reports sonication energy in joules in the full text but
   appends a percentage sign in the abstract. Verify units and the remaining
