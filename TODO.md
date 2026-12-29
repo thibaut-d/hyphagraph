@@ -3745,10 +3745,22 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
 - [x] PAIN-MA-317 Review the abstract text restored by AUTH-4 and draft the results it adds. PMIDs: 42516386, 42542268, 42707134, 42762505.
   - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29
   - 2 drafted by a Claude sub-agent from the restored abstract only, 2 admitted after review (decisions in `.temp/pain-ma/PAIN-MA-317/decisions-a.json`); strict validation 0 held, rolled-back preview, demo backup `hyphagraph-20261229T220354Z-pre-pain-ma-310-317.dump`.
-- [ ] PAIN-MA-318 Enrich or correct the admitted relations that the AUTH-4 restored abstracts complete.
+- [x] PAIN-MA-318 Enrich or correct the admitted relations that the AUTH-4 restored abstracts complete.
+  - Owner: Claude Code (Opus 5.5), asked by Thibaut ("Oui traite le") | Status: done 2026-12-29
+  - 30 relations received a new current revision (previous kept, register `.temp/pain-ma/PAIN-MA-318/register.json`,
+    `fix.py undo` restores them): statistical support added from the restored text for 14 (each string located in the
+    stored abstract; nabilone -1.59 and dronabinol -0.23 at low confidence, no interval); 32455853 eleven within-arm
+    exercise results and 32604939 three manual-therapy results -> uncertain; 39641330 84bf62c8 causes -> treats (higher
+    pressure pain thresholds); 38769894 1cce7f28 harm treats -> causes, uncertain. Rolled-back preview 30/0 refused, demo
+    backup `hyphagraph-20261229T225302Z-pre-pain-ma-318.dump`, read back (30 current, notes present), readings warmed.
+- [ ] PAIN-MA-319 Entity and kind corrections left from PAIN-MA-318 (need a different entity, not a revision of roles).
   - Owner: unassigned | Status: open
-  - The PAIN-MA-310 to 317 sub-agents listed admitted relations whose estimate is now printed in the restored text (for example 42707134 HR 1.89 and 1.97, 37130601 three ORs, 38452708 MD -13.68, 41429020 -1.59 and -0.23, 30848504 dizziness RR 4.90), plus role errors not caused by the truncation (35457480 agent fibromyalgia, 40087077 agent `active`, 39641330 84bf62c8 polarity, 38769894 1cce7f28 harm as treats). Details per batch in `.temp/pain-ma/PAIN-MA-310..317/notes-a.md`. Correct with new revisions as in PAIN-MA-309.
-  - Totals PAIN-MA-310 to 317: 97 relations admitted on 74 sources (supports 55, neutral 39, contradicts 3; 33 at low confidence), read back in the database; 28 469 active relations after the batch; readings warmed.
+  - 35457480 91d4f5cd, 9bf9e7ee, e171a3bb: agent fibromyalgia and spa therapy; the intervention is therapeutic patient
+    education added to spa therapy. 40087077 0b989b62, 59a5704d, 8a73f276, 9632e6f2, a3e1000c: agent `active` (arm
+    label) instead of rTMS. 41429020 a9bd69d0: dronabinol coded as tetrahydrocannabinol. 41199355 a1673e6c, d8368a17:
+    kind `other`, no placebo comparator, P values not recorded. Enrichment still open: 42319630 shear-strain estimates,
+    38447497 follow-up estimates (7c411027, c55ad735), 41717450 yoga comparator, 32878326 vegan and low-FODMAP
+    statements without estimate. Details in `.temp/pain-ma/PAIN-MA-310..317/notes-a.md`.
 - [ ] PAIN-MA-71-A `backend/ingestion/pain_meta_20261221/screening.csv:218`
   PMID 42367289 reports sonication energy in joules in the full text but
   appends a percentage sign in the abstract. Verify units and the remaining
