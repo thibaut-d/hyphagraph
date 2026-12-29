@@ -61,10 +61,12 @@ def graph_overview(body: bytes, *, store_index: Callable[[bytes], None] | None =
                 }
             )
 
-            # Retain exact rows for both kinds of anchored studies. Their client
-            # checks still require the original revisions, text and digests.
+            # Keep full rows for direct passages and anchored transcriptions.
+            # The client checks the original revisions, text and digests.
             ref = row.get("transcription_ref") or {}
-            if counts[row["id"]] == 1 and (ref.get("article") or ref.get("article_candidate")):
+            if counts[row["id"]] == 1 and (
+                row.get("passage") or ref.get("article") or ref.get("article_candidate")
+            ):
                 study_rows.append(row)
     snapshot = sha256(body).hexdigest()
     if store_index is not None:

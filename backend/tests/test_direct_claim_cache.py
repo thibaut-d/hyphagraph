@@ -116,6 +116,36 @@ def test_graph_preserves_anchor_ambiguity_and_passage_warnings():
     assert "transcription_ref" not in edge
 
 
+def test_graph_keeps_direct_passages_only_for_unique_relations():
+    passage = {
+        "source_revision_id": "current-source",
+        "relation_revision_id": "reading-revision",
+        "excerpt": "Study outcome",
+        "document_sha256": "a" * 64,
+    }
+    row = {
+        "id": "unique",
+        "source_id": "doc",
+        "roles": [{"entity_id": "subject", "role_type": "target",
+                   "relation_revision_id": "reading-revision"}],
+        "passage": passage,
+        "transcription_ref": None,
+    }
+    reading = {
+        "entity_id": "subject",
+        "claim_inferences": [],
+        "relations_by_kind": {
+            "one": [row, {**row, "id": "duplicate"}],
+            "two": [{**row, "id": "duplicate", "passage": None},
+                    {**row, "id": "missing", "passage": None}],
+        },
+    }
+    body = to_json(reading)
+    projected = json.loads(graph_overview(body))
+    assert projected["study_rows"] == [row]
+    assert projected["snapshot"] == sha256(body).hexdigest()
+
+
 def test_evidence_ranges_preserve_order_shared_rows_and_revision_identity():
     first = {"id": "a", "source_id": "doc", "roles": [],
              "passage": {"excerpt": 'Évaluation },{ "μ"', "revision": "old"}}

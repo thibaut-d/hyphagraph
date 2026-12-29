@@ -108,5 +108,313 @@
         "en": "Zhang et al. (2019) report pain after treatment averaging 1.04 points lower on a 0–10 scale versus sham (95% CI 0.38 to 1.70 lower). Results varied across the nine trials."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42550506/",
+    "title": "Digital Monitoring and Chronic Pain Trajectories in Patients Receiving Tertiary Pain Care.",
+    "year": 2026,
+    "finding_sha256": "6f8ab4743b89fc1d2c4d64af5d9d09641082d7d0a23723d31c5202c7ead66bad",
+    "passage": {
+      "doi": "10.1001/jamanetworkopen.2026.27217",
+      "document_sha256": "5b199af64d88f2c8384491d7e6fe5f7e90ca61729e1fe1b356225e0b0fab75be",
+      "block": "H2-9-ZOI260752",
+      "position": 2,
+      "column": null,
+      "locator": "Longitudinal Clustering of Trajectories · ¶ 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439428/#H2-9-ZOI260752",
+      "excerpt": "stable trajectory (class 1, 1266 patients; 85.7%; 95% CI, 83.9%-87.5%)",
+      "start": 376,
+      "assessment": "scope",
+      "note": {
+        "fr": "Classe estimée sur six mois pour le confort physique, le sommeil et le moral. La stabilité du groupe ne vaut pas pronostic individuel.",
+        "en": "The six-month model used bodily comfort, sleep and mood. Group stability does not predict an individual’s course."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/42550506/",
+    "title": "Digital Monitoring and Chronic Pain Trajectories in Patients Receiving Tertiary Pain Care.",
+    "year": 2026,
+    "finding_sha256": "8bee9fa8de478885b9a1b9f8add6267d7976617f4d4b8a0c233105cfc8373111",
+    "passage": {
+      "doi": "10.1001/jamanetworkopen.2026.27217",
+      "document_sha256": "5b199af64d88f2c8384491d7e6fe5f7e90ca61729e1fe1b356225e0b0fab75be",
+      "block": "H2-6-ZOI260752",
+      "position": 1,
+      "column": null,
+      "locator": "Attrition and Missing Data Bias · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439428/#H2-6-ZOI260752",
+      "excerpt": "At month 6, 602 of 1477 patients (40.8%; 95% CI, 38.3%-43.3%) had completed PROMs",
+      "start": 112,
+      "assessment": "scope",
+      "note": {
+        "fr": "Mesures renseignées au sixième mois dans la même cohorte. On ignore combien de ces répondants appartenaient à la classe stable.",
+        "en": "Patient-reported measures at month six in the same cohort. These figures do not show how many respondents belonged to the stable group."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41044384/",
+    "title": "Identifying opioid misuse in cancer pain: validation of the prescription opioid misuse index in a multicenter study.",
+    "year": 2025,
+    "finding_sha256": "29fd70fcadb75068d2b0db3bc49a47ea0b08edcb8d53a1fe06c40c9473338c96",
+    "passage": {
+      "doi": "10.1007/s00520-025-09942-4",
+      "document_sha256": "248e68c809f04e01736fa3a0e418fa1b6159432f5ed3ec64c858c794c759e48d",
+      "block": "Sec16",
+      "position": 1,
+      "column": null,
+      "locator": "Internal consistency · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12494673/#Sec16",
+      "excerpt": "For POMI (original-8 item version), the Kuder–Richardson (KR-20) was 0.22",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Cohérence interne du questionnaire à huit questions dans le groupe de cancérologie. Cette mesure ne permet pas de poser un diagnostic.",
+        "en": "Internal consistency of the eight-item questionnaire in the cancer sample. This measure cannot establish a diagnosis."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41044384/",
+    "title": "Identifying opioid misuse in cancer pain: validation of the prescription opioid misuse index in a multicenter study.",
+    "year": 2025,
+    "finding_sha256": "723860b3b0746cd53a172aaa4de1aacdcaf553080212e684e06a840907956ef4",
+    "passage": {
+      "doi": "10.1007/s00520-025-09942-4",
+      "document_sha256": "248e68c809f04e01736fa3a0e418fa1b6159432f5ed3ec64c858c794c759e48d",
+      "block": "Sec16",
+      "position": 2,
+      "column": null,
+      "locator": "Internal consistency · ¶ 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12494673/#Sec16",
+      "excerpt": "POMI-Oncol (items 2, 6, 7 and “information”) had the highest KR-20 (0.31)",
+      "start": 190,
+      "assessment": "scope",
+      "note": {
+        "fr": "Variante exploratoire construite dans ce même groupe. La cohérence interne reste faible. À distinguer du score de reproductibilité mesuré au second test.",
+        "en": "An exploratory version developed in this same group. Internal consistency remained low. This differs from reliability measured at retest."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/36429565/",
+    "title": "Real-Life Testing of the Prescription Opioid Misuse Index in French Primary Care.",
+    "year": 2022,
+    "finding_sha256": "26e281bafe5e2ab6ad11bd92c89ecfe6d5229692f50899d6212d53bf3d14b574",
+    "passage": {
+      "doi": "10.3390/ijerph192214845",
+      "document_sha256": "d8ec5afbb2b49ea7dc79745f6b77e8a2716dcf863ef98a5d165301015f3e153d",
+      "block": "sec4dot2-ijerph-19-14845",
+      "position": 1,
+      "column": null,
+      "locator": "Internal Consistency · ¶ 1 · Kuder–Richardson",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9690529/#sec4dot2-ijerph-19-14845",
+      "excerpt": "Kuder–Richardson coefficient of reliability for the POMI, calculated as reported by Knisely et al., was 0.44",
+      "start": 74,
+      "assessment": "scope",
+      "note": {
+        "fr": "Cohérence interne du POMI à six questions dans les cabinets de médecine générale français. Cette mesure ne permet pas de diagnostiquer un trouble de l’usage.",
+        "en": "Internal consistency of the six-item POMI in French general practice. This measure cannot diagnose opioid use disorder."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/36429565/",
+    "title": "Real-Life Testing of the Prescription Opioid Misuse Index in French Primary Care.",
+    "year": 2022,
+    "finding_sha256": "6d66128694f66ac314056156dafda883ebac25fcfdcae70fe1b2655eea1230d8",
+    "passage": {
+      "doi": "10.3390/ijerph192214845",
+      "document_sha256": "d8ec5afbb2b49ea7dc79745f6b77e8a2716dcf863ef98a5d165301015f3e153d",
+      "block": "sec4dot3-ijerph-19-14845",
+      "position": 1,
+      "column": null,
+      "locator": "Test–Retest · ¶ 1 · Lin",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9690529/#sec4dot3-ijerph-19-14845",
+      "excerpt": "Lin’s concordance coefficient was 0.57 [0.46, 0.68]",
+      "start": 82,
+      "assessment": "scope",
+      "note": {
+        "fr": "Concordance au second test. Le corps du texte indique 140 patients, contre 145 dans le résumé. La cohérence interne est une autre mesure.",
+        "en": "Agreement on retesting. The results section reports 140 patients, while the abstract reports 145. Internal consistency is a different measure."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41042438/",
+    "title": "Buprenorphine Substitution as a Tapering Strategy for Opioid Discontinuation in Patients with Chronic Pain: A Nonrandomized and Proof of Concept Study.",
+    "year": 2025,
+    "finding_sha256": "fd92be6c28d38626702f880d1cf019d05c0bb518eed5c12a1dd7155a667ae1c8",
+    "passage": {
+      "doi": "10.1007/s40122-025-00781-z",
+      "document_sha256": "a4b2a073de80d5f984d5f555f4146a3a239e17bdd8fc343a879202163b06b623",
+      "block": "Tab2",
+      "position": 1,
+      "column": 3,
+      "locator": "Table 2 · Total · Standard care",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12634938/#Tab2",
+      "excerpt": "6/20 (30.0)",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Premier temps de réduction progressive chez les 20 participants. Les 11 du second temps sont issus des 14 échecs initiaux.",
+        "en": "The first tapering step involved all 20 participants. The 11 in the second step came from the 14 who did not stop initially."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41042438/",
+    "title": "Buprenorphine Substitution as a Tapering Strategy for Opioid Discontinuation in Patients with Chronic Pain: A Nonrandomized and Proof of Concept Study.",
+    "year": 2025,
+    "finding_sha256": "ead333f994312c935ef3c366dcf9bea62a2830a55f3f9f00450a2ff1a157dc83",
+    "passage": {
+      "doi": "10.1007/s40122-025-00781-z",
+      "document_sha256": "a4b2a073de80d5f984d5f555f4146a3a239e17bdd8fc343a879202163b06b623",
+      "block": "Tab2",
+      "position": 1,
+      "column": 4,
+      "locator": "Table 2 · Total · Buprenorphine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12634938/#Tab2",
+      "excerpt": "7/11 (63.6)",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Onze participants après échec initial. Le texte et le tableau donnent des intervalles différents pour le rapport des cotes. La comparaison exploratoire ne prouve pas une supériorité.",
+        "en": "Eleven participants after the first step failed. The text and table report different intervals for the odds ratio. The exploratory comparison does not establish superiority."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33981257/",
+    "title": "Prevalence and Characteristics of Chronic Pain in Buprenorphine and Methadone-Maintained Patients.",
+    "year": 2021,
+    "finding_sha256": "4c4bcd06400511f08891fa4f779c246cac37054bc4e44b6457de366ebb1de573",
+    "passage": {
+      "doi": "10.3389/fpsyt.2021.641430",
+      "document_sha256": "38fc5aabb0e17bb13695826b784dfb63c36e729e4da8332ec89cf0afef4ee1c1",
+      "block": "T2",
+      "position": 1,
+      "column": 2,
+      "locator": "Table 2 · Chronic pain · Patients receiving OAT (n = 509)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107279/#T2",
+      "excerpt": "33.2 [29.1–37.3]",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Proportion signalant une douleur chronique dans l’ensemble des 509 participants sous méthadone ou buprénorphine, en pourcentage avec intervalle de confiance à 95 %.",
+        "en": "Percentage reporting chronic pain among all 509 participants receiving methadone or buprenorphine, with a 95% confidence interval."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/36220483/",
+    "title": "Systematic Review and Meta-Analysis of the Prevalence of Chronic Pain Among Patients With Opioid Use Disorder and Receiving Opioid Substitution Therapy.",
+    "year": 2023,
+    "finding_sha256": "85a27c79ce416584dbe65a2fae1105f548573a14bf3cee4360dd85c36ae91615",
+    "passage": {
+      "doi": "10.1016/j.jpain.2022.08.008",
+      "document_sha256": "69c735a14003855b874f4a377ca529ac7719f526bcc93bb657e61b992df62b77",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "PubMed · Abstract · ¶ 1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36220483/#abstract",
+      "excerpt": "The prevalence obtained was 45.3% (CI95% [38.7; 52.1]).",
+      "start": 757,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les adultes sous traitement de substitution aux opioïdes, 23 études estiment ensemble la fréquence de la douleur chronique. Cette estimation ne compare pas les médicaments.",
+        "en": "The pooled estimate covers chronic pain in adults receiving opioid substitution treatment across 23 studies. It does not compare the medicines."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35229249/",
+    "title": "Transcultural validation of a French-European version of the Prescription Opioid Misuse Index Scale (POMI-5F).",
+    "year": 2022,
+    "finding_sha256": "407acbcfa616b4a9399e53403982e13208e7458d2ce9777504c6449f028c9316",
+    "passage": {
+      "doi": "10.1007/s12630-022-02210-7",
+      "document_sha256": "04f315c681b24e66471db24e3c4d602b4e4afe781f60eaf957d4af2977de8903",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35229249/#abstract",
+      "excerpt": "The internal consistency of POMI-5F was good (Cronbach's α = 0.71)",
+      "start": 180,
+      "assessment": "scope",
+      "note": {
+        "fr": "L’alpha mesure la cohérence des cinq questions chez les patients des centres douleur. Il ne suffit pas pour diagnostiquer un trouble de l’usage des opioïdes.",
+        "en": "Alpha measures consistency across five questions in pain clinic patients. It cannot establish a diagnosis of opioid use disorder."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35229249/",
+    "title": "Transcultural validation of a French-European version of the Prescription Opioid Misuse Index Scale (POMI-5F).",
+    "year": 2022,
+    "finding_sha256": "2495c61ed695971f97182729aa87a1a1639b617a47b461a5ab43c1d9f9705bfc",
+    "passage": {
+      "doi": "10.1007/s12630-022-02210-7",
+      "document_sha256": "04f315c681b24e66471db24e3c4d602b4e4afe781f60eaf957d4af2977de8903",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35229249/#abstract",
+      "excerpt": "test-retest reliability (r = 0.65 [0.55-0.67]).",
+      "start": 255,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le résumé décrit une étude longitudinale avec une seconde passation à domicile après 2 à 4 semaines. Le graphe la classe comme transversale. Le résumé ne donne pas l’effectif du second test.",
+        "en": "The abstract describes a longitudinal study with a home retest after 2 to 4 weeks. The graph classifies it as cross-sectional. The abstract does not report the retest sample size."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41734782/",
+    "title": "Medical Cannabis Use in France: An Observational Safety Study Based on the RECANN Registry and the Pharmacovigilance/Addictovigilance System From 2021 to 2024.",
+    "year": 2026,
+    "finding_sha256": "9eb9c0d5746f1fe15d3f80349bb46650504ac096790812f5b135c9d881ab38c8",
+    "passage": {
+      "doi": "10.1111/fcp.70074",
+      "document_sha256": "93a6e427b4de54f2446a09c1317fee1237afd5a9b258f78c682899f3018c9b5a",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULT · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41734782/#abstract",
+      "excerpt": "Among SADRs, six cases of acute coronary syndromes were reported",
+      "start": 235,
+      "assessment": "scope",
+      "note": {
+        "fr": "Ces signalements graves concernent l’expérimentation française, toutes indications confondues. Ils ne permettent ni de mesurer une incidence ni d’établir un lien causal avec le cannabis.",
+        "en": "These serious reports cover the French pilot across indications. They cannot establish incidence or a causal link to cannabis."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/41734782/",
+    "title": "Medical Cannabis Use in France: An Observational Safety Study Based on the RECANN Registry and the Pharmacovigilance/Addictovigilance System From 2021 to 2024.",
+    "year": 2026,
+    "finding_sha256": "77f961e510846e1bd3f3fe2cce9f61aaddc4377bcb923dcba0faaaa218462d6f",
+    "passage": {
+      "doi": "10.1111/fcp.70074",
+      "document_sha256": "93a6e427b4de54f2446a09c1317fee1237afd5a9b258f78c682899f3018c9b5a",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULT · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41734782/#abstract",
+      "excerpt": "eight cases of suicidal thoughts including one suicide attempt.",
+      "start": 312,
+      "assessment": "scope",
+      "note": {
+        "fr": "La tentative fait partie des huit cas signalés. Ces événements graves n’établissent pas de lien causal avec le cannabis et ne mesurent pas son efficacité sur la douleur.",
+        "en": "The attempt is included in the eight reported cases. These serious events do not establish causality or measure the effect of cannabis on pain."
+      }
+    }
   }
 ]

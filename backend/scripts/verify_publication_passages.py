@@ -1,4 +1,4 @@
-"""Replay the catalogue against locally supplied, trusted publisher JATS files."""
+"""Replay the catalogue against locally supplied, trusted publisher JATS or single PubMed XML records."""
 
 import argparse
 import hashlib
@@ -30,11 +30,46 @@ def block_text(root: ET.Element, passage: PassageRecord) -> str:
         raise ValueError(f"{passage.doi}: invalid coordinates") from exc
 
 
-def verify(entry: PassageIndexEntry, raw: bytes) -> None:
+def pubmed_text(root: ET.Element, entry: PassageIndexEntry) -> str:
+    """One exact PubMed record, with one-based AbstractText position, label excluded."""
     passage = entry.passage
-    if hashlib.sha256(raw).hexdigest() != passage.document_sha256:
-        raise ValueError(f"{passage.doi}: document version changed")
-    root = ET.fromstring(raw)
+    articles = root.findall("MedlineCitation/Article")
+    pmids = root.findall("MedlineCitation/PMID")
+    if len(articles) != 1 or len(pmids) != 1:
+        raise ValueError(f"{passage.doi}: ambiguous PubMed article")
+    article = articles[0]
+    pmid = pmids[0].text
+    ids = root.findall("PubmedData/ArticleIdList/ArticleId")
+    titles = article.findall("ArticleTitle")
+    years = article.findall("Journal/JournalIssue/PubDate/Year")
+    if (
+        not pmid
+        or not pmid.isascii()
+        or not pmid.isdecimal()
+        or [n.text for n in ids if n.get("IdType") == "pubmed"] != [pmid]
+        or [n.text for n in ids if n.get("IdType") == "doi"] != [passage.doi]
+        or [n.text for n in article.findall("ELocationID[@EIdType='doi']")] != [passage.doi]
+        or len(titles) != 1
+        or normalized(titles[0]) != entry.title
+        or [n.text for n in years] != [str(entry.year)]
+        or entry.publication_url != f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+    ):
+        raise ValueError(f"{passage.doi}: PubMed publication identity mismatch")
+    if (
+        passage.url != entry.publication_url + "#abstract"
+        or passage.block != "abstract"
+        or passage.column is not None
+        or len(article.findall("Abstract")) != 1
+    ):
+        raise ValueError(f"{passage.doi}: wrong PubMed abstract locator")
+    blocks = article.findall("Abstract/AbstractText")
+    if not 1 <= passage.position <= len(blocks):
+        raise ValueError(f"{passage.doi}: invalid abstract coordinates")
+    return normalized(blocks[passage.position - 1])
+
+
+def jats_text(root: ET.Element, entry: PassageIndexEntry) -> str:
+    passage = entry.passage
     metadata = root.find("front/article-meta")
     if metadata is None:
         raise ValueError("Missing article metadata")
@@ -60,7 +95,18 @@ def verify(entry: PassageIndexEntry, raw: bytes) -> None:
             raise ValueError(f"{passage.doi}: wrong archive link")
     elif f"/{passage.doi}/" not in target.path + "/":
         raise ValueError(f"{passage.doi}: publisher link missing article DOI")
-    text = block_text(root, passage)
+    return block_text(root, passage)
+
+
+def verify(entry: PassageIndexEntry, raw: bytes) -> None:
+    passage = entry.passage
+    if hashlib.sha256(raw).hexdigest() != passage.document_sha256:
+        raise ValueError(f"{passage.doi}: document version changed")
+    root = ET.fromstring(raw)
+    if root.tag == "PubmedArticle":
+        text = pubmed_text(root, entry)
+    else:
+        text = jats_text(root, entry)
     if not text.startswith(passage.excerpt, passage.start) or text.count(passage.excerpt) != 1:
         raise ValueError(f"{passage.doi}: excerpt absent, displaced or ambiguous")
 

@@ -73,3 +73,81 @@ def test_ambiguous_block_and_publication(example):
     entry.title = "Another report"
     with pytest.raises(ValueError, match="identity"):
         verify(entry, duplicate)
+
+
+@pytest.fixture
+def pubmed_example(example):
+    entry, _ = example
+    p = entry.passage
+    entry.passage = type(p).model_validate(
+        {
+            **p.model_dump(),
+            "block": "abstract",
+            "position": 2,
+            "url": entry.publication_url + "#abstract",
+        }
+    )
+    p = entry.passage
+    raw = f"""<PubmedArticle><MedlineCitation><PMID>12</PMID><Article>
+    <ArticleTitle>Trial</ArticleTitle>
+    <Journal><JournalIssue><PubDate><Year>{entry.year}</Year></PubDate></JournalIssue></Journal>
+    <ELocationID EIdType="doi">{p.doi}</ELocationID>
+    <Abstract><AbstractText>Background</AbstractText>
+    <AbstractText Label="RESULTS">α  dose of <i>sleep</i> uncertain</AbstractText></Abstract>
+    </Article></MedlineCitation><PubmedData><ArticleIdList>
+    <ArticleId IdType="doi">{p.doi}</ArticleId><ArticleId IdType="pubmed">12</ArticleId>
+    </ArticleIdList></PubmedData></PubmedArticle>""".encode()
+    p.document_sha256 = hashlib.sha256(raw).hexdigest()
+    return entry, raw
+
+
+def test_replay_one_pubmed_article(pubmed_example):
+    entry, raw = pubmed_example
+    verify(entry, raw)
+    with pytest.raises(ValueError, match="version"):
+        verify(entry, raw + b" ")
+    entry.year += 1
+    with pytest.raises(ValueError, match="identity"):
+        verify(entry, raw)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("start", 11),
+        ("position", 1),
+        ("position", 3),
+        ("column", 1),
+        ("url", "https://pubmed.ncbi.nlm.nih.gov/13/#abstract"),
+        ("block", "other"),
+        ("doi", "other"),
+    ],
+)
+def test_wrong_pubmed_passage(pubmed_example, field, value):
+    entry, raw = pubmed_example
+    if field == "block":
+        entry.passage = entry.passage.model_copy(
+            update={"block": value, "url": entry.publication_url + "#" + value}
+        )
+    else:
+        setattr(entry.passage, field, value)
+    with pytest.raises(ValueError):
+        verify(entry, raw)
+
+
+@pytest.mark.parametrize(
+    "before,after",
+    [
+        (b"</Abstract>", b"</Abstract><Abstract/>"),
+        (b"</PMID>", b"</PMID><PMID>12</PMID>"),
+        (b">12</ArticleId>", b">13</ArticleId>"),
+        (b">Trial<", b">Other title<"),
+        (b"uncertain", b"uncertain sleep uncertain"),
+    ],
+)
+def test_wrong_pubmed_record(pubmed_example, before, after):
+    entry, raw = pubmed_example
+    altered = raw.replace(before, after)
+    entry.passage.document_sha256 = hashlib.sha256(altered).hexdigest()
+    with pytest.raises(ValueError):
+        verify(entry, altered)
