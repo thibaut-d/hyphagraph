@@ -293,6 +293,7 @@ describe('Clinical decisions', () => {
       'back-pain-imaging',
       'back-pain-persistence-risk',
       'fibromyalgia-follow-up-interval',
+      'chronic-pain-nerve-pain-early-advice',
     ]);
     for (const term of ['first prescription', 'follow-up visit']) {
       expect(searchIds(term, 'en', 'fibromyalgia')).toContain('fibromyalgia-short-term-hypnotics');
@@ -433,6 +434,7 @@ describe('Clinical decisions', () => {
       expect(searchIds(term, 'en', theme)).toEqual(['endometriosis-period-pain']);
     expect(searchIds(term, 'en', 'pelvic')).toEqual([]);
   });
+  const newborn = 'chronic-pain-child-newborn-scale';
   const childCare = [
     'chronic-pain-child-procedure-preparation',
     'chronic-pain-child-procedure-scale',
@@ -449,6 +451,7 @@ describe('Clinical decisions', () => {
       expect(searchIds(term, 'fr', theme)).toEqual([
         'chronic-pain-procedural-pain',
         ...childCare,
+        newborn,
         'chronic-pain-pain-behaviour',
       ]);
     for (const theme of ['fibromyalgia', 'pelvic']) expect(searchIds(term, 'fr', theme)).toEqual([]);
@@ -470,11 +473,13 @@ describe('Clinical decisions', () => {
     const older = 'chronic-pain-pain-behaviour';
     for (const theme of ['', 'chronic-pain']) {
       for (const term of ['soin douloureux', 'soins douloureux', 'geste douloureux', 'gestes douloureux'])
-        expect(searchIds(term, 'fr', theme)).toEqual([adult, ...childCare]);
+        expect(searchIds(term, 'fr', theme)).toEqual([adult, ...childCare, newborn]);
       for (const term of ['painful care', 'painful procedure', 'painful procedures'])
-        expect(searchIds(term, 'en', theme)).toEqual([adult, ...childCare]);
+        expect(searchIds(term, 'en', theme)).toEqual([adult, ...childCare, newborn]);
       expect(searchIds('soin douloureux adulte', 'fr', theme)).toEqual([adult]);
       expect(searchIds('painful procedure adult', 'en', theme)).toEqual([adult]);
+      expect(searchIds('nouveau-né soin douloureux', 'fr', theme)).toEqual([newborn]);
+      expect(searchIds('newborn painful care', 'en', theme)).toEqual([newborn]);
       expect(searchIds('soins douloureux enfants', 'fr', theme)).toEqual(childCare);
       expect(searchIds('painful procedures children', 'en', theme)).toEqual(childCare);
       expect(searchIds('soin douloureux personne âgée', 'fr', theme)).toEqual([older]);
@@ -498,6 +503,7 @@ describe('Clinical decisions', () => {
     expect(searchIds('répéter imagerie', 'fr')).toEqual([
       'back-pain-imaging',
       'back-pain-lumbar-reassessment',
+      'back-pain-lumbar-mri-review',
       'regional-pain-imaging',
     ]);
     expect(searchIds('imagerie SDRC', 'fr')).toEqual(['regional-pain-imaging']);
@@ -510,19 +516,24 @@ describe('Clinical decisions', () => {
     const adult = 'chronic-pain-procedural-pain';
     const older = 'chronic-pain-pain-behaviour';
     for (const theme of ['', 'chronic-pain']) {
-      expect(searchIds('pain during care', 'en', theme)).toEqual([adult, childCare[1], older]);
+      expect(searchIds('pain during care', 'en', theme)).toEqual([adult, childCare[1], newborn, older]);
       expect(searchIds('pain during care behaviour', 'en', theme)).toEqual([older]);
       expect(searchIds('personne âgée douleur pendant les soins', 'fr', theme)).toEqual([older]);
       expect(searchIds('douleur pendant un soin comportement', 'fr', theme)).toEqual([older]);
-      expect(searchIds('procedural pain', 'en', theme)).toEqual([adult]);
+      expect(searchIds('procedural pain', 'en', theme)).toEqual([adult, newborn]);
       for (const term of ['réfection de pansement', 'douleur induite par les soins'])
         expect(searchIds(term, 'fr', theme)).toEqual([adult]);
       for (const term of ['soin de plaie', 'soins de plaies'])
-        expect(searchIds(term, 'fr', theme)).toEqual([adult, 'chronic-pain-diabetic-foot-wound']);
+        expect(searchIds(term, 'fr', theme)).toEqual([
+          adult,
+          'chronic-pain-diabetic-foot-wound',
+          'chronic-pain-diabetic-foot-follow-up',
+        ]);
     }
     expect(searchIds('wound care', 'en')).toEqual([
       adult,
       'chronic-pain-diabetic-foot-wound',
+      'chronic-pain-diabetic-foot-follow-up',
       'pelvic-perineal-wound',
     ]);
     expect(searchIds('risque de plaie', 'fr')).toContain('chronic-pain-diabetic-neuropathy');
@@ -538,25 +549,44 @@ describe('Clinical decisions', () => {
       expect(searchIds(prefix + 'ETP', 'fr')).toEqual([
         'fibromyalgia-self-management-education',
         'fibromyalgia-education-setting',
+        ...(prefix ? [] : ['chronic-pain-education-follow-up']),
       ]);
       expect(searchIds(prefix + 'éducation thérapeutique', 'fr')).toContain('fibromyalgia-education-setting');
+    }
+  });
+
+  it('distinguishes menstrual migraine from gestational dating', () => {
+    for (const theme of ['', 'migraine']) {
+      for (const term of ['period migraine', 'periods migraine', 'migraine period', 'migraine periods'])
+        expect(searchIds(term, 'en', theme)).toEqual(['migraine-cycle-pattern']);
+      expect(searchIds('migraine last menstrual period', 'en', theme)).toEqual([
+        'migraine-pregnancy-headache',
+      ]);
     }
   });
 
   it('keeps excluded populations separate from positive migraine pregnancy searches', () => {
     const excluded = [
       'migraine-acute-plan',
+      'migraine-vomiting-route',
       'migraine-aura-timing',
       'migraine-sumatriptan-response',
       'migraine-recurrent-attacks',
     ];
     for (const theme of ['', 'migraine']) {
       for (const term of ['migraine grossesse', 'grossesse migraine', 'migraine enceinte'])
-        expect(searchIds(term, 'fr', theme)).toEqual(['migraine-topiramate-pregnancy']);
+        expect(searchIds(term, 'fr', theme)).toEqual(['migraine-pregnancy-headache', 'migraine-topiramate-pregnancy']);
       for (const term of ['migraine pregnancy', 'migraine pregnant'])
-        expect(searchIds(term, 'en', theme)).toEqual(['migraine-topiramate-pregnancy']);
+        expect(searchIds(term, 'en', theme)).toEqual(['migraine-pregnancy-headache', 'migraine-topiramate-pregnancy']);
       expect(searchIds('migraine hors grossesse', 'fr', theme)).toEqual(excluded);
-      expect(searchIds('migraine not pregnant', 'en', theme)).toEqual(excluded);
+      for (const term of ['migraine not pregnant', 'migraine non-pregnant'])
+        expect(searchIds(term, 'en', theme)).toEqual(excluded);
+      expect(searchIds('migraine topiramate grossesse', 'fr', theme)).toEqual([
+        'migraine-topiramate-pregnancy',
+      ]);
+      expect(searchIds('migraine pregnancy topiramate', 'en', theme)).toEqual([
+        'migraine-topiramate-pregnancy',
+      ]);
     }
     for (const id of excluded) {
       const card = readings.find((c) => c.id === id)!;

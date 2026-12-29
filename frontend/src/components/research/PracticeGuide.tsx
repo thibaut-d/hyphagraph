@@ -28,6 +28,7 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'migraine-pregnancy-headache': 'grossesse pregnancy',
   'fibromyalgia-first-visit': 'diagnostic diagnosis brouillard mental brain fog',
   'fibromyalgia-clinical-confirmation': 'diagnostic diagnosis ACR WPI SSS',
   'fibromyalgia-initial-impact': 'QIF FIQ',
@@ -214,7 +215,7 @@ export function PracticeMatches({
   lang: Language;
   onChoose: () => void;
 }) {
-  const query = normal(term);
+  const query = normal(term).replace(/\bnon pregnant\b/g, 'not pregnant');
   // Keep the adjective for the procedure itself. Searches about recognising
   // pain in older people also need the observation during care.
   const observation = /\b(?:agees?|comportements?|older|elderly|behaviou?rs?)\b/.test(query);
@@ -254,12 +255,14 @@ export function PracticeMatches({
         ].includes(t),
     );
   if (!tokens.length) return null;
+  const menstrualMigraine = /^(?:migraine periods?|periods? migraine)$/.test(query);
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
   const painfulPeriods = /\bregles douloureuses\b/.test(phrase);
   const firstVisit = /\bfirst visits?\b/.test(phrase);
+  const exclusion = phrase.match(/\b(?:hors grossesse|not pregnant)\b/)?.[0];
   const pregnancy =
     /\b(?:grossesse|enceinte|pregnant|pregnancy)\b/.test(phrase) &&
-    !/\b(?:hors grossesse|not pregnant)\b/.test(phrase);
+    !exclusion;
   const foodSupplement = /\bcomplements? alimentaires?\b/.test(phrase);
   const woundCare = /\bsoins? de plaies?\b/.test(phrase);
   const scores = new Map<string, number>();
@@ -331,7 +334,11 @@ export function PracticeMatches({
         !/\b(?:complements? alimentaires?|supplements? vitaminiques?)\b/.test(sentence)
       ) return false;
       // A scope exclusion or a risk alone cannot answer a positive query.
+      // A separate instruction to not wait does not negate pregnancy.
+      if (exclusion && !sentence.includes(exclusion)) return false;
       let eligible = sentence;
+      // Gestational dating alone does not describe migraine linked to periods.
+      if (menstrualMigraine) eligible = eligible.replace(/\bfrom the last menstrual period\b/g, '');
       if (pregnancy) eligible = eligible.replace(/\b(?:hors grossesse|not pregnant)\b/g, '');
       if (woundCare) eligible = eligible.replace(/\brisques? de plaies?\b/g, '');
       const words = eligible.split(' ');

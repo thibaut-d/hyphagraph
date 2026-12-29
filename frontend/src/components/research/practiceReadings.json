@@ -15089,6 +15089,1435 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "ce37d8c11a1d05bf371ebaedf912dd06ad1aeff1397a368d72fca720d68ab5bf"
+    },
+    {
+      "id": "migraine-opioid-withdrawal",
+      "area": "migraine",
+      "need": "refer",
+      "question": {
+        "fr": "Migraine de l’adulte et céphalée par surconsommation prolongée d’opioïdes, peut-on arrêter brutalement ?",
+        "en": "Can opioids be stopped abruptly in an adult with migraine and headache from long-term opioid overuse?"
+      },
+      "answer": {
+        "fr": "Non. Dans cette situation, l’Académie européenne de neurologie recommande une diminution lente. Prévenir la personne que les maux de tête peuvent temporairement empirer, parfois plus tardivement et plus fortement qu’avec les triptans.",
+        "en": "No. The European Academy of Neurology recommends slow tapering in this situation. Explain that headaches may temporarily worsen and that rebound can occur later and be more severe than with triptans."
+      },
+      "action": {
+        "fr": "Réévaluer les douleurs restantes et organiser leur prise en charge avant la réduction. Selon la complexité, discuter avec les spécialistes d’un suivi en ville, en hôpital de jour ou en hospitalisation.",
+        "en": "Reassess remaining pain and arrange pain management before tapering. Depending on complexity, discuss outpatient care, day hospital care or admission with the specialist team."
+      },
+      "caution": {
+        "fr": "Si un trouble de l’usage des opioïdes s’accompagne d’une dépendance physique, la HAS recommande systématiquement une coordination spécialisée entre équipe douleur et addictologie.",
+        "en": "When opioid use disorder coexists with physical dependence, French HAS guidance calls for coordinated specialist care involving both pain and addiction services."
+      },
+      "sources": [
+        {
+          "title": "European Academy of Neurology · Medication-overuse headache",
+          "url": "https://www.ean.org/fileadmin/user_upload/ean/ean/research/EAN_Guidelines/Guideline_Reference_Center/Guidelines/European_Academy_of_Neurology_guideline_on_the_management_of.pdf#page=1",
+          "edition": "2020",
+          "locator": {
+            "fr": "Résumé, résultats et encadré 3 · Sevrage après surconsommation prolongée d’opioïdes, équipes et lieux",
+            "en": "Abstract, Results and box 3 · Withdrawal after long-term opioid overuse, teams and settings"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=36",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 36, § 2.4 · Douleurs résiduelles, réduction et double prise en charge spécialisée",
+            "en": "p. 36, section 2.4 · Residual pain, tapering and joint specialist care"
+          }
+        },
+        {
+          "title": "SFEMC · Comment se fait le sevrage ?",
+          "url": "https://sfemc.fr/comment-se-fait-le-sevrage/",
+          "edition": "2023",
+          "locator": {
+            "fr": "7 avril · Modalités et rebond sous opioïdes",
+            "en": "7 April · Withdrawal options and rebound with opioids"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "a3150871bdc91d2ff258b9aeb4bc2568471d5adc8ee9e67d4a9dae825a287f36"
+    },
+    {
+      "id": "migraine-vomiting-route",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Entre 18 et 65 ans, hors grossesse, que prévoir si les vomissements empêchent de prendre les comprimés pendant une migraine ?",
+        "en": "For adults aged 18 to 65 who are not pregnant, what if vomiting prevents them from taking tablets during migraine?"
+      },
+      "answer": {
+        "fr": "Pour une prochaine crise de migraine confirmée, discuter du sumatriptan nasal. Cette forme convient particulièrement aux crises avec nausées et vomissements.",
+        "en": "For a future attack of confirmed migraine, discuss nasal sumatriptan. This formulation is particularly suited to attacks with nausea and vomiting."
+      },
+      "action": {
+        "fr": "Vérifier les contre-indications et interactions, notamment un antécédent d’AVC ou d’accident ischémique transitoire. Ne pas associer deux triptans. Pour le spray IMIGRANE 20 mg, ne pas répéter la prise pendant la même crise en l’absence de soulagement initial.",
+        "en": "Check contraindications and interactions, particularly any previous stroke or transient ischaemic attack. Do not combine triptans. For IMIGRANE 20 mg nasal spray, do not repeat it during the same attack if there was no initial relief."
+      },
+      "caution": {
+        "fr": "La HAS réserve le métoclopramide, la dompéridone et la métopimazine aux vomissements risquant des complications graves ou très gênantes à court terme, compte tenu des risques cardiaques et neurologiques.",
+        "en": "Given cardiac and neurological risks, French HAS guidance reserves metoclopramide, domperidone and metopimazine for vomiting that risks serious or very troublesome complications in the short term."
+      },
+      "sources": [
+        {
+          "title": "ANSM · IMIGRANE 20 mg/0,1 ml, solution nasale",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67876328/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 30 octobre, § 4.1–4.4 · Vomissements, adulte, contre-indications et précautions",
+            "en": "Product information, 30 October, sections 4.1–4.4 · Vomiting, adults, contraindications and precautions"
+          }
+        },
+        {
+          "title": "HAS · Médicaments antiémétiques",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-11/fiche_bum_-_medicaments_antiemetiques_dans_le_traitement_symptomatique_des_nausees_et_des_vomissements.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 1 · Place restreinte et risques des trois antiémétiques étudiés",
+            "en": "p. 1 · Restricted role and risks of the three antiemetics assessed"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "f67a184b616868b9d75820c69017146a80391a03c050ad2ac48841b19d111b99"
+    },
+    {
+      "id": "migraine-pregnancy-headache",
+      "area": "migraine",
+      "need": "assess",
+      "question": {
+        "fr": "Chez une adulte enceinte et migraineuse, quand un mal de tête impose-t-il de rechercher une pré-éclampsie ?",
+        "en": "When should headache in a pregnant adult with migraine prompt evaluation for pre-eclampsia?"
+      },
+      "answer": {
+        "fr": "Après 20 semaines d’aménorrhée, un mal de tête justifie une consultation urgente, même si la personne est migraineuse. Ne pas attendre un autre symptôme pour orienter.",
+        "en": "After 20 weeks of pregnancy counted from the last menstrual period, headache warrants urgent assessment even with a history of migraine. Do not wait for another symptom before referring."
+      },
+      "action": {
+        "fr": "Rechercher aussi des troubles visuels et une douleur abdominale en barre. Le bilan recherche notamment une hypertension et des protéines dans les urines.",
+        "en": "Ask about visual disturbances and band-like abdominal pain. Assessment includes checking for high blood pressure and protein in the urine."
+      },
+      "caution": {
+        "fr": "Une fois les urgences écartées, revoir les traitements avec le médecin. L’Assurance Maladie cite le paracétamol pour la crise et privilégie une prévention non médicamenteuse. Éviter toute automédication, notamment par anti-inflammatoires.",
+        "en": "Once emergencies are excluded, review treatment with the clinician. French health insurance guidance mentions paracetamol for attacks and prioritises non-drug prevention. Avoid self-medication, particularly with anti-inflammatory drugs."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Pré-éclampsie",
+          "url": "https://www.ameli.fr/assure/sante/devenir-parent/grossesse/difficultes-et-maladies-pendant-la-grossesse/preeclampsie/diagnostic-evolution",
+          "edition": "2025",
+          "locator": {
+            "fr": "24 juillet · Symptômes après 20 semaines d’aménorrhée et diagnostic",
+            "en": "24 July · Symptoms after 20 weeks from the last menstrual period and diagnosis"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Diagnostic et traitement de la migraine",
+          "url": "https://www.ameli.fr/assure/sante/themes/migraine/diagnostic-traitement",
+          "edition": "2026",
+          "locator": {
+            "fr": "22 janvier · Migraine et grossesse, crise et prévention",
+            "en": "22 January · Migraine and pregnancy, attacks and prevention"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Médicaments et grossesse",
+          "url": "https://www.ameli.fr/assure/sante/medicaments/medicaments-et-situation-de-vie/medicament-grossesse",
+          "edition": "2026",
+          "locator": {
+            "fr": "16 novembre · Anti-inflammatoires et conseils sur l’automédication",
+            "en": "16 November · Anti-inflammatory drugs and advice on self-medication"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "d1385331b335d114fcb1bc665d0f8d525683d932a3e932e1b25a3cd99d256ae7"
+    },
+    {
+      "id": "migraine-atogepant-coverage",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Prévention de la migraine chez l’adulte en France, l’autorisation de l’atogépant garantit-elle son remboursement ?",
+        "en": "Does approval of atogepant for migraine prevention in adults in France guarantee reimbursement?"
+      },
+      "answer": {
+        "fr": "Non. L’autorisation d’AQUIPTA concerne les adultes ayant au moins quatre jours de migraine par mois. L’avis favorable de la HAS sur le remboursement est plus restreint.",
+        "en": "No. AQUIPTA is authorised for adults with at least four migraine days per month. The French HAS opinion supporting reimbursement covers a narrower group."
+      },
+      "action": {
+        "fr": "Compter les jours de migraine dans l’agenda. Revoir les traitements préventifs et les antécédents cardiovasculaires. La HAS retient une migraine sévère avec au moins huit jours de migraine par mois, échec d’au moins deux traitements préventifs et absence d’atteinte cardiovasculaire.",
+        "en": "Review migraine days in the diary, previous preventive treatments and cardiovascular history. HAS specifies severe migraine with at least eight migraine days per month, failure of at least two preventive treatments and no cardiovascular disease."
+      },
+      "caution": {
+        "fr": "La base publique du 30 novembre 2026 indique la boîte de 28 comprimés à 60 mg non remboursable. Revérifier la présentation concernée avant toute annonce.",
+        "en": "On 30 November 2026 the French public database listed the pack of 28 tablets of 60 mg as non-reimbursable. Recheck the specific pack before advising on coverage."
+      },
+      "sources": [
+        {
+          "title": "HAS · AQUIPTA, avis CT-20443",
+          "url": "https://www.has-sante.fr/upload/docs/evamed/CT-20443_AQUIPTA_PIC_INS_AvisDef_CT20443.pdf",
+          "edition": "2023",
+          "locator": {
+            "fr": "6 décembre · Tableau « Indication concernée par l’évaluation », indication de l’AMM et périmètre demandé",
+            "en": "6 December · Table on indication assessed, marketing authorisation and requested coverage"
+          }
+        },
+        {
+          "title": "HAS · AQUIPTA, place dans la stratégie thérapeutique",
+          "url": "https://www.has-sante.fr/jcms/p_3483609/fr/aquipta-atogepant-migraine",
+          "edition": "2023",
+          "locator": {
+            "fr": "Avis du 6 décembre, publié en janvier 2024 · Périmètre retenu et autres situations",
+            "en": "6 December opinion published in January 2024 · Eligible population and other situations"
+          }
+        },
+        {
+          "title": "Base de données publique des médicaments · AQUIPTA 60 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69498539/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "30 novembre · Présentations, boîte de 28 comprimés, CIP 34009 302 768 4 6",
+            "en": "30 November · Presentations, 28 tablets, CIP 34009 302 768 4 6"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b8a4e37935591fd88468a6f5cffdd5ccc47aa0fbea323b91613a1f5fc6385d55"
+    },
+    {
+      "id": "chronic-pain-diabetic-foot-follow-up",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte avec diabète de type 2 sans plaie active, à quel rythme revoir les pieds ?",
+        "en": "How often should I check the feet of an adult with type 2 diabetes and no active wound?"
+      },
+      "answer": {
+        "fr": "Selon la HAS, examiner les pieds tous les ans sans perte de sensibilité ni artériopathie périphérique. Si une seule de ces atteintes est présente, isolée, prévoir un contrôle tous les 6 à 12 mois.",
+        "en": "French guidance advises yearly examination without loss of sensation or peripheral arterial disease. If either is present in isolation, check every 6 to 12 months."
+      },
+      "action": {
+        "fr": "Si les deux coexistent ou si l’une s’accompagne d’une déformation, revoir tous les 3 à 6 mois. En cas de perte de sensibilité ou d’artériopathie avec antécédent d’ulcère du pied, amputation du membre inférieur ou maladie rénale terminale, revoir tous les 1 à 3 mois.",
+        "en": "If both coexist or either occurs with foot deformity, review every 3 to 6 months. If either occurs with a previous foot ulcer, lower limb amputation or end-stage kidney disease, shorten the interval to 1 to 3 months."
+      },
+      "caution": {
+        "fr": "Le généraliste ou le pédicure-podologue peut réévaluer le risque. Toute nouvelle plaie sur pied à risque impose une évaluation immédiate.",
+        "en": "A GP or podiatrist can reassess risk. Any new wound on an at-risk foot requires immediate assessment."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de soins du patient adulte vivant avec un diabète de type 2",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2025-07/parcours_de_soins_du_patient_adulte_vivant_avec_un_diabete_de_type_2_-_guide_2025-07-15_16-42-8_797.pdf#page=49",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 49–51, tableau 3 · Grades 0 à 3, contrôle du risque et professionnels",
+            "en": "Pp. 49–51, table 3 · Grades 0–3, risk assessment and professionals"
+          }
+        },
+        {
+          "title": "HAS · Parcours de soins du patient adulte vivant avec un diabète de type 2",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2025-07/parcours_de_soins_du_patient_adulte_vivant_avec_un_diabete_de_type_2_-_guide_2025-07-15_16-42-8_797.pdf#page=53",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 53, § 6.2.5 · Urgence en cas de plaie du pied à risque",
+            "en": "P. 53, § 6.2.5 · Urgency of wounds on at-risk feet"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "092833c54231787d4259b5ec85b50b1a5f168b21f010a20acbaad4194a94c7a5"
+    },
+    {
+      "id": "chronic-pain-diabetic-autonomic-activity",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment adapter l’activité physique chez un adulte avec diabète de type 2 et neuropathie autonome ?",
+        "en": "How should physical activity be adapted for an adult with type 2 diabetes and autonomic neuropathy?"
+      },
+      "answer": {
+        "fr": "Cette atteinte des nerfs peut perturber la régulation de la tension et de la température. Avant de proposer un effort, rechercher des symptômes au lever, des difficultés à réguler la chaleur et des troubles visuels.",
+        "en": "Autonomic nerve damage can affect blood pressure and temperature regulation. Before planning exercise, ask about symptoms on standing, problems regulating body temperature and visual disturbances."
+      },
+      "action": {
+        "fr": "Vérifier le risque d’hypoglycémie et la perception des signes d’alerte. En cas de symptômes au lever ou de risque de chute, rechercher une baisse de tension en position debout. Adapter l’effort aux capacités, au niveau habituel et aux préférences.",
+        "en": "Assess the risk of low blood sugar and whether warning signs are still recognised. If symptoms occur on standing or falls are a concern, check for a drop in blood pressure on standing. Adapt activity to current fitness, usual activity and preferences."
+      },
+      "caution": {
+        "fr": "Expliquer les risques. L’évaluation médicale dépend aussi de l’intensité envisagée et des risques cardiovasculaires, notamment en cas de signes évoquant une mauvaise irrigation du cœur.",
+        "en": "Explain the risks. Medical assessment also depends on intended exercise intensity and cardiovascular risk, particularly if symptoms suggest reduced blood flow to the heart."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de soins du patient adulte vivant avec un diabète de type 2",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2025-07/parcours_de_soins_du_patient_adulte_vivant_avec_un_diabete_de_type_2_-_guide_2025-07-15_16-42-8_797.pdf#page=44",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 44–45, § 6.1.2 · Manifestations autonomes, hypotension orthostatique et adaptation de l’exercice",
+            "en": "Pp. 44–45, § 6.1.2 · Autonomic signs, orthostatic hypotension and exercise adaptations"
+          }
+        },
+        {
+          "title": "HAS · Parcours de soins du patient adulte vivant avec un diabète de type 2",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2025-07/parcours_de_soins_du_patient_adulte_vivant_avec_un_diabete_de_type_2_-_guide_2025-07-15_16-42-8_797.pdf#page=25",
+          "edition": "2025",
+          "locator": {
+            "fr": "P. 25, étape 2 · Évaluation préalable et précautions liées à l’activité physique",
+            "en": "P. 25, step 2 · Prior assessment and exercise precautions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b9258d0c18af1ba372e508fa75905801f83b1b25187b0a9b32c7153a30d3e9e3"
+    },
+    {
+      "id": "chronic-pain-nerve-pain-early-advice",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Chez un adulte dont la douleur neuropathique perturbe fortement le sommeil, faut-il attendre plusieurs échecs pour demander un avis ?",
+        "en": "Must an adult whose neuropathic pain severely disrupts sleep try several treatments before seeking specialist advice?"
+      },
+      "answer": {
+        "fr": "Le guide britannique NICE propose d’envisager un avis spécialisé dès la première consultation ou au suivi si la douleur est intense, limite nettement la vie quotidienne ou si la maladie sous-jacente s’aggrave.",
+        "en": "UK NICE guidance suggests considering referral at the first visit or during follow-up if pain is severe, substantially limits daily life or the underlying condition has deteriorated."
+      },
+      "action": {
+        "fr": "Préciser le retentissement sur le sommeil, les activités et la participation sociale. Selon le besoin, discuter d’un avis de l’équipe qui traite la maladie ou d’un service douleur.",
+        "en": "Clarify the impact on sleep, activities and social participation. Depending on the need, discuss input from a specialist service for the underlying condition or a pain service."
+      },
+      "caution": {
+        "fr": "En France, la HAS décrit le recours au deuxième niveau pour une douleur chronique résistant à des soins bien conduits en ville. Le repère britannique ne garantit pas un accès immédiat à une structure douleur française.",
+        "en": "In France, HAS describes second-level care for chronic pain that persists despite appropriate primary care. The UK criteria do not guarantee immediate access to a French pain clinic."
+      },
+      "sources": [
+        {
+          "title": "NICE · CG173, Neuropathic pain in adults",
+          "edition": "2020",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK552848/?report=printable#cha.s3.1.1",
+          "locator": {
+            "fr": "§ 1.1.2 · Avis spécialisé dès la présentation initiale ou au suivi",
+            "en": "§ 1.1.2 · Referral at initial presentation or review"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=6",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 6 · Niveau 1, recours au niveau 2 pour les douleurs rebelles",
+            "en": "P. 6 · Primary care referral to second-level services for refractory pain"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "a2a5d1c996efc492bafe19dffaeb0a95f80e76c3dc5596486b001182db3dd0ed"
+    },
+    {
+      "id": "chronic-pain-opioid-storage",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment prévenir une prise accidentelle d’opioïde à la maison chez un adulte suivi pour douleur chronique hors cancer ?",
+        "en": "How can an adult taking an opioid for chronic non-cancer pain prevent accidental use at home?"
+      },
+      "answer": {
+        "fr": "La HAS recommande de sécuriser le rangement de l’antalgique, strictement hors de portée des enfants. Conserver les protections prévues, comme le film protecteur ou le bouchon de sécurité.",
+        "en": "French HAS guidance recommends secure storage of the pain medicine, strictly out of children’s reach. Keep safety features such as protective wrapping or safety caps in place."
+      },
+      "action": {
+        "fr": "Demander où le médicament est rangé et qui peut y accéder. Rappeler de ne jamais le donner à un proche, même pour une douleur semblable. Une personne qui n’a jamais pris d’opioïde risque une surdose.",
+        "en": "Ask where the medicine is kept and who has access. Never share it, even with someone who has similar pain. A person who has never taken opioids may overdose."
+      },
+      "caution": {
+        "fr": "Distinguer le médicament du kit de naloxone. Si cet antidote est disponible, les proches formés doivent pouvoir le trouver rapidement pour intervenir après avoir appelé les secours.",
+        "en": "Distinguish the pain medicine from a naloxone kit. If available, trained responders should be able to reach this antidote quickly after calling emergency services."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=49",
+          "locator": {
+            "fr": "P. 49 · § 3.2.1, populations à risque, stockage et information des proches",
+            "en": "P. 49 · § 3.2.1, risk groups, storage and household education"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "locator": {
+            "fr": "P. 50 · Accessibilité du kit et § 3.2.2, appel prioritaire aux secours",
+            "en": "P. 50 · Kit accessibility and § 3.2.2, emergency call first"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "bdc40a3abb6b9ec950a431f1b805edf3b36a533e1872308e5e27688b77a5fcf5"
+    },
+    {
+      "id": "chronic-pain-opioid-no-benefit",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après plusieurs mois sans bénéfice, faut-il renouveler l’opioïde d’un adulte suivi pour douleur chronique hors cancer ?",
+        "en": "Should an adult’s opioid for chronic non-cancer pain be renewed after several months without benefit?"
+      },
+      "answer": {
+        "fr": "En l’absence de bénéfice clinique, la HAS déconseille de poursuivre au-delà de trois à six mois selon la situation, quelle que soit la dose. Ce délai ne dispense pas de réévaluer plus tôt.",
+        "en": "Without clinical benefit, French HAS guidance advises against continuing beyond three to six months depending on the situation, regardless of dose. Review earlier as well."
+      },
+      "action": {
+        "fr": "Comparer la douleur, les activités et la qualité de vie aux objectifs convenus. Si aucun bénéfice ne se dégage après trois à six mois, demander un avis spécialisé. Si la douleur augmente malgré un traitement stable, rechercher une évolution de la maladie, une tolérance ou une sensibilité accrue à la douleur induite par l’opioïde.",
+        "en": "Compare pain, function and quality of life with agreed goals. If there is no benefit after three to six months, seek specialist advice. If pain worsens on a stable regimen, consider disease progression, tolerance or heightened sensitivity to pain caused by the opioid."
+      },
+      "caution": {
+        "fr": "En cas de dépendance physique, traiter les douleurs résiduelles avant toute réduction encadrée.",
+        "en": "In physical dependence, address residual pain before any medically supervised reduction."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+          "locator": {
+            "fr": "P. 29 · § 2.2.2.2, bénéfices, tolérance, suivi et avis spécialisé",
+            "en": "P. 29 · § 2.2.2.2, benefits, adverse effects, follow-up and specialist advice"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=36",
+          "locator": {
+            "fr": "P. 36 · § 2.4, dépendance physique, douleurs résiduelles et réduction progressive",
+            "en": "P. 36 · § 2.4, physical dependence, residual pain and gradual reduction"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "126c3ee849ef62718d625eb364d2d04cd23bfeaa7e0039b7a7f128980b62ae67"
+    },
+    {
+      "id": "chronic-pain-opioid-increase-review",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Quand revoir un adulte après une augmentation de son antalgique opioïde (hors méthadone) pour douleur chronique hors cancer ?",
+        "en": "When should an adult be reviewed after an opioid dose increase (excluding methadone) for chronic non-cancer pain?"
+      },
+      "answer": {
+        "fr": "La HAS recommande au minimum une réévaluation mensuelle pendant les six premiers mois de traitement. Aux États-Unis, les CDC proposent un repère spécifique après une augmentation, avec une réévaluation une à quatre semaines plus tard.",
+        "en": "French HAS guidance recommends review at least monthly during the first six months of treatment. In the US, CDC guidance specifically recommends reassessment within one to four weeks after a dose increase."
+      },
+      "action": {
+        "fr": "Les CDC privilégient le début de cette période pour les opioïdes à libération prolongée, en raison du risque de surdose. Reprendre avec la personne les bénéfices sur la douleur et les activités, les effets indésirables et les signes de trouble de l’usage.",
+        "en": "The CDC favours the earlier end of this range for extended-release opioids because of overdose risk. Discuss changes in pain and activities, side effects and possible signs of opioid use disorder."
+      },
+      "caution": {
+        "fr": "Le repère américain ne fixe pas de délai obligatoire en France. En cas de suspicion de surdose, appeler immédiatement le 15 en France.",
+        "en": "The US interval is not a mandatory French schedule. In France, call 15 immediately if overdose is suspected."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+          "locator": {
+            "fr": "P. 29 · § 2.2.2.2, bénéfices, tolérance, suivi et avis spécialisé",
+            "en": "P. 29 · § 2.2.2.2, benefits, adverse effects, follow-up and specialist advice"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "CDC · Clinical Practice Guideline for Prescribing Opioids for Pain",
+          "url": "https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm",
+          "locator": {
+            "fr": "Recommandation 7 · Réévaluation après augmentation et formes à libération prolongée, hors méthadone",
+            "en": "Recommendation 7 · Review after an increase and extended-release formulations, excluding methadone here"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "locator": {
+            "fr": "P. 50 · § 3.2.2, urgence en cas de suspicion de surdose",
+            "en": "P. 50 · § 3.2.2, suspected overdose is an emergency"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "119f5f58349542b0a4ae0a07df8e19d75cac72cc97203b19a50d7b375c26df3d"
+    },
+    {
+      "id": "chronic-pain-opioid-sleep-apnoea",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Une apnée du sommeil change-t-elle la discussion d’un opioïde pour douleur chronique hors cancer chez l’adulte ?",
+        "en": "Does sleep apnoea affect decisions about opioids for chronic non-cancer pain in adults?"
+      },
+      "answer": {
+        "fr": "Oui. Les CDC américains conseillent d’éviter si possible les opioïdes en cas de troubles respiratoires du sommeil modérés ou sévères. Même dans les formes légères, une surveillance attentive reste nécessaire.",
+        "en": "Yes. The US CDC advises avoiding opioids when possible in moderate or severe sleep-disordered breathing. Even mild disease warrants careful monitoring."
+      },
+      "action": {
+        "fr": "Vérifier la sévérité connue du trouble. Les CDC conseillent des réévaluations plus fréquentes et de proposer la naloxone, antidote des opioïdes. En France, la HAS demande d’en évaluer systématiquement la pertinence.",
+        "en": "Check the known severity. The CDC advises more frequent reviews and offering naloxone, an opioid antidote. French HAS guidance recommends routinely assessing whether naloxone is appropriate."
+      },
+      "caution": {
+        "fr": "Sous tramadol, des pauses respiratoires nocturnes ou une somnolence diurne excessive justifient un contact médical. En cas de suspicion de surdose, appeler immédiatement le 15 en France.",
+        "en": "While taking tramadol, pauses in breathing during sleep or excessive daytime sleepiness warrant contacting a doctor. In France, call 15 immediately for suspected overdose."
+      },
+      "sources": [
+        {
+          "title": "CDC · Clinical Practice Guideline for Prescribing Opioids for Pain",
+          "url": "https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm",
+          "locator": {
+            "fr": "Recommandation 8, mise en œuvre et Patients with Sleep-Disordered Breathing, Including Sleep Apnea",
+            "en": "Recommendation 8, implementation and Patients with Sleep-Disordered Breathing, Including Sleep Apnea"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=12",
+          "locator": {
+            "fr": "P. 12 · Évaluation de la pertinence de la naloxone",
+            "en": "P. 12 · Assessing whether naloxone is appropriate"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "Base de données publique des médicaments · TRAMADOL EG",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66098792/extrait",
+          "locator": {
+            "fr": "ANSM, 12 mai, notice § 2, troubles respiratoires liés au sommeil",
+            "en": "ANSM, 12 May, leaflet § 2, sleep-related breathing disorders"
+          },
+          "edition": "2025"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "locator": {
+            "fr": "P. 50 · § 3.2.2, appel au SAMU",
+            "en": "P. 50 · § 3.2.2, calling emergency services"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "60af34cae81ad81c8cf02be958b6423a2e0738e6fea70fbeae84f6a05d63ffbd"
+    },
+    {
+      "id": "chronic-pain-primary-pain-opioid",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Douleur chronique primaire de l’adulte, faut-il arrêter un opioïde déjà pris parce que le NICE déconseille de le commencer ?",
+        "en": "Should an adult already taking an opioid for chronic primary pain stop because NICE advises against starting it?"
+      },
+      "answer": {
+        "fr": "Pas automatiquement. Décider avec la personne. Le NICE britannique déconseille de commencer un opioïde pour une douleur chronique primaire, lorsqu’aucune maladie n’explique suffisamment la douleur ou son retentissement.",
+        "en": "No automatic decision follows. UK guidance from NICE advises against starting opioids for chronic primary pain, where no underlying condition adequately explains pain or its impact."
+      },
+      "action": {
+        "fr": "Expliquer le manque de preuves. Si la personne rapporte un bénéfice à dose sûre avec peu d’effets nocifs, convenir ensemble des conditions de poursuite. Si le bénéfice est faible ou les effets nocifs importants, accompagner une réduction et si possible un arrêt.",
+        "en": "For existing treatment, explain the lack of evidence. NICE advises agreeing a safe continuation plan if the person reports benefit at a safe dose with few harms. For little benefit or significant harm, support reduction and stopping if possible."
+      },
+      "caution": {
+        "fr": "Discuter du sevrage. En France, vérifier l’indication précise avec le prescripteur, notamment si une douleur secondaire coexiste. La HAS déconseille les opioïdes pour la migraine chronique.",
+        "en": "Discuss withdrawal. In France, review the specific indication with the prescriber, particularly if secondary pain coexists. French HAS guidance advises against opioids for chronic migraine."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "locator": {
+            "fr": "§ 1.1.20–21, 1.2.10–12 · Douleur primaire, choix initial, révision des traitements en cours et sevrage",
+            "en": "§ 1.1.20–21, 1.2.10–12 · Primary pain, initiation, review of existing medicines and withdrawal"
+          },
+          "edition": "2021"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=27",
+          "locator": {
+            "fr": "§ 2.2.1, dernier recours, suite p. 28, céphalées primaires dont migraine",
+            "en": "§ 2.2.1, last resort, continued p. 28, primary headache including migraine"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=36",
+          "locator": {
+            "fr": "P. 36 · § 2.4, dépendance physique et sevrage",
+            "en": "P. 36 · § 2.4, physical dependence and withdrawal"
+          },
+          "edition": "2022"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "49198cbbd3e0120ea2a94923f5f137694312cb1237e497c73c9cb3b653e3de61"
+    },
+    {
+      "id": "back-pain-lumbar-mri-review",
+      "area": "back-pain",
+      "need": "assess",
+      "question": {
+        "fr": "La lombalgie dure depuis plus de trois mois. Une IRM est-elle nécessaire avant l’avis d’un spécialiste ?",
+        "en": "Low back pain has lasted more than three months. Is an MRI needed before specialist assessment?"
+      },
+      "answer": {
+        "fr": "En France, pour une lombalgie commune sans signe d’alerte qui dépasse trois mois, la HAS recommande par accord d’experts une IRM ou, si elle est contre-indiquée, un scanner. Cette indication tient à la durée des symptômes.",
+        "en": "In France, for non-specific low back pain lasting more than three months without warning signs, HAS recommends MRI or, if contraindicated, CT. This recommendation based on expert consensus relates to symptom duration."
+      },
+      "action": {
+        "fr": "Vérifier si une imagerie a déjà été réalisée et si les symptômes ont changé. La HAS déconseille de répéter l’examen à symptômes identiques.",
+        "en": "Check whether imaging has already been done and whether symptoms have changed. HAS advises against repeat imaging if symptoms are unchanged."
+      },
+      "caution": {
+        "fr": "Au Royaume-Uni, NICE déconseille l’imagerie systématique en premier recours. Un avis spécialisé peut se passer d’imagerie. En consultation spécialisée, NICE ne l’envisage que si le résultat peut modifier les soins.",
+        "en": "In the UK, NICE advises against routine imaging in primary care. Specialist referral may not require imaging. In specialist care, NICE considers imaging only if it is likely to change management."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=2",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 2 · Pertinence de l’imagerie · Au-delà de trois mois et renouvellement",
+            "en": "p. 2 · Appropriate imaging · Beyond three months and repeat scans"
+          }
+        },
+        {
+          "title": "NICE · NG59",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK562933/?report=printable",
+          "edition": "2020",
+          "locator": {
+            "fr": "§§ 1.1.4–6 · Imagerie, orientation et modification attendue des soins",
+            "en": "§§ 1.1.4–6 · Imaging, referral and likely change in management"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "1275d0c43c62a1b59484b358238312313da5e703e5f4ef31d87e0831d9a73149"
+    },
+    {
+      "id": "back-pain-lumbar-relaxant-renewal",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "La lombalgie est devenue chronique. Faut-il renouveler le décontractant musculaire proposé au début ?",
+        "en": "Low back pain has become chronic. Should a muscle relaxant offered at the start be renewed?"
+      },
+      "answer": {
+        "fr": "Un premier traitement ne justifie pas à lui seul un renouvellement. Pour la lombalgie commune, la HAS juge que les risques des décontractants musculaires dépassent les bénéfices.",
+        "en": "The initial choice does not justify renewal. For non-specific low back pain, French HAS guidance considers that the risks of muscle relaxants outweigh the benefits."
+      },
+      "action": {
+        "fr": "Identifier le médicament et distinguer le traitement bref de la poursuite au long cours. En 2022, le guide américain VA/DoD juge les preuves insuffisantes pour trancher sur un usage bref hors benzodiazépines en phase aiguë. Il déconseille ces décontractants en phase chronique, avec une recommandation faible.",
+        "en": "Identify the medicine and distinguish short-term use from continued treatment. In 2022, the US VA/DoD guideline found insufficient evidence for or against short-term use of non-benzodiazepine muscle relaxants in acute pain. It makes a weak recommendation against these agents in chronic low back pain."
+      },
+      "caution": {
+        "fr": "En 2017, l’American College of Physicians citait les décontractants parmi les options médicamenteuses pour une lombalgie aiguë ou subaiguë sans douleur radiculaire. Cet avis ne porte pas sur le renouvellement.",
+        "en": "The American College of Physicians listed muscle relaxants as a drug option in 2017 for acute or subacute pain without nerve root symptoms. That statement does not address renewal."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 7 · Myorelaxants · Rapport bénéfice-risque, accord d’experts",
+            "en": "p. 7 · Muscle relaxants · Risks and benefits, expert consensus"
+          }
+        },
+        {
+          "title": "VA/DoD · Low Back Pain, Provider Summary",
+          "url": "https://healthquality.va.gov/HEALTHQUALITY/guidelines/Pain/lbp/VADODLBPCPGProviderSummaryFinal508.pdf#page=9",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 9 · Recommandations 23–24 · Décontractants hors benzodiazépines, formes aiguës et chroniques",
+            "en": "p. 9 · Recommendations 23–24 · Non-benzodiazepine muscle relaxants in acute and chronic pain"
+          }
+        },
+        {
+          "title": "American College of Physicians · Lombalgie sans atteinte radiculaire",
+          "url": "https://www.acponline.org/acp-newsroom/american-college-of-physicians-issues-guideline-for-treating-nonradicular-low-back-pain",
+          "edition": "2017",
+          "locator": {
+            "fr": "14 février, premiers paragraphes · Lombalgie aiguë ou subaiguë non radiculaire",
+            "en": "14 February, opening paragraphs · Acute or subacute nonradicular low back pain"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "daf4c39e7c385827b736bf79f9a45cf94e90a52c2ee9dd26b03094ac955e3d36"
+    },
+    {
+      "id": "back-pain-lumbar-acupuncture-care",
+      "area": "back-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Pour une lombalgie chronique sans sciatique, quelle place donner à l’acupuncture par rapport aux exercices ?",
+        "en": "For chronic low back pain without sciatica, where does acupuncture fit alongside exercise?"
+      },
+      "answer": {
+        "fr": "La HAS recommande des exercices adaptés, appris avec un kinésithérapeute puis poursuivis chez soi. Elle ne trouve pas d’efficacité démontrée de l’acupuncture sur l’évolution de la lombalgie.",
+        "en": "French HAS guidance recommends exercises tailored to the person, taught by a physiotherapist and continued at home. It finds no demonstrated benefit from acupuncture on the course of low back pain."
+      },
+      "action": {
+        "fr": "Revoir les activités que la personne souhaite reprendre et choisir avec elle une progression selon ses préférences. Expliquer que les recommandations divergent.",
+        "en": "Review the activities the person wants to resume and agree how to build up gradually in line with their preferences. Explain that guidelines differ."
+      },
+      "caution": {
+        "fr": "Au Royaume-Uni, NICE déconseille de proposer l’acupuncture. Pour la lombalgie chronique, le guide américain VA/DoD la suggère avec une recommandation faible. Cette position ne démontre pas une supériorité sur les exercices.",
+        "en": "In the UK, NICE advises against offering acupuncture. The US VA/DoD guideline weakly favours acupuncture for chronic low back pain. This recommendation does not establish that it works better than exercise."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=5",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 5 · Tableau 1 et exercices adaptés poursuivis au domicile",
+            "en": "p. 5 · Table 1 and tailored exercises continued at home"
+          }
+        },
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 7 · Acupuncture et évolution de la lombalgie",
+            "en": "p. 7 · Acupuncture and course of low back pain"
+          }
+        },
+        {
+          "title": "NICE · NG59",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK562933/?report=printable",
+          "edition": "2020",
+          "locator": {
+            "fr": "§ 1.2.8 · Acupuncture avec ou sans sciatique",
+            "en": "§ 1.2.8 · Acupuncture with or without sciatica"
+          }
+        },
+        {
+          "title": "VA/DoD · Low Back Pain, Provider Summary",
+          "url": "https://healthquality.va.gov/HEALTHQUALITY/guidelines/Pain/lbp/VADODLBPCPGProviderSummaryFinal508.pdf#page=10",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 10 · Recommandations 34–35 · Formes chroniques et aiguës",
+            "en": "p. 10 · Recommendations 34–35 · Chronic and acute pain"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "2c7a7f8f3b86350a709eb619eeef443f66f4b207e153e35b7bd7149bdfafc017"
+    },
+    {
+      "id": "back-pain-sciatica-epidural-safety",
+      "area": "back-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Une infiltration est envisagée pour une sciatique après chirurgie lombaire. Que transmettre au spécialiste ?",
+        "en": "An epidural injection is being considered for sciatica after lumbar surgery. What should the specialist know?"
+      },
+      "answer": {
+        "fr": "Signaler l’intervention et son niveau exact. Pour le corticoïde injectable Hydrocortancyl, une opération antérieure de la colonne augmente le risque de complications neurologiques graves et justifie de réexaminer la nécessité du geste.",
+        "en": "Report the previous operation and the precise spinal level. For the injectable steroid Hydrocortancyl, previous spinal surgery increases the risk of serious neurological complications and warrants reassessment of the need for the procedure."
+      },
+      "action": {
+        "fr": "Transmettre les traitements en cours et les troubles de la coagulation. Une injection épidurale de ce produit est notamment contre-indiquée sous anticoagulant ou antiagrégant plaquettaire.",
+        "en": "Report current medicines and any clotting disorders. Epidural injection of this medicine is contraindicated in people taking anticoagulants or antiplatelet drugs, among other restrictions."
+      },
+      "caution": {
+        "fr": "La HAS recommande un accès à distance du niveau opéré ou par l’ouverture située au bas du sacrum. Pour ce produit, le passage par l’orifice de sortie du nerf lombaire est contre-indiqué, même sous imagerie.",
+        "en": "HAS recommends access away from the operated level or through the opening at the base of the sacrum. For this product, injection through the opening where the lumbar nerve exits is contraindicated even under imaging guidance."
+      },
+      "sources": [
+        {
+          "title": "HAS · Lombalgie commune",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2019-04/fm_lombalgie_v2_2.pdf#page=7",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 7 · Infiltrations rachidiennes · Antécédent chirurgical et voie d’abord, accord d’experts",
+            "en": "p. 7 · Spinal injections · Previous surgery and route, expert consensus"
+          }
+        },
+        {
+          "title": "ANSM · RCP HYDROCORTANCYL, CIS 66330098",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66330098/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 22 avril 2025 · §§ 4.3 et 4.4, contre-indications et mises en garde propres à la voie épidurale",
+            "en": "Product information dated 22 April 2025 · §§ 4.3 and 4.4, contraindications and specific epidural warnings"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "bdf4832b3c7ab03e61424c98a96ca5a34a143a69bd2160feac6d275c269b0d7c"
+    },
+    {
+      "id": "endometriosis-fertility-preservation",
+      "area": "endometriosis",
+      "need": "refer",
+      "question": {
+        "fr": "Une opération est envisagée pour un kyste d’endométriose de l’ovaire. Quand parler de préserver la fertilité ?",
+        "en": "Surgery is being considered for an ovarian endometrioma. When should fertility preservation be discussed?"
+      },
+      "answer": {
+        "fr": "Aborder la question dès le projet d’opération. Le kyste d’endométriose, appelé endométriome, peut réduire la réserve ovarienne, c’est-à-dire le nombre d’ovocytes disponibles. La chirurgie peut l’altérer davantage, surtout si elle concerne les deux ovaires ou si elle est répétée.",
+        "en": "Discuss this when planning surgery. An endometrioma, an ovarian cyst caused by endometriosis, can reduce the ovarian reserve, meaning the number of eggs available. Surgery can reduce it further, especially when both ovaries are involved or surgery is repeated."
+      },
+      "action": {
+        "fr": "Demander à la patiente si elle envisage une grossesse à l’avenir. En cas d’atteinte ovarienne étendue, proposer un échange avec l’équipe spécialisée sur les avantages et les risques des options, dont la congélation d’ovocytes.",
+        "en": "Ask whether the patient might want a future pregnancy. For extensive ovarian endometriosis, offer to discuss the benefits and risks of options such as egg freezing with the specialist team."
+      },
+      "caution": {
+        "fr": "La congélation n’est pas systématique. Le bénéfice réel sur les chances de grossesse reste incertain.",
+        "en": "Egg freezing is not routine. Its actual benefit for the chance of a future pregnancy remains uncertain."
+      },
+      "sources": [
+        {
+          "title": "HAS et CNGOF · Prise en charge de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=33",
+          "edition": "2017",
+          "locator": {
+            "fr": "p. 33 · § 8.3, réserve ovarienne et discussion en cas de chirurgie d’un endométriome",
+            "en": "p. 33 · § 8.3, ovarian reserve and discussion when surgery for an endometrioma is planned"
+          }
+        },
+        {
+          "title": "ESHRE · Endometriosis",
+          "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_1.pdf#page=105",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 105 · III.8, R.59, atteinte ovarienne étendue, congélation d’ovocytes et incertitude sur le bénéfice",
+            "en": "p. 105 · III.8, recommendation 59, extensive ovarian disease, egg freezing and uncertain benefit"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "95f0ee34680a703aadbf62528fed92dbc516d5bb399172d40467a9a7ed8976db"
+    },
+    {
+      "id": "endometriosis-hysterectomy",
+      "area": "endometriosis",
+      "need": "adapt",
+      "question": {
+        "fr": "L’ablation de l’utérus fait-elle disparaître les douleurs d’endométriose à coup sûr ?",
+        "en": "Will removing the uterus definitely stop endometriosis pain?"
+      },
+      "answer": {
+        "fr": "Non. La douleur peut persister et l’endométriose peut récidiver. Le guide européen envisage cette opération, appelée hystérectomie, si la patiente ne souhaite plus de grossesse et que les traitements plus conservateurs ont échoué.",
+        "en": "No. Pain can persist and endometriosis can recur. European guidance considers this operation, called hysterectomy, if the patient no longer wants a pregnancy and more conservative treatments have failed."
+      },
+      "action": {
+        "fr": "Revoir les traitements déjà essayés et ce que la patiente attend de l’intervention. Discuter avec le chirurgien de l’ablation de toutes les lésions visibles en même temps que l’utérus et du risque d’une nouvelle opération.",
+        "en": "Review treatments already tried and what the patient hopes to achieve. Ask the surgeon about removing all visible lesions during the hysterectomy and the risk of needing further surgery."
+      },
+      "caution": {
+        "fr": "La décision de garder ou de retirer les ovaires est distincte. Aborder les conséquences d’une ménopause précoce et le besoin éventuel d’un traitement hormonal.",
+        "en": "Whether to keep or remove the ovaries is a separate decision. Discuss the consequences of early menopause and the possible need for hormone replacement therapy."
+      },
+      "sources": [
+        {
+          "title": "HAS et CNGOF · Prise en charge de l’endométriose",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-01/prise_en_charge_de_lendometriose_-_recommandations.pdf#page=28",
+          "edition": "2017",
+          "locator": {
+            "fr": "p. 28 · § 7.6, souhait de grossesse, risque de récidive et conservation ovarienne dans les formes profondes",
+            "en": "p. 28 · § 7.6, pregnancy wishes, risk of recurrence and ovarian conservation for deep endometriosis"
+          }
+        },
+        {
+          "title": "ESHRE · Endometriosis",
+          "url": "https://www.eshre.eu/-/media/sitecore-files/Guidelines/Endometriosis/ESHRE-GUIDELINE-ENDOMETRIOSIS-2022_1.pdf#page=11",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 11 · R.32–33, traitements antérieurs, symptômes persistants et ménopause précoce",
+            "en": "p. 11 · Recommendations 32–33, previous treatments, persistent symptoms and early menopause"
+          }
+        },
+        {
+          "title": "NICE · NG73, Endometriosis, version NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK604070/",
+          "edition": "2024",
+          "locator": {
+            "fr": "§§ 1.9.8–10 · Hystérectomie, ablation des lésions visibles, récidive et nouvelle intervention",
+            "en": "§§ 1.9.8–10 · Hysterectomy, excision of visible lesions, recurrence and further surgery"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "73e0cad71979a58b09b70d961e58f3a8858b0100ee6dd2342542bfaa197e6987"
+    },
+    {
+      "id": "chronic-pain-cancer-neuropathy-after-chemo",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Chez un adulte en rémission avec neuropathie douloureuse persistante après chimiothérapie, quelle place donner à la duloxétine ?",
+        "en": "What role does duloxetine have for an adult in remission with persistent painful neuropathy after chemotherapy?"
+      },
+      "answer": {
+        "fr": "Pour une neuropathie douloureuse établie liée à la chimiothérapie, la société américaine d’oncologie rapporte un bénéfice limité de la duloxétine. En France, la seule indication antalgique du produit BIOGARAN étudié concerne la neuropathie diabétique périphérique.",
+        "en": "For established painful chemotherapy-induced neuropathy, the American Society of Clinical Oncology reports limited benefit from duloxetine. In France, the only pain indication in the BIOGARAN product information reviewed is diabetic peripheral neuropathic pain."
+      },
+      "action": {
+        "fr": "Reprendre avec l’équipe d’oncologie la cause de la douleur, son retentissement et les traitements en cours. Avant toute discussion de cette option hors indication, vérifier notamment les interactions, la tension et les fonctions rénale et hépatique.",
+        "en": "Review the cause of pain, its impact and current treatments with the oncology team. Before discussing this off-label option, check interactions, blood pressure, kidney and liver function."
+      },
+      "caution": {
+        "fr": "Le résumé français des caractéristiques du produit contre-indique notamment l’utilisation en cas d’insuffisance rénale sévère et l’instauration en cas d’hypertension non contrôlée.",
+        "en": "French product information specifically contraindicates use in severe renal impairment and starting treatment in uncontrolled hypertension."
+      },
+      "sources": [
+        {
+          "title": "ASCO · Prevention and Management of Chemotherapy-Induced Peripheral Neuropathy in Survivors of Adult Cancers",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32663120/",
+          "edition": "2020",
+          "locator": {
+            "fr": "Résumé, Recommendations · Neuropathie douloureuse établie, bénéfice limité de la duloxétine",
+            "en": "Abstract, Recommendations · Established painful neuropathy, limited benefit from duloxetine"
+          }
+        },
+        {
+          "title": "ANSM · DULOXETINE BIOGARAN 60 mg, gélule gastrorésistante",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65419882/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP du 7 mai, § 4.1 et 4.3 · Indications et contre-indications",
+            "en": "Product information dated 7 May, sections 4.1 and 4.3 · Indications and contraindications"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=18",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 18, § 4, points 1–3 · Réévaluation, urgence et causes possibles",
+            "en": "P. 18, § 4, points 1–3 · Reassessment, urgency and possible causes"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=19",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 19, § 4, points 7–8 · Niveaux 2 et 3, concertation et réévaluation après rémission",
+            "en": "P. 19, § 4, points 7–8 · Second and third levels of care, case review and reassessment in remission"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "4065327fbc88a8fe72162dfceebb229858d29608fd5627e2a742980e353e5635"
+    },
+    {
+      "id": "chronic-pain-cancer-refractory-pain-team",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Chez un adulte atteint d’un cancer évolutif, qui solliciter si la douleur résiste aux soins bien conduits en ville ?",
+        "en": "Who can help when an adult with progressive cancer has pain that persists despite appropriate primary care?"
+      },
+      "answer": {
+        "fr": "Si la douleur évolue rapidement, intervenir immédiatement. Pour une douleur rebelle hors urgence, solliciter avec l’oncologue une consultation douleur, le service hospitalier de spécialité ou une unité hospitalière de soins de support ou de soins palliatifs.",
+        "en": "Rapidly worsening pain requires immediate care. For refractory pain outside emergencies, involve the oncologist and seek help from a pain clinic, the relevant hospital specialty or a hospital supportive or palliative care unit."
+      },
+      "action": {
+        "fr": "Si les difficultés dépassent les moyens de cette équipe, elle peut mobiliser un centre douleur de troisième niveau. Lorsqu’un centre spécialisé en douleur du cancer existe, une concertation associant oncologue, médecin de la douleur et spécialistes des gestes interventionnels peut y être organisée.",
+        "en": "If the situation exceeds that team’s resources, they can involve a tertiary pain centre. Where a specialist cancer pain centre is available, a multidisciplinary review can bring together oncology, pain medicine and interventional specialists."
+      },
+      "caution": {
+        "fr": "Le recours à ces techniques dépend de la situation. Le médecin traitant poursuit le suivi et doit être tenu informé.",
+        "en": "The need for an intervention depends on the individual situation. The GP continues follow-up and should receive regular updates."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=18",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 18, § 4, points 1–4 · Urgence et douleur rebelle en cas de cancer évolutif",
+            "en": "P. 18, § 4, points 1–4 · Urgency and refractory pain in progressive cancer"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=19",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 19, § 4, points 7–8 · Niveaux 2 et 3, concertation et réévaluation après rémission",
+            "en": "P. 19, § 4, points 7–8 · Second and third levels of care, case review and reassessment in remission"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=3",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 3, points 8 et 9 · Passage du premier au deuxième puis au troisième niveau",
+            "en": "P. 3, points 8 and 9 · Referral from primary to secondary and tertiary care"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "17a6bf0e88a800ed495d6b7e1e85b5f3f6b5537a2e37b18326308a2b8d44292e"
+    },
+    {
+      "id": "chronic-pain-child-adult-transition",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Douleur chronique chez l’adolescent, comment préparer le passage aux soins adultes ?",
+        "en": "How can clinicians prepare an adolescent with chronic pain for the move to adult care?"
+      },
+      "answer": {
+        "fr": "La HAS recommande d’anticiper le relais en ville comme à l’hôpital. Le médecin de premier recours et les professionnels des structures douleur concernés doivent coordonner le passage aux soins adultes.",
+        "en": "French guidance from HAS recommends planning ahead in both community and hospital care. Primary care clinicians and the pain services involved need to coordinate the transfer to adult care."
+      },
+      "action": {
+        "fr": "Avec l’équipe pédiatrique, identifier le médecin traitant et l’équipe adulte qui prendront le relais. La structure douleur pédiatrique peut les inviter à une réunion pour discuter ensemble du suivi.",
+        "en": "With the paediatric team, identify the primary care doctor and adult pain team who will take over. The paediatric pain service can invite them to a joint meeting to discuss ongoing care."
+      },
+      "caution": {
+        "fr": "Une structure qui accueille à la fois les adolescents et les adultes peut faciliter la transition. La HAS ne fait de cette structure ni de la réunion un préalable obligatoire.",
+        "en": "A pain service that sees both adolescents and adults can ease the transition. HAS does not require either a joint service or a meeting before transfer."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=13",
+          "locator": {
+            "fr": "P. 13 · Décembre, point 9, transition de l’adolescence à l’âge adulte",
+            "en": "P. 13 · December, point 9, transition from adolescence to adulthood"
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "8cf558167b67763ab7dc8053478a7f22fc1a526fe7c55d7098af20024f7a94fa"
+    },
+    {
+      "id": "chronic-pain-child-newborn-scale",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un nouveau-né, comment évaluer la douleur pendant un soin douloureux bref ?",
+        "en": "How can clinicians assess a newborn’s pain during brief painful care?"
+      },
+      "answer": {
+        "fr": "Pédiadol propose notamment l’échelle DAN, conçue pour évaluer la douleur aiguë du nouveau-né à terme ou prématuré lors d’un geste bref.",
+        "en": "Pédiadol lists the DAN scale as one option for assessing acute pain during a brief procedure in a newborn, whether born at term or preterm."
+      },
+      "action": {
+        "fr": "Observer l’expression du visage, les mouvements et les pleurs. Reporter les scores sur la même grille avant, pendant et après le soin pour apprécier l’effet des mesures de prévention.",
+        "en": "Observe facial expressions, movements and crying. Record scores on the same form before, during and after the procedure to assess how well preventive measures worked."
+      },
+      "caution": {
+        "fr": "La grille DAN concerne le geste ponctuel. Pour la douleur de fond du nouveau-né, Pédiadol distingue d’autres outils comme l’échelle EDIN. Pour un geste, son tableau indique la grille FLACC à partir de deux mois.",
+        "en": "DAN is designed for brief procedural pain. For background pain in newborns, Pédiadol lists other tools such as EDIN. For procedures, its table lists FLACC from two months of age."
+      },
+      "sources": [
+        {
+          "title": "Pédiadol · Quelle échelle choisir ?",
+          "url": "https://pediadol.org/quelle-echelle-choisir-11/",
+          "locator": {
+            "fr": "Mars, § 1, douleur de base et EDIN, § 2, geste ponctuel, nouveau-né et FLACC",
+            "en": "March, § 1, background pain and EDIN, § 2, brief procedures, newborns and FLACC"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "Pédiadol · Échelle DAN (Douleur Aiguë du Nouveau-né)",
+          "url": "https://pediadol.org/dan-douleur-aigue-du-nouveau-ne/",
+          "locator": {
+            "fr": "Âge, type de douleur, items et grille avant, pendant et après le soin",
+            "en": "Age, type of pain, items and scoring form before, during and after care"
+          },
+          "edition": "sans date"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "4e5df3497b64c2607bcfed6700c361f2107b9b3bf0e5953ab6dc0d4e408a0bfb"
+    },
+    {
+      "id": "chronic-pain-education-follow-up",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Un adulte vivant avec une maladie chronique douloureuse avait refusé l’éducation thérapeutique. Quel relais proposer entre les consultations ?",
+        "en": "An adult with a painful chronic condition previously declined therapeutic patient education. What support can be offered between appointments?"
+      },
+      "answer": {
+        "fr": "Un refus antérieur n’empêche pas de proposer à nouveau une éducation thérapeutique du patient (ETP). Demander ce qui pose problème aujourd’hui et ce que la personne souhaite apprendre à gérer elle-même.",
+        "en": "An adult who previously declined therapeutic patient education can be offered it again. Ask what is difficult now and what the person would like to learn to manage independently."
+      },
+      "action": {
+        "fr": "Avec son accord, rechercher une offre locale et convenir des objectifs et du format. Selon sa formation, un infirmier de ville peut accompagner la personne dans la gestion de la douleur et de ses traitements. Il signale les effets indésirables au prescripteur.",
+        "en": "With the person’s agreement, explore local options and agree on goals and format. Depending on training, a community nurse can support pain and treatment management and report side effects to the prescriber."
+      },
+      "caution": {
+        "fr": "Adapter les supports en cas de difficulté de lecture ou de compréhension. La participation reste volontaire et les objectifs peuvent être revus.",
+        "en": "Adapt materials if reading or understanding is difficult. Participation remains voluntary and goals can be revisited."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé et douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=29",
+          "edition": "2023",
+          "locator": {
+            "fr": "p. 29 · Missions de l’infirmier diplômé d’État, suivi et accompagnement éducatif",
+            "en": "p. 29 · Registered nurse’s role in monitoring and education"
+          }
+        },
+        {
+          "title": "HAS · Structuration d’un programme d’éducation thérapeutique du patient",
+          "url": "https://www.has-sante.fr/jcms/c_601290/fr/structuration-d-un-programme-d-education-therapeutique-du-patient-dans-le-champ-des-maladies-chroniques",
+          "edition": "2008",
+          "locator": {
+            "fr": "Rubriques « À qui proposer une éducation thérapeutique ? » et « Qui propose et réalise une ETP ? »",
+            "en": "Sections on who can be offered therapeutic patient education and who can offer and deliver it"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "46d8282a47f89eac96cfa4d37b33cc7b9e4df1c255e0406dcf4b4774a68e29b1"
+    },
+    {
+      "id": "chronic-pain-knee-paracetamol",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Arthrose du genou, faut-il continuer le paracétamol tous les jours entre les poussées ?",
+        "en": "For knee osteoarthritis, should paracetamol be continued every day between flare-ups?"
+      },
+      "answer": {
+        "fr": "Pas systématiquement. L’Assurance Maladie décrit le paracétamol comme un premier choix lors des poussées douloureuses. La Société française de rhumatologie précise qu’une prescription systématique ou continue n’est pas toujours nécessaire.",
+        "en": "Not routinely. French health insurance information describes paracetamol as a first choice during painful flares. The French Society of Rheumatology advises that prescribing it routinely or continuously is not always necessary."
+      },
+      "action": {
+        "fr": "Revoir le soulagement obtenu, l’effet sur les activités et les autres médicaments pris, y compris sans ordonnance. Rechercher une insuffisance hépatique.",
+        "en": "Review pain relief, effects on daily activities and any other medicines taken, including those bought without a prescription. Check for liver failure."
+      },
+      "caution": {
+        "fr": "Le guide américain recommande le paracétamol sous conditions, sans préciser de prise quotidienne. Au Royaume-Uni, NICE juge les preuves de bénéfice peu solides et limite cette option à un usage occasionnel et bref quand les autres médicaments sont contre-indiqués, mal tolérés ou inefficaces.",
+        "en": "The US guideline conditionally recommends paracetamol without specifying daily use. In the UK, NICE finds no strong evidence of benefit and limits use to occasional short-term relief when other medicines are contraindicated, poorly tolerated or ineffective."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Traitement de l’arthrose du genou",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-genou/traitement-medical-chirurgical",
+          "edition": "2026",
+          "locator": {
+            "fr": "Traitement médical · Antalgiques pendant les poussées et médicaments sans ordonnance",
+            "en": "Medical treatment · Pain medicines during flares and over-the-counter products"
+          }
+        },
+        {
+          "title": "Société française de rhumatologie · PMID 32931933",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32931933/",
+          "edition": "2020",
+          "locator": {
+            "fr": "Résumé, résultats · Objectifs, réévaluation et paracétamol",
+            "en": "Abstract, Results · Goals, reassessment and paracetamol"
+          }
+        },
+        {
+          "title": "NICE · NG226, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable",
+          "edition": "2022",
+          "locator": {
+            "fr": "§§ 1.4.5 et 1.4.8 · Paracétamol et décision de poursuivre",
+            "en": "§§ 1.4.5 and 1.4.8 · Paracetamol and review of continued use"
+          }
+        },
+        {
+          "title": "American College of Rheumatology · Synthèse des recommandations",
+          "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf#page=2",
+          "edition": "2026",
+          "locator": {
+            "fr": "p. 2 · Pharmacologic Approaches · Paracétamol, recommandation conditionnelle",
+            "en": "p. 2 · Pharmacologic Approaches · Acetaminophen, conditional recommendation"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "80a4fb5886bd9388d785c0a45ea17dff49d2ab363f416530da330ff1d2b5b0fd"
+    },
+    {
+      "id": "chronic-pain-joint-opioids",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Arthrose du genou ou de la hanche, faut-il passer à un opioïde fort si la douleur persiste ?",
+        "en": "For knee or hip osteoarthritis, should persistent pain prompt a switch to a strong opioid?"
+      },
+      "answer": {
+        "fr": "La persistance de la douleur ne suffit pas. En France, la HAS n’envisage les opioïdes que pour certaines douleurs chroniques d’arthrose, en dernier recours après essai des autres traitements, médicamenteux et non médicamenteux.",
+        "en": "Persistent pain alone is insufficient. In France, HAS considers opioids only for selected cases of chronic osteoarthritis pain as a last resort after other medicines and non-drug treatments have been tried."
+      },
+      "action": {
+        "fr": "Reprendre les effets des soins sur les activités et évaluer les risques de mésusage et d’associations dangereuses.",
+        "en": "Review the effects of care on activities and assess the risks of misuse and harmful drug combinations."
+      },
+      "caution": {
+        "fr": "Au Royaume-Uni, NICE déconseille les opioïdes forts. Il réserve les opioïdes faibles à un usage occasionnel et bref si tous les autres médicaments sont contre-indiqués, mal tolérés ou inefficaces. Le guide américain émet un avis défavorable conditionnel sur les opioïdes.",
+        "en": "In the UK, NICE advises against strong opioids. It reserves weak opioids for occasional short-term relief if all other medicines are contraindicated, poorly tolerated or ineffective. The US guideline makes a conditional recommendation against opioids."
+      },
+      "sources": [
+        {
+          "title": "HAS · Antalgiques opioïdes et douleur chronique non cancéreuse",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_chronique_non_cancereuse_-_fiche.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 1 · Douleur chronique non cancéreuse · Dernier recours et évaluation préalable",
+            "en": "p. 1 · Chronic non-cancer pain · Last resort and assessment before starting treatment"
+          }
+        },
+        {
+          "title": "NICE · NG226, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable",
+          "edition": "2022",
+          "locator": {
+            "fr": "§§ 1.4.5–7 · Opioïdes faibles et forts",
+            "en": "§§ 1.4.5–7 · Weak and strong opioids"
+          }
+        },
+        {
+          "title": "American College of Rheumatology · Synthèse des recommandations",
+          "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/bltb3d12c34020da842/oa-guideline-summary-2026.pdf#page=3",
+          "edition": "2026",
+          "locator": {
+            "fr": "p. 3 · Opioïdes · Genou, hanche et main",
+            "en": "p. 3 · Opioids · Knee, hip and hand"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "e141cca4d59b728f40f625a8e076fe7d65b78a0de49ed3fab5ba41218a0f89e5"
+    },
+    {
+      "id": "chronic-pain-joint-referral-risks",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Le poids ou l’âge peuvent-ils à eux seuls empêcher un avis pour une prothèse de hanche ou de genou ?",
+        "en": "Can weight or age alone prevent referral for assessment for hip or knee replacement?"
+      },
+      "answer": {
+        "fr": "Selon le guide britannique NICE, l’âge, le surpoids ou l’obésité ne doivent pas, à eux seuls, empêcher de demander cet avis pour une arthrose. Ce principe vaut aussi pour un seuil d’indice de masse corporelle.",
+        "en": "Under the UK NICE guideline, neither age nor overweight or obesity, including as measured by body mass index, should by themselves exclude someone from referral for joint replacement for osteoarthritis."
+      },
+      "action": {
+        "fr": "Reprendre les limitations qui pèsent sur la qualité de vie et le résultat des traitements sans chirurgie. Expliquer que les risques de l’opération peuvent varier selon la situation individuelle.",
+        "en": "Review the limitations affecting quality of life and the effects of non-surgical treatments. Explain that the risks of surgery may vary with individual circumstances."
+      },
+      "caution": {
+        "fr": "NICE applique aussi ce principe au tabagisme, aux maladies associées, au sexe et au genre. L’orientation vers le chirurgien ne garantit pas une opération.",
+        "en": "NICE applies the same principle to smoking, other medical conditions, sex and gender. Referral to a surgeon does not guarantee that surgery will go ahead."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG226, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable",
+          "edition": "2022",
+          "locator": {
+            "fr": "§§ 1.6.1–4 · Orientation, critères de non-exclusion et information sur les risques",
+            "en": "§§ 1.6.1–4 · Referral, factors that should not exclude referral and discussion of risk"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "529beca67521be2af229d3fb279c37541757abbed7aea2cdb01c644dbe4f4868"
+    },
+    {
+      "id": "chronic-pain-knee-lavage",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Un lavage du genou par arthroscopie peut-il soulager une arthrose isolée ?",
+        "en": "Can washing out the knee during arthroscopy relieve pain from osteoarthritis alone?"
+      },
+      "answer": {
+        "fr": "Pour l’arthrose seule, NICE au Royaume-Uni et l’Académie américaine de chirurgie orthopédique déconseillent le lavage ou le nettoyage de l’articulation par arthroscopie. L’avis américain est de force modérée.",
+        "en": "For osteoarthritis alone, NICE in the UK and the American Academy of Orthopaedic Surgeons advise against washing out the joint or removing damaged tissue during arthroscopy. The US recommendation is of moderate strength."
+      },
+      "action": {
+        "fr": "Demander quelle lésion le geste proposé vise à traiter. L’Assurance Maladie décrit la technique du lavage. Cette description ne permet pas de promettre un soulagement.",
+        "en": "Ask what problem the proposed procedure is meant to treat. French health insurance information describes how the washout is done. That description cannot establish that the person will experience pain relief."
+      },
+      "caution": {
+        "fr": "L’avis américain ne s’applique pas en cas de déchirure du ménisque, de fragment libre dans l’articulation ou d’autre trouble mécanique associé. Ces situations nécessitent une appréciation distincte.",
+        "en": "The US recommendation excludes a coexisting meniscal tear, a loose fragment within the joint or another mechanical problem. These situations require separate assessment."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Traitement de l’arthrose du genou",
+          "url": "https://www.ameli.fr/assure/sante/themes/arthrose-genou/traitement-medical-chirurgical",
+          "edition": "2026",
+          "locator": {
+            "fr": "Traitement chirurgical · Description du traitement par arthroscopie",
+            "en": "Surgical treatment · Description of arthroscopic washout"
+          }
+        },
+        {
+          "title": "NICE · NG226, NCBI Bookshelf",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK588843/?report=printable",
+          "edition": "2022",
+          "locator": {
+            "fr": "§ 1.7.1 · Lavage et débridement par arthroscopie",
+            "en": "§ 1.7.1 · Arthroscopic lavage and debridement"
+          }
+        },
+        {
+          "title": "AAOS · Management of Osteoarthritis of the Knee",
+          "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/osteoarthritis-of-the-knee/oak3cpg.pdf#page=65",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 65 · Lavage/Debridement · Portée et exclusions mécaniques et précisions p. 66",
+            "en": "p. 65 · Lavage/Debridement · Scope and excluded mechanical conditions, pp. 65–66"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "acec105734b1b0794ecd2598783ac33561761528c436020dc029aaa7ad2d03c2"
+    },
+    {
+      "id": "bowel-giardia-testing",
+      "area": "bowel",
+      "need": "assess",
+      "question": {
+        "fr": "Diarrhée persistante évoquant un intestin irritable, quand rechercher le parasite Giardia ?",
+        "en": "When should persistent diarrhoea suggesting irritable bowel syndrome prompt testing for Giardia?"
+      },
+      "answer": {
+        "fr": "Demander si la personne a bu de l’eau non traitée ou vit avec une personne infectée. En cas d’exposition, le Collège américain de gastro-entérologie propose de rechercher Giardia dans les selles, par test antigénique ou PCR.",
+        "en": "Ask about drinking untreated water or sharing a home with someone who has giardiasis. If exposed, the American College of Gastroenterology recommends testing stool for Giardia by antigen testing or PCR."
+      },
+      "action": {
+        "fr": "En cas de diarrhée aqueuse inexpliquée depuis au moins quatre semaines chez un adulte aux défenses immunitaires normales, l’Association américaine de gastro-entérologie recommande ce test même sans exposition identifiée.",
+        "en": "For unexplained watery diarrhoea lasting at least four weeks in adults with normal immune defences, the American Gastroenterological Association recommends testing even without known exposure."
+      },
+      "caution": {
+        "fr": "Ce second guide exclut notamment les selles sanglantes, la perte de poids et certains voyages à risque. Un intestin irritable typique ne justifie pas une recherche systématique de tous les agents infectieux.",
+        "en": "The second guideline excludes bloody stools, weight loss and certain travel exposures, among other situations. Typical irritable bowel syndrome does not warrant routine stool testing for every infection."
+      },
+      "sources": [
+        {
+          "title": "American College of Gastroenterology · Management of irritable bowel syndrome",
+          "url": "https://webfiles.gi.org/links/PCC/ACG_Clinical_Guideline__Management_of_Irritable.11.pdf#page=7",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 7 · R.3 et tableau 5, contacts, eau non traitée et recherche ciblée de Giardia",
+            "en": "p. 7 · Recommendation 3 and table 5, contacts, untreated water and targeted Giardia testing"
+          }
+        },
+        {
+          "title": "American Gastroenterological Association · Laboratory evaluation of functional diarrhea and IBS-D in adults",
+          "url": "https://www.spg.pt/wp-content/uploads/2023/03/AGA-Clinical-Practice-Guidelines-on-the-Laboratory-Evaluation-of-Functional-Diarrhea-and-Diarrhea-Predominant-Irritable-Bowel-Syndrome-in-Adults-IBS-D.pdf#page=1",
+          "edition": "2019",
+          "locator": {
+            "fr": "p. 851–852 · Population et exclusions, R.3, recherche de Giardia en cas de diarrhée aqueuse chronique",
+            "en": "pp. 851–852 · Scope and exclusions, recommendation 3, Giardia testing in chronic watery diarrhoea"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "d1d6cc9bde982e0751d163ef53cc5cff10a4b7b4478ebe166b18ef89472972a1"
+    },
+    {
+      "id": "bowel-opioid-pain",
+      "area": "bowel",
+      "need": "adapt",
+      "question": {
+        "fr": "Les douleurs d’intestin irritable s’aggravent malgré un traitement opioïde au long cours. Faut-il augmenter la dose ?",
+        "en": "Abdominal pain with irritable bowel syndrome is worsening despite long-term opioids. Should the dose be increased?"
+      },
+      "answer": {
+        "fr": "Réévaluer d’abord la situation. Un opioïde pris au long cours peut paradoxalement accentuer la douleur abdominale, même si les doses augmentent. Cet effet peut coexister avec un intestin irritable.",
+        "en": "Reassess the situation first. Long-term opioids can paradoxically worsen abdominal pain, even as the dose increases. This effect can coexist with irritable bowel syndrome."
+      },
+      "action": {
+        "fr": "Chez l’adulte suivi pour une douleur chronique sans lien avec un cancer, revoir le diagnostic, le motif de prescription et l’évolution des symptômes selon les doses. Rechercher une autre cause et cibler les examens nécessaires.",
+        "en": "In adults taking opioids for chronic pain unrelated to cancer, review the diagnosis, the reason for prescribing and how symptoms changed with the dose. Look for another cause and target investigations accordingly."
+      },
+      "caution": {
+        "fr": "Les opioïdes sont déconseillés pour les douleurs d’intestin irritable. Si un arrêt est décidé, organiser avec la personne et les soignants une réduction progressive pour éviter un sevrage brutal.",
+        "en": "Opioids are not recommended for irritable bowel pain. If the decision is to stop, agree a gradual dose reduction with the person and their care team to avoid abrupt withdrawal."
+      },
+      "sources": [
+        {
+          "title": "HAS · Traitement antalgique opioïde de la douleur chronique non cancéreuse",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_chronique_non_cancereuse_-_fiche.pdf#page=3",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 3 · Aggravation des douleurs sous traitement stable et arrêt progressif des opioïdes antalgiques",
+            "en": "p. 3 · Worsening pain on a stable dose and gradual withdrawal of opioid pain medicines"
+          }
+        },
+        {
+          "title": "American Gastroenterological Association · Management of chronic gastrointestinal pain in disorders of gut–brain interaction",
+          "url": "https://www.spg.pt/wp-content/uploads/2023/03/AGA-Clinical-Practice-Update-on-Management-of-Chronic-Gastrointestinal-Pain-2021.pdf#page=3",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 3 · Avis 3, douleur aggravée par les opioïdes et accompagnement par plusieurs professionnels",
+            "en": "p. 3 · Best Practice Advice 3, narcotic bowel syndrome and multidisciplinary support"
+          }
+        },
+        {
+          "title": "British Society of Gastroenterology · Irritable bowel syndrome",
+          "url": "https://bspghan.org.uk/wp-content/uploads/2023/01/bsg-guideline-ibs.pdf#page=19",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 19–20 · Symptômes sévères ou résistants, bilan ciblé et aggravation possible sous opioïdes",
+            "en": "pp. 19–20 · Severe or refractory symptoms, targeted review and possible opioid-related worsening"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "adffcca6d67b3544de964989048b314099e1ea73c32e9e59de763e4d0a6e7103"
     }
   ]
 }
