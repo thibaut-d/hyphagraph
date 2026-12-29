@@ -3254,54 +3254,74 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   20 and 24, and check adverse-event reporting in Supplemental Data 21.
   - Owner: Claude Code (Opus 5.5), batch PAIN-MA-306 | Status: done
   - Done 2026-12-29 (PAIN-MA-306, full text PMC13736906 and MOESM1): added the chronic-only disability estimate for fully digital education + exercise + psychological intervention (MD -9.85, CrI -14.49 to -5.44). Component and subgroup values exist only in forest plots and rankings (Supplemental Data 20, 24), follow-up networks were not fitted, and adverse events are narrative (Data 21): deferred. Backup `hyphagraph-20261229T191004Z-pre-pain-ma-306.dump`; files `.temp/pain-ma/PAIN-MA-306/`.
-- [ ] PAIN-MA-47 `backend/ingestion/pain_meta_20261221/screening.csv:116`
+- [x] PAIN-MA-47 `backend/ingestion/pain_meta_20261221/screening.csv:116`
   PMID 42715899 includes post-hoc cohorts and RCTs. Check the source cohorts
   contributing to each forest plot for shared participants, then extract
   the prespecified dose and time strata with their study counts and
   check Appendix 5 for exact safety intervals.
-- [ ] PAIN-MA-48 `backend/ingestion/pain_meta_20261221/screening.csv:124`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: done
+  - Done 2026-12-29 (PAIN-MA-307, full text PMC13573708 and appendices): 11 dose and time strata of tofacitinib vs placebo (ASAS20, ASAS40, ASAS-PR, BASDAI50, BASFI, BASMI) admitted at low confidence. Appendix 3 arm sizes show the two post-hoc cohorts (Deodhar 2024, Norton 2025) reuse the trial participants (187/185 per arm in each), so pooled estimates that include them likely double count; the article does not discuss it. Study counts per stratum are only in figures; Appendix 5 holds images only. Backup `hyphagraph-20261229T192611Z-pre-pain-ma-307.dump`; files `.temp/pain-ma/PAIN-MA-307/`.
+- [x] PAIN-MA-48 `backend/ingestion/pain_meta_20261221/screening.csv:124`
   PMID 42688083 labels the standalone pain synthesis as single-session in
   the abstract, although Table 1 lists repeat-session protocols among the
   included studies. Keep the pooled finding scoped to standalone treatment,
   verify the session-specific comparisons, and extract the eligible
   psychological and tolerability findings from the narrative tables.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: done
+  - Done 2026-12-29 (PAIN-MA-307, full text PMC13533783): no session-specific estimate is published (per-target subgroups not run); psychological and tolerability findings are narrative per study. Admitted d16252a6 is correctly scoped to standalone tDCS. Nothing drafted. Backup `hyphagraph-20261229T192611Z-pre-pain-ma-307.dump`; files `.temp/pain-ma/PAIN-MA-307/`.
 - [ ] PAIN-MA-49 `backend/ingestion/pain_meta_20261221/screening.csv:78`
   The abstract of PMID 42896655 gives pooled proportions and a functional
   score without confidence intervals. Check the published forest plots to
   add outcome-specific study counts, intervals and follow-up.
-- [ ] PAIN-MA-50 `backend/ingestion/pain_meta_20261221/screening.csv:52`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-307): abstract only (no PMCID, jmig.org 403). Blocked on article access.
+- [x] PAIN-MA-50 `backend/ingestion/pain_meta_20261221/screening.csv:52`
   PMID 42997287 pooled three perioperative comparisons. Assess the
   separately reported outcomes in the narrative synthesis, checking cohort
   overlap and follow-up before extracting study-level comparisons.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: done
+  - Done 2026-12-29 (PAIN-MA-307, full text PMC13741326): 18 study-level comparisons from the narrative synthesis, each with `subgroup.study.cohort`; the Tenon Hospital reports (Le Gac, Ferrier, Crestani) overlap, so only results unique to one report were drafted. Open point: admitted 358c9c35, a78ce39a, c0856de3 put robotic surgery in the condition role of associated_with. Backup `hyphagraph-20261229T192611Z-pre-pain-ma-307.dump`; files `.temp/pain-ma/PAIN-MA-307/`.
 - [ ] PAIN-MA-51 `backend/ingestion/pain_meta_20261221/screening.csv:82`
   The abstract of PMID 42877511 mentions improved quality of life without
   identifying its instrument or effect estimate. Verify the trial data in
   the supplementary material before extracting a quality-of-life relation,
   and check the regimen-specific subgroup estimates and comparators.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: partly done, open
+  - Partly done 2026-12-29 (PAIN-MA-307, full text PMC13662641): added the medium-dose subgroup RR 1.31 (1.20-1.42). Quality of life stays blocked: the text names no instrument or estimate and the supplement (Image1.pdf) could not be retrieved. Low/high-dose RRs differ between Results (1.04, 1.23) and Discussion (1.08, 1.31-1.32): deferred. Open point: admitted 9f73e721 (SMD -3.47) is supports; implausible SMDs are uncertain elsewhere. Backup `hyphagraph-20261229T192611Z-pre-pain-ma-307.dump`; files `.temp/pain-ma/PAIN-MA-307/`.
 - [ ] PAIN-MA-52 `backend/ingestion/pain_meta_20261221/screening.csv:30`
   PMID 43086498 reports slightly different implantation RRs in the main
   results and ranking section. Figure 4 also repeats the same numerical
   estimates in the clinical pregnancy and live birth prose. Reconcile
   these against Figures 3 and 4 and Tables S3–S7 before extracting the
   unverified subtype live-birth estimate and remaining network contrasts.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: partly done, open
+  - Partly done 2026-12-29 (PAIN-MA-307, full text PMC13809363 and ESM Tables S1-S9): added focal vs diffuse clinical pregnancy for ultra-long (RR 1.08, 0.75-1.55) and long (1.51, 0.92-2.47) protocols; Table S3 counts suggest the prose numbers belong to clinical pregnancy, so the subtype live-birth estimate stays unverified (Figure 4c image). Open points: admitted 6fbcf1d8 reads 0.61 where the abstract and Table S4 print 0.62 (0.35-0.995); 0c21f228 reads 0.52 where the abstract and Table S4 print 0.53. Backup `hyphagraph-20261229T192611Z-pre-pain-ma-307.dump`; files `.temp/pain-ma/PAIN-MA-307/`.
 - [ ] PAIN-MA-53 `backend/ingestion/pain_meta_20261221/screening.csv:69`
   PMID 42906371 has single-study adjusted reproductive results for MUSA
   features and separate feature counts in the recurrent pregnancy loss
   cohort. Check the original studies and enter those with the corresponding
   populations and denominators alongside the pooled results.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: partly done, open
+  - Partly done 2026-12-29 (PAIN-MA-307, full text PMC13716959): added 14 single-study adjusted MUSA associations and 10 recurrent-pregnancy-loss proportions (6 without interval, low confidence), as the review prints them; the original studies were not re-read. Location, subtype and size estimates remain. Backup `hyphagraph-20261229T192611Z-pre-pain-ma-307.dump`; files `.temp/pain-ma/PAIN-MA-307/`.
 - [ ] PAIN-MA-54 `backend/ingestion/pain_meta_20261221/screening.csv:28`
   The abstract of PMID 43103602 identifies the sham comparator by the
   SATS node only. Verify its procedural definition and the additional
   sham-node contrasts in the full network tables.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-307): abstract only (ScienceDirect 403); the abstract never defines SA, NSA, SATV, SATS or WL. Blocked on article access.
 - [ ] PAIN-MA-55 `backend/ingestion/pain_meta_20261221/screening.csv:79`
   The abstract of PMID 42892341 lists outcome improvements for combined
   exercise regimens without identifying the exact contrasts. Check the
   network tables for comparators, intervals and standalone interventions.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-307): abstract only (ScienceDirect 403); the abstract prints no estimates. Blocked on article access.
 - [ ] PAIN-MA-56 `backend/ingestion/pain_meta_20261221/screening.csv:91`
   PMID 42830120 reports neutral perioperative results and phenotype
   subgroups without all effect intervals in the abstract. Verify the
   forest plots and the study-level handling of voiding dysfunction and
   surgical drainage.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-307 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-307): abstract only (ScienceDirect 403). Open point: the 12 admitted relations put the surgical procedure in the condition role of associated_with, and 033ac427, 3b030b6d, 469e6938 are supports without an interval.
 - [ ] PAIN-MA-57 `backend/ingestion/pain_meta_20261221/screening.csv:99`
   The abstract of PMID 42785965 reports modelled exercise doses with
   overlapping uncertainty. Check dose-level estimates and adverse-event
