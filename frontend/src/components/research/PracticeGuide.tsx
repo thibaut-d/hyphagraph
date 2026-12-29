@@ -79,7 +79,9 @@ const decisionTerms: Record<string, string> = {
   'bowel-evacuation-difficulty':
     'dyschésie constipation terminale évacuation incomplète incomplete evacuation',
   'chronic-pain-procedural-pain':
-    'douleur procédurale procedural pain soin de plaie réfection de pansement wound care',
+    'douleur procédurale procedural pain soin de plaie réfection de pansement wound care soin douloureux painful procedure',
+  'chronic-pain-child-procedure-preparation': 'children painful procedure',
+  'chronic-pain-child-procedure-scale': 'children painful procedure',
   'chronic-pain-pain-behaviour': 'hétéroévaluation non communicante nonverbal behavior',
   'chronic-pain-diabetic-foot-wound': 'diabetic foot wound',
   'chronic-pain-neuropathy-urgent': 'urgence neurologique neurological emergency',
@@ -293,10 +295,12 @@ export function PracticeMatches({
         field.split(/[.!?;]/).some((part) => {
           const sentence = normal(part);
           return carePain
-            ? carePainPhrase.test(sentence) ||
+            ? painfulCare.test(sentence) ||
+                carePainPhrase.test(sentence) ||
                 (/\b(?:rechercher|reperer|evaluer) (?:une|la) douleur\b/.test(sentence) &&
                   duringCare.test(sentence))
-            : /\bpain\b/.test(sentence) && /\bduring care\b/.test(sentence);
+            : painfulProcedure.test(sentence) ||
+                (/\bpain\b/.test(sentence) && /\bduring care\b/.test(sentence));
         }),
       );
       if (!relevant) return false;

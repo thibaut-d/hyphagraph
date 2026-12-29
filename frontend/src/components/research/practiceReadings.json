@@ -14323,6 +14323,772 @@
       ],
       "date": "2026-12-29",
       "revision": "6f8c0581104c7e877686da0b25e49ae42ed68b255ef639b3300704fb9742b529"
+    },
+    {
+      "id": "chronic-pain-cancer-spinal-emergency",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Chez un adulte ayant ou ayant eu un cancer, quand un mal de dos fait-il craindre une compression de la moelle ?",
+        "en": "When should back pain in an adult with current or previous cancer raise concern about spinal cord compression?"
+      },
+      "answer": {
+        "fr": "Une difficulté nouvelle à marcher, une faiblesse, une perte de sensibilité, une douleur suivant une racine nerveuse ou des troubles urinaires ou intestinaux doivent faire suspecter une compression. Organiser immédiatement une évaluation hospitalière avec IRM.",
+        "en": "New difficulty walking, weakness, sensory loss, pain radiating along a nerve root or bladder or bowel dysfunction should raise suspicion of compression. Arrange emergency hospital assessment with MRI."
+      },
+      "action": {
+        "fr": "Même sans signe neurologique, rechercher une douleur continue intense, progressive ou qui réveille la nuit. Pour ces signes évocateurs de métastases vertébrales, le guide britannique NICE prévoit un avis spécialisé sous 24 heures.",
+        "en": "Even without neurological signs, ask about severe unremitting pain, progressive pain or pain disturbing sleep. For these features suggesting spinal metastases, UK NICE guidance calls for specialist advice within 24 hours."
+      },
+      "caution": {
+        "fr": "Ce délai britannique ne concerne pas une compression suspectée. En France, une douleur rapidement évolutive chez une personne atteinte de cancer impose une prise en charge immédiate.",
+        "en": "This UK timeframe does not apply to suspected compression. In France, rapidly worsening pain in someone with active cancer requires immediate care."
+      },
+      "sources": [
+        {
+          "title": "Collège des enseignants de neurologie · Compression médullaire non traumatique",
+          "url": "https://www.cen-neurologie.fr/second-cycle/i-connaissances/chapitre-7-item-93-compression-medullaire-non-traumatique-et-syndrome-de-la-queue-de-cheval",
+          "edition": "2024",
+          "locator": {
+            "fr": "Chap. 7, item 93, IV.A.1 et VI · Métastases vertébrales et urgence diagnostique et thérapeutique",
+            "en": "Ch. 7, item 93, IV.A.1 and VI · Vertebral metastases and urgent diagnosis and treatment"
+          }
+        },
+        {
+          "title": "NICE · NG234, Spinal metastases and metastatic spinal cord compression",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK595817/?report=printable",
+          "edition": "2023",
+          "locator": {
+            "fr": "§ 1.3, encadré 1 et 1.3.2–3 · Cancer actuel ou passé, symptômes et degré d’urgence",
+            "en": "§ 1.3, box 1 and 1.3.2–3 · Current or previous cancer, symptoms and urgency"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=18",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 18, § 4, points 1–3 · Réévaluation, urgence et causes possibles",
+            "en": "P. 18, § 4, points 1–3 · Reassessment, urgency and possible causes"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "3c73302ed2f981fbb13308bc25c598274ec53afa446bfe8ae5da28bb8421337d"
+    },
+    {
+      "id": "chronic-pain-cancer-chemotherapy-neuropathy",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Sous chimiothérapie, que faire si un adulte décrit des fourmillements douloureux et peine à boutonner ses vêtements ?",
+        "en": "What if an adult on chemotherapy reports painful tingling and has trouble fastening buttons?"
+      },
+      "answer": {
+        "fr": "Évoquer une neuropathie périphérique liée au traitement et signaler rapidement les symptômes à l’équipe d’oncologie. Préciser ce qui devient difficile, par exemple boutonner un vêtement, ouvrir un bocal ou marcher sans perdre l’équilibre.",
+        "en": "Consider treatment-related peripheral neuropathy and promptly notify the oncology team. Ask which tasks have become difficult, such as fastening buttons, opening a jar or walking without losing balance."
+      },
+      "action": {
+        "fr": "Si les symptômes deviennent intolérables ou gênent les activités, la société américaine d’oncologie recommande que l’équipe réévalue la chimiothérapie. Discuter aussi de la prévention des chutes et brûlures, en dégageant les passages et en faisant vérifier la température de l’eau.",
+        "en": "If symptoms become intolerable or interfere with function, the American Society of Clinical Oncology recommends reassessing chemotherapy. Discuss fall and burn prevention, including clearing walkways and asking someone to check the water temperature."
+      },
+      "caution": {
+        "fr": "La décision de modifier la chimiothérapie appartient à l’équipe qui la conduit. Certains troubles sensitifs persistent après son arrêt.",
+        "en": "Decisions about changing chemotherapy belong with the treating oncology team. Sensory symptoms can persist after chemotherapy ends."
+      },
+      "sources": [
+        {
+          "title": "INCa · Chimiothérapie, autres effets indésirables possibles",
+          "url": "https://www.cancer.fr/personnes-malades/parcours-de-soins/principaux-traitements/chimiotherapie/chimiotherapie-quels-effets-indesirables-possibles/autres-effets-indesirables-possibles",
+          "edition": "2024",
+          "locator": {
+            "fr": "Introduction et « Les rares séquelles » · Sensibilité et maladresse",
+            "en": "Introduction and late effects section · Sensory changes and clumsiness"
+          }
+        },
+        {
+          "title": "ASCO · Prevention and Management of Chemotherapy-Induced Peripheral Neuropathy in Survivors of Adult Cancers",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32663120/",
+          "edition": "2020",
+          "locator": {
+            "fr": "Résumé, Recommendations · Neuropathie intolérable ou retentissement fonctionnel pendant la chimiothérapie",
+            "en": "Abstract, Recommendations · Intolerable neuropathy or functional impairment during chemotherapy"
+          }
+        },
+        {
+          "title": "National Cancer Institute · Nerve Problems and Cancer Treatment",
+          "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems",
+          "edition": "2020",
+          "locator": {
+            "fr": "Nerfs sensitifs et moteurs, puis prévention des chutes et brûlures",
+            "en": "Sensory and motor nerves, then Ways to prevent or manage problems related to nerve changes"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "9398fc8ed46f09e6d23eb0edc24e6fb5dfb1305cfff73616009c28b04165e749"
+    },
+    {
+      "id": "chronic-pain-cancer-aromatase-joint-pain",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez une adulte sous inhibiteur de l’aromatase après chirurgie du cancer du sein, quand demander un avis pour des douleurs articulaires ?",
+        "en": "When should I seek advice for joint pain in an adult woman taking an aromatase inhibitor after breast cancer surgery?"
+      },
+      "answer": {
+        "fr": "En traitement adjuvant, examiner les articulations et préciser la localisation des douleurs. Des douleurs des mains ou des pieds sans anomalie à l’examen peuvent être liées au médicament. Rechercher aussi une autre cause.",
+        "en": "During adjuvant treatment, examine the joints and establish where they hurt. Pain in the hands or feet with no objective findings may be drug-related. Consider other causes too."
+      },
+      "action": {
+        "fr": "En cas de gonflement articulaire ou de signes inflammatoires locaux, demander rapidement un avis rhumatologique. Si les douleurs sont uniquement proximales, par exemple aux épaules, avec un horaire inflammatoire mais sans signe objectif, cibler l’imagerie sur les symptômes et prévoir un avis rhumatologique non urgent.",
+        "en": "Seek prompt rheumatology advice for joint swelling or local inflammatory signs. If pain is exclusively proximal, for example in the shoulders, with an inflammatory pattern but no objective findings, arrange imaging guided by symptoms and non-urgent rheumatology advice."
+      },
+      "caution": {
+        "fr": "Encourager une activité physique régulière adaptée. En situation complexe, solliciter un spécialiste de la douleur.",
+        "en": "Encourage regular physical activity tailored to the person. In complex cases, involve a pain specialist."
+      },
+      "sources": [
+        {
+          "title": "INCa · Hormonothérapies dans le traitement adjuvant des cancers du sein",
+          "url": "https://www.cancer.fr/content/download/42131/file/RecoHormonotherapie_CancerSein_2025.pdf?version=6#page=69",
+          "edition": "2023",
+          "locator": {
+            "fr": "P. 69–70 · Inhibiteurs de l’aromatase, effets musculosquelettiques, prévention et gestion",
+            "en": "Pp. 69–70 · Aromatase inhibitors, prevention and management of musculoskeletal effects"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "80f627fefba7e62c8e3596821ce3a9b0c491716606c048cb46197d478210f43e"
+    },
+    {
+      "id": "chronic-pain-cancer-breast-new-symptoms",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Après traitement d’un cancer du sein chez l’adulte, peut-on attribuer une nouvelle douleur du bras aux séquelles de la chirurgie ?",
+        "en": "After breast cancer treatment in an adult, should new arm pain be attributed to previous surgery?"
+      },
+      "answer": {
+        "fr": "Pas d’emblée. Après un curage ganglionnaire, un bras gonflé avec brûlures, engourdissement ou mouvements limités peut évoquer un lymphœdème, lié à un mauvais drainage de la lymphe. Réévaluer toute nouvelle douleur et en discuter avec l’équipe de cancérologie.",
+        "en": "Do not assume so. After lymph node dissection, arm swelling with burning, numbness or restricted movement may suggest lymphoedema from impaired lymph drainage. Reassess new pain and discuss it with the oncology team."
+      },
+      "action": {
+        "fr": "Rechercher aussi un ganglion sous le bras, une masse dans l’autre sein ou une douleur osseuse. Signaler ces changements à l’équipe pour rechercher une complication tardive ou une récidive.",
+        "en": "Also check for a lump in the armpit, a mass in the other breast or bone pain. Report these changes to the team to assess for late complications or recurrence."
+      },
+      "caution": {
+        "fr": "En cas de reconstruction par implant, vérifier aussi si le sein est douloureux, déformé ou inflammatoire. Ces signes peuvent avoir plusieurs causes.",
+        "en": "After implant reconstruction, also check for breast pain, changes in shape or inflammation. These findings can have several causes."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Bien vivre après un cancer du sein",
+          "url": "https://www.ameli.fr/assure/sante/themes/cancer-sein/vivre-apres-cancer-sein",
+          "edition": "2026",
+          "locator": {
+            "fr": "Pour un bon suivi médical de votre cancer du sein · Points 6 et 7 et paragraphe sur les implants",
+            "en": "Follow-up after breast cancer · Items 6 and 7 and paragraph on breast implants"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Traitement du cancer du sein",
+          "url": "https://www.ameli.fr/assure/sante/themes/cancer-sein/traitements",
+          "edition": "2026",
+          "locator": {
+            "fr": "La chirurgie du cancer du sein · Suites de l’intervention et du curage ganglionnaire",
+            "en": "Breast surgery · Effects of surgery and lymph node dissection"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=18",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 18, § 4, points 1–3 · Réévaluation, urgence et causes possibles",
+            "en": "P. 18, § 4, points 1–3 · Reassessment, urgency and possible causes"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b2aa12ff2b876f2f1538b378c7c65aeb58ea506b315945e642f72f0a4e79c78b"
+    },
+    {
+      "id": "chronic-pain-cancer-breast-return-work",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après un cancer du sein, comment préparer la reprise d’une salariée dont les douleurs limitent encore les gestes au travail ?",
+        "en": "How can I help an employee plan her return to work after breast cancer if pain still limits movement at work?"
+      },
+      "answer": {
+        "fr": "Aborder les gestes difficiles, les trajets et les contraintes du poste avant la reprise. Coordonner tôt le soulagement des douleurs articulaires ou nerveuses avec l’oncologue et les soins de support.",
+        "en": "Discuss difficult tasks, commuting and job demands before she returns. Coordinate early management of joint or nerve pain with oncology and supportive care teams."
+      },
+      "action": {
+        "fr": "Si l’épaule reste raide, discuter du travail de mobilité avec un kinésithérapeute puis d’une activité physique adaptée. En France, pour une salariée en arrêt depuis plus de 30 jours, proposer avec son accord une visite de pré-reprise auprès du médecin du travail.",
+        "en": "For shoulder stiffness, discuss mobility exercises with a physiotherapist followed by adapted physical activity. In France, employees on sick leave for more than 30 days can be offered a pre-return occupational health visit with their agreement."
+      },
+      "caution": {
+        "fr": "Cette visite permet d’envisager un aménagement du poste ou une reprise progressive à temps partiel thérapeutique. Ces mesures ne sont pas automatiques.",
+        "en": "The occupational physician can explore workplace adjustments or a gradual return through medically supported part-time work. Neither arrangement is automatic."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Cancer du sein et travail",
+          "url": "https://www.ameli.fr/medecin/exercice-liberal/prise-charge-situation-type-soin/accompagner-la-reprise-du-travail/cancer-du-sein-et-reprise-du-travail/cancer-du-sein-et-travail-agir-precocement-pour-reduire-les-effets-indesirables-des-traitements",
+          "edition": "2025",
+          "locator": {
+            "fr": "Préservation de la mobilité de l’épaule et gestion des douleurs · Maintien en emploi",
+            "en": "Preserving shoulder mobility and managing pain · Staying in work"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Reprendre le travail après un cancer du sein",
+          "url": "https://www.ameli.fr/assure/sante/themes/cancer-sein/travail-cancer-sein",
+          "edition": "2026",
+          "locator": {
+            "fr": "La visite de pré-reprise et l’adaptation du poste de travail",
+            "en": "Pre-return occupational health assessment and workplace adjustments"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Prévenir la désinsertion professionnelle",
+          "url": "https://www.ameli.fr/medecin/exercice-liberal/prise-charge-situation-type-soin/accompagner-la-reprise-du-travail/dispositifs-mis-en-place-pour-prevenir-la-desinsertion-professionnelle",
+          "edition": "2026",
+          "locator": {
+            "fr": "Visite de pré-reprise · Arrêt de plus de 30 jours et accord du patient",
+            "en": "Pre-return visit · Sick leave exceeding 30 days and patient agreement"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "4f402f88497cd7c3784f6d68daa5972dcd46877a664a6e4cfa92303282fb64e6"
+    },
+    {
+      "id": "chronic-pain-child-procedure-preparation",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment préparer un enfant à un soin douloureux bref, comme une prise de sang ?",
+        "en": "How can I prepare a child for brief painful care such as a blood draw?"
+      },
+      "answer": {
+        "fr": "Pour un enfant dont le développement correspond à plus de quatre ans, la Société canadienne de pédiatrie conseille de décrire simplement les étapes et les sensations possibles. Lui laisser un choix réel, par exemple l’histoire à écouter.",
+        "en": "For a child with a developmental age over four, the Canadian Paediatric Society advises explaining the steps and possible sensations in simple words. Offer a real choice, such as which story to hear."
+      },
+      "action": {
+        "fr": "Préparer le parent à rassurer et à distraire l’enfant. Si le geste le permet, installer l’enfant assis, éventuellement sur les genoux du parent. Le soutenir sans le maintenir de force.",
+        "en": "Prepare the parent to reassure and distract the child. If the procedure allows, sit the child upright, perhaps on the parent’s lap. Offer comfort without forceful restraint."
+      },
+      "caution": {
+        "fr": "Ne pas promettre que le geste sera indolore. Associer ces mesures aux moyens antalgiques adaptés et réévaluer leur efficacité. Ces repères concernent les gestes mineurs.",
+        "en": "Do not promise a painless procedure. Combine these measures with appropriate pain relief and reassess their effect. This advice concerns minor procedures."
+      },
+      "sources": [
+        {
+          "title": "Société canadienne de pédiatrie · Brèves interventions diagnostiques et thérapeutiques",
+          "url": "https://cps.ca/fr/documents/position/la-gestion-de-la-douleur-et-de-lanxiete",
+          "locator": {
+            "fr": "20 mars, Introduction, position confortable, préparation et distraction",
+            "en": "20 March, Introduction, comfort positioning, preparation and distraction"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "dee7c1bf9e9707d99837d09994e2aca7195c5ab5843d1ffe71e11c5ba3e1599c"
+    },
+    {
+      "id": "chronic-pain-child-procedure-scale",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Pendant un soin douloureux chez l’enfant, quelle échelle choisir et comment réévaluer ?",
+        "en": "How should pain be measured and reassessed during painful care in a child?"
+      },
+      "answer": {
+        "fr": "Selon Pédiadol, partir de la compréhension de l’enfant. Entre quatre et six ans, essayer l’échelle des visages et compléter si nécessaire par l’observation. Après six ans, l’enfant peut généralement évaluer lui-même sa douleur.",
+        "en": "Pédiadol advises checking what the child understands. From four to six years, try a faces scale and add observation if needed. Children over six can generally rate their own pain."
+      },
+      "action": {
+        "fr": "Pour un geste ponctuel, si l’enfant ne peut pas répondre de façon fiable, utiliser une échelle d’observation adaptée, par exemple FLACC de deux mois à sept ans. Réévaluer avec la même échelle et noter le résultat et le moment par rapport à l’antalgique.",
+        "en": "For a brief procedure, if the child cannot report pain reliably, use an appropriate observational scale such as FLACC from two months to seven years. Reassess with the same scale and record the score and timing relative to pain relief."
+      },
+      "caution": {
+        "fr": "Si le récit et l’observation divergent, en discuter et documenter le changement d’outil. Ne pas discréditer la parole de l’enfant.",
+        "en": "If observation and self-report differ, discuss the discrepancy and document any change of tool. Do not dismiss the child’s account."
+      },
+      "sources": [
+        {
+          "title": "Pédiadol · Quelle échelle choisir ?",
+          "url": "https://pediadol.org/quelle-echelle-choisir-11/",
+          "locator": {
+            "fr": "Mars, § 2, douleur aiguë liée à un soin, FLACC et autoévaluation",
+            "en": "March, § 2, acute procedural pain, FLACC and self-report"
+          },
+          "edition": "2022"
+        },
+        {
+          "title": "Pédiadol · Avant de commencer",
+          "url": "https://pediadol.org/avant-de-commencer/",
+          "locator": {
+            "fr": "Âge, évaluation régulière et discordance entre autoévaluation et observation",
+            "en": "Age, repeated assessment and disagreement between self-report and observation"
+          },
+          "edition": "sans date"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "301cb0d8a0d9c62795f696dfe7f117b6c5d4856a9f1e051806cf7898fe086824"
+    },
+    {
+      "id": "chronic-pain-child-vaccination-comfort",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment limiter la détresse d’un nourrisson de 0 à 12 mois pendant une vaccination ?",
+        "en": "How can I reduce distress during vaccination in an infant aged 0 to 12 months?"
+      },
+      "answer": {
+        "fr": "Selon les recommandations canadiennes de 2026, proposer aux parents de choisir un moyen de réconfort adapté au bébé. L’allaitement pendant l’injection réduit la détresse avec un niveau de certitude modéré.",
+        "en": "The 2026 Canadian guideline recommends offering caregivers a choice of comfort measures suited to the infant. Breastfeeding during injection reduces distress with moderate certainty of evidence."
+      },
+      "action": {
+        "fr": "Si le bébé prend le biberon, le lait maternel exprimé ou le lait infantile sont aussi des options. Une tétine peut être proposée. Si possible, commencer la tétée avant l’injection et la poursuivre pendant et après.",
+        "en": "For bottle-fed infants, expressed breast milk or formula are options. A pacifier can also be offered. When possible, start feeding before the injection and continue during and afterwards."
+      },
+      "caution": {
+        "fr": "Les données sont moins solides pour le biberon et très incertaines pour la tétine. Ces résultats portent sur la détresse lors de la vaccination et ne garantissent pas l’absence de douleur.",
+        "en": "Evidence is less certain for bottle-feeding and very uncertain for pacifiers. These findings concern distress during vaccination and do not guarantee a painless injection."
+      },
+      "sources": [
+        {
+          "title": "CMAJ · Reducing distress during vaccine injections",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13597035/#t1-198e1243",
+          "locator": {
+            "fr": "21 septembre, tableau 1, interventions orales de 0 à 12 mois (PDF p. E1245), détails sur les interventions orales p. E1250",
+            "en": "21 September, Table 1, oral interventions aged 0–12 months (PDF p. E1245), oral intervention details on p. E1250"
+          },
+          "edition": "2026"
+        },
+        {
+          "title": "CDC · Make Shots Less Stressful for Your Child",
+          "url": "https://www.cdc.gov/vaccines-children/before-during-after-shots/less-stress.html",
+          "locator": {
+            "fr": "9 août, point 3, allaitement et réconfort pendant la vaccination",
+            "en": "9 August, item 3, breastfeeding and comfort during vaccination"
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "3d6f0a9117f542cf261ee0c2d1dc810974acbfe0e207090d31e7fb7efc208d2c"
+    },
+    {
+      "id": "chronic-pain-child-repeat-blood-tests",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment éviter des piqûres inutiles chez un enfant qui a besoin de prises de sang répétées ?",
+        "en": "How can unnecessary needle procedures be avoided when a child needs repeated blood tests?"
+      },
+      "answer": {
+        "fr": "Avant chaque série de prélèvements, vérifier lesquels restent nécessaires. La Société canadienne de pédiatrie déconseille de programmer automatiquement une prise de sang chaque jour.",
+        "en": "Before a series of tests, check which samples are still necessary. The Canadian Paediatric Society advises against automatically ordering daily blood tests."
+      },
+      "action": {
+        "fr": "Regrouper les prélèvements quand c’est possible. Si une voie veineuse et une prise de sang sont toutes deux nécessaires, essayer de les réaliser au même moment. Quand des prélèvements quotidiens sont indispensables, en réexaminer chaque jour la nécessité et en limiter la durée.",
+        "en": "Group samples where possible. If the child needs both an intravenous line and blood tests, try to arrange them together. When daily sampling is essential, review the need each day and limit how long it continues."
+      },
+      "caution": {
+        "fr": "Pour les gestes maintenus, prévoir aussi le soulagement de la douleur et le réévaluer. Ces repères concernent les interventions mineures, hors unités néonatales.",
+        "en": "Plan and reassess pain relief for procedures that remain necessary. This guidance covers minor procedures outside neonatal units."
+      },
+      "sources": [
+        {
+          "title": "Société canadienne de pédiatrie · Brèves interventions diagnostiques et thérapeutiques",
+          "url": "https://cps.ca/fr/documents/position/la-gestion-de-la-douleur-et-de-lanxiete",
+          "locator": {
+            "fr": "20 mars, Introduction et choix d’approches moins douloureuses, prélèvements quotidiens et regroupement",
+            "en": "20 March, Introduction and less painful approaches, daily testing and grouping procedures"
+          },
+          "edition": "2025"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "7524ef064b1c9a0add21f1ddeaf98f0376657e85f134f4c0bfbd4c149fdecbfc"
+    },
+    {
+      "id": "chronic-pain-child-persistent-pain",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Une douleur persiste chez un enfant ou un adolescent. Que vérifier dès la première consultation ?",
+        "en": "Pain persists in a child or adolescent. What should the first consultation cover?"
+      },
+      "answer": {
+        "fr": "Pour la HAS, une douleur persistante justifie une évaluation rapide en ville. Écouter le jeune, l’examiner et rechercher une maladie sous-jacente. Si l’enfant ne peut pas parler, une modification de son comportement doit faire rechercher une douleur.",
+        "en": "French guidance from HAS calls for prompt assessment in primary care. Listen to the young person, examine them and investigate underlying illness. If a child cannot speak, a change in behaviour should prompt assessment for pain."
+      },
+      "action": {
+        "fr": "Utiliser un outil validé pour son âge et sa situation. Explorer le contexte familial, les relations avec les autres, l’anxiété et les signes de dépression. À l’école, préciser les absences, les difficultés d’apprentissage et un éventuel harcèlement.",
+        "en": "Use a tool validated for their age and circumstances. Explore family life, peer relationships, anxiety and signs of depression. Ask about school absences, learning difficulties and possible bullying."
+      },
+      "caution": {
+        "fr": "Les difficultés psychosociales peuvent aggraver une douleur même lorsqu’une maladie l’explique. Les explorer ne dispense pas de l’examen clinique.",
+        "en": "Psychosocial difficulties may worsen pain even when an underlying illness explains it. Exploring them does not replace a clinical examination."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=12",
+          "locator": {
+            "fr": "P. 12 · Enfant ou adolescent, points 1–6, évaluation précoce, maladie sous-jacente et retentissement",
+            "en": "P. 12 · Children and adolescents, points 1–6, early assessment, underlying illness and impact"
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "2c8b592160311321a0774ef4dc9f323320efe23787dc75dbdb8394dc9abeceb2"
+    },
+    {
+      "id": "chronic-pain-child-pain-referral",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "La douleur chronique d’un enfant résiste aux soins en ville. À qui adresser la demande et que joindre ?",
+        "en": "A child’s chronic pain persists despite appropriate primary care. Where should I refer and what should I send?"
+      },
+      "answer": {
+        "fr": "En France, si les soins de première intention bien conduits ne suffisent pas, le généraliste ou le pédiatre peut solliciter une consultation douleur pédiatrique ou mixte, ou un service hospitalier de spécialité pédiatrique.",
+        "en": "In France, when appropriate first-line care has not been enough, a GP or paediatrician can contact a paediatric or mixed-age pain clinic or a specialist paediatric hospital service."
+      },
+      "action": {
+        "fr": "Le formulaire de la HAS prévoit le bilan médical pédiatrique, l’autoquestionnaire, le questionnaire pédiatrique PPST (Pediatric Pain Screening Tool) et la copie de l’ordonnance en cours. Préciser le besoin, par exemple un avis diagnostique, thérapeutique ou une consultation.",
+        "en": "The French HAS form lists the paediatric assessment report, self-questionnaire, Pediatric Pain Screening Tool (PPST) and current prescription. Specify the request, such as diagnostic advice, treatment advice or an appointment."
+      },
+      "caution": {
+        "fr": "Pour une demande urgente, justifier la priorité. Un avis téléphonique est aussi prévu. Il ne faut pas attendre l’avis spécialisé pour évaluer la douleur.",
+        "en": "Explain the priority of an urgent request. Telephone advice is also listed. Do not wait for specialist input to assess pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=3",
+          "locator": {
+            "fr": "P. 3 · Point 8, douleurs rebelles aux soins de premier recours",
+            "en": "P. 3 · Point 8, persistent pain despite appropriate primary care"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=12",
+          "locator": {
+            "fr": "P. 12 · Enfant et adolescent, points 1 et 7, évaluation et premier recours",
+            "en": "P. 12 · Children and adolescents, points 1 and 7, assessment and primary care"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/parcours_de_sante_dune_personne_presentant_une_douleur_chronique_-_fiche.pdf#page=13",
+          "locator": {
+            "fr": "P. 13 · Points 7–10, équipes mobilisables et outils",
+            "en": "P. 13 · Points 7–10, specialist services and tools"
+          },
+          "edition": "2024"
+        },
+        {
+          "title": "HAS · Formulaire de demande pédiatrique en structure douleur chronique",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/formulaire_de_demande_pediatrique_pour_un_avis_ou_une_consultation_en_structure_douleur_chronique_dun_enfant_et_dun_adolesce.pdf#page=1",
+          "locator": {
+            "fr": "P. 1–2, pièces à joindre, modalités d’avis et justification d’une demande urgente",
+            "en": "Pp. 1–2, attachments, consultation formats and justification of urgent requests"
+          },
+          "edition": "2024"
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "9344579b67b8bc07d7879727dc1a116e72c80ccce85fc5022cd9248c3480b66a"
+    },
+    {
+      "id": "chronic-pain-adapted-activity-entry",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Douleur chronique chez l’adulte en France, quand prescrire une activité physique adaptée (APA) plutôt que conseiller de bouger seul ?",
+        "en": "When should an adult with chronic pain in France be referred for prescribed adapted physical activity rather than independent exercise?"
+      },
+      "answer": {
+        "fr": "La douleur seule ne suffit pas. Selon les experts de la HAS, vérifier que l’activité adaptée a montré un bénéfice dans cette situation et que la personne reste en dessous des repères d’activité de l’Organisation mondiale de la santé.",
+        "en": "Pain alone is not enough. French HAS experts advise checking that adapted physical activity has shown benefits for the condition or functional limitation and that activity falls below World Health Organization recommendations."
+      },
+      "action": {
+        "fr": "Peut-elle augmenter son activité seule en sécurité ? Sinon, vérifier son accord et la possibilité d’un changement durable. Évaluer les risques médicaux avant prescription. Une Maison Sport-Santé peut aider à trouver un encadrement local.",
+        "en": "Can the person safely become more active independently? If not, check willingness to participate and whether lasting change is feasible. Assess medical risks before prescribing. A Maison Sport-Santé can help find local support."
+      },
+      "caution": {
+        "fr": "L’accueil y est possible sans ordonnance. Un programme prescrit peut compléter une rééducation si nécessaire.",
+        "en": "These centres also welcome enquiries without a prescription. A prescribed programme can complement rehabilitation when needed."
+      },
+      "sources": [
+        {
+          "title": "HAS · La prescription d’activité physique adaptée",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_prescription_apa_vf.pdf#page=3",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 3 · Évaluation préalable et quatre conditions de prescription initiale, avis d’experts",
+            "en": "p. 3 · Prior assessment and four initial criteria, expert opinion"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé et douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=32",
+          "edition": "2023",
+          "locator": {
+            "fr": "p. 32 · Enseignants en activité physique adaptée, bilan et supervision",
+            "en": "p. 32 · Adapted physical activity instructors, assessment and supervision"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Prescription d’activité physique adaptée",
+          "url": "https://www.ameli.fr/assure/sante/themes/activite-physique-sante/prescription-d-activite-physique-adaptee",
+          "edition": "2026",
+          "locator": {
+            "fr": "20 février · Les Maisons Sport-Santé, accueil et orientation de proximité",
+            "en": "20 February · Maisons Sport-Santé, local advice and referral"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "a5b6f88f942cbbbc314a93d00663986b53bac448b40438cb1c4c9129034a20d0"
+    },
+    {
+      "id": "chronic-pain-adapted-activity-review",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Douleur chronique chez l’adulte, faut-il renouveler le programme d’activité physique adaptée (APA) ou préparer un relais ?",
+        "en": "Should an adult with chronic pain renew adapted physical activity or move on to ordinary exercise?"
+      },
+      "answer": {
+        "fr": "En France, reprendre le bilan de fin de programme avec la personne. Si elle peut poursuivre en sécurité, discuter d’une activité régulière en autonomie ou avec un éducateur sportif.",
+        "en": "In France, review the end-of-programme report together. If the person can continue safely, discuss regular activity independently or with a sports instructor."
+      },
+      "action": {
+        "fr": "Selon les experts de la HAS, envisager le renouvellement si les conditions initiales restent réunies, si la santé empêche encore le passage à une activité ordinaire et si poursuivre ou reprendre le programme stabilise ou améliore l’état de santé.",
+        "en": "French HAS experts suggest considering renewal if the initial criteria still apply, health still prevents a transition to ordinary exercise and continuing or resuming the programme helps maintain or improve health."
+      },
+      "caution": {
+        "fr": "Si la maladie se déstabilise ou qu’une contre-indication apparaît, suspendre le programme et réévaluer le besoin de rééducation. Respecter le choix de la personne si elle souhaite arrêter.",
+        "en": "If the condition becomes unstable or a contraindication arises, suspend the programme and reconsider rehabilitation needs. Respect the person’s decision if they wish to stop."
+      },
+      "sources": [
+        {
+          "title": "HAS · La prescription d’activité physique adaptée",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_prescription_apa_vf.pdf#page=4",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 4 · Arrêt, renouvellement et consultation de suivi, avis d’experts",
+            "en": "p. 4 · Stopping, renewal and follow-up, expert opinion"
+          }
+        },
+        {
+          "title": "HAS · La prescription d’activité physique adaptée",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-08/synthese_prescription_apa_vf.pdf#page=3",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 3 · Évaluation préalable et quatre conditions de prescription initiale, avis d’experts",
+            "en": "p. 3 · Prior assessment and four initial criteria, expert opinion"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "01f3b280771fce6aa42ba781cbfc5da7e30905f08ae2da0a372998519892e67e"
+    },
+    {
+      "id": "chronic-pain-primary-group-exercise",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur chronique primaire chez l’adulte, quel exercice en groupe proposer quand le programme habituel paraît trop difficile ?",
+        "en": "What group exercise can an adult with chronic primary pain try if the usual programme seems too demanding?"
+      },
+      "answer": {
+        "fr": "Quand aucune maladie n’explique suffisamment la douleur ou son retentissement, le NICE britannique recommande un programme collectif encadré. Les études montrent en moyenne un bénéfice sur la douleur et la qualité de vie, sans établir de méthode supérieure.",
+        "en": "When no condition adequately explains pain or its impact, UK guidance from NICE recommends supervised group exercise. Studies show average improvements in pain and quality of life without establishing a best method."
+      },
+      "action": {
+        "fr": "Discuter des capacités, des préférences et des contraintes quotidiennes. Demander si des adaptations individuelles sont possibles dans le groupe. Chercher une activité que la personne pourra maintenir.",
+        "en": "Discuss abilities, preferences and everyday commitments. Ask whether exercises can be individually adapted within the group. Look for an activity the person can keep doing."
+      },
+      "caution": {
+        "fr": "Les études concernent surtout la fibromyalgie et les douleurs cervicales. Si une maladie explique aussi une partie des symptômes, tenir compte de ses recommandations propres.",
+        "en": "Most evidence comes from fibromyalgia and chronic neck pain. If another condition also explains some symptoms, take its own guidance into account."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.20–21 et 1.2.1–2 · Argumentaire « Exercise programmes and physical activity »",
+            "en": "Sections 1.1.20–21 and 1.2.1–2 · Rationale, exercise programmes and physical activity"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "3d9f4da6d7257c4526b9168041bfabc3938eb32059574c17ba832bdb0a8918d2"
+    },
+    {
+      "id": "chronic-pain-primary-psychotherapy",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Douleur chronique primaire chez l’adulte, faut-il une dépression pour proposer une thérapie psychologique de la douleur ?",
+        "en": "Does an adult with chronic primary pain need a diagnosis of depression before considering psychological therapy for pain?"
+      },
+      "answer": {
+        "fr": "Non. Le NICE britannique propose d’envisager une thérapie cognitivo-comportementale (TCC) centrée sur la douleur ou une thérapie d’acceptation et d’engagement (ACT). L’objectif peut être de mieux vivre au quotidien.",
+        "en": "No. UK guidance from NICE suggests considering cognitive behavioural therapy (CBT) for pain or acceptance and commitment therapy (ACT). The goal can be better quality of life."
+      },
+      "action": {
+        "fr": "Discuter des priorités et des préférences de la personne. Chercher un professionnel de santé formé à la méthode. En France, un psychologue clinicien formé à la douleur peut accompagner la personne ou la réorienter.",
+        "en": "Discuss the person’s goals and preferences. Look for a healthcare professional trained in the approach. In France, a clinical psychologist with pain expertise can provide support or arrange referral."
+      },
+      "caution": {
+        "fr": "Les données ne permettent pas de préférer une méthode. Les essais d’ACT sont peu nombreux et le bénéfice des TCC sur la douleur elle-même est inconstant.",
+        "en": "There is insufficient evidence to prefer either approach. Few trials assessed ACT and CBT does not consistently reduce pain itself."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.17–19 et 1.2.3 · Argumentaire « Psychological therapy », ACT et CBT",
+            "en": "Sections 1.1.17–19 and 1.2.3 · Psychological therapy rationale, ACT and CBT"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé et douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=30",
+          "edition": "2023",
+          "locator": {
+            "fr": "p. 30 · Psychologue clinicien en ville, formation et orientation",
+            "en": "p. 30 · Community clinical psychologist, training and referral"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "bb84982a56d82888a1d5c2a17dccd6cfa195134773d138c5437b5119ea0ea230"
+    },
+    {
+      "id": "chronic-pain-relaxation-safety",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte avec douleur chronique primaire, que faire si la relaxation augmente l’angoisse ?",
+        "en": "What if relaxation increases anxiety in an adult with chronic primary pain?"
+      },
+      "answer": {
+        "fr": "Prendre cette réaction au sérieux. Le centre américain NCCIH rapporte parfois davantage d’anxiété, des pensées envahissantes ou une peur de perdre le contrôle lors de la relaxation.",
+        "en": "Take this response seriously. The US National Center for Complementary and Integrative Health reports occasional increases in anxiety, intrusive thoughts or fear of losing control during relaxation."
+      },
+      "action": {
+        "fr": "Demander ce qui se passe pendant les exercices. Revoir ensemble leur intérêt et les autres solutions possibles. Si les symptômes sont intenses ou persistent, demander une évaluation par un professionnel de santé qualifié.",
+        "en": "Ask what happens during the exercises. Review whether they help and discuss alternatives together. Seek assessment by a qualified healthcare professional if symptoms are severe or persist."
+      },
+      "caution": {
+        "fr": "Des aggravations ont rarement été signalées après un traumatisme ou dans certains troubles psychiatriques. Pour la douleur chronique primaire, les données ne permettent pas au NICE britannique de recommander la relaxation.",
+        "en": "Worsening symptoms have rarely been reported in people with a history of trauma or certain psychiatric conditions. UK guidance from NICE found insufficient evidence to recommend relaxation for chronic primary pain."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.17–19 · Argumentaire « Psychological therapy », paragraphe « Relaxation, mindfulness and psychotherapy »",
+            "en": "Sections 1.1.17–19 · Psychological therapy rationale, relaxation, mindfulness and psychotherapy"
+          }
+        },
+        {
+          "title": "NIH · NCCIH · Relaxation Techniques",
+          "url": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know",
+          "edition": "2021",
+          "locator": {
+            "fr": "Juin · Effets indésirables et précautions, rubriques « Do relaxation techniques have any side effects? » et « More To Consider »",
+            "en": "June · Do relaxation techniques have any side effects? and More To Consider"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "395972c43dfd18ebd506aa1f0a7bdb9db08bd2a7908d37f658cf4368fb6d2d5d"
+    },
+    {
+      "id": "chronic-pain-primary-hypnosis",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Chez un adulte atteint de douleur chronique primaire, que répondre à une demande d’hypnose ou d’autohypnose ?",
+        "en": "How should a clinician respond when an adult with chronic primary pain asks about hypnosis or self-hypnosis?"
+      },
+      "answer": {
+        "fr": "La HAS cite l’hypnose parmi les techniques que peut utiliser un psychologue formé en structure douleur. Cette description de son rôle ne prouve pas l’efficacité de la méthode.",
+        "en": "French HAS guidance lists hypnosis among techniques a trained psychologist may use in specialist pain services. Describing this role does not establish that the approach works."
+      },
+      "action": {
+        "fr": "Demander quel changement la personne espère. Dans l’analyse britannique du NICE, une seule étude suggérait une amélioration possible de la douleur, sans bénéfice observé sur la qualité de vie ou la détresse psychologique.",
+        "en": "Ask what the person hopes will change. In the UK NICE review, one study suggested possible pain relief, with no observed benefit for quality of life or psychological distress."
+      },
+      "caution": {
+        "fr": "Discuter des incertitudes et des autres options. Ce résultat limité ne permet pas de promettre un bénéfice ni de proposer un protocole général d’autohypnose à domicile.",
+        "en": "Discuss uncertainties and alternatives. This limited finding cannot justify promising a benefit or recommending a general home self-hypnosis programme."
+      },
+      "sources": [
+        {
+          "title": "HAS · Parcours de santé et douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=44",
+          "edition": "2023",
+          "locator": {
+            "fr": "p. 44 · Missions du psychologue en structure douleur, point 2",
+            "en": "p. 44 · Psychologist’s role in specialist pain services, item 2"
+          }
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.17–19 · Argumentaire « Psychological therapy », paragraphe « Pain education, sleep hygiene and hypnosis »",
+            "en": "Sections 1.1.17–19 · Psychological therapy rationale, pain education, sleep hygiene and hypnosis"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "ce37d8c11a1d05bf371ebaedf912dd06ad1aeff1397a368d72fca720d68ab5bf"
     }
   ]
 }

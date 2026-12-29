@@ -310,10 +310,13 @@ describe('Clinical decisions', () => {
     const topic = lang === 'fr' ? 'fibromyalgie' : 'fibromyalgia';
     for (const theme of ['', 'fibromyalgia']) {
       for (const term of ['APA', topic + ' apa']) {
+        const general = term === 'APA' && !theme;
         expect(searchIds(term, lang, theme)).toEqual([
+          ...(general ? ['chronic-pain-adapted-activity-entry'] : []),
           'fibromyalgia-adapted-activity-assessment',
           'fibromyalgia-adapted-activity-review',
           'fibromyalgia-adapted-activity-programme',
+          ...(general ? ['chronic-pain-adapted-activity-review'] : []),
         ]);
       }
       expect(searchIds('apaisement', 'fr', theme)).toContain('fibromyalgia-relaxation-meditation');
@@ -430,6 +433,10 @@ describe('Clinical decisions', () => {
       expect(searchIds(term, 'en', theme)).toEqual(['endometriosis-period-pain']);
     expect(searchIds(term, 'en', 'pelvic')).toEqual([]);
   });
+  const childCare = [
+    'chronic-pain-child-procedure-preparation',
+    'chronic-pain-child-procedure-scale',
+  ];
   it.each([
     'douleur pendant un soin',
     'douleur pendant le soin',
@@ -441,6 +448,7 @@ describe('Clinical decisions', () => {
     for (const theme of ['', 'chronic-pain'])
       expect(searchIds(term, 'fr', theme)).toEqual([
         'chronic-pain-procedural-pain',
+        ...childCare,
         'chronic-pain-pain-behaviour',
       ]);
     for (const theme of ['fibromyalgia', 'pelvic']) expect(searchIds(term, 'fr', theme)).toEqual([]);
@@ -461,21 +469,25 @@ describe('Clinical decisions', () => {
     const adult = 'chronic-pain-procedural-pain';
     const older = 'chronic-pain-pain-behaviour';
     for (const theme of ['', 'chronic-pain']) {
-      for (const term of ['soin douloureux', 'soins douloureux', 'soin douloureux adulte', 'geste douloureux', 'gestes douloureux'])
-        expect(searchIds(term, 'fr', theme)).toEqual([adult]);
+      for (const term of ['soin douloureux', 'soins douloureux', 'geste douloureux', 'gestes douloureux'])
+        expect(searchIds(term, 'fr', theme)).toEqual([adult, ...childCare]);
       for (const term of ['painful care', 'painful procedure', 'painful procedures'])
-        expect(searchIds(term, 'en', theme)).toEqual([adult]);
+        expect(searchIds(term, 'en', theme)).toEqual([adult, ...childCare]);
+      expect(searchIds('soin douloureux adulte', 'fr', theme)).toEqual([adult]);
+      expect(searchIds('painful procedure adult', 'en', theme)).toEqual([adult]);
+      expect(searchIds('soins douloureux enfants', 'fr', theme)).toEqual(childCare);
+      expect(searchIds('painful procedures children', 'en', theme)).toEqual(childCare);
       expect(searchIds('soin douloureux personne âgée', 'fr', theme)).toEqual([older]);
       expect(searchIds('soins douloureux comportement', 'fr', theme)).toEqual([older]);
       expect(searchIds('painful care older person', 'en', theme)).toEqual([older]);
       expect(searchIds('gestes douloureux personne âgée', 'fr', theme)).toEqual([older]);
       expect(searchIds('painful procedure behaviour', 'en', theme)).toEqual([older]);
     }
-    expect(searchIds('soin douloureux enfant', 'fr')).toEqual([]);
-    expect(searchIds('geste douloureux enfant', 'fr')).toEqual([]);
+    expect(searchIds('soin douloureux enfant', 'fr')).toEqual(childCare);
+    expect(searchIds('geste douloureux enfant', 'fr')).toEqual(childCare);
     expect(searchIds('gestes douloureux travail', 'fr')).toContain('regional-pain-work-plan');
     expect(searchIds('DN4 soins primaires', 'fr')).toContain('consultation-12');
-    expect(searchIds('painful procedure child', 'en')).toEqual([]);
+    expect(searchIds('painful procedure child', 'en')).toEqual(childCare);
     expect(searchIds('soin douloureux', 'fr', 'regional-pain')).toEqual([]);
     expect(searchIds('scintigraphie SDRC', 'fr')).toEqual(['regional-pain-imaging']);
     expect(searchIds('syndrome douloureux régional complexe', 'fr')).toEqual(searchIds('SDRC', 'fr'));
@@ -494,11 +506,11 @@ describe('Clinical decisions', () => {
   });
 
   it('preserves care qualifiers and the distinct reasons for seeking care', () => {
-    expect(searchIds('douleur pendant un soin enfant', 'fr')).toEqual([]);
+    expect(searchIds('douleur pendant un soin enfant', 'fr')).toEqual(childCare);
     const adult = 'chronic-pain-procedural-pain';
     const older = 'chronic-pain-pain-behaviour';
     for (const theme of ['', 'chronic-pain']) {
-      expect(searchIds('pain during care', 'en', theme)).toEqual([adult, older]);
+      expect(searchIds('pain during care', 'en', theme)).toEqual([adult, childCare[1], older]);
       expect(searchIds('pain during care behaviour', 'en', theme)).toEqual([older]);
       expect(searchIds('personne âgée douleur pendant les soins', 'fr', theme)).toEqual([older]);
       expect(searchIds('douleur pendant un soin comportement', 'fr', theme)).toEqual([older]);
@@ -518,7 +530,7 @@ describe('Clinical decisions', () => {
     expect(searchIds('wound care', 'en', 'pelvic')).toEqual(['pelvic-perineal-wound']);
     expect(searchIds('procedural pain', 'en', 'fibromyalgia')).toEqual([]);
     expect(searchIds('pain during care older person', 'en')).toEqual(['chronic-pain-pain-behaviour']);
-    expect(searchIds('pain during care child', 'en')).toEqual([]);
+    expect(searchIds('pain during care child', 'en')).toEqual([childCare[1]]);
     expect(searchIds('soins médicaux réadaptation', 'fr')).toEqual(['fibromyalgia-education-setting']);
     expect(searchIds('continuité des soins', 'fr')).toEqual(['chronic-pain-pain-clinic-handover']);
     expect(searchIds('douleur pelvienne revient', 'fr')).toContain('pelvic-return-of-pain');
