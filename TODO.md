@@ -2994,12 +2994,20 @@ Registre et exclusions motivées : `backend/ingestion/authier_20261229/`. Travau
     le texte. 20 sources sur 230 touchées, 2 avec un titre coupé aussi.
   - Preuve: nouvelles révisions écrites en une transaction après aperçu annulé, sauvegarde
     `pre-authier-repair`, relecture 20/20 conformes. Relations rédigées ensuite sur le texte complet (lots r et s).
-- [ ] AUTH-4 Vérifier le même défaut sur les collections importées avant le 21 décembre.
-  - Owner: libre | Status: open | Claimed: -
-  - Constat (lecture seule, 29 décembre): sur les 3 400 autres sources PubMed du site, 16 n'ont aucun
-    marqueur `Abstract:`, 112 se terminent sans ponctuation finale et 9 se terminent par `(`, `=` ou `,`.
-  - Fix: rejouer le parseur courant du dépôt sur ces sources, comparer au texte stocké et réécrire en
-    révision celles qui diffèrent, avec sauvegarde et aperçu annulé, comme `.temp/authier/repair.py`.
+- [x] AUTH-4 Vérifier le même défaut sur les collections importées avant le 21 décembre.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-29 (données) | Claimed: 2026-12-29
+  - Constat: parseur courant rejoué sur les 3 402 autres sources PubMed (XML E-utilities, `.temp/auth4/`).
+    97 diffèrent du texte stocké. 86 étaient tronquées au balisage interne (exposants, italiques), dont
+    74 avec relations (525 relations); 3 n'avaient que leur titre. Les 11 autres écarts sont laissés tels quels:
+    titres stockés en casse de titre, textes remplacés à dessein par un autre document (33315591,
+    35687369, 27548552, 41951150), révisions PubMed postérieures (42036814). 1 PMID absent de PubMed (42289384).
+  - Preuve: les 511 citations des relations concernées qui ont un passage se retrouvent toutes dans le texte réparé.
+    Les transcriptions de texte intégral ajoutées sont gardées telles quelles. Aperçu annulé 86/86, sauvegarde
+    `hyphagraph-20261229T213753Z-pre-auth4-abstracts.dump`, nouvelles révisions (ancienne gardée dans
+    l'historique), relecture 86/86 conformes, lectures recalculées. Outil `.temp/auth4/repair4.py`.
+  - Reste: les relations de ces 74 sources ont été rédigées sur le résumé tronqué. Rédiger les résultats
+    manquants de la partie restaurée en lot habituel (liste dans `.temp/auth4/repair-pmids.txt`), après le
+    déploiement du correctif de parseur annoncé par la session Authier.
     Redéployer d'abord l'API de la démo pour que le conteneur porte le parseur corrigé.
 
 ## Primary chronic pain guidance · 21 December 2026
