@@ -2942,7 +2942,8 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   verification. No separately billed API calls. The selection and relation
   registers are in `.temp/pain-ma/sol-500-queue.csv` and
   `.temp/pain-ma/sol-500-relations.csv`.
-- [ ] PAIN-MA-11 Resolve the 65 pending relations from PAIN-MA-10 and read the
+- [x] PAIN-MA-11 Resolve the 65 pending relations from PAIN-MA-10 and read the
+  - Owner: Claude Code (Opus 5.5), asked by Thibaut | Status: done | Claimed: 2026-12-29T14:10:55Z
   413 abstracts with no staged relation more thoroughly. Of these, 390 had
   no sufficiently clear proposal during the rule-based pass, and 23 require
   more specific roles, full text or review-version reconciliation. These
@@ -2951,6 +2952,17 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     2026-12-01 to 04 are still `PENDING` in `staged_extractions`, on 215 sources; 8 of these sources have no
     admitted relation (they went through a later batch, which admitted none). 40359286 holds 3 of them
     (PAIN-MA-38). Approve, reject or archive each against its source's current relations.
+  - Done 2026-12-29 (Claude Code, Opus 5.5 with 8 sub-agents, abstract only). The 892 pending relation proposals
+    of 2026-12-01 to 04 (215 sources) were each decided against the stored abstract and the source's admitted
+    relations: 145 admitted as new relations (redrafted in batch format, each replacing its proposal), 45
+    duplicates and 702 rejected (narrative, bare P value or significance, percentages without interval,
+    methods or background, rankings, numbers that disagree). Parent review rejected 5 drafted items and set 2
+    to uncertain. Rolled-back preview clean (145/0/747), demo backup
+    `hyphagraph-20261229T142144Z-pre-pain-ma-11.dump`, commit read back: 145 current confirmed relations on
+    47 sources, 0 relation proposals left `PENDING`. Readings warmed. Files: `.temp/pain-ma/PAIN-MA-11/`.
+  - Open point: some duplicates point to conclusion-level relations with no estimate, so the proposal's
+    printed estimate is not recorded (about 15 cases, e.g. 34862562, 39454286, 23076926, 42530408; listed in
+    `decisions-*.csv`). Re-admit them with the estimate if the graph should carry the numbers.
 - [x] PAIN-MA-12 Screened 2,535 sources in five lots of 500 and one of 35.
   Staged 60 verified proposals across 57 sources and admitted 55 on 53 sources.
   Five proposals remain pending. The other abstracts require further reading,
