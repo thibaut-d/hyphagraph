@@ -3006,9 +3006,22 @@ Registre et exclusions motivées : `backend/ingestion/authier_20261229/`. Travau
     `hyphagraph-20261229T213753Z-pre-auth4-abstracts.dump`, nouvelles révisions (ancienne gardée dans
     l'historique), relecture 86/86 conformes, lectures recalculées. Outil `.temp/auth4/repair4.py`.
   - Reste: les relations de ces 74 sources ont été rédigées sur le résumé tronqué. Rédiger les résultats
-    manquants de la partie restaurée en lot habituel (liste dans `.temp/auth4/repair-pmids.txt`), après le
-    déploiement du correctif de parseur annoncé par la session Authier.
-    Redéployer d'abord l'API de la démo pour que le conteneur porte le parseur corrigé.
+    manquants de la partie restaurée en lot habituel (liste dans `.temp/auth4/repair-pmids.txt`). Le parseur
+    est déployé (AUTH-5).
+- [x] AUTH-5 Mettre en ligne le parseur corrigé et compléter les résumés affichés.
+  - Owner: Claude Code, session Authier | Status: done | Claimed: 2026-12-29
+  - En ligne: `3c7cff79` (branche locale `codex/pubmed-inline-text`, un commit sur `8cf16905`),
+    `demo-20261229-214206`, le 29 décembre à 22 h 43 à Paris. Seul `backend/app/services/pubmed_fetcher.py`
+    et son test changent. Interface identique fichier par fichier à la version précédente. Image API
+    reconstruite, car `release-projection` conserve l'ancienne image et n'y monte que trois modules.
+    Tout correctif backend hors de ces modules exige une publication avec construction.
+    Les prochaines livraisons doivent descendre de `3c7cff79` et épingler les nouvelles images.
+  - Constat: AUTH-4 avait réparé `document_text`, mais le résumé affiché (`summary.en`) restait coupé
+    pour 55 des 86 sources. Complétés en une transaction à 22 h 45 après aperçu annulé, sauvegarde
+    `hyphagraph-20261229T214517Z-pre-auth4-summaries.dump`, 55 nouvelles révisions, aucune relation modifiée.
+  - Preuve: 264 tests; parseur en production vérifié sur trois notices; comptes et empreintes des révisions
+    inchangés par la bascule; 106/106 sources réparées (AUTH-3 et AUTH-4) conformes par l'API publique.
+    Outils et journaux dans `.temp/auth4-deploy/`.
 
 ## Primary chronic pain guidance · 21 December 2026
 

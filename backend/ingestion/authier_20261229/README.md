@@ -22,8 +22,11 @@ Une publication peut appartenir à plusieurs groupes.
 
 ## Limites
 
-- 58 des sources importées n'ont pas de texte exploitable. Elles sont référencées
-  sans relation.
+- Au relevé initial du 29 décembre, 58 des 230 sources importées paraissaient sans
+  résumé. Quatre avaient en fait un résumé coupé à l'import (PMID 30065649, 32903409,
+  33320801, 40470397), rétabli par AUTH-3 et repris dans les lots r et s. Après
+  reprise : 150 sources avec relations (1 098), 26 avec un résumé sans relation,
+  54 sans résumé, référencées sans relation.
 - 261 articles de l'unité Neuro-Dol sans N. Authier ni affiliation à l'Institut
   Analgesia sont écartés, ainsi que 22 tribunes de The Conversation. Ces deux choix
   sont à revoir si le périmètre doit s'élargir.
