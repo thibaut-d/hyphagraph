@@ -3491,6 +3491,19 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     labelled `Claude Code (Opus 5.5) deferral review` with provider `anthropic`.
     Registers: `.temp/pain-ma/deferrals/decisions.csv` and `.temp/pain-ma/deferrals/verifie.csv`.
 
+- [x] PAIN-MA-309 Correct the admitted relations flagged by the full-text batches PAIN-MA-306 to 308.
+  - Owner: Claude Code (Opus 5.5), asked by Thibaut ("Corrige") | Status: done 2026-12-29
+  - 43 relations received a new current revision (previous kept in history, register
+    `.temp/pain-ma/PAIN-MA-309/register.json`, `fix.py undo` restores them): interventions moved from the
+    condition role to agent with the matching kind (42830120 x12 surgery: treats, or causes contradicts for
+    harms; 42997287 x3 robotic surgery, operative time +27 min now contradicts; 43086498 x12 IVF protocols:
+    treats vs ultra-long, implantation 6fbcf1d8 and 0c21f228 now contradicts with the 0.61/0.62 and 0.52/0.53
+    published discrepancy in the note; 42432371 x4 drug classes: increases_risk, f5b007c9 indirect test at low
+    confidence; 42498214 b1acf01f hormonal suppression: decreases_risk, uncertain). Polarity: a73a54a3
+    cyclobenzaprine PGIC -> supports; 9f73e721 SMD -3.47 -> uncertain; 8 significant exercise subgroups of
+    42478178 -> supports; 3 operative-time subgroups of 42830120 without interval -> low confidence. Note only:
+    bc18ca7e (single study). Rolled-back preview 43/0 refused, demo backup
+    `hyphagraph-20261229T200128Z-pre-pain-ma-309.dump`, read back (43 current, notes present). Readings warmed.
 - [ ] PAIN-MA-71-A `backend/ingestion/pain_meta_20261221/screening.csv:218`
   PMID 42367289 reports sonication energy in joules in the full text but
   appends a percentage sign in the abstract. Verify units and the remaining
