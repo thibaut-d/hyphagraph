@@ -19154,6 +19154,103 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "bddee73e20a1c14e6879d8882144041bcad3813c33cda7f723e421769b819f47"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-tramadol-withdrawal",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte prenant régulièrement du tramadol pour une douleur persistante hors cancer, comment préparer l’arrêt et repérer le manque ?",
+        "en": "How can an adult taking tramadol regularly for persistent non-cancer pain plan to stop and recognise withdrawal?"
+      },
+      "answer": {
+        "fr": "En cas de suspicion de surdose, notamment si la respiration ralentit ou si la personne perd connaissance, appeler immédiatement le 15 en France. Hors urgence, ne pas arrêter brutalement le tramadol de sa propre initiative.",
+        "en": "If overdose is suspected, especially with slow breathing or loss of consciousness, call 15 immediately in France. Outside emergencies, do not stop tramadol abruptly on your own."
+      },
+      "action": {
+        "fr": "Réévaluer et soulager la douleur persistante avant la baisse. Convenir avec le prescripteur d’une diminution progressive et de contacts réguliers. Il n’existe pas de calendrier universel.",
+        "en": "Reassess and manage ongoing pain before tapering. Agree on a gradual reduction and regular reviews with the prescriber. No single schedule suits everyone."
+      },
+      "caution": {
+        "fr": "Signaler au médecin anxiété, tremblements ou insomnie lors de la baisse. À l’arrêt du tramadol, des crises de panique, des fourmillements ou des acouphènes ont aussi été rarement rapportés. Ces signes seuls ne prouvent pas un sevrage.",
+        "en": "Tell the doctor about anxiety, tremor or insomnia during tapering. Panic attacks, tingling or ringing in the ears have also been reported rarely when stopping tramadol. These symptoms alone do not establish withdrawal."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 50 · § 3.2.2, signes de surdose et appel au 15",
+            "en": "p. 50 · § 3.2.2, signs of overdose and calling 15"
+          }
+        },
+        {
+          "title": "ANSM · MONOCRIXO L.P. 100 mg · Tramadol",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67000580/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 19 mars · §§ 4.2, 4.4 et 4.8, suivi, réduction et symptômes de sevrage. Notice § 3, « Si vous arrêtez »",
+            "en": "French SmPC, 19 March · §§ 4.2, 4.4 and 4.8, review, tapering and withdrawal symptoms. Leaflet § 3, stopping treatment"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=36",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 36 · Dépendance physique, douleurs résiduelles et réduction planifiée",
+            "en": "p. 36 · Physical dependence, residual pain and planned tapering"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "6abb5422c9107b12df05f12ac9d56831b250169e94a5457da3875c0d327e9cb6"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-gabapentin-misuse",
+      "need": "assess",
+      "question": {
+        "fr": "Comment repérer un mésusage de la gabapentine chez l’adulte traité pour une douleur neuropathique périphérique ?",
+        "en": "How can I recognise gabapentin misuse in an adult treated for peripheral neuropathic pain?"
+      },
+      "answer": {
+        "fr": "Si la personne a pris plus de gabapentine que prescrit, contacter immédiatement un médecin ou se rendre aux urgences. Hors urgence, demander si elle ressent le besoin d’en prendre davantage ou plus longtemps que prévu.",
+        "en": "If the person has taken more gabapentin than prescribed, contact a doctor immediately or go to the emergency department. Otherwise, ask whether they feel a need to take more or continue longer than advised."
+      },
+      "action": {
+        "fr": "Rechercher un usage pour un autre motif ou des tentatives répétées et infructueuses de contrôler les prises. Réévaluer le traitement avec la personne. Ces signes ne suffisent pas à diagnostiquer une dépendance.",
+        "en": "Ask about taking it for a different reason or repeatedly trying unsuccessfully to control use. Review treatment together. These signs alone do not establish dependence."
+      },
+      "caution": {
+        "fr": "Vérifier lequel des deux gabapentinoïdes est pris, gabapentine ou prégabaline. Si la gabapentine est associée à un opioïde, surveiller étroitement la somnolence et la respiration.",
+        "en": "Check which of the two gabapentinoids is being taken, gabapentin or pregabalin. With gabapentin and an opioid, monitor closely for drowsiness and slowed breathing."
+      },
+      "sources": [
+        {
+          "title": "ANSM · GABAPENTINE CRISTERS PHARMA 600 mg, comprimé pelliculé sécable",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62211367/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "22 octobre · Notice § 2, signes de dépendance et discussion avec le médecin, § 3, prise excessive. RCP §§ 4.1 et 4.4, indication, mésusage et surveillance sous opioïdes",
+            "en": "22 October · Leaflet § 2, signs of dependence and medical review, § 3, taking too much. French SmPC §§ 4.1 and 4.4, indication, misuse and monitoring with opioids"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=15",
+          "edition": "2022",
+          "locator": {
+            "fr": "PDF p. 15, § 1.2.3.3, gabapentinoïdes et risque de dépression respiratoire avec les opioïdes",
+            "en": "PDF p. 15, § 1.2.3.3, gabapentinoids and risk of respiratory depression with opioids"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "b35f3bf5187873ce8242d205416d1a21c56feb6441c08b059e7ed16733b7ce1c"
     }
   ]
 }

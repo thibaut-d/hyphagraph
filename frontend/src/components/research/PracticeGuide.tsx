@@ -46,6 +46,7 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-cancer-opioid-overdose': 'surdosage intoxication poisoning',
   'chronic-pain-cancer-neuropathy-prevention': 'prévention prevention neurotoxicité neurotoxicity',
   'chronic-pain-qolibri-evidence': 'remboursement reimbursement',
+  'chronic-pain-tramadol-withdrawal': 'arrêter stopping tinnitus',
   'chronic-pain-tramadol-duration': 'refill',
   'chronic-pain-cancer-neuropathy-follow-up': 'suivi neuropathie après chimiothérapie neuropathy follow up',
   'chronic-pain-digital-entry': 'accès access suivi numérique digital follow up',
@@ -337,6 +338,10 @@ export function PracticeMatches({
   const outsideCancer =
     /\b(?:(?:hors|non) cancer(?:euses?|eux)?|sans lien avec un cancer|unrelated to cancer)\b/g;
   const nonCancer = Boolean(phrase.match(outsideCancer));
+  const stoppingTramadol =
+    tokens.includes('tramadol') && !/\b(?:cbd|cannabidiol)\b/.test(phrase) &&
+    /\b(?:arret|arreter|stop|stopping)\b/.test(phrase);
+  const gabapentinoids = /\bgabapentinoide?s?\b/.test(phrase);
   const wantsCip = tokens.includes('cip') || tokens.some((t) => /^\d{13}$/.test(t));
   const scores = new Map<string, number>();
   // A standalone FiRST screen can be qualified by its topic. Keep "first visit" free.
@@ -362,6 +367,10 @@ export function PracticeMatches({
         title,
         area,
         decisionTerms[c.id],
+        // Only expand a class query. "Gabapentin" alone must not match pregabalin by prefix.
+        gabapentinoids && /\bmisuse\b/.test(title) && /\b(?:gabapentin|pregabalin)\b/.test(title)
+          ? 'gabapentinoïdes gabapentinoids'
+          : '',
         c.id === 'consultation-opioids-misuse' && /\b(?:opioides?|opioids?|mesusage|misuse|ort|pomi)\b/.test(query)
           ? 'dépistage mésusage opioïdes screening opioid misuse'
           : '',
@@ -442,7 +451,10 @@ export function PracticeMatches({
       // A scope exclusion or a risk alone cannot answer a positive query.
       // A separate instruction to not wait does not negate pregnancy.
       if (exclusion && !sentence.includes(exclusion)) return false;
-      let eligible = sentence;
+      // In an interaction warning, the instruction to stop CBD concerns CBD alone.
+      let eligible = stoppingTramadol
+        ? sentence.replace(/\b(?:arreter le cbd|stop the non medical cbd)\b/g, 'cbd')
+        : sentence;
       // Separate a duration from menstrual pain and a study exclusion from a misuse assessment.
       if (periodPain) eligible = eligible.replace(/\bduring that period\b/g, '');
       if (misuse && /\b(?:excluaient|excluded)\b/.test(eligible))

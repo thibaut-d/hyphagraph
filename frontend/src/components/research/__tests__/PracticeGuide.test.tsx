@@ -211,6 +211,40 @@ describe('Clinical decisions', () => {
     unmount();
     return ids;
   }
+  it.each(['fr', 'en'] as const)('distinguishes tramadol withdrawal from stopping CBD in %s', (lang) => {
+    const fr = lang === 'fr';
+    const term = fr ? 'arrêt tramadol' : 'stopping tramadol';
+    const withdrawal = 'chronic-pain-tramadol-withdrawal';
+    const duration = 'chronic-pain-tramadol-duration';
+    const fibro = fr
+      ? ['fibromyalgia-tramadol-ongoing', 'fibromyalgia-tramadol-episode', 'fibromyalgia-pregnancy-treatment-review']
+      : ['fibromyalgia-tramadol-episode'];
+    expect(searchIds(term, lang)).toEqual([withdrawal, ...fibro, duration]);
+    expect(searchIds(term, lang, 'fibromyalgia')).toEqual(fibro);
+    expect(searchIds(term, lang, 'chronic-pain')).toEqual([withdrawal, duration]);
+    expect(searchIds(term + ' cancer', lang)).toEqual([]);
+    expect(searchIds(fr ? 'arrêter le tramadol' : 'stop tramadol', lang)).toEqual(
+      fr ? [withdrawal] : [withdrawal, ...fibro, duration],
+    );
+    for (const interaction of ['CBD tramadol', fr ? 'arrêt CBD tramadol' : 'stop CBD tramadol']) {
+      expect(searchIds(interaction, lang)).toEqual(['chronic-pain-cbd-interactions']);
+    }
+  });
+
+  it.each(['fr', 'en'] as const)('distinguishes gabapentinoid misuse by medicine in %s', (lang) => {
+    const fr = lang === 'fr';
+    const term = fr ? 'mésusage gabapentinoïdes' : 'gabapentinoid misuse';
+    const pregabalin = 'chronic-pain-pregabalin-misuse';
+    const gabapentin = 'chronic-pain-gabapentin-misuse';
+    for (const theme of ['', 'chronic-pain']) {
+      expect(searchIds(term, lang, theme)).toEqual([pregabalin, gabapentin]);
+      expect(searchIds(fr ? 'mésusage prégabaline' : 'pregabalin misuse', lang, theme)[0]).toBe(pregabalin);
+      expect(searchIds(fr ? 'mésusage gabapentine' : 'gabapentin misuse', lang, theme)[0]).toBe(gabapentin);
+    }
+    expect(searchIds(term, lang, 'fibromyalgia')).toEqual([]);
+    expect(searchIds(term, lang, 'migraine')).toEqual([]);
+  });
+
   it.each(['fr', 'en'] as const)('separates screening, tapering and substitution in %s', (lang) => {
     const fr = lang === 'fr';
     for (const theme of ['', 'chronic-pain']) {
