@@ -40,7 +40,7 @@ afterEach(() => {
   HTMLElement.prototype.scrollIntoView = scrollIntoView;
 });
 
-describe('Clinical question navigation on narrow screens', () => {
+describe('Clinical question navigation', () => {
   it.each(['link', 'browser'])('returns to the same filtered row via %s', async (via) => {
     const { align, scroll, row } = visit(list);
     await screen.findByText('Migraine', { selector: 'h2' });
@@ -68,12 +68,19 @@ describe('Clinical question navigation on narrow screens', () => {
     expect(scroll).not.toHaveBeenCalled();
   });
 
-  it('keeps the existing section focus on larger screens', async () => {
-    const { row } = visit(list, false);
+  it('keeps the existing opening on larger screens and restores the selected row', async () => {
+    const { row, scroll, align } = visit(list, false);
     await screen.findByText('Migraine', { selector: 'h2' });
+    vi.spyOn(row(), 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 387, 300, 58));
     fireEvent.click(row());
     const back = await screen.findByText(/Retour aux questions/);
     expect(back).not.toHaveFocus();
     expect(back.closest('[data-discovery]')).toHaveFocus();
+    expect(align.mock.contexts).toEqual([back.closest('[data-discovery]')]);
+    fireEvent.click(back);
+    await screen.findByText('Migraine', { selector: 'h2' });
+    expect(row()).toHaveFocus();
+    expect(scroll).toHaveBeenCalledExactlyOnceWith(0, -387);
+    expect(align).toHaveBeenCalledTimes(1);
   });
 });

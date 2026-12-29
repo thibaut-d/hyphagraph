@@ -77,7 +77,7 @@ export function ClinicalList({
   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   const list = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    if (!mobile || hash || !list.current) return;
+    if (hash || !list.current) return;
     const saved = positions.get(key) ?? positions.get(state?.clinicalRestore);
     if (!saved) return;
     const row = Array.from(list.current.querySelectorAll('a')).find(
@@ -87,7 +87,7 @@ export function ClinicalList({
     row.focus({ preventScroll: true });
     const delta = row.getBoundingClientRect().top - saved.top;
     if (Math.abs(delta) > 1) window.scrollBy(0, delta);
-  }, [key, hash, mobile, state]);
+  }, [key, hash, state]);
   const origin = term
     ? new URLSearchParams({ mode: 'physician', q: term, ...listSelection(params) })
     : params;
@@ -106,11 +106,11 @@ export function ClinicalList({
     Array.from(params.keys()).some((k) => k.startsWith('clinical'));
   const clinicalList = (linksToList ? origin : publicReadingParams(params)).toString();
   function navigation(id: string) {
-    if (!mobile || hash || id.startsWith('consultation-')) {
+    if (hash || id.startsWith('consultation-')) {
       return { onClick: onChoose, state: linksToList ? { clinicalList } : undefined };
     }
     return {
-      state: { clinicalList, clinicalSource: key },
+      state: mobile || linksToList ? { clinicalList, clinicalSource: key } : undefined,
       onClick(event: MouseEvent<HTMLAnchorElement>) {
         onChoose?.();
         if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
