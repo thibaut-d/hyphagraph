@@ -211,6 +211,52 @@ describe('Clinical decisions', () => {
     unmount();
     return ids;
   }
+  it.each(['fr', 'en'] as const)('separates screening, tapering and substitution in %s', (lang) => {
+    const fr = lang === 'fr';
+    for (const theme of ['', 'chronic-pain']) {
+      for (const term of ['ORT', fr ? 'dépistage opioïdes' : 'opioid screening'])
+        expect(searchIds(term, lang, theme)).toEqual(['consultation-opioids-misuse']);
+      expect(searchIds(fr ? 'TUO' : 'OUD', lang, theme)).toEqual(['chronic-pain-opioid-use-assessment']);
+      expect(searchIds(fr ? 'décroissance opioïdes' : 'opioid tapering', lang, theme)[0]).toBe('chronic-pain-opioids-taper');
+      expect(searchIds(fr ? 'reprise méthadone' : 'methadone restart', lang, theme)[0]).toBe('chronic-pain-methadone-restart');
+    }
+    expect(searchIds(fr ? 'neurotoxicité chimio' : 'chemotherapy neurotoxicity', lang)[0]).toBe('chronic-pain-cancer-neuropathy-prevention');
+    expect(searchIds(fr ? 'urgence suicidaire' : 'suicide emergency', lang)[0]).toBe('fibromyalgia-suicidal-thoughts');
+    expect(searchIds(fr ? 'urgence suicidaire opioïde' : 'opioid suicide emergency', lang)).toEqual(['chronic-pain-opioid-suicide-risk']);
+    expect(searchIds(fr ? 'cannabis médical' : 'medical cannabis', lang)).toEqual(['chronic-pain-medical-cannabis']);
+    expect(searchIds(fr ? 'CBD non médical' : 'non-medical CBD', lang)).toEqual(['chronic-pain-cbd-interactions']);
+    expect(searchIds('CBD', lang)).toContain('fibromyalgia-cannabis-cbd');
+  });
+
+  it.each(['fr', 'en'] as const)('keeps negative scope separate from surgery and methadone in %s', (lang) => {
+    const fr = lang === 'fr';
+    for (const theme of ['', 'chronic-pain']) {
+      for (const term of fr
+        ? ['buprénorphine chirurgie', 'méthadone chirurgie', 'substitution chirurgie', 'chirurgie programmée']
+        : ['buprenorphine surgery', 'methadone surgery', 'surgical substitution', 'buprenorphine surgical'])
+        expect(searchIds(term, lang, theme)[0]).toBe('chronic-pain-substitution-surgery');
+      expect(searchIds(fr ? 'méthadone hors chirurgie' : 'methadone non-surgical pain', lang, theme))
+        .toEqual(['chronic-pain-substitution-acute']);
+      expect(searchIds(fr ? 'hors méthadone' : 'excluding methadone', lang, theme))
+        .toEqual(['chronic-pain-opioid-increase-review']);
+      expect(searchIds(fr ? 'surdose méthadone' : 'methadone overdose', lang, theme))
+        .toEqual(['chronic-pain-methadone-restart']);
+      expect(searchIds(fr ? 'échec diminution opioïde' : 'failed opioid taper', lang, theme)[0])
+        .toBe('chronic-pain-opioid-taper-failure');
+      expect(searchIds(fr ? 'renouvellement opioïde dépression' : 'opioid renewal depression', lang, theme)[0])
+        .toBe('chronic-pain-opioid-suicide-risk');
+      expect(searchIds(fr ? 'CBD malaise' : 'CBD fainting', lang, theme)[0])
+        .toBe('chronic-pain-cbd-interactions');
+    }
+  });
+
+  it.each(['MSO', 'TSO'])('finds substitution consultations for %s', (term) => {
+    expect(searchIds(term, 'fr')).toEqual([
+      'chronic-pain-substitution-chronic', 'chronic-pain-substitution-acute',
+      'chronic-pain-methadone-restart', 'chronic-pain-substitution-surgery',
+    ]);
+  });
+
   it('distinguishes a new diabetic foot wound and a review of unchanged pain', () => {
     expect(searchIds('urgence neurologique', 'fr').slice(0, 2)).toEqual([
       'chronic-pain-neuropathy-urgent',
@@ -688,7 +734,10 @@ describe('Clinical decisions', () => {
     const fr = lang === 'fr';
     expect(searchIds(fr ? 'eDOL journal incomplet' : 'eDOL incomplete diary', lang))
       .toEqual(['chronic-pain-diary-gaps']);
-    expect(searchIds(fr ? 'eDOL moral' : 'eDOL mood', lang)).toEqual(['chronic-pain-activity-mood']);
+    expect(searchIds(fr ? 'eDOL moral' : 'eDOL mood', lang)).toEqual([
+      'chronic-pain-activity-mood',
+      'chronic-pain-edol-trajectories',
+    ]);
     expect(searchIds(fr ? 'alerte à distance' : 'remote alert', lang)).toEqual(['chronic-pain-remote-alert']);
   });
 

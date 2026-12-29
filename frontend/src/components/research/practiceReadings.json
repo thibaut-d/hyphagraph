@@ -18368,6 +18368,792 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "febd1fec457efa5f2a95e04c9822961243565ea3b7bab017940e1494299cd022"
+    },
+    {
+      "id": "chronic-pain-substitution-chronic",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Sous méthadone ou buprénorphine de substitution, comment évaluer une douleur persistante chez un adulte ?",
+        "en": "How should persistent pain be assessed in an adult taking methadone or buprenorphine for opioid use disorder?"
+      },
+      "answer": {
+        "fr": "Ne pas attribuer d’emblée la douleur au manque. La dose habituelle de substitution ne garantit pas le soulagement. Évaluer la douleur et l’équilibre du traitement séparément.",
+        "en": "Do not assume the pain is withdrawal. The usual maintenance dose may not relieve pain. Assess the pain and the stability of opioid treatment separately."
+      },
+      "action": {
+        "fr": "Demander ce que la personne prend réellement chaque jour et si elle craint un sevrage. Rechercher un sommeil perturbé, une anxiété ou une dépression. Associer plusieurs approches de soulagement adaptées à la cause.",
+        "en": "Ask what the person actually takes each day and whether they fear withdrawal. Check for disturbed sleep, anxiety or depression. Combine approaches to pain relief tailored to the cause."
+      },
+      "caution": {
+        "fr": "Ne pas modifier seul la substitution. Si le soulagement reste insuffisant, associer le prescripteur et les équipes douleur et addictologie. Suivre de près tout nouveau traitement antalgique.",
+        "en": "Do not change maintenance treatment independently. If relief remains insufficient, involve the prescriber and pain and addiction teams. Monitor any new pain treatment closely."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=14",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 14 · Douleur aiguë ou chronique sous substitution",
+            "en": "p. 14 · Acute or chronic pain during opioid substitution treatment"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=29",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 29 · § 2.2.2.3, surveillance sous substitution",
+            "en": "p. 29 · § 2.2.2.3, monitoring during substitution treatment"
+          }
+        },
+        {
+          "title": "Bertin et coll. · French National Guidelines for the Appropriate Use of Opioids · 2",
+          "url": "https://link.springer.com/article/10.1007/s40122-026-00852-9",
+          "edition": "2026",
+          "locator": {
+            "fr": "Context of Co-Occurring Pain and OUD · approches combinées et avis spécialisé",
+            "en": "Context of Co-Occurring Pain and OUD · multimodal care and specialist input"
+          }
+        },
+        {
+          "title": "Delorme et coll. · J Pain · PMID 36220483",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36220483/",
+          "edition": "2023",
+          "locator": {
+            "fr": "Résumé · Prévalence et repérage de la douleur chronique chez les adultes sous substitution",
+            "en": "Abstract · Prevalence and recognition of chronic pain in adults on opioid substitution treatment"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "0bbabf413d7445b3440577fb38ec36760cbc47c5c2be09efe82ad0591442e12e"
+    },
+    {
+      "id": "chronic-pain-substitution-acute",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Douleur aiguë hors chirurgie chez un adulte sous méthadone ou buprénorphine de substitution, quand demander un avis ?",
+        "en": "When does acute non-surgical pain in an adult on methadone or buprenorphine for opioid use disorder need specialist input?"
+      },
+      "answer": {
+        "fr": "Si la douleur est intense ou résiste au traitement, organiser rapidement une évaluation avec une équipe expérimentée. Ne pas interrompre seul la substitution ni ajouter un opioïde de sa propre initiative.",
+        "en": "For severe pain or pain that persists despite treatment, arrange prompt assessment with an experienced team. Do not independently stop maintenance treatment or add an opioid."
+      },
+      "action": {
+        "fr": "Évaluer la cause et l’intensité, vérifier la molécule et les prises avec la personne et le prescripteur. Pour une douleur légère à modérée, la HAS maintient la substitution et envisage des antalgiques non opioïdes selon la situation.",
+        "en": "Assess cause and severity. Confirm the drug and actual use with the patient and prescriber. For mild to moderate pain, French HAS guidance maintains substitution treatment and considers non-opioid pain relief as appropriate."
+      },
+      "caution": {
+        "fr": "En cas de douleur sévère ou résistante, la HAS distingue le maintien de la méthadone et un relais encadré pour la buprénorphine sublinguale. Ces stratégies ne sont pas interchangeables.",
+        "en": "For severe or refractory pain, HAS distinguishes continuing methadone from a supervised switch for sublingual buprenorphine. These strategies are not interchangeable."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=14",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 14 · Douleur aiguë ou chronique sous substitution",
+            "en": "p. 14 · Acute or chronic pain during opioid substitution treatment"
+          }
+        },
+        {
+          "title": "HAS · Douleur aiguë avec consommation d’opioïdes en cours",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_aigue_chez_les_patients_avec_consommation_dopioides_en_cours_-_fiche.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "pp. 1–3 · Hors chirurgie, intensité, méthadone et buprénorphine, figure",
+            "en": "pp. 1–3 · Non-surgical pain, severity, methadone and buprenorphine, figure"
+          }
+        },
+        {
+          "title": "Bertin et coll. · French National Guidelines for the Appropriate Use of Opioids · 1",
+          "url": "https://link.springer.com/article/10.1007/s40122-026-00853-8",
+          "edition": "2026",
+          "locator": {
+            "fr": "Patients Receiving Prescribed Opioid Medications, OAT, or Illicit Opioids · prise en charge selon l’intensité",
+            "en": "Patients Receiving Prescribed Opioid Medications, OAT, or Illicit Opioids · management by pain severity"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "2638109ceb2bc4ad320b2109be0246d7f88657eb4791bf9a0d3064a9d3220da0"
+    },
+    {
+      "id": "chronic-pain-substitution-surgery",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Opération programmée chez un adulte sous substitution aux opioïdes, que préparer avant l’intervention ?",
+        "en": "What needs planning before elective surgery in an adult on opioid substitution treatment?"
+      },
+      "answer": {
+        "fr": "Ne pas arrêter la substitution de sa propre initiative. Avant l’opération, convenir avec l’anesthésiste, le prescripteur et la personne du traitement le matin de l’intervention et du soulagement après celle-ci.",
+        "en": "Do not stop maintenance treatment independently. Before surgery, agree with the anaesthetist, prescriber and patient what to take on the morning of surgery and how to manage pain afterwards."
+      },
+      "action": {
+        "fr": "Vérifier le médicament, la possibilité de le prendre par la bouche et la douleur attendue. La HAS prévoit de poursuivre la méthadone, y compris le matin de l’opération. Anticiper la surveillance respiratoire et l’arrêt des opioïdes ajoutés temporairement.",
+        "en": "Check the medicine, whether oral intake is possible and expected pain. French HAS guidance continues methadone, including on the morning of surgery. Plan respiratory monitoring and withdrawal of any temporary additional opioids."
+      },
+      "caution": {
+        "fr": "Pour la buprénorphine sublinguale, la HAS envisage une interruption dans certaines situations. Les délais publiés divergent. L’équipe doit individualiser le plan, sans arrêt systématique.",
+        "en": "For sublingual buprenorphine, HAS considers interruption in selected circumstances. Published timings differ. The team should individualise the plan without routine discontinuation."
+      },
+      "sources": [
+        {
+          "title": "HAS · Douleur aiguë avec consommation d’opioïdes en cours",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/traitement_antalgique_opioide_de_la_douleur_aigue_chez_les_patients_avec_consommation_dopioides_en_cours_-_fiche.pdf#page=4",
+          "edition": "2022",
+          "locator": {
+            "fr": "pp. 4–5 · Chirurgie programmée, méthadone puis buprénorphine",
+            "en": "pp. 4–5 · Elective surgery, methadone then buprenorphine"
+          }
+        },
+        {
+          "title": "Bertin et coll. · French National Guidelines for the Appropriate Use of Opioids · 1",
+          "url": "https://link.springer.com/article/10.1007/s40122-026-00853-8",
+          "edition": "2026",
+          "locator": {
+            "fr": "Patients Receiving Prescribed Opioid Medications, OAT, or Illicit Opioids · Elective surgery, buprénorphine orale",
+            "en": "Patients Receiving Prescribed Opioid Medications, OAT, or Illicit Opioids · Elective surgery, oral buprenorphine"
+          }
+        },
+        {
+          "title": "Kohan et coll. · Multisociety expert panel",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34385292/",
+          "edition": "2021",
+          "locator": {
+            "fr": "Résumé, conclusions · Buprénorphine en période opératoire, consensus américain",
+            "en": "Abstract, conclusions · Perioperative buprenorphine, US consensus"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "4a3d393b2f83a633b398bf04cd8a19efb689ad1fc982f5195b0378f20c190adb"
+    },
+    {
+      "id": "chronic-pain-opioid-use-assessment",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Un adulte a des symptômes de manque en diminuant son antalgique opioïde. Est-ce un trouble de l’usage ?",
+        "en": "Does withdrawal when reducing opioid pain medication mean an adult has opioid use disorder?"
+      },
+      "answer": {
+        "fr": "Le manque seul ne suffit pas. Si les opioïdes sont pris exclusivement sous surveillance médicale appropriée, ni la tolérance ni le sevrage ne comptent parmi les critères diagnostiques.",
+        "en": "Withdrawal alone is insufficient. When opioids are taken solely under appropriate medical supervision, neither tolerance nor withdrawal counts towards the diagnosis."
+      },
+      "action": {
+        "fr": "Revoir la douleur et demander sans jugement si la personne prend souvent plus que prévu, ressent une envie impérieuse ou délaisse des activités. Explorer les conséquences et l’ensemble des critères sur douze mois.",
+        "en": "Reassess pain and ask without judgement about often taking more than intended, craving or giving up activities. Explore consequences and review the full set of criteria over twelve months."
+      },
+      "caution": {
+        "fr": "Le DSM-5 exige au moins deux critères sur cette période avec souffrance ou retentissement cliniquement significatif. Si le trouble accompagne une dépendance physique, coordonner les soins avec les spécialistes douleur et addictologie.",
+        "en": "DSM-5 requires at least two criteria during that period with clinically significant distress or impairment. If the disorder coexists with physical dependence, coordinate care with pain and addiction specialists."
+      },
+      "sources": [
+        {
+          "title": "HAS · Diagnostic du trouble de l’usage d’opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/diagnostic_du_trouble_de_lusage_dopioides_-_fiche.pdf#page=2",
+          "edition": "2022",
+          "locator": {
+            "fr": "pp. 2–4 · Douleurs au sevrage, coordination et tableau DSM-5",
+            "en": "pp. 2–4 · Withdrawal pain, care coordination and DSM-5 criteria"
+          }
+        },
+        {
+          "title": "CDC · Opioid Use Disorder: Diagnosis",
+          "url": "https://www.cdc.gov/overdose-prevention/hcp/clinical-care/opioid-use-disorder-diagnosis.html",
+          "edition": "2024",
+          "locator": {
+            "fr": "16 avril · Diagnostic criteria, note sous les critères 10 et 11 sur la surveillance médicale",
+            "en": "16 April · Diagnostic criteria, medical supervision note below items 10 and 11"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "62ef53be3fd06de93fafcbbb97f40fcd2d7964a88f1ea8375dbc94f32fc96334"
+    },
+    {
+      "id": "chronic-pain-opioid-taper-failure",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Douleur chronique hors cancer chez l’adulte, faut-il passer à la buprénorphine si la diminution de l’opioïde échoue ?",
+        "en": "Should an adult with chronic non-cancer pain switch to buprenorphine if opioid tapering fails?"
+      },
+      "answer": {
+        "fr": "Pas automatiquement. Un passage mal préparé peut déclencher un sevrage brutal. Demander un avis spécialisé en douleur avant tout relais.",
+        "en": "Not automatically. A poorly timed switch can precipitate withdrawal. Seek specialist pain advice before any switch."
+      },
+      "action": {
+        "fr": "Réévaluer les douleurs persistantes, les symptômes de sevrage et un éventuel trouble de l’usage. Organiser le soulagement avant une nouvelle tentative. Si trouble de l’usage et dépendance physique coexistent, associer l’addictologie.",
+        "en": "Reassess ongoing pain, withdrawal symptoms and possible opioid use disorder. Address pain before trying again. Involve addiction services if opioid use disorder and physical dependence coexist."
+      },
+      "caution": {
+        "fr": "Dans une étude pilote non randomisée, sept des onze participants passés à la buprénorphine ont arrêté les opioïdes. Les auteurs excluaient les troubles de l’usage avec envie impérieuse ou mésusage. Aucune supériorité démontrée.",
+        "en": "In a non-randomised pilot study, seven of eleven participants who switched to buprenorphine stopped opioids. The investigators excluded people with opioid use disorder characterised by craving or misuse. The study did not demonstrate superiority."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=36",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 36 · Douleur résiduelle, difficulté de réduction et double prise en charge",
+            "en": "p. 36 · Residual pain, difficulty tapering and joint specialist care"
+          }
+        },
+        {
+          "title": "ANSM · SUBUTEX 8 mg · RCP",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68945058/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "30 avril · §§ 4.1–4.2, indication et précautions avant induction",
+            "en": "30 April · §§ 4.1–4.2, indication and precautions before induction"
+          }
+        },
+        {
+          "title": "Bertin et coll. · Pain and Therapy · PMID 41042438",
+          "url": "https://link.springer.com/article/10.1007/s40122-025-00781-z",
+          "edition": "2025",
+          "locator": {
+            "fr": "Résumé, résultats · Methods, Inclusion Criteria et Exclusion Criteria · Étude non randomisée",
+            "en": "Abstract, Results · Methods, Inclusion Criteria and Exclusion Criteria · Nonrandomised study"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "8b9cb90f75d0c7ba3734972a70f690f4e28fa4786a95294c8942c0cbe490e182"
+    },
+    {
+      "id": "chronic-pain-medical-cannabis",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Le cannabis médical peut-il réduire de moitié une douleur neuropathique chronique chez l’adulte ?",
+        "en": "Can medical cannabis halve chronic nerve pain in adults?"
+      },
+      "answer": {
+        "fr": "On ignore si, avec ces médicaments, davantage d’adultes voient leur douleur diminuer d’au moins 50 % qu’avec un placebo. Cette incertitude concerne les médicaments à dominante de THC, de cannabidiol (CBD) ou associant les deux en proportions équilibrées.",
+        "en": "It is unclear whether more adults achieve at least 50% pain relief with these medicines than with placebo. This uncertainty applies to medicines containing mainly THC, mainly cannabidiol (CBD) or a balanced combination of both."
+      },
+      "action": {
+        "fr": "Revoir les traitements déjà essayés, médicamenteux ou non. Si la douleur résiste malgré des soins adaptés, discuter un avis spécialisé. Avec les formes équilibrées, les arrêts pour effets indésirables pourraient augmenter légèrement. Ce résultat reste incertain.",
+        "en": "Review previous treatments, including non-drug approaches. If pain persists despite appropriate care, discuss specialist referral. With balanced products, slightly more people may stop treatment because of adverse effects. Confidence in this finding is low."
+      },
+      "caution": {
+        "fr": "Le suivi français RECANN décrit des effets neurologiques, digestifs et psychiatriques signalés dans plusieurs indications. Sans groupe de comparaison, il ne démontre ni le bénéfice antalgique ni le risque individuel.",
+        "en": "The French RECANN study describes neurological, digestive and psychiatric adverse reactions reported across several indications. Without a comparison group, it cannot establish pain relief or predict an individual’s risk."
+      },
+      "sources": [
+        {
+          "title": "Cochrane · CD012182, douleur neuropathique chronique de l’adulte",
+          "url": "https://www.cochrane.org/fr/evidence/CD012182_cannabis-products-adults-chronic-neuropathic-pain",
+          "edition": "2026",
+          "locator": {
+            "fr": "19 janvier, « Principaux résultats » et « Conclusions des auteurs ». Seuil de 50 % pour les trois compositions contre placebo, arrêts pour effets indésirables avec les formes équilibrées.",
+            "en": "19 January, Main results and Authors’ conclusions. The 50% relief threshold for all three formulations versus placebo and withdrawals due to adverse events with balanced products."
+          }
+        },
+        {
+          "title": "HAS · Méthode d’évaluation des médicaments à base de cannabis",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/methode_evaluation_cannabis_medical_sem.pdf#page=6",
+          "edition": "2025",
+          "locator": {
+            "fr": "PDF p. 6, premier des cinq cas de l’expérimentation. Douleur neuropathique réfractaire et traitements déjà essayés. Ce cadre ne vaut pas autorisation.",
+            "en": "PDF p. 6, first of five indications in the French pilot. Refractory neuropathic pain and previous treatments. This assessment framework does not confer authorisation."
+          }
+        },
+        {
+          "title": "HAS · Parcours douleur chronique, fiche",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-02/fiche._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=6",
+          "edition": "2024",
+          "locator": {
+            "fr": "PDF p. 6, fin du niveau 1. Recours à une structure douleur ou à un service spécialisé pour douleur rebelle malgré des traitements bien conduits.",
+            "en": "PDF p. 6, end of level 1. Referral to a pain service or specialist unit when pain persists despite appropriate primary care."
+          }
+        },
+        {
+          "title": "Chevallier et coll. · RECANN, PMID 41734782",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41734782/",
+          "edition": "2026",
+          "locator": {
+            "fr": "Résumé, Method, Result et Discussion. Signalements de mars 2021 à mars 2024, toutes indications confondues, sans comparateur.",
+            "en": "Abstract, Method, Result and Discussion. Reports from March 2021 to March 2024 across indications, without a comparison group."
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "65b36f22ea8931d83ee39c4704bbac47dcb64e8cd6e2907400a3fec85e10336c"
+    },
+    {
+      "id": "chronic-pain-cbd-interactions",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Un adulte traité pour douleur chronique prend aussi du CBD non médical. Que vérifier ?",
+        "en": "An adult being treated for chronic pain also uses non-medical CBD. What should I check?"
+      },
+      "answer": {
+        "fr": "En France, en cas de malaise ou de perte de connaissance après la prise, appeler immédiatement le 15. Rechercher une interaction du cannabidiol (CBD) avec les médicaments, notamment le tramadol ou la morphine.",
+        "en": "In France, call 15 immediately if someone feels faint or loses consciousness after use. Check for interactions between cannabidiol (CBD) and medicines, particularly tramadol or morphine."
+      },
+      "action": {
+        "fr": "Préciser le produit et les traitements, y compris sans ordonnance. En cas d’effet inattendu, comme des vertiges ou une somnolence, arrêter le CBD non médical et consulter. Signaler l’effet indésirable sur le portail national.",
+        "en": "Identify the product and all medicines, including over-the-counter ones. If unexpected effects such as dizziness or drowsiness occur, stop the non-medical CBD and seek medical advice. Report adverse reactions through the French national portal."
+      },
+      "caution": {
+        "fr": "Les produits au CBD vendus pour le bien-être ne sont pas des médicaments. Le CBD peut réduire l’efficacité de certains traitements ou augmenter leurs effets indésirables.",
+        "en": "CBD products marketed for wellbeing are not medicines. CBD can make some treatments less effective or increase their adverse effects."
+      },
+      "sources": [
+        {
+          "title": "ANSM · Mélanger CBD et médicaments, ce n’est jamais anodin",
+          "url": "https://ansm.sante.fr/actualites/melanger-cbd-et-medicaments-ce-nest-jamais-anodin",
+          "edition": "2025",
+          "locator": {
+            "fr": "11 mars, introduction, liste non exhaustive des interactions, ligne « Analgésiques », et « Information pour les médecins ». Risques, arrêt du produit et consultation.",
+            "en": "11 March, introduction, non-exhaustive interaction list under analgesics and information for doctors. Risks, stopping the CBD product and medical review."
+          }
+        },
+        {
+          "title": "Anses et ANSM · Intoxications liées aux produits vendus au CBD",
+          "url": "https://www.anses.fr/fr/content/augmentation-des-intoxications-causees-par-des-produits-base-de-cbd-contenant-dautres",
+          "edition": "2025",
+          "locator": {
+            "fr": "19 juin, « Que faire en cas d’effets indésirables ? » et « Combattre et prévenir les intoxications ». Urgence en France et déclaration par le professionnel.",
+            "en": "19 June, sections on responding to adverse effects and preventing poisoning. Emergency action in France and reporting by health professionals."
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "c8b15b842e2f40fe6288bdd2e7f15628ffa8cd7c84dc5140f9eb9e16886465cd"
+    },
+    {
+      "id": "chronic-pain-opioid-suicide-risk",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Un adulte en dépression évoque des idées suicidaires. Que vérifier avant de renouveler son opioïde pour douleur chronique ?",
+        "en": "An adult with depression reports suicidal thoughts. What should I check before renewing their opioid for chronic pain?"
+      },
+      "answer": {
+        "fr": "Évaluer immédiatement le danger. En cas de risque suicidaire élevé, la HAS recommande une hospitalisation en urgence. Demander si la personne envisage de passer à l’acte bientôt, a fait des préparatifs et a accès aux moyens envisagés.",
+        "en": "Assess immediate danger. For high suicide risk, the French health authority recommends emergency hospital admission. Ask whether the person intends to act soon, has made preparations and has access to the means considered."
+      },
+      "action": {
+        "fr": "Évaluer le risque de surdose. Rechercher une surdose antérieure et revoir les autres médicaments. Si nécessaire, limiter la quantité de médicaments disponible. Prévoir une consultation rapprochée.",
+        "en": "Assess overdose risk, including previous overdoses and other medicines. Limit the amount of medication available if necessary. Arrange prompt follow-up."
+      },
+      "caution": {
+        "fr": "Une étude française chez 158 400 adultes hospitalisés pour une première tentative de suicide relève une association entre délivrance d’antalgiques opioïdes et tentative de suicide, sans démontrer de lien causal.",
+        "en": "In 158,400 adults hospitalised for a first suicide attempt, a French study found an association between dispensing of opioid pain medicines and suicide attempts. This does not establish causation."
+      },
+      "sources": [
+        {
+          "title": "HAS · Épisode dépressif caractérisé de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2017-10/depression_adulte_recommandations_version_mel.pdf#page=13",
+          "edition": "2017",
+          "locator": {
+            "fr": "PDF p. 13, § 1.5.3. Hospitalisation si risque élevé, toxicité et quantité de médicaments accessibles, suivi rapproché. Évaluation pp. 11–12, §§ 1.5.1–2, tableau 3.",
+            "en": "PDF p. 13, section 1.5.3. Admission for high risk, toxicity and amount of medication available, close follow-up. Assessment pp. 11–12, sections 1.5.1–2, table 3."
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=48",
+          "edition": "2022",
+          "locator": {
+            "fr": "PDF p. 48, § 3.2.1.1. Risque suicidaire, antécédents de surdose et interactions à rechercher lors de la prescription.",
+            "en": "PDF p. 48, section 3.2.1.1. Suicide risk, previous overdose and interactions to assess when prescribing."
+          }
+        },
+        {
+          "title": "Nobile et al. · CNS Drugs · PMID 40884605",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40884605/",
+          "edition": "2025",
+          "locator": {
+            "fr": "Résumé, méthodes et résultats. Étude française cas-croisé, 158 400 adultes. Délivrances dans les 84 jours précédant la tentative comparées à trois périodes antérieures de 84 jours. Méthadone et buprénorphine exclues.",
+            "en": "Abstract, Methods and Results. French case-crossover study, 158,400 adults. Dispensing in the 84 days before the attempt compared with three earlier 84-day periods. Methadone and buprenorphine excluded."
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "d5afccddfc49db6a11a917e420caa1fbae59b67cb0f9178e991b34fce9c1be95"
+    },
+    {
+      "id": "chronic-pain-opioid-benzodiazepine",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Peut-on ajouter une benzodiazépine chez un adulte déjà traité par oxycodone à libération prolongée pour une douleur chronique ?",
+        "en": "Can I add a benzodiazepine for an adult already taking prolonged-release oxycodone for chronic pain?"
+      },
+      "answer": {
+        "fr": "Si une surdose est suspectée, appeler immédiatement les secours. Avant toute prescription, chercher une autre option. Associer ces médicaments peut provoquer une somnolence profonde et ralentir dangereusement la respiration.",
+        "en": "Call emergency services immediately if an overdose is suspected. Look for an alternative before prescribing. Combining these medicines can cause profound drowsiness and dangerously slow breathing."
+      },
+      "action": {
+        "fr": "Rechercher les autres sédatifs et la consommation d’alcool. Expliquer ces signes à la personne et à ses aidants. Si l’association est retenue, surveiller étroitement la vigilance et la respiration.",
+        "en": "Check for other sedatives and alcohol use. Explain these warning signs to the person and their caregivers. If the combination is used, monitor alertness and breathing closely."
+      },
+      "caution": {
+        "fr": "Pour Oxycodone BGR LP, l’ANSM réserve cette association aux situations sans autre option. Utiliser la plus faible dose efficace pendant la durée la plus courte possible.",
+        "en": "The French prescribing information for Oxycodone BGR LP reserves this combination for situations where no alternative is possible. Use the lowest effective dose for the shortest possible time."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "PDF p. 50, § 3.2.2. Alerter les secours dès la suspicion de surdose.",
+            "en": "PDF p. 50, section 3.2.2. Contact emergency services as soon as overdose is suspected."
+          }
+        },
+        {
+          "title": "ANSM · Oxycodone BGR LP · Résumé des caractéristiques du produit",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65527559/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "Résumé des caractéristiques du produit du 27 janvier, § 4.4, risque lié aux médicaments sédatifs et surveillance. § 4.5, benzodiazépines et alcool. Présentation à 60 mg citée à titre documentaire.",
+            "en": "French product information dated 27 January, section 4.4, risks with sedatives and monitoring. Section 4.5, benzodiazepines and alcohol. Source formulation of 60 mg for reference only."
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=15",
+          "edition": "2022",
+          "locator": {
+            "fr": "PDF p. 15, § 1.2.3.3. Interactions et risque respiratoire. P. 48, § 3.2.1.1, évaluation des associations, dont alcool et benzodiazépines.",
+            "en": "PDF p. 15, section 1.2.3.3. Interactions and respiratory risk. P. 48, section 3.2.1.1, assess combinations including alcohol and benzodiazepines."
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "3b8d0356baf876ae6257a5129a101802dadbdfca821d401b5fd1c51f289cae54"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-opioid-secure-prescription",
+      "need": "adapt",
+      "question": {
+        "fr": "Tramadol ou codéine par voie orale en France, que faut-il inscrire sur l’ordonnance sécurisée ?",
+        "en": "What must a secure prescription for oral tramadol or codeine include in France?"
+      },
+      "answer": {
+        "fr": "Depuis le 1er mars 2025, une ordonnance sécurisée est requise, même en association avec du paracétamol. Écrire en toutes lettres le dosage, la posologie et la durée du traitement.",
+        "en": "Since 1 March 2025, France has required a secure prescription even for combinations with paracetamol. Write the strength, dosing instructions and duration of treatment in words."
+      },
+      "action": {
+        "fr": "Limiter le traitement à la durée la plus courte possible. Réévaluer avant de prolonger. Au-delà de 12 semaines, une nouvelle ordonnance sécurisée est nécessaire.",
+        "en": "Keep treatment as short as possible. Reassess before extending it. Continuing beyond 12 weeks requires a new secure prescription."
+      },
+      "caution": {
+        "fr": "Les 12 semaines sont un plafond de prescription. Par exemple, pour une douleur aiguë, le résumé des caractéristiques du produit Paracétamol/Codéine Viatris limite le traitement à trois jours.",
+        "en": "Twelve weeks is the maximum per prescription. Individual products may have much shorter treatment limits. For example, the French product information for Paracétamol/Codéine Viatris limits treatment for acute pain to three days."
+      },
+      "sources": [
+        {
+          "title": "ANSM · Tramadol et codéine sur ordonnance sécurisée",
+          "url": "https://ansm.sante.fr/actualites/tramadol-et-codeine-devront-etre-prescrits-sur-une-ordonnance-securisee-des-le-1er-decembre",
+          "edition": "2024",
+          "locator": {
+            "fr": "Actualisation du 25/11, nouvelles mesures et rappels de bonnes pratiques",
+            "en": "25 November update, new measures and good practice reminders"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Délivrance du tramadol",
+          "url": "https://www.ameli.fr/pharmacien/exercice-professionnel/delivrance-produits-sante/regles-delivrance-prise-charge/delivrance-tramadol-anti-addiction",
+          "edition": "2026",
+          "locator": {
+            "fr": "19 janvier · Dispensation depuis le 1er mars 2025",
+            "en": "19 January · Dispensing rules since 1 March 2025"
+          }
+        },
+        {
+          "title": "ANSM · PARACETAMOL/CODEINE VIATRIS 500 mg/30 mg, comprimé",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66384797/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 28/03/2025 · Conditions de prescription de la fiche et §§ 4.1–4.2, indication aiguë et durée",
+            "en": "French SmPC, 28 March 2025 · Prescribing conditions on the product page and §§ 4.1–4.2, acute indication and duration"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "aa6012acb456bc19f1a3fc0a8a65e1b19aa1690070b7f782abb1eb1cf1fa8ed0"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-pregabalin-misuse",
+      "need": "assess",
+      "question": {
+        "fr": "Douleur neuropathique chez l’adulte sous prégabaline, quels signes de mésusage rechercher et que change un opioïde associé ?",
+        "en": "In adults taking pregabalin for neuropathic pain, what suggests misuse and why check for opioids?"
+      },
+      "answer": {
+        "fr": "Sous opioïde, une respiration anormalement lente ou une perte de connaissance évoque une surdose. Appeler immédiatement le 15 ou le 112 en France. Avec la prégabaline, des insuffisances respiratoires ont été signalées en association avec des opioïdes.",
+        "en": "In someone taking an opioid, unusually slow breathing or loss of consciousness suggests overdose. Call 15 or 112 immediately in France. Respiratory failure has been reported when pregabalin and opioids are taken together."
+      },
+      "action": {
+        "fr": "Rechercher des antécédents de dépendance, une augmentation des prises sans avis médical, une perte d’effet à dose identique ou des demandes insistantes de médicament.",
+        "en": "Ask about previous substance dependence, taking more without medical advice, less effect at the same dose or repeated efforts to obtain the medicine."
+      },
+      "caution": {
+        "fr": "Ces signes justifient une évaluation. Une dépendance peut apparaître même aux doses prescrites. Si un arrêt est envisagé hors urgence, le planifier progressivement avec le prescripteur.",
+        "en": "These signs warrant assessment. Dependence can develop even at prescribed doses. Outside an emergency, if stopping pregabalin is being considered, plan a gradual withdrawal with the prescriber."
+      },
+      "sources": [
+        {
+          "title": "ANSM · PREGABALINE HCS 300 mg, gélule",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64862526/extrait",
+          "edition": "2024",
+          "locator": {
+            "fr": "RCP du 29/03 · §§ 4.1–4.2 et 4.4–4.5, arrêt, opioïdes, mésusage et dépendance",
+            "en": "French SmPC, 29 March · §§ 4.1–4.2 and 4.4–4.5, withdrawal, opioids, misuse and dependence"
+          }
+        },
+        {
+          "title": "Drogues Info Service · Opioïdes",
+          "url": "https://www.drogues-info-service.fr/Tout-savoir-sur-les-drogues/Le-dico-des-drogues/Opioides",
+          "edition": "s.d.",
+          "locator": {
+            "fr": "Risques et complications, signes de surdose et conseils de réduction des risques",
+            "en": "Risks and complications, overdose signs and harm reduction advice"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "819f3ec080b987a8d52a29572e4f418260f5336f8d1d145a017c70f757d61ee6"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-paracetamol-duplicate",
+      "need": "adapt",
+      "question": {
+        "fr": "Peut-on ajouter du paracétamol en automédication à un comprimé de paracétamol et de codéine ?",
+        "en": "Can someone taking a paracetamol and codeine tablet add over-the-counter paracetamol?"
+      },
+      "answer": {
+        "fr": "Ne pas ajouter de paracétamol en automédication. Si un surdosage est suspecté, appeler immédiatement le 15 en France, même sans symptômes. Le résumé des caractéristiques du produit prévoit un transfert immédiat à l’hôpital en cas de surdosage en paracétamol.",
+        "en": "Do not add over-the-counter paracetamol to the combination without medical advice. If an overdose is suspected, call 15 immediately in France, even without symptoms. French product information calls for immediate hospital transfer in the event of a paracetamol overdose."
+      },
+      "action": {
+        "fr": "Vérifier sur chaque boîte, y compris les médicaments sans ordonnance, la présence de paracétamol ou de codéine. Préciser les quantités et les horaires de prise pour les secours.",
+        "en": "Check every pack, including over-the-counter medicines, for both paracetamol and codeine. Tell the emergency team how much was taken and when."
+      },
+      "caution": {
+        "fr": "Les signes d’atteinte du foie peuvent apparaître tardivement. Une personne qui se sent bien peut déjà être en danger.",
+        "en": "Signs of liver damage may appear late. Someone who feels well can already be at risk."
+      },
+      "sources": [
+        {
+          "title": "ANSM · PARACETAMOL/CODEINE VIATRIS 500 mg/30 mg, comprimé",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66384797/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP du 28/03/2025 · §§ 4.4 et 4.9, cumul des composants et surdosage en paracétamol, symptômes et conduite à tenir",
+            "en": "French SmPC, 28 March 2025 · §§ 4.4 and 4.9, duplicate ingredients and paracetamol overdose, symptoms and management"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Intoxication par voie orale",
+          "url": "https://www.ameli.fr/assure/sante/urgence/accidents-domestiques/intoxication-voie-orale-ingestion",
+          "edition": "2025",
+          "locator": {
+            "fr": "11 septembre · Gestes à faire, informations à transmettre et numéros d’urgence",
+            "en": "11 September · First aid, information to provide and emergency numbers"
+          }
+        },
+        {
+          "title": "Drogues Info Service · Opioïdes",
+          "url": "https://www.drogues-info-service.fr/Tout-savoir-sur-les-drogues/Le-dico-des-drogues/Opioides",
+          "edition": "s.d.",
+          "locator": {
+            "fr": "Risques et complications, signes de surdose et conseils de réduction des risques",
+            "en": "Risks and complications, overdose signs and harm reduction advice"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "10877f6fb7b135f5b1699d080d256603898e8fe7b16993ff7526e7c190962da7"
+    },
+    {
+      "id": "chronic-pain-edol-trajectories",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un adulte souffrant de douleur chronique hors cancer, les trajectoires eDOL permettent-elles de prévoir son évolution à six mois ?",
+        "en": "Can eDOL trajectories predict how an adult with chronic non-cancer pain will feel in six months?"
+      },
+      "answer": {
+        "fr": "Non. Dans les centres spécialisés français étudiés, les informations de départ ne permettaient pas de prévoir de façon fiable qui irait mieux, resterait stable ou irait moins bien. La majorité des participants a suivi une trajectoire stable.",
+        "en": "No. In the French specialist clinics studied, baseline information could not reliably predict who would improve, remain stable or get worse. Most participants followed a stable trajectory."
+      },
+      "action": {
+        "fr": "Reprendre avec la personne ses propres relevés de confort physique, de sommeil et de moral. Demander ce qui a changé dans ses activités et si le projet de soins reste adapté.",
+        "en": "Review the person’s own ratings of physical comfort, sleep and mood together. Ask what has changed in everyday activities and whether the care plan still meets their needs."
+      },
+      "caution": {
+        "fr": "Ces profils décrivent des groupes suivis pendant six mois. Le confort physique ne mesure pas seulement la douleur. Une moyenne stable peut masquer des changements individuels.",
+        "en": "These profiles describe groups followed for six months. Physical comfort reflects more than pain intensity. A stable average can hide changes for an individual."
+      },
+      "sources": [
+        {
+          "title": "Kerckhove et coll. · Digital Monitoring and Chronic Pain Trajectories in Patients Receiving Tertiary Pain Care",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439428/",
+          "edition": "2026",
+          "locator": {
+            "fr": "PMID 42550506, Key Points, Data Collection and Outcomes, Results et Strengths and Limitations",
+            "en": "PMID 42550506, Key Points, Data Collection and Outcomes, Results and Strengths and Limitations"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=27",
+          "edition": "2023",
+          "locator": {
+            "fr": "P. 27–28, § 2.4–2.5, autonomie au quotidien, suivi en ville et adaptation du projet",
+            "en": "Pp. 27–28, sections 2.4–2.5, daily function, primary care follow-up and revising the plan"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "86049a31267a9a2c9a067df5967781c76d3de790c49d64c27044d91eea9d9b68"
+    },
+    {
+      "id": "chronic-pain-edol-qolibri-goals",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte dont la douleur chronique hors cancer gêne la marche, eDOL et QoLibri ont-ils le même rôle ?",
+        "en": "For an adult whose chronic non-cancer pain limits walking, do eDOL and QoLibri serve the same purpose?"
+      },
+      "answer": {
+        "fr": "Non. Dans la cohorte eDOL, les personnes décrivaient leurs symptômes et leur retentissement pour le suivi avec le médecin. QoLibri propose un accompagnement thérapeutique avec des exercices guidés, en complément des médicaments dans l’indication examinée par la HAS.",
+        "en": "No. In the eDOL cohort, people recorded symptoms and their impact for review with their clinician. QoLibri offers guided exercises as part of a therapeutic programme alongside medication in the population assessed by the French health authority."
+      },
+      "action": {
+        "fr": "Préciser le besoin avec la personne. Veut-elle suivre ses difficultés ou être accompagnée pour reprendre une activité ? Choisir un objectif concret, comme retourner à pied au marché. À la prochaine consultation, vérifier ce qui est devenu possible et ce qui reste difficile.",
+        "en": "Ask whether the person wants to track difficulties or needs support to resume an activity. Agree on a goal, such as walking to the market again. At the next visit, review what is now possible and what remains difficult."
+      },
+      "caution": {
+        "fr": "Ces travaux ne comparent pas directement les deux outils. Une amélioration ne prouve pas que l’application en est la cause.",
+        "en": "These studies did not compare the two tools directly. Improvement alone cannot show that the app caused it."
+      },
+      "sources": [
+        {
+          "title": "Delage et coll. · Mobile Health App and Web Platform (eDOL) for Medical Follow-Up of Patients With Chronic Pain",
+          "url": "https://mhealth.jmir.org/2024/1/e54579/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Methods, Patient Mobile App, Weekly Meters et Web Interface for Health Care Professionals",
+            "en": "Methods, Patient Mobile App, Weekly Meters and Web Interface for Health Care Professionals"
+          }
+        },
+        {
+          "title": "HAS · QoLibri",
+          "url": "https://www.has-sante.fr/jcms/p_4613847/fr/qolibri",
+          "edition": "2026",
+          "locator": {
+            "fr": "Avis du 17 novembre, mis en ligne le 18 décembre, dispositif à visée thérapeutique",
+            "en": "Opinion dated 17 November, published 18 December, intended therapeutic purpose"
+          }
+        },
+        {
+          "title": "HAS · QoLibri, avis de la CNEDiMTS",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2026-12/dir1/qolibri_pecan-26_avis_de_la_cnedimts_du_17_11_2026.pdf#page=1",
+          "edition": "2026",
+          "locator": {
+            "fr": "17 novembre, p. 1, population revendiquée, p. 3, exercices et p. 8, limites des études sans témoin",
+            "en": "17 November, p. 1, proposed population, p. 3, exercises and p. 8, limitations of uncontrolled studies"
+          }
+        },
+        {
+          "title": "HAS · Parcours de santé d’une personne présentant une douleur chronique",
+          "url": "https://has-sante.fr/upload/docs/application/pdf/2023-02/guide._parcours_de_sante_dune_personne_presentant_une_douleur_chronique.pdf#page=27",
+          "edition": "2023",
+          "locator": {
+            "fr": "P. 27–28, § 2.4–2.5, autonomie au quotidien, suivi en ville et adaptation du projet",
+            "en": "Pp. 27–28, sections 2.4–2.5, daily function, primary care follow-up and revising the plan"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "8fafe4684e2b85b7874c4b9511d00b055d2696b6d2016873004d8daa3cbf5aeb"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-methadone-restart",
+      "need": "adapt",
+      "question": {
+        "fr": "Après un arrêt, un adulte peut-il reprendre seul sa méthadone de substitution en gélules AP-HP à la dose habituelle ?",
+        "en": "After stopping methadone substitution treatment, can an adult restart AP-HP capsules at their usual dose on their own?"
+      },
+      "answer": {
+        "fr": "Si une surdose est suspectée, notamment devant une respiration lente ou une somnolence irrésistible, appeler immédiatement le 15 ou le 112 en France. Ne pas reprendre seul la dose habituelle. Après un arrêt, la tolérance peut diminuer et une dose auparavant supportée devenir dangereuse.",
+        "en": "If overdose is suspected, especially with slow breathing or extreme drowsiness, call 15 or 112 immediately in France. Do not restart the usual dose independently. Tolerance can fall after stopping, making a previously tolerated dose dangerous."
+      },
+      "action": {
+        "fr": "Avant toute reprise, faire réévaluer la posologie par le médecin avec les mêmes précautions qu’au démarrage. Mettre systématiquement un kit de naloxone à disposition du patient et de son entourage et expliquer son utilisation.",
+        "en": "Before restarting, have the doctor reassess the dose with the same precautions as when starting. Routinely provide the patient and those close to them with a naloxone kit and explain how to use it."
+      },
+      "caution": {
+        "fr": "Cette gélule est réservée aux personnes stabilisées ayant pris la méthadone en sirop pendant au moins un an. Elle ne sert pas à débuter la substitution.",
+        "en": "Only patients who are stable and have taken methadone syrup for at least one year may switch to this capsule. It is not for starting substitution treatment."
+      },
+      "sources": [
+        {
+          "title": "ANSM · METHADONE AP-HP 10 mg, gélule",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60998856/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP du 11 mai, §§ 4.1–4.2, relais et arrêt du traitement, § 4.4, dépression respiratoire, réévaluation et mise à disposition de naloxone",
+            "en": "French SmPC, 11 May, §§ 4.1–4.2, switch and discontinuation, § 4.4, respiratory depression, reassessment and naloxone provision"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "PDF p. 50, § 3.2.2, alerte des secours dès la suspicion de surdose",
+            "en": "PDF p. 50, § 3.2.2, calling emergency services on suspicion of overdose"
+          }
+        },
+        {
+          "title": "Drogues Info Service · Méthadone",
+          "url": "https://www.drogues-info-service.fr/Tout-savoir-sur-les-drogues/Le-dico-des-drogues/Methadone",
+          "edition": "s.d.",
+          "locator": {
+            "fr": "Signes de surdose de méthadone et conseils de réduction des risques, appel au 15 ou au 112",
+            "en": "Methadone overdose signs and harm reduction advice, calling 15 or 112"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "bddee73e20a1c14e6879d8882144041bcad3813c33cda7f723e421769b819f47"
     }
   ]
 }

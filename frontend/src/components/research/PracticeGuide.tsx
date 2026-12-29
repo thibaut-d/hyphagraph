@@ -29,9 +29,22 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'chronic-pain-opioids-taper': 'décroissance diminution taper tapering',
+  'fibromyalgia-suicidal-thoughts': 'urgence emergency risque suicidaire suicide',
+  'chronic-pain-opioid-use-assessment': 'TUO OUD',
+  'chronic-pain-substitution-chronic': 'MSO TSO traitement substitution opioid substitution',
+  'chronic-pain-substitution-acute': 'MSO TSO traitement substitution opioid substitution',
+  'chronic-pain-substitution-surgery': 'MSO TSO chirurgie surgical perioperative',
+  'chronic-pain-opioid-taper-failure': 'échec diminution failed taper failure',
+  'chronic-pain-methadone-restart': 'MSO TSO interruption interrupted',
+  'chronic-pain-medical-cannabis': 'cannabis thérapeutique medicinal cannabis',
+  'chronic-pain-cbd-interactions': 'fainting',
+  'chronic-pain-opioid-suicide-risk':
+    'risque suicidaire suicide risk suicidal thoughts idées suicidaires renouvellement renewal',
+
   'chronic-pain-opioid-overdose': 'surdosage intoxication poisoning',
   'chronic-pain-cancer-opioid-overdose': 'surdosage intoxication poisoning',
-  'chronic-pain-cancer-neuropathy-prevention': 'prévention prevention',
+  'chronic-pain-cancer-neuropathy-prevention': 'prévention prevention neurotoxicité neurotoxicity',
   'chronic-pain-qolibri-evidence': 'remboursement reimbursement',
   'chronic-pain-tramadol-duration': 'refill',
   'chronic-pain-cancer-neuropathy-follow-up': 'suivi neuropathie après chimiothérapie neuropathy follow up',
@@ -205,7 +218,7 @@ function matchesWord(token: string, word: string) {
   // Keep the final S in CRPS and AINS to avoid matching CRP and "ainsi".
   // APA is adapted physical activity. The prefix also occurs in "apaisement".
   // "Childbearing potential" is an adult precaution, not a paediatric indication.
-  if (['cou', 'crp', 'crps', 'cip', 'acr', 'apa', 'ains', 'innova', 'child', 'tens', 'vr'].includes(token))
+  if (['cou', 'crp', 'crps', 'cip', 'acr', 'apa', 'ains', 'innova', 'child', 'tens', 'vr', 'ort'].includes(token))
     return word === token;
   // “Compléments” and “examens complémentaires” are distinct searches.
   if (token === 'complement' || token === 'complements')
@@ -293,14 +306,27 @@ export function PracticeMatches({
     );
   if (!tokens.length) return null;
   const menstrualMigraine = /^(?:migraine periods?|periods? migraine)$/.test(query);
+  const periodPain = /\bperiod pains?\b/.test(query);
+  const opioidPoisoning = /\b(?:intoxication|surdosage|surdose|overdose|poisoning)\b/.test(query)
+    ? tokens.find((t) => /^(?:opioides?|opioids?)$/.test(t))
+    : undefined;
+  const misuse = /\b(?:mesusage|misuse)\b/.test(query);
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
   const backache = /\bmal de dos\b/.test(phrase);
+  const nonMedicalCbd = /\b(?:cbd non medical|non medical cbd)\b/.test(query);
+  const medicalCannabis = /\b(?:cannabis medical|medical cannabis)\b/.test(query) && !query.includes('non medical');
   const mixedPain = /^(?:douleurs? mixtes?|mixed pains?)$/.test(query);
   const remoteAlert = /^(?:alertes? a distance|remote alerts?)$/.test(query);
   const opioidContext = /\b(?:opioides?|opioids?|fentanyl|surdosage|surdose|overdose|intoxication|poisoning)\b/.test(query);
   const painfulPeriods = /\bregles douloureuses\b/.test(phrase);
   const firstVisit = /\bfirst visits?\b/.test(phrase);
   const exclusion = phrase.match(/\b(?:hors grossesse|not pregnant)\b/)?.[0];
+  const outsideSurgery = /\b(?:hors chirurgie|non surgical)\b/g;
+  const outsideMethadone = /\b(?:hors methadone|excluding methadone)\b/g;
+  const wantsOutsideSurgery = phrase.match(outsideSurgery);
+  const wantsOutsideMethadone = phrase.match(outsideMethadone);
+  const surgery = /\b(?:chirurgie|surgery|surgical)\b/.test(phrase);
+  const methadone = tokens.includes('methadone');
   const pregnancy =
     /\b(?:grossesse|enceinte|pregnant|pregnancy)\b/.test(phrase) &&
     !exclusion;
@@ -336,6 +362,9 @@ export function PracticeMatches({
         title,
         area,
         decisionTerms[c.id],
+        c.id === 'consultation-opioids-misuse' && /\b(?:opioides?|opioids?|mesusage|misuse|ort|pomi)\b/.test(query)
+          ? 'dépistage mésusage opioïdes screening opioid misuse'
+          : '',
         // Keep the emergency synonym specific to overdose, not every cancer emergency.
         opioidContext && /\b(?:surdose|overdose)\b/.test(title) ? 'urgence emergency' : '',
         codes.length ? 'cip ' + codes.join(' ') : '',
@@ -349,6 +378,9 @@ export function PracticeMatches({
       c.answer[lang],
       'action' in c ? c.action[lang] + ' ' + c.caution[lang] : c.limits[lang],
     ];
+    // A bibliography alone can mention opioids for a different poisoning.
+    if (opioidPoisoning && !normal([title, ...body].join(' ')).split(' ').some((w) => matchesWord(opioidPoisoning, w)))
+      return false;
     if (requireUrinary && !/\burinary\b/.test(normal([title, ...body].join(' ')))) return false;
     // A reference about fentanyl can also be cited just to define a pain flare.
     if (tokens.includes('fentanyl') && !/\bfentanyl\b/.test(normal([title, ...body].join(' '))))
@@ -384,6 +416,10 @@ export function PracticeMatches({
     const includes = (sentence: string) => {
       // Scattered words such as “get back” and “low intensity” describe other topics.
       if (lumbarPhrase) return /\blow back pains?\b/.test(sentence);
+      // Cannabidiol in a warning about non-medical CBD is not a medical cannabis indication.
+      if (nonMedicalCbd && !/\b(?:cbd non medical|non medical cbd)\b/.test(sentence)) return false;
+      if (medicalCannabis && !/\b(?:cannabis medical|medical cannabis)\b/.test(sentence.replace(/\bnon medical\b/g, '')))
+        return false;
       if (remoteAlert && !/\b(?:alertes? a distance|remote alerts?)\b/.test(sentence)) return false;
       // A mixed paediatric/adult clinic does not describe mixed pain mechanisms.
       if (mixedPain && !/\b(?:douleurs? (?:chroniques? )?mixtes?|mixed (?:chronic )?pains?)\b/.test(sentence))
@@ -407,6 +443,15 @@ export function PracticeMatches({
       // A separate instruction to not wait does not negate pregnancy.
       if (exclusion && !sentence.includes(exclusion)) return false;
       let eligible = sentence;
+      // Separate a duration from menstrual pain and a study exclusion from a misuse assessment.
+      if (periodPain) eligible = eligible.replace(/\bduring that period\b/g, '');
+      if (misuse && /\b(?:excluaient|excluded)\b/.test(eligible))
+        eligible = eligible.replace(/\b(?:envie imperieuse ou mesusage|craving or misuse)\b/g, '');
+      // An exclusion must refer to the requested topic, not another word in the title.
+      if (wantsOutsideSurgery && !sentence.match(outsideSurgery)) return false;
+      if (wantsOutsideMethadone && !sentence.match(outsideMethadone)) return false;
+      if (surgery && !wantsOutsideSurgery) eligible = eligible.replace(outsideSurgery, '');
+      if (methadone && !wantsOutsideMethadone) eligible = eligible.replace(outsideMethadone, '');
       // Gestational dating alone does not describe migraine linked to periods.
       if (menstrualMigraine) eligible = eligible.replace(/\bfrom the last menstrual period\b/g, '');
       if (pregnancy) eligible = eligible.replace(/\b(?:hors grossesse|not pregnant)\b/g, '');
