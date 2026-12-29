@@ -3326,60 +3326,86 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   The abstract of PMID 42785965 reports modelled exercise doses with
   overlapping uncertainty. Check dose-level estimates and adverse-event
   denominators across timeframes before extracting them.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-308): abstract only (bjsm.bmj.com 403); every abstract estimate with an interval is already admitted. Blocked on article access.
 - [ ] PAIN-MA-58 `backend/ingestion/pain_meta_20261221/screening.csv:108`
   PMID 42759302 states network-wide neutral outcomes but only reports
   selected significant estimates in the abstract. Read the league tables
   to recover exact modality-level contrasts, certainty and scale units.
-- [ ] PAIN-MA-59 `backend/ingestion/pain_meta_20261221/screening.csv:172`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-308): abstract only (ScienceDirect 403); every abstract estimate with an interval is already admitted. Blocked on article access.
+- [x] PAIN-MA-59 `backend/ingestion/pain_meta_20261221/screening.csv:172`
   PMID 42513306 reports pooled odds ratios of 2.46 and 2.74 in different
   sections. Reconcile this discrepancy and the different prevalence
   estimates shown in the abstract and study quality analysis before
   presenting a single population-level estimate.
-- [ ] PAIN-MA-60 `backend/ingestion/pain_meta_20261221/screening.csv:174`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: done
+  - Checked 2026-12-29 (PAIN-MA-308, full text PMC13412508): the article does not reconcile OR 2.46 (0.97-6.22; abstract, Results 3.4, Discussion 1) with "OR = 2.74" (Discussion 2, no interval), nor prevalence 21.0% (12 studies) with 23% (11 studies, NOS analysis). Admitted 2.46 and 21.0% follow the abstract and Results; nothing drafted. The discrepancy stays visible in this entry. Backup `hyphagraph-20261229T193749Z-pre-pain-ma-308.dump`; files `.temp/pain-ma/PAIN-MA-308/`.
+- [x] PAIN-MA-60 `backend/ingestion/pain_meta_20261221/screening.csv:174`
   PMID 42506083 describes a pooled malondialdehyde result in the abstract
   but cites one controlled study in the main results. Verify the number
   of contributing comparisons and exact salivary biomarker estimates
   from the forest plots and study tables.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: done
+  - Checked 2026-12-29 (PAIN-MA-308, full text PMC13413010): Table 3 shows the "pooled" malondialdehyde result rests on one study (Omidpanah 2020); no numeric biomarker estimate is printed (forest plots are images). Nothing drafted. Open point: admitted bc18ca7e (catalase, "pooled") is a single study per Table 3; neutral still holds. Backup `hyphagraph-20261229T193749Z-pre-pain-ma-308.dump`; files `.temp/pain-ma/PAIN-MA-308/`.
 - [ ] PAIN-MA-61 `backend/ingestion/pain_meta_20261221/screening.csv:179`
   PMID 42492835 reports a signal only for the four-year threshold in the
   non-radiographic subgroup. Extract the remaining subgroup interactions
   and treatment-specific flare estimates from the full tables.
-- [ ] PAIN-MA-62 `backend/ingestion/pain_meta_20261221/screening.csv:184`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-308): abstract only (Elsevier subscription); every abstract estimate with an interval is already admitted. Blocked on article access.
+- [x] PAIN-MA-62 `backend/ingestion/pain_meta_20261221/screening.csv:184`
   The abstract of PMID 42478178 reports exercise modality rankings
   without the pairwise estimates. Recover the league-table contrasts and
   remaining subgroup-specific intervals before interpreting a ranking.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: done
+  - Done 2026-12-29 (PAIN-MA-308, full text PMC13598569 and supplement): 21 subgroup rows of Tables 2-3 (anxiety 10, depression 11). Deferred: anxiety >=5 sessions/week (interval includes 0 with P=0.003), league tables (orientation not stated), rankings. Open point: the admitted abstract subgroup rows are uncertain although significant. Backup `hyphagraph-20261229T193749Z-pre-pain-ma-308.dump`; files `.temp/pain-ma/PAIN-MA-308/`.
 - [ ] PAIN-MA-63 `backend/ingestion/pain_meta_20261221/screening.csv:191`
   PMID 42463214 gives incompatible bounds for the facet-disability
   comparison against steroid injections in Table 2 and the results text.
   Verify the forest plot and original trial. Reconcile the abstract's
   clinical importance statement with the point estimates in Tables 2,
   3 and 5, and extract the remaining standard-care and safety contrasts.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: partly done, open
+  - Partly done 2026-12-29 (PAIN-MA-308, full text PMC13384168): added 5 radiofrequency denervation vs standard care estimates (pain and function by timeframe). Still open: facet ODI vs steroid at 6 months (Table 2 point outside its interval; text interval centred on -5), and the MCID claim contradicted by admitted ODI MDs of -11 to -23.45; supplements unreachable. Backup `hyphagraph-20261229T193749Z-pre-pain-ma-308.dump`; files `.temp/pain-ma/PAIN-MA-308/`.
 - [ ] PAIN-MA-64 `backend/ingestion/pain_meta_20261221/screening.csv:192`
   PMID 42462840 reports aggregate comparator groups in the abstract.
   Check follow-up boundaries, exact kinesiophobia estimates and
   comparator-specific contrasts in the figures and annexes.
-- [ ] PAIN-MA-65 `backend/ingestion/pain_meta_20261221/screening.csv:207`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-308): abstract only (Elsevier subscription); every abstract estimate with an interval is already admitted. Blocked on article access.
+- [x] PAIN-MA-65 `backend/ingestion/pain_meta_20261221/screening.csv:207`
   PMID 42398934 assigns different certainty ratings to physical quality
   of life in the prose and Table 3. Reconcile the ratings and review
   remaining league-table entries and exploratory AI-assisted cohorts.
-- [ ] PAIN-MA-66 `backend/ingestion/pain_meta_20261221/screening.csv:209`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: done
+  - Done 2026-12-29 (PAIN-MA-308, full text PMC13379692): 15 network estimates vs usual care from Table 2 (telerehabilitation, in-person rehabilitation; the exploratory AI-assisted node at low confidence and uncertain; telerehabilitation RMDQ uncertain for an implausibly narrow interval). The physical QoL certainty (moderate in text, low in Table 2) is not settled; admitted 4edb195a notes both. Backup `hyphagraph-20261229T193749Z-pre-pain-ma-308.dump`; files `.temp/pain-ma/PAIN-MA-308/`.
+- [x] PAIN-MA-66 `backend/ingestion/pain_meta_20261221/screening.csv:209`
   PMID 42389825 pools several constructs and narrates psychological
   correlations across differently coded instruments. Verify the directions
   and effect estimates in the underlying studies before attaching signed
   findings for anxiety, depression or alexithymia.
-- [ ] PAIN-MA-67 `backend/ingestion/pain_meta_20261221/screening.csv:197`
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: done
+  - Checked 2026-12-29 (PAIN-MA-308, full text PMC13644375): no pooled correlation exists for anxiety, depression or alexithymia; the narrative rows use differently coded scales, so the admitted uncertain relations stay without direction. Nothing drafted. Backup `hyphagraph-20261229T193749Z-pre-pain-ma-308.dump`; files `.temp/pain-ma/PAIN-MA-308/`.
+- [x] PAIN-MA-67 `backend/ingestion/pain_meta_20261221/screening.csv:197`
   The abstract of PMID 42432371 does not distinguish incident vertebral
   fractures from prevalent fractures in the pooled estimates. Check the
   forest plots and study eligibility for each outcome and the direct or
   indirect basis of the TNF versus IL-17 comparison.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: done
+  - Done 2026-12-29 (PAIN-MA-308, Springer full text): added TNF inhibitor RR 0.94 (0.59-1.50) and IL-17 and/or mixed RR 1.04 (0.70-1.54) vs no biologic, neutral. All analyses pool incident and prevalent fractures; no separate estimates. Open point: admitted f5b007c9 (TNF vs IL-17, p = 0.753 from the abstract) is an indirect subgroup test that the Results give as p = 0.103. Backup `hyphagraph-20261229T193749Z-pre-pain-ma-308.dump`; files `.temp/pain-ma/PAIN-MA-308/`.
 - [ ] PAIN-MA-68 `backend/ingestion/pain_meta_20261221/screening.csv:176`
   PMID 42497406 combines comparative and noncomparative studies and the
   abstract reports group summaries. Verify denominators and distinct
   pooled comparisons before deriving adjusted or relative effects.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-308): abstract only (journals.lww.com 403); every abstract estimate with an interval is already admitted. Blocked on article access.
 - [ ] PAIN-MA-69 `backend/ingestion/pain_meta_20261221/screening.csv:97`
   PMID 42790835 reports pooled symptom severity by intervention class
   but omits comparator-specific and quality-of-life estimates in the
   abstract. Review the full results before extracting those outcomes.
+  - Owner: Claude Code (Opus 5.5), batch PAIN-MA-308 | Status: blocked
+  - Checked 2026-12-29 (PAIN-MA-308): abstract only (ScienceDirect 403); every abstract estimate with an interval is already admitted. Blocked on article access.
 - [x] PAIN-MA-78 `.temp/pain-ma/PAIN-MA-70/disposition.csv:2` About 40
   PAIN-MA-70 results were deferred because the text, tables, figures or
   supplements disagree. Cases include the PLR and MPV plots in 42380851,
