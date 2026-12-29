@@ -28,6 +28,10 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'chronic-pain-home-self-hypnosis': 'auto hypnose à la maison home practice',
+  'chronic-pain-self-hypnosis-audio': 'auto hypnose',
+  'migraine-cgrp-injections': 'injection injections anticorps remboursement pharmacie prise en charge',
+  'migraine-gepants-indications': 'gépants gepants',
   'migraine-pregnancy-rescue': 'grossesse pregnancy sumatriptan triptan',
   'migraine-pregnancy-prevention': 'grossesse pregnancy traitement de fond propranolol',
   'migraine-postpartum-return': 'céphalée post-partum postpartum mal de tête après naissance urgence emergency',
@@ -221,7 +225,9 @@ export function PracticeMatches({
   lang: Language;
   onChoose: () => void;
 }) {
+  // Keep the entire presentation code, including single-digit groups.
   const query = normal(term)
+    .replace(/\b\d(?: *\d){12}\b/g, (code) => code.replace(/ /g, ''))
     .replace(/\b(?:non|pas) enceinte\b/g, 'hors grossesse')
     .replace(/\bnon pregnant\b/g, 'not pregnant');
   // Keep the adjective for the procedure itself. Searches about recognising
@@ -273,6 +279,7 @@ export function PracticeMatches({
     !exclusion;
   const foodSupplement = /\bcomplements? alimentaires?\b/.test(phrase);
   const woundCare = /\bsoins? de plaies?\b/.test(phrase);
+  const wantsCip = tokens.includes('cip') || tokens.some((t) => /^\d{13}$/.test(t));
   const scores = new Map<string, number>();
   // A standalone FiRST screen can be qualified by its topic. Keep "first visit" free.
   const firstScreen =
@@ -283,11 +290,21 @@ export function PracticeMatches({
     const title = normal([c.question.fr, c.question.en].join(' '));
     // The theme also lists pregnancy, even for unrelated endometriosis decisions.
     const area = normal(searchSubject(c)).replace(/\b(?:grossesse|pregnancy)\b/g, ' ');
+    // Only a labelled CIP in the recorded source locator identifies a presentation.
+    const codes = wantsCip
+      ? c.sources.flatMap(({ locator }) => {
+          const label = typeof locator === 'string' ? locator : locator[lang];
+          return Array.from(label.matchAll(/\bCIP\s+(\d(?:\s*\d){12})\b/gi), (hit) =>
+            hit[1].replace(/\s/g, ''),
+          );
+        })
+      : [];
     const subject = normal(
       [
         title,
         area,
         decisionTerms[c.id],
+        codes.length ? 'cip ' + codes.join(' ') : '',
         c.id.startsWith(exerciseId) ? 'exercice exercise activite physique physical activity' : '',
         c.id === exerciseId + '-strength'
           ? 'force maximale resistance musculation strength training'

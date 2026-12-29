@@ -624,7 +624,42 @@ describe('Clinical decisions', () => {
       expect(searchIds('migraine non enceinte urgence', 'fr', theme)).toEqual([]);
       expect(searchIds('migraine not pregnant emergency', 'en', theme)).toEqual([]);
     }
-    expect(searchIds('CIP', 'fr')).toEqual([]);
+  });
+
+  it.each(['fr', 'en'] as const)('uses only labelled presentation codes in %s', (lang) => {
+    const order = Object.values(clinicalOrder).flat();
+    const codes = new Map<string, Set<string>>();
+    for (const card of readings) {
+      for (const { locator } of card.sources) {
+        for (const hit of locator[lang].matchAll(/\bCIP (\d{5} \d{3} \d{3} \d \d)\b/g)) {
+          const ids = codes.get(hit[1]) ?? new Set<string>();
+          ids.add(card.id);
+          codes.set(hit[1], ids);
+        }
+      }
+    }
+    expect(codes.size).toBe(6);
+    expect(searchIds('CIP', lang)).toEqual(order.filter((id) =>
+      Array.from(codes.values()).some((group) => group.has(id)),
+    ));
+    for (const [presentation, group] of codes) {
+      const expected = order.filter((id) => group.has(id));
+      expect(searchIds('CIP ' + presentation, lang)).toEqual(expected);
+      expect(searchIds(presentation.replace(/ /g, ''), lang)).toEqual(expected);
+    }
+    expect(searchIds('CIP', lang, 'chronic-pain')).toEqual([]);
+  });
+
+  it('distinguishes home practice, recordings, injectable treatments and oral drugs', () => {
+    expect(searchIds('hypnose domicile', 'fr')[0]).toBe('chronic-pain-home-self-hypnosis');
+    expect(searchIds('self hypnosis audio', 'en')).toEqual(['chronic-pain-self-hypnosis-audio']);
+    expect(searchIds('migraine injection', 'fr')).toEqual(['migraine-cgrp-injections']);
+    expect(searchIds('eptinezumab hospital', 'en')).toEqual(['migraine-eptinezumab-hospital']);
+    expect(searchIds('migraine gépants', 'fr')).toEqual(['migraine-gepants-indications']);
+    expect(searchIds('AQUIPTA', 'fr')).toEqual([
+      'migraine-atogepant-coverage',
+      'migraine-gepants-indications',
+    ]);
   });
 
   it('separates postpartum assessment, breastfeeding and post-chemotherapy options', () => {
@@ -707,7 +742,12 @@ describe('Clinical decisions', () => {
     const lumbar = searchIds('lombalgie', 'fr', 'back-pain');
     expect(lumbar).toContain('back-pain-imaging');
     expect(searchIds(term, 'en', 'back-pain')).toEqual(lumbar);
-    expect(searchIds(term, 'en')).toEqual([...lumbar, 'chronic-pain-opioids-start']);
+    // The audio decision discusses a trial in veterans with chronic low back pain.
+    expect(searchIds(term, 'en')).toEqual([
+      ...lumbar,
+      'chronic-pain-opioids-start',
+      'chronic-pain-self-hypnosis-audio',
+    ]);
     expect(searchIds('low back pain opioids', 'en')).toEqual(['chronic-pain-opioids-start']);
     expect(searchIds('knee low intensity exercise', 'en')).toContain('chronic-pain-knee-exercise');
   });

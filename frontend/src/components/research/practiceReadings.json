@@ -16926,6 +16926,307 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "b9bdb99a19ded3bb5bbe9edb47166dfc8c7004f2b41bc25d14889ec146d3661a"
+    },
+    {
+      "id": "migraine-cgrp-injections",
+      "area": "migraine",
+      "need": "adapt",
+      "question": {
+        "fr": "Un anticorps anti-CGRP pour prévenir la migraine est-il remboursé en pharmacie en France ?",
+        "en": "Does France cover migraine prevention with a CGRP antibody dispensed by a community pharmacy?"
+      },
+      "answer": {
+        "fr": "La base publique française du 30 novembre 2026 classe la seringue unitaire d’AJOVY (frémanezumab) et le stylo unitaire d’EMGALITY (galcanézumab) comme non remboursables en officine. La SFEMC envisage ces anticorps en première intention dès quatre jours de migraine par mois chez l’adulte. Les avis favorables de la HAS visent la migraine sévère avec au moins huit jours de migraine par mois, échec d’au moins deux traitements de fond et absence d’atteinte cardiovasculaire.",
+        "en": "France’s public database dated 30 November 2026 lists the single AJOVY syringe (fremanezumab) and single EMGALITY pen (galcanezumab) as non-reimbursable in community pharmacies. The French Headache Society considers these antibodies a first-line option for adults with at least four migraine days a month. Favourable French health authority (HAS) opinions concern severe migraine with at least eight monthly migraine days, at least two failed preventive treatments and no cardiovascular disease."
+      },
+      "action": {
+        "fr": "Vérifier la présentation et l’ordonnance. La prescription est réservée aux neurologues et aux services de neurologie.",
+        "en": "Check the pack and prescription. Only neurologists and neurology departments may prescribe these products."
+      },
+      "caution": {
+        "fr": "L’agrément pour les collectivités ne garantit ni remboursement en ville ni prise en charge hospitalière individuelle.",
+        "en": "Approval for use by public institutions guarantees neither community pharmacy reimbursement nor individual hospital coverage."
+      },
+      "sources": [
+        {
+          "title": "SFEMC · Position sur la migraine",
+          "url": "https://sfemc.fr/wp-content/uploads/2025/02/moisset-position-paper-revue-neurol-2024.pdf#page=2",
+          "edition": "2024",
+          "locator": {
+            "fr": "PDF p. 2, anticorps anti-CGRP · Position de première intention et distinction avec la prise en charge",
+            "en": "PDF p. 2, CGRP antibodies · First-line option and distinction from coverage"
+          }
+        },
+        {
+          "title": "HAS · AJOVY, avis CT-21047",
+          "url": "https://www.has-sante.fr/jcms/p_3601431/fr/ajovy-fremanezumab-migraine",
+          "edition": "2025",
+          "locator": {
+            "fr": "9 avril · L’essentiel, critères de l’avis favorable et antécédents cardiovasculaires",
+            "en": "9 April · Key points, scope of favourable opinion and cardiovascular history"
+          }
+        },
+        {
+          "title": "HAS · EMGALITY, avis CT-18378",
+          "url": "https://www.has-sante.fr/jcms/p_3191463/fr/emgality-galcanezumab",
+          "edition": "2020",
+          "locator": {
+            "fr": "24 juin · Première évaluation, avis favorable et défavorable selon l’indication",
+            "en": "24 June · Initial assessment, favourable and unfavourable opinions by indication"
+          }
+        },
+        {
+          "title": "Base publique des médicaments · AJOVY 225 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/68696906/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "30 novembre · Présentations, 1 seringue, CIP 34009 301 745 9 3. Conditions de prescription et de délivrance",
+            "en": "30 November · Presentations, 1 syringe, CIP 34009 301 745 9 3. Prescribing and dispensing restrictions"
+          }
+        },
+        {
+          "title": "Base publique des médicaments · EMGALITY 120 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69972332/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "30 novembre · Présentations, 1 stylo, CIP 34009 301 704 5 8. Conditions de prescription et de délivrance",
+            "en": "30 November · Presentations, 1 pen, CIP 34009 301 704 5 8. Prescribing and dispensing restrictions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "ae77bb338bec9609ba89db626a4c525acf9029927bfff6eb6ceb5957c73aded9"
+    },
+    {
+      "id": "migraine-eptinezumab-hospital",
+      "area": "migraine",
+      "need": "refer",
+      "question": {
+        "fr": "Migraine sévère chez l’adulte, que vérifier avant d’adresser à l’hôpital pour une perfusion d’eptinezumab en France ?",
+        "en": "Before referring an adult with severe migraine to hospital in France for eptinezumab infusions, what should a GP check?"
+      },
+      "answer": {
+        "fr": "Le flacon de VYEPTI 100 mg, anticorps anti-CGRP préventif, est réservé à l’hôpital sur prescription en neurologie. L’autorisation européenne vise les adultes ayant au moins quatre jours de migraine par mois. L’arrêté français restreint la prise en charge.",
+        "en": "The 100 mg vial of VYEPTI, a preventive CGRP antibody, is for hospital use only on a neurology prescription. EU authorisation covers adults with at least four migraine days a month. The French order narrows the scope of coverage."
+      },
+      "action": {
+        "fr": "Documenter les critères de prise en charge en collectivité. L’arrêté du 9 janvier 2023 exige une migraine sévère avec au moins huit jours de migraine par mois, l’échec d’au moins deux traitements de fond et l’absence d’atteinte cardiovasculaire.",
+        "en": "Document the criteria for coverage in public institutions. The 9 January 2023 order requires severe migraine with at least eight migraine days a month, failure of at least two preventive treatments and no cardiovascular disease."
+      },
+      "caution": {
+        "fr": "Le 30 novembre 2026, la base publique affiche « non remboursable » et « agréée aux collectivités » pour cette présentation. Confirmer sa prise en charge avec l’hôpital.",
+        "en": "On 30 November 2026, the public database listed this pack as both “non-reimbursable” and “approved for public institutions”. Confirm coverage with the hospital."
+      },
+      "sources": [
+        {
+          "title": "EMA · VYEPTI, RCP",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/vyepti-epar-product-information_en.pdf#page=2",
+          "edition": "2026",
+          "locator": {
+            "fr": "Annexe I p. 2, § 4.1 · Prévention chez l’adulte, seuil de l’autorisation. RCP en anglais consulté en décembre",
+            "en": "Annex I p. 2, section 4.1 · Adult prevention and authorised threshold. English product information checked in December"
+          }
+        },
+        {
+          "title": "Journal officiel · Arrêté du 9 janvier 2023, SPRS2236106A",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000046972209",
+          "edition": "2023",
+          "locator": {
+            "fr": "12 janvier · Annexe, indication prise en charge et tableau VYEPTI 100 mg, 1 flacon, CIP 34009 550 875 4 0",
+            "en": "12 January · Annex, covered indication and VYEPTI 100 mg table, 1 vial, CIP 34009 550 875 4 0"
+          }
+        },
+        {
+          "title": "HAS · VYEPTI, avis CT-19851",
+          "url": "https://www.has-sante.fr/jcms/p_3382726/fr/vyepti-eptinezumab",
+          "edition": "2022",
+          "locator": {
+            "fr": "5 octobre · L’essentiel et place dans la stratégie thérapeutique, limites cardiovasculaires",
+            "en": "5 October · Key points and place in therapy, cardiovascular exclusions"
+          }
+        },
+        {
+          "title": "Base publique des médicaments · VYEPTI 100 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64842858/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "30 novembre · Présentations, 1 flacon de 1 mL, CIP 34009 550 875 4 0. Conditions de prescription et de délivrance, usage hospitalier",
+            "en": "30 November · Presentations, 1 vial of 1 mL, CIP 34009 550 875 4 0. Prescribing and dispensing restrictions, hospital use"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "1e58b26d344d42c6f50fbfff9c3324d6bf477603b622265c295100d5b3350cac"
+    },
+    {
+      "id": "migraine-gepants-indications",
+      "area": "migraine",
+      "need": "treat",
+      "question": {
+        "fr": "Chez l’adulte en France, l’atogépant et le rimégépant servent-ils à traiter la crise de migraine ou à la prévenir ?",
+        "en": "In adults in France, are atogepant and rimegepant used to treat migraine attacks or prevent them?"
+      },
+      "answer": {
+        "fr": "Ces deux gépants sont autorisés dans l’Union européenne pour la crise avec ou sans aura et pour la prévention. Les critères préventifs diffèrent.",
+        "en": "Both gepants are authorised in the European Union for acute migraine with or without aura and for prevention. Prevention criteria differ."
+      },
+      "action": {
+        "fr": "Distinguer jours et crises dans l’agenda. Pour prévenir les migraines, AQUIPTA (atogépant) vise au moins quatre jours de migraine par mois. VYDURA (rimégépant) vise la migraine épisodique avec au moins quatre crises par mois.",
+        "en": "Distinguish days from attacks in the diary. For prevention, AQUIPTA (atogepant) requires at least four migraine days a month. VYDURA (rimegepant) is indicated for episodic migraine with at least four attacks a month."
+      },
+      "caution": {
+        "fr": "L’avis HAS de 2023 sur AQUIPTA concernait la prévention. Au 30 novembre 2026, la base française classe comme non remboursables les boîtes de 28 comprimés d’AQUIPTA 60 mg et de 2 ou 8 lyophilisats de VYDURA 75 mg. Revérifier chaque boîte.",
+        "en": "The 2023 French HAS opinion on AQUIPTA concerned prevention. On 30 November 2026, the French database listed AQUIPTA 60 mg packs of 28 and VYDURA 75 mg packs of 2 or 8 as non-reimbursable. Recheck each pack."
+      },
+      "sources": [
+        {
+          "title": "EMA · AQUIPTA, RCP",
+          "url": "https://www.ema.europa.eu/fr/documents/product-information/aquipta-epar-product-information_fr.pdf#page=2",
+          "edition": "2026",
+          "locator": {
+            "fr": "Annexe I p. 2, § 4.1 · Version consultée le 29 décembre, crise et prévention, jours de migraine",
+            "en": "Annex I p. 2, section 4.1 · Checked 29 December, acute and preventive indications, migraine days"
+          }
+        },
+        {
+          "title": "EMA · VYDURA, RCP",
+          "url": "https://www.ema.europa.eu/fr/documents/product-information/vydura-epar-product-information_fr.pdf#page=2",
+          "edition": "2026",
+          "locator": {
+            "fr": "Annexe I p. 2, § 4.1 · Version consultée le 29 décembre, crise et prévention de la migraine épisodique, nombre de crises",
+            "en": "Annex I p. 2, section 4.1 · Checked 29 December, acute treatment and prevention of episodic migraine, number of attacks"
+          }
+        },
+        {
+          "title": "HAS · AQUIPTA, avis CT-20443",
+          "url": "https://www.has-sante.fr/upload/docs/evamed/CT-20443_AQUIPTA_PIC_INS_AvisDef_CT20443.pdf#page=4",
+          "edition": "2023",
+          "locator": {
+            "fr": "6 décembre · p. 4, indication évaluée, prévention et périmètre demandé",
+            "en": "6 December · p. 4, indication assessed, prevention and requested coverage"
+          }
+        },
+        {
+          "title": "Base publique des médicaments · AQUIPTA 60 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/69498539/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "30 novembre · Présentations, 28 comprimés, CIP 34009 302 768 4 6",
+            "en": "30 November · Presentations, 28 tablets, CIP 34009 302 768 4 6"
+          }
+        },
+        {
+          "title": "Base publique des médicaments · VYDURA 75 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/65899221/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "30 novembre · Présentations, 2 lyophilisats, CIP 34009 302 604 5 6 et 8 lyophilisats, CIP 34009 302 604 7 0",
+            "en": "30 November · Presentations, 2 oral lyophilisates, CIP 34009 302 604 5 6 and 8 oral lyophilisates, CIP 34009 302 604 7 0"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "d5de0c6bedb3cb57c7079d8f450a27e6b33c522d34d4a19e1a784afbdd7b2a29"
+    },
+    {
+      "id": "chronic-pain-home-self-hypnosis",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Douleur chronique primaire chez l’adulte, comment préparer et suivre l’autohypnose à domicile ?",
+        "en": "How can adults with chronic primary pain prepare for self-hypnosis at home and review progress?"
+      },
+      "answer": {
+        "fr": "Pour la douleur en général, la SFETD et le CNRD décrivent un apprentissage individuel ou collectif avec un professionnel formé, en complément des soins. Aucun rythme universel ni bénéfice certain ne ressort des sources consultées.",
+        "en": "For pain in general, French organisations SFETD and CNRD describe learning with a trained professional individually or in groups alongside usual care. These sources establish no universal schedule or guaranteed benefit."
+      },
+      "action": {
+        "fr": "Définir ensemble un objectif concret, comme reprendre une activité. Convenir de l’exercice à refaire chez soi. La personne peut refuser une suggestion et interrompre la séance. Au suivi, vérifier si l’activité est devenue plus facile et rediscuter la poursuite.",
+        "en": "Agree on a practical goal, such as resuming an activity. Decide together which exercise to repeat at home. The person can decline suggestions and end the session. At follow-up, check whether the activity has become easier and discuss whether to continue."
+      },
+      "caution": {
+        "fr": "Le NHS gallois déconseille l’hypnothérapie en cas de psychose ou de certains troubles de la personnalité. Pour tout trouble de la personnalité, demander d’abord l’avis du généraliste. Réévaluer si les symptômes changent.",
+        "en": "NHS Wales advises against hypnotherapy in people with psychosis or certain personality disorders. Seek GP advice first for any personality disorder. Reassess if symptoms change."
+      },
+      "sources": [
+        {
+          "title": "SFETD et CNRD · La douleur en questions",
+          "url": "https://www.cnrd.fr/14/page/7946/La_Douleur_En_Questions_Chapitre_5.html",
+          "edition": "2018",
+          "locator": {
+            "fr": "Chapitre 5, méthodes psychocorporelles, apprentissage autonome, intervenants et formation",
+            "en": "Chapter 5, mind–body approaches, learning independent practice, practitioners and training"
+          }
+        },
+        {
+          "title": "NHS 111 Wales · Hypnotherapy",
+          "url": "https://111.wales.nhs.uk/encyclopaedia/h/article/hypnotherapy/",
+          "edition": "2025",
+          "locator": {
+            "fr": "14 mai, « What happens in a hypnotherapy session » et encadré « Important », contrôle et précautions psychiatriques",
+            "en": "14 May, “What happens in a hypnotherapy session” and “Important”, control and psychiatric precautions"
+          }
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK569960/?report=printable",
+          "edition": "2021",
+          "locator": {
+            "fr": "§§ 1.1.17–19 et 1.1.22–23, projet et réévaluation. Argumentaire « Pain education, sleep hygiene and hypnosis » pour la douleur primaire",
+            "en": "§§ 1.1.17–19 and 1.1.22–23, planning and reassessment. Rationale “Pain education, sleep hygiene and hypnosis” for primary pain"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "0078e5da5f810b0d0a6798f418039467b0937624e9ffb1903d4418e4dc410478"
+    },
+    {
+      "id": "chronic-pain-self-hypnosis-audio",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Douleur chronique chez l’adulte, un enregistrement audio suffit-il pour débuter l’autohypnose à domicile ?",
+        "en": "Is an audio recording enough for an adult with chronic pain to start self-hypnosis at home?"
+      },
+      "answer": {
+        "fr": "L’essai de Tan et ses collègues chez 100 anciens militaires souffrant de lombalgie chronique n’a pas testé l’audio seul. Même le programme court associait deux séances d’apprentissage, des enregistrements à domicile et des rappels téléphoniques hebdomadaires.",
+        "en": "The trial by Tan and colleagues in 100 veterans with chronic low back pain did not test recordings alone. Even the short programme combined two training sessions with recordings for home practice and weekly phone reminders."
+      },
+      "action": {
+        "fr": "Demander ce que la personne a déjà appris. Discuter avec un professionnel formé de la place du support dans cet apprentissage, en complément des soins.",
+        "en": "Ask what the person has already learned. Discuss with a trained professional how the recording might support learning alongside usual care."
+      },
+      "caution": {
+        "fr": "Les trois programmes d’hypnose ne différaient pas significativement entre eux. Cela ne prouve pas leur équivalence et ne valide ni l’audio seul ni un nombre de séances pour toutes les douleurs chroniques.",
+        "en": "No significant difference was found between the three hypnosis programmes. This does not establish equivalence or validate audio alone or a set number of sessions for all chronic pain conditions."
+      },
+      "sources": [
+        {
+          "title": "SFETD et CNRD · La douleur en questions",
+          "url": "https://www.cnrd.fr/14/page/7946/La_Douleur_En_Questions_Chapitre_5.html",
+          "edition": "2018",
+          "locator": {
+            "fr": "Chapitre 5, méthodes psychocorporelles, apprentissage autonome, intervenants et formation",
+            "en": "Chapter 5, mind–body approaches, learning independent practice, practitioners and training"
+          }
+        },
+        {
+          "title": "Tan et al. · European Journal of Pain · PMID 24934738",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24934738/",
+          "edition": "2015",
+          "locator": {
+            "fr": "Vol. 19, p. 271–280, résumé, Methods et Results, trois groupes d’hypnose et un groupe de biofeedback",
+            "en": "Vol. 19, pp. 271–280, abstract, Methods and Results, three hypnosis groups and one biofeedback group"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-29",
+      "revision": "da1fdeae69b185ad2355082904ac5751a232ee21b530ed41d4e9579ae130565a"
     }
   ]
 }
