@@ -3346,10 +3346,15 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   endpoint, timepoint, population and comparator. Recheck the quantitative
   passages flagged in `.temp/pain-ma/audit-corpus-passages-a-verifier.csv`
   as part of PAIN-MA-25.
-- [ ] PAIN-MA-29 `backend/ingestion/pain_meta_20261221/screening.csv:8`
+- [x] PAIN-MA-29 `backend/ingestion/pain_meta_20261221/screening.csv:8`
   For PMID 43194491, classify the neutral comparisons for serious adverse
   events and treatment discontinuation as safety outcomes with placebo
   rather than treatment effects on those outcomes.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-30
+  - 2ea86c86 (serious adverse events) and 2f609f5b (treatment discontinuation): treats neutral -> causes contradicts
+    (no difference versus placebo); serious kept as `subgroup.target.severity` (no serious-adverse-events entity).
+    New revisions, previous kept, register `.temp/pain-ma/PAIN-MA-29b/register.json`. Rolled-back preview 2/0,
+    demo backup `hyphagraph-20261229T232324Z-pre-pain-ma-29.dump`, read back, readings warmed.
 - [x] PAIN-MA-30 Completed case-by-case source review of the 45 ungrounded
   citations identified in PAIN-MA-27. Confirmed all still active across seven
   sources and recorded source passages and proposed scope, comparator,
