@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { discoveryOrigin, discoverySelection, publicReadingParams } from '../discoveryLinks';
+import {
+  clinicalListOrigin,
+  discoveryOrigin,
+  discoverySelection,
+  publicReadingParams,
+} from '../discoveryLinks';
 import { physicianQuery } from '../guidanceNavigation';
 import { topicQuery, topicReturn } from '../topicNavigation';
 
@@ -13,6 +18,52 @@ const selection = {
 const privateKeys = { review: 'secret', prepare: 'secret', work: '1', resume: 'private' };
 
 describe('Public discovery links', () => {
+  const practice = {
+    mode: 'physician',
+    area: 'endometriosis',
+    goal: 'practice',
+    first: 'need',
+    facet: 'endometriosis-pain-treatment',
+  };
+  const topic = { ...practice, topic: 'hormonal-suppression' };
+  it.each([
+    'mode=physician&area=endometriosis&goal=practice&facet=treat&clinicalLevel=focused',
+    'mode=physician&q=period+pain&clinicalTheme=endometriosis',
+    'mode=physician&q=pelvic+pain',
+  ])('keeps only the public list and scroll key on a study round trip from %s', (clinicalList) => {
+    const state = {
+      clinicalList: clinicalList + '&review=private&resume=private',
+      clinicalSource: 'list-entry',
+      ...privateKeys,
+    };
+    const card = new URLSearchParams(practice);
+    const study = new URLSearchParams(topic);
+    const forward = clinicalListOrigin(card, state);
+    expect(forward).toEqual({ clinicalList, clinicalSource: 'list-entry' });
+    expect(clinicalListOrigin(study, forward)).toEqual(forward);
+    expect(Object.fromEntries(study)).toEqual(topic);
+    expect(Object.fromEntries(card)).toEqual(practice);
+  });
+
+  it('does not infer a list on direct, unrelated or circular navigation', () => {
+    const study = new URLSearchParams(topic);
+    const state = { clinicalList: 'mode=physician&goal=practice' };
+    expect(clinicalListOrigin(study, null)).toBeUndefined();
+    expect(clinicalListOrigin(study, { clinicalList: study.toString() })).toBeUndefined();
+    expect(
+      clinicalListOrigin(study, { clinicalList: new URLSearchParams(practice).toString() }),
+    ).toBeUndefined();
+    expect(
+      clinicalListOrigin(new URLSearchParams({ ...topic, mode: 'research' }), state),
+    ).toBeUndefined();
+    expect(
+      clinicalListOrigin(new URLSearchParams({ ...topic, goal: 'consultation' }), state),
+    ).toBeUndefined();
+    expect(
+      clinicalListOrigin(new URLSearchParams('mode=physician&topic=pain'), state),
+    ).toBeUndefined();
+  });
+
   it('distinguishes an open catalogue from a closed one and accepts only need-first order', () => {
     expect(discoverySelection(new URLSearchParams('catalog=&first=need'))).toEqual({
       catalog: '',

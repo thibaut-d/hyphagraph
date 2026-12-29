@@ -1,6 +1,6 @@
 import { ConsultationMatches } from '../components/research/ConsultationGuide';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
@@ -37,6 +37,7 @@ import { PhysicianPathways } from '../components/research/PhysicianPathways';
 import { physicianSelection } from '../components/research/physicianLinks';
 import { DiscoveryGuide } from '../components/research/DiscoveryGuide';
 import {
+  clinicalListOrigin,
   discoverySelection,
   listSelection,
   searchRouteKey,
@@ -94,6 +95,7 @@ function ResearchHome() {
   const { user } = useAuthContext();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
+  const clinicalOrigin = clinicalListOrigin(params, useLocation().state);
   const query = params.get('q') ?? '';
   const physician = params.get('mode') === 'physician';
   const inPathway = params.has('care') || params.has('published');
@@ -273,7 +275,12 @@ function ResearchHome() {
       ...(!physician ? { view: 'question' } : {}),
     });
     return (
-      <RouterLink key={study.slug} to={'/?' + link} onClick={chooseLocalResult}>
+      <RouterLink
+        key={study.slug}
+        to={'/?' + link}
+        state={!term && !catalogueOpen ? clinicalOrigin : undefined}
+        onClick={chooseLocalResult}
+      >
         <span>
           {explanation ? (
             <>

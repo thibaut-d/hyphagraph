@@ -3,7 +3,7 @@ import { DocumentMemory, type Snapshot } from './documentMemory';
 import { QuestionGraph } from './QuestionGraph';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { physicianSelection } from './physicianLinks';
-import { discoveryOrigin, publicReadingParams } from './discoveryLinks';
+import { clinicalListOrigin, discoveryOrigin, publicReadingParams } from './discoveryLinks';
 import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import {
@@ -60,6 +60,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   const [params] = useSearchParams();
   const q = params.get('q');
   const discovery = discoveryOrigin(params);
+  const clinicalOrigin = clinicalListOrigin(params, useLocation().state);
   const researchDetail =
     params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
   // Start the one matching bundle alongside the API. UUID search results and
@@ -105,6 +106,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
         <Stack direction="row" justifyContent="space-between" flexWrap="wrap">
           <Button
             component={RouterLink}
+            state={clinicalOrigin}
             to={
               '/?' +
               new URLSearchParams({

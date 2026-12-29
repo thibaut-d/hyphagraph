@@ -39,6 +39,38 @@ export function discoveryOrigin(params: URLSearchParams) {
   return { ...(q ? { q } : {}), ...selection };
 }
 
+// A study reached from a practice card is a detour. Its public URL identifies
+// the card, while the originating list and its scroll key stay in router state.
+export function clinicalListOrigin(
+  params: URLSearchParams,
+  state?: { clinicalList?: unknown; clinicalSource?: unknown } | null,
+) {
+  if (
+    params.get('mode') !== 'physician' ||
+    params.get('goal') !== 'practice' ||
+    !params.get('area') ||
+    !params.get('facet') ||
+    typeof state?.clinicalList !== 'string'
+  )
+    return;
+  const list = new URLSearchParams(state.clinicalList);
+  if (
+    list.get('mode') !== 'physician' ||
+    list.has('topic') ||
+    list.get('facet') === params.get('facet')
+  )
+    return;
+  const q = list.get('q');
+  return {
+    clinicalList: new URLSearchParams({
+      mode: 'physician',
+      ...(q ? { q } : {}),
+      ...discoverySelection(list),
+    }).toString(),
+    ...(typeof state.clinicalSource === 'string' ? { clinicalSource: state.clinicalSource } : {}),
+  };
+}
+
 // Keep the public reading in place when changing space or exploring a branch.
 // In particular, a private work or review URL must not become a discovery link.
 export function publicReadingParams(params: URLSearchParams) {
