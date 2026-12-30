@@ -3997,6 +3997,14 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     and Table S6 disagree, the table interval crosses zero); 41327644 61372f61 increases_risk -> causes contradicts;
     41491769 b4db8cb0 and e7efeedc -> supports with the full-text intervals in the note, 6deeb3cf note only. Rolled-back
     preview 19/0, demo backup `hyphagraph-20261229T235537Z-pre-pain-ma-321.dump`, read back, readings warmed.
+- [x] PAIN-MA-325 Harmonize treatment harms coded `increases_risk` to the `causes` convention.
+  - Owner: Claude Code (Opus 5.5), session PAIN-MA | Status: done 2026-12-30
+  - 85 admitted relations with a drug or treatment agent and an adverse-event target (adverse events, withdrawals or
+    discontinuation, named side effects) re-encoded as `causes`: 39 supports, 35 no difference -> contradicts, 11
+    uncertain. Observational exposures (pregnancy exposures, opioid or cannabis epidemiology, antibiotics and IBS,
+    smoking) keep `increases_risk` as risk factors. New revisions, previous kept, register
+    `.temp/pain-ma/PAIN-MA-325/register.json`. Rolled-back preview 85/0, demo backup
+    `hyphagraph-20261230T121713Z-pre-pain-ma-325.dump`, read back, readings warmed.
 - [x] PAIN-MA-90 `.temp/pain-ma/PAIN-MA-75/verifie.csv:2` PMID 42609299 reports
   conflicting contrasts. The Results text cites values that Supplementary League Table
   S5.1 places in other cells: it attributes Moxibustion+Cupping vs CT MD −1.05 (−2.07, −0.03)
