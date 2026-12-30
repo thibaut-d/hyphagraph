@@ -12445,6 +12445,16 @@
         "position": 1,
         "start": 338
       },
+      "bdce24ac648ad1e9c947343d64316c3ea43de033e4e90ae6cc0bc3ad67a6f491": {
+        "block": "sec3dot3dot1-healthcare-10-00132",
+        "excerpt_sha256": "bb07f66f734c6982d974fccc81c60355c9c123f0b2fcfdba3b7955f23e6bb922",
+        "kind": "paragraph",
+        "label": "3.3.1. BASDAI",
+        "length": 164,
+        "note_start": 142,
+        "position": 1,
+        "start": 173
+      },
       "ebb0dbeb0f0c2a73cb3504235c80bd6447396ae0cfc264ecb2f5c84811fd789f": {
         "block": "sec3dot3dot1-healthcare-10-00132",
         "excerpt_sha256": "bb07f66f734c6982d974fccc81c60355c9c123f0b2fcfdba3b7955f23e6bb922",
@@ -12526,6 +12536,19 @@
         "note_start": 92,
         "position": 2,
         "start": 294
+      },
+      "cc941849042757e8b92ca946950ce84549b9102466050421782fdffa69543f66": {
+        "block": "t0002",
+        "column": 4,
+        "column_label": "Effect Size SMD (95% CI)",
+        "excerpt_sha256": "f6de5d2d755018a275d3c788eb61f5da72c9ae622be3182efd620dc804d4c308",
+        "kind": "row",
+        "label": "Table 2",
+        "length": 52,
+        "note_start": 129,
+        "position": 9,
+        "preceding_label": "Latest follow-up",
+        "start": 0
       },
       "ed42f7fda1fe7fb14ca13857ba4899440cb713aafc145768a7e7d73e21ad9f74": {
         "block": "s0003-s2004-s3002",
@@ -13416,6 +13439,15 @@
         "note_start": 277,
         "position": 1,
         "start": 193
+      },
+      "e0c685f0a71476fe0a83b29ed60b575264ca974f254cd508020ee80852821c69": {
+        "block": "sec3dot4-brainsci-12-00570",
+        "excerpt_sha256": "fd49ac3dd3d4e62eb0a9fa53b10dd3e67938b193bbde27dadc97310deb468757",
+        "kind": "paragraph",
+        "length": 209,
+        "note_start": 278,
+        "position": 1,
+        "start": 194
       },
       "f60023bdc375e6a2319f3d6b8b36624ade8a84539aadc69ae9624793a219ecde": {
         "block": "sec3dot4-brainsci-12-00570",

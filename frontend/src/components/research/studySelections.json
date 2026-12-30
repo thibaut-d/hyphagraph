@@ -15,14 +15,14 @@
         "en": "At treatment end, mean pain was lower with acupuncture than with sham acupuncture. At the last follow-up, the difference still favoured acupuncture over controls but depended on which trials were included."
       },
       "limits": {
-        "fr": "Échéance à relire dans le graphe. Les essais comptent le suivi depuis la première ou la dernière séance. Ces deux revues ne permettent pas de conclure à un effet maintenu pendant un an.",
-        "en": "The graph’s timing needs review. Trials counted follow-up from either the first or the last session. These two reviews cannot establish a sustained one-year benefit."
+        "fr": "Selon les essais, le suivi est compté depuis la première ou la dernière séance. Ces deux revues ne permettent pas de conclure à un effet maintenu pendant un an.",
+        "en": "Depending on the trial, follow-up was counted from either the first or the last session. These two reviews cannot establish a sustained one-year benefit."
       },
       "results": [
         {
           "claim": "282437f2171d1406",
           "relation": "58b10d30-f3d4-40ba-b533-f1a4ee025d48",
-          "revision": "d09084f7-207d-4367-833d-f5e6b3648cf1",
+          "revision": "7a8038f3-7531-4b85-b099-ad45bee68b1d",
           "source": "13c7e97b-ae41-462d-bfce-156e18107790",
           "sourceRevision": "34226203-773f-41ce-a603-782f8db8fc92",
           "pmid": "35140516",
@@ -142,7 +142,7 @@
         {
           "claim": "a5269183c76795b1",
           "relation": "930b0341-0128-4b67-bae7-8891f1e7aa9b",
-          "revision": "e24a3423-f5f8-4a85-93c8-2009b9e4d47d",
+          "revision": "ce5725a7-482b-4c09-80f7-1953280bac46",
           "source": "681875a4-0814-4fcb-96c1-100796cce272",
           "sourceRevision": "1136b46b-93f0-4edb-8e78-c2fc7e85dd46",
           "pmid": "35624957",
@@ -359,14 +359,14 @@
         "en": "After the programme, the mean disease activity score (BASDAI) was lower than with usual care. The advantage over home exercise remains uncertain."
       },
       "limits": {
-        "fr": "À relire pour les soins habituels. L’article rapporte une différence favorable, alors que le graphe la classe comme neutre et incertaine. Le second résultat ne prouve pas l’équivalence avec les exercices à domicile.",
-        "en": "The usual-care comparison needs review. The article reports a favourable difference, while the graph classifies it as neutral and uncertain. The second finding does not establish equivalence to home exercise."
+        "fr": "Le résumé compte 629 patients (bras d’intervention) et les résultats 1 246 (tous les bras) : les deux chiffres décrivent les mêmes huit essais. La valeur de p imprimée ne correspond pas à l’intervalle, qui reste significatif. Le second résultat ne prouve pas l’équivalence avec les exercices à domicile.",
+        "en": "The abstract counts 629 patients (intervention arms) and the results 1,246 (all arms): both describe the same eight trials. The printed p value does not match the interval, which remains significant. The second finding does not establish equivalence to home exercise."
       },
       "results": [
         {
           "claim": "9a86c04ac3f4c09c",
           "relation": "dd0ffc73-7fa5-4b19-880c-58fa32ec7eb0",
-          "revision": "be8a2e20-a9a9-45d1-b5d5-286b1b7ae5b0",
+          "revision": "421c02fa-df45-4be1-82a5-40eff3582bde",
           "source": "c1bd34e2-b666-4e4e-a57b-33466e0322fd",
           "sourceRevision": "0206800f-2e8e-400e-abfd-a45098dc6b32",
           "pmid": "35052296",
@@ -376,7 +376,7 @@
           "column": null,
           "document": "c19691e804bfecaf384e3a2fe8a960e342a9a82d54d6b80b166105190ef09f18",
           "excerpt": "bb07f66f734c6982d974fccc81c60355c9c123f0b2fcfdba3b7955f23e6bb922",
-          "direction": "neutral",
+          "direction": "supports",
           "author": "Gravaldi",
           "year": "2022",
           "locator": {
@@ -452,7 +452,7 @@
         {
           "claim": "8b38095362284f32",
           "relation": "190b44cb-ec88-41ec-bb15-eff65404baa8",
-          "revision": "7f069635-0631-4dcd-b3f8-52ecaf83575d",
+          "revision": "f886e88a-5273-45fe-9360-55c496036375",
           "source": "07698913-21d4-47ae-a069-8903cae94770",
           "sourceRevision": "dbf17ef6-f9b5-4343-aed5-9c83374cd6c4",
           "pmid": "35345623",
@@ -486,7 +486,7 @@
         {
           "claim": "8b38095362284f32",
           "relation": "5134ec7c-60f5-4578-acce-9c5b5e2bcc37",
-          "revision": "34311fe3-2e5e-41ca-afab-72a9ef4b541b",
+          "revision": "428e3d13-405f-4c74-80ee-9125f87fbaa7",
           "source": "eeb470ca-34c6-4a3e-bc1e-220b8febf76b",
           "sourceRevision": "51ee00d0-e37f-42fc-a352-133bd18615be",
           "pmid": "35010319",
