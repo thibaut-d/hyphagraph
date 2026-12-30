@@ -294,7 +294,7 @@ describe('Clinical decisions', () => {
       expect(searchIds(fr ? 'hors méthadone' : 'excluding methadone', lang, theme))
         .toEqual(['chronic-pain-opioid-increase-review']);
       expect(searchIds(fr ? 'surdose méthadone' : 'methadone overdose', lang, theme))
-        .toEqual(['chronic-pain-methadone-restart']);
+        .toEqual(['chronic-pain-methadone-restart', 'chronic-pain-methadone-benzodiazepine']);
       expect(searchIds(fr ? 'échec diminution opioïde' : 'failed opioid taper', lang, theme)[0])
         .toBe('chronic-pain-opioid-taper-failure');
       expect(searchIds(fr ? 'renouvellement opioïde dépression' : 'opioid renewal depression', lang, theme)[0])
@@ -753,7 +753,12 @@ describe('Clinical decisions', () => {
       .toEqual([prevention]);
     expect(searchIds('fentanyl', lang)).toEqual([
       'chronic-pain-cancer-opioid-overdose',
+      'chronic-pain-fentanyl-patch-transfer',
+      'chronic-pain-fentanyl-patch-ingestion',
+      'chronic-pain-fentanyl-patch-heat',
+      'chronic-pain-fentanyl-patch-change',
       fentanyl,
+      'chronic-pain-fentanyl-switch',
       prevention,
     ]);
     expect(searchIds(fr ? 'fentanyl transmuqueux' : 'transmucosal fentanyl', lang))
@@ -777,7 +782,15 @@ describe('Clinical decisions', () => {
       expect(searchIds(overdose, lang, theme)[0]).toBe(general);
       if (fr) expect(searchIds('surdosage opioïdes', lang, theme)[0]).toBe(general);
       expect(searchIds(overdose + ' cancer', lang, theme)).toEqual([cancer]);
-      expect(searchIds(fr ? 'fentanyl surdosage' : 'fentanyl overdose', lang, theme)).toEqual([cancer]);
+      expect(searchIds(fr ? 'fentanyl surdosage' : 'fentanyl overdose', lang, theme)).toEqual(
+        fr ? [cancer] : [
+          cancer,
+          'chronic-pain-fentanyl-patch-transfer',
+          'chronic-pain-fentanyl-patch-ingestion',
+          'chronic-pain-fentanyl-patch-heat',
+          'chronic-pain-fentanyl-patch-change',
+        ],
+      );
       const outside = searchIds(fr ? 'surdose opioïdes hors cancer' : 'opioid overdose non-cancer', lang, theme);
       expect(outside[0]).toBe(general);
       expect(outside).not.toContain(cancer);
@@ -803,9 +816,13 @@ describe('Clinical decisions', () => {
     for (const theme of ['', 'chronic-pain']) {
       const match = (term: string) => searchIds(term, lang, theme);
       const alerts = fr
-        ? ['surdosage codéine enfant', 'enfant opioïdes intoxication', 'codéine ingestion enfant']
-        : ['opioid overdose child', 'child codeine overdose', 'child codeine ingestion'];
+        ? ['surdosage codéine enfant', 'codéine ingestion enfant']
+        : ['child codeine overdose', 'child codeine ingestion'];
       for (const term of alerts) expect(match(term)).toEqual([ingestion]);
+      expect(match(fr ? 'enfant opioïdes intoxication' : 'opioid overdose child')).toEqual([
+        ingestion,
+        'chronic-pain-fentanyl-patch-ingestion',
+      ]);
       expect(match(fr ? 'tramadol ingestion enfant' : 'child tramadol ingestion'))
         .toEqual([ingestion, drops]);
       expect(match(fr ? 'surdosage tramadol enfant' : 'child tramadol overdose'))
@@ -824,6 +841,65 @@ describe('Clinical decisions', () => {
     }
   });
 
+  it.each(['fr', 'en'] as const)('distinguishes patch transfer, excess, heat and missed changes in %s', (lang) => {
+    const fr = lang === 'fr';
+    const transfer = 'chronic-pain-fentanyl-patch-transfer';
+    const heat = 'chronic-pain-fentanyl-patch-heat';
+    const change = 'chronic-pain-fentanyl-patch-change';
+    const ingestion = 'chronic-pain-child-opioid-ingestion';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (term: string) => searchIds(term, lang, theme);
+      const mouth = 'chronic-pain-fentanyl-patch-ingestion';
+      const contact = fr
+        ? ['patch collé enfant', 'patch sur un proche']
+        : ['patch stuck child', 'patch on relative'];
+      for (const term of contact) expect(match(term)).toEqual([transfer]);
+      const both = fr
+        ? ['intoxication patch enfant', 'enfant patch fentanyl', 'bébé patch fentanyl', 'nourrisson patch']
+        : ['child patch poisoning', 'child fentanyl patch', 'baby fentanyl patch', 'infant fentanyl patch'];
+      for (const term of both) expect(match(term)).toEqual([transfer, mouth]);
+      const oral = fr
+        ? ['patch avalé', 'patch mis à la bouche', 'bébé a avalé un patch', 'nourrisson a léché un patch', 'patch mâché']
+        : ['swallowed patch', 'patch in mouth', 'baby swallowed patch', 'child licked patch', 'chewed patch'];
+      for (const term of oral) expect(match(term)).toEqual([mouth]);
+      expect(match(fr ? 'enfant codéine avalée' : 'child swallowed codeine')).toEqual([ingestion]);
+      expect(match(fr ? 'fièvre patch' : 'fever patch')).toEqual([heat]);
+      expect(match(fr ? 'bouillotte fentanyl' : 'fentanyl hot water bottle')).toEqual([heat]);
+      expect(match(fr ? 'trop de patchs' : 'too many patches')).toEqual([change]);
+      expect(match(fr ? 'changer patch' : 'change patch')).toEqual([change]);
+      expect(match(fr ? 'patch fentanyl oubli' : 'missed patch change')).toEqual([change]);
+      expect(match(fr ? 'patch fentanyl' : 'fentanyl patch')).toEqual([transfer, mouth, heat, change]);
+      expect(match(fr ? 'codéine ingestion enfant' : 'child codeine ingestion')).toEqual([ingestion]);
+      expect(match(fr ? 'patch enfant avalé' : 'child swallowed patch')).toEqual([mouth]);
+      expect(match('ACTIQ ABSTRAL')).toEqual([
+        'chronic-pain-fentanyl-switch',
+        'chronic-pain-cancer-transmucosal-fentanyl',
+      ]);
+    }
+  });
+
+  it.each(['fr', 'en'] as const)('puts emergency instructions first for respiratory symptoms with opioids in %s', (lang) => {
+    const fr = lang === 'fr';
+    const general = 'chronic-pain-opioid-overdose';
+    const cancer = 'chronic-pain-cancer-opioid-overdose';
+    const restart = 'chronic-pain-methadone-restart';
+    const combination = 'chronic-pain-methadone-benzodiazepine';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (term: string) => searchIds(term, lang, theme);
+      const signs = fr
+        ? ['opioïdes respiration lente', 'opioïdes respiration ralentie', 'opioïdes urgence respiratoire']
+        : ['opioids slow breathing', 'opioids slowed breathing', 'opioid respiratory emergency'];
+      for (const term of signs) expect(match(term).slice(0, 2)).toEqual([general, cancer]);
+      expect(match(fr ? 'surdosage méthadone' : 'methadone overdose')).toEqual([restart, combination]);
+      expect(match(fr ? 'méthadone respiration ralentie' : 'methadone slowed breathing')).toEqual([
+        restart,
+        combination,
+      ]);
+      expect(match(fr ? 'méthadone benzodiazépine' : 'methadone benzodiazepine')).toEqual([combination]);
+      expect(match(fr ? 'cancer surdose opioïdes' : 'cancer opioid overdose')).toEqual([cancer]);
+    }
+  });
+
   it.each(['fr', 'en'] as const)('prioritises overdose and keeps the alert pathway accessible in %s', (lang) => {
     const fr = lang === 'fr';
     const general = 'chronic-pain-opioid-overdose';
@@ -835,7 +911,12 @@ describe('Clinical decisions', () => {
       expect(searchIds(fr ? 'intoxication opioïdes cancer' : 'opioid poisoning cancer', lang, theme))
         .toEqual([cancer]);
       expect(searchIds(fr ? 'intoxication opioïdes' : 'opioid poisoning', lang, theme))
-        .toEqual([general, cancer, 'chronic-pain-child-opioid-ingestion']);
+        .toEqual([
+          general,
+          cancer,
+          'chronic-pain-child-opioid-ingestion',
+          ...(fr ? ['chronic-pain-fentanyl-patch-ingestion'] : []),
+        ]);
       expect(searchIds(fr ? 'alertes à distance' : 'remote alerts', lang, theme))
         .toEqual(['chronic-pain-remote-alert']);
       expect(searchIds(fr ? 'avis à distance' : 'remote advice', lang, theme))

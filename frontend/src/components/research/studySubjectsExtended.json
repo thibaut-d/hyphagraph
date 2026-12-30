@@ -3088,5 +3088,45 @@
     "fr": "Rhumatologie · Usage déclaré du cannabis",
     "en": "Rheumatic diseases · Reported cannabis use",
     "aliases": "Nicolas Authier Guillouard cannabis consommation déclarée usage actuel rhumatologie maladies rhumatismales méta-analyse reported use current cannabis use rheumatology rheumatic diseases meta-analysis"
+  },
+  "transmucosal-fentanyl": {
+    "fr": "Fentanyl transmuqueux · Prescriptions hors autorisation",
+    "en": "Transmucosal fentanyl · Off-label prescribing",
+    "aliases": "Nicolas Authier Virginie Guastella fentanyl transmuqueux libération immédiate France 2019 hors AMM cancer généralistes TIRF transmucosal immediate-release fentanyl cancer off-label prescribing general practitioners"
+  },
+  "opioid-analgesic-prescription": {
+    "fr": "Substitution · Prescription d’un opioïde antalgique",
+    "en": "Opioid agonist treatment · Opioid analgesic prescribing",
+    "aliases": "Nicolas Authier Jessica Delorme douleur chronique hors cancer opioïdes antalgiques prescription traitement de substitution méthadone buprénorphine santé mentale 2015 France chronic non-cancer pain opioid analgesic prescription methadone buprenorphine mental health"
+  },
+  "transdermal-fentanyl": {
+    "fr": "Fentanyl en patch · Usages signalés et intoxications",
+    "en": "Fentanyl patches · Reported use and poisoning",
+    "aliases": "Nicolas Authier Juliana Tournebize fentanyl patch transdermique France addictovigilance intoxications accidentelles involontaires douleur chronique hors cancer 2010 2015 transdermal fentanyl patches safety reports unintentional poisoning chronic non-cancer pain"
+  },
+  "bone-metastatic-cancer": {
+    "fr": "Métastases osseuses · Opioïdes autour du codage des soins palliatifs",
+    "en": "Bone metastases · Opioids around palliative care coding",
+    "aliases": "Nicolas Authier Andréa Tarot métastases osseuses cancer soins palliatifs codage Z515 opioïdes forts avant après prescription France 2012 2016 bone metastases cancer palliative care strong opioid prescriptions before after douleur pain"
+  },
+  "pain-management-training": {
+    "fr": "Rhumatologie · Formation à la douleur et opioïdes forts",
+    "en": "Rheumatology · Pain management training and strong opioids",
+    "aliases": "Nicolas Authier Anne-Priscille Trouvin rhumatologues formation douleur hors cancer évaluation dépistage mésusage France enquête 2015 rheumatologists pain management training misuse screening non-cancer pain survey strong opioids"
+  },
+  "pharmacy-students": {
+    "fr": "Étudiants en pharmacie · Perception du traitement agoniste",
+    "en": "Pharmacy students · Views of opioid agonist treatment",
+    "aliases": "Nicolas Authier David Balayssac pharmacie officine délivrance efficacité étudiants traitement agoniste opioïdes substitution perception enquête 2019 pharmacy students dispensing opioid agonist treatment OAT France survey"
+  },
+  "morphine-sulfate": {
+    "fr": "Substitution · Sulfate de morphine et buprénorphine",
+    "en": "Opioid maintenance · Morphine sulfate and buprenorphine",
+    "aliases": "Nicolas Authier Célian Bertin morphine sulfate hors AMM buprénorphine haut dosage substitution surdose mortalité trouble usage opioïdes France 2012 2014 French cohort off-label opioid agonist treatment high-dose buprenorphine overdose death mortality"
+  },
+  "opioid-overdose": {
+    "fr": "Surdose d’opioïdes · Coprescriptions et hospitalisation",
+    "en": "Opioid overdose · Coprescribing and hospitalisation",
+    "aliases": "Nicolas Authier Célian Bertin surdose opioïdes intoxication coprescription benzodiazépines anxiolytiques prégabaline méthadone buprénorphine morphine trouble usage France 2015 association opioid overdose benzodiazepines anxiolytics pregabalin coprescribing hospital discharge"
   }
 }

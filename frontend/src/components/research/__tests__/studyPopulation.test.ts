@@ -14,7 +14,9 @@ it.each([false, true])('keeps queries about cancer in the right population (%s)'
 
   expect(find('chronic cancer pain')).toEqual([cancer]);
   expect(find('douleur chronique cancer')).toEqual([cancer]);
-  expect(find('opioïdes douleur cancer')).toEqual(['opioid-misuse', cancer]);
+  expect(find('opioïdes douleur cancer')).toEqual(['opioid-misuse', cancer, 'bone-metastatic-cancer']);
+  expect(find('fentanyl cancer')).toEqual(['transmucosal-fentanyl']);
+  expect(find('patch fentanyl hors cancer')).toEqual(['transdermal-fentanyl']);
   expect(find('tramadol codéine cancer')).toEqual([]);
   expect(find('tramadol codéine hors cancer')).toEqual([other]);
   expect(find('tramadol codeine non-cancer')).toEqual([other]);

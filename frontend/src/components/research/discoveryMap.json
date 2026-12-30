@@ -658,5 +658,13 @@
   "strong-opioids": ["chronic-pain", "understanding", "strong-opioid-use"],
   "children": ["chronic-pain", "understanding", "paediatric-analgesics"],
   "alzheimers-disease-and-related-dementias": ["chronic-pain", "understanding", "pain-dementia"],
-  "rheumatic-diseases": ["chronic-pain", "understanding", "rheumatology-cannabis-use"]
+  "rheumatic-diseases": ["chronic-pain", "understanding", "rheumatology-cannabis-use"],
+  "transmucosal-fentanyl": ["chronic-pain", "risks", "tirf-off-label"],
+  "opioid-analgesic-prescription": ["chronic-pain", "understanding", "analgesics-on-oat"],
+  "transdermal-fentanyl": ["chronic-pain", "risks", "patch-alerts"],
+  "bone-metastatic-cancer": ["chronic-pain", "understanding", "palliative-opioids"],
+  "pain-management-training": ["chronic-pain", "understanding", "training-rheumatology"],
+  "pharmacy-students": ["chronic-pain", "understanding", "pharmacy-perception"],
+  "morphine-sulfate": ["chronic-pain", "risks", "morphine-buprenorphine"],
+  "opioid-overdose": ["chronic-pain", "risks", "coprescriptions-overdose"]
 }

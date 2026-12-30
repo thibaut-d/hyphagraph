@@ -107,5 +107,13 @@
   "strong-opioid-use": { "fr": "Évolution du recours aux opioïdes forts", "en": "Trends in strong opioid use" },
   "paediatric-analgesics": { "fr": "Codéine et tramadol chez l’enfant", "en": "Codeine and tramadol in children" },
   "pain-dementia": { "fr": "Douleur et démence", "en": "Pain and dementia" },
-  "rheumatology-cannabis-use": { "fr": "Usage du cannabis en rhumatologie", "en": "Cannabis use in rheumatology" }
+  "rheumatology-cannabis-use": { "fr": "Usage du cannabis en rhumatologie", "en": "Cannabis use in rheumatology" },
+  "tirf-off-label": { "fr": "Prescription hors autorisation du fentanyl transmuqueux", "en": "Off-label transmucosal fentanyl prescribing" },
+  "analgesics-on-oat": { "fr": "Antalgiques opioïdes et traitement de substitution", "en": "Opioid analgesics during opioid agonist treatment" },
+  "patch-alerts": { "fr": "Signalements associés au patch de fentanyl", "en": "Fentanyl patch safety reports" },
+  "palliative-opioids": { "fr": "Métastases osseuses et soins palliatifs", "en": "Bone metastases and palliative care" },
+  "training-rheumatology": { "fr": "Formation des rhumatologues à la douleur", "en": "Pain management training for rheumatologists" },
+  "pharmacy-perception": { "fr": "Regard des étudiants sur la substitution en officine", "en": "Students’ views on opioid agonist treatment in pharmacies" },
+  "morphine-buprenorphine": { "fr": "Sulfate de morphine en substitution", "en": "Morphine sulfate for opioid maintenance" },
+  "coprescriptions-overdose": { "fr": "Coprescriptions et surdose d’opioïdes", "en": "Coprescribing and opioid overdose" }
 }

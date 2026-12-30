@@ -278,7 +278,9 @@ describe('Documentary selections', () => {
     expect(added).toHaveLength(4);
     const latest = studies.filter((_, i) => catalogue()[i].batch === 76);
     expect(latest).toHaveLength(6);
-    const pairs = [...original, ...added, ...latest];
+    const prescribing = studies.filter((_, i) => catalogue()[i].batch === 77);
+    expect(prescribing).toHaveLength(8);
+    const pairs = [...original, ...added, ...latest, ...prescribing];
     expect(
       studies.filter((s) => s.results.every((pin) => pin.anchorOrigin !== 'publication_passage')),
     ).toHaveLength(642);
@@ -288,7 +290,11 @@ describe('Documentary selections', () => {
       );
     }
     const pins = pairs.flatMap((s) => s.results);
-    expect(pins).toHaveLength(36);
+    expect(pins).toHaveLength(52);
+    const newPins = prescribing.flatMap((study) => study.results);
+    expect(new Set(newPins.map((pin) => pin.claim)).size).toBe(16);
+    expect(new Set(newPins.map((pin) => pin.pmid)).size).toBe(8);
+    expect(newPins.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(12);
     const earlier = [...original, ...added].flatMap((study) => study.results);
     expect(new Set(earlier.map((pin) => pin.relation)).size).toBe(24);
     expect(new Set(earlier.map((pin) => pin.claim)).size).toBe(21);
@@ -296,9 +302,9 @@ describe('Documentary selections', () => {
     const prior = original.flatMap((s) => s.results);
     expect(new Set(prior.map((pin) => pin.claim)).size).toBe(14);
     expect(prior.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(5);
-    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(36);
-    expect(new Set(pins.map((pin) => pin.claim)).size).toBe(33);
-    expect(pins.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(17);
+    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(52);
+    expect(new Set(pins.map((pin) => pin.claim)).size).toBe(49);
+    expect(pins.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(29);
     for (const pin of pins) {
       expect(pin.anchorOrigin).toBe('publication_passage');
       expect(pin.doi).toMatch(/^10[.]/);
@@ -347,6 +353,32 @@ describe('Documentary selections', () => {
       ['34948923', 'ijerph-18-13316-t001', 12, 7],
       ['34948923', 'ijerph-18-13316-t001', 15, 7],
     ]);
+  });
+  it('pins the buprenorphine comparisons and separates the two overdose studies', () => {
+    const studies = studyTopics();
+    const results = (slug: string) => studies.find((study) => study.slug === slug)!.results;
+    const morphine = results('morphine-sulfate');
+    expect(morphine.map((pin) => pin.relation)).toEqual([
+      '0c376427-3185-42f3-a98a-5c024295b1ae',
+      '0eaf6e1d-3a2d-45cf-b80f-ed311d7b69be',
+    ]);
+    for (const result of morphine) {
+      expect(result.pmid).toBe('31389036');
+      expect(result.label?.fr).toContain('buprénorphine');
+      expect(result.label?.en).toContain('buprenorphine');
+    }
+    const coprescribing = results('opioid-overdose');
+    for (const result of coprescribing) {
+      expect(result.pmid).toBe('35845444');
+      expect(result.block).toBe('sec17');
+      expect(result.position).toBe(4);
+    }
+    const opioids = results('opioid-analgesic-prescription');
+    expect(opioids.map((pin) => [pin.block, pin.position])).toEqual([
+      ['sec12', 1],
+      ['sec12', 1],
+    ]);
+    expect(opioids[0].start).not.toBe(opioids[1].start);
   });
   // This fixture represents transcription blocks. Direct passages use the publication tests.
   it.each(studyTopics().filter((_, i) => catalogue()[i].batch <= 73))(

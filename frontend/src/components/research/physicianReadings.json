@@ -1827,6 +1827,142 @@
         "fr": "Les deux estimations portent sur des ensembles d’études différents. Un usage déclaré ne permet pas de conclure à un traitement médical, à un bénéfice individuel ou à un arrêt.",
         "en": "The two estimates come from different sets of studies. Reported use alone cannot establish medical treatment, individual benefit or discontinuation."
       }
+    },
+    "transmucosal-fentanyl": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "74d6e3c8b8ed122148adf9fc90bf973032c4336bf25f3bb86af98c752f49a140",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Peut-on déduire de ces chiffres la part des prescriptions de fentanyl transmuqueux hors autorisation chez un généraliste ?",
+        "en": "Do these figures tell us what share of a GP’s transmucosal fentanyl prescriptions were off-label?"
+      },
+      "answer": {
+        "fr": "Non. Le résumé attribue 64,8 % des prescriptions de cette forme à libération immédiate aux généralistes libéraux. Le texte détaillé attribue cette part aux praticiens libéraux, dont 88,7 % de généralistes. Ces proportions portent sur toutes les indications et ne mesurent pas la part hors autorisation chez un généraliste.",
+        "en": "No. The abstract attributes 64.8% of prescriptions for this immediate-release formulation to GPs in private practice. The detailed results attribute that share to all private practitioners, 88.7% of whom were GPs. Both proportions cover all indications and do not measure off-label prescribing within a GP’s practice."
+      },
+      "limits": {
+        "fr": "En France en 2019, le résumé compte 12 031 patients hors autorisation et les résultats détaillés 12 036. Tous deux indiquent 51,8 % des 23 209 patients. Cette analyse de remboursements ne permet pas de juger une prescription individuelle.",
+        "en": "In France in 2019, the abstract counts 12,031 patients with off-label use and the detailed results count 12,036. Both report 51.8% of 23,209 patients. Claims cannot establish whether an individual prescription was appropriate."
+      }
+    },
+    "opioid-analgesic-prescription": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "d660b46b0cd4aae99287dd6dbc7a2d7789f6d3bff60218663cb35f66a6542b2b",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Une prescription d’opioïde contre la douleur était-elle plus fréquente sous méthadone que sous buprénorphine ?",
+        "en": "Was an opioid for pain more often prescribed with methadone than with buprenorphine?"
+      },
+      "answer": {
+        "fr": "Oui, dans cette étude française de 2015 portant sur 8 499 personnes sous substitution avec douleur chronique hors cancer. Les chances relatives de prescription, mesurées par le rapport de cotes ajusté, étaient plus élevées sous méthadone (1,36). Un trouble psychique enregistré était aussi associé à la prescription (1,49).",
+        "en": "Yes, in this 2015 French study of 8,499 people on opioid agonist treatment with chronic non-cancer pain. The adjusted odds of a prescription were higher with methadone (odds ratio 1.36). A recorded mental health disorder was also associated with prescribing (1.49)."
+      },
+      "limits": {
+        "fr": "Ces associations ne permettent ni de choisir un traitement de substitution ni d’estimer la probabilité d’une prescription chez une personne donnée.",
+        "en": "These associations cannot determine the choice of opioid agonist treatment or predict an individual’s probability of receiving a prescription."
+      }
+    },
+    "transdermal-fentanyl": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "0fd8f360258dcd4c09ba9fb9170f9b87b1ed71673266b6de97e2659048cbe137",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Peut-on estimer le risque d’intoxication accidentelle d’un patient portant un patch de fentanyl à partir des cas signalés ?",
+        "en": "Can these reports estimate the risk of accidental poisoning for a patient using a fentanyl patch?"
+      },
+      "answer": {
+        "fr": "Non. Parmi les 147 signalements français de 2010 à 2015, 27 concernaient une intoxication involontaire, grave dans 25 cas. L’usage visait surtout à soulager la douleur dans 74 % des signalements. Dans ce seul groupe, 93 % des personnes étaient traitées pour une douleur chronique hors cancer.",
+        "en": "No. Of 147 French reports from 2010 to 2015, 27 involved unintentional poisoning, serious in 25 cases. Pain relief was the main purpose in 74% of reports. Within that subgroup, 93% of people were treated for chronic non-cancer pain."
+      },
+      "limits": {
+        "fr": "On ignore le nombre total de personnes exposées. Ces signalements ne mesurent ni la fréquence d’intoxication chez les utilisateurs ni le risque propre à un transfert accidentel du patch.",
+        "en": "The total number of people exposed is unknown. These reports cannot measure the frequency of poisoning among users or the specific risk from accidental patch transfer."
+      }
+    },
+    "bone-metastatic-cancer": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "320ce3b44acf138f222d1b956dfb52cafbf24c14d40f41c03188681a261f3f44",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Devant des métastases osseuses, l’absence de prescription d’opioïde fort autour du codage palliatif suffit-elle à conclure que la douleur est insuffisamment traitée ?",
+        "en": "In a patient with bone metastases, does the absence of a strong opioid prescription around palliative care coding establish that pain was undertreated?"
+      },
+      "answer": {
+        "fr": "Non. En France, sur 38 399 patients entre 2012 et 2016, les auteurs ne retrouvaient aucune prescription d’opioïde fort dans les trois mois précédant ou suivant le codage chez 32,0 %. Une prescription figurait seulement après chez 17 %, seulement avant chez 19,8 % et dans les deux périodes chez 31,1 %.",
+        "en": "No. Among 38,399 patients in France from 2012 to 2016, 32.0% had no recorded strong opioid prescription in either three-month period around coding. Prescriptions appeared only after coding in 17%, only before in 19.8% and in both periods in 31.1%."
+      },
+      "limits": {
+        "fr": "Les prescriptions enregistrées ne mesurent ni la douleur ressentie ni son soulagement. Une absence dans ces données ne permet pas de conclure à l’absence de toute prise en charge.",
+        "en": "Recorded prescriptions measure neither pain intensity nor pain relief. A missing prescription in these data does not establish that the patient received no care."
+      }
+    },
+    "pain-management-training": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "5c2f1ca7a329a7c0c6f11670268ecff13c36da815ffcba342a5b8712dcd09cff",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "La formation des rhumatologues permet-elle d’estimer combien de patients éviteront un mésusage d’opioïdes ?",
+        "en": "Can rheumatologists’ training tell us how many patients will avoid opioid misuse?"
+      },
+      "answer": {
+        "fr": "Non. Les rhumatologues formés à la douleur déclaraient plus souvent évaluer la douleur avant de prescrire un opioïde fort et repérer le risque de mésusage au début du traitement. L’enquête ne mesure pas les cas de mésusage évités.",
+        "en": "No. Rheumatologists with pain management training more often reported assessing pain before prescribing a strong opioid and screening for misuse risk at initiation. The survey did not measure cases of misuse prevented."
+      },
+      "limits": {
+        "fr": "Un tiers environ des rhumatologues interrogés en France en 2015 ont répondu. Les pratiques déclarées ne suffisent pas à établir un effet de la formation.",
+        "en": "About a third of rheumatologists surveyed in France in 2015 responded. Self-reported practice cannot establish the effect of training."
+      }
+    },
+    "pharmacy-students": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "8f32809b9f79b1a6296dbc5ef18d8186d7eaac033d698cc05b11963e841a90f8",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Les 46,9 % rapportés par les étudiants en pharmacie mesurent-ils une réponse au traitement de substitution ?",
+        "en": "Does the 46.9% reported by pharmacy students measure response to opioid agonist treatment?"
+      },
+      "answer": {
+        "fr": "Non. C’est la part des étudiants interrogés en France en 2019 qui percevaient le traitement comme efficace. Une autre question portait sur le rôle du pharmacien. Pour 78,9 %, il était normal qu’il délivre ce traitement.",
+        "en": "No. This was the share of students surveyed in France in 2019 who perceived the treatment as effective. Another question concerned the pharmacist’s role. For 78.9%, it was normal for pharmacists to dispense this treatment."
+      },
+      "limits": {
+        "fr": "Les réponses des 1 994 étudiants ne mesurent ni un bénéfice clinique chez des patients ni la fréquence de délivrance dans les officines.",
+        "en": "The 1,994 students’ answers measure neither clinical benefit in patients nor dispensing frequency in pharmacies."
+      }
+    },
+    "morphine-sulfate": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "fb7ebd21ccb28a130c65a95f470cf3fbdb792895efde124ffc6a5a32962997d7",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Peut-on appliquer les estimations de surdose sous sulfate de morphine en substitution à une prescription pour douleur chronique ?",
+        "en": "Do overdose estimates for morphine sulfate as opioid maintenance treatment apply to prescribing for chronic pain?"
+      },
+      "answer": {
+        "fr": "Non. L’étude française excluait la douleur chronique. Chez des personnes traitées pour un trouble de l’usage d’opioïdes, elle a observé davantage de surdoses involontaires et de décès toutes causes dans l’année sous sulfate de morphine hors autorisation que sous buprénorphine haut dosage.",
+        "en": "No. The French study excluded chronic pain. Among people treated for opioid use disorder, it observed more unintentional overdoses and all-cause deaths over one year with off-label morphine sulfate than with high-dose buprenorphine."
+      },
+      "limits": {
+        "fr": "Le traitement n’était pas attribué au hasard. Les estimations ajustées ne permettent ni de prédire le risque individuel ni d’attribuer l’écart au médicament seul.",
+        "en": "Treatment was not randomly assigned. Adjusted estimates cannot predict individual risk or attribute the difference solely to the drug."
+      }
+    },
+    "opioid-overdose": {
+      "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+      "version": "d9b07164fe0969c2167be4cce0a946867405ca4bce87fc51a7fa54fe616f9fba",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Ces données permettent-elles de choisir entre prégabaline et benzodiazépine chez une personne traitée pour un trouble de l’usage d’opioïdes ?",
+        "en": "Can these data guide a choice between pregabalin and a benzodiazepine for someone treated for opioid use disorder?"
+      },
+      "answer": {
+        "fr": "Non. Dans cette étude française de 2015, chaque coprescription était associée à davantage de surdoses involontaires repérées à la sortie d’hospitalisation. Les deux estimations concernent respectivement les benzodiazépines à visée anxiolytique et la prégabaline.",
+        "en": "No. In this 2015 French study, each coprescription was associated with more unintentional overdoses recorded at hospital discharge. The two estimates concern anxiolytic benzodiazepines and pregabalin, respectively."
+      },
+      "limits": {
+        "fr": "Les délivrances à la même date ne confirment pas la prise conjointe. L’étude excluait la douleur chronique. Elle ne permet pas de classer ces médicaments par dangerosité ni de prévoir le risque individuel.",
+        "en": "Dispensing on the same day does not confirm concurrent use. The study excluded chronic pain. It cannot rank these drugs by safety or predict individual risk."
+      }
     }
   }
 }

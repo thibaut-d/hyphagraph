@@ -54,7 +54,7 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-dn4-discordance': 'discordant discordance',
   'chronic-pain-waiting-for-clinic': 'attente centre douleur',
   'chronic-pain-child-opioid-ingestion':
-    'enfants children ingestion accidentelle accidental surdose surdosage intoxication overdose poisoning',
+    'enfants children ingestion avalée accidentelle accidental surdose surdosage intoxication overdose poisoning',
   'chronic-pain-child-codeine-apnoea': 'child apnea',
   'chronic-pain-edol-review': 'usefulness',
   'chronic-pain-child-tens-trial': 'enfant ado adolescent child children teenager neurostimulation',
@@ -65,6 +65,11 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-cancer-flare-timing':
     'ADP BTcP accès paroxystique fin de dose end of dose douleur de fond background pain',
   'chronic-pain-cancer-transmucosal-fentanyl': 'ADP BTcP',
+  'chronic-pain-fentanyl-patch-transfer': 'relative bébé nourrisson baby infant',
+  'chronic-pain-fentanyl-patch-ingestion':
+    'ingestion mâché avalée sucé mis chewed bébé nourrisson baby infant léché licked',
+  'chronic-pain-fentanyl-patch-change':
+    'changement replacement multiple multiples too many patches',
   'chronic-pain-cancer-predictable-procedure': 'ADP BTcP geste prévisible predictable procedure',
   'chronic-pain-diary-gaps': 'incomplet données manquantes incomplete missing data',
   'chronic-pain-home-self-hypnosis': 'auto hypnose à la maison home practice',
@@ -327,6 +332,11 @@ export function PracticeMatches({
   const mixedPain = /^(?:douleurs? mixtes?|mixed pains?)$/.test(query);
   const remoteAlert = /^(?:alertes? a distance|remote alerts?)$/.test(query);
   const opioidContext = /\b(?:opioides?|opioids?|fentanyl|surdosage|surdose|overdose|intoxication|poisoning)\b/.test(query);
+  const respiratorySymptoms =
+    /\b(?:opioides?|opioids?|fentanyl|methadone)\b/.test(query) &&
+    /\b(?:respiration|respiratoir\w*|respiratory|breathing)\b/.test(query);
+  const patch = /\b(?:patchs?|patches)\b/.test(query);
+  const poisoning = /\b(?:surdosage|intoxication|surdose|overdose|poisoning|urgence|emergency)\b/.test(query);
   const painfulPeriods = /\bregles douloureuses\b/.test(phrase);
   const firstVisit = /\bfirst visits?\b/.test(phrase);
   const exclusion = phrase.match(/\b(?:hors grossesse|not pregnant)\b/)?.[0];
@@ -371,11 +381,24 @@ export function PracticeMatches({
           );
         })
       : [];
+    const namedTreatment =
+      (patch && /\bpatch\b/.test(title)) || (methadone && /\bmethadone\b/.test(title));
+    // Keep symptoms tied to a question that gives immediate emergency advice.
+    const urgentResponse =
+      (respiratorySymptoms || poisoning) &&
+      (namedTreatment || /\b(?:surdose|overdose|avale|swallowed)\b/.test(title)) &&
+      /\b(?:appeler|appelez|call)\b[^.?!]*\b(?:15|112)\b/i.test(c.answer[lang]);
     const subject = normal(
       [
         title,
         area,
         decisionTerms[c.id],
+        urgentResponse && respiratorySymptoms
+          ? 'urgence emergency respiration lente ralentie dépression difficultés respiratoires slow slowed breathing respiratory depression problems'
+          : '',
+        urgentResponse && namedTreatment && poisoning
+          ? 'surdosage intoxication poisoning urgence emergency'
+          : '',
         // Only expand screening when the query specifies urine testing.
         urineTest && c.id === 'chronic-pain-buprenorphine-urine-test'
           ? 'dépistage screening'

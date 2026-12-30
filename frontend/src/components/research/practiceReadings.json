@@ -19702,6 +19702,328 @@
       "studies": [],
       "date": "2026-12-30",
       "revision": "0aafcb50f7b4d3da6d4dbcdedf05e90939846eb3e01ffff548a0392062fe162c"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-fentanyl-patch-transfer",
+      "need": "refer",
+      "question": {
+        "fr": "Le patch de fentanyl d’un patient s’est collé sur la peau d’un enfant ou d’un autre proche. Que faire ?",
+        "en": "A patient’s fentanyl patch has stuck to the skin of a child or another family member. What should be done?"
+      },
+      "answer": {
+        "fr": "Retirer immédiatement le patch de la peau du proche et obtenir une aide médicale sans attendre de symptôme. En France, appeler le SAMU (15) dès qu’une surdose est suspectée, notamment si la respiration ralentit.",
+        "en": "Remove the patch from the other person’s skin immediately and get medical help without waiting for symptoms. In France, call emergency medical services (15) as soon as an overdose is suspected, especially if breathing slows."
+      },
+      "action": {
+        "fr": "Surveiller la personne en attendant les secours. Un transfert peut survenir lors d’un contact rapproché ou en partageant le même lit. Même usagé, un patch reste dangereux pour un enfant.",
+        "en": "Monitor the person until help arrives. Transfer can occur during close contact or when sharing a bed. Even a used patch is dangerous to a child."
+      },
+      "caution": {
+        "fr": "En France, les 27 intoxications involontaires parmi 147 signalements concernant les patchs ne permettent pas d’estimer la fréquence des transferts.",
+        "en": "The 27 unintentional poisonings among 147 French reports involving fentanyl patches cannot tell us how often patches transfer to someone else."
+      },
+      "sources": [
+        {
+          "title": "ANSM · DUROGESIC, dispositif transdermique",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60914025/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "Notice §§ 2 et 5 · Transfert sur la peau d’un tiers, retrait immédiat, risque respiratoire et patchs usagés. RCP § 4.4 · Exposition accidentelle",
+            "en": "Leaflet sections 2 and 5 · Transfer to another person, immediate removal, breathing risks and used patches. Product information section 4.4 · Accidental exposure"
+          }
+        },
+        {
+          "title": "MHRA · Transdermal fentanyl patches",
+          "url": "https://www.gov.uk/drug-safety-update/transdermal-fentanyl-patches-reminder-of-potential-for-life-threatening-harm-from-accidental-exposure-particularly-in-children",
+          "edition": "2014",
+          "locator": {
+            "fr": "Alerte du Royaume-Uni, troisième paragraphe après « Article date » · Retrait et aide médicale immédiate après transfert",
+            "en": "UK safety update, third paragraph after “Article date” · Removal and immediate medical help after transfer"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 50, § 3.2.2 · Suspicion de surdose d’opioïdes, appel au SAMU et surveillance en attendant les secours",
+            "en": "P. 50, section 3.2.2 · Suspected opioid overdose, calling emergency medical services and monitoring until help arrives"
+          }
+        },
+        {
+          "title": "Thérapie · PMID 31826806",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31826806/#abstract",
+          "edition": "2020",
+          "locator": {
+            "fr": "Résumé, résultats · Notifications françaises de 2010 à 2015, forme transdermique et intoxications involontaires",
+            "en": "Abstract, Results · Reports in France from 2010 to 2015, transdermal formulation and unintentional poisonings"
+          }
+        }
+      ],
+      "studies": [
+        "transdermal-fentanyl"
+      ],
+      "date": "2026-12-30",
+      "revision": "85807d32ad245bc7a70ec28813ab4d0f3ba82656bc960cf57daec51d9a3bea91"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-fentanyl-patch-heat",
+      "need": "adapt",
+      "question": {
+        "fr": "Un adulte porte un patch de fentanyl DUROGESIC. Que faire en cas de fièvre ou d’utilisation d’une bouillotte ?",
+        "en": "An adult wearing a DUROGESIC fentanyl patch has a fever or uses a hot water bottle. What should they do?"
+      },
+      "answer": {
+        "fr": "Devant une somnolence inhabituelle ou une respiration lente ou superficielle, retirer le patch et appeler immédiatement le SAMU (15 en France). La chaleur peut augmenter le passage du fentanyl à travers la peau et provoquer une surdose.",
+        "en": "If the person becomes unusually drowsy or breathing is slow or shallow, remove the patch and call emergency medical services immediately (15 in France). Heat can increase fentanyl absorption through the skin and cause an overdose."
+      },
+      "action": {
+        "fr": "En cas de fièvre, prévenir le médecin pour surveiller les effets indésirables et réévaluer le traitement si nécessaire. Éloigner toute source de chaleur directe du patch, notamment les bouillottes et couvertures chauffantes.",
+        "en": "Tell the doctor about a fever so they can monitor for side effects and review treatment if needed. Keep hot water bottles, electric blankets and other direct heat sources away from the patch."
+      },
+      "caution": {
+        "fr": "Éviter aussi les bains chauds prolongés et le sauna.",
+        "en": "Also avoid prolonged hot baths and saunas."
+      },
+      "sources": [
+        {
+          "title": "ANSM · DUROGESIC, dispositif transdermique",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60914025/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP § 4.4 · Fièvre et chaleur extérieure. Notice §§ 2 et 4 · Sources de chaleur, somnolence, ralentissement respiratoire et retrait du patch",
+            "en": "Product information section 4.4 · Fever and external heat. Leaflet sections 2 and 4 · Heat sources, drowsiness, slow breathing and patch removal"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 50, § 3.2.2 · Suspicion de surdose d’opioïdes, appel au SAMU et surveillance en attendant les secours",
+            "en": "P. 50, section 3.2.2 · Suspected opioid overdose, calling emergency medical services and monitoring until help arrives"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "6b4d79b1d4faa9261b8167a7d8fb51ff3489616224a33502b5ae2f28d5dbe727"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-fentanyl-patch-change",
+      "need": "adapt",
+      "question": {
+        "fr": "Un adulte a oublié de changer son patch de fentanyl DUROGESIC. Comment reprendre le rythme habituel ?",
+        "en": "An adult missed a scheduled DUROGESIC fentanyl patch change. How should they get back on schedule?"
+      },
+      "answer": {
+        "fr": "Si trop de patchs ont été appliqués par erreur, les retirer et demander immédiatement un avis médical. En France, appeler le 15 dès qu’une surdose est suspectée. En cas de simple oubli, retirer l’ancien patch et le remplacer dès le constat de l’oubli.",
+        "en": "If extra patches were applied by mistake, remove the patches and seek medical help immediately. In France, call 15 as soon as an overdose is suspected. If the change was simply forgotten, remove the old patch and replace it as soon as the delay is noticed."
+      },
+      "action": {
+        "fr": "Noter le jour et l’heure du remplacement. Pour un traitement prévu tous les trois jours, compter les 72 heures à partir du nouveau patch, sauf indication contraire du médecin.",
+        "en": "Note the day and time. For a three-day schedule, count 72 hours from application of the new patch unless the doctor advises otherwise."
+      },
+      "caution": {
+        "fr": "En cas de retard important, contacter le médecin. Ne pas ajouter de patch pour compenser.",
+        "en": "Contact the doctor if the change is long overdue. Never add a patch to catch up."
+      },
+      "sources": [
+        {
+          "title": "ANSM · DUROGESIC, dispositif transdermique",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60914025/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "Notice § 3 · Application et changement, excès de patchs et oubli de remplacement. Intervalle usuel et conduite en cas de retard important",
+            "en": "Leaflet section 3 · Application and replacement, excess patches, missed patch change, usual interval and substantial delay"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 50, § 3.2.2 · Suspicion de surdose d’opioïdes, appel au SAMU et surveillance en attendant les secours",
+            "en": "P. 50, section 3.2.2 · Suspected opioid overdose, calling emergency medical services and monitoring until help arrives"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "c9bf7d6136c0c0e57cf936a4fd7b15ee929d988697609e4994c857a3a658bdcc"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-fentanyl-switch",
+      "need": "adapt",
+      "question": {
+        "fr": "À la pharmacie, peut-on remplacer ACTIQ par ABSTRAL à la même dose pour les accès douloureux cancéreux d’un adulte ?",
+        "en": "Can the pharmacy switch an adult with breakthrough cancer pain from ACTIQ to ABSTRAL at the same dose?"
+      },
+      "answer": {
+        "fr": "Non. Ces deux formes de fentanyl à action rapide ne sont pas interchangeables dose pour dose. Le médicament n’est pas absorbé de la même façon. Un passage au comprimé sublingual ABSTRAL nécessite un nouvel ajustement progressif sous surveillance rapprochée.",
+        "en": "No. These rapid-acting fentanyl products cannot be switched dose for dose. Absorption differs between them. Switching to ABSTRAL sublingual tablets requires the dose to be adjusted again in stages under close supervision."
+      },
+      "action": {
+        "fr": "Vérifier avec le prescripteur le changement prévu et le traitement opioïde de fond. Expliquer que le comprimé ABSTRAL doit fondre sous la langue, sans être croqué, sucé ni avalé.",
+        "en": "Check the planned change and background opioid treatment with the prescriber. Explain that ABSTRAL must dissolve under the tongue and must not be chewed, sucked or swallowed."
+      },
+      "caution": {
+        "fr": "Ne pas utiliser les deux formes ensemble. Organiser avec le pharmacien l’élimination des unités d’ACTIQ devenues inutiles.",
+        "en": "Do not use the two products together. Ask the pharmacist how to dispose of ACTIQ units that are no longer needed."
+      },
+      "sources": [
+        {
+          "title": "ANSM · ABSTRAL, comprimé sublingual",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60282999/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP §§ 4.1 et 4.2 · Adultes sous traitement opioïde de fond, administration sublinguale, changement de forme et nouvelle titration surveillée",
+            "en": "Product information sections 4.1 and 4.2 · Adults on background opioids, sublingual use, switching and repeat dose titration under supervision"
+          }
+        },
+        {
+          "title": "ANSM · ACTIQ, comprimé avec applicateur buccal",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64417355/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP § 4.2 · Pas d’équivalence ni de cumul de fentanyls rapides. Notice §§ 3 et 5 · Élimination des unités d’ACTIQ inutiles avec le pharmacien",
+            "en": "Product information section 4.2 · No dose equivalence or concurrent rapid-acting fentanyl products. Leaflet sections 3 and 5 · Pharmacist advice on disposal of ACTIQ units no longer needed"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "1ac72996a8e1d77f3913f99b126867cf56dfe288a27d435cf73c3ced91bf2e53"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-methadone-benzodiazepine",
+      "need": "treat",
+      "question": {
+        "fr": "Chez un adulte sous méthadone de substitution en gélules, peut-on ajouter une benzodiazépine contre l’anxiété ?",
+        "en": "Can a benzodiazepine for anxiety be added for an adult taking methadone capsules for opioid dependence?"
+      },
+      "answer": {
+        "fr": "Si une surdose est suspectée, notamment si la respiration ralentit, appeler le 15 en France. Avec les gélules de METHADONE AP-HP, réserver cette association aux situations sans alternative, vu le risque respiratoire mortel.",
+        "en": "If overdose is suspected, especially if breathing slows, call 15 in France. With METHADONE AP-HP capsules, reserve this combination for situations with no alternative because of potentially fatal breathing problems."
+      },
+      "action": {
+        "fr": "Si elle est indispensable, utiliser la plus faible dose efficace pendant la durée la plus courte possible. Prévenir les proches. Surveiller étroitement vigilance, respiration et tension artérielle.",
+        "en": "If the combination is essential, use the lowest effective dose for the shortest possible time. Alert relatives and monitor alertness, breathing and blood pressure closely."
+      },
+      "caution": {
+        "fr": "Chez des patients traités pour un trouble de l’usage d’opioïdes par morphine, buprénorphine ou méthadone, hors douleurs chroniques identifiées, une étude française associe la coprescription de benzodiazépines anxiolytiques aux surdoses involontaires relevées lors d’une hospitalisation, sans prouver d’effet causal propre à la méthadone.",
+        "en": "A French study excluding identified chronic pain linked co-prescribed benzodiazepines for anxiety to unintentional overdoses recorded at hospital discharge among people receiving morphine, buprenorphine or methadone for opioid use disorder. It does not establish a causal effect specific to methadone."
+      },
+      "sources": [
+        {
+          "title": "ANSM · METHADONE AP-HP, gélule",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/63009443/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP §§ 4.4 et 4.5 · Médicaments sédatifs, benzodiazépines, alternatives, surveillance, dose et durée limitées. Notice § 2 · Information des proches",
+            "en": "Product information sections 4.4 and 4.5 · Sedatives, benzodiazepines, alternatives, monitoring, limiting dose and duration. Leaflet section 2 · Informing family members"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 50, § 3.2.2 · Suspicion de surdose d’opioïdes, appel au SAMU et surveillance en attendant les secours",
+            "en": "P. 50, section 3.2.2 · Suspected opioid overdose, calling emergency medical services and monitoring until help arrives"
+          }
+        },
+        {
+          "title": "Frontiers in Psychiatry · PMID 35845444",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282723/#sec17",
+          "edition": "2022",
+          "locator": {
+            "fr": "Méthodes, « Study Population » et « Study Outcomes and Covariates » · Exclusions et surdoses identifiées à la sortie de l’hôpital. Résultats après la figure 2 · Benzodiazépines anxiolytiques et prégabaline",
+            "en": "Methods, “Study Population” and “Study Outcomes and Covariates” · Exclusions and discharge diagnoses of overdose. Results after Figure 2 · Anxiolytic benzodiazepines and pregabalin"
+          }
+        }
+      ],
+      "studies": [
+        "opioid-overdose"
+      ],
+      "date": "2026-12-30",
+      "revision": "a70bf297e24376d54f9c7373deea71bccb6e8ec2fa704c5bd7d97a6da3875ed0"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-fentanyl-patch-ingestion",
+      "need": "refer",
+      "question": {
+        "fr": "Un enfant a peut-être porté à la bouche ou avalé un patch de fentanyl. Que faire ?",
+        "en": "A child may have put a fentanyl patch in their mouth or swallowed it. What should I do?"
+      },
+      "answer": {
+        "fr": "En France, appeler immédiatement le 15 (SAMU), même si l’enfant semble aller bien. Un patch, même usagé, peut provoquer une surdose mortelle d’opioïdes.",
+        "en": "In France, call 15 (SAMU) immediately, even if the child seems well. Even a used patch can cause a fatal opioid overdose."
+      },
+      "action": {
+        "fr": "Signaler l’exposition possible au fentanyl et préciser l’heure si elle est connue. Surveiller la respiration et l’état de conscience de l’enfant. Signaler toute difficulté à respirer et toute somnolence, même si elle paraît liée à la fatigue. Suivre les consignes des secours.",
+        "en": "Report possible fentanyl exposure and when it may have happened, if known. Monitor the child’s breathing and level of alertness. Report any breathing difficulty and any drowsiness, even if it looks like ordinary tiredness. Follow the emergency team’s instructions."
+      },
+      "caution": {
+        "fr": "Ne pas faire vomir. Ne rien donner à manger ni à boire. Ne pas laisser l’enfant seul.",
+        "en": "Do not make the child vomit. Do not give them anything to eat or drink. Do not leave them alone."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 50, § 3.2.2 · Suspicion de surdose d’opioïdes, appel au SAMU et surveillance en attendant les secours",
+            "en": "P. 50, section 3.2.2 · Suspected opioid overdose, calling emergency medical services and monitoring until help arrives"
+          }
+        },
+        {
+          "title": "ANSM · DUROGESIC, dispositif transdermique",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60914025/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "Notice §§ 2 et 3 · Risque mortel chez l’enfant en cas de mise en bouche, y compris avec un patch déjà utilisé",
+            "en": "Leaflet sections 2 and 3 · Risk of death if a child puts a patch in their mouth, even a used patch"
+          }
+        },
+        {
+          "title": "FDA · Accidental Exposures to Fentanyl Patches Continue to Be Deadly to Children",
+          "url": "https://www.fda.gov/consumers/consumer-updates/accidental-exposures-fentanyl-patches-continue-be-deadly-children",
+          "edition": "sans date",
+          "locator": {
+            "fr": "Introduction et « What to Do if a Child Is Exposed to Fentanyl » · Urgence dès la suspicion, somnolence et signes respiratoires chez l’enfant",
+            "en": "Introduction and “What to Do if a Child Is Exposed to Fentanyl” · Emergency care for suspected exposure, drowsiness and breathing problems in children"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Intoxication par voie orale (par ingestion)",
+          "url": "https://www.ameli.fr/assure/sante/urgence/accidents-domestiques/intoxication-voie-orale-ingestion",
+          "edition": "2025",
+          "locator": {
+            "fr": "« Que faire après ingestion d’un produit toxique ? » · Produit et heure à préciser, consignes du médecin régulateur, gestes à éviter et surveillance",
+            "en": "“Que faire après ingestion d’un produit toxique ?” · Substance and timing to report, emergency physician’s instructions, actions to avoid and supervision"
+          }
+        },
+        {
+          "title": "Centres antipoison · Premiers secours",
+          "url": "https://centres-antipoison.net/premiers-secours",
+          "edition": "sans date",
+          "locator": {
+            "fr": "« En cas d’ingestion » · Ne pas provoquer de vomissement ni donner à manger ou à boire",
+            "en": "“En cas d’ingestion” · Do not induce vomiting or give food or drink"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "6c6e840f4e05ce6242e96bb584f4b25d913bf72973046c675096107759fbcf49"
     }
   ]
 }

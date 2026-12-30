@@ -1,0 +1,855 @@
+{
+  "model": "GPT-6 (Codex)",
+  "date": "2026-12-30",
+  "topics": [
+    {
+      "slug": "transmucosal-fentanyl",
+      "entity": "0f127d75-94a4-40df-81b9-6e243ef93f86",
+      "question": {
+        "fr": "Quelle part des patients recevant du fentanyl transmuqueux à libération immédiate relevait d’un usage hors autorisation en France en 2019 ?",
+        "en": "What proportion of patients dispensed transmucosal immediate-release fentanyl in France in 2019 met the study definition of off-label use?"
+      },
+      "answer": {
+        "fr": "Parmi 23 209 patients, l’étude rapporte 51,8 % d’usage hors autorisation. Le résumé en compte 12 031 et les résultats 12 036. Le résumé attribue 64,8 % des prescriptions aux généralistes libéraux. Les résultats attribuent cette part à tous les praticiens libéraux, dont 88,7 % de généralistes.",
+        "en": "Of 23,209 patients, 51.8% reportedly had off-label use. The abstract counts 12,031 patients and the results count 12,036. The abstract attributes 64.8% of prescriptions to GPs in private practice. The results attribute that share to all private practitioners, 88.7% of whom were GPs."
+      },
+      "limits": {
+        "fr": "Les auteurs ont recherché un cancer identifié et un traitement opioïde de fond à libération prolongée. Les données de remboursement ne permettent pas de reconstituer le contexte clinique de chaque prescription.",
+        "en": "The authors looked for a recorded cancer diagnosis and background treatment with sustained-release opioids. Claims data cannot establish the clinical circumstances of each prescription."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux textes affichent 51,8 %. Le rapport de 12 036 à 23 209 donne 51,9 % à une décimale. L’écart d’effectif et la différence de catégorie de prescripteurs restent inexpliqués.",
+          "en": "Both texts report 51.8%. Dividing 12,036 by 23,209 gives 51.9% to one decimal place. The discrepancies in patient counts and prescriber category remain unexplained."
+        }
+      ],
+      "results": [
+        {
+          "claim": "6ecc61fecb2a1609",
+          "relation": "dd133006-32dc-4e7e-b645-5f06b56970be",
+          "revision": "09d390da-f41a-4977-9ce8-3434bddad861",
+          "source": "c76f912f-de7d-4b5c-9b9f-a8c44cf021e0",
+          "sourceRevision": "d61c54f5-1961-4ff9-ac2f-74f9550f97df",
+          "pmid": "35192879",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.jpainsymman.2022.02.016",
+          "start": 189,
+          "block": "abstract",
+          "position": 4,
+          "column": null,
+          "document": "806b9c7148fee560ea95545bdbec3d09f620145f363cf2eeb82b147f316e828f",
+          "excerpt": "0644ffdc18db08bd28a416b6c073c9cf5dc3e2272a556f5d32ed83a45b298ef4",
+          "direction": "supports",
+          "label": {
+            "fr": "Patients classés hors autorisation",
+            "en": "Patients classified as receiving off-label prescriptions"
+          },
+          "author": "Guastella",
+          "year": "2022",
+          "locator": {
+            "fr": "Résumé, Résultats, fréquence hors autorisation",
+            "en": "Abstract, Results, off-label prevalence"
+          },
+          "comparator": {
+            "fr": "23 209 patients ayant eu au moins une délivrance de cette forme",
+            "en": "23,209 patients with at least one dispensing of this formulation"
+          },
+          "timeframe": {
+            "fr": "France, 2019",
+            "en": "France, 2019"
+          },
+          "finding": {
+            "fr": "Le résumé rapporte 51,8 % (12 031 patients). Les résultats détaillés indiquent 12 036 patients.",
+            "en": "The abstract reports 51.8% (12,031 patients). The detailed results report 12,036 patients."
+          },
+          "i2": null
+        },
+        {
+          "claim": "1c0fbac5165ca829",
+          "relation": "0bcf1f41-b8a9-4cbc-bf39-65dbecbcb9e9",
+          "revision": "69d398e8-bcea-4b50-aadd-0322ff3b012e",
+          "source": "c76f912f-de7d-4b5c-9b9f-a8c44cf021e0",
+          "sourceRevision": "d61c54f5-1961-4ff9-ac2f-74f9550f97df",
+          "pmid": "35192879",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.jpainsymman.2022.02.016",
+          "start": 424,
+          "block": "abstract",
+          "position": 4,
+          "column": null,
+          "document": "806b9c7148fee560ea95545bdbec3d09f620145f363cf2eeb82b147f316e828f",
+          "excerpt": "cb5774ab2799eece49b6ef850f09d59670c7f2aca69e273d203137fd84810849",
+          "direction": "supports",
+          "label": {
+            "fr": "64,8 % · Généralistes libéraux ou ensemble des libéraux ?",
+            "en": "64.8% · Private GPs or all private practitioners?"
+          },
+          "author": "Guastella",
+          "year": "2022",
+          "locator": {
+            "fr": "Résumé, Résultats, dernière phrase",
+            "en": "Abstract, Results, last sentence"
+          },
+          "comparator": {
+            "fr": "Ensemble des prescriptions de fentanyl transmuqueux à libération immédiate",
+            "en": "All prescriptions of transmucosal immediate-release fentanyl"
+          },
+          "timeframe": {
+            "fr": "France, 2019",
+            "en": "France, 2019"
+          },
+          "finding": {
+            "fr": "Le résumé attribue 64,8 % aux généralistes libéraux. Les résultats attribuent 64,8 % à l’ensemble des praticiens libéraux et indiquent 88,7 % de généralistes parmi eux.",
+            "en": "The abstract attributes 64.8% to GPs in private practice. The results attribute 64.8% to all private practitioners and report that 88.7% of them were GPs."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "opioid-analgesic-prescription",
+      "entity": "977c0f26-6bce-4e23-ae56-806acd352c59",
+      "question": {
+        "fr": "Chez les patients sous substitution avec douleur chronique hors cancer, quels facteurs étaient associés à la prescription d’un opioïde antalgique ?",
+        "en": "Among patients on opioid agonist treatment with chronic non-cancer pain, which factors were associated with opioid analgesic prescribing?"
+      },
+      "answer": {
+        "fr": "En France en 2015, le modèle portait sur 8 499 patients sous substitution continue. Les rapports de cotes ajustés étaient de 1,36 pour la méthadone comparée à la buprénorphine et de 1,49 pour un trouble psychique enregistré par rapport à son absence.",
+        "en": "The 2015 French analysis included 8,499 patients on continuous opioid agonist treatment. Adjusted odds ratios were 1.36 for methadone versus buprenorphine and 1.49 for a recorded mental health disorder versus none."
+      },
+      "limits": {
+        "fr": "L’étude repérait la douleur chronique hors cancer par au moins trois mois de délivrances continues d’antalgiques. La base ne renseigne pas directement sur l’intensité de la douleur ou la prise effective.",
+        "en": "The study identified chronic non-cancer pain through at least three months of continuous analgesic dispensing. Claims do not directly measure pain intensity or actual use."
+      },
+      "alerts": [
+        {
+          "fr": "Les deux estimations viennent du même modèle chez les personnes sous substitution. Elles n’établissent pas de lien causal et ne comparent pas ce groupe aux témoins sans substitution.",
+          "en": "Both estimates come from the same model among people on opioid agonist treatment. They do not establish causality or compare this group with controls receiving no such treatment."
+        }
+      ],
+      "results": [
+        {
+          "claim": "ea53acfb5f0249fe",
+          "relation": "b0a07b6c-745c-4991-a303-9499979edf4f",
+          "revision": "a2d70f0e-3bd6-41de-a6d8-6f12a82b2188",
+          "source": "35d5c2ee-3193-4a78-89a1-d1950dcd5007",
+          "sourceRevision": "12d3c11d-6aad-4cb1-872e-5319cddba7b6",
+          "pmid": "30083113",
+          "pmcid": "PMC6065119",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3389/fpsyt.2018.00335",
+          "start": 145,
+          "block": "sec12",
+          "position": 1,
+          "column": null,
+          "document": "bda1b315f81ba585a9f6eb12cba3515fc95e121d31122e2cbc26fd6636d4240b",
+          "excerpt": "4ba6ac784c67dedfaa3666bf84001dcef64c985f7fd4ba23f9f010fd434073db",
+          "direction": "supports",
+          "label": {
+            "fr": "Méthadone selon le traitement de substitution",
+            "en": "Methadone as the maintenance treatment"
+          },
+          "author": "Delorme",
+          "year": "2018",
+          "locator": {
+            "fr": "Résultats, sous-groupe sous substitution, paragraphe renvoyant à la figure 2",
+            "en": "Results, opioid agonist treatment subgroup, paragraph referring to Figure 2"
+          },
+          "comparator": {
+            "fr": "Méthadone comparée à la buprénorphine, pour une prescription d’opioïde antalgique",
+            "en": "Methadone versus buprenorphine, for an opioid analgesic prescription"
+          },
+          "timeframe": {
+            "fr": "France, 2015",
+            "en": "France, 2015"
+          },
+          "finding": {
+            "fr": "Rapport de cotes ajusté de 1,36 (IC à 95 % de 1,23 à 1,50).",
+            "en": "Adjusted odds ratio 1.36 (95% CI 1.23–1.50)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "b0bc8f0dd828a1ae",
+          "relation": "3af68483-d224-4614-9dbb-a0464fd53596",
+          "revision": "af98226e-0ad7-4b25-a442-69ad0197ba05",
+          "source": "35d5c2ee-3193-4a78-89a1-d1950dcd5007",
+          "sourceRevision": "12d3c11d-6aad-4cb1-872e-5319cddba7b6",
+          "pmid": "30083113",
+          "pmcid": "PMC6065119",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3389/fpsyt.2018.00335",
+          "start": 189,
+          "block": "sec12",
+          "position": 1,
+          "column": null,
+          "document": "bda1b315f81ba585a9f6eb12cba3515fc95e121d31122e2cbc26fd6636d4240b",
+          "excerpt": "90bb5b4d1db6dd048365c753479f43357475dbf1b0e0fd8f0f6a2cb704d5c6f5",
+          "direction": "supports",
+          "label": {
+            "fr": "Trouble psychique enregistré",
+            "en": "Recorded mental health disorder"
+          },
+          "author": "Delorme",
+          "year": "2018",
+          "locator": {
+            "fr": "Résultats, sous-groupe sous substitution, paragraphe renvoyant à la figure 2",
+            "en": "Results, opioid agonist treatment subgroup, paragraph referring to Figure 2"
+          },
+          "comparator": {
+            "fr": "Présence ou absence d’un trouble psychique, pour une prescription d’opioïde antalgique",
+            "en": "Recorded mental health disorder versus none, for an opioid analgesic prescription"
+          },
+          "timeframe": {
+            "fr": "France, 2015",
+            "en": "France, 2015"
+          },
+          "finding": {
+            "fr": "Rapport de cotes ajusté de 1,49 (IC à 95 % de 1,33 à 1,67).",
+            "en": "Adjusted odds ratio 1.49 (95% CI 1.33–1.67)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "transdermal-fentanyl",
+      "entity": "6c371cd0-20df-4f20-b2ff-0366428a23f8",
+      "question": {
+        "fr": "Dans les signalements français concernant les patchs de fentanyl, à quel groupe s’applique le chiffre de 93 % ?",
+        "en": "Which group does the 93% figure refer to in French reports involving fentanyl patches?"
+      },
+      "answer": {
+        "fr": "Sur 147 cas notifiés de 2010 à 2015, 74 % relevaient d’un usage principalement antalgique. Dans ce sous-groupe, 93 % des personnes étaient traitées pour une douleur chronique hors cancer. Sur l’ensemble des 147 signalements, les auteurs ont relevé 27 intoxications involontaires (18 %), dont 25 graves.",
+        "en": "Of 147 cases reported from 2010 to 2015, 74% involved use primarily for pain relief. In this subgroup, 93% of people were treated for chronic non-cancer pain. Across all 147 reports, the authors identified 27 unintentional poisonings (18%), 25 of them serious."
+      },
+      "limits": {
+        "fr": "Les cas ont été signalés au réseau français de surveillance des usages problématiques. La proportion parmi tous les patients utilisant un patch reste inconnue.",
+        "en": "These cases were reported to the French monitoring network for problematic drug use. The proportion among all patients using a patch remains unknown."
+      },
+      "alerts": [
+        {
+          "fr": "Les 147 signalements servent de dénominateur pour les intoxications. Le chiffre de 93 % concerne uniquement le profil à visée antalgique. Le nombre exact de patients de ce sous-groupe n’est pas précisé dans le résumé.",
+          "en": "The 147 reports are the denominator for poisoning. The 93% figure applies only to the pain relief subgroup. The abstract does not give the exact number of patients in that subgroup."
+        }
+      ],
+      "results": [
+        {
+          "claim": "fb7212722ba218c8",
+          "relation": "43752e2c-99b6-4946-a673-dbb4dbca8ed5",
+          "revision": "cbc8fa21-aa16-40c2-aca7-24a4ff9801bb",
+          "source": "0a55af45-3d72-4790-837b-382bb19af259",
+          "sourceRevision": "04c66301-4881-424a-8712-07bd16764766",
+          "pmid": "31826806",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.therap.2019.11.002",
+          "start": 393,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "f1654ae1d67b151d73ff95cbe7735aa101676c3d5e645e7d3d0d0e56600756d7",
+          "excerpt": "13a22f640eb0db0ae50607396923299e09eb7b527e7ccc909fa4089c96437dae",
+          "direction": "supports",
+          "label": {
+            "fr": "Douleur chronique hors cancer · Sous-groupe antalgique",
+            "en": "Chronic non-cancer pain in the pain relief subgroup"
+          },
+          "author": "Tournebize",
+          "year": "2020",
+          "locator": {
+            "fr": "Résumé, Résultats, premier profil d’usage transdermique",
+            "en": "Abstract, Results, first pattern of transdermal use"
+          },
+          "comparator": {
+            "fr": "Personnes utilisant le patch surtout pour soulager la douleur, soit 74 % des signalements",
+            "en": "People using the patch primarily for pain relief, accounting for 74% of reports"
+          },
+          "timeframe": {
+            "fr": "France, de 2010 à 2015",
+            "en": "France, 2010–2015"
+          },
+          "finding": {
+            "fr": "Dans ce sous-groupe, 93 % étaient traités pour une douleur chronique hors cancer.",
+            "en": "In this subgroup, 93% were treated for chronic non-cancer pain."
+          },
+          "i2": null
+        },
+        {
+          "claim": "1336180e0f482d61",
+          "relation": "8ad779a6-cb01-4bd8-aa50-766e911f370f",
+          "revision": "7308d215-8a73-4d82-87e4-175b037b829a",
+          "source": "0a55af45-3d72-4790-837b-382bb19af259",
+          "sourceRevision": "04c66301-4881-424a-8712-07bd16764766",
+          "pmid": "31826806",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.therap.2019.11.002",
+          "start": 1273,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "f1654ae1d67b151d73ff95cbe7735aa101676c3d5e645e7d3d0d0e56600756d7",
+          "excerpt": "1148132a8cba64c92d8588488a7994a1c4f9b19aa55f6867007c58ecd883fd2f",
+          "direction": "neutral",
+          "label": {
+            "fr": "Intoxications involontaires signalées",
+            "en": "Reported unintentional poisonings"
+          },
+          "author": "Tournebize",
+          "year": "2020",
+          "locator": {
+            "fr": "Résumé, Résultats, intoxications involontaires avec la forme transdermique",
+            "en": "Abstract, Results, involuntary intoxication with the transdermal formulation"
+          },
+          "comparator": {
+            "fr": "Les 147 cas notifiés pour les patchs de fentanyl",
+            "en": "All 147 cases reported for fentanyl patches"
+          },
+          "timeframe": {
+            "fr": "France, de 2010 à 2015",
+            "en": "France, 2010–2015"
+          },
+          "finding": {
+            "fr": "27 cas sur 147 (18 %), dont 25 graves.",
+            "en": "27 of 147 cases (18%), 25 of them serious."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "bone-metastatic-cancer",
+      "entity": "0aff4c3c-617c-4be8-8924-b2c54065c978",
+      "question": {
+        "fr": "Comment se répartissaient les prescriptions d’opioïdes forts autour du codage des soins palliatifs pour cancer avec métastases osseuses ?",
+        "en": "How were strong opioid prescriptions distributed around palliative care coding in cancer patients with bone metastases?"
+      },
+      "answer": {
+        "fr": "L’étude française a suivi les prescriptions de 38 399 patients sur trois mois de part et d’autre du codage. Une prescription n’apparaissait qu’après le codage chez 17 % des patients. Les auteurs indiquent 19,8 % avant seulement, 31,1 % avant et après, et 32,0 % sans prescription pendant ces deux périodes.",
+        "en": "The French study examined prescriptions for 38,399 patients in the three months on either side of coding. Only the period after coding showed a prescription in 17% of patients. The authors report 19.8% with prescriptions only before, 31.1% both before and after, and 32.0% in neither period."
+      },
+      "limits": {
+        "fr": "Cette étude observationnelle sur les données françaises de 2012 à 2016 ne permet pas de dater le début réel des soins palliatifs ni d’attribuer une prescription au codage.",
+        "en": "This observational study of French data from 2012 to 2016 cannot establish when palliative care actually began or attribute a prescription to the coding event."
+      },
+      "alerts": [
+        {
+          "fr": "Les quatre catégories sont distinctes. Les 17 % excluent les patients ayant eu une prescription dans les deux périodes. Les pourcentages sont ceux de la publication.",
+          "en": "The four categories are distinct. The 17% excludes patients with prescriptions in both periods. Percentages are as reported."
+        }
+      ],
+      "results": [
+        {
+          "claim": "52126f6ee2004572",
+          "relation": "be063b38-7c2d-4337-8d4c-14962cc244b5",
+          "revision": "5ea8bbfd-a59f-4821-be33-83d7a3b8a6b2",
+          "source": "b7b78eab-2615-4267-98bb-8f70cac04808",
+          "sourceRevision": "5adaef53-a06f-49f3-87e9-fa1b24091cf1",
+          "pmid": "34688483",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.bulcan.2021.08.006",
+          "start": 771,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "cc618630cb0318a57772ead3964b6a301e3dece232144d9317607c155ac9c086",
+          "excerpt": "ec7300911cb25e8297d4989635324be65efc9e81dbccb27d11c9485a4d47afd9",
+          "direction": "supports",
+          "label": {
+            "fr": "Prescription uniquement après le codage",
+            "en": "Prescription only after coding"
+          },
+          "author": "Tarot",
+          "year": "2021",
+          "locator": {
+            "fr": "Résumé, série des quatre catégories de prescription, premier groupe",
+            "en": "Abstract, four prescribing categories, first group"
+          },
+          "comparator": {
+            "fr": "38 399 patients ayant un cancer avec métastase osseuse, trois mois avant et trois mois après le codage",
+            "en": "38,399 patients with cancer and bone metastases, three months before and three months after coding"
+          },
+          "timeframe": {
+            "fr": "France, de 2012 à 2016",
+            "en": "France, 2012–2016"
+          },
+          "finding": {
+            "fr": "6 544 patients (17 %) uniquement après, contre 19,8 % uniquement avant et 31,1 % dans les deux périodes.",
+            "en": "6,544 patients (17%) only after, compared with 19.8% only before and 31.1% in both periods."
+          },
+          "i2": null
+        },
+        {
+          "claim": "9973ac32b6d34f56",
+          "relation": "1892c24b-db79-4722-843b-20a093019840",
+          "revision": "4e08bd72-1b47-4310-90af-b1ac2432326d",
+          "source": "b7b78eab-2615-4267-98bb-8f70cac04808",
+          "sourceRevision": "5adaef53-a06f-49f3-87e9-fa1b24091cf1",
+          "pmid": "34688483",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.bulcan.2021.08.006",
+          "start": 983,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "cc618630cb0318a57772ead3964b6a301e3dece232144d9317607c155ac9c086",
+          "excerpt": "76101ba68c27276edcf52010cb18a4a64b0393af2ecb42d82cdced9c60ed82ae",
+          "direction": "supports",
+          "label": {
+            "fr": "Aucune prescription dans les deux périodes",
+            "en": "No prescription in either period"
+          },
+          "author": "Tarot",
+          "year": "2021",
+          "locator": {
+            "fr": "Résumé, série des quatre catégories de prescription, dernier groupe",
+            "en": "Abstract, four prescribing categories, last group"
+          },
+          "comparator": {
+            "fr": "Même ensemble de 38 399 patients, trois mois avant et trois mois après le codage",
+            "en": "The same 38,399 patients, three months before and three months after coding"
+          },
+          "timeframe": {
+            "fr": "France, de 2012 à 2016",
+            "en": "France, 2012–2016"
+          },
+          "finding": {
+            "fr": "32,0 % n’avaient de prescription enregistrée dans aucune des deux périodes.",
+            "en": "32.0% had no recorded prescription in either period."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pain-management-training",
+      "entity": "54c0197c-3a62-4fe0-bf2a-77cf68cc44e1",
+      "question": {
+        "fr": "Quelles pratiques les rhumatologues formés à la douleur déclaraient-ils plus souvent à l’instauration d’un opioïde fort ?",
+        "en": "Which practices did rheumatologists with pain management training report more often when starting a strong opioid?"
+      },
+      "answer": {
+        "fr": "Dans une enquête française de juin 2015 sur la douleur hors cancer, les rhumatologues formés déclaraient plus souvent évaluer la douleur avant la prescription (p = 0,001) et rechercher des facteurs de risque de mésusage à l’instauration (p < 0,0001).",
+        "en": "In a French survey on non-cancer pain in June 2015, trained rheumatologists more often reported assessing pain before prescribing (p = 0.001) and screening for risk factors for misuse at initiation (p < 0.0001)."
+      },
+      "limits": {
+        "fr": "Le taux de réponse au questionnaire était de 33,7 %. Ces deux résultats concernent les déclarations des répondants. Les données de remboursement de patients analysées dans la même étude relèvent d’un volet distinct.",
+        "en": "The survey response rate was 33.7%. These two findings concern respondents’ reports. Patient claims data were analysed in a separate part of the same study."
+      },
+      "alerts": [
+        {
+          "fr": "Les valeurs p ne donnent pas l’ampleur des écarts. Ces associations ne démontrent pas un effet de la formation sur les pratiques.",
+          "en": "The p-values do not measure the size of the differences. These associations do not demonstrate that training changed practice."
+        }
+      ],
+      "results": [
+        {
+          "claim": "629456ec20700a5a",
+          "relation": "c2d1200e-ef12-4758-87cb-3c2b2b87c8a3",
+          "revision": "daa416e8-15dc-44a0-9c7e-f8396c82973e",
+          "source": "1634f710-a525-4827-a5c3-46236680fed6",
+          "sourceRevision": "317547a0-4d25-45ae-bd8f-69761a16a668",
+          "pmid": "32653655",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.jbspin.2020.06.019",
+          "start": 724,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "66c83ed95e708d29b8054bde5171b69fd24ce7210c385ebf2923242ac4ba02ac",
+          "excerpt": "f983c848f9c5594781ef34a7d113d5325225be1259b8ca319eec5f8f69ad8546",
+          "direction": "supports",
+          "label": {
+            "fr": "Évaluation de la douleur avant la prescription",
+            "en": "Pain assessment before prescribing"
+          },
+          "author": "Trouvin",
+          "year": "2021",
+          "locator": {
+            "fr": "Résumé, Résultats, pratiques selon la formation",
+            "en": "Abstract, Results, practices by training status"
+          },
+          "comparator": {
+            "fr": "Répondants formés à la douleur comparés aux autres répondants",
+            "en": "Respondents with pain management training versus those without"
+          },
+          "timeframe": {
+            "fr": "France, juin 2015",
+            "en": "France, June 2015"
+          },
+          "finding": {
+            "fr": "Évaluation plus souvent déclarée avant la prescription d’un opioïde fort (p = 0,001).",
+            "en": "Assessment before prescribing a strong opioid was reported more often (p = 0.001)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "2b5321f0711766e0",
+          "relation": "5067e583-16e9-4489-a606-196fe9363879",
+          "revision": "7e45ab71-1366-4e08-8496-e1311fa2b2c9",
+          "source": "1634f710-a525-4827-a5c3-46236680fed6",
+          "sourceRevision": "317547a0-4d25-45ae-bd8f-69761a16a668",
+          "pmid": "32653655",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1016/j.jbspin.2020.06.019",
+          "start": 849,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "66c83ed95e708d29b8054bde5171b69fd24ce7210c385ebf2923242ac4ba02ac",
+          "excerpt": "9c21f747b998cea041140f7d71173c8683d8b4768a26d22b464a25139ee4f35c",
+          "direction": "supports",
+          "label": {
+            "fr": "Repérage du risque de mésusage à l’instauration",
+            "en": "Misuse risk screening at initiation"
+          },
+          "author": "Trouvin",
+          "year": "2021",
+          "locator": {
+            "fr": "Résumé, Résultats, pratiques selon la formation",
+            "en": "Abstract, Results, practices by training status"
+          },
+          "comparator": {
+            "fr": "Répondants formés à la douleur comparés aux autres répondants",
+            "en": "Respondents with pain management training versus those without"
+          },
+          "timeframe": {
+            "fr": "France, juin 2015",
+            "en": "France, June 2015"
+          },
+          "finding": {
+            "fr": "Recherche de facteurs de risque de mésusage plus souvent déclarée (p < 0,0001).",
+            "en": "Screening for risk factors for misuse was reported more often (p < 0.0001)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "pharmacy-students",
+      "entity": "68775f56-2295-4f07-9f99-62b9ef299beb",
+      "question": {
+        "fr": "Comment les étudiants en pharmacie percevaient-ils la délivrance en officine et l’efficacité du traitement agoniste opioïde ?",
+        "en": "How did pharmacy students view community dispensing and the effectiveness of opioid agonist treatment?"
+      },
+      "answer": {
+        "fr": "Dans une enquête française en ligne auprès de 1 994 étudiants en pharmacie en 2019, 78,9 % jugeaient normal que le pharmacien délivre ce traitement et 46,9 % le percevaient comme efficace.",
+        "en": "In a 2019 French online survey of 1,994 pharmacy students, 78.9% considered it normal for pharmacists to dispense this treatment and 46.9% perceived it as effective."
+      },
+      "limits": {
+        "fr": "Cette enquête transversale recueillait des perceptions sur des échelles visuelles analogiques. Ces proportions ne renseignent pas sur les comportements réels de délivrance.",
+        "en": "This cross-sectional survey elicited perceptions using visual analogue scales. The proportions do not establish actual dispensing practices."
+      },
+      "alerts": [
+        {
+          "fr": "Ces deux réponses concernent le même traitement. Les pourcentages ne permettent pas d’identifier les étudiants ayant donné les deux réponses.",
+          "en": "Both items concern the same treatment. The percentages do not identify which students gave both answers."
+        }
+      ],
+      "results": [
+        {
+          "claim": "24d6618fee1e606d",
+          "relation": "ab03b9d9-717f-4c9d-b5c9-89125847d2e2",
+          "revision": "74234a88-b7a1-4173-a8d8-1e46a4f616b6",
+          "source": "813ebbd8-e359-4604-80a3-66f2c20c28ba",
+          "sourceRevision": "fe6e5745-8067-4f6d-9804-7c65b4623bd4",
+          "pmid": "33320801",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1080/08897077.2020.1850607",
+          "start": 1022,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "c20a76e22300ceecd4009d7e3cbb43a1f38d14e021aa759f30711ea3677003b5",
+          "excerpt": "6ccd3463c3d89311c70d680ca2c4d031484b2d7e64405867cf07452b05bd1b18",
+          "direction": "supports",
+          "label": {
+            "fr": "Délivrance par le pharmacien jugée normale",
+            "en": "Dispensing by pharmacists considered normal"
+          },
+          "author": "Balayssac",
+          "year": "2021",
+          "locator": {
+            "fr": "Résumé, Résultats, rôle du pharmacien",
+            "en": "Abstract, Results, role of the pharmacist"
+          },
+          "comparator": {
+            "fr": "Enquête auprès de 1 994 étudiants en pharmacie",
+            "en": "Survey of 1,994 pharmacy students"
+          },
+          "timeframe": {
+            "fr": "France, janvier à mai 2019",
+            "en": "France, January to May 2019"
+          },
+          "finding": {
+            "fr": "78,9 % jugeaient normal que le pharmacien délivre le traitement agoniste opioïde.",
+            "en": "78.9% considered it normal for pharmacists to dispense opioid agonist treatment."
+          },
+          "i2": null
+        },
+        {
+          "claim": "5b57296aa81300c3",
+          "relation": "792a1229-741e-4987-9175-ed1fdc7329d4",
+          "revision": "856e32fa-c782-4a91-adc6-95c3ba5d9aee",
+          "source": "813ebbd8-e359-4604-80a3-66f2c20c28ba",
+          "sourceRevision": "fe6e5745-8067-4f6d-9804-7c65b4623bd4",
+          "pmid": "33320801",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1080/08897077.2020.1850607",
+          "start": 1117,
+          "block": "abstract",
+          "position": 1,
+          "column": null,
+          "document": "c20a76e22300ceecd4009d7e3cbb43a1f38d14e021aa759f30711ea3677003b5",
+          "excerpt": "d1efd2f03730a78fb9631797c6377ab3d049a456d32627324ee2eeed08f78aaa",
+          "direction": "supports",
+          "label": {
+            "fr": "Efficacité perçue du traitement agoniste",
+            "en": "Perceived effectiveness of opioid agonist treatment"
+          },
+          "author": "Balayssac",
+          "year": "2021",
+          "locator": {
+            "fr": "Résumé, Résultats, perception de l’efficacité",
+            "en": "Abstract, Results, perceived effectiveness"
+          },
+          "comparator": {
+            "fr": "Enquête auprès de 1 994 étudiants en pharmacie",
+            "en": "Survey of 1,994 pharmacy students"
+          },
+          "timeframe": {
+            "fr": "France, janvier à mai 2019",
+            "en": "France, January to May 2019"
+          },
+          "finding": {
+            "fr": "46,9 % percevaient ce traitement comme efficace.",
+            "en": "46.9% perceived the treatment as effective."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "morphine-sulfate",
+      "entity": "25d80609-c5fa-4933-9c32-f2c908cc0307",
+      "question": {
+        "fr": "Dans l’année suivant le début d’une substitution, quelles différences de surdose et de mortalité ont été observées entre sulfate de morphine et buprénorphine ?",
+        "en": "In the year after starting opioid maintenance treatment, how did overdose and mortality differ between morphine sulfate and buprenorphine?"
+      },
+      "answer": {
+        "fr": "Dans cette cohorte française sans douleur chronique, le modèle de Cox compare le sulfate de morphine hors autorisation en substitution (1 075 personnes) à la buprénorphine haut dosage (20 834). Les rapports ajustés étaient de 3,8 pour la surdose involontaire d’opioïdes et de 9,1 pour le décès toutes causes.",
+        "en": "In this French cohort without chronic pain, the Cox model compared off-label morphine sulfate for maintenance (1,075 people) with high-dose buprenorphine (20,834). Adjusted hazard ratios were 3.8 for unintentional opioid overdose and 9.1 for all-cause death."
+      },
+      "limits": {
+        "fr": "Les inclusions allaient d’avril 2012 à décembre 2014. Les groupes pouvaient différer par la gravité du trouble de l’usage d’opioïdes et d’autres facteurs non mesurés. Les associations ne démontrent pas un effet propre du traitement.",
+        "en": "Enrolment ran from April 2012 to December 2014. Groups may have differed in opioid use disorder severity and other unmeasured factors. The associations cannot establish a treatment effect."
+      },
+      "alerts": [
+        {
+          "fr": "Ces deux estimations ont pour référence la buprénorphine haut dosage. L’étude compare aussi le sulfate de morphine à la méthadone dans d’autres résultats.",
+          "en": "Both estimates use high-dose buprenorphine as the reference. The study also compares morphine sulfate with methadone in separate results."
+        }
+      ],
+      "results": [
+        {
+          "claim": "7fe801ae8753d43b",
+          "relation": "0c376427-3185-42f3-a98a-5c024295b1ae",
+          "revision": "19829ae6-1978-4d53-bdcd-ae7ebc79badc",
+          "source": "69248ba4-de17-46c4-a2bd-10756779f57c",
+          "sourceRevision": "c78075ab-2b0b-41c0-bac6-f458e1dbf990",
+          "pmid": "31389036",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1111/bcp.14082",
+          "start": 142,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "5e55693f9763ac93c96de3725fffaa14236285ce1ca3bd3999b0ea39d4127e19",
+          "excerpt": "d5deb4bca7777e9d72607388e94a90c06733563086c4b9f4b1bcb073f57d2b87",
+          "direction": "supports",
+          "label": {
+            "fr": "Surdose involontaire · morphine vs buprénorphine",
+            "en": "Unintentional overdose · morphine vs buprenorphine"
+          },
+          "author": "Bertin",
+          "year": "2020",
+          "locator": {
+            "fr": "Résumé, Résultats, incidence des surdoses, première comparaison",
+            "en": "Abstract, Results, overdose incidence, first comparison"
+          },
+          "comparator": {
+            "fr": "Sulfate de morphine hors autorisation en substitution comparé à la buprénorphine haut dosage",
+            "en": "Off-label morphine sulfate for maintenance versus high-dose buprenorphine"
+          },
+          "timeframe": {
+            "fr": "France, première année après l’instauration",
+            "en": "France, first year after initiation"
+          },
+          "finding": {
+            "fr": "Rapport ajusté du modèle de Cox de 3,8 (IC à 95 % de 2,1 à 6,8).",
+            "en": "Adjusted hazard ratio 3.8 (95% CI 2.1–6.8)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "6690668d71e80861",
+          "relation": "0eaf6e1d-3a2d-45cf-b80f-ed311d7b69be",
+          "revision": "4a460793-1891-4937-92cc-b98ace444ff4",
+          "source": "69248ba4-de17-46c4-a2bd-10756779f57c",
+          "sourceRevision": "c78075ab-2b0b-41c0-bac6-f458e1dbf990",
+          "pmid": "31389036",
+          "pmcid": "",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.1111/bcp.14082",
+          "start": 324,
+          "block": "abstract",
+          "position": 3,
+          "column": null,
+          "document": "5e55693f9763ac93c96de3725fffaa14236285ce1ca3bd3999b0ea39d4127e19",
+          "excerpt": "4c60f94a80bb7a800cef1b70c82c928f59c9b292c623f4129ec1e8e9cbe8fbbd",
+          "direction": "supports",
+          "label": {
+            "fr": "Décès toutes causes · morphine vs buprénorphine",
+            "en": "All-cause death · morphine vs buprenorphine"
+          },
+          "author": "Bertin",
+          "year": "2020",
+          "locator": {
+            "fr": "Résumé, Résultats, incidence des décès, première comparaison",
+            "en": "Abstract, Results, death incidence, first comparison"
+          },
+          "comparator": {
+            "fr": "Sulfate de morphine hors autorisation en substitution comparé à la buprénorphine haut dosage",
+            "en": "Off-label morphine sulfate for maintenance versus high-dose buprenorphine"
+          },
+          "timeframe": {
+            "fr": "France, première année après l’instauration",
+            "en": "France, first year after initiation"
+          },
+          "finding": {
+            "fr": "Rapport ajusté du modèle de Cox de 9,1 (IC à 95 % de 3,2 à 25,9).",
+            "en": "Adjusted hazard ratio 9.1 (95% CI 3.2–25.9)."
+          },
+          "i2": null
+        }
+      ]
+    },
+    {
+      "slug": "opioid-overdose",
+      "entity": "1f898c73-9fdf-4f3b-b895-f73abbb010e7",
+      "question": {
+        "fr": "Quelles associations avec les surdoses d’opioïdes hospitalisées observe-t-on pour les benzodiazépines anxiolytiques et la prégabaline ?",
+        "en": "How were anxiolytic benzodiazepines and pregabalin associated with opioid overdoses recorded in hospital?"
+      },
+      "answer": {
+        "fr": "Parmi 101 453 personnes traitées en France en 2015 pour un trouble de l’usage d’opioïdes, les rapports de cotes ajustés de surdose involontaire étaient de 1,8 pour une coprescription de benzodiazépine anxiolytique et de 2,1 pour la prégabaline. Chaque comparaison portait sur la présence ou l’absence de la coprescription considérée.",
+        "en": "Among 101,453 people treated for opioid use disorder in France in 2015, adjusted odds ratios for unintentional overdose were 1.8 for an anxiolytic benzodiazepine and 2.1 for pregabalin. Each comparison was between people with and without the respective coprescription."
+      },
+      "limits": {
+        "fr": "L’étude excluait la douleur chronique et identifiait les surdoses par les diagnostics de sortie d’hospitalisation. Une délivrance le même jour ne prouve pas une prise simultanée.",
+        "en": "The study excluded chronic pain and identified overdoses through hospital discharge diagnoses. Same-day dispensing does not establish simultaneous use."
+      },
+      "alerts": [
+        {
+          "fr": "Le même modèle fournit les deux estimations. Elles ne comparent pas directement les médicaments et ne démontrent pas de causalité.",
+          "en": "Both estimates come from the same model. They do not compare the drugs directly or establish causality."
+        }
+      ],
+      "results": [
+        {
+          "claim": "8d8814842f277cd0",
+          "relation": "c7355498-a428-455d-89fb-0aadbb8b9af9",
+          "revision": "1bb2c0d6-f461-418e-98e6-630ea7e29264",
+          "source": "983050d3-8af0-43cc-88db-ff7306b0c012",
+          "sourceRevision": "fceb4090-9b58-4902-8dda-262efd377508",
+          "pmid": "35845444",
+          "pmcid": "PMC9282723",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3389/fpsyt.2022.893590",
+          "start": 626,
+          "block": "sec17",
+          "position": 4,
+          "column": null,
+          "document": "b4588f3022727b4058e7d11824e7175382a2329cefe6d6b4e7c68a664bac31df",
+          "excerpt": "1a2f39b110e73b8765b57b9d03b2f9f8b117b4a4db07ae2ee165ddb03806ba86",
+          "direction": "supports",
+          "label": {
+            "fr": "Coprescription d’une benzodiazépine anxiolytique",
+            "en": "Anxiolytic benzodiazepine coprescription"
+          },
+          "author": "Bertin",
+          "year": "2022",
+          "locator": {
+            "fr": "Résultats, facteurs associés à la surdose, paragraphe 4",
+            "en": "Results, Factors Associated With Opioid Overdose, paragraph 4"
+          },
+          "comparator": {
+            "fr": "Avec ou sans délivrance d’une benzodiazépine anxiolytique le même jour que l’opioïde",
+            "en": "With versus without an anxiolytic benzodiazepine dispensed on the same day as the opioid"
+          },
+          "timeframe": {
+            "fr": "France, 2015",
+            "en": "France, 2015"
+          },
+          "finding": {
+            "fr": "Rapport de cotes ajusté de 1,8 (IC à 95 % de 1,6 à 2,0).",
+            "en": "Adjusted odds ratio 1.8 (95% CI 1.6–2.0)."
+          },
+          "i2": null
+        },
+        {
+          "claim": "ef09a6b765962471",
+          "relation": "baa7d762-4485-46be-956e-c4913466a3ca",
+          "revision": "278dae42-888f-4038-9c4c-e0d71b3b1287",
+          "source": "983050d3-8af0-43cc-88db-ff7306b0c012",
+          "sourceRevision": "fceb4090-9b58-4902-8dda-262efd377508",
+          "pmid": "35845444",
+          "pmcid": "PMC9282723",
+          "anchorOrigin": "publication_passage",
+          "doi": "10.3389/fpsyt.2022.893590",
+          "start": 734,
+          "block": "sec17",
+          "position": 4,
+          "column": null,
+          "document": "b4588f3022727b4058e7d11824e7175382a2329cefe6d6b4e7c68a664bac31df",
+          "excerpt": "3659304d020529a2719bd329a7d8ac9bbe63b20d123d9607fcf91e659135b57a",
+          "direction": "supports",
+          "label": {
+            "fr": "Coprescription de prégabaline",
+            "en": "Pregabalin coprescription"
+          },
+          "author": "Bertin",
+          "year": "2022",
+          "locator": {
+            "fr": "Résultats, facteurs associés à la surdose, paragraphe 4",
+            "en": "Results, Factors Associated With Opioid Overdose, paragraph 4"
+          },
+          "comparator": {
+            "fr": "Avec ou sans délivrance de prégabaline le même jour que l’opioïde",
+            "en": "With versus without pregabalin dispensed on the same day as the opioid"
+          },
+          "timeframe": {
+            "fr": "France, 2015",
+            "en": "France, 2015"
+          },
+          "finding": {
+            "fr": "Rapport de cotes ajusté de 2,1 (IC à 95 % de 1,5 à 2,9).",
+            "en": "Adjusted odds ratio 2.1 (95% CI 1.5–2.9)."
+          },
+          "i2": null
+        }
+      ]
+    }
+  ],
+  "outputSha256": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a"
+}

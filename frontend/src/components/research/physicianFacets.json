@@ -434,5 +434,37 @@
   "rheumatology-cannabis-use": {
     "fr": "Que recouvre la consommation de cannabis déclarée en rhumatologie ?",
     "en": "What does reported cannabis use mean in rheumatology?"
+  },
+  "tirf-off-label": {
+    "fr": "Que sait-on du recours au fentanyl transmuqueux hors autorisation en France ?",
+    "en": "What do we know about off-label transmucosal fentanyl prescribing in France?"
+  },
+  "analgesics-on-oat": {
+    "fr": "Quand un opioïde antalgique est-il prescrit sous traitement de substitution ?",
+    "en": "When do people on opioid agonist treatment receive an opioid analgesic prescription?"
+  },
+  "patch-alerts": {
+    "fr": "Que montrent les signalements français concernant les patchs de fentanyl ?",
+    "en": "What do French safety reports show about fentanyl patches?"
+  },
+  "palliative-opioids": {
+    "fr": "Comment se répartissent les prescriptions d’opioïdes autour du codage des soins palliatifs ?",
+    "en": "How did opioid prescribing vary around the recording of palliative care?"
+  },
+  "training-rheumatology": {
+    "fr": "Quelles pratiques de prescription les rhumatologues formés à la douleur déclarent-ils ?",
+    "en": "Which prescribing practices do rheumatologists with pain management training report?"
+  },
+  "pharmacy-perception": {
+    "fr": "Comment les étudiants en pharmacie perçoivent-ils les traitements de substitution ?",
+    "en": "How do pharmacy students view opioid agonist treatment?"
+  },
+  "morphine-buprenorphine": {
+    "fr": "Quels événements sont observés sous sulfate de morphine en substitution par rapport à la buprénorphine ?",
+    "en": "Which outcomes were observed with morphine sulfate versus buprenorphine in maintenance treatment?"
+  },
+  "coprescriptions-overdose": {
+    "fr": "Quelles coprescriptions étaient associées aux surdoses d’opioïdes hospitalisées ?",
+    "en": "Which coprescriptions were associated with opioid overdoses recorded in hospital?"
   }
 }
