@@ -40,6 +40,11 @@ Quelques notices ont été vérifiées à la main, équipe et sujet à l'appui.
 - `excluded.csv` : 1 705 notices écartées car hors douleur et sans auteur membre.
 - `undecided.csv` : 727 notices homonymes non tranchées, donc non importées.
 - `people.csv` : les 56 personnes, leur cercle et leur volume retenu.
+- `deferrals.csv` : une ligne par source à résumé (1 602), avec le lot de rédaction, le nombre
+  de relations retenues et, pour chaque résultat laissé hors du graphe, son motif. 223 sources
+  n'ont donné aucune relation : protocoles, revues narratives, consensus sans recommandation
+  chiffrée, articles de méthode et lettres de chimie. Les contradictions chiffrées rencontrées
+  dans les sources y figurent aussi, avec leurs valeurs concurrentes.
 
 ## Limites
 
