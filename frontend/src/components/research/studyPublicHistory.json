@@ -9779,5 +9779,101 @@
         "page": 11
       }
     ]
+  },
+  {
+    "entity": "7ca78bdc-8238-4942-9c08-fe18b7769b62",
+    "slug": "chronic-noncancer-pain",
+    "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+    "events": [
+      {
+        "commit": "26b9741b75ad45acbfc0a5d675af984104c4a3e3",
+        "at": "2026-12-30T01:51:40+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "637591c4-cfc5-4550-93b3-5fc8f678fb2f",
+    "slug": "opioid-misuse",
+    "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+    "events": [
+      {
+        "commit": "26b9741b75ad45acbfc0a5d675af984104c4a3e3",
+        "at": "2026-12-30T01:51:40+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "e7652153-e47a-48f6-8bb6-bfcbaa064384",
+    "slug": "prescription-opioid-misuse-index",
+    "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+    "events": [
+      {
+        "commit": "26b9741b75ad45acbfc0a5d675af984104c4a3e3",
+        "at": "2026-12-30T01:51:40+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "b39ee13b-d5e8-45f1-9c5c-e970e61dc2cc",
+    "slug": "opioid-discontinuation",
+    "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+    "events": [
+      {
+        "commit": "26b9741b75ad45acbfc0a5d675af984104c4a3e3",
+        "at": "2026-12-30T01:51:40+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "fc28c0a7-fc3d-43f3-a9e3-b8fb3ed83137",
+    "slug": "opioid-agonist-treatment",
+    "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+    "events": [
+      {
+        "commit": "26b9741b75ad45acbfc0a5d675af984104c4a3e3",
+        "at": "2026-12-30T01:51:40+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "1eb243c8-cfd4-46b0-9299-a1192a463851",
+    "slug": "pomi-5f",
+    "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+    "events": [
+      {
+        "commit": "26b9741b75ad45acbfc0a5d675af984104c4a3e3",
+        "at": "2026-12-30T01:51:40+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "9130317d-0599-44c4-b599-208a09d02a14",
+    "slug": "off-label-transmucosal-fentanyl-prescribing",
+    "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+    "events": [
+      {
+        "commit": "26b9741b75ad45acbfc0a5d675af984104c4a3e3",
+        "at": "2026-12-30T01:51:40+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "3e5f73c4-09e9-498e-97ac-7c76dbced480",
+    "slug": "patient-treated-with-medical-cannabis",
+    "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+    "events": [
+      {
+        "commit": "26b9741b75ad45acbfc0a5d675af984104c4a3e3",
+        "at": "2026-12-30T01:51:40+01:00",
+        "fields": ["first"]
+      }
+    ]
   }
 ]
