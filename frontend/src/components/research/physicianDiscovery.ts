@@ -126,6 +126,7 @@ function studyTerms(study: ReturnType<typeof studyTopics>[number], physician: bo
 function pomiTerms(tokens: string[]) {
   return tokens
     .join(' ')
+    .replace(/\bnon cancereuses?\b/g, 'noncancer pain')
     .replace(/\bwithout active cancer\b/g, 'noncancer actif')
     .replace(/\b(?:(?:hors|sans|non|without) |non)cancer\b/g, 'noncancer')
     .split(' ');

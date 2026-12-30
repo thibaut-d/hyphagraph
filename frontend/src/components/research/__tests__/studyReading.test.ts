@@ -254,6 +254,10 @@ describe('Documentary selections', () => {
     expect(find('POMI non-cancer primary care')).toEqual([primary]);
     expect(find('POMI hors cancer centre douleur')).toEqual([clinic]);
     expect(find('POMI cancer pain clinic')).toEqual([]);
+    expect(find('POMI non cancéreuse')).toEqual([clinic]);
+    expect(find('POMI non cancéreuses')).toEqual([clinic]);
+    expect(find('POMI non-cancer pain')).toEqual([clinic]);
+    expect(find('POMI non cancéreuse soins primaires')).toEqual([]);
     expect(find('POMI without active cancer')).toEqual([primary]);
     expect(find('POMI sans cancer actif')).toEqual([primary]);
     expect(find('POMI without active cancer pain clinic')).toEqual([]);
