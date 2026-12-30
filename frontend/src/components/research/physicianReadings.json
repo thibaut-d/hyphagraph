@@ -1521,6 +1521,142 @@
         "fr": "Les auteurs ont écarté certaines comparaisons après avoir examiné les graphiques des résultats. On ignore dans quelle mesure ce choix a influencé les écarts observés et si ceux-ci persistent.",
         "en": "The authors excluded some comparisons after examining plots of the results. It is unclear how much this affected the findings or whether the differences last."
       }
+    },
+    "chronic-noncancer-pain": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "d202c95258e63529023d2f677f9eb46dde414e82fbc8c3759490e5c3418e3ae8",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Dans eDOL, un profil stable signifie-t-il que la douleur de mon patient n’a pas changé ?",
+        "en": "Does a stable eDOL trajectory mean my patient’s pain stayed the same?"
+      },
+      "answer": {
+        "fr": "Non. Le profil décrit ensemble le confort physique, le sommeil et l’humeur sur six mois. Parmi 1 477 adultes suivis en centre douleur hors cancer, 85,7 % ont été classés dans ce groupe. Au sixième mois, 602 des 1 477 participants (40,8 %) ont fourni des mesures.",
+        "en": "No. The profile combines bodily comfort, sleep and mood over six months. Of 1,477 adults attending pain clinics for chronic noncancer pain, 85.7% were assigned to this group. At month six, 602 of 1,477 participants (40.8%) provided assessments."
+      },
+      "limits": {
+        "fr": "Un journal incomplet peut masquer des variations individuelles. L’étude ne permet pas de mesurer l’effet d’eDOL sur la douleur.",
+        "en": "An incomplete diary may miss individual changes. The study cannot establish the effect of eDOL on pain."
+      }
+    },
+    "opioid-misuse": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "73f240c32b009082460098ce0cb72d7eff549441616303dacafabee4bb171f06",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Chez une personne sous opioïdes pour une douleur liée au cancer, puis-je me fier au seul score POMI ?",
+        "en": "For someone taking opioids for cancer pain, can I rely on the POMI score alone?"
+      },
+      "answer": {
+        "fr": "Le score seul ne permet pas de conclure à un mésusage. Chez 138 adultes en traitement anticancéreux, les réponses concordaient peu entre les questions, avec des coefficients de 0,22 pour la version originale et de 0,31 pour POMI-Oncol.",
+        "en": "The score alone cannot establish misuse. Among 138 adults receiving cancer treatment, the questions showed low internal consistency, with coefficients of 0.22 for the original version and 0.31 for POMI-Oncol."
+      },
+      "limits": {
+        "fr": "Les deux versions ont été étudiées chez les mêmes personnes. La version courte reste exploratoire. Ces coefficients ne donnent pas la probabilité d’un trouble de l’usage.",
+        "en": "Both versions were assessed in the same people. The shorter version remains exploratory. These coefficients do not give the probability of opioid use disorder."
+      }
+    },
+    "prescription-opioid-misuse-index": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "56824b7069a76fa38937a591192abdb0a7d748992faf729a5909b277482541f0",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "En ville, que vaut le POMI à six questions pour repérer un mésusage d’opioïdes ?",
+        "en": "How reliable is the six-item POMI for identifying opioid misuse in primary care?"
+      },
+      "answer": {
+        "fr": "Dans cette étude, les six questions étaient peu cohérentes entre elles (0,44). Le score concordait aussi imparfaitement avec celui obtenu deux à quatre semaines plus tard (0,57). Ces mesures ne disent pas si une personne présente un mésusage.",
+        "en": "In this study, the six questions showed low internal consistency (0.44). Scores agreed imperfectly with those obtained two to four weeks later (0.57). Neither measure establishes whether an individual is misusing opioids."
+      },
+      "limits": {
+        "fr": "Le résumé compte 145 personnes au second test, les résultats 140. Le graphe classe ce suivi comme transversal malgré les deux passations. La version POMI-5F étudiée en centres de la douleur est différente.",
+        "en": "The abstract counts 145 people at retest, the results 140. Despite the two assessments, the graph labels the follow-up as cross-sectional. The POMI-5F studied in pain clinics is a different version."
+      }
+    },
+    "opioid-discontinuation": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "7da2eb5d12f3599d9c4aba8768f003dc6ac81aa1189e31cfbf6b94342b5691ae",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Après un échec de réduction des opioïdes, que sait-on des chances d’arrêt avec un relais par buprénorphine ?",
+        "en": "After an unsuccessful opioid taper, what do we know about stopping after a switch to buprenorphine?"
+      },
+      "answer": {
+        "fr": "Dans cette étude pilote sur la douleur chronique hors cancer, 6 personnes sur 20 ont arrêté avec la réduction initiale. Parmi les 14 autres, 11 sont passées à la buprénorphine et 7 de ces 11 ont ensuite arrêté tous les opioïdes.",
+        "en": "In this pilot study of chronic noncancer pain, 6 of 20 people stopped during the initial taper. Of the remaining 14, 11 switched to buprenorphine and 7 of those 11 later stopped all opioids."
+      },
+      "limits": {
+        "fr": "Le protocole excluait le trouble de l’usage d’opioïdes. Ces deux étapes ne démontrent pas la supériorité du relais. L’intervalle de confiance du rapport des cotes inclut 1 dans le texte et l’exclut au tableau 2.",
+        "en": "The protocol excluded opioid use disorder. These two steps do not establish that switching was superior. The confidence interval for the odds ratio includes 1 in the text but excludes it in Table 2."
+      }
+    },
+    "opioid-agonist-treatment": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "ad81c9d9d4dc88b809bdf4e008a9b5fdb1cec38af5c4b6cc86d3466e2d7d8358",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Chez les personnes sous traitement de substitution aux opioïdes, la douleur chronique est-elle fréquente ?",
+        "en": "Is chronic pain common in people receiving opioid substitution treatment?"
+      },
+      "answer": {
+        "fr": "Oui. Dans 19 centres français, environ un adulte sur trois sous méthadone ou buprénorphine signalait une douleur depuis au moins trois mois (33,2 %). Une synthèse de 23 études l’estime à 45,3 % dans des contextes variés.",
+        "en": "Yes. In 19 French centres, about one in three adults on methadone or buprenorphine reported pain lasting at least three months (33.2%). A review of 23 studies estimated 45.3% across different settings."
+      },
+      "limits": {
+        "fr": "Ces chiffres concernent le traitement d’un trouble de l’usage d’opioïdes. Ils ne permettent ni d’attribuer la douleur au traitement ni de choisir entre les deux médicaments.",
+        "en": "These figures concern treatment for opioid use disorder. They cannot establish whether the treatment caused pain or help choose between the two medicines."
+      }
+    },
+    "pomi-5f": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "f74baa8c5d8a45e00f7ae8c2023d3ea6a7861b8ca58485e0ea1a2714a49352c4",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Chez un patient suivi en centre douleur, que permet de conclure le POMI-5F sur un éventuel mésusage d’opioïdes ?",
+        "en": "What can the POMI-5F tell me about possible opioid misuse in a patient attending a pain clinic?"
+      },
+      "answer": {
+        "fr": "Il s’agit d’un outil de repérage. Chez des adultes prenant des opioïdes depuis au moins trois mois pour une douleur hors cancer, la cohérence des cinq questions atteignait 0,71 et la reproductibilité du score après deux à quatre semaines 0,65.",
+        "en": "It is a screening tool. In adults taking opioids for at least three months for noncancer pain, consistency across the five questions was 0.71 and score reproducibility after two to four weeks was 0.65."
+      },
+      "limits": {
+        "fr": "Un score élevé ne suffit pas à diagnostiquer un trouble de l’usage. Le résumé décrit deux temps de mesure, malgré le classement transversal des deux résultats dans le graphe.",
+        "en": "A high score alone does not diagnose opioid use disorder. The abstract describes two assessments, despite the cross-sectional label on both graph results."
+      }
+    },
+    "off-label-transmucosal-fentanyl-prescribing": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "fd1e5163ffe7f84a9e94cfbf99dd3e04ce6a5bbcff0102d2d2050a318e1c20bb",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "L’enquête sur le fentanyl transmuqueux justifie-t-elle son usage pour une douleur liée à un soin ou des difficultés à avaler ?",
+        "en": "Does the survey support using transmucosal fentanyl for procedural pain or swallowing difficulties?"
+      },
+      "answer": {
+        "fr": "Non. L’enquête décrit des pratiques hors autorisation pour la forme à libération immédiate. Parmi les 682 réponses analysées, 36 % mentionnent la douleur liée à un soin et 32 % des difficultés à avaler.",
+        "en": "No. The survey describes off-label use of the immediate-release formulation. Among 682 GPs in the analysis, 36% reported prescribing it for procedural pain and 32% for swallowing difficulties."
+      },
+      "limits": {
+        "fr": "Ces chiffres portent sur les généralistes ayant répondu. Ils ne donnent ni la proportion de patients concernés ni une indication de prescription.",
+        "en": "The percentages describe the responding GPs. They do not show what proportion of patients were treated or establish an indication for prescribing."
+      }
+    },
+    "patient-treated-with-medical-cannabis": {
+      "compilation": "39fdeba559f150adbbfe683c24d0eb6de19b3e231b7bf8c09f1107bbc2e1ef47",
+      "version": "fcce78c7ff52fc1418b4b257c0d630dd08ee0629774177ae4f2201018080914f",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Ces signalements permettent-ils de chiffrer le risque pour une personne qui reçoit du cannabis médical ?",
+        "en": "Can these reports quantify an individual’s risk when taking medical cannabis?"
+      },
+      "answer": {
+        "fr": "Non. Pendant l’expérimentation française, les auteurs décrivent six cas de syndrome coronarien aigu et huit cas d’idées suicidaires, dont une tentative. Il s’agit de signaux de sécurité à l’échelle du programme.",
+        "en": "No. During the French programme, the authors reported six cases of acute coronary syndrome and eight cases of suicidal thoughts, including one suicide attempt. These are safety signals from the programme."
+      },
+      "limits": {
+        "fr": "Les signalements ne prouvent pas que le cannabis est en cause. Ces résultats ne sont pas spécifiques aux personnes traitées pour une douleur et ne renseignent pas sur son soulagement.",
+        "en": "The reports do not establish that cannabis caused the events. These findings are not specific to people treated for pain and do not measure pain relief."
+      }
     }
   }
 }

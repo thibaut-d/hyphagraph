@@ -398,7 +398,15 @@
     "interstitial-cystitis-bladder-pain-syndrome",
     "resiniferatoxin",
     "extracorporeal-shock-wave-therapy",
-    "complex-regional-pain-syndrome"
+    "complex-regional-pain-syndrome",
+    "opioid-misuse",
+    "prescription-opioid-misuse-index",
+    "pomi-5f",
+    "chronic-noncancer-pain",
+    "opioid-agonist-treatment",
+    "opioid-discontinuation",
+    "off-label-transmucosal-fentanyl-prescribing",
+    "patient-treated-with-medical-cannabis"
   ],
   "specialist": [
     "fibromyalgia-impact-questionnaire",

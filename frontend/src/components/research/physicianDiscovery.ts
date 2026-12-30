@@ -121,6 +121,16 @@ function studyTerms(study: ReturnType<typeof studyTopics>[number], physician: bo
   return terms;
 }
 
+// Population qualifiers apply to POMI only. Keep the negative phrase as a
+// single term so a study of non-cancer pain cannot match oncology by prefix.
+function pomiTerms(tokens: string[]) {
+  return tokens
+    .join(' ')
+    .replace(/\bwithout active cancer\b/g, 'noncancer actif')
+    .replace(/\b(?:(?:hors|sans|non|without) |non)cancer\b/g, 'noncancer')
+    .split(' ');
+}
+
 export function matchingStudies(query: string, ids: string[], physician = false) {
   if (!query) return [];
   const tokens = searchTokens(query).filter(
@@ -129,6 +139,12 @@ export function matchingStudies(query: string, ids: string[], physician = false)
         word,
       ),
   );
+  if (tokens.includes('pomi') && tokens.some((word) => /^(?:noncancer|cancer|oncol)/.test(word))) {
+    const queryTerms = pomiTerms(tokens);
+    return studyTopics().filter((study) =>
+      matchesTokens(queryTerms, pomiTerms(studyTerms(study, physician))),
+    );
+  }
   return studyTopics().filter(
     (study) => ids.includes(study.entity) || matchesTokens(tokens, studyTerms(study, physician)),
   );

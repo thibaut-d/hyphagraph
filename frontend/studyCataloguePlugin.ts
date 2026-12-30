@@ -11,6 +11,12 @@ type Topic = Label & {
   question: { fr: string; en: string };
   results: {
     anchorOrigin?: string;
+    label?: { fr: string; en: string };
+    start?: number;
+    doi?: string;
+    pmcid?: string;
+    pmid?: string;
+    block?: string;
     contextKind?: string;
     contextStart?: number;
     contextLength?: number;
@@ -99,6 +105,20 @@ export function studyCataloguePlugin() {
             results.length !== 2 ||
             results.some((pin) => {
               if (number < 34) return pin.anchorOrigin !== undefined;
+              if (pin.anchorOrigin === 'publication_passage')
+                return (
+                  number < 74 ||
+                  !pin.label?.fr.trim() ||
+                  !pin.label.en.trim() ||
+                  !pin.doi ||
+                  !Number.isSafeInteger(pin.start) ||
+                  (pin.start ?? -1) < 0 ||
+                  !/^[1-9][0-9]{0,8}$/.test(pin.pmid ?? '') ||
+                  !(
+                    /^PMC[1-9][0-9]{0,8}$/.test(pin.pmcid ?? '') ||
+                    (pin.pmcid === '' && pin.block === 'abstract' && pin.column === null)
+                  )
+                );
               if (pin.anchorOrigin === 'snapshot') return false;
               return (
                 pin.anchorOrigin !== 'local_jats_numeric_match' ||

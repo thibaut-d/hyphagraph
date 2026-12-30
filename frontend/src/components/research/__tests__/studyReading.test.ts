@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { matchingStudies } from '../physicianDiscovery';
 import { fixture } from './studyFixture';
 import { loadStudy, studyFlags, studyNotices, studyTopics as catalogue } from '../studyReading';
 import { studyFor, studyTopics } from './allStudies';
@@ -217,30 +218,118 @@ describe('Documentary selections', () => {
     expect(topics.find((item) => item.slug === 'chronic-migraine')?.results[1].i2).toBeNull();
     expect(topics.find((item) => item.results[0].pmid === '36506258')?.alerts).toHaveLength(2);
   });
-  it.each(studyTopics())('preserves both findings and article blocks on $slug', (study) => {
-    const { resolve } = fixture(study);
-    expect(study.results).toHaveLength(2);
-    expect(new Set(study.results.map((r) => r.relation)).size).toBe(2);
-    for (const [index, pin] of study.results.entries()) {
-      const pair = resolve('claim=' + pin.claim + '&relation=' + pin.relation);
-      expect(pair && !pair.stale && pair.focus).toBe(index);
-      expect(pair && !pair.stale && pair.study.compilation.outputSha256).toBe(
-        study.guidance.compilationSha256,
-      );
-      expect(pair && !pair.stale && pair.results[index].location.url).toBe(
-        'https://pmc.ncbi.nlm.nih.gov/articles/' + pin.pmcid + '/#' + pin.block,
+  it.each([true, false])('keeps POMI populations separate (physician=%s)', (physician) => {
+    const oncology = 'opioid-misuse',
+      primary = 'prescription-opioid-misuse-index',
+      clinic = 'pomi-5f';
+    const find = (text: string, ids: string[] = []) =>
+      matchingStudies(text, ids, physician).map((s) => s.slug);
+    expect(find('POMI')).toEqual([oncology, primary, clinic]);
+    for (const query of [
+      'POMI cancer',
+      'POMI oncology',
+      'cancer POMI',
+      'POMI cancérologie',
+      'POMI cancer Authier',
+    ]) {
+      expect(find(query)).toEqual([oncology]);
+      expect(
+        find(
+          query,
+          studyTopics()
+            .filter((s) => s.slug === clinic)
+            .map((s) => s.entity),
+        ),
+      ).toEqual([oncology]);
+    }
+    for (const query of [
+      'POMI hors cancer',
+      'POMI non-cancer',
+      'noncancer POMI',
+      'POMI without cancer',
+      'POMI sans cancer',
+    ]) {
+      expect(find(query)).toEqual([primary, clinic]);
+    }
+    expect(find('POMI non-cancer primary care')).toEqual([primary]);
+    expect(find('POMI hors cancer centre douleur')).toEqual([clinic]);
+    expect(find('POMI cancer pain clinic')).toEqual([]);
+    expect(find('POMI without active cancer')).toEqual([primary]);
+    expect(find('POMI sans cancer actif')).toEqual([primary]);
+    expect(find('POMI without active cancer pain clinic')).toEqual([]);
+    expect(find('POMI hors cancer soins primaires')).toEqual([primary]);
+    expect(find('POMI noncancer primary care')).toEqual([primary]);
+    expect(find('POMI centre douleur')).toEqual([clinic]);
+    expect(find('POMI soins primaires')).toEqual([primary]);
+    expect(find('POMI cancer centre douleur')).toEqual([]);
+    for (const s of studyTopics().filter((s) => [oncology, primary, clinic].includes(s.slug))) {
+      for (const title of Object.values(s.question)) expect(find(title)).toEqual([s.slug]);
+    }
+  });
+  it('finds the eight publication pairs in both catalogues without changing prior origins', () => {
+    const studies = studyTopics();
+    const pairs = studies.filter((_, i) => catalogue()[i].batch === 74);
+    expect(pairs).toHaveLength(8);
+    expect(
+      studies.filter((s) => s.results.every((pin) => pin.anchorOrigin !== 'publication_passage')),
+    ).toHaveLength(642);
+    for (const physician of [true, false]) {
+      expect(matchingStudies('Authier', [], physician).map((item) => item.slug)).toEqual(
+        pairs.map((item) => item.slug),
       );
     }
-    expect(resolve('claim=' + study.results[0].claim + '&relation=unrelated')).toBeNull();
-    for (const filter of [
-      'care=referral',
-      'published=other',
-      'context=sleep',
-      'work=1',
-      'outcome=all',
-    ])
-      expect(resolve(filter)).toBeNull();
+    const pins = pairs.flatMap((s) => s.results);
+    expect(pins).toHaveLength(16);
+    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(16);
+    expect(new Set(pins.map((pin) => pin.claim)).size).toBe(14);
+    expect(pins.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(5);
+    for (const pin of pins) {
+      expect(pin.anchorOrigin).toBe('publication_passage');
+      expect(pin.doi).toMatch(/^10[.]/);
+      expect(pin.start).toBeGreaterThanOrEqual(0);
+      expect(pin.sourceRevision).toBeTruthy();
+      expect(pin.revision).toBeTruthy();
+      expect(pin.excerpt).toMatch(/^[a-f0-9]{64}$/);
+      expect(pin.document).toMatch(/^[a-f0-9]{64}$/);
+    }
+    for (const study of pairs) {
+      expect(study.results).toHaveLength(2);
+      expect(study.compilation.outputSha256).toBe(study.guidance.compilationSha256);
+      for (const lang of ['fr', 'en'] as const) {
+        expect(study.results[0].label?.[lang]).toBeTruthy();
+        expect(study.results[1].label?.[lang]).toBeTruthy();
+        expect(study.results[0].label?.[lang]).not.toBe(study.results[1].label?.[lang]);
+      }
+    }
   });
+  // This fixture represents transcription blocks. Direct passages use the publication tests.
+  it.each(studyTopics().filter((_, i) => catalogue()[i].batch <= 73))(
+    'preserves both findings and article blocks on $slug',
+    (study) => {
+      const { resolve } = fixture(study);
+      expect(study.results).toHaveLength(2);
+      expect(new Set(study.results.map((r) => r.relation)).size).toBe(2);
+      for (const [index, pin] of study.results.entries()) {
+        const pair = resolve('claim=' + pin.claim + '&relation=' + pin.relation);
+        expect(pair && !pair.stale && pair.focus).toBe(index);
+        expect(pair && !pair.stale && pair.study.compilation.outputSha256).toBe(
+          study.guidance.compilationSha256,
+        );
+        expect(pair && !pair.stale && pair.results[index].location.url).toBe(
+          'https://pmc.ncbi.nlm.nih.gov/articles/' + pin.pmcid + '/#' + pin.block,
+        );
+      }
+      expect(resolve('claim=' + study.results[0].claim + '&relation=unrelated')).toBeNull();
+      for (const filter of [
+        'care=referral',
+        'published=other',
+        'context=sleep',
+        'work=1',
+        'outcome=all',
+      ])
+        expect(resolve(filter)).toBeNull();
+    },
+  );
   it('hides the entire synthesis if either result loses its source, revision or exact location', () => {
     const study = selections.topics[0];
     for (const index of [0, 1]) {

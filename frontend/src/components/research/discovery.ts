@@ -55,6 +55,12 @@ export const areas: Record<string, Area> = {
     topic: 'myalgic-encephalomyelitis-chronic-fatigue-syndrome',
     graphLabel: { fr: 'EM/SFC', en: 'ME/CFS' },
   },
+  'chronic-pain': {
+    fr: 'Douleur chronique et autres situations',
+    en: 'Chronic pain and other conditions',
+    topic: 'chronic-pain',
+    graphLabel: { fr: 'Douleur chronique', en: 'Chronic pain' },
+  },
   'regional-pain': {
     fr: 'Syndrome douloureux régional complexe',
     en: 'Complex regional pain syndrome',

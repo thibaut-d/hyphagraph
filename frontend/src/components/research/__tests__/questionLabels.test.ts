@@ -22,7 +22,9 @@ describe('Question graph source controls', () => {
   });
   it.each(['fr', 'en'] as const)('makes both real branches identifiable in %s', (lang) => {
     for (const topic of studyTopics()) {
-      const rows = results(topic.slug);
+      const rows = topic.results.every((pin) => pin.anchorOrigin === 'publication_passage')
+        ? topic.results.map((pin) => ({ pin }))
+        : results(topic.slug);
       const labels = questionLabels(rows, lang, 'vs');
       const names = rows.map(({ pin }, index) =>
         [labels[index], pin.pmid, pin.timeframe[lang]].join(' '),

@@ -10,6 +10,7 @@ import * as readings from '../studyReading';
 import fr from '../studyHistory.fr.json';
 import en from '../studyHistory.en.json';
 import { studyTopics } from './allStudies';
+import { physicianExplanation } from '../physicianReading';
 import { fixture } from './studyFixture';
 
 vi.unmock('react-i18next');
@@ -29,6 +30,7 @@ vi.mock('../../../api/physicianExamples', () => ({
 }));
 
 const topic = studyTopics().find((s) => s.slug === 'fibromyalgia')!;
+const consultationTitle = physicianExplanation(topic.slug)!.question;
 function Location() {
   return <output data-testid="query">{useLocation().search}</output>;
 }
@@ -61,7 +63,7 @@ describe('From a physician question to the evidence graph', () => {
     async (lang) => {
       const filters = '&area=pain&goal=treatment&first=need&facet=effect';
       open(lang, filters + '&resume=private');
-      expect(await screen.findByText(topic.question[lang])).toBeVisible();
+      expect(await screen.findByText(consultationTitle[lang].replace(/\s+/g, ' '))).toBeVisible();
       const name = lang === 'fr' ? 'Retour à mon parcours' : 'Back to my selection';
       const back = () => screen.getByRole('link', { name });
       const home = '/?q=acupuncture' + filters + '&catalog=fibro';
@@ -158,7 +160,7 @@ describe('From a physician question to the evidence graph', () => {
     async (lang) => {
       open(lang);
       const question = topic.question[lang];
-      expect(await screen.findByText(question)).toBeVisible();
+      expect(await screen.findByText(consultationTitle[lang].replace(/\s+/g, ' '))).toBeVisible();
       const [doctor, research] = screen.getAllByRole('tab');
       fireEvent.click(research);
       const graph = screen.getByRole('region', {
@@ -180,7 +182,7 @@ describe('From a physician question to the evidence graph', () => {
         await waitFor(() => expect(card).toHaveFocus());
       }
       fireEvent.click(screen.getByRole('tab', { name: doctor.textContent! }));
-      expect(screen.getByText(question)).toBeVisible();
+      expect(screen.getByText(consultationTitle[lang].replace(/\s+/g, ' '))).toBeVisible();
       fireEvent.click(screen.getAllByRole('tab')[1]);
       expect(screen.getByRole('button', { name: /31534469/ })).toHaveAttribute(
         'aria-current',

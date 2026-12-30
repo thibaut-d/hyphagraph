@@ -9,6 +9,28 @@ export function opposed(c: ClaimInference) {
     (c.reviews_disagreeing ?? 0) > 0
   );
 }
+// Two measures may belong to the same contested group. Show its warning once.
+export function sharedDivergence(
+  results: { pin: { anchorOrigin?: string }; claim: ClaimInference }[],
+) {
+  return (
+    results.length === 2 &&
+    results.every(
+      ({ pin, claim }) =>
+        pin.anchorOrigin === 'publication_passage' &&
+        claim.claim_id === results[0].claim.claim_id &&
+        claim.source_count === 1 &&
+        opposed(claim),
+    )
+  );
+}
+
+export function divergenceLabel(claim: ClaimInference, origin?: string) {
+  return origin === 'publication_passage' && claim.source_count === 1
+    ? 'study.singlePublicationDivergence'
+    : 'study.divergence';
+}
+
 export function filterClaims(claims: ClaimInference[], context: string, conflicts: boolean) {
   return claims.filter(
     (c) =>

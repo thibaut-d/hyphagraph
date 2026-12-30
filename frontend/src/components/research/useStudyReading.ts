@@ -1,13 +1,19 @@
 import { useAsyncResource } from '../../hooks/useAsyncResource';
 import type { InferenceRead } from '../../types/inference';
-import { excerptDigests, studyReading, type StudyDetail, type StudyReading } from './studyReading';
+import {
+  excerptDigests,
+  needsDigest,
+  studyReading,
+  type StudyDetail,
+  type StudyReading,
+} from './studyReading';
 
 export function useStudyReading(
   study: StudyDetail | null,
   reading: InferenceRead,
   params: URLSearchParams,
 ): StudyReading {
-  const verify = study?.results.some((pin) => pin.anchorOrigin === 'local_jats_numeric_match');
+  const verify = study?.results.some(needsDigest);
   const check = useAsyncResource({
     enabled: !!verify,
     deps: [study, reading],

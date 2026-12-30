@@ -4,10 +4,10 @@ import Open from '@mui/icons-material/OpenInNewRounded';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
-import { ArticlePassage } from './ArticlePassage';
+import { StudyPassage } from './StudyPassage';
 import { StudyAnchorNotice } from './StudyAnchorNotice';
 import { physicianEdition, physicianExplanation } from './physicianReading';
-import { opposed } from './researchSelection';
+import { divergenceLabel, opposed, sharedDivergence } from './researchSelection';
 import { studyFlags, studyNotices, type StudyReading } from './studyReading';
 import fr from './studyHistory.fr.json';
 import en from './studyHistory.en.json';
@@ -213,7 +213,8 @@ function TechnicalDetails({
         {reading.results.map(({ pin, row }, index) => (
           <Stack key={pin.relation} gap={0.75}>
             <strong>
-              {index + 1} · {pin.author} · PMID {pin.pmid} · {pin.pmcid}
+              {index + 1} · {pin.author} · PMID {pin.pmid}
+              {pin.pmcid && ' · ' + pin.pmcid}
             </strong>
             <div>
               {x.source}
@@ -286,6 +287,7 @@ function HistoryBody({
 }) {
   const { t } = useTranslation();
   const { study, results } = reading;
+  const sharedWarning = sharedDivergence(results);
   const [params] = useSearchParams();
   const base = '/?' + topicQuery(study.slug, params);
   const x = copy[lang];
@@ -307,7 +309,14 @@ function HistoryBody({
         <Typography fontWeight={600}>{study.question[lang]}</Typography>
         <Typography variant="body2">{study.answer[lang]}</Typography>
         <Typography variant="body2">
-          {x.method} {samePaper ? x.shared : x.separate}
+          {x.method}{' '}
+          {samePaper
+            ? x.shared
+            : results.some(({ pin }) => pin.anchorOrigin === 'publication_passage')
+              ? lang === 'fr'
+                ? 'Les participants des deux publications peuvent se recouper.'
+                : 'Participants may overlap between the two publications.'
+              : x.separate}
         </Typography>
       </Stack>
       <ReleaseHistory lang={lang} events={events} />
@@ -319,7 +328,7 @@ function HistoryBody({
               : 'Explanation for the consultation'}
           </Typography>
           <Typography variant="body2">
-            {displayDate(physicianEdition.date, lang)} · {physicianEdition.model}
+            {displayDate(physician.date ?? physicianEdition.date, lang)} · {physicianEdition.model}
           </Typography>
           <Typography variant="body2">
             {lang === 'fr'
@@ -340,6 +349,9 @@ function HistoryBody({
         <Typography component="h3" variant="subtitle1" fontWeight={700}>
           {x.extraction}
         </Typography>
+        {sharedWarning && (
+          <Typography color="warning.main">{t('study.singlePublicationDivergence')}</Typography>
+        )}
         {results.map(({ pin, row, claim, location }, i) => (
           <Stack
             key={pin.relation}
@@ -347,16 +359,19 @@ function HistoryBody({
             sx={{ minWidth: 0, pl: 1.5, borderLeft: 2, borderColor: 'divider' }}
           >
             <Typography component="h4" fontWeight={700}>
-              {i + 1} · {pin.author} ({pin.year}) · {pin.timeframe[lang]}
+              {i + 1} ·{' '}
+              {pin.label && pin.anchorOrigin === 'publication_passage' && pin.label[lang] + ' · '}
+              {pin.author} ({pin.year}) · {pin.timeframe[lang]}
             </Typography>
             <Typography variant="body2">
-              {t('study.comparator')} {pin.comparator[lang]}
+              {t(pin.anchorOrigin === 'publication_passage' ? 'study.context' : 'study.comparator')}{' '}
+              {pin.comparator[lang]}
             </Typography>
             <Typography variant="body2">{pin.finding[lang]}</Typography>
             <StudyAnchorNotice origin={pin.anchorOrigin} />
-            {opposed(claim) && (
+            {!sharedWarning && opposed(claim) && (
               <Typography variant="body2" fontWeight={700}>
-                {t('study.divergence')}
+                {t(divergenceLabel(claim, pin.anchorOrigin))}
               </Typography>
             )}
             <Typography variant="body2" color="text.secondary">
@@ -378,13 +393,13 @@ function HistoryBody({
               <Link
                 component={RouterLink}
                 to={base + '&claim=' + pin.claim + '&relation=' + pin.relation}
-                aria-label={x.graph + ' · ' + pin.author + ' ' + (i + 1)}
+                aria-label={x.graph + ' · ' + (pin.label?.[lang] ?? pin.author) + ' ' + (i + 1)}
                 sx={{ py: 1.25 }}
               >
                 {x.graph}
               </Link>
             </Stack>
-            <ArticlePassage article={location} relation={row} />
+            <StudyPassage article={location} relation={row} />
           </Stack>
         ))}
       </Stack>
@@ -443,7 +458,18 @@ export function StudyHistory({ selection }: { selection: StudyReading }) {
           color="text.secondary"
           sx={{ display: 'block', mt: 0.5 }}
         >
-          {samePaper ? x.same : x.distinct} · {x.status}
+          {selection.results.some(({ pin }) => pin.anchorOrigin === 'publication_passage')
+            ? lang === 'fr'
+              ? samePaper
+                ? 'Deux résultats d’une même publication'
+                : 'Deux résultats de deux publications'
+              : samePaper
+                ? 'Two findings from one publication'
+                : 'Two findings from two publications'
+            : samePaper
+              ? x.same
+              : x.distinct}{' '}
+          · {x.status}
         </Typography>
       </Box>
       {open && <HistoryBody reading={selection} lang={lang} samePaper={samePaper} />}

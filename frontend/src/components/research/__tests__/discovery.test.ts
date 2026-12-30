@@ -54,7 +54,11 @@ describe('Progressive discovery', () => {
       expect(items.every((x) => tagged(x).area === entry.area)).toBe(true);
     }
     expect(visit({ area: 'back-pain', facet: 'back-pain-retractions' }).results).toHaveLength(7);
-    for (const { topic } of Object.values(areas)) {
+    // The broad chronic-pain graph is distinct from its eight study entities.
+    expect(areas['chronic-pain'].topic).toBe('chronic-pain');
+    expect(visit({ area: 'chronic-pain' }).results).toHaveLength(8);
+    for (const [area, { topic }] of Object.entries(areas)) {
+      if (area === 'chronic-pain') continue;
       expect(studyTopics().some((s) => s.slug === topic)).toBe(true);
     }
   });

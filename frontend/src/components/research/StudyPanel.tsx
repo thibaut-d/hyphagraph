@@ -4,9 +4,9 @@ import Arrow from '@mui/icons-material/ArrowForwardRounded';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SectionCard } from '../ui';
-import { ArticlePassage } from './ArticlePassage';
+import { StudyPassage } from './StudyPassage';
 import { focusQuestionPart, topicQuery } from './topicNavigation';
-import { opposed } from './researchSelection';
+import { divergenceLabel, opposed, sharedDivergence } from './researchSelection';
 import { studyFlags, type StudyReading } from './studyReading';
 import { StudyGuidance } from './StudyGuidance';
 import { StudyCautions, StudyHistory } from './StudyHistory';
@@ -39,6 +39,7 @@ export function StudyPanel({
     return <Alert severity="warning">{t(message)}</Alert>;
   }
   const { study, results, focus } = selection;
+  const sharedWarning = sharedDivergence(results);
   const lang = i18n.language.startsWith('fr') ? 'fr' : 'en';
   const base = '/?' + topicQuery(study.slug, params);
   const { retracted, correction, flagged } = studyFlags(study);
@@ -81,8 +82,9 @@ export function StudyPanel({
       <Stack gap={1}>
         {(flagged || retracted) && limitation}
         <StudyAnchorNotice origin={results[focus].pin.anchorOrigin} />
-        {results[focus].pin.anchorOrigin === 'local_jats_numeric_match' && (
-          <ArticlePassage article={results[focus].location} relation={results[focus].row} />
+        {(results[focus].pin.anchorOrigin === 'local_jats_numeric_match' ||
+          results[focus].pin.anchorOrigin === 'publication_passage') && (
+          <StudyPassage article={results[focus].location} relation={results[focus].row} />
         )}
         <Link component={RouterLink} to={base + '#topic-study'} sx={{ fontWeight: 600, py: 1 }}>
           {t('study.pair')} · {study.question[lang]}
@@ -106,8 +108,15 @@ export function StudyPanel({
         </Typography>
         {references}
         <Typography component="h3" variant="subtitle1" fontWeight={700}>
-          {t('studyGuidance.results')}
+          {results.some(({ pin }) => pin.anchorOrigin === 'publication_passage')
+            ? lang === 'fr'
+              ? 'Résultats des publications'
+              : 'Published findings'
+            : t('studyGuidance.results')}
         </Typography>
+        {sharedWarning && (
+          <Typography color="warning.main">{t('study.singlePublicationDivergence')}</Typography>
+        )}
         <Box
           sx={{
             display: 'grid',
@@ -142,10 +151,19 @@ export function StudyPanel({
                   </Button>
                 )}
                 <Typography component="h4" variant="subtitle1" fontWeight={700}>
-                  {index + 1} · {pin.author} ({pin.year}) · {pin.timeframe[lang]}
+                  {index + 1} ·{' '}
+                  {pin.label &&
+                    pin.anchorOrigin === 'publication_passage' &&
+                    pin.label[lang] + ' · '}
+                  {pin.author} ({pin.year}) · {pin.timeframe[lang]}
                 </Typography>
                 <Typography variant="body2">
-                  {t('study.comparator')} {pin.comparator[lang]}
+                  {t(
+                    pin.anchorOrigin === 'publication_passage'
+                      ? 'study.context'
+                      : 'study.comparator',
+                  )}{' '}
+                  {pin.comparator[lang]}
                 </Typography>
                 <Typography fontWeight={600}>{pin.finding[lang]}</Typography>
                 <StudyAnchorNotice origin={pin.anchorOrigin} />
@@ -154,15 +172,23 @@ export function StudyPanel({
                     {t('study.heterogeneity')} I² = {pin.i2.toLocaleString(lang)} %
                   </Typography>
                 )}
-                {opposed(claim) && (
-                  <Typography color="warning.main">{t('study.divergence')}</Typography>
+                {!sharedWarning && opposed(claim) && (
+                  <Typography color="warning.main">
+                    {t(divergenceLabel(claim, pin.anchorOrigin))}
+                  </Typography>
                 )}
                 <Link href={location.url} target="_blank" rel="noopener noreferrer" sx={{ py: 1 }}>
-                  {t('study.article')} · {pin.locator[lang]}{' '}
-                  <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
+                  {pin.anchorOrigin === 'publication_passage' && !pin.pmcid
+                    ? lang === 'fr'
+                      ? 'Lire le résumé PubMed'
+                      : 'Read the PubMed abstract'
+                    : t('study.article')}{' '}
+                  · {pin.locator[lang]} <Open sx={{ fontSize: 16, verticalAlign: 'middle' }} />
                 </Link>
-                {(!physician || pin.anchorOrigin === 'local_jats_numeric_match') && (
-                  <ArticlePassage
+                {(!physician ||
+                  pin.anchorOrigin === 'local_jats_numeric_match' ||
+                  pin.anchorOrigin === 'publication_passage') && (
+                  <StudyPassage
                     article={location}
                     relation={row}
                     expanded={questionGraph ? active : undefined}

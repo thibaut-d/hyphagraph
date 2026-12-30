@@ -4,6 +4,7 @@ import type { Topic } from './studyReading';
 
 type Wording = Record<Language, string>;
 type Explanation = {
+  date?: string;
   question: Wording;
   answer: Wording;
   limits: Wording;

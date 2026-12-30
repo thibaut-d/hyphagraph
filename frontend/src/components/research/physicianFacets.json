@@ -370,5 +370,29 @@
   "work": {
     "fr": "Quel retentissement sur le travail et les activités quotidiennes est rapporté ?",
     "en": "What impact on work and daily activities is reported?"
+  },
+  "pomi": {
+    "fr": "Que sait-on de la fiabilité du POMI selon le contexte de soins ?",
+    "en": "How reliable is the POMI across care settings?"
+  },
+  "digital-monitoring": {
+    "fr": "Quelles trajectoires observe-t-on dans le suivi eDOL ?",
+    "en": "Which trajectories were observed during eDOL follow-up?"
+  },
+  "pain-prevalence": {
+    "fr": "Quelle est la fréquence de la douleur sous traitement de substitution ?",
+    "en": "How common is pain during opioid agonist treatment?"
+  },
+  "opioid-reduction": {
+    "fr": "Quels résultats sont rapportés lors de la réduction des opioïdes ?",
+    "en": "What outcomes are reported during opioid tapering?"
+  },
+  "fentanyl-prescribing": {
+    "fr": "Quels usages hors autorisation du fentanyl transmuqueux sont rapportés ?",
+    "en": "What off-label uses of transmucosal fentanyl are reported?"
+  },
+  "cannabis-safety": {
+    "fr": "Quels signaux de sécurité sont rapportés pour le cannabis médical ?",
+    "en": "What safety signals are reported for medical cannabis?"
   }
 }

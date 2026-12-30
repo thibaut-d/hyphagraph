@@ -91,5 +91,11 @@
   "viral-detection": { "fr": "Détection de virus", "en": "Viral detection" },
   "vitamins": { "fr": "Vitamines et antioxydants", "en": "Vitamins and antioxidants" },
   "withdrawals": { "fr": "Arrêts de traitement", "en": "Treatment discontinuation" },
-  "work": { "fr": "Travail et activités quotidiennes", "en": "Work and daily activities" }
+  "work": { "fr": "Travail et activités quotidiennes", "en": "Work and daily activities" },
+  "pomi": { "fr": "Questionnaires POMI", "en": "POMI questionnaires" },
+  "digital-monitoring": { "fr": "Trajectoires et suivi numérique", "en": "Trajectories and digital follow-up" },
+  "pain-prevalence": { "fr": "Douleur sous traitement de substitution", "en": "Pain during opioid agonist treatment" },
+  "opioid-reduction": { "fr": "Réduction et arrêt des opioïdes", "en": "Opioid tapering and discontinuation" },
+  "fentanyl-prescribing": { "fr": "Prescription du fentanyl transmuqueux", "en": "Transmucosal fentanyl prescribing" },
+  "cannabis-safety": { "fr": "Sécurité du cannabis médical", "en": "Medical cannabis safety" }
 }

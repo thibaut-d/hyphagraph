@@ -712,7 +712,7 @@ export default function PracticeGuide({
         <>
           <div className={styles.panel}>
             {Object.keys(areas)
-              .filter((a) => needTopics.has(a))
+              .filter((a) => a !== commonArea && needTopics.has(a))
               .map((a) => (
                 <Link key={a} to={practicePath(a, need.id)} className={styles.row}>
                   <span>{label(a, lang)}</span>

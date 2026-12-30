@@ -79,7 +79,7 @@ export function practicePath(area: string, facet: string, first?: string) {
   return discoveryPath(true, { area, goal: 'practice', facet, first });
 }
 
-// Cross-cutting decisions have no corresponding collection of graph studies.
+// Keep the clinical shortcut independent of the study catalogue.
 export const commonArea = 'chronic-pain';
 export function clinicalAreaPath(area: string) {
   return area === commonArea ? practicePath(area, '') : discoveryPath(true, { area });

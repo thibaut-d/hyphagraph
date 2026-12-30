@@ -2998,5 +2998,45 @@
     "fr": "Spondylarthrite ankylosante · Acupuncture simple",
     "en": "Ankylosing spondylitis · Simple needling therapy",
     "aliases": "SpA spondylite ankylosante"
+  },
+  "chronic-noncancer-pain": {
+    "fr": "eDOL · Trajectoires et participation au suivi",
+    "en": "eDOL · Trajectories and follow-up participation",
+    "aliases": "Nicolas Authier Kerckhove eDOL suivi numérique journal incomplet données manquantes douleur chronique hors cancer confort sommeil humeur attrition trajectoires digital monitoring missing data chronic noncancer pain sleep mood follow-up"
+  },
+  "opioid-misuse": {
+    "fr": "POMI · Douleur liée au cancer et cohérence des questions",
+    "en": "POMI · Cancer pain and consistency across items",
+    "aliases": "Nicolas Authier Guastella POMI POMI-Oncol POMI Oncol cancérologie opioïdes mésusage dépistage repérage cohérence interne KR-20 cancer pain oncology prescription opioid misuse index screening internal consistency"
+  },
+  "prescription-opioid-misuse-index": {
+    "fr": "POMI · Fiabilité en médecine générale",
+    "en": "POMI · Reliability in general practice",
+    "aliases": "Nicolas Authier Laporte POMI hors cancer actif six questions médecine générale ville soins primaires fiabilité opioïdes mésusage test retest concordance de Lin primary care general practice prescription opioid misuse index six items Lin concordance"
+  },
+  "opioid-discontinuation": {
+    "fr": "Arrêt des opioïdes · Réduction progressive et relais par buprénorphine",
+    "en": "Stopping opioids · Tapering and switching to buprenorphine",
+    "aliases": "Nicolas Authier Bertin réduction déprescription sevrage arrêt opioïdes douleur chronique hors cancer buprénorphine relais diminution opioid taper discontinuation buprenorphine switch noncancer pain"
+  },
+  "opioid-agonist-treatment": {
+    "fr": "Douleur chronique sous méthadone ou buprénorphine de substitution",
+    "en": "Chronic pain during methadone or buprenorphine treatment for opioid use disorder",
+    "aliases": "Nicolas Authier Delorme substitution traitement agoniste opioïdes TSO TAO trouble usage dépendance addictologie méthadone buprénorphine prévalence méta-analyse chronic pain opioid agonist treatment substitution methadone buprenorphine OAT OST opioid use disorder prevalence"
+  },
+  "pomi-5f": {
+    "fr": "POMI-5F · Reproductibilité en centre douleur",
+    "en": "POMI-5F · Reproducibility in pain clinics",
+    "aliases": "Nicolas Authier Delage POMI POMI-5F POMI 5F cinq questions centre douleur mésusage opioïdes douleur chronique hors cancer questionnaire fidélité test retest screening prescription opioid misuse index five items pain clinic test-retest reliability"
+  },
+  "off-label-transmucosal-fentanyl-prescribing": {
+    "fr": "Fentanyl transmuqueux · Prescriptions déclarées hors autorisation",
+    "en": "Transmucosal fentanyl · Reported off-label prescribing",
+    "aliases": "Nicolas Authier Guastella fentanyl transmuqueux libération immédiate prescription hors AMM hors autorisation généralistes douleur pendant un soin geste douloureux déglutition dysphagie TIRF transmucosal immediate-release fentanyl off-label prescribing general practice procedural pain swallowing dysphagia"
+  },
+  "patient-treated-with-medical-cannabis": {
+    "fr": "Cannabis médical · Signaux de sécurité en France",
+    "en": "Medical cannabis · Safety signals in France",
+    "aliases": "Nicolas Authier Chevallier RECANN cannabis médical expérimentation pharmacovigilance addictovigilance effet indésirable grave syndrome coronarien aigu idées suicidaires medical cannabis safety adverse reactions coronary syndrome suicidal thoughts serious reports"
   }
 }

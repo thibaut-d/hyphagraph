@@ -818,6 +818,8 @@
     "retraction": "Avis de rétractation de l’essai · PubMed",
     "correction": "Correctif de Kim et coll. · PubMed",
     "correctionZhao": "Correctif de Zhao et coll. · PubMed",
+    "context": "Contexte ·",
+    "singlePublicationDivergence": "Le graphe regroupe des résultats de sens différents issus d’une même publication.",
     "comparator": "Comparateur ·",
     "heterogeneity": "Hétérogénéité ·",
     "divergence": "D’autres résultats du graphe divergent. Voir le détail.",

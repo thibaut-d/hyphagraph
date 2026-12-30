@@ -188,7 +188,10 @@ export function OriginalPassage({
             </Box>
             <Stack gap={0.75}>
               <span>DOI · {p.doi}</span>
-              <span>XML · SHA-256 · {p.document_sha256}</span>
+              <span>
+                {p.url.startsWith('https://pubmed.ncbi.nlm.nih.gov/') ? 'PubMed' : 'XML'} · SHA-256
+                · {p.document_sha256}
+              </span>
               <span>
                 {t('passage.source')} · {p.source_revision_id}
               </span>

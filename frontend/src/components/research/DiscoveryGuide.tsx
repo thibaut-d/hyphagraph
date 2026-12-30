@@ -266,7 +266,7 @@ export function DiscoveryGuide({
         </Link>
       )}
       {Object.entries(areas)
-        .filter(([id]) => byArea.has(id))
+        .filter(([id]) => byArea.has(id) && !(physician && root && id === commonArea))
         .map(([id, a]) => (
           <Link
             key={id}

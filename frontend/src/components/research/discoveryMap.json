@@ -640,5 +640,13 @@
   "whole-body-vibration-training": ["back-pain", "treatments", "physical-therapy"],
   "workload-at-ventilatory-threshold": ["fatigue", "impact", "exercise-tolerance"],
   "yoga": ["back-pain", "treatments", "mind-body"],
-  "zolmitriptan": ["migraine", "treatments", "migraine-child"]
+  "zolmitriptan": ["migraine", "treatments", "migraine-child"],
+  "opioid-misuse": ["chronic-pain", "understanding", "pomi"],
+  "prescription-opioid-misuse-index": ["chronic-pain", "understanding", "pomi"],
+  "pomi-5f": ["chronic-pain", "understanding", "pomi"],
+  "chronic-noncancer-pain": ["chronic-pain", "impact", "digital-monitoring"],
+  "opioid-agonist-treatment": ["chronic-pain", "impact", "pain-prevalence"],
+  "opioid-discontinuation": ["chronic-pain", "treatments", "opioid-reduction"],
+  "off-label-transmucosal-fentanyl-prescribing": ["chronic-pain", "risks", "fentanyl-prescribing"],
+  "patient-treated-with-medical-cannabis": ["chronic-pain", "risks", "cannabis-safety"]
 }

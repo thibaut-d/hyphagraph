@@ -818,6 +818,8 @@
     "retraction": "Trial retraction notice · PubMed",
     "correction": "Correction by Kim et al. · PubMed",
     "correctionZhao": "Correction by Zhao et al. · PubMed",
+    "context": "Context ·",
+    "singlePublicationDivergence": "This group contains findings with different directions from a single publication.",
     "comparator": "Comparator ·",
     "heterogeneity": "Heterogeneity ·",
     "divergence": "Other graph findings disagree. See the details.",
