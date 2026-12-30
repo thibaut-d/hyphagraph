@@ -201,10 +201,10 @@ describe("InferencesView", () => {
 
     renderView();
 
-    expect(await screen.findByText("aspirin treats target-99")).toBeInTheDocument();
-    expect(screen.queryByText("aspirin treats target-100")).not.toBeInTheDocument();
+    expect(await screen.findByText("aspirin treats target 99")).toBeInTheDocument();
+    expect(screen.queryByText("aspirin treats target 100")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /show more readings/i }));
-    expect(screen.getByText("aspirin treats target-149")).toBeInTheDocument();
+    expect(screen.getByText("aspirin treats target 149")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /show more readings/i })).not.toBeInTheDocument();
   });
 });
