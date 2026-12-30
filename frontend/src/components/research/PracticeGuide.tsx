@@ -49,9 +49,13 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-opioid-taper-failure': 'échec diminution failed taper failure',
   'chronic-pain-methadone-restart': 'MSO TSO interruption interrupted',
   'chronic-pain-medical-cannabis': 'cannabis thérapeutique medicinal cannabis',
-  'fibromyalgia-cannabis-cbd': 'cannabis médical medical cannabis cannabis thérapeutique medicinal cannabis',
+  'fibromyalgia-cannabis-thc': 'cannabis médical medical cannabis cannabis thérapeutique medicinal cannabis THC CBD',
+  'chronic-pain-cbd-epilepsy': 'Epidyolex Dravet Lennox Gastaut Bourneville tuberous sclerosis',
+  'chronic-pain-cannabis-spasticity-ms': 'nabiximols THC CBD CANNAMS',
   'chronic-pain-cannabis-access':
-    'cannabis thérapeutique medicinal cannabis expérimentation pilot Authier Véran décrets remboursement reimbursement Suisse Switzerland Allemagne Germany Angleterre England',
+    'cannabis thérapeutique medicinal cannabis expérimentation pilot Authier Véran décrets RECANN Marinol dronabinol Sativex THC',
+  'chronic-pain-cannabis-international':
+    'cannabis thérapeutique medicinal cannabis remboursement reimbursement Suisse Switzerland Allemagne Germany Angleterre England Canada Sativex Spain Espagne USA',
   'chronic-pain-cbd-interactions': 'fainting',
   'chronic-pain-opioid-suicide-risk':
     'risque suicidaire suicide risk suicidal thoughts idées suicidaires renouvellement renewal',
@@ -369,6 +373,8 @@ export function PracticeMatches({
   const lumbarPhrase = query === 'low back pain' || query === 'low back pains';
   const backache = /\bmal de dos\b/.test(phrase);
   const nonMedicalCbd = /\b(?:cbd non medical|non medical cbd)\b/.test(query);
+  const cbd = /\b(?:cbd|cannabidiol)\b/.test(query);
+  const thc = /\b(?:thc|tetrahydrocannabinol)\b/.test(query);
   const medicalCannabis = /\b(?:cannabis medical|medical cannabis)\b/.test(query) && !query.includes('non medical');
   const mixedPain = /^(?:douleurs? mixtes?|mixed pains?)$/.test(query);
   const remoteAlert = /^(?:alertes? a distance|remote alerts?)$/.test(query);
@@ -411,6 +417,14 @@ export function PracticeMatches({
   const matches = allQuestions.filter((c) => {
     if (firstScreen && ![c.answer.fr, c.answer.en].some((t) => t.includes('FiRST'))) return false;
     const title = normal([c.question.fr, c.question.en].join(' '));
+    // A combination study or a citation alone cannot answer a CBD-only question.
+    if (cbd || thc || tokens.includes('epidyolex')) {
+      const focus = title + ' ' + normal(decisionTerms[c.id] ?? '');
+      const containsThc = /\bthc\b/.test(focus);
+      if (thc && !containsThc) return false;
+      if (cbd && !thc && (containsThc || !/\b(?:cbd|cannabidiol)\b/.test(focus))) return false;
+      if (tokens.includes('epidyolex') && !focus.includes('epidyolex')) return false;
+    }
     // The theme also lists pregnancy, even for unrelated endometriosis decisions.
     const area = normal(searchSubject(c)).replace(/\b(?:grossesse|pregnancy)\b/g, ' ');
     // Only a labelled CIP in the recorded source locator identifies a presentation.

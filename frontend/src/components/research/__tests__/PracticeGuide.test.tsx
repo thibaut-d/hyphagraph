@@ -284,10 +284,17 @@ describe('Clinical decisions', () => {
     const medical = fr ? 'cannabis médical' : 'medical cannabis';
     expect(searchIds(medical, lang).sort()).toEqual([
       'chronic-pain-cannabis-access',
+      'chronic-pain-cannabis-international',
       'chronic-pain-medical-cannabis',
-      'fibromyalgia-cannabis-cbd',
+      'fibromyalgia-cannabis-thc',
     ]);
-    expect(searchIds(medical, lang, 'fibromyalgia')).toEqual(['fibromyalgia-cannabis-cbd']);
+    expect(searchIds(medical, lang, 'fibromyalgia')).toEqual(['fibromyalgia-cannabis-thc']);
+    expect(searchIds('CBD', lang, 'fibromyalgia')).toEqual(['fibromyalgia-cannabis-cbd']);
+    expect(searchIds('THC', lang, 'fibromyalgia')).toEqual(['fibromyalgia-cannabis-thc']);
+    expect(searchIds('THC/CBD', lang, 'fibromyalgia')).toEqual(['fibromyalgia-cannabis-thc']);
+    expect(searchIds('Epidyolex', lang)).toEqual(['chronic-pain-cbd-epilepsy']);
+    expect(searchIds(fr ? 'CBD épilepsie' : 'CBD epilepsy', lang)[0]).toBe('chronic-pain-cbd-epilepsy');
+    expect(searchIds('cannabis Canada', lang)).toEqual(['chronic-pain-cannabis-international']);
     expect(searchIds('cannabis Authier', lang)).toEqual(['chronic-pain-cannabis-access']);
     expect(searchIds(fr ? 'CBD non médical' : 'non-medical CBD', lang)).toEqual(['chronic-pain-cbd-interactions']);
     expect(searchIds('CBD', lang)).toContain('fibromyalgia-cannabis-cbd');
@@ -305,19 +312,32 @@ describe('Clinical decisions', () => {
       await screen.findByText(item.answer[lang]);
       return container.querySelector(`[data-practice="${id}"]`)!;
     };
-    const trial = container.querySelector('[data-practice]')!;
-    expect(trial).toHaveTextContent(/200 .*0[,.]4 .*1[,.]1/);
-    expect(trial).toHaveTextContent(/7 .*10 .*THC\/CBD.*30.*4 .*10/);
+    await screen.findByText(readings.find((entry) => entry.id === fibro)!.answer[lang]);
+    const cbd = container.querySelector('[data-practice]')!;
+    expect(cbd).toHaveTextContent(/200 .*0[,.]4 .*1[,.]1/);
+    expect(cbd.querySelector('a[href*="40846590"]')).toBeVisible();
+    expect(cbd.querySelector('a[href*="PMC13179683"]')).toBeNull();
+    const epilepsy = await open('chronic-pain-cbd-epilepsy');
+    expect(epilepsy).toHaveTextContent(/Epidyolex.*2 .*Dravet.*Lennox-Gastaut.*clobazam/);
+    expect(epilepsy.querySelector('a[href*="ema.europa.eu"]')).toBeVisible();
+    await open(fibro);
+    const trial = await open('fibromyalgia-cannabis-thc');
+    expect(trial).toHaveTextContent(/THC.*CBD.*7 .*10 .*30.*4 .*10/);
     expect(trial).toHaveTextContent(/50.*2 .*10/);
-    expect(trial.querySelector('a[href*="40846590"]')).toBeVisible();
+    expect(trial.querySelector('a[href*="40846590"]')).toBeNull();
     expect(trial.querySelector('a[href*="PMC13179683"]')).toBeVisible();
     const rules = await open(access);
     expect(rules.querySelectorAll('section ul')[0].children).toHaveLength(5);
     expect(rules).toHaveTextContent(/32.*749/);
     expect(rules).toHaveTextContent(/Authier.*Véran.*2027/);
-    expect(rules).toHaveTextContent(/Suisse.*Allemagne.*Angleterre|Switzerland.*Germany.*England/);
+    expect(rules).toHaveTextContent(/27 .*2024.*31 .*2024/);
+    expect(rules).toHaveTextContent(/3[ ,]209.*400.*3[ ,]164.*81/);
     expect(rules.querySelector('a[href*="JORFARTI000048668775"]')).toBeVisible();
     expect(rules.querySelector('a[href*="senat.fr"]')).toBeVisible();
+    const international = await open('chronic-pain-cannabis-international');
+    expect(international).toHaveTextContent(/Espagne.*Marinol.*Angleterre.*Canada.*Suisse.*Allemagne|Spain.*Marinol.*England.*Canada.*Switzerland.*Germany/);
+    const ms = await open('chronic-pain-cannabis-spasticity-ms');
+    expect(ms).toHaveTextContent(/nabiximols.*216.*CANNAMS.*309/);
     const pain = await open(nerve);
     expect(pain).toHaveTextContent(/30.*(moitié|50%)/);
     expect(pain).toHaveTextContent(/0[,.]54/);
@@ -792,8 +812,10 @@ describe('Clinical decisions', () => {
   it.each(['fr', 'en'] as const)('keeps the condition in standalone cannabis searches in %s', (lang) => {
     const disease = lang === 'fr' ? 'SEP' : 'MS';
     const id = 'chronic-pain-cannabis-spasticity-ms';
-    expect(searchIds('cannabis ' + disease, lang)).toEqual([id]);
-    expect(searchIds(disease + ' cannabis', lang, 'chronic-pain')).toEqual([id]);
+    // The country comparison also covers MS spasticity in England and Spain.
+    const matches = [id, 'chronic-pain-cannabis-international'];
+    expect(searchIds('cannabis ' + disease, lang)).toEqual(matches);
+    expect(searchIds(disease + ' cannabis', lang, 'chronic-pain')).toEqual(matches);
     expect(searchIds('cannabis ' + disease, lang, 'fibromyalgia')).toEqual([]);
     expect(searchIds('cannabis', lang).length).toBeGreaterThan(1);
   });

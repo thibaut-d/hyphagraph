@@ -9729,20 +9729,20 @@
       "area": "fibromyalgia",
       "need": "treat",
       "question": {
-        "fr": "Fibromyalgie chez l’adulte. Le CBD seul ou le cannabis contenant du THC soulagent-ils la douleur ?",
-        "en": "Do CBD alone or cannabis products containing THC relieve pain in adults with fibromyalgia?"
+        "fr": "Le cannabidiol (CBD) seul soulage-t-il la douleur de la fibromyalgie ?",
+        "en": "Does cannabidiol (CBD) alone relieve fibromyalgia pain?"
       },
       "answer": {
-        "fr": "Le cannabidiol (CBD) seul n’a pas montré de bénéfice antalgique. Chez 200 adultes, la douleur a diminué en moyenne de 0,4 point sur 10 sous CBD oral contre 1,1 sous placebo en 24 semaines. Une huile associant THC et CBD à parts égales a donné des résultats encourageants dans un petit essai.",
-        "en": "Cannabidiol (CBD) alone has shown no pain relief beyond placebo. In 200 adults, pain fell by an average of 0.4 points out of 10 with oral CBD and 1.1 with placebo over 24 weeks. A small trial of an oil with equal amounts of THC and CBD showed promise."
+        "fr": "Le CBD oral seul n’a pas montré de bénéfice antalgique face au placebo. Dans un essai randomisé chez 200 adultes atteints de fibromyalgie, la douleur a diminué en moyenne de 0,4 point sur 10 sous CBD et de 1,1 point sous placebo après 24 semaines. La différence favorisait le placebo.",
+        "en": "Oral CBD alone showed no pain benefit over placebo. In a randomised trial of 200 adults with fibromyalgia, pain fell by an average of 0.4 points out of 10 on CBD and 1.1 points on placebo after 24 weeks. The difference favoured placebo."
       },
       "action": {
-        "fr": "Demander de quel produit il s’agit. Le CBD vendu pour le bien-être n’est pas équivalent à une huile médicinale dosée en THC et CBD. Certains médicaments contenant du THC soulagent modestement d’autres douleurs, surtout neuropathiques. Leur effet dans la fibromyalgie reste à préciser.",
-        "en": "Ask which product the person has in mind. CBD sold for wellness differs from a medicinal oil with known doses of THC and CBD. Some THC-containing medicines provide modest relief for other types of pain, mainly nerve pain. Their benefit in fibromyalgia remains uncertain."
+        "fr": "Vérifier le produit et l’objectif. Un médicament à base de CBD purifié peut réduire les crises dans certaines épilepsies. Cette indication est distincte du traitement de la douleur. Un produit de bien-être acheté en boutique peut avoir une composition différente.",
+        "en": "Check the product and treatment goal. A purified CBD medicine can reduce seizures in certain forms of epilepsy. This indication is separate from pain treatment. The contents of retail wellness products may differ."
       },
       "caution": {
-        "fr": "Après 12 semaines à dose stable, 7 personnes sur 10 sous huile THC/CBD ont rapporté au moins 30 % de soulagement, contre 4 sur 10 sous placebo. Au seuil de 50 %, elles étaient 2 sur 10 dans chaque groupe. Ces résultats portent sur 20 des 24 participants. Un essai plus large est nécessaire.",
-        "en": "After 12 weeks at a stable dose, 7 of 10 people taking THC/CBD oil reported at least 30% pain relief, compared with 4 of 10 taking placebo. At the 50% threshold, the figure was 2 of 10 in each group. These results cover 20 of the 24 participants. A larger trial is needed."
+        "fr": "Pour la douleur chronique, une revue de quatre essais chez 334 personnes ne montre pas non plus de bénéfice du CBD oral seul. Ces résultats ne concernent pas les huiles associant plusieurs cannabinoïdes.",
+        "en": "For chronic pain, a review of four trials involving 334 people also found no benefit from oral CBD alone. These results do not cover oils combining several cannabinoids."
       },
       "sources": [
         {
@@ -9755,12 +9755,106 @@
           }
         },
         {
+          "title": "AHRQ · Living Systematic Review, chronic pain · PMID 40956916",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40956916/",
+          "edition": "2025",
+          "locator": {
+            "fr": "Résumé, résultats par composition. CBD oral seul, 4 essais, 334 participants. Association orale avec deux fois plus de CBD que de THC, 2 essais, 123 participants.",
+            "en": "Abstract, Results by formulation. Oral CBD alone, 4 trials, 334 participants. Oral combination with twice as much CBD as THC, 2 trials, 123 participants."
+          }
+        },
+        {
+          "title": "EMA · Epidyolex · EPAR",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/epidyolex",
+          "edition": "EMA/191061/2021",
+          "locator": {
+            "fr": "Indications, bénéfices dans cinq études, effets indésirables et surveillance hépatique. Le cannabidiol est le principe actif.",
+            "en": "Indications, benefits in five studies, adverse effects and liver monitoring. Cannabidiol is the active substance."
+          }
+        },
+        {
+          "title": "Anses et ANSM · Intoxications liées aux produits à base de CBD contenant d’autres substances",
+          "url": "https://www.anses.fr/fr/content/augmentation-des-intoxications-causees-par-des-produits-base-de-cbd-contenant-dautres",
+          "edition": "2025",
+          "locator": {
+            "fr": "19 juin, composition des produits au CBD du commerce. L’alerte concerne des substances inattendues dans ces produits.",
+            "en": "19 June, contents of retail CBD products. The alert concerns unexpected substances in these products."
+          }
+        }
+      ],
+      "studies": [],
+      "related": [
+        "fibromyalgia-cannabis-thc",
+        "chronic-pain-cbd-epilepsy",
+        "chronic-pain-cbd-interactions"
+      ],
+      "date": "2026-12-31",
+      "revision": "76106382686c3b57377ed69ca12d8d2ad98384592a52e35c7a36ece6b9522a9d"
+    },
+    {
+      "id": "fibromyalgia-cannabis-thc",
+      "area": "fibromyalgia",
+      "need": "treat",
+      "question": {
+        "fr": "Dans la fibromyalgie, le cannabis contenant du THC soulage-t-il la douleur ?",
+        "en": "Does cannabis containing THC relieve fibromyalgia pain?"
+      },
+      "answer": {
+        "fr": "De petits essais suggèrent que certaines préparations contenant du tétrahydrocannabinol (THC) soulagent une partie des patients. Avec une huile associant THC et CBD à parts égales, 7 personnes sur 10 ont rapporté au moins 30 % de soulagement après 12 semaines à dose stable, contre 4 sur 10 sous placebo. Au seuil de 50 %, elles étaient 2 sur 10 dans chaque groupe.",
+        "en": "Small trials suggest that some people may benefit from preparations containing tetrahydrocannabinol (THC). With an oil containing equal amounts of THC and CBD, 7 of 10 people reported at least 30% pain relief after 12 weeks at a stable dose, compared with 4 of 10 on placebo. At the 50% threshold, the figure was 2 of 10 in each group."
+      },
+      "action": {
+        "fr": "Préciser la préparation et le résultat recherché. Une huile riche en THC a amélioré le score global de fibromyalgie par rapport au placebo chez 17 femmes suivies huit semaines. Ce score inclut aussi le retentissement sur la vie quotidienne.",
+        "en": "Ask which preparation and outcome matter to the person. A THC-rich oil improved the overall fibromyalgia score compared with placebo in 17 women followed for eight weeks. This score also measures impact on daily life."
+      },
+      "caution": {
+        "fr": "L’essai de l’huile équilibrée portait surtout sur la faisabilité et la tolérance. Seules 20 des 24 personnes ont contribué à la comparaison de la douleur. La différence moyenne reste compatible avec une absence d’effet. Vertiges et somnolence sont possibles avec le THC.",
+        "en": "The balanced oil trial focused on feasibility and tolerability. Only 20 of the 24 participants contributed to the pain comparison. The mean difference remains compatible with no effect. THC can cause dizziness and drowsiness."
+      },
+      "sections": [
+        {
+          "heading": {
+            "fr": "Ce que mesurent les autres travaux",
+            "en": "What other studies measured"
+          },
+          "items": [
+            {
+              "fr": "Après une seule inhalation chez 20 personnes, aucune préparation n’a mieux soulagé la douleur spontanée en moyenne que le placebo. Avec une préparation THC/CBD, 90 % ont pourtant atteint 30 % de soulagement contre 55 % sous placebo. Le suivi a duré trois heures.",
+              "en": "After one inhalation in 20 people, no preparation improved average spontaneous pain more than placebo. Yet 90% reached 30% relief with one THC/CBD product versus 55% on placebo. Follow-up lasted three hours."
+            },
+            {
+              "fr": "La synthèse de Lam observe une amélioration par rapport au début du traitement. Dix des douze études sont observationnelles. Le bénéfice durable dans la fibromyalgie reste incertain.",
+              "en": "The review by Lam found improvement from baseline. Ten of twelve studies were observational. Lasting benefit in fibromyalgia remains uncertain."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
           "title": "Kurlyandchik et coll. · Pain Research and Management",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13179683/",
           "edition": "2026",
           "locator": {
             "fr": "§ 3.3, tableau 3, semaine 12. Essai de faisabilité et de tolérance. La douleur était un critère secondaire. L’intervalle de confiance de la différence moyenne inclut zéro.",
             "en": "Section 3.3, table 3, week 12. Feasibility and tolerability trial. Pain was a secondary outcome. The confidence interval for the mean difference includes zero."
+          }
+        },
+        {
+          "title": "Chaves et coll. · Pain Medicine · PMID 33118602",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33118602/",
+          "edition": "2020",
+          "locator": {
+            "fr": "Résumé, méthodes et résultats. Huile riche en THC, 17 femmes, huit semaines. Le score global FIQ comprend plusieurs symptômes.",
+            "en": "Abstract, Methods and Results. THC-rich oil in 17 women over eight weeks. The total FIQ score covers several symptoms."
+          }
+        },
+        {
+          "title": "van de Donk et coll. · Pain · PMID 30585986",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30585986/",
+          "edition": "2019",
+          "locator": {
+            "fr": "Résumé. Essai croisé avec quatre préparations, inhalation unique et suivi de trois heures. Moyenne et seuil de réponse de 30 %.",
+            "en": "Abstract. Four-way crossover study, single inhalation, three hours of follow-up. Mean response and 30% response threshold."
           }
         },
         {
@@ -9789,24 +9883,16 @@
             "fr": "P. 27, § 2.8.6, R.84 · Cannabinoïdes et produits au CBD en vente libre",
             "en": "P. 27, § 2.8.6, R.84 · Cannabinoids and non-prescription CBD products"
           }
-        },
-        {
-          "title": "Anses et ANSM · Intoxications liées aux produits à base de CBD contenant d’autres substances",
-          "url": "https://www.anses.fr/fr/content/augmentation-des-intoxications-causees-par-des-produits-base-de-cbd-contenant-dautres",
-          "edition": "2025",
-          "locator": {
-            "fr": "19 juin, composition des produits au CBD du commerce. L’alerte concerne des substances inattendues dans ces produits.",
-            "en": "19 June, contents of retail CBD products. The alert concerns unexpected substances in these products."
-          }
         }
       ],
       "studies": [],
       "related": [
+        "fibromyalgia-cannabis-cbd",
         "chronic-pain-cannabis-access",
         "chronic-pain-medical-cannabis"
       ],
       "date": "2026-12-31",
-      "revision": "3e9e2117307a8903aecd6003f765a68e59ea72798b132c7db8216108a269d363"
+      "revision": "5e69004ef49bd955450cebb9894e5b8eab6a6f3e37f963b8a597c73acd84f089"
     },
     {
       "id": "fibromyalgia-melatonin-carnitine",
@@ -12133,22 +12219,31 @@
       "area": "fibromyalgia",
       "need": "treat",
       "question": {
-        "fr": "Un cannabinoïde peut-il aider à mieux dormir en cas de fibromyalgie ?",
-        "en": "Can a cannabinoid help someone with fibromyalgia sleep better?"
+        "fr": "Fibromyalgie et insomnie. Que sait-on de la nabilone pour le sommeil ?",
+        "en": "Fibromyalgia and insomnia. What does the evidence show about nabilone for sleep?"
       },
       "answer": {
-        "fr": "En France, la HAS juge les preuves insuffisantes pour recommander les cannabinoïdes dans la fibromyalgie. Le guide canadien de 2012 envisageait un essai sur prescription, surtout en cas de troubles importants du sommeil, avec un faible niveau de preuve.",
-        "en": "France’s HAS finds insufficient evidence to recommend cannabinoids for fibromyalgia. The 2012 Canadian guideline considered a trial of a prescribed cannabinoid, particularly for substantial sleep problems, on limited evidence."
+        "fr": "La nabilone est un cannabinoïde de synthèse proche du THC. Dans un essai croisé, elle a davantage réduit la sévérité de l’insomnie que l’amitriptyline, avec un écart de 3,2 points sur l’échelle ISI. Cet essai n’a pas montré d’effet sur la douleur.",
+        "en": "Nabilone is a synthetic cannabinoid related to THC. In a crossover trial, it reduced insomnia severity more than amitriptyline, by 3.2 points on the Insomnia Severity Index. This trial found no effect on pain."
       },
       "action": {
-        "fr": "Distinguer le médicament étudié, comme la nabilone, des produits au cannabidiol (CBD) en vente libre. La proposition canadienne ne s’applique pas à ces produits.",
-        "en": "Distinguish a studied medicine such as nabilone from over-the-counter cannabidiol (CBD) products. The Canadian suggestion does not apply to these products."
+        "fr": "Distinguer sommeil et douleur. Le guide canadien de 2012 envisageait un essai sur prescription, surtout pour les troubles importants du sommeil. En France, la HAS jugeait en 2025 les preuves insuffisantes pour recommander les cannabinoïdes dans la fibromyalgie.",
+        "en": "Discuss sleep and pain separately. Canadian guidance in 2012 considered a prescription trial, especially for significant sleep disturbance. In 2025 the French HAS judged evidence insufficient to recommend cannabinoids for fibromyalgia."
       },
       "caution": {
-        "fr": "Les effets à long terme restent incertains. L’Anses signale des intoxications et une somnolence avec des produits vendus comme du CBD. Une somnolence ne démontre pas une amélioration du sommeil.",
-        "en": "Long-term effects remain uncertain. French safety agency Anses reports poisoning and drowsiness with products sold as CBD. Drowsiness does not establish improved sleep."
+        "fr": "Sur 31 participants, 29 ont terminé l’essai. Chaque traitement a duré deux semaines. On ne peut en déduire un bénéfice à long terme ni appliquer ces résultats au CBD seul ou à une huile de cannabis.",
+        "en": "Of 31 participants, 29 completed the trial. Each treatment lasted two weeks. This cannot establish long-term benefit or predict results with CBD alone or cannabis oil."
       },
       "sources": [
+        {
+          "title": "Ware et coll. · Anesthesia & Analgesia · PMID 20007734",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20007734/",
+          "edition": "2010",
+          "locator": {
+            "fr": "Résumé, méthodes et résultats. Insomnie, différence de 3,2 points, IC à 95 % de 1,2 à 5,3. Douleur en critère secondaire.",
+            "en": "Abstract, Methods and Results. Insomnia score difference 3.2 points, 95% CI 1.2 to 5.3. Pain was a secondary outcome."
+          }
+        },
         {
           "title": "HAS · Fibromyalgie de l’adulte",
           "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/fibromyalgie_de_ladulte_conduite_diagnostique_et_strategie_therapeutique_-_recommandations.pdf#page=27",
@@ -12166,19 +12261,15 @@
             "en": "§ 2.3.3, nabilone and recommendation 31, level 3, grade C"
           },
           "edition": "2012"
-        },
-        {
-          "title": "Anses · Intoxications liées aux produits à base de CBD",
-          "url": "https://www.anses.fr/fr/content/augmentation-des-intoxications-causees-par-des-produits-base-de-cbd-contenant-dautres",
-          "locator": {
-            "fr": "19 juin, risques des produits au CBD contenant d’autres substances, somnolence",
-            "en": "19 June, risks of CBD products containing other substances, drowsiness"
-          },
-          "edition": "2025"
         }
       ],
       "studies": [],
-      "revision": "8cd08027e780295d0dd56c55e5e65690e6681f0b3736bd0630b1e63158d3b161"
+      "related": [
+        "fibromyalgia-cannabis-thc",
+        "fibromyalgia-cannabis-cbd"
+      ],
+      "date": "2026-12-31",
+      "revision": "59b76c5be86907a2605cf2d46a30fd0306e0be972eeba3bbca09aa511615fb20"
     },
     {
       "id": "chronic-pain-procedural-pain",
@@ -18671,8 +18762,8 @@
       "area": "chronic-pain",
       "need": "treat",
       "question": {
-        "fr": "Le cannabis médical peut-il réduire de moitié une douleur neuropathique chronique chez l’adulte ?",
-        "en": "Can medical cannabis halve chronic nerve pain in adults?"
+        "fr": "Douleur neuropathique chronique chez l’adulte. Quel soulagement attendre du cannabis médical avec THC et CBD ?",
+        "en": "Chronic nerve pain in adults. How much relief can medical cannabis with THC and CBD provide?"
       },
       "answer": {
         "fr": "Certains médicaments contenant du THC soulagent modestement la douleur à court terme. Avec les formes équilibrées en THC et CBD, davantage de personnes pourraient obtenir au moins 30 % de soulagement qu’avec un placebo. Pour une réduction de moitié, le bénéfice reste incertain, quelle que soit la composition.",
@@ -18724,12 +18815,12 @@
           }
         },
         {
-          "title": "Chevallier et coll. · RECANN, PMID 41734782",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41734782/",
-          "edition": "2026",
+          "title": "AHRQ · Living Systematic Review, chronic pain · PMID 40956916",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40956916/",
+          "edition": "2025",
           "locator": {
-            "fr": "Résumé, Method, Result et Discussion. Signalements de mars 2021 à mars 2024, toutes indications confondues, sans comparateur.",
-            "en": "Abstract, Method, Result and Discussion. Reports from March 2021 to March 2024 across indications, without a comparison group."
+            "fr": "Résumé, résultats par composition. CBD oral seul, 4 essais, 334 participants. Association orale avec deux fois plus de CBD que de THC, 2 essais, 123 participants.",
+            "en": "Abstract, Results by formulation. Oral CBD alone, 4 trials, 334 participants. Oral combination with twice as much CBD as THC, 2 trials, 123 participants."
           }
         }
       ],
@@ -18737,29 +18828,49 @@
       "date": "2026-12-31",
       "related": [
         "chronic-pain-cannabis-access",
+        "chronic-pain-cannabis-international",
+        "fibromyalgia-cannabis-thc",
         "fibromyalgia-cannabis-cbd"
       ],
-      "revision": "975c385b1613614d501dc09d7a47d8471b8848a8b41c36466105804416ea41a9"
+      "sections": [
+        {
+          "heading": {
+            "fr": "La proportion et la voie comptent",
+            "en": "Ratio and route matter"
+          },
+          "items": [
+            {
+              "fr": "La revue de Chou distingue les médicaments à base de THC ou d’un analogue pris par voie orale. Elle retrouve une réduction de la douleur avec la nabilone, mais pas avec le dronabinol. Ces analyses distinctes ne comparent pas directement les deux médicaments.",
+              "en": "Chou’s review analysed oral THC and related medicines separately. It found pain reduction with nabilone but not with dronabinol. These separate analyses are not a head-to-head comparison."
+            },
+            {
+              "fr": "Dans deux essais de douleur chronique chez 123 personnes, une préparation orale contenant environ deux fois plus de CBD que de THC n’a pas réduit la douleur par rapport au placebo. Les résultats des sprays équilibrés ne valent pas pour tous les mélanges.",
+              "en": "In two chronic pain trials involving 123 people, an oral preparation with about twice as much CBD as THC did not reduce pain versus placebo. Results for balanced sprays cannot be applied to all mixtures."
+            }
+          ]
+        }
+      ],
+      "revision": "d3ec447765c5d93db703c52c4a398ca4557d8d24bacdbc0de65a743b133345b2"
     },
     {
       "id": "chronic-pain-cannabis-access",
       "area": "chronic-pain",
       "need": "treat",
       "question": {
-        "fr": "Cannabis médical avec THC. Qui peut y accéder en France et à l’étranger ?",
-        "en": "Who can access medical cannabis containing THC in France and abroad?"
+        "fr": "Cannabis médical en France. Que montre l’expérimentation et qui peut poursuivre le traitement ?",
+        "en": "Medical cannabis in France. What did the pilot show and who can continue treatment?"
       },
       "answer": {
-        "fr": "Au 30 décembre 2026, le nouveau cadre français de prescription reste bloqué. L’expérimentation, lancée en 2021, n’accepte plus de nouveaux patients depuis mars 2024. Selon les signataires de la tribune du 29 décembre, environ 400 personnes déjà incluses continuent leur traitement à titre transitoire.",
-        "en": "As of 30 December 2026, France’s new prescribing framework is still on hold. The pilot began in 2021 and closed to new patients in March 2024. According to the signatories of the 29 December opinion piece, about 400 existing participants continue treatment under transitional arrangements."
+        "fr": "En France, les inclusions ont cessé le 27 mars 2024. L’expérimentation s’est achevée le 31 décembre 2024. Au 30 décembre 2026, seuls les participants encore traités peuvent poursuivre dans ce dispositif, jusqu’à trois mois après la publication de l’avis attendu de la HAS. Les textes nécessaires à l’ouverture du nouveau cadre restent en attente.",
+        "en": "France closed enrolment on 27 March 2024. The pilot ended on 31 December 2024. As of 30 December 2026, only participants still receiving treatment can continue under this scheme, until three months after the pending HAS opinion is published. Rules needed to open the new scheme are still pending."
       },
       "action": {
-        "fr": "Préciser le pays, l’indication et le médicament. En France, les huiles étudiées contenaient des proportions variables de THC et de CBD. La fibromyalgie seule ne figurait pas parmi les cinq situations retenues.",
-        "en": "Check the country, indication and medicine. The French pilot used oils with different proportions of THC and CBD. Fibromyalgia alone was outside the five eligible clinical situations."
+        "fr": "Les 3 209 inclusions depuis mars 2021 concernent cinq situations de dernier recours, en cas d’échec ou de mauvaise tolérance des traitements disponibles. La fibromyalgie seule n’en faisait pas partie. Les signataires de la tribune du 29 décembre 2026 estiment qu’environ 400 personnes poursuivent le traitement.",
+        "en": "The 3,209 people enrolled from March 2021 had one of five conditions after available treatments failed or were poorly tolerated. Fibromyalgia alone was outside the criteria. The authors of the 29 December 2026 opinion piece estimate that about 400 people continue treatment."
       },
       "caution": {
-        "fr": "Pour les douleurs neuropathiques, le Pr Nicolas Authier rapporte à six mois une amélioration globale importante ou très importante dans 32 % des cas analysés (749 personnes). Ce suivi sans groupe témoin ne permet pas de mesurer la part du bénéfice due au traitement.",
-        "en": "For nerve pain, Prof Nicolas Authier reported that 32% of the 749 people in the six-month analysis felt much or very much better overall. Without a control group, the study cannot determine how much of this improvement was due to treatment."
+        "fr": "L’objectif principal était de vérifier le parcours de la prescription à la délivrance. Les préparations et les proportions de THC et de CBD variaient. Sans groupe témoin, on ne peut isoler l’effet de chaque molécule.",
+        "en": "The main aim was to test the pathway from prescribing to dispensing. Preparations and THC to CBD ratios varied. Without a control group, the effect of each compound cannot be isolated."
       },
       "sections": [
         {
@@ -18781,12 +18892,32 @@
               "en": "Persistent symptoms from cancer or its treatment despite care."
             },
             {
-              "fr": "Soins palliatifs.",
-              "en": "Palliative care."
+              "fr": "Soins palliatifs avancés avec un symptôme réfractaire.",
+              "en": "Advanced palliative care with a refractory symptom."
             },
             {
               "fr": "Spasticité douloureuse liée à la sclérose en plaques ou à une autre maladie du système nerveux central.",
               "en": "Painful spasticity in multiple sclerosis or other central nervous system disorders."
+            }
+          ]
+        },
+        {
+          "heading": {
+            "fr": "Quels bénéfices ont été observés ?",
+            "en": "What benefits were observed?"
+          },
+          "items": [
+            {
+              "fr": "Dans son bilan de 2023, la Direction générale de la santé juge les améliorations cliniquement significatives dès trois mois dans les cinq situations. Elle demande des études complémentaires. Les critères diffèrent, par exemple les spasmes, la fréquence des crises ou les nausées.",
+              "en": "In its 2023 evaluation, the French Directorate General for Health judged improvements clinically meaningful from three months in all five settings and called for further studies. Outcomes varied, including spasms, seizure frequency and nausea."
+            },
+            {
+              "fr": "Pour les douleurs neuropathiques, le Pr Nicolas Authier rapporte à six mois une amélioration globale importante ou très importante dans 32 % des cas analysés (749 personnes). Ce pourcentage décrit le ressenti général du patient. Il ne chiffre pas la diminution de sa douleur. Le même graphique indique 25 % de sorties pour inefficacité ou effet indésirable.",
+              "en": "For nerve pain, Prof Nicolas Authier reported that 32% of the 749 people in the six-month analysis felt much or very much better overall. This is a global patient rating. It does not measure the percentage reduction in pain. The same chart shows 25% discontinued because of lack of benefit or adverse effects."
+            },
+            {
+              "fr": "L’étude de sécurité RECANN a analysé 3 164 patients, toutes indications confondues. Un effet indésirable grave a été signalé chez 81 d’entre eux. Ces signalements ne permettent pas d’attribuer chaque événement au traitement.",
+              "en": "The RECANN safety study analysed 3,164 patients across indications. A serious adverse reaction was reported for 81 of them. These reports cannot establish that treatment caused each event."
             }
           ]
         },
@@ -18808,30 +18939,52 @@
         },
         {
           "heading": {
-            "fr": "Prescription et remboursement dans trois autres pays",
-            "en": "Prescribing and coverage in three other countries"
+            "fr": "Des voies d’accès distinctes",
+            "en": "Separate access routes"
           },
           "items": [
             {
-              "fr": "En Suisse, un médecin peut prescrire du cannabis à usage médical sans autorisation exceptionnelle de l’office fédéral depuis août 2022, notamment pour certaines douleurs chroniques. L’assurance obligatoire ne rembourse que dans des cas exceptionnels.",
-              "en": "In Switzerland, since August 2022 doctors can prescribe cannabis medicines without special federal permission, including for some chronic pain conditions. Compulsory insurance covers them only in exceptional cases."
-            },
-            {
-              "fr": "En Allemagne, les pharmacies délivrent ces médicaments sur ordonnance. La prise en charge par l’assurance légale suppose notamment une maladie grave, l’absence d’alternative adaptée et un bénéfice tangible attendu. Les fleurs sont exclues de ce remboursement depuis juillet 2026.",
-              "en": "In Germany, pharmacies dispense these medicines on prescription. Statutory coverage requires serious illness, no suitable alternative and a prospect of meaningful benefit. Cannabis flowers have been excluded from this coverage since July 2026."
-            },
-            {
-              "fr": "En Angleterre, le NICE recommande sous conditions un essai de quatre semaines de spray THC/CBD pour la spasticité modérée à sévère de la sclérose en plaques chez l’adulte après échec des autres médicaments. Il déconseille cette association pour la douleur chronique de l’adulte.",
-              "en": "In England, NICE recommends a four-week trial of THC/CBD spray under specific conditions for adults with moderate to severe spasticity from multiple sclerosis when other medicines have failed. It advises against this combination for chronic pain in adults."
+              "fr": "Le tableau de la HAS de juillet 2025 distingue l’accès compassionnel au dronabinol (Marinol, THC) pour certaines douleurs neuropathiques résistantes et l’autorisation du spray THC/CBD (Sativex) pour la spasticité de la sclérose en plaques. Le spray n’était pas commercialisé à cette date. Vérifier la disponibilité effective de chaque spécialité.",
+              "en": "The July 2025 HAS table distinguishes compassionate access to dronabinol (Marinol, THC) for certain refractory nerve pains from marketing authorisation for THC/CBD spray (Sativex) for multiple sclerosis spasticity. The spray was not marketed at that date. Check actual availability for each product."
             }
           ]
         }
       ],
       "related": [
+        "chronic-pain-cannabis-international",
         "chronic-pain-medical-cannabis",
-        "fibromyalgia-cannabis-cbd"
+        "chronic-pain-cannabis-spasticity-ms",
+        "fibromyalgia-cannabis-thc",
+        "chronic-pain-cbd-epilepsy"
       ],
       "sources": [
+        {
+          "title": "Service Public · Cannabis thérapeutique",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35817",
+          "edition": "2026",
+          "locator": {
+            "fr": "Encadré « Fin de l’expérimentation et période de transition », vérifié le 14 septembre. Clôture, poursuite et délai après l’avis de la HAS.",
+            "en": "Opening notice on the end of the pilot and transition, checked 14 September. Closure, continuation and time after the HAS opinion."
+          }
+        },
+        {
+          "title": "ANSM · Rapport d’activité, annexes",
+          "url": "https://www.vie-publique.fr/files/rapports/fichiers_joints/300029-Annexes.pdf#page=25",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 25, nombre cumulé de patients inclus et détail des cinq situations. Les inclusions et les poursuites de traitement sont des décomptes différents.",
+            "en": "Page 25, cumulative enrolment and clinical situations. Enrolment and continued treatment are different counts."
+          }
+        },
+        {
+          "title": "Direction générale de la santé · Rapport d’évaluation de l’expérimentation",
+          "url": "https://www.principesactifs.org/wp-content/uploads/2024/12/Rapport-Experimentation-dacces-au-Cannabis-Medical.pdf#page=13",
+          "edition": "2023",
+          "locator": {
+            "fr": "20 novembre, copie du rapport. PDF, objectif principal p. 3, résultats p. 8–10, interprétation et études complémentaires p. 12–13. Cohorte intermédiaire.",
+            "en": "20 November, archived copy. PDF, primary objective p. 3, findings pp. 8–10, interpretation and further research pp. 12–13. Interim cohort."
+          }
+        },
         {
           "title": "Nicolas Authier · Cannabis médical, RESPADD",
           "url": "https://www.respadd.org/wp-content/uploads/2025/07/8.AUTHIER-2.pdf#page=16",
@@ -18839,6 +18992,15 @@
           "locator": {
             "fr": "5 juin, p. 12–13, huiles et cinq situations. P. 16, douleur neuropathique à six mois, impression globale de changement (PGIC), sorties et données manquantes.",
             "en": "5 June, pp. 12–13, oils and five eligible situations. Page 16, nerve pain at six months, patient global impression of change (PGIC), withdrawals and missing data."
+          }
+        },
+        {
+          "title": "Chevallier et coll. · RECANN, PMID 41734782",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41734782/",
+          "edition": "2026",
+          "locator": {
+            "fr": "Résumé, Method, Result et Discussion. Signalements de mars 2021 à mars 2024, toutes indications confondues, sans comparateur.",
+            "en": "Abstract, Method, Result and Discussion. Reports from March 2021 to March 2024 across indications, without a comparison group."
           }
         },
         {
@@ -18878,6 +19040,122 @@
           }
         },
         {
+          "title": "HAS · Méthode d’évaluation des médicaments à base de cannabis",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2025-07/methode_evaluation_cannabis_medical_sem.pdf#page=4",
+          "edition": "2025",
+          "locator": {
+            "fr": "Tableau p. 4–5, situations de Marinol et Sativex en juillet 2025. P. 6, périmètre de l’évaluation en dernier recours.",
+            "en": "Table pp. 4–5, Marinol and Sativex status in July 2025. Page 6, scope of last-line assessment."
+          }
+        }
+      ],
+      "studies": [
+        "patient-treated-with-medical-cannabis"
+      ],
+      "date": "2026-12-31",
+      "revision": "9e6380f818ebc69c32d14fffb6124f74ce60bbeb0008a602076d9047dec446e7"
+    },
+    {
+      "id": "chronic-pain-cannabis-international",
+      "need": "treat",
+      "area": "chronic-pain",
+      "question": {
+        "fr": "Cannabis médical et THC. Quelles indications et quelles conditions d’accès selon le pays ?",
+        "en": "Medical cannabis and THC. How do indications and access vary between countries?"
+      },
+      "answer": {
+        "fr": "En Espagne, la préparation orale standardisée de cannabis relève du dernier recours si les médicaments commercialisés ne conviennent pas. La monographie vise quatre situations réfractaires. Elles comprennent la douleur chronique, la spasticité de la sclérose en plaques, certaines épilepsies graves et les nausées ou vomissements après chimiothérapie.",
+        "en": "In Spain, a standardised oral cannabis preparation is a last resort when marketed medicines cannot meet a patient’s needs. The monograph covers four refractory conditions. These include chronic pain, multiple sclerosis spasticity, severe forms of epilepsy and chemotherapy-induced nausea or vomiting."
+      },
+      "action": {
+        "fr": "Vérifier le médicament, la voie et le symptôme. Aux États-Unis, la FDA autorise le dronabinol (THC, Marinol) chez l’adulte pour les nausées et vomissements de chimiothérapie malgré les antiémétiques classiques et la perte d’appétit avec amaigrissement lié au sida.",
+        "en": "Check the medicine, route and symptom. In the US, FDA indications for dronabinol (THC, Marinol) in adults include chemotherapy-related nausea and vomiting despite standard antiemetics, and loss of appetite with weight loss in AIDS."
+      },
+      "caution": {
+        "fr": "Soulager les nausées et traiter la douleur du cancer sont deux objectifs distincts. Chez des adultes encore douloureux sous opioïdes, la revue Cochrane n’a pas trouvé de bénéfice antalgique cliniquement pertinent du nabiximols (THC/CBD) ou du THC ajouté au traitement.",
+        "en": "Relieving nausea and treating cancer pain are different goals. In adults with pain despite opioids, a Cochrane review found no clinically relevant pain benefit from adding nabiximols (THC/CBD) or THC."
+      },
+      "sections": [
+        {
+          "heading": {
+            "fr": "Des indications propres à chaque médicament",
+            "en": "Indications specific to each medicine"
+          },
+          "items": [
+            {
+              "fr": "En Angleterre, le NICE recommande sous conditions un essai spécialisé de quatre semaines de spray THC/CBD pour la spasticité modérée à sévère de la sclérose en plaques après échec des autres médicaments. Poursuite si les symptômes diminuent d’au moins 20 %. Il déconseille ce traitement pour la douleur chronique de l’adulte.",
+              "en": "In England, NICE recommends a specialist four-week trial of THC/CBD spray under specified conditions for moderate to severe spasticity in multiple sclerosis after other medicines fail. Continue if symptoms improve by at least 20%. NICE advises against this treatment for chronic pain in adults."
+            },
+            {
+              "fr": "Au Canada, deux indications conditionnelles de Sativex ont été retirées après des essais de confirmation non concluants. Elles concernaient la douleur neuropathique de la sclérose en plaques et la douleur du cancer avancé. La monographie révisée maintenait la spasticité de la sclérose en plaques chez l’adulte insuffisamment soulagé par les autres traitements et répondant à un essai initial.",
+              "en": "In Canada, two conditional indications for Sativex were removed after confirmatory studies failed to substantiate benefit. They concerned neuropathic pain in multiple sclerosis and pain in advanced cancer. The revised label retained multiple sclerosis spasticity in adults with inadequate response to other treatments and meaningful improvement during an initial trial."
+            }
+          ]
+        },
+        {
+          "heading": {
+            "fr": "Prescription et remboursement",
+            "en": "Prescribing and coverage"
+          },
+          "items": [
+            {
+              "fr": "En Suisse, un médecin peut prescrire du cannabis à usage médical sans autorisation exceptionnelle de l’office fédéral depuis août 2022, notamment pour certaines douleurs chroniques. L’assurance obligatoire ne rembourse que dans des cas exceptionnels.",
+              "en": "In Switzerland, since August 2022 doctors can prescribe cannabis medicines without special federal permission, including for some chronic pain conditions. Compulsory insurance covers them only in exceptional cases."
+            },
+            {
+              "fr": "En Allemagne, les pharmacies délivrent ces médicaments sur ordonnance. La prise en charge par l’assurance légale suppose notamment une maladie grave, l’absence d’alternative adaptée et un bénéfice tangible attendu. Les fleurs sont exclues de ce remboursement depuis juillet 2026.",
+              "en": "In Germany, pharmacies dispense these medicines on prescription. Statutory coverage requires serious illness, no suitable alternative and a prospect of meaningful benefit. Cannabis flowers have been excluded from this coverage since July 2026."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "España · AEMPS · Formulario Nacional",
+          "url": "https://www.aemps.gob.es/formulario-nacional/monografias/formulas-magistrales-tipificadas/fn_2026_fmt_043.pdf#page=3",
+          "edition": "FN/2026/FMT/043",
+          "locator": {
+            "fr": "P. 2–3 et 6, solution orale, conditions du dernier recours et quatre situations réfractaires.",
+            "en": "Pages 2–3 and 6, oral solution, conditions for last-line use and four refractory conditions."
+          }
+        },
+        {
+          "title": "US FDA · Marinol · Prescribing information",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/018651s036lbl.pdf#page=1",
+          "edition": "2026",
+          "locator": {
+            "fr": "P. 1, indications du dronabinol chez l’adulte. Aucune indication antalgique dans cette notice.",
+            "en": "Page 1, adult indications for dronabinol. The label includes no pain indication."
+          }
+        },
+        {
+          "title": "Cochrane · Cannabis-based medicines and medical cannabis for adults with cancer pain · PMID 37283486",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37283486/",
+          "edition": "2023",
+          "locator": {
+            "fr": "Résumé, principaux résultats et conclusions. Douleur insuffisamment soulagée par opioïdes, essais de deux à cinq semaines.",
+            "en": "Abstract, Main results and Conclusions. Pain despite opioids, trials lasting two to five weeks."
+          }
+        },
+        {
+          "title": "England · NICE · Cannabis-based medicinal products",
+          "url": "https://www.nice.org.uk/guidance/ng144/resources/cannabisbased-medicinal-products-pdf-66141779817157#page=6",
+          "edition": "NG144",
+          "locator": {
+            "fr": "P. 5 à 7, recommandations 1.2.1 et 1.3.1. Douleur chronique et conditions d’essai du spray dans la spasticité.",
+            "en": "Pages 5–7, recommendations 1.2.1 and 1.3.1. Chronic pain and conditions for a trial of the spray for spasticity."
+          }
+        },
+        {
+          "title": "Health Canada · Health Product InfoWatch",
+          "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/health-product-infowatch/january-2020.html",
+          "edition": "2020",
+          "locator": {
+            "fr": "Janvier, Sativex, retrait de deux indications antalgiques après les études de confirmation.",
+            "en": "January, Sativex, removal of two pain indications after confirmatory studies."
+          }
+        },
+        {
           "title": "Suisse · OFSP · Utilisation du cannabis à des fins médicales",
           "url": "https://www.bag.admin.ch/fr/utilisation-du-cannabis-a-des-fins-medicales",
           "edition": "01.08.2022",
@@ -18894,20 +19172,17 @@
             "fr": "16 décembre, prescription et conditions de prise en charge par l’assurance légale. Exclusion des fleurs depuis le 29 juillet.",
             "en": "16 December, prescription and conditions for statutory insurance coverage. Exclusion of flowers since 29 July."
           }
-        },
-        {
-          "title": "England · NICE · Cannabis-based medicinal products",
-          "url": "https://www.nice.org.uk/guidance/ng144/resources/cannabisbased-medicinal-products-pdf-66141779817157#page=6",
-          "edition": "NG144",
-          "locator": {
-            "fr": "P. 5 à 7, recommandations 1.2.1 et 1.3.1. Douleur chronique et conditions d’essai du spray dans la spasticité.",
-            "en": "Pages 5–7, recommendations 1.2.1 and 1.3.1. Chronic pain and conditions for a trial of the spray for spasticity."
-          }
         }
       ],
       "studies": [],
+      "related": [
+        "chronic-pain-cannabis-access",
+        "chronic-pain-medical-cannabis",
+        "chronic-pain-cannabis-spasticity-ms",
+        "chronic-pain-cbd-epilepsy"
+      ],
       "date": "2026-12-31",
-      "revision": "1869df82b725380cea1ff4081c190e9d323abb750c5105025df0305411b706a5"
+      "revision": "dd013046691cd3cb87a52bc17a92fd09168060dc591fc0b7c3abf39178e1a4ae"
     },
     {
       "id": "chronic-pain-cbd-interactions",
@@ -18952,6 +19227,55 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "c8b15b842e2f40fe6288bdd2e7f15628ffa8cd7c84dc5140f9eb9e16886465cd"
+    },
+    {
+      "id": "chronic-pain-cbd-epilepsy",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "CBD et épilepsie. Quelles indications pour le cannabidiol purifié en Europe ?",
+        "en": "CBD and epilepsy. What are the European indications for purified cannabidiol?"
+      },
+      "answer": {
+        "fr": "Dans l’Union européenne, Epidyolex est autorisé à partir de 2 ans en complément du traitement des crises. Pour les syndromes de Dravet ou de Lennox-Gastaut, il s’utilise avec le clobazam. Pour la sclérose tubéreuse de Bourneville, l’autorisation n’impose pas cette association.",
+        "en": "In the European Union, Epidyolex is authorised from age 2 as an add-on treatment for seizures. In Dravet or Lennox-Gastaut syndrome it is used with clobazam. For tuberous sclerosis complex, the authorisation does not require that combination."
+      },
+      "action": {
+        "fr": "Le cannabidiol est le seul principe actif de ce médicament. Le traitement s’ajoute à d’autres antiépileptiques. Vérifier avec le spécialiste les interactions et la surveillance du foie, notamment en cas de prise de valproate.",
+        "en": "Cannabidiol is the only active substance in this medicine. It is added to other antiseizure medicines. Check interactions and liver monitoring with the specialist, particularly when taking valproate."
+      },
+      "caution": {
+        "fr": "Les essais ont mesuré la fréquence des crises. Ils ne démontrent ni un effet antalgique ni une efficacité dans toutes les épilepsies. Les produits au CBD du commerce ne remplacent pas ce médicament.",
+        "en": "Trials measured seizure frequency. They do not establish pain relief or efficacy in all types of epilepsy. Retail CBD products cannot replace this medicine."
+      },
+      "sources": [
+        {
+          "title": "EMA · Epidyolex · EPAR",
+          "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/epidyolex",
+          "edition": "EMA/191061/2021",
+          "locator": {
+            "fr": "Indications, bénéfices dans cinq études, effets indésirables et surveillance hépatique. Le cannabidiol est le principe actif.",
+            "en": "Indications, benefits in five studies, adverse effects and liver monitoring. Cannabidiol is the active substance."
+          }
+        },
+        {
+          "title": "EMA · Epidyolex · Product information",
+          "url": "https://www.ema.europa.eu/en/documents/product-information/epidyolex-epar-product-information_en.pdf#page=2",
+          "edition": "UE / EU",
+          "locator": {
+            "fr": "RCP, § 4.1, 4.2, 4.4 et 4.5. Indications, associations, bilan hépatique et interactions avec le clobazam et le valproate.",
+            "en": "SmPC, sections 4.1, 4.2, 4.4 and 4.5. Indications, add-on treatment, liver tests and interactions with clobazam and valproate."
+          }
+        }
+      ],
+      "studies": [],
+      "related": [
+        "fibromyalgia-cannabis-cbd",
+        "chronic-pain-cbd-interactions",
+        "chronic-pain-cannabis-access"
+      ],
+      "date": "2026-12-31",
+      "revision": "2d2761a91aeb55ae25ace065bb42c90b566af33404e8036e79105a1face7a988"
     },
     {
       "id": "chronic-pain-opioid-suicide-risk",
@@ -20908,18 +21232,27 @@
         "en": "Multiple sclerosis and painful muscle stiffness. Can I promise a benefit from cannabis at two years?"
       },
       "answer": {
-        "fr": "Non. Dans CANNAMS, 309 participants avaient une spasticité douloureuse résistante aux traitements. À trois mois, la moyenne de la plupart des tests s’est améliorée. À deux ans, cette observation concerne ceux qui poursuivaient le traitement. Le nombre de personnes évaluées par test n’est pas précisé.",
-        "en": "No. In CANNAMS, 309 participants had painful spasticity that persisted despite treatment. Average scores improved on most tests by three months. At two years this observation concerned those still on treatment. The number of people assessed on each test was not specified."
+        "fr": "Le spray THC/CBD (nabiximols) réduit probablement la spasticité ressentie à court terme. Dans cinq essais chez 1 143 personnes, environ 216 de plus sur 1 000 ont rapporté une amélioration importante par rapport au placebo, sur quatorze semaines au plus. On ne peut promettre le même effet à deux ans.",
+        "en": "THC/CBD spray (nabiximols) probably reduces perceived spasticity in the short term. Across five trials with 1,143 people, about 216 more per 1,000 reported substantial improvement than with placebo over up to 14 weeks. The same benefit cannot be promised at two years."
       },
       "action": {
         "fr": "Discuter avec la personne de la douleur, de la marche et du passage du lit au fauteuil. Certaines personnes s’appuient sur cette raideur pour se tenir debout.",
         "en": "Discuss pain, walking and moving from bed to chair with the person. Some people rely on stiffness to stand."
       },
       "caution": {
-        "fr": "Cette étude rétrospective ne démontre pas un effet causal. Elle rapporte 74 arrêts. Poursuivre le traitement ne signifie pas en tirer un bénéfice.",
-        "en": "This retrospective study cannot establish causation. It reports 74 discontinuations. Staying on treatment does not necessarily mean benefiting from it."
+        "fr": "En France, CANNAMS a suivi 309 personnes, principalement sous huiles orales à proportions variables de THC et de CBD. Une amélioration a été observée à trois mois et persistait à deux ans chez ceux qui continuaient. L’étude rétrospective rapporte 74 arrêts. Elle ne permet pas de comparer les huiles au spray.",
+        "en": "In France, CANNAMS followed 309 people, mainly taking oral oils with varying THC and CBD ratios. Improvement was observed at three months and persisted at two years among those continuing treatment. This retrospective study reported 74 discontinuations. It cannot compare oils with the spray."
       },
       "sources": [
+        {
+          "title": "Cochrane · CD013444 · Multiple sclerosis",
+          "url": "https://www.cochrane.org/evidence/CD013444_cannabis-and-cannabinoids-people-multiple-sclerosis",
+          "edition": "2022",
+          "locator": {
+            "fr": "Principaux résultats. Spasticité ressentie, cinq essais du nabiximols contre placebo, 1 143 personnes, confiance modérée. Incertitude sur la douleur neuropathique.",
+            "en": "Main results. Perceived spasticity, five trials of nabiximols versus placebo, 1,143 people, moderate certainty. Uncertainty about nerve pain."
+          }
+        },
         {
           "title": "Durand-Dubief et al. · CANNAMS, JNLF, P240",
           "url": "https://www.jnlf.fr/medias/medias/documents/NEUROL_VOL_181_SUPPL_1_4.pdf#page=133",
@@ -20949,8 +21282,13 @@
         }
       ],
       "studies": [],
-      "date": "2026-12-30",
-      "revision": "0d5b7fcda3e68bbcbd96499219fa5a3ba3c2f294469a91c7de29ea852ae55d7b"
+      "date": "2026-12-31",
+      "related": [
+        "chronic-pain-cannabis-access",
+        "chronic-pain-cannabis-international",
+        "chronic-pain-medical-cannabis"
+      ],
+      "revision": "f99df2233a8ee420195ca091aec729a2a556cd3703b7522bae2095c18a9e7249"
     },
     {
       "area": "chronic-pain",
