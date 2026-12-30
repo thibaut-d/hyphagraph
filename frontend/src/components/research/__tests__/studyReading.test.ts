@@ -270,13 +270,15 @@ describe('Documentary selections', () => {
       for (const title of Object.values(s.question)) expect(find(title)).toEqual([s.slug]);
     }
   });
-  it('finds both publication batches without changing prior origins', () => {
+  it('finds publication batches without changing prior origins', () => {
     const studies = studyTopics();
     const original = studies.filter((_, i) => catalogue()[i].batch === 74);
     const added = studies.filter((_, i) => catalogue()[i].batch === 75);
     expect(original).toHaveLength(8);
     expect(added).toHaveLength(4);
-    const pairs = [...original, ...added];
+    const latest = studies.filter((_, i) => catalogue()[i].batch === 76);
+    expect(latest).toHaveLength(6);
+    const pairs = [...original, ...added, ...latest];
     expect(
       studies.filter((s) => s.results.every((pin) => pin.anchorOrigin !== 'publication_passage')),
     ).toHaveLength(642);
@@ -286,13 +288,17 @@ describe('Documentary selections', () => {
       );
     }
     const pins = pairs.flatMap((s) => s.results);
-    expect(pins).toHaveLength(24);
+    expect(pins).toHaveLength(36);
+    const earlier = [...original, ...added].flatMap((study) => study.results);
+    expect(new Set(earlier.map((pin) => pin.relation)).size).toBe(24);
+    expect(new Set(earlier.map((pin) => pin.claim)).size).toBe(21);
+    expect(earlier.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(9);
     const prior = original.flatMap((s) => s.results);
     expect(new Set(prior.map((pin) => pin.claim)).size).toBe(14);
     expect(prior.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(5);
-    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(24);
-    expect(new Set(pins.map((pin) => pin.claim)).size).toBe(21);
-    expect(pins.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(9);
+    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(36);
+    expect(new Set(pins.map((pin) => pin.claim)).size).toBe(33);
+    expect(pins.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(17);
     for (const pin of pins) {
       expect(pin.anchorOrigin).toBe('publication_passage');
       expect(pin.doi).toMatch(/^10[.]/);
@@ -328,6 +334,19 @@ describe('Documentary selections', () => {
     expect(two.source).toBe(one.source);
     expect([two.block, one.block]).toEqual(['Sec14', 'Sec17']);
     expect(studies.some(({ slug }) => slug === 'urine-drug-testing')).toBe(false);
+  });
+  it('pins adherence to the Kerckhove cohort and each paediatric drug to its own table row', () => {
+    const studies = studyTopics();
+    const [overall, group] = studies.find((s) => s.slug === 'mhealth-app-adherence')!.results;
+    expect(overall.claim).toBe('7663027ec359989d');
+    expect(overall.relation).toBe('5b97fe1c-8f93-4342-9409-495ec48dd56a');
+    expect([overall.pmid, group.pmid]).toEqual(['35234654', '35234654']);
+    expect([overall.block, group.block]).toEqual(['sec19', 'sec20']);
+    const drugs = studies.find((s) => s.slug === 'children')!.results;
+    expect(drugs.map((pin) => [pin.pmid, pin.block, pin.position, pin.column])).toEqual([
+      ['34948923', 'ijerph-18-13316-t001', 12, 7],
+      ['34948923', 'ijerph-18-13316-t001', 15, 7],
+    ]);
   });
   // This fixture represents transcription blocks. Direct passages use the publication tests.
   it.each(studyTopics().filter((_, i) => catalogue()[i].batch <= 73))(

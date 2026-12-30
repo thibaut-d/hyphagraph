@@ -19420,6 +19420,288 @@
       "studies": [],
       "date": "2026-12-30",
       "revision": "a483973a727054cb174227e7a4d24ee245153d2769289ab5f23fb77fcdaa60e2"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-dementia-agitation",
+      "need": "assess",
+      "question": {
+        "fr": "Une personne âgée atteinte de démence s’agite brusquement. Que vérifier avant d’envisager un sédatif ?",
+        "en": "An older person with dementia suddenly becomes agitated. What should be checked before considering a sedative?"
+      },
+      "answer": {
+        "fr": "Évoquer une confusion aiguë, qui nécessite une évaluation médicale urgente. Vérifier le danger immédiat pour la personne ou son entourage. Une douleur peut déclencher l’agitation, même si la personne peine à la décrire.",
+        "en": "Consider delirium, which requires urgent medical assessment. Check for immediate danger to the person or others. Pain can trigger agitation even if the person struggles to describe it."
+      },
+      "action": {
+        "fr": "Demander aux proches quand le changement a commencé. Examiner la personne, rechercher notamment une douleur, une infection, une rétention d’urine ou un changement de traitement. Traiter la cause et réévaluer la douleur après chaque intervention antalgique.",
+        "en": "Ask those close to the person when the change began. Examine the person for pain, infection or urinary retention and check for medication changes. Address the cause and reassess pain after each intervention to relieve it."
+      },
+      "caution": {
+        "fr": "Éviter la sédation systématique. L’étude française estime la fréquence de la douleur chronique à partir de données administratives. Elle ne permet pas d’attribuer cet épisode à la douleur.",
+        "en": "Avoid routine sedation. The French study used administrative data to estimate how common chronic pain was. It cannot establish that pain caused this episode."
+      },
+      "sources": [
+        {
+          "title": "HAS · Confusion aiguë chez la personne âgée",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2009-07/confusion_aigue_chez_la_personne_agee_-_synthese_des_recommandations.pdf#page=1",
+          "edition": "2009",
+          "locator": {
+            "fr": "p. 1 · Changement rapide, urgence médicale, médicaments en cause et limites du traitement symptomatique",
+            "en": "p. 1 · Rapid change, medical emergency, medication triggers and limits of symptomatic treatment"
+          }
+        },
+        {
+          "title": "HAS · Maladie d’Alzheimer et maladies apparentées",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2009-07/maladie_dalzheimer-troubles_du_comportement_perturbateurs-recommandations.pdf#page=6",
+          "edition": "2009",
+          "locator": {
+            "fr": "p. 6 · § 3.1, danger, entretien avec les proches, examen et causes à traiter en priorité",
+            "en": "p. 6 · Section 3.1, immediate risks, carer input, examination and causes to address first"
+          }
+        },
+        {
+          "title": "NICE · Dementia · NG97",
+          "url": "https://www.nice.org.uk/guidance/ng97/resources/dementia-assessment-management-and-support-for-people-living-with-dementia-and-their-carers-pdf-1837760199109#page=30",
+          "edition": "2018",
+          "locator": {
+            "fr": "p. 30 · § 1.8.3 à 1.8.5, observation et réévaluation de la douleur après intervention",
+            "en": "p. 30 · Recommendations 1.8.3 to 1.8.5, observation and repeat assessment of pain after intervention"
+          }
+        },
+        {
+          "title": "Kerckhove et coll. · Am J Geriatr Psychiatry",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37468390/#abstract",
+          "edition": "2023",
+          "locator": {
+            "fr": "Résumé · Participants, Measurements et Results, estimation de la douleur chronique avec et sans démence",
+            "en": "Abstract · Participants, Measurements and Results, estimated prevalence of chronic pain with and without dementia"
+          }
+        }
+      ],
+      "studies": [
+        "alzheimers-disease-and-related-dementias"
+      ],
+      "date": "2026-12-30",
+      "revision": "a8fc6291e197b3534b36cb1a0c313a0a040a1a2c13de3885a7479dc8e720c3ba"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-child-codeine-apnoea",
+      "need": "treat",
+      "question": {
+        "fr": "Après une amygdalectomie pour apnées obstructives du sommeil, peut-on donner de la codéine à un adolescent de 14 ans ?",
+        "en": "Can a 14-year-old take codeine after tonsillectomy for obstructive sleep apnoea?"
+      },
+      "answer": {
+        "fr": "Non. En France, la codéine est contre-indiquée avant 18 ans après ablation des amygdales ou des végétations pour apnées obstructives du sommeil. Elle peut provoquer des troubles respiratoires mortels.",
+        "en": "No. In France, codeine is contraindicated in anyone under 18 after removal of the tonsils or adenoids for obstructive sleep apnoea. It can cause life-threatening breathing problems."
+      },
+      "action": {
+        "fr": "En cas de respiration lente ou superficielle après une prise, arrêter la codéine et solliciter immédiatement une aide médicale d’urgence. Avant toute alternative, faire réévaluer la douleur, les autres traitements et le risque respiratoire.",
+        "en": "If breathing is slow or shallow after a dose, stop codeine and seek emergency medical help immediately. Have pain, other medicines and breathing risks reassessed before choosing an alternative."
+      },
+      "caution": {
+        "fr": "Ne pas remplacer automatiquement la codéine par le tramadol. L’évolution des délivrances en France entre 2012 et 2018 chez les enfants de 15 ans ou moins ne compare pas la sécurité de ces médicaments.",
+        "en": "Do not automatically switch to tramadol. French dispensing trends from 2012 to 2018 in children aged 15 or younger do not compare the safety of these medicines."
+      },
+      "sources": [
+        {
+          "title": "ANSM · CODOLIPRANE ADULTES 400 mg/20 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64406362/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "RCP §§ 4.3–4.4 et notice § 2 · Chirurgie pour apnées du sommeil, risque respiratoire et signes de toxicité",
+            "en": "Product information sections 4.3–4.4 and leaflet section 2 · Surgery for sleep apnoea, respiratory risk and signs of toxicity"
+          }
+        },
+        {
+          "title": "HAS · Douleur chez l’enfant, alternatives à la codéine",
+          "url": "https://www.has-sante.fr/jcms/c_2010340/fr/prise-en-charge-medicamenteuse-de-la-douleur-chez-l-enfant-alternatives-a-la-codeine",
+          "edition": "2016",
+          "locator": {
+            "fr": "« Éducation des prescripteurs » et « Alternatives à la codéine » · Suivi, apnées, autres médicaments et précautions avec le tramadol",
+            "en": "“Éducation des prescripteurs” and “Alternatives à la codéine” · Follow-up, sleep apnoea, other medicines and tramadol precautions"
+          }
+        },
+        {
+          "title": "Choufi et coll. · Int J Environ Res Public Health",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702064/#ijerph-18-13316-t001",
+          "edition": "2021",
+          "locator": {
+            "fr": "Tableau 1, lignes Codeine et Tramadol, enfants de 15 ans ou moins ayant eu au moins une délivrance, 2012 et 2018",
+            "en": "Table 1, Codeine and Tramadol rows, children aged 15 or younger with at least one dispensing in 2012 or 2018"
+          }
+        }
+      ],
+      "studies": [
+        "children"
+      ],
+      "date": "2026-12-30",
+      "revision": "95112787e053c48d7a5854865d3ef10a7b56d50abff66531dedf0679b3be186a"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-child-tramadol-drops",
+      "need": "adapt",
+      "question": {
+        "fr": "En France, comment éviter une erreur avec le tramadol en gouttes prescrit à un enfant ?",
+        "en": "In France, how can dosing errors be prevented when a child is prescribed tramadol drops?"
+      },
+      "answer": {
+        "fr": "En cas de surdosage possible, solliciter immédiatement une aide médicale d’urgence. Une ingestion accidentelle, même suspectée, impose une prise en charge immédiate aux urgences. Une respiration très lente ou un trouble de la conscience sont des signes d’alerte.",
+        "en": "If an overdose is possible, seek emergency medical help immediately. Even suspected accidental ingestion requires immediate emergency department care. Very slow breathing or impaired consciousness are warning signs."
+      },
+      "action": {
+        "fr": "Pour TOPALGIC 100 mg/ml déjà indiqué chez un enfant de 3 ans ou plus, prescrire en gouttes par prise selon le poids. Montrer comment tenir le flacon vertical et compter les gouttes dans un liquide avec le seul compte-gouttes fourni, jamais directement dans la bouche.",
+        "en": "When TOPALGIC 100 mg/mL is indicated in children aged 3 or older, prescribe the number of drops per dose based on weight. Show how to hold the bottle upright and count drops into a liquid using only the supplied dropper, never directly into the mouth."
+      },
+      "caution": {
+        "fr": "Garder le flacon sous clé. Les données françaises de délivrance du tramadol chez l’enfant ne déterminent aucune dose individuelle.",
+        "en": "Keep the bottle locked away. French dispensing data on tramadol in children do not determine the dose for an individual child."
+      },
+      "sources": [
+        {
+          "title": "ANSM · TOPALGIC 100 mg/ml, solution buvable",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66125684/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "Notice §§ 2–3 · Ingestion, alerte, surdosage et compte-gouttes. RCP §§ 4.2–4.4 · Âge, poids, nombre de gouttes par prise et rangement sous clé · § 6.6, flacon vertical",
+            "en": "Leaflet sections 2–3 · Ingestion, warning signs, overdose and dropper. Product information sections 4.2–4.4 · Age, weight, drops per dose and locked storage · Section 6.6, upright bottle"
+          }
+        },
+        {
+          "title": "Choufi et coll. · Int J Environ Res Public Health",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702064/#ijerph-18-13316-t001",
+          "edition": "2021",
+          "locator": {
+            "fr": "Tableau 1, ligne Tramadol, enfants de 15 ans ou moins ayant eu au moins une délivrance, 2012 et 2018",
+            "en": "Table 1, Tramadol row, children aged 15 or younger with at least one dispensing in 2012 or 2018"
+          }
+        }
+      ],
+      "studies": [
+        "children"
+      ],
+      "date": "2026-12-30",
+      "revision": "35a9c1e28f2e5e189a01644021ec64d32db7dd740de0c87f49b12c7716629369"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-edol-review",
+      "need": "adapt",
+      "question": {
+        "fr": "Un adulte remplit les questionnaires eDOL sans en voir l’utilité. Que reprendre avec lui en consultation ?",
+        "en": "An adult completes the eDOL questionnaires but sees little point in them. What should the clinician review at the visit?"
+      },
+      "answer": {
+        "fr": "Montrer à la personne comment ses réponses ont évolué. Repérer ensemble ce qui explique le changement d’un score. Par exemple, si le sommeil se dégrade, revoir les réponses sur les nuits difficiles et ce que la personne en dit.",
+        "en": "Show the person how their answers have changed. Identify together which answers account for a change in score. For example, if sleep has worsened, review their responses about difficult nights and ask about their experience."
+      },
+      "action": {
+        "fr": "Si un score s’aggrave, convenir d’un suivi médical adapté au problème identifié. Les trois mois de l’étude de faisabilité ne fixent pas un délai de consultation obligatoire.",
+        "en": "If a score worsens, agree on medical follow-up tailored to the problem identified. The three-month study assessment does not set a mandatory interval between visits."
+      },
+      "caution": {
+        "fr": "Dans cette étude, 65 des 105 patients analysés remplissaient le critère d’utilisation à trois mois. Cela ne démontre ni un soulagement ni un bénéfice individuel.",
+        "en": "In the feasibility study, 65 of the 105 patients analysed met the criteria for app use at three months. This does not establish pain relief or individual benefit."
+      },
+      "sources": [
+        {
+          "title": "HAS · Questionnaires de résultats rapportés par les patients (PROMs)",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2021-07/iqss_guide_proms_general_2021.pdf#page=13",
+          "edition": "2021",
+          "locator": {
+            "fr": "p. 13 · Accès aux résultats, analyse avec la personne et plan de suivi en cas d’aggravation",
+            "en": "p. 13 · Access to results, discussing scores with the patient and follow-up if a score worsens"
+          }
+        },
+        {
+          "title": "Kerckhove et coll. · JMIR Formative Research",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec19",
+          "edition": "2022",
+          "locator": {
+            "fr": "Résultats · « Primary Objective: Feasibility and Acceptability », 65/105 et tableau 2 (sommeil). Méthodes · Définition du critère d’utilisation",
+            "en": "Results · “Primary Objective: Feasibility and Acceptability”, 65/105 and Table 2 (sleep). Methods · Definition of adherence"
+          }
+        }
+      ],
+      "studies": [
+        "mhealth-app-adherence"
+      ],
+      "date": "2026-12-30",
+      "revision": "4214d61db6816e2bdd20c91ed867ef0a73b53b2b11179c8887aa32367b6480f3"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-child-opioid-ingestion",
+      "need": "refer",
+      "question": {
+        "fr": "Un enfant a avalé un opioïde (tramadol ou codéine) prescrit à un proche. Que faire immédiatement ?",
+        "en": "A child has swallowed an opioid (tramadol or codeine) prescribed for someone else. What should be done immediately?"
+      },
+      "answer": {
+        "fr": "En France, si l’enfant respire mal, ne respire plus ou perd connaissance, appeler immédiatement le SAMU (15). Même sans symptôme, appeler sans délai un centre antipoison ou les urgences (15 ou 112).",
+        "en": "In France, if the child has trouble breathing, is not breathing or loses consciousness, call emergency medical services (15) immediately. Even without symptoms, call a poison centre or emergency services (15 or 112) without delay."
+      },
+      "action": {
+        "fr": "Ne pas faire vomir. Ne rien donner à manger ni à boire. Garder l’emballage. Indiquer l’âge, le poids, le médicament, l’heure et la quantité si elle est connue, sans retarder l’appel.",
+        "en": "Do not induce vomiting or give food or drink. Keep the packaging. Report the child’s age and weight, the medicine, the time and the amount if known, without delaying the call."
+      },
+      "caution": {
+        "fr": "Si le médicament associe codéine et paracétamol, le signaler. Un surdosage en paracétamol peut gravement atteindre le foie et nécessite une prise en charge hospitalière urgente, même en l’absence de signes précoces.",
+        "en": "Mention any paracetamol combined with codeine. A paracetamol overdose can cause serious liver damage and requires urgent hospital care even without early symptoms."
+      },
+      "sources": [
+        {
+          "title": "Centres antipoison · Premiers secours",
+          "url": "https://centres-antipoison.net/premiers-secours",
+          "edition": "s. d.",
+          "locator": {
+            "fr": "Alerte du SAMU en tête de page, puis « En cas d’ingestion » · Ne pas faire vomir, manger ou boire",
+            "en": "Emergency call criteria at the top of the page, then « En cas d’ingestion » · No induced vomiting, food or drink"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Bien utiliser les médicaments antalgiques contre la douleur",
+          "url": "https://www.ameli.fr/assure/sante/medicaments/utiliser-recycler-medicaments/utiliser-antalgiques",
+          "edition": "2025",
+          "locator": {
+            "fr": "« Comment utiliser des médicaments contenant du tramadol ou de la codéine ? », 4e puce · Ingestion par un tiers, appel immédiat",
+            "en": "Section on tramadol and codeine use, fourth bullet · Someone else swallowing the medicine, immediate call"
+          }
+        },
+        {
+          "title": "Assurance Maladie · Intoxication par voie orale",
+          "url": "https://www.ameli.fr/assure/sante/urgence/accidents-domestiques/intoxication-voie-orale-ingestion",
+          "edition": "2025",
+          "locator": {
+            "fr": "« Quels sont les gestes à faire » · Enfant conscient ou inconscient, appel sans attendre les signes, renseignements et emballages",
+            "en": "« Quels sont les gestes à faire » · Conscious or unconscious patient, calling before symptoms appear, information and packaging"
+          }
+        },
+        {
+          "title": "ANSM · TOPALGIC 100 mg/ml, solution buvable",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/66125684/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "Notice § 3 · Prise excessive, avis médical immédiat et risques pour la respiration et la conscience. RCP § 4.9 · Ingestion accidentelle chez le jeune enfant",
+            "en": "Leaflet section 3 · Overdose, immediate medical help, risks to breathing and consciousness. Product information section 4.9 · Accidental ingestion in young children"
+          }
+        },
+        {
+          "title": "ANSM · CODOLIPRANE ADULTES 400 mg/20 mg",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/64406362/extrait",
+          "edition": "2026",
+          "locator": {
+            "fr": "Notice § 3 · Prise excessive, risques liés à la codéine et au paracétamol, urgence hospitalière même sans signe précoce",
+            "en": "Leaflet section 3 · Overdose, risks of codeine and paracetamol, urgent hospital care even without early signs"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "0aafcb50f7b4d3da6d4dbcdedf05e90939846eb3e01ffff548a0392062fe162c"
     }
   ]
 }

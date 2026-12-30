@@ -11,8 +11,8 @@ const paths: Record<string, string[]> = discovery;
 const goals = ['treatments', 'impact', 'risks', 'understanding'];
 const populations: Record<string, [RegExp, RegExp]> = {
   'chronic-pain': [
-    /eDOL|POMI|opioïdes|méthadone|fentanyl|cannabis médical|drépanocytose|tramadol|buprénorphine|douleur du cancer/i,
-    /eDOL|POMI|opioids|methadone|fentanyl|medical cannabis|sickle cell|tramadol|buprenorphine|cancer pain/i,
+    /eDOL|POMI|opioïdes|méthadone|fentanyl|cannabis médical|drépanocytose|tramadol|buprénorphine|douleur du cancer|douleur chronique|rhumatologie/i,
+    /eDOL|POMI|opioids|methadone|fentanyl|medical cannabis|sickle cell|tramadol|buprenorphine|cancer pain|chronic pain|rheumatic diseases|rheumatology/i,
   ],
   fibromyalgia: [/fibromyalgie/i, /fibromyalgia/i],
   migraine: [/migraine/i, /migraine/i],
@@ -39,7 +39,7 @@ describe('Editorial discovery paths', () => {
   it('covers each catalogue slug exactly once with an existing area, need and facet', () => {
     expectUniqueKeys(rawMap, discovery);
     const slugs = studyTopics().map((entry) => entry.slug);
-    expect(slugs).toHaveLength(654);
+    expect(slugs).toHaveLength(660);
     expect(Object.keys(paths).sort()).toEqual(slugs.sort());
     const used = new Set<string>();
     for (const [slug, path] of Object.entries(paths)) {
@@ -102,6 +102,12 @@ describe('Editorial discovery paths', () => {
   });
 
   it.each([
+    ['mhealth-app-adherence', 'chronic-pain', 'impact'],
+    ['french-adult', 'chronic-pain', 'understanding'],
+    ['strong-opioids', 'chronic-pain', 'understanding'],
+    ['children', 'chronic-pain', 'understanding'],
+    ['alzheimers-disease-and-related-dementias', 'chronic-pain', 'understanding'],
+    ['rheumatic-diseases', 'chronic-pain', 'understanding'],
     ['pain', 'fibromyalgia', 'treatments'],
     ['depression', 'fibromyalgia', 'treatments'],
     ['fatigue', 'migraine', 'risks'],

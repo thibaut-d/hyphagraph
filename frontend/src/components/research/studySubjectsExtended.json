@@ -3058,5 +3058,35 @@
     "fr": "Douleur du cancer · Dépistage et trouble de l’usage",
     "en": "Cancer pain · Screening and opioid use disorder",
     "aliases": "Nicolas Authier Céline Preux douleur chronique liée au cancer opioïdes trouble de l’usage risque dépistage oncologie revue systématique méta-analyse cancer-related chronic pain opioid use disorder OUD risk screening systematic review meta-analysis"
+  },
+  "mhealth-app-adherence": {
+    "fr": "eDOL · Utilisation à trois mois",
+    "en": "eDOL · Use at three months",
+    "aliases": "Nicolas Authier Nicolas Kerckhove eDOL suivi numérique adhésion application journal douleur chronique centre douleur questionnaires trois mois self-monitoring digital follow-up mHealth app adherence chronic pain three months"
+  },
+  "french-adult": {
+    "fr": "Douleur chronique · Estimations en France chez l’adulte",
+    "en": "Chronic pain · Estimates for adults in France",
+    "aliases": "Nicolas Authier Chouki Chenaf population française adultes prévalence douleur neuropathique chronique capture recapture chronic neuropathic pain prevalence France French adults"
+  },
+  "strong-opioids": {
+    "fr": "Opioïdes forts · Évolution du recours en France",
+    "en": "Strong opioids · Trends in France",
+    "aliases": "Nicolas Authier Chenaf opioïdes forts antalgiques prescriptions délivrances France 2004 2017 évolution douleur chronique hors cancer strong opioids dispensing trends France chronic noncancer pain"
+  },
+  "children": {
+    "fr": "Enfants · Codéine et tramadol en France",
+    "en": "Children · Codeine and tramadol in France",
+    "aliases": "Nicolas Authier Samira Choufi enfants pédiatrie antalgiques opioïdes prescription délivrance remboursement codéine tramadol France enfants 15 ans 2012 2018 children paediatric pediatric analgesics opioids prescribing codeine tramadol dispensing"
+  },
+  "alzheimers-disease-and-related-dementias": {
+    "fr": "Maladie d’Alzheimer et démences apparentées · Douleur chronique",
+    "en": "Alzheimer’s disease and related dementias · Chronic pain",
+    "aliases": "Nicolas Authier Nicolas Kerckhove Alzheimer démence troubles cognitifs maladie apparentée personne âgée douleur chronique domicile EHPAD prévalence capture recapture cognitive impairment dementia chronic pain older adults nursing home ADRD"
+  },
+  "rheumatic-diseases": {
+    "fr": "Rhumatologie · Usage déclaré du cannabis",
+    "en": "Rheumatic diseases · Reported cannabis use",
+    "aliases": "Nicolas Authier Guillouard cannabis consommation déclarée usage actuel rhumatologie maladies rhumatismales méta-analyse reported use current cannabis use rheumatology rheumatic diseases meta-analysis"
   }
 }

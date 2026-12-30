@@ -53,6 +53,10 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-digital-dropout': 'décrochage dropout suivi numérique digital follow up',
   'chronic-pain-dn4-discordance': 'discordant discordance',
   'chronic-pain-waiting-for-clinic': 'attente centre douleur',
+  'chronic-pain-child-opioid-ingestion':
+    'enfants children ingestion accidentelle accidental surdose surdosage intoxication overdose poisoning',
+  'chronic-pain-child-codeine-apnoea': 'child apnea',
+  'chronic-pain-edol-review': 'usefulness',
   'chronic-pain-child-tens-trial': 'enfant ado adolescent child children teenager neurostimulation',
   'chronic-pain-child-vr-blood-draw': 'enfant child children casque réalité virtuelle virtual reality VR',
   'chronic-pain-cancer-spinal-emergency':
@@ -465,10 +469,12 @@ export function PracticeMatches({
       // A scope exclusion or a risk alone cannot answer a positive query.
       // A separate instruction to not wait does not negate pregnancy.
       if (exclusion && !sentence.includes(exclusion)) return false;
-      // In an interaction warning, the instruction to stop CBD concerns CBD alone.
+      // Stopping CBD or codeine in a warning is not an instruction to stop tramadol.
       let eligible = stoppingTramadol
         ? sentence.replace(/\b(?:arreter le cbd|stop the non medical cbd)\b/g, 'cbd')
         : sentence;
+      if (stoppingTramadol && !tokens.includes('codeine'))
+        eligible = eligible.replace(/\b(?:arreter la codeine|stop codeine)\b/g, 'codeine');
       // Separate a duration from menstrual pain and a study exclusion from a misuse assessment.
       if (periodPain) eligible = eligible.replace(/\bduring that period\b/g, '');
       if (misuse && /\b(?:excluaient|excluded)\b/.test(eligible))

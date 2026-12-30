@@ -652,5 +652,11 @@
   "sickle-cell-disease": ["chronic-pain", "risks", "meopa-sickle-cell"],
   "doctor-shopping": ["chronic-pain", "risks", "overlapping-prescriptions"],
   "high-dosage-buprenorphine": ["chronic-pain", "risks", "buprenorphine-indicators"],
-  "chronic-cancer-pain": ["chronic-pain", "risks", "opioid-cancer-risk"]
+  "chronic-cancer-pain": ["chronic-pain", "risks", "opioid-cancer-risk"],
+  "mhealth-app-adherence": ["chronic-pain", "impact", "edol-use"],
+  "french-adult": ["chronic-pain", "understanding", "pain-france"],
+  "strong-opioids": ["chronic-pain", "understanding", "strong-opioid-use"],
+  "children": ["chronic-pain", "understanding", "paediatric-analgesics"],
+  "alzheimers-disease-and-related-dementias": ["chronic-pain", "understanding", "pain-dementia"],
+  "rheumatic-diseases": ["chronic-pain", "understanding", "rheumatology-cannabis-use"]
 }

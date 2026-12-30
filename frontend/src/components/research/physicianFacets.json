@@ -410,5 +410,29 @@
   "opioid-cancer-risk": {
     "fr": "Comment distinguer un trouble du risque repéré chez les patients atteints de cancer ?",
     "en": "How do studies distinguish a disorder from a positive risk screen in people with cancer?"
+  },
+  "edol-use": {
+    "fr": "Quel suivi eDOL observe-t-on à trois mois selon le retentissement de la douleur ?",
+    "en": "How did participation in eDOL follow-up at three months vary with the impact of pain?"
+  },
+  "pain-france": {
+    "fr": "Quelle est la fréquence estimée de la douleur chronique chez l’adulte en France ?",
+    "en": "How common is chronic pain among adults in France?"
+  },
+  "strong-opioid-use": {
+    "fr": "Comment le recours aux opioïdes forts a-t-il évolué en France ?",
+    "en": "How did strong opioid use change in France?"
+  },
+  "paediatric-analgesics": {
+    "fr": "Comment les délivrances de codéine et de tramadol ont-elles évolué chez l’enfant ?",
+    "en": "How did dispensing of codeine and tramadol change in children?"
+  },
+  "pain-dementia": {
+    "fr": "Quelle est la fréquence estimée de la douleur chronique en cas de démence ?",
+    "en": "How common is chronic pain in people with dementia?"
+  },
+  "rheumatology-cannabis-use": {
+    "fr": "Que recouvre la consommation de cannabis déclarée en rhumatologie ?",
+    "en": "What does reported cannabis use mean in rheumatology?"
   }
 }

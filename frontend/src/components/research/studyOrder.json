@@ -410,7 +410,13 @@
     "sickle-cell-disease",
     "doctor-shopping",
     "high-dosage-buprenorphine",
-    "chronic-cancer-pain"
+    "chronic-cancer-pain",
+    "mhealth-app-adherence",
+    "french-adult",
+    "strong-opioids",
+    "children",
+    "alzheimers-disease-and-related-dementias",
+    "rheumatic-diseases"
   ],
   "specialist": [
     "fibromyalgia-impact-questionnaire",

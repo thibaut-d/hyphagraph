@@ -101,5 +101,11 @@
   "meopa-sickle-cell": { "fr": "MEOPA et drépanocytose", "en": "MEOPA and sickle cell disease" },
   "overlapping-prescriptions": { "fr": "Chevauchement des délivrances", "en": "Overlapping dispensings" },
   "buprenorphine-indicators": { "fr": "Buprénorphine à haut dosage", "en": "High-dose buprenorphine" },
-  "opioid-cancer-risk": { "fr": "Opioïdes et douleur du cancer", "en": "Opioids and cancer pain" }
+  "opioid-cancer-risk": { "fr": "Opioïdes et douleur du cancer", "en": "Opioids and cancer pain" },
+  "edol-use": { "fr": "Participation au suivi eDOL", "en": "Participation in eDOL follow-up" },
+  "pain-france": { "fr": "Fréquence de la douleur chronique en France", "en": "Prevalence of chronic pain in France" },
+  "strong-opioid-use": { "fr": "Évolution du recours aux opioïdes forts", "en": "Trends in strong opioid use" },
+  "paediatric-analgesics": { "fr": "Codéine et tramadol chez l’enfant", "en": "Codeine and tramadol in children" },
+  "pain-dementia": { "fr": "Douleur et démence", "en": "Pain and dementia" },
+  "rheumatology-cannabis-use": { "fr": "Usage du cannabis en rhumatologie", "en": "Cannabis use in rheumatology" }
 }

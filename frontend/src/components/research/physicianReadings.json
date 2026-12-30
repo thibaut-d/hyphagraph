@@ -1725,6 +1725,108 @@
         "fr": "Les études sur la douleur chronique du cancer utilisaient des questionnaires et des définitions différents, avec des résultats très variables. Ces chiffres ne disent pas quelle proportion des personnes repérées présente un trouble ni ce qui se passera pour un patient donné.",
         "en": "Studies of chronic cancer pain used different tools and definitions, with widely varying results. The figures do not show what proportion of those who screened at risk had the disorder or what will happen to an individual patient."
       }
+    },
+    "mhealth-app-adherence": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "db78c474fb4f5f66c1b3f2a719af27be8146929e8f115ed21cc25cf020735b90",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Quand la douleur gêne beaucoup la vie quotidienne, un suivi par eDOL reste-t-il envisageable ?",
+        "en": "Can patients whose pain greatly disrupts daily life keep up with eDOL monitoring?"
+      },
+      "answer": {
+        "fr": "Dans cette étude, 24 personnes sur 30 du groupe le plus touché ont rempli les critères de suivi à trois mois. Sur l’ensemble des personnes analysées, 65 sur 105 les ont remplis. Il fallait avoir complété tous les questionnaires de départ et 75 % des évaluations à trois mois.",
+        "en": "In this study, 24 of 30 people in the most affected group met the monitoring criteria at three months. Overall, 65 of 105 did so. The criteria required completion of all baseline questionnaires and 75% of assessments at three months."
+      },
+      "limits": {
+        "fr": "Les 28 personnes qui n’ont pas installé l’application sont exclues de ce bilan. Le groupe de 30 fait partie de l’étude. Ces chiffres ne prédisent ni l’usage individuel ni le soulagement de la douleur.",
+        "en": "The analysis excludes 28 people who did not install the app. The group of 30 is part of the study. These figures cannot predict individual use or pain relief."
+      }
+    },
+    "french-adult": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "e744adca5021ce83ff4909970ae00a544079a8fec3e29a1b8101e54440ba5536",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "En France, quelle part des adultes vivait avec une douleur chronique, notamment neuropathique ?",
+        "en": "How common was chronic pain, including neuropathic pain, among adults in France?"
+      },
+      "answer": {
+        "fr": "Les estimations pour 2013 à 2015 situent la douleur chronique entre 27,2 et 32,7 % des adultes. La fréquence des douleurs chroniques avec des caractéristiques neuropathiques était estimée entre 5,55 et 7,30 % de l’ensemble des adultes.",
+        "en": "For 2013 to 2015, an estimated 27.2% to 32.7% of adults had chronic pain. Chronic pain with neuropathic features was estimated to affect 5.55% to 7.30% of all adults."
+      },
+      "limits": {
+        "fr": "La seconde proportion porte sur tous les adultes. Elle ne donne pas la part des douleurs chroniques qui seraient neuropathiques. Ces estimations historiques reposent sur les soins enregistrés.",
+        "en": "The second estimate refers to all adults. It does not show what share of chronic pain was neuropathic. These historical estimates rely on recorded healthcare use."
+      }
+    },
+    "strong-opioids": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "5114d0cd2fbba77c147e1b4b29cc43e2fe988d8c55fd8aa4923ef7befb9f82e6",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Pour la douleur chronique hors cancer, que signifie la hausse de 88 % du recours aux opioïdes forts ?",
+        "en": "What does the 88% rise in strong opioid use for chronic non-cancer pain mean?"
+      },
+      "answer": {
+        "fr": "Il s’agit d’une variation relative observée en France entre 2004 et 2017. Le résumé ne dit pas combien de patients sur cent recevaient ces médicaments pour cette indication. Tous usages confondus, la proportion annuelle est passée de 0,54 % à 1,1 %.",
+        "en": "It is a relative change observed in France between 2004 and 2017. The abstract does not say how many patients in every hundred received these medicines for this indication. Across all uses, the annual proportion rose from 0.54% to 1.1%."
+      },
+      "limits": {
+        "fr": "Ces chiffres décrivent des délivrances anciennes. Ils ne mesurent ni la quantité réellement prise ni le soulagement obtenu. Ils ne permettent pas de décider du traitement d’une personne.",
+        "en": "These figures describe historical dispensing. They do not measure actual intake or pain relief and cannot determine treatment for an individual."
+      }
+    },
+    "children": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "5b4f0388ca588a71b3aac42b7474c25034c0fb09824563550d8f82e32031e2f4",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "La baisse de la codéine chez l’enfant signifie-t-elle que les mêmes enfants sont passés au tramadol ?",
+        "en": "Does the decline in codeine dispensing mean the same children switched to tramadol?"
+      },
+      "answer": {
+        "fr": "Non, ces chiffres ne permettent pas de l’affirmer. En France, pour 10 000 enfants de 15 ans ou moins, 308,5 ont eu au moins une délivrance remboursée de codéine en 2012 contre 36,3 en 2018. Pour le tramadol, les taux étaient de 34,7 puis 94,6 pour 10 000.",
+        "en": "These figures cannot establish that. In France, 308.5 per 10,000 children aged 15 or younger had at least one reimbursed dispensing of codeine in 2012, compared with 36.3 in 2018. The corresponding tramadol rates were 34.7 and 94.6 per 10,000."
+      },
+      "limits": {
+        "fr": "Ces données annuelles ne disent pas quel médicament un enfant a réellement pris, pourquoi il l’a reçu ou lequel lui conviendrait aujourd’hui.",
+        "en": "These annual records do not show what a child actually took, why it was dispensed or which treatment would be appropriate today."
+      }
+    },
+    "alzheimers-disease-and-related-dementias": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "6a3595d36cb24633f94de4da6c04651bc4bb804592a94fbe3f63aa9fa7fcadcd",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Une personne atteinte de démence qui exprime peu sa douleur est-elle moins susceptible d’avoir une douleur chronique ?",
+        "en": "If a person with dementia rarely reports pain, is chronic pain less likely?"
+      },
+      "answer": {
+        "fr": "L’étude ne permet pas de le conclure pour cette personne. En France, la fréquence estimée de la douleur chronique atteignait 57,7 à 57,9 % chez les personnes avec une maladie d’Alzheimer ou une démence apparentée, contre 49,9 à 50,4 % chez des personnes comparables sans démence.",
+        "en": "The study cannot answer that for an individual. In France, estimated chronic pain prevalence was 57.7% to 57.9% in people with Alzheimer’s disease or related dementias, compared with 49.9% to 50.4% in matched people without dementia."
+      },
+      "limits": {
+        "fr": "Les auteurs ont croisé les traces de soins, notamment les traitements antalgiques et les diagnostics. Ils n’ont pas mesuré la douleur de chaque personne selon sa capacité à l’exprimer.",
+        "en": "The authors linked healthcare records, including analgesic treatment and diagnoses. They did not measure each person’s pain according to their ability to express it."
+      }
+    },
+    "rheumatic-diseases": {
+      "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+      "version": "2faf5b91edf2c6dc7d7836b0ff27f8fb2ed69e410dac94f9f4a02858f57f3088",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Si un patient de rhumatologie dit avoir déjà consommé du cannabis, peut-on en conclure qu’il en prend pour ses douleurs ?",
+        "en": "If someone with a rheumatic disease reports past cannabis use, does that mean they take it for pain?"
+      },
+      "answer": {
+        "fr": "Non. Dans cette revue, l’estimation combinée était de 40,4 % pour un usage au moins une fois et de 15,3 % pour un usage actuel. Les études précisaient rarement le motif de la consommation.",
+        "en": "No. This review reported pooled estimates of 40.4% for ever use and 15.3% for current use. The studies rarely specified why people used cannabis."
+      },
+      "limits": {
+        "fr": "Les deux estimations portent sur des ensembles d’études différents. Un usage déclaré ne permet pas de conclure à un traitement médical, à un bénéfice individuel ou à un arrêt.",
+        "en": "The two estimates come from different sets of studies. Reported use alone cannot establish medical treatment, individual benefit or discontinuation."
+      }
     }
   }
 }

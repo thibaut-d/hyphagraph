@@ -211,7 +211,7 @@ describe('Clinical decisions', () => {
     unmount();
     return ids;
   }
-  it.each(['fr', 'en'] as const)('distinguishes tramadol withdrawal from stopping CBD in %s', (lang) => {
+  it.each(['fr', 'en'] as const)('distinguishes tramadol withdrawal from stopping CBD or codeine in %s', (lang) => {
     const fr = lang === 'fr';
     const term = fr ? 'arrêt tramadol' : 'stopping tramadol';
     const withdrawal = 'chronic-pain-tramadol-withdrawal';
@@ -226,6 +226,8 @@ describe('Clinical decisions', () => {
     expect(searchIds(fr ? 'arrêter le tramadol' : 'stop tramadol', lang)).toEqual(
       fr ? [withdrawal] : [withdrawal, ...fibro, duration],
     );
+    expect(searchIds(fr ? 'arrêter la codéine tramadol' : 'stop codeine tramadol', lang))
+      .toEqual([...(fr ? [] : ['fibromyalgia-tramadol-episode']), 'chronic-pain-child-codeine-apnoea']);
     for (const interaction of ['CBD tramadol', fr ? 'arrêt CBD tramadol' : 'stop CBD tramadol']) {
       expect(searchIds(interaction, lang)).toEqual(['chronic-pain-cbd-interactions']);
     }
@@ -793,6 +795,35 @@ describe('Clinical decisions', () => {
     expect(searchIds(fr ? 'alerte à distance' : 'remote alert', lang)).toEqual(['chronic-pain-remote-alert']);
   });
 
+  it.each(['fr', 'en'] as const)('keeps childhood ingestion distinct from dosing and surgery in %s', (lang) => {
+    const fr = lang === 'fr';
+    const ingestion = 'chronic-pain-child-opioid-ingestion';
+    const drops = 'chronic-pain-child-tramadol-drops';
+    const apnoea = 'chronic-pain-child-codeine-apnoea';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (term: string) => searchIds(term, lang, theme);
+      const alerts = fr
+        ? ['surdosage codéine enfant', 'enfant opioïdes intoxication', 'codéine ingestion enfant']
+        : ['opioid overdose child', 'child codeine overdose', 'child codeine ingestion'];
+      for (const term of alerts) expect(match(term)).toEqual([ingestion]);
+      expect(match(fr ? 'tramadol ingestion enfant' : 'child tramadol ingestion'))
+        .toEqual([ingestion, drops]);
+      expect(match(fr ? 'surdosage tramadol enfant' : 'child tramadol overdose'))
+        .toEqual([ingestion, drops]);
+      expect(match(fr ? 'tramadol enfant' : 'child tramadol')).toEqual([ingestion, drops, apnoea]);
+      expect(match(fr ? 'erreur tramadol enfant' : 'child tramadol error')).toEqual([drops]);
+      expect(match(fr ? 'tramadol gouttes' : 'tramadol drops')).toEqual([drops]);
+      expect(match(fr ? 'codéine amygdalectomie' : 'codeine tonsillectomy')).toEqual([apnoea]);
+      expect(match(fr ? 'codéine apnées' : 'codeine apnea')).toEqual([apnoea]);
+      expect(match(fr ? 'codéine enfant' : 'codeine child')).toEqual([ingestion, apnoea]);
+      expect(match('codeine childbearing')).toEqual([]);
+      expect(match(fr ? 'agitation démence' : 'dementia agitation'))
+        .toEqual(['chronic-pain-dementia-agitation']);
+      expect(match(fr ? 'eDOL résultats' : 'eDOL results')).toEqual(['chronic-pain-edol-review']);
+      expect(match(fr ? 'eDOL utilité' : 'eDOL usefulness')).toEqual(['chronic-pain-edol-review']);
+    }
+  });
+
   it.each(['fr', 'en'] as const)('prioritises overdose and keeps the alert pathway accessible in %s', (lang) => {
     const fr = lang === 'fr';
     const general = 'chronic-pain-opioid-overdose';
@@ -804,7 +835,7 @@ describe('Clinical decisions', () => {
       expect(searchIds(fr ? 'intoxication opioïdes cancer' : 'opioid poisoning cancer', lang, theme))
         .toEqual([cancer]);
       expect(searchIds(fr ? 'intoxication opioïdes' : 'opioid poisoning', lang, theme))
-        .toEqual([general, cancer]);
+        .toEqual([general, cancer, 'chronic-pain-child-opioid-ingestion']);
       expect(searchIds(fr ? 'alertes à distance' : 'remote alerts', lang, theme))
         .toEqual(['chronic-pain-remote-alert']);
       expect(searchIds(fr ? 'avis à distance' : 'remote advice', lang, theme))
