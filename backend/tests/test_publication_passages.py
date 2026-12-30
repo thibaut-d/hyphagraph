@@ -206,3 +206,28 @@ def test_pmc_html_fragment_requires_a_known_edition_and_position(example, monkey
         monkeypatch.setitem(PMC_SECTION_ANCHORS, (p.document_sha256, p.block), (p.url, 1, 1))
         with pytest.raises(ValueError, match="missing"):
             verify(entry, changed)
+
+
+@pytest.mark.parametrize(
+    ("pmc", "ordinal", "paragraph"),
+    [("PMC6065119", 12, 1), ("PMC9282723", 17, 4)],
+)
+def test_pmc_section_pins_match_both_findings_and_no_other_paragraph(pmc, ordinal, paragraph):
+    from xml.etree import ElementTree as ET
+
+    from scripts.verify_publication_passages import block_text
+
+    url = f"https://pmc.ncbi.nlm.nih.gov/articles/{pmc}/#sec{ordinal}"
+    entries = [e.passage for e in catalogue().values() if e.passage.url == url]
+    assert len(entries) == 2
+    assert entries[0].start != entries[1].start
+    article = ET.Element("article")
+    for section in range(1, ordinal + 1):
+        parent = ET.SubElement(article, "sec")
+        for index in range(1, paragraph + 2):
+            ET.SubElement(parent, "p").text = f"{section}.{index}"
+    for passage in entries:
+        assert block_text(article, passage) == f"{ordinal}.{paragraph}"
+        for delta in [{"position": paragraph + 1}, {"document_sha256": "0" * 64}]:
+            with pytest.raises(ValueError, match="missing"):
+                block_text(article, passage.model_copy(update=delta))

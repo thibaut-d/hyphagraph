@@ -10,11 +10,15 @@ from app.schemas.passage import PassageIndexEntry, PassageRecord
 from app.services.publication_passages import catalogue
 
 
-# PMC8928045, Results, verified against the HTML edition on 2026-12-30.
+# PMC Results sections, verified against the HTML edition on 2026-12-30.
 _PMC8928045 = "3a018332f3bcb9dce23cdeb27070feea628e342bb02cf01f7315e1834e96b283"
+_PMC6065119 = "bda1b315f81ba585a9f6eb12cba3515fc95e121d31122e2cbc26fd6636d4240b"
+_PMC9282723 = "b4588f3022727b4058e7d11824e7175382a2329cefe6d6b4e7c68a664bac31df"
 PMC_SECTION_ANCHORS = {
     (_PMC8928045, "sec19"): ("https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec19", 19, 1),
     (_PMC8928045, "sec20"): ("https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec20", 20, 2),
+    (_PMC6065119, "sec12"): ("https://pmc.ncbi.nlm.nih.gov/articles/PMC6065119/#sec12", 12, 1),
+    (_PMC9282723, "sec17"): ("https://pmc.ncbi.nlm.nih.gov/articles/PMC9282723/#sec17", 17, 4),
 }
 
 

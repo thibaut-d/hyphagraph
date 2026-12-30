@@ -922,5 +922,357 @@
         "en": "Five studies assessed current use, with 485 people reporting use among 4,122. The pooled proportion of 15.3% does not come from dividing these counts. It does not measure pain relief."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35192879/",
+    "title": "The Prevalence of Off-label Prescribing of Transmucosal Immediate-Release Fentanyl in France.",
+    "year": 2022,
+    "finding_sha256": "32842f5b402de7c0f77f8dc5086eccf76d5d6bf9f354a6442c939d944a120b3a",
+    "passage": {
+      "doi": "10.1016/j.jpainsymman.2022.02.016",
+      "document_sha256": "806b9c7148fee560ea95545bdbec3d09f620145f363cf2eeb82b147f316e828f",
+      "block": "abstract",
+      "position": 4,
+      "column": null,
+      "locator": "Abstract · Results · Off-label use",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35192879/#abstract",
+      "excerpt": "prevalence of off-label prescribing of TIRF was 51.8% (n = 12,031)",
+      "start": 189,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France en 2019, 23 209 patients ont reçu du fentanyl transmuqueux à action immédiate. Pour les prescriptions hors AMM, le résumé indique 12 031 et le corps de l’article 12 036. Les deux affichent 51,8 %. L’écart reste inexpliqué.",
+        "en": "In France in 2019, 23,209 patients received transmucosal immediate-release fentanyl. For off-label use, the abstract reports 12,031 and the body of the article 12,036. Both report 51.8%. The discrepancy is unresolved."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35192879/",
+    "title": "The Prevalence of Off-label Prescribing of Transmucosal Immediate-Release Fentanyl in France.",
+    "year": 2022,
+    "finding_sha256": "41ad5409eab262ceaa002aa9107270deb871f1899b17140a9b21d795decf5961",
+    "passage": {
+      "doi": "10.1016/j.jpainsymman.2022.02.016",
+      "document_sha256": "806b9c7148fee560ea95545bdbec3d09f620145f363cf2eeb82b147f316e828f",
+      "block": "abstract",
+      "position": 4,
+      "column": null,
+      "locator": "Abstract · Results · Prescribers",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35192879/#abstract",
+      "excerpt": "Overall, TIRF was mainly prescribed by private general practitioners (64.8%).",
+      "start": 424,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le résumé attribue 64,8 % aux généralistes libéraux. Le texte intégral attribue 64,8 % aux praticiens libéraux, dont 88,7 % de généralistes. Ces chiffres ne donnent pas la part des prescriptions hors AMM d’un généraliste.",
+        "en": "The abstract attributes 64.8% to private general practitioners. The full text attributes 64.8% to private practitioners, 88.7% of whom were GPs. These figures do not show what share of an individual GP’s prescriptions was off-label."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30083113/",
+    "title": "Chronic Pain Opioid-Maintained Patients Receive Less Analgesic Opioid Prescriptions.",
+    "year": 2018,
+    "finding_sha256": "ce7e3c4d783abf0a18ec0cac6cf7c0b03ba818f49ecb2cd4ba7fb03c70946846",
+    "passage": {
+      "doi": "10.3389/fpsyt.2018.00335",
+      "document_sha256": "bda1b315f81ba585a9f6eb12cba3515fc95e121d31122e2cbc26fd6636d4240b",
+      "block": "sec12",
+      "position": 1,
+      "column": null,
+      "locator": "Results · Factors associated with opioid analgesic prescription · ¶ 1 · Figure 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065119/#sec12",
+      "excerpt": "methadone treatment (OR: 1.36 [1.23–1.50])",
+      "start": 145,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez 8 499 personnes sous traitement de substitution avec douleur chronique hors cancer en 2015, le modèle compare la méthadone à la buprénorphine. Le rapport de cotes ajusté concerne la prescription d’un antalgique opioïde, pas son efficacité.",
+        "en": "Among 8,499 people on opioid substitution treatment with chronic non-cancer pain in 2015, the model compares methadone with buprenorphine. The adjusted odds ratio concerns opioid analgesic prescribing, not pain relief."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30083113/",
+    "title": "Chronic Pain Opioid-Maintained Patients Receive Less Analgesic Opioid Prescriptions.",
+    "year": 2018,
+    "finding_sha256": "b811199e6feeaf338371310d5236e4b056bc15c8d40c8e61f3231e41237e6187",
+    "passage": {
+      "doi": "10.3389/fpsyt.2018.00335",
+      "document_sha256": "bda1b315f81ba585a9f6eb12cba3515fc95e121d31122e2cbc26fd6636d4240b",
+      "block": "sec12",
+      "position": 1,
+      "column": null,
+      "locator": "Results · Factors associated with opioid analgesic prescription · ¶ 1 · Figure 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065119/#sec12",
+      "excerpt": "mental health disorder (OR: 1.49 [1.33–1.67])",
+      "start": 189,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans le même groupe de 8 499 personnes sous traitement de substitution, la présence d’un trouble psychique est associée à la prescription d’un antalgique opioïde. Le modèle ajusté n’établit pas de lien causal.",
+        "en": "In the same group of 8,499 people receiving opioid substitution treatment, a recorded mental health disorder was associated with opioid analgesic prescribing. The adjusted model does not establish causation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/31826806/",
+    "title": "[French trends in the misuse of Fentanyl: From 2010 to 2015].",
+    "year": 2020,
+    "finding_sha256": "400b655409b8b34d9ab28b30abd215bcbfaf43411d592d62cb9da70f53fa99a4",
+    "passage": {
+      "doi": "10.1016/j.therap.2019.11.002",
+      "document_sha256": "f1654ae1d67b151d73ff95cbe7735aa101676c3d5e645e7d3d0d0e56600756d7",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Transdermal formulation · Analgesic profile",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31826806/#abstract",
+      "excerpt": "treated for chronic non-cancer related pain (93 %)",
+      "start": 393,
+      "assessment": "scope",
+      "note": {
+        "fr": "Les 93 % concernent les personnes traitées pour une douleur chronique hors cancer au sein du profil recherchant surtout un effet antalgique. Ce profil représente 74 % des 147 cas signalés pour les patchs de fentanyl.",
+        "en": "The 93% refers to treatment for chronic non-cancer pain within the group primarily seeking pain relief. This group accounted for 74% of the 147 reported fentanyl patch cases."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/31826806/",
+    "title": "[French trends in the misuse of Fentanyl: From 2010 to 2015].",
+    "year": 2020,
+    "finding_sha256": "91ae926f21fd4f89f32f4d615d27e57b594467480bdea66954c7fcd7d4006edd",
+    "passage": {
+      "doi": "10.1016/j.therap.2019.11.002",
+      "document_sha256": "f1654ae1d67b151d73ff95cbe7735aa101676c3d5e645e7d3d0d0e56600756d7",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Transdermal formulation · Involuntary intoxication",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31826806/#abstract",
+      "excerpt": "27 cases (18 %) of involuntary intoxication were observed, of which 25 were serious.",
+      "start": 1273,
+      "assessment": "scope",
+      "note": {
+        "fr": "De 2010 à 2015, 27 intoxications involontaires ont été recensées parmi les 147 cas signalés pour les patchs de fentanyl en France. Cette part ne mesure pas le risque chez tous les utilisateurs.",
+        "en": "From 2010 to 2015, 27 unintentional poisonings were identified among 147 reported fentanyl patch cases in France. This share does not measure risk among all users."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/34688483/",
+    "title": "[Opioid prescriptions in bone metastatic cancer patients: A cross sectional nationwide pharmacoepidemiological study].",
+    "year": 2021,
+    "finding_sha256": "87250b7cd12b24edc55f951f15b8f5980be1acd93ceec0334c380699795afb9b",
+    "passage": {
+      "doi": "10.1016/j.bulcan.2021.08.006",
+      "document_sha256": "cc618630cb0318a57772ead3964b6a301e3dece232144d9317607c155ac9c086",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · Prescriptions after palliative care labeling",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34688483/#abstract",
+      "excerpt": "Seventeen percent (n=6544) of patients had a prescription of opioid analgesics after palliative care labeling",
+      "start": 771,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez 38 399 patients avec métastases osseuses, les auteurs distinguent les trois mois après la mention de soins palliatifs seulement (17 %), les trois mois avant seulement (19,8 %) et les deux périodes (31,1 %).",
+        "en": "Among 38,399 patients with bone metastases, the authors distinguish prescriptions only in the three months after palliative care labeling (17%), only in the three months before (19.8%), and in both periods (31.1%)."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/34688483/",
+    "title": "[Opioid prescriptions in bone metastatic cancer patients: A cross sectional nationwide pharmacoepidemiological study].",
+    "year": 2021,
+    "finding_sha256": "fa9d1030c26cdd4f411b88cf6f361e2cbd5943be8539e8837aed341211ce4914",
+    "passage": {
+      "doi": "10.1016/j.bulcan.2021.08.006",
+      "document_sha256": "cc618630cb0318a57772ead3964b6a301e3dece232144d9317607c155ac9c086",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · No opioid analgesic prescription in either period",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34688483/#abstract",
+      "excerpt": "32.0 % had no prescription of opioid analgesics.",
+      "start": 983,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans cette étude, aucune prescription d’antalgique opioïde n’a été relevée pour 32 % des patients dans les deux fenêtres réunies. Cela n’établit ni l’absence de douleur ni l’absence d’autres traitements.",
+        "en": "No opioid analgesic prescription was recorded in either three-month window for 32% of patients. This cannot establish whether they had pain or received other treatments."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/32653655/",
+    "title": "Opioid epidemic: Does rheumatological practice favors risk for patients? National survey on rheumatologists' opioid prescriptions and compliance to guidelines for strong opioid prescription.",
+    "year": 2021,
+    "finding_sha256": "2b69352e120ae01146c33fa3ff3806cabf94f7c70c4beca253d663a48af41a57",
+    "passage": {
+      "doi": "10.1016/j.jbspin.2020.06.019",
+      "document_sha256": "66c83ed95e708d29b8054bde5171b69fd24ce7210c385ebf2923242ac4ba02ac",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Questionnaire · Pain assessment",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32653655/#abstract",
+      "excerpt": "more likely to evaluate pain before prescribing strong opioids (P=0.001)",
+      "start": 724,
+      "assessment": "scope",
+      "note": {
+        "fr": "En juin 2015, les rhumatologues français formés à la prise en charge de la douleur déclaraient plus souvent l’évaluer avant de prescrire un opioïde fort. Le taux de réponse était de 33,7 %. La valeur p ne donne pas l’ampleur de l’écart.",
+        "en": "In the June 2015 French survey, rheumatologists with pain management training more often reported assessing pain before prescribing strong opioids. The response rate was 33.7%. The P value does not measure the size of the difference."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/32653655/",
+    "title": "Opioid epidemic: Does rheumatological practice favors risk for patients? National survey on rheumatologists' opioid prescriptions and compliance to guidelines for strong opioid prescription.",
+    "year": 2021,
+    "finding_sha256": "9513516093e4cfdb0c2ae08d19222af1098c207f73015fc0742ead2aed67be5c",
+    "passage": {
+      "doi": "10.1016/j.jbspin.2020.06.019",
+      "document_sha256": "66c83ed95e708d29b8054bde5171b69fd24ce7210c385ebf2923242ac4ba02ac",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Questionnaire · Screening at initiation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32653655/#abstract",
+      "excerpt": "screen for risk factors for misuse at initiation (P<0.0001).",
+      "start": 849,
+      "assessment": "scope",
+      "note": {
+        "fr": "Les rhumatologues formés déclaraient plus souvent rechercher des facteurs de risque de mésusage à l’instauration du traitement que les autres répondants. Cette association ne prouve ni un effet de la formation ni une diminution du mésusage.",
+        "en": "Rheumatologists with training reported screening for risk factors for misuse at treatment initiation more often than other respondents. This association does not establish an effect of training or a reduction in misuse."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/31389036/",
+    "title": "Risk assessment of using off-label morphine sulfate in a population-based retrospective cohort of opioid-dependent patients.",
+    "year": 2020,
+    "finding_sha256": "c1d0f6104dd735258f7d141920841d3e8ec4d175e66396019e1f499edb6d9321",
+    "passage": {
+      "doi": "10.1111/bcp.14082",
+      "document_sha256": "5e55693f9763ac93c96de3725fffaa14236285ce1ca3bd3999b0ea39d4127e19",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Overdose · First comparison with buprenorphine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31389036/#abstract",
+      "excerpt": "Overdose incidence was 3.8 (P < .01 [95% confidence interval (CI): 2.1-6.8])",
+      "start": 142,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les patients sans douleur chronique traités pour un trouble de l’usage des opioïdes, le rapport de 3,8 compare les surdoses à un an sous sulfate de morphine hors AMM et sous buprénorphine. Le modèle de Cox ajusté ne prouve pas une cause.",
+        "en": "In patients treated for opioid use disorder without chronic pain, the ratio of 3.8 compares overdose over one year for off-label morphine sulfate versus buprenorphine. The adjusted Cox model does not establish causation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/31389036/",
+    "title": "Risk assessment of using off-label morphine sulfate in a population-based retrospective cohort of opioid-dependent patients.",
+    "year": 2020,
+    "finding_sha256": "c4aad19a37067d8b6dee566e8bf4c3a8fb04aaa5940244b2bb58c1f571b26531",
+    "passage": {
+      "doi": "10.1111/bcp.14082",
+      "document_sha256": "5e55693f9763ac93c96de3725fffaa14236285ce1ca3bd3999b0ea39d4127e19",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Death · First comparison with buprenorphine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31389036/#abstract",
+      "excerpt": "Death incidence was 9.1 (P < .01 [95%CI: 3.2-25.9])",
+      "start": 324,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez ces patients sans douleur chronique, le rapport ajusté de 9,1 concerne les décès toutes causes à un an sous sulfate de morphine hors AMM par rapport à la buprénorphine. L’intervalle de confiance est large.",
+        "en": "In these patients without chronic pain, the adjusted ratio of 9.1 concerns all-cause mortality over one year for off-label morphine sulfate versus buprenorphine. The confidence interval is wide."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35845444/",
+    "title": "Oral Morphine as an Alternative Substitution Treatment for Opioid Use Disorder, a Rare but Non-risk-free Use.",
+    "year": 2022,
+    "finding_sha256": "b4c0bf0731fb8da437980670e0de850691186a820dc94a339a5d696aa8047c69",
+    "passage": {
+      "doi": "10.3389/fpsyt.2022.893590",
+      "document_sha256": "b4588f3022727b4058e7d11824e7175382a2329cefe6d6b4e7c68a664bac31df",
+      "block": "sec17",
+      "position": 4,
+      "column": null,
+      "locator": "Results · Factors Associated With Opioid Overdose · ¶ 4 · Anxiolytics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282723/#sec17",
+      "excerpt": "benzodiazepines, anxiolytic [aOR = 1.8 (1.6–2.0), p < 0.01]",
+      "start": 626,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les patients traités pour un trouble de l’usage des opioïdes, le modèle relie la coprescription d’une benzodiazépine anxiolytique à une surdose involontaire repérée dans les données hospitalières. L’association ne prouve pas une cause.",
+        "en": "In patients treated for opioid use disorder, the model links co-prescription of an anxiolytic benzodiazepine with unintentional opioid overdose identified from hospital discharge data. The association does not establish causation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35845444/",
+    "title": "Oral Morphine as an Alternative Substitution Treatment for Opioid Use Disorder, a Rare but Non-risk-free Use.",
+    "year": 2022,
+    "finding_sha256": "1326f8dab4d7bb43539755fa6cd8d71c4760c239e4fbdac7b5a5c8cb47bb1494",
+    "passage": {
+      "doi": "10.3389/fpsyt.2022.893590",
+      "document_sha256": "b4588f3022727b4058e7d11824e7175382a2329cefe6d6b4e7c68a664bac31df",
+      "block": "sec17",
+      "position": 4,
+      "column": null,
+      "locator": "Results · Factors Associated With Opioid Overdose · ¶ 4 · Pregabalin",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282723/#sec17",
+      "excerpt": "pregabalin [aOR = 2.1 (1.5–2.9), p < 0.01]",
+      "start": 734,
+      "assessment": "scope",
+      "note": {
+        "fr": "Le rapport de cotes ajusté concerne la coprescription de prégabaline et la surdose involontaire d’opioïde repérée dans les données hospitalières. Le modèle ne compare pas directement la prégabaline aux benzodiazépines.",
+        "en": "The adjusted odds ratio concerns co-prescribed pregabalin and unintentional opioid overdose identified from hospital discharge data. This model does not directly compare pregabalin with benzodiazepines."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33320801/",
+    "title": "Perception of pharmacy students toward opioid-related disorders and roles of community pharmacists: A French nationwide cross-sectional study.",
+    "year": 2021,
+    "finding_sha256": "d9aa94b84505be003d825fc46f7725282f3dd05a62af936d828c3e153b175855",
+    "passage": {
+      "doi": "10.1080/08897077.2020.1850607",
+      "document_sha256": "c20a76e22300ceecd4009d7e3cbb43a1f38d14e021aa759f30711ea3677003b5",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · Results · Perceptions of pharmacy students · Dispensing",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33320801/#abstract",
+      "excerpt": "it was normal for pharmacists to deliver OAT (78.9%)",
+      "start": 1022,
+      "assessment": "scope",
+      "note": {
+        "fr": "En 2019, 78,9 % des 1 994 étudiants en pharmacie interrogés en France jugeaient normal que les pharmaciens délivrent un traitement par agonistes opioïdes. Cette opinion ne renseigne pas sur les délivrances effectives.",
+        "en": "In 2019, 78.9% of 1,994 pharmacy students surveyed in France considered it normal for pharmacists to dispense opioid agonist therapy. This opinion does not measure actual dispensing."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33320801/",
+    "title": "Perception of pharmacy students toward opioid-related disorders and roles of community pharmacists: A French nationwide cross-sectional study.",
+    "year": 2021,
+    "finding_sha256": "15c562bb73a4dd0b37d717b0d6682936e748d4a94551ac4421e8f47086c586b1",
+    "passage": {
+      "doi": "10.1080/08897077.2020.1850607",
+      "document_sha256": "c20a76e22300ceecd4009d7e3cbb43a1f38d14e021aa759f30711ea3677003b5",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · Results · Perceptions of pharmacy students · Effectiveness",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33320801/#abstract",
+      "excerpt": "only 46.9% perceived OAT as being effective.",
+      "start": 1117,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans la même enquête, 46,9 % des étudiants jugeaient le traitement par agonistes opioïdes efficace. Cette perception ne mesure pas l’efficacité du traitement. Le résumé ne donne pas le croisement des réponses aux deux questions.",
+        "en": "In the same survey, 46.9% of students considered opioid agonist therapy effective. This perception does not measure treatment effectiveness. The abstract does not cross-tabulate responses to the two questions."
+      }
+    }
   }
 ]
