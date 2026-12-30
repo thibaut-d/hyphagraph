@@ -280,6 +280,10 @@ export function PracticeMatches({
   const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(intent);
   const carePain = carePainPhrase.test(phrase) || painfulCare.test(phrase);
   const painDuringCare = /\bpain during care\b/.test(phrase) || painfulProcedure.test(phrase);
+  const generalCare = [carePainPhrase, painfulCare, painfulProcedure].some(
+    (pattern) => phrase.match(pattern)?.[0] === phrase,
+  );
+  const opioidScreening = /^(?:depistage opioides?|opioids? screening)$/.test(phrase);
   const search = carePain ? phrase.replace(duringCare, 'soin') : phrase;
   const repeatedCare =
     /\bsoins? douloureux repetes?\b/.test(query) ||
@@ -328,6 +332,7 @@ export function PracticeMatches({
   const wantsOutsideMethadone = phrase.match(outsideMethadone);
   const surgery = /\b(?:chirurgie|surgery|surgical)\b/.test(phrase);
   const methadone = tokens.includes('methadone');
+  const urineTest = /\b(?:urines?|urinaires?)\b/.test(phrase);
   const pregnancy =
     /\b(?:grossesse|enceinte|pregnant|pregnancy)\b/.test(phrase) &&
     !exclusion;
@@ -367,6 +372,10 @@ export function PracticeMatches({
         title,
         area,
         decisionTerms[c.id],
+        // Only expand screening when the query specifies urine testing.
+        urineTest && c.id === 'chronic-pain-buprenorphine-urine-test'
+          ? 'dépistage screening'
+          : '',
         // Only expand a class query. "Gabapentin" alone must not match pregabalin by prefix.
         gabapentinoids && /\bmisuse\b/.test(title) && /\b(?:gabapentin|pregabalin)\b/.test(title)
           ? 'gabapentinoïdes gabapentinoids'
@@ -387,6 +396,8 @@ export function PracticeMatches({
       c.answer[lang],
       'action' in c ? c.action[lang] + ' ' + c.caution[lang] : c.limits[lang],
     ];
+    // Unqualified opioid screening asks about misuse. Keep urine tests for specific queries.
+    if (opioidScreening && !/\b(?:mesusage|misuse)\b/.test(subject)) return false;
     // A bibliography alone can mention opioids for a different poisoning.
     if (opioidPoisoning && !normal([title, ...body].join(' ')).split(' ').some((w) => matchesWord(opioidPoisoning, w)))
       return false;
@@ -401,6 +412,9 @@ export function PracticeMatches({
       const relevant = [c.question[lang], ...body].some((field) =>
         field.split(/[.!?;]/).some((part) => {
           const sentence = normal(part);
+          // A check before the procedure does not address pain during the procedure.
+          if (generalCare && /^(?:avant un soin|before a painful procedure)\b/.test(sentence))
+            return false;
           return carePain
             ? painfulCare.test(sentence) ||
                 carePainPhrase.test(sentence) ||

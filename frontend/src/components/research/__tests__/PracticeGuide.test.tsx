@@ -245,6 +245,24 @@ describe('Clinical decisions', () => {
     expect(searchIds(term, lang, 'migraine')).toEqual([]);
   });
 
+  it.each(['fr', 'en'] as const)('links urine screening to the guidance and keeps retention specific in %s', (lang) => {
+    const fr = lang === 'fr';
+    const guidance = 'chronic-pain-buprenorphine-urine-test';
+    const trial = 'chronic-pain-buprenorphine-retention';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (q: string) => searchIds(q, lang, theme);
+      expect(match(fr ? 'dépistage urinaire opioïdes' : 'opioid urine screening')).toEqual([guidance, trial]);
+      expect(match(fr ? 'dépistage urinaire maintien' : 'urine screening retention')).toEqual([trial]);
+      expect(match(fr ? 'dépistage' : 'screening')).not.toContain(guidance);
+      expect(match(fr ? 'dépistage opioïdes buprénorphine' : 'opioid screening buprenorphine')).toEqual([trial]);
+      expect(match(fr ? 'soin douloureux MEOPA' : 'painful procedure MEOPA')).toEqual(['chronic-pain-meopa-b12']);
+      expect(match(fr ? 'soin douloureux B12' : 'painful procedure B12')).toEqual(['chronic-pain-meopa-b12']);
+      expect(match(fr ? 'dépistage urinaire méthadone' : 'urine screening methadone')[0]).toBe(guidance);
+      expect(match(fr ? 'reprise méthadone' : 'methadone restart')[0]).toBe('chronic-pain-methadone-restart');
+      expect(match('POMI')).toEqual(['chronic-pain-pomi-settings', 'consultation-opioids-misuse']);
+    }
+  });
+
   it.each(['fr', 'en'] as const)('separates screening, tapering and substitution in %s', (lang) => {
     const fr = lang === 'fr';
     for (const theme of ['', 'chronic-pain']) {

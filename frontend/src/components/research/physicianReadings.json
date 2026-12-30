@@ -1657,6 +1657,74 @@
         "fr": "Les signalements ne prouvent pas que le cannabis est en cause. Ces résultats ne sont pas spécifiques aux personnes traitées pour une douleur et ne renseignent pas sur son soulagement.",
         "en": "The reports do not establish that cannabis caused the events. These findings are not specific to people treated for pain and do not measure pain relief."
       }
+    },
+    "sickle-cell-disease": {
+      "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+      "version": "5ad9eecbbd0ab79a2edbeebb0efed5fe802284f08af524d7e219ee55434b9a0b",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Chez une personne atteinte de drépanocytose, un seul signe suffit-il pour conclure à un trouble de l’usage du MEOPA ?",
+        "en": "In a person with sickle cell disease, is one sign enough to identify a disorder involving medical nitrous oxide?"
+      },
+      "answer": {
+        "fr": "Non. Dans PHEDRE, le seuil retenu était d’au moins deux critères, réunis chez 38 personnes sur 335 évaluables. Les 125 sur 336 qui présentaient au moins un critère correspondent à une question plus large. Une demande répétée de MEOPA peut aussi refléter une douleur mal soulagée.",
+        "en": "No. PHEDRE used a threshold of at least two criteria, met by 38 of 335 people assessed. The 125 of 336 who met at least one criterion answer a broader question. Asking again for the oxygen and nitrous oxide mixture can also reflect inadequate pain relief."
+      },
+      "limits": {
+        "fr": "Sur les 339 utilisateurs interrogés, certaines réponses manquaient. Les deux groupes se recouvrent et leurs effectifs diffèrent. Ces résultats collectifs ne permettent pas de trancher le cas d’une personne.",
+        "en": "Some responses were missing among the 339 users interviewed. The groups overlap and have different denominators. These group findings cannot determine whether an individual has a use disorder."
+      }
+    },
+    "doctor-shopping": {
+      "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+      "version": "77615fcdd708fc6bdde222eea27317909efe0158858771a01f1e355e28b0f60e",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "Deux ordonnances de tramadol ou de codéine qui se chevauchent suffisent-elles à conclure à un mésusage ?",
+        "en": "Do overlapping tramadol or codeine prescriptions establish misuse?"
+      },
+      "answer": {
+        "fr": "Non. Les deux études françaises exigeaient aussi au moins deux prescripteurs et trois pharmacies pour retenir un chevauchement d’au moins un jour. Ce signal est apparu en un an chez 1,0 % des patients de la cohorte tramadol et, dans une étude distincte, chez 4,03 % de ceux de la cohorte codéine.",
+        "en": "No. Both French studies also required at least two prescribers and three pharmacies for prescriptions overlapping by at least one day. The signal appeared over one year in 1.0% of the tramadol cohort and, in a separate study, in 4.03% of the codeine cohort."
+      },
+      "limits": {
+        "fr": "Ces données de remboursement en douleur chronique hors cancer ne disent pas pourquoi les prescriptions se chevauchaient. Les cohortes ne permettent ni de classer les médicaments par risque ni de diagnostiquer une addiction.",
+        "en": "These claims for chronic noncancer pain do not explain why prescriptions overlapped. The cohorts cannot rank the drugs by risk or diagnose addiction."
+      }
+    },
+    "high-dosage-buprenorphine": {
+      "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+      "version": "09f67ce909d21477054047a1326175aad72c9cfaa1f9cffaa7e750a45f7e4ade",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "En substitution par buprénorphine, le nomadisme médical prouve-t-il un détournement ?",
+        "en": "Does doctor shopping during buprenorphine treatment prove diversion?"
+      },
+      "answer": {
+        "fr": "Non. Les chercheurs ont repéré des ordonnances qui se chevauchaient au moins un jour, avec au moins deux prescripteurs et trois pharmacies. Dans la cohorte, 8,4 % des personnes ont présenté ce signal en un an. Une autre étude le retrouvait chez 12,6 % des personnes en 2004 et 3,9 % en 2014.",
+        "en": "No. Researchers identified prescriptions overlapping by at least one day, involving at least two prescribers and three pharmacies. In the cohort, 8.4% developed this pattern in one year. A separate study found it in 12.6% of people in 2004 and 3.9% in 2014."
+      },
+      "limits": {
+        "fr": "La première étude recense les nouveaux cas et la seconde tous les cas de chaque année observée. Ces remboursements anciens ne révèlent pas l’usage réel du médicament et ne donnent pas la fréquence actuelle du phénomène.",
+        "en": "The first study counted new cases and the second counted all cases in each year studied. These historical claims cannot establish how the medication was used or how common the pattern is today."
+      }
+    },
+    "chronic-cancer-pain": {
+      "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+      "version": "d879b65513ad880671b2b01362ae90d9fbb2e863cd4ffb9a6aa0e0ba8afa5e59",
+      "date": "2026-12-30",
+      "question": {
+        "fr": "En cas de douleur liée au cancer, un dépistage positif suffit-il pour conclure à un trouble de l’usage des opioïdes ?",
+        "en": "For someone with cancer pain, does a positive risk screen establish opioid use disorder?"
+      },
+      "answer": {
+        "fr": "Non. Un questionnaire peut signaler un risque sans établir de diagnostic. La revue estime que 23,5 % des personnes évaluées par ces outils étaient classées à risque. Dans une analyse distincte, elle estime à 8 % la fréquence du trouble selon les définitions retenues dans les études.",
+        "en": "No. A screening questionnaire can flag a risk without establishing a diagnosis. The review estimated that 23.5% of people assessed with these tools screened at risk. A separate analysis estimated the prevalence of the disorder at 8% using the definitions in the studies."
+      },
+      "limits": {
+        "fr": "Les études sur la douleur chronique du cancer utilisaient des questionnaires et des définitions différents, avec des résultats très variables. Ces chiffres ne disent pas quelle proportion des personnes repérées présente un trouble ni ce qui se passera pour un patient donné.",
+        "en": "Studies of chronic cancer pain used different tools and definitions, with widely varying results. The figures do not show what proportion of those who screened at risk had the disorder or what will happen to an individual patient."
+      }
     }
   }
 }

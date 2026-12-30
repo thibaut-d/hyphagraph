@@ -3038,5 +3038,25 @@
     "fr": "Cannabis médical · Signaux de sécurité en France",
     "en": "Medical cannabis · Safety signals in France",
     "aliases": "Nicolas Authier Chevallier RECANN cannabis médical expérimentation pharmacovigilance addictovigilance effet indésirable grave syndrome coronarien aigu idées suicidaires medical cannabis safety adverse reactions coronary syndrome suicidal thoughts serious reports"
+  },
+  "sickle-cell-disease": {
+    "fr": "Drépanocytose · Usage du MEOPA dans PHEDRE",
+    "en": "Sickle cell disease · EMONO use in PHEDRE",
+    "aliases": "Nicolas Authier Marie Gérardin Gerardin PHEDRE PHÈDRE drépanocytose crise douleur MEOPA oxygène protoxyde d’azote trouble de l’usage addiction DSM-5 sickle cell disease pain crisis EMONO oxygen nitrous oxide substance use disorder"
+  },
+  "doctor-shopping": {
+    "fr": "Tramadol, codéine · Nomadisme médical",
+    "en": "Tramadol and codeine · Doctor shopping",
+    "aliases": "Nicolas Authier Chenaf tramadol codéine codeine nomadisme médical pharmaceutique prescripteurs multiples chevauchement ordonnances pharmacies douleur chronique hors cancer opioïdes doctor shopping multiple prescribers overlapping prescriptions chronic noncancer pain"
+  },
+  "high-dosage-buprenorphine": {
+    "fr": "Buprénorphine de substitution · Nomadisme médical",
+    "en": "Buprenorphine maintenance · Doctor shopping",
+    "aliases": "Nicolas Authier Delorme Kernisant buprénorphine haut dosage BHD traitement de substitution aux opioïdes TSO nomadisme médical ordonnances chevauchement remboursements pharmacies prescripteurs incidence prévalence high dosage buprenorphine maintenance HDB doctor shopping claims overlapping prescriptions"
+  },
+  "chronic-cancer-pain": {
+    "fr": "Douleur du cancer · Dépistage et trouble de l’usage",
+    "en": "Cancer pain · Screening and opioid use disorder",
+    "aliases": "Nicolas Authier Céline Preux douleur chronique liée au cancer opioïdes trouble de l’usage risque dépistage oncologie revue systématique méta-analyse cancer-related chronic pain opioid use disorder OUD risk screening systematic review meta-analysis"
   }
 }

@@ -648,5 +648,9 @@
   "opioid-agonist-treatment": ["chronic-pain", "impact", "pain-prevalence"],
   "opioid-discontinuation": ["chronic-pain", "treatments", "opioid-reduction"],
   "off-label-transmucosal-fentanyl-prescribing": ["chronic-pain", "risks", "fentanyl-prescribing"],
-  "patient-treated-with-medical-cannabis": ["chronic-pain", "risks", "cannabis-safety"]
+  "patient-treated-with-medical-cannabis": ["chronic-pain", "risks", "cannabis-safety"],
+  "sickle-cell-disease": ["chronic-pain", "risks", "meopa-sickle-cell"],
+  "doctor-shopping": ["chronic-pain", "risks", "overlapping-prescriptions"],
+  "high-dosage-buprenorphine": ["chronic-pain", "risks", "buprenorphine-indicators"],
+  "chronic-cancer-pain": ["chronic-pain", "risks", "opioid-cancer-risk"]
 }

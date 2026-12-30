@@ -19251,6 +19251,175 @@
       "studies": [],
       "date": "2026-12-29",
       "revision": "b35f3bf5187873ce8242d205416d1a21c56feb6441c08b059e7ed16733b7ce1c"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-buprenorphine-urine-test",
+      "need": "assess",
+      "question": {
+        "fr": "En médecine générale en France, faut-il un test urinaire avant de commencer la buprénorphine de substitution chez un adulte ?",
+        "en": "In French general practice, is urine drug testing required before an adult starts buprenorphine for opioid use disorder?"
+      },
+      "answer": {
+        "fr": "La HAS recommande l’analyse urinaire à l’instauration de la buprénorphine de substitution. Elle distingue cette recommandation de l’obligation à l’instauration de la méthadone. Le résultat seul ne diagnostique pas un trouble de l’usage.",
+        "en": "French HAS guidance recommends urine testing when starting buprenorphine for opioid use disorder. It distinguishes this recommendation from mandatory testing when starting methadone. A result alone cannot diagnose opioid use disorder."
+      },
+      "action": {
+        "fr": "Expliquer que le test recherche des consommations récentes pouvant compliquer le traitement. Discuter le résultat de la bandelette avec la personne. La HAS déconseille de surveiller directement le recueil des urines.",
+        "en": "Explain that the test looks for recent substance use that might complicate treatment. Discuss the rapid test result with the person. HAS advises against directly supervising urine collection."
+      },
+      "caution": {
+        "fr": "La bandelette peut réagir à d’autres substances. Si le résultat est contesté ou qu’une analyse plus précise est nécessaire, solliciter un laboratoire ou une structure d’addictologie.",
+        "en": "Other substances may interfere with the test. If the result is disputed or more detailed testing is needed, involve a laboratory or an addiction service."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=47",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 47 · §§ 3.1.3.1–2, objectifs et modalités de l’analyse urinaire",
+            "en": "p. 47 · §§ 3.1.3.1–2, purpose and procedures for urine testing"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=39",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 39 · Consommations récentes et limites du test pour le diagnostic",
+            "en": "p. 39 · Recent opioid use and diagnostic limitations of urine testing"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "2760abe4a2d4a064e087cf05550b4741df6035c9e5de6cd747e85819618e02c3"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-buprenorphine-retention",
+      "need": "adapt",
+      "question": {
+        "fr": "À l’instauration de la buprénorphine en ville, le dépistage urinaire au cabinet améliore-t-il le maintien sous traitement agoniste à six mois ?",
+        "en": "When starting buprenorphine in primary care, does on-site urine testing improve retention in opioid agonist treatment at six months?"
+      },
+      "answer": {
+        "fr": "L’essai français ne permet pas de conclure. À six mois, 8 patients sur 23 restaient sous traitement agoniste dans le groupe avec dépistage, contre 7 sur 16 avec les soins habituels.",
+        "en": "The French trial was inconclusive. At six months, 8 of 23 patients in the testing group remained on opioid agonist treatment, compared with 7 of 16 receiving usual care."
+      },
+      "action": {
+        "fr": "Présenter le test comme un moyen de discuter des consommations récentes, sans promettre un meilleur maintien. L’essai associait formation des généralistes, fourniture de tests et dépistage avant la première prescription.",
+        "en": "Explain that testing can help discuss recent substance use without promising better retention. The trial combined GP training, provision of tests and screening before the first prescription."
+      },
+      "caution": {
+        "fr": "Seuls 17 des 97 généralistes répartis au hasard ont recruté des patients. Ces petits effectifs ne démontrent ni bénéfice ni absence d’effet. L’essai ne portait pas sur l’instauration de méthadone.",
+        "en": "Only 17 of 97 randomly allocated GPs recruited patients. The small sample establishes neither benefit nor lack of effect. The trial did not study methadone initiation."
+      },
+      "sources": [
+        {
+          "title": "Dupouy et coll. · Thérapie · PMID 40841272",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40841272/",
+          "edition": "2026",
+          "locator": {
+            "fr": "Vol. 81, p. 212–223 · Résumé, méthodes, résultats et conclusion · En ligne en 2025",
+            "en": "Vol. 81, pp. 212–223 · Abstract, Methods, Results and Conclusion · Online in 2025"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=47",
+          "edition": "2022",
+          "locator": {
+            "fr": "p. 47 · § 3.1.3, rôle du test et explication au patient",
+            "en": "p. 47 · § 3.1.3, purpose of testing and explanation to the patient"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "6a7340a8bfcb97f84c0d702cc4828987dcdd29a29eb90b313ee0891b4c1ead8a"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-meopa-sickle-cell",
+      "need": "assess",
+      "question": {
+        "fr": "Lors d’une crise douloureuse de drépanocytose à l’hôpital, redemander du MEOPA signifie-t-il une addiction ?",
+        "en": "During a sickle cell pain crisis in hospital, does asking for the oxygen and nitrous oxide mixture (MEOPA) again mean addiction?"
+      },
+      "answer": {
+        "fr": "Une demande répétée ne suffit pas à conclure à un trouble de l’usage. Le soulagement apporté par le mélange d’oxygène et de protoxyde d’azote peut être bref. Réévaluer la douleur sans délai.",
+        "en": "A repeated request alone does not establish a use disorder. Pain relief from the gas mixture may be brief. Reassess pain promptly."
+      },
+      "action": {
+        "fr": "Demander quel soulagement a été obtenu, combien de temps il a duré et quels autres effets sont recherchés. Si des tensions persistent avec l’équipe, explorer à la fois un soulagement insuffisant et un possible trouble de l’usage.",
+        "en": "Ask how much relief the person experienced, how long it lasted and what other effects they seek. If tensions persist with staff, explore both inadequate pain relief and a possible use disorder."
+      },
+      "caution": {
+        "fr": "L’enquête française PHEDRE incluait des adultes et des mineurs drépanocytaires. Elle ne permet pas de déterminer la raison d’une demande individuelle.",
+        "en": "The French PHEDRE survey included adults and minors with sickle cell disease. It cannot determine the reason for an individual request."
+      },
+      "sources": [
+        {
+          "title": "Gérardin et al. · PHEDRE · PMID 38500184",
+          "url": "https://link.springer.com/article/10.1186/s13023-024-03133-w",
+          "edition": "2024",
+          "locator": {
+            "fr": "Méthodes, effets recherchés et critères DSM-5. Discussion, communication autour de la douleur et conclusion",
+            "en": "Methods, effects sought and DSM-5 criteria. Discussion, Communicating for better pain management and conclusions"
+          }
+        },
+        {
+          "title": "Filière MCGRE · PNDS pédiatrique hébergé par la HAS",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-05/pnds_syndromes_drepanocytaires_majeurs_enfant_adolescent.pdf#page=32",
+          "edition": "2024",
+          "locator": {
+            "fr": "PDF p. 32, c. Traitement antalgique à l’hôpital, réévaluation de la première étape chez l’enfant et l’adolescent uniquement",
+            "en": "PDF p. 32, section c, hospital pain relief and reassessment of the first step in children and adolescents only"
+          }
+        }
+      ],
+      "studies": [
+        "sickle-cell-disease"
+      ],
+      "date": "2026-12-30",
+      "revision": "ecb1104ed6c5cdacdd7c51a4590f6285dd313a0400a429a998af14c7632a59e8"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-meopa-b12",
+      "need": "assess",
+      "question": {
+        "fr": "Avant un soin douloureux sous MEOPA (KALINOX), quand vérifier le statut en vitamine B12 ?",
+        "en": "Before a painful procedure with an oxygen and nitrous oxide mixture (KALINOX), when should vitamin B12 status be checked?"
+      },
+      "answer": {
+        "fr": "Une carence connue en vitamine B12 ou en acide folique sans traitement substitutif contre-indique KALINOX. Le protoxyde d’azote inactive la vitamine B12.",
+        "en": "Known vitamin B12 or folic acid deficiency without replacement therapy is a contraindication to KALINOX. Nitrous oxide inactivates vitamin B12."
+      },
+      "action": {
+        "fr": "Avant le soin, rechercher notamment une anémie, une gastrite atrophique ou une alimentation végétarienne. En présence d’un facteur de risque de carence, envisager un dosage de vitamine B12 avec l’équipe soignante.",
+        "en": "Before the procedure, check for risk factors such as anaemia, atrophic gastritis or a vegetarian diet. If a risk factor for deficiency is present, consider measuring vitamin B12 with the care team."
+      },
+      "caution": {
+        "fr": "Un facteur de risque seul ne confirme pas une carence. En cas d’administration répétée et prolongée, le résumé des caractéristiques du produit recommande une supplémentation en vitamine B12.",
+        "en": "A risk factor alone does not confirm deficiency. For repeated and prolonged administration, the French product information recommends vitamin B12 supplementation."
+      },
+      "sources": [
+        {
+          "title": "ANSM · KALINOX 50 %/50 %, gaz médicinal comprimé",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/67577233/extrait",
+          "edition": "2024",
+          "locator": {
+            "fr": "RCP du 5 septembre, §§ 4.1, 4.3 et 4.4, actes douloureux, déficits non substitués, facteurs de risque et vitamine B12",
+            "en": "French SmPC, 5 September, sections 4.1, 4.3 and 4.4, painful procedures, deficiencies without replacement, risk factors and vitamin B12"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "a483973a727054cb174227e7a4d24ee245153d2769289ab5f23fb77fcdaa60e2"
     }
   ]
 }

@@ -394,5 +394,21 @@
   "cannabis-safety": {
     "fr": "Quels signaux de sécurité sont rapportés pour le cannabis médical ?",
     "en": "What safety signals are reported for medical cannabis?"
+  },
+  "meopa-sickle-cell": {
+    "fr": "Quels critères ont été rapportés chez les utilisateurs de MEOPA dans PHEDRE ?",
+    "en": "Which criteria were reported among MEOPA users in PHEDRE?"
+  },
+  "overlapping-prescriptions": {
+    "fr": "Comment les études mesurent-elles le chevauchement des délivrances ?",
+    "en": "How do studies measure overlapping dispensings?"
+  },
+  "buprenorphine-indicators": {
+    "fr": "Quels indicateurs ont été étudiés pour la buprénorphine à haut dosage ?",
+    "en": "Which indicators were studied for high-dose buprenorphine?"
+  },
+  "opioid-cancer-risk": {
+    "fr": "Comment distinguer un trouble du risque repéré chez les patients atteints de cancer ?",
+    "en": "How do studies distinguish a disorder from a positive risk screen in people with cancer?"
   }
 }

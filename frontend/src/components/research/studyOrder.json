@@ -406,7 +406,11 @@
     "opioid-agonist-treatment",
     "opioid-discontinuation",
     "off-label-transmucosal-fentanyl-prescribing",
-    "patient-treated-with-medical-cannabis"
+    "patient-treated-with-medical-cannabis",
+    "sickle-cell-disease",
+    "doctor-shopping",
+    "high-dosage-buprenorphine",
+    "chronic-cancer-pain"
   ],
   "specialist": [
     "fibromyalgia-impact-questionnaire",

@@ -97,5 +97,9 @@
   "pain-prevalence": { "fr": "Douleur sous traitement de substitution", "en": "Pain during opioid agonist treatment" },
   "opioid-reduction": { "fr": "Réduction et arrêt des opioïdes", "en": "Opioid tapering and discontinuation" },
   "fentanyl-prescribing": { "fr": "Prescription du fentanyl transmuqueux", "en": "Transmucosal fentanyl prescribing" },
-  "cannabis-safety": { "fr": "Sécurité du cannabis médical", "en": "Medical cannabis safety" }
+  "cannabis-safety": { "fr": "Sécurité du cannabis médical", "en": "Medical cannabis safety" },
+  "meopa-sickle-cell": { "fr": "MEOPA et drépanocytose", "en": "MEOPA and sickle cell disease" },
+  "overlapping-prescriptions": { "fr": "Chevauchement des délivrances", "en": "Overlapping dispensings" },
+  "buprenorphine-indicators": { "fr": "Buprénorphine à haut dosage", "en": "High-dose buprenorphine" },
+  "opioid-cancer-risk": { "fr": "Opioïdes et douleur du cancer", "en": "Opioids and cancer pain" }
 }

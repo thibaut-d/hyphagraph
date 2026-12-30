@@ -270,10 +270,13 @@ describe('Documentary selections', () => {
       for (const title of Object.values(s.question)) expect(find(title)).toEqual([s.slug]);
     }
   });
-  it('finds the eight publication pairs in both catalogues without changing prior origins', () => {
+  it('finds both publication batches without changing prior origins', () => {
     const studies = studyTopics();
-    const pairs = studies.filter((_, i) => catalogue()[i].batch === 74);
-    expect(pairs).toHaveLength(8);
+    const original = studies.filter((_, i) => catalogue()[i].batch === 74);
+    const added = studies.filter((_, i) => catalogue()[i].batch === 75);
+    expect(original).toHaveLength(8);
+    expect(added).toHaveLength(4);
+    const pairs = [...original, ...added];
     expect(
       studies.filter((s) => s.results.every((pin) => pin.anchorOrigin !== 'publication_passage')),
     ).toHaveLength(642);
@@ -283,10 +286,13 @@ describe('Documentary selections', () => {
       );
     }
     const pins = pairs.flatMap((s) => s.results);
-    expect(pins).toHaveLength(16);
-    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(16);
-    expect(new Set(pins.map((pin) => pin.claim)).size).toBe(14);
-    expect(pins.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(5);
+    expect(pins).toHaveLength(24);
+    const prior = original.flatMap((s) => s.results);
+    expect(new Set(prior.map((pin) => pin.claim)).size).toBe(14);
+    expect(prior.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(5);
+    expect(new Set(pins.map((pin) => pin.relation)).size).toBe(24);
+    expect(new Set(pins.map((pin) => pin.claim)).size).toBe(21);
+    expect(pins.filter((pin) => !pin.pmcid && pin.block === 'abstract')).toHaveLength(9);
     for (const pin of pins) {
       expect(pin.anchorOrigin).toBe('publication_passage');
       expect(pin.doi).toMatch(/^10[.]/);
@@ -305,6 +311,23 @@ describe('Documentary selections', () => {
         expect(study.results[0].label?.[lang]).not.toBe(study.results[1].label?.[lang]);
       }
     }
+  });
+  it('distinguishes overlapping claims and different thresholds in the new publications', () => {
+    const studies = studyTopics();
+    const results = (slug: string) => studies.find((study) => study.slug === slug)!.results;
+    const [incidence, prevalence] = results('high-dosage-buprenorphine');
+    expect(incidence.claim).toBe(prevalence.claim);
+    expect(incidence.source).not.toBe(prevalence.source);
+    expect(incidence.excerpt).not.toBe(prevalence.excerpt);
+    const [disorder, risk] = results('chronic-cancer-pain');
+    expect(disorder.document).toBe(risk.document);
+    expect(disorder.start).not.toBe(risk.start);
+    expect([disorder.i2, risk.i2]).toEqual([97.8, 88.7]);
+    expect(risk.relation).toBe('97282e0e-9112-47a3-98a6-581c5e633e59');
+    const [two, one] = results('sickle-cell-disease');
+    expect(two.source).toBe(one.source);
+    expect([two.block, one.block]).toEqual(['Sec14', 'Sec17']);
+    expect(studies.some(({ slug }) => slug === 'urine-drug-testing')).toBe(false);
   });
   // This fixture represents transcription blocks. Direct passages use the publication tests.
   it.each(studyTopics().filter((_, i) => catalogue()[i].batch <= 73))(
