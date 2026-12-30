@@ -3341,11 +3341,22 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   were superseded by evidence-backed relations while preserving their
   historical records. The remaining admitted relation without a linked
   proposal has an exact quotation and is tracked in PAIN-MA-35.
-- [ ] PAIN-MA-28 `.temp/pain-ma/audit-corpus-semantique.csv:2`
+- [x] PAIN-MA-28 `.temp/pain-ma/audit-corpus-semantique.csv:2`
   Restore the confirmed omitted meta-analysis results and preserve their
   endpoint, timepoint, population and comparator. Recheck the quantitative
   passages flagged in `.temp/pain-ma/audit-corpus-passages-a-verifier.csv`
   as part of PAIN-MA-25.
+  - Owner: Claude Code (Opus 5.5), batches PAIN-MA-322 and 323 | Status: done 2026-12-30
+  - Rechecked the 8 sources with confirmed omissions against the live demo (PAIN-MA-322, Claude sub-agents, full text where
+    open). Most omissions had been filled by later batches. 20 relations admitted: 43168945 x12 (interferon vs hyaluronic
+    acid, neutral global response vs placebo), 43188186 x7 (institutional recurrence rate, six non-significant factors),
+    43205547 x1 (cathodal tDCS, abstract only). Nine named ketamine and bisphosphonate harms without counts dropped.
+    PAIN-MA-323 corrected 9 admitted relations (fbf57cff -> supports; 5ad85a3b and cbecec3c increases_risk -> causes;
+    missing timeframes or comparators on c871e1fc, 50991133, 30233933, 22ebe2ef, e04a214b, ea4baee0; register
+    `.temp/pain-ma/PAIN-MA-323/register.json`). Blocked on access: 43133788, 39907102, 41397259 full texts. The
+    quantitative passages of `audit-corpus-passages-a-verifier.csv` remain with PAIN-MA-25. Demo backups
+    `hyphagraph-20261230T003224Z-pre-pain-ma-322.dump` and `hyphagraph-20261230T003355Z-pre-pain-ma-323.dump`;
+    validation 0 held, rolled-back previews, read back, readings warmed.
 - [x] PAIN-MA-29 `backend/ingestion/pain_meta_20261221/screening.csv:8`
   For PMID 43194491, classify the neutral comparisons for serious adverse
   events and treatment discontinuation as safety outcomes with placebo
