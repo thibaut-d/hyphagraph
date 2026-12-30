@@ -12559,6 +12559,19 @@
         "note_start": 102,
         "position": 3,
         "start": 190
+      },
+      "cfc5857f14aef7ef6edf576b2e59a666d8cd0c05ff658701a0097fea343d0696": {
+        "block": "t0002",
+        "column": 4,
+        "column_label": "Effect Size SMD (95% CI)",
+        "excerpt_sha256": "f6de5d2d755018a275d3c788eb61f5da72c9ae622be3182efd620dc804d4c308",
+        "kind": "row",
+        "label": "Table 2",
+        "length": 52,
+        "note_start": 129,
+        "position": 9,
+        "preceding_label": "Latest follow-up",
+        "start": 0
       }
     },
     "pmcid": "PMC8820460",
