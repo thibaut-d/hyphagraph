@@ -2891,7 +2891,15 @@ Repères dans `frontend/src/components/research/studySelections.json` à
   SMD −0,40 [−0,77 ; −0,03]. Uğurlu 2017 n'en fait pas partie, alors que le
   champ temporel de 7a8038f3 le cite. Le texte public reste exact. Corriger
   ce champ change la clé scientifique : à faire avec un rejeu de la sélection
-  et une mise en ligne, sur décision.
+  et une mise en ligne, sur décision. Corrigé le 31/12 sur demande de
+  Thibaut (JAN-REV-01b) : révision ab4b9908 (Assefi, Martin, Karatay depuis la
+  fin du traitement, Vas depuis la 1re séance), sauvegarde
+  `hyphagraph-20261230T232525Z-pre-jan-rev-01b.dump`, rejeu de la sélection et
+  du texte Médecin fibromyalgie, `9858b2b2` en ligne comme
+  `demo-20261230-232542` à 0 h 26 Paris (paire périmée moins d'une minute).
+  Vérifié sur le site : champ corrigé, paire affichée avec son passage.
+  Tests : backend 55 passés ; frontend 1 943 passés, 1 échec InferencesView
+  préexistant.
 - [x] JAN-REV-02 · Ligne 144, PMID 35624957. Vérifier le nombre de séances
   des quatre essais douleur (10 à 15) séparément de la revue (10 à 16)
   dans le tableau 1 et la figure 3 avant de préciser le champ du graphe.
