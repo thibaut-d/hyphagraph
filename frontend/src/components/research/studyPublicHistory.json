@@ -9995,5 +9995,101 @@
         "fields": ["first"]
       }
     ]
+  },
+  {
+    "entity": "0f127d75-94a4-40df-81b9-6e243ef93f86",
+    "slug": "transmucosal-fentanyl",
+    "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+    "events": [
+      {
+        "commit": "b4c3c98702bef596f557512ef361eb0cbff678f3",
+        "at": "2026-12-30T19:26:52+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "977c0f26-6bce-4e23-ae56-806acd352c59",
+    "slug": "opioid-analgesic-prescription",
+    "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+    "events": [
+      {
+        "commit": "b4c3c98702bef596f557512ef361eb0cbff678f3",
+        "at": "2026-12-30T19:26:52+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "6c371cd0-20df-4f20-b2ff-0366428a23f8",
+    "slug": "transdermal-fentanyl",
+    "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+    "events": [
+      {
+        "commit": "b4c3c98702bef596f557512ef361eb0cbff678f3",
+        "at": "2026-12-30T19:26:52+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "0aff4c3c-617c-4be8-8924-b2c54065c978",
+    "slug": "bone-metastatic-cancer",
+    "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+    "events": [
+      {
+        "commit": "b4c3c98702bef596f557512ef361eb0cbff678f3",
+        "at": "2026-12-30T19:26:52+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "54c0197c-3a62-4fe0-bf2a-77cf68cc44e1",
+    "slug": "pain-management-training",
+    "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+    "events": [
+      {
+        "commit": "b4c3c98702bef596f557512ef361eb0cbff678f3",
+        "at": "2026-12-30T19:26:52+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "68775f56-2295-4f07-9f99-62b9ef299beb",
+    "slug": "pharmacy-students",
+    "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+    "events": [
+      {
+        "commit": "b4c3c98702bef596f557512ef361eb0cbff678f3",
+        "at": "2026-12-30T19:26:52+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "25d80609-c5fa-4933-9c32-f2c908cc0307",
+    "slug": "morphine-sulfate",
+    "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+    "events": [
+      {
+        "commit": "b4c3c98702bef596f557512ef361eb0cbff678f3",
+        "at": "2026-12-30T19:26:52+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "1f898c73-9fdf-4f3b-b895-f73abbb010e7",
+    "slug": "opioid-overdose",
+    "compilation": "5c5a94f7096142d10d9ba8e446f45d4ba26fc32295c2d5e20cfff6664b984a6a",
+    "events": [
+      {
+        "commit": "b4c3c98702bef596f557512ef361eb0cbff678f3",
+        "at": "2026-12-30T19:26:52+01:00",
+        "fields": ["first"]
+      }
+    ]
   }
 ]
