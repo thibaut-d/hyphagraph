@@ -4029,6 +4029,20 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   supplements, impossible values, or material not available locally. Query the
   authors or journals for the main sources (42609299, 42404251, 42359248,
   42222640, 42164538) and check PubMed for errata again before re-review.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: triaged, awaiting a decision | Claimed: 2026-12-30T15:55:04Z
+  - Triage 2026-12-30 (`.temp/pain-ma/PAIN-MA-91-triage.json`): PubMed efetch again lists no
+    erratum, retraction, comment or expression of concern for the 62 sources. The 95 deferrals
+    of 42609299 are moot: the whole source was archived under PAIN-MA-90. The other 230 split
+    into: 146 diverging printed versions (text, table, figure, supplement), 11 impossible
+    values (estimate outside its interval), 62 ambiguous objects (comparator, instrument,
+    effect measure or orientation disputed), 11 material not available (subscription text).
+  - A keyword pass over the printed values finds at least 51 conflicts where every version
+    reaches the same conclusion (same side of the null, or all intervals include it), and 7
+    where the versions disagree on it (`.temp/pain-ma/PAIN-MA-91-sameconclusion.json`; 99 rows
+    could not be parsed and need reading). Proposed rule R3, not applied: admit those
+    same-conclusion results with the main-text estimate, polarity from the shared conclusion,
+    low confidence, and a note quoting the other printed version. Ambiguous objects,
+    opposite conclusions and missing material stay deferred for the authors.
 - [x] PAIN-MA-92 `.temp/pain-ma/PAIN-MA-80/aliases.jsonl:1` The alias audit found 82
   aliases longer than their entity's slug; only the clear subtypes were corrected (PAIN-MA-80).
   Needs a clinical decision: Traditional acupuncture, Clinical depression, dry-needling
