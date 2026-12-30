@@ -49,6 +49,7 @@ export function RankedList<T>({ kind, lang, entries, title, start, children, ter
   const results = ordered(entries, options, lang);
   const count = draft ? entries.filter((e) => accepts(e, draft)).length : 0;
   const sortLabel = fr ? 'Trier et filtrer' : 'Sort and filter';
+  const practicalOrder = fr ? 'Priorité à la pratique' : 'Practical relevance';
   const all = fr ? 'Toutes les questions' : 'All questions';
   const noun = (n: number) =>
     n + ' ' + (study ? (fr ? 'dossier' : 'record') : 'question') + (n === 1 ? '' : 's');
@@ -72,7 +73,7 @@ export function RankedList<T>({ kind, lang, entries, title, start, children, ter
       key: 'sort',
       label: fr ? 'Ordre' : 'Order',
       choices: [
-        ['', fr ? 'Priorité à la pratique' : 'Practical relevance'],
+        ['', practicalOrder],
         ['specific', fr ? 'Sujets spécialisés en premier' : 'Specialist first'],
         ['az', fr ? 'Ordre alphabétique (A–Z)' : 'Alphabetical (A–Z)'],
       ],
@@ -153,8 +154,14 @@ export function RankedList<T>({ kind, lang, entries, title, start, children, ter
             </Typography>
           )}
           {!start && (
-            <Typography variant="body2" role="status" color="text.secondary">
+            <Typography
+              variant="body2"
+              role="status"
+              color="text.secondary"
+              sx={{ textWrap: 'balance' }}
+            >
               {active.length ? results.length + ' / ' + noun(entries.length) : noun(entries.length)}
+              {!study && !term && !options.sort && results.length > 1 && ' · ' + practicalOrder}
             </Typography>
           )}
         </Box>

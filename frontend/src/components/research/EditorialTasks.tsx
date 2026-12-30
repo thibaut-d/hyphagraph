@@ -26,6 +26,7 @@ import { ResolvedSummary } from './WorkSummary';
 import { RequestReview } from './RequestReview';
 import { GraphPreparation } from './GraphPreparation';
 import { AttachProposal, SelectionReadings } from './SelectionReadings';
+import { discoveryPath } from './discovery';
 
 export function Dossiers({ versions }: { versions: GraphVersion[] }) {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ export function Dossiers({ versions }: { versions: GraphVersion[] }) {
           </ListItemButton>
         ))}
       </Stack>
-      <Button component={RouterLink} to="/">
+      <Button component={RouterLink} to={discoveryPath(false)}>
         {t('journeys.start')}
       </Button>
     </SectionCard>

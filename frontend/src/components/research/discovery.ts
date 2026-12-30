@@ -76,6 +76,35 @@ export type RouteQuestion = Label & { id: string; area: string; slugs: string[] 
 export const routes: RouteQuestion[] = groups;
 
 type Selection = { area?: string; goal?: string; facet?: string; first?: string };
+
+// Historical research links omit the mode. Tracking or language parameters
+// alone do not describe a reading, so the visitor's home setting applies.
+const readingKeys = [
+  'mode',
+  'topic',
+  'q',
+  'area',
+  'goal',
+  'facet',
+  'catalog',
+  'care',
+  'published',
+  'review',
+  'prepare',
+];
+
+export function needsHomeReading(params: URLSearchParams) {
+  return !readingKeys.some((key) => params.has(key));
+}
+
+// Returning to the Researcher home must stay distinct from starting a visit.
+export function readingDestination(params: URLSearchParams) {
+  if (!needsHomeReading(params)) return params;
+  const next = new URLSearchParams(params);
+  next.set('mode', 'research');
+  return next;
+}
+
 export function discoveryPath(physician: boolean, selection: Selection = {}, topic?: string) {
   const params = new URLSearchParams();
   if (physician) params.set('mode', 'physician');
@@ -84,7 +113,7 @@ export function discoveryPath(physician: boolean, selection: Selection = {}, top
     const value = selection[key];
     if (value) params.set(key, value);
   }
-  return params.size ? '/?' + params : '/';
+  return '/?' + readingDestination(params);
 }
 
 export function tagged(entry: Pick<StudyEntry, 'slug'>) {

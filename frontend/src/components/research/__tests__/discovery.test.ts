@@ -4,7 +4,9 @@ import { studyTopics } from '../studyReading';
 
 function visit(params: Parameters<typeof discoveryPath>[1], physician = false) {
   const url = new URL(discoveryPath(physician, params), 'https://example.test');
-  expect(url.searchParams.get('mode')).toBe(physician ? 'physician' : null);
+  expect(url.searchParams.get('mode')).toBe(
+    physician ? 'physician' : Object.keys(params ?? {}).length ? null : 'research',
+  );
   const view = discoveryView(url.searchParams);
   expect(view.invalid).toBe(false);
   return view;

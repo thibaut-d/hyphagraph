@@ -1814,6 +1814,11 @@
   },
   "settings": {
     "title": "Paramètres",
+    "home_reading": "Mode par défaut à l’accueil",
+    "home_reading_help": "Ce choix s’applique à votre compte sur ce navigateur. Vous pouvez changer de mode en cours de lecture sans modifier ce réglage.",
+    "home_reading_saved": "Mode d’accueil enregistré.",
+    "home_reading_load_error": "Impossible de lire votre mode d’accueil sur ce navigateur.",
+    "home_reading_save_error": "Impossible d’enregistrer ce mode d’accueil. Vérifiez que le navigateur autorise le stockage des données du site.",
     "email_settings": "Paramètres e-mail",
     "email_address": "Adresse e-mail",
     "email_help": "Vous devrez peut-être vérifier votre nouvelle adresse e-mail",

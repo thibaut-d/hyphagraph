@@ -1814,6 +1814,11 @@
   },
   "settings": {
     "title": "Settings",
+    "home_reading": "Default mode on the home page",
+    "home_reading_help": "This choice applies to your account on this browser. You can switch modes while reading without changing this setting.",
+    "home_reading_saved": "Home page mode saved.",
+    "home_reading_load_error": "Unable to read your home page mode on this browser.",
+    "home_reading_save_error": "Unable to save this home page mode. Check that your browser allows this site to store data.",
     "email_settings": "Email Settings",
     "email_address": "Email Address",
     "email_help": "You may need to verify your new email address",

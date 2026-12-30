@@ -1,3 +1,13 @@
+## ACCUEIL-MED · 30 décembre 2026 · codex/accueil-medecin
+
+Objectif ANALGESIA du 12 janvier. Partir d’un thème pour choisir une question de consultation.
+Parti de `ff04551a`, contrôlé sur le lot B `80711a5b`. L’accueil sans contexte ouvre Médecin. Une préférence explicite par compte s’applique à ce navigateur. Un dossier ou une étude volontairement ouverts restent sélectionnés.
+
+- [x] Reproduit sur AlgiaGraph à 21 h 35, FR mobile et EN ordinateur. Le graphe général et le dossier d’acupuncture partagent `topic=fibromyalgia`. Depuis le graphe général, ReadingModes ouvre désormais les questions du thème avec le classement existant. HomeView reconnaît aussi les anciens liens de bascule. Les questions, résultats, filtres et dossiers explicites conservent leur contexte.
+- [x] Paramètres → Mode par défaut à l’accueil. Lecture locale limitée au compte connecté sur ce navigateur. Préférence conservée au changement d’onglet, non synchronisée entre appareils. Test hors ligne sur deux comptes simulés puis en visite anonyme. Aucune modification des droits.
+- [x] 1 641 tests sur 53 fichiers (accueil, paramètres et composants de recherche), dont les onze graphes de thèmes. TypeScript, ESLint ciblé et compilation AlgiaGraph. Sur la copie `index-DtW-8Ork.js`, à 390 et 1 366 px, les 112 titres, identifiants, liens et rangs de Fibromyalgie correspondent au parcours direct antérieur. Retour au graphe et choix explicite de l’acupuncture avec ses deux résultats confirmés. Preuves du dossier principal sous `.temp/accueil-medecin/recette/`, `avant.json`, `copie-finale.json` et `settings.json`.
+- [ ] Intégration AlgiaGraph après LIB-AUTHIER-78. Aucun changement d’API, de schéma ou de contenu clinique dans cet incrément. Rejouer les deux accès, les retours et la question explicite sur le site. Consigner le SHA, l’heure, la version et les liens dans le suivi principal.
+
 ## LIB-CLIN-MOBILE-PRECAUTIONS · 29 décembre 2026
 
 Réponse puis précautions avant la démarche sur mobile. Accès direct cadré au titre, retour à la liste et ordre de bureau conservés. 213 tests ciblés, TypeScript et ESLint réussis. Suivi de livraison et mesures dans lib-i/avancement.md du dossier commun.

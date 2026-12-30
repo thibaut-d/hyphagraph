@@ -1,6 +1,12 @@
 import { ConsultationMatches } from '../components/research/ConsultationGuide';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { Link as RouterLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import {
+  Link as RouterLink,
+  Navigate,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
@@ -10,6 +16,7 @@ import {
   IconButton,
   InputAdornment,
   Link,
+  LinearProgress,
   ListItemButton,
   styled,
   Stack,
@@ -42,7 +49,15 @@ import {
   listSelection,
   searchRouteKey,
 } from '../components/research/discoveryLinks';
-import { areas, discoveryPath, tagged } from '../components/research/discovery';
+import {
+  areas,
+  discoveryPath,
+  needsHomeReading,
+  readingDestination,
+  tagged,
+} from '../components/research/discovery';
+import { readHomeReading } from '../components/research/homeReading';
+import { clinicalPathFromOverview } from '../components/research/practiceNav';
 import { physicianExplanation } from '../components/research/physicianReading';
 import { studyTopics } from '../components/research/studyReading';
 import { matchingStudies } from '../components/research/physicianDiscovery';
@@ -83,10 +98,47 @@ const QuestionLinks = styled('div')(({ theme }) => ({
 
 export function HomeView() {
   const [params] = useSearchParams();
+  const { hash } = useLocation();
   const topic = params.get('topic');
   if (params.has('review') || params.has('prepare'))
     return <Reviews id={params.get('review') ?? ''} />;
+  if (needsHomeReading(params)) return <DefaultHome />;
+  // Bookmarks created by switching modes on an earlier graph overview.
+  if (
+    !hash &&
+    params.get('mode') === 'physician' &&
+    (params.get('goal') === 'graph' || params.has('area'))
+  ) {
+    const clinicalPath = clinicalPathFromOverview(params);
+    if (clinicalPath) return <Navigate replace to={clinicalPath} />;
+  }
   return topic ? <ResearchTopic key={topic} topic={topic} /> : <ResearchHome />;
+}
+
+function DefaultHome() {
+  const { loading, token, user } = useAuthContext();
+  const { t } = useTranslation();
+  const { hash, state, search } = useLocation();
+  if (loading || (token && !user)) return <LinearProgress aria-label={t('common.loading')} />;
+  const target = new URLSearchParams(search);
+  try {
+    target.set('mode', readHomeReading(user?.id));
+  } catch {
+    return (
+      <Alert severity="warning">
+        {t('settings.home_reading_load_error')}
+        <Stack direction="row">
+          <Button component={RouterLink} replace to={discoveryPath(true)}>
+            {t('journeys.physician')}
+          </Button>
+          <Button component={RouterLink} replace to={discoveryPath(false)}>
+            {t('journeys.research')}
+          </Button>
+        </Stack>
+      </Alert>
+    );
+  }
+  return <Navigate replace state={state} to={{ search: target.toString(), hash }} />;
 }
 
 function ResearchHome() {
@@ -120,12 +172,14 @@ function ResearchHome() {
     const token = setTimeout(
       () =>
         setParams(
-          {
-            ...(inPathway ? physicianSelection(params) : {}),
-            ...(physician && input.trim() ? listSelection(params) : {}),
-            ...(input.trim() ? { q: input.trim() } : {}),
-            ...(physician ? { mode: 'physician' } : {}),
-          },
+          readingDestination(
+            new URLSearchParams({
+              ...(inPathway ? physicianSelection(params) : {}),
+              ...(physician && input.trim() ? listSelection(params) : {}),
+              ...(input.trim() ? { q: input.trim() } : {}),
+              ...(physician ? { mode: 'physician' } : {}),
+            }),
+          ),
           { replace: true },
         ),
       300,
@@ -257,7 +311,7 @@ function ResearchHome() {
       next.delete('catalog');
       for (const key of Object.values(keys('study'))) next.delete(key);
     } else next.set('catalog', value);
-    setParams(next, { replace: true, preventScrollReset: true });
+    setParams(readingDestination(next), { replace: true, preventScrollReset: true });
   }
   function questionLink(study: (typeof catalogue)[number]) {
     const lang = isFrench ? 'fr' : 'en';

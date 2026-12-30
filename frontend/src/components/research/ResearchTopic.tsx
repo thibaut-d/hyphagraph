@@ -4,6 +4,7 @@ import { QuestionGraph } from './QuestionGraph';
 import { Link as RouterLink, useLocation, useSearchParams } from 'react-router-dom';
 import { physicianSelection } from './physicianLinks';
 import { clinicalListOrigin, discoveryOrigin, publicReadingParams } from './discoveryLinks';
+import { readingDestination } from './discovery';
 import { focusQuestionPart, topicQuery } from './topicNavigation';
 import { useTranslation } from 'react-i18next';
 import {
@@ -60,6 +61,12 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
   const [params] = useSearchParams();
   const q = params.get('q');
   const discovery = discoveryOrigin(params);
+  const returnPath = readingDestination(
+    new URLSearchParams({
+      ...(discovery ?? { ...(q ? { q } : {}), ...physicianSelection(params) }),
+      ...(params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
+    }),
+  );
   const clinicalOrigin = clinicalListOrigin(params, useLocation().state);
   const researchDetail =
     params.get('mode') !== 'physician' && (params.get('claim') || params.get('outcome'));
@@ -107,13 +114,7 @@ function TopicReader({ topic, work }: { topic: string; work: boolean }) {
           <Button
             component={RouterLink}
             state={clinicalOrigin}
-            to={
-              '/?' +
-              new URLSearchParams({
-                ...(discovery ?? { ...(q ? { q } : {}), ...physicianSelection(params) }),
-                ...(params.get('mode') === 'physician' ? { mode: 'physician' } : {}),
-              })
-            }
+            to={'/?' + returnPath}
             startIcon={<Back />}
           >
             {discovery

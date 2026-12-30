@@ -85,6 +85,21 @@ export function clinicalAreaPath(area: string) {
   return area === commonArea ? practicePath(area, '') : discoveryPath(true, { area });
 }
 
+// A general graph and a specific study can share a slug. Only translate the
+// overview itself, never a question, result, node, filter or catalogue entry.
+export function clinicalPathFromOverview(params: URLSearchParams) {
+  const topic = params.get('topic');
+  if (!topic) return;
+  for (const key of params.keys()) {
+    if (!['topic', 'mode', 'area', 'goal', 'first', 'view'].includes(key)) return;
+  }
+  if (params.has('goal') && params.get('goal') !== 'graph') return;
+  const view = params.get('view');
+  if (view && view !== 'graph' && view !== 'list') return;
+  const area = Object.keys(areas).find((key) => areas[key].topic === topic);
+  if (area && (!params.has('area') || params.get('area') === area)) return clinicalAreaPath(area);
+}
+
 // Links into the scientific catalogue keep their exact study. Offer a route
 // back to the broader clinical topic even when the link has no discovery state.
 export function studyPracticeLink(slug: string, lang: Language) {

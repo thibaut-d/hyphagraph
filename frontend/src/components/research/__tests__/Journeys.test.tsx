@@ -9,6 +9,9 @@ import {
   type PublishedCard,
 } from '../../../api/physicianExamples';
 import { ReadingModes, Physician, EditorialLinks } from '../Journeys';
+import { areas, discoveryPath } from '../discovery';
+import { clinicalAreaPath } from '../practiceNav';
+import { Dossiers } from '../EditorialTasks';
 vi.mock('../../../api/physicianExamples', () => ({
   listPhysicianExamples: vi.fn(),
   listTopicCards: vi.fn().mockResolvedValue([]),
@@ -62,9 +65,77 @@ vi.mock('react-i18next', async (importOriginal) => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
 }));
 function Location() {
-  return <output>{useLocation().search}</output>;
+  const { search, hash } = useLocation();
+  return <output>{search + hash}</output>;
 }
 describe('Research and clinical reading', () => {
+  it('starts preparing a graph in research regardless of the home preference', () => {
+    render(
+      <MemoryRouter>
+        <Dossiers versions={[]} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('journeys.start')).toHaveAttribute('href', '/?mode=research');
+  });
+  it('preserves a study anchor even within a general graph', () => {
+    render(
+      <MemoryRouter initialEntries={['/?topic=fibromyalgia&goal=graph#topic-study']}>
+        <ReadingModes />
+        <Location />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('journeys.physician'));
+    expect(screen.getByRole('status').textContent).toEqual(
+      '?topic=fibromyalgia&goal=graph&mode=physician#topic-study',
+    );
+  });
+  it.each(Object.entries(areas))(
+    'opens the ranked clinical list from the general %s graph',
+    (area, { topic }) => {
+      const graph = discoveryPath(false, { goal: 'graph', first: 'need' }, topic);
+      render(
+        <MemoryRouter initialEntries={[graph]}>
+          <ReadingModes />
+          <Location />
+        </MemoryRouter>,
+      );
+      fireEvent.click(screen.getByText('journeys.physician'));
+      expect('/' + screen.getByRole('status').textContent).toEqual(clinicalAreaPath(area));
+    },
+  );
+  it.each([
+    'topic=fibromyalgia&area=fibromyalgia',
+    'topic=fibromyalgia&goal=graph&first=need&view=list',
+    'topic=fibromyalgia',
+  ])('recognises the same general topic from %s', (query) => {
+    render(
+      <MemoryRouter initialEntries={['/?' + query]}>
+        <ReadingModes />
+        <Location />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('journeys.physician'));
+    expect(screen.getByRole('status').textContent).toEqual('?mode=physician&area=fibromyalgia');
+  });
+  it.each([
+    'topic=fibromyalgia&goal=graph&first=need&view=question',
+    'topic=fibromyalgia&catalog=acupuncture',
+    'topic=fibromyalgia&area=fibromyalgia&goal=treatments&facet=exercise',
+    'topic=fibromyalgia&context=physical-activity',
+    'topic=fibromyalgia&goal=graph&claim=a&relation=b',
+    'topic=fibromyalgia&goal=graph&node=x',
+    'topic=acupuncture&context=fibromyalgia&goal=graph&first=need',
+    'topic=other&goal=graph',
+  ])('keeps an explicit reading selected from %s', (query) => {
+    render(
+      <MemoryRouter initialEntries={['/?' + query]}>
+        <ReadingModes />
+        <Location />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('journeys.physician'));
+    expect(screen.getByRole('status').textContent).toEqual('?' + query + '&mode=physician');
+  });
   it('does not announce an absent exercise while listing a matching branch', async () => {
     topic('exercise', '');
     expect(await screen.findByRole('link', { name: 'Which studies?' })).toBeVisible();

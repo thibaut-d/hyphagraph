@@ -2,10 +2,24 @@
 
 ## Four journeys on the research site
 
+### Entering the medical workbench
+
+The neutral home page opens in Physician mode. Signed-in readers can select
+their preferred home mode in Settings for this account on this browser.
+Switching modes while reading leaves that preference unchanged. An explicit
+link to a search, a catalogue, a study or a review keeps its own context.
+Use [Researcher](https://algiagraph.com/?mode=research) to open the research
+home directly.
+
+Switching to Physician from a general topic graph opens the same ranked
+clinical questions as choosing the theme on the home page. A graph and
+a study question can share an identifier. A specific study, source or
+result selected by the reader keeps its own context across modes.
+
 ### Reading a pair of published results
 
 The six featured topics use the existing public reading in each mode. The
-home list remains ranked by the live API. The question is attached by topic
+concept list remains ranked by the live API. The question is attached by topic
 ID and slug. The reader checks both claim memberships, relation and source
 revisions, original extraction, article locations and indexed hashes. A
 changed selection hides the entire response, leaving the full graph available.

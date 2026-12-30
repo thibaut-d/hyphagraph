@@ -1,5 +1,5 @@
 import { Button, Divider, Link, ListItemButton, Stack, Tab, Tabs, Typography } from '@mui/material';
-import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Edit from '@mui/icons-material/EditNoteRounded';
 import Review from '@mui/icons-material/FactCheckOutlined';
@@ -19,12 +19,14 @@ import { StudyPanel } from './StudyPanel';
 import { IndexedGuidance } from './IndexedGuidance';
 import type { StudyReading } from './studyReading';
 import { physicianNeed } from './physicianDiscovery';
-import { areas, tagged } from './discovery';
-import { studyPracticeLink } from './practiceNav';
+import { areas, readingDestination, tagged } from './discovery';
+import { clinicalPathFromOverview, studyPracticeLink } from './practiceNav';
 
 export function ReadingModes({ selection }: { selection?: StudyReading }) {
   const { t } = useTranslation();
-  const [params, update] = useSearchParams();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const { hash } = useLocation();
   return (
     <Tabs
       variant="fullWidth"
@@ -32,6 +34,10 @@ export function ReadingModes({ selection }: { selection?: StudyReading }) {
       aria-label={t('journeys.reading')}
       value={params.get('mode') === 'physician' ? 'physician' : 'research'}
       onChange={(_, mode) => {
+        if (mode === 'physician' && !hash) {
+          const clinicalPath = clinicalPathFromOverview(params);
+          if (clinicalPath) return navigate(clinicalPath);
+        }
         const next = publicReadingParams(params);
         if (
           !next.has('topic') &&
@@ -57,7 +63,7 @@ export function ReadingModes({ selection }: { selection?: StudyReading }) {
             next.set('view', 'question');
           }
         }
-        update(next);
+        navigate({ search: readingDestination(next).toString(), hash });
       }}
     >
       <Tab value="physician" label={t('journeys.physician')} />

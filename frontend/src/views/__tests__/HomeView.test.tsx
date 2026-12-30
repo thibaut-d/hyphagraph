@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { MemoryRouter } from "react-router-dom";
 
 import { HomeView } from "../HomeView";
+import { saveHomeReading } from "../../components/research/homeReading";
 import { studyTopics } from "../../components/research/studyReading";
 import { studyPriority } from "../../components/research/questionOrder";
 import { studySubject } from "../../components/research/studySubject";
@@ -22,8 +23,8 @@ vi.mock("../../api/search", async (importOriginal) => ({
 }));
 vi.mock("../../api/entityTerms", () => ({ listEntityTerms: vi.fn(async () => []) }));
 vi.mock("../../api/physicianExamples", () => ({ listPhysicianExamples: async () => [] }));
-const authState = vi.hoisted(() => ({ user: null as null | { is_superuser: boolean } }));
-vi.mock("../../auth/AuthContext", () => ({ useAuthContext: () => ({ user: authState.user }) }));
+const authState = vi.hoisted(() => ({ user: null as null | { id?: string; is_superuser: boolean }, loading: false }));
+vi.mock("../../auth/AuthContext", () => ({ useAuthContext: () => authState }));
 vi.mock("../../notifications/NotificationContext", () => ({
   useNotification: () => ({
     showError: vi.fn(),
@@ -58,6 +59,9 @@ function renderView(path = "/") {
 
 describe("HomeView", () => {
   beforeEach(() => {
+    authState.user = null;
+    authState.loading = false;
+    localStorage.clear();
     vi.mocked(relationsApi.listRelations).mockResolvedValue({
       items: [],
       total: 1234,
@@ -79,7 +83,86 @@ describe("HomeView", () => {
     });
   });
 
-  it.each(["/", "/?mode=physician"])("introduces needs before showing the complete catalogue in the current mode at %s", async (path) => {
+  it("opens clinical questions by default, keeps an explicit researcher choice and switches back", async () => {
+    const { slug, entity } = studyTopics()[0];
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+      items: [{ slug, id: entity, status: "confirmed", created_at: "", updated_at: "" }],
+      total: 1, limit: 6, offset: 0,
+    });
+    const { container } = renderView();
+    const tab = (name: string) => screen.getByRole("tab", { name: "journeys." + name });
+    expect(await screen.findByText("Assess the patient")).toBeVisible();
+    expect(tab("physician")).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(tab("research"));
+    expect(await screen.findByText("Explore the knowledge graph")).toBeVisible();
+    fireEvent.click(tab("physician"));
+    fireEvent.click(await screen.findByRole("link", { name: "Fibromyalgia" }));
+    await waitFor(() => expect(container.querySelector("[data-clinical-list]")).toBeVisible());
+    expect(screen.getByText(/questions · Practical relevance/)).toBeVisible();
+    const rows = container.querySelectorAll("[data-question]");
+    expect(rows[0]).toHaveAttribute("data-question", "consultation-08");
+    expect(rows[1]).toHaveAttribute("data-question", "fibromyalgia-suicidal-thoughts");
+  });
+
+  it("waits for the account before choosing a home reading", async () => {
+    saveHomeReading("reader", "research");
+    authState.loading = true;
+    const view = renderView();
+    expect(screen.queryByRole("tab")).toBeNull();
+    authState.user = { id: "reader", is_superuser: false };
+    authState.loading = false;
+    view.rerender(<MemoryRouter><HomeView /></MemoryRouter>);
+    expect(await screen.findByRole("tab", { name: "journeys.research", selected: true })).toBeVisible();
+  });
+
+  it("keeps an explicit physician link even with a researcher preference", async () => {
+    saveHomeReading("reader", "research");
+    authState.user = { id: "reader", is_superuser: false };
+    renderView("/?mode=physician");
+    expect(await screen.findByRole("tab", { name: "journeys.physician", selected: true })).toBeVisible();
+  });
+
+  it("offers both readings if the account setting cannot be read", async () => {
+    authState.user = { id: "reader", is_superuser: false };
+    vi.spyOn(localStorage, "getItem").mockReturnValueOnce("unknown");
+    renderView();
+    expect(screen.getByRole("alert")).toHaveTextContent("settings.home_reading_load_error");
+    fireEvent.click(screen.getByRole("link", { name: "journeys.physician" }));
+    expect(await screen.findByRole("tab", { name: "journeys.physician", selected: true })).toBeVisible();
+  });
+
+  it.each(["utm_source=analgesia", "lang=fr"])("still applies the home setting with %s", async (query) => {
+    renderView("/?" + query);
+    expect(await screen.findByRole("tab", { name: "journeys.physician", selected: true })).toBeVisible();
+    fireEvent.click(screen.getByRole("tab", { name: "journeys.research" }));
+    expect(screen.getByRole("tab", { name: "journeys.research", selected: true })).toBeVisible();
+  });
+
+  it.each(["goal=graph&first=need", "area=fibromyalgia"])("opens the clinical list from an old physician switch with %s", async (origin) => {
+    const { slug, entity } = studyTopics()[0];
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+      items: [{ slug, id: entity, status: "confirmed", created_at: "", updated_at: "" }],
+      total: 1, limit: 1, offset: 0,
+    });
+    const { container } = renderView("/?topic=fibromyalgia&" + origin + "&mode=physician");
+    expect(await screen.findByRole("heading", { name: "Fibromyalgia" })).toBeVisible();
+    expect(container.querySelector("[data-question]")).toHaveAttribute("data-question", "consultation-08");
+  });
+
+  it.each(["catalog=migraine", "q=ab"])("stays in research after clearing %s", async (query) => {
+    const { slug, entity } = studyTopics()[0];
+    vi.mocked(entitiesApi.listEntities).mockResolvedValue({
+      items: [{ slug, id: entity, status: "confirmed", created_at: "", updated_at: "" }],
+      total: 1, limit: 6, offset: 0,
+    });
+    renderView("/?" + query);
+    if (query.startsWith("catalog")) fireEvent.click(await screen.findByText(/physicianFind.browseMore/));
+    else fireEvent.click(await screen.findByRole("button", { name: "Clear search" }));
+    expect(await screen.findByText("Explore the knowledge graph")).toBeVisible();
+    expect(screen.getByRole("tab", { name: "journeys.research", selected: true })).toBeVisible();
+  });
+
+  it.each(["/?mode=research", "/?mode=physician"])("introduces needs before showing the complete catalogue in the current mode at %s", async (path) => {
     const studies = studyTopics();
     // Popularity differs from the compilation order, including a newer topic in the six.
     const favourites = studies.slice(-6);
@@ -91,7 +174,8 @@ describe("HomeView", () => {
       total: studies.length, limit: 6, offset: 0,
     });
     renderView(path);
-    const toggle = await screen.findByText(path === "/" ? /physicianFind.browseMore/ : /Detailed study catalogue/);
+    const research = path === "/?mode=research";
+    const toggle = await screen.findByText(research ? /physicianFind.browseMore/ : /Detailed study catalogue/);
     const panel = toggle.closest("details")!;
     expect(panel.open).toBe(false);
     expect(screen.getByText("By topic")).toBeVisible();
@@ -101,12 +185,12 @@ describe("HomeView", () => {
     expect(panel.open).toBe(true);
     const links = panel.querySelectorAll("a[href]");
     expect(links).toHaveLength(studies.length);
-    const displayed = path === "/" ? studies : [...studies].sort(
+    const displayed = research ? studies : [...studies].sort(
       (a, b) => studyPriority(a.slug).priority - studyPriority(b.slug).priority,
     );
     for (const [index, study] of displayed.entries()) {
       const link = links[index];
-      const target = path === "/" ? "/?topic=" + study.slug + "&catalog=&view=question"
+      const target = research ? "/?topic=" + study.slug + "&catalog=&view=question"
         : "/?mode=physician&topic=" + study.slug + "&catalog=";
       expect(link).toHaveAttribute("href", target);
       const label = studySubject(study.slug, "en")!;
@@ -121,8 +205,13 @@ describe("HomeView", () => {
       expect(within(panel).getByText(study.question.en)).toBeVisible();
     }
     fireEvent.click(toggle);
+    vi.mocked(getSuggestions).mockResolvedValue({ query: "migraine", suggestions: [] });
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "migraine" } });
-    expect(screen.queryByText(/physicianFind.browseMore/)).toBeNull();
+    await waitFor(() => expect(getSuggestions).toHaveBeenCalledWith("migraine", ["entity"], 12));
+    expect(screen.queryByText(/physicianFind.browseMore|Detailed study catalogue/)).toBeNull();
+    expect(screen.getByRole("tab", {
+      name: research ? "journeys.research" : "journeys.physician", selected: true,
+    })).toBeVisible();
   });
 
   it.each(["/", "/?mode=physician"])("filters all questions including popular topics and restores the catalogue at %s", async (path) => {
