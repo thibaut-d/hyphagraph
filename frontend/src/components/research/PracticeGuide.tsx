@@ -30,6 +30,13 @@ export function PracticeStart({ lang }: { lang: Language }) {
 }
 const decisionTerms: Record<string, string> = {
   'chronic-pain-opioid-mental-health-screening': 'souffrance psychique',
+  'chronic-pain-pharmacy-burnout': 'burnout burn-out pharmacien pharmacienne pharmacist fatigue',
+  'chronic-pain-benzodiazepine-withdrawal': 'BZD sevrage',
+  'chronic-pain-hypnotic-renewal': 'BZD hypnotique hypnotic',
+  'chronic-pain-opioid-benzodiazepine': 'BZD',
+  'chronic-pain-methadone-benzodiazepine': 'BZD',
+  'fibromyalgia-short-term-hypnotics': 'BZD',
+  'chronic-pain-hepatitis-c-access': 'VHC HCV',
   'chronic-pain-pharmacy-stigma': 'stigmatisation stigma',
   'chronic-pain-cannabis-vomiting': 'cannabinoïde',
   'chronic-pain-opioid-access-africa': 'analgésiques',
@@ -66,7 +73,7 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-child-vr-blood-draw': 'enfant child children casque réalité virtuelle virtual reality VR',
   'chronic-pain-cancer-spinal-emergency':
     'urgence douleur faiblesse jambes membres emergency leg limb weakness',
-  'chronic-pain-pomi-settings': 'mésusage misuse cancer POMI5F',
+  'chronic-pain-pomi-settings': 'mésusage misuse cancer POMI5F ville',
   'chronic-pain-cancer-flare-timing':
     'ADP BTcP accès paroxystique fin de dose end of dose douleur de fond background pain',
   'chronic-pain-cancer-transmucosal-fentanyl': 'ADP BTcP',

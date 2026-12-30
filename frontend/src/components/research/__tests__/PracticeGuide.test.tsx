@@ -803,6 +803,47 @@ describe('Clinical decisions', () => {
     expect(searchIds(cancer, lang, 'migraine')).toEqual([]);
   });
 
+  it.each(['fr', 'en'] as const)('distinguishes benzodiazepine withdrawal, renewal and co-prescription in %s', (lang) => {
+    const fr = lang === 'fr';
+    const rebound = 'chronic-pain-benzodiazepine-withdrawal';
+    const renewal = 'chronic-pain-hypnotic-renewal';
+    const methadone = 'chronic-pain-methadone-benzodiazepine';
+    const oxycodone = 'chronic-pain-opioid-benzodiazepine';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (term: string) => searchIds(term, lang, theme);
+      expect(match(fr ? 'sevrage BZD' : 'BZD withdrawal')).toEqual([rebound]);
+      expect(match(fr ? 'benzodiazépines sevrage' : 'benzodiazepine withdrawal')).toEqual([rebound]);
+      if (!fr) {
+        expect(match('stopping benzodiazepines')).toEqual([renewal]);
+        expect(match('BZD withdrawal insomnia')).toEqual([rebound]);
+      }
+      expect(match(fr ? 'insomnie rebond' : 'rebound insomnia')).toEqual([rebound]);
+      expect(match(fr ? 'somnifère renouvellement' : 'sleeping pill renewal')).toEqual([renewal]);
+      expect(match(fr ? 'renouvellement BZD' : 'BZD renewal')).toEqual([renewal]);
+      expect(match(fr ? 'renouvellement hypnotique' : 'hypnotic renewal')).toEqual([renewal]);
+      expect(match(fr ? 'méthadone BZD' : 'methadone BZD')).toEqual([methadone]);
+      expect(match('oxycodone BZD')).toEqual([oxycodone]);
+      expect(match(fr ? 'opioïdes BZD' : 'opioid BZD')).toEqual(
+        fr ? [oxycodone, methadone] : [methadone, oxycodone],
+      );
+    }
+  });
+
+  it.each(['fr', 'en'] as const)('finds hepatitis C care, staff burnout and primary care POMI in %s', (lang) => {
+    const fr = lang === 'fr';
+    const treatment = 'chronic-pain-hepatitis-c-access';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (term: string) => searchIds(term, lang, theme);
+      expect(match(fr ? 'VHC' : 'HCV')).toEqual([treatment]);
+      expect(match('FANTASIO')).toEqual([treatment]);
+      expect(match(fr ? 'hépatite C substitution' : 'hepatitis C opioid')).toEqual([treatment]);
+      expect(match(fr ? 'pharmacie épuisement' : 'pharmacy burnout')).toEqual(['chronic-pain-pharmacy-burnout']);
+      expect(match(fr ? 'burn-out pharmacie' : 'pharmacist stress')).toEqual(['chronic-pain-pharmacy-burnout']);
+      expect(match(fr ? 'fatigue pharmacien' : 'pharmacist fatigue')).toEqual(['chronic-pain-pharmacy-burnout']);
+      expect(match(fr ? 'POMI en ville' : 'primary care POMI')).toEqual(['chronic-pain-pomi-settings']);
+    }
+  });
+
   it.each(['fr', 'en'] as const)('keeps the explicit cancer scope of fentanyl decisions in %s', (lang) => {
     const fr = lang === 'fr';
     const outside = 'chronic-pain-noncancer-fentanyl';

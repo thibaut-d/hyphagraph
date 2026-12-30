@@ -21144,6 +21144,209 @@
       "studies": [],
       "date": "2026-12-30",
       "revision": "f62f3efb739cdc71d3f1aff8baf28a119064448a5dd7604fa65730d94a4095c6"
+    },
+    {
+      "id": "chronic-pain-pharmacy-burnout",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Un salarié en pharmacie est fatigué et a mal au dos. Un score de stress élevé suffit-il à conclure à un épuisement professionnel ?",
+        "en": "A pharmacy employee reports fatigue and back pain. Is a high stress score enough to diagnose burnout?"
+      },
+      "answer": {
+        "fr": "Non. Ces signes peuvent avoir plusieurs causes. Explorer la douleur et le sommeil, rechercher une anxiété ou une dépression et évaluer le risque suicidaire.",
+        "en": "No. These symptoms can have several causes. Explore pain and sleep, check for anxiety or depression and assess suicide risk."
+      },
+      "action": {
+        "fr": "Demander ce qui a changé dans la charge de travail et quelles tâches sont devenues difficiles. Avec l’accord de la personne, contacter le médecin du travail.",
+        "en": "Ask what has changed in the workload and which tasks have become difficult. With the person’s consent, contact the occupational physician."
+      },
+      "caution": {
+        "fr": "Dans deux analyses en officine en France, 417 personnes sur 1 272 atteignaient le seuil de stress retenu et 139 sur 1 322 les critères d’épuisement sévère du questionnaire. Ces mesures diffèrent et ne suffisent pas à poser un diagnostic individuel.",
+        "en": "In two analyses of French community pharmacy staff, 417 of 1,272 met the study threshold for work stress and 139 of 1,322 met the questionnaire criteria for severe burnout. These are different measures. Neither establishes an individual diagnosis."
+      },
+      "sources": [
+        {
+          "title": "HAS · Repérage et prise en charge cliniques du syndrome d’épuisement professionnel ou burnout",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2017-05/dir56/fiche_memo_burnout.pdf#page=2",
+          "edition": "2025",
+          "locator": {
+            "fr": "p. 2, manifestations physiques et démarche diagnostique. p. 4, repérage, questionnaires et lien avec le médecin du travail",
+            "en": "pp. 2 and 4, physical symptoms, diagnostic assessment, limits of questionnaires and contact with the occupational physician"
+          }
+        },
+        {
+          "title": "PeerJ · Work-related stress in French community pharmacies · PMID 29085764",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5660873/",
+          "edition": "2017",
+          "locator": {
+            "fr": "Méthodes, protocole de l’enquête. Résultats, stress au travail, seuil de 70 sur 100",
+            "en": "Methods, Survey protocol. Results, Work-related stress, threshold of 70 out of 100"
+          }
+        },
+        {
+          "title": "PLOS ONE · Burnout in French community pharmacies · PMID 28800612",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182956",
+          "edition": "2017",
+          "locator": {
+            "fr": "Résultats, syndrome d’épuisement professionnel, forme sévère sur les trois dimensions du questionnaire de Maslach",
+            "en": "Results, Burnout syndrome, severe category across all three dimensions of the Maslach Burnout Inventory"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "7c09a9eca250fa5a029fc45d534362991c37f314a22641ebc7db40b6b5a1d0ea"
+    },
+    {
+      "id": "chronic-pain-hypnotic-renewal",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Après 65 ans, comment parler de l’arrêt d’une benzodiazépine prise chaque soir depuis plusieurs mois pour dormir ?",
+        "en": "How can I discuss stopping a benzodiazepine with someone over 65 who has taken it nightly for sleep for several months?"
+      },
+      "answer": {
+        "fr": "Lors du renouvellement, demander ce qui avait motivé la première prescription, ce que le somnifère apporte encore et ce que la personne redoute à l’arrêt.",
+        "en": "At renewal, ask what prompted the first prescription, how the sleeping pill helps today and what concerns the person has about stopping."
+      },
+      "action": {
+        "fr": "Discuter du risque de dépendance et proposer une diminution progressive. Choisir le rythme ensemble, sans arrêt brutal. Une réduction de dose est déjà un progrès.",
+        "en": "Discuss dependence and offer a gradual taper. Agree on the pace together and avoid abrupt discontinuation. Even a dose reduction is progress."
+      },
+      "caution": {
+        "fr": "Dans 14 entretiens en médecine générale, des patients interprétaient les renouvellements successifs comme un gage de sécurité. Vérifier ce que la personne en a compris, sans présumer de ses attentes.",
+        "en": "In 14 primary care interviews, some patients saw repeat prescriptions as reassurance about safety. Check what renewals have meant to this person without assuming what they want."
+      },
+      "sources": [
+        {
+          "title": "HAS · Arrêt des benzodiazépines et médicaments apparentés en ambulatoire",
+          "edition": "2015-06",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2015-06/fiche_memo_arret_benzodiazepines_pour_mel_2015_06_16.pdf#page=2",
+          "locator": {
+            "fr": "P. 1–2 · Arrêt progressif, réduction de dose, renouvellement, prise quotidienne de plus de 30 jours et choix du rythme",
+            "en": "Pages 1–2 · Gradual withdrawal, dose reduction, renewal, daily use beyond 30 days and choice of pace"
+          }
+        },
+        {
+          "title": "Laporte et al. · Representations concerning long-term use of benzodiazepine hypnotics",
+          "edition": "2015-12-24",
+          "url": "https://www.itmedicalteam.pl/articles/representations-concerning-longterm-use-of-benzodiazepines-hypnotics-by-patients-over-65-treated-in-general-practice-a-qualitative.pdf#page=1",
+          "locator": {
+            "fr": "Résumé, résultats · Quatorze entretiens, événement initial, confort et interprétation du renouvellement",
+            "en": "Abstract, Results · Fourteen interviews, initial event, comfort and meaning of repeat prescriptions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "bfb66c2adb1bef2d985a275fd8f529e5bf50113317614ea8a9a10e57cda9af57"
+    },
+    {
+      "id": "chronic-pain-benzodiazepine-withdrawal",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Après la dernière prise de benzodiazépine chez l’adulte, que faire si l’insomnie réapparaît ?",
+        "en": "What if insomnia returns after an adult takes the last dose of a benzodiazepine?"
+      },
+      "answer": {
+        "fr": "Confusion, hallucinations, altération de la vigilance, convulsions ou coma nécessitent une hospitalisation en urgence. Sans signe de gravité, envisager un rebond d’insomnie et accompagner la personne sans reprendre le médicament.",
+        "en": "Confusion, hallucinations, impaired alertness, seizures or coma require emergency hospital care. If symptoms are mild, consider rebound insomnia and support the person without restarting the medicine."
+      },
+      "action": {
+        "fr": "Proposer une consultation trois à sept jours après la dernière prise, puis un suivi particulièrement attentif pendant les six premiers mois.",
+        "en": "Offer a review three to seven days after the last dose, then close follow-up, especially during the first six months."
+      },
+      "caution": {
+        "fr": "Réévaluer le diagnostic si les troubles persistent ou s’intensifient. Cette conduite concerne l’arrêt complet après une diminution progressive. Pendant la réduction, le prescripteur peut devoir ralentir le rythme.",
+        "en": "Reassess the diagnosis if symptoms persist or worsen. This advice applies after completing a gradual taper. During the taper, the prescriber may need to slow the pace."
+      },
+      "sources": [
+        {
+          "title": "HAS · Arrêt des benzodiazépines et médicaments apparentés en ambulatoire",
+          "edition": "2015-06",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2015-06/fiche_memo_arret_benzodiazepines_pour_mel_2015_06_16.pdf#page=4",
+          "locator": {
+            "fr": "P. 4–5 · Suivi après l’arrêt et prise en charge des signes de sevrage selon leur gravité et le moment de leur survenue",
+            "en": "Pages 4–5 · Follow-up after stopping and response to withdrawal symptoms according to severity and timing"
+          }
+        },
+        {
+          "title": "Benzodiazepine dependence · Focus on withdrawal syndrome, PMID 19900604",
+          "edition": "2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19900604/#abstract",
+          "locator": {
+            "fr": "Résumé · Dépendance et besoin d’accompagnement lors de l’arrêt",
+            "en": "Abstract · Dependence and need for support during withdrawal"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "e0aa4f84ce18b3e6b08851b9bc4a55d2a2402c3e08b84d37a271c3cac17becc9"
+    },
+    {
+      "id": "chronic-pain-hepatitis-c-access",
+      "area": "chronic-pain",
+      "need": "refer",
+      "question": {
+        "fr": "Hépatite C chronique confirmée chez un adulte qui s’injecte des drogues. Faut-il attendre une prise régulière du traitement de substitution aux opioïdes ?",
+        "en": "Should an adult with confirmed chronic hepatitis C who injects drugs wait until opioid agonist treatment is regular?"
+      },
+      "answer": {
+        "fr": "Non. Proposer le traitement antiviral selon les recommandations générales, y compris si les injections continuent ou si la personne ne prend pas de traitement de substitution.",
+        "en": "No. Offer antiviral treatment under the usual recommendations, including when the person still injects drugs or is not receiving opioid agonist treatment."
+      },
+      "action": {
+        "fr": "Discuter avec elle des obstacles aux soins, de la transmission, de la consommation d’alcool et des moyens de réduire le risque de réinfection.",
+        "en": "Discuss barriers to care, transmission, alcohol use and ways to reduce the risk of reinfection."
+      },
+      "caution": {
+        "fr": "Les analyses françaises FANTASIO portent sur l’accès au traitement. Une association entre délivrances de substitution et début des antiviraux ne définit aucun seuil d’admission et ne mesure pas la guérison.",
+        "en": "The French FANTASIO analyses examined access to treatment. An association between opioid agonist dispensing and starting antivirals does not define an eligibility threshold or measure cure."
+      },
+      "sources": [
+        {
+          "title": "HAS · Recommandations de prise en charge des personnes infectées par le virus de l’hépatite C",
+          "edition": "2024-01-11",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-09/recommandations_vhc_2023_09_21.pdf#page=20",
+          "locator": {
+            "fr": "P. 20 · Usagers de drogues par voie intraveineuse, accès au traitement et éducation avant traitement, grade A",
+            "en": "Page 20 · People who inject drugs, treatment access and education before treatment, grade A"
+          }
+        },
+        {
+          "title": "ANRS FANTASIO · Opioid agonist therapy and antiviral uptake, PMID 36303159",
+          "edition": "2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36303159/#abstract",
+          "locator": {
+            "fr": "Résumé, méthodes et résultats · Jours couverts sur six mois et initiation des antiviraux à action directe",
+            "en": "Abstract, Methods and Results · Days covered over six months and direct-acting antiviral initiation"
+          }
+        },
+        {
+          "title": "ANRS FANTASIO · HCV treatment uptake in women, PMID 31129024",
+          "edition": "2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31129024/#abstract",
+          "locator": {
+            "fr": "Résumé, résultats · Différences d’accès selon le sexe dans deux périodes de traitement",
+            "en": "Abstract, Results · Differences in uptake by sex in two treatment periods"
+          }
+        },
+        {
+          "title": "ANRS FANTASIO · Alcohol use disorder and hepatitis C treatment, PMID 31595554",
+          "edition": "2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31595554/#abstract",
+          "locator": {
+            "fr": "Résumé, résultats · Accès selon la présence d’un trouble de l’usage de l’alcool et sa prise en charge médicamenteuse",
+            "en": "Abstract, Results · Uptake by alcohol use disorder status and related medication"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "6e49058f8bb4e4cebf5d4d6f793771b25afa104627caae149e5e6777930237f0"
     }
   ]
 }
