@@ -205,8 +205,8 @@ describe("InferenceBlock", () => {
       </BrowserRouter>,
     );
     expect(screen.getByText("Including subtypes and subgroups")).toBeInTheDocument();
-    expect(screen.getByText(/low-back-pain itself/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "acute-low-back-pain (subtype)" })).toHaveAttribute(
+    expect(screen.getByText(/low back pain itself/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "acute low back pain (subtype)" })).toHaveAttribute(
       "href", "/entities/acute-low-back-pain",
     );
     expect(screen.getByText("0 supporting · 0 null · 1 contradicting")).toBeInTheDocument();

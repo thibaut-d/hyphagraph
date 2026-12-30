@@ -74,10 +74,10 @@ describe("InferenceBlock progressive rendering", () => {
 
   it("always shows contradicting and disputed claims, then the first 25 others", () => {
     renderBlock(claims);
-    expect(screen.getByText(/drug-40/)).toBeInTheDocument();
-    expect(screen.getByText(/drug-55/)).toBeInTheDocument();
+    expect(screen.getByText(/drug 40/)).toBeInTheDocument();
+    expect(screen.getByText(/drug 55/)).toBeInTheDocument();
     expect(claimCards()).toHaveLength(2 + 25);
-    expect(screen.queryByText(/drug-30 /)).not.toBeInTheDocument();
+    expect(screen.queryByText(/drug 30 /)).not.toBeInTheDocument();
     expect(screen.getByText(/lean towards contradiction or are disputed/)).toBeInTheDocument();
     expect(screen.getByText("Contradicting or disputed claims")).toBeInTheDocument();
   });

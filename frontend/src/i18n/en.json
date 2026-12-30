@@ -1993,7 +1993,7 @@
     "direction": {
       "supports": "Supports",
       "contradicts": "Contradicts",
-      "neutral": "No significant effect"
+      "neutral": "Neutral finding"
     },
     "context_not_counted": "Context ({{kind}}), not counted",
     "within_group": "Change within one group, half weight",
@@ -2480,11 +2480,11 @@
     "reading_contradicts": "The findings contradict this claim.",
     "reading_mixed": "The findings are mixed, null or too balanced to support a strong reading.",
     "reading_none": "No finding yet: only context statements mention this claim.",
-    "findings_chip": "{{supporting}} supporting · {{neutral}} null · {{contradicting}} contradicting",
+    "findings_chip": "{{supporting}} supporting · {{neutral}} neutral · {{contradicting}} contradicting",
     "sources_chip": "{{count}} source(s)",
     "context_chip": "{{count}} context statement(s), not counted",
     "computed_reading_description": "Each claim adds up the findings of every source that reports it, weighted by source reliability. Introduction and method statements are shown but not counted. It is a computed reading of the evidence, not an unquestionable conclusion.",
-    "legend_text": "Read these metrics together: the score (from -1 to +1) shows whether the findings support (+1), find no effect (0) or contradict (-1) the claim; confidence grows with the amount of reliable evidence; disagreement highlights findings that point in opposite directions.",
+    "legend_text": "A score of +1 means the findings support the claim and −1 means they contradict it. At 0, findings may be neutral or cancel each other out. The score does not measure effect size. Confidence reflects the weight of evidence. Disagreement indicates opposing findings.",
     "limitation": {
       "context_statements": "{{count}} statement(s) from introductions or methods are listed but not counted in the score.",
       "review_overlap": "Pooling reduces the risk of counting the same studies more than once. {{summary}}."
@@ -2559,11 +2559,11 @@
       "beneficial": "Beneficial",
       "unfavourable": "Unfavourable",
       "uncertain": "Uncertain",
-      "no_effect": "No effect found",
+      "inconclusive": "Inconclusive findings",
       "none": "No result",
       "harm_more": "More adverse effects",
-      "harm_no_excess": "No excess of adverse effects",
-      "harm_no_difference": "No difference"
+      "harm_excess_unconfirmed": "Excess risk not established",
+      "harm_inconclusive": "Change in risk uncertain"
     },
     "studies_one": "{{count}} study",
     "studies_other": "{{count}} studies",
