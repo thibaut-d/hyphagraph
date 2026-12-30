@@ -53,6 +53,12 @@
 .article p {
   margin: 6px 0 18px;
 }
+.points {
+  padding-inline-start: 1.25em;
+}
+.points li + li {
+  margin-top: 0.6em;
+}
 .article h3 {
   font-size: 17px;
 }

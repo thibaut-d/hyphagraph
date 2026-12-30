@@ -49,6 +49,9 @@ const decisionTerms: Record<string, string> = {
   'chronic-pain-opioid-taper-failure': 'échec diminution failed taper failure',
   'chronic-pain-methadone-restart': 'MSO TSO interruption interrupted',
   'chronic-pain-medical-cannabis': 'cannabis thérapeutique medicinal cannabis',
+  'fibromyalgia-cannabis-cbd': 'cannabis médical medical cannabis cannabis thérapeutique medicinal cannabis',
+  'chronic-pain-cannabis-access':
+    'cannabis thérapeutique medicinal cannabis expérimentation pilot Authier Véran décrets remboursement reimbursement Suisse Switzerland Allemagne Germany Angleterre England',
   'chronic-pain-cbd-interactions': 'fainting',
   'chronic-pain-opioid-suicide-risk':
     'risque suicidaire suicide risk suicidal thoughts idées suicidaires renouvellement renewal',
@@ -596,8 +599,27 @@ export function PracticeMatches({
   );
 }
 
+function questionLinks(items: Card[], lang: Language, label?: string) {
+  const Container = label ? 'nav' : 'div';
+  return items.length > 0 && (
+    <Container className={styles.panel} aria-label={label}>
+      {items.map((item) => (
+        <Link key={item.id} className={styles.row} to={practicePath(item.area, item.id)}>
+          <span>{item.question[lang]}</span>
+          <Next />
+        </Link>
+      ))}
+    </Container>
+  );
+}
+
 function Answer({ card, lang }: { card: Card; lang: Language }) {
   const fr = lang === 'fr';
+  const related = card.related?.map((id) => {
+    const target = data.readings.find((reading) => reading.id === id);
+    if (!target) throw new Error('Unknown related clinical question: ' + id);
+    return target;
+  });
   const { date } = practiceRecord(card, data.date);
   const mobile = useMediaQuery(useTheme().breakpoints.down('sm'));
   const action = (
@@ -615,6 +637,15 @@ function Answer({ card, lang }: { card: Card; lang: Language }) {
         <p>{card.caution[lang]}</p>
       </div>
       {mobile && action}
+      {card.sections?.map(({ heading, items }) => (
+        <section key={heading.en}>
+          <h3>{heading[lang]}</h3>
+          <ul className={css.points}>
+            {items.map((item) => <li key={item.en}>{item[lang]}</li>)}
+          </ul>
+        </section>
+      ))}
+      {related && questionLinks(related, lang, fr ? 'Questions liées' : 'Related questions')}
       <h3>{fr ? 'Textes de référence' : 'Source documents'}</h3>
       {card.sources.map((s) => (
         <a
@@ -702,21 +733,6 @@ export default function PracticeGuide({
       <Next fontSize="small" />
     </span>
   );
-  const links = (items: Card[]) =>
-    items.length > 0 && (
-      <div className={styles.panel}>
-        {items.map((c) => (
-          <Link
-            key={c.id}
-            className={styles.row}
-            to={practicePath(c.area, c.id, need ? 'need' : undefined)}
-          >
-            <span>{c.question[lang]}</span>
-            <Next />
-          </Link>
-        ))}
-      </div>
-    );
   const related =
     card?.studies.map((slug: string) => studyTopics().find((s) => s.slug === slug)!) ?? [];
   const more = exercise
@@ -778,13 +794,13 @@ export default function PracticeGuide({
                       ? 'Adapter à la situation du patient'
                       : 'Adjust to the patient’s circumstances'}
                   </h3>
-                  {links(more.filter((c) => c.need === 'adapt'))}
+                  {questionLinks(more.filter((c) => c.need === 'adapt'), lang)}
                 </div>
                 <div>
                   <h3 className={css.sub} ref={typeRef} tabIndex={-1}>
                     {fr ? 'Choisir le type d’exercice' : 'Choose a type of exercise'}
                   </h3>
-                  {links(more.filter((c) => c.need === 'treat'))}
+                  {questionLinks(more.filter((c) => c.need === 'treat'), lang)}
                 </div>
               </div>
             )}
