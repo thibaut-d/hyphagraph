@@ -3121,8 +3121,8 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
     scientifique, les lauréats et les experts cités, seules les publications sur la douleur le sont (1 705 notices
     écartées à ce titre, `offtopic.json`). 727 notices homonymes non tranchées (`review.csv`) ne sont pas importées.
     Le conseil scientifique vient d'une copie archivée du 6 mars 2026: le site actuel ne publie plus ses noms.
-- [ ] FA-2 Extraire et admettre les relations de ces sources par lots, avec aperçu annulé, sauvegarde et relecture.
-  - Owner: Claude Code, session Authier | Status: in progress | Claimed: 2026-12-30
+- [x] FA-2 Extraire et admettre les relations de ces sources par lots, avec aperçu annulé, sauvegarde et relecture.
+  - Owner: Claude Code, session Authier | Status: done | Claimed: 2026-12-30 | Done: 2026-12-30
   - 1 602 sources à résumé réparties en 56 lots (`.temp/pain-ma/FA/groups.json`). Les 182 sources sans résumé
     PubMed restent référencées sans relation.
   - Vague 1 (g01–g08, 238 sources, dont 226 porteuses d'au moins une relation): **964 relations admises**, 0 en attente, 0 archivée. Sauvegarde
@@ -3159,6 +3159,22 @@ les experts cités. Identité prouvée par prénom, affiliation ou coauteurs. É
     relation**; les 147 autres sont des protocoles, revues narratives, consensus sans recommandation
     chiffrée et articles de méthode, chacun avec un report motivé dans `disposition-g<NN>.csv`.
     Le chiffre « 237 » annoncé pour la vague 1 était faux: 238 sources traitées, 226 porteuses.
+  - Vague 6 (g41–g48, 223 sources): **866 relations admises**, 0 en attente, 0 archivée. Sauvegarde
+    `pre-fa2-w6`, aperçu annulé avant admission. 866/866 en base, 128/128 par l'API sur 32 sources
+    tirées au sort, 1 246 extractions approuvées toutes porteuses de leur passage, aucune relation
+    écartée au tri.
+  - Vague 7 (g49–g56, 227 sources): **754 relations admises**, 0 en attente, 0 archivée. Sauvegarde
+    `hyphagraph-20261230T014629Z-pre-fa2-w7.dump`, aperçu annulé avant admission. 754/754 en base,
+    97/97 par l'API sur 32 sources tirées au sort, aucune relation écartée au tri.
+  - **Total des 56 lots: 6 315 relations courantes sur 1 379 des 1 602 sources à résumé.** Les 223 sources
+    restantes sont des protocoles, revues narratives, consensus sans recommandation chiffrée, articles
+    de méthode et lettres de chimie: chacune porte un report motivé dans son `disposition-g<NN>.csv`.
+    9 696 extractions approuvées sur l'ensemble du corpus, toutes porteuses de leur passage cité.
+    Graphe public après la dernière vague: 34 966 relations courantes. `rename.json` compte
+    161 harmonisations de slugs.
+  - Contradictions chiffrées rencontrées dans les sources (estimation hors de son propre intervalle,
+    pourcentages incohérents, dénominateurs divergents entre deux articles du même essai): laissées
+    hors du graphe avec les valeurs concurrentes consignées dans les reports, conformément au brief.
   - À revoir après coup: encodage hétérogène de l'antagonisme entre médicaments entre g01 (`interacts_with`)
     et g02 (`treats` avec polarité). La règle est fixée dans le brief depuis g05; g01 et g02 restent à aligner.
 
