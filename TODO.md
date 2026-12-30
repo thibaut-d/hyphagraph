@@ -2848,6 +2848,10 @@ Repères dans `frontend/src/components/research/studySelections.json` à
   Dossier préparé le 30/12 (Claude) : 629 = bras d'intervention des 8 essais,
   1 247 avec les témoins ; écart expliqué. Passage en favorable proposé,
   figure 3 non relue. Appliqué le 30/12 (révision 421c02fa) : favorable.
+  Figure 3 relue le 30/12 (PMC8775656, g003) : 8 essais, 629 traités et
+  618 témoins, soit 1 247 (l'article écrit 1 246 au § 3.3.1, écart d'un
+  patient) ; g −0,37 [−0,64 ; −0,11], p ≈ 0,006 recalculé. Aucun texte
+  public à changer.
 - [x] JAN-REV-04 · Lignes 454 et 488, PMID 35345623 et 35010319.
   Les deux analyses incluent l'essai rétracté PMID 23328343. Conserver le
   lien vers l'avis PMID 38393296 hors sélection guidée, y compris à la
