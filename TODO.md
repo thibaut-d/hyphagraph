@@ -2861,10 +2861,17 @@ approuvées par Thibaut et appliquées le 30/12 sur algiagraph.com, sauvegarde
 `hyphagraph-20261230T174158Z-pre-jan-rev.dump`, registre
 `.temp/pain-ma/JAN-REV/register.json`.
 
-- [ ] JAN-REV-05 · Rejouer la sélection. Les lignes 24, 144, 368, 454 et 488
+- [x] JAN-REV-05 · Rejouer la sélection. Les lignes 24, 144, 368, 454 et 488
   de `studySelections.json` épinglent encore les anciennes révisions
   (d09084f7, e24a3423, be8a2e20, 7f069635, 34311fe3). Réécrire les limites
   de la ligne 368 : l'écart graphe/article a disparu. Puis déployer.
+  Fait le 30/12 : `f3dbc305` (branche `claude/jan-rev-replay`, sur `b4c3c987`),
+  `demo-20261230-183521`, en ligne à 19 h 36 Paris. Cinq épinglages,
+  limites des lignes 24 et 368, texte Médecin spondylarthrite et trois clés
+  d'`article_locations.json` (mêmes coordonnées). Vérifié en public : les
+  cinq paires affichent leur passage. Entre 18 h 41 et 19 h 36, ces paires
+  étaient périmées (révisions en base avant le déploiement). Échec préexistant
+  d'InferencesView (« steps of 100 rows »), identique sur `b4c3c987`.
 
 **Critères de passage.** Montrer l'origine IA sans validation humaine
 dès le premier écran et sur les copies. Lier chaque chiffre à sa population,
