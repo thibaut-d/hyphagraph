@@ -9923,5 +9923,77 @@
         "fields": ["first"]
       }
     ]
+  },
+  {
+    "entity": "309944fa-72d7-48a4-a5c4-6063f1342c61",
+    "slug": "mhealth-app-adherence",
+    "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+    "events": [
+      {
+        "commit": "49e5e6f3585080738e57e5375f69fd6b02c23949",
+        "at": "2026-12-30T17:46:44+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "a114f48e-f10f-4705-bafd-3ee1d7c43789",
+    "slug": "french-adult",
+    "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+    "events": [
+      {
+        "commit": "49e5e6f3585080738e57e5375f69fd6b02c23949",
+        "at": "2026-12-30T17:46:44+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "4c3c89b2-837a-4302-9e8f-7d709760ef04",
+    "slug": "strong-opioids",
+    "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+    "events": [
+      {
+        "commit": "49e5e6f3585080738e57e5375f69fd6b02c23949",
+        "at": "2026-12-30T17:46:44+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "e7ae7c58-8088-42e0-bf6f-b3d487725702",
+    "slug": "children",
+    "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+    "events": [
+      {
+        "commit": "49e5e6f3585080738e57e5375f69fd6b02c23949",
+        "at": "2026-12-30T17:46:44+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "53d87b7a-a306-4e8f-aa5a-17e62076dd9b",
+    "slug": "alzheimers-disease-and-related-dementias",
+    "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+    "events": [
+      {
+        "commit": "49e5e6f3585080738e57e5375f69fd6b02c23949",
+        "at": "2026-12-30T17:46:44+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "45bf0b6b-d6f2-43ca-aef2-1825d8e1993a",
+    "slug": "rheumatic-diseases",
+    "compilation": "136016ec069141a036a3388421ad70d33c68e7e24b3203f494afa32bd8873b6a",
+    "events": [
+      {
+        "commit": "49e5e6f3585080738e57e5375f69fd6b02c23949",
+        "at": "2026-12-30T17:46:44+01:00",
+        "fields": ["first"]
+      }
+    ]
   }
 ]
