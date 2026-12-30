@@ -48,6 +48,7 @@ const decisionTerms: Record<string, string> = {
 
   'chronic-pain-opioid-overdose': 'surdosage intoxication poisoning',
   'chronic-pain-cancer-opioid-overdose': 'surdosage intoxication poisoning',
+  'chronic-pain-chemotherapy-numbness': 'engourdis numbness',
   'chronic-pain-cancer-neuropathy-prevention': 'prévention prevention neurotoxicité neurotoxicity',
   'chronic-pain-qolibri-evidence': 'remboursement reimbursement',
   'chronic-pain-tramadol-withdrawal': 'arrêter stopping tinnitus',
@@ -311,7 +312,12 @@ export function PracticeMatches({
   const intent = observation
     ? care.replace(painfulCare, 'douleur pendant un soin').replace(painfulProcedure, 'pain during care')
     : care;
-  const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(intent);
+  // Match "sans cancer" and "without cancer" as explicit scope exclusions.
+  const scopedIntent = intent.replace(
+    /\b(?:(?:sans|without) cancer|(?:hors|non) cancer(?:euses?|eux))\b/g,
+    'hors cancer',
+  );
+  const { phrase, sexualPain, requireUrinary } = qualifiedPhrase(scopedIntent);
   const carePain = carePainPhrase.test(phrase) || painfulCare.test(phrase);
   const painDuringCare = /\bpain during care\b/.test(phrase) || painfulProcedure.test(phrase);
   const generalCare = [carePainPhrase, painfulCare, painfulProcedure].some(
@@ -450,6 +456,11 @@ export function PracticeMatches({
     ];
     // Unqualified opioid screening asks about misuse. Keep urine tests for specific queries.
     if (opioidScreening && !/\b(?:mesusage|misuse)\b/.test(subject)) return false;
+    // A survey statistic in a caveat does not explain the test or assess misuse.
+    if (
+      (tokens.includes('pomi') || (misuse && nonCancer)) &&
+      !/\b(?:pomi|misuse|mesusage)\b/.test(normal([subject, c.answer[lang]].join(' ')))
+    ) return false;
     // A bibliography alone can mention opioids for a different poisoning.
     if (opioidPoisoning && !normal([title, ...body].join(' ')).split(' ').some((w) => matchesWord(opioidPoisoning, w)))
       return false;
@@ -535,6 +546,9 @@ export function PracticeMatches({
       // Gestational dating alone does not describe migraine linked to periods.
       if (menstrualMigraine) eligible = eligible.replace(/\bfrom the last menstrual period\b/g, '');
       if (pregnancy) eligible = eligible.replace(/\b(?:hors grossesse|not pregnant)\b/g, '');
+      // A disclaimer that excludes patches cannot answer a patch question.
+      if (patch)
+        eligible = eligible.replace(/\b(?:ne s applique pas aux patchs|does not address patches)\b/g, '');
       // “Hors indication” and a separate mention of cancer do not mean “hors cancer”.
       if (cancerScope) {
         if (nonCancer) {

@@ -20888,6 +20888,262 @@
       "studies": [],
       "date": "2026-12-30",
       "revision": "9174912071082041dfc66db384ff4a4577c776122b3ad20e7c6040674381c7c3"
+    },
+    {
+      "id": "chronic-pain-sickle-cell-daily-life",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Un adulte atteint de drépanocytose poursuit son travail ou ses études. Comment repérer les difficultés entre les crises douloureuses ?",
+        "en": "An adult with sickle cell disease is still in work or studying. How can I identify difficulties between pain crises?"
+      },
+      "answer": {
+        "fr": "Continuer à travailler ou à étudier ne suffit pas à écarter des difficultés. Demander ce que la maladie a changé dans l’activité, les relations et les loisirs.",
+        "en": "Staying in work or education does not rule out difficulties. Ask how the disease has affected the person’s work or studies, relationships and leisure activities."
+      },
+      "action": {
+        "fr": "Rechercher des absences répétées ou des tâches devenues difficiles. Si le poste de travail semble inadapté, discuter avec la personne d’un contact avec le médecin du travail.",
+        "en": "Ask about repeated absences and tasks that have become difficult. If the job seems poorly suited to the person’s needs, discuss contacting an occupational health physician."
+      },
+      "caution": {
+        "fr": "Dans l’enquête française PHEDRE, 643 personnes sur 863 signalaient des conséquences scolaires ou professionnelles de la drépanocytose. Ce chiffre regroupe adultes et mineurs. Il ne concerne pas uniquement les adultes en activité.",
+        "en": "In the French PHEDRE survey, 643 of 863 people reported an impact of sickle cell disease on school or work. This figure includes adults and children, not just working adults."
+      },
+      "sources": [
+        {
+          "title": "HAS · Syndromes drépanocytaires majeurs de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2010-04/ald_10_guide_drepano_adulte_web.pdf#page=70",
+          "edition": "2010",
+          "locator": {
+            "fr": "PNDS p. 70, § 3.11.2 · Absences, difficultés au travail et inadaptation du poste. P. 20, § 3.2 · Contact avec le médecin du travail",
+            "en": "National care protocol p. 70, section 3.11.2 · Absences and workplace difficulties. P. 20, section 3.2 · Contact with an occupational health physician"
+          }
+        },
+        {
+          "title": "Gerardin et al. · PHEDRE, PMID 33735176",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0248649",
+          "edition": "2021",
+          "locator": {
+            "fr": "Méthodes, retentissement perçu · Questions sur la vie sociale, les études et le travail. Résultats, « Subjective variables reported by patients » · 643 sur 863",
+            "en": "Methods, perceived impact · Questions about social life, education and work. Results, Subjective variables reported by patients · 643 of 863"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "f8139a0b45447895ab6a48ec5cd265360a41444ceb4775b3dddd03fcd636651f"
+    },
+    {
+      "id": "chronic-pain-early-opioid-refill",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Douleur chronique hors cancer chez l’adulte. Que vérifier devant une demande de renouvellement anticipé d’un antalgique opioïde ?",
+        "en": "What should I check when an adult with chronic non-cancer pain requests an early opioid refill?"
+      },
+      "answer": {
+        "fr": "En cas de suspicion de surdose, appeler immédiatement le 15 en France. Sinon, reprendre les quantités et les horaires réels des prises. Une demande anticipée ne suffit pas à diagnostiquer une addiction.",
+        "en": "If an overdose is suspected, call emergency services immediately (15 in France). Otherwise, review actual doses and timing. An early request alone cannot establish addiction."
+      },
+      "action": {
+        "fr": "Rechercher une douleur insuffisamment soulagée, des signes de manque ou un autre effet recherché. Réévaluer l’indication, les bénéfices et les risques avant tout renouvellement.",
+        "en": "Ask about inadequate pain relief, withdrawal symptoms or other effects the person seeks. Review the indication, benefits and risks before renewing the prescription."
+      },
+      "caution": {
+        "fr": "En centres français de douleur et d’addictologie, 422 des 951 participants ont répondu oui à au moins deux questions de repérage du mésusage (POMI-5F). Ce résultat ne mesure pas la fréquence des demandes anticipées.",
+        "en": "In French pain and addiction clinics, 422 of 951 participants answered yes to at least two questions on the POMI-5F misuse screening tool. This result does not measure how often early refills are requested."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=50",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 50, § 3.2.2 · Appel immédiat au SAMU en cas de suspicion de surdose",
+            "en": "P. 50, section 3.2.2 · Emergency call for suspected overdose"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=38",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 38–39, §§ 3.1.1.2 et 3.1.2.1 · Réévaluation avant renouvellement et critères de diagnostic du trouble de l’usage",
+            "en": "Pp. 38–39, sections 3.1.1.2 and 3.1.2.1 · Review before renewal and criteria for opioid use disorder"
+          }
+        },
+        {
+          "title": "OFMA · Questionnaire POMI-5F",
+          "url": "https://www.ofma.fr/wp-content/uploads/2022/04/R%C3%A9glette-POMI-V5.pdf#page=1",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 1, questions 1 à 3 · Quantité, fréquence et renouvellement anticipé. P. 2 · Raisons à explorer en cas de repérage positif",
+            "en": "P. 1, items 1–3 · Amount, frequency and early renewal. P. 2 · Possible explanations to explore after a positive screen"
+          }
+        },
+        {
+          "title": "Frontiers in Pharmacology · PMID 36133827",
+          "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2022.947006/full",
+          "edition": "2022",
+          "locator": {
+            "fr": "Méthodes, population · Douleur depuis au moins six mois, opioïdes depuis trois mois ou plus. Résultats, objectif principal et tableau 2 · Seuil de deux réponses positives",
+            "en": "Methods, study population · Pain for at least six months and opioids for at least three. Results, primary objective and Table 2 · Two or more positive answers"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "0778bd1d8e4e5d79f02cc5e546e2d0911bcea776c79051f1f51d2454e58a627c"
+    },
+    {
+      "id": "chronic-pain-noncancer-fentanyl",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte sous opioïde pour douleur chronique hors cancer, peut-on ajouter du fentanyl transmuqueux pour les pics de douleur ?",
+        "en": "Can I add transmucosal fentanyl for pain flares in an adult already taking an opioid for chronic non-cancer pain?"
+      },
+      "answer": {
+        "fr": "Non. Même si la personne prend déjà un opioïde, la HAS déconseille le fentanyl transmuqueux, absorbé par une muqueuse, dans la douleur chronique hors cancer. Cette indication n’est pas autorisée en France.",
+        "en": "No. Even if the person already takes an opioid, French guidance advises against transmucosal fentanyl for chronic non-cancer pain. This form is absorbed through a mucous membrane and is not authorised for this indication in France."
+      },
+      "action": {
+        "fr": "Préciser le rythme des pics et leur lien avec l’activité. Si la douleur augmente malgré un traitement stable, rechercher une évolution de la maladie, une perte d’effet ou une sensibilité accrue à la douleur provoquée par l’opioïde.",
+        "en": "Ask when flares occur and how they relate to activity. If pain worsens on stable treatment, assess for disease progression, reduced response or increased sensitivity to pain caused by the opioid."
+      },
+      "caution": {
+        "fr": "Les deux publications françaises de 2016 présentent les mêmes recommandations. Cette réponse concerne la forme transmuqueuse et ne s’applique pas aux patchs.",
+        "en": "The two French publications from 2016 report the same recommendations. This answer applies to transmucosal fentanyl and does not address patches."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=28",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 28–29, §§ 2.2.2.1–2 · Rythme des douleurs, absence d’autorisation du fentanyl transmuqueux hors cancer et aggravation sous traitement stable",
+            "en": "Pp. 28–29, sections 2.2.2.1–2 · Pain patterns, no authorisation for transmucosal fentanyl in chronic non-cancer pain and worsening pain on stable treatment"
+          }
+        },
+        {
+          "title": "SFETD · La Presse Médicale, PMID 27067628",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27067628/#abstract",
+          "edition": "2016",
+          "locator": {
+            "fr": "Résumé, résultats · Quinze recommandations sur les opioïdes forts, dont le fentanyl transmuqueux à action rapide",
+            "en": "Abstract, Results · Fifteen recommendations on strong opioids including rapid-onset transmucosal fentanyl"
+          }
+        },
+        {
+          "title": "SFETD · Douleurs, 17(3), p. 145–160",
+          "url": "https://www.sciencedirect.com/science/article/pii/S1624568716300415",
+          "edition": "2016",
+          "locator": {
+            "fr": "Résumé, résultats · Même consensus français sur les opioïdes forts hors cancer. DOI 10.1016/j.douler.2016.04.002",
+            "en": "Abstract, Results · Same French consensus on strong opioids for non-cancer pain. DOI 10.1016/j.douler.2016.04.002"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "ab0b95b63299a88e948a0fd0182fa9fe82e0137c50fcc332343c3912e26d127c"
+    },
+    {
+      "id": "chronic-pain-chemotherapy-numbness",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Sous chimiothérapie, un adulte sent moins bien ses pieds sans avoir mal. Faut-il attendre une douleur pour le signaler ?",
+        "en": "An adult on chemotherapy has numb feet but no pain. Should they wait for pain before reporting it?"
+      },
+      "answer": {
+        "fr": "Non. Signaler rapidement cet engourdissement à l’équipe d’oncologie. Demander si la personne sent le chaud, repère une blessure ou perd l’équilibre en marchant.",
+        "en": "No. Report the numbness promptly to the oncology team. Ask whether the person can feel heat, notice an injury or keep their balance when walking."
+      },
+      "action": {
+        "fr": "Inspecter les pieds chaque jour, porter des chaussures même à la maison et faire vérifier la température de l’eau avant la douche.",
+        "en": "Check the feet daily, wear shoes even indoors and have someone check the water temperature before showering."
+      },
+      "caution": {
+        "fr": "Une note de douleur à zéro peut masquer une perte de sensibilité. Une coupure ou une brûlure peut passer inaperçue.",
+        "en": "A pain score of zero can hide sensory loss. A cut or burn may go unnoticed."
+      },
+      "sources": [
+        {
+          "title": "National Cancer Institute · Nerve problems and cancer treatment",
+          "edition": "2020-01-15",
+          "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems",
+          "locator": {
+            "fr": "Nerfs sensitifs et signalement précoce. Prévention des chutes et des brûlures, protection des mains et des pieds",
+            "en": "Sensory nerves and early reporting. Prevent falls, take extra care in the kitchen and shower, protect your hands and feet"
+          }
+        },
+        {
+          "title": "Minimizing chemotherapy-induced peripheral neuropathy · PMID 26058312",
+          "edition": "2015",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26058312/#abstract",
+          "locator": {
+            "fr": "Résumé, Expert opinion · Limites de l’évaluation de la douleur seule et distinction entre douleur et engourdissement",
+            "en": "Abstract, Expert opinion · Limits of pain assessment alone and distinction between pain and numbness"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "7e69e87bb8754edb1fd6a32d1ab9da55f2b81366529d05332e0e4b48669ede90"
+    },
+    {
+      "id": "chronic-pain-codeine-cyp2d6",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Codéine chez l’adulte. Que change un résultat CYP2D6 déjà connu indiquant un métabolisme lent ou ultrarapide ?",
+        "en": "How does a known CYP2D6 poor or ultrarapid metabolizer result affect codeine prescribing in adults?"
+      },
+      "answer": {
+        "fr": "Pour un métaboliseur ultrarapide, le Codoliprane 500 mg/30 mg en gélule est contre-indiqué en France. Trop de morphine peut être produite, même à dose habituelle. Pour un métaboliseur lent, la codéine risque de peu soulager.",
+        "en": "In France, Codoliprane 500 mg/30 mg capsules are contraindicated in ultrarapid metabolizers. They may produce too much morphine even at usual doses. Poor metabolizers may get little pain relief from codeine."
+      },
+      "action": {
+        "fr": "Vérifier le compte rendu avant la prescription. Dans ces deux cas, le CPIC recommande d’éviter la codéine. Si un opioïde est justifié, envisager une autre option que le tramadol.",
+        "en": "Check the report before prescribing. CPIC recommends avoiding codeine in both groups. If an opioid is warranted, consider an option other than tramadol."
+      },
+      "caution": {
+        "fr": "Un échec antalgique isolé ne permet pas de déduire le profil génétique.",
+        "en": "Poor pain relief alone cannot establish a person’s genetic profile."
+      },
+      "sources": [
+        {
+          "title": "ANSM · CODOLIPRANE 500 mg/30 mg, gélule",
+          "edition": "2026-03-09",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62049552/extrait",
+          "locator": {
+            "fr": "RCP § 4.3 et § 4.4 · Contre-indication et métabolisme de la codéine par le CYP2D6",
+            "en": "Product information, sections 4.3 and 4.4 · Contraindication and codeine metabolism by CYP2D6"
+          }
+        },
+        {
+          "title": "CPIC · Codeine therapy recommendations based on CYP2D6 phenotype",
+          "edition": "2020",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK100662/table/codeine.T.the_cpic_codeine_therapy_recom/",
+          "locator": {
+            "fr": "Tableau 2, lignes métaboliseurs ultrarapides et lents · Choix de l’antalgique",
+            "en": "Table 2, ultrarapid and poor metabolizer rows · Analgesic selection"
+          }
+        },
+        {
+          "title": "Pharmacogénétique, addiction et opioïdes",
+          "edition": "2013",
+          "url": "https://doi.org/10.1007/s11724-013-0353-9",
+          "locator": {
+            "fr": "Dépendance aux opiacés et cytochromes P450 · Rôle du CYP2D6 dans la transformation de la codéine en morphine",
+            "en": "Section on opiate dependence and cytochromes P450 · CYP2D6 and conversion of codeine to morphine"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "f62f3efb739cdc71d3f1aff8baf28a119064448a5dd7604fa65730d94a4095c6"
     }
   ]
 }

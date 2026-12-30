@@ -803,6 +803,46 @@ describe('Clinical decisions', () => {
     expect(searchIds(cancer, lang, 'migraine')).toEqual([]);
   });
 
+  it.each(['fr', 'en'] as const)('keeps the explicit cancer scope of fentanyl decisions in %s', (lang) => {
+    const fr = lang === 'fr';
+    const outside = 'chronic-pain-noncancer-fentanyl';
+    const cancer = 'chronic-pain-cancer-transmucosal-fentanyl';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (term: string) => searchIds(term, lang, theme);
+      for (const term of fr
+        ? ['fentanyl hors cancer', 'fentanyl sans cancer', 'fentanyl non cancéreux']
+        : ['fentanyl non-cancer pain', 'fentanyl without cancer'])
+        expect(match(term)).toEqual([outside]);
+      expect(match(fr ? 'fentanyl transmuqueux cancer' : 'transmucosal fentanyl cancer')).toEqual([
+        cancer,
+        'chronic-pain-cancer-predictable-procedure',
+      ]);
+      expect(match(fr ? 'opioïde renouvellement anticipé' : 'opioid early refill')).toEqual([
+        'chronic-pain-early-opioid-refill',
+      ]);
+      expect(match(fr ? 'POMI hors cancer' : 'POMI non-cancer')).toEqual([
+        'consultation-opioids-misuse',
+        'chronic-pain-pomi-settings',
+      ]);
+      expect(match('POMI cancer')).toEqual(['chronic-pain-pomi-settings']);
+    }
+  });
+
+  it.each(['fr', 'en'] as const)('locates chemotherapy sensory loss, codeine and daily life in %s', (lang) => {
+    const fr = lang === 'fr';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (term: string) => searchIds(term, lang, theme);
+      expect(match(fr ? 'chimiothérapie pieds engourdis' : 'chemotherapy numb feet')).toEqual([
+        'chronic-pain-chemotherapy-numbness',
+        'chronic-pain-cancer-neuropathy-follow-up',
+      ]);
+      expect(match('codeine CYP2D6')).toEqual(['chronic-pain-codeine-cyp2d6']);
+      expect(match(fr ? 'drépanocytose travail' : 'sickle cell work')).toEqual([
+        'chronic-pain-sickle-cell-daily-life',
+      ]);
+    }
+  });
+
   it.each(['fr', 'en'] as const)('keeps flare timing distinct from fentanyl eligibility in %s', (lang) => {
     const fr = lang === 'fr';
     const timing = 'chronic-pain-cancer-flare-timing';
@@ -820,11 +860,12 @@ describe('Clinical decisions', () => {
       'chronic-pain-fentanyl-patch-heat',
       'chronic-pain-fentanyl-patch-change',
       fentanyl,
+      'chronic-pain-noncancer-fentanyl',
       'chronic-pain-fentanyl-switch',
       prevention,
     ]);
     expect(searchIds(fr ? 'fentanyl transmuqueux' : 'transmucosal fentanyl', lang))
-      .toEqual([fentanyl, prevention]);
+      .toEqual([fentanyl, 'chronic-pain-noncancer-fentanyl', prevention]);
   });
 
   it.each(['fr', 'en'] as const)('prioritises cancer emergencies without confusing dose and back pain in %s', (lang) => {
