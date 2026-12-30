@@ -148,7 +148,7 @@
     },
     "ankylosing-spondylitis": {
       "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
-      "version": "d1bf90b0da4fb2dc1b71ca95b26f60825a05f16de75f94340db8595348483283",
+      "version": "f35274f7f142dd03e291852473d9c6b7790c53cfef31c16a8a0e99ea8efd9a1f",
       "question": {
         "fr": "Dans la spondylarthrite ankylosante, que change l’encadrement des exercices par un kinésithérapeute ?",
         "en": "In ankylosing spondylitis, what difference does supervised physiotherapy make to symptoms?"
@@ -158,8 +158,8 @@
         "en": "At the end of treatment, the authors report fewer symptoms with supervised physiotherapy than with usual care or conventional exercise. The difference compared with home exercise remains uncertain."
       },
       "limits": {
-        "fr": "Pour la première comparaison, le graphe indique un résultat neutre et incertain, en désaccord avec l’article. Ce point reste à vérifier. Les durées variaient.",
-        "en": "For the first comparison, the graph records a neutral, uncertain result that conflicts with the paper. This needs review. Programme duration varied."
+        "fr": "Le résumé compte seulement les patients des groupes traités, les résultats comptent tous les participants des mêmes essais. Les durées variaient.",
+        "en": "The abstract counts only patients in the treated groups, the results count all participants in the same trials. Programme duration varied."
       }
     },
     "antibiotics": {
@@ -644,7 +644,7 @@
     },
     "fibromyalgia": {
       "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
-      "version": "e07e2571b34843af0f14cf5c0774b229f41106a0ca899a4ed6a6cc943dea3b4a",
+      "version": "fbe8563a2e6b9c49f0e1dc40ecb82c86967ce1320aa1c56cdfef8a810650f069",
       "question": {
         "fr": "La douleur de la fibromyalgie diminue-t-elle après l’acupuncture et au dernier suivi ?",
         "en": "Do people with fibromyalgia report less pain after acupuncture and at their last follow-up?"
@@ -1172,7 +1172,7 @@
     },
     "pain": {
       "compilation": "f110ad4e58a50d286e3bd0621672c869bdffb13a744be47e6be1d38ae4aa1803",
-      "version": "e1971a946bf2b2926a0e2be8c1613b832b7e319fd319ab77ca4d5dfa66213183",
+      "version": "17d305bb62b40b2688d3d69b31b24a5aa0ba9eeb756deecd9049b06cf70ee37a",
       "question": {
         "fr": "La douleur de la fibromyalgie diminue-t-elle après stimulation magnétique du cerveau ?",
         "en": "Do people with fibromyalgia report less pain after repeated magnetic brain stimulation?"
