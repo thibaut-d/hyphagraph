@@ -35,16 +35,37 @@ Quelques notices ont été vérifiées à la main, équipe et sujet à l'appui.
 
 ## Fichiers
 
-- `register.csv` : 1 887 notices retenues, avec le motif d'attribution. `state` vaut
-  `created` (1 784) ou `existing` (103, déjà sur le site et laissées intactes).
-- `excluded.csv` : 1 705 notices écartées car hors douleur et sans auteur membre.
-- `undecided.csv` : 727 notices homonymes non tranchées, donc non importées.
+- `register.csv` : 1 892 notices retenues, avec le motif d'attribution. `state` vaut
+  `created` (1 789) ou `existing` (103, déjà sur le site et laissées intactes).
+- `excluded.csv` : 1 716 notices écartées car hors douleur, sans auteur membre, ou homonymes
+  tranchés contre l'appartenance.
+- `undecided.csv` : 711 notices homonymes non tranchées, donc non importées. Cinq d'entre elles
+  sont déjà sur le site au nom d'un autre membre coauteur (8764329, 9535995, 11531168, 11770008
+  sous Eschalier ; 11166472 sous Bouhassira et Attal) : seul le crédit reste ouvert, pas le contenu.
 - `people.csv` : les 56 personnes, leur cercle et leur volume retenu.
 - `deferrals.csv` : une ligne par source à résumé (1 602), avec le lot de rédaction, le nombre
   de relations retenues et, pour chaque résultat laissé hors du graphe, son motif. 223 sources
   n'ont donné aucune relation : protocoles, revues narratives, consensus sans recommandation
-  chiffrée, articles de méthode et lettres de chimie. Les contradictions chiffrées rencontrées
+  chiffrée, articles de méthode et lettres de chimie. Le lot `g57` (FA-4) ajoute 5 lignes. Les contradictions chiffrées rencontrées
   dans les sources y figurent aussi, avec leurs valeurs concurrentes.
+
+## FA-4 · homonymes douleur tranchés, 30 décembre 2026
+
+Les 59 notices homonymes classées « douleur » par la collecte ont été reprises une à une,
+sur les affiliations et les coauteurs imprimés dans PubMed, et sur l'ORCID quand il en existe un.
+
+- **5 retenues et importées** : 26854558, 39069491, 42640264 (Koichi Hagiwara), 28606664
+  (Laurent Letrilliart), 19839983 (Marie Besson). Motifs dans `register.csv`.
+- **11 écartées** comme homonymes, motif dans `excluded.csv` : 34720926 (Koichi Hagiwara,
+  pneumologue à Jichi), 26198018 (C. Mallet, orthopédie pédiatrique Robert-Debré), 28034443
+  (N. Moreau, neurologie Pays d'Aix), 20627696 (N. Schinkel, CHU d'Angers), et sept notices de
+  Marie-Jo, Marie Thérèse ou M. Besson sans lien avec la pharmacologie clinique genevoise.
+- **43 restent indécises** : ce sont des notices anciennes dont PubMed n'imprime ni prénom complet
+  ni affiliation, donc la règle d'identité ne peut pas trancher.
+
+Couverture : les 54 patronymes ont été recomptés contre PubMed (`Nom I[au]`). Les écarts sont des
+homonymes que la collecte n'avait pas à retenir ; aucune publication d'un membre identifié ne
+manquait. Les errata et avis de correction ne sont retenus nulle part dans la collecte.
 
 ## Limites
 
@@ -58,3 +79,7 @@ Quelques notices ont été vérifiées à la main, équipe et sujet à l'appui.
   PubMed sous ce patronyme. Trois autres (Lionel Tixier, Patrice Chausse, Alban Van Landeghem)
   n'ont que des homonymes non tranchés.
 - Les travaux de l'unité Neuro-Dol sans auteur de cette liste ne sont pas inclus ici.
+- `collection_people` sur la source porte le patronyme qui a amené la notice, pas tous les membres
+  coauteurs. Un seul écart prouvé au 30 décembre 2026 : 19279663 nomme Emmanuel Deval sans le
+  créditer. Le champ n'est lu nulle part dans l'application ; la métadonnée en base garde sa valeur
+  d'import.
