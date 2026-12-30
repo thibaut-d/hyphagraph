@@ -3332,6 +3332,13 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   `.temp/pain-ma/revue-file10-verifie.csv` records estimates, scope and
   source revisions. Remaining results are tracked in PAIN-MA-66 through
   PAIN-MA-69 and the corpus-wide review.
+  - Batch PAIN-MA-324 (Claude Code, Opus 5.5), done 2026-12-30: the 17 selected sources never drafted. 83 relations
+    admitted from 14 sources (supports 44, neutral 39; 8 network results of 36283862 set to uncertain, reference arm not
+    named; ondansetron stool response uncertain). Nothing quotable in 28493226, 39993259 (estimate outside its interval)
+    and 41464810 (reporting-quality odds ratios). Abstract only, blocked: 24351035, 27300002, 36283862, 36866724,
+    40175237, 40888259, 42025872. The other 515 zero-relation PAIN-MA sources were all drafted in earlier batches.
+    Validation 0 held, rolled-back preview, demo backup `hyphagraph-20261230T004946Z-pre-pain-ma-324.dump`, read back,
+    readings warmed. Files `.temp/pain-ma/PAIN-MA-324/`.
 - [x] PAIN-MA-26 Audited all 2,895 selected sources and all 1,953 admitted
   relations against the current graph. Replayed strict validation for the
   1,907 linked proposals. Compared results manually for 12 sources and
