@@ -4058,7 +4058,7 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
   supplements, impossible values, or material not available locally. Query the
   authors or journals for the main sources (42609299, 42404251, 42359248,
   42222640, 42164538) and check PubMed for errata again before re-review.
-  - Owner: Claude Code (Opus 5.5), Codex paused | Status: triaged, awaiting a decision | Claimed: 2026-12-30T15:55:04Z
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: R3 applied, rest awaits the authors | Claimed: 2026-12-30T15:55:04Z
   - Triage 2026-12-30 (`.temp/pain-ma/PAIN-MA-91-triage.json`): PubMed efetch again lists no
     erratum, retraction, comment or expression of concern for the 62 sources. The 95 deferrals
     of 42609299 are moot: the whole source was archived under PAIN-MA-90. The other 230 split
@@ -4072,6 +4072,16 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     same-conclusion results with the main-text estimate, polarity from the shared conclusion,
     low confidence, and a note quoting the other printed version. Ambiguous objects,
     opposite conclusions and missing material stay deferred for the authors.
+  - R3 approved by Thibaut and applied 2026-12-30 (PAIN-MA-326, `.temp/pain-ma/PAIN-MA-326/`): four
+    sub-agents reread the 157 diverging or impossible-value deferrals from the saved full texts. 50
+    drafted, 3 dropped at review (an interval not containing its estimate, a probable copy error, an
+    AMH interval not centred with an SMD-labelled axis), one MCS row set uncertain (negative MD on a
+    higher-is-better scale read as benefit). 47 admitted at low confidence (29 supports, 13 neutral,
+    5 uncertain), each note quoting the other printed version. Rolled-back preview 47/0, backup
+    `hyphagraph-20261230T160647Z-pre-pain-ma-326.dump`, read back 47/47, readings warmed.
+    Closed without relation: 26 rankings, Egger or sensitivity items, 3 already admitted. Still
+    deferred: 48 ambiguous objects, 14 opposite conclusions, 16 with a single printed version, plus
+    the 62 ambiguous and 11 missing-material rows of the triage (`disposition-?.csv`).
 - [x] PAIN-MA-92 `.temp/pain-ma/PAIN-MA-80/aliases.jsonl:1` The alias audit found 82
   aliases longer than their entity's slug; only the clear subtypes were corrected (PAIN-MA-80).
   Needs a clinical decision: Traditional acupuncture, Clinical depression, dry-needling
