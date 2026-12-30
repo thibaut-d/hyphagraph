@@ -29,6 +29,7 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'chronic-pain-opioid-mental-health-screening': 'souffrance psychique',
   'chronic-pain-pharmacy-stigma': 'stigmatisation stigma',
   'chronic-pain-cannabis-vomiting': 'cannabinoïde',
   'chronic-pain-opioid-access-africa': 'analgésiques',
@@ -191,6 +192,21 @@ const normal = (text: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+// Resolve only complete searches where a short qualifier changes the population or follow-up.
+// The rest of the matcher drops tokens shorter than three characters, including numbers and MS.
+const edolPeriods = new Map([
+  ['3 mois', 'trois mois'],
+  ['6 mois', 'six mois'],
+  ['12 mois', 'douze mois'],
+  ['2 ans', 'deux ans'],
+  ['3 ans', 'trois ans'],
+  ['3 months', 'three months'],
+  ['6 months', 'six months'],
+  ['12 months', 'twelve months'],
+  ['2 years', 'two years'],
+  ['3 years', 'three years'],
+]);
+
 // Only map standalone phrases. Longer queries keep symptoms and warnings.
 const neckPainAliases = new Set([
   'douleur du cou',
@@ -219,6 +235,12 @@ const periodPainAliases = new Set([
 ]);
 
 function searchPhrase(query: string) {
+  if (query === 'cannabis sep' || query === 'sep cannabis') return 'cannabis sclerose en plaques';
+  if (query === 'cannabis ms' || query === 'ms cannabis') return 'cannabis multiple sclerosis';
+  if (query.startsWith('edol ') || query.endsWith(' edol')) {
+    const period = edolPeriods.get(query.replace(/^edol | edol$/, ''));
+    if (period) return 'edol ' + period;
+  }
   if (/^malaises? post effort$/.test(query)) return 'malaise apres effort';
   if (neckPainAliases.has(query)) return 'cervicalgie';
   if (periodPainAliases.has(query)) return 'regles douloureuses';

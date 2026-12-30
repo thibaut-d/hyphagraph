@@ -726,6 +726,43 @@ describe('Clinical decisions', () => {
     }
   });
 
+  it.each(['fr', 'en'] as const)('keeps the eDOL follow-up periods distinct in %s', (lang) => {
+    const fr = lang === 'fr';
+    const duration = 'chronic-pain-edol-follow-up-duration';
+    const fear = 'chronic-pain-edol-fear-movement';
+    const cases: [string, string[]][] = [
+      [fr ? '3 mois' : '3 months', ['chronic-pain-edol-review']],
+      [fr ? '6 mois' : '6 months', ['chronic-pain-edol-trajectories']],
+      [fr ? '12 mois' : '12 months', [duration]],
+      [fr ? '2 ans' : '2 years', [duration, fear]],
+      [fr ? '3 ans' : '3 years', [fear]],
+    ];
+    for (const [period, ids] of cases) {
+      expect(searchIds('eDOL ' + period, lang)).toEqual(ids);
+      expect(searchIds(period + ' eDOL', lang, 'chronic-pain')).toEqual(ids);
+    }
+    expect(searchIds(fr ? 'eDOL trois mois' : 'eDOL three months', lang)).toEqual([
+      'chronic-pain-edol-review',
+    ]);
+    expect(searchIds(fr ? 'eDOL 3 mois' : 'eDOL 3 months', lang, 'migraine')).toEqual([]);
+  });
+
+  it.each(['fr', 'en'] as const)('keeps the condition in standalone cannabis searches in %s', (lang) => {
+    const disease = lang === 'fr' ? 'SEP' : 'MS';
+    const id = 'chronic-pain-cannabis-spasticity-ms';
+    expect(searchIds('cannabis ' + disease, lang)).toEqual([id]);
+    expect(searchIds(disease + ' cannabis', lang, 'chronic-pain')).toEqual([id]);
+    expect(searchIds('cannabis ' + disease, lang, 'fibromyalgia')).toEqual([]);
+    expect(searchIds('cannabis', lang).length).toBeGreaterThan(1);
+  });
+
+  it('distinguishes opioid risk assessment from the reason for taking the drug', () => {
+    const mood = 'chronic-pain-opioid-emotions';
+    const assess = 'chronic-pain-opioid-mental-health-screening';
+    expect(searchIds('souffrance psychique opioïdes', 'fr')).toEqual([assess, mood]);
+    expect(searchIds('opioïde humeur', 'fr')[0]).toBe(mood);
+  });
+
   it.each(['fr', 'en'] as const)('keeps pharmacy, cannabis and population questions distinct in %s', (lang) => {
     const fr = lang === 'fr';
     for (const theme of ['', 'chronic-pain']) {

@@ -20535,6 +20535,359 @@
       "studies": [],
       "date": "2026-12-30",
       "revision": "c56a2c3bd308835cdd24d9405ff2086587f34f8cadf472243caf6dd1b53c0da9"
+    },
+    {
+      "id": "chronic-pain-opioid-taper-new-symptoms",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "Chez un adulte traité pour douleur chronique hors cancer, de nouveaux symptômes gênants apparaissent après une baisse de codéine. Faut-il maintenir le rythme prévu ?",
+        "en": "An adult taking codeine for chronic non-cancer pain develops distressing new symptoms after a dose reduction. Should tapering continue at the same pace?"
+      },
+      "answer": {
+        "fr": "Réévaluer avant la baisse suivante. Une apparition rapide de symptômes inhabituels après la diminution peut évoquer un sevrage. Vérifier aussi si la douleur initiale revient ou si une autre cause doit être recherchée.",
+        "en": "Reassess before the next reduction. Unfamiliar symptoms soon after lowering the dose may suggest withdrawal. Check whether the original pain is returning or another cause needs investigation."
+      },
+      "action": {
+        "fr": "Si les symptômes sont nouveaux, discuter avec le patient d’un report de la prochaine baisse ou d’une diminution plus petite. Continuer à traiter la douleur si nécessaire.",
+        "en": "If the symptoms are new, discuss postponing the next reduction or making a smaller reduction with the patient. Continue to treat the underlying pain as needed."
+      },
+      "caution": {
+        "fr": "Dans une enquête française de 2012 auprès de 101 médecins, les spécialistes de la douleur rapportaient une diminution plus rapide que les addictologues. L’enquête ne mesure pas l’efficacité de ces pratiques.",
+        "en": "In a 2012 French survey of 101 doctors, pain specialists reported faster tapering than addiction specialists. The survey did not test how well either approach worked."
+      },
+      "sources": [
+        {
+          "title": "NICE · NG215",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK580680/",
+          "edition": "2022",
+          "locator": {
+            "fr": "§§ 1.5.15 et 1.5.17–20 · Poursuite des soins, distinction entre sevrage et retour des symptômes, adaptation de la baisse",
+            "en": "Sections 1.5.15 and 1.5.17–20 · Ongoing care, withdrawal versus recurrence of symptoms, adjusting the next reduction"
+          }
+        },
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=36",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 36, § 2.4 · Douleurs lors d’une réduction rapide, réévaluation et prise en charge des douleurs persistantes",
+            "en": "P. 36, section 2.4 · Pain during rapid dose reductions, assessment and management of persistent pain"
+          }
+        },
+        {
+          "title": "Roussin et al. · Douleur et Analgésie",
+          "url": "https://stm.cairn.info/article/DEA_322_0099/pdf?lang=fr#page=3",
+          "edition": "2019",
+          "locator": {
+            "fr": "P. 100–101 et 103, méthodes, résultats et conclusion · Enquête de 2012 sur le sevrage de codéine, de tramadol et de poudre d’opium",
+            "en": "Pp. 100–101 and 103, Methods, Results and Conclusion · 2012 survey on tapering codeine, tramadol and opium powder"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "b0bfaf6b2a3bfd841439c77443f4a62b8529da743dca60a501b2ad71501cac54"
+    },
+    {
+      "id": "chronic-pain-opioid-mental-health-screening",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Avant d’envisager un opioïde au long cours chez un adulte avec une douleur chronique hors cancer, comment évaluer l’anxiété ou la dépression ?",
+        "en": "How should I assess anxiety or depression before considering long-term opioids for an adult with chronic non-cancer pain?"
+      },
+      "answer": {
+        "fr": "Rechercher les troubles psychiques actuels et passés et les vulnérabilités sociales. Les recommandations américaines proposent des questionnaires pour compléter l’entretien, par exemple le GAD-7 pour l’anxiété et le PHQ-9 pour la dépression.",
+        "en": "Ask about current and past mental health problems and social vulnerabilities. US guidance suggests using questionnaires to support the assessment, such as the GAD-7 for anxiety and the PHQ-9 for depression."
+      },
+      "action": {
+        "fr": "Vérifier que les troubles repérés sont pris en charge au mieux avant d’envisager un traitement prolongé. Demander un avis spécialisé si nécessaire.",
+        "en": "Before considering long-term treatment, check that any mental health conditions identified are being managed as well as possible. Seek specialist advice if needed."
+      },
+      "caution": {
+        "fr": "Seule la notice de l’article de Bertin et ses collègues a pu être vérifiée. Le choix de ces questionnaires provient des recommandations américaines.",
+        "en": "Only the bibliographic record of the article by Bertin and colleagues could be verified. The suggested questionnaires come from the US guideline."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=37",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 37, § 3.1.1.1 · Antécédents, troubles psychiatriques et vulnérabilité sociale ou psychologique avant la première prescription",
+            "en": "P. 37, section 3.1.1.1 · History, psychiatric conditions and social or psychological vulnerability before the first prescription"
+          }
+        },
+        {
+          "title": "CDC · Clinical Practice Guideline for Prescribing Opioids for Pain",
+          "url": "https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm",
+          "edition": "2022",
+          "locator": {
+            "fr": "Recommandation 8, modalités pratiques et rubrique « Patients with Mental Health Conditions » · GAD-7, PHQ-9 et soins de santé mentale",
+            "en": "Recommendation 8, Implementation Considerations and Patients with Mental Health Conditions · GAD-7, PHQ-9 and mental health care"
+          }
+        },
+        {
+          "title": "Bertin et al. · Médecine de catastrophe – Urgences Collectives",
+          "url": "https://www.em-consulte.com/revue/PXUR/5/1/table-des-matieres/",
+          "edition": "2021",
+          "locator": {
+            "fr": "Sommaire, vol. 5, n° 1, p. 27–32 · « Identifier les facteurs de souffrance psychique », notice seulement. DOI 10.1016/j.pxur.2020.10.007",
+            "en": "Contents, vol. 5, no. 1, pp. 27–32 · “From acute to chronic, misuse and prescription opioid use disorder”, citation only. DOI 10.1016/j.pxur.2020.10.007"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "2fdf14d0ad367f101e32e65a41d6b90d41d157b3e0131fe5562562e8798dffac"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-alcohol-pain-relief",
+      "need": "assess",
+      "question": {
+        "fr": "Un adulte dit boire de l’alcool pour calmer ses douleurs chroniques. Comment aborder le sujet ?",
+        "en": "An adult drinks alcohol to relieve chronic pain. How can I bring this up?"
+      },
+      "answer": {
+        "fr": "Expliquer que l’on parle d’alcool avec chaque patient, même sans signe apparent de difficulté. Demander sans jugement quel soulagement la personne recherche et comment son usage a évolué avec la douleur.",
+        "en": "Explain that alcohol is discussed with everyone, even when there are no obvious signs of a problem. Ask without judgement what relief the person seeks and how drinking has changed alongside the pain."
+      },
+      "action": {
+        "fr": "Préciser les quantités, la fréquence et les circonstances. Chercher ensemble d’autres façons de répondre au besoin exprimé. Si nécessaire, proposer l’appui d’une équipe d’addictologie tout en poursuivant la prise en charge de la douleur.",
+        "en": "Ask how much, how often and in what situations they drink. Explore other ways of meeting their needs together. If needed, offer support from an addiction team while continuing pain care."
+      },
+      "caution": {
+        "fr": "La synthèse de Brousse et ses collègues décrit des liens possibles dans les deux sens. Elle ne démontre ni la cause de la douleur ni un bénéfice antalgique durable.",
+        "en": "The review by Brousse and colleagues describes possible links in both directions. It does not establish what caused the pain or show lasting pain relief from alcohol."
+      },
+      "sources": [
+        {
+          "title": "HAS · Repérer et accompagner pour diminuer le risque alcool pour tous",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2023-10/fiche_outil_daide_au_premier_recours_reperer_et_accompagner_pour_diminuer_le_risque_alcool_pour_tous.pdf#page=1",
+          "edition": "2023",
+          "locator": {
+            "fr": "P. 1–2, quand et comment repérer, puis comment accompagner · Modalités d’usage, effets recherchés, alternatives et ressources en addictologie",
+            "en": "Pp. 1–2, when and how to ask and support people · Patterns of use, desired effects, alternatives and addiction services"
+          }
+        },
+        {
+          "title": "Brousse, Authier et de Chazeron · Alcool et douleur",
+          "url": "https://stm.cairn.info/article/DEA_252_0072/pdf?lang=fr#page=4",
+          "edition": "2012",
+          "locator": {
+            "fr": "P. 75–76, « Les syndromes douloureux chroniques » et conclusion · Chronologie du mésusage et coordination des équipes",
+            "en": "Pp. 75–76, chronic pain syndromes and conclusion · Timing of alcohol misuse and coordination between teams"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "183e7d10891040ae90751b925883215bd63c9a558de1266469d7e57f8faa667a"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-cannabis-spasticity-ms",
+      "need": "adapt",
+      "question": {
+        "fr": "Sclérose en plaques et raideur musculaire douloureuse. Peut-on promettre un bénéfice du cannabis à deux ans ?",
+        "en": "Multiple sclerosis and painful muscle stiffness. Can I promise a benefit from cannabis at two years?"
+      },
+      "answer": {
+        "fr": "Non. Dans CANNAMS, 309 participants avaient une spasticité douloureuse résistante aux traitements. À trois mois, la moyenne de la plupart des tests s’est améliorée. À deux ans, cette observation concerne ceux qui poursuivaient le traitement. Le nombre de personnes évaluées par test n’est pas précisé.",
+        "en": "No. In CANNAMS, 309 participants had painful spasticity that persisted despite treatment. Average scores improved on most tests by three months. At two years this observation concerned those still on treatment. The number of people assessed on each test was not specified."
+      },
+      "action": {
+        "fr": "Discuter avec la personne de la douleur, de la marche et du passage du lit au fauteuil. Certaines personnes s’appuient sur cette raideur pour se tenir debout.",
+        "en": "Discuss pain, walking and moving from bed to chair with the person. Some people rely on stiffness to stand."
+      },
+      "caution": {
+        "fr": "Cette étude rétrospective ne démontre pas un effet causal. Elle rapporte 74 arrêts. Poursuivre le traitement ne signifie pas en tirer un bénéfice.",
+        "en": "This retrospective study cannot establish causation. It reports 74 discontinuations. Staying on treatment does not necessarily mean benefiting from it."
+      },
+      "sources": [
+        {
+          "title": "Durand-Dubief et al. · CANNAMS, JNLF, P240",
+          "url": "https://www.jnlf.fr/medias/medias/documents/NEUROL_VOL_181_SUPPL_1_4.pdf#page=133",
+          "edition": "2025",
+          "locator": {
+            "fr": "Revue neurologique, p. S127, résumé P240, méthodes et résultats · Étude rétrospective, 309 inclus, tests à 3 et 24 mois, arrêts",
+            "en": "Revue neurologique, p. S127, abstract P240, Methods and Results · Retrospective study, 309 enrolled, tests at 3 and 24 months, discontinuations"
+          }
+        },
+        {
+          "title": "F-CRIN · CANNAMS",
+          "url": "https://www.fcrin.org/espace-media/communiques-de-presse/le-cannabis-medical-montre-des-resultats-encourageants-chez-des",
+          "edition": "2025",
+          "locator": {
+            "fr": "Communiqué du 21 mai, « Une amélioration des symptômes… » · Résultats à 24 mois chez ceux qui poursuivent et motifs d’arrêt",
+            "en": "Press release, 21 May, section on symptom improvement · Results at 24 months among those still on treatment and reasons for stopping"
+          }
+        },
+        {
+          "title": "NICE · Multiple sclerosis in adults, NG220",
+          "url": "https://www.nice.org.uk/guidance/ng220/resources/multiple-sclerosis-in-adults-management-pdf-66143828948677#page=20",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 19–20, § 1.5.24–26 · Symptômes, équilibre entre bénéfices et risques et rôle de la spasticité pour marcher ou se transférer",
+            "en": "Pp. 19–20, recommendations 1.5.24–26 · Symptoms, balance of benefits and harms and the role of spasticity in walking and transfers"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "0d5b7fcda3e68bbcbd96499219fa5a3ba3c2f294469a91c7de29ea852ae55d7b"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-edol-follow-up-duration",
+      "need": "assess",
+      "question": {
+        "fr": "Le bilan eDOL après deux ans signifie-t-il que chaque patient a rempli son journal pendant deux ans ?",
+        "en": "Does the two-year eDOL report mean every patient completed a diary for two years?"
+      },
+      "answer": {
+        "fr": "Non. Le poster décrit 1 814 personnes incluses en deux ans. Les dates d’entrée diffèrent. Même quand la durée de suivi est suffisante, toutes les évaluations ne sont pas forcément renseignées.",
+        "en": "No. The poster describes 1,814 people enrolled over two years. People joined at different times. Even with enough follow-up time, some assessments may be missing."
+      },
+      "action": {
+        "fr": "Pour interpréter le journal d’un patient, retrouver sa date d’entrée, la première et la dernière saisie, puis les semaines effectivement renseignées.",
+        "en": "To interpret a patient’s diary, check their enrolment date, their first and last entries and which weeks they actually recorded."
+      },
+      "caution": {
+        "fr": "Dans une analyse antérieure, 108 des 275 personnes suivies depuis au moins douze mois remplissaient encore les baromètres hebdomadaires à douze mois. Cette proportion mesure la participation aux saisies, sans indiquer si la douleur a diminué.",
+        "en": "In an earlier analysis, 108 of the 275 people with at least twelve months of follow-up were still completing weekly ratings at twelve months. This proportion measures participation in reporting. It cannot tell us whether pain improved."
+      },
+      "sources": [
+        {
+          "title": "eDOL cohort of chronic pain patients – 2 years · HAL",
+          "url": "https://hal.science/hal-05853975v1",
+          "edition": "2023",
+          "locator": {
+            "fr": "Résumé du poster, dernière phrase · 1 814 inclusions en deux ans",
+            "en": "Poster abstract, final sentence · 1,814 enrolments over two years"
+          }
+        },
+        {
+          "title": "Delage et coll. · JMIR mHealth and uHealth · eDOL",
+          "url": "https://mhealth.jmir.org/2024/1/e54579/",
+          "edition": "2024",
+          "locator": {
+            "fr": "Résultats, « Collected Data » et « Real-Life and Longitudinal Data Collected » · Durée de suivi au 1er février 2023 et baromètres à douze mois",
+            "en": "Results, Collected Data and Real-Life and Longitudinal Data Collected · Follow-up as of 1 February 2023 and weekly ratings at twelve months"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "e98aa4ab775192fe3daa91a0761aa4a42b389d467d850129590d702e2b3ab09e"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-preva-dol-impact",
+      "need": "assess",
+      "question": {
+        "fr": "En France, que dit l’enquête PREVA-DOL sur la satisfaction des adultes à l’égard du suivi de leur douleur chronique ?",
+        "en": "What does the French PREVA-DOL survey tell us about satisfaction with chronic pain care?"
+      },
+      "answer": {
+        "fr": "Début 2025, sur 11 940 adultes interrogés en ligne par quotas, 42 % déclaraient des douleurs la plupart du temps depuis au moins trois mois. Parmi les 5 000 répondants étudiés pour douleur chronique, 37 % se disaient satisfaits de leur suivi.",
+        "en": "In early 2025, 42% of 11,940 adults surveyed online using quota sampling reported pain most of the time for at least three months. Among the 5,000 respondents studied for chronic pain, 37% were satisfied with their follow-up care."
+      },
+      "action": {
+        "fr": "Demander à la personne ce qu’elle attend du suivi, comment elle dort et quelle activité est la plus limitée par la fatigue ou la douleur.",
+        "en": "Ask what the person expects from follow-up, how they sleep and which activity fatigue or pain limits most."
+      },
+      "caution": {
+        "fr": "Ces proportions ont des dénominateurs différents. L’enquête décrit une expérience déclarée. Elle ne mesure ni les soins remboursés ni l’efficacité d’un traitement.",
+        "en": "The two percentages have different denominators. The survey captured self-reported experience. It does not measure reimbursed care or treatment effectiveness."
+      },
+      "sources": [
+        {
+          "title": "Phalip et coll. · Congrès SFETD · Enquête PREVA-DOL",
+          "url": "https://app.numbr.events/uploadedFiles/ProgramrDocuments/25MALEVA/25SFETD%20-%20Abstract%20book%202025_597448139918.pdf#page=223",
+          "edition": "2025",
+          "locator": {
+            "fr": "PDF p. 223, méthodes et résultats · Enquête par quotas, fréquences déclarées, satisfaction, fatigue et sommeil. Voir aussi p. 59",
+            "en": "PDF p. 223, Methods and Results · Quota sampling, reported frequencies, satisfaction, fatigue and sleep. See also p. 59"
+          }
+        },
+        {
+          "title": "Prévalence et retentissement des douleurs chroniques en France · HAL",
+          "url": "https://hal.science/hal-05853882v1",
+          "edition": "2025",
+          "locator": {
+            "fr": "Résumé du même travail, méthodes et résultats · Échantillon initial et sous-groupe étudié",
+            "en": "Abstract of the same study, Methods and Results · Overall sample and subgroup analysed"
+          }
+        },
+        {
+          "title": "HAS · Grille d’évaluation médicale en soins primaires de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=5",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 5 · Activités de la vie quotidienne, attentes et projet de vie",
+            "en": "p. 5 · Day-to-day activities, expectations and life plans"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "9589ce3fbd10dd2faf5aa736bd666377ecef433210a1113bab8064eabe56ac55"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-edol-fear-movement",
+      "need": "assess",
+      "question": {
+        "fr": "Le bilan eDOL à trois ans permet-il de conclure qu’un adulte évite de bouger par peur de la douleur ?",
+        "en": "Does the three-year eDOL report establish that an individual adult avoids movement for fear of pain?"
+      },
+      "answer": {
+        "fr": "Non. Dans les 18 centres spécialisés étudiés, la communication portant sur 2 173 participants rapporte 71 % de kinésiophobie, une peur du mouvement. Ce chiffre décrit un groupe.",
+        "en": "No. The authors report 71% for kinesiophobia, or fear of movement, in a study of 2,173 participants from 18 specialist clinics. This figure describes a group."
+      },
+      "action": {
+        "fr": "Demander quel mouvement la personne redoute, ce qu’elle pense risquer et quelles activités elle a réellement modifiées. Distinguer une appréhension d’une limitation liée à la douleur ressentie.",
+        "en": "Ask which movements the person fears, what they expect might happen and which activities they have actually changed. Distinguish fear of pain from difficulty moving because of pain they feel."
+      },
+      "caution": {
+        "fr": "Le résumé ne précise pas le nombre de réponses à cette évaluation et ne démontre pas un suivi individuel de trois ans. Le chevauchement avec le bilan à deux ans étant inconnu, ne pas additionner les effectifs.",
+        "en": "The abstract does not report how many people completed this assessment or establish three years of follow-up for everyone. The overlap with the two-year report is unknown, so the two totals should not be added."
+      },
+      "sources": [
+        {
+          "title": "Phalip et coll. · European Journal of Pain · eDOL",
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ejp.70133",
+          "edition": "2025",
+          "locator": {
+            "fr": "« Posters in Viewing Sessions », III-C.29, méthodes et résultats · 18 centres, 2 173 participants et kinésiophobie",
+            "en": "Posters in Viewing Sessions, III-C.29, Methods and Results · 18 clinics, 2,173 participants and kinesiophobia"
+          }
+        },
+        {
+          "title": "Three Years of eDOL, a National Chronic Pain Cohort · HAL",
+          "url": "https://hal.science/hal-05853858v1",
+          "edition": "2025",
+          "locator": {
+            "fr": "Résumé du poster, méthodes et résultats · Même effectif et même proportion, sans suivi individuel détaillé",
+            "en": "Poster abstract, Methods and Results · Same sample size and proportion, without individual follow-up details"
+          }
+        },
+        {
+          "title": "HAS · Grille d’évaluation médicale en soins primaires de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=5",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 5 · Contexte cognitif et émotionnel, explications de la personne et adaptations quotidiennes",
+            "en": "p. 5 · Cognitive and emotional context, the person’s explanations and adjustments to daily activities"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "9174912071082041dfc66db384ff4a4577c776122b3ad20e7c6040674381c7c3"
     }
   ]
 }
