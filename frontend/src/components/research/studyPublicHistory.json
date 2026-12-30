@@ -9875,5 +9875,53 @@
         "fields": ["first"]
       }
     ]
+  },
+  {
+    "entity": "c5c0604b-a1f0-4e14-9e62-555f09fe50f9",
+    "slug": "sickle-cell-disease",
+    "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+    "events": [
+      {
+        "commit": "8d80e69edadbee0c8aab55676a05468481b99e6b",
+        "at": "2026-12-30T14:37:11+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "16941222-8131-4400-9273-7c97f8b6c7f6",
+    "slug": "doctor-shopping",
+    "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+    "events": [
+      {
+        "commit": "8d80e69edadbee0c8aab55676a05468481b99e6b",
+        "at": "2026-12-30T14:37:11+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "13f50d1b-2f66-4f36-affe-0882d3935422",
+    "slug": "high-dosage-buprenorphine",
+    "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+    "events": [
+      {
+        "commit": "8d80e69edadbee0c8aab55676a05468481b99e6b",
+        "at": "2026-12-30T14:37:11+01:00",
+        "fields": ["first"]
+      }
+    ]
+  },
+  {
+    "entity": "07ba575e-266f-4452-9fdc-5687f3677059",
+    "slug": "chronic-cancer-pain",
+    "compilation": "85f63e6ed74fecbe2c82d89f8c6aa3120fe764bf7fce9820f91db7a52db3db38",
+    "events": [
+      {
+        "commit": "8d80e69edadbee0c8aab55676a05468481b99e6b",
+        "at": "2026-12-30T14:37:11+01:00",
+        "fields": ["first"]
+      }
+    ]
   }
 ]
