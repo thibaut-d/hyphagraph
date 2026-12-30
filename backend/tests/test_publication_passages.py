@@ -151,3 +151,18 @@ def test_wrong_pubmed_record(pubmed_example, before, after):
     entry.passage.document_sha256 = hashlib.sha256(altered).hexdigest()
     with pytest.raises(ValueError):
         verify(entry, altered)
+
+
+def test_pubmed_nonbreaking_space_in_title(pubmed_example):
+    entry, raw = pubmed_example
+    title = "Trend from 2004\u00a0to 2014"
+    raw = raw.replace(b">Trial<", f">{title}<".encode())
+    entry.passage.document_sha256 = hashlib.sha256(raw).hexdigest()
+    entry.title = title
+    verify(entry, raw)
+    assert entry.title == title
+    entry.title = "Trend from 2004 to 2014"
+    verify(entry, raw)
+    entry.title = "Trend from 2004 to 2015"
+    with pytest.raises(ValueError, match="identity"):
+        verify(entry, raw)

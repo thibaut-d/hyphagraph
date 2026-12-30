@@ -50,7 +50,7 @@ def pubmed_text(root: ET.Element, entry: PassageIndexEntry) -> str:
         or [n.text for n in ids if n.get("IdType") == "doi"] != [passage.doi]
         or [n.text for n in article.findall("ELocationID[@EIdType='doi']")] != [passage.doi]
         or len(titles) != 1
-        or normalized(titles[0]) != entry.title
+        or normalized(titles[0]) != " ".join(entry.title.split())
         or [n.text for n in years] != [str(entry.year)]
         or entry.publication_url != f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
     ):

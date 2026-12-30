@@ -460,5 +460,203 @@
         "en": "Prescribing for swallowing disorders was a secondary outcome. Responses could overlap. Self-reports cannot establish patient benefit or safety or justify prescribing."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/38500184/",
+    "title": "Substance use disorder of equimolar oxygen-nitrous oxide mixture in French sickle-cell patients: results of the PHEDRE study.",
+    "year": 2024,
+    "finding_sha256": "5e96fdaad377f14eae954b9019735ef3a53a34a859b765ce6e13ddd40de0eb93",
+    "passage": {
+      "doi": "10.1186/s13023-024-03133-w",
+      "document_sha256": "3f1c465fa64d89d86cf824964e8fe3907e77df0286204e0c316cf61e74e7cda3",
+      "block": "Sec14",
+      "position": 1,
+      "column": null,
+      "locator": "Primary outcome · ¶ 1 · ≥ 2 criteria",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10949610/#Sec14",
+      "excerpt": "38 patients out of 335 (11.3% CI95% [8.0% to 14.7%])",
+      "start": 11,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans PHEDRE, 38 des 335 personnes drépanocytaires évaluables après usage du MEOPA remplissaient au moins deux critères lors de l’entretien téléphonique. Ce seuil de l’étude ne suffit pas à poser un diagnostic individuel.",
+        "en": "In PHEDRE, 38 of 335 evaluable participants with sickle cell disease who had used the gas mixture met at least two criteria in a phone interview. This study threshold alone cannot establish an individual diagnosis."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/38500184/",
+    "title": "Substance use disorder of equimolar oxygen-nitrous oxide mixture in French sickle-cell patients: results of the PHEDRE study.",
+    "year": 2024,
+    "finding_sha256": "f0130ccfa378167dd3e5e680278d4f5fec988f419c87426374835d8938083a50",
+    "passage": {
+      "doi": "10.1186/s13023-024-03133-w",
+      "document_sha256": "3f1c465fa64d89d86cf824964e8fe3907e77df0286204e0c316cf61e74e7cda3",
+      "block": "Sec17",
+      "position": 1,
+      "column": null,
+      "locator": "At least one criterion · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10949610/#Sec17",
+      "excerpt": "patients with at least one SUD criterion (125; 37.2%)",
+      "start": 45,
+      "assessment": "scope",
+      "note": {
+        "fr": "Au moins un critère était relevé chez 125 des 336 personnes évaluables. Un seul critère ne suffit pas au seuil retenu dans PHEDRE. Des données manquantes expliquent les effectifs différents pour les deux seuils.",
+        "en": "At least one criterion was recorded for 125 of 336 evaluable participants. A single criterion falls short of the PHEDRE study threshold. Missing data explain why the denominators differ."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/40841272/",
+    "title": "Impact of urine drug screening on opioid agonist treatment maintenance with buprenorphine in primary care in France: A cluster-randomized trial.",
+    "year": 2026,
+    "finding_sha256": "18c2f02902c7c162dcf0990775af6a493be1ed55ac959c7217e7918b26e0d4f7",
+    "passage": {
+      "doi": "10.1016/j.therap.2025.07.003",
+      "document_sha256": "dca8c8a7a39a3e45193860f7967297c4a4b22773553d98498147b73bb050034d",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40841272/#abstract",
+      "excerpt": "8 patients (34.7%) in the intervention group and 7 (43.8%) in the control group (OR=0.69 [95% CI: 0.18-2.56], P value=0.57).",
+      "start": 224,
+      "assessment": "scope",
+      "note": {
+        "fr": "Maintien à six mois après initiation de buprénorphine, avec formation et tests urinaires sur place ou soins usuels. Seuls 17 des 97 généralistes ont recruté 39 patients. L’essai ne démontre ni bénéfice ni équivalence.",
+        "en": "Six-month retention after starting buprenorphine, with training and onsite urine testing versus usual care. Only 17 of 97 GPs enrolled patients, 39 in total. The trial establishes neither benefit nor equivalence."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/27363310/",
+    "title": "Incidence of tramadol shopping behavior in a retrospective cohort of chronic non-cancer pain patients in France.",
+    "year": 2016,
+    "finding_sha256": "67d40a4f030f68a3b8936048f3983bc6512590cd2793c16eb1433a6e3df92e7c",
+    "passage": {
+      "doi": "10.1002/pds.4056",
+      "document_sha256": "1d08a069b9fb2a644fce6f04007a2bc09dbe025a42187671b4dfab0d57f5a48f",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27363310/#abstract",
+      "excerpt": "The 1-year incidence rate of tramadol shopping behavior was 1.0% [95%CI: 0.7-1.5].",
+      "start": 198,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France, 3 505 adultes traités par tramadol pendant au moins six mois consécutifs pour une douleur chronique hors cancer. Les chevauchements d’ordonnances repérés dans les remboursements ne suffisent pas à établir un mésusage individuel.",
+        "en": "In France, 3,505 adults received tramadol for at least six consecutive months for chronic non-cancer pain. Overlapping prescriptions in claims data alone cannot establish misuse by an individual."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/27592608/",
+    "title": "Codeine Shopping Behavior in a Retrospective Cohort of Chronic Noncancer Pain Patients: Incidence and Risk Factors.",
+    "year": 2016,
+    "finding_sha256": "90a3319f269293fdbd9de5bcc1ecf981b67fbb2669eb14af1eebad7fe459297a",
+    "passage": {
+      "doi": "10.1016/j.jpain.2016.08.010",
+      "document_sha256": "a8c67a6be9d3625d4ceb07203c3ed3847aef250bb9b28aa4436bf7b8ca9a6181",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "PubMed · Abstract · ¶ 1 · Codeine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27592608/#abstract",
+      "excerpt": "The 1-year incidence rate of codeine shopping behavior was 4.03% (95% confidence interval [CI], 3.07-5.28).",
+      "start": 695,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez 1 958 personnes sous codéine pour une douleur chronique hors cancer, l’indicateur repose sur des remboursements en France. Les deux cohortes ne permettent pas de comparer directement le risque lié à la codéine et au tramadol.",
+        "en": "Among 1,958 people taking codeine for chronic non-cancer pain, the indicator was based on French claims data. The two cohorts do not support a direct comparison of risk between codeine and tramadol."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35329919/",
+    "title": "Prevalence of Opioid Use Disorder among Patients with Cancer-Related Pain: A Systematic Review.",
+    "year": 2022,
+    "finding_sha256": "f138bd86d872aee9e4ac18fb01733d080674605141e9b38dccb5be46bcec67ba",
+    "passage": {
+      "doi": "10.3390/jcm11061594",
+      "document_sha256": "a5b72e1cd9e4011c97546f97dd4411a06adfa58a1412288e6bf6776e35681557",
+      "block": "sec3-jcm-11-01594",
+      "position": 3,
+      "column": null,
+      "locator": "Results · ¶ 3 · Fig. 2 · Opioid use disorder",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8954099/#sec3-jcm-11-01594",
+      "excerpt": "The prevalence of opioid analgesics use disorder was 8% (1–20%)",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Prévalence estimée du trouble de l’usage d’opioïdes en cas de douleur chronique liée au cancer. Les résultats des études sont très hétérogènes (I² de 97,8 %). Cette estimation ne permet pas de poser un diagnostic individuel.",
+        "en": "Estimated prevalence of opioid use disorder in people with chronic cancer-related pain. Results varied substantially across studies (I² of 97.8%). The estimate cannot establish an individual diagnosis."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35329919/",
+    "title": "Prevalence of Opioid Use Disorder among Patients with Cancer-Related Pain: A Systematic Review.",
+    "year": 2022,
+    "finding_sha256": "d4fab9c07954ab0a91ea22768041bc5017575893593446f6ff1947995ecf8c60",
+    "passage": {
+      "doi": "10.3390/jcm11061594",
+      "document_sha256": "a5b72e1cd9e4011c97546f97dd4411a06adfa58a1412288e6bf6776e35681557",
+      "block": "sec3-jcm-11-01594",
+      "position": 3,
+      "column": null,
+      "locator": "Results · ¶ 3 · Fig. 3 · Risk screening",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8954099/#sec3-jcm-11-01594",
+      "excerpt": "that of risk of use disorder was 23.5% (19.5–27.8%)",
+      "start": 79,
+      "assessment": "scope",
+      "note": {
+        "fr": "Pour les douleurs chroniques liées au cancer, cette proportion décrit un risque de trouble de l’usage d’opioïdes repéré par questionnaire. Les résultats sont très hétérogènes (I² de 88,7 %). Un risque repéré ne confirme pas un trouble.",
+        "en": "For chronic cancer-related pain, this proportion reflects the risk of opioid use disorder identified by screening tools. Results varied substantially across studies (I² of 88.7%). A positive screen does not confirm a disorder."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/27006272/",
+    "title": "Incidence of high dosage buprenorphine and methadone shopping behavior in a retrospective cohort of opioid-maintained patients in France.",
+    "year": 2016,
+    "finding_sha256": "6ec601e9662f1e9890d3988a556ae2e715d5e7f8efa4db436cdab70e5cf293d0",
+    "passage": {
+      "doi": "10.1016/j.drugalcdep.2016.02.035",
+      "document_sha256": "7e85329a20cd45bf1328b23761d93eb8f7f2a4a7ff5082347c3bcdfd9d442603",
+      "block": "abstract",
+      "position": 4,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 4 · Incidence",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27006272/#abstract",
+      "excerpt": "The one-year incidence of shopping behavior was 8.4% (95% CI: 7.0-10.1) in HDB group",
+      "start": 61,
+      "assessment": "scope",
+      "note": {
+        "fr": "Incidence sur un an dans le groupe de 1 450 personnes sous buprénorphine haut dosage en traitement de substitution, en France. Le critère de chevauchement d’ordonnances dans les remboursements ne prouve pas une intention de détournement.",
+        "en": "One-year incidence among 1,450 people on high-dose buprenorphine for opioid substitution in France. Overlapping prescriptions identified in claims data do not establish an intent to divert the medication."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/27823911/",
+    "title": "[Trend in buprenorphine and methadone shopping behavior in France from 2004 to 2014].",
+    "year": 2016,
+    "finding_sha256": "cca43451e01340b2649371c529bb102fa21abaed0cc9e466e17a6f5ccdd38477",
+    "passage": {
+      "doi": "10.1016/j.lpm.2016.10.011",
+      "document_sha256": "e84a38eaefcb15d6c34b4ca3bbf268767f5e9d01465cbc88c9e0d5350da5509b",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "PubMed · Abstract · RESULTS · ¶ 3 · Prevalence",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27823911/#abstract",
+      "excerpt": "The prevalence of doctor shopping for HDB decreased from 2004 to 2014 (12.6 % versus 3.9 %, P<0.001).",
+      "start": 419,
+      "assessment": "scope",
+      "note": {
+        "fr": "Prévalence des chevauchements définis par les auteurs sous buprénorphine haut dosage en 2004 et 2014 en France. Cette comparaison transversale ne mesure ni les nouveaux cas sur un an ni l’évolution d’une même personne.",
+        "en": "Prevalence of the authors’ prescription overlap indicator for high-dose buprenorphine in France in 2004 and 2014. This cross-sectional comparison measures neither new cases over a year nor changes in the same individual."
+      }
+    }
   }
 ]
