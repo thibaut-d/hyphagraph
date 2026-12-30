@@ -2831,17 +2831,31 @@ Repères dans `frontend/src/components/research/studySelections.json` à
 - [ ] JAN-REV-01 · Ligne 24, PMID 35140516. Les délais ne partent pas tous
   de la dernière séance. Revoir la provenance du champ temporel avec le
   tableau 1, conserver la valeur du tableau 2 et tracer le motif.
+  Dossier préparé le 30/12 (Claude) : valeur conforme au tableau 2 ; Vas 2016
+  et Uğurlu 2017 comptent depuis la 1re séance. Champ proposé, les 4 essais
+  restent dans la figure supplémentaire 1 (archive non téléchargée).
 - [ ] JAN-REV-02 · Ligne 144, PMID 35624957. Vérifier le nombre de séances
   des quatre essais douleur (10 à 15) séparément de la revue (10 à 16)
   dans le tableau 1 et la figure 3 avant de préciser le champ du graphe.
+  Dossier préparé le 30/12 (Claude) : les 4 essais douleur font 10 à 15
+  séances (134 patients) ; Guinot (16) ne mesure pas la douleur.
 - [ ] JAN-REV-03 · Ligne 368, PMID 35052296. Le groupe I est classé neutre
   malgré l'écart rapporté. Conserver les deux effectifs concurrents
   (629 dans le résumé, 1 246 au § 3.3.1), vérifier la figure 3 et soumettre
   la polarité et l'effectif à relecture sans modifier le groupe II.
+  Dossier préparé le 30/12 (Claude) : 629 = bras d'intervention des 8 essais,
+  1 247 avec les témoins ; écart expliqué. Passage en favorable proposé,
+  figure 3 non relue.
 - [ ] JAN-REV-04 · Lignes 454 et 488, PMID 35345623 et 35010319.
   Les deux analyses incluent l'essai rétracté PMID 23328343. Conserver le
   lien vers l'avis PMID 38393296 hors sélection guidée, y compris à la
   reprise des relations. Ne pas traiter les deux estimations comme indépendantes.
+  Dossier préparé le 30/12 (Claude) : Monticone 2013 est la réf. 33 et la
+  réf. 29 ; lien vers l'avis présent dans StudyPanel. Mention dans les notes
+  des deux relations proposée.
+
+Dossier : `.temp/pm-analgesia-20270112/JAN-REV-dossier.md`. Aucune
+correction appliquée, décisions de Thibaut attendues.
 
 **Critères de passage.** Montrer l'origine IA sans validation humaine
 dès le premier écran et sur les copies. Lier chaque chiffre à sa population,
