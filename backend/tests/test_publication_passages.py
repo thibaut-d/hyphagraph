@@ -166,3 +166,43 @@ def test_pubmed_nonbreaking_space_in_title(pubmed_example):
     entry.title = "Trend from 2004 to 2015"
     with pytest.raises(ValueError, match="identity"):
         verify(entry, raw)
+
+
+def test_pmc_html_fragment_requires_a_known_edition_and_position(example, monkeypatch):
+    from scripts.verify_publication_passages import PMC_SECTION_ANCHORS
+
+    entry, raw = example
+    p = entry.passage
+    raw = raw.replace(f'<sec id="{p.block}">'.encode(), b"<sec>")
+    p.document_sha256 = hashlib.sha256(raw).hexdigest()
+    entry.passage = type(p).model_validate(
+        {
+            **p.model_dump(),
+            "block": "sec1",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13033417/#sec1",
+        }
+    )
+    p = entry.passage
+    with pytest.raises(ValueError, match="missing"):
+        verify(entry, raw)
+    key = (p.document_sha256, p.block)
+    monkeypatch.setitem(PMC_SECTION_ANCHORS, key, (p.url, 1, 1))
+    verify(entry, raw)
+    for position in (0, 2):
+        monkeypatch.setitem(PMC_SECTION_ANCHORS, key, (p.url, position, 1))
+        with pytest.raises(ValueError, match="missing"):
+            verify(entry, raw)
+    monkeypatch.setitem(PMC_SECTION_ANCHORS, key, (p.url, 1, 2))
+    with pytest.raises(ValueError, match="missing"):
+        verify(entry, raw)
+    monkeypatch.setitem(PMC_SECTION_ANCHORS, key, (p.url, 1, 1))
+    p.url = p.url.replace("#sec1", "?other#sec1")
+    with pytest.raises(ValueError, match="missing"):
+        verify(entry, raw)
+    p.url = p.url.replace("?other#sec1", "#sec1")
+    for fragment in (b'<sec id="explicit">', b'<sec><title id="sec1">Heading</title>'):
+        changed = raw.replace(b"<sec>", fragment)
+        p.document_sha256 = hashlib.sha256(changed).hexdigest()
+        monkeypatch.setitem(PMC_SECTION_ANCHORS, (p.document_sha256, p.block), (p.url, 1, 1))
+        with pytest.raises(ValueError, match="missing"):
+            verify(entry, changed)

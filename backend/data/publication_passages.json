@@ -658,5 +658,269 @@
         "en": "Prevalence of the authors’ prescription overlap indicator for high-dose buprenorphine in France in 2004 and 2014. This cross-sectional comparison measures neither new cases over a year nor changes in the same individual."
       }
     }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35234654/",
+    "title": "eDOL mHealth App and Web Platform for Self-monitoring and Medical Follow-up of Patients With Chronic Pain: Observational Feasibility Study.",
+    "year": 2022,
+    "finding_sha256": "790bd0f9bfa65c643cd44a81e5c3161f035fa46b76df81dc7ad4f712a8690947",
+    "passage": {
+      "doi": "10.2196/30052",
+      "document_sha256": "3a018332f3bcb9dce23cdeb27070feea628e342bb02cf01f7315e1834e96b283",
+      "block": "sec19",
+      "position": 1,
+      "column": null,
+      "locator": "Results · Primary objective · ¶ 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec19",
+      "excerpt": "Among 105 patients, 65 (61.9%) adhered to the use of the eDOL tool",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "En 2019, 133 adultes ont été inclus dans 12 centres français. Sur les 105 analysés, 65 remplissaient le critère à trois mois, soit 100 % des questionnaires initiaux et 75 % des évaluations. Cela ne mesure pas un soulagement.",
+        "en": "In 2019, 133 adults were enrolled at 12 French clinics. Of 105 analysed, 65 met the three-month adherence criterion of completing 100% of baseline questionnaires and 75% of assessments. This does not measure pain relief."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/35234654/",
+    "title": "eDOL mHealth App and Web Platform for Self-monitoring and Medical Follow-up of Patients With Chronic Pain: Observational Feasibility Study.",
+    "year": 2022,
+    "finding_sha256": "78176f793b1d69f7ed90a6512426f4f400ee4c449c70a2560271d69bdb40878b",
+    "passage": {
+      "doi": "10.2196/30052",
+      "document_sha256": "3a018332f3bcb9dce23cdeb27070feea628e342bb02cf01f7315e1834e96b283",
+      "block": "sec20",
+      "position": 2,
+      "column": null,
+      "locator": "Results · Secondary objectives · ¶ 2 · Cluster 4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec20",
+      "excerpt": "In Cluster 4, 80.0% (24/30) of patients adhered to the use",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans le groupe exploratoire 4, plus atteint sur plusieurs échelles, 24 des 30 participants remplissaient le critère d’adhésion à trois mois. Ce groupe fait partie de l’étude. Il ne faut pas l’ajouter au total.",
+        "en": "In exploratory cluster 4, which had more severe scores on several scales, 24 of 30 participants met the three-month adherence criterion. This group is part of the study and should not be added to the total."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30028790/",
+    "title": "Prevalence of chronic pain with or without neuropathic characteristics in France using the capture-recapture method: a population-based study.",
+    "year": 2018,
+    "finding_sha256": "47b07aa88acdd389f21dc05edc879be14bceb2f66963a432d6ef700e112cb6b1",
+    "passage": {
+      "doi": "10.1097/j.pain.0000000000001347",
+      "document_sha256": "f81ff1f38ecc56e226da4c53f61b492ce3ff2fd32836dfa546eead7fe113f50c",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · ¶ 1 · Chronic pain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30028790/#abstract",
+      "excerpt": "27.2% (95% confidence interval: 26.1-28.4) to 32.7% (26.0-43.3)",
+      "start": 1006,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les adultes en France en 2013–2015, les modèles croisant trois sources donnent plusieurs estimations de la fréquence des douleurs chroniques. Les valeurs entre parenthèses précisent l’incertitude de chaque estimation.",
+        "en": "For adults in France in 2013–2015, models linking three sources gave different estimates of chronic pain prevalence. The values in parentheses describe uncertainty around each estimate."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30028790/",
+    "title": "Prevalence of chronic pain with or without neuropathic characteristics in France using the capture-recapture method: a population-based study.",
+    "year": 2018,
+    "finding_sha256": "47d4337a9789a3461d8c20e0ee93f1ef0c4d486237f215ff66832401db45ceb4",
+    "passage": {
+      "doi": "10.1097/j.pain.0000000000001347",
+      "document_sha256": "f81ff1f38ecc56e226da4c53f61b492ce3ff2fd32836dfa546eead7fe113f50c",
+      "block": "abstract",
+      "position": 1,
+      "column": null,
+      "locator": "Abstract · ¶ 1 · Neuropathic characteristics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30028790/#abstract",
+      "excerpt": "5.55% (2.89-19.0) to 7.30% (6.40-8.41)",
+      "start": 1079,
+      "assessment": "scope",
+      "note": {
+        "fr": "Ces estimations concernent la douleur chronique à caractéristiques neuropathiques chez les adultes en France en 2013–2015. Le dénominateur inclut les adultes sans douleur chronique.",
+        "en": "These estimates cover chronic pain with neuropathic features among adults in France in 2013–2015. The denominator is the adult population, including adults without chronic pain."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30051548/",
+    "title": "Prescription opioid analgesic use in France: Trends and impact on morbidity-mortality.",
+    "year": 2019,
+    "finding_sha256": "cc14aaee5c9ae07b09785162d3e6ecde1586332ead56ce7bd206234ac1c1512d",
+    "passage": {
+      "doi": "10.1002/ejp.1291",
+      "document_sha256": "499fbb2870072f44ff7ca43a8654f84a1b73744413ce32c5b6db969b0113afb4",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Strong opioids",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30051548/#abstract",
+      "excerpt": "Strong opioid use increased from 0.54% to 1.1% (+104%, p < 0.05)",
+      "start": 138,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France de 2004 à 2017, la fréquence annuelle du recours aux opioïdes forts sur ordonnance a augmenté de 104 % en valeur relative, toutes indications confondues. Une délivrance ne prouve pas une prise.",
+        "en": "From 2004 to 2017 in France, annual use of prescription strong opioids across indications increased by 104% in relative terms. A dispensing record cannot establish that the medicine was taken."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/30051548/",
+    "title": "Prescription opioid analgesic use in France: Trends and impact on morbidity-mortality.",
+    "year": 2019,
+    "finding_sha256": "6ac10dcd7995726cbbcaccde1ebfa7cd86a3858d3145110224757025c9e69289",
+    "passage": {
+      "doi": "10.1002/ejp.1291",
+      "document_sha256": "499fbb2870072f44ff7ca43a8654f84a1b73744413ce32c5b6db969b0113afb4",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Chronic noncancer pain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30051548/#abstract",
+      "excerpt": "Strong opioid use in chronic noncancer pain rose by 88% (p < 0.05)",
+      "start": 242,
+      "assessment": "scope",
+      "note": {
+        "fr": "La hausse relative de 88 % concerne le recours aux opioïdes forts en douleur chronique hors cancer en France entre 2004 et 2017. Ce chiffre ne donne ni la proportion de personnes traitées ni l’efficacité.",
+        "en": "The 88% relative increase concerns strong opioid use in chronic noncancer pain in France from 2004 to 2017. It gives neither the proportion of people treated nor the effectiveness of treatment."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/34948923/",
+    "title": "Opioid Analgesic Prescription in French Children: A National Population-Based Study.",
+    "year": 2021,
+    "finding_sha256": "b9548cd71ef3f174c50a76dc5661ccf357596756376d05b3909860f3c3ff6eba",
+    "passage": {
+      "doi": "10.3390/ijerph182413316",
+      "document_sha256": "1dc54d718ab3c055f190e173d969ebf389330eafb47558da91b3dd97667a75bd",
+      "block": "ijerph-18-13316-t001",
+      "position": 12,
+      "column": 7,
+      "locator": "Table 1 · Codeine · Variation 2012–2018 (%)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702064/#ijerph-18-13316-t001",
+      "excerpt": "−88.2",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France, chez les enfants de 15 ans ou moins, le nombre d’enfants avec au moins une délivrance de codéine a baissé de 88,2 % entre 2012 et 2018. Le taux passe de 308,5 à 36,3 pour 10 000. Ce tableau ne suit pas les mêmes enfants.",
+        "en": "In France, the number of children aged 15 or younger with at least one codeine dispensing fell by 88.2% from 2012 to 2018. Rates were 308.5 and 36.3 per 10,000. The table does not track the same children."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/34948923/",
+    "title": "Opioid Analgesic Prescription in French Children: A National Population-Based Study.",
+    "year": 2021,
+    "finding_sha256": "32f77423e4c7b9ffd3cca2ef72ba6266a420890a51992121ae3034104031b412",
+    "passage": {
+      "doi": "10.3390/ijerph182413316",
+      "document_sha256": "1dc54d718ab3c055f190e173d969ebf389330eafb47558da91b3dd97667a75bd",
+      "block": "ijerph-18-13316-t001",
+      "position": 15,
+      "column": 7,
+      "locator": "Table 1 · Tramadol · Variation 2012–2018 (%)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8702064/#ijerph-18-13316-t001",
+      "excerpt": "+171.5",
+      "start": 0,
+      "assessment": "scope",
+      "note": {
+        "fr": "En France, chez les enfants de 15 ans ou moins, le nombre d’enfants avec au moins une délivrance de tramadol a augmenté de 171,5 % entre 2012 et 2018. Le taux passe de 34,7 à 94,6 pour 10 000. Aucun remplacement individuel n’est démontré.",
+        "en": "In France, the number of children aged 15 or younger with at least one tramadol dispensing rose by 171.5% from 2012 to 2018. Rates were 34.7 and 94.6 per 10,000. The table cannot show individual switching."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/37468390/",
+    "title": "Prevalence of Chronic Pain Among People with Dementia: A Nationwide Study Using French Administrative Data.",
+    "year": 2023,
+    "finding_sha256": "ac2661cb5a4a2fa0db8f42373986749c46fd16f6731c62e461a7e197d93e1004",
+    "passage": {
+      "doi": "10.1016/j.jagp.2023.06.015",
+      "document_sha256": "9638b14048cdeb6e7944adf0c8ae8ff37dd793c692bf5a8af96f2bf6979ef6df",
+      "block": "abstract",
+      "position": 8,
+      "column": null,
+      "locator": "Abstract · Results · With ADRD",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37468390/#abstract",
+      "excerpt": "57.7% [52.9;63.3] to 57.9%[53.0;63.9]",
+      "start": 155,
+      "assessment": "scope",
+      "note": {
+        "fr": "Chez les 16 096 personnes de plus de 40 ans avec maladie d’Alzheimer ou démence apparentée, les modèles estiment la fréquence des douleurs chroniques entre 57,7 et 57,9 %. Les crochets indiquent l’incertitude.",
+        "en": "In 16,096 people over 40 with Alzheimer’s disease or related dementia, models estimated chronic pain prevalence at 57.7% to 57.9%. Brackets show the uncertainty around each estimate."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/37468390/",
+    "title": "Prevalence of Chronic Pain Among People with Dementia: A Nationwide Study Using French Administrative Data.",
+    "year": 2023,
+    "finding_sha256": "4b60a03012851e22f4182bc1f9f74a199cdb7486666545aa3d6cd324d197de28",
+    "passage": {
+      "doi": "10.1016/j.jagp.2023.06.015",
+      "document_sha256": "9638b14048cdeb6e7944adf0c8ae8ff37dd793c692bf5a8af96f2bf6979ef6df",
+      "block": "abstract",
+      "position": 8,
+      "column": null,
+      "locator": "Abstract · Results · Matched comparison",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37468390/#abstract",
+      "excerpt": "slightly higher than the non-ADRD sample (from 49.9%[47.0;53.2] to 50.4%[47.3;53.9], p <0.001)",
+      "start": 198,
+      "assessment": "scope",
+      "note": {
+        "fr": "La comparaison avec 32 192 personnes appariées sans ces démences porte sur la fréquence estimée de la douleur chronique. La valeur de p décrit cette comparaison entre groupes. Cette étude transversale n’établit pas de causalité.",
+        "en": "The comparison with 32,192 matched people without these dementias concerns estimated chronic pain prevalence. The p-value refers to the group comparison. This cross-sectional study cannot establish causation."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33159797/",
+    "title": "Cannabis use assessment and its impact on pain in rheumatologic diseases: a systematic review and meta-analysis.",
+    "year": 2021,
+    "finding_sha256": "36eebf781b37edc9825c7c3cc95e3105b747f8006714549e3ee32a09a8e20f23",
+    "passage": {
+      "doi": "10.1093/rheumatology/keaa534",
+      "document_sha256": "2e3a827c00406bd736a32f9faf967e02c04a673703903bf595cc5b01bf47e60c",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Reported use",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33159797/#abstract",
+      "excerpt": "40.4% (95% confidence interval (CI): 0.28, 0.54)",
+      "start": 97,
+      "assessment": "scope",
+      "note": {
+        "fr": "Dans 15 études de maladies rhumatismales, la proportion regroupée de personnes déclarant avoir déjà consommé du cannabis est de 40,4 %. Elle diffère du rapport brut de 2 900 sur 10 873. Les usages sont divers.",
+        "en": "Across 15 studies of rheumatic diseases, the pooled proportion reporting previous or current cannabis use was 40.4%. This differs from the crude ratio of 2,900 to 10,873. Reasons for use varied."
+      }
+    }
+  },
+  {
+    "publication_url": "https://pubmed.ncbi.nlm.nih.gov/33159797/",
+    "title": "Cannabis use assessment and its impact on pain in rheumatologic diseases: a systematic review and meta-analysis.",
+    "year": 2021,
+    "finding_sha256": "f853887d5ddda6b469e1225df3f698df75b580f65bdebaa930545140f701450d",
+    "passage": {
+      "doi": "10.1093/rheumatology/keaa534",
+      "document_sha256": "2e3a827c00406bd736a32f9faf967e02c04a673703903bf595cc5b01bf47e60c",
+      "block": "abstract",
+      "position": 3,
+      "column": null,
+      "locator": "Abstract · Results · Current use",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33159797/#abstract",
+      "excerpt": "15.3% (95% CI: 0.07, 0.27) specified that they were currently taking cannabis",
+      "start": 152,
+      "assessment": "scope",
+      "note": {
+        "fr": "La consommation en cours a été étudiée dans cinq études, avec 485 personnes concernées sur 4 122. La proportion regroupée de 15,3 % ne se calcule pas en divisant ces effectifs. Elle ne mesure pas une efficacité antalgique.",
+        "en": "Five studies assessed current use, with 485 people reporting use among 4,122. The pooled proportion of 15.3% does not come from dividing these counts. It does not measure pain relief."
+      }
+    }
   }
 ]

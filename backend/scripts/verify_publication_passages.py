@@ -10,6 +10,14 @@ from app.schemas.passage import PassageIndexEntry, PassageRecord
 from app.services.publication_passages import catalogue
 
 
+# PMC8928045, Results, verified against the HTML edition on 2026-12-30.
+_PMC8928045 = "3a018332f3bcb9dce23cdeb27070feea628e342bb02cf01f7315e1834e96b283"
+PMC_SECTION_ANCHORS = {
+    (_PMC8928045, "sec19"): ("https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec19", 19, 1),
+    (_PMC8928045, "sec20"): ("https://pmc.ncbi.nlm.nih.gov/articles/PMC8928045/#sec20", 20, 2),
+}
+
+
 def normalized(element: ET.Element) -> str:
     return " ".join("".join(element.itertext()).split())
 
@@ -18,6 +26,21 @@ def block_text(root: ET.Element, passage: PassageRecord) -> str:
     """One-based paragraph or table body row and cell. No fuzzy matching."""
     kind = "table-wrap" if passage.column else "sec"
     matches = [node for node in root.iter(kind) if node.get("id") == passage.block]
+    if not matches and not passage.column:
+        # Some PMC fragments exist only in HTML. Resolve only independently checked
+        # coordinates for an exact XML edition, counting abstract sections as well.
+        anchor = PMC_SECTION_ANCHORS.get((passage.document_sha256, passage.block))
+        if anchor:
+            url, ordinal, paragraph = anchor
+            sections = list(root.iter("sec"))
+            if (
+                passage.url == url
+                and passage.position == paragraph
+                and 1 <= ordinal <= len(sections)
+                and sections[ordinal - 1].get("id") is None
+                and not any(node.get("id") == passage.block for node in root.iter())
+            ):
+                matches = [sections[ordinal - 1]]
     if len(matches) != 1:
         raise ValueError(f"{passage.doi}: missing or ambiguous block")
     node = matches[0]
