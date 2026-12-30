@@ -2900,6 +2900,12 @@ Repères dans `frontend/src/components/research/studySelections.json` à
   Vérifié sur le site : champ corrigé, paire affichée avec son passage.
   Tests : backend 55 passés ; frontend 1 943 passés, 1 échec InferencesView
   préexistant.
+- [x] TEST-INFERENCES-100 · `frontend/src/views/__tests__/InferencesView.test.tsx`.
+  « shows readings in steps of 100 rows » échouait depuis 2d63f2a1, qui affiche
+  les noms de concepts au lieu des identifiants (target-99 → target 99). Test
+  aligné le 31/12 (Claude, branche `claude/jan-rev-01b`), comportement de
+  pagination inchangé ; 26 tests InferencesView et claimPresentation passés.
+  Changement de test seul, sans mise en ligne.
 - [x] JAN-REV-02 · Ligne 144, PMID 35624957. Vérifier le nombre de séances
   des quatre essais douleur (10 à 15) séparément de la revue (10 à 16)
   dans le tableau 1 et la figure 3 avant de préciser le champ du graphe.
