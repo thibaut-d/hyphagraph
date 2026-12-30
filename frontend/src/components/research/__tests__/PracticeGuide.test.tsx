@@ -726,6 +726,31 @@ describe('Clinical decisions', () => {
     }
   });
 
+  it.each(['fr', 'en'] as const)('keeps pharmacy, cannabis and population questions distinct in %s', (lang) => {
+    const fr = lang === 'fr';
+    for (const theme of ['', 'chronic-pain']) {
+      const match = (term: string) => searchIds(term, lang, theme);
+      expect(match(fr ? 'pharmacie stigmatisation' : 'pharmacy stigma')).toEqual([
+        'chronic-pain-pharmacy-stigma',
+      ]);
+      expect(match(fr ? 'hyperémèse cannabinoïde' : 'cannabinoid hyperemesis')).toEqual([
+        'chronic-pain-cannabis-vomiting',
+      ]);
+      expect(match(fr ? 'analgésiques Afrique' : 'opioids Africa')).toEqual([
+        'chronic-pain-opioid-access-africa',
+      ]);
+      expect(match(fr ? 'opioïdes faibles' : 'weak opioids')).not.toContain(
+        'chronic-pain-opioid-access-africa',
+      );
+      expect(match(fr ? 'agitation démence' : 'dementia agitation')[0]).toBe(
+        'chronic-pain-dementia-agitation',
+      );
+      expect(match(fr ? 'douleur chronique Alzheimer' : 'chronic pain Alzheimer')[0]).toBe(
+        'chronic-pain-memory-concerns',
+      );
+    }
+  });
+
   it.each(['fr', 'en'] as const)('distinguishes opioid screening settings and versions in %s', (lang) => {
     const settings = 'chronic-pain-pomi-settings';
     const general = 'consultation-opioids-misuse';

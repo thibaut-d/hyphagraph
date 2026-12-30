@@ -29,6 +29,9 @@ export function PracticeStart({ lang }: { lang: Language }) {
   return <ClinicalList lang={lang} items={allQuestions} start />;
 }
 const decisionTerms: Record<string, string> = {
+  'chronic-pain-pharmacy-stigma': 'stigmatisation stigma',
+  'chronic-pain-cannabis-vomiting': 'cannabinoïde',
+  'chronic-pain-opioid-access-africa': 'analgésiques',
   'chronic-pain-opioids-taper': 'décroissance diminution taper tapering',
   'fibromyalgia-suicidal-thoughts': 'urgence emergency risque suicidaire suicide',
   'chronic-pain-opioid-use-assessment': 'TUO OUD',

@@ -20024,6 +20024,517 @@
       "studies": [],
       "date": "2026-12-30",
       "revision": "6c6e840f4e05ce6242e96bb584f4b25d913bf72973046c675096107759fbcf49"
+    },
+    {
+      "id": "chronic-pain-opioid-staged-dispensing",
+      "area": "chronic-pain",
+      "need": "adapt",
+      "question": {
+        "fr": "À la première prescription d’un antalgique opioïde chez l’adulte, quand proposer une délivrance fractionnée ?",
+        "en": "When should staged dispensing be discussed with an adult starting an opioid for pain?"
+      },
+      "answer": {
+        "fr": "Si le bilan initial révèle un risque de trouble de l’usage, proposer avec l’accord du patient une délivrance en plusieurs fois à la pharmacie. Le fractionnement porte sur les quantités remises, sans modifier la dose prescrite.",
+        "en": "If the initial assessment identifies a risk of opioid use disorder, discuss having the pharmacy supply the medicine in stages. Agree this with the patient. The amount supplied at each visit changes, while the prescribed dose stays the same."
+      },
+      "action": {
+        "fr": "Rechercher notamment des antécédents d’addiction et un isolement social. Expliquer les risques et prévoir quand réévaluer le soulagement et les effets indésirables.",
+        "en": "Ask about past substance use disorders and social isolation. Explain the risks and agree when to review pain relief and side effects."
+      },
+      "caution": {
+        "fr": "La revue de Rolland et ses collègues préconise un suivi plus étroit en cas de vulnérabilité. Elle ne mesure pas l’efficacité de la délivrance fractionnée.",
+        "en": "The review by Rolland and colleagues calls for closer monitoring in people at risk. It does not measure the effectiveness of staged dispensing."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=37",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 37–38, § 3.1.1.1 · Évaluation initiale, dispensation fractionnée avec accord, information et réévaluation",
+            "en": "Pp. 37–38, section 3.1.1.1 · Initial assessment, agreement to staged dispensing, information and review"
+          }
+        },
+        {
+          "title": "Rolland et al. · PMID 28214183",
+          "url": "https://www.addictaide.fr/wp-content/uploads/2017/07/Mise-au-point-Rev-Med-Int-2017.pdf#page=4",
+          "edition": "2017",
+          "locator": {
+            "fr": "PDF p. 4, § 3.1 · Entretien avant la prescription, isolement, antécédents et surveillance",
+            "en": "PDF p. 4, section 3.1 · Before prescribing, social isolation, clinical history and monitoring"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "7744111b61adf16e01b4daac99ce42b5b18bdc0909949477668eda82acada66d"
+    },
+    {
+      "id": "chronic-pain-buprenorphine-route",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Comment aborder une possible injection des comprimés de buprénorphine chez un adulte sous traitement de substitution ?",
+        "en": "How should I ask an adult about possible injection of buprenorphine tablets prescribed for opioid dependence?"
+      },
+      "answer": {
+        "fr": "Demander sans jugement comment la personne prend réellement ses comprimés de buprénorphine. Au cours du suivi, aborder aussi les autres substances consommées.",
+        "en": "Ask without judgement how the person actually takes the buprenorphine tablets. Discuss any other substances they use during follow-up."
+      },
+      "action": {
+        "fr": "Avec le patient et le pharmacien, repérer les difficultés. Si une injection est suspectée ou confirmée, demander un avis en addictologie pour réduire les risques.",
+        "en": "Work with the person and their pharmacist to identify difficulties. If injection is suspected or confirmed, seek advice from an addiction specialist on reducing harm."
+      },
+      "caution": {
+        "fr": "Dans les structures spécialisées de l’enquête française OPPIDUM 2015, 10 % des utilisateurs du médicament d’origine rapportaient une injection contre 2 % pour les génériques. Ces chiffres ne prédisent ni la pratique d’une personne ni la fréquence en médecine générale.",
+        "en": "In the French OPPIDUM survey in specialist services in 2015, 10% of people taking the original brand reported injection compared with 2% for generics. This cannot predict individual use or prevalence in primary care."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=42",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 42–43, § 3.1.2.2 · Suivi avec le pharmacien, avis en addictologie et rubrique Buprénorphine sur la voie de prise · Voir aussi p. 13, § 1.2.2.2, dialogue sans stigmatisation",
+            "en": "Pp. 42–43, section 3.1.2.2 · Follow-up with the pharmacist, addiction specialist advice and route of use under Buprénorphine · See also p. 13, section 1.2.2.2, non-stigmatising discussion"
+          }
+        },
+        {
+          "title": "Thérapie · OPPIDUM, PMID 28343650",
+          "url": "https://www.em-consulte.com/article/1140308/dispositif-pharmacoepidemiologique-de-surveillance",
+          "edition": "2017",
+          "locator": {
+            "fr": "Résumé · Structures d’addictologie en 2015, injection parmi les consommateurs de buprénorphine haut dosage, princeps et génériques",
+            "en": "Abstract · French addiction services in 2015, reported injection among high-dose buprenorphine users by original or generic product"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "514960ec2bab0f759d5cec9f2096aa3a74a7291e377856c9d213b82cedbe59b7"
+    },
+    {
+      "id": "chronic-pain-substitution-hidden-pain",
+      "area": "chronic-pain",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un adulte sous substitution aux opioïdes sans antalgique au dossier, faut-il rechercher une douleur chronique ?",
+        "en": "Should I ask an adult on opioid maintenance treatment about chronic pain if no painkiller is on record?"
+      },
+      "answer": {
+        "fr": "Oui. Rechercher systématiquement une douleur associée au trouble de l’usage d’opioïdes, même si le dossier ne mentionne aucun antalgique. Une douleur non prise en charge peut aggraver ce trouble.",
+        "en": "Yes. Routinely ask people with opioid use disorder about pain, even if they have no painkiller on record. Untreated pain may worsen the disorder."
+      },
+      "action": {
+        "fr": "Si la douleur persiste, demander comment elle affecte le sommeil, le travail et les activités quotidiennes.",
+        "en": "If pain persists, ask how it affects sleep, work and everyday activities."
+      },
+      "caution": {
+        "fr": "En France en 2015–2016, trois fichiers ont repéré 12 765 cas parmi 160 429 personnes de 15 ans ou plus sous substitution. En tenant compte des cas manqués, les estimations de douleur chronique varient de 23,6 % à 32,1 % selon le modèle.",
+        "en": "In France in 2015–2016, three databases identified 12,765 cases among 160,429 people aged 15 or over on opioid maintenance treatment. Estimates of chronic pain prevalence that account for missed cases ranged from 23.6% to 32.1% depending on the model."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=39",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 39, § 3.1.2.1 · Recherche systématique de douleurs associées au trouble de l’usage d’opioïdes",
+            "en": "P. 39, section 3.1.2.1 · Routinely asking about pain in people with opioid use disorder"
+          }
+        },
+        {
+          "title": "NICE · NG193",
+          "url": "https://www.nice.org.uk/guidance/ng193/resources/chronic-pain-primary-and-secondary-in-over-16s-assessment-of-all-chronic-pain-and-management-of-chronic-primary-pain-pdf-66142080468421#page=6",
+          "edition": "2021",
+          "locator": {
+            "fr": "P. 6–7, § 1.1.8 · Retentissement de la douleur chronique sur le quotidien, le travail et le sommeil",
+            "en": "Pp. 6–7, section 1.1.8 · Impact of chronic pain on everyday activities, work and sleep"
+          }
+        },
+        {
+          "title": "Delorme et al. · PMID 32701648",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32701648/#abstract",
+          "edition": "2021",
+          "locator": {
+            "fr": "Résumé · Trois sources françaises en 2015–2016, cas repérés et estimations par capture-recapture, groupe sous substitution",
+            "en": "Abstract · Three French databases in 2015–2016, captured cases and capture-recapture estimates for the opioid maintenance group"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "a011f8828690027aa4772647639468a06fbb0c79a20f034e78c8821326095247"
+    },
+    {
+      "id": "chronic-pain-substitution-support",
+      "area": "chronic-pain",
+      "need": "treat",
+      "question": {
+        "fr": "Un adulte souffrant de douleur chronique hors cancer refuse l’accompagnement psychosocial. Faut-il différer la substitution aux opioïdes ?",
+        "en": "An adult with chronic non-cancer pain declines psychosocial support. Should opioid maintenance treatment be delayed?"
+      },
+      "answer": {
+        "fr": "Non, ce refus seul ne justifie pas de reporter un traitement de substitution indiqué pour un trouble de l’usage d’opioïdes. Proposer le soutien psychosocial et les groupes d’entraide sans en faire une condition d’accès.",
+        "en": "No. Declining support alone does not justify delaying opioid maintenance treatment when indicated for opioid use disorder. Offer psychosocial support and peer groups without making participation a condition of access."
+      },
+      "action": {
+        "fr": "Définir ensemble les objectifs avant la première prescription. Évaluer la santé psychique et coordonner les soins avec une équipe spécialisée si nécessaire.",
+        "en": "Agree treatment goals with the person before the first prescription. Assess their mental health and coordinate care with a specialist team if needed."
+      },
+      "caution": {
+        "fr": "La revue de Bertin et ses collègues propose de réunir plusieurs disciplines autour de la douleur et de la dépendance. Elle ne compare pas l’efficacité des formes de soutien.",
+        "en": "The review by Bertin and colleagues proposes involving several disciplines in pain and dependence care. It does not compare the effectiveness of different forms of support."
+      },
+      "sources": [
+        {
+          "title": "HAS · Bon usage des médicaments opioïdes",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2022-03/reco_opioides.pdf#page=39",
+          "edition": "2022",
+          "locator": {
+            "fr": "P. 39, §§ 3.1.2.1–2 · Santé psychique, objectifs partagés et accompagnement complémentaire sans condition d’accès",
+            "en": "P. 39, sections 3.1.2.1–2 · Mental health, shared goals and support offered without making access conditional"
+          }
+        },
+        {
+          "title": "Bertin et al. · PMID 33358994",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33358994/#abstract",
+          "edition": "2021",
+          "locator": {
+            "fr": "Résumé · Revue intégrative sur la douleur chronique hors cancer, la dépendance aux antalgiques opioïdes et les maladies associées",
+            "en": "Abstract · Integrative review of chronic non-cancer pain, dependence on opioid analgesics and coexisting conditions"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "05cc3adb91717f3d36acd515c7599501e47fd1115be38817612f9e14912b90ee"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-oxaliplatin-cold",
+      "need": "assess",
+      "question": {
+        "fr": "Après une perfusion d’oxaliplatine, faut-il signaler des picotements au froid même s’ils ont déjà disparu ?",
+        "en": "After oxaliplatin infusion, should cold-induced tingling be reported even if it has stopped?"
+      },
+      "answer": {
+        "fr": "Oui. Chez un adulte traité pour un cancer du pancréas, prévenir le médecin sans attendre le prochain rendez-vous, même si les picotements sont supportables. Une difficulté soudaine à respirer ou à avaler peut signaler une réaction allergique et exige une aide immédiate.",
+        "en": "Yes. Adults receiving treatment for pancreatic cancer should tell their doctor promptly, even if the tingling is mild. Sudden difficulty breathing or swallowing may signal an allergic reaction and calls for immediate help."
+      },
+      "action": {
+        "fr": "Préciser le délai depuis la perfusion, le contact avec le froid et la durée des symptômes. Une boisson froide peut déclencher ces sensations dans les heures suivant la perfusion.",
+        "en": "Ask when symptoms started after the infusion, about exposure to cold and how long symptoms lasted. A cold drink may trigger these sensations in the hours after infusion."
+      },
+      "caution": {
+        "fr": "La revue de 2011, arrêtée en août 2010, décrit des symptômes variables selon le médicament et les doses. Elle ne permet pas de déduire le risque individuel des données précliniques.",
+        "en": "The 2011 review, covering studies up to August 2010, describes symptoms that vary by drug and dose. It cannot establish individual risk from preclinical data."
+      },
+      "sources": [
+        {
+          "title": "INCa · Chimiothérapie du cancer du pancréas",
+          "url": "https://www.cancer.fr/personnes-malades/les-cancers/pancreas/traitements/la-chimiotherapie/les-effets-indesirables",
+          "edition": "2021",
+          "locator": {
+            "fr": "« Des sensations d’engourdissement ou de fourmillements » · Signalement immédiat, quelle que soit la gêne",
+            "en": "Section on numbness or tingling · Report immediately, even when symptoms are tolerable"
+          }
+        },
+        {
+          "title": "ANSM · Oxaliplatine Viatris, CIS 62345640",
+          "url": "https://base-donnees-publique.medicaments.gouv.fr/medicament/62345640/extrait",
+          "edition": "2025",
+          "locator": {
+            "fr": "RCP § 4.4 et 4.8, symptômes neurologiques et manifestations neurosensorielles aiguës. Notice § 4, allergie et boisson froide",
+            "en": "Product information sections 4.4 and 4.8, neurological symptoms and acute sensory effects. Leaflet section 4, allergy and cold drinks"
+          }
+        },
+        {
+          "title": "Balayssac et al. · PMID 21210753",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21210753/#abstract",
+          "edition": "2011",
+          "locator": {
+            "fr": "Résumé, Introduction et Areas covered · Médicament, intensité des doses et dose cumulée, recherche jusqu’en août 2010",
+            "en": "Abstract, Introduction and Areas covered · Drug, dose intensity and cumulative exposure, literature through August 2010"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "a55ff9880e00d23dab40be5a528b6bf62344c48a0f26fceb657878bcd08ff6e8"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-cannabis-vomiting",
+      "need": "assess",
+      "question": {
+        "fr": "Douleurs abdominales et crises de vomissements chez un adulte consommant du cannabis. Quand évoquer un lien ?",
+        "en": "Abdominal pain and bouts of vomiting in an adult using cannabis. When might they be linked?"
+      },
+      "answer": {
+        "fr": "Écarter d’abord une urgence médicale ou chirurgicale. Rechercher une déshydratation, une atteinte rénale et des anomalies des sels minéraux dans le sang. Des crises répétées après un usage prolongé peuvent évoquer une hyperémèse liée au cannabis.",
+        "en": "First rule out a medical or surgical emergency. Check for dehydration, kidney injury and abnormal blood electrolyte levels. Recurrent episodes after prolonged cannabis use may suggest cannabinoid hyperemesis syndrome."
+      },
+      "action": {
+        "fr": "Demander sans jugement si des douches chaudes soulagent temporairement les symptômes. Cet indice ne suffit pas. Proposer une aide à l’arrêt et vérifier si les crises disparaissent après un arrêt durable.",
+        "en": "Ask without judgement whether hot showers offer temporary relief. This clue alone cannot establish the diagnosis. Offer support to stop using cannabis and check whether episodes resolve after sustained cessation."
+      },
+      "caution": {
+        "fr": "Schreck et ses collègues ont analysé 29 signalements français et 113 cas publiés. Ces données ne mesurent pas la fréquence du syndrome chez les consommateurs.",
+        "en": "Schreck and colleagues analysed 29 French reports and 113 published cases. These data cannot tell us how often the syndrome occurs among people who use cannabis."
+      },
+      "sources": [
+        {
+          "title": "RCEM · Suspected Cannabinoid Hyperemesis Syndrome in Emergency Departments",
+          "url": "https://rcem.ac.uk/wp-content/uploads/2024/02/RCEM_Cannabinoid_Hyperemesis_Syndrome_v5.0.pdf#page=5",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 4–6, tableau 1, Investigation et Communication · Autres causes, complications, arrêt et soutien. Annexe 1, déshydratation",
+            "en": "Pp. 4–6, Table 1, Investigation and Communication · Other causes, complications, cessation and support. Appendix 1, dehydration"
+          }
+        },
+        {
+          "title": "Schreck et al. · PMID 29132050",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29132050/#abstract",
+          "edition": "2018",
+          "locator": {
+            "fr": "Résumé, méthodes et résultats · 29 signalements du réseau français d’addictovigilance et 113 cas dans 55 articles",
+            "en": "Abstract, Methods and Results · 29 reports to the French addictovigilance network and 113 cases in 55 papers"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "44f67a33c2b9c90f6cafdc7ffb79a1bc608cd086717aad887ee2b0953e136b97"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-cannabis-young-adults",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un jeune adulte qui consulte pour une douleur, le nombre de joints suffit-il à repérer un usage de cannabis à risque ?",
+        "en": "In a young adult seeking help for pain, is the number of joints enough to identify risky cannabis use?"
+      },
+      "answer": {
+        "fr": "Non. Une faible consommation déclarée n’exclut pas des difficultés. Chez l’adulte, le questionnaire CAST aide à repérer les situations à explorer.",
+        "en": "No. Reporting low consumption does not rule out problems. For adults, the CAST questionnaire helps identify situations worth exploring."
+      },
+      "action": {
+        "fr": "Demander si la personne fume seule, oublie des choses quand elle fume ou a essayé de réduire sans y parvenir. Explorer avec elle les conséquences sur sa vie quotidienne.",
+        "en": "Ask whether the person smokes alone, notices memory problems when smoking or has tried unsuccessfully to cut down. Explore the impact on daily life together."
+      },
+      "caution": {
+        "fr": "Parmi 262 consommateurs de 15 à 25 ans en médecine générale, 21 jeunes déclarant moins de dix joints le mois précédent avaient un score jugé à risque. Cette analyse initiale ne diagnostique pas une dépendance et ne portait pas spécifiquement sur la douleur.",
+        "en": "Among 262 people aged 15 to 25 who used cannabis and attended primary care, 21 reporting fewer than ten joints the previous month had scores indicating risk. This baseline analysis does not diagnose dependence and did not focus specifically on pain."
+      },
+      "sources": [
+        {
+          "title": "HAS · Repérage précoce et intervention brève chez l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2021-02/reco403_fiche_outil_2021_alcool_cannabis_tabac_cd_2021_02_11_v0.pdf#page=2",
+          "edition": "2021",
+          "locator": {
+            "fr": "P. 2, questionnaire CAST, questions 2, 3, 5 et 6 · Usage solitaire, mémoire, réduction, conséquences",
+            "en": "P. 2, CAST items 2, 3, 5 and 6 · Using alone, memory, cutting down and consequences"
+          }
+        },
+        {
+          "title": "Laporte et al. · PMID 31790425",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0224867",
+          "edition": "2019",
+          "locator": {
+            "fr": "Méthodes, Inclusion criteria. Résultats, Multiple correspondence analysis, premier paragraphe · 21 jeunes dans le groupe à moins de dix joints",
+            "en": "Methods, Inclusion criteria. Results, Multiple correspondence analysis, first paragraph · 21 participants in the group reporting fewer than ten joints"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "bfc16da3aff3e67920a1eff7153640e2dd8afd5accd7866277bd2f21241dc351"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-pharmacy-stigma",
+      "need": "adapt",
+      "question": {
+        "fr": "Comment parler d’une addiction en pharmacie sans réduire la personne à sa consommation ?",
+        "en": "How can a pharmacist discuss addiction without defining someone by their substance use?"
+      },
+      "answer": {
+        "fr": "Proposer un échange dans l’espace de confidentialité de l’officine. Demander à la personne quels mots elle préfère pour parler de sa situation.",
+        "en": "Offer a conversation in the pharmacy’s private consultation space. Ask the person which words they prefer when describing their situation."
+      },
+      "action": {
+        "fr": "Quand un trouble est établi, le nommer avec précision. Par exemple, parler d’une personne présentant un trouble lié à l’usage d’opioïdes et éviter de la qualifier de « toxicomane ».",
+        "en": "Where a disorder has been established, name it accurately. For example, describe someone as a person with opioid use disorder and avoid labelling them an “addict”."
+      },
+      "caution": {
+        "fr": "Dans une étude pilote, trois groupes de pharmaciens ont répondu sur l’héroïne (11), l’alcool (10) ou le tabac (14). Les attitudes exprimées étaient moins favorables pour l’héroïne que pour les deux autres substances. Le questionnaire ne mesurait pas les soins effectivement dispensés.",
+        "en": "In a pilot study, separate groups of pharmacists answered questions about heroin (11), alcohol (10) or tobacco (14). Reported attitudes were less favourable for heroin than for either other substance. The questionnaire did not measure the care actually provided."
+      },
+      "sources": [
+        {
+          "title": "Ordre national des pharmaciens · Locaux de l’officine",
+          "url": "https://www.ordre.pharmacien.fr/je-suis/pharmacien/pharmacien/mon-exercice-professionnel/les-fiches-professionnelles/locaux-de-l-officine",
+          "edition": "s. d.",
+          "locator": {
+            "fr": "« Espace de confidentialité » · Recevoir une personne à l’écart pour échanger",
+            "en": "Section on private consultation space · Speaking to a person in confidence"
+          }
+        },
+        {
+          "title": "NIDA · Words Matter",
+          "url": "https://nida.nih.gov/sites/default/files/nidamed_words_matter_terms.pdf#page=1",
+          "edition": "2021",
+          "locator": {
+            "fr": "P. 1–2, choix des mots par la personne et tableau des termes à privilégier pour parler des troubles liés aux opioïdes",
+            "en": "Pp. 1–2, individual preferences and table of suggested terms for opioid use disorder"
+          }
+        },
+        {
+          "title": "Balayssac et al. · PMID 35667462",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35667462/#abstract",
+          "edition": "2022",
+          "locator": {
+            "fr": "Résumé, méthodes et résultats · Trois groupes indépendants, scores d’attitude AMIQ selon la substance",
+            "en": "Abstract, Material and methods and Results · Three independent groups, AMIQ attitude scores by substance"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "d0b963f52b081cc73b3ccd776707d2f0cab410566baa72e6a47974d875dc3f1c"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-memory-concerns",
+      "need": "assess",
+      "question": {
+        "fr": "Des oublis qui s’installent progressivement chez un adulte souffrant de douleur chronique annoncent-ils une maladie d’Alzheimer ?",
+        "en": "Do gradually developing memory lapses in an adult with chronic pain predict Alzheimer’s disease?"
+      },
+      "answer": {
+        "fr": "On ne peut pas le prédire pour cette personne. Chez des personnes de 50 ans ou plus, une étude française a observé davantage de diagnostics de maladie d’Alzheimer ou de démence apparentée dans le groupe avec douleur chronique, sur un suivi médian de 10,2 ans.",
+        "en": "An individual prognosis cannot be inferred from group data. A French study of people aged 50 or over found more diagnoses of Alzheimer’s disease or related dementias in the chronic pain group over a median follow-up of 10.2 years."
+      },
+      "action": {
+        "fr": "Demander si les oublis se répètent, deviennent plus fréquents ou gênent les activités courantes. Dans ces cas, organiser un bilan avec le médecin traitant.",
+        "en": "Ask whether memory lapses recur, become more frequent or interfere with daily activities. If so, arrange an assessment with the person’s GP."
+      },
+      "caution": {
+        "fr": "L’étude ne prouve pas de lien causal. Un suivi médical plus fréquent peut accélérer le repérage. Le résumé indique 64 496 personnes, alors que le tableau 1 en totalise 54 384 après appariement.",
+        "en": "This association does not establish cause. More frequent medical contact could lead to earlier detection. The abstract reports 64,496 people, whereas the two matched groups in Table 1 total 54,384."
+      },
+      "sources": [
+        {
+          "title": "Assurance Maladie · Quand consulter en cas de troubles de la mémoire ?",
+          "url": "https://www.ameli.fr/assure/sante/themes/troubles-memoire/que-faire-quand-consulter",
+          "edition": "2025",
+          "locator": {
+            "fr": "« Troubles de la mémoire nécessitant un bilan médical » · Répétition, fréquence et gêne dans la vie quotidienne",
+            "en": "Section on memory problems requiring assessment · Recurrence, frequency and impact on daily tasks"
+          }
+        },
+        {
+          "title": "Frontiers in Aging Neuroscience · PMID 37842123",
+          "url": "https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2023.1193108/full",
+          "edition": "2023",
+          "locator": {
+            "fr": "Résumé et résultats, tableau 1 · 13 596 personnes avec douleur chronique et 40 788 témoins. Figure 4 · Association ajustée. « Limitations » · Biais de suivi",
+            "en": "Abstract and results, Table 1 · 13,596 people with chronic pain and 40,788 controls. Figure 4 · Adjusted association. Limitations · Follow-up bias"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "002cd344b25ca1864c7e24dcfe70355d98419c48452ceb9c50751a340f9f4da0"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-care-reimbursement-record",
+      "need": "assess",
+      "question": {
+        "fr": "Chez un adulte avec douleur chronique, un mois sans remboursement signifie-t-il une interruption des soins ?",
+        "en": "Does a month without reimbursement mean an adult with chronic pain stopped receiving care?"
+      },
+      "answer": {
+        "fr": "Le relevé seul ne permet pas de trancher. Dans un échantillon français de 576 125 bénéficiaires en 2018, les moyennes mensuelles étaient de 454 personnes sur 1 000 avec au moins un remboursement et de 235 sur 1 000 avec une consultation de médecine générale.",
+        "en": "The record alone cannot tell us. Among 576,125 French health insurance beneficiaries in 2018, an average of 454 per 1,000 had at least one reimbursement each month and 235 per 1,000 saw a GP."
+      },
+      "action": {
+        "fr": "Reconstituer avec le patient les contacts, les traitements réellement suivis et les éventuels passages aux urgences. Vérifier ce qui a changé pendant le mois concerné.",
+        "en": "Review contacts with health professionals, treatments actually used and any emergency visits with the patient. Ask what changed during that month."
+      },
+      "caution": {
+        "fr": "Ces chiffres portent sur tous les bénéficiaires de l’échantillon, enfants compris. Ils ne mesurent ni la fréquence des consultations pour douleur ni le nombre de patients qui ont renoncé aux soins.",
+        "en": "These figures cover all beneficiaries in the sample, including children. They measure neither the frequency of pain consultations nor how many people went without needed care."
+      },
+      "sources": [
+        {
+          "title": "Family Practice · PMID 37934751",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37934751/#abstract",
+          "edition": "2024",
+          "locator": {
+            "fr": "Résumé, méthodes et résultats · Échantillon généraliste de bénéficiaires en 2018, moyennes mensuelles pour 1 000 bénéficiaires",
+            "en": "Abstract, Methods and Results · 2018 sample of beneficiaries and monthly averages per 1,000 beneficiaries"
+          }
+        },
+        {
+          "title": "HAS · Grille d’évaluation médicale en soins primaires de l’adulte",
+          "url": "https://www.has-sante.fr/upload/docs/application/pdf/2024-12/grille_devaluation_medicale_en_soins_primaires_dun_adulte_presentant_une_douleur_chronique_2024-12-20_18-14-57_961.pdf#page=1",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. 1–2 · Professionnels mobilisés, recours aux urgences et traitements passés ou actuels",
+            "en": "pp. 1–2 · Health professionals involved, emergency visits and past or current treatments"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "7c525143b9196311ba6de849733af96f725470830ee90a1feaacf2d6043106d3"
+    },
+    {
+      "area": "chronic-pain",
+      "id": "chronic-pain-opioid-access-africa",
+      "need": "assess",
+      "question": {
+        "fr": "Les données de consommation d’antalgiques opioïdes en Afrique renseignent-elles sur l’accès d’un patient au traitement ?",
+        "en": "Can low opioid analgesic consumption in Africa tell us whether a patient had access to treatment?"
+      },
+      "answer": {
+        "fr": "Non. L’étude couvre les années 1999 à 2021. Elle rapporte, par million d’habitants et par jour, 73 doses journalières définies à des fins statistiques (SDDD) en 2001–2003 et 55 en 2019–2021.",
+        "en": "No. The study covers 1999 to 2021. It reports 73 defined daily doses for statistical purposes (SDDD) per million inhabitants per day in 2001–2003 and 55 in 2019–2021."
+      },
+      "action": {
+        "fr": "Pour comprendre une interruption, demander quel médicament a été prescrit, ce que la personne a pu se procurer et ce qu’elle a effectivement pris. Rechercher une rupture d’approvisionnement ou une difficulté de délivrance.",
+        "en": "When care was interrupted, ask which medicine was prescribed, what the person could obtain and what they actually took. Check for stock shortages or barriers to dispensing."
+      },
+      "caution": {
+        "fr": "Ces données reflètent la distribution. Une unité statistique ne donne ni la dose prescrite à une personne ni son besoin de traitement.",
+        "en": "These figures reflect distribution. A statistical unit cannot tell us the dose prescribed to a particular patient or how much treatment they needed."
+      },
+      "sources": [
+        {
+          "title": "The Lancet Global Health · PMID 38876759",
+          "url": "https://vbn.aau.dk/ws/portalfiles/portal/721058551/1-s2.0-S2214109X24001463-main.pdf#page=4",
+          "edition": "2024",
+          "locator": {
+            "fr": "P. e1122, PDF p. 4 · Données de distribution de l’OICS, définition de la SDDD et résultats par période, figure 1",
+            "en": "p. e1122, PDF p. 4 · INCB distribution data, definition of SDDD and results by period, Figure 1"
+          }
+        },
+        {
+          "title": "OMS · People with medical needs are “left behind in pain” reveals new report",
+          "url": "https://www.who.int/news/item/16-06-2023-people-with-medical-needs-are--left-behind-in-pain--reveals-new-report",
+          "edition": "2023",
+          "locator": {
+            "fr": "« Reasons for the disparity » · Approvisionnement irrégulier en morphine et obstacles à la délivrance",
+            "en": "Reasons for the disparity · Irregular morphine supplies and barriers to dispensing"
+          }
+        }
+      ],
+      "studies": [],
+      "date": "2026-12-30",
+      "revision": "c56a2c3bd308835cdd24d9405ff2086587f34f8cadf472243caf6dd1b53c0da9"
     }
   ]
 }
