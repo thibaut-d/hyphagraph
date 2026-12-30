@@ -4034,6 +4034,16 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     smoking) keep `increases_risk` as risk factors. New revisions, previous kept, register
     `.temp/pain-ma/PAIN-MA-325/register.json`. Rolled-back preview 85/0, demo backup
     `hyphagraph-20261230T121713Z-pre-pain-ma-325.dump`, read back, readings warmed.
+- [x] PAIN-MA-327 Correct the inconsistencies flagged by the PAIN-MA-320 and 322 reviews.
+  - Owner: Claude Code (Opus 5.5), Codex paused | Status: done 2026-12-30
+  - 43188186: the three early recurrence factors (multifocal lesions, subcutaneous localization,
+    short latent period) re-encoded from associated_with with the factor as condition to
+    increases_risk with the factor as agent, as the six factors of PAIN-MA-322.
+  - 41375589: cae6ac5a and 1562f42e keep the text estimates; Table 3 (GRADE) prints other intervals
+    with the same conclusion, so confidence lowered to 0.4 and the note quotes Table 3 (rule R3).
+  - New revisions, previous ones kept. Rolled-back preview 5/0, backup
+    `hyphagraph-20261230T162011Z-pre-pain-ma-327.dump`, read back 5/5, readings warmed. Register
+    `.temp/pain-ma/PAIN-MA-327/register.json`.
 - [x] PAIN-MA-90 `.temp/pain-ma/PAIN-MA-75/verifie.csv:2` PMID 42609299 reports
   conflicting contrasts. The Results text cites values that Supplementary League Table
   S5.1 places in other cells: it attributes Moxibustion+Cupping vs CT MD −1.05 (−2.07, −0.03)
