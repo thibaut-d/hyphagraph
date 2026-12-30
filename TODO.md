@@ -2828,34 +2828,43 @@ corrections traçables. Rejouer les sélections concernées après toute révisi
 Repères dans `frontend/src/components/research/studySelections.json` à
 `677018cc` sur la branche d'intégration.
 
-- [ ] JAN-REV-01 · Ligne 24, PMID 35140516. Les délais ne partent pas tous
+- [x] JAN-REV-01 · Ligne 24, PMID 35140516. Les délais ne partent pas tous
   de la dernière séance. Revoir la provenance du champ temporel avec le
   tableau 1, conserver la valeur du tableau 2 et tracer le motif.
   Dossier préparé le 30/12 (Claude) : valeur conforme au tableau 2 ; Vas 2016
   et Uğurlu 2017 comptent depuis la 1re séance. Champ proposé, les 4 essais
   restent dans la figure supplémentaire 1 (archive non téléchargée).
-- [ ] JAN-REV-02 · Ligne 144, PMID 35624957. Vérifier le nombre de séances
+  Appliqué le 30/12 (révision 7a8038f3), clé de sous-groupe inchangée.
+- [x] JAN-REV-02 · Ligne 144, PMID 35624957. Vérifier le nombre de séances
   des quatre essais douleur (10 à 15) séparément de la revue (10 à 16)
   dans le tableau 1 et la figure 3 avant de préciser le champ du graphe.
   Dossier préparé le 30/12 (Claude) : les 4 essais douleur font 10 à 15
   séances (134 patients) ; Guinot (16) ne mesure pas la douleur.
-- [ ] JAN-REV-03 · Ligne 368, PMID 35052296. Le groupe I est classé neutre
+  Appliqué le 30/12 (révision ce5725a7).
+- [x] JAN-REV-03 · Ligne 368, PMID 35052296. Le groupe I est classé neutre
   malgré l'écart rapporté. Conserver les deux effectifs concurrents
   (629 dans le résumé, 1 246 au § 3.3.1), vérifier la figure 3 et soumettre
   la polarité et l'effectif à relecture sans modifier le groupe II.
   Dossier préparé le 30/12 (Claude) : 629 = bras d'intervention des 8 essais,
   1 247 avec les témoins ; écart expliqué. Passage en favorable proposé,
-  figure 3 non relue.
-- [ ] JAN-REV-04 · Lignes 454 et 488, PMID 35345623 et 35010319.
+  figure 3 non relue. Appliqué le 30/12 (révision 421c02fa) : favorable.
+- [x] JAN-REV-04 · Lignes 454 et 488, PMID 35345623 et 35010319.
   Les deux analyses incluent l'essai rétracté PMID 23328343. Conserver le
   lien vers l'avis PMID 38393296 hors sélection guidée, y compris à la
   reprise des relations. Ne pas traiter les deux estimations comme indépendantes.
   Dossier préparé le 30/12 (Claude) : Monticone 2013 est la réf. 33 et la
   réf. 29 ; lien vers l'avis présent dans StudyPanel. Mention dans les notes
-  des deux relations proposée.
+  des deux relations ajoutée le 30/12 (révisions f886e88a et 428e3d13).
 
-Dossier : `.temp/pm-analgesia-20270112/JAN-REV-dossier.md`. Aucune
-correction appliquée, décisions de Thibaut attendues.
+Dossier : `.temp/pm-analgesia-20270112/JAN-REV-dossier.md`. Corrections
+approuvées par Thibaut et appliquées le 30/12 sur algiagraph.com, sauvegarde
+`hyphagraph-20261230T174158Z-pre-jan-rev.dump`, registre
+`.temp/pain-ma/JAN-REV/register.json`.
+
+- [ ] JAN-REV-05 · Rejouer la sélection. Les lignes 24, 144, 368, 454 et 488
+  de `studySelections.json` épinglent encore les anciennes révisions
+  (d09084f7, e24a3423, be8a2e20, 7f069635, 34311fe3). Réécrire les limites
+  de la ligne 368 : l'écart graphe/article a disparu. Puis déployer.
 
 **Critères de passage.** Montrer l'origine IA sans validation humaine
 dès le premier écran et sur les copies. Lier chaque chiffre à sa population,
