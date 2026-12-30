@@ -94,7 +94,14 @@ describe('Public study history', () => {
       screen.getByText(/Référence ajoutée · Repère de contexte · ASAS–EULAR · 2022/),
     ).toBeVisible();
     expect(screen.getByText(fr.changes.pdf + ' 11')).toBeVisible();
-    expect(screen.getByText(fr.sameFindings)).toBeVisible();
+    const revision = screen.getByText(fr.changes.results).closest('li');
+    expect(revision).toBeVisible();
+    expect(revision).toHaveTextContent(fr.changes.limits);
+    expect(revision?.querySelector('time')).toHaveAttribute(
+      'datetime',
+      '2026-12-30T19:41:49.763+01:00',
+    );
+    expect(screen.queryByText(fr.sameFindings)).toBeNull();
     expect(container.querySelector('time')).toHaveAttribute(
       'datetime',
       '2026-12-27T17:33:44+01:00',
@@ -103,6 +110,13 @@ describe('Public study history', () => {
     fireEvent.click(screen.getByText(fr.versions));
     expect(screen.getByText(/677018cccfd5ff76/)).toBeVisible();
     expect(screen.getByText(/5479825728f372e9/)).toBeVisible();
+  });
+  it('keeps the unchanged findings notice when only guidance and PDF access changed', async () => {
+    const study = selections.topics.find((s) => s.slug === 'irritable-bowel-syndrome')!;
+    show(pair(study));
+    fireEvent.click(screen.getByText(fr.title));
+    expect(await screen.findByText(fr.sameFindings)).toBeVisible();
+    expect(screen.queryByText(fr.changes.results)).toBeNull();
   });
   it('shows the dated NICE access changes for the original edition only', () => {
     const item = publicHistory.find((record) => record.slug === 'axial-spondyloarthritis')!;
