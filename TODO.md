@@ -2835,6 +2835,13 @@ Repères dans `frontend/src/components/research/studySelections.json` à
   et Uğurlu 2017 comptent depuis la 1re séance. Champ proposé, les 4 essais
   restent dans la figure supplémentaire 1 (archive non téléchargée).
   Appliqué le 30/12 (révision 7a8038f3), clé de sous-groupe inchangée.
+  Figure supplémentaire 1B lue le 30/12 (archive Dove 351320.zip) : les 4
+  essais sont Assefi 2005, Karatay 2018, Martin 2006 (suivi compté depuis la
+  fin du traitement) et Vas 2016 (depuis la 1re séance) ; 154 + 202 = 356,
+  SMD −0,40 [−0,77 ; −0,03]. Uğurlu 2017 n'en fait pas partie, alors que le
+  champ temporel de 7a8038f3 le cite. Le texte public reste exact. Corriger
+  ce champ change la clé scientifique : à faire avec un rejeu de la sélection
+  et une mise en ligne, sur décision.
 - [x] JAN-REV-02 · Ligne 144, PMID 35624957. Vérifier le nombre de séances
   des quatre essais douleur (10 à 15) séparément de la revue (10 à 16)
   dans le tableau 1 et la figure 3 avant de préciser le champ du graphe.
