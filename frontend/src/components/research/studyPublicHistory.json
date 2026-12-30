@@ -15,6 +15,11 @@
         "fields": ["guideAdded"],
         "kind": "direct",
         "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      },
+      {
+        "commit": "f3dbc3053680ff274fabcf021b8fca446da44534",
+        "at": "2026-12-30T19:41:49.763+01:00",
+        "fields": ["limits", "results"]
       }
     ]
   },
@@ -34,6 +39,11 @@
         "fields": ["guideAdded"],
         "kind": "direct",
         "guide": "Haute Autorité de santé (HAS) · 2025-06"
+      },
+      {
+        "commit": "f3dbc3053680ff274fabcf021b8fca446da44534",
+        "at": "2026-12-30T19:41:49.763+01:00",
+        "fields": ["results"]
       }
     ]
   },
@@ -103,6 +113,11 @@
         "at": "2026-12-27T18:34:10+01:00",
         "fields": ["pdf"],
         "page": 11
+      },
+      {
+        "commit": "f3dbc3053680ff274fabcf021b8fca446da44534",
+        "at": "2026-12-30T19:41:49.763+01:00",
+        "fields": ["limits", "results"]
       }
     ]
   },
@@ -122,6 +137,11 @@
         "fields": ["guideAdded"],
         "kind": "context",
         "guide": "Haute Autorité de santé (HAS) · 2019-03"
+      },
+      {
+        "commit": "f3dbc3053680ff274fabcf021b8fca446da44534",
+        "at": "2026-12-30T19:41:49.763+01:00",
+        "fields": ["results"]
       }
     ]
   },
