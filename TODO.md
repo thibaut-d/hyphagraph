@@ -3579,6 +3579,7 @@ When resumed, use [Parallel extraction assignments](#parallel-extraction-assignm
     40175237, 40888259, 42025872. The other 515 zero-relation PAIN-MA sources were all drafted in earlier batches.
     Validation 0 held, rolled-back preview, demo backup `hyphagraph-20261230T004946Z-pre-pain-ma-324.dump`, read back,
     readings warmed. Files `.temp/pain-ma/PAIN-MA-324/`.
+  - Snapshot 2026-12-30 (Claude Code): demo corpus 2,895 sources, 22,150 current relations; 518 sources have none, every one of them went through a PAIN-MA batch with a recorded disposition (517 judged without an extractable result, 42609299 archived in PAIN-MA-90). Remaining open work is blocked on article access (PAIN-MA-36 to 69) or author answers (PAIN-MA-91). Files `.temp/pain-ma/STATUS-1230/`.
 - [x] PAIN-MA-26 Audited all 2,895 selected sources and all 1,953 admitted
   relations against the current graph. Replayed strict validation for the
   1,907 linked proposals. Compared results manually for 12 sources and
