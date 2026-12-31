@@ -96,6 +96,38 @@ w(h) = 0                                    otherwise (background, methodology, 
 
 ---
 
+## 2b. Harms printed as raw counts
+
+Some sources print only counts for an adverse event, such as 93/186 with the drug and
+28/184 with placebo. The model copies the four counts to `arm_counts` and codes the finding
+`uncertain`. [The normalizer](../../backend/app/services/extraction_semantic_normalizer.py)
+then computes the risk difference during extraction, before review:
+
+```
+difference = p1 - p2
+lower      = difference - sqrt((p1 - l1)² + (u2 - p2)²)
+upper      = difference + sqrt((u1 - p1)² + (p2 - l2)²)
+```
+
+`p` is events / participants, and `l` and `u` are the 95% Wilson limits of each arm. This is
+[Newcombe's method 10](../../backend/app/utils/arm_counts.py) (Stat Med 1998;17:873-90).
+It handles zero events.
+
+- Lower limit above zero: the finding becomes `supports`.
+- Otherwise it stays `uncertain`, stored as `neutral`. The software never codes evidence
+  against a harm, because that needs a clinical threshold.
+
+`computed_risk_difference` keeps the method, difference, limits and polarity read before the
+calculation. It is stored with the counts in the revision's evidence context. A value sent
+by the model is discarded.
+
+The calculation applies only to `causes` findings with one agent, one harm and one control
+group. All four counts must appear in the quoted passage. It is withheld when the source
+reports a test, an interval or a conclusion, when counts are pooled across studies, and for
+non-randomized designs. The number check cannot detect swapped arms, so review the passage.
+The interval assumes independent arms and does not correct for multiple comparisons or
+crossover designs.
+
 ## 3. Claim score, confidence, disagreement
 
 **Votes.** A source that states the same result twice (abstract results and conclusion)

@@ -2159,6 +2159,9 @@
     "summary_description": "Ces indicateurs aident à choisir par où commencer : le volume en attente montre la charge, le score moyen la confiance automatique, et les alertes les risques probables."
   },
   "extraction_card": {
+    "computed_risk_difference": "Calculé à partir des effectifs imprimés : {{agent}} contre {{control}}, écart de {{difference}} points de pourcentage (intervalle à 95 % : {{low}} à {{high}}).",
+    "computed_excess": "Excès net : compté en faveur de l’effet indésirable.",
+    "computed_no_clear_excess": "Pas d’excès net : laissé incertain.",
     "no_notes": "Aucune note",
     "validation_score": "Score : {{score}} %",
     "validation_issues": "Problèmes de validation :",

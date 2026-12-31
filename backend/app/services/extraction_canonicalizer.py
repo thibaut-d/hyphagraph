@@ -17,7 +17,7 @@ Rules (each one fixes a failure mode measured on real extractions):
    group (e.g. treats → target: pain, depression, quality-of-life) is split into one
    relation per member.
 5. Symptom reduction: a decreases_risk claim by an intervention whose wording is not
-   about probability (risk, odds, incidence…) is a treats claim.
+   about probability (risk, odds, incidence…) or less frequent harms is a treats claim.
 6. Outcome concepts: an outcome measuring an extracted concept ("pain-intensity" when
    "pain" is extracted) becomes that concept; the measured aspect is kept in
    scope.outcome_measure.
@@ -44,6 +44,14 @@ _RISK_WORDING_RE = re.compile(
     r"developing|develop|new cases|rate of)\b",
     re.IGNORECASE,
 )
+# "Constipation was less frequent with tapentadol than with oxycodone" compares harms.
+_FEWER_HARMS_WORDING_RE = re.compile(
+    r"\b(adverse|side[- ]effects?|less (?:frequent|common)(?:ly)?|"
+    r"fewer (?:\w+ )?(?:patients|participants|people|subjects))\b",
+    re.IGNORECASE,
+)
+# Fewer attacks of an episodic condition is a treatment benefit.
+_EPISODES_WORDING_RE = re.compile(r"\b(attacks?|episodes?|flares?|migraines?|headache days)\b", re.IGNORECASE)
 
 _ACRONYM_RE = re.compile(r"([A-Za-z][A-Za-z' -]{2,80}?)\s*\(\s*([A-Z][A-Za-z]{1,7})s?\s*\)")
 _NON_SLUG_RE = re.compile(r"[^a-z0-9]+")
@@ -261,7 +269,10 @@ class ExtractionCanonicalizer:
         role_types = {role.role_type for role in roles}
         if "agent" not in role_types or not role_types & {"target", "outcome"}:
             return relation.relation_type
-        if _RISK_WORDING_RE.search(f"{relation.text_span} {relation.notes or ''}"):
+        wording = f"{relation.text_span} {relation.notes or ''}"
+        if _RISK_WORDING_RE.search(wording):
+            return relation.relation_type
+        if _FEWER_HARMS_WORDING_RE.search(wording) and not _EPISODES_WORDING_RE.search(wording):
             return relation.relation_type
         return "treats"
 

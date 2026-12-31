@@ -67,6 +67,8 @@ class StagedExtractedRelationEvidenceContextRead(Schema):
     assertion_text: str | None = None
     methodology_text: str | None = None
     statistical_support: str | None = None
+    arm_counts: JsonObject | None = None
+    computed_risk_difference: JsonObject | None = None
 
 
 class StagedExtractedRelationRead(Schema):

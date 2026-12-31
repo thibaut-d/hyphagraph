@@ -1,3 +1,4 @@
+import { ComputedRiskDifferenceNote } from "./ComputedRiskDifferenceNote";
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { StagedExtractionRead } from "../../api/extractionReview";
@@ -348,6 +349,7 @@ export function ExtractionCard({
                       />
                     )}
                   </Stack>
+                  <ComputedRiskDifferenceNote evidenceContext={relationEvidenceContext} />
                   {relationRoles.length > 0 ? (
                     <Box component="span">
                       <Typography variant="caption" color="text.secondary" component="span">

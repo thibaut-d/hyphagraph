@@ -2,6 +2,8 @@
 
 Cases mirror failure modes measured on real fibromyalgia meta-analysis abstracts.
 """
+import pytest
+
 from app.llm.schemas import BatchExtractionResponse
 from app.services.extraction_canonicalizer import (
     ExtractionCanonicalizer,
@@ -139,6 +141,27 @@ def test_symptom_reduction_by_an_intervention_is_treats():
     result = _finalize([
         _relation("decreases_risk", [("agent", "ssris"), ("target", "pain")],
                   span="SSRIs significantly reduced pain"),
+    ])
+    assert result.relations[0].relation_type == "treats"
+
+
+@pytest.mark.parametrize("span", [
+    "Constipation was significantly less frequent with tapentadol than with oxycodone",
+    "Constipation occurred less commonly with tapentadol than with oxycodone",
+    "Fewer patients reported constipation with tapentadol than with oxycodone",
+    "Tapentadol reduced adverse events such as constipation compared with oxycodone",
+])
+def test_a_harm_less_frequent_than_with_the_comparator_is_not_a_treatment_claim(span):
+    result = _finalize([
+        _relation("decreases_risk", [("agent", "tapentadol"), ("target", "constipation")], span=span),
+    ])
+    assert result.relations[0].relation_type == "decreases_risk"
+
+
+def test_less_frequent_attacks_remain_a_treatment_claim():
+    result = _finalize([
+        _relation("decreases_risk", [("agent", "topiramate"), ("target", "migraine")],
+                  span="Migraine attacks were less frequent with topiramate than with placebo"),
     ])
     assert result.relations[0].relation_type == "treats"
 

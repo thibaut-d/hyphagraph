@@ -2186,6 +2186,9 @@
     "summary_description": "Use these signals to decide where to start: pending volume shows queue pressure, average score shows automated confidence, and flags highlight likely review risk."
   },
   "extraction_card": {
+    "computed_risk_difference": "Computed from printed counts: {{agent}} versus {{control}}, difference {{difference}} percentage points (95% interval {{low}} to {{high}}).",
+    "computed_excess": "Clear excess: counted as supporting the harm.",
+    "computed_no_clear_excess": "No clear excess: left uncertain.",
     "no_notes": "No notes",
     "validation_score": "Score: {{score}}%",
     "validation_issues": "Validation issues:",

@@ -351,7 +351,8 @@ For side-effect findings on a named harm, use relation_type "causes", never "oth
 - more of the harm, significant or interval excluding no increase: "supports"
 - no significant difference, or no event: "neutral", with the printed figures
 - source states that a clinically important increase is ruled out: "contradicts"
-- raw counts only, without test, interval or conclusion: "uncertain", with both arms' counts
+- raw counts only, without test, interval or conclusion: "uncertain", with both arms' counts in
+  `arm_counts`; [the software computes the interval](../architecture/COMPUTED_RELATIONS.md#2b-harms-printed-as-raw-counts)
 - significantly less of the harm than the comparator: relation_type "decreases_risk"
 The model never calculates an interval or chooses a clinical threshold.
 Example: "no significant increase in nausea compared to placebo"
