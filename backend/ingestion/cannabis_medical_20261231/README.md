@@ -20,6 +20,12 @@ Par thème : douleur 40, programme-royaume-uni 30, psychiatrie 26, epilepsie 23,
 - « Contredit » veut dire significativement moins bien que le comparateur, ou recommandation défavorable (NICE, ASCO), précisée en note.
 - Les événements indésirables graves partagent l'entité `adverse-events`. La gravité est dans la portée de la relation.
 
+## Complément en texte intégral · CANN-SRC-5
+
+Le 31 décembre 2026 à 13 h 41 à Paris, 12 relations ont été ajoutées à 5 sources après lecture de l’article en accès libre (PMID 38504198, 34520280, 34695720, 40748522, 42671837). La collection compte alors 1 977 relations, toujours sur 346 sources. Chaque passage porte l’adresse PMC et l’emplacement dans l’article.
+
+Sur 16 textes lus, ces cinq-là donnaient une valeur exploitable. Les incohérences restantes figurent dans l’article lui-même et restent dans `deferrals.csv`.
+
 ## Limites
 
 - Extraction faite à partir des résumés pour PubMed et de passages choisis pour les rapports. Aucun texte intégral lu, aucune relecture humaine.

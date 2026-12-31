@@ -85,13 +85,13 @@ pmid_or_url,year,groups,relations,source_id,title
 34493521,2021,cannabis-douleur,7,c4e4da22-d8dc-459b-b333-e7e5e207f748,Values and preferences towards medical cannabis among people living with chronic pain: a mixed-methods systematic review.
 34507536,2021,cannabis-programme-canada,5,faae13a2-165b-4914-957b-86e6d067d686,Medical cannabis authorization and the risk of cardiovascular events: a longitudinal cohort study.
 34510141,2022,cannabis-douleur,6,35e7c274-9ff6-4494-9d13-c6686b3fd062,"Cannabidiol treatment in hand osteoarthritis and psoriatic arthritis: a randomized, double-blind, placebo-controlled trial."
-34520280,2022,cannabis-programme-canada,2,72ff254b-dafe-4043-af2b-7df13b82927e,"Generalized Anxiety Disorder 7-Item (GAD-7) Scores in Medically Authorized Cannabis Patients-Ontario and Alberta, Canada."
+34520280,2022,cannabis-programme-canada,3,72ff254b-dafe-4043-af2b-7df13b82927e,"Generalized Anxiety Disorder 7-Item (GAD-7) Scores in Medically Authorized Cannabis Patients-Ontario and Alberta, Canada."
 34521640,2023,cannabis-programme-israel,3,45fa9262-307f-4291-9c5e-6cee331ad538,Opioid and healthcare service use in medical cannabis patients with chronic pain: a prospective study.
 34532852,2021,cannabis-neurologie,3,52ee5e46-4a3f-47a0-a2b5-90ae0c4fd659,Cannabinoids for the treatment of dementia.
 34546363,2022,cannabis-sommeil,8,bed80641-eb07-4941-a134-37674d0c2032,Medical cannabis and cannabinoids for impaired sleep: a systematic review and meta-analysis of randomized clinical trials.
 34624164,2022,cannabis-programme-danemark,11,47fb2ab2-81c3-4b7e-b319-f15a46f188b3,Cannabis-based medicines and medical cannabis for patients with neuropathic pain and other pain disorders: Nationwide register-based pharmacoepidemiologic comparison with propensity score matched controls.
 34664988,2021,cannabis-cancer,3,2738b327-7f44-457a-bda7-2fbe8a8f27f3,The Effect of Cannabis-Based Medicine in the Treatment of Cachexia: A Systematic Review and Meta-Analysis.
-34695720,2022,cannabis-programme-etats-unis,3,4bbbd605-31cd-4625-9864-fdf412f9429a,"Association of medical cannabis licensure with prescription opioid receipt: A population-based, individual-level retrospective cohort study."
+34695720,2022,cannabis-programme-etats-unis,4,4bbbd605-31cd-4625-9864-fdf412f9429a,"Association of medical cannabis licensure with prescription opioid receipt: A population-based, individual-level retrospective cohort study."
 34757514,2022,cannabis-recommandations,12,31fa7487-2a81-408c-a2c5-45a49cca64d7,European clinical guidelines for Tourette syndrome and other tic disorders-version 2.0. Part III: pharmacological treatment.
 34806435,2022,cannabis-programme-canada,2,4d1f9726-09d1-45b4-8f31-aee65ca987bd,Substance Use Disorders and Psychoactive Drug Poisoning in Medically Authorized Cannabis Patients: Longitudinal Cohort Study.
 34873203,2021,cannabis-securite,5,be886b3a-74bc-4451-847a-5c30e1ff601f,Efficacy and safety of medical cannabinoids in children: a systematic review and meta-analysis.
@@ -200,7 +200,7 @@ pmid_or_url,year,groups,relations,source_id,title
 38471525,2024,cannabis-programme-allemagne,6,2c88b285-ece0-4c7e-99d0-fc01e9cbafd8,Medicinal Use of Different Cannabis Strains: Results from a Large Prospective Survey in Germany.
 38478773,2024,cannabis-cancer,3,7e10f648-0abf-44c3-b864-9f57342ca82e,Cannabis and Cannabinoids in Adults With Cancer: ASCO Guideline.
 38487964,2024,cannabis-neurologie,5,df764ca1-1f4a-4ccf-b5fc-5449fafd5443,Short-Term Cannabidiol with Δ-9-Tetrahydrocannabinol in Parkinson's Disease: A Randomized Trial.
-38504198,2024,cannabis-programme-canada,2,d37531b9-0f61-409b-902e-61aa28ed1d35,"Benzodiazepine use in medical cannabis authorization adult patients from 2013 to 2021: Alberta, Canada."
+38504198,2024,cannabis-programme-canada,3,d37531b9-0f61-409b-902e-61aa28ed1d35,"Benzodiazepine use in medical cannabis authorization adult patients from 2013 to 2021: Alberta, Canada."
 38571303,2024,cannabis-programme-danemark,6,6c568a14-35c1-4a99-82e3-21f85682be00,"Use of antipsychotic medication, benzodiazepines, and psychiatric hospitalization in cannabis-related versus cannabis-unrelated schizophrenia - a nationwide, register-based cohort study."
 38586483,2024,cannabis-recommandations,2,4405469f-cf08-45c0-8907-d128deb4a0d6,Medical cannabis for children: Evidence and recommendations.
 38597988,2024,cannabis-douleur,3,89890f9c-4401-4e03-88f2-775c91931ba8,"Oral Delta-9-Tetrahydrocannabinol (THC) Increases Parasympathetic Activity and Supraspinal Conditioned Pain Modulation in Chronic Neuropathic Pain Male Patients: A Crossover, Double-Blind, Placebo-Controlled Trial."
@@ -267,7 +267,7 @@ pmid_or_url,year,groups,relations,source_id,title
 40705150,2025,cannabis-programme-australie,6,1eb38b7a-5f9f-41c1-843f-1ec985599c23,"Medicinal cannabis for symptom control in advanced cancer: a double-blind, placebo-controlled, randomised clinical trial of 1:1 tetrahydrocannabinol and cannabidiol."
 40738021,2025,cannabis-programme-royaume-uni,8,895ae901-a182-4afb-b938-7780bd5175de,UK Medical Cannabis Registry: A Clinical Analysis of Patients with Substance Use Disorder.
 40740850,2025,cannabis-epilepsie,2,05f0291a-3d22-4019-8360-5f560afd7066,Efficacy and safety of cannabidiol in a single-center pediatric drug-resistant epilepsy cohort: a retrospective study.
-40748522,2025,cannabis-cancer,10,9cc8f20b-f2cd-4ab0-b224-6fca002cc114,Indications of Cannabinoids for the Palliation of Cancer-Associated Symptoms: A Systematic Review and Meta-Analysis.
+40748522,2025,cannabis-cancer,16,9cc8f20b-f2cd-4ab0-b224-6fca002cc114,Indications of Cannabinoids for the Palliation of Cancer-Associated Symptoms: A Systematic Review and Meta-Analysis.
 40753057,2026,cannabis-spasticite,0,4bf6c9f0-cfd0-4304-a683-851125762407,Assessing the Role of Cannabis in Managing Spasticity in Multiple Sclerosis: A Systematic Review and Meta-Analysis.
 40772417,2026,cannabis-digestif-autres,4,8e6a7691-fb5a-4403-be75-ef1b477ee054,Single oral administration of dronabinol increases ocular blood flow in patients with glaucoma.
 40775196,2025,cannabis-epilepsie,5,695453a2-fdf7-4408-96d5-feeea7f2bd96,Clinically Meaningful Reduction in Drop Seizures in Patients with Lennox-Gastaut Syndrome Treated with Cannabidiol: Post Hoc Analysis of Phase 3 Clinical Trials.
@@ -327,7 +327,7 @@ pmid_or_url,year,groups,relations,source_id,title
 42574897,2026,cannabis-sommeil,6,ad80e815-84c3-4381-aaf4-ea40fd240174,Efficacy of cannabinoids for insomnia and sleep disturbance: A systematic review and meta-analysis of randomized controlled trials.
 42576801,2026,cannabis-programme-royaume-uni,10,a5e61922-ef4a-492f-a8f9-02f2ad9610f5,Cannabis-Based Medicinal Products for Endometriosis: A 2-Year Prospective Analysis From the UK Medical Cannabis Registry.
 42613673,2026,cannabis-neurologie,3,3e182d63-fbbd-4ecd-9737-b75a6f7d31bd,"A randomised, double-blind, placebo-controlled crossover trial on cannabinoid-based medication for behavioural disorders in old patients with severe dementia: the study results."
-42671837,2026,cannabis-securite,5,d403e01a-8b71-464c-a924-9e6327dab5d5,Dose-Dependent Effects of Cannabis Edibles on Simulated Driving Performance: A Randomized Clinical Trial.
+42671837,2026,cannabis-securite,8,d403e01a-8b71-464c-a924-9e6327dab5d5,Dose-Dependent Effects of Cannabis Edibles on Simulated Driving Performance: A Randomized Clinical Trial.
 42704497,2026,cannabis-neurologie,6,cb9d2dd1-3686-4108-abaa-58c1c9fc0f99,Efficacy and safety of cannabinoid-based interventions for behavioral and cognitive symptoms in dementia: systematic review and meta-analysis.
 42724108,2026,cannabis-programme-royaume-uni,6,9006bced-d52c-4c26-a616-a2379b9a2a25,UK Medical Cannabis Registry: An Updated Analysis of Inflammatory Arthritis.
 42767994,2026,cannabis-programme-etats-unis,4,9c6f03b1-e8fe-4738-b9bf-63ba534ff5ad,Dose response relationship of medical cannabis and symptom control in patients with pancreatic cancer: an analysis of the CANPAN trial.
