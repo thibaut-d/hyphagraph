@@ -45,7 +45,13 @@ export function ClinicalReturn({ lang }: { lang: Language }) {
         fontWeight: 600,
       }}
     >
-      {lang === 'fr' ? '← Retour aux questions' : '← Back to questions'}
+      {from.get('goal') === 'guidance'
+        ? lang === 'fr'
+          ? '← Retour aux documents'
+          : '← Back to documents'
+        : lang === 'fr'
+          ? '← Retour aux questions'
+          : '← Back to questions'}
     </Box>
   );
 }

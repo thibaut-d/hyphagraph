@@ -1,6 +1,15 @@
 import { physicianSelection } from './physicianLinks';
 import { keys } from './questionOrder';
 
+export const documentFilters = [
+  'refSite',
+  'refArea',
+  'refKind',
+  'refYear',
+  'refSearch',
+  'refLimit',
+  'refOpen',
+];
 const listKeys = [...Object.values(keys('clinical')), ...Object.values(keys('study'))];
 export function listSelection(params: URLSearchParams) {
   const filters: Record<string, string> = {};
@@ -28,6 +37,12 @@ export function discoverySelection(params: URLSearchParams): Record<string, stri
     if (value === null || (key !== 'catalog' && !value)) continue;
     if (key === 'first' && value !== 'need') continue;
     selection[key] = value;
+  }
+  if (selection.goal === 'guidance') {
+    for (const key of documentFilters) {
+      const value = params.get(key);
+      if (value) selection[key] = value;
+    }
   }
   return { ...selection, ...listSelection(params) };
 }

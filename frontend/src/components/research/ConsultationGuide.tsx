@@ -21,7 +21,7 @@ function consultationPath(physician: boolean, area?: string, facet?: string) {
   return discoveryPath(physician, { goal: 'consultation', area, facet });
 }
 function label(lang: Language, physician: boolean) {
-  if (physician) return lang === 'fr' ? 'Préparer une consultation' : 'Prepare for a consultation';
+  if (physician) return lang === 'fr' ? 'Repères documentaires pour le médecin' : 'Clinical references for physicians';
   return lang === 'fr' ? 'Explorer les questions de consultation' : 'Explore clinical questions';
 }
 

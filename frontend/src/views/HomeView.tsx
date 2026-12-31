@@ -429,7 +429,7 @@ function ResearchHome() {
         </Box>
       </Stack>
       {physician && inPathway && <PhysicianPathways />}
-      {!catalogueOpen && (
+      {!catalogueOpen && !(physician && params.get('goal') === 'guidance' && !term && !inPathway) && (
         <Box
           component="form"
           role="search"

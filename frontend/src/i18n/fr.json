@@ -804,7 +804,7 @@
     "graph": "Voir les résultats du sujet en mode Chercheur",
     "guideTitle": "Retrouver une lecture par sujet",
     "guideText": "Sur l’accueil Médecin, recherchez « SII » ou « lombalgie ». Sous la question, ouvrez le repère institutionnel pour connaître sa portée, puis « Comment cette lecture a été construite » pour consulter les versions. Chaque résultat donne accès à l’article et au détail en mode Chercheur.",
-    "guideMore": "Sur l’accueil Médecin, choisissez un besoin ou un thème. « Consulter les recommandations HAS » mène aux passages indexés et aux exercices sur cas fictifs, présentés séparément. « Toutes les questions étudiées » donne accès au catalogue complet.",
+    "guideMore": "Sur l’accueil Médecin, choisissez un besoin ou un thème. « Recommandations et guides institutionnels » rassemble les références des fiches et leurs passages. Les exercices sur cas fictifs sont séparés.",
     "open": "Rechercher dans l’espace Médecin",
     "cases": "Exercice HAS sur un cas fictif"
   },

@@ -804,7 +804,7 @@
     "graph": "See topic results in Researcher mode",
     "guideTitle": "Find a reading by topic",
     "guideText": "On the Physician home page, search for “IBS” or “low back pain”. Under the question, check the scope of the institutional source, then open “How this reading was built” to see the versions. Each result links to the article and the full Researcher view.",
-    "guideMore": "On the Physician home page, choose a need or a topic. “Read French HAS guidance” opens indexed passages and separate fictional exercises. “All study questions” opens the full catalogue.",
+    "guideMore": "On the Physician home page, choose a need or topic. “Guidelines and institutional resources” lists references and passages cited in clinical questions. Fictional exercises are separate.",
     "open": "Search the Physician space",
     "cases": "HAS exercise with a fictional case"
   },
