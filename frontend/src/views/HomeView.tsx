@@ -184,8 +184,10 @@ function ResearchHome() {
   useEffect(() => setCatalogueText(catalogParam ?? ''), [catalogParam]);
   // Consultation cards have localized text and sources of their own. Keep the
   // corpus check, but skip the six display names used only by the concept list.
+  // A theme page lists its own questions: it needs only to know the graph is not empty,
+  // not the most documented concepts and their display names.
   const consultation =
-    !query && !inPathway && (params.get('goal') === 'consultation' || (physician && browsing));
+    !query && !inPathway && (params.get('goal') === 'consultation' || browsing);
   const entities = useAsyncResource({
     deps: [query, language, consultation],
     load: async () => {
@@ -276,8 +278,14 @@ function ResearchHome() {
       catalogueInput.current.scrollIntoView?.({ block: 'center' });
     }
   }, [catalogueOpen]);
+  // Theme pages open at once while the concept list they hide is still loading, and
+  // close if that request fails so the error stays visible.
   const guideOpen =
-    !term && !inPathway && !catalogueOpen && !emptyGraph && Boolean(ready && suggestions.length);
+    !term &&
+    !inPathway &&
+    !catalogueOpen &&
+    !emptyGraph &&
+    (browsing ? !entities.error : Boolean(ready && suggestions.length));
   const secondaryConcepts =
     guideOpen ||
     (physician && !!term && !!ready && (!!concepts.length || !!questions.length) && !emptyGraph);
@@ -666,7 +674,7 @@ function ResearchHome() {
           {t('home.cta_review_evidence', 'Review new evidence')}
         </Button>
       )}
-      {entities.loading && !term && <ReadingState request={entities} />}
+      {entities.loading && !term && !(guideOpen && browsing) && <ReadingState request={entities} />}
       {(!entities.loading || !!term) && (!guideOpen || !browsing) && !catalogueOpen && (
         <Box
           component={secondaryConcepts ? 'details' : 'div'}

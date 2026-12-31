@@ -1,5 +1,5 @@
 /// <reference types="vitest" />
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { studyCataloguePlugin } from "./studyCataloguePlugin";
 
@@ -15,8 +15,25 @@ const additionalAllowedHosts = (
 // Vite, no Caddy) Vite has to forward /api itself.
 const apiProxyTarget = process.env.__VITE_API_PROXY_TARGET?.trim();
 
+// The tab shows the instance name from the first paint, before the app script runs
+// (src/config/site.ts applies the same VITE_SITE_NAME and default at runtime).
+function siteTitlePlugin(): Plugin {
+  let siteName = "HyphaGraph";
+  return {
+    name: "site-title",
+    configResolved(config) {
+      const configured = config.env.VITE_SITE_NAME?.trim();
+      if (configured) siteName = configured;
+    },
+    transformIndexHtml(html) {
+      const escaped = siteName.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return html.replace(/<title>[^<]*<\/title>/, `<title>${escaped}</title>`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), studyCataloguePlugin()],
+  plugins: [react(), studyCataloguePlugin(), siteTitlePlugin()],
   server: {
     port: 3000,
     allowedHosts:
